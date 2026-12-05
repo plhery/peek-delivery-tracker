@@ -89,7 +89,7 @@ Webáruházas rendelésnél először a webáruházat kérdezd: ő rendelte meg 
 
 ## ePost Global csomag követése a Peekkel
 
-A [Peek](/) az EPG és 10–15 számjegy alapján azonnal azonosítja az ePost Globalt ("Detected carrier"), és kizárólag e szám alapján kérdezi le az ePost Global követőjét: nincs szükség irányítószámra vagy fiókra. Az ePost Global követőjéből vagy a PPX Trackről származó követési link is működik: a Peek kiemeli belőle a számot, több szám esetén az elsőt. Ha csak a partner száma van meg, illeszd be akkor is: a Peek több mint 4500 futárszolgálatot követ.
+A [Peek](/) az EPG és 10–15 számjegy alapján azonnal azonosítja az ePost Globalt ("Detected carrier"), és kizárólag e szám alapján kérdezi le az ePost Global követőjét: nincs szükség irányítószámra vagy fiókra. Az ePost Global követőjéből vagy a PPX Trackről származó követési link is működik: a Peek kiemeli belőle a számot, több szám esetén az elsőt. Ha csak a partner száma van meg, illeszd be akkor is: a Peek több mint 5500 futárszolgálatot követ.
 
 A Peek megjeleníti a státuszt, minden sort a helyszínnel együtt, a célországot, valamint a partnert és annak számát, ha az ePost Global megadja őket. Kihagyja a követő folyamatjelző sávját, az irányítószámokat és a légi fuvarlevélszámokat. Az ePost Global követője nem ad meg várható kézbesítési dátumot, súlyt vagy kézbesítési igazolást, ezért a Peek sem mutat ilyeneket. A csomag oldalán lévő "Open the ePost Global website" link megnyitja a számot az ePost Global követőjében.
 

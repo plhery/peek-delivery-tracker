@@ -88,7 +88,7 @@ Sivusto on vain kiinaksi eikä tarjoa tukikanavaa ulkomaisille vastaanottajille:
 
 ## Xinghe Freight -paketin seuranta Peekissä
 
-[Peek](/) tunnistaa `GZXH…YQ`-numeron (ja myös lopun `Q`-kirjaimesta lyhentyneen `GZXH…Y`-numeron) heti Xinghe Freightiksi tekstillä "Detected carrier". Jos myyjä antoi toisenmuotoisen koodin, liitä se silti: Peek seuraa yli 4 500 kuljetusyhtiötä. Voit myös valita Xinghe Freightin käsin painamalla "Change" ja hakemalla nimellä Xinghe Freight (tai `星和货运`), tai käyttämällä "Change carrier" -toimintoa jo lisätylle paketille.
+[Peek](/) tunnistaa `GZXH…YQ`-numeron (ja myös lopun `Q`-kirjaimesta lyhentyneen `GZXH…Y`-numeron) heti Xinghe Freightiksi tekstillä "Detected carrier". Jos myyjä antoi toisenmuotoisen koodin, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä. Voit myös valita Xinghe Freightin käsin painamalla "Change" ja hakemalla nimellä Xinghe Freight (tai `星和货运`), tai käyttämällä "Change carrier" -toimintoa jo lisätylle paketille.
 
 Peek kysyy tietoja suoraan GZYL:n seurannasta, aivan kuten Xinghen oman sivun hakukenttä. Se näyttää nykyisen tilan, jokaisen vaiheen paikkakuntineen sekä kohdemaan, kun se sisältyy tietueeseen. Kellonajat luetaan Pekingin ajassa ja näytetään oman laitteesi aikavyöhykkeessä ("Times are in your time zone:" historian lopussa). Peek jättää pois tietueessa mahdollisesti olevat nimet, osoitteen, postinumerot, painon, maksutiedot, allekirjoituksen ja toimitustodistuksen, eikä se näytä arvioitua toimituspäivää, koska seuranta ei anna sellaista.
 

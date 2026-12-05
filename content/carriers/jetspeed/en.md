@@ -85,7 +85,7 @@ JETSPEED's website is aimed at commercial shippers and e-commerce sellers rather
 
 - **A `JSD` number:** Paste your 15-character number (for example `JSD482917360514`, invented) into [Peek](/). Peek identifies JETSPEED immediately with "Detected carrier".
 - **A JETSPEED tracking link:** Pasting a `jetspeed-express.com/search_kuai_di/search/orderid/…` URL also selects JETSPEED straight away, whatever format the reference uses.
-- **Another reference:** Paste it all the same — Peek follows more than 4,500 carriers. To track a 6-to-40-character alphanumeric reference under JETSPEED by hand, tap "Change" when adding the parcel (or "Change carrier" on an existing parcel) and search for JETSPEED (typing `Jetspeed Express` or `捷速达` finds it too).
+- **Another reference:** Paste it all the same — Peek follows more than 5,500 carriers. To track a 6-to-40-character alphanumeric reference under JETSPEED by hand, tap "Change" when adding the parcel (or "Change carrier" on an existing parcel) and search for JETSPEED (typing `Jetspeed Express` or `捷速达` finds it too).
 
 Peek reads JETSPEED's tracking page directly and shows the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), each scan's English wording, the place extracted from the wording or brackets, and the destination country when the destination processing row names it. Timestamps are read on China time and displayed in your device's time zone. Peek shows no expected delivery date because JETSPEED's tracker doesn't provide one, and doesn't hand the parcel over to a local courier automatically because the tracker gives no local tracking number — if the seller gives you one, add it as a separate parcel.
 

@@ -83,7 +83,7 @@ Maga a rendelés ügyében az eladót kérdezd.
 
 ## Kövesd a J&T Express China csomagot a Peekkel
 
-A forma alapján a Peek nem tudja eldönteni, hogy egy JT-szám a J&T China vagy a délkelet-ázsiai J&T Express csomagja-e. Illeszd be így is: a [Peek](/) több mint 4500 fuvarozót követ.
+A forma alapján a Peek nem tudja eldönteni, hogy egy JT-szám a J&T China vagy a délkelet-ázsiai J&T Express csomagja-e. Illeszd be így is: a [Peek](/) több mint 5500 fuvarozót követ.
 
 - **Önmagában beillesztve.** A Peek nyomkövető szolgáltatásokat kérdez meg róla, és közben „Checking tracking services…” feliratot mutat. Ha a nyomkövető szolgáltatásoknál megvan a csomag és dátumozott lépésekkel J&T Express Chinát neveznek meg, a Peek magától oda sorolja. Ha egyiknél megvan a csomag, de a fuvarozó még nincs eldöntve, a „Tracking history found. Peek will confirm the carrier after saving.” szöveget látod. Ha még egyiknél sincs meg, a szám alatti sor ezt írja: „not found yet · Peek keeps checking”. Add hozzá így is.
 - **Általad választva.** Koppints a „Change” gombra és válaszd a J&T Express Chinát a „Fits this number” alatt, vagy keress rá a J&T vagy 极兔 névre az „All carriers” alatt. Már hozzáadott csomagnál használd a „Change carrier” opciót. Tedd ugyanezt, ha a Peek valaha J&T Express alá sorol egy J&T China csomagot.

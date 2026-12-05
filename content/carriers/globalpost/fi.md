@@ -91,7 +91,7 @@ Saapumatta jääneen paketin osalta GlobalPost ohjaa sinut ensin myyjän puoleen
 
 ## Seuraa GlobalPost-pakettia Peekillä
 
-[Peek](/) tunnistaa GlobalPostin heti GP-numerosta ("Detected carrier") ja kysyy GlobalPostin seurannalta pelkällä numerolla: postinumeroa tai tiliä ei tarvita. Myös linkki GlobalPostin seurannasta toimii. Vanhemmalle SDC-numerolle valitse GlobalPost painikkeella "Change". Jos sinulla on vain jakeluyhtiön numero, liitä se silti: Peek seuraa yli 4 500 kuljetusyhtiötä.
+[Peek](/) tunnistaa GlobalPostin heti GP-numerosta ("Detected carrier") ja kysyy GlobalPostin seurannalta pelkällä numerolla: postinumeroa tai tiliä ei tarvita. Myös linkki GlobalPostin seurannasta toimii. Vanhemmalle SDC-numerolle valitse GlobalPost painikkeella "Change". Jos sinulla on vain jakeluyhtiön numero, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
 Peek näyttää tilan, jokaisen skannauksen paikkoineen, kohdemaan sekä jakeluyhtiön ja sen numeron, kun GlobalPost nimeää ne. Se jättää pois edistymispalkin, lähettäjän ja sinun paikkakuntasi sekä postinumerot. GlobalPost ei anna arvioitua toimituspäivää, painoa eikä toimitustodistusta, joten Peekkään ei näytä niitä. "Open the GlobalPost website" avaa numeron GlobalPostin seurannassa.
 

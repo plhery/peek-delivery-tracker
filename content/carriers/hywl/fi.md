@@ -91,7 +91,7 @@ Myyjä varasi kuljetuksen HYWL:ltä ja vastaa tilaustasi koskeviin kysymyksiin, 
 
 ## HYWL-paketin seuranta Peekissä
 
-[Peek](/) ei voi olla varma HYWL-numerosta pelkän muodon perusteella. Liitä se silti: Peek seuraa yli 4 500 kuljetusyhtiötä. Lisäämisen aikana Peek kysyy HYWL:n seurannalta ("Checking tracking services…") ja näyttää tekstin "Huiyi Logistics has this parcel.", kun seuranta tuntee numeron. Muuten paina "Change" ja valitse Huiyi Logistics kohdasta "Fits this number" (myös HYWL tai 汇一物流 löytää sen), tai käytä jo lisätyllä paketilla toimintoa "Change carrier".
+[Peek](/) ei voi olla varma HYWL-numerosta pelkän muodon perusteella. Liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä. Lisäämisen aikana Peek kysyy HYWL:n seurannalta ("Checking tracking services…") ja näyttää tekstin "Huiyi Logistics has this parcel.", kun seuranta tuntee numeron. Muuten paina "Change" ja valitse Huiyi Logistics kohdasta "Fits this number" (myös HYWL tai 汇一物流 löytää sen), tai käytä jo lisätyllä paketilla toimintoa "Change carrier".
 
 Jos lisäät TRK-numeron valitsematta kuljetusyhtiötä eikä HYWL vielä listaa sitä, Peek näyttää tekstit "Probably Huiyi Logistics" ja "Waiting for Huiyi Logistics’s first scan" ja jatkaa kysymistä. Viikon kuluttua se pyytää tarkistamaan numeron tai valitsemaan toisen kuljetusyhtiön.
 

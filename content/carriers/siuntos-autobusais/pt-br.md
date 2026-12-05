@@ -83,7 +83,7 @@ Para informações sobre um pacote, ligue para o terminal da cidade de origem ou
 
 ## Como rastrear Siuntos autobusais no Peek
 
-O [Peek](/) não reconhece um pacote da Siuntos autobusais apenas pelo número, pois não há um formato próprio conhecido. Cole o código mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Ao adicionar, o Peek pode testar serviços de rastreamento ou transportadoras com formato parecido ("Consultando serviços de rastreamento…"), o que não quer dizer que sejam elas a transportadora real.
+O [Peek](/) não reconhece um pacote da Siuntos autobusais apenas pelo número, pois não há um formato próprio conhecido. Cole o código mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Ao adicionar, o Peek pode testar serviços de rastreamento ou transportadoras com formato parecido ("Consultando serviços de rastreamento…"), o que não quer dizer que sejam elas a transportadora real.
 
 Para acompanhar sob Siuntos autobusais, toque em "Trocar" e digite "Siuntos autobusais" em "Buscar transportadoras" ("Kautra" também funciona; ela não aparece em "Compatível com este código"). Em encomendas já adicionadas, use "Trocar transportadora". Links de siuntosautobusais.lt não ajudam, pois o formulário não inclui o código na URL.
 

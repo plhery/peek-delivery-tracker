@@ -91,7 +91,7 @@ DPD Portugal [联系页面](https://www.dpd.com/pt/pt/ajuda/contactos/)公布的
 
 ## 用 Peek 查询和跟踪 DPD Portugal 包裹
 
-对于以 0955 至 0988 开头的 14 位数字（无论是否带校验字符），[Peek](/) 会同时询问可能匹配的快递公司并优先询问 DPD Portugal，DPD 有记录时显示“DPD Portugal 有这个包裹的记录。”如果是其他 DPD 单号也照样可以粘贴：Peek 跟踪 4,500 多家快递公司。若没有出现 DPD Portugal，请点击“更换”手动选择（或在已添加包裹页点击“更换快递公司”）。粘贴带 `reference=` 的 tracking.dpd.pt/track-and-trace 链接，以及带 `parcelNumber=` 的 dpd.com/pt/ 或 dpdgroup.com/pt/ 链接也可以。
+对于以 0955 至 0988 开头的 14 位数字（无论是否带校验字符），[Peek](/) 会同时询问可能匹配的快递公司并优先询问 DPD Portugal，DPD 有记录时显示“DPD Portugal 有这个包裹的记录。”如果是其他 DPD 单号也照样可以粘贴：Peek 跟踪 5,500 多家快递公司。若没有出现 DPD Portugal，请点击“更换”手动选择（或在已添加包裹页点击“更换快递公司”）。粘贴带 `reference=` 的 tracking.dpd.pt/track-and-trace 链接，以及带 `parcelNumber=` 的 dpd.com/pt/ 或 dpdgroup.com/pt/ 链接也可以。
 
 Peek 直接读取 DPD 葡萄牙语查件页，因此轨迹保留葡萄牙语原文。包裹到达 Pickup 自提点后，Peek 会展示该自提点名称。派送当天会显示随 `HORÁRIO DE ENTREGA ENVIADA AO DESTINATÁRIO` 发出的 1 小时派送时段，直到包裹签收、退回仓库或派送失败为止。DPD 自带地图与签收人姓名保留在 DPD 网站不予展示。当你打开包裹页面或在派送当天开启提醒时，Peek 最高每 10 分钟检查一次，进入派送中后每 2 分钟检查一次（需用浏览器打开查件页时每 5 分钟一次），可以设置“每次扫描”、“重要环节”或“仅派送当天”通知。高频检查在 DPD 扫描进入派送的当天自里斯本时间早上 6 点起启动（若已发送派送时段，则从窗口开启前半小时起），且仅在 DPD 自己的查件系统正常响应时执行（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间，以及连续两天无新动态（或在“已生成面单”、“已揽收”状态下满 12 小时），Peek 改为每小时检查一次；停在“已生成面单”七天无新动态后每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

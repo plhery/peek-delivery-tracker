@@ -86,7 +86,7 @@ W sprawach zamówień Shopee kontaktuj się przez Shopee. W innych sklepach zapy
 
 - **Numer SPXSG.** Peek od razu wskazuje SPX Express Singapore („Wykryty przewoźnik”) i odpytuje bezpośrednio śledzenie SPX. Przycisk „Zmień” pozwala wybrać innego przewoźnika.
 - **Link.** Wklej link do wyszukiwarki spx.sg z numerem SPXSG (`/track?`, `/m/track?` lub `/detail/`), a Peek sam wyciągnie numer.
-- **Numer SG.** Z samego tego kształtu Peek nie ma pewności co do przewoźnika. Wklej go mimo to: Peek obsługuje ponad 4500 przewoźników. Podczas sprawdzania zobaczysz „Sprawdzanie usług śledzenia…”. Aby wybrać SPX ręcznie, kliknij „Zmień” — SPX Express Singapore znajdziesz w sekcji „Pasują do numeru”. Lepiej jednak użyć numeru SPXSG, bo system SPX często odnajduje paczki Shopee tylko po nim.
+- **Numer SG.** Z samego tego kształtu Peek nie ma pewności co do przewoźnika. Wklej go mimo to: Peek obsługuje ponad 5500 przewoźników. Podczas sprawdzania zobaczysz „Sprawdzanie usług śledzenia…”. Aby wybrać SPX ręcznie, kliknij „Zmień” — SPX Express Singapore znajdziesz w sekcji „Pasują do numeru”. Lepiej jednak użyć numeru SPXSG, bo system SPX często odnajduje paczki Shopee tylko po nim.
 
 Przesyłka dodana bez przewoźnika pokazuje „Brak historii śledzenia”, gdy Peek pyta usługi śledzenia. Jeśli jedna z nich wskaże wyłącznie SPX Express Singapore z datowanymi wpisami, Peek przypisze ją do SPX.
 

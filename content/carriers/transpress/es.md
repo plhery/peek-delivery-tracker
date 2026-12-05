@@ -87,7 +87,7 @@ Según la página de Contacto de transpress.bg (horarios en hora de Bulgaria):
 
 ## Seguir un paquete Transpress con Peek
 
-[Peek](/) sigue más de 4.500 transportistas, pero no puede reconocer un número de Transpress por su forma. Un enlace al rastreador de Transpress selecciona Transpress al instante; con el número solo, elígelo tú mismo:
+[Peek](/) sigue más de 5.500 transportistas, pero no puede reconocer un número de Transpress por su forma. Un enlace al rastreador de Transpress selecciona Transpress al instante; con el número solo, elígelo tú mismo:
 
 1. Pega el número en el recuadro de arriba.
 2. Pulsa «Cambiar» junto a la línea del transportista y busca Transpress. «Транспрес» también lo encuentra, mostrado con «También llamado …», al igual que «Bulgaria».

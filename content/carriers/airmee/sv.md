@@ -76,7 +76,7 @@ För att ändra leveransadress, uppdatera telefonnummer eller reklamera en skada
 
 - **Ett `AM`-nummer:** Klistra in ditt 11-teckensnummer (till exempel `AM482917360`, påhittat) i [Peek](/). Eftersom GLS Italy delar samma format visar Peek "Checking tracking services…" och frågar båda transportörerna — med Airmee först när ditt land är Sverige eller Danmark. När Airmee känner till försändelsen bekräftar Peek "Airmee has this parcel." Om ingen av dem hittar numret ännu trycker du på "Change" och väljer Airmee under "Fits this number" (eller använder "Change carrier" senare).
 - **En Airmee-spårningslänk:** En länk till `tracking.airmee.com/#/shipment-track/…` väljer Airmee direkt oavsett kodformat.
-- **En 6-teckenskod eller ett ordernummer:** Peek känner inte igen korta koder eller e-handlarens ordernummer på enbart formatet. Klistra ändå in numret (Peek följer över 4 500 transportörer), tryck på "Change" (eller "Change carrier" senare) och sök efter Airmee (även `Airmee AB` eller `Airmiz AB` hittar den). För Airmee godtar Peek 4 till 40 bokstäver och siffror med minst en siffra.
+- **En 6-teckenskod eller ett ordernummer:** Peek känner inte igen korta koder eller e-handlarens ordernummer på enbart formatet. Klistra ändå in numret (Peek följer över 5 500 transportörer), tryck på "Change" (eller "Change carrier" senare) och sök efter Airmee (även `Airmee AB` eller `Airmiz AB` hittar den). För Airmee godtar Peek 4 till 40 bokstäver och siffror med minst en siffra.
 
 Peeks gränssnitt är på engelska.
 

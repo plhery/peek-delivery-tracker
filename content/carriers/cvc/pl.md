@@ -61,7 +61,7 @@ Strony CVC nie podają telefonu, adresu e-mail ani biura: my.e-cvc.bg wyświetla
 
 ## Śledzenie paczki CVC w Peek
 
-[Peek](/) obsługuje ponad 4 500 przewoźników, w tym CVC, lecz nie rozpozna paczki CVC po samym numerze. Link do śledzenia CVC wskazuje CVC od razu; z samym numerem wybierz przewoźnika ręcznie:
+[Peek](/) obsługuje ponad 5 500 przewoźników, w tym CVC, lecz nie rozpozna paczki CVC po samym numerze. Link do śledzenia CVC wskazuje CVC od razu; z samym numerem wybierz przewoźnika ręcznie:
 
 1. Wklej numer w pole powyżej.
 2. Kliknij „Zmień” przy linii przewoźnika i wyszukaj CVC. Działają też hasła „e-CVC” i „Си Ви Си” (z podpisem „Znany też jako e-CVC” lub „Znany też jako Си Ви Си”) oraz „Bulgaria”.

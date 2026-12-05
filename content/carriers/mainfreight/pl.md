@@ -108,7 +108,7 @@ Skontaktuj się najpierw ze zlecającym przewóz: ze sklepem lub dostawcą przy 
 
 Z Nowej Zelandii, Australii lub USA Peek przy 11 cyfrach pyta Mainfreight już w trakcie dodawania, równocześnie z GLS France, GLS Germany, GLS Switzerland i PostLogistics („Sprawdzanie usług śledzenia…”) i wskazuje Mainfreight, gdy tylko Mainfreight zna przesyłkę; jeśli zna ją kilku przewoźników, Peek prosi o wybór. Z innych krajów nie pyta Mainfreight automatycznie przy dodawaniu — wybierz go ręcznie.
 
-Żaden inny format nie wskazuje Peek automatycznie na Mainfreight. Mimo to wklej numer: Peek obsługuje ponad 4500+ przewoźników. Zmień przewoźnika i wybierz Mainfreight (przy 11 cyfrach pojawi się wśród pasujących, w pozostałych przypadkach wyszukaj po nazwie). Link do śledzenia Mainfreight (mainfreight.com/tracking z `trackingnumber=` lub mainfreight.com/track/…) z numerem od razu rozpoznaje Mainfreight („Wykryty przewoźnik”).
+Żaden inny format nie wskazuje Peek automatycznie na Mainfreight. Mimo to wklej numer: Peek obsługuje ponad 5500+ przewoźników. Zmień przewoźnika i wybierz Mainfreight (przy 11 cyfrach pojawi się wśród pasujących, w pozostałych przypadkach wyszukaj po nazwie). Link do śledzenia Mainfreight (mainfreight.com/tracking z `trackingnumber=` lub mainfreight.com/track/…) z numerem od razu rozpoznaje Mainfreight („Wykryty przewoźnik”).
 
 Peek nie wymaga konta ani kodu pocztowego. Jeśli wyszukiwanie Mainfreight nie znajdzie 11 cyfr, Peek próbuje jednocześnie jego serwisów w Nowej Zelandii, Australii i USA; jeśli kilka z nich zna ten numer, Peek nie potrafi ustalić, który ładunek jest Twój. Dla house bill, master bill lub referencji nadawcy Peek wyświetla główny numer z dopiskiem „Mainfreight śledzi przesyłkę pod numerem”.
 

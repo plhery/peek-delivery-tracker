@@ -59,7 +59,7 @@ Z-Leading nie podaje biura ani kontaktu dla odbiorców spoza Chin. Jeśli sam zl
 
 ## Śledzenie przesyłki Z-Leading w Peek
 
-[Peek](/) nie rozpoznaje przesyłki Z-Leading po samym numerze: powyższy kształt `ZL` to tylko słabe dopasowanie, więc Peek nie przypisuje Z-Leading automatycznie, choć pod „Zmień” Z-Leading widnieje w sekcji „Pasują do numeru”. Wklej numer mimo to: Peek obsługuje ponad 4500 przewoźników. Poprawny numer UPS Peek rozpoznaje od razu; przy dziesięciu lub dwunastu cyfrach pyta pasujących przewoźników — w tym DHL Express i FedEx — i śledzi tego, który ma przesyłkę, bezpośrednio.
+[Peek](/) nie rozpoznaje przesyłki Z-Leading po samym numerze: powyższy kształt `ZL` to tylko słabe dopasowanie, więc Peek nie przypisuje Z-Leading automatycznie, choć pod „Zmień” Z-Leading widnieje w sekcji „Pasują do numeru”. Wklej numer mimo to: Peek obsługuje ponad 5500 przewoźników. Poprawny numer UPS Peek rozpoznaje od razu; przy dziesięciu lub dwunastu cyfrach pyta pasujących przewoźników — w tym DHL Express i FedEx — i śledzi tego, który ma przesyłkę, bezpośrednio.
 
 Dla innych numerów Peek pyta usługi śledzenia podczas dodawania („Sprawdzanie usług śledzenia…”). Gdy wskażą Zhongling lub Z-Leading i pokażą ruch przesyłki, Peek ustawia Z-Leading. W przeciwnym razie wybierz Z-Leading przez „Zmień” — wyszukanie „Zhongling” lub „中领国际” również go znajduje. Jeśli żadna usługa nie zna jeszcze numeru, pojawi się komunikat „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”
 

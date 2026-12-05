@@ -61,7 +61,7 @@ Les sites de CVC n’affichent aucun numéro de téléphone, aucune adresse e-ma
 
 ## Suivre un colis CVC avec Peek
 
-[Peek](/) suit plus de 4 500 transporteurs, dont CVC, mais ne peut pas reconnaître un colis CVC à son numéro seul. Un lien vers le suivi de CVC identifie CVC aussitôt ; avec le numéro seul, choisis le transporteur toi-même :
+[Peek](/) suit plus de 5 500 transporteurs, dont CVC, mais ne peut pas reconnaître un colis CVC à son numéro seul. Un lien vers le suivi de CVC identifie CVC aussitôt ; avec le numéro seul, choisis le transporteur toi-même :
 
 1. Colle le numéro dans la case ci-dessus.
 2. Appuie sur « Changer » à côté du transporteur et recherche CVC. « e-CVC » ou « Си Ви Си » fonctionnent aussi (avec « Aussi appelé e-CVC » ou « Aussi appelé Си Ви Си » sous le nom), tout comme « Bulgaria ».

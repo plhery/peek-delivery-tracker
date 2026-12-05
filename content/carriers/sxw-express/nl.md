@@ -80,7 +80,7 @@ De klant van SXW is de verkoper, dus vraag eerst de verkoper naar je bestelling,
 
 ## Volg een SXW Express-pakket met Peek
 
-[Peek](/) herkent SXW Express direct bij een nummer met SXW en twaalf cijfers, met "Detected carrier". Geen andere vervoerder in de catalogus van Peek gebruikt dat formaat. Als de verkoper je een nummer met een ander formaat heeft gegeven, plak het toch: Peek volgt meer dan 4.500 vervoerders. Om een nummer handmatig onder SXW te zetten, druk op "Change" en zoek naar SXW Express (Shengxingwang of 胜兴旺 typen vindt het ook), of gebruik "Change carrier" op een pakket dat je al hebt toegevoegd.
+[Peek](/) herkent SXW Express direct bij een nummer met SXW en twaalf cijfers, met "Detected carrier". Geen andere vervoerder in de catalogus van Peek gebruikt dat formaat. Als de verkoper je een nummer met een ander formaat heeft gegeven, plak het toch: Peek volgt meer dan 5.500 vervoerders. Om een nummer handmatig onder SXW te zetten, druk op "Change" en zoek naar SXW Express (Shengxingwang of 胜兴旺 typen vindt het ook), of gebruik "Change carrier" op een pakket dat je al hebt toegevoegd.
 
 Peek bevraagt de eigen tracker van SXW, dezelfde die het vak op sxwexpress.cn opent, zonder account, postcode of telefoonnummer. Het toont de status, elke stap met zijn plaats wanneer de tracker er een vermeldt, en het land van bestemming. Het laat de namen, het adres, postcodes, het gewicht, het aantal colli, de klantreferentie, betaalgegevens, handtekening en het bezorgbewijs die het dossier kan bevatten weg. De tracker van SXW geeft geen bezorgdatum, dus Peek toont er geen.
 

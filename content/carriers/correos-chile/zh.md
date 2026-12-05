@@ -71,7 +71,7 @@ Correos de Chile 追踪页以西班牙语大写字母倒序列出各条扫描，
 
 只要校验位正确，[Peek](/) 会立刻将“2 位字母 + 9 位数字 + `CL`”识别为 Correos de Chile 并显示“识别出的快递公司”；可点击“更换”选择其他快递公司。若校验位有误，会提示“这个单号的校验位对不上。”，你可核对发货邮件或选择“按输入的单号跟踪”。
 
-13 位纯数字无法仅靠长度确定属于 Correos de Chile，但仍可直接粘贴（Peek 跟踪 4,500 多家快递公司）。若未指定承运商，Peek 会先询问 FAN Courier（在墨西哥同时询问 Paquetexpress），再询问追踪服务（“正在查询物流服务…”），查无结果后再尝试 Delhivery、Econt 或 Ozon 等 13 位承运商，但从不询问 Correos de Chile；只有在追踪服务唯一指明 Correos de Chile 且附带日期步骤时，才会将包裹归入 Correos de Chile。因此若商家写明 Correos de Chile，请点击“更换”并在“符合这个单号”下选择它，或在已添加的包裹页使用“更换快递公司”。其他国家邮政签发的单号（如 `CN` 结尾）不属于 Correos de Chile，若你为它选择 Correos de Chile，Peek 会提示它“不使用这种格式的单号”。
+13 位纯数字无法仅靠长度确定属于 Correos de Chile，但仍可直接粘贴（Peek 跟踪 5,500 多家快递公司）。若未指定承运商，Peek 会先询问 FAN Courier（在墨西哥同时询问 Paquetexpress），再询问追踪服务（“正在查询物流服务…”），查无结果后再尝试 Delhivery、Econt 或 Ozon 等 13 位承运商，但从不询问 Correos de Chile；只有在追踪服务唯一指明 Correos de Chile 且附带日期步骤时，才会将包裹归入 Correos de Chile。因此若商家写明 Correos de Chile，请点击“更换”并在“符合这个单号”下选择它，或在已添加的包裹页使用“更换快递公司”。其他国家邮政签发的单号（如 `CN` 结尾）不属于 Correos de Chile，若你为它选择 Correos de Chile，Peek 会提示它“不使用这种格式的单号”。
 
 归入 Correos de Chile 后，首条扫描前会显示“等待 Correos de Chile 更新”。随后 Peek 直接读取 Correos de Chile 追踪器，以西班牙语原文及邮局名称展示已识别的扫描，并归入 Peek 自己的阶段（如“已揽收”或“清关中”），同时隐藏收件人姓名且不显示预计送达日期。由于时间不带时区，Peek 按扫描邮局所在当地时钟或相邻步骤时区解析。Correos de Chile 的追踪系统无响应时，Peek 会改为查询追踪服务（优先 17TRACK）并按其原文展示。
 

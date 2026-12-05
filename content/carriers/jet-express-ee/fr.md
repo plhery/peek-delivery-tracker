@@ -77,7 +77,7 @@ Garde ton numéro de commande à portée de main lorsque tu appelles ou écris.
 
 ## Suivre un envoi Jet Express avec Peek
 
-[Peek](/) ne peut pas reconnaître un envoi Jet Express au seul numéro : Jet Express ne publie aucun format, et le catalogue de Peek ne lui en associe aucun, si bien que Jet Express n’apparaît jamais sous « Correspond à ce numéro ». Colle le numéro tout de même : Peek suit plus de 4 500 transporteurs. Choisis ensuite Jet Express avec « Changer » (sur un colis déjà ajouté, « Changer de transporteur »). Taper « Jet Express OÜ » ou « Estonia » le trouve aussi ; « kuller » ne le trouve pas.
+[Peek](/) ne peut pas reconnaître un envoi Jet Express au seul numéro : Jet Express ne publie aucun format, et le catalogue de Peek ne lui en associe aucun, si bien que Jet Express n’apparaît jamais sous « Correspond à ce numéro ». Colle le numéro tout de même : Peek suit plus de 5 500 transporteurs. Choisis ensuite Jet Express avec « Changer » (sur un colis déjà ajouté, « Changer de transporteur »). Taper « Jet Express OÜ » ou « Estonia » le trouve aussi ; « kuller » ne le trouve pas.
 
 Un lien de suivi est plus rapide : colle un lien Track & Trace de portal.kuller.ee commençant par `https://portal.kuller.ee/opter/TT?keyword=` et terminé par le numéro (avec ou sans `https://`), et Peek en extrait le numéro et nomme Jet Express aussitôt. Un lien sans `keyword=` ne contient aucun numéro pour Peek. Un numéro composé uniquement de six chiffres, saisi ou dans un lien, affiche d’abord « On dirait un code de retrait » : dès que tu choisis Jet Express avec « Changer », Peek le prend comme numéro de suivi.
 

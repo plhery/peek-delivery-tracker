@@ -106,7 +106,7 @@ JS Express reklamationer går via säljaren som bokade paketet. För din bestäl
 
 ## Spåra ett JS Express-paket med Peek
 
-[Peek](/) känner igen ett JS Express-nummer på formatet — JSE, två bokstäver, tio siffror och YQ, som ingen annan transportör i katalogen använder — och frågar JS Express spårning med det. Har du bara den lokala kurirens nummer, klistra in det i stället: Peek följer mer än 4 500 transportörer.
+[Peek](/) känner igen ett JS Express-nummer på formatet — JSE, två bokstäver, tio siffror och YQ, som ingen annan transportör i katalogen använder — och frågar JS Express spårning med det. Har du bara den lokala kurirens nummer, klistra in det i stället: Peek följer mer än 5 500 transportörer.
 
 Peek visar historiken från JS Express engelska sida, varje skanning med plats, samt mottagarlandet som den sidan utelämnar. `到达待取` visas som "Arrived, awaiting collection". Telefonnummer tas bort; namnet på den som kvitterat behålls. Peek utelämnar leveransfoton och butikens ordernummer som JS Express post kan innehålla. Som förväntad leverans visar det dagen i JS Express uppskattning; så snart paketet är ute för leverans, inklusive Straightships `Package will be delivered before 9:00pm`, visas ingen dag eftersom "Out for delivery" redan betyder idag. Rader som inte är skanningar ändrar inte statusen.
 

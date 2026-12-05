@@ -96,7 +96,7 @@ DPD 网站提供英语、法语和荷兰语版本，但没有说明电话客服�
 
 当 DPD 把包裹归档在 DPD Belgium 名下（例如由比利时 DPD 客户寄出的包裹）时，页面会显示“DPD Belgium 有这个包裹的记录。”由其他国家 DPD 寄出的包裹，即使已经进入比利时，也不会被当作 DPD Belgium 的包裹：比如德国商家寄出的包裹在德国境内可能显示为 DPD Germany，随后 Peek 会从那里一路跟进到比利时。
 
-如果看到“暂未找到 · Peek 会继续查询”，点击“更换”选择 DPD Belgium，或在已添加的包裹上点“更换快递公司”。手动选择后，无论包裹由哪国 DPD 寄出，DPD Belgium 都能跟进。仍然可以粘贴：Peek 跟踪 4,500 多家快递公司。
+如果看到“暂未找到 · Peek 会继续查询”，点击“更换”选择 DPD Belgium，或在已添加的包裹上点“更换快递公司”。手动选择后，无论包裹由哪国 DPD 寄出，DPD Belgium 都能跟进。仍然可以粘贴：Peek 跟踪 5,500 多家快递公司。
 
 请只粘贴纯 14 位数字：若后面多了字符，Peek 的单号识别会跳过 DPD Belgium。来自 www.dpdgroup.com/be/ 且带 `parcelNumber=` 的 myDPD 链接同样可用，并会立刻识别为 DPD Belgium。
 

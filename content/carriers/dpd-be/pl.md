@@ -96,7 +96,7 @@ Wklej 14-cyfrowy numer w [Peek](/). Ten format współdzielą inni przewoźnicy,
 
 Komunikat „DPD Belgium ma tę przesyłkę.” pojawi się, gdy DPD prowadzi paczkę pod DPD Belgium, jak dla przesyłek nadanych przez klientów DPD w Belgii. Paczka nadana przez DPD w innym kraju nie zostaje przypisana do DPD Belgium nawet po wjeździe do Belgii: np. paczka z niemieckiego sklepu może widnieć pod DPD Germany, dopóki jest jeszcze w Niemczech, a Peek śledzi ją stamtąd aż do Belgii.
 
-Jeśli widzisz „jeszcze nie znaleziono · Peek sprawdza dalej”, naciśnij „Zmień” i wybierz DPD Belgium albo użyj „Zmień przewoźnika” na już dodanej przesyłce. Wybrane ręcznie DPD Belgium śledzi przesyłkę niezależnie od spółki DPD nadania. Wklej numer mimo wszystko: Peek śledzi ponad 4500 przewoźników.
+Jeśli widzisz „jeszcze nie znaleziono · Peek sprawdza dalej”, naciśnij „Zmień” i wybierz DPD Belgium albo użyj „Zmień przewoźnika” na już dodanej przesyłce. Wybrane ręcznie DPD Belgium śledzi przesyłkę niezależnie od spółki DPD nadania. Wklej numer mimo wszystko: Peek śledzi ponad 5500 przewoźników.
 
 Wklej same 14 cyfr: dopisany na końcu znak wyklucza DPD Belgium z automatycznego sprawdzania. Działa też link myDPD z www.dpdgroup.com/be/ lub dpd.com/be/ zawierający `parcelNumber=`, który od razu przypisuje DPD Belgium.
 

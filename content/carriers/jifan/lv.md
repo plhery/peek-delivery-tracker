@@ -93,7 +93,7 @@ Lapa ir tikai ķīniešu valodā, bez kontaktformas, tērzēšanas vai palīdzī
 
 [Peek](/) uzreiz nosauc Jifan pēc JFGJ…CN numura ("Detected carrier"): neviens cits Peek sekotais pārvadātājs neizmanto šo formu. Darbojas arī saite uz Jifan izsekotāju ar JFGJ numuru aiz `nos=`; ja saitē ir vairāki numuri, Peek paņem pirmo.
 
-Jebkuru citu pārdevēja doto numuru vienalga ielīmējiet: Peek seko vairāk nekā 4 500 pārvadātājiem. Ja numura forma nenorāda uz vienu, Peek jautā izsekošanas servisiem, kamēr to pievienojat vai uzreiz pēc tam. Ja tie nenosauc pārvadātāju, pieskarieties "Change" un izvēlieties pārdevēja nosaukto, vai izmantojiet "Change carrier" jau pievienotai pakai. Peek lasa Jifan izsekotāju tikai JFGJ numuriem: ja citam numuram izvēlaties Jifan, pārvadātāja rinda paziņo, ka Jifan "doesn’t issue numbers like this one".
+Jebkuru citu pārdevēja doto numuru vienalga ielīmējiet: Peek seko vairāk nekā 5 500 pārvadātājiem. Ja numura forma nenorāda uz vienu, Peek jautā izsekošanas servisiem, kamēr to pievienojat vai uzreiz pēc tam. Ja tie nenosauc pārvadātāju, pieskarieties "Change" un izvēlieties pārdevēja nosaukto, vai izmantojiet "Change carrier" jau pievienotai pakai. Peek lasa Jifan izsekotāju tikai JFGJ numuriem: ja citam numuram izvēlaties Jifan, pārvadātāja rinda paziņo, ka Jifan "doesn’t issue numbers like this one".
 
 Peek nolasa paku no Jifan izsekotāja: tās statusu, katru rindu izsekotāja angļu valodā un valsti, uz kuru tā dodas. Kad rinda ASV sākas ar pilsētu un štatu, Peek padara tos par skenējuma vietu un izlaiž ZIP kodu. Katrs laiks tiek lasīts kā Pekinas laiks un rādīts jūsu ierīces laika joslā; vietnē peektracker.com, kā arī iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu.
 

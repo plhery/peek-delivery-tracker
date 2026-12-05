@@ -64,7 +64,7 @@ Il menu delle lingue elenca l’inglese, ma la pagina resta in cinese. Xuchuan n
 
 ## Tracciare un pacco Xuchuan con Peek
 
-[Peek](/) non riconosce un pacco Xuchuan dal solo numero. La forma `XC` sopra è solo una corrispondenza debole, quindi Peek non propone Xuchuan in automatico all’aggiunta. Incollalo comunque: Peek segue oltre 4.500 corrieri. Mentre lo aggiungi, Peek interroga i servizi di tracciamento («Verifica dei servizi di tracciamento…»). Se nessuno conosce ancora il numero, l’elenco mostra «Non ancora trovato dai servizi di tracciamento. Peek continuerà a controllare dopo l’aggiunta.»
+[Peek](/) non riconosce un pacco Xuchuan dal solo numero. La forma `XC` sopra è solo una corrispondenza debole, quindi Peek non propone Xuchuan in automatico all’aggiunta. Incollalo comunque: Peek segue oltre 5.500 corrieri. Mentre lo aggiungi, Peek interroga i servizi di tracciamento («Verifica dei servizi di tracciamento…»). Se nessuno conosce ancora il numero, l’elenco mostra «Non ancora trovato dai servizi di tracciamento. Peek continuerà a controllare dopo l’aggiunta.»
 
 Per seguire il pacco sotto Xuchuan, premi «Cambia»: Xuchuan International Logistics compare sotto «Compatibili con questo numero», e cercare «Xuchuan», «旭川» o «xcwl» lo trova ugualmente. Se lasci la scelta a Peek e i servizi indicano Xuchuan con scansioni che mostrano movimento, Peek imposta Xuchuan per te.
 

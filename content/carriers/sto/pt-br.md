@@ -79,7 +79,7 @@ Esta página não informa telefone: o Peek lista apenas contatos verificados no 
 
 ## Acompanhe uma encomenda STO Express com o Peek
 
-O formato de um código da STO sozinho não basta para o Peek ter certeza de que é da STO. Cole-o mesmo assim: o [Peek](/) acompanha mais de 4.500 transportadoras.
+O formato de um código da STO sozinho não basta para o Peek ter certeza de que é da STO. Cole-o mesmo assim: o [Peek](/) acompanha mais de 5.500 transportadoras.
 
 Para um código de 15 dígitos iniciado por 77, o Peek consulta STO Express e BRT ao mesmo tempo, mostrando "Consultando serviços de rastreamento…" enquanto verifica. Se a STO estiver com a encomenda, a linha abaixo do código indica STO Express dizendo "está com esta encomenda", e o Peek a classifica lá. Se não, aparece "ainda não encontrada · o Peek continua verificando". Adicione mesmo assim: a encomenda exibe "Provavelmente STO Express" e "Aguardando a primeira movimentação de STO Express", e o Peek continua consultando a STO. Após uma semana sem retorno, pede que você confira o código com o remetente ou escolha outra transportadora.
 

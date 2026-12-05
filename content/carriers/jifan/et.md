@@ -93,7 +93,7 @@ Leht on ainult hiina keeles, ilma kontaktivormi, vestluse või saajate toeta. Om
 
 [Peek](/) tunneb Jifani kohe ära JFGJ…CN-numbri järgi ("Detected carrier"): ükski teine Peeki jälgitav vedaja seda kuju ei kasuta. Töötab ka link Jifani jälgijale, kus JFGJ-number on `nos=` järel; kui lingis on mitu numbrit, võtab Peek esimese.
 
-Kleebi siiski ükskõik milline muu müüja antud number: Peek jälgib enam kui 4 500 vedajat. Kui numbri kuju ühtki ei nimeta, küsib Peek jälgimisteenustelt kohe lisamisel või vahetult pärast seda. Kui nemad vedajat ei nimeta, puuduta "Change" ja vali müüja nimetatud vedaja või kasuta juba lisatud pakil valikut "Change carrier". Peek loeb Jifani jälgijat ainult JFGJ-numbrite jaoks: kui valid Jifani teisele numbrile, ütleb vedajarida, et Jifan "doesn’t issue numbers like this one".
+Kleebi siiski ükskõik milline muu müüja antud number: Peek jälgib enam kui 5 500 vedajat. Kui numbri kuju ühtki ei nimeta, küsib Peek jälgimisteenustelt kohe lisamisel või vahetult pärast seda. Kui nemad vedajat ei nimeta, puuduta "Change" ja vali müüja nimetatud vedaja või kasuta juba lisatud pakil valikut "Change carrier". Peek loeb Jifani jälgijat ainult JFGJ-numbrite jaoks: kui valid Jifani teisele numbrile, ütleb vedajarida, et Jifan "doesn’t issue numbers like this one".
 
 Peek loeb paki Jifani jälgijast: selle oleku, iga rea jälgija inglise keeles ja sihtriigi. Kui rida USA-s algab linna ja osariigiga, teeb Peek neist skanni asukoha ja jätab ZIP-koodi välja. Iga aeg loetakse Pekingi ajana ja kuvatakse sinu seadme ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi rakendustes lõpeb ajalugu reaga "Times are in your time zone:" ja ajavööndi nimega.
 

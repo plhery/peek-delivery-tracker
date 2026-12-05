@@ -76,7 +76,7 @@ En un pedido de tienda, pregunta primero a la tienda: es quien contrató la entr
 
 ## Seguir un paquete de Russian Post con Peek
 
-Pega el número en [Peek](/): Peek sigue más de 4500 transportistas. Según la forma del número:
+Pega el número en [Peek](/): Peek sigue más de 5500 transportistas. Según la forma del número:
 
 - **Número internacional en `RU` que empieza por C, E, L o R (con dígito de control válido).** Peek detecta Russian Post directamente («Transportista detectado»).
 - **Otro número internacional en `RU` (otra letra inicial).** Peek lo muestra como «Operador postal desconocido». Pulsa «Cambiar» (o más tarde «Cambiar transportista») y elige Russian Post: escribiendo Почта России también aparece. Peek mostrará entonces Russian Post.

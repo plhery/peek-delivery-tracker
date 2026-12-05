@@ -91,7 +91,7 @@ Per il tuo ordine chiedi prima al venditore: è lui ad aver affidato la spedizio
 
 [Peek](/) segue i pacchi Stone3PL, ma non può riconoscere un codice Stone3PL solo dalla forma. Quando incolli un numero fatto da `S` e 18 cifre, Peek mostra «Verifica dei servizi di tracciamento…» mentre interroga Stone3PL. Se Stone3PL ha il pacco, compare «Stone3PL ha questo pacco.» e Peek lo segue lì. Un link al tracker di Stone3PL con un codice dopo `nums=` identifica subito Stone3PL («Corriere rilevato»).
 
-Per qualsiasi altro codice, incollalo lo stesso: Peek segue oltre 4.500 corrieri. Quando una forma corrisponde debolmente ad alcuni corrieri, Peek mostra «Verifica dei servizi di tracciamento…» mentre li interroga; un numero che non corrisponde a nessuna forma viene cercato dopo l’aggiunta. Se Peek non nomina il corriere, tocca «Cambia» e scegli Stone3PL sotto «Tutti i corrieri», oppure usa «Cambia corriere» su un pacco già aggiunto.
+Per qualsiasi altro codice, incollalo lo stesso: Peek segue oltre 5.500 corrieri. Quando una forma corrisponde debolmente ad alcuni corrieri, Peek mostra «Verifica dei servizi di tracciamento…» mentre li interroga; un numero che non corrisponde a nessuna forma viene cercato dopo l’aggiunta. Se Peek non nomina il corriere, tocca «Cambia» e scegli Stone3PL sotto «Tutti i corrieri», oppure usa «Cambia corriere» su un pacco già aggiunto.
 
 Peek legge lo stato complessivo, ogni riga con il suo orario, i paesi di partenza e destinazione, il servizio di spedizione, nonché il corriere finale e il relativo codice quando forniti. Rimuove i numeri di telefono. Stone3PL non fornisce data prevista di consegna, peso, luoghi delle scansioni né prova di consegna.
 

@@ -84,7 +84,7 @@ Spoza Japonii skontaktuj się z nadawcą lub sklepem, który może złożyć wni
 
 ## Śledzenie paczki Japan Post w Peek
 
-[Peek](/) obsługuje ponad 4500 przewoźników i od razu rozpoznaje dwie litery, dziewięć cyfr oraz `JP` jako Japan Post, gdy cyfra kontrolna się zgadza („Wykryty przewoźnik”); „Zmień” pozwala wybrać innego. Przy błędnej cyfrze kontrolnej wyświetla „Cyfra kontrolna tego numeru się nie zgadza.”: sprawdź wiadomość ze sklepu lub wybierz „Śledź tak, jak wpisano”. Linki do trackera Japan Post również działają. Numer zaczynający się od `U` nie jest przypisywany Japan Post ani tam sprawdzany, bo Japan Post go nie śledzi.
+[Peek](/) obsługuje ponad 5500 przewoźników i od razu rozpoznaje dwie litery, dziewięć cyfr oraz `JP` jako Japan Post, gdy cyfra kontrolna się zgadza („Wykryty przewoźnik”); „Zmień” pozwala wybrać innego. Przy błędnej cyfrze kontrolnej wyświetla „Cyfra kontrolna tego numeru się nie zgadza.”: sprawdź wiadomość ze sklepu lub wybierz „Śledź tak, jak wpisano”. Linki do trackera Japan Post również działają. Numer zaczynający się od `U` nie jest przypisywany Japan Post ani tam sprawdzany, bo Japan Post go nie śledzi.
 
 12-cyfrowy numer krajowy nie należy wyłącznie do Japan Post. Wklej go mimo to: Peek pyta pasujących przewoźników (Yamato i Japan Post w pierwszej kolejności przy wyszukiwaniu z Japonii) i wyświetla „Japan Post ma tę przesyłkę.”, gdy Japan Post go zna. Przy 11 cyfrach Peek nie pyta Japan Post — wybierz go przez „Zmień”. Przypisana do Japan Post przesyłka pokazuje „Oczekiwanie na przewoźnika Japan Post” do pierwszego skanu (lub „Sprawdź numer śledzenia”, jeśli po dwóch dniach Japan Post nadal nie zna numeru).
 

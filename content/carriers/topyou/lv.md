@@ -103,7 +103,7 @@ Pēc 2026. gada 16. novembra datiem TopYou vietne [szty56.com](https://www.szty5
 
 ## TopYou pakas izsekošana ar Peek
 
-[Peek](/) atpazīst TopYou numuru pēc tā formas: TYZR, burts, desmit cipari un YQ, kuru neizmanto neviens cits pārvadātājs tā katalogā. Ar citu burtu R vietā forma ir tikai vāja sakritība: Peek rāda „Checking tracking services…“ un jautā TopYou izsekotājam, vai tas pazīst numuru. Peek jautā TopYou izsekotājam tikai par šo divu formu numuriem. Ja jums ir tikai piegādājošā pārvadātāja numurs, ielīmējiet to: Peek seko vairāk nekā 4 500 pārvadātājiem.
+[Peek](/) atpazīst TopYou numuru pēc tā formas: TYZR, burts, desmit cipari un YQ, kuru neizmanto neviens cits pārvadātājs tā katalogā. Ar citu burtu R vietā forma ir tikai vāja sakritība: Peek rāda „Checking tracking services…“ un jautā TopYou izsekotājam, vai tas pazīst numuru. Peek jautā TopYou izsekotājam tikai par šo divu formu numuriem. Ja jums ir tikai piegādājošā pārvadātāja numurs, ielīmējiet to: Peek seko vairāk nekā 5 500 pārvadātājiem.
 
 Peek nolasa pašas TopYou izsekotāju un rāda statusu, katru skenējumu TopYou vai pārvadātāja, ko tas pārsūta, vārdiem, galamērķa valsti un svaru TopYou ierakstā. Vieta, kas ir tikai valsts, tiek izlaista no pašas TopYou skenējumiem, lai lidostas skenējums Ķīnā neizskatītos kā jūsu valstī. Kad TopYou ieraksts atzīmē paku kā piegādātu vai atgrieztu, Peek rāda „Delivered“ vai „Returned to sender“, pat ja pēdējā skenējuma vārdi to nesaka. Pašas TopYou skenējumi ir pēc Pekinas laika. Pārsūtītajiem piegādājošā pārvadātāja skenējumiem TopYou izsekotājs ne vienmēr norāda pareizo laika joslu, tāpēc Peek aprēķina to laiku; visus tos rāda jūsu ierīces laika joslā. Paredzamā piegādes datuma nav: TopYou tādu nedod.
 

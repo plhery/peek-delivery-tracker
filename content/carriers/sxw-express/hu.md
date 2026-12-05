@@ -80,7 +80,7 @@ Az SXW ügyfele az eladó, ezért a rendelésed ügyében először az eladót k
 
 ## Kövesd az SXW Express csomagot a Peekkel
 
-A [Peek](/) azonnal SXW Express-ként azonosít minden SXW-ből és tizenkét számjegyből álló számot, „Detected carrier” jelzéssel. A Peek katalógusában egyetlen más fuvarozó sem használja ezt az alakzatot. Ha az eladó más alakú számot adott, illeszd be akkor is: a Peek több mint 4500 fuvarozót követ. Egy szám kézi SXW alá sorolásához nyomd meg a „Change” gombot és keress az SXW Express névre (a Shengxingwang vagy a 胜兴旺 beírása is megtalálja), vagy használd a „Change carrier” opciót egy már hozzáadott csomagon.
+A [Peek](/) azonnal SXW Express-ként azonosít minden SXW-ből és tizenkét számjegyből álló számot, „Detected carrier” jelzéssel. A Peek katalógusában egyetlen más fuvarozó sem használja ezt az alakzatot. Ha az eladó más alakú számot adott, illeszd be akkor is: a Peek több mint 5500 fuvarozót követ. Egy szám kézi SXW alá sorolásához nyomd meg a „Change” gombot és keress az SXW Express névre (a Shengxingwang vagy a 胜兴旺 beírása is megtalálja), vagy használd a „Change carrier” opciót egy már hozzáadott csomagon.
 
 A Peek az SXW saját nyomkövetőjét kérdezi meg — azt, amelyet az sxwexpress.cn mezője nyit meg — fiók, irányítószám vagy telefonszám nélkül. Megmutatja az állapotot, az egyes lépéseket a helyükkel, amikor a nyomkövető megadja azt, valamint a célországot. Kihagyja a neveket, címet, irányítószámokat, súlyt, darabszámot, ügyfél-hivatkozást, fizetési adatokat, aláírást és kézbesítési igazolást, amelyeket a nyilvántartás tartalmazhat. Az SXW nyomkövetője nem ad kézbesítési dátumot, így a Peek sem mutat ilyet.
 

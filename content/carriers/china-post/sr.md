@@ -92,7 +92,7 @@ China Post ne navodi koje jezike govore. Zvanična potražnica mora da dođe od 
 
 ## Praćenje paketa China Post u Peeku
 
-[Peek](/) odmah prepoznaje dva slova, devet cifara i `CN` kao China Post kad je kontrolna cifra ispravna, osim ako počinje sa YY: to su brojevi YYposta. Sa pogrešnom kontrolnom cifrom Peek ga ne smatra brojem China Posta, a ako izaberete China Post, kaže da China Post „doesn’t issue numbers like this one”: proverite broj u mejlu prodavnice. Broj ZS, ZC ili ZA sa 11 cifara takođe se odmah prepoznaje kao China Post. Nalepite bilo koji drugi broj svejedno: Peek prati više od 4.500 prevoznika. Ako odabere pogrešnog prevoznika, izaberite China Post tasterom „Change”.
+[Peek](/) odmah prepoznaje dva slova, devet cifara i `CN` kao China Post kad je kontrolna cifra ispravna, osim ako počinje sa YY: to su brojevi YYposta. Sa pogrešnom kontrolnom cifrom Peek ga ne smatra brojem China Posta, a ako izaberete China Post, kaže da China Post „doesn’t issue numbers like this one”: proverite broj u mejlu prodavnice. Broj ZS, ZC ili ZA sa 11 cifara takođe se odmah prepoznaje kao China Post. Nalepite bilo koji drugi broj svejedno: Peek prati više od 5.500 prevoznika. Ako odabere pogrešnog prevoznika, izaberite China Post tasterom „Change”.
 
 Peek čita sopstveno praćenje China Posta. Kad China Post zatraži cifre telefonskog broja, Peek umesto toga isprobava javni pregled na ems.com.cn; Peek ih nikad ne traži od vas. Ako i pregled odbije i nijedan servis za praćenje nema paket, Peek kaže da je potrebno više podataka: potražite broj na sajtu China Posta pomoću četiri cifre. China Post posetiocima daje samo tri najnovija skena, pa Peek dodaje datum prijema kad ga China Post navede i preuzima potpuniju istoriju od servisa za praćenje kad je neki ima.
 

@@ -66,7 +66,7 @@ Na ekranie przesyłki w Peek link „Otwórz stronę przewoźnika Border Express
 
 ## Śledzenie przesyłki Border Express w Peek
 
-Wklej numer w [Peek](/), który obsługuje ponad 4500 przewoźników. Podczas sprawdzania może pojawić się „Sprawdzanie usług śledzenia…”. Następnie stuknij „Zmień” i wybierz Border Express, wpisując w wyszukiwarkę `Border Express` (`BEX` również go znajduje, ale najpierw pokazuje serbskiego przewoźnika BEX Express). Przy kodzie kreskowym etykiety Border Express widnieje w sekcji „Pasują do numeru”. W już dodanej paczce użyj „Zmień przewoźnika”. Konto, kod pocztowy ani telefon nie są potrzebne.
+Wklej numer w [Peek](/), który obsługuje ponad 5500 przewoźników. Podczas sprawdzania może pojawić się „Sprawdzanie usług śledzenia…”. Następnie stuknij „Zmień” i wybierz Border Express, wpisując w wyszukiwarkę `Border Express` (`BEX` również go znajduje, ale najpierw pokazuje serbskiego przewoźnika BEX Express). Przy kodzie kreskowym etykiety Border Express widnieje w sekcji „Pasują do numeru”. W już dodanej paczce użyj „Zmień przewoźnika”. Konto, kod pocztowy ani telefon nie są potrzebne.
 
 Jeśli dodasz numer bez wyboru przewoźnika, Peek nigdy nie zapyta Border Express, tylko usługi śledzenia (a przy 4 literach z 8 cyframi także Colis Privé), i wyświetli „Brak historii śledzenia”, dopóki któraś z nich nie rozpozna paczki. Dopiero gdy usługa śledzenia wskaże Border Express, Peek zacznie odpytywać Border Express. Ręczny wybór Border Express od razu daje dostęp do jego własnych etapów.
 

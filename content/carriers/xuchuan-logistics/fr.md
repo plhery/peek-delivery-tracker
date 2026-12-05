@@ -64,7 +64,7 @@ Le menu des langues du site propose l’anglais, mais la page reste en chinois. 
 
 ## Suivre un colis Xuchuan avec Peek
 
-[Peek](/) ne peut pas reconnaître un colis Xuchuan au seul numéro. La forme `XC` ci-dessus n’est qu’une correspondance faible, donc Peek ne nomme pas Xuchuan automatiquement lors de l’ajout. Colle-le tout de même : Peek suit plus de 4 500 transporteurs. Pendant l’ajout, Peek interroge les services de suivi (« Vérification des services de suivi… »). Si aucun ne connaît encore le numéro, la liste affiche « Pas encore trouvé par les services de suivi. Peek continuera de vérifier après l’ajout. »
+[Peek](/) ne peut pas reconnaître un colis Xuchuan au seul numéro. La forme `XC` ci-dessus n’est qu’une correspondance faible, donc Peek ne nomme pas Xuchuan automatiquement lors de l’ajout. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pendant l’ajout, Peek interroge les services de suivi (« Vérification des services de suivi… »). Si aucun ne connaît encore le numéro, la liste affiche « Pas encore trouvé par les services de suivi. Peek continuera de vérifier après l’ajout. »
 
 Pour suivre le colis sous Xuchuan, appuie sur « Changer » : Xuchuan International Logistics figure sous « Correspond à ce numéro », et taper « Xuchuan », « 旭川 » ou « xcwl » le trouve aussi. Si tu laisses le choix à Peek et que les services nomment Xuchuan avec des scans montrant que le colis avance, Peek nomme Xuchuan pour toi.
 

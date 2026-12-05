@@ -1,13 +1,13 @@
 ---
 title: Śledź przesyłkę, nawet gdy nie znasz przewoźnika
-description: Jak śledzić paczkę, nie znając przewoźnika: wklej numer, link albo cały e-mail o wysyłce w Peek bez konta — wykryje firmę spośród ponad 4500 przewoźników.
+description: Jak śledzić paczkę, nie znając przewoźnika: wklej numer, link albo cały e-mail o wysyłce w Peek bez konta — wykryje firmę spośród ponad 5500 przewoźników.
 slug: sledzenie-przesylki-bez-znajomosci-przewoznika
 picture: Pip, paczka z buzią, czyta długi e-mail o wysyłce wklejony w pole wyszukiwania, a za wielkim znakiem zapytania czekają trzy furgonetki kurierskie.
 published: 2026-11-19
 updated: 2026-11-30
 ---
 
-Nie musisz znać nazwy kuriera ani poczty, żeby śledzić paczkę: wklej numer przesyłki, link śledzenia od przewoźnika albo cały e-mail lub SMS o wysyłce na stronie [Peeka](/). Peek sam wyłowi numer z tekstu, rozpozna przewoźnika po kształcie numeru albo sprawdzi najbardziej prawdopodobnych spośród ponad 4500 przewoźników i otworzy stronę przesyłki — bez zakładania konta.
+Nie musisz znać nazwy kuriera ani poczty, żeby śledzić paczkę: wklej numer przesyłki, link śledzenia od przewoźnika albo cały e-mail lub SMS o wysyłce na stronie [Peeka](/). Peek sam wyłowi numer z tekstu, rozpozna przewoźnika po kształcie numeru albo sprawdzi najbardziej prawdopodobnych spośród ponad 5500 przewoźników i otworzy stronę przesyłki — bez zakładania konta.
 
 :::steps
 - Otwórz peektracker.com | W polu pod napisem „Gdzie jest moja paczka?” widać podpowiedź „Wklej numer, link lub wiadomość”.
@@ -78,7 +78,7 @@ Jeśli w miejscu cyfry stoi litera albo odwrotnie, a podobny do niej znak sprawi
 Gdy żaden przewoźnik nie odpowiedział, strona przesyłki sprawdza jeszcze raz. Jeśli numer ma o jeden znak za dużo jak na danego przewoźnika, a pominięcie jednej z dwóch takich samych cyfr stojących obok siebie sprawia, że cyfra kontrolna się zgadza, strona podaje ten numer z przyciskiem do jego śledzenia. Numer, któremu brakuje jednej cyfry do 13-znakowego formatu pocztowego albo który ma o jedną cyfrę za dużo, a którego poprawione wersje należą do jednego operatora pocztowego, dostaje uwagę, że wygląda na numer tego operatora i może zawierać literówkę.
 
 :::sources
-- [Peek: strona główna](https://peektracker.com/pl) – pole, bez konta, ponad 4500 przewoźników
+- [Peek: strona główna](https://peektracker.com/pl) – pole, bez konta, ponad 5500 przewoźników
 - [Peek: pole na stronie głównej](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – „Wklej”, „Wklej i śledź” przy pierwszej wizycie na telefonie, napis na przycisku
 - [Peek: co mówi pole](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – wiersz przewoźnika, kilka numerów, kilku przewoźników, uwagi o literówce, zamówieniu i kodzie odbioru, dodatkowe pola, dzienny limit
 - [Peek: odczytywanie wklejonego tekstu](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – linki, numery opisane w e-mailu, cyfry kontrolne i podobne znaki

@@ -108,7 +108,7 @@ Rivolgiti prima a chi ha prenotato il trasporto: il negozio o fornitore per un o
 
 Da Nuova Zelanda, Australia o Stati Uniti, Peek interroga Mainfreight su codici di 11 cifre durante l’aggiunta, insieme a GLS France, GLS Germany, GLS Switzerland e PostLogistics («Verifica dei servizi di tracciamento…») e indica Mainfreight se solo Mainfreight trova la spedizione; se più corrieri la conoscono, Peek ti chiede di scegliere. Da altri paesi non interroga Mainfreight automaticamente all’aggiunta: selezionalo manualmente.
 
-Nessun altro codice indica automaticamente Mainfreight a Peek. Incollalo comunque: Peek segue oltre 4.500+ corrieri. Cambia poi corriere e seleziona Mainfreight (per 11 cifre appare tra i compatibili, altrimenti cercalo per nome). Un link al tracker di Mainfreight (mainfreight.com/tracking con `trackingnumber=` o mainfreight.com/track/…) con il numero individua subito Mainfreight («Corriere rilevato»).
+Nessun altro codice indica automaticamente Mainfreight a Peek. Incollalo comunque: Peek segue oltre 5.500+ corrieri. Cambia poi corriere e seleziona Mainfreight (per 11 cifre appare tra i compatibili, altrimenti cercalo per nome). Un link al tracker di Mainfreight (mainfreight.com/tracking con `trackingnumber=` o mainfreight.com/track/…) con il numero individua subito Mainfreight («Corriere rilevato»).
 
 Peek non richiede account né CAP. Se la ricerca di Mainfreight non trova 11 cifre, Peek prova in parallelo i servizi neozelandese, australiano e statunitense; se più di uno conosce il numero, Peek non può distinguere quale sia la tua spedizione. Per un house bill, un master bill o un riferimento del mittente, Peek indica il codice principale di Mainfreight come «Mainfreight lo traccia con il numero».
 

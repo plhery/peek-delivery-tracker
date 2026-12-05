@@ -124,7 +124,7 @@ Em seu site ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)), a HuaHan informa u
 
 ## Como rastrear um pacote da HuaHan no Peek
 
-O [Peek](/) identifica a HuaHan Logistics de imediato a partir de um código `HHW…YQ` ("Transportadora detectada") e consulta o rastreador da HuaHan usando apenas esse número completo: não precisa de conta, CEP nem telefone. Se tiver apenas o número do pedido, peça ao vendedor o código `HHW…YQ`. Se só tiver o código da transportadora local, cole-o diretamente: o Peek acompanha mais de 4.500 transportadoras.
+O [Peek](/) identifica a HuaHan Logistics de imediato a partir de um código `HHW…YQ` ("Transportadora detectada") e consulta o rastreador da HuaHan usando apenas esse número completo: não precisa de conta, CEP nem telefone. Se tiver apenas o número do pedido, peça ao vendedor o código `HHW…YQ`. Se só tiver o código da transportadora local, cole-o diretamente: o Peek acompanha mais de 5.500 transportadoras.
 
 O Peek mostra o status, cada registro com sua localidade e o país de destino informado pela HuaHan. O rastreador da HuaHan imprime horários sem fuso horário. O Peek lê os registros da própria HuaHan no relógio do local ou trecho em que o pacote estava (horário de Pequim na China). Os eventos da transportadora local após `Has been given to local carrier` são lidos no horário do seu país quando ele tem um único fuso. Todos os horários são convertidos para o fuso do seu aparelho. A HuaHan não informa data prevista de entrega nem peso, então o Peek também não mostra esses dados.
 

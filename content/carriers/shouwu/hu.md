@@ -22,7 +22,7 @@ Más kínai szállítmányozók fuvarlevelei is `YQ`-ra végződnek saját kezd�
 
 **Hol találod meg.** Ha nincs a webáruház szállítási e-mailjében vagy a rendelési oldaladon, lásd: [hogyan találd meg a csomagszámod](guide:find-tracking-number) (angolul).
 
-**Előfordulhat, hogy a futár számát kapod meg helyette.** A Shouwu hagyja, hogy az eladó válassza ki, melyik számot adja tovább: a Shouwu saját számát, amely elejétől a végéig követi a csomagot, vagy a te országodban kézbesítő futárszolgálat számát. Így egy Shouwu csomag az Egyesült Királyságban [Royal Mail](carrier:royal-mail), Yodel vagy [Evri](carrier:evri), az Egyesült Államokban pedig [USPS](carrier:usps) számmal is érkezhet hozzád. Illeszd be azt is nyugodtan: a Peek több mint 4500 fuvarozót követ.
+**Előfordulhat, hogy a futár számát kapod meg helyette.** A Shouwu hagyja, hogy az eladó válassza ki, melyik számot adja tovább: a Shouwu saját számát, amely elejétől a végéig követi a csomagot, vagy a te országodban kézbesítő futárszolgálat számát. Így egy Shouwu csomag az Egyesült Királyságban [Royal Mail](carrier:royal-mail), Yodel vagy [Evri](carrier:evri), az Egyesült Államokban pedig [USPS](carrier:usps) számmal is érkezhet hozzád. Illeszd be azt is nyugodtan: a Peek több mint 5500 fuvarozót követ.
 
 **Követési link.** A Shouwu „Copy Link” gombja `?q=` paraméterrel és a számmal ad linket a követőjére. Ez megnyitja az adott csomagot, és az egész linket beillesztheted a Peekbe. A Shouwu követője egyszerre legfeljebb 40 számot kezel, soronként egyet.
 

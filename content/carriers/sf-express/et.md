@@ -95,7 +95,7 @@ Hoia saatelehe number käepärast. Tellimuse enda kohta küsi müüjalt.
 
 ## Jälgi SF Expressi pakki Peekiga
 
-[Peek](/) tunneb SF Expressi kohe ära `SF` numbrist, mille kontrollnumber klapib. 12-kohaline number sobib paljudele vedajatele. Kleebi see sellegipoolest: Peek jälgib üle 4 500 vedaja. Peek ei saa SF-ilt küsida, kas ta numbrit tunneb, nii et kui SF Express ei ilmu, puuduta „Change“ ja vali see jaotisest „Fits this number“, või kasuta pakil valikut „Change carrier“. Samuti osutab otse SF Expressile sf-express.com link osaga `waybill-detail/`, Taiwani saidi link osaga `#search/bill-number/` või SF Internationali jälgimislink numbriga pärast `No=`.
+[Peek](/) tunneb SF Expressi kohe ära `SF` numbrist, mille kontrollnumber klapib. 12-kohaline number sobib paljudele vedajatele. Kleebi see sellegipoolest: Peek jälgib üle 5 500 vedaja. Peek ei saa SF-ilt küsida, kas ta numbrit tunneb, nii et kui SF Express ei ilmu, puuduta „Change“ ja vali see jaotisest „Fits this number“, või kasuta pakil valikut „Change carrier“. Samuti osutab otse SF Expressile sf-express.com link osaga `waybill-detail/`, Taiwani saidi link osaga `#search/bill-number/` või SF Internationali jälgimislink numbriga pärast `No=`.
 
 Peek loeb SF-i Taiwani saidi ingliskeelset jälgimist: staatust ja ajalugu SF-i sõnadega, sealhulgas kohaletoimetamisridu, kuvades SF-i sildid kujul „Cancelled“, „Forwarded“, „Returned to sender“, „Held“ või „Lost“. See loeb SF-i kellaaegu Hiina aja järgi ja näitab iga skaneeringut sinu seadme, mitte Hiina ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi rakendustes nimetab ajaloo all olev rida selle ajavööndi. Eeldatavat tarnekuupäeva ega kättetoimetamistõendit ei ole, ja Peek jälgib lõpuni SF-i numbrit, mitte kohaliku partneri oma.
 

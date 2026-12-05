@@ -79,7 +79,7 @@ Esta página não indica telefone: o Peek só lista contactos lidos no texto das
 
 ## Seguir uma encomenda STO Express com o Peek
 
-O formato sozinho não permite ao Peek confirmar a STO. Cola o número na mesma: o [Peek](/) acompanha mais de 4500 transportadoras.
+O formato sozinho não permite ao Peek confirmar a STO. Cola o número na mesma: o [Peek](/) acompanha mais de 5500 transportadoras.
 
 Para um número de 15 dígitos começado por `77`, o Peek consulta logo a STO Express e a BRT, mostrando «A verificar serviços de seguimento…». Se a STO tiver a encomenda, surge «STO Express tem esta encomenda.» e o Peek regista-a lá. Caso contrário, mostra «ainda não encontrada · o Peek continua a verificar». Adiciona-a na mesma: a encomenda mostra «Provavelmente STO Express» e «À espera do primeiro registo de STO Express», e o Peek continua a perguntar à STO. Após uma semana sem nada, pede-te que confirmes o número com o remetente ou escolhas outra transportadora.
 

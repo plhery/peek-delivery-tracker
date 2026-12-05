@@ -64,7 +64,7 @@ El menú de idioma incluye inglés, pero la página sigue en chino. Xuchuan no o
 
 ## Seguir un paquete de Xuchuan con Peek
 
-[Peek](/) no puede identificar un paquete de Xuchuan solo por el número. La forma `XC` de arriba es solo una coincidencia débil, así que Peek no asigna Xuchuan al añadirlo. Pégalo igualmente: Peek sigue más de 4.500 transportistas. Mientras lo añades, Peek consulta servicios de seguimiento («Comprobando servicios de seguimiento…»). Si ninguno conoce el número todavía, aparece «Aún no aparece en los servicios de seguimiento. Peek seguirá comprobando cuando lo añadas.»
+[Peek](/) no puede identificar un paquete de Xuchuan solo por el número. La forma `XC` de arriba es solo una coincidencia débil, así que Peek no asigna Xuchuan al añadirlo. Pégalo igualmente: Peek sigue más de 5.500 transportistas. Mientras lo añades, Peek consulta servicios de seguimiento («Comprobando servicios de seguimiento…»). Si ninguno conoce el número todavía, aparece «Aún no aparece en los servicios de seguimiento. Peek seguirá comprobando cuando lo añadas.»
 
 Para seguir el paquete como de Xuchuan, pulsa «Cambiar»: Xuchuan International Logistics aparece en «Encaja con este número», y escribir «Xuchuan», «旭川» o «xcwl» también lo encuentra. Si dejas la elección a Peek y los servicios nombran a Xuchuan con escaneos de movimiento, Peek asigna Xuchuan por ti.
 

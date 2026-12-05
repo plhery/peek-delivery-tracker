@@ -81,7 +81,7 @@ Para una compra online, contacta primero a la tienda: contrató el envío y tien
 
 ## Seguir un paquete de Andreani con Peek
 
-Un número de 15 dígitos no basta para que [Peek](/) sepa solo por su forma que es de Andreani. Pégalo igualmente: Peek sigue a más de 4.500 transportistas.
+Un número de 15 dígitos no basta para que [Peek](/) sepa solo por su forma que es de Andreani. Pégalo igualmente: Peek sigue a más de 5.500 transportistas.
 
 **Un número que empieza por `36000`, `31000` o `30000`.** Peek pregunta a Andreani y a BRT al mismo tiempo (a servicios de seguimiento solo si ninguno de los dos conoce el número) y muestra «Comprobando servicios de seguimiento…» mientras tanto. Si Andreani tiene el paquete, la línea bajo el número nombra a Andreani y dice «tiene este paquete», y Peek lo guarda allí. Si no, dice «aún no encontrado · Peek seguirá comprobando». Añádelo igual: el envío mostrará «Probablemente Andreani» y «Esperando el primer escaneo de Andreani», y Peek seguirá preguntando a Andreani cada 6 horas tras las primeras horas en la app de iPhone o Android o en tu cuenta. Para una consulta sin cuenta, Peek pregunta durante las primeras 6 horas, luego cuando abres el enlace (como máximo cada 6 horas, y como máximo una vez al día pasados dos días) y, si tienes alertas activas, una vez al día hasta 30 días después de la consulta. Tras una semana sin novedades, te sugiere verificar el número con el remitente o elegir otro transportista.
 

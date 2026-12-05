@@ -61,7 +61,7 @@ I siti di CVC non indicano numeri di telefono, e-mail né uffici: my.e-cvc.bg mo
 
 ## Tracciare un pacco CVC con Peek
 
-[Peek](/) segue più di 4.500 corrieri, compreso CVC, ma non può riconoscere un pacco CVC dal solo numero. Un link al tracciamento CVC individua subito CVC; con il solo numero, scegli il corriere manualmente:
+[Peek](/) segue più di 5.500 corrieri, compreso CVC, ma non può riconoscere un pacco CVC dal solo numero. Un link al tracciamento CVC individua subito CVC; con il solo numero, scegli il corriere manualmente:
 
 1. Incolla il numero nella casella qui sopra.
 2. Tocca «Cambia» accanto alla riga del corriere e cerca CVC. Anche «e-CVC» o «Си Ви Си» lo trovano (con «Noto anche come e-CVC» o «Noto anche come Си Ви Си» sotto il nome), così come «Bulgaria».

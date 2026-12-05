@@ -22,7 +22,7 @@ Outras agentes chinesas também terminam seus códigos em YQ, com letras própri
 
 **Onde encontrar.** Se não estiver no e-mail de envio da loja nem na página do pedido, veja [como encontrar seu código de rastreamento](guide:find-tracking-number).
 
-**Você pode receber o código da transportadora local.** A Shouwu permite ao vendedor escolher qual número repassar: o próprio da Shouwu, que acompanha o trajeto de ponta a ponta, ou o número da transportadora que entrega no seu país. Assim, uma encomenda Shouwu pode chegar até você com código da [Royal Mail](carrier:royal-mail), Yodel ou Evri no Reino Unido, ou da [USPS](carrier:usps) nos EUA. Cole esse código mesmo assim: o Peek acompanha mais de 4.500 transportadoras.
+**Você pode receber o código da transportadora local.** A Shouwu permite ao vendedor escolher qual número repassar: o próprio da Shouwu, que acompanha o trajeto de ponta a ponta, ou o número da transportadora que entrega no seu país. Assim, uma encomenda Shouwu pode chegar até você com código da [Royal Mail](carrier:royal-mail), Yodel ou Evri no Reino Unido, ou da [USPS](carrier:usps) nos EUA. Cole esse código mesmo assim: o Peek acompanha mais de 5.500 transportadoras.
 
 **Link de rastreamento.** O botão "Copy Link" da Shouwu gera um link para seu rastreador com `?q=` e o código. Ele abre a encomenda, e você pode colar o link inteiro no Peek. O rastreador aceita até 40 códigos por vez, um por linha.
 

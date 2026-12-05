@@ -91,7 +91,7 @@ Posta Shqiptare avisa sobre mensajes acerca de sus servicios que no proceden de 
 
 [Peek](/) reconoce como Posta Shqiptare un número con C, E, L o R, otra letra, nueve dígitos y `AL` cuando el dígito de control es válido, y muestra «Transportista detectado»; con «Cambiar» eliges otro. Con dígito de control incorrecto indica «El dígito de control de este número no cuadra.»: revisa el número o elige «Seguir tal como está». Los enlaces del rastreador e-Posta también funcionan. Asignado a Posta Shqiptare, el paquete muestra «Esperando a Posta Shqiptare» hasta el primer escaneo.
 
-Un número terminado en `AL` que empiece por otra letra, como U o V, no se asigna a Posta Shqiptare solo por su forma. Pégalo igualmente: Peek sigue a más de 4.500 transportistas. Mientras comprueba, muestra «Comprobando servicios de seguimiento…»; pregunta primero a Posta Shqiptare y muestra «Posta Shqiptare tiene este paquete.» si lo conoce.
+Un número terminado en `AL` que empiece por otra letra, como U o V, no se asigna a Posta Shqiptare solo por su forma. Pégalo igualmente: Peek sigue a más de 5.500 transportistas. Mientras comprueba, muestra «Comprobando servicios de seguimiento…»; pregunta primero a Posta Shqiptare y muestra «Posta Shqiptare tiene este paquete.» si lo conoce.
 
 Un paquete hacia Albania con el número de otro correo queda asignado a ese correo y Peek no pregunta por su cuenta a Posta Shqiptare. Para seguirlo en el rastreador de Posta Shqiptare, abre el paquete, elige «Cambiar transportista» y selecciona Posta Shqiptare: Peek conserva el historial mientras consulta.
 

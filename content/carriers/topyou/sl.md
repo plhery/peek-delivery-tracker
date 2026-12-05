@@ -103,7 +103,7 @@ Po podatkih z dne 16. novembra 2026 spletna stran TopYou, [szty56.com](https://w
 
 ## Sledenje paketu TopYou s Peekom
 
-[Peek](/) prepozna številko TopYou po njeni obliki: TYZR, črka, deset števk in YQ, ki je ne uporablja noben drug prevoznik v njegovem katalogu. Z drugo črko namesto R je oblika le šibko ujemanje: Peek prikaže »Checking tracking services…« in vpraša sledilnik TopYou, ali številko pozna. Peek vpraša sledilnik TopYou samo za številke teh dveh oblik. Če imate le številko dostavnega prevoznika, prilepite to: Peek spremlja več kot 4.500 prevoznikov.
+[Peek](/) prepozna številko TopYou po njeni obliki: TYZR, črka, deset števk in YQ, ki je ne uporablja noben drug prevoznik v njegovem katalogu. Z drugo črko namesto R je oblika le šibko ujemanje: Peek prikaže »Checking tracking services…« in vpraša sledilnik TopYou, ali številko pozna. Peek vpraša sledilnik TopYou samo za številke teh dveh oblik. Če imate le številko dostavnega prevoznika, prilepite to: Peek spremlja več kot 5.500 prevoznikov.
 
 Peek bere lastni sledilnik TopYou in prikazuje status, vsak sken z besedami TopYou ali prevoznika, ki ga prenaša, ciljno državo in težo iz zapisa TopYou. Kraj, ki je samo država, se iz lastnih skenov TopYou izpusti, tako da sken na letališču na Kitajskem ni videti, kot da je v vaši državi. Ko zapis TopYou označi paket kot dostavljen ali vrnjen, Peek prikaže »Delivered« ali »Returned to sender«, tudi če besede zadnjega skena tega ne povedo. Lastni skeni TopYou so po pekinškem času. Za skene dostavnega prevoznika, ki jih prenaša, sledilnik TopYou ne navede vedno pravega časovnega pasu, zato Peek sam določi njihov čas; vse prikaže v časovnem pasu vaše naprave. Pričakovanega datuma dostave ni: TopYou ga ne poda.
 

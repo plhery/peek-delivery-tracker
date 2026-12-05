@@ -77,7 +77,7 @@ Tieni pronto il numero d’ordine quando chiami o scrivi.
 
 ## Tracciare una spedizione Jet Express con Peek
 
-[Peek](/) non riconosce una spedizione Jet Express dal solo numero: Jet Express non pubblica formati e il catalogo di Peek non gliene collega alcuno, quindi Jet Express non compare mai sotto «Compatibili con questo numero». Incolla comunque il codice: Peek segue oltre 4.500 corrieri. Poi scegli Jet Express con «Cambia» (su un pacco già aggiunto, «Cambia corriere»). Anche «Jet Express OÜ» o «Estonia» lo trovano; «kuller» no.
+[Peek](/) non riconosce una spedizione Jet Express dal solo numero: Jet Express non pubblica formati e il catalogo di Peek non gliene collega alcuno, quindi Jet Express non compare mai sotto «Compatibili con questo numero». Incolla comunque il codice: Peek segue oltre 5.500 corrieri. Poi scegli Jet Express con «Cambia» (su un pacco già aggiunto, «Cambia corriere»). Anche «Jet Express OÜ» o «Estonia» lo trovano; «kuller» no.
 
 Un link di tracciamento è più rapido: incolla un link Track & Trace di portal.kuller.ee che inizi con `https://portal.kuller.ee/opter/TT?keyword=` e termini con il numero (con o senza `https://`), e Peek legge il codice e seleziona subito Jet Express. Un link senza `keyword=` non contiene alcun numero per Peek. Un numero di sole sei cifre, digitato o nel link, mostra prima «Sembra un codice di ritiro»: appena scegli Jet Express con «Cambia», Peek lo accetta come codice di tracciamento.
 

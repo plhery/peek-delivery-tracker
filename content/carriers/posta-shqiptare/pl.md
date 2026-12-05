@@ -91,7 +91,7 @@ Posta Shqiptare ostrzega przed wiadomościami o jej usługach niepochodzącymi o
 
 [Peek](/) rozpoznaje numer z C, E, L lub R, drugą literą, dziewięcioma cyframi i `AL` przy poprawnej cyfrze kontrolnej jako Posta Shqiptare i pokazuje „Wykryty przewoźnik”; przycisk „Zmień” pozwala wybrać innego. Przy błędnej cyfrze kontrolnej mówi „Cyfra kontrolna tego numeru się nie zgadza.”: sprawdź numer albo wybierz „Śledź tak, jak wpisano”. Działają też linki do wyszukiwarki e-Posta. Zapisana pod Posta Shqiptare paczka pokazuje „Oczekiwanie na przewoźnika Posta Shqiptare” do pierwszego skanu.
 
-Numer kończący się na `AL`, ale zaczynający od innej litery, np. U lub V, nie jest przypisywany do Posta Shqiptare po samym kształcie. Wklej go mimo to: Peek śledzi ponad 4 500 przewoźników. Podczas sprawdzania pokazuje „Sprawdzanie usług śledzenia…”; najpierw pyta Posta Shqiptare i wyświetla „Posta Shqiptare ma tę przesyłkę.”, jeśli ją zna.
+Numer kończący się na `AL`, ale zaczynający od innej litery, np. U lub V, nie jest przypisywany do Posta Shqiptare po samym kształcie. Wklej go mimo to: Peek śledzi ponad 5 500 przewoźników. Podczas sprawdzania pokazuje „Sprawdzanie usług śledzenia…”; najpierw pyta Posta Shqiptare i wyświetla „Posta Shqiptare ma tę przesyłkę.”, jeśli ją zna.
 
 Paczka zmierzająca do Albanii pod numerem innej poczty jest zapisywana pod tą pocztą i Peek nie pyta sam o nią Posta Shqiptare. Aby śledzić ją w wyszukiwarce Posta Shqiptare, otwórz paczkę, wybierz „Zmień przewoźnika” i wskaż Posta Shqiptare: Peek zachowuje historię podczas sprawdzania.
 

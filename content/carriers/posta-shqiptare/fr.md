@@ -91,7 +91,7 @@ Posta Shqiptare met en garde contre les messages portant sur ses services qui ne
 
 [Peek](/) reconnaît comme Posta Shqiptare un numéro commençant par C, E, L ou R, une seconde lettre, neuf chiffres et `AL` lorsque le chiffre de contrôle est valide, et affiche « Transporteur détecté » ; « Changer » permet d'en choisir un autre. Si le chiffre de contrôle est erroné, il indique « Le chiffre de contrôle de ce numéro ne correspond pas. » : vérifie le numéro reçu ou choisis « Suivre tel quel ». Les liens vers le suivi e-Posta fonctionnent aussi. Classé sous Posta Shqiptare, un colis affiche « En attente de Posta Shqiptare » jusqu'au premier scan.
 
-Un numéro terminé par `AL` qui commence par une autre lettre, comme U ou V, n'est pas classé sous Posta Shqiptare par sa seule forme. Colle-le tout de même : Peek suit plus de 4 500 transporteurs. Pendant la vérification, il affiche « Vérification des services de suivi… » ; il interroge Posta Shqiptare en premier et affiche « Posta Shqiptare a ce colis. » dès qu'elle le connaît.
+Un numéro terminé par `AL` qui commence par une autre lettre, comme U ou V, n'est pas classé sous Posta Shqiptare par sa seule forme. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pendant la vérification, il affiche « Vérification des services de suivi… » ; il interroge Posta Shqiptare en premier et affiche « Posta Shqiptare a ce colis. » dès qu'elle le connaît.
 
 Un colis entrant en Albanie sous le numéro d'une autre poste est classé sous cette poste, et Peek n'interroge pas Posta Shqiptare d'office à son sujet. Pour le suivre sur le suivi de Posta Shqiptare, ouvre le colis et choisis « Changer de transporteur », puis Posta Shqiptare : Peek conserve l'historique pendant la vérification.
 

@@ -64,7 +64,7 @@ Das Sprachmenü der Website führt Englisch auf, doch die Seite bleibt auf Chine
 
 ## Ein Xuchuan-Paket mit Peek verfolgen
 
-[Peek](/) kann ein Xuchuan-Paket nicht an der Nummer allein erkennen. Die `XC`-Form oben ist nur eine schwache Übereinstimmung, daher wählt Peek Xuchuan beim Hinzufügen nicht automatisch. Füge sie trotzdem ein: Peek folgt mehr als 4.500 Paketdiensten. Beim Hinzufügen fragt Peek Tracking-Dienste ab („Tracking-Dienste werden geprüft…“). Kennt noch kein Dienst die Nummer, steht dort „Bei den Tracking-Diensten noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“
+[Peek](/) kann ein Xuchuan-Paket nicht an der Nummer allein erkennen. Die `XC`-Form oben ist nur eine schwache Übereinstimmung, daher wählt Peek Xuchuan beim Hinzufügen nicht automatisch. Füge sie trotzdem ein: Peek folgt mehr als 5.500 Paketdiensten. Beim Hinzufügen fragt Peek Tracking-Dienste ab („Tracking-Dienste werden geprüft…“). Kennt noch kein Dienst die Nummer, steht dort „Bei den Tracking-Diensten noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“
 
 Um die Sendung unter Xuchuan zu führen, tippe auf „Ändern“: Xuchuan International Logistics steht unter „Passt zu dieser Nummer“, und auch die Suche nach „Xuchuan“, „旭川“ oder „xcwl“ findet es. Überlässt du Peek die Wahl und nennen die Dienste Xuchuan mit Bewegungsscans, trägt Peek Xuchuan automatisch ein.
 

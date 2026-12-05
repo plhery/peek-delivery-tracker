@@ -91,7 +91,7 @@ O vendedor contratou a encomenda com a HYWL e é a ele que deves perguntar pelo 
 
 ## Segue uma encomenda da HYWL com o Peek
 
-O [Peek](/) não pode ter certeza de um número da HYWL apenas pelo formato. Cola-o mesmo assim: o Peek segue mais de 4 500 transportadoras. Enquanto o adicionas, o Peek pergunta ao rastreador da HYWL ("A verificar serviços de seguimento…") e mostra "Huiyi Logistics tem esta encomenda." quando o rastreador conhece o número. Caso contrário, carrega em "Alterar" e escolhe Huiyi Logistics em "Corresponde a este número" (escrever HYWL ou 汇一物流 também a encontra), ou usa "Alterar transportadora" numa encomenda que já adicionaste.
+O [Peek](/) não pode ter certeza de um número da HYWL apenas pelo formato. Cola-o mesmo assim: o Peek segue mais de 5 500 transportadoras. Enquanto o adicionas, o Peek pergunta ao rastreador da HYWL ("A verificar serviços de seguimento…") e mostra "Huiyi Logistics tem esta encomenda." quando o rastreador conhece o número. Caso contrário, carrega em "Alterar" e escolhe Huiyi Logistics em "Corresponde a este número" (escrever HYWL ou 汇一物流 também a encontra), ou usa "Alterar transportadora" numa encomenda que já adicionaste.
 
 Se adicionares um número TRK sem escolher transportadora e a HYWL ainda não o listar, o Peek mostra "Provavelmente Huiyi Logistics" e "À espera do primeiro registo de Huiyi Logistics", e continua a perguntar. Ao fim de uma semana, pede-te que verifiques o número ou escolhas outra transportadora.
 

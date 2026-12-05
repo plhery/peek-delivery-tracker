@@ -76,7 +76,7 @@ Pour une commande en ligne, contacte d'abord la boutique : c'est elle qui a exp�
 
 ## Suivre un colis Russian Post avec Peek
 
-Colle ton numéro dans [Peek](/) : Peek suit plus de 4 500 transporteurs. Selon la forme du numéro :
+Colle ton numéro dans [Peek](/) : Peek suit plus de 5 500 transporteurs. Selon la forme du numéro :
 
 - **Numéro international en `RU` commençant par C, E, L ou R (clé de contrôle valide).** Peek reconnaît tout de suite Russian Post (« Transporteur détecté »).
 - **Autre numéro international en `RU` (autre lettre initiale).** Peek l'affiche comme « Transporteur postal inconnu ». Appuie sur « Changer » (ou plus tard « Changer de transporteur ») et choisis Russian Post : taper Почта России le trouve aussi. Peek affiche alors Russian Post.

@@ -22,7 +22,7 @@ Shouwus fraktsedlar består av SWECN, tolv siffror och YQ, totalt 19 tecken. Med
 
 **Var du hittar det.** Om det inte finns i butikens leveransmejl eller på din ordersida, se [hur du hittar ditt spårningsnummer](guide:find-tracking-number).
 
-**Du kan få budfirmans nummer i stället.** Shouwu låter säljaren välja vilket nummer som skickas vidare: Shouwus eget, som följer paketet från start till mål, eller numret hos den budfirma som levererar i ditt land. Ett Shouwu-paket kan därför nå dig under ett nummer från [Royal Mail](carrier:royal-mail), Yodel eller [Evri](carrier:evri) i Storbritannien, eller ett [USPS](carrier:usps)-nummer i USA. Klistra in det ändå: Peek följer över 4 500 transportörer.
+**Du kan få budfirmans nummer i stället.** Shouwu låter säljaren välja vilket nummer som skickas vidare: Shouwus eget, som följer paketet från start till mål, eller numret hos den budfirma som levererar i ditt land. Ett Shouwu-paket kan därför nå dig under ett nummer från [Royal Mail](carrier:royal-mail), Yodel eller [Evri](carrier:evri) i Storbritannien, eller ett [USPS](carrier:usps)-nummer i USA. Klistra in det ändå: Peek följer över 5 500 transportörer.
 
 **En spårningslänk.** Shouwus knapp "Copy Link" ger en länk till dess spårning med `?q=` och numret. Den öppnar det paketet, och du kan klistra in hela länken i Peek. Shouwus spårning tar emot upp till 40 nummer på en gång, ett per rad.
 

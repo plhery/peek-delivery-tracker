@@ -94,7 +94,7 @@ Strony pomocy DSV nie podają numeru telefonu do śledzenia przesyłek.
 
 Wklej 14-znakowy numer jak `DEKLM482917365`, a Peek zapyta DSV podczas dodawania („Sprawdzanie usług śledzenia…”) i wyświetli „DSV ma tę przesyłkę.”, gdy DSV ją rozpozna. Jeśli DSV jeszcze jej nie ma, karta pokaże „Oczekiwanie na pierwszy skan przewoźnika DSV” z podpisem „Prawdopodobnie DSV”, a Peek będzie sprawdzał dalej; po tygodniu zasugeruje sprawdzenie numeru lub wybór innego przewoźnika.
 
-Innych formatów Peek nie rozpoznaje automatycznie jako DSV. Wklej je mimo to: Peek śledzi ponad 4500 przewoźników. Aby ustawić DSV ręcznie, naciśnij „Zmień” i wyszukaj DSV – słowo „Schenker” też go znajduje („Znany też jako DB Schenker”). Dla dodanej przesyłki użyj „Zmień przewoźnika”. Link z mydsv.com (`?query=`) przypisuje DSV od razu, podobnie jak link ze śledzenia Schenker na dsv.com z parametrem `refNumber=`.
+Innych formatów Peek nie rozpoznaje automatycznie jako DSV. Wklej je mimo to: Peek śledzi ponad 5500 przewoźników. Aby ustawić DSV ręcznie, naciśnij „Zmień” i wyszukaj DSV – słowo „Schenker” też go znajduje („Znany też jako DB Schenker”). Dla dodanej przesyłki użyj „Zmień przewoźnika”. Link z mydsv.com (`?query=`) przypisuje DSV od razu, podobnie jak link ze śledzenia Schenker na dsv.com z parametrem `refNumber=`.
 
 Peek pyta najpierw myDSV. Jeśli myDSV nie zna dawnego numeru drogowego lub kodu paczki DB Schenker, Peek sprawdza system Schenker – wyłącznie dla przesyłek drogowych; dla lotniczych i morskich widocznych tylko tam użyj „Track Schenker shipment” na dsv.com.
 

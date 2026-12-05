@@ -83,7 +83,7 @@ Estos son los canales publicados en las páginas de Heppner:
 
 ## Seguir una entrega de Heppner con Peek
 
-[Peek](/) no puede preguntar a Heppner, Mondial Relay ni Colisweb si conocen un número de 8 dígitos, así que el número solo no asigna transportista. Pégalo igualmente (Peek sigue más de 4500 transportistas), pulsa «Cambiar» y elige Heppner bajo «Encaja con este número». Si lo consultas desde Suiza, Peek ya te ofrece el campo de código postal de Heppner; desde Francia, Bélgica, Luxemburgo, España o Portugal te ofrece el de Mondial Relay, así que elige antes Heppner. Los enlaces de Heppner no aportan datos a Peek: introduce los dígitos.
+[Peek](/) no puede preguntar a Heppner, Mondial Relay ni Colisweb si conocen un número de 8 dígitos, así que el número solo no asigna transportista. Pégalo igualmente (Peek sigue más de 5500 transportistas), pulsa «Cambiar» y elige Heppner bajo «Encaja con este número». Si lo consultas desde Suiza, Peek ya te ofrece el campo de código postal de Heppner; desde Francia, Bélgica, Luxemburgo, España o Portugal te ofrece el de Mondial Relay, así que elige antes Heppner. Los enlaces de Heppner no aportan datos a Peek: introduce los dígitos.
 
 A continuación Peek pide el «Código postal de entrega» y sin él no puede consultar a Heppner: 5 dígitos se consultan en Francia; 4 dígitos primero en Suiza y después en Bélgica y Luxemburgo. Un código postal incorrecto aparece como un número desconocido.
 

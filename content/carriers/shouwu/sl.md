@@ -22,7 +22,7 @@ Tudi drugi kitajski špediterji zaključujejo svoje tovorne liste z YQ, z lastni
 
 **Kje jo najdete.** Če je ni v e-pošti o odpremi iz trgovine ali na strani naročila, glejte [kako najti svojo številko za sledenje](guide:find-tracking-number).
 
-**Namesto nje lahko dobite številko kurirja.** Shouwu dovoli prodajalcu izbrati, katero številko posreduje: lastno številko Shouwu, ki paket spremlja od začetka do konca, ali številko kurirja, ki dostavlja v vaši državi. Paket Shouwu lahko tako prispe k vam pod številko [Royal Mail](carrier:royal-mail), Yodel ali [Evri](carrier:evri) v Združenem kraljestvu oziroma pod številko [USPS](carrier:usps) v ZDA. Vseeno jo prilepite: Peek spremlja več kot 4.500 prevoznikov.
+**Namesto nje lahko dobite številko kurirja.** Shouwu dovoli prodajalcu izbrati, katero številko posreduje: lastno številko Shouwu, ki paket spremlja od začetka do konca, ali številko kurirja, ki dostavlja v vaši državi. Paket Shouwu lahko tako prispe k vam pod številko [Royal Mail](carrier:royal-mail), Yodel ali [Evri](carrier:evri) v Združenem kraljestvu oziroma pod številko [USPS](carrier:usps) v ZDA. Vseeno jo prilepite: Peek spremlja več kot 5.500 prevoznikov.
 
 **Povezava za sledenje.** Gumb »Copy Link« pri Shouwu ustvari povezavo do sledilnika z `?q=` in številko. Odpre ta paket, celotno povezavo pa lahko prilepite v Peek. Sledilnik Shouwu sprejme do 40 številk hkrati, po eno na vrstico.
 

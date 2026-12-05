@@ -87,7 +87,7 @@ Segundo a página de Contactos em transpress.bg (horários na hora da Bulgária)
 
 ## Seguir uma encomenda Transpress com o Peek
 
-O [Peek](/) segue mais de 4 500 transportadoras mas não reconhece um número Transpress pelo formato. Uma ligação do seguimento Transpress escolhe a Transpress de imediato; com o número isolado, selecione-a manualmente:
+O [Peek](/) segue mais de 5 500 transportadoras mas não reconhece um número Transpress pelo formato. Uma ligação do seguimento Transpress escolhe a Transpress de imediato; com o número isolado, selecione-a manualmente:
 
 1. Cole o número na caixa acima.
 2. Carregue em «Alterar» junto à linha da transportadora e procure Transpress. «Транспрес» também encontra o resultado, indicado com «Também conhecida como …», assim como «Bulgaria».

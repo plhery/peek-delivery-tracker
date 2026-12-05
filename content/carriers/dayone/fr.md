@@ -96,7 +96,7 @@ Le site de DayOne n’indique ni numéro de téléphone, ni chat, ni formulaire 
 
 ## Suivre un colis DayOne avec Peek
 
-[Peek](/) identifie immédiatement DayOne pour un numéro DOT suivi de 16 chiffres (« Transporteur détecté »). Un lien `dayonetrack.com` contenant `trackNo=` fonctionne aussi. Pour tout autre numéro, colle-le tout de même : Peek suit plus de 4 500 transporteurs. Lorsqu’un format correspond à plusieurs transporteurs, Peek affiche « Vérification des services de suivi… » pendant la recherche. Si Peek ne nomme pas DayOne pour ton numéro, appuie sur « Changer » et choisis DayOne sous « Tous les transporteurs » (la recherche « Day One » le trouve aussi), ou utilise « Changer de transporteur » sur un colis déjà ajouté.
+[Peek](/) identifie immédiatement DayOne pour un numéro DOT suivi de 16 chiffres (« Transporteur détecté »). Un lien `dayonetrack.com` contenant `trackNo=` fonctionne aussi. Pour tout autre numéro, colle-le tout de même : Peek suit plus de 5 500 transporteurs. Lorsqu’un format correspond à plusieurs transporteurs, Peek affiche « Vérification des services de suivi… » pendant la recherche. Si Peek ne nomme pas DayOne pour ton numéro, appuie sur « Changer » et choisis DayOne sous « Tous les transporteurs » (la recherche « Day One » le trouve aussi), ou utilise « Changer de transporteur » sur un colis déjà ajouté.
 
 Peek lit directement le suivi de DayOne pour les numéros `DOT0` comme `DOT1` : le statut, chaque scan avec son lieu, le pays de destination et l’heure de livraison.
 

@@ -91,7 +91,7 @@ Saabumata jäänud paki korral suunab GlobalPost sind esmalt müüja juurde: mü
 
 ## Jälgi GlobalPost pakki Peekiga
 
-[Peek](/) nimetab GlobalPosti kohe GP-numbri põhjal ("Detected carrier") ja küsib GlobalPosti jälgijalt ainuüksi selle numbriga: postiindeksit ega kontot pole vaja. Toimib ka link GlobalPosti jälgijast. Vanema SDC-numbri puhul vali GlobalPost nupuga "Change". Kui sul on ainult tarneettevõtte number, kleebi see siiski: Peek jälgib enam kui 4 500 vedajat.
+[Peek](/) nimetab GlobalPosti kohe GP-numbri põhjal ("Detected carrier") ja küsib GlobalPosti jälgijalt ainuüksi selle numbriga: postiindeksit ega kontot pole vaja. Toimib ka link GlobalPosti jälgijast. Vanema SDC-numbri puhul vali GlobalPost nupuga "Change". Kui sul on ainult tarneettevõtte number, kleebi see siiski: Peek jälgib enam kui 5 500 vedajat.
 
 Peek kuvab staatuse, iga skannimise koos kohaga, sihtriigi ning tarneettevõtte koos tema numbriga, kui GlobalPost neid nimetab. Ta jätab välja edenemisriba, saatja ja sinu linna ning postiindeksid. GlobalPost ei anna eeldatavat tarnekuupäeva, kaalu ega kättetoimetamise tõendit, nii et Peek ei kuva neist ühtegi. "Open the GlobalPost website" avab numbri GlobalPosti jälgijas.
 

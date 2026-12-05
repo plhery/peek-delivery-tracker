@@ -95,7 +95,7 @@ Sagatavojiet pavadzīmes numuru. Par pašu pasūtījumu jautājiet pārdevējam.
 
 ## Sekojiet SF Express sūtījumam ar Peek
 
-[Peek](/) uzreiz atpazīst SF Express pēc `SF` numura, kura kontrolcipars atbilst. 12 ciparu numurs atbilst daudziem pārvadātājiem. Ielīmējiet to tik un tā: Peek seko vairāk nekā 4 500 pārvadātājiem. Peek nevar pajautāt SF, vai tas pazīst numuru, tāpēc, ja SF Express neparādās, pieskarieties „Change“ un izvēlieties to sadaļā „Fits this number“ vai sūtījumā izmantojiet „Change carrier“. Arī sf-express.com saite ar `waybill-detail/`, Taivānas vietnes saite ar `#search/bill-number/` vai SF International izsekošanas saite ar numuru aiz `No=` norāda uz SF Express.
+[Peek](/) uzreiz atpazīst SF Express pēc `SF` numura, kura kontrolcipars atbilst. 12 ciparu numurs atbilst daudziem pārvadātājiem. Ielīmējiet to tik un tā: Peek seko vairāk nekā 5 500 pārvadātājiem. Peek nevar pajautāt SF, vai tas pazīst numuru, tāpēc, ja SF Express neparādās, pieskarieties „Change“ un izvēlieties to sadaļā „Fits this number“ vai sūtījumā izmantojiet „Change carrier“. Arī sf-express.com saite ar `waybill-detail/`, Taivānas vietnes saite ar `#search/bill-number/` vai SF International izsekošanas saite ar numuru aiz `No=` norāda uz SF Express.
 
 Peek nolasa SF Taivānas vietnes angļu valodas izsekošanu: statusu un vēsturi SF vārdos, ieskaitot piegādes rindas, SF birkas parādot kā „Cancelled“, „Forwarded“, „Returned to sender“, „Held“ vai „Lost“. Tas lasa SF laikus pēc Ķīnas pulksteņa un rāda katru skenējumu jūsu ierīces, nevis Ķīnas laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs rinda zem vēstures nosauc šo joslu. Nav paredzamā piegādes datuma vai piegādes apliecinājuma, un Peek seko SF numuram līdz galam, nevis vietējā partnera numuram.
 

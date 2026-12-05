@@ -66,7 +66,7 @@ Border Express 的追踪信息中不会标注其他承运商，因此 Peek 会�
 
 ## 使用 Peek 追踪 Border Express 包裹
 
-将单号粘贴到 [Peek](/)，Peek 跟踪 4,500 多家快递公司。查询期间可能会显示“正在查询物流服务…”。然后点“更换”并选择 Border Express：在搜索框中输入 Border Express。输入 BEX 也能搜到，但排在最前面的是塞尔维亚的快递公司 BEX Express。若你输入的是标签条码，Border Express 会出现在“符合这个单号”下。对于已添加的包裹，请使用“更换快递公司”。无需账号、邮编或手机号。
+将单号粘贴到 [Peek](/)，Peek 跟踪 5,500 多家快递公司。查询期间可能会显示“正在查询物流服务…”。然后点“更换”并选择 Border Express：在搜索框中输入 Border Express。输入 BEX 也能搜到，但排在最前面的是塞尔维亚的快递公司 BEX Express。若你输入的是标签条码，Border Express 会出现在“符合这个单号”下。对于已添加的包裹，请使用“更换快递公司”。无需账号、邮编或手机号。
 
 如果你添加单号时没有选择快递公司，Peek 不会查询 Border Express 的追踪页：它会向综合追踪服务查询（4 位字母加 8 位数字时还会询问 Colis Privé），在其中一方查到包裹前会显示“暂无物流记录”。只有在综合追踪服务指出 Border Express 时，Peek 才会接着查询 Border Express。自己选择 Border Express，才能获得其追踪页上的节点。
 

@@ -60,7 +60,7 @@ Kontaktdaten aus den [AGB](https://www.jtexpress.mx/information/termsAndAgreemen
 
 ## Ein J&T Express Mexico Paket mit Peek verfolgen
 
-[Peek](/) erkennt jede 15-stellige `JMX`-Nummer (`JMX482917364058`, Ziffern erfunden) automatisch als J&T Express Mexico („Erkannter Paketdienst“), ebenso eingefügte `jtexpress.mx/trajectoryQuery?waybillNo=`-Links. Möchtest du J&T Express Mexico manuell wählen, tippe beim Hinzufügen auf „Ändern“ oder in der Paketansicht auf „Paketdienst ändern“ (auch über die Suche nach „J&T Express México“ oder „JT Express Mexico“; Peek verfolgt mehr als 4.500 Paketdienste).
+[Peek](/) erkennt jede 15-stellige `JMX`-Nummer (`JMX482917364058`, Ziffern erfunden) automatisch als J&T Express Mexico („Erkannter Paketdienst“), ebenso eingefügte `jtexpress.mx/trajectoryQuery?waybillNo=`-Links. Möchtest du J&T Express Mexico manuell wählen, tippe beim Hinzufügen auf „Ändern“ oder in der Paketansicht auf „Paketdienst ändern“ (auch über die Suche nach „J&T Express México“ oder „JT Express Mexico“; Peek verfolgt mehr als 5.500 Paketdienste).
 
 Peek bietet ein optionales Feld „Letzte 4 Ziffern der Telefonnummer“ mit dem Hinweis „J&T Express Mexico zeigt die Scans nur mit den letzten 4 Ziffern der Telefonnummer von Empfänger oder Absender an. Sie werden mit diesem Paket gespeichert und nur an J&T Express Mexico gesendet.“ Ziffern, die nicht zum Paket passen, lehnt J&T ab. Ohne sie folgt Peek dem Paket über Tracking-Dienste, und auf der Paketseite steht „J&T Express Mexico zeigt die Scans mit den letzten 4 Ziffern der Telefonnummer von Empfänger oder Absender an.“
 

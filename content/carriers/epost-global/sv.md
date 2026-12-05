@@ -89,7 +89,7 @@ För en beställning från en butik, fråga butiken först: den bokade leveranse
 
 ## Spåra ett ePost Global-paket med Peek
 
-[Peek](/) anger ePost Global direkt från EPG och 10 till 15 siffror ("Detected carrier") och frågar ePost Globals spårning enbart med det numret: varken postnummer eller konto behövs. En spårningslänk från ePost Globals spårning eller från PPX Track fungerar också: Peek hämtar numret från den, det första om länken innehåller flera. Har du bara partnerns nummer, klistra in det ändå: Peek följer mer än 4 500 transportörer.
+[Peek](/) anger ePost Global direkt från EPG och 10 till 15 siffror ("Detected carrier") och frågar ePost Globals spårning enbart med det numret: varken postnummer eller konto behövs. En spårningslänk från ePost Globals spårning eller från PPX Track fungerar också: Peek hämtar numret från den, det första om länken innehåller flera. Har du bara partnerns nummer, klistra in det ändå: Peek följer mer än 5 500 transportörer.
 
 Peek visar statusen, varje rad med sin plats, mottagarlandet samt partnern och dess nummer när ePost Global anger dem. Det utelämnar spårningens förloppsindikator, postnummer och flygfraktsedelsnummer. ePost Globals spårning anger inget förväntat leveransdatum, ingen vikt och inget leveransbevis, så Peek visar inget heller. Länken på paketets sida, "Open the ePost Global website", öppnar numret i ePost Globals spårning.
 

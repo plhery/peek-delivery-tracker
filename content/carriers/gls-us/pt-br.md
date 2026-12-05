@@ -81,7 +81,7 @@ Conforme a [página de suporte ao cliente da GLS US](https://gls-group.com/US/en
 
 **Código SH.** Cole-o na caixa acima. Enquanto o Peek consulta a GLS US, a linha da transportadora exibe "Consultando serviços de rastreamento…". Quando a GLS US reconhece o código, a linha exibe GLS US com "está com esta encomenda", e o Peek registra a encomenda nela. Quando ainda não aparece, mostra "ainda não encontrada · o Peek continua verificando": adicione assim mesmo, e ele aparecerá como "Provavelmente GLS US" até a primeira leitura.
 
-**Outro formato.** Cole mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Em seguida, escolha GLS US você mesmo:
+**Outro formato.** Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Em seguida, escolha GLS US você mesmo:
 
 1. Toque em "Trocar" ao lado da linha da transportadora e busque por GLS US ("GSO", "Golden State Overnight", "General Logistics Systems US" ou "United States" também funcionam).
 2. Selecione GLS US: a linha passa a mostrar "Escolhida por você". Inicie o rastreamento.

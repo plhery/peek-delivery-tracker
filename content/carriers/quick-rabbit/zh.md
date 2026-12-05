@@ -77,7 +77,7 @@ Quick Rabbit 表示其服务覆盖西班牙全部 50 个省，其网站服务页
 
 ## 用 Peek 跟踪 Quick Rabbit 包裹
 
-[Peek](/) 会按形态直接识别 Quick Rabbit 单号：`PKG` 加三位数字、八位日期和九位数字，或更长的 `PKG…ES…` 编码（不区分大小写，允许空格）。16 位 `WT` 参考号仅凭形态无法唯一确定：Peek 会询问 Quick Rabbit，查到时显示“Quick Rabbit 有这个包裹的记录。”查不到时还会询问物流查询服务，并在你添加后继续查询。其他格式的参考号也照样可以粘贴（Peek 跟踪 4,500 多家快递公司），点“更换”选择 Quick Rabbit 即可。对于参考号，Peek 会在“Quick Rabbit 记录的单号为”下显示对应的 `PKG` 编码。带 `ref=` 的 Quick Rabbit 查询链接同样可用。
+[Peek](/) 会按形态直接识别 Quick Rabbit 单号：`PKG` 加三位数字、八位日期和九位数字，或更长的 `PKG…ES…` 编码（不区分大小写，允许空格）。16 位 `WT` 参考号仅凭形态无法唯一确定：Peek 会询问 Quick Rabbit，查到时显示“Quick Rabbit 有这个包裹的记录。”查不到时还会询问物流查询服务，并在你添加后继续查询。其他格式的参考号也照样可以粘贴（Peek 跟踪 5,500 多家快递公司），点“更换”选择 Quick Rabbit 即可。对于参考号，Peek 会在“Quick Rabbit 记录的单号为”下显示对应的 `PKG` 编码。带 `ref=` 的 Quick Rabbit 查询链接同样可用。
 
 Peek 读取 Quick Rabbit 自己的查件系统：展示状态、上表英文历史记录及签收时间（按马德里时间读取，换算为你设备的时区）。Quick Rabbit 不提供地点名称，因此不显示地图。Peek 会略去预计送达日、目的城市、寄件人参考号以及快递员坐标（可能指向你的住址门牌）。不含签收凭证或快递柜取件码，Peek 也不会将包裹转交 Citibox：快递柜步骤来自 Quick Rabbit 自身记录。
 

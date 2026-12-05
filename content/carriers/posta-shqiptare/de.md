@@ -91,7 +91,7 @@ Posta Shqiptare warnt vor Nachrichten über ihre Dienste, die nicht von ihr stam
 
 [Peek](/) erkennt C, E, L oder R, einen weiteren Buchstaben, neun Ziffern und `AL` bei gültiger Prüfziffer sofort als Posta Shqiptare und zeigt „Erkannter Paketdienst“; über „Ändern“ wählst du einen anderen. Bei falscher Prüfziffer erscheint „Die Prüfziffer dieser Nummer geht nicht auf.“: Prüfe die Nummer oder wähle „Wie eingegeben verfolgen“. Auch Links zum e-Posta-Tracker funktionieren. Unter Posta Shqiptare zeigt eine Sendung bis zum ersten Scan „Warten auf Posta Shqiptare“.
 
-Eine `AL`-Nummer mit anderem Anfangsbuchstaben wie U oder V wird nicht allein an der Form zugeordnet. Füge sie trotzdem ein: Peek verfolgt über 4.500 Paketdienste. Während der Prüfung zeigt es „Tracking-Dienste werden geprüft…“, fragt Posta Shqiptare zuerst und meldet „Posta Shqiptare hat dieses Paket.“, sobald sie es kennt.
+Eine `AL`-Nummer mit anderem Anfangsbuchstaben wie U oder V wird nicht allein an der Form zugeordnet. Füge sie trotzdem ein: Peek verfolgt über 5.500 Paketdienste. Während der Prüfung zeigt es „Tracking-Dienste werden geprüft…“, fragt Posta Shqiptare zuerst und meldet „Posta Shqiptare hat dieses Paket.“, sobald sie es kennt.
 
 Ein Paket nach Albanien mit der Nummer einer anderen Post wird unter jener Post geführt, und Peek fragt Posta Shqiptare dafür nicht von selbst. Um es bei Posta Shqiptare zu verfolgen, öffne das Paket und wähle „Paketdienst ändern“ und dann Posta Shqiptare: Peek behält den Verlauf während der Prüfung.
 

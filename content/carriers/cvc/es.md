@@ -61,7 +61,7 @@ Las páginas de CVC no muestran teléfono, correo electrónico ni oficina: my.e-
 
 ## Seguir un paquete de CVC con Peek
 
-[Peek](/) sigue a más de 4.500 transportistas, entre ellos CVC, pero no puede identificar un paquete de CVC solo por su número. Un enlace al rastreador de CVC identifica CVC al instante; con el número solo, elige el transportista manualmente:
+[Peek](/) sigue a más de 5.500 transportistas, entre ellos CVC, pero no puede identificar un paquete de CVC solo por su número. Un enlace al rastreador de CVC identifica CVC al instante; con el número solo, elige el transportista manualmente:
 
 1. Pega el número en la casilla de arriba.
 2. Pulsa «Cambiar» junto a la línea del transportista y busca CVC. También sirve buscar «e-CVC» o «Си Ви Си» (con «También llamado e-CVC» o «También llamado Си Ви Си» bajo el nombre), así como «Bulgaria».

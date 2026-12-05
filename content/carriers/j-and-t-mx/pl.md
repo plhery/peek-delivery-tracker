@@ -60,7 +60,7 @@ Dane z [Regulaminu](https://www.jtexpress.mx/information/termsAndAgreement), str
 
 ## Śledzenie paczki J&T Express Mexico w Peek
 
-[Peek](/) automatycznie rozpoznaje każdy 15-znakowy numer `JMX` (`JMX482917364058`, cyfry wymyślone) jako J&T Express Mexico („Wykryty przewoźnik”), a także wklejone linki `jtexpress.mx/trajectoryQuery?waybillNo=`. Jeśli potrzebujesz wybrać J&T Express Mexico ręcznie, dotknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki (wyszukanie „J&T Express México” lub „JT Express Mexico” również go znajduje; Peek obsługuje ponad 4 500 przewoźników).
+[Peek](/) automatycznie rozpoznaje każdy 15-znakowy numer `JMX` (`JMX482917364058`, cyfry wymyślone) jako J&T Express Mexico („Wykryty przewoźnik”), a także wklejone linki `jtexpress.mx/trajectoryQuery?waybillNo=`. Jeśli potrzebujesz wybrać J&T Express Mexico ręcznie, dotknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki (wyszukanie „J&T Express México” lub „JT Express Mexico” również go znajduje; Peek obsługuje ponad 5 500 przewoźników).
 
 Peek wyświetla opcjonalne pole „Ostatnie 4 cyfry numeru telefonu” z objaśnieniem „J&T Express Mexico pokazuje skany tylko po podaniu ostatnich 4 cyfr telefonu odbiorcy lub nadawcy. Są zapisane z tą przesyłką i trafiają tylko do przewoźnika J&T Express Mexico.” J&T odrzuca cyfry niepasujące do przesyłki. Bez nich Peek śledzi paczkę przez usługi śledzące, a strona pokazuje „J&T Express Mexico pokazuje skany z ostatnimi 4 cyframi telefonu odbiorcy lub nadawcy.”
 

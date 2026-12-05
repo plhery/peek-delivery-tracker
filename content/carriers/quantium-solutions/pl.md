@@ -96,7 +96,7 @@ W sprawie zamówienia internetowego zapytaj najpierw sklep: to on zamówił prze
 
 ## Śledzenie przesyłki Quantium Solutions w Peek
 
-[Peek](/) nie rozpoznaje numeru Quantium po samym układzie. Wklej go mimo to: Peek obsługuje ponad 4500 przewoźników. Dla dziesięciu cyfr pyta przewoźników używających tego formatu, a potem usługi śledzenia („Sprawdzanie usług śledzenia…”). Dla numeru w formacie pocztowym zakończonego na `SG` lub `TH`, z prawidłową cyfrą kontrolną, wskazuje Singapore Post lub Thailand Post („Wykryty przewoźnik”). Aby śledzić własne wpisy Quantium, stuknij „Zmień” i wybierz Quantium Solutions; w już dodanej przesyłce użyj „Zmień przewoźnika”. Jeśli wybierzesz Quantium dla numeru innego formatu, Peek wyświetli „nie wydaje takich numerów”.
+[Peek](/) nie rozpoznaje numeru Quantium po samym układzie. Wklej go mimo to: Peek obsługuje ponad 5500 przewoźników. Dla dziesięciu cyfr pyta przewoźników używających tego formatu, a potem usługi śledzenia („Sprawdzanie usług śledzenia…”). Dla numeru w formacie pocztowym zakończonego na `SG` lub `TH`, z prawidłową cyfrą kontrolną, wskazuje Singapore Post lub Thailand Post („Wykryty przewoźnik”). Aby śledzić własne wpisy Quantium, stuknij „Zmień” i wybierz Quantium Solutions; w już dodanej przesyłce użyj „Zmień przewoźnika”. Jeśli wybierzesz Quantium dla numeru innego formatu, Peek wyświetli „nie wydaje takich numerów”.
 
 Link do trackera Quantium z parametrem `trackno=` też działa: Peek pobiera z niego numer i od razu wskazuje Quantium Solutions.
 

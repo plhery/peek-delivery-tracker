@@ -87,7 +87,7 @@ Według strony Kontakt na transpress.bg (godziny czasu bułgarskiego):
 
 ## Śledzenie paczki Transpress w Peek
 
-[Peek](/) obsługuje ponad 4 500 przewoźników, ale nie rozpoznaje numeru Transpress po kształcie. Link do wyszukiwarki Transpress ustawia Transpress od razu; mając sam numer, wybierz przewoźnika ręcznie:
+[Peek](/) obsługuje ponad 5 500 przewoźników, ale nie rozpoznaje numeru Transpress po kształcie. Link do wyszukiwarki Transpress ustawia Transpress od razu; mając sam numer, wybierz przewoźnika ręcznie:
 
 1. Wklej numer w pole powyżej.
 2. Kliknij „Zmień” obok wiersza przewoźnika i wyszukaj Transpress. „Транспрес” również go znajduje, z dopiskiem „Znany też jako …”, podobnie jak „Bulgaria”.

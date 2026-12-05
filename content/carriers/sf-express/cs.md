@@ -95,7 +95,7 @@ Mějte připravené číslo přepravního listu. Ohledně samotné objednávky s
 
 ## Sledování zásilky SF Express v Peeku
 
-[Peek](/) rozpozná SF Express okamžitě z čísla s `SF`, u kterého sedí kontrolní číslice. 12místné číslo odpovídá mnoha dopravcům. Přesto ho vložte: Peek sleduje přes 4 500 dopravců. Peek se nemůže SF zeptat, zda číslo zná, takže pokud SF Express nevyskočí, klepněte na „Change“ a vyberte ho pod „Fits this number“, nebo na zásilce použijte „Change carrier“. Odkaz na sf-express.com s `waybill-detail/`, odkaz tchajwanského webu s `#search/bill-number/` nebo sledovací odkaz SF International s číslem za `No=` rovněž určí SF Express.
+[Peek](/) rozpozná SF Express okamžitě z čísla s `SF`, u kterého sedí kontrolní číslice. 12místné číslo odpovídá mnoha dopravcům. Přesto ho vložte: Peek sleduje přes 5 500 dopravců. Peek se nemůže SF zeptat, zda číslo zná, takže pokud SF Express nevyskočí, klepněte na „Change“ a vyberte ho pod „Fits this number“, nebo na zásilce použijte „Change carrier“. Odkaz na sf-express.com s `waybill-detail/`, odkaz tchajwanského webu s `#search/bill-number/` nebo sledovací odkaz SF International s číslem za `No=` rovněž určí SF Express.
 
 Peek čte anglické sledování tchajwanského webu SF: stav a historii slovy SF včetně řádků o doručení, se štítky SF jako „Cancelled“, „Forwarded“, „Returned to sender“, „Held“ nebo „Lost“. Časy SF čte podle čínského času a každý sken ukazuje v časovém pásmu vašeho zařízení, ne Číny; na peektracker.com a v aplikacích pro iPhone a Android toto pásmo uvádí řádek pod historií. Předpokládané datum doručení ani doklad o doručení k dispozici nejsou a Peek sleduje číslo SF až do konce, nikoli číslo místního partnera.
 

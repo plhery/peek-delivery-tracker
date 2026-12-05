@@ -86,7 +86,7 @@ Early Bird 的[联系我们页面](https://earlybird.se/en/contact-us)未公布�
 
 - **20 位 Early Bird 单号。** 粘贴到 [Peek](/)。由于与 PostNord 单号外形相似，Peek 会显示“正在查询物流服务…”，优先询问 Early Bird 并同时询问 PostNord 等符合格式的承运商。Early Bird 查到这个单号时，Peek 会显示“Early Bird 有这个包裹的记录。”如果暂时都查不到，Peek 会把 Early Bird 标为最可能的承运商：包裹显示“可能是 Early Bird”和“等待 Early Bird 的首次扫描”，并持续查询。如需直接归入 Early Bird，添加前点“更换”在“符合这个单号”下选择 Early Bird，或稍后点“更换快递公司”。
 - **Early Bird 查询链接。** 带 `id=` 的 earlybird.se 链接（`spara-och-hjalp`、`en/track-and-help` 或 `tracking`）或带 `a=` 的 track.earlybird.se 链接，无论单号形态都会立刻识别为 Early Bird。
-- **其他参考号。** 照样可以粘贴：Peek 跟踪 4,500 多家快递公司。要在 Early Bird 查件，点“更换”搜索 Early Bird，或稍后使用“更换快递公司”。Peek 的 Early Bird 查询接受 8 至 30 位字母和数字，且以 `00` 开头的 20 位数字须具备有效校验位，否则提示 Early Bird “不使用这种格式的单号”。
+- **其他参考号。** 照样可以粘贴：Peek 跟踪 5,500 多家快递公司。要在 Early Bird 查件，点“更换”搜索 Early Bird，或稍后使用“更换快递公司”。Peek 的 Early Bird 查询接受 8 至 30 位字母和数字，且以 `00` 开头的 20 位数字须具备有效校验位，否则提示 Early Bird “不使用这种格式的单号”。
 - **尚未收录。** 归入 Early Bird 后在收录前显示“等待 Early Bird 更新”，Peek 会继续查询。如果 Early Bird 返回单号错误，Peek 会显示“请检查运单号”。
 
 **Peek 显示哪些内容。** 每一步按 Early Bird 英文原文（旧系统保留瑞典语）显示，附带时间、场站扫描地点及签收时间。下单显示为“已生成面单”，收寄为“已揽收”，场站及前往快递柜途中为“运输中”，派送失败为“派送未成功”，到达快递柜为“待取件”，送达或取件为“已签收”；安排新派送会保留先前阶段。Peek 不显示预计派送日，也不标明快递柜名称——预计日期在 Early Bird 短信或邮件的链接中，快递柜位置在通知和 iBoxen 应用中。

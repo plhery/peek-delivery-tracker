@@ -63,7 +63,7 @@ Ses pages n’indiquent ni numéro de téléphone ni adresse de bureau pour les 
 
 ## Suivre un colis ZipasGo avec Peek
 
-[Peek](/) ne peut pas reconnaître un colis ZipasGo au seul numéro, car Peek ne lui connaît aucun format. Colle-le tout de même : Peek suit plus de 4 500 transporteurs. Si le numéro a le format d’un partenaire, comme UPS, Peek peut nommer ce transporteur.
+[Peek](/) ne peut pas reconnaître un colis ZipasGo au seul numéro, car Peek ne lui connaît aucun format. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Si le numéro a le format d’un partenaire, comme UPS, Peek peut nommer ce transporteur.
 
 Pour suivre le colis sous ZipasGo, appuie sur « Changer » et tape « ZipasGo » dans « Rechercher un transporteur ». « Parcel Stars » et « Zipas » le trouvent aussi. Il n’apparaît pas sous « Correspond à ce numéro ». Sur un colis déjà ajouté, appuie sur « Changer de transporteur ».
 

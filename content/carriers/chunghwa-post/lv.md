@@ -103,7 +103,7 @@ No ārzemēm zvaniet +886 un izlaidiet pirmo 0 numuros (03) un (04), kā Chunghw
 
 ## Izsekojiet Chunghwa Post paku ar Peek
 
-[Peek](/) uzreiz atpazīst divus burtus, deviņus ciparus un `TW` kā Chunghwa Post, ja pirmais burts ir C, E, L vai R (vai burti ir FT vai FZ) un kontrolcipars, pēdējais no deviņiem, ir pareizs. Ar nepareizu ciparu Peek to neuzskata par Chunghwa Post: pārbaudiet numuru kvītī. Darbojas arī saites uz Chunghwa Post izsekotāju formā `CSController?MAILNO=`. Peek pēc formas neuzskata UH numuru par Chunghwa Post un nelasa 14 vai 20 ciparu iekšzemes numurus no Chunghwa Post: vienalga ielīmējiet tos, jo Peek seko vairāk nekā 4 500 pārvadātājiem.
+[Peek](/) uzreiz atpazīst divus burtus, deviņus ciparus un `TW` kā Chunghwa Post, ja pirmais burts ir C, E, L vai R (vai burti ir FT vai FZ) un kontrolcipars, pēdējais no deviņiem, ir pareizs. Ar nepareizu ciparu Peek to neuzskata par Chunghwa Post: pārbaudiet numuru kvītī. Darbojas arī saites uz Chunghwa Post izsekotāju formā `CSController?MAILNO=`. Peek pēc formas neuzskata UH numuru par Chunghwa Post un nelasa 14 vai 20 ciparu iekšzemes numurus no Chunghwa Post: vienalga ielīmējiet tos, jo Peek seko vairāk nekā 5 500 pārvadātājiem.
 
 Peek lasa Chunghwa Post starptautisko izsekotāju un rāda katru skenējumu ķīniešu valodā tā, kā to uzrakstīja Chunghwa Post, kopā ar nodaļu, kas to veica (ķīniešu valodā rakstīta nodaļa tiek nosaukta pēc tās pilsētas, ja Peek to spēj noteikt). Tas pazīst augstāk esošās tabulas rindu posmus. Paša Chunghwa Post skenējumus Peek lasa pēc Taivānas laika, bet ārzemēs veiktos — pēc tā pasta vietējā laika, kas tos veica. Chunghwa Post nesniedz paredzamo piegādes datumu vai svaru, un Peek izlaiž piezīmes pie katra skenējuma.
 

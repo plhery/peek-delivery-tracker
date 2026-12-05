@@ -96,7 +96,7 @@ Serwis śledzenia DayOne nie podaje numeru telefonu, czatu, formularza kontaktow
 
 ## Śledzenie paczki DayOne w Peek
 
-[Peek](/) od razu rozpoznaje DayOne po numerze DOT z 16 cyframi („Wykryty przewoźnik”). Działa też link `dayonetrack.com` z parametrem `trackNo=`. Każdy inny numer również wklej śmiało: Peek obsługuje ponad 4500 przewoźników. Gdy kształt pasuje do kilku firm, podczas sprawdzania widać „Sprawdzanie usług śledzenia…”. Jeśli Peek nie wskaże DayOne dla twojego numeru, kliknij „Zmień” i wybierz DayOne w sekcji „Wszyscy przewoźnicy” (wyszukanie „Day One” też go znajdzie), albo użyj „Zmień przewoźnika” na już dodanej przesyłce.
+[Peek](/) od razu rozpoznaje DayOne po numerze DOT z 16 cyframi („Wykryty przewoźnik”). Działa też link `dayonetrack.com` z parametrem `trackNo=`. Każdy inny numer również wklej śmiało: Peek obsługuje ponad 5500 przewoźników. Gdy kształt pasuje do kilku firm, podczas sprawdzania widać „Sprawdzanie usług śledzenia…”. Jeśli Peek nie wskaże DayOne dla twojego numeru, kliknij „Zmień” i wybierz DayOne w sekcji „Wszyscy przewoźnicy” (wyszukanie „Day One” też go znajdzie), albo użyj „Zmień przewoźnika” na już dodanej przesyłce.
 
 Zarówno dla numerów `DOT0`, jak i `DOT1` Peek odczytuje bezpośrednio własny system DayOne: status, każdy skan z miejscem, kraj docelowy i czas doręczenia.
 

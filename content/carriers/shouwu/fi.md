@@ -22,7 +22,7 @@ Myös muut kiinalaiset huolitsijat päättävät rahtikirjanumeronsa kirjaimiin 
 
 **Mistä sen löytää.** Jos numeroa ei ole kaupan lähetyssähköpostissa tai tilaussivullasi, katso [kuinka löytää seurantanumero (englanniksi)](guide:find-tracking-number).
 
-**Voit saada sen sijaan kuriirin numeron.** Shouwu antaa myyjän valita, kumman numeron se välittää eteenpäin: Shouwun oman numeron, joka seuraa pakettia alusta loppuun, vai sen kuriirin numeron, joka toimittaa paketin maassasi. Shouwun paketti voi siis saapua sinulle Isossa-Britanniassa [Royal Mailin](carrier:royal-mail), Yodelin tai [Evrin](carrier:evri) numerolla, tai Yhdysvalloissa [USPS:n](carrier:usps) numerolla. Liitä se silti kenttään: Peek seuraa yli 4 500 kuljetusyhtiötä.
+**Voit saada sen sijaan kuriirin numeron.** Shouwu antaa myyjän valita, kumman numeron se välittää eteenpäin: Shouwun oman numeron, joka seuraa pakettia alusta loppuun, vai sen kuriirin numeron, joka toimittaa paketin maassasi. Shouwun paketti voi siis saapua sinulle Isossa-Britanniassa [Royal Mailin](carrier:royal-mail), Yodelin tai [Evrin](carrier:evri) numerolla, tai Yhdysvalloissa [USPS:n](carrier:usps) numerolla. Liitä se silti kenttään: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
 **Seurantalinkki.** Shouwun "Copy Link" -painike antaa linkin sen seurantaan, jossa on `?q=` ja numero. Linkki avaa kyseisen paketin, ja voit liittää koko linkin Peekiin. Shouwun seuranta ottaa kerralla vastaan enintään 40 numeroa, yhden riviä kohden.
 

@@ -100,7 +100,7 @@ Sortownie i jednostki doręczeniowe nie odbierają telefonów.
 
 ## Śledzenie paczki Correios w Peek
 
-[Peek](/) obsługuje ponad 4500 przewoźników i od razu rozpoznaje Correios dla dwóch liter, dziewięciu cyfr i `BR` przy poprawnej cyfrze kontrolnej („Wykryty przewoźnik”). Przy błędnej cyfrze nie wskazuje przewoźnika, a po wyborze Correios przez „Zmień” informuje, że Correios „nie wydaje takich numerów” — sprawdź kod. Działają też linki Correios z parametrem `objetos=`.
+[Peek](/) obsługuje ponad 5500 przewoźników i od razu rozpoznaje Correios dla dwóch liter, dziewięciu cyfr i `BR` przy poprawnej cyfrze kontrolnej („Wykryty przewoźnik”). Przy błędnej cyfrze nie wskazuje przewoźnika, a po wyborze Correios przez „Zmień” informuje, że Correios „nie wydaje takich numerów” — sprawdź kod. Działają też linki Correios z parametrem `objetos=`.
 
 Peek pobiera historię z Correios i pokazuje status, każdy skan po portugalsku z miastem i stanem, godzinę doręczenia oraz przewidywany termin podany przez Correios, dopóki przesyłka jest w drodze bez opóźnienia. Czasy skanów odczytywane są według strefy, którą Correios podaje dla każdego skanu w Brazylii, a dla skanów poczty nadania według czasu kraju, który wydał kod, i wyświetlane w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa).
 

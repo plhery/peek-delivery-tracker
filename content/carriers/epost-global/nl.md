@@ -89,7 +89,7 @@ Voor een bestelling bij een winkel vraag je eerst de winkel: die heeft de bezorg
 
 ## Een ePost Global-pakket volgen met Peek
 
-[Peek](/) herkent ePost Global meteen aan EPG en 10 tot 15 cijfers ("Detected carrier") en raadpleegt de tracker van ePost Global op basis van dat nummer alleen: postcode of account zijn niet nodig. Een trackinglink van de tracker van ePost Global of van PPX Track werkt ook: Peek haalt het nummer eruit, het eerste als de link er meerdere bevat. Heb je alleen het nummer van de partner, plak het dan toch: Peek volgt meer dan 4.500 vervoerders.
+[Peek](/) herkent ePost Global meteen aan EPG en 10 tot 15 cijfers ("Detected carrier") en raadpleegt de tracker van ePost Global op basis van dat nummer alleen: postcode of account zijn niet nodig. Een trackinglink van de tracker van ePost Global of van PPX Track werkt ook: Peek haalt het nummer eruit, het eerste als de link er meerdere bevat. Heb je alleen het nummer van de partner, plak het dan toch: Peek volgt meer dan 5.500 vervoerders.
 
 Peek toont de status, elke regel met bijbehorende plaats, het land van bestemming en de partner met zijn nummer wanneer ePost Global die geeft. De voortgangsbalk van de tracker, postcodes en luchtvrachtbriefnummers laat het weg. De tracker van ePost Global geeft geen verwachte bezorgdatum, gewicht of afleverbewijs, dus toont Peek die ook niet. De link op de pakketpagina, "Open the ePost Global website", opent het nummer in de tracker van ePost Global.
 

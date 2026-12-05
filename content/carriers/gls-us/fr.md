@@ -81,7 +81,7 @@ Sur la [page de support client de GLS US](https://gls-group.com/US/en/support/cu
 
 **Un numéro SH.** Colle-le dans le champ ci-dessus. Pendant la recherche, la ligne transporteur indique « Vérification des services de suivi… ». Quand GLS US connaît le numéro, elle affiche GLS US avec « a ce colis » et classe le colis sous GLS US. Si GLS US ne le connaît pas encore, elle indique « pas encore trouvé · Peek continue de vérifier ». Ajoute le colis quand même : il affiche « Probablement GLS US » jusqu'au premier scan.
 
-**Un autre numéro.** Colle-le tout de même : Peek suit plus de 4 500 transporteurs. Choisis ensuite GLS US toi-même :
+**Un autre numéro.** Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Choisis ensuite GLS US toi-même :
 
 1. Appuie sur « Changer » à côté de la ligne transporteur et recherche GLS US (« GSO », « Golden State Overnight », « General Logistics Systems US » ou « United States » le trouvent aussi).
 2. Choisis GLS US : la ligne indique alors « Choisi par toi ». Lance le suivi.

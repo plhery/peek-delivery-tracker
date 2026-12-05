@@ -83,7 +83,7 @@ Par pašu pasūtījumu jautājiet pārdevējam.
 
 ## Sekojiet J&T Express China sūtījumam ar Peek
 
-Pēc formas vien Peek nevar pateikt, ka JT numurs pieder J&T China, nevis J&T Express Dienvidaustrumāzijā. Ielīmējiet to tik un tā: [Peek](/) seko vairāk nekā 4 500 pārvadātājiem.
+Pēc formas vien Peek nevar pateikt, ka JT numurs pieder J&T China, nevis J&T Express Dienvidaustrumāzijā. Ielīmējiet to tik un tā: [Peek](/) seko vairāk nekā 5 500 pārvadātājiem.
 
 - **Ielīmēts viens pats.** Peek jautā izsekošanas servisiem par to un tikmēr rāda „Checking tracking services…“. Ja izsekošanas servisiem sūtījums ir un tie nosauc J&T Express China ar datētiem soļiem, Peek pats to tur ieliek. Ja kādam sūtījums ir, bet pārvadātājs vēl nav noteikts, redzat „Tracking history found. Peek will confirm the carrier after saving.“ Ja nevienam tā vēl nav, rinda zem numura saka „not found yet · Peek keeps checking“. Pievienojiet to tik un tā.
 - **Jūsu izvēlēts.** Pieskarieties „Change“ un izvēlieties J&T Express China zem „Fits this number“, vai meklējiet J&T vai 极兔 zem „All carriers“. Jau pievienotam sūtījumam izmantojiet „Change carrier“. Dariet to pašu, ja Peek kādreiz ieliek J&T China sūtījumu zem J&T Express.

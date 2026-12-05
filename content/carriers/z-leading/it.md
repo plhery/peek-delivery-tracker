@@ -59,7 +59,7 @@ Z-Leading non indica sedi né contatti per destinatari fuori dalla Cina. Se hai 
 
 ## Tracciare una spedizione Z-Leading con Peek
 
-[Peek](/) non riconosce una spedizione Z-Leading dal solo numero: la forma `ZL` sopra è solo una corrispondenza debole, quindi Peek non propone Z-Leading in automatico, anche se «Cambia» elenca Z-Leading sotto «Compatibili con questo numero». Incollalo lo stesso: Peek segue più di 4.500 corrieri. Peek riconosce subito un codice UPS valido; per dieci o dodici cifre interroga i corrieri compatibili, tra cui DHL Express e FedEx, e segue direttamente quello che ha il pacco.
+[Peek](/) non riconosce una spedizione Z-Leading dal solo numero: la forma `ZL` sopra è solo una corrispondenza debole, quindi Peek non propone Z-Leading in automatico, anche se «Cambia» elenca Z-Leading sotto «Compatibili con questo numero». Incollalo lo stesso: Peek segue più di 5.500 corrieri. Peek riconosce subito un codice UPS valido; per dieci o dodici cifre interroga i corrieri compatibili, tra cui DHL Express e FedEx, e segue direttamente quello che ha il pacco.
 
 Per qualsiasi altro codice, Peek interroga i servizi di tracciamento mentre lo aggiungi («Verifica dei servizi di tracciamento…»). Se indicano Zhongling o Z-Leading e mostrano il pacco in movimento, Peek imposta Z-Leading. Altrimenti scegli Z-Leading con «Cambia»: anche cercare «Zhongling» o «中领国际» lo trova. Se nessun servizio lo conosce ancora, l’elenco mostra «Non ancora trovato dai servizi di tracciamento. Peek continuerà a controllare dopo l’aggiunta.»
 

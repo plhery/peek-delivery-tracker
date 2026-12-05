@@ -91,7 +91,7 @@ Canali di contatto di DAI Post:
 [Peek](/) segue un pacco DAI Post con il solo numero: senza account né CAP.
 
 - **Un numero `NZC`.** Peek indica subito DAI Post («Corriere rilevato»). Se due giorni dopo la sua prima risposta DAI Post non conosce ancora il numero, Peek ti chiede di controllarlo, scegliere un altro corriere o eliminare il pacco.
-- **Un numero di 20 cifre che inizia con `0039358094`.** Incollalo comunque: Peek segue oltre 4.500 corrieri. Mentre verifica vedi «Verifica dei servizi di tracciamento…», e DAI Post è tra i primi interrogati. Se DAI Post ce l’ha, Peek lo indica; se non ancora, il pacco mostra «In attesa della prima scansione di DAI Post» e la scheda dice «Probabilmente DAI Post», e dopo una settimana Peek suggerisce di verificare il numero con il mittente. Per selezionare DAI Post manualmente tocca «Cambia»: lo trovi in «Compatibili con questo numero».
+- **Un numero di 20 cifre che inizia con `0039358094`.** Incollalo comunque: Peek segue oltre 5.500 corrieri. Mentre verifica vedi «Verifica dei servizi di tracciamento…», e DAI Post è tra i primi interrogati. Se DAI Post ce l’ha, Peek lo indica; se non ancora, il pacco mostra «In attesa della prima scansione di DAI Post» e la scheda dice «Probabilmente DAI Post», e dopo una settimana Peek suggerisce di verificare il numero con il mittente. Per selezionare DAI Post manualmente tocca «Cambia»: lo trovi in «Compatibili con questo numero».
 - **Qualsiasi altro numero.** Incollalo comunque, tocca «Cambia» e scegli DAI Post (cerca DAI Post o Parcel Right). Su un pacco già aggiunto usa «Cambia corriere».
 - **Un link.** Incolla un link di tracciamento da daipost.com, parcelright.com.au o parcelrig.ht: Peek estrae il numero e imposta subito DAI Post.
 

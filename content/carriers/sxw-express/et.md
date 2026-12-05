@@ -80,7 +80,7 @@ SXW klient on müüja, nii et küsi oma tellimuse kohta esmalt müüjalt ja kui 
 
 ## Jälgi SXW Express pakki Peekiga
 
-[Peek](/) nimetab SXW ja kaheteistkümnest numbrist koosneva numbri puhul kohe SXW Expressi sildiga „Detected carrier“. Ükski teine Peeki kataloogi vedaja seda kuju ei kasuta. Kui müüja andis sulle muu kujuga numbri, kleebi see sellegipoolest: Peek jälgib üle 4 500 vedaja. Numbri käsitsi SXW alla panemiseks vajuta „Change“ ja otsi SXW Express (ka Shengxingwang või 胜兴旺 leiab selle), või kasuta juba lisatud pakil valikut „Change carrier“.
+[Peek](/) nimetab SXW ja kaheteistkümnest numbrist koosneva numbri puhul kohe SXW Expressi sildiga „Detected carrier“. Ükski teine Peeki kataloogi vedaja seda kuju ei kasuta. Kui müüja andis sulle muu kujuga numbri, kleebi see sellegipoolest: Peek jälgib üle 5 500 vedaja. Numbri käsitsi SXW alla panemiseks vajuta „Change“ ja otsi SXW Express (ka Shengxingwang või 胜兴旺 leiab selle), või kasuta juba lisatud pakil valikut „Change carrier“.
 
 Peek küsib SXW enda jälgijalt — sellelt, mille avab sxwexpress.cn lehe kast — ilma konto, sihtnumbri või telefoninumbrita. See näitab staatust, iga sammu koos kohaga, kui jälgija selle annab, ja sihtriiki. See jätab välja nimed, aadressi, sihtnumbrid, kaalu, pakkide arvu, kliendiviite, makseandmed, allkirja ja tarnetõendi, mida kirje võib sisaldada. SXW jälgija ei anna tarnekuupäeva, nii et Peek ei näita ühtegi.
 

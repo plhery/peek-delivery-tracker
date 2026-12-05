@@ -106,7 +106,7 @@ Reklamace JS Express vyřizuje přes prodejce, který zásilku objednal. Ohledn�
 
 ## Sledování zásilky JS Express v aplikaci Peek
 
-[Peek](/) rozpozná číslo JS Express podle tvaru: JSE, dvě písmena, deset číslic a YQ, který v jeho katalogu nepoužívá žádný jiný dopravce, a dotazuje se podle něj sledovače JS Express. Pokud máte jen číslo místního kurýra, vložte místo toho je: Peek sleduje více než 4 500 dopravců.
+[Peek](/) rozpozná číslo JS Express podle tvaru: JSE, dvě písmena, deset číslic a YQ, který v jeho katalogu nepoužívá žádný jiný dopravce, a dotazuje se podle něj sledovače JS Express. Pokud máte jen číslo místního kurýra, vložte místo toho je: Peek sleduje více než 5 500 dopravců.
 
 Peek zobrazuje historii z anglické stránky JS Express, každý sken s jeho místem a cílovou zemi, kterou tato stránka vynechává. `到达待取` se zobrazí jako „Arrived, awaiting collection“. Telefonní čísla se odstraňují; jméno osoby, která zásilku podepsala, zůstává. Peek vynechává fotografie z doručení a číslo objednávky z obchodu, které může záznam JS Express obsahovat. Jako očekávané doručení zobrazuje den odhadu JS Express; jakmile je zásilka na rozvozu, včetně řádku Straightship `Package will be delivered before 9:00pm`, nezobrazuje žádný den, protože „Out for delivery“ už znamená dnes. Řádky, které nejsou skeny, nemění stav.
 

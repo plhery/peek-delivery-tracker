@@ -61,7 +61,7 @@ Os sites da CVC não indicam telefone, e-mail nem balcão: my.e-cvc.bg mostra ap
 
 ## Seguir uma encomenda CVC com o Peek
 
-O [Peek](/) acompanha mais de 4 500 transportadoras, incluindo a CVC, mas não reconhece uma encomenda CVC apenas pelo número. Uma ligação para o seguimento da CVC identifica-a logo; só com o número, escolhe a transportadora manualmente:
+O [Peek](/) acompanha mais de 5 500 transportadoras, incluindo a CVC, mas não reconhece uma encomenda CVC apenas pelo número. Uma ligação para o seguimento da CVC identifica-a logo; só com o número, escolhe a transportadora manualmente:
 
 1. Cola o número na caixa acima.
 2. Toca em «Alterar» junto à transportadora e pesquisa por CVC. «e-CVC» ou «Си Ви Си» também encontram (com «Também conhecida como e-CVC» ou «Também conhecida como Си Ви Си» por baixo), tal como «Bulgaria».

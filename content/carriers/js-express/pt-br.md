@@ -106,7 +106,7 @@ As reclamações na JS Express passam pelo vendedor que contratou o envio. Sobre
 
 ## Como rastrear um pacote da JS Express com o Peek
 
-O [Peek](/) reconhece códigos da JS Express pelo formato — `JSE`, duas letras, dez dígitos e `YQ`, que nenhuma outra transportadora do catálogo utiliza — e consulta diretamente o rastreador da JS Express. Se você só tiver o código da transportadora local, cole esse código: o Peek acompanha mais de 4.500 transportadoras.
+O [Peek](/) reconhece códigos da JS Express pelo formato — `JSE`, duas letras, dez dígitos e `YQ`, que nenhuma outra transportadora do catálogo utiliza — e consulta diretamente o rastreador da JS Express. Se você só tiver o código da transportadora local, cole esse código: o Peek acompanha mais de 5.500 transportadoras.
 
 O Peek mostra o histórico da página em inglês da JS Express, cada leitura com seu local e o país de destino (que a página da transportadora omite). `到达待取` aparece traduzido como "Arrived, awaiting collection". Telefones são removidos; o nome de quem assinou é mantido. O Peek omite fotos de entrega e o número do pedido da loja que podem constar nos dados da JS Express. Como previsão de entrega, mostra o dia estimado pela JS Express; depois que a encomenda sai para entrega — inclusive em `Package will be delivered before 9:00pm` da Straightship — não mostra data, pois "Saiu para entrega" já significa hoje. Linhas que não são leituras físicas não mudam o status.
 

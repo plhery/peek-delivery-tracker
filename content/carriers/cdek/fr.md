@@ -81,7 +81,7 @@ Pour un achat en ligne, adresse-toi d’abord à la boutique qui a expédié la 
 
 ## Suivre un colis CDEK avec Peek
 
-[Peek](/) suit plus de 4 500 transporteurs, mais ne peut pas identifier CDEK de manière certaine à partir du seul format du numéro. Colle-le tout de même :
+[Peek](/) suit plus de 5 500 transporteurs, mais ne peut pas identifier CDEK de manière certaine à partir du seul format du numéro. Colle-le tout de même :
 
 - **11 chiffres commençant par `10`.** Peek demande aux transporteurs compatibles s’ils connaissent le colis, cinq à la fois, en affichant « Vérification des services de suivi… ». Si tu recherches depuis la Russie, le Kazakhstan, la Biélorussie ou la Serbie, CDEK est interrogé en premier ; ailleurs, il est interrogé parmi les cinq premiers ou les cinq suivants. Si CDEK connaît le numéro, Peek affiche « CDEK a ce colis. ». Si plusieurs le connaissent, tu choisis ; si aucun ne le connaît encore, tu vois « pas encore trouvé · Peek continue de vérifier ». Tu peux aussi appuyer sur « Changer » et choisir CDEK sous « Correspond à ce numéro ».
 - **Autre format (y compris 10 chiffres).** Appuie sur « Changer » et recherche CDEK (taper СДЭК ou SDEK fonctionne aussi).

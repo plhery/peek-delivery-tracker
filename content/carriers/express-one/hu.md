@@ -82,7 +82,7 @@ A Csomagkövetés oldal a +36 1 8 777 444-es számot és egy Messenger-chatbotot
 
 ## Express One-csomagok követése a Peekkel
 
-A [Peek](/) felülete angol nyelvű. A 13 jegyű számot a Peek magától nem az Express One-nál nézi meg, hanem más szállítóknál; a 24 jegyűt magyarországi keresésnél elsőként az Express One-nál, az Osztrák Posta, az InPost és a Ciblex előtt, máshonnan e három után. Illessze be így is: a Peek több mint 4500 szállítót követ. Ha egyik sem ismeri, ezt látja: „not found yet · Peek keeps checking”; ilyenkor a „Change” gombbal válassza ki az Express One-t. Ha a tracking.expressone.hu `plc_number=` részt tartalmazó linkjét illeszti be, a Peek abból tudja, hogy Express One-csomagról van szó.
+A [Peek](/) felülete angol nyelvű. A 13 jegyű számot a Peek magától nem az Express One-nál nézi meg, hanem más szállítóknál; a 24 jegyűt magyarországi keresésnél elsőként az Express One-nál, az Osztrák Posta, az InPost és a Ciblex előtt, máshonnan e három után. Illessze be így is: a Peek több mint 5500 szállítót követ. Ha egyik sem ismeri, ezt látja: „not found yet · Peek keeps checking”; ilyenkor a „Change” gombbal válassza ki az Express One-t. Ha a tracking.expressone.hu `plc_number=` részt tartalmazó linkjét illeszti be, a Peek abból tudja, hogy Express One-csomagról van szó.
 
 A lépéseket angolul mutatja, a depós beolvasásoknál a településsel együtt; az időpontokat a beolvasás helyének ideje szerint (Magyarországon magyar idő szerint) értelmezi, és az eszköze időzónájában jeleníti meg. Az ismeretlen kódú lépéseket állapot nélkül jeleníti meg. Várható kézbesítési időt (az Express One időablakát), súlyt, feladót és aláírást nem mutat.
 

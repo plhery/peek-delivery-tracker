@@ -83,7 +83,7 @@ Quick Fort's website serves commercial shippers and e-commerce sellers rather th
 
 - **A `QFT` number:** Paste your 15-character number (for example `QFT482917360514`, invented) into [Peek](/). Because `QFT` + 12 digits is a low-confidence shape and Peek does not query Quick Fort automatically before saving, tap "Change" before adding (or "Change carrier" afterwards) and pick Quick Fort under "Fits this number" (searching `QuickFort` or `速丰捷运` also finds it).
 - **A Quick Fort tracking link:** Pasting a `quick-fort.com/search_kuai_di/search/orderid/…` URL selects Quick Fort straight away, whatever format the reference uses.
-- **Another reference:** Paste it all the same — Peek follows more than 4,500 carriers. Choosing Quick Fort by hand accepts any reference of 6 to 40 letters and digits.
+- **Another reference:** Paste it all the same — Peek follows more than 5,500 carriers. Choosing Quick Fort by hand accepts any reference of 6 to 40 letters and digits.
 
 Peek reads Quick Fort's tracking page directly in Hong Kong time (`Asia/Hong_Kong`), converts timestamps to your device's time zone, and maps both English and French rows to Peek's stages ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"). Where Quick Fort's English rows include postcodes or your street and house number after `Delivered`, Peek extracts only the town and country as the location and strips out postcodes and street addresses. Peek shows up to 100 events and doesn't hand the parcel over to a local courier automatically because Quick Fort's tracker gives no local tracking number.
 

@@ -88,7 +88,7 @@ W sprawie zamówienia napisz najpierw do sprzedawcy, który zlecił wysyłkę FA
 
 ## Śledzenie paczki FAR International w Peek
 
-[Peek](/) rozpoznaje FAR International natychmiast po numerze `FAR…YQ` („Wykryty przewoźnik”). Działa też wklejenie linku wyników z far800.com zawierającego `key=` i numer FAR. Każdy inny numer, w tym ostatniej mili, również możesz wkleić: Peek śledzi ponad 4500 przewoźników i wskazuje właściwego, gdy format należy tylko do niego. Gdy format pasuje do kilku firm, wyświetla „Sprawdzanie usług śledzenia…”; gdy do żadnej, szuka go po dodaniu. W razie potrzeby kliknij „Zmień” i wybierz pod „Wszyscy przewoźnicy” albo użyj „Zmień przewoźnika” na już dodanej paczce. FAR International odpowiada wyłącznie na numery `FAR…YQ`.
+[Peek](/) rozpoznaje FAR International natychmiast po numerze `FAR…YQ` („Wykryty przewoźnik”). Działa też wklejenie linku wyników z far800.com zawierającego `key=` i numer FAR. Każdy inny numer, w tym ostatniej mili, również możesz wkleić: Peek śledzi ponad 5500 przewoźników i wskazuje właściwego, gdy format należy tylko do niego. Gdy format pasuje do kilku firm, wyświetla „Sprawdzanie usług śledzenia…”; gdy do żadnej, szuka go po dodaniu. W razie potrzeby kliknij „Zmień” i wybierz pod „Wszyscy przewoźnicy” albo użyj „Zmień przewoźnika” na już dodanej paczce. FAR International odpowiada wyłącznie na numery `FAR…YQ`.
 
 Peek czyta bezpośrednio śledzenie FAR: status, każdy wpis z miejscem i godziną, czas doręczenia oraz numer ostatniej mili. Tam, gdzie FAR podaje strefę czasową, Peek przelicza godzinę na twoją strefę (na dole historii widnieje „Godziny w twojej strefie czasowej:” wraz z jej nazwą). FAR nie udostępnia przewidywanej daty doręczenia ani wagi.
 

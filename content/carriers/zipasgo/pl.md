@@ -63,7 +63,7 @@ Strony nie podają telefonu ani adresu biura dla odbiorców. W wiadomości podaj
 
 ## Śledzenie paczki ZipasGo w Peek
 
-[Peek](/) nie rozpoznaje paczki ZipasGo po samym numerze, bo nie zna żadnego wzoru dla ZipasGo. Wklej go mimo to: Peek śledzi ponad 4500 przewoźników. Jeśli numer ma kształt partnera, np. UPS, Peek może wskazać tego przewoźnika.
+[Peek](/) nie rozpoznaje paczki ZipasGo po samym numerze, bo nie zna żadnego wzoru dla ZipasGo. Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Jeśli numer ma kształt partnera, np. UPS, Peek może wskazać tego przewoźnika.
 
 Aby śledzić przesyłkę jako ZipasGo, kliknij „Zmień” i wpisz „ZipasGo” w polu „Szukaj przewoźnika”. Znajdują go też hasła „Parcel Stars” i „Zipas”. Nie pojawia się w sekcji „Pasują do numeru”. W już dodanej paczce kliknij „Zmień przewoźnika”.
 

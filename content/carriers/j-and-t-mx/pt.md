@@ -60,7 +60,7 @@ Contactos publicados nos [Termos e condições](https://www.jtexpress.mx/informa
 
 ## Seguir uma encomenda J&T Express Mexico com o Peek
 
-O [Peek](/) reconhece automaticamente qualquer guia `JMX` + 12 dígitos (`JMX482917364058`, dígitos inventados) como J&T Express Mexico («Transportadora detetada»), bem como ligações coladas `jtexpress.mx/trajectoryQuery?waybillNo=`. Se precisares de escolher J&T Express Mexico manualmente, toca em «Alterar» ao adicionar ou em «Alterar transportadora» na página da encomenda (pesquisar «J&T Express México» ou «JT Express Mexico» também a encontra; o Peek acompanha mais de 4 500 transportadoras).
+O [Peek](/) reconhece automaticamente qualquer guia `JMX` + 12 dígitos (`JMX482917364058`, dígitos inventados) como J&T Express Mexico («Transportadora detetada»), bem como ligações coladas `jtexpress.mx/trajectoryQuery?waybillNo=`. Se precisares de escolher J&T Express Mexico manualmente, toca em «Alterar» ao adicionar ou em «Alterar transportadora» na página da encomenda (pesquisar «J&T Express México» ou «JT Express Mexico» também a encontra; o Peek acompanha mais de 5 500 transportadoras).
 
 O Peek apresenta o campo opcional «Últimos 4 dígitos do número de telefone», com a linha «J&T Express Mexico só mostra os registos com os últimos 4 dígitos do telefone do destinatário ou do remetente. Ficam guardados com esta encomenda e só os recebe J&T Express Mexico.» A J&T recusa dígitos que não correspondam à encomenda. Sem esses dígitos, o Peek segue a encomenda através de serviços de seguimento e a página mostra «J&T Express Mexico mostra os registos com os últimos 4 dígitos do telefone do destinatário ou do remetente.»
 

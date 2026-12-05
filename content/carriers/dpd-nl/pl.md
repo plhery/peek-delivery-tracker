@@ -97,7 +97,7 @@ DPD nie podaje, czy konsultanci mówią po angielsku.
 
 ## Śledzenie przesyłki DPD Holandia w Peek
 
-Wklej 14-cyfrowy numer w [Peek](/), który obsługuje ponad 4500 przewoźników. Ponieważ tego formatu używają też inne firmy, Peek pyta najbardziej prawdopodobne na podstawie twojego kraju (regionu telefonu lub lokalizacji w sieci). W Holandii wcześnie pyta DPD Holandia i pokazuje „DPD Netherlands ma tę przesyłkę.”, gdy DPD lokalizuje paczkę w Holandii. Dopóki DPD lokalizuje ją w innym kraju, Peek nie przypisuje jej do DPD Holandia — paczka będąca jeszcze w Niemczech może wyświetlić się jako DPD Niemcy, a Peek śledzi ją stamtąd do Holandii. Jeśli zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej”, stuknij „Zmień” i wybierz DPD Netherlands albo użyj „Zmień przewoźnika” w już dodanej przesyłce.
+Wklej 14-cyfrowy numer w [Peek](/), który obsługuje ponad 5500 przewoźników. Ponieważ tego formatu używają też inne firmy, Peek pyta najbardziej prawdopodobne na podstawie twojego kraju (regionu telefonu lub lokalizacji w sieci). W Holandii wcześnie pyta DPD Holandia i pokazuje „DPD Netherlands ma tę przesyłkę.”, gdy DPD lokalizuje paczkę w Holandii. Dopóki DPD lokalizuje ją w innym kraju, Peek nie przypisuje jej do DPD Holandia — paczka będąca jeszcze w Niemczech może wyświetlić się jako DPD Niemcy, a Peek śledzi ją stamtąd do Holandii. Jeśli zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej”, stuknij „Zmień” i wybierz DPD Netherlands albo użyj „Zmień przewoźnika” w już dodanej przesyłce.
 
 Wklej wyłącznie 14 cyfr: z dodatkowym znakiem na końcu wyszukiwanie Peek pominie DPD Holandia. Link myDPD z `www.dpdgroup.com/nl/` z parametrem `parcelNumber=` też działa i od razu wskazuje DPD Holandia.
 

@@ -56,7 +56,7 @@ Am Zustelltag ergänzt FedEx unter dem Auslieferungs-Scan eventuell ein geplante
 
 ## FedEx-Polen-Paket mit Peek verfolgen
 
-[Peek](/) verfolgt über 4.500 Paketdienste, kann FedEx Polen aber nicht allein an der Form erkennen: 13 Ziffern mit `6` passen auch zu Correos Chile, [Delhivery](carrier:delhivery), Yunda, Korea Post und anderen. Füge die Nummer dennoch ein: Passt die Prüfziffer, fragt Peek bei FedEx Polen nach und zeigt „FedEx Poland hat dieses Paket.“, sobald FedEx das Paket kennt. Kennt es noch niemand oder melden sich mehrere Dienste, wähle FedEx Poland über „Ändern“; die Suche nach `Opek` oder `FedEx Polska` findet ihn ebenfalls. Peek schlägt FedEx Polen nur bei gültiger Prüfziffer vor, du kannst ihn aber auch manuell wählen.
+[Peek](/) verfolgt über 5.500 Paketdienste, kann FedEx Polen aber nicht allein an der Form erkennen: 13 Ziffern mit `6` passen auch zu Correos Chile, [Delhivery](carrier:delhivery), Yunda, Korea Post und anderen. Füge die Nummer dennoch ein: Passt die Prüfziffer, fragt Peek bei FedEx Polen nach und zeigt „FedEx Poland hat dieses Paket.“, sobald FedEx das Paket kennt. Kennt es noch niemand oder melden sich mehrere Dienste, wähle FedEx Poland über „Ändern“; die Suche nach `Opek` oder `FedEx Polska` findet ihn ebenfalls. Peek schlägt FedEx Polen nur bei gültiger Prüfziffer vor, du kannst ihn aber auch manuell wählen.
 
 Ein Link von FedEx’ Inlands-Trackingseite (`fds2tracking.emea.fedex.com` oder `fedex.com`) oder ein `poland.fedex.com`-Link mit `packageId=` öffnet sofort FedEx Polen („Erkannter Paketdienst“).
 

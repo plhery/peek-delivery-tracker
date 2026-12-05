@@ -91,7 +91,7 @@ Paki broneeris HYWL-is müüja, seega küsi oma tellimuse kohta müüjalt – ja
 
 ## Jälgi HYWL pakki Peekiga
 
-[Peek](/) ei saa HYWL-i numbris ainult kuju põhjal kindel olla. Kleebi see siiski sisse: Peek jälgib enam kui 4 500 vedajat. Lisamise ajal küsib Peek HYWL-i jälgimislehelt („Checking tracking services…“) ja näitab „Huiyi Logistics has this parcel.“, kui jälgimisleht numbrit tunneb. Vastasel juhul vajuta „Change“ ja vali Huiyi Logistics jaotisest „Fits this number“ (ka HYWL või 汇一物流 sisestamine leiab selle üles) või kasuta juba lisatud pakil valikut „Change carrier“.
+[Peek](/) ei saa HYWL-i numbris ainult kuju põhjal kindel olla. Kleebi see siiski sisse: Peek jälgib enam kui 5 500 vedajat. Lisamise ajal küsib Peek HYWL-i jälgimislehelt („Checking tracking services…“) ja näitab „Huiyi Logistics has this parcel.“, kui jälgimisleht numbrit tunneb. Vastasel juhul vajuta „Change“ ja vali Huiyi Logistics jaotisest „Fits this number“ (ka HYWL või 汇一物流 sisestamine leiab selle üles) või kasuta juba lisatud pakil valikut „Change carrier“.
 
 Kui lisad TRK-numbri vedajat valimata ja HYWL ei näita seda veel, kuvab Peek „Probably Huiyi Logistics“ ning „Waiting for Huiyi Logistics’s first scan“ ja jätkab küsimist. Nädala pärast palub see sul numbri üle kontrollida või teise vedaja valida.
 

@@ -103,7 +103,7 @@ Iš užsienio rinkite +886 ir praleiskite pirmąjį 0 numeriuose (03) ir (04), k
 
 ## Sekite Chunghwa Post siuntą su Peek
 
-[Peek](/) iškart atpažįsta dvi raides, devynis skaitmenis ir `TW` kaip Chunghwa Post, kai pirmoji raidė yra C, E, L arba R (arba raidės yra FT ar FZ) ir kontrolinis skaitmuo — paskutinis iš devynių — yra teisingas. Esant neteisingam skaitmeniui, Peek jo nelaiko Chunghwa Post: patikrinkite numerį kvite. Veikia ir nuorodos į Chunghwa Post sekimą forma `CSController?MAILNO=`. Peek nepriskiria UH numerio Chunghwa Post pagal formą ir neskaito 14 ar 20 skaitmenų vidinių Chunghwa Post numerių: vis tiek įklijuokite juos, nes Peek seka daugiau nei 4 500 vežėjų.
+[Peek](/) iškart atpažįsta dvi raides, devynis skaitmenis ir `TW` kaip Chunghwa Post, kai pirmoji raidė yra C, E, L arba R (arba raidės yra FT ar FZ) ir kontrolinis skaitmuo — paskutinis iš devynių — yra teisingas. Esant neteisingam skaitmeniui, Peek jo nelaiko Chunghwa Post: patikrinkite numerį kvite. Veikia ir nuorodos į Chunghwa Post sekimą forma `CSController?MAILNO=`. Peek nepriskiria UH numerio Chunghwa Post pagal formą ir neskaito 14 ar 20 skaitmenų vidinių Chunghwa Post numerių: vis tiek įklijuokite juos, nes Peek seka daugiau nei 5 500 vežėjų.
 
 Peek skaito tarptautinį Chunghwa Post sekimą ir rodo kiekvieną nuskaitymą kinų kalba taip, kaip jį užrašė Chunghwa Post, kartu su jį atlikusiu skyriumi (kiniškai užrašytas skyrius nurodomas pagal jo miestą, kai Peek gali jį nustatyti). Jis žino aukščiau esančios lentelės eilučių etapus. Pačios Chunghwa Post nuskaitymus Peek skaito Taivano laiku, o užsienyje atliktus nuskaitymus — juos atlikusio pašto vietos laiku. Chunghwa Post nenurodo numatomos pristatymo datos ar svorio, o pastabas prie kiekvieno nuskaitymo Peek praleidžia.
 

@@ -81,7 +81,7 @@ Numa compra online, contacta primeiro a loja.
 
 ## Seguir uma encomenda CDEK com o Peek
 
-O [Peek](/) segue mais de 4500 transportadoras, mas não consegue confirmar a CDEK apenas pelo formato do número. Cola-o na mesma:
+O [Peek](/) segue mais de 5500 transportadoras, mas não consegue confirmar a CDEK apenas pelo formato do número. Cola-o na mesma:
 
 - **11 dígitos começados por `10`.** O Peek consulta cinco transportadoras compatíveis de cada vez e mostra «A verificar serviços de seguimento…». Se pesquisares da Rússia, Cazaquistão, Bielorrússia ou Sérvia, a CDEK vai primeiro; noutros países, entre as primeiras cinco ou as cinco seguintes. Se a CDEK reconhecer o código, o Peek mostra «CDEK tem esta encomenda.». Se várias o conhecerem, escolhes tu; se ainda nenhuma, aparece «ainda não encontrada · o Peek continua a verificar». Também podes tocar em «Alterar» e escolher CDEK em «Corresponde a este número».
 - **Outro formato (incluindo 10 dígitos).** Toca em «Alterar» e procura CDEK (СДЭК ou SDEK também funcionam).

@@ -91,7 +91,7 @@ Sobre tu pedido, pregunta primero al vendedor: fue quien contrató a Stone3PL, n
 
 [Peek](/) sigue los paquetes de Stone3PL, aunque no puede identificar un número de Stone3PL solo por su forma. Cuando pegas un número compuesto por `S` y 18 dígitos, Peek muestra «Comprobando servicios de seguimiento…» mientras pregunta a Stone3PL. Si Stone3PL tiene el paquete, aparece «Stone3PL tiene este paquete.» y Peek lo sigue allí. Un enlace al rastreador de Stone3PL con un número tras `nums=` nombra a Stone3PL de inmediato («Transportista detectado»).
 
-Con cualquier otro número, pégalo igualmente: Peek sigue a más de 4500 transportistas. Cuando un formato encaja débilmente con algunos transportistas, Peek muestra «Comprobando servicios de seguimiento…» mientras les consulta; un número que no encaja con ningún formato se busca después de añadirlo. Si Peek no identifica el transportista, pulsa «Cambiar» y elige Stone3PL en «Todos los transportistas», o usa «Cambiar transportista» en un paquete ya añadido.
+Con cualquier otro número, pégalo igualmente: Peek sigue a más de 5500 transportistas. Cuando un formato encaja débilmente con algunos transportistas, Peek muestra «Comprobando servicios de seguimiento…» mientras les consulta; un número que no encaja con ningún formato se busca después de añadirlo. Si Peek no identifica el transportista, pulsa «Cambiar» y elige Stone3PL en «Todos los transportistas», o usa «Cambiar transportista» en un paquete ya añadido.
 
 Peek lee el estado general, cada línea con su hora, los países de origen y destino, el servicio de envío, así como la empresa que entrega y su número cuando figuran. Elimina los números de teléfono. Stone3PL no proporciona fecha estimada de entrega, peso, ubicaciones de escaneo ni comprobante de entrega.
 

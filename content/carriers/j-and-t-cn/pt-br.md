@@ -83,7 +83,7 @@ Sobre o pedido em si, fale com o vendedor.
 
 ## Rastrear uma encomenda J&T Express China com o Peek
 
-Só pelo formato o Peek não distingue se um código JT é da J&T China ou da J&T Express no Sudeste Asiático. Cole mesmo assim: o [Peek](/) acompanha mais de 4.500 transportadoras.
+Só pelo formato o Peek não distingue se um código JT é da J&T China ou da J&T Express no Sudeste Asiático. Cole mesmo assim: o [Peek](/) acompanha mais de 5.500 transportadoras.
 
 - **Colado sozinho.** O Peek consulta serviços de rastreamento exibindo "Consultando serviços de rastreamento…". Se eles encontrarem o envio apontando J&T Express China com etapas datadas, o Peek a seleciona sozinho. Se um serviço achar o histórico mas ainda sem confirmar a transportadora, aparece "Histórico de rastreamento encontrado. O Peek confirma a transportadora depois que você salvar." Se nenhum achar ainda, surge "ainda não encontrada · o Peek continua verificando": adicione mesmo assim.
 - **Escolhida por você.** Toque em "Trocar" e selecione J&T Express China em "Compatível com este código", ou busque J&T ou 极兔 em "Todas as transportadoras". Em pacotes já salvos, use "Trocar transportadora" — inclusive se o Peek tiver salvo sob J&T Express.

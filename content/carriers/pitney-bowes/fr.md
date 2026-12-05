@@ -100,7 +100,7 @@ Pitney Bowes achemine le colis pour le vendeur ou la place de marché ; adresse-
 
 ## Suivre un colis Pitney Bowes avec Peek
 
-[Peek](/) reconnaît immédiatement Pitney Bowes à partir d'un numéro UPAA, UPBE ou PBX (« Transporteur détecté ») et interroge son suivi avec ce seul numéro : ni code postal ni compte. Un lien de suivi provenant de trackpb.shipment.co ou parceltracking.pb.com fonctionne aussi. Si tu ne disposes que du numéro du premier transporteur ou de celui de la poste, colle-le tout de même : Peek suit plus de 4 500 transporteurs. Choisir Pitney Bowes avec « Changer » pour un autre format ne sert pas : Peek indique qu'il « n’émet pas de numéros comme celui-ci ».
+[Peek](/) reconnaît immédiatement Pitney Bowes à partir d'un numéro UPAA, UPBE ou PBX (« Transporteur détecté ») et interroge son suivi avec ce seul numéro : ni code postal ni compte. Un lien de suivi provenant de trackpb.shipment.co ou parceltracking.pb.com fonctionne aussi. Si tu ne disposes que du numéro du premier transporteur ou de celui de la poste, colle-le tout de même : Peek suit plus de 5 500 transporteurs. Choisir Pitney Bowes avec « Changer » pour un autre format ne sert pas : Peek indique qu'il « n’émet pas de numéros comme celui-ci ».
 
 Peek affiche le statut, chaque ligne avec son lieu et le poids dans tes unités (le suivi les fournit en livres et en onces). Il écarte le lien et le numéro du transporteur suivant. Le suivi ne fournissant ni date prévue de livraison ni preuve de livraison, Peek n'affiche ni l'une ni l'autre. « Ouvrir le site Pitney Bowes » sur la page du colis ouvre le numéro sur le suivi de Pitney Bowes.
 

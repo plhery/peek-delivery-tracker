@@ -61,7 +61,7 @@ Die Seiten von CVC nennen weder Telefonnummer noch E-Mail oder Filiale: my.e-cvc
 
 ## Ein CVC-Paket mit Peek verfolgen
 
-[Peek](/) unterstützt mehr als 4.500 Paketdienste, darunter CVC, erkennt ein CVC-Paket aber nicht an der Nummer allein. Ein Link zum CVC-Tracking erkennt CVC sofort; mit der Nummer allein wählst du den Dienst selbst:
+[Peek](/) unterstützt mehr als 5.500 Paketdienste, darunter CVC, erkennt ein CVC-Paket aber nicht an der Nummer allein. Ein Link zum CVC-Tracking erkennt CVC sofort; mit der Nummer allein wählst du den Dienst selbst:
 
 1. Füge die Nummer oben ein.
 2. Tippe auf „Ändern“ neben der Paketdienst-Zeile und suche nach CVC. Auch „e-CVC“ oder „Си Ви Си“ findet es (mit „Auch e-CVC“ oder „Auch Си Ви Си“ unter dem Namen), ebenso „Bulgaria“.

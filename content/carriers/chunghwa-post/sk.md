@@ -103,7 +103,7 @@ Zo zahraničia vytočte +886 a vynechajte prvú 0 z čísel (03) a (04), tak ako
 
 ## Sledovanie balíka Chunghwa Post cez Peek
 
-[Peek](/) okamžite rozpozná dve písmená, deväť číslic a `TW` ako Chunghwa Post, keď prvé písmeno je C, E, L alebo R (alebo písmená FT či FZ) a kontrolná číslica, posledná z deviatich, sedí. Pri nesprávnej číslici ho Peek neberie za Chunghwa Post: skontrolujte číslo na podacom lístku. Fungujú aj odkazy na sledovanie Chunghwa Post v tvare `CSController?MAILNO=`. Peek neberie číslo UH podľa tvaru za Chunghwa Post a nečíta 14- ani 20-ciferné vnútroštátne čísla od Chunghwa Post: vložte ich aj tak, keďže Peek sleduje viac než 4 500 dopravcov.
+[Peek](/) okamžite rozpozná dve písmená, deväť číslic a `TW` ako Chunghwa Post, keď prvé písmeno je C, E, L alebo R (alebo písmená FT či FZ) a kontrolná číslica, posledná z deviatich, sedí. Pri nesprávnej číslici ho Peek neberie za Chunghwa Post: skontrolujte číslo na podacom lístku. Fungujú aj odkazy na sledovanie Chunghwa Post v tvare `CSController?MAILNO=`. Peek neberie číslo UH podľa tvaru za Chunghwa Post a nečíta 14- ani 20-ciferné vnútroštátne čísla od Chunghwa Post: vložte ich aj tak, keďže Peek sleduje viac než 5 500 dopravcov.
 
 Peek číta medzinárodné sledovanie Chunghwa Post a zobrazuje každý sken v čínštine, ako ho Chunghwa Post zapísala, s pobočkou, ktorá ho urobila (pobočka zapísaná čínsky je pomenovaná podľa svojho mesta, ak ho Peek vie určiť). Pozná štádiá riadkov v tabuľke vyššie. Vlastné skeny Chunghwa Post číta Peek v taiwanskom čase a skeny urobené v zahraničí v miestnom čase pošty, ktorá ich urobila. Chunghwa Post nedáva očakávaný dátum doručenia ani hmotnosť a Peek vynecháva poznámky pri každom skene.
 

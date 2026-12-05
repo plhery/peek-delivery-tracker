@@ -106,7 +106,7 @@ A JS Express reklamációit a csomagot megrendelő eladó intézi. A rendelésed
 
 ## JS Express csomag követése a Peekkel
 
-A [Peek](/) a formája alapján felismeri a JS Express számot: JSE, két betű, tíz számjegy és YQ, amelyet a katalógusában egyetlen más fuvarozó sem használ, és ez alapján kérdezi meg a JS Express nyomkövetőjét. Ha csak a helyi futár száma van meg, illeszd be azt: a Peek több mint 4500 fuvarozót követ.
+A [Peek](/) a formája alapján felismeri a JS Express számot: JSE, két betű, tíz számjegy és YQ, amelyet a katalógusában egyetlen más fuvarozó sem használ, és ez alapján kérdezi meg a JS Express nyomkövetőjét. Ha csak a helyi futár száma van meg, illeszd be azt: a Peek több mint 5500 fuvarozót követ.
 
 A Peek a JS Express angol oldalának előzményeit mutatja, minden szkennelést a helyével együtt, valamint a célországot, amelyet az az oldal elhagy. A `到达待取` sor „Arrived, awaiting collection” felirattal jelenik meg. A telefonszámokat törli; az átvevő aláíró nevét megtartja. A Peek elhagyja a kézbesítési fotókat és a webáruház rendelési számát, amelyet a JS Express rekordja tartalmazhat. Várható kézbesítésként a JS Express becslésének napját mutatja; amint a csomag kiszállítás alatt áll — beleértve a Straightship `Package will be delivered before 9:00pm` sorát — nem mutat napot, mivel az „Out for delivery” már a mai napot jelenti. A nem szkennelés jellegű sorok nem változtatják meg a státuszt.
 

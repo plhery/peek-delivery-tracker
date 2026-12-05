@@ -93,7 +93,7 @@ Przy zamówieniu ze sklepu zapytaj najpierw sklep, który zamówił przewóz. W 
 
 ## Śledzenie paczki Aras Kargo w Peek
 
-[Peek](/) nie rozpozna Aras Kargo na pewno z samej formy numeru, bo 13 cyfr używają też inni przewoźnicy. Mimo to wklej numer: Peek obsługuje ponad 4500+ przewoźników.
+[Peek](/) nie rozpozna Aras Kargo na pewno z samej formy numeru, bo 13 cyfr używają też inni przewoźnicy. Mimo to wklej numer: Peek obsługuje ponad 5500+ przewoźników.
 
 - **13 cyfr od 60 lub 65.** Peek pyta jednocześnie Aras Kargo oraz innych przewoźników, których może zapytać o ten numer (Ukrposhta przy `6048291736542`, FedEx Poland przy `6548291736542`). W trakcie sprawdzania widzisz „Sprawdzanie usług śledzenia…”. Jeśli przesyłkę potwierdzi tylko Aras Kargo, Peek wyświetli „Aras Kargo ma tę przesyłkę.” i zapisze ją w Aras; jeśli rozpozna ją kilku przewoźników, Peek zapyta, którego wybrać.
 - **Inne 13 cyfr albo brak wyników.** Zmień przewoźnika i wybierz Aras Kargo (wpisz Aras), by Peek odpytał bezpośrednio stronę Aras. W już dodanej paczce również możesz zmienić przewoźnika na jej karcie.

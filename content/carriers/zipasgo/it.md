@@ -63,7 +63,7 @@ Le pagine non mostrano telefono né indirizzo d’ufficio per i destinatari. Ind
 
 ## Tracciare un pacco ZipasGo con Peek
 
-[Peek](/) non riconosce un pacco ZipasGo dal solo numero, perché non gli associa alcuna forma. Incollalo comunque: Peek segue oltre 4.500 corrieri. Se il codice ha la forma di un partner, come UPS, Peek può indicare quel corriere.
+[Peek](/) non riconosce un pacco ZipasGo dal solo numero, perché non gli associa alcuna forma. Incollalo comunque: Peek segue oltre 5.500 corrieri. Se il codice ha la forma di un partner, come UPS, Peek può indicare quel corriere.
 
 Per seguire il pacco come ZipasGo, premi «Cambia» e digita «ZipasGo» in «Cerca un corriere». Anche «Parcel Stars» e «Zipas» lo trovano. Non compare sotto «Compatibili con questo numero». Su un pacco già aggiunto premi «Cambia corriere».
 

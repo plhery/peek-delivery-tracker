@@ -88,7 +88,7 @@ Site-ul este exclusiv în chineză și nu are un canal dedicat destinatarilor di
 
 ## Urmărește un colet Xinghe Freight cu Peek
 
-[Peek](/) recunoaște pe loc codul `GZXH…YQ` (și varianta trunchiată `GZXH…Y`) ca Xinghe Freight cu eticheta „Detected carrier”. Dacă vânzătorul ți-a dat un cod în alt format, lipește-l oricum: Peek urmărește peste 4 500 de curieri. Pentru a selecta Xinghe Freight manual, apasă „Change” și caută Xinghe Freight (sau `星和货运`), ori folosește „Change carrier” pe un colet deja adăugat.
+[Peek](/) recunoaște pe loc codul `GZXH…YQ` (și varianta trunchiată `GZXH…Y`) ca Xinghe Freight cu eticheta „Detected carrier”. Dacă vânzătorul ți-a dat un cod în alt format, lipește-l oricum: Peek urmărește peste 5 500 de curieri. Pentru a selecta Xinghe Freight manual, apasă „Change” și caută Xinghe Freight (sau `星和货运`), ori folosește „Change carrier” pe un colet deja adăugat.
 
 Peek interoghează direct trackerul GZYL, la fel ca formularul de pe site-ul Xinghe. Afișează statusul, fiecare pas cu localitatea lui și țara de destinație când fișa o include. Orele sunt citite la ora Beijingului și convertite la fusul orar al dispozitivului tău („Times are in your time zone:” la finalul istoricului). Peek omite numele, adresa, codurile poștale, greutatea, detaliile de plată, semnătura și dovada livrării și nu afișează o dată estimată de livrare, deoarece trackerul nu oferă una.
 

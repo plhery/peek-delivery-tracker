@@ -96,7 +96,7 @@ DayOnes Tracker nennt weder Telefonnummer noch Chat, Kontaktformular oder Anschr
 
 ## Ein DayOne-Paket mit Peek verfolgen
 
-[Peek](/) erkennt DayOne anhand einer DOT-Nummer mit 16 Ziffern sofort („Erkannter Paketdienst“). Auch ein `dayonetrack.com`-Link mit `trackNo=` funktioniert. Jede andere Nummer fügst du trotzdem einfach ein: Peek verfolgt mehr als 4.500 Paketdienste. Passt das Format zu mehreren Diensten, zeigt Peek beim Prüfen „Tracking-Dienste werden geprüft…“. Nennt Peek für deine Nummer nicht DayOne, tippe auf „Ändern“ und wähle DayOne unter „Alle Paketdienste“ (auch die Suche nach „Day One“ findet es), oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket.
+[Peek](/) erkennt DayOne anhand einer DOT-Nummer mit 16 Ziffern sofort („Erkannter Paketdienst“). Auch ein `dayonetrack.com`-Link mit `trackNo=` funktioniert. Jede andere Nummer fügst du trotzdem einfach ein: Peek verfolgt mehr als 5.500 Paketdienste. Passt das Format zu mehreren Diensten, zeigt Peek beim Prüfen „Tracking-Dienste werden geprüft…“. Nennt Peek für deine Nummer nicht DayOne, tippe auf „Ändern“ und wähle DayOne unter „Alle Paketdienste“ (auch die Suche nach „Day One“ findet es), oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket.
 
 Bei `DOT0`- und `DOT1`-Nummern gleichermaßen liest Peek direkt DayOnes eigenen Tracker aus: Status, jeden Scan mit Ort, Zielland und Zustellzeit.
 

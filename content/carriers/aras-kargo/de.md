@@ -93,7 +93,7 @@ Bei Onlinebestellungen frage zuerst den Shop als Auftraggeber. In Peek nennt der
 
 ## Aras Kargo Paket mit Peek verfolgen
 
-[Peek](/) kann eine Nummer von Aras Kargo nicht allein an der Form sicher erkennen, weil auch andere Dienste 13 Ziffern verwenden. Füge sie trotzdem ein: Peek unterstützt über 4500+ Paketdienste.
+[Peek](/) kann eine Nummer von Aras Kargo nicht allein an der Form sicher erkennen, weil auch andere Dienste 13 Ziffern verwenden. Füge sie trotzdem ein: Peek unterstützt über 5500+ Paketdienste.
 
 - **13 Ziffern ab 60 oder 65.** Peek fragt Aras Kargo gleichzeitig mit den anderen Paketdiensten an, die es zu dieser Nummer fragen kann (Ukrposhta bei `6048291736542`, FedEx Poland bei `6548291736542`). Währenddessen erscheint „Tracking-Dienste werden geprüft…“. Bestätigt nur Aras Kargo das Paket, meldet Peek „Aras Kargo hat dieses Paket.“ und legt es dort ab; kennen es mehrere Dienste, fragt Peek nach dem richtigen.
 - **Andere 13 Ziffern oder noch nicht gefunden.** Wechsle den Paketdienst und wähle Aras Kargo (tippe Aras), damit Peek direkt das Aras-Tracking abfragt. Auch bei einem bereits gespeicherten Paket kannst du den Paketdienst wechseln.

@@ -77,7 +77,7 @@ Ten preparado tu número de pedido al llamar o escribir.
 
 ## Seguir un envío de Jet Express con Peek
 
-[Peek](/) no puede reconocer un envío de Jet Express solo por el número: Jet Express no publica formato y el catálogo de Peek no le asocia ninguno, de modo que Jet Express nunca aparece en «Encaja con este número». Pega el número igualmente: Peek sigue más de 4.500 transportistas. Luego elige Jet Express con «Cambiar» (en un paquete ya añadido, «Cambiar transportista»). Escribir «Jet Express OÜ» o «Estonia» también lo encuentra; «kuller» no.
+[Peek](/) no puede reconocer un envío de Jet Express solo por el número: Jet Express no publica formato y el catálogo de Peek no le asocia ninguno, de modo que Jet Express nunca aparece en «Encaja con este número». Pega el número igualmente: Peek sigue más de 5.500 transportistas. Luego elige Jet Express con «Cambiar» (en un paquete ya añadido, «Cambiar transportista»). Escribir «Jet Express OÜ» o «Estonia» también lo encuentra; «kuller» no.
 
 Un enlace es más rápido: pega un enlace Track & Trace de portal.kuller.ee que empiece por `https://portal.kuller.ee/opter/TT?keyword=` y termine con el número (con o sin `https://`), y Peek extraerá el número y asignará Jet Express al instante. Un enlace sin `keyword=` no contiene ningún número para Peek. Un número de solo seis cifras, escrito o en un enlace, muestra primero «Parece un código de recogida»: al elegir Jet Express con «Cambiar», Peek lo acepta como número de seguimiento.
 

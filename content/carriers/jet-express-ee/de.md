@@ -77,7 +77,7 @@ Halte beim Anrufen oder Schreiben deine Auftragsnummer bereit.
 
 ## Eine Jet Express-Sendung mit Peek verfolgen
 
-[Peek](/) kann eine Jet-Express-Sendung nicht an der Nummer allein erkennen: Jet Express veröffentlicht kein Format, und Peeks Katalog verknüpft keines mit ihm, sodass Jet Express nie unter „Passt zu dieser Nummer“ erscheint. Füge die Nummer trotzdem ein: Peek unterstützt mehr als 4.500 Paketdienste. Wähle anschließend Jet Express über „Ändern“ (bei einem bereits hinzugefügten Paket über „Paketdienst ändern“). Auch „Jet Express OÜ“ oder „Estonia“ finden ihn; „kuller“ nicht.
+[Peek](/) kann eine Jet-Express-Sendung nicht an der Nummer allein erkennen: Jet Express veröffentlicht kein Format, und Peeks Katalog verknüpft keines mit ihm, sodass Jet Express nie unter „Passt zu dieser Nummer“ erscheint. Füge die Nummer trotzdem ein: Peek unterstützt mehr als 5.500 Paketdienste. Wähle anschließend Jet Express über „Ändern“ (bei einem bereits hinzugefügten Paket über „Paketdienst ändern“). Auch „Jet Express OÜ“ oder „Estonia“ finden ihn; „kuller“ nicht.
 
 Schneller geht ein Tracking-Link: Füge einen Track-&-Trace-Link von portal.kuller.ee ein, der mit `https://portal.kuller.ee/opter/TT?keyword=` beginnt und mit der Nummer endet (mit oder ohne `https://`), und Peek liest die Nummer aus und wählt sofort Jet Express. Ein Link ohne `keyword=` enthält für Peek keine Nummer. Eine allein stehende sechsstellige Nummer (eingetippt oder im Link) zeigt zuerst „Das sieht nach einem Abholcode aus“: sobald du Jet Express über „Ändern“ wählst, akzeptiert Peek sie als Sendungsnummer.
 

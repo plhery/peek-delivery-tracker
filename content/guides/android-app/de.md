@@ -9,7 +9,7 @@ updated: 2026-11-30
 
 Peek für Android gibt es bei [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), außerdem in Peeks eigener F-Droid-Paketquelle und auf GitHub. Es braucht Android 12 oder neuer und kein Konto, und es bringt ein Widget „Pakete“ auf deinen Startbildschirm und „Zu Peek hinzufügen“ in dein Teilen-Menü.
 
-Es verfolgt Pakete von mehr als 4500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
+Es verfolgt Pakete von mehr als 5500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
 
 ## Gibt es Peek bei Google Play?
 

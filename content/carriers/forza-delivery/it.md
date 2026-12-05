@@ -82,7 +82,7 @@ L’intestazione del sito Forza indica dal lunedì al sabato, dalle 7:00 alle 19
 
 ## Tracciare un pacco Forza Delivery con Peek
 
-[Peek](/) non identifica Forza dalla sola guía `FD`. Incollala comunque: Peek segue oltre 4.500 corrieri. Per `FD` con sei fino a otto cifre, Peek interroga i corrieri compatibili, tra cui Forza, e mostra «Forza Delivery Express ha questo pacco.» appena il tracker Forza conosce la guía. Un link rastreo.forzadelivery.com contenente la guía viene assegnato subito a Forza («Corriere rilevato»).
+[Peek](/) non identifica Forza dalla sola guía `FD`. Incollala comunque: Peek segue oltre 5.500 corrieri. Per `FD` con sei fino a otto cifre, Peek interroga i corrieri compatibili, tra cui Forza, e mostra «Forza Delivery Express ha questo pacco.» appena il tracker Forza conosce la guía. Un link rastreo.forzadelivery.com contenente la guía viene assegnato subito a Forza («Corriere rilevato»).
 
 Se Peek non lo trova ancora, premi «Cambia» e scegli Forza Delivery Express in «Compatibili con questo numero», oppure in «Tutti i corrieri» per una guía a nove cifre (cercare «Forza» lo trova). Su un pacco già aggiunto usa «Cambia corriere». Se scegli Forza per un codice che non è `FD` e sei fino a nove cifre, Peek segnala che Forza «non emette numeri come questo»: controlla il codice.
 

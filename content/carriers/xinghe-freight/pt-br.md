@@ -88,7 +88,7 @@ O site não traz canais para destinatários no exterior: o formulário de contat
 
 ## Rastrear uma encomenda Xinghe Freight com o Peek
 
-O [Peek](/) identifica a Xinghe Freight na hora para códigos GZXH…YQ, exibindo "Transportadora detectada". Se o vendedor informou um código de outro formato, cole-o mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Para selecionar a Xinghe manualmente, toque em "Trocar" e busque Xinghe Freight (digitar 星和货运 também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada.
+O [Peek](/) identifica a Xinghe Freight na hora para códigos GZXH…YQ, exibindo "Transportadora detectada". Se o vendedor informou um código de outro formato, cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Para selecionar a Xinghe manualmente, toque em "Trocar" e busque Xinghe Freight (digitar 星和货运 também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada.
 
 O Peek consulta o rastreador da GZYL, assim como o campo de busca da própria Xinghe. Ele exibe o status, cada etapa com sua localidade e o país de destino quando consta no registro. Os horários são lidos no horário de Pequim e mostrados no fuso horário do seu aparelho. O Peek omite nomes, endereços, códigos postais, peso, dados de pagamento, assinatura e comprovante de entrega que o registro possa conter, e não mostra previsão de entrega porque o rastreador não informa nenhuma.
 

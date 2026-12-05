@@ -60,7 +60,7 @@ Contatti pubblicati nei [Termini e condizioni](https://www.jtexpress.mx/informat
 
 ## Tracciare un pacco J&T Express Mexico con Peek
 
-[Peek](/) riconosce automaticamente ogni codice `JMX` + 12 cifre (`JMX482917364058`, cifre inventate) come J&T Express Mexico («Corriere rilevato»), oltre ai link incollati `jtexpress.mx/trajectoryQuery?waybillNo=`. Se devi scegliere J&T Express Mexico manualmente, tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda del pacco (funziona anche cercando «J&T Express México» o «JT Express Mexico»; Peek segue oltre 4.500 corrieri).
+[Peek](/) riconosce automaticamente ogni codice `JMX` + 12 cifre (`JMX482917364058`, cifre inventate) come J&T Express Mexico («Corriere rilevato»), oltre ai link incollati `jtexpress.mx/trajectoryQuery?waybillNo=`. Se devi scegliere J&T Express Mexico manualmente, tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda del pacco (funziona anche cercando «J&T Express México» o «JT Express Mexico»; Peek segue oltre 5.500 corrieri).
 
 Peek mostra il campo facoltativo «Ultime 4 cifre del numero di telefono», con la nota «J&T Express Mexico mostra le scansioni solo con le ultime 4 cifre del telefono del destinatario o del mittente. Restano con questo pacco e vanno solo a J&T Express Mexico.» J&T rifiuta cifre non abbinate alla spedizione. Senza quelle cifre, Peek segue il pacco tramite servizi di tracking e nella pagina compare «J&T Express Mexico mostra le scansioni con le ultime 4 cifre del telefono del destinatario o del mittente.»
 

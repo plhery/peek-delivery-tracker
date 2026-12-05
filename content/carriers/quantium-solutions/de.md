@@ -96,7 +96,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Shop: Er hat die Lieferung 
 
 ## Ein Quantium Solutions Paket mit Peek verfolgen
 
-[Peek](/) erkennt eine Quantium-Nummer nicht allein an ihrer Form. Füge sie trotzdem ein: Peek verfolgt über 4500 Paketdienste. Bei zehn Ziffern fragt Peek die passenden Paketdienste und danach Tracking-Dienste an („Tracking-Dienste werden geprüft…“). Bei einer Nummer im Postformat mit `SG` oder `TH` am Ende und gültiger Prüfziffer nennt es Singapore Post oder Thailand Post („Erkannter Paketdienst“). Um Quantiums eigene Zeilen zu sehen, tippe auf „Ändern“ und wähle Quantium Solutions; bei einem schon hinzugefügten Paket nutze „Paketdienst ändern“. Wählst du Quantium für eine andere Nummernform, meldet Peek „vergibt keine Nummern wie diese“.
+[Peek](/) erkennt eine Quantium-Nummer nicht allein an ihrer Form. Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Bei zehn Ziffern fragt Peek die passenden Paketdienste und danach Tracking-Dienste an („Tracking-Dienste werden geprüft…“). Bei einer Nummer im Postformat mit `SG` oder `TH` am Ende und gültiger Prüfziffer nennt es Singapore Post oder Thailand Post („Erkannter Paketdienst“). Um Quantiums eigene Zeilen zu sehen, tippe auf „Ändern“ und wähle Quantium Solutions; bei einem schon hinzugefügten Paket nutze „Paketdienst ändern“. Wählst du Quantium für eine andere Nummernform, meldet Peek „vergibt keine Nummern wie diese“.
 
 Ein Link zum Quantium-Tracker mit `trackno=` funktioniert ebenfalls: Peek übernimmt die Nummer und nennt Quantium Solutions sofort.
 

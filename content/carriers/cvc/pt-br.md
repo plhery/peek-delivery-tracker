@@ -61,7 +61,7 @@ Os sites da própria CVC não listam telefone, e-mail nem endereço de agência:
 
 ## Acompanhe sua encomenda CVC no Peek
 
-O [Peek](/) acompanha mais de 4.500 transportadoras — entre elas a CVC — mas não identifica um pacote CVC somente pelo número. Um link do rastreador da CVC identifica a transportadora imediatamente; se tiver apenas o código, escolha a transportadora você mesmo:
+O [Peek](/) acompanha mais de 5.500 transportadoras — entre elas a CVC — mas não identifica um pacote CVC somente pelo número. Um link do rastreador da CVC identifica a transportadora imediatamente; se tiver apenas o código, escolha a transportadora você mesmo:
 
 1. Cole o código na caixa acima.
 2. Toque em "Trocar" ao lado da linha da transportadora e busque por CVC. Buscar "e-CVC" ou "Си Ви Си" também encontra a CVC, com "Também chamada de e-CVC" ou "Também chamada de Си Ви Си" abaixo do nome; "Bulgaria" também.

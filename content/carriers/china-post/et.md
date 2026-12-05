@@ -92,7 +92,7 @@ China Post ei ütle, mis keeli seal räägitakse. Ametlik järelepärimine peab 
 
 ## China Posti paki jälgimine Peekiga
 
-[Peek](/) tunneb kaks tähte, üheksa numbrit ja `CN`-i kohe ära China Postina, kui kontrollnumber on õige, välja arvatud juhul, kui see algab YY-ga: need on YYposti numbrid. Vale kontrollnumbriga ei pea Peek seda China Postiks, ja kui valid China Posti, ütleb ta, et China Post „doesn’t issue numbers like this one“: kontrolli numbrit poe e-kirjast. Ka 11-kohaline ZS-, ZC- või ZA-number tuntakse kohe ära China Postina. Kleebi mis tahes muu number siiski: Peek jälgib enam kui 4500 vedajat. Kui ta valib vale vedaja, vali China Post nupuga „Change“.
+[Peek](/) tunneb kaks tähte, üheksa numbrit ja `CN`-i kohe ära China Postina, kui kontrollnumber on õige, välja arvatud juhul, kui see algab YY-ga: need on YYposti numbrid. Vale kontrollnumbriga ei pea Peek seda China Postiks, ja kui valid China Posti, ütleb ta, et China Post „doesn’t issue numbers like this one“: kontrolli numbrit poe e-kirjast. Ka 11-kohaline ZS-, ZC- või ZA-number tuntakse kohe ära China Postina. Kleebi mis tahes muu number siiski: Peek jälgib enam kui 5500 vedajat. Kui ta valib vale vedaja, vali China Post nupuga „Change“.
 
 Peek loeb China Posti enda jälgimist. Kui China Post küsib telefoninumbri numbreid, proovib Peek selle asemel avalikku eelvaadet lehel ems.com.cn; Peek ei küsi neid sinult kunagi. Kui ka eelvaade keeldub ja ühelgi jälgimisteenusel pakki pole, ütleb Peek, et vaja on lisateavet: otsi numbrit China Posti lehel nelja numbriga. China Post annab külastajatele ainult kolm uusimat skänni, nii et Peek lisab vastuvõtmiskuupäeva, kui China Post selle annab, ja võtab täielikuma ajaloo jälgimisteenustest, kui mõnel see olemas on.
 

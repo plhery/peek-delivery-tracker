@@ -103,7 +103,7 @@ Välismaalt helistades vali +886 ja jäta numbritest (03) ja (04) esimene 0 ära
 
 ## Jälgi Chunghwa Posti pakki Peekiga
 
-[Peek](/) tunneb kaks tähte, üheksa numbrit ja `TW` kohe ära Chunghwa Postina, kui esimene täht on C, E, L või R (või tähed on FT või FZ) ja kontrollnumber, viimane üheksast, on õige. Vale numbriga ei pea Peek seda Chunghwa Postiks: kontrolli numbrit kviitungil. Töötavad ka lingid Chunghwa Posti jälgijale kujul `CSController?MAILNO=`. Peek ei pea UH-numbrit kuju põhjal Chunghwa Postiks ega loe Chunghwa Posti 14- ega 20-kohalisi riigisiseseid numbreid: kleebi need siiski, sest Peek jälgib enam kui 4 500 vedajat.
+[Peek](/) tunneb kaks tähte, üheksa numbrit ja `TW` kohe ära Chunghwa Postina, kui esimene täht on C, E, L või R (või tähed on FT või FZ) ja kontrollnumber, viimane üheksast, on õige. Vale numbriga ei pea Peek seda Chunghwa Postiks: kontrolli numbrit kviitungil. Töötavad ka lingid Chunghwa Posti jälgijale kujul `CSController?MAILNO=`. Peek ei pea UH-numbrit kuju põhjal Chunghwa Postiks ega loe Chunghwa Posti 14- ega 20-kohalisi riigisiseseid numbreid: kleebi need siiski, sest Peek jälgib enam kui 5 500 vedajat.
 
 Peek loeb Chunghwa Posti rahvusvahelist jälgijat ja näitab iga skanni hiina keeles nii, nagu Chunghwa Post selle kirjutas, koos selle teinud kontoriga (hiina keeles kirjutatud kontorit nimetatakse selle linna järgi, kui Peek suudab selle paigutada). See tunneb ülaloleva tabeli ridade etappe. Chunghwa Posti enda skanne loeb Peek Taiwani aja järgi ja välismaal tehtud skanne need teinud posti kohaliku aja järgi. Chunghwa Post ei anna eeldatavat tarnekuupäeva ega kaalu ning Peek jätab iga skanni kõrval olevad märkused välja.
 

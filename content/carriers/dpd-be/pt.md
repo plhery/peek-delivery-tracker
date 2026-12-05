@@ -96,7 +96,7 @@ Cola o número de 14 dígitos no [Peek](/). Outras transportadoras usam este for
 
 Vês «DPD Belgium tem esta encomenda.» quando a DPD regista a encomenda sob a DPD Belgium, como acontece em envios de clientes DPD na Bélgica. Uma encomenda enviada pela DPD noutro país não é assumida como da DPD Belgium mesmo depois de chegar à Bélgica: por exemplo, uma encomenda de uma loja alemã pode aparecer sob DPD Germany enquanto ainda está na Alemanha, e o Peek acompanha-a a partir daí até à Bélgica.
 
-Se vires «ainda não encontrada · o Peek continua a verificar», prime «Alterar» e escolhe DPD Belgium, ou usa «Alterar transportadora» numa encomenda já adicionada. Escolhida manualmente, a DPD Belgium segue a encomenda qualquer que tenha sido a filial DPD de origem. Cola-a na mesma: o Peek segue mais de 4500 transportadoras.
+Se vires «ainda não encontrada · o Peek continua a verificar», prime «Alterar» e escolhe DPD Belgium, ou usa «Alterar transportadora» numa encomenda já adicionada. Escolhida manualmente, a DPD Belgium segue a encomenda qualquer que tenha sido a filial DPD de origem. Cola-a na mesma: o Peek segue mais de 5500 transportadoras.
 
 Cola apenas os 14 dígitos: com um caráter extra a seguir, a verificação automática exclui a DPD Belgium. Uma ligação myDPD de www.dpdgroup.com/be/ ou dpd.com/be/ com `parcelNumber=` também funciona e identifica logo a DPD Belgium.
 

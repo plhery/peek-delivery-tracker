@@ -96,7 +96,7 @@ Il tracker di DayOne non fornisce telefono, chat, modulo di contatto né indiriz
 
 ## Tracciare un pacco DayOne con Peek
 
-[Peek](/) identifica subito DayOne da un codice DOT di 16 cifre («Corriere rilevato»). Funziona anche un link `dayonetrack.com` con `trackNo=`. Per qualsiasi altro codice incollalo comunque: Peek segue oltre 4.500 corrieri. Quando il formato corrisponde a più corrieri, Peek mostra «Verifica dei servizi di tracciamento…» durante la ricerca. Se Peek non nomina DayOne per il tuo codice, tocca «Cambia» e scegli DayOne sotto «Tutti i corrieri» (lo trova anche cercando «Day One»), oppure usa «Cambia corriere» su un pacco già aggiunto.
+[Peek](/) identifica subito DayOne da un codice DOT di 16 cifre («Corriere rilevato»). Funziona anche un link `dayonetrack.com` con `trackNo=`. Per qualsiasi altro codice incollalo comunque: Peek segue oltre 5.500 corrieri. Quando il formato corrisponde a più corrieri, Peek mostra «Verifica dei servizi di tracciamento…» durante la ricerca. Se Peek non nomina DayOne per il tuo codice, tocca «Cambia» e scegli DayOne sotto «Tutti i corrieri» (lo trova anche cercando «Day One»), oppure usa «Cambia corriere» su un pacco già aggiunto.
 
 Peek legge direttamente il tracker di DayOne sia per i codici `DOT0` sia per i codici `DOT1`: stato, ogni scansione con il luogo, paese di destinazione e ora di consegna.
 

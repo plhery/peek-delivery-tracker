@@ -89,7 +89,7 @@ Pri objednávke z obchodu sa najskôr obráťte na obchod: doručenie objednal o
 
 ## Sledujte balík ePost Global s Peekom
 
-[Peek](/) okamžite určí ePost Global podľa EPG a 10 až 15 číslic ("Detected carrier") a pýta sa sledovania ePost Global iba podľa tohto čísla: netreba PSČ ani účet. Funguje aj sledovací odkaz zo sledovania ePost Global alebo z PPX Track: Peek si z neho vezme číslo, prvé v prípade, že ich odkaz obsahuje viac. Ak máte len číslo partnera, aj tak ho vložte: Peek sleduje viac ako 4 500 dopravcov.
+[Peek](/) okamžite určí ePost Global podľa EPG a 10 až 15 číslic ("Detected carrier") a pýta sa sledovania ePost Global iba podľa tohto čísla: netreba PSČ ani účet. Funguje aj sledovací odkaz zo sledovania ePost Global alebo z PPX Track: Peek si z neho vezme číslo, prvé v prípade, že ich odkaz obsahuje viac. Ak máte len číslo partnera, aj tak ho vložte: Peek sleduje viac ako 5 500 dopravcov.
 
 Peek zobrazuje stav, každý riadok s miestom, cieľovú krajinu a partnera s jeho číslom, keď ich ePost Global poskytne. Vynecháva indikátor postupu sledovania, PSČ a čísla leteckých nákladných listov. Sledovanie ePost Global neposkytuje očakávaný dátum doručenia, hmotnosť ani potvrdenie o doručení, takže ich Peek tiež nezobrazuje. Odkaz na stránke balíka "Open the ePost Global website" otvorí číslo v sledovaní ePost Global.
 

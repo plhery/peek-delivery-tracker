@@ -83,7 +83,7 @@ Para uma encomenda, ligue para o terminal da cidade de origem ou destino e indiq
 
 ## Seguir uma encomenda Siuntos autobusais com o Peek
 
-O [Peek](/) não reconhece uma encomenda Siuntos autobusais pelo número, pois não conhece nenhum formato próprio para este serviço. Cole o número na mesma: o Peek segue mais de 4 500 transportadoras. Ao adicioná-la, o Peek pode consultar serviços de seguimento ou transportadoras com números do mesmo formato («A verificar serviços de seguimento…»). Isso não significa que transportem a sua encomenda.
+O [Peek](/) não reconhece uma encomenda Siuntos autobusais pelo número, pois não conhece nenhum formato próprio para este serviço. Cole o número na mesma: o Peek segue mais de 5 500 transportadoras. Ao adicioná-la, o Peek pode consultar serviços de seguimento ou transportadoras com números do mesmo formato («A verificar serviços de seguimento…»). Isso não significa que transportem a sua encomenda.
 
 Para a acompanhar como Siuntos autobusais, carregue em «Alterar» e escreva «Siuntos autobusais» em «Pesquisar transportadoras». «Kautra» também encontra o resultado. Não aparece em «Corresponde a este número». Numa encomenda já adicionada, carregue em «Alterar transportadora». Uma ligação de siuntosautobusais.lt não ajuda: o seguimento ali recebe o número num formulário, pelo que o endereço não inclui o número e o Peek não consegue lê-lo.
 

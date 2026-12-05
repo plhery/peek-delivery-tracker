@@ -78,7 +78,7 @@ euShipments 列出的联系方式如下：
 
 ## 使用 Peek 追踪 euShipments 包裹
 
-[Peek](/) 无法仅凭格式识别 euShipments 单号：Peek 没有为 euShipments 设置单号规则，且 8 位数字与其他多家快递存在弱匹配。照样粘贴即可：Peek 跟踪 4,500 多家快递公司。粘贴后请点“更换”并选择“euShipments”，或对已添加的包裹使用“更换快递公司”。
+[Peek](/) 无法仅凭格式识别 euShipments 单号：Peek 没有为 euShipments 设置单号规则，且 8 位数字与其他多家快递存在弱匹配。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。粘贴后请点“更换”并选择“euShipments”，或对已添加的包裹使用“更换快递公司”。
 
 Peek 会直接读取 euShipments 查询页，展示当前阶段、轨迹历史以及仓库和枢纽记录的地点（枢纽附带国家代码）。Peek 保留 euShipments 的英文状态，不展示“Tracking Information”中当地快递的原文。如果“Tracking Link:”指向 Peek 能跟进的快递公司（例如 [Econt](carrier:econt)、Sameday、FAN Courier、[Packeta](carrier:packeta)、Slovenská pošta 或 Geniki Taxydromiki）且链接中带有对方单号，Peek 会显示“由……派送”，并在单号不同时列出对方单号。当该当地快递仅收到预报而尚无自身扫描时，则显示“…… 已收到预报，尚未收到包裹”。Peek 会向该快递查询，一旦对方轨迹中出现带日期且不早于 euShipments 最新记录的进展，便切换为跟进该快递并保留 euShipments 之前的记录；否则继续展示 euShipments 轨迹。
 

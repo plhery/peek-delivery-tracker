@@ -110,7 +110,7 @@ Il sito è solo in cinese e non menziona assistenza in inglese.
 
 [Peek](/) identifica subito TSJY da un codice `TSJY…CN` o `CFJY…CN` («Corriere rilevato»): nessun altro corriere seguito da Peek usa questo formato. Funziona anche un link alla pagina risultati TSJY con un codice TSJY dopo `nos=`; se ce ne sono più d’uno, Peek prende il primo. Un link TSJY che contiene il codice della linea o un numero fuori formato non viene registrato sotto TSJY: Peek lo legge da solo, come se lo avessi incollato.
 
-Per qualunque altro numero, incollalo comunque: Peek segue oltre 4.500 corrieri. Se il formato corrisponde a più corrieri, Peek mostra «Verifica dei servizi di tracciamento…» durante la ricerca; se non corrisponde a nessuno, lo cerca dopo l’aggiunta. Se Peek non nomina il corriere, tocca «Cambia» e sceglilo sotto «Tutti i corrieri», oppure usa «Cambia corriere» in seguito. Se scegli TSJY per un altro codice, Peek indica che TSJY «non emette numeri come questo».
+Per qualunque altro numero, incollalo comunque: Peek segue oltre 5.500 corrieri. Se il formato corrisponde a più corrieri, Peek mostra «Verifica dei servizi di tracciamento…» durante la ricerca; se non corrisponde a nessuno, lo cerca dopo l’aggiunta. Se Peek non nomina il corriere, tocca «Cambia» e sceglilo sotto «Tutti i corrieri», oppure usa «Cambia corriere» in seguito. Se scegli TSJY per un altro codice, Peek indica che TSJY «non emette numeri come questo».
 
 Peek legge il tracker di TSJY: ogni riga con luogo e ora. Omette origine, paese di destinazione e nome della linea. TSJY non fornisce data di consegna, peso, codice di ritiro né firmatario. Lo stato in Peek segue la riga più recente che comprende.
 

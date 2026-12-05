@@ -79,7 +79,7 @@ Cette page n’indique aucun numéro de téléphone : Peek ne cite que les conta
 
 ## Suivre un colis STO Express avec Peek
 
-La forme seule d’un numéro STO ne suffit pas à prouver qu’il s’agit de STO. Colle-le tout de même : [Peek](/) suit plus de 4 500 transporteurs.
+La forme seule d’un numéro STO ne suffit pas à prouver qu’il s’agit de STO. Colle-le tout de même : [Peek](/) suit plus de 5 500 transporteurs.
 
 Pour un numéro en `77` de 15 chiffres, Peek interroge aussitôt STO Express et BRT tout en affichant « Vérification des services de suivi… ». Si STO a le colis, la ligne sous le numéro affiche « STO Express a ce colis. » et Peek l’enregistre sous STO. Sinon, il indique « pas encore trouvé · Peek continue de vérifier ». Ajoute-le quand même : le colis affiche « Probablement STO Express » et « En attente du premier scan de STO Express », et Peek continue d’interroger STO. Après une semaine sans rien, il te demande de vérifier le numéro auprès de l’expéditeur ou de choisir un autre transporteur.
 

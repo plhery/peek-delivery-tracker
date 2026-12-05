@@ -75,7 +75,7 @@ Za narudžbu iz internetske trgovine prvo kontaktirajte trgovinu koja je ugovori
 
 ## Praćenje paketa Pošte Rusije u Peeku
 
-[Peek](/) ne može biti siguran da broj pripada Pošti Rusije samo po obliku. Svejedno ga zalijepite: Peek prati više od 4 500 prijevoznika. Tijekom dodavanja prikazuje „Checking tracking services…“.
+[Peek](/) ne može biti siguran da broj pripada Pošti Rusije samo po obliku. Svejedno ga zalijepite: Peek prati više od 5 500 prijevoznika. Tijekom dodavanja prikazuje „Checking tracking services…“.
 
 - **14 znamenki koje počinju s `80`, s valjanom kontrolnom znamenkom.** Peek pita sustav Pošte Rusije zajedno s DPD-om i drugim prijevoznicima čiji brojevi odgovaraju obliku. Ako ga ima samo Russian Post, Peek prikazuje „Russian Post has this parcel.“ i vodi ga ondje. Inače pritisnite „Change“: Russian Post nalazi se pod „Fits this number“ zajedno s DPD-om i ostalim odgovarajućim prijevoznicima, s onima iz vaše zemlje na vrhu. Na već dodanom paketu upotrijebite „Change carrier“.
 - **Broj s nastavkom `RU`.** Ako počinje s `C`, `E`, `L` ili `R` i ima ispravnu kontrolnu znamenku, Peek odmah navodi Russian Post. Drugi `RU` broj s ispravnom kontrolnom znamenkom prikazuje se kao „Unknown postal carrier“: pritisnite „Change“ (ili kasnije „Change carrier“) i odaberite Russian Post (pretraga `Почта России` također ga pronalazi). U oba slučaja Peek može pratiti paket do pošte u vašoj zemlji (dolje).

@@ -81,7 +81,7 @@ Auf der [Kundenservice-Seite von GLS US](https://gls-group.com/US/en/support/cus
 
 **Eine SH-Nummer.** Füge sie oben ein. Während Peek GLS US fragt, steht in der Zeile „Tracking-Dienste werden geprüft…“. Kennt GLS US sie, nennt die Zeile GLS US mit „hat dieses Paket“ und legt es dort ab. Kennt GLS US sie noch nicht, erscheint „noch nicht gefunden · Peek prüft weiter“. Füge es trotzdem hinzu: Bis zum ersten Scan zeigt es „Wahrscheinlich GLS US“.
 
-**Eine andere Nummer.** Füge sie trotzdem ein: Peek verfolgt über 4500 Paketdienste. Wähle GLS US dann selbst:
+**Eine andere Nummer.** Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Wähle GLS US dann selbst:
 
 1. Tippe neben der Paketdienst-Zeile auf „Ändern“ und suche nach GLS US (auch „GSO“, „Golden State Overnight“, „General Logistics Systems US“ oder „United States“ finden es).
 2. Wähle GLS US: Die Zeile zeigt nun „Von dir gewählt“. Starte das Tracking.

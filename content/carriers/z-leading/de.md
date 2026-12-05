@@ -59,7 +59,7 @@ Z-Leading nennt kein Büro und keinen Kontakt für Empfänger außerhalb Chinas.
 
 ## Eine Z-Leading-Sendung mit Peek verfolgen
 
-[Peek](/) kann eine Z-Leading-Sendung nicht an der Nummer allein erkennen: Das `ZL`-Muster oben ist nur eine schwache Übereinstimmung, sodass Peek Z-Leading nicht von selbst auswählt, obwohl „Ändern“ Z-Leading unter „Passt zu dieser Nummer“ aufführt. Füge sie trotzdem ein: Peek unterstützt mehr als 4.500 Paketdienste. Eine gültige UPS-Nummer erkennt Peek sofort; bei zehn oder zwölf Ziffern fragt es passende Dienste – darunter DHL Express und FedEx – und folgt dem Dienst, der das Paket kennt, direkt.
+[Peek](/) kann eine Z-Leading-Sendung nicht an der Nummer allein erkennen: Das `ZL`-Muster oben ist nur eine schwache Übereinstimmung, sodass Peek Z-Leading nicht von selbst auswählt, obwohl „Ändern“ Z-Leading unter „Passt zu dieser Nummer“ aufführt. Füge sie trotzdem ein: Peek unterstützt mehr als 5.500 Paketdienste. Eine gültige UPS-Nummer erkennt Peek sofort; bei zehn oder zwölf Ziffern fragt es passende Dienste – darunter DHL Express und FedEx – und folgt dem Dienst, der das Paket kennt, direkt.
 
 Bei allen anderen Nummern fragt Peek beim Hinzufügen Tracking-Dienste ab („Tracking-Dienste werden geprüft…“). Nennen diese Zhongling oder Z-Leading und zeigen Bewegung, benennt Peek Z-Leading. Andernfalls wähle Z-Leading über „Ändern“ – auch die Suche nach „Zhongling“ oder „中领国际“ findet es. Kennt noch kein Dienst die Nummer, steht dort „Bei den Tracking-Diensten noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“
 

@@ -124,7 +124,7 @@ Savā vietnē ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) HuaHan norāda pa
 
 ## Izseko HuaHan sūtījumu ar Peek
 
-[Peek](/) uzreiz nosauc HuaHan Logistics pēc HHW…YQ numura („Detected carrier“) un pārbauda HuaHan izsekotāju tikai ar šo pilno numuru: konts, pasta indekss vai tālruņa numurs nav vajadzīgs. Pasūtījuma numura gadījumā palūdz pārdevējam HHW…YQ pavadzīmi. Ja tev ir tikai vietējā pārvadātāja numurs, ielīmē tā vietā to: Peek seko vairāk nekā 4 500 pārvadātājiem.
+[Peek](/) uzreiz nosauc HuaHan Logistics pēc HHW…YQ numura („Detected carrier“) un pārbauda HuaHan izsekotāju tikai ar šo pilno numuru: konts, pasta indekss vai tālruņa numurs nav vajadzīgs. Pasūtījuma numura gadījumā palūdz pārdevējam HHW…YQ pavadzīmi. Ja tev ir tikai vietējā pārvadātāja numurs, ielīmē tā vietā to: Peek seko vairāk nekā 5 500 pārvadātājiem.
 
 Peek rāda statusu, katru skenējumu ar tā vietu un galamērķa valsti no HuaHan ieraksta. HuaHan izsekotājs drukā laikus bez laika joslas. Pašas HuaHan skenējumus Peek lasa pēc to vietas vai posma pulksteņa: Pekinas laika Ķīnā. Vietējā pārvadātāja skenējumus pēc `Has been given to local carrier` lasa pēc tavas valsts pulksteņa, kad tai ir viena laika josla. Katrs laiks tiek rādīts tavas ierīces laika joslā. HuaHan nesniedz paredzamo piegādes datumu vai svaru, tāpēc Peek nerāda nevienu.
 

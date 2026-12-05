@@ -70,7 +70,7 @@ Alphastline's portal is built for e-commerce sellers and dropshipping accounts (
 ## Track an Alphastline parcel with Peek
 
 - **An `AF` 23-character number:** Paste your number (for example `AF482917360514829173605`, invented) into [Peek](/). Because the `AF` + 21-digit rule is low-confidence on its own, Peek shows "Checking tracking services…" and asks Alphastline directly over HTTP, confirming "Alphastline has this parcel." once Alphastline recognises it. If Alphastline doesn't know it yet, tap "Change" and choose Alphastline under "Fits this number" (or use "Change carrier" later; typing `Alphast` or `傲飞国际快线` finds it too).
-- **A partner's local number:** If the seller also sent you a destination carrier's tracking number, paste that directly into Peek — Peek follows more than 4,500 carriers.
+- **A partner's local number:** If the seller also sent you a destination carrier's tracking number, paste that directly into Peek — Peek follows more than 5,500 carriers.
 
 Peek queries Alphastline's tracking endpoint directly in English and shows the stage ("Label created", "Received by carrier", "In transit", "Delivered", "Needs attention"), each scan line converted to your device's time zone, and the destination country when provided. Alphastline's API doesn't supply scan city names or a structured expected delivery date, so Peek shows none. Whenever Alphastline attaches a partner tracking number (`mailNo`) that another carrier claims at high confidence, Peek automatically extracts it, shows "Delivery with …" (or "Announced to …, not received yet" before that partner scans it), and follows that carrier too.
 

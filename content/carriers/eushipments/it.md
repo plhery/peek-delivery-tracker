@@ -78,7 +78,7 @@ Le FAQ per i negozi indicano che il supporto telefonico, e-mail e live chat per 
 
 ## Tracciare un pacco euShipments con Peek
 
-[Peek](/) non può riconoscere un codice euShipments dalla forma: non esiste una regola di formato per euShipments e un codice di 8 cifre corrisponde debolmente ad altri corrieri. Incollalo comunque: Peek segue oltre 4.500 corrieri. Premi poi «Cambia» e seleziona «euShipments», oppure usa «Cambia corriere» su un pacco già aggiunto.
+[Peek](/) non può riconoscere un codice euShipments dalla forma: non esiste una regola di formato per euShipments e un codice di 8 cifre corrisponde debolmente ad altri corrieri. Incollalo comunque: Peek segue oltre 5.500 corrieri. Premi poi «Cambia» e seleziona «euShipments», oppure usa «Cambia corriere» su un pacco già aggiunto.
 
 Peek legge il tracciamento di euShipments. Mostra stato, cronologia e, per le righe di magazzino e hub, il luogo (con il paese per gli hub). Mantiene le diciture inglesi di euShipments, tranne «In transit» e «Delivered», mostrate come «In transito» e «Consegnato», ed esclude il testo del corriere da «Tracking Information». Quando «Tracking Link:» punta a un corriere seguito da Peek — come [Econt](carrier:econt), Sameday, [FAN Courier](carrier:fan-courier), [Packeta](carrier:packeta), [Slovenská pošta](carrier:slovenska-posta) o [Geniki Taxydromiki](carrier:geniki-taxydromiki) — con il suo numero nel link, Peek mostra «Consegna con …» e quel numero se diverso dal tuo. Finché quel corriere ha solo l’annuncio senza una scansione propria, appare «Annunciato a …, non ancora ricevuto». Quando mostra un evento datato almeno recente quanto l’ultima riga di euShipments, Peek passa a seguirlo lì conservando le righe precedenti; altrimenti rimane su euShipments.
 

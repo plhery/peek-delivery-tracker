@@ -100,7 +100,7 @@ I centri di smistamento e le unità di consegna non ricevono telefonate.
 
 ## Tracciare un pacco Correios con Peek
 
-[Peek](/) segue oltre 4.500 corrieri e riconosce subito Correios per due lettere, nove cifre e `BR` con cifra di controllo valida («Corriere rilevato»). Se la cifra è errata, Peek non assegna alcun corriere e, scegliendo Correios con «Cambia», avvisa che Correios «non emette numeri come questo»: ricontrolla il codice. Funzionano anche i link Correios con `objetos=`.
+[Peek](/) segue oltre 5.500 corrieri e riconosce subito Correios per due lettere, nove cifre e `BR` con cifra di controllo valida («Corriere rilevato»). Se la cifra è errata, Peek non assegna alcun corriere e, scegliendo Correios con «Cambia», avvisa che Correios «non emette numeri come questo»: ricontrolla il codice. Funzionano anche i link Correios con `objetos=`.
 
 Peek recupera la cronologia da Correios e mostra stato, ogni scansione in portoghese con città e stato, ora di consegna e data di consegna prevista da Correios mentre il pacco è in transito e non in ritardo. Gli orari sono letti sul fuso che Correios indica per ogni scansione in Brasile, e sull’ora del paese che ha emesso il codice per le scansioni della posta d’origine, e convertiti nel tuo fuso («Orari nel tuo fuso orario:» seguito dal nome).
 

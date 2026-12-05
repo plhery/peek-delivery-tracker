@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-30
 ---
 
-You don't need to know the carrier to track a parcel: paste its tracking number, the carrier's tracking link or the whole shipping email or text into the field on [Peek](/), and Peek picks out the number, works out the carrier and opens the parcel's page. On peektracker.com there's no account to make, and Peek follows parcels across more than 4,500 carriers.
+You don't need to know the carrier to track a parcel: paste its tracking number, the carrier's tracking link or the whole shipping email or text into the field on [Peek](/), and Peek picks out the number, works out the carrier and opens the parcel's page. On peektracker.com there's no account to make, and Peek follows parcels across more than 5,500 carriers.
 
 :::steps
 - Open peektracker.com | The field under "Where’s my parcel?" says "Paste a number, link or message".
@@ -78,7 +78,7 @@ If a letter stands where a digit belongs, or the other way round, and its lookal
 Once no carrier has answered, the parcel's page looks again. If the number has one character too many for a carrier and leaving out one of two identical digits side by side makes its check digit add up, the page names that number, with a button to track it. A number one digit short of, or over, the 13-character postal format, whose corrected forms all belong to one post, gets a note that it looks like that post's and may be mistyped.
 
 :::sources
-- [Peek: homepage](https://peektracker.com/) – the field, no account needed, 4,500+ carriers
+- [Peek: homepage](https://peektracker.com/) – the field, no account needed, 5,500+ carriers
 - [Peek: the home page's field](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – "Paste", "Paste and track" on a phone's first visit, the button's wording
 - [Peek: what the field says](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – the carrier line, several numbers, several carriers, the typo, order and pickup notes, the extra fields, the daily limit
 - [Peek: reading a pasted text](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – links, numbers an email labels, check digits and lookalikes

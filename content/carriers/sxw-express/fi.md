@@ -80,7 +80,7 @@ SXW:n asiakas on myyjä, joten kysy tilauksestasi ensin myyjältä ja markkinapa
 
 ## Seuraa SXW Express -pakettia Peekillä
 
-[Peek](/) tunnistaa SXW Expressin heti numerosta, jossa on SXW ja kaksitoista numeroa, tekstillä "Detected carrier". Mikään muu Peekin luettelon kuljetusyhtiö ei käytä tätä muotoa. Jos myyjä antoi sinulle muunmuotoisen numeron, liitä se silti: Peek seuraa yli 4 500 kuljetusyhtiötä. Asettaaksesi numeron SXW:n alle käsin paina "Change" ja hae SXW Express (myös Shengxingwang tai 胜兴旺 löytää sen), tai käytä "Change carrier" -valintaa jo lisäämässäsi paketissa.
+[Peek](/) tunnistaa SXW Expressin heti numerosta, jossa on SXW ja kaksitoista numeroa, tekstillä "Detected carrier". Mikään muu Peekin luettelon kuljetusyhtiö ei käytä tätä muotoa. Jos myyjä antoi sinulle muunmuotoisen numeron, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä. Asettaaksesi numeron SXW:n alle käsin paina "Change" ja hae SXW Express (myös Shengxingwang tai 胜兴旺 löytää sen), tai käytä "Change carrier" -valintaa jo lisäämässäsi paketissa.
 
 Peek kysyy SXW:n omalta seurannalta — siltä, jonka sxwexpress.cn:n ruutu avaa — ilman tiliä, postinumeroa tai puhelinnumeroa. Se näyttää tilan, kunkin vaiheen paikkakuntineen, kun seuranta sellaisen antaa, sekä kohdemaan. Se jättää pois nimet, osoitteen, postinumerot, painon, kollien määrän, asiakasviitteen, maksutiedot, allekirjoituksen ja toimitustodistuksen, joita tieto voi sisältää. SXW:n seuranta ei anna toimituspäivää, joten Peek ei näytä sitä.
 

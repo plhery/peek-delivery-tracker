@@ -89,7 +89,7 @@ Dėl užsakymo iš parduotuvės pirmiausia klauskite parduotuvės: pristatymą u
 
 ## Sekite ePost Global siuntą su Peek
 
-[Peek](/) iš karto atpažįsta ePost Global iš EPG ir 10–15 skaitmenų ("Detected carrier") ir užklausia ePost Global sekiklį vien pagal tą numerį: pašto kodo ar paskyros nereikia. Veikia ir sekimo nuoroda iš ePost Global sekiklio ar PPX Track: Peek paima iš jos numerį — pirmąjį, jei nuorodoje jų keli. Jei turite tik partnerio numerį, vis tiek įklijuokite jį: Peek seka daugiau nei 4500 vežėjų.
+[Peek](/) iš karto atpažįsta ePost Global iš EPG ir 10–15 skaitmenų ("Detected carrier") ir užklausia ePost Global sekiklį vien pagal tą numerį: pašto kodo ar paskyros nereikia. Veikia ir sekimo nuoroda iš ePost Global sekiklio ar PPX Track: Peek paima iš jos numerį — pirmąjį, jei nuorodoje jų keli. Jei turite tik partnerio numerį, vis tiek įklijuokite jį: Peek seka daugiau nei 5500 vežėjų.
 
 Peek rodo būseną, kiekvieną eilutę su jos vieta, paskirties šalį bei partnerį su jo numeriu, kai ePost Global juos pateikia. Jis praleidžia sekiklio eigos juostą, pašto kodus ir oro važtaraščių numerius. ePost Global sekiklis nepateikia numatomos pristatymo datos, svorio ar pristatymo įrodymo, todėl Peek jų taip pat nerodo. Nuoroda siuntos puslapyje, "Open the ePost Global website", atidaro numerį ePost Global sekiklyje.
 

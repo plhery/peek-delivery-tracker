@@ -22,7 +22,7 @@ Arī citi Ķīnas ekspeditori beidz savas pavadzīmes ar YQ, ar saviem sākuma b
 
 **Kur to atrast.** Ja tā nav veikala nosūtīšanas e-pastā vai jūsu pasūtījuma lapā, skatiet [kā atrast savu izsekošanas numuru](guide:find-tracking-number).
 
-**Tā vietā varat saņemt kurjera numuru.** Shouwu ļauj pārdevējam izvēlēties, kuru numuru nodot tālāk: paša Shouwu numuru, kas seko sūtījumam no sākuma līdz beigām, vai tā kurjera numuru, kurš piegādā jūsu valstī. Tāpēc Shouwu sūtījums var nonākt pie jums ar [Royal Mail](carrier:royal-mail), Yodel vai [Evri](carrier:evri) numuru Apvienotajā Karalistē, vai ar [USPS](carrier:usps) numuru ASV. Ielīmējiet to tik un tā: Peek seko vairāk nekā 4500 pārvadātājiem.
+**Tā vietā varat saņemt kurjera numuru.** Shouwu ļauj pārdevējam izvēlēties, kuru numuru nodot tālāk: paša Shouwu numuru, kas seko sūtījumam no sākuma līdz beigām, vai tā kurjera numuru, kurš piegādā jūsu valstī. Tāpēc Shouwu sūtījums var nonākt pie jums ar [Royal Mail](carrier:royal-mail), Yodel vai [Evri](carrier:evri) numuru Apvienotajā Karalistē, vai ar [USPS](carrier:usps) numuru ASV. Ielīmējiet to tik un tā: Peek seko vairāk nekā 5500 pārvadātājiem.
 
 **Izsekošanas saite.** Shouwu poga „Copy Link“ dod saiti uz tā izsekošanu ar `?q=` un numuru. Tā atver attiecīgo sūtījumu, un Peek varat ielīmēt visu saiti. Shouwu izsekošana pieņem līdz 40 numuriem vienlaikus, pa vienam rindā.
 

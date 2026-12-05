@@ -94,7 +94,7 @@ Eine zentrale Telefonnummer für die Sendungsverfolgung nennt DSV nicht.
 
 Füge eine 14-stellige Nummer wie `DEKLM482917365` ein: Peek fragt beim Hinzufügen bei DSV nach („Tracking-Dienste werden geprüft…“) und zeigt „DSV hat dieses Paket.“, sobald DSV sie kennt. Ist sie noch nicht gelistet, zeigt die Karte „Warten auf den ersten Scan von DSV“ mit dem Hinweis „Wahrscheinlich DSV“, während Peek weiter fragt; nach einer Woche bittet Peek, die Nummer zu prüfen oder einen anderen Paketdienst zu wählen.
 
-Andere Nummernformate erkennt Peek nicht automatisch als DSV. Füge sie trotzdem ein: Peek verfolgt über 4500 Paketdienste. Um DSV selbst zu wählen, tippe auf „Ändern“ und suche nach DSV – auch „Schenker“ findet es („Auch DB Schenker“). Bei einem gespeicherten Paket nutze „Paketdienst ändern“. Ein mydsv.com-Link (`?query=`) ordnet die Sendung sofort DSV zu, ebenso ein Schenker-Link von dsv.com mit `refNumber=`.
+Andere Nummernformate erkennt Peek nicht automatisch als DSV. Füge sie trotzdem ein: Peek verfolgt über 5500 Paketdienste. Um DSV selbst zu wählen, tippe auf „Ändern“ und suche nach DSV – auch „Schenker“ findet es („Auch DB Schenker“). Bei einem gespeicherten Paket nutze „Paketdienst ändern“. Ein mydsv.com-Link (`?query=`) ordnet die Sendung sofort DSV zu, ebenso ein Schenker-Link von dsv.com mit `refNumber=`.
 
 Peek fragt zuerst myDSV ab. Kennt myDSV eine frühere DB-Schenker-Landverkehrsnummer oder einen Packstück-Barcode nicht, wechselt Peek zum Schenker-Tracker – dort aber nur für Straßenfracht. Luft- oder Seefracht, die nur dort steht, prüfst du direkt unter „Track Schenker shipment“ auf dsv.com.
 

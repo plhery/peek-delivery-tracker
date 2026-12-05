@@ -100,7 +100,7 @@ Pitney Bowes befördert das Paket im Auftrag des Verkäufers oder Marktplatzes, 
 
 ## Pitney Bowes Paket mit Peek verfolgen
 
-[Peek](/) erkennt Pitney Bowes sofort anhand einer UPAA-, UPBE- oder PBX-Nummer („Erkannter Paketdienst“) und fragt den Tracker allein mit dieser Nummer ab: ohne Postleitzahl und ohne Konto. Auch ein Tracking-Link von trackpb.shipment.co oder parceltracking.pb.com funktioniert. Hast du nur die Nummer des ersten Zubringers oder der Post, füge sie trotzdem ein: Peek verfolgt über 4.500 Paketdienste. Für ein anderes Format per „Ändern“ Pitney Bowes auszuwählen hilft nicht: Peek meldet „vergibt keine Nummern wie diese“.
+[Peek](/) erkennt Pitney Bowes sofort anhand einer UPAA-, UPBE- oder PBX-Nummer („Erkannter Paketdienst“) und fragt den Tracker allein mit dieser Nummer ab: ohne Postleitzahl und ohne Konto. Auch ein Tracking-Link von trackpb.shipment.co oder parceltracking.pb.com funktioniert. Hast du nur die Nummer des ersten Zubringers oder der Post, füge sie trotzdem ein: Peek verfolgt über 5.500 Paketdienste. Für ein anderes Format per „Ändern“ Pitney Bowes auszuwählen hilft nicht: Peek meldet „vergibt keine Nummern wie diese“.
 
 Peek zeigt den Status, jede Zeile mit ihrem Ort sowie das Gewicht in deinen Einheiten (der Tracker liefert Pfund und Unzen). Link und Nummer des nächsten Dienstes blendet es aus. Da der Tracker weder voraussichtliches Lieferdatum noch Zustellnachweis liefert, zeigt Peek beides nicht. „Website von Pitney Bowes öffnen“ auf der Paketseite öffnet die Nummer direkt dort.
 

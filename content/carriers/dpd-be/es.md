@@ -96,7 +96,7 @@ Pega el número de 14 dígitos en [Peek](/). Otros transportistas comparten ese 
 
 Verás «DPD Belgium tiene este paquete.» cuando DPD lo registra bajo DPD Belgium, como en envíos de clientes DPD en Bélgica. Un paquete enviado con DPD en otro país no se asigna a DPD Belgium aunque ya esté en Bélgica: uno de una tienda alemana, por ejemplo, puede aparecer bajo DPD Germany mientras sigue en Alemania, y Peek lo sigue desde allí hasta Bélgica.
 
-Si ves «aún no encontrado · Peek seguirá comprobando», pulsa «Cambiar» y elige DPD Belgium, o usa «Cambiar transportista» si ya lo añadiste. Elegido a mano, DPD Belgium sigue el paquete sea cual sea la filial DPD de origen. Pégalo igualmente: Peek sigue más de 4500 transportistas.
+Si ves «aún no encontrado · Peek seguirá comprobando», pulsa «Cambiar» y elige DPD Belgium, o usa «Cambiar transportista» si ya lo añadiste. Elegido a mano, DPD Belgium sigue el paquete sea cual sea la filial DPD de origen. Pégalo igualmente: Peek sigue más de 5500 transportistas.
 
 Pega solo los 14 dígitos: con un carácter extra al final, la comprobación automática deja fuera a DPD Belgium. Un enlace de myDPD desde www.dpdgroup.com/be/ o dpd.com/be/ con `parcelNumber=` también funciona y selecciona DPD Belgium al instante.
 

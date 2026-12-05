@@ -81,7 +81,7 @@ En la [página de soporte al cliente de GLS US](https://gls-group.com/US/en/supp
 
 **Un número SH.** Pégalo en el recuadro superior. Mientras Peek consulta a GLS US, verás «Comprobando servicios de seguimiento…». Si GLS US conoce el número, aparece GLS US con «tiene este paquete» y queda guardado bajo él. Si aún no lo conoce, verás «aún no encontrado · Peek seguirá comprobando». Añádelo igual: mostrará «Probablemente GLS US» hasta el primer escaneo.
 
-**Otro número.** Pégalo igualmente: Peek sigue más de 4500 transportistas. Luego elige GLS US tú mismo:
+**Otro número.** Pégalo igualmente: Peek sigue más de 5500 transportistas. Luego elige GLS US tú mismo:
 
 1. Pulsa «Cambiar» junto a la línea del transportista y busca GLS US («GSO», «Golden State Overnight», «General Logistics Systems US» o «United States» también lo encuentran).
 2. Selecciona GLS US: aparecerá «Elegido por ti». Inicia el seguimiento.

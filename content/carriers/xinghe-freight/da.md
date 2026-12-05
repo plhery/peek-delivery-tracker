@@ -88,7 +88,7 @@ Siden har intet til modtagere i udlandet: dens kontaktformular åbner kun en e-m
 
 ## Spor en Xinghe Freight-pakke med Peek
 
-[Peek](/) navngiver Xinghe Freight med det samme ved et GZXH…YQ-nummer med "Detected carrier". Hvis sælgeren gav dig et nummer i en anden form, indsæt det alligevel: Peek følger over 4.500 fragtfirmaer. For manuelt at lægge et nummer under Xinghe, tryk "Change" og søg efter Xinghe Freight (indtastning af 星和货运 finder det også), eller brug "Change carrier" på en pakke, du allerede har tilføjet.
+[Peek](/) navngiver Xinghe Freight med det samme ved et GZXH…YQ-nummer med "Detected carrier". Hvis sælgeren gav dig et nummer i en anden form, indsæt det alligevel: Peek følger over 5.500 fragtfirmaer. For manuelt at lægge et nummer under Xinghe, tryk "Change" og søg efter Xinghe Freight (indtastning af 星和货运 finder det også), eller brug "Change carrier" på en pakke, du allerede har tilføjet.
 
 Peek spørger GZYL's sporing, ligesom Xinghes eget sporingsfelt gør. Den viser status, hvert trin med dets sted og destinationslandet, når registreringen angiver det. Tidspunkter læses efter Beijing-tid og vises i din enheds tidszone. Peek udelader navne, adresse, postnumre, vægt, betalingsoplysninger, underskrift og leveringsbevis, som registreringen kan rumme, og viser ingen forventet leveringsdato: sporingen angiver ingen.
 

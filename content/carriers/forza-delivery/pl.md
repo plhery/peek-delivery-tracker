@@ -82,7 +82,7 @@ Nagłówek strony Forza podaje godziny od poniedziałku do soboty 7:00–19:00 (
 
 ## Śledzenie paczki Forza Delivery w Peek
 
-[Peek](/) nie rozpoznaje Forza po samej guíi `FD`. Wklej ją mimo to: Peek obsługuje ponad 4500 przewoźników. Dla `FD` z sześcioma do ośmiu cyfr Peek pyta pasujących przewoźników, w tym Forza, i wyświetla „Forza Delivery Express ma tę przesyłkę.”, gdy tracker Forza zna guíę. Link z rastreo.forzadelivery.com zawierający guíę trafia od razu pod Forza („Wykryty przewoźnik”).
+[Peek](/) nie rozpoznaje Forza po samej guíi `FD`. Wklej ją mimo to: Peek obsługuje ponad 5500 przewoźników. Dla `FD` z sześcioma do ośmiu cyfr Peek pyta pasujących przewoźników, w tym Forza, i wyświetla „Forza Delivery Express ma tę przesyłkę.”, gdy tracker Forza zna guíę. Link z rastreo.forzadelivery.com zawierający guíę trafia od razu pod Forza („Wykryty przewoźnik”).
 
 Jeśli Peek jeszcze jej nie znajdzie, kliknij „Zmień” i wybierz Forza Delivery Express pod „Pasują do numeru” albo pod „Wszyscy przewoźnicy” dla guíi 9-cyfrowej (wyszukanie „Forza” ją znajduje). W już dodanej paczce użyj „Zmień przewoźnika”. Jeśli wybierzesz Forza dla numeru innego niż `FD` i sześć do dziewięciu cyfr, Peek poinformuje, że Forza „nie wydaje takich numerów” — sprawdź numer.
 

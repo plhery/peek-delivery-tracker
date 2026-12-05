@@ -93,7 +93,7 @@ Per un ordine online chiedi prima al negozio che ha prenotato il trasporto. In P
 
 ## Tracciare un pacco Aras Kargo con Peek
 
-[Peek](/) non può riconoscere Aras Kargo solo dal formato del codice, perché anche altri corrieri usano 13 cifre. Incollalo comunque: Peek segue oltre 4.500+ corrieri.
+[Peek](/) non può riconoscere Aras Kargo solo dal formato del codice, perché anche altri corrieri usano 13 cifre. Incollalo comunque: Peek segue oltre 5.500+ corrieri.
 
 - **13 cifre che iniziano con 60 o 65.** Peek chiede contemporaneamente ad Aras Kargo e agli altri corrieri che può interrogare su quel numero (Ukrposhta per `6048291736542`, FedEx Poland per `6548291736542`). Mentre controlla vedi «Verifica dei servizi di tracciamento…». Se solo Aras Kargo conferma il pacco, Peek mostra «Aras Kargo ha questo pacco.» e lo associa ad Aras; se lo conoscono più corrieri, Peek ti chiede quale scegliere.
 - **Altre 13 cifre o pacco non ancora trovato.** Cambia corriere e seleziona Aras Kargo (scrivi Aras), così Peek interroga direttamente il tracker di Aras. Anche su un pacco già salvato puoi cambiare corriere dalla sua scheda.

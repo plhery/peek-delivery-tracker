@@ -86,7 +86,7 @@ Pour une commande Shopee, passe par l'assistance Shopee. Pour un autre site marc
 
 - **Un numéro SPXSG.** Peek identifie immédiatement SPX Express Singapore (« Transporteur détecté ») et interroge directement le suivi de SPX. « Changer » permet de choisir un autre transporteur.
 - **Un lien.** Colle un lien vers le suivi sur spx.sg contenant un numéro SPXSG (`/track?`, `/m/track?` ou `/detail/`), et Peek en extrait automatiquement le numéro.
-- **Un numéro SG.** Peek ne peut pas garantir le transporteur sur ce format seul. Colle-le tout de même : Peek suit plus de 4 500 transporteurs. Pendant la recherche s'affiche « Vérification des services de suivi… ». Pour choisir SPX toi-même, appuie sur « Changer » : SPX Express Singapore apparaît sous « Correspond à ce numéro ». Mieux vaut utiliser le numéro SPXSG si tu l'as, car le suivi SPX ne retrouve souvent un colis Shopee qu'avec celui-ci.
+- **Un numéro SG.** Peek ne peut pas garantir le transporteur sur ce format seul. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pendant la recherche s'affiche « Vérification des services de suivi… ». Pour choisir SPX toi-même, appuie sur « Changer » : SPX Express Singapore apparaît sous « Correspond à ce numéro ». Mieux vaut utiliser le numéro SPXSG si tu l'as, car le suivi SPX ne retrouve souvent un colis Shopee qu'avec celui-ci.
 
 Ajouté sans transporteur, un colis affiche « Aucun historique de suivi pour le moment » pendant que Peek interroge les services de suivi. Si l'un d'eux identifie SPX Express Singapore seul avec des étapes datées, Peek classe le colis sous SPX.
 

@@ -82,7 +82,7 @@ L’en-tête du site Forza affiche du lundi au samedi, de 7 h à 19 h (heure d�
 
 ## Suivre un colis Forza Delivery avec Peek
 
-[Peek](/) ne peut pas identifier Forza sur la seule base de la guía en `FD`. Colle-la tout de même : Peek suit plus de 4 500 transporteurs. Pour `FD` suivi de six à huit chiffres, Peek interroge les transporteurs compatibles, dont Forza, et affiche « Forza Delivery Express a ce colis. » lorsque le suivi Forza connaît la guía. Un lien rastreo.forzadelivery.com contenant la guía est classé aussitôt sous Forza (« Transporteur détecté »).
+[Peek](/) ne peut pas identifier Forza sur la seule base de la guía en `FD`. Colle-la tout de même : Peek suit plus de 5 500 transporteurs. Pour `FD` suivi de six à huit chiffres, Peek interroge les transporteurs compatibles, dont Forza, et affiche « Forza Delivery Express a ce colis. » lorsque le suivi Forza connaît la guía. Un lien rastreo.forzadelivery.com contenant la guía est classé aussitôt sous Forza (« Transporteur détecté »).
 
 Si Peek ne le trouve pas encore, appuie sur « Changer » et choisis Forza Delivery Express sous « Correspond à ce numéro », ou sous « Tous les transporteurs » pour une guía à neuf chiffres (taper « Forza » le trouve). Sur un colis déjà ajouté, utilise « Changer de transporteur ». Si tu choisis Forza pour un numéro qui n’est pas `FD` suivi de six à neuf chiffres, Peek indique que Forza « n’émet pas de numéros comme celui-ci » : vérifie le numéro.
 

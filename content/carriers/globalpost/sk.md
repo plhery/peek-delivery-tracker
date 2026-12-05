@@ -91,7 +91,7 @@ Pri balíku, ktorý neprišiel, vás GlobalPost najprv posiela k predajcovi: pre
 
 ## Sledujte balík GlobalPost s Peekom
 
-[Peek](/) okamžite určí GlobalPost z čísla GP ("Detected carrier") a spýta sa sledovania GlobalPost iba podľa tohto čísla: netreba PSČ ani účet. Funguje aj odkaz zo sledovania GlobalPost. Pri staršom čísle SDC zvoľte GlobalPost cez "Change". Ak máte iba číslo doručujúcej spoločnosti, vložte ho aj tak: Peek sleduje viac ako 4 500 dopravcov.
+[Peek](/) okamžite určí GlobalPost z čísla GP ("Detected carrier") a spýta sa sledovania GlobalPost iba podľa tohto čísla: netreba PSČ ani účet. Funguje aj odkaz zo sledovania GlobalPost. Pri staršom čísle SDC zvoľte GlobalPost cez "Change". Ak máte iba číslo doručujúcej spoločnosti, vložte ho aj tak: Peek sleduje viac ako 5 500 dopravcov.
 
 Peek zobrazuje stav, každý sken s jeho miestom, cieľovú krajinu a doručujúcu spoločnosť s jej číslom, keď ich GlobalPost uvedie. Vynecháva ukazovateľ priebehu, mestá odosielateľa aj vaše a PSČ. GlobalPost neposkytuje očakávaný dátum doručenia, hmotnosť ani doklad o doručení, takže Peek nezobrazuje nič z toho. "Open the GlobalPost website" otvorí číslo v sledovaní GlobalPost.
 

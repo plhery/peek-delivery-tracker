@@ -87,7 +87,7 @@ CACESA nie ma portugalskiej wersji serwisu ani biura w Portugalii; dla Hiszpanii
 
 ## Śledzenie paczek CACESA w Peek
 
-[Peek](/) śledzi ponad 4500 przewoźników, ale żaden wzorzec numeru nie należy wyłącznie do CACESA, więc Peek nigdy nie wybierze jej automatycznie po samym numerze. Dodaj numer i wybierz CACESA przyciskiem „Zmień” albo wklej link śledzenia z cacesa.com (`/en/tracking` lub `/es/seguimiento` z parametrem `busqueda=`), który od razu przypisuje CACESA do dowolnego numeru. Numery `CNESP` i `CNPRT` automatycznie wskazują [Ecoscooting](carrier:ecoscooting).
+[Peek](/) śledzi ponad 5500 przewoźników, ale żaden wzorzec numeru nie należy wyłącznie do CACESA, więc Peek nigdy nie wybierze jej automatycznie po samym numerze. Dodaj numer i wybierz CACESA przyciskiem „Zmień” albo wklej link śledzenia z cacesa.com (`/en/tracking` lub `/es/seguimiento` z parametrem `busqueda=`), który od razu przypisuje CACESA do dowolnego numeru. Numery `CNESP` i `CNPRT` automatycznie wskazują [Ecoscooting](carrier:ecoscooting).
 
 Peek wyświetla angielskie komunikaty CACESA w oryginalnym brzmieniu, odczytuje godziny według czasu madryckiego i przelicza je na twoją strefę czasową (na dole historii widnieje napis „Godziny w twojej strefie czasowej:” wraz z jej nazwą). Wpis o doręczeniu pojawia się jako doręczony, `Start Custom clearance Process` jako etap celny, a zwolnienie na zielonym kanale jako dalszy transport; Peek nie pokazuje jednak kwot należności celnych i nie umożliwia ich opłacenia. Ponieważ CACESA nie przekazuje lokalizacji, brakuje punktów na mapie, a także przewidywanej daty doręczenia, wagi, nadawcy i odbiorcy.
 

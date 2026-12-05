@@ -91,7 +91,7 @@ Huiyi Logistics (HYWL, 汇一物流) е 深圳市汇一物流有限公司 — л
 
 ## Проследете пратка на HYWL с Peek
 
-[Peek](/) не може да е сигурен за номер на HYWL само по формата му. Въпреки това го поставете: Peek следи над 4 500 превозвачи. Докато го добавяте, Peek пита системата на HYWL („Checking tracking services…“) и показва „Huiyi Logistics has this parcel.“, когато системата познава номера. В противен случай натиснете „Change“ и изберете Huiyi Logistics под „Fits this number“ (въвеждането на HYWL или 汇一物流 също го намира), или използвайте „Change carrier“ при вече добавена пратка.
+[Peek](/) не може да е сигурен за номер на HYWL само по формата му. Въпреки това го поставете: Peek следи над 5 500 превозвачи. Докато го добавяте, Peek пита системата на HYWL („Checking tracking services…“) и показва „Huiyi Logistics has this parcel.“, когато системата познава номера. В противен случай натиснете „Change“ и изберете Huiyi Logistics под „Fits this number“ (въвеждането на HYWL или 汇一物流 също го намира), или използвайте „Change carrier“ при вече добавена пратка.
 
 Ако добавите TRK номер без да изберете превозвач и HYWL все още не го показва, Peek изписва „Probably Huiyi Logistics“ и „Waiting for Huiyi Logistics’s first scan“ и продължава да пита. След седмица Ви подканва да проверите номера или да изберете друг превозвач.
 

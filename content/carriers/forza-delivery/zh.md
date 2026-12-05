@@ -82,7 +82,7 @@ Forza 网站顶部显示服务时间为周一至周六 7:00 至 19:00（中美�
 
 ## 用 Peek 追踪 Forza Delivery 包裹
 
-[Peek](/) 无法仅凭 FD 开头的 guía 就确认归属 Forza，但仍可直接粘贴：Peek 支持超过 4,500 家快递公司。对于 FD 加 6 至 8 位数字的单号，Peek 会询问 Forza（“正在查询物流服务…”），当 Forza 查询页查到该 guía 时显示“Forza Delivery Express 有这个包裹的记录。”如果粘贴包含 guía 的 rastreo.forzadelivery.com 链接，Peek 会立刻识别并归属 Forza（“识别出的快递公司”）。
+[Peek](/) 无法仅凭 FD 开头的 guía 就确认归属 Forza，但仍可直接粘贴：Peek 支持超过 5,500 家快递公司。对于 FD 加 6 至 8 位数字的单号，Peek 会询问 Forza（“正在查询物流服务…”），当 Forza 查询页查到该 guía 时显示“Forza Delivery Express 有这个包裹的记录。”如果粘贴包含 guía 的 rastreo.forzadelivery.com 链接，Peek 会立刻识别并归属 Forza（“识别出的快递公司”）。
 
 如果 Peek 未自动查到，请点击“更换”并在“符合这个单号”下选择 Forza Delivery Express；对于 9 位数字的 guía，请在“所有快递公司”下选择（输入“Forza”即可搜索到）。对于已添加的包裹，请使用“更换快递公司”。如果你为一个不符合“FD 加 6 至 9 位数字”格式的单号选择 Forza，Peek 会提示 Forza“不使用这种格式的单号”：请检查单号。
 

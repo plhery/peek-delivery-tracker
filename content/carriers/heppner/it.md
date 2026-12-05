@@ -83,7 +83,7 @@ I canali indicati sulle pagine di Heppner:
 
 ## Tracciare una consegna Heppner con Peek
 
-[Peek](/) non può chiedere a Heppner, Mondial Relay o Colisweb se conoscano un numero a 8 cifre, quindi il numero da solo non individua alcun corriere. Incollalo comunque (Peek traccia oltre 4.500 corrieri), premi «Cambia» e seleziona Heppner sotto «Compatibili con questo numero». Se lo cerchi dalla Svizzera, Peek ti propone già il campo del CAP di Heppner; dalla Francia, dal Belgio, dal Lussemburgo, dalla Spagna o dal Portogallo quello di Mondial Relay: scegli prima Heppner. I link Heppner non forniscono dati a Peek: inserisci le cifre.
+[Peek](/) non può chiedere a Heppner, Mondial Relay o Colisweb se conoscano un numero a 8 cifre, quindi il numero da solo non individua alcun corriere. Incollalo comunque (Peek traccia oltre 5.500 corrieri), premi «Cambia» e seleziona Heppner sotto «Compatibili con questo numero». Se lo cerchi dalla Svizzera, Peek ti propone già il campo del CAP di Heppner; dalla Francia, dal Belgio, dal Lussemburgo, dalla Spagna o dal Portogallo quello di Mondial Relay: scegli prima Heppner. I link Heppner non forniscono dati a Peek: inserisci le cifre.
 
 Peek chiede quindi il «Codice postale di consegna» e senza di esso non può interrogare Heppner: 5 cifre vengono cercate in Francia; 4 cifre prima in Svizzera, poi in Belgio e Lussemburgo. Un CAP errato appare come un numero sconosciuto.
 

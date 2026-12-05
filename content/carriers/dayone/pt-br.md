@@ -96,7 +96,7 @@ O rastreador da DayOne não divulga telefone, chat, formulário nem endereço, e
 
 ## Rastreie uma encomenda DayOne com o Peek
 
-O [Peek](/) identifica DayOne imediatamente a partir de um código `DOT` com 16 dígitos ("Transportadora detectada"). Links de dayonetrack.com com `trackNo=` também funcionam. Para outros códigos, cole normalmente: o Peek acompanha mais de 4.500 transportadoras e exibe "Consultando serviços de rastreamento…" quando vários formatos coincidem. Se o Peek não identificar DayOne, toque em "Trocar" e selecione DayOne em "Todas as transportadoras" (buscar "Day One" também encontra), ou use "Trocar transportadora" em um pacote já adicionado.
+O [Peek](/) identifica DayOne imediatamente a partir de um código `DOT` com 16 dígitos ("Transportadora detectada"). Links de dayonetrack.com com `trackNo=` também funcionam. Para outros códigos, cole normalmente: o Peek acompanha mais de 5.500 transportadoras e exibe "Consultando serviços de rastreamento…" quando vários formatos coincidem. Se o Peek não identificar DayOne, toque em "Trocar" e selecione DayOne em "Todas as transportadoras" (buscar "Day One" também encontra), ou use "Trocar transportadora" em um pacote já adicionado.
 
 O Peek lê diretamente o rastreador da DayOne tanto para códigos `DOT0` quanto para códigos `DOT1`: status, cada leitura com local, país de destino e horário de entrega.
 

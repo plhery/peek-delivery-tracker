@@ -64,7 +64,7 @@ O menu de idioma lista inglês, mas a página permanece em chinês. A Xuchuan n�
 
 ## Seguir uma encomenda Xuchuan com o Peek
 
-O [Peek](/) não consegue identificar uma encomenda Xuchuan apenas pelo número. O formato `XC` acima é só uma correspondência fraca, pelo que o Peek não nomeia a Xuchuan ao adicionares. Cola-o na mesma: o Peek segue mais de 4.500 transportadoras. Ao adicionares, o Peek consulta serviços de seguimento («A verificar serviços de seguimento…»). Se nenhum conhecer ainda o número, aparece «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de adicionares.»
+O [Peek](/) não consegue identificar uma encomenda Xuchuan apenas pelo número. O formato `XC` acima é só uma correspondência fraca, pelo que o Peek não nomeia a Xuchuan ao adicionares. Cola-o na mesma: o Peek segue mais de 5.500 transportadoras. Ao adicionares, o Peek consulta serviços de seguimento («A verificar serviços de seguimento…»). Se nenhum conhecer ainda o número, aparece «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de adicionares.»
 
 Para seguir a encomenda sob a Xuchuan, prime «Alterar»: Xuchuan International Logistics aparece em «Corresponde a este número», e escrever «Xuchuan», «旭川» ou «xcwl» também a encontra. Se deixares a escolha ao Peek e os serviços indicarem Xuchuan com registos de movimento, o Peek associa a Xuchuan por ti.
 

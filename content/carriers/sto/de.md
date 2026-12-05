@@ -79,7 +79,7 @@ Diese Seite nennt keine Telefonnummer: Peek führt nur Kontakte auf, die im Text
 
 ## Ein STO Express Paket mit Peek verfolgen
 
-Die Form allein verrät Peek nicht sicher, dass es sich um STO handelt. Füge die Nummer trotzdem ein: [Peek](/) verfolgt über 4500 Paketdienste.
+Die Form allein verrät Peek nicht sicher, dass es sich um STO handelt. Füge die Nummer trotzdem ein: [Peek](/) verfolgt über 5500 Paketdienste.
 
 Bei einer 15-stelligen Nummer mit `77` am Anfang fragt Peek sofort bei STO Express und BRT nach („Tracking-Dienste werden geprüft…“). Kennt STO das Paket, erscheint „STO Express hat dieses Paket.“ und Peek speichert es dort. Andernfalls steht „noch nicht gefunden · Peek prüft weiter“. Füge es dennoch hinzu: Das Paket zeigt „Wahrscheinlich STO Express“ und „Warten auf den ersten Scan von STO Express“, und Peek fragt weiter bei STO nach. Nach einer Woche ohne Treffer bittet Peek dich, die Nummer beim Absender zu prüfen oder einen anderen Paketdienst zu wählen.
 

@@ -91,7 +91,7 @@ Sprzedawca nadał paczkę w HYWL i to jego należy pytać o zamówienie, a platf
 
 ## Śledź paczkę HYWL w Peek
 
-[Peek](/) nie może mieć pewności co do numeru HYWL na podstawie samego kształtu. Wklej go mimo to: Peek obsługuje ponad 4 500 przewoźników. Podczas dodawania Peek pyta śledzenie HYWL („Sprawdzanie usług śledzenia…“) i pokazuje „Huiyi Logistics ma tę przesyłkę.“, gdy śledzenie zna numer. W przeciwnym razie naciśnij „Zmień“ i wybierz Huiyi Logistics w sekcji „Pasują do numeru“ (wpisanie HYWL lub 汇一物流 również ją znajdzie), albo użyj „Zmień przewoźnika“ na już dodanej przesyłce.
+[Peek](/) nie może mieć pewności co do numeru HYWL na podstawie samego kształtu. Wklej go mimo to: Peek obsługuje ponad 5 500 przewoźników. Podczas dodawania Peek pyta śledzenie HYWL („Sprawdzanie usług śledzenia…“) i pokazuje „Huiyi Logistics ma tę przesyłkę.“, gdy śledzenie zna numer. W przeciwnym razie naciśnij „Zmień“ i wybierz Huiyi Logistics w sekcji „Pasują do numeru“ (wpisanie HYWL lub 汇一物流 również ją znajdzie), albo użyj „Zmień przewoźnika“ na już dodanej przesyłce.
 
 Jeśli dodasz numer TRK bez wyboru przewoźnika, a HYWL jeszcze go nie ma, Peek pokazuje „Prawdopodobnie Huiyi Logistics“ oraz „Oczekiwanie na pierwszy skan przewoźnika Huiyi Logistics“ i pyta dalej. Po tygodniu prosi o sprawdzenie numeru albo wybór innego przewoźnika.
 

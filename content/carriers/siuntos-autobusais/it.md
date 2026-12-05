@@ -83,7 +83,7 @@ Per un pacco chiama il terminal della città di partenza o di arrivo comunicando
 
 ## Tracciare un pacco Siuntos autobusais con Peek
 
-[Peek](/) non riesce a riconoscere un pacco Siuntos autobusais dal numero perché non conosce alcun formato specifico. Incolla comunque il numero: Peek segue più di 4.500 corrieri. Durante l’aggiunta, Peek può interrogare servizi di tracciamento o corrieri i cui codici hanno la stessa forma («Verifica dei servizi di tracciamento…»). Ciò non significa che trasportino il tuo pacco.
+[Peek](/) non riesce a riconoscere un pacco Siuntos autobusais dal numero perché non conosce alcun formato specifico. Incolla comunque il numero: Peek segue più di 5.500 corrieri. Durante l’aggiunta, Peek può interrogare servizi di tracciamento o corrieri i cui codici hanno la stessa forma («Verifica dei servizi di tracciamento…»). Ciò non significa che trasportino il tuo pacco.
 
 Per seguire il pacco come Siuntos autobusais, premi «Cambia» e digita «Siuntos autobusais» in «Cerca un corriere». Anche «Kautra» lo trova. Non compare sotto «Compatibili con questo numero». Su un pacco già aggiunto premi «Cambia corriere». Un link da siuntosautobusais.lt non aiuta: il tracker del sito riceve il numero tramite modulo, quindi l’URL non contiene alcun codice e Peek non può estrarlo.
 

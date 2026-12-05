@@ -84,7 +84,7 @@ Dall’estero chiedi al mittente o al negozio di avviare una ricerca all’uffic
 
 ## Tracciare un pacco Japan Post con Peek
 
-[Peek](/) segue oltre 4.500 corrieri e riconosce subito due lettere, nove cifre e `JP` come Japan Post se la cifra di controllo torna («Corriere rilevato»); «Cambia» sceglie un altro corriere. Con cifra di controllo errata avvisa «La cifra di controllo di questo numero non torna.»: verifica il messaggio di spedizione o scegli «Traccia così com’è». Funzionano anche i link al tracker Japan Post. I codici che iniziano con `U` non vengono assegnati né chiesti a Japan Post perché Japan Post non li traccia.
+[Peek](/) segue oltre 5.500 corrieri e riconosce subito due lettere, nove cifre e `JP` come Japan Post se la cifra di controllo torna («Corriere rilevato»); «Cambia» sceglie un altro corriere. Con cifra di controllo errata avvisa «La cifra di controllo di questo numero non torna.»: verifica il messaggio di spedizione o scegli «Traccia così com’è». Funzionano anche i link al tracker Japan Post. I codici che iniziano con `U` non vengono assegnati né chiesti a Japan Post perché Japan Post non li traccia.
 
 Un numero nazionale da 12 cifre non identifica da solo Japan Post. Incollalo comunque: Peek interroga i corrieri compatibili (Yamato e Japan Post per primi se cerchi dal Giappone) e mostra «Japan Post ha questo pacco.» appena Japan Post lo conosce. Con 11 cifre Peek non interroga Japan Post: sceglilo con «Cambia». Assegnato a Japan Post, un pacco mostra «In attesa di Japan Post» fino alla prima scansione, oppure «Controlla il numero di tracciamento» se dopo due giorni Japan Post non conosce ancora il numero.
 

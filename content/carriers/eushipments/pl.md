@@ -78,7 +78,7 @@ FAQ dla sklepów wspomina, że obsługa odbiorców przez telefon, e-mail i czat 
 
 ## Śledzenie paczki euShipments w Peek
 
-[Peek](/) nie rozpoznaje numeru euShipments po samym kształcie: nie ma reguły formatu dla euShipments, a osiem cyfr słabo pasuje do innych przewoźników. Wklej go mimo to — Peek śledzi ponad 4500 przewoźników. Następnie kliknij „Zmień” i wybierz „euShipments” albo użyj „Zmień przewoźnika” na już dodanej paczce.
+[Peek](/) nie rozpoznaje numeru euShipments po samym kształcie: nie ma reguły formatu dla euShipments, a osiem cyfr słabo pasuje do innych przewoźników. Wklej go mimo to — Peek śledzi ponad 5500 przewoźników. Następnie kliknij „Zmień” i wybierz „euShipments” albo użyj „Zmień przewoźnika” na już dodanej paczce.
 
 Peek odczytuje stronę śledzenia euShipments. Pokazuje status, historię oraz w wpisach magazynowych i hubowych lokalizację (z krajem przy hubach). Zachowuje angielskie statusy euShipments poza „In transit” i „Delivered”, pokazywanymi jako „W transporcie” i „Dostarczona”, i pomija opisy kuriera z „Tracking Information”. Gdy „Tracking Link:” prowadzi do kuriera obsługiwanego przez Peek — np. [Econt](carrier:econt), Sameday, [FAN Courier](carrier:fan-courier), [Packeta](carrier:packeta), [Slovenská pošta](carrier:slovenska-posta) lub [Geniki Taxydromiki](carrier:geniki-taxydromiki) — z jego numerem w linku, Peek wyświetla „Doręcza: …” i ten drugi numer, jeśli różni się od twojego. Dopóki ten kurier ma tylko zapowiedź bez własnego skanu, widać „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”. Gdy kurier pokaże datowany postęp co najmniej tak świeży jak ostatni wpis euShipments, Peek przechodzi na niego, zachowując wcześniejsze wpisy; w przeciwnym razie zostaje przy historii euShipments.
 

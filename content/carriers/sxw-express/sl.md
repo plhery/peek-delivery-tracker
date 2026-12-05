@@ -80,7 +80,7 @@ Stranka SXW je prodajalec, zato za svoje naročilo najprej vprašajte prodajalca
 
 ## Sledite paketu SXW Express s Peek
 
-[Peek](/) takoj imenuje SXW Express pri številki iz SXW in dvanajstih števk z oznako »Detected carrier«. Noben drug prevoznik v katalogu Peek ne uporablja te oblike. Če vam je prodajalec dal številko druge oblike, jo vseeno prilepite: Peek spremlja več kot 4.500 prevoznikov. Da številko ročno uvrstite pod SXW, pritisnite »Change« in poiščite SXW Express (vnos Shengxingwang ali 胜兴旺 ga prav tako najde), ali na že dodanem paketu uporabite »Change carrier«.
+[Peek](/) takoj imenuje SXW Express pri številki iz SXW in dvanajstih števk z oznako »Detected carrier«. Noben drug prevoznik v katalogu Peek ne uporablja te oblike. Če vam je prodajalec dal številko druge oblike, jo vseeno prilepite: Peek spremlja več kot 5.500 prevoznikov. Da številko ročno uvrstite pod SXW, pritisnite »Change« in poiščite SXW Express (vnos Shengxingwang ali 胜兴旺 ga prav tako najde), ali na že dodanem paketu uporabite »Change carrier«.
 
 Peek vpraša lastni sledilnik SXW — tistega, ki ga odpre polje na sxwexpress.cn — brez računa, poštne številke ali telefonske številke. Prikaže status, vsak korak z njegovim krajem, kadar ga sledilnik poda, in namembno državo. Izpusti imena, naslov, poštne številke, težo, število kosov, referenco stranke, podatke o plačilu, podpis in dokazilo o dostavi, ki jih zapis lahko vsebuje. Sledilnik SXW ne da datuma dostave, zato Peek ne prikaže nobenega.
 

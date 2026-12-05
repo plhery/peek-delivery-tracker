@@ -124,7 +124,7 @@ Na svém webu ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) uvádí HuaHan in
 
 ## Sledování zásilky HuaHan v Peeku
 
-[Peek](/) rozpozná HuaHan Logistics okamžitě z čísla `HHW…YQ` („Detected carrier“) a dotazuje se sledování HuaHan jen pomocí celého tohoto čísla: není potřeba účet, PSČ ani telefon. Pokud máš jen číslo objednávky, požádej prodejce o přepravní číslo `HHW…YQ`. Máš-li jen číslo místního dopravce, vlož místo něj to: Peek sleduje více než 4 500 dopravců.
+[Peek](/) rozpozná HuaHan Logistics okamžitě z čísla `HHW…YQ` („Detected carrier“) a dotazuje se sledování HuaHan jen pomocí celého tohoto čísla: není potřeba účet, PSČ ani telefon. Pokud máš jen číslo objednávky, požádej prodejce o přepravní číslo `HHW…YQ`. Máš-li jen číslo místního dopravce, vlož místo něj to: Peek sleduje více než 5 500 dopravců.
 
 Peek zobrazuje stav, každý sken s místem a cílovou zemi ze záznamu HuaHan. Sledování HuaHan uvádí časy bez časového pásma. Peek čte vlastní skeny HuaHan podle času jejich místa nebo úseku, na kterém balík byl: v Číně podle pekingského času. Skeny místního dopravce po `Has been given to local carrier` čte podle času tvé země, má-li jedno časové pásmo. Každý čas se zobrazuje v časovém pásmu tvého zařízení. HuaHan neuvádí předpokládané datum doručení ani hmotnost, takže Peek nezobrazuje ani jedno.
 

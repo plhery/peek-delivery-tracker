@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-30
 ---
 
-Pas besoin de connaître le transporteur pour suivre un colis : colle son numéro de suivi, le lien de suivi du transporteur ou tout l'e-mail ou le SMS d'expédition dans le champ de [Peek](/), et Peek repère le numéro, trouve le transporteur et ouvre la page du colis. Sur peektracker.com, il n'y a pas de compte à créer, et Peek suit les colis de plus de 4 500 transporteurs.
+Pas besoin de connaître le transporteur pour suivre un colis : colle son numéro de suivi, le lien de suivi du transporteur ou tout l'e-mail ou le SMS d'expédition dans le champ de [Peek](/), et Peek repère le numéro, trouve le transporteur et ouvre la page du colis. Sur peektracker.com, il n'y a pas de compte à créer, et Peek suit les colis de plus de 5 500 transporteurs.
 
 :::steps
 - Ouvre peektracker.com | Le champ sous « Où est mon colis ? » indique « Colle un numéro, un lien ou un message ».
@@ -78,7 +78,7 @@ Si une lettre se trouve là où il faut un chiffre, ou l'inverse, et que son sos
 Quand aucun transporteur n'a répondu, la page du colis vérifie de nouveau. Si le numéro a un caractère de trop pour un transporteur et que son chiffre de contrôle devient juste en retirant l'un de deux chiffres identiques côte à côte, la page indique ce numéro, avec un bouton pour le suivre. Un numéro auquel il manque un chiffre, ou qui en a un de trop, par rapport au format postal de 13 caractères, et dont les formes corrigées appartiennent toutes à une même poste, reçoit une note disant qu'il ressemble à un numéro de cette poste et contient peut-être une faute de frappe.
 
 :::sources
-- [Peek : page d'accueil](https://peektracker.com/fr) – le champ, pas besoin de compte, plus de 4 500 transporteurs
+- [Peek : page d'accueil](https://peektracker.com/fr) – le champ, pas besoin de compte, plus de 5 500 transporteurs
 - [Peek : le champ de la page d'accueil](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – « Coller », « Coller et suivre » lors d'une première visite sur un téléphone, le texte du bouton
 - [Peek : ce que dit le champ](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – la ligne du transporteur, plusieurs numéros, plusieurs transporteurs, les notes sur les fautes de frappe, les commandes et les codes de retrait, les champs supplémentaires, la limite quotidienne
 - [Peek : la lecture d'un texte collé](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – liens, numéros qu'un e-mail désigne, chiffres de contrôle et sosies

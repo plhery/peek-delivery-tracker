@@ -91,7 +91,7 @@ De verkoper boekte het pakket bij HYWL en is het aanspreekpunt voor je bestellin
 
 ## Een HYWL-pakket volgen met Peek
 
-[Peek](/) kan een HYWL-nummer niet met zekerheid herkennen aan het formaat alleen. Plak het toch: Peek volgt meer dan 4.500 vervoerders. Tijdens het toevoegen vraagt Peek de tracker van HYWL ("Checking tracking services…") en toont "Huiyi Logistics has this parcel." wanneer de tracker het nummer kent. Druk anders op "Change" en kies Huiyi Logistics onder "Fits this number" (ook zoeken op HYWL of 汇一物流 vindt het), of gebruik "Change carrier" bij een pakket dat je al hebt toegevoegd.
+[Peek](/) kan een HYWL-nummer niet met zekerheid herkennen aan het formaat alleen. Plak het toch: Peek volgt meer dan 5.500 vervoerders. Tijdens het toevoegen vraagt Peek de tracker van HYWL ("Checking tracking services…") en toont "Huiyi Logistics has this parcel." wanneer de tracker het nummer kent. Druk anders op "Change" en kies Huiyi Logistics onder "Fits this number" (ook zoeken op HYWL of 汇一物流 vindt het), of gebruik "Change carrier" bij een pakket dat je al hebt toegevoegd.
 
 Als je een TRK-nummer toevoegt zonder vervoerder te kiezen en HYWL het nog niet kent, toont Peek "Probably Huiyi Logistics" en "Waiting for Huiyi Logistics’s first scan" en blijft het vragen. Na een week vraagt de app om het nummer te controleren of een andere vervoerder te kiezen.
 

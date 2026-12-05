@@ -93,7 +93,7 @@ Numa compra online, fala primeiro com a loja que reservou o envio. No Peek, o lo
 
 ## Seguir uma encomenda Aras Kargo com o Peek
 
-O [Peek](/) não consegue ter a certeza de um número Aras Kargo só pelo formato, pois outras transportadoras também usam 13 dígitos. Cola-o na mesma: o Peek acompanha mais de 4500+ transportadoras.
+O [Peek](/) não consegue ter a certeza de um número Aras Kargo só pelo formato, pois outras transportadoras também usam 13 dígitos. Cola-o na mesma: o Peek acompanha mais de 5500+ transportadoras.
 
 - **13 dígitos começados por 60 ou 65.** O Peek pergunta em simultâneo à Aras Kargo e às outras transportadoras que pode consultar sobre esse número (Ukrposhta para `6048291736542`, FedEx Poland para `6548291736542`). Enquanto verifica, vês «A verificar serviços de seguimento…». Se apenas a Aras Kargo confirmar a encomenda, o Peek diz «Aras Kargo tem esta encomenda.» e associa-a lá; se mais de uma a conhecer, o Peek pergunta-te qual escolher.
 - **Outros 13 dígitos ou ainda sem resultado.** Muda de transportadora e escolhe Aras Kargo (escreve Aras) para o Peek consultar diretamente o rastreio da Aras. Numa encomenda já adicionada, podes alterar a transportadora na respetiva página.

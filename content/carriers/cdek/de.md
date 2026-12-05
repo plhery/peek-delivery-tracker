@@ -81,7 +81,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Händler.
 
 ## CDEK-Paket mit Peek verfolgen
 
-[Peek](/) verfolgt über 4500 Paketdienste, kann CDEK aber nicht sicher an der Nummer allein erkennen. Füge sie trotzdem ein:
+[Peek](/) verfolgt über 5500 Paketdienste, kann CDEK aber nicht sicher an der Nummer allein erkennen. Füge sie trotzdem ein:
 
 - **11 Ziffern mit Beginn `10`.** Peek fragt passende Paketdienste zu fünft ab und zeigt „Tracking-Dienste werden geprüft…“. Bei Abfragen aus Russland, Kasachstan, Belarus oder Serbien wird CDEK zuerst gefragt; von anderswo wird es unter den ersten fünf oder den fünf danach gefragt. Kennt CDEK das Paket, zeigt Peek „CDEK hat dieses Paket.“. Kennen es mehrere, wählst du aus; kennt es noch keiner, erscheint „noch nicht gefunden · Peek prüft weiter“. Oder tippe auf „Ändern“ und wähle CDEK unter „Passt zu dieser Nummer“.
 - **Anderes Format (auch 10 Ziffern).** Tippe auf „Ändern“ und suche nach CDEK (auch СДЭК oder SDEK funktioniert).

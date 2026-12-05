@@ -124,7 +124,7 @@ Op zijn website ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) geeft HuaHan ee
 
 ## Een HuaHan-pakket volgen met Peek
 
-[Peek](/) noemt HuaHan Logistics meteen bij een HHW…YQ-nummer ("Detected carrier") en vraagt de tracker van HuaHan alleen op basis van dat volledige nummer: er is geen account, postcode of telefoonnummer nodig. Heb je een bestelnummer, vraag de verkoper dan om het HHW…YQ-vrachtbriefnummer. Heb je alleen het nummer van de lokale vervoerder, plak dat dan in plaats daarvan: Peek volgt meer dan 4.500 vervoerders.
+[Peek](/) noemt HuaHan Logistics meteen bij een HHW…YQ-nummer ("Detected carrier") en vraagt de tracker van HuaHan alleen op basis van dat volledige nummer: er is geen account, postcode of telefoonnummer nodig. Heb je een bestelnummer, vraag de verkoper dan om het HHW…YQ-vrachtbriefnummer. Heb je alleen het nummer van de lokale vervoerder, plak dat dan in plaats daarvan: Peek volgt meer dan 5.500 vervoerders.
 
 Peek toont de status, elke scan met zijn plaats en het land van bestemming uit de registratie van HuaHan. De tracker van HuaHan drukt tijden zonder tijdzone af. Peek leest de eigen scans van HuaHan op de klok van hun plaats of van het traject waarop het pakket zich bevond: Beijing-tijd in China. De scans van de lokale vervoerder na `Has been given to local carrier` worden op de klok van jouw land gelezen wanneer dat één tijdzone heeft. Elke tijd wordt getoond in de tijdzone van je apparaat. HuaHan geeft geen verwachte bezorgdatum of gewicht, dus Peek toont geen van beide.
 

@@ -63,7 +63,7 @@ As páginas não mostram telefone nem morada de escritório para destinatários.
 
 ## Seguir uma encomenda ZipasGo com o Peek
 
-O [Peek](/) não consegue identificar uma encomenda ZipasGo só pelo número porque não conhece nenhuma forma associada. Cola-o na mesma: o Peek segue mais de 4.500 transportadoras. Se o número tiver o formato de um parceiro, como a UPS, o Peek pode indicar essa transportadora.
+O [Peek](/) não consegue identificar uma encomenda ZipasGo só pelo número porque não conhece nenhuma forma associada. Cola-o na mesma: o Peek segue mais de 5.500 transportadoras. Se o número tiver o formato de um parceiro, como a UPS, o Peek pode indicar essa transportadora.
 
 Para seguir a encomenda sob a ZipasGo, prime «Alterar» e escreve «ZipasGo» em «Pesquisar transportadoras». «Parcel Stars» e «Zipas» também a encontram. Não aparece em «Corresponde a este número». Numa encomenda já adicionada, prime «Alterar transportadora».
 

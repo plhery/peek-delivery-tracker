@@ -78,7 +78,7 @@ O FAQ voltado às lojas afirma oferecer atendimento por telefone, e-mail e chat 
 
 ## Como rastrear euShipments no Peek
 
-O [Peek](/) não reconhece códigos da euShipments pelo formato: não há regra própria para ela, e um código de 8 dígitos tem correspondência fraca com outras empresas. Cole-o mesmo assim — o Peek acompanha mais de 4.500 transportadoras — e depois toque em "Trocar" e escolha "euShipments", ou use "Trocar transportadora" em uma encomenda já adicionada.
+O [Peek](/) não reconhece códigos da euShipments pelo formato: não há regra própria para ela, e um código de 8 dígitos tem correspondência fraca com outras empresas. Cole-o mesmo assim — o Peek acompanha mais de 5.500 transportadoras — e depois toque em "Trocar" e escolha "euShipments", ou use "Trocar transportadora" em uma encomenda já adicionada.
 
 O Peek lê o rastreador da euShipments e mostra a etapa, o histórico e, nas linhas de armazém e hub, o local (com país nos hubs). Mantém os status em inglês da euShipments e omite o texto da transportadora vindo de "Tracking Information". Quando "Tracking Link:" aponta para uma transportadora que o Peek consegue acompanhar — como [Econt](carrier:econt), Sameday, FAN Courier, [Packeta](carrier:packeta), Slovenská pošta ou Geniki Taxydromiki — trazendo o número dela no link, o Peek exibe "Entrega por" essa transportadora e o código dela quando for diferente do seu. Enquanto essa transportadora tiver apenas o pré-aviso, sem leitura própria, aparece "Anunciada a …, ainda não recebida". O Peek a consulta e passa a seguir por ela assim que houver progresso datado pelo menos tão recente quanto a última linha da euShipments, preservando as linhas anteriores; caso contrário, mantém o histórico da euShipments.
 

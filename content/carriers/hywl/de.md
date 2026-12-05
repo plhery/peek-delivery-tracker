@@ -91,7 +91,7 @@ Der Verkäufer hat das Paket bei HYWL gebucht und ist dein Ansprechpartner für 
 
 ## Ein HYWL-Paket mit Peek verfolgen
 
-[Peek](/) kann eine HYWL-Nummer nicht allein an ihrer Form sicher erkennen. Füge sie trotzdem ein: Peek verfolgt mehr als 4.500 Paketdienste. Beim Hinzufügen fragt Peek bei HYWLs Tracker nach („Tracking-Dienste werden geprüft…“) und zeigt „Huiyi Logistics hat dieses Paket.“, wenn der Tracker die Nummer kennt. Andernfalls tippe auf „Ändern“ und wähle Huiyi Logistics unter „Passt zu dieser Nummer“ (auch die Suche nach `HYWL` oder `汇一物流` findet es), oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket.
+[Peek](/) kann eine HYWL-Nummer nicht allein an ihrer Form sicher erkennen. Füge sie trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Beim Hinzufügen fragt Peek bei HYWLs Tracker nach („Tracking-Dienste werden geprüft…“) und zeigt „Huiyi Logistics hat dieses Paket.“, wenn der Tracker die Nummer kennt. Andernfalls tippe auf „Ändern“ und wähle Huiyi Logistics unter „Passt zu dieser Nummer“ (auch die Suche nach `HYWL` oder `汇一物流` findet es), oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket.
 
 Fügst du eine `TRK`-Nummer hinzu, ohne einen Paketdienst zu wählen, und HYWL listet sie noch nicht, zeigt Peek „Wahrscheinlich Huiyi Logistics“ und „Warten auf den ersten Scan von Huiyi Logistics“ und fragt weiter nach. Nach einer Woche bittet es dich, die Nummer zu prüfen oder einen anderen Paketdienst zu wählen.
 

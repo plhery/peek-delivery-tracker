@@ -81,7 +81,7 @@ Przy zakupie ze sklepu zacznij od kontaktu ze sprzedawcą.
 
 ## Śledzenie paczki CDEK w Peek
 
-[Peek](/) śledzi ponad 4500 przewoźników, lecz po samym układzie cyfr nie ma pewności, że to CDEK. Mimo to wklej numer:
+[Peek](/) śledzi ponad 5500 przewoźników, lecz po samym układzie cyfr nie ma pewności, że to CDEK. Mimo to wklej numer:
 
 - **11 cyfr zaczynających się od `10`.** Peek pyta pasujących przewoźników po pięciu naraz, wyświetlając „Sprawdzanie usług śledzenia…”. Przy sprawdzaniu z Rosji, Kazachstanu, Białorusi lub Serbii CDEK jest pytany jako pierwszy; z innych krajów jest pytany w pierwszej lub drugiej piątce (z Polski — w drugiej). Jeśli CDEK zna numer, Peek wyświetla „CDEK ma tę przesyłkę.”. Gdy zna go kilku przewoźników, wybierasz właściwego; jeśli jeszcze żaden, widzisz „jeszcze nie znaleziono · Peek sprawdza dalej”. Możesz też kliknąć „Zmień” i wybrać CDEK w sekcji „Pasują do numeru”.
 - **Inny format (w tym 10 cyfr).** Kliknij „Zmień” i wyszukaj CDEK (wpisanie СДЭК lub SDEK również działa).

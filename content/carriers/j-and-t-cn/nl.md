@@ -83,7 +83,7 @@ Voor de bestelling zelf vraag je de verkoper.
 
 ## Volg een J&T Express China-pakket met Peek
 
-Aan de vorm alleen kan Peek niet zien dat een JT-nummer van J&T China is en niet van J&T Express in Zuidoost-Azië. Plak het toch: [Peek](/) volgt meer dan 4.500 vervoerders.
+Aan de vorm alleen kan Peek niet zien dat een JT-nummer van J&T China is en niet van J&T Express in Zuidoost-Azië. Plak het toch: [Peek](/) volgt meer dan 5.500 vervoerders.
 
 - **Alleen geplakt.** Peek vraagt trackingdiensten ernaar en toont ondertussen "Checking tracking services…". Als de trackingdiensten het pakket hebben en J&T Express China noemen, met gedateerde stappen, zet Peek het daar zelf onder. Als een dienst het pakket heeft maar de vervoerder nog niet vaststaat, zie je "Tracking history found. Peek will confirm the carrier after saving." Als geen enkele dienst het nog heeft, staat onder het nummer "not found yet · Peek keeps checking". Voeg het toch toe.
 - **Zelf gekozen.** Tik op "Change" en kies J&T Express China onder "Fits this number", of zoek naar J&T of 极兔 onder "All carriers". Gebruik bij een al toegevoegd pakket "Change carrier". Doe hetzelfde als Peek een J&T China-pakket ooit onder J&T Express zet.

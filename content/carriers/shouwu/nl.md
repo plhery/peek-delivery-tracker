@@ -22,7 +22,7 @@ Ook andere Chinese expediteurs laten hun vrachtbriefnummers eindigen op YQ, met 
 
 **Waar je het vindt.** Staat het niet in de verzendmail van de winkel of op je bestelpagina, zie dan [hoe je een trackingnummer vindt (in het Engels)](guide:find-tracking-number).
 
-**Je kunt in plaats daarvan het nummer van de koerier krijgen.** Shouwu laat de verkoper kiezen welk nummer wordt doorgegeven: dat van Shouwu zelf, dat het pakket van begin tot eind volgt, of het nummer van de koerier die in jouw land bezorgt. Een Shouwu-pakket kan je dus bereiken onder een nummer van [Royal Mail](carrier:royal-mail), Yodel of [Evri](carrier:evri) in het VK, of een [USPS](carrier:usps)-nummer in de VS. Plak dat gerust toch in: Peek volgt meer dan 4.500 vervoerders.
+**Je kunt in plaats daarvan het nummer van de koerier krijgen.** Shouwu laat de verkoper kiezen welk nummer wordt doorgegeven: dat van Shouwu zelf, dat het pakket van begin tot eind volgt, of het nummer van de koerier die in jouw land bezorgt. Een Shouwu-pakket kan je dus bereiken onder een nummer van [Royal Mail](carrier:royal-mail), Yodel of [Evri](carrier:evri) in het VK, of een [USPS](carrier:usps)-nummer in de VS. Plak dat gerust toch in: Peek volgt meer dan 5.500 vervoerders.
 
 **Een trackinglink.** De knop "Copy Link" van Shouwu geeft een link naar zijn tracker met `?q=` en het nummer. Die opent dat pakket, en je kunt de hele link in Peek plakken. De tracker van Shouwu accepteert tot 40 nummers tegelijk, één per regel.
 

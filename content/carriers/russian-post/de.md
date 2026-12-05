@@ -76,7 +76,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Shop: Er hat den Versand ge
 
 ## Ein Russian-Post-Paket mit Peek verfolgen
 
-Füge deine Sendungsnummer in [Peek](/) ein: Peek verfolgt mehr als 4500 Paketdienste. Je nach Format verhält sich Peek so:
+Füge deine Sendungsnummer in [Peek](/) ein: Peek verfolgt mehr als 5500 Paketdienste. Je nach Format verhält sich Peek so:
 
 - **`RU`-Nummer mit Anfangsbuchstabe C, E, L oder R und gültiger Prüfziffer.** Peek erkennt Russian Post sofort („Erkannter Paketdienst“).
 - **Andere `RU`-Nummer (anderer Anfangsbuchstabe).** Peek zeigt sie als „Postanbieter unbekannt“. Tippe auf „Ändern“ (oder später auf „Paketdienst ändern“) und wähle Russian Post; auch die Eingabe Почта России findet den Dienst. Danach zeigt Peek Russian Post an.

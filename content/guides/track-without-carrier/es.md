@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-30
 ---
 
-No necesitas saber el transportista para seguir un paquete: pega su número de seguimiento, el enlace de seguimiento del transportista o el correo o SMS de envío entero en el campo de [Peek](/), y Peek saca el número, averigua el transportista y abre la página del paquete. En peektracker.com no hay que crear ninguna cuenta, y Peek sigue paquetes de más de 4500 transportistas.
+No necesitas saber el transportista para seguir un paquete: pega su número de seguimiento, el enlace de seguimiento del transportista o el correo o SMS de envío entero en el campo de [Peek](/), y Peek saca el número, averigua el transportista y abre la página del paquete. En peektracker.com no hay que crear ninguna cuenta, y Peek sigue paquetes de más de 5500 transportistas.
 
 :::steps
 - Abre peektracker.com | El campo bajo «¿Dónde está mi paquete?» dice «Pega un número, enlace o mensaje».
@@ -78,7 +78,7 @@ Si hay una letra donde va una cifra, o al revés, y el carácter que se le parec
 Cuando ningún transportista ha respondido, la página del paquete vuelve a mirar. Si al número le sobra un carácter para un transportista y, quitando una de dos cifras iguales seguidas, su dígito de control cuadra, la página te propone ese número, con un botón para seguirlo. Un número al que le falta o le sobra una cifra respecto al formato postal de 13 caracteres, y cuyas formas corregidas pertenecen todas a un mismo operador postal, recibe un aviso de que parece de ese operador y puede tener una errata.
 
 :::sources
-- [Peek: página de inicio](https://peektracker.com/es) – el campo, sin cuenta, más de 4500 transportistas
+- [Peek: página de inicio](https://peektracker.com/es) – el campo, sin cuenta, más de 5500 transportistas
 - [Peek: el campo de la página de inicio](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – «Pegar», «Pegar y seguir» en la primera visita desde un móvil, el texto del botón
 - [Peek: lo que dice el campo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – la línea del transportista, varios números, varios transportistas, los avisos de errata, de pedido y de código de recogida, los campos extra, el límite diario
 - [Peek: cómo lee un texto pegado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – enlaces, números que el correo nombra, dígitos de control y caracteres parecidos

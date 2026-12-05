@@ -103,7 +103,7 @@ Iz inostranstva birajte +886 i izostavite prvu 0 u brojevima (03) i (04), kako e
 
 ## Pratite paket Chunghwa Posta pomoću Peek-a
 
-[Peek](/) odmah prepoznaje dva slova, devet cifara i `TW` kao Chunghwa Post kad je prvo slovo C, E, L ili R (ili su slova FT odnosno FZ) i kontrolna cifra, poslednja od devet, odgovara. Uz pogrešnu cifru Peek ga ne uzima za Chunghwa Post: proverite broj na potvrdi. Rade i linkovi ka praćenju Chunghwa Posta u obliku `CSController?MAILNO=`. Peek ne uzima UH broj za Chunghwa Post po obliku i ne čita 14- ili 20-cifrene domaće brojeve Chunghwa Posta: svejedno ih nalepite jer Peek prati više od 4.500 prevoznika.
+[Peek](/) odmah prepoznaje dva slova, devet cifara i `TW` kao Chunghwa Post kad je prvo slovo C, E, L ili R (ili su slova FT odnosno FZ) i kontrolna cifra, poslednja od devet, odgovara. Uz pogrešnu cifru Peek ga ne uzima za Chunghwa Post: proverite broj na potvrdi. Rade i linkovi ka praćenju Chunghwa Posta u obliku `CSController?MAILNO=`. Peek ne uzima UH broj za Chunghwa Post po obliku i ne čita 14- ili 20-cifrene domaće brojeve Chunghwa Posta: svejedno ih nalepite jer Peek prati više od 5.500 prevoznika.
 
 Peek čita međunarodno praćenje Chunghwa Posta i prikazuje svako skeniranje na kineskom, kako ga je Chunghwa Post zapisao, sa poštom koja ga je napravila (pošta napisana kineski naziva se po svom gradu gde ga Peek može smestiti). Poznaje faze redova iz gornje tabele. Peek čita sopstvena skeniranja Chunghwa Posta po tajvanskom vremenu, a skeniranja u inostranstvu po lokalnom vremenu pošte koja ih je napravila. Chunghwa Post ne daje očekivani datum dostave ni težinu, a Peek izostavlja napomene uz svako skeniranje.
 

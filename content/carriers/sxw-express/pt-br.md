@@ -80,7 +80,7 @@ O cliente da SXW é o vendedor, portanto pergunte primeiro ao vendedor sobre o p
 
 ## Rastrear uma encomenda SXW Express com o Peek
 
-O [Peek](/) identifica a SXW Express na hora para códigos com SXW e doze dígitos ("Transportadora detectada"). Nenhuma outra transportadora no catálogo usa esse formato. Se o vendedor passou outro formato, cole mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Para associar um código à SXW manualmente, toque em "Trocar" e busque SXW Express (digitar Shengxingwang ou 胜兴旺 também encontra), ou use "Trocar transportadora" em um pacote já adicionado.
+O [Peek](/) identifica a SXW Express na hora para códigos com SXW e doze dígitos ("Transportadora detectada"). Nenhuma outra transportadora no catálogo usa esse formato. Se o vendedor passou outro formato, cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Para associar um código à SXW manualmente, toque em "Trocar" e busque SXW Express (digitar Shengxingwang ou 胜兴旺 também encontra), ou use "Trocar transportadora" em um pacote já adicionado.
 
 O Peek consulta o próprio rastreador da SXW — o mesmo aberto pela caixa em sxwexpress.cn — sem conta, código postal nem telefone. Exibe o status, cada etapa com localidade quando informada e o país de destino. Omite nomes, endereços, códigos postais, peso, quantidade de volumes, referência do cliente, dados de pagamento, assinatura e comprovante de entrega que o registro possa conter. O rastreador da SXW não dá previsão de entrega, então o Peek não exibe nenhuma.
 

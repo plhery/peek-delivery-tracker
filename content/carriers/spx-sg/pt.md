@@ -86,7 +86,7 @@ O [Peek](/) segue uma encomenda SPX apenas com o número: sem conta, telefone ne
 
 - **Um número SPXSG.** O Peek identifica logo SPX Express Singapore («Transportadora detetada») e consulta diretamente o seguimento da SPX. «Alterar» deixa escolher outra transportadora.
 - **Um link.** Cola um link do seguimento em spx.sg com um número SPXSG (`/track?`, `/m/track?` ou `/detail/`) e o Peek extrai o número.
-- **Um número SG.** O Peek não tem certeza da transportadora só por esta forma. Cola-o na mesma: o Peek segue mais de 4500 transportadoras. Enquanto verifica aparece «A verificar serviços de seguimento…». Para escolher SPX, carrega em «Alterar»: SPX Express Singapore surge em «Corresponde a este número». Ainda assim, usa o número SPXSG se o tiveres, pois o seguimento SPX muitas vezes só encontra encomendas Shopee por esse código.
+- **Um número SG.** O Peek não tem certeza da transportadora só por esta forma. Cola-o na mesma: o Peek segue mais de 5500 transportadoras. Enquanto verifica aparece «A verificar serviços de seguimento…». Para escolher SPX, carrega em «Alterar»: SPX Express Singapore surge em «Corresponde a este número». Ainda assim, usa o número SPXSG se o tiveres, pois o seguimento SPX muitas vezes só encontra encomendas Shopee por esse código.
 
 Adicionada sem transportadora, a encomenda mostra «Ainda sem histórico de seguimento» enquanto o Peek consulta serviços de seguimento. Se um deles indicar apenas SPX Express Singapore com registos datados, o Peek associa-a à SPX.
 

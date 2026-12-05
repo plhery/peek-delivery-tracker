@@ -79,7 +79,7 @@ If your parcel has already reached Europe and you need to reschedule delivery or
 
 - **An `8415` 14-digit number:** Paste your 14-digit number (for example `84154829173605`, invented) into [Peek](/). Because several Geopost and European carriers share 14-digit formats, Peek shows "Checking tracking services…" and asks DPD China first ahead of other DPD units, confirming "DPD China has this parcel." once scans are present. If DPD China has no scans yet, tap "Change" and choose DPD China under "Fits this number" (or use "Change carrier" later).
 - **A DPD China tracking link:** Pasting a `tracking.dpd.cn/?trackNo=…` link selects DPD China straight away.
-- **Another 14-digit DPD number:** Paste it all the same — Peek follows more than 4,500 carriers and checks DPD networks automatically; to pick DPD China manually, tap "Change" (or "Change carrier") and search for `DPD China` or `DPD (CN)`.
+- **Another 14-digit DPD number:** Paste it all the same — Peek follows more than 5,500 carriers and checks DPD networks automatically; to pick DPD China manually, tap "Change" (or "Change carrier") and search for `DPD China` or `DPD (CN)`.
 
 Peek queries DPD China's Hub-ez tracking endpoint directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered", "Needs attention", "Returned to sender"), up to 300 scan lines in English, normalised city/place names (for example converting `SHENZHEN` to `Shenzhen`), and the destination country. Peek strips out any email addresses or `+`-prefixed phone numbers embedded in carrier notices, and shows no expected delivery date because DPD China's tracker provides none. Tap "Open the DPD China website" to view your parcel directly on `tracking.dpd.cn`.
 

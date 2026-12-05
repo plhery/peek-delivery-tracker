@@ -91,7 +91,7 @@ Posta Shqiptare 提醒警惕以其服务为名、但并非来自它的信息：�
 
 当单号以 `C`、`E`、`L` 或 `R` 开头、后接一位字母、九位数字及 `AL` 且校验位正确时，[Peek](/) 会将其识别为 Posta Shqiptare 并显示“识别出的快递公司”，点击“更换”可选择其他快递公司。若校验位错误，则会提示“这个单号的校验位对不上。”——请核对单号或选择“按输入的单号跟踪”。粘贴 e-Posta 追踪链接同样有效。归属于 Posta Shqiptare 的包裹在出现首条扫描前显示“等待 Posta Shqiptare 更新”。
 
-以 `U` 或 `V` 等其他字母开头、以 `AL` 结尾的单号不会单凭格式锁定 Posta Shqiptare，但依然可以直接粘贴：Peek 跟踪 4,500 多家快递公司。查询期间显示“正在查询物流服务…”，Peek 会优先询问 Posta Shqiptare，确认后显示“Posta Shqiptare 有这个包裹的记录。”
+以 `U` 或 `V` 等其他字母开头、以 `AL` 结尾的单号不会单凭格式锁定 Posta Shqiptare，但依然可以直接粘贴：Peek 跟踪 5,500 多家快递公司。查询期间显示“正在查询物流服务…”，Peek 会优先询问 Posta Shqiptare，确认后显示“Posta Shqiptare 有这个包裹的记录。”
 
 从海外寄往阿尔巴尼亚并带有原寄国邮政单号的包裹会默认归入原寄国邮政，Peek 不会自动向 Posta Shqiptare 查询。如需转到 Posta Shqiptare 追踪，打开包裹后点击“更换快递公司”并选择 Posta Shqiptare，Peek 会在查询期间保留原有轨迹。
 

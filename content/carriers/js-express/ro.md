@@ -106,7 +106,7 @@ Reclamațiile JS Express trec prin vânzătorul care a rezervat expedierea. Pent
 
 ## Urmărește un colet JS Express cu Peek
 
-[Peek](/) recunoaște un număr JS Express după forma lui: `JSE`, două litere, zece cifre și `YQ`, pe care nu o mai folosește niciun alt curier din catalogul său, și interoghează pe baza lui trackerul JS Express. Dacă ai doar numărul curierului local, lipește-l pe acela: Peek urmărește peste 4.500 de curieri.
+[Peek](/) recunoaște un număr JS Express după forma lui: `JSE`, două litere, zece cifre și `YQ`, pe care nu o mai folosește niciun alt curier din catalogul său, și interoghează pe baza lui trackerul JS Express. Dacă ai doar numărul curierului local, lipește-l pe acela: Peek urmărește peste 5.500 de curieri.
 
 Peek afișează istoricul paginii în engleză a JS Express, fiecare scanare cu locul ei și țara de destinație, pe care acea pagină o omite. `到达待取` apare ca „Arrived, awaiting collection”. Numerele de telefon sunt eliminate; numele persoanei care a semnat se păstrează. Peek omite fotografiile de livrare și numărul de comandă al magazinului pe care le poate conține fișa JS Express. Ca livrare estimată, afișează ziua din estimarea JS Express; odată ce coletul intră în livrare, inclusiv `Package will be delivered before 9:00pm` al Straightship, nu mai afișează nicio zi, deoarece „Out for delivery” înseamnă deja astăzi. Liniile care nu sunt scanări nu schimbă statusul.
 

@@ -91,7 +91,7 @@ Posta Shqiptare varnar för falska meddelanden i dess namn: klicka inte på län
 
 [Peek](/) känner igen C, E, L eller R, en bokstav, nio siffror och `AL` som Posta Shqiptare när kontrollsiffran stämmer och visar "Detected carrier"; "Change" väljer en annan. Med fel kontrollsiffra visas "This number’s check digit doesn’t add up.": kontrollera numret eller välj "Track it as typed". Länkar till e-Postas spårning fungerar också. Registrerat under Posta Shqiptare visar paketet "Waiting for Posta Shqiptare" fram till första skanningen.
 
-Ett nummer som slutar på `AL` och börjar på en annan bokstav, som U eller V, väljer inte Posta Shqiptare enbart på formen. Klistra in det ändå: Peek följer mer än 4 500 transportörer. Medan den kollar visas "Checking tracking services…"; den frågar Posta Shqiptare först och visar "Posta Shqiptare has this parcel." när Posta Shqiptare känner till det.
+Ett nummer som slutar på `AL` och börjar på en annan bokstav, som U eller V, väljer inte Posta Shqiptare enbart på formen. Klistra in det ändå: Peek följer mer än 5 500 transportörer. Medan den kollar visas "Checking tracking services…"; den frågar Posta Shqiptare först och visar "Posta Shqiptare has this parcel." när Posta Shqiptare känner till det.
 
 Ett paket på väg till Albanien under en annan posts nummer läggs under den posten, och Peek frågar inte Posta Shqiptare själv. För att följa det hos Posta Shqiptare öppnar du paketet och väljer "Change carrier" och sedan Posta Shqiptare: Peek behåller historiken under tiden.
 

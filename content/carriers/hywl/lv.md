@@ -91,7 +91,7 @@ Pārdevējs pasūtīja sūtījumu pie HYWL, tāpēc par savu pasūtījumu jautā
 
 ## Izsekojiet HYWL sūtījumu ar Peek
 
-[Peek](/) nevar būt drošs par HYWL numuru tikai pēc tā formas vien. Ielīmējiet to tik un tā: Peek atbalsta vairāk nekā 4 500 pārvadātāju. Kamēr pievienojat numuru, Peek pārbauda HYWL izsekošanas rīkā („Checking tracking services…“) un parāda „Huiyi Logistics has this parcel.“, kad rīks numuru atpazīst. Pretējā gadījumā nospiediet „Change“ un izvēlieties Huiyi Logistics sadaļā „Fits this number“ (ierakstot HYWL vai 汇一物流, to atradīsiet arī tā), vai jau pievienotam sūtījumam izmantojiet „Change carrier“.
+[Peek](/) nevar būt drošs par HYWL numuru tikai pēc tā formas vien. Ielīmējiet to tik un tā: Peek atbalsta vairāk nekā 5 500 pārvadātāju. Kamēr pievienojat numuru, Peek pārbauda HYWL izsekošanas rīkā („Checking tracking services…“) un parāda „Huiyi Logistics has this parcel.“, kad rīks numuru atpazīst. Pretējā gadījumā nospiediet „Change“ un izvēlieties Huiyi Logistics sadaļā „Fits this number“ (ierakstot HYWL vai 汇一物流, to atradīsiet arī tā), vai jau pievienotam sūtījumam izmantojiet „Change carrier“.
 
 Ja pievienojat TRK numuru bez pārvadātāja izvēles un HYWL to vēl nerāda, Peek parāda „Probably Huiyi Logistics“ un „Waiting for Huiyi Logistics’s first scan“ un turpina pārbaudīt. Pēc nedēļas tas lūdz pārbaudīt numuru vai izvēlēties citu pārvadātāju.
 

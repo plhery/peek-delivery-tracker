@@ -91,7 +91,7 @@ Meg nem érkezett csomag esetén a GlobalPost először az eladóhoz küld: az e
 
 ## GlobalPost csomag követése a Peekkel
 
-A [Peek](/) azonnal felismeri a GlobalPostot egy GP szám alapján ("Detected carrier"), és egyedül azzal a számmal kérdezi a GlobalPost követőjét: irányítószám és fiók sem kell. A GlobalPost követőjéből származó link is működik. Egy régebbi SDC szám esetén válaszd a GlobalPostot a "Change" gombbal. Ha csak a kézbesítő cég száma van meg, illeszd be nyugodtan: a Peek több mint 4 500 fuvarozót követ.
+A [Peek](/) azonnal felismeri a GlobalPostot egy GP szám alapján ("Detected carrier"), és egyedül azzal a számmal kérdezi a GlobalPost követőjét: irányítószám és fiók sem kell. A GlobalPost követőjéből származó link is működik. Egy régebbi SDC szám esetén válaszd a GlobalPostot a "Change" gombbal. Ha csak a kézbesítő cég száma van meg, illeszd be nyugodtan: a Peek több mint 5 500 fuvarozót követ.
 
 A Peek megmutatja a státuszt, minden szkennelést a helyével, a célországot, valamint a kézbesítő céget és annak számát, amikor a GlobalPost megadja őket. Kihagyja a folyamatjelző sávot, a feladó és a te településedet, valamint az irányítószámokat. A GlobalPost nem ad meg várható kézbesítési dátumot, súlyt vagy kézbesítési igazolást, ezért a Peek sem mutat ilyet. Az "Open the GlobalPost website" megnyitja a számot a GlobalPost követőjében.
 

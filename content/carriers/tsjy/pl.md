@@ -110,7 +110,7 @@ Strona jest wyłącznie po chińsku i nie wspomina o obsłudze po angielsku.
 
 [Peek](/) od razu rozpoznaje TSJY po numerze `TSJY…CN` lub `CFJY…CN` („Wykryty przewoźnik”): żaden inny przewoźnik obsługiwany przez Peek nie ma tego formatu. Działa też link do wyników TSJY z numerem TSJY po `nos=`; przy kilku numerach Peek bierze pierwszy. Link TSJY zawierający numer linii albo numer spoza formatu TSJY nie trafia pod TSJY: Peek odczytuje ten kod osobno, jak po wklejeniu samego numeru.
 
-Każdy inny numer również wklej śmiało: Peek obsługuje ponad 4500 przewoźników. Gdy kształt pasuje do kilku firm, podczas sprawdzania widać „Sprawdzanie usług śledzenia…”; gdy nie pasuje do żadnej, Peek sprawdza numer po dodaniu. Jeśli Peek nie wskaże przewoźnika, kliknij „Zmień” i wybierz go w sekcji „Wszyscy przewoźnicy”, albo użyj później „Zmień przewoźnika”. Gdy wybierzesz TSJY dla innego numeru, Peek informuje, że TSJY „nie wydaje takich numerów”.
+Każdy inny numer również wklej śmiało: Peek obsługuje ponad 5500 przewoźników. Gdy kształt pasuje do kilku firm, podczas sprawdzania widać „Sprawdzanie usług śledzenia…”; gdy nie pasuje do żadnej, Peek sprawdza numer po dodaniu. Jeśli Peek nie wskaże przewoźnika, kliknij „Zmień” i wybierz go w sekcji „Wszyscy przewoźnicy”, albo użyj później „Zmień przewoźnika”. Gdy wybierzesz TSJY dla innego numeru, Peek informuje, że TSJY „nie wydaje takich numerów”.
 
 Peek odczytuje system TSJY: każdy wpis z miejscem i godziną. Pomija nadanie, kraj docelowy i nazwę linii. TSJY nie podaje daty dostawy, wagi, kodu odbioru ani podpisu odbiorcy. Status w Peek odpowiada najnowszemu wpisowi, który rozumie.
 

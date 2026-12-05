@@ -91,7 +91,7 @@ Tenha o número do *waybill* em mãos. Sobre reembolso ou problemas do pedido, f
 
 ## Rastrear uma encomenda SF Express com o Peek
 
-O [Peek](/) identifica imediatamente códigos `SF` com dígito verificador válido. Códigos de 12 dígitos são compartilhados por muitas transportadoras — cole normalmente (o Peek acompanha mais de 4.500 transportadoras) e, se a SF não aparecer automaticamente, toque em "Trocar" e escolha SF Express em "Compatível com este código" ou use "Trocar transportadora" na tela do pacote. Links de `sf-express.com` com `waybill-detail/`, do portal de Taiwan com `#search/bill-number/` ou da SF International com `No=` também identificam a SF na hora.
+O [Peek](/) identifica imediatamente códigos `SF` com dígito verificador válido. Códigos de 12 dígitos são compartilhados por muitas transportadoras — cole normalmente (o Peek acompanha mais de 5.500 transportadoras) e, se a SF não aparecer automaticamente, toque em "Trocar" e escolha SF Express em "Compatível com este código" ou use "Trocar transportadora" na tela do pacote. Links de `sf-express.com` com `waybill-detail/`, do portal de Taiwan com `#search/bill-number/` ou da SF International com `No=` também identificam a SF na hora.
 
 O Peek lê o rastreamento em inglês do site da SF Taiwan: exibe a etapa e o histórico na redação da SF, inclusive as linhas de entrega, e converte os rótulos principais da SF em etapas equivalentes. Os horários são lidos no relógio da China e aparecem no horário do seu aparelho, não no da China; em peektracker.com e nos apps para iPhone e Android, uma linha abaixo do histórico indica o fuso. Não há data prevista nem comprovante de entrega, e o Peek acompanha o código da SF até o fim, sem alternar para código de parceiro local.
 

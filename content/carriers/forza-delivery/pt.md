@@ -82,7 +82,7 @@ O cabeçalho do site da Forza indica segunda a sábado, das 7h00 às 19h00 (hora
 
 ## Seguir uma encomenda Forza Delivery com o Peek
 
-O [Peek](/) não consegue identificar a Forza apenas pela guía `FD`. Cola-a na mesma: o Peek segue mais de 4.500 transportadoras. Para `FD` com seis a oito dígitos, o Peek consulta as transportadoras compatíveis, incluindo a Forza, e mostra «Forza Delivery Express tem esta encomenda.» assim que o seguimento da Forza conhece a guía. Uma ligação rastreo.forzadelivery.com com a guía é atribuída logo à Forza («Transportadora detetada»).
+O [Peek](/) não consegue identificar a Forza apenas pela guía `FD`. Cola-a na mesma: o Peek segue mais de 5.500 transportadoras. Para `FD` com seis a oito dígitos, o Peek consulta as transportadoras compatíveis, incluindo a Forza, e mostra «Forza Delivery Express tem esta encomenda.» assim que o seguimento da Forza conhece a guía. Uma ligação rastreo.forzadelivery.com com a guía é atribuída logo à Forza («Transportadora detetada»).
 
 Se o Peek ainda não a encontrar, prime «Alterar» e escolhe Forza Delivery Express em «Corresponde a este número», ou em «Todas as transportadoras» para uma guía de nove dígitos (pesquisar «Forza» encontra-a). Numa encomenda já adicionada, usa «Alterar transportadora». Se escolheres Forza para um número que não seja `FD` e seis a nove dígitos, o Peek diz que a Forza «não emite números como este»: confirma o número.
 

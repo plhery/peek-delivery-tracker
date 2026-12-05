@@ -66,7 +66,7 @@ Sulla scheda del pacco in Peek, «Apri il sito Border Express» apre il codice s
 
 ## Tracciare un pacco Border Express con Peek
 
-Incolla il codice in [Peek](/), che segue oltre 4.500 corrieri. Può mostrare «Verifica dei servizi di tracciamento…» mentre chiede ad altre fonti. Tocca poi «Cambia» e scegli Border Express digitando `Border Express` nella ricerca (anche `BEX` lo trova, ma elenca prima BEX Express, un corriere serbo). Per un codice a barre d’etichetta, Border Express appare sotto «Compatibili con questo numero». Su un pacco già aggiunto usa «Cambia corriere». Non servono account, codice postale né telefono.
+Incolla il codice in [Peek](/), che segue oltre 5.500 corrieri. Può mostrare «Verifica dei servizi di tracciamento…» mentre chiede ad altre fonti. Tocca poi «Cambia» e scegli Border Express digitando `Border Express` nella ricerca (anche `BEX` lo trova, ma elenca prima BEX Express, un corriere serbo). Per un codice a barre d’etichetta, Border Express appare sotto «Compatibili con questo numero». Su un pacco già aggiunto usa «Cambia corriere». Non servono account, codice postale né telefono.
 
 Se aggiungi il codice senza scegliere un corriere, Peek non interroga mai Border Express, ma i servizi di tracciamento (e Colis Privé per 4 lettere con 8 cifre), mostrando «Nessuna cronologia di tracciamento per ora» finché uno non riconosce il pacco. Solo se un servizio di tracciamento nomina Border Express Peek prosegue interrogando Border Express. Scegliere Border Express di persona è quindi il modo diretto per avere i suoi passaggi.
 

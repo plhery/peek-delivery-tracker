@@ -108,7 +108,7 @@ Peek 代码不会把 Mainfreight 货件交接给其他快递公司。Mainfreight
 
 在新西兰、澳大利亚或美国添加 11 位数字时，Peek 会同步向 Mainfreight 以及 GLS France、GLS Germany、GLS Switzerland 和 PostLogistics 查询（显示“正在查询物流服务…”）；若只有 Mainfreight 查到该货件便直接显示其名称，若多家均有记录则请你选择。在其他国家添加 11 位数字时，Peek 不会询问 Mainfreight，请按下方方式选定。
 
-其他格式单号无法让 Peek 识别为 Mainfreight。照样粘贴即可：Peek 跟踪 4,500 多家快递公司。随后点“更换”选择 Mainfreight（11 位数字可在“符合这个单号”下找到，其余格式请按名称搜索）；对已添加货件请用“更换快递公司”。粘贴带单号的 Mainfreight 查询链接（含 `trackingnumber=` 的 mainfreight.com/tracking 或 mainfreight.com/track/…）则会立即识别为 Mainfreight（“识别出的快递公司”）。
+其他格式单号无法让 Peek 识别为 Mainfreight。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。随后点“更换”选择 Mainfreight（11 位数字可在“符合这个单号”下找到，其余格式请按名称搜索）；对已添加货件请用“更换快递公司”。粘贴带单号的 Mainfreight 查询链接（含 `trackingnumber=` 的 mainfreight.com/tracking 或 mainfreight.com/track/…）则会立即识别为 Mainfreight（“识别出的快递公司”）。
 
 Peek 查询无需账号或邮编。当 Mainfreight 统一搜索查不到 11 位数字时，Peek 会同时查询其新西兰、澳大利亚和美国分系统；若多个分系统均匹配同一单号，Peek 将无法判定哪一票属于你。使用分提单号、主提单号或寄件人参考号时，Peek 会在“Mainfreight 记录的单号为”一栏显示 Mainfreight 返回的对应单号。
 

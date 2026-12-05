@@ -89,7 +89,7 @@ Par pasūtījumu no veikala vispirms jautājiet veikalam: piegādi pasūtīja ta
 
 ## Izsekojiet ePost Global paku ar Peek
 
-[Peek](/) uzreiz nosauc ePost Global no EPG un 10 līdz 15 cipariem ("Detected carrier") un vaicā ePost Global izsekotājam tikai pēc šī numura: pasta indekss vai konts nav vajadzīgs. Darbojas arī izsekošanas saite no ePost Global izsekotāja vai PPX Track: Peek paņem numuru no tās — pirmo, ja saitē ir vairāki. Ja jums ir tikai partnera numurs, ielīmējiet to tik un tā: Peek seko vairāk nekā 4500 pārvadātājiem.
+[Peek](/) uzreiz nosauc ePost Global no EPG un 10 līdz 15 cipariem ("Detected carrier") un vaicā ePost Global izsekotājam tikai pēc šī numura: pasta indekss vai konts nav vajadzīgs. Darbojas arī izsekošanas saite no ePost Global izsekotāja vai PPX Track: Peek paņem numuru no tās — pirmo, ja saitē ir vairāki. Ja jums ir tikai partnera numurs, ielīmējiet to tik un tā: Peek seko vairāk nekā 5500 pārvadātājiem.
 
 Peek rāda statusu, katru rindu ar tās vietu, galamērķa valsti un partneri ar tā numuru, kad ePost Global tos sniedz. Tas izlaiž izsekotāja progresa joslu, pasta indeksus un gaisa pavadzīmju numurus. ePost Global izsekotājs nesniedz paredzamo piegādes datumu, svaru vai piegādes pierādījumu, tāpēc arī Peek tos nerāda. Saite pakas lapā, "Open the ePost Global website", atver numuru ePost Global izsekotājā.
 

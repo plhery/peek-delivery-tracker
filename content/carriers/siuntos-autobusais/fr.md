@@ -83,7 +83,7 @@ Pour suivre un colis, appelez le terminal de la ville de départ ou d’arrivée
 
 ## Suivre un colis Siuntos autobusais avec Peek
 
-[Peek](/) ne peut pas reconnaître un colis Siuntos autobusais à son numéro, car il ne connaît aucun format pour ce transporteur. Collez tout de même le numéro : Peek suit plus de 4 500 transporteurs. Pendant l’ajout, Peek peut consulter des services de suivi ou des transporteurs dont les numéros ont la même forme (« Vérification des services de suivi… »). Cela ne signifie pas qu’ils transportent votre colis.
+[Peek](/) ne peut pas reconnaître un colis Siuntos autobusais à son numéro, car il ne connaît aucun format pour ce transporteur. Collez tout de même le numéro : Peek suit plus de 5 500 transporteurs. Pendant l’ajout, Peek peut consulter des services de suivi ou des transporteurs dont les numéros ont la même forme (« Vérification des services de suivi… »). Cela ne signifie pas qu’ils transportent votre colis.
 
 Pour suivre le colis sous Siuntos autobusais, appuyez sur « Changer » et saisissez « Siuntos autobusais » dans « Rechercher un transporteur ». « Kautra » le trouve également. Il n’apparaît pas sous « Correspond à ce numéro ». Sur un colis déjà ajouté, utilisez « Changer de transporteur ». Un lien provenant de siuntosautobusais.lt n’aide pas : le suivi de ce site utilise un formulaire dont l’adresse ne contient pas le numéro, et Peek n’en extrait donc aucun.
 

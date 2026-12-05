@@ -84,7 +84,7 @@ Aus dem Ausland wende dich an Absender oder Shop, die im Aufgabepostamt eine Nac
 
 ## Japan-Post-Paket mit Peek verfolgen
 
-[Peek](/) verfolgt über 4.500 Paketdienste und erkennt zwei Buchstaben, neun Ziffern und `JP` bei richtiger Prüfziffer sofort als Japan Post („Erkannter Paketdienst“); mit „Ändern“ wählst du einen anderen. Stimmt die Prüfziffer nicht, meldet Peek „Die Prüfziffer dieser Nummer geht nicht auf.“: Prüfe die Versandmail oder tippe „Wie eingegeben verfolgen“. Links zum Japan-Post-Tracker funktionieren ebenfalls. Nummern mit `U` am Anfang werden nicht als Japan Post erkannt und dort nicht abgefragt, da Japan Post sie nicht verfolgt.
+[Peek](/) verfolgt über 5.500 Paketdienste und erkennt zwei Buchstaben, neun Ziffern und `JP` bei richtiger Prüfziffer sofort als Japan Post („Erkannter Paketdienst“); mit „Ändern“ wählst du einen anderen. Stimmt die Prüfziffer nicht, meldet Peek „Die Prüfziffer dieser Nummer geht nicht auf.“: Prüfe die Versandmail oder tippe „Wie eingegeben verfolgen“. Links zum Japan-Post-Tracker funktionieren ebenfalls. Nummern mit `U` am Anfang werden nicht als Japan Post erkannt und dort nicht abgefragt, da Japan Post sie nicht verfolgt.
 
 Eine 12-stellige Inlandsnummer gehört nicht eindeutig Japan Post. Füge sie dennoch ein: Peek fragt passende Dienste ab (aus Japan Yamato und Japan Post zuerst) und zeigt „Japan Post hat dieses Paket.“, sobald Japan Post sie kennt. Bei 11 Ziffern fragt Peek Japan Post nicht automatisch — wähle es über „Ändern“. Unter Japan Post eingeordnet zeigt ein Paket „Warten auf Japan Post“ bis zum ersten Scan oder „Sendungsnummer prüfen“, wenn Japan Post die Nummer nach zwei Tagen noch nicht kennt.
 

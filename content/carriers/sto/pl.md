@@ -79,7 +79,7 @@ Ta strona nie podaje numeru telefonu: Peek podaje tylko kontakty odczytane w tek
 
 ## Śledzenie paczki STO Express w Peek
 
-Sam układ numeru STO nie wystarcza Peek do pewnego rozpoznania. Wklej go mimo to: [Peek](/) obsługuje ponad 4500 przewoźników.
+Sam układ numeru STO nie wystarcza Peek do pewnego rozpoznania. Wklej go mimo to: [Peek](/) obsługuje ponad 5500 przewoźników.
 
 Przy 15-cyfrowym numerze zaczynającym się od `77` Peek od razu pyta STO Express i BRT, wyświetlając „Sprawdzanie usług śledzenia…”. Jeśli STO ma przesyłkę, pojawia się „STO Express ma tę przesyłkę.” i Peek zapisuje ją tam. Jeśli nie — „jeszcze nie znaleziono · Peek sprawdza dalej”. Dodaj ją mimo to: zobaczysz „Prawdopodobnie STO Express” i „Oczekiwanie na pierwszy skan przewoźnika STO Express”, a Peek dalej pyta STO. Po tygodniu bez wyniku prosi o sprawdzenie numeru u nadawcy lub wybór innego przewoźnika.
 

@@ -81,7 +81,7 @@ Na [stronie obsługi klienta GLS US](https://gls-group.com/US/en/support/custome
 
 **Numer SH.** Wklej go w pole powyżej. Podczas sprawdzania widnieje „Sprawdzanie usług śledzenia…”. Gdy GLS US zna numer, pojawia się GLS US z komunikatem „ma tę przesyłkę” i paczka trafia pod tego przewoźnika. Gdy jeszcze go nie zna, zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej”. Dodaj ją mimo to – do pierwszego skanu będzie widnieć jako „Prawdopodobnie GLS US”.
 
-**Inny numer.** Wklej go mimo to: Peek śledzi ponad 4500 przewoźników. Następnie wybierz GLS US ręcznie:
+**Inny numer.** Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Następnie wybierz GLS US ręcznie:
 
 1. Naciśnij „Zmień” obok linii przewoźnika i wyszukaj GLS US (znajdziesz go też wpisując „GSO”, „Golden State Overnight”, „General Logistics Systems US” lub „United States”).
 2. Wybierz GLS US – pojawi się „Wybrano ręcznie”. Rozpocznij śledzenie.

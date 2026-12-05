@@ -59,7 +59,7 @@ A Z-Leading não indica escritório nem contacto para destinatários fora da Chi
 
 ## Seguir um envio Z-Leading com o Peek
 
-O [Peek](/) não consegue identificar um envio Z-Leading apenas pelo número: o formato `ZL` acima é só uma correspondência fraca, pelo que o Peek não seleciona a Z-Leading automaticamente, embora «Alterar» liste a Z-Leading em «Corresponde a este número». Cola-o na mesma: o Peek segue mais de 4.500 transportadoras. O Peek reconhece imediatamente um número UPS válido; com dez ou doze dígitos consulta as transportadoras compatíveis, incluindo DHL Express e FedEx, e segue diretamente aquela que tiver a encomenda.
+O [Peek](/) não consegue identificar um envio Z-Leading apenas pelo número: o formato `ZL` acima é só uma correspondência fraca, pelo que o Peek não seleciona a Z-Leading automaticamente, embora «Alterar» liste a Z-Leading em «Corresponde a este número». Cola-o na mesma: o Peek segue mais de 5.500 transportadoras. O Peek reconhece imediatamente um número UPS válido; com dez ou doze dígitos consulta as transportadoras compatíveis, incluindo DHL Express e FedEx, e segue diretamente aquela que tiver a encomenda.
 
 Para qualquer outro número, o Peek consulta serviços de seguimento ao adicionares («A verificar serviços de seguimento…»). Se indicarem Zhongling ou Z-Leading e mostrarem movimento, o Peek associa a Z-Leading. Caso contrário, escolhe Z-Leading em «Alterar»: pesquisar «Zhongling» ou «中领国际» também a encontra. Se nenhum serviço conhecer ainda o número, aparece «Ainda não encontrada nos serviços de seguimento. O Peek continua a verificar depois de adicionares.»
 

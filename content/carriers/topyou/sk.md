@@ -103,7 +103,7 @@ K 16. novembru 2026 uvádza web TopYou, [szty56.com](https://www.szty56.com/), t
 
 ## Sledovanie balíka TopYou s Peekom
 
-[Peek](/) rozpozná číslo TopYou podľa jeho tvaru: TYZR, písmeno, desať číslic a YQ, ktorý žiaden iný dopravca v jeho katalógu nepoužíva. S iným písmenom na mieste R ide len o slabú zhodu: Peek zobrazí „Checking tracking services…“ a opýta sa sledovania TopYou, či číslo pozná. Peek sa sledovania TopYou pýta len na čísla týchto dvoch tvarov. Ak máte len číslo doručujúceho dopravcu, vložte namiesto toho to: Peek sleduje viac než 4 500 dopravcov.
+[Peek](/) rozpozná číslo TopYou podľa jeho tvaru: TYZR, písmeno, desať číslic a YQ, ktorý žiaden iný dopravca v jeho katalógu nepoužíva. S iným písmenom na mieste R ide len o slabú zhodu: Peek zobrazí „Checking tracking services…“ a opýta sa sledovania TopYou, či číslo pozná. Peek sa sledovania TopYou pýta len na čísla týchto dvoch tvarov. Ak máte len číslo doručujúceho dopravcu, vložte namiesto toho to: Peek sleduje viac než 5 500 dopravcov.
 
 Peek číta vlastné sledovanie TopYou a zobrazuje stav, každý sken slovami TopYou alebo dopravcu, ktorého preposiela, cieľovú krajinu a hmotnosť zo záznamu TopYou. Miesto, ktoré tvorí len názov krajiny, sa pri vlastných skenoch TopYou vynecháva, aby letiskový sken v Číne nevyzeral, že sa stal vo vašej krajine. Keď záznam TopYou označí balík ako doručený alebo vrátený, Peek zobrazí „Delivered“ alebo „Returned to sender“, aj keď to slová posledného skenu nehovoria. Vlastné skeny TopYou používajú pekingský čas. Pri preposielaných skenoch doručujúceho dopravcu neuvádza sledovanie TopYou vždy správne časové pásmo, takže Peek ich čas určí; všetky potom zobrazuje v časovom pásme vášho zariadenia. Očakávaný dátum doručenia chýba: TopYou žiaden nedáva.
 

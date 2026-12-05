@@ -106,7 +106,7 @@ JS Express pretenzijas iet caur pārdevēju, kas pieteica sūtījumu. Par pasūt
 
 ## Izsekojiet JS Express sūtījumu ar Peek
 
-[Peek](/) atpazīst JS Express numuru pēc tā formas — JSE, divi burti, desmit cipari un YQ, ko neizmanto neviens cits pārvadātājs tā katalogā — un jautā JS Express izsekotājam pēc tā. Ja jums ir tikai vietējā kurjera numurs, ielīmējiet to: Peek seko vairāk nekā 4 500 pārvadātājiem.
+[Peek](/) atpazīst JS Express numuru pēc tā formas — JSE, divi burti, desmit cipari un YQ, ko neizmanto neviens cits pārvadātājs tā katalogā — un jautā JS Express izsekotājam pēc tā. Ja jums ir tikai vietējā kurjera numurs, ielīmējiet to: Peek seko vairāk nekā 5 500 pārvadātājiem.
 
 Peek rāda JS Express angļu lapas vēsturi, katru skenu ar tā vietu un galamērķa valsti, ko tā lapa izlaiž. `到达待取` rādās kā „Arrived, awaiting collection“. Tālruņa numuri tiek noņemti; parakstītāja vārds paliek. Peek izlaiž piegādes fotogrāfijas un veikala pasūtījuma numuru, ko JS Express ieraksts var saturēt. Kā paredzamo piegādi tas rāda JS Express prognozes dienu; kad sūtījums ir izvadāšanā, ieskaitot Straightship `Package will be delivered before 9:00pm`, diena netiek rādīta, jo „Out for delivery“ jau nozīmē šodien. Rindas, kas nav skeni, statusu nemaina.
 

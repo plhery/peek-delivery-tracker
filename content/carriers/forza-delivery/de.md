@@ -82,7 +82,7 @@ In der Kopfzeile der Website nennt Forza Montag bis Samstag von 7:00 bis 19:00 U
 
 ## Ein Forza Delivery-Paket mit Peek verfolgen
 
-[Peek](/) kann Forza nicht allein an der `FD`-Guía erkennen. Füge sie trotzdem ein: Peek unterstützt über 4.500 Paketdienste. Bei `FD` mit sechs bis acht Ziffern fragt Peek die passenden Paketdienste, darunter Forza, und meldet „Forza Delivery Express hat dieses Paket.“, sobald der Forza-Tracker die Guía kennt. Ein rastreo.forzadelivery.com-Link mit der Guía wird sofort unter Forza eingetragen („Erkannter Paketdienst“).
+[Peek](/) kann Forza nicht allein an der `FD`-Guía erkennen. Füge sie trotzdem ein: Peek unterstützt über 5.500 Paketdienste. Bei `FD` mit sechs bis acht Ziffern fragt Peek die passenden Paketdienste, darunter Forza, und meldet „Forza Delivery Express hat dieses Paket.“, sobald der Forza-Tracker die Guía kennt. Ein rastreo.forzadelivery.com-Link mit der Guía wird sofort unter Forza eingetragen („Erkannter Paketdienst“).
 
 Findet Peek das Paket noch nicht, tippe auf „Ändern“ und wähle Forza Delivery Express unter „Passt zu dieser Nummer“ – oder unter „Alle Paketdienste“ bei einer neunstelligen Guía (die Suche nach „Forza“ findet ihn). Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Wählst du Forza für eine Nummer, die nicht aus `FD` und sechs bis neun Ziffern besteht, meldet Peek, Forza „vergibt keine Nummern wie diese“: prüfe die Nummer.
 

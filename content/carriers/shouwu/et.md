@@ -22,7 +22,7 @@ Ka teised Hiina ekspedeerijad lõpetavad oma saatelehed tähtedega YQ, oma algus
 
 **Kust seda leida.** Kui seda pole poe saatmiskirjas ega sinu tellimuse lehel, vaata [kuidas leida oma jälgimisnumber](guide:find-tracking-number).
 
-**Võid selle asemel saada kulleri numbri.** Shouwu laseb müüjal valida, kumba numbrit edasi anda: Shouwu enda oma, mis jälgib pakki algusest lõpuni, või sinu riigis kohaletoimetava kulleri numbrit. Nii võib Shouwu pakk jõuda sinuni [Royal Maili](carrier:royal-mail), Yodeli või [Evri](carrier:evri) numbriga Ühendkuningriigis või [USPS-i](carrier:usps) numbriga USA-s. Kleebi see siiski: Peek jälgib üle 4500 vedaja.
+**Võid selle asemel saada kulleri numbri.** Shouwu laseb müüjal valida, kumba numbrit edasi anda: Shouwu enda oma, mis jälgib pakki algusest lõpuni, või sinu riigis kohaletoimetava kulleri numbrit. Nii võib Shouwu pakk jõuda sinuni [Royal Maili](carrier:royal-mail), Yodeli või [Evri](carrier:evri) numbriga Ühendkuningriigis või [USPS-i](carrier:usps) numbriga USA-s. Kleebi see siiski: Peek jälgib üle 5500 vedaja.
 
 **Jälgimislink.** Shouwu nupp „Copy Link“ annab lingi tema jälgimisele koos `?q=` ja numbriga. See avab konkreetse paki ning kogu lingi saab Peeki kleepida. Shouwu jälgimine võtab korraga kuni 40 numbrit, ühe rea kohta.
 

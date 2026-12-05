@@ -83,7 +83,7 @@ Peek 无法直接读取 siuntosautobusais.lt，仅展示追踪服务所收录的
 
 ## 使用 Peek 追踪 Siuntos autobusais 包裹
 
-由于 Peek 未收录 Siuntos autobusais 的单号规则，[Peek](/) 无法凭号码识别。尽管粘贴：Peek 跟踪 4,500 多家快递公司。添加过程中 Peek 可能会询问格式相近的快递公司或追踪服务（显示“正在查询物流服务…”），这不代表它们实际承运你的包裹。
+由于 Peek 未收录 Siuntos autobusais 的单号规则，[Peek](/) 无法凭号码识别。尽管粘贴：Peek 跟踪 5,500 多家快递公司。添加过程中 Peek 可能会询问格式相近的快递公司或追踪服务（显示“正在查询物流服务…”），这不代表它们实际承运你的包裹。
 
 要归类到 Siuntos autobusais，请点击“更换”并在“搜索快递公司”中搜索“Siuntos autobusais”（搜索“Kautra”也能找到；它不会出现在“符合这个单号”下）。对已添加包裹请使用“更换快递公司”。粘贴 siuntosautobusais.lt 链接无效，因其网页通过表单提交单号、网址中不含单号，Peek 无法从中提取。
 

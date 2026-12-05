@@ -70,7 +70,7 @@ Because `tiptop56.com` states it has suspended service and is not a courier comp
 
 - **A `YHC…CN` number:** Paste your 17-character number (for example `YHC482917360514CN`, invented) into [Peek](/). Peek names TipTop from the number alone and, because TipTop has no direct carrier adapter of its own, queries universal tracking services ("Checking tracking services…").
 - **A `YH…CN` number:** Peek lists TipTop under "Fits this number". Choose it, or tap "Change" (or "Change carrier" on a saved parcel) and choose TipTop (searching `义乌壹皓国际物流有限公司` also finds it).
-- **Another carrier's number:** If the seller gave you a local courier's tracking number instead, paste it straight into Peek — Peek follows more than 4,500 carriers.
+- **Another carrier's number:** If the seller gave you a local courier's tracking number instead, paste it straight into Peek — Peek follows more than 5,500 carriers.
 
 Peek reads TipTop parcels through **universal tracking services** (ParcelsApp, Ship24, 17TRACK) and displays the relayed scan history, places and mapped stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Delivery attempted", "Needs attention", "Returned to sender") in your device's time zone.
 

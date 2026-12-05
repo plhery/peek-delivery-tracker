@@ -91,7 +91,7 @@ A Posta Shqiptare alerta contra mensagens sobre seus serviços que não partem d
 
 O [Peek](/) reconhece códigos iniciados por `C`, `E`, `L` ou `R`, seguidos de outra letra, nove dígitos e `AL` com dígito verificador válido como Posta Shqiptare e exibe "Transportadora detectada"; "Trocar" escolhe outra. Com dígito verificador incorreto, avisa "O dígito verificador deste código não confere.": confira o código recebido ou escolha "Rastrear como digitado". Links do rastreador e-Posta também funcionam. Cadastrada na Posta Shqiptare, a encomenda mostra "Aguardando Posta Shqiptare" até a primeira leitura.
 
-Códigos terminados em `AL` que começam por outra letra, como `U` ou `V`, não são atribuídos à Posta Shqiptare apenas pelo formato. Cole-os mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Durante a verificação, exibe "Consultando serviços de rastreamento…", consulta primeiro a Posta Shqiptare e mostra "Posta Shqiptare está com esta encomenda." quando ela reconhece o número.
+Códigos terminados em `AL` que começam por outra letra, como `U` ou `V`, não são atribuídos à Posta Shqiptare apenas pelo formato. Cole-os mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Durante a verificação, exibe "Consultando serviços de rastreamento…", consulta primeiro a Posta Shqiptare e mostra "Posta Shqiptare está com esta encomenda." quando ela reconhece o número.
 
 Encomendas destinadas à Albânia com código de outro correio ficam registradas sob aquele correio, e o Peek não consulta a Posta Shqiptare automaticamente. Para acompanhá-las no rastreador da Posta Shqiptare, abra a encomenda, toque em "Trocar transportadora" e escolha Posta Shqiptare: o Peek mantém o histórico enquanto consulta.
 

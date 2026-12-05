@@ -88,7 +88,7 @@ Lehel pole midagi välismaal asuvatele saajatele: selle kontaktivorm avab vaid e
 
 ## Jälgi Xinghe Freighti pakki Peekiga
 
-[Peek](/) määrab GZXH…YQ numbri puhul Xinghe Freighti kohe koos märkega „Detected carrier“. Kui müüja andis sulle teise kujuga numbri, kleebi see ikkagi: Peek jälgib enam kui 4 500 vedajat. Numbri käsitsi Xinghe alla panemiseks vajuta „Change“ ja otsi Xinghe Freight (ka 星和货运 kirjutamine leiab selle) või kasuta juba lisatud pakil valikut „Change carrier“.
+[Peek](/) määrab GZXH…YQ numbri puhul Xinghe Freighti kohe koos märkega „Detected carrier“. Kui müüja andis sulle teise kujuga numbri, kleebi see ikkagi: Peek jälgib enam kui 5 500 vedajat. Numbri käsitsi Xinghe alla panemiseks vajuta „Change“ ja otsi Xinghe Freight (ka 星和货运 kirjutamine leiab selle) või kasuta juba lisatud pakil valikut „Change carrier“.
 
 Peek pärib GZYL-i jälgijast, nagu teeb ka Xinghe enda jälgimiskast. See näitab staatust, iga sammu koos selle kohaga ja sihtriiki, kui kirje selle annab. Kellaaegu loetakse Pekingi ajana ja näidatakse sinu seadme ajavööndis. Peek jätab välja nimed, aadressi, postiindeksid, kaalu, makseandmed, allkirja ja kättetoimetamistõendi, mida kirje võib sisaldada, ega näita oodatavat tarnepäeva: jälgija seda ei anna.
 

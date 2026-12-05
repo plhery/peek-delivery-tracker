@@ -91,7 +91,7 @@ Säljaren bokade paketet med HYWL och är den du frågar om din beställning, oc
 
 ## Spåra ett HYWL-paket med Peek
 
-[Peek](/) kan inte vara säker på ett HYWL-nummer enbart på utseendet. Klistra in det ändå: Peek följer fler än 4 500 transportörer. När du lägger till det frågar Peek HYWL:s spårning ("Checking tracking services…") och visar "Huiyi Logistics has this parcel." när spårningen känner igen numret. Annars trycker du på "Change" och väljer Huiyi Logistics under "Fits this number" (att skriva HYWL eller 汇一物流 hittar det också), eller använder "Change carrier" på ett paket du redan lagt till.
+[Peek](/) kan inte vara säker på ett HYWL-nummer enbart på utseendet. Klistra in det ändå: Peek följer fler än 5 500 transportörer. När du lägger till det frågar Peek HYWL:s spårning ("Checking tracking services…") och visar "Huiyi Logistics has this parcel." när spårningen känner igen numret. Annars trycker du på "Change" och väljer Huiyi Logistics under "Fits this number" (att skriva HYWL eller 汇一物流 hittar det också), eller använder "Change carrier" på ett paket du redan lagt till.
 
 Om du lägger till ett TRK-nummer utan att välja transportör och HYWL ännu inte listar det, visar Peek "Probably Huiyi Logistics" och "Waiting for Huiyi Logistics’s first scan" och fortsätter fråga. Efter en vecka ber appen dig kontrollera numret eller välja en annan transportör.
 

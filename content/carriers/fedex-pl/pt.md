@@ -56,7 +56,7 @@ No dia da entrega, a FedEx pode mostrar uma janela prevista sob o registo de sa�
 
 ## Seguir uma encomenda FedEx Polónia com o Peek
 
-O [Peek](/) acompanha mais de 4500 transportadoras, mas não distingue a FedEx Polónia apenas pelo formato: 13 dígitos começados por `6` também servem para Correos Chile, [Delhivery](carrier:delhivery), Yunda, Korea Post e outras. Cola o número na mesma: quando o último dígito passa o controlo, o Peek pergunta à FedEx Polónia e apresenta «FedEx Poland tem esta encomenda.» assim que esta o reconhece. Se nenhuma o reconhecer ainda ou várias o reconhecerem, escolhe FedEx Poland em «Alterar»; pesquisar `Opek` ou `FedEx Polska` também o encontra. O Peek sugere FedEx Polónia apenas com dígito de controlo válido, mas podes escolhê-la manualmente.
+O [Peek](/) acompanha mais de 5500 transportadoras, mas não distingue a FedEx Polónia apenas pelo formato: 13 dígitos começados por `6` também servem para Correos Chile, [Delhivery](carrier:delhivery), Yunda, Korea Post e outras. Cola o número na mesma: quando o último dígito passa o controlo, o Peek pergunta à FedEx Polónia e apresenta «FedEx Poland tem esta encomenda.» assim que esta o reconhece. Se nenhuma o reconhecer ainda ou várias o reconhecerem, escolhe FedEx Poland em «Alterar»; pesquisar `Opek` ou `FedEx Polska` também o encontra. O Peek sugere FedEx Polónia apenas com dígito de controlo válido, mas podes escolhê-la manualmente.
 
 Uma ligação da página doméstica da FedEx (`fds2tracking.emea.fedex.com` ou `fedex.com`), ou de `poland.fedex.com` com `packageId=`, abre logo FedEx Polónia («Transportadora detetada»).
 

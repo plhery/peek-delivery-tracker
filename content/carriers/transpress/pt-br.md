@@ -87,7 +87,7 @@ Conforme a página de contatos em transpress.bg:
 
 ## Como rastrear uma encomenda Transpress no Peek
 
-O [Peek](/) acompanha mais de 4.500 transportadoras, mas não identifica códigos da Transpress pelo formato. Um link do rastreador da Transpress já a seleciona na hora; com o número sozinho, escolha você mesmo:
+O [Peek](/) acompanha mais de 5.500 transportadoras, mas não identifica códigos da Transpress pelo formato. Um link do rastreador da Transpress já a seleciona na hora; com o número sozinho, escolha você mesmo:
 
 1. Cole o código na caixa acima.
 2. Toque em "Trocar" ao lado da linha da transportadora e busque por Transpress. "Транспрес" também a encontra, com "Também chamada de …", assim como "Bulgaria".

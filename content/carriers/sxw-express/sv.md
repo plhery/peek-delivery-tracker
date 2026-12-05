@@ -80,7 +80,7 @@ SXW:s kund är säljaren, så fråga säljaren om din beställning först, och m
 
 ## Spåra ett SXW Express-paket med Peek
 
-[Peek](/) namnger SXW Express direkt för ett nummer med SXW och tolv siffror, med "Detected carrier". Ingen annan transportör i Peeks katalog använder den formen. Om säljaren gav dig ett nummer av en annan form, klistra in det ändå: Peek följer mer än 4 500 transportföretag. För att lägga ett nummer under SXW manuellt, tryck på "Change" och sök efter SXW Express (att skriva Shengxingwang eller 胜兴旺 hittar det också), eller använd "Change carrier" på ett paket du redan lagt till.
+[Peek](/) namnger SXW Express direkt för ett nummer med SXW och tolv siffror, med "Detected carrier". Ingen annan transportör i Peeks katalog använder den formen. Om säljaren gav dig ett nummer av en annan form, klistra in det ändå: Peek följer mer än 5 500 transportföretag. För att lägga ett nummer under SXW manuellt, tryck på "Change" och sök efter SXW Express (att skriva Shengxingwang eller 胜兴旺 hittar det också), eller använd "Change carrier" på ett paket du redan lagt till.
 
 Peek frågar SXW:s egen spårning — den som rutan på sxwexpress.cn öppnar — utan konto, postnummer eller telefonnummer. Den visar statusen, varje steg med dess plats när spårningen anger en sådan, och destinationslandet. Den utelämnar namn, adress, postnummer, vikt, antal kollin, kundreferens, betalningsuppgifter, signatur och leveransbevis som posten kan innehålla. SXW:s spårning ger inget leveransdatum, så Peek visar inget.
 

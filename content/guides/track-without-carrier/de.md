@@ -1,13 +1,13 @@
 ---
 title: Paket verfolgen, ohne den Paketdienst zu kennen
-description: Paket verfolgen ohne Paketdienst zu kennen: Sendungsnummer, Tracking-Link oder ganze Versandmail ohne Konto in Peek einfügen — erkennt über 4.500 Paketdienste.
+description: Paket verfolgen ohne Paketdienst zu kennen: Sendungsnummer, Tracking-Link oder ganze Versandmail ohne Konto in Peek einfügen — erkennt über 5.500 Paketdienste.
 slug: paket-verfolgen-ohne-paketdienst
 picture: Pip, das Paket mit Gesicht, liest eine lange Versandmail, die in ein Suchfeld eingefügt wurde, während hinter einem großen Fragezeichen drei Lieferwagen warten.
 published: 2026-11-19
 updated: 2026-11-30
 ---
 
-Du musst nicht wissen, welcher Paketdienst dein Paket bringt: Füge die Sendungsnummer, den Tracking-Link oder die ganze Versandmail oder SMS ins Feld auf [Peek](/) ein. Peek fischt die Nummer aus dem Text, erkennt den Paketdienst an ihrer Form oder fragt die wahrscheinlichsten unter mehr als 4.500 Paketdiensten ab und öffnet die Sendungsseite — ganz ohne Konto.
+Du musst nicht wissen, welcher Paketdienst dein Paket bringt: Füge die Sendungsnummer, den Tracking-Link oder die ganze Versandmail oder SMS ins Feld auf [Peek](/) ein. Peek fischt die Nummer aus dem Text, erkennt den Paketdienst an ihrer Form oder fragt die wahrscheinlichsten unter mehr als 5.500 Paketdiensten ab und öffnet die Sendungsseite — ganz ohne Konto.
 
 :::steps
 - Öffne peektracker.com | Im Feld unter „Wo ist mein Paket?“ steht „Nummer, Link oder Nachricht einfügen“.
@@ -78,7 +78,7 @@ Steht ein Buchstabe, wo eine Ziffer hingehört, oder umgekehrt, und geht die Num
 Hat kein Paketdienst geantwortet, prüft die Seite des Pakets die Nummer noch einmal. Hat sie ein Zeichen zu viel für einen Paketdienst und geht ihre Prüfziffer auf, wenn eine von zwei gleichen, nebeneinanderstehenden Ziffern wegfällt, nennt die Seite diese Nummer, mit einem Knopf, um sie zu verfolgen. Eine Nummer, der zum 13-stelligen Postformat eine Ziffer fehlt oder die eine zu viel hat und deren korrigierte Formen alle zu einer Post gehören, bekommt einen Hinweis, dass sie nach einer Nummer dieser Post aussieht und vielleicht vertippt ist.
 
 :::sources
-- [Peek: Startseite](https://peektracker.com/de) – das Feld, kein Konto nötig, 4.500+ Paketdienste
+- [Peek: Startseite](https://peektracker.com/de) – das Feld, kein Konto nötig, 5.500+ Paketdienste
 - [Peek: das Feld der Startseite](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – „Einfügen“, „Einfügen und verfolgen“ beim ersten Besuch auf dem Handy, die Beschriftung des Knopfs
 - [Peek: was das Feld sagt](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – die Zeile des Paketdienstes, mehrere Nummern, mehrere Paketdienste, die Hinweise zu Tippfehlern, Bestellnummern und Abholcodes, die zusätzlichen Felder, das Tageslimit
 - [Peek: einen eingefügten Text lesen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – Links, Nummern, die eine Mail benennt, Prüfziffern und Doppelgänger

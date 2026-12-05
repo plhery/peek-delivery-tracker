@@ -86,7 +86,7 @@ Para un pedido de Shopee, consulta mediante Shopee. En otra tienda, pregunta pri
 
 - **Un número SPXSG.** Peek asigna SPX Express Singapore de inmediato («Transportista detectado») y consulta directamente el rastreador de SPX. «Cambiar» permite elegir otro transportista.
 - **Un enlace.** Pega un enlace al rastreador de spx.sg con un número SPXSG (`/track?`, `/m/track?` o `/detail/`) y Peek extrae el número.
-- **Un número SG.** Peek no puede asegurar el transportista solo con esa forma. Pégalo igualmente: Peek sigue más de 4500 transportistas. Mientras busca verás «Comprobando servicios de seguimiento…». Para elegir SPX tú mismo, pulsa «Cambiar»: SPX Express Singapore aparece en «Encaja con este número». Aun así, conviene usar el número SPXSG si lo tienes, porque el rastreador de SPX a menudo solo encuentra pedidos de Shopee con ese código.
+- **Un número SG.** Peek no puede asegurar el transportista solo con esa forma. Pégalo igualmente: Peek sigue más de 5500 transportistas. Mientras busca verás «Comprobando servicios de seguimiento…». Para elegir SPX tú mismo, pulsa «Cambiar»: SPX Express Singapore aparece en «Encaja con este número». Aun así, conviene usar el número SPXSG si lo tienes, porque el rastreador de SPX a menudo solo encuentra pedidos de Shopee con ese código.
 
 Si se añade sin transportista, muestra «Todavía no hay historial de seguimiento» mientras Peek consulta servicios de seguimiento. Si alguno nombra solo a SPX Express Singapore con pasos fechados, Peek lo asigna a SPX.
 

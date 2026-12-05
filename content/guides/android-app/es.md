@@ -9,7 +9,7 @@ updated: 2026-11-30
 
 Peek para Android está en [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), y también en el repositorio de F-Droid del propio Peek y en GitHub. Necesita Android 12 o posterior, no pide cuenta y añade un widget «Paquetes» a tu pantalla de inicio y «Añadir a Peek» a tu menú de compartir.
 
-Sigue paquetes de más de 4500 transportistas: pega un número de seguimiento, el enlace de un transportista o un correo de envío entero, y [Peek](/) encuentra el transportista y muestra el trayecto en un mapa. Es gratis, sin compras dentro de la app ni anuncios. Para un iPhone, un iPad o un Mac, mira [Peek para iPhone, iPad y Mac](guide:iphone-app).
+Sigue paquetes de más de 5500 transportistas: pega un número de seguimiento, el enlace de un transportista o un correo de envío entero, y [Peek](/) encuentra el transportista y muestra el trayecto en un mapa. Es gratis, sin compras dentro de la app ni anuncios. Para un iPhone, un iPad o un Mac, mira [Peek para iPhone, iPad y Mac](guide:iphone-app).
 
 ## ¿Está Peek en Google Play?
 

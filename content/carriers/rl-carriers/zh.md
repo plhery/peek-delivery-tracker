@@ -79,7 +79,7 @@ R+L 为订舱方提供运输，因此请先联系下单的商家（网购）或�
 
 ## 用 Peek 跟踪 R+L Carriers 货件
 
-仅看九位数字 PRO 的形态，Peek 无法确定属于 R+L，因为其他承运商也用九位数字。照样可以粘贴：Peek 跟踪 4,500 多家快递公司。对于两位字母加七位数字，Peek 会立刻询问 R+L，查到后显示“R+L Carriers 有这个包裹的记录。”。对于在校验位前带连字符输入的九位数字，Peek 会把 R+L 列入匹配承运商并与 TNT、TForce Freight、XPO 一同查询。添加单号时 Peek 会去掉连字符；直接输入不带连字符的九位数字时，只要通过校验 Peek 会询问 TNT、TForce Freight 和 XPO，但不会问 R+L：请点“更换”按名称搜索 R+L Carriers（已添加的货件请用“更换快递公司”）。如果物流查询服务随后查到移动记录并指名 R+L Carriers，Peek 会将其归入 R+L 并在后续检查时询问 R+L 的查询系统。
+仅看九位数字 PRO 的形态，Peek 无法确定属于 R+L，因为其他承运商也用九位数字。照样可以粘贴：Peek 跟踪 5,500 多家快递公司。对于两位字母加七位数字，Peek 会立刻询问 R+L，查到后显示“R+L Carriers 有这个包裹的记录。”。对于在校验位前带连字符输入的九位数字，Peek 会把 R+L 列入匹配承运商并与 TNT、TForce Freight、XPO 一同查询。添加单号时 Peek 会去掉连字符；直接输入不带连字符的九位数字时，只要通过校验 Peek 会询问 TNT、TForce Freight 和 XPO，但不会问 R+L：请点“更换”按名称搜索 R+L Carriers（已添加的货件请用“更换快递公司”）。如果物流查询服务随后查到移动记录并指名 R+L Carriers，Peek 会将其归入 R+L 并在后续检查时询问 R+L 的查询系统。
 
 前面带 `I` 时，该单号同时匹配 R+L Carriers 和 Australia Post，Peek 只询问 R+L，不询问 Australia Post，R+L 查到该 PRO 时归入 R+L。带 `pro=` 参数的 R+L 追踪链接也适用：Peek 会立刻识别为 R+L（“识别出的快递公司”）。
 

@@ -110,7 +110,7 @@ El sitio está solo en chino y no menciona atención en inglés.
 
 [Peek](/) identifica TSJY al instante por un número `TSJY…CN` o `CFJY…CN` («Transportista detectado»): ningún otro transportista que sigue Peek usa este formato. También funciona un enlace a los resultados de TSJY con un número TSJY tras `nos=`; si incluye varios, Peek toma el primero. Un enlace de TSJY con el número de la línea, o con cualquier número que no cumpla la forma de TSJY, no se guarda en TSJY: Peek lee ese código por sí solo, como si lo hubieras pegado directamente.
 
-Para cualquier otro número, pégalo igualmente: Peek sigue a más de 4.500 transportistas. Cuando el formato encaja con varios, Peek muestra «Comprobando servicios de seguimiento…» mientras pregunta; si no encaja con ninguno, lo busca en cuanto lo añades. Si Peek no identifica al transportista, pulsa «Cambiar» y elígelo en «Todos los transportistas», o usa «Cambiar transportista» más adelante. Si eliges TSJY para otro número, Peek avisa de que TSJY «no emite números como este».
+Para cualquier otro número, pégalo igualmente: Peek sigue a más de 5.500 transportistas. Cuando el formato encaja con varios, Peek muestra «Comprobando servicios de seguimiento…» mientras pregunta; si no encaja con ninguno, lo busca en cuanto lo añades. Si Peek no identifica al transportista, pulsa «Cambiar» y elígelo en «Todos los transportistas», o usa «Cambiar transportista» más adelante. Si eliges TSJY para otro número, Peek avisa de que TSJY «no emite números como este».
 
 Peek lee el rastreador de TSJY: cada línea con lugar y hora. Omite el origen, el país de destino y el nombre de la línea. TSJY no ofrece fecha de entrega, peso, código de recogida ni firmante. El estado de Peek sigue la línea más reciente que comprende.
 

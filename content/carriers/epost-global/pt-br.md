@@ -89,7 +89,7 @@ Em compras de loja, fale primeiro com a loja: foi ela quem contratou o envio. De
 
 ## Como rastrear uma encomenda da ePost Global no Peek
 
-O [Peek](/) identifica a ePost Global de imediato por `EPG` seguido de 10 a 15 dígitos ("Transportadora detectada") e consulta o rastreador oficial só com esse código, sem código postal nem login. Links de rastreamento da ePost Global ou da PPX Track também funcionam: o Peek extrai o código do link (o primeiro, se houver vários). Se você só tiver o código do parceiro final, cole-o assim mesmo: o Peek acompanha mais de 4.500 transportadoras.
+O [Peek](/) identifica a ePost Global de imediato por `EPG` seguido de 10 a 15 dígitos ("Transportadora detectada") e consulta o rastreador oficial só com esse código, sem código postal nem login. Links de rastreamento da ePost Global ou da PPX Track também funcionam: o Peek extrai o código do link (o primeiro, se houver vários). Se você só tiver o código do parceiro final, cole-o assim mesmo: o Peek acompanha mais de 5.500 transportadoras.
 
 O Peek exibe o status, cada movimentação com local, o país de destino e o parceiro com o código dele quando a ePost Global informa esses dados. Ele omite barra de progresso, códigos postais e números de conhecimento aéreo (AWB). Como o rastreador da ePost Global não fornece previsão de entrega, peso nem comprovante de entrega, o Peek não exibe esses campos. O link "Abrir o site de ePost Global" na página da encomenda abre o código direto no rastreador oficial.
 

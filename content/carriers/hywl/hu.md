@@ -91,7 +91,7 @@ Az eladó rendelte meg a szállítást a HYWL-nél, így a rendelésével kapcso
 
 ## HYWL csomag követése a Peekkel
 
-A [Peek](/) pusztán a forma alapján nem lehet biztos egy HYWL-számban. Ettől még illessze be: a Peek több mint 4 500 fuvarozót követ. Hozzáadáskor a Peek megkérdezi a HYWL nyomkövetőjét („Checking tracking services…”), és a „Huiyi Logistics has this parcel.” feliratot jeleníti meg, ha a rendszer ismeri a számot. Ellenkező esetben nyomja meg a „Change” gombot, és válassza a Huiyi Logistics opciót a „Fits this number” alatt (a HYWL vagy 汇一物流 beírása is megtalálja), vagy már hozzáadott csomagnál használja a „Change carrier” gombot.
+A [Peek](/) pusztán a forma alapján nem lehet biztos egy HYWL-számban. Ettől még illessze be: a Peek több mint 5 500 fuvarozót követ. Hozzáadáskor a Peek megkérdezi a HYWL nyomkövetőjét („Checking tracking services…”), és a „Huiyi Logistics has this parcel.” feliratot jeleníti meg, ha a rendszer ismeri a számot. Ellenkező esetben nyomja meg a „Change” gombot, és válassza a Huiyi Logistics opciót a „Fits this number” alatt (a HYWL vagy 汇一物流 beírása is megtalálja), vagy már hozzáadott csomagnál használja a „Change carrier” gombot.
 
 Ha fuvarozó kiválasztása nélkül ad hozzá egy TRK-számot, és a HYWL még nem listázza, a Peek a „Probably Huiyi Logistics” és a „Waiting for Huiyi Logistics’s first scan” feliratokat mutatja, és tovább kérdez. Egy hét elteltével megkéri, hogy ellenőrizze a számot, vagy válasszon másik fuvarozót.
 

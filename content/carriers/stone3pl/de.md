@@ -91,7 +91,7 @@ Bei Fragen zu deiner Bestellung wende dich zuerst an den Verkäufer: Er hat Ston
 
 [Peek](/) verfolgt Stone3PL-Pakete, kann eine Nummer aber nicht allein an ihrer Form eindeutig Stone3PL zuordnen. Fügst du eine Nummer aus `S` und 18 Ziffern ein, zeigt Peek „Tracking-Dienste werden geprüft…“, während es bei Stone3PL nachfragt. Kennt Stone3PL das Paket, erscheint „Stone3PL hat dieses Paket.“ und Peek verfolgt es dort weiter. Ein Link zum Stone3PL-Tracker mit einer Nummer hinter `nums=` benennt Stone3PL sofort („Erkannter Paketdienst“).
 
-Jede andere Nummer kannst du ebenfalls einfügen: Peek verfolgt über 4500 Paketdienste. Passt eine Form nur schwach zu bestimmten Diensten, zeigt Peek „Tracking-Dienste werden geprüft…“, während es dort nachfragt; eine Nummer ohne bekannte Form wird nach dem Hinzufügen gesucht. Nennt Peek keinen Paketdienst, tippe auf „Ändern“ und wähle Stone3PL unter „Alle Paketdienste“, oder nutze „Paketdienst ändern“ bei einem bereits gespeicherten Paket.
+Jede andere Nummer kannst du ebenfalls einfügen: Peek verfolgt über 5500 Paketdienste. Passt eine Form nur schwach zu bestimmten Diensten, zeigt Peek „Tracking-Dienste werden geprüft…“, während es dort nachfragt; eine Nummer ohne bekannte Form wird nach dem Hinzufügen gesucht. Nennt Peek keinen Paketdienst, tippe auf „Ändern“ und wähle Stone3PL unter „Alle Paketdienste“, oder nutze „Paketdienst ändern“ bei einem bereits gespeicherten Paket.
 
 Peek liest Gesamtstatus, jede Zeile samt Uhrzeit, Abgangs- und Zielland, Versandart sowie den Zustelldienst und dessen Nummer, sofern angegeben. Telefonnummern entfernt Peek. Einen voraussichtlichen Liefertermin, Gewicht, Scan-Orte oder einen Zustellnachweis liefert Stone3PL nicht.
 

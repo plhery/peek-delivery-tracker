@@ -91,7 +91,7 @@ Par paku, kas nav pienākusi, GlobalPost vispirms novirza pie pārdevēja: pārd
 
 ## Izsekojiet GlobalPost paku ar Peek
 
-[Peek](/) uzreiz nosauc GlobalPost pēc GP numura ("Detected carrier") un jautā GlobalPost izsekotājam pēc šī numura vien: pasta indekss vai konts nav vajadzīgs. Darbojas arī saite no GlobalPost izsekotāja. Vecākam SDC numuram izvēlieties GlobalPost ar "Change". Ja jums ir tikai piegādes uzņēmuma numurs, ielīmējiet to tik un tā: Peek seko vairāk nekā 4 500 pārvadātājiem.
+[Peek](/) uzreiz nosauc GlobalPost pēc GP numura ("Detected carrier") un jautā GlobalPost izsekotājam pēc šī numura vien: pasta indekss vai konts nav vajadzīgs. Darbojas arī saite no GlobalPost izsekotāja. Vecākam SDC numuram izvēlieties GlobalPost ar "Change". Ja jums ir tikai piegādes uzņēmuma numurs, ielīmējiet to tik un tā: Peek seko vairāk nekā 5 500 pārvadātājiem.
 
 Peek rāda statusu, katru skenējumu ar tā vietu, galamērķa valsti un piegādes uzņēmumu ar tā numuru, kad GlobalPost tos nosauc. Tas izlaiž progresa joslu, nosūtītāja un jūsu pilsētas, kā arī pasta indeksus. GlobalPost nesniedz paredzamo piegādes datumu, svaru vai piegādes apliecinājumu, tāpēc Peek neko no tā nerāda. "Open the GlobalPost website" atver numuru GlobalPost izsekotājā.
 

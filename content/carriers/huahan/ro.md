@@ -124,7 +124,7 @@ Pe site-ul său ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)), HuaHan indică
 
 ## Urmărește un colet HuaHan cu Peek
 
-[Peek](/) numește imediat HuaHan Logistics după un număr HHW…YQ („Detected carrier”) și interoghează trackerul HuaHan doar cu întregul număr: nu este nevoie de cont, cod poștal sau număr de telefon. Dacă ai doar un număr de comandă, cere vânzătorului numărul de transport HHW…YQ. Dacă ai doar numărul curierului local, lipește-l pe acela: Peek urmărește peste 4.500 de curieri.
+[Peek](/) numește imediat HuaHan Logistics după un număr HHW…YQ („Detected carrier”) și interoghează trackerul HuaHan doar cu întregul număr: nu este nevoie de cont, cod poștal sau număr de telefon. Dacă ai doar un număr de comandă, cere vânzătorului numărul de transport HHW…YQ. Dacă ai doar numărul curierului local, lipește-l pe acela: Peek urmărește peste 5.500 de curieri.
 
 Peek afișează statusul, fiecare scanare cu locul ei și țara de destinație din fișa HuaHan. Trackerul HuaHan tipărește ore fără fus orar. Peek citește scanările proprii ale HuaHan pe ceasul locului lor sau al etapei în care se afla coletul: ora Beijingului în China. Scanările curierului local de după `Has been given to local carrier` sunt citite pe ceasul țării tale atunci când aceasta are un singur fus orar. Fiecare oră este afișată în fusul orar al dispozitivului tău. HuaHan nu oferă dată estimată de livrare sau greutate, deci Peek nu afișează niciuna.
 

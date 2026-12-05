@@ -87,7 +87,7 @@ Peek 不查询 Transpress 的查询页，因此代码中不含 Transpress 的措
 
 ## 使用 Peek 追踪 Transpress 包裹
 
-[Peek](/) 跟踪 4,500 多家快递公司，但无法仅凭格式识别 Transpress 单号。粘贴 Transpress 追踪链接可直接识别；仅凭单号请按以下步骤自己选择：
+[Peek](/) 跟踪 5,500 多家快递公司，但无法仅凭格式识别 Transpress 单号。粘贴 Transpress 追踪链接可直接识别；仅凭单号请按以下步骤自己选择：
 
 1. 将单号粘贴到上方输入框。
 2. 点击快递公司一行旁的“更换”并搜索 Transpress（搜索“Транспрес”也能找到，显示为“又名……”；搜索“Bulgaria”同样可以）。

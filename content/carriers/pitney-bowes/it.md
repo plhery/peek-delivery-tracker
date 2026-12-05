@@ -100,7 +100,7 @@ Pitney Bowes spedisce il pacco per il venditore o il marketplace, quindi rivolgi
 
 ## Tracciare un pacco Pitney Bowes con Peek
 
-[Peek](/) riconosce subito Pitney Bowes da un codice UPAA, UPBE o PBX («Corriere rilevato») e interroga il suo tracker con quel solo codice: nessun codice postale o account. Funziona anche un link di tracciamento da trackpb.shipment.co o parceltracking.pb.com. Se hai solo il codice della prima tratta o quello delle poste, incollalo comunque: Peek segue oltre 4.500 corrieri. Scegliere Pitney Bowes con «Cambia» per un altro formato non aiuta: Peek indica «non emette numeri come questo».
+[Peek](/) riconosce subito Pitney Bowes da un codice UPAA, UPBE o PBX («Corriere rilevato») e interroga il suo tracker con quel solo codice: nessun codice postale o account. Funziona anche un link di tracciamento da trackpb.shipment.co o parceltracking.pb.com. Se hai solo il codice della prima tratta o quello delle poste, incollalo comunque: Peek segue oltre 5.500 corrieri. Scegliere Pitney Bowes con «Cambia» per un altro formato non aiuta: Peek indica «non emette numeri come questo».
 
 Peek mostra lo stato, ogni riga con la località e il peso nelle tue unità (il tracker fornisce libbre e once). Omette link e codice del corriere successivo. Poiché il tracker non fornisce data di consegna prevista né prova di consegna, Peek non mostra nessuna delle due. «Apri il sito Pitney Bowes» nella pagina del pacco apre il codice sul tracker di Pitney Bowes.
 

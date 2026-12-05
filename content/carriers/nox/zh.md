@@ -84,7 +84,7 @@ Peek 无法代你联系 nox 或寄件人。nox 官网公布的信息如下：
 
 ## 用 Peek 追踪 nox 货件
 
-Peek 无法仅凭单号确认归属 nox：其 22000 条码与 Ciblex、InPost、bpost 和 Austrian Post 长度相同，且 Peek 不按格式自动匹配其余 nox 条码。请照常粘贴：Peek 支持超过 4,500 家快递公司。添加 22000 条码时，Peek 会询问使用该格式的承运商，优先询问你所在国家的公司（“正在查询物流服务…”），当 nox 查询页查到记录时显示“nox 有这个包裹的记录。”如果多家同时查到，由你选择。
+Peek 无法仅凭单号确认归属 nox：其 22000 条码与 Ciblex、InPost、bpost 和 Austrian Post 长度相同，且 Peek 不按格式自动匹配其余 nox 条码。请照常粘贴：Peek 支持超过 5,500 家快递公司。添加 22000 条码时，Peek 会询问使用该格式的承运商，优先询问你所在国家的公司（“正在查询物流服务…”），当 nox 查询页查到记录时显示“nox 有这个包裹的记录。”如果多家同时查到，由你选择。
 
 如果暂未查到，包裹会显示“暂无物流记录”并继续查询；手动选择 nox 后会显示“等待 nox 更新”。手动选择时，请点“更换”选择 nox：对于 22000 条码，它列在“符合这个单号”下；对于 SWR、RA 或 C 条码，请直接搜索（搜索 NOX Nachtexpress、Innight Express 或 TNT Innight 也可找到）。对于已添加的包裹，使用“更换快递公司”。如果你为其他格式的单号选择 nox，Peek 会提示它“不使用这种格式的单号”且不会向 nox 查询：添加后除非有第三方物流查询服务查到记录，否则会显示“请检查运单号”。来自 trackandtrace.app.nox.express 或 tcs.app.nox.express 的查询链接会立刻归属 nox。
 

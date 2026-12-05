@@ -100,7 +100,7 @@ Pitney Bowes wysyła paczkę dla sprzedawcy lub platformy, więc zwróć się na
 
 ## Śledzenie paczki Pitney Bowes w Peek
 
-[Peek](/) od razu rozpoznaje Pitney Bowes po numerze UPAA, UPBE lub PBX („Wykryty przewoźnik”) i sprawdza jej wyszukiwarkę po samym numerze: bez kodu pocztowego i bez konta. Działa też link śledzenia z trackpb.shipment.co lub parceltracking.pb.com. Jeśli masz tylko numer pierwszego odcinka albo numer poczty, wklej go mimo to: Peek śledzi ponad 4 500 przewoźników. Wybranie Pitney Bowes przez „Zmień” dla innego formatu nie pomoże: Peek pokaże „nie wydaje takich numerów”.
+[Peek](/) od razu rozpoznaje Pitney Bowes po numerze UPAA, UPBE lub PBX („Wykryty przewoźnik”) i sprawdza jej wyszukiwarkę po samym numerze: bez kodu pocztowego i bez konta. Działa też link śledzenia z trackpb.shipment.co lub parceltracking.pb.com. Jeśli masz tylko numer pierwszego odcinka albo numer poczty, wklej go mimo to: Peek śledzi ponad 5 500 przewoźników. Wybranie Pitney Bowes przez „Zmień” dla innego formatu nie pomoże: Peek pokaże „nie wydaje takich numerów”.
 
 Peek wyświetla status, każdy wiersz z miejscem oraz wagę w twoich jednostkach (wyszukiwarka podaje funty i uncje). Pomija link i numer kolejnego przewoźnika. Ponieważ wyszukiwarka nie daje przewidywanego terminu doręczenia ani potwierdzenia doręczenia, Peek nie pokazuje żadnego z nich. Przycisk „Otwórz stronę przewoźnika Pitney Bowes” na stronie paczki otwiera numer w jej wyszukiwarce.
 

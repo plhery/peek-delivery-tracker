@@ -81,7 +81,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Shop: Er hat die Lieferung 
 
 ## Ein Andreani-Paket mit Peek verfolgen
 
-An einer 15-stelligen Nummer allein erkennt [Peek](/) Andreani nicht. Füge sie trotzdem ein: Peek unterstützt mehr als 4.500 Paketdienste.
+An einer 15-stelligen Nummer allein erkennt [Peek](/) Andreani nicht. Füge sie trotzdem ein: Peek unterstützt mehr als 5.500 Paketdienste.
 
 **Eine Nummer beginnend mit `36000`, `31000` oder `30000`.** Peek fragt gleichzeitig bei Andreani und BRT nach (Tracking-Dienste nur, wenn keiner der beiden die Nummer kennt) und zeigt dabei „Tracking-Dienste werden geprüft…“. Hat Andreani das Paket, nennt die Zeile unter der Nummer Andreani mit „hat dieses Paket“, und Peek ordnet es dort ein. Falls noch nicht, steht dort „noch nicht gefunden · Peek prüft weiter“. Füge das Paket trotzdem hinzu: Es zeigt „Wahrscheinlich Andreani“ und „Warten auf den ersten Scan von Andreani“, und Peek fragt nach den ersten Stunden alle 6 Stunden weiter bei Andreani nach, wenn das Paket in der iPhone- oder Android-App oder in deinem Konto liegt. Bei einer Abfrage ohne Konto prüft Peek während der ersten 6 Stunden, danach beim Öffnen des Links (höchstens alle 6 Stunden, nach den ersten zwei Tagen höchstens täglich) und bei aktivierten Benachrichtigungen täglich bis 30 Tage nach der Abfrage. Nach einer Woche ohne Ergebnis bittet es dich, die Nummer beim Absender zu prüfen oder einen anderen Paketdienst zu wählen.
 

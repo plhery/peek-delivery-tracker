@@ -93,7 +93,7 @@ Para un pedido de tienda, escribe primero a la tienda que contrató el envío. E
 
 ## Seguir un paquete de Aras Kargo con Peek
 
-[Peek](/) no puede confirmar Aras Kargo solo por el formato del código porque otros transportistas también usan 13 dígitos. Pégalo igualmente: Peek sigue más de 4500+ transportistas.
+[Peek](/) no puede confirmar Aras Kargo solo por el formato del código porque otros transportistas también usan 13 dígitos. Pégalo igualmente: Peek sigue más de 5500+ transportistas.
 
 - **13 dígitos que empiezan por 60 o 65.** Peek pregunta a la vez a Aras Kargo y a los demás transportistas a los que puede consultar ese número (Ukrposhta para `6048291736542`, FedEx Poland para `6548291736542`). Mientras comprueba, ves «Comprobando servicios de seguimiento…». Si solo Aras Kargo confirma el paquete, Peek muestra «Aras Kargo tiene este paquete.» y lo guarda allí; si lo reconocen varios, Peek te pregunta cuál elegir.
 - **Otros 13 dígitos o aún sin resultados.** Cambia de transportista y elige Aras Kargo (escribe Aras) para que Peek consulte directamente el rastreador de Aras. En un paquete ya añadido, puedes cambiar de transportista desde su ficha.

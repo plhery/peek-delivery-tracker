@@ -100,7 +100,7 @@ Les centres de tri et unités de distribution ne prennent pas d’appels.
 
 ## Suivre un colis Correios avec Peek
 
-[Peek](/) suit plus de 4 500 transporteurs et identifie aussitôt Correios pour un code de deux lettres, neuf chiffres et `BR` lorsque le chiffre de contrôle est exact (« Transporteur détecté »). S’il est faux, Peek ne nomme aucun transporteur et, si tu choisis Correios via « Changer », il indique que Correios « n’émet pas de numéros comme celui-ci » : vérifie le code. Les liens Correios contenant `objetos=` fonctionnent aussi.
+[Peek](/) suit plus de 5 500 transporteurs et identifie aussitôt Correios pour un code de deux lettres, neuf chiffres et `BR` lorsque le chiffre de contrôle est exact (« Transporteur détecté »). S’il est faux, Peek ne nomme aucun transporteur et, si tu choisis Correios via « Changer », il indique que Correios « n’émet pas de numéros comme celui-ci » : vérifie le code. Les liens Correios contenant `objetos=` fonctionnent aussi.
 
 Peek récupère l’historique chez Correios et affiche le statut, chaque scan en portugais avec sa ville et son État, l’heure de livraison ainsi que la date de livraison prévue par Correios tant que le colis est en transit et sans retard. Les horaires sont lus sur le fuseau que Correios indique pour chaque scan au Brésil, et sur l’heure du pays qui a émis le code pour les scans de la poste d’origine, puis affichés dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom).
 

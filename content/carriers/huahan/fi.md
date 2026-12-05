@@ -124,7 +124,7 @@ Verkkosivullaan ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) HuaHan ilmoitta
 
 ## Seuraa HuaHan-pakettia Peekillä
 
-[Peek](/) tunnistaa HuaHan Logisticsin heti HHW…YQ-numerosta ("Detected carrier") ja kysyy HuaHanin seurannalta pelkällä tuolla kokonaisella numerolla: tiliä, postinumeroa tai puhelinnumeroa ei tarvita. Jos sinulla on tilausnumero, pyydä myyjältä HHW…YQ-rahtikirja. Jos sinulla on vain paikallisen kuljetusyhtiön numero, liitä se sen sijaan: Peek seuraa yli 4 500 kuljetusyhtiötä.
+[Peek](/) tunnistaa HuaHan Logisticsin heti HHW…YQ-numerosta ("Detected carrier") ja kysyy HuaHanin seurannalta pelkällä tuolla kokonaisella numerolla: tiliä, postinumeroa tai puhelinnumeroa ei tarvita. Jos sinulla on tilausnumero, pyydä myyjältä HHW…YQ-rahtikirja. Jos sinulla on vain paikallisen kuljetusyhtiön numero, liitä se sen sijaan: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
 Peek näyttää tilan, kunkin skannauksen paikkakuntineen ja kohdemaan HuaHanin tietueesta. HuaHanin seuranta tulostaa kellonajat ilman aikavyöhykettä. Peek lukee HuaHanin omat skannaukset niiden paikan tai paketin kulkuosuuden kellossa: Pekingin ajassa Kiinassa. Paikallisen kuljetusyhtiön skannaukset tilan `Has been given to local carrier` jälkeen luetaan maasi kellossa, kun siinä on yksi aikavyöhyke. Jokainen aika näytetään laitteesi aikavyöhykkeessä. HuaHan ei anna arvioitua toimituspäivää tai painoa, joten Peek ei näytä kumpaakaan.
 

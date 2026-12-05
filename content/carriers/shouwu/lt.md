@@ -22,7 +22,7 @@ Kiti Kinijos ekspeditoriai taip pat baigia savo važtaraščius raidėmis YQ, su
 
 **Kur jį rasti.** Jei jo nėra parduotuvės išsiuntimo el. laiške arba jūsų užsakymo puslapyje, žr. [kaip rasti savo sekimo numerį](guide:find-tracking-number).
 
-**Vietoje jo galite gauti kurjerio numerį.** Shouwu leidžia pardavėjui pasirinkti, kurį numerį perduoti: paties Shouwu, kuris seka siuntą nuo pradžios iki galo, arba kurjerio, pristatančio jūsų šalyje, numerį. Todėl Shouwu siunta jus gali pasiekti su [Royal Mail](carrier:royal-mail), Yodel arba [Evri](carrier:evri) numeriu Jungtinėje Karalystėje, arba su [USPS](carrier:usps) numeriu JAV. Vis tiek įklijuokite jį: Peek stebi daugiau nei 4 500 vežėjų.
+**Vietoje jo galite gauti kurjerio numerį.** Shouwu leidžia pardavėjui pasirinkti, kurį numerį perduoti: paties Shouwu, kuris seka siuntą nuo pradžios iki galo, arba kurjerio, pristatančio jūsų šalyje, numerį. Todėl Shouwu siunta jus gali pasiekti su [Royal Mail](carrier:royal-mail), Yodel arba [Evri](carrier:evri) numeriu Jungtinėje Karalystėje, arba su [USPS](carrier:usps) numeriu JAV. Vis tiek įklijuokite jį: Peek stebi daugiau nei 5 500 vežėjų.
 
 **Sekimo nuoroda.** Shouwu mygtukas „Copy Link“ sukuria nuorodą į jo sekimo sistemą su `?q=` ir numeriu. Ji atidaro tą siuntą, o į Peek galite įklijuoti visą nuorodą. Shouwu sekimo sistema vienu metu priima iki 40 numerių, po vieną eilutėje.
 

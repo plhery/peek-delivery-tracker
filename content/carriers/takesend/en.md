@@ -82,7 +82,7 @@ Take Send's support serves Chinese e-commerce shippers and account holders. If y
 
 - **A date-coded `TS` number:** Paste a 15-character number (for example `TS2610154829173`, invented) into [Peek](/). Because the `TS` pattern is low-confidence on its own, Peek asks Take Send directly over HTTP ("Checking tracking services…") and confirms "Take Send has this parcel." once Take Send recognises it. If Take Send doesn't know it yet, tap "Change" and pick Take Send under "Fits this number" (or use "Change carrier" later).
 - **A Take Send tracking link:** Pasting a `k5.takesend.com/WebTrack?bills=…` link selects Take Send straight away.
-- **Another `TS` number or partner number:** Any `TS` + 13 digits works if you choose Take Send manually (typing `Takesend Logistics` or `泰嘉物流` finds it too). If the seller gave you a DHL, UPS, FedEx, USPS or postal number instead, paste it straight into Peek — Peek follows more than 4,500 carriers.
+- **Another `TS` number or partner number:** Any `TS` + 13 digits works if you choose Take Send manually (typing `Takesend Logistics` or `泰嘉物流` finds it too). If the seller gave you a DHL, UPS, FedEx, USPS or postal number instead, paste it straight into Peek — Peek follows more than 5,500 carriers.
 
 Peek queries Take Send's Kingtrans K5 endpoint directly in English and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Delivered", "Needs attention", "Returned to sender"), up to 100 scan events with their wording and place (omitting Take Send's own company name when written in the place column), and the destination country. Peek shows no expected delivery date, weight or service name (the tracker doesn't provide them).
 

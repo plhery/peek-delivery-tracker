@@ -83,7 +83,7 @@ W sprawie przesyłki zadzwoń do terminalu w mieście nadania lub odbioru i poda
 
 ## Śledzenie paczki Siuntos autobusais w Peek
 
-[Peek](/) nie rozpoznaje przesyłki Siuntos autobusais po numerze, ponieważ nie zna jej wzorca. Mimo to wklej numer — Peek obsługuje ponad 4 500 przewoźników. Podczas dodawania Peek może sprawdzać usługi śledzenia albo przewoźników o takim samym formacie numeru („Sprawdzanie usług śledzenia…”). Nie oznacza to, że to oni wiozą Twoją paczkę.
+[Peek](/) nie rozpoznaje przesyłki Siuntos autobusais po numerze, ponieważ nie zna jej wzorca. Mimo to wklej numer — Peek obsługuje ponad 5 500 przewoźników. Podczas dodawania Peek może sprawdzać usługi śledzenia albo przewoźników o takim samym formacie numeru („Sprawdzanie usług śledzenia…”). Nie oznacza to, że to oni wiozą Twoją paczkę.
 
 Aby śledzić paczkę jako Siuntos autobusais, kliknij „Zmień” i wpisz „Siuntos autobusais” w polu „Szukaj przewoźnika”. Wpisanie „Kautra” również go znajduje. Przewoźnik nie wyświetla się w sekcji „Pasują do numeru”. W już dodanej przesyłce użyj „Zmień przewoźnika”. Link z siuntosautobusais.lt nie pomoże: tamtejsza wyszukiwarka pobiera numer z formularza, więc adres strony nie zawiera numeru i Peek go nie odczyta.
 

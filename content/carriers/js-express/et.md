@@ -106,7 +106,7 @@ JS Expressi nõuded käivad paki broneerinud müüja kaudu. Tellimuse kohta küs
 
 ## Jälgi JS Expressi pakki Peekiga
 
-[Peek](/) tunneb JS Expressi numbri ära kuju järgi — JSE, kaks tähte, kümme numbrit ja YQ, mida ükski teine vedaja tema kataloogis ei kasuta — ning küsib selle järgi JS Expressi jälgijalt. Kui sul on ainult kohaliku kulleri number, kleebi see: Peek jälgib enam kui 4 500 vedajat.
+[Peek](/) tunneb JS Expressi numbri ära kuju järgi — JSE, kaks tähte, kümme numbrit ja YQ, mida ükski teine vedaja tema kataloogis ei kasuta — ning küsib selle järgi JS Expressi jälgijalt. Kui sul on ainult kohaliku kulleri number, kleebi see: Peek jälgib enam kui 5 500 vedajat.
 
 Peek näitab JS Expressi ingliskeelse lehe ajalugu, iga skanni koos kohaga ning sihtriiki, mille see leht välja jätab. `到达待取` kuvatakse kujul „Arrived, awaiting collection“. Telefoninumbrid eemaldatakse; allakirjutanu nimi säilitatakse. Peek jätab välja tarnefotod ja poe tellimusnumbri, mida JS Expressi kirje võib sisaldada. Oodatava tarnena näitab see JS Expressi hinnangulist päeva; kui pakk on kulleri ringil, sealhulgas Straightshipi `Package will be delivered before 9:00pm`, päeva ei näidata, sest „Out for delivery“ tähendab juba täna. Read, mis ei ole skannid, staatust ei muuda.
 

@@ -91,7 +91,7 @@ Balík u HYWL objednal prodejce, a ten je tedy správným kontaktem k vaší obj
 
 ## Sledování balíku HYWL přes Peek
 
-[Peek](/) si nemůže být číslem HYWL jistý jen podle jeho tvaru. Přesto ho vložte: Peek sleduje více než 4 500 dopravců. Při přidávání se Peek zeptá sledování HYWL („Checking tracking services…“) a zobrazí „Huiyi Logistics has this parcel.“, když sledování číslo zná. Jinak stiskněte „Change“ a vyberte Huiyi Logistics v sekci „Fits this number“ (najde ho i zadání HYWL nebo 汇一物流), případně u již přidaného balíku použijte „Change carrier“.
+[Peek](/) si nemůže být číslem HYWL jistý jen podle jeho tvaru. Přesto ho vložte: Peek sleduje více než 5 500 dopravců. Při přidávání se Peek zeptá sledování HYWL („Checking tracking services…“) a zobrazí „Huiyi Logistics has this parcel.“, když sledování číslo zná. Jinak stiskněte „Change“ a vyberte Huiyi Logistics v sekci „Fits this number“ (najde ho i zadání HYWL nebo 汇一物流), případně u již přidaného balíku použijte „Change carrier“.
 
 Pokud přidáte číslo TRK bez výběru dopravce a HYWL ho ještě neeviduje, Peek zobrazí „Probably Huiyi Logistics“ a „Waiting for Huiyi Logistics’s first scan“ a nadále se dotazuje. Po týdnu vás požádá o kontrolu čísla nebo výběr jiného dopravce.
 

@@ -106,7 +106,7 @@ Claims bij JS Express verlopen via de verkoper die de zending boekte. Voor je be
 
 ## Een JS Express-pakket volgen met Peek
 
-[Peek](/) herkent een JS Express-nummer aan zijn vorm: `JSE`, twee letters, tien cijfers en `YQ`, die geen andere vervoerder in de catalogus gebruikt, en vraagt daarmee de tracker van JS Express op. Heb je alleen het nummer van de lokale bezorger, plak dat dan in plaats daarvan: Peek volgt meer dan 4.500 vervoerders.
+[Peek](/) herkent een JS Express-nummer aan zijn vorm: `JSE`, twee letters, tien cijfers en `YQ`, die geen andere vervoerder in de catalogus gebruikt, en vraagt daarmee de tracker van JS Express op. Heb je alleen het nummer van de lokale bezorger, plak dat dan in plaats daarvan: Peek volgt meer dan 5.500 vervoerders.
 
 Peek toont de geschiedenis van de Engelse pagina van JS Express, elke scan met plaats, en het land van bestemming, dat die pagina weglaat. `到达待取` verschijnt als "Arrived, awaiting collection". Telefoonnummers worden verwijderd; de naam van wie tekende blijft staan. Bezorgfoto's en het bestelnummer van de winkel die soms in de gegevens van JS Express zitten laat Peek weg. Als verwachte bezorging toont het de dag van JS Express' schatting; zodra het pakket in bezorging is, inclusief Straightships `Package will be delivered before 9:00pm`, toont het geen dag meer, omdat "Out for delivery" al vandaag betekent. Regels die geen scans zijn veranderen de status niet.
 

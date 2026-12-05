@@ -83,7 +83,7 @@ Dėl paties užsakymo kreipkitės į pardavėją.
 
 ## Sekite J&T Express China siuntą su Peek
 
-Vien pagal formatą Peek negali žinoti, kad JT numeris priklauso „J&T China“, o ne „J&T Express“ Pietryčių Azijoje. Vis tiek jį įklijuokite: [Peek](/) seka daugiau nei 4 500 vežėjų.
+Vien pagal formatą Peek negali žinoti, kad JT numeris priklauso „J&T China“, o ne „J&T Express“ Pietryčių Azijoje. Vis tiek jį įklijuokite: [Peek](/) seka daugiau nei 5 500 vežėjų.
 
 - **Įklijuota vienas.** Peek klausia sekimo paslaugų ir tuo metu rodo „Checking tracking services…“. Jei sekimo paslaugos turi siuntą ir nurodo „J&T Express China“ su datuotais žingsniais, Peek pats ją ten priskiria. Jei viena turi siuntą, bet vežėjas dar nenuspręstas, matote „Tracking history found. Peek will confirm the carrier after saving.“ Jei dar nė viena neturi, eilutė po numeriu sako „not found yet · Peek keeps checking“. Vis tiek pridėkite.
 - **Pasirinkta jūsų.** Bakstelėkite „Change“ ir pasirinkite „J&T Express China“ skiltyje „Fits this number“, arba ieškokite J&T ar 极兔 skiltyje „All carriers“. Jau pridėtoje siuntoje naudokite „Change carrier“. Padarykite tą patį, jei Peek kada nors priskirtų „J&T China“ siuntą „J&T Express“.

@@ -83,7 +83,7 @@ Kanały podane na stronach Heppner:
 
 ## Śledzenie dostawy Heppner w Peek
 
-[Peek](/) nie może zapytać Heppner, Mondial Relay ani Colisweb, czy znają 8-cyfrowy numer, więc sam numer nie wybiera przewoźnika. Wklej go mimo to (Peek śledzi ponad 4500 przewoźników), kliknij „Zmień” i wybierz Heppner w sekcji „Pasują do numeru”. Jeśli sprawdzasz ze Szwajcarii, Peek od razu proponuje pole kodu pocztowego Heppner; z Francji, Belgii, Luksemburga, Hiszpanii lub Portugalii pole Mondial Relay, więc najpierw wybierz Heppner. Linki Heppner nie przekazują danych do Peek — wpisz cyfry.
+[Peek](/) nie może zapytać Heppner, Mondial Relay ani Colisweb, czy znają 8-cyfrowy numer, więc sam numer nie wybiera przewoźnika. Wklej go mimo to (Peek śledzi ponad 5500 przewoźników), kliknij „Zmień” i wybierz Heppner w sekcji „Pasują do numeru”. Jeśli sprawdzasz ze Szwajcarii, Peek od razu proponuje pole kodu pocztowego Heppner; z Francji, Belgii, Luksemburga, Hiszpanii lub Portugalii pole Mondial Relay, więc najpierw wybierz Heppner. Linki Heppner nie przekazują danych do Peek — wpisz cyfry.
 
 Następnie Peek poprosi o „Kod pocztowy odbiorcy” i bez niego nie może zapytać Heppner: 5 cyfr jest wyszukiwanych we Francji, a 4 cyfry najpierw w Szwajcarii, potem w Belgii i Luksemburgu. Błędny kod pocztowy wygląda jak nieznany numer.
 

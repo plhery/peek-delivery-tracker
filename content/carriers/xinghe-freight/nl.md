@@ -88,7 +88,7 @@ De site is alleen in het Chinees en biedt niets voor buitenlandse ontvangers: he
 
 ## Een Xinghe Freight-pakket volgen met Peek
 
-[Peek](/) herkent een `GZXH…YQ`-nummer (en ook een afgekapt `GZXH…Y`-nummer) meteen als Xinghe Freight met "Detected carrier". Gaf de verkoper een nummer met een andere vorm, plak het dan toch: Peek volgt meer dan 4.500 vervoerders. Om Xinghe Freight handmatig te kiezen druk je op "Change" en zoek je op Xinghe Freight (of `星和货运`), of gebruik je "Change carrier" bij een al toegevoegd pakket.
+[Peek](/) herkent een `GZXH…YQ`-nummer (en ook een afgekapt `GZXH…Y`-nummer) meteen als Xinghe Freight met "Detected carrier". Gaf de verkoper een nummer met een andere vorm, plak het dan toch: Peek volgt meer dan 5.500 vervoerders. Om Xinghe Freight handmatig te kiezen druk je op "Change" en zoek je op Xinghe Freight (of `星和货运`), of gebruik je "Change carrier" bij een al toegevoegd pakket.
 
 Peek vraagt direct de tracker van GZYL op, net als het zoekvak op de site van Xinghe. Je ziet de status, elke stap met plaatsnaam en het bestemmingsland wanneer dat in het record staat. Tijden worden gelezen in Pekingtijd en getoond in de tijdzone van je apparaat ("Times are in your time zone:" onderaan de geschiedenis). Peek laat namen, adres, postcodes, gewicht, betaalgegevens, handtekening en afleverbewijs weg en toont geen verwachte bezorgdatum omdat de tracker die niet geeft.
 

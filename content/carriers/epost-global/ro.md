@@ -89,7 +89,7 @@ Pentru o comandă dintr-un magazin, întreabă mai întâi magazinul: el a coman
 
 ## Urmărește un colet ePost Global cu Peek
 
-[Peek](/) recunoaște ePost Global pe loc după EPG și 10 până la 15 cifre ("Detected carrier") și interoghează trackerul ePost Global doar cu acel număr: nu este nevoie de cod poștal sau cont. Funcționează și un link de urmărire din trackerul ePost Global sau din PPX Track: Peek preia numărul din el, pe primul dacă linkul conține mai multe. Dacă ai doar numărul partenerului, lipește-l oricum: Peek urmărește peste 4.500 de curieri.
+[Peek](/) recunoaște ePost Global pe loc după EPG și 10 până la 15 cifre ("Detected carrier") și interoghează trackerul ePost Global doar cu acel număr: nu este nevoie de cod poștal sau cont. Funcționează și un link de urmărire din trackerul ePost Global sau din PPX Track: Peek preia numărul din el, pe primul dacă linkul conține mai multe. Dacă ai doar numărul partenerului, lipește-l oricum: Peek urmărește peste 5.500 de curieri.
 
 Peek afișează statusul, fiecare linie cu locul ei, țara de destinație și partenerul cu numărul lui când ePost Global le oferă. Lasă deoparte bara de progres a trackerului, codurile poștale și numerele de scrisori de transport aerian. Trackerul ePost Global nu oferă dată estimată de livrare, greutate sau dovadă de livrare, așa că nici Peek nu afișează așa ceva. Linkul de pe pagina coletului, "Open the ePost Global website", deschide numărul în trackerul ePost Global.
 

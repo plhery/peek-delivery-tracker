@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-30
 ---
 
-Não precisas de saber a transportadora para seguir uma encomenda: cola o número de seguimento, a ligação de seguimento da transportadora ou o e-mail ou SMS de envio inteiro no campo do [Peek](/), e o Peek encontra o número, descobre a transportadora e abre a página da encomenda. Em peektracker.com não tens de criar conta, e o Peek segue encomendas de mais de 4500 transportadoras.
+Não precisas de saber a transportadora para seguir uma encomenda: cola o número de seguimento, a ligação de seguimento da transportadora ou o e-mail ou SMS de envio inteiro no campo do [Peek](/), e o Peek encontra o número, descobre a transportadora e abre a página da encomenda. Em peektracker.com não tens de criar conta, e o Peek segue encomendas de mais de 5500 transportadoras.
 
 :::steps
 - Abre peektracker.com | O campo por baixo de «Onde está a minha encomenda?» diz «Cola um número, ligação ou mensagem».
@@ -78,7 +78,7 @@ Se estiver uma letra onde devia estar um algarismo, ou o contrário, e o caráct
 Quando nenhuma transportadora respondeu, a página da encomenda volta a verificar. Se o número tiver um carácter a mais para uma transportadora e, tirando um de dois algarismos iguais lado a lado, o dígito de controlo bater certo, a página indica esse número, com um botão para o seguir. Um número com um algarismo a menos ou a mais em relação ao formato postal de 13 caracteres, cujas formas corrigidas pertencem todas ao mesmo operador postal, recebe uma nota de que parece ser desse operador e pode estar mal escrito.
 
 :::sources
-- [Peek: página inicial](https://peektracker.com/pt) – o campo, sem conta, mais de 4500 transportadoras
+- [Peek: página inicial](https://peektracker.com/pt) – o campo, sem conta, mais de 5500 transportadoras
 - [Peek: o campo da página inicial](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – «Colar», «Colar e seguir» na primeira visita num telemóvel, o texto do botão
 - [Peek: o que o campo diz](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – a linha da transportadora, vários números, várias transportadoras, os avisos de gralha, de pedido e de código de levantamento, os campos extra, o limite diário
 - [Peek: como lê um texto colado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – ligações, números que o e-mail identifica, dígitos de controlo e caracteres parecidos

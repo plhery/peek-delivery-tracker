@@ -87,7 +87,7 @@ CACESA ne dispose ni de site en portugais ni de bureau au Portugal ; les mêmes 
 
 ## Suivre un colis CACESA avec Peek
 
-[Peek](/) suit plus de 4 500 transporteurs, mais aucun format de numéro n’appartient en propre à CACESA : Peek ne la sélectionne donc jamais automatiquement à partir du numéro. Ajoute ton numéro puis choisis CACESA avec « Changer », ou colle directement un lien de suivi cacesa.com (`/en/tracking` ou `/es/seguimiento` avec `busqueda=`), ce qui attribue immédiatement CACESA à n’importe quel numéro. Les codes `CNESP` et `CNPRT` détectent automatiquement [Ecoscooting](carrier:ecoscooting).
+[Peek](/) suit plus de 5 500 transporteurs, mais aucun format de numéro n’appartient en propre à CACESA : Peek ne la sélectionne donc jamais automatiquement à partir du numéro. Ajoute ton numéro puis choisis CACESA avec « Changer », ou colle directement un lien de suivi cacesa.com (`/en/tracking` ou `/es/seguimiento` avec `busqueda=`), ce qui attribue immédiatement CACESA à n’importe quel numéro. Les codes `CNESP` et `CNPRT` détectent automatiquement [Ecoscooting](carrier:ecoscooting).
 
 Peek affiche les libellés anglais fournis par CACESA, en interprétant les horaires sur l’heure de Madrid et en les affichant dans ton fuseau horaire (l’historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom). Un événement de livraison apparaît comme livré, `Start Custom clearance Process` comme une étape douanière et le passage en circuit vert comme la poursuite de l’acheminement ; Peek n’affiche toutefois aucun montant de droits et ne permet pas de les payer. Comme CACESA ne transmet aucun lieu, il n’y a pas de point à afficher sur la carte, ni de date de livraison estimée, de poids, d’expéditeur ou de destinataire.
 

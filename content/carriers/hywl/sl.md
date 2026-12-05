@@ -91,7 +91,7 @@ Prodajalec je naročil pošiljko pri HYWL in je pravi naslov za vprašanja o va�
 
 ## Sledite paketu HYWL s Peek
 
-[Peek](/) ne more biti prepričan o številki HYWL zgolj na podlagi njene oblike. Vseeno jo prilepite: Peek spremlja več kot 4.500 prevoznikov. Med dodajanjem Peek vpraša sledilnik HYWL (»Checking tracking services…«) in prikaže »Huiyi Logistics has this parcel.«, ko sledilnik številko pozna. Sicer pritisnite »Change« in izberite Huiyi Logistics pod »Fits this number« (najde ga tudi vnos HYWL ali 汇一物流), ali pa uporabite »Change carrier« pri paketu, ki ste ga že dodali.
+[Peek](/) ne more biti prepričan o številki HYWL zgolj na podlagi njene oblike. Vseeno jo prilepite: Peek spremlja več kot 5.500 prevoznikov. Med dodajanjem Peek vpraša sledilnik HYWL (»Checking tracking services…«) in prikaže »Huiyi Logistics has this parcel.«, ko sledilnik številko pozna. Sicer pritisnite »Change« in izberite Huiyi Logistics pod »Fits this number« (najde ga tudi vnos HYWL ali 汇一物流), ali pa uporabite »Change carrier« pri paketu, ki ste ga že dodali.
 
 Če dodate številko TRK brez izbire prevoznika in je HYWL še ne navaja, Peek prikaže »Probably Huiyi Logistics« in »Waiting for Huiyi Logistics’s first scan« ter nadaljuje preverjanje. Po enem tednu vas zaprosi, da preverite številko ali izberete drugega prevoznika.
 

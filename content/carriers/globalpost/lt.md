@@ -91,7 +91,7 @@ Dėl neatvykusios siuntos GlobalPost pirmiausia nukreipia pas pardavėją: parda
 
 ## Sekite GlobalPost siuntą su Peek
 
-[Peek](/) iškart įvardija GlobalPost iš GP numerio ("Detected carrier") ir klausia GlobalPost sekimo sistemos vien pagal tą numerį: nereikia pašto kodo nei paskyros. Nuoroda iš GlobalPost sekimo sistemos taip pat veikia. Senesniam SDC numeriui pasirinkite GlobalPost paspaudę "Change". Jei turite tik pristatančios įmonės numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 4 500 vežėjų.
+[Peek](/) iškart įvardija GlobalPost iš GP numerio ("Detected carrier") ir klausia GlobalPost sekimo sistemos vien pagal tą numerį: nereikia pašto kodo nei paskyros. Nuoroda iš GlobalPost sekimo sistemos taip pat veikia. Senesniam SDC numeriui pasirinkite GlobalPost paspaudę "Change". Jei turite tik pristatančios įmonės numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 5 500 vežėjų.
 
 Peek rodo būseną, kiekvieną nuskaitymą su jo vieta, paskirties šalį ir pristatančią įmonę su jos numeriu, kai GlobalPost juos nurodo. Jis praleidžia eigos juostą, siuntėjo ir jūsų miestus bei pašto kodus. GlobalPost nepateikia numatomos pristatymo datos, svorio ar pristatymo įrodymo, todėl Peek jų nerodo. "Open the GlobalPost website" atidaro numerį GlobalPost sekimo sistemoje.
 

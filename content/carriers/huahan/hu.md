@@ -124,7 +124,7 @@ Weboldalán ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) a HuaHan egy **kín
 
 ## HuaHan csomag követése a Peekkel
 
-A [Peek](/) a HHW…YQ szám alapján azonnal felismeri a HuaHan Logisticsot („Detected carrier”), és kizárólag ezzel a teljes számmal kérdezi le a HuaHan nyomkövetőjét: nincs szükség fiókra, irányítószámra vagy telefonszámra. Rendelésszám esetén kérd el az eladótól a HHW…YQ fuvarlevelet. Ha csak a helyi szállító száma van meg, illeszd be inkább azt: a Peek több mint 4500 szállítót követ.
+A [Peek](/) a HHW…YQ szám alapján azonnal felismeri a HuaHan Logisticsot („Detected carrier”), és kizárólag ezzel a teljes számmal kérdezi le a HuaHan nyomkövetőjét: nincs szükség fiókra, irányítószámra vagy telefonszámra. Rendelésszám esetén kérd el az eladótól a HHW…YQ fuvarlevelet. Ha csak a helyi szállító száma van meg, illeszd be inkább azt: a Peek több mint 5500 szállítót követ.
 
 A Peek megjeleníti a státuszt, minden szkennelést a helyszínével, valamint a célországot a HuaHan adatai alapján. A HuaHan nyomkövetője időzóna nélkül írja ki az időpontokat. A Peek a HuaHan saját szkenneléseit a helyük vagy az adott szakasz órája szerint olvassa: Kínában pekingi idő szerint. A `Has been given to local carrier` utáni helyi szállítói szkenneléseket az országod órája szerint olvassa, ha egy időzónája van. Minden időpont az eszközöd időzónájában jelenik meg. A HuaHan nem ad meg várható kézbesítési dátumot vagy súlyt, így a Peek egyiket sem mutatja.
 

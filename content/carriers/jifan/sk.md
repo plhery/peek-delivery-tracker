@@ -93,7 +93,7 @@ Stránka je len v čínštine, bez kontaktného formulára, chatu či pomoci pre
 
 [Peek](/) okamžite rozpozná Jifan podľa čísla JFGJ…CN ("Detected carrier"): žiadny iný dopravca, ktorého Peek sleduje, tento tvar nepoužíva. Funguje aj odkaz na sledovanie Jifan s číslom JFGJ za `nos=`; ak odkaz obsahuje viacero čísel, Peek vezme prvé.
 
-Akékoľvek iné číslo, ktoré vám dal predajca, vložte tak či tak: Peek sleduje viac než 4 500 dopravcov. Ak tvar čísla neurčí jedného, Peek sa spýta sledovacích služieb pri pridávaní alebo hneď po ňom. Ak dopravcu nemenujú, ťuknite na "Change" a vyberte toho, ktorého spomína predajca, alebo použite "Change carrier" pri už pridanom balíku. Peek číta sledovanie Jifan len pre čísla JFGJ: ak zvolíte Jifan pre iné číslo, riadok dopravcu ukáže, že Jifan "doesn’t issue numbers like this one".
+Akékoľvek iné číslo, ktoré vám dal predajca, vložte tak či tak: Peek sleduje viac než 5 500 dopravcov. Ak tvar čísla neurčí jedného, Peek sa spýta sledovacích služieb pri pridávaní alebo hneď po ňom. Ak dopravcu nemenujú, ťuknite na "Change" a vyberte toho, ktorého spomína predajca, alebo použite "Change carrier" pri už pridanom balíku. Peek číta sledovanie Jifan len pre čísla JFGJ: ak zvolíte Jifan pre iné číslo, riadok dopravcu ukáže, že Jifan "doesn’t issue numbers like this one".
 
 Peek číta balík zo sledovania Jifan: jeho stav, každý riadok v angličtine sledovania a cieľovú krajinu. Keď riadok v USA začína mestom a štátom, Peek ich nastaví ako miesto skenu a kód ZIP vynechá. Každý čas sa číta ako pekinský a zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android história končí riadkom "Times are in your time zone:" a jeho názvom.
 

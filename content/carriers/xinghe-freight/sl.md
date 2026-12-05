@@ -88,7 +88,7 @@ Stran nima ničesar za prejemnike v tujini: njen kontaktni obrazec zgolj odpre e
 
 ## Sledite pošiljki Xinghe Freight s Peek
 
-[Peek](/) pri številki GZXH…YQ takoj prepozna Xinghe Freight z oznako »Detected carrier«. Če vam je prodajalec dal številko druge oblike, jo vseeno prilepite: Peek sledi več kot 4.500 prevoznikom. Če želite številko ročno uvrstiti pod Xinghe, pritisnite »Change« in poiščite Xinghe Freight (tudi vnos 星和货运 ga najde) ali uporabite »Change carrier« pri že dodani pošiljki.
+[Peek](/) pri številki GZXH…YQ takoj prepozna Xinghe Freight z oznako »Detected carrier«. Če vam je prodajalec dal številko druge oblike, jo vseeno prilepite: Peek sledi več kot 5.500 prevoznikom. Če želite številko ročno uvrstiti pod Xinghe, pritisnite »Change« in poiščite Xinghe Freight (tudi vnos 星和货运 ga najde) ali uporabite »Change carrier« pri že dodani pošiljki.
 
 Peek vpraša sledilnik GZYL, prav tako kot polje za sledenje podjetja Xinghe. Prikaže status, vsak korak z njegovim krajem ter ciljno državo, kadar jo zapis vsebuje. Časi se berejo po pekinškem času in prikazujejo v časovnem pasu vaše naprave. Peek izpusti imena, naslov, poštne številke, težo, podatke o plačilu, podpis in dokazilo o dostavi, ki jih zapis lahko vsebuje, in ne prikaže predvidenega datuma dostave: sledilnik ga ne poda.
 

@@ -91,7 +91,7 @@ Za paket koji nije stigao GlobalPost vas najprije upućuje na prodavatelja: prod
 
 ## Pratite paket GlobalPost uz Peek
 
-[Peek](/) odmah imenuje GlobalPost po GP broju ("Detected carrier") i pita alat za praćenje GlobalPosta samo po tom broju: poštanski broj ni račun nisu potrebni. Radi i poveznica iz alata za praćenje GlobalPosta. Za stariji SDC broj odaberite GlobalPost putem "Change". Ako imate samo broj dostavne tvrtke, svejedno ga zalijepite: Peek prati više od 4500 prijevoznika.
+[Peek](/) odmah imenuje GlobalPost po GP broju ("Detected carrier") i pita alat za praćenje GlobalPosta samo po tom broju: poštanski broj ni račun nisu potrebni. Radi i poveznica iz alata za praćenje GlobalPosta. Za stariji SDC broj odaberite GlobalPost putem "Change". Ako imate samo broj dostavne tvrtke, svejedno ga zalijepite: Peek prati više od 5500 prijevoznika.
 
 Peek prikazuje status, svako skeniranje s njegovim mjestom, odredišnu zemlju i dostavnu tvrtku s njezinim brojem kada ih GlobalPost navede. Izostavlja traku napretka, mjesta pošiljatelja i vaše mjesto te poštanske brojeve. GlobalPost ne daje očekivani datum dostave, težinu ni dokaz o dostavi, pa ih ne prikazuje ni Peek. "Open the GlobalPost website" otvara broj u alatu za praćenje GlobalPosta.
 

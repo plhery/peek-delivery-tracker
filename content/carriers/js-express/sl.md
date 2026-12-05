@@ -106,7 +106,7 @@ Zahtevki pri JS Express potekajo prek prodajalca, ki je naročil pošiljko. Za n
 
 ## Sledite pošiljki JS Express s Peek
 
-[Peek](/) prepozna številko JS Express po njeni obliki: `JSE`, dve črki, deset števk in `YQ`, ki je ne uporablja noben drug prevoznik v njegovem katalogu, in z njo vpraša sledilnik JS Express. Če imate samo številko lokalnega kurirja, prilepite to: Peek sledi več kot 4.500 prevoznikom.
+[Peek](/) prepozna številko JS Express po njeni obliki: `JSE`, dve črki, deset števk in `YQ`, ki je ne uporablja noben drug prevoznik v njegovem katalogu, in z njo vpraša sledilnik JS Express. Če imate samo številko lokalnega kurirja, prilepite to: Peek sledi več kot 5.500 prevoznikom.
 
 Peek prikazuje zgodovino angleške strani JS Express, vsak sken z njegovim krajem in ciljno državo, ki jo ta stran izpusti. `到达待取` se prikaže kot »Arrived, awaiting collection«. Telefonske številke se odstranijo; ime podpisnika se ohrani. Peek izpusti fotografije dostave in številko naročila trgovine, ki ju lahko vsebuje zapis JS Express. Kot pričakovano dostavo prikaže dan ocene JS Express; ko je pošiljka v dostavi — vključno s Straightshipovim `Package will be delivered before 9:00pm` — dneva ne prikaže, saj »Out for delivery« že pomeni danes. Vrstice, ki niso skeni, ne spremenijo statusa.
 

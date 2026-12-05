@@ -124,7 +124,7 @@ På nettstedet sitt ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) oppgir HuaH
 
 ## Spor en HuaHan-pakke med Peek
 
-[Peek](/) navngir HuaHan Logistics med en gang ut fra et HHW…YQ-nummer («Detected carrier») og spør HuaHans sporer kun med det hele nummeret: verken konto, postnummer eller telefonnummer trengs. For et ordrenummer ber du selgeren om HHW…YQ-fraktbrevet. Hvis alt du har er den lokale transportørens nummer, lim inn det i stedet: Peek følger mer enn 4 500 transportører.
+[Peek](/) navngir HuaHan Logistics med en gang ut fra et HHW…YQ-nummer («Detected carrier») og spør HuaHans sporer kun med det hele nummeret: verken konto, postnummer eller telefonnummer trengs. For et ordrenummer ber du selgeren om HHW…YQ-fraktbrevet. Hvis alt du har er den lokale transportørens nummer, lim inn det i stedet: Peek følger mer enn 5 500 transportører.
 
 Peek viser status, hver skanning med sitt sted og mottakerlandet fra HuaHans registrering. HuaHans sporer skriver ut tider uten tidssone. Peek leser HuaHans egne skanninger etter klokken på stedet deres eller etappen pakken var på: Beijing-tid i Kina. Den lokale transportørens skanninger etter `Has been given to local carrier` leses etter ditt lands klokke når landet har én tidssone. Hvert tidspunkt vises i enhetens tidssone. HuaHan oppgir ingen forventet leveringsdato eller vekt, så Peek viser ingen av delene.
 

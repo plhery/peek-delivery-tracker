@@ -88,7 +88,7 @@ Vietne ir tikai ķīniešu valodā un nepiedāvā atbalstu ārvalstu saņēmēji
 
 ## Xinghe Freight sūtījuma izsekošana ar Peek
 
-[Peek](/) uzreiz atpazīst numuru `GZXH…YQ` (arī saīsināto `GZXH…Y`) kā Xinghe Freight ar birku „Detected carrier“. Ja pārdevējs iedeva cita formāta numuru, ielīmē to tik un tā: Peek seko vairāk nekā 4 500 pārvadātājiem. Lai izvēlētos Xinghe Freight manuāli, spied „Change“ un meklē Xinghe Freight (vai `星和货运`), vai izmanto „Change carrier“ jau pievienotai pakai.
+[Peek](/) uzreiz atpazīst numuru `GZXH…YQ` (arī saīsināto `GZXH…Y`) kā Xinghe Freight ar birku „Detected carrier“. Ja pārdevējs iedeva cita formāta numuru, ielīmē to tik un tā: Peek seko vairāk nekā 5 500 pārvadātājiem. Lai izvēlētos Xinghe Freight manuāli, spied „Change“ un meklē Xinghe Freight (vai `星和货运`), vai izmanto „Change carrier“ jau pievienotai pakai.
 
 Peek tieši jautā GZYL sistēmai, tāpat kā meklēšanas lauks Xinghe vietnē. Tas parāda statusu, katru soli ar vietu un galamērķa valsti, ja tā norādīta. Laiki tiek lasīti Pekinas laikā un rādīti tavas ierīces laika joslā („Times are in your time zone:“ vēstures beigās). Peek neiekļauj vārdus, adresi, pasta indeksus, svaru, maksājumu datus, parakstu un piegādes apliecinājumu, kā arī nerāda paredzamo piegādes datumu, jo sistēma tādu nedod.
 

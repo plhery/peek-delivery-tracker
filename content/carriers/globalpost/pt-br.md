@@ -91,7 +91,7 @@ Se o pacote não chegou, procure primeiro o vendedor, responsável pela contrata
 
 ## Acompanhe uma encomenda GlobalPost com o Peek
 
-O [Peek](/) identifica GlobalPost imediatamente em códigos `GP` ("Transportadora detectada") e consulta o próprio rastreador da GlobalPost apenas com o código, sem exigir código postal nem conta; links do rastreador da GlobalPost também funcionam. Para códigos antigos `SDC`, selecione GlobalPost em "Trocar". Se você só tiver o código da transportadora local, cole assim mesmo: o Peek acompanha mais de 4.500 transportadoras.
+O [Peek](/) identifica GlobalPost imediatamente em códigos `GP` ("Transportadora detectada") e consulta o próprio rastreador da GlobalPost apenas com o código, sem exigir código postal nem conta; links do rastreador da GlobalPost também funcionam. Para códigos antigos `SDC`, selecione GlobalPost em "Trocar". Se você só tiver o código da transportadora local, cole assim mesmo: o Peek acompanha mais de 5.500 transportadoras.
 
 O Peek exibe o status, cada movimentação com o local, o país de destino e a transportadora local com seu código quando a GlobalPost os informa. Barra de progresso, cidades de remetente/destinatário e códigos postais são omitidos. Como a GlobalPost não fornece data prevista, peso nem comprovante de entrega, o Peek não os exibe. "Abrir o site de GlobalPost" abre o código no rastreador da GlobalPost.
 

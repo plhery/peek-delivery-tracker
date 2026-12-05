@@ -86,7 +86,7 @@ Peek 暂未收录的文案会按 Blue Dart 原文显示并归为“运输中”�
 - **在印度**（按手机地区或网页访问位置判断），Peek 会显示“正在查询物流服务…”并询问使用这种形态的快递公司，最先询问 Blue Dart。Blue Dart 查到这个单号时，会显示“Blue Dart 有这个包裹的记录。”
 - **在印度以外**，Peek 会在其他快递公司和物流查询服务都没查到这个单号后，最后询问 Blue Dart。想直接归入 Blue Dart，请点“更换”，在“符合这个单号”下选择 Blue Dart。
 
-如果暂时没有承运商查到，也照样可以添加或手动指定 Blue Dart：Peek 跟踪 4,500 多家快递公司。Peek 仅在校验位正确时把 Blue Dart 列入匹配建议；若你的单号校验位未通过但确认无误，在承运商列表搜索 Blue Dart 即可，Peek 仍会向其查询。带 `trackNo=` 的 bluedart.com 查询链接同样可用：Peek 会提取单号并立刻识别为 Blue Dart（“识别出的快递公司”）。
+如果暂时没有承运商查到，也照样可以添加或手动指定 Blue Dart：Peek 跟踪 5,500 多家快递公司。Peek 仅在校验位正确时把 Blue Dart 列入匹配建议；若你的单号校验位未通过但确认无误，在承运商列表搜索 Blue Dart 即可，Peek 仍会向其查询。带 `trackNo=` 的 bluedart.com 查询链接同样可用：Peek 会提取单号并立刻识别为 Blue Dart（“识别出的快递公司”）。
 
 归入 Blue Dart 的货件在首次扫描前显示“等待 Blue Dart 更新”，两天后 Blue Dart 仍查不到则提示“请检查运单号”；未指定快递公司添加时显示“暂无物流记录”。Peek 仅凭运单号读取 Blue Dart 公开查询页，无需账号：展示 Blue Dart 给出的状态，以及按印度时间读取的每条 Blue Dart 原文扫描和地点，略去收件人详情且不显示预计送达日期。包裹页上的“打开 Blue Dart 官网”会在 Blue Dart 查询页打开该运单号。
 

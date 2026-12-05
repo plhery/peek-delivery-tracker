@@ -91,7 +91,7 @@ Voor een pakket dat niet is aangekomen stuurt GlobalPost je eerst naar de verkop
 
 ## Volg een GlobalPost-pakket met Peek
 
-[Peek](/) noemt GlobalPost meteen aan de hand van een GP-nummer ("Detected carrier") en vraagt de tracker van GlobalPost op basis van dat nummer alleen: geen postcode of account. Een link van de tracker van GlobalPost werkt ook. Kies voor een ouder SDC-nummer GlobalPost met "Change". Heb je alleen het nummer van het bezorgbedrijf, plak het toch: Peek volgt meer dan 4.500 vervoerders.
+[Peek](/) noemt GlobalPost meteen aan de hand van een GP-nummer ("Detected carrier") en vraagt de tracker van GlobalPost op basis van dat nummer alleen: geen postcode of account. Een link van de tracker van GlobalPost werkt ook. Kies voor een ouder SDC-nummer GlobalPost met "Change". Heb je alleen het nummer van het bezorgbedrijf, plak het toch: Peek volgt meer dan 5.500 vervoerders.
 
 Peek toont de status, elke scan met zijn plaats, het land van bestemming en het bezorgbedrijf met zijn nummer wanneer GlobalPost die noemt. Het laat de voortgangsbalk, de plaatsen van afzender en ontvanger en postcodes weg. GlobalPost geeft geen verwachte bezorgdatum, gewicht of bezorgbewijs, dus toont Peek geen van die dingen. "Open the GlobalPost website" opent het nummer op de tracker van GlobalPost.
 

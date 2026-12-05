@@ -124,7 +124,7 @@ Na svom sajtu ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) HuaHan navodi tel
 
 ## Prati paket HuaHana uz Peek
 
-[Peek](/) odmah imenuje HuaHan Logistics prema broju HHW…YQ („Detected carrier”) i pita HuaHan traker isključivo po tom celom broju: nalog, poštanski broj ni broj telefona nisu potrebni. Za broj porudžbine zatraži od prodavca tovarni list HHW…YQ. Ako imaš samo broj lokalnog dostavljača, nalepi njega: Peek prati više od 4.500 dostavljača.
+[Peek](/) odmah imenuje HuaHan Logistics prema broju HHW…YQ („Detected carrier”) i pita HuaHan traker isključivo po tom celom broju: nalog, poštanski broj ni broj telefona nisu potrebni. Za broj porudžbine zatraži od prodavca tovarni list HHW…YQ. Ako imaš samo broj lokalnog dostavljača, nalepi njega: Peek prati više od 5.500 dostavljača.
 
 Peek prikazuje status, svako skeniranje sa njegovim mestom i zemlju odredišta iz HuaHan zapisa. HuaHan traker ispisuje vremena bez vremenske zone. Peek čita HuaHan sopstvena skeniranja prema satu njihovog mesta ili deonice na kojoj se paket nalazio: pekinško vreme u Kini. Skeniranja lokalnog dostavljača posle `Has been given to local carrier` čitaju se prema satu tvoje zemlje kada ima jednu vremensku zonu. Svako vreme je prikazano u vremenskoj zoni tvog uređaja. HuaHan ne daje očekivani datum isporuke ni težinu, pa Peek ne prikazuje nijedno.
 

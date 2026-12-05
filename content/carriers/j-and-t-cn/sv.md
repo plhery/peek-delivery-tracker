@@ -83,7 +83,7 @@ För själva beställningen, fråga säljaren.
 
 ## Spåra ett J&T Express China-paket med Peek
 
-Bara utifrån formen kan Peek inte avgöra om ett JT-nummer tillhör J&T China eller J&T Express i Sydostasien. Klistra in det ändå: [Peek](/) följer mer än 4 500 transportföretag.
+Bara utifrån formen kan Peek inte avgöra om ett JT-nummer tillhör J&T China eller J&T Express i Sydostasien. Klistra in det ändå: [Peek](/) följer mer än 5 500 transportföretag.
 
 - **Inklistrat för sig.** Peek frågar spårningstjänster om det och visar "Checking tracking services…" under tiden. Om spårningstjänsterna har paketet och anger J&T Express China, med daterade steg, lägger Peek in det där av sig självt. Om en har paketet men transportören inte är fastställd ännu ser du "Tracking history found. Peek will confirm the carrier after saving." Om ingen har det ännu står det "not found yet · Peek keeps checking" under numret. Lägg till det ändå.
 - **Valt av dig.** Tryck på "Change" och välj J&T Express China under "Fits this number", eller sök efter J&T eller 极兔 under "All carriers". På ett paket du redan lagt till använder du "Change carrier". Gör samma sak om Peek någonsin lägger ett J&T China-paket under J&T Express.

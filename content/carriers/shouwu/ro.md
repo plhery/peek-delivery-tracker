@@ -22,7 +22,7 @@ Codurile de transport (waybill) Shouwu sunt formate din `SWECN`, douăsprezece c
 
 **Unde îl găsești.** Dacă nu apare în e-mailul de expediere al magazinului sau în pagina comenzii tale, vezi [how to find your tracking number](guide:find-tracking-number) (în engleză).
 
-**Este posibil să primești direct codul curierului.** Shouwu lasă vânzătorul să aleagă ce număr transmite mai departe: pe al Shouwu, care urmărește coletul cap-coadă, sau pe cel al curierului care livrează în țara ta. Astfel, un colet Shouwu poate ajunge la tine cu un cod [Royal Mail](carrier:royal-mail), Yodel sau [Evri](carrier:evri) în Regatul Unit ori [USPS](carrier:usps) în SUA. Lipește-l oricum în caseta de mai sus: Peek urmărește peste 4.500 de curieri.
+**Este posibil să primești direct codul curierului.** Shouwu lasă vânzătorul să aleagă ce număr transmite mai departe: pe al Shouwu, care urmărește coletul cap-coadă, sau pe cel al curierului care livrează în țara ta. Astfel, un colet Shouwu poate ajunge la tine cu un cod [Royal Mail](carrier:royal-mail), Yodel sau [Evri](carrier:evri) în Regatul Unit ori [USPS](carrier:usps) în SUA. Lipește-l oricum în caseta de mai sus: Peek urmărește peste 5.500 de curieri.
 
 **Un link de urmărire.** Butonul „Copy Link” de pe pagina Shouwu oferă un link către tracker cu `?q=` urmat de număr. Deschide direct acel colet, iar linkul întreg poate fi lipit în Peek. Pagina Shouwu acceptă până la 40 de numere deodată, câte unul pe rând.
 

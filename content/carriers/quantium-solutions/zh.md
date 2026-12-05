@@ -96,7 +96,7 @@ Quantium 的联系渠道如下：
 
 ## 使用 Peek 追踪 Quantium Solutions 包裹
 
-[Peek](/) 无法单凭格式判定 Quantium 单号，但仍请直接粘贴：Peek 跟踪 4,500 多家快递公司。遇到 10 位数字时，Peek 会先询问单号格式相近的快递公司，再查询追踪服务（显示“正在查询物流服务…”）；遇到校验位有效、以 `SG` 或 `TH` 结尾的国际邮政单号时，Peek 会直接标为 Singapore Post 或 Thailand Post（“识别出的快递公司”）。如需查看 Quantium 自己的轨迹，点“更换”选择 Quantium Solutions 即可（已添加的包裹请用“更换快递公司”）。对其他格式的单号选定 Quantium，Peek 会提示它“不使用这种格式的单号”。
+[Peek](/) 无法单凭格式判定 Quantium 单号，但仍请直接粘贴：Peek 跟踪 5,500 多家快递公司。遇到 10 位数字时，Peek 会先询问单号格式相近的快递公司，再查询追踪服务（显示“正在查询物流服务…”）；遇到校验位有效、以 `SG` 或 `TH` 结尾的国际邮政单号时，Peek 会直接标为 Singapore Post 或 Thailand Post（“识别出的快递公司”）。如需查看 Quantium 自己的轨迹，点“更换”选择 Quantium Solutions 即可（已添加的包裹请用“更换快递公司”）。对其他格式的单号选定 Quantium，Peek 会提示它“不使用这种格式的单号”。
 
 带有 `trackno=` 的 Quantium 查询页链接也可直接粘贴，Peek 会提取单号并立即识别为 Quantium Solutions。
 

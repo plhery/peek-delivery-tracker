@@ -66,7 +66,7 @@ En la ficha del paquete en Peek, «Abrir la web de Border Express» abre tu núm
 
 ## Seguir un paquete de Border Express con Peek
 
-Pega el número en [Peek](/), que sigue a más de 4500 transportistas. Puede mostrar «Comprobando servicios de seguimiento…» mientras pregunta a otras fuentes. Pulsa luego «Cambiar» y elige Border Express buscando `Border Express` (`BEX` también lo encuentra, pero muestra primero a BEX Express, un transportista de Serbia). Para un código de barras de etiqueta, Border Express aparece en «Encaja con este número». En un paquete ya añadido usa «Cambiar transportista». No hace falta cuenta, código postal ni teléfono.
+Pega el número en [Peek](/), que sigue a más de 5500 transportistas. Puede mostrar «Comprobando servicios de seguimiento…» mientras pregunta a otras fuentes. Pulsa luego «Cambiar» y elige Border Express buscando `Border Express` (`BEX` también lo encuentra, pero muestra primero a BEX Express, un transportista de Serbia). Para un código de barras de etiqueta, Border Express aparece en «Encaja con este número». En un paquete ya añadido usa «Cambiar transportista». No hace falta cuenta, código postal ni teléfono.
 
 Si añades el número sin elegir transportista, Peek nunca consulta a Border Express, sino servicios de seguimiento (y Colis Privé con 4 letras y 8 dígitos), y muestra «Todavía no hay historial de seguimiento» hasta que alguno conozca el paquete. Solo si un servicio de seguimiento nombra a Border Express pasa Peek a consultar a Border Express. Elegir Border Express manualmente es la forma segura de obtener sus pasos.
 

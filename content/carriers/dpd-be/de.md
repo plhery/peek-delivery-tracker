@@ -96,7 +96,7 @@ Füge die 14-stellige Nummer in [Peek](/) ein. Da mehrere Paketdienste dieses Fo
 
 „DPD Belgium hat dieses Paket.“ erscheint, wenn DPD das Paket unter DPD Belgium führt – etwa bei Versand durch einen belgischen DPD-Kunden. Ein über DPD in einem anderen Land aufgegebenes Paket wird nicht als DPD Belgium erkannt, selbst wenn es schon in Belgien ist: Ein Paket aus einem deutschen Shop kann z. B. unter DPD Germany erscheinen, solange es noch in Deutschland ist, und Peek verfolgt es dann von dort bis nach Belgien weiter.
 
-Siehst du „noch nicht gefunden · Peek prüft weiter“, tippe auf „Ändern“ und wähle DPD Belgium, oder nutze bei einem bereits hinzugefügten Paket „Paketdienst ändern“. Manuell gewählt verfolgt DPD Belgium das Paket unabhängig von der absendenden DPD-Gesellschaft. Füge es in jedem Fall ein: Peek verfolgt über 4500 Paketdienste.
+Siehst du „noch nicht gefunden · Peek prüft weiter“, tippe auf „Ändern“ und wähle DPD Belgium, oder nutze bei einem bereits hinzugefügten Paket „Paketdienst ändern“. Manuell gewählt verfolgt DPD Belgium das Paket unabhängig von der absendenden DPD-Gesellschaft. Füge es in jedem Fall ein: Peek verfolgt über 5500 Paketdienste.
 
 Füge nur die 14 Ziffern ein: Mit einem zusätzlichen Zeichen dahinter schließt die automatische Prüfung DPD Belgium aus. Ein myDPD-Link von www.dpdgroup.com/be/ oder dpd.com/be/ mit `parcelNumber=` funktioniert ebenfalls und benennt DPD Belgium sofort.
 

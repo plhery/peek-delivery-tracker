@@ -91,7 +91,7 @@ För ett paket som inte har kommit hänvisar GlobalPost dig till säljaren förs
 
 ## Spåra ett GlobalPost-paket med Peek
 
-[Peek](/) anger GlobalPost direkt utifrån ett GP-nummer ("Detected carrier") och frågar GlobalPosts spårning med enbart det numret: inget postnummer eller konto behövs. En länk från GlobalPosts spårning fungerar också. För ett äldre SDC-nummer, välj GlobalPost med "Change". Om allt du har är leveransföretagets nummer, klistra in det ändå: Peek följer mer än 4 500 fraktbolag.
+[Peek](/) anger GlobalPost direkt utifrån ett GP-nummer ("Detected carrier") och frågar GlobalPosts spårning med enbart det numret: inget postnummer eller konto behövs. En länk från GlobalPosts spårning fungerar också. För ett äldre SDC-nummer, välj GlobalPost med "Change". Om allt du har är leveransföretagets nummer, klistra in det ändå: Peek följer mer än 5 500 fraktbolag.
 
 Peek visar statusen, varje skanning med dess plats, mottagarlandet samt leveransföretaget med dess nummer när GlobalPost anger dem. Den utelämnar förloppsindikatorn, avsändarens och din ort samt postnummer. GlobalPost ger ingen förväntad leveransdag, vikt eller leveransbevis, så Peek visar inget sådant. "Open the GlobalPost website" öppnar numret på GlobalPosts spårning.
 

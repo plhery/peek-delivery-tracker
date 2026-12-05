@@ -79,7 +79,7 @@ Questa pagina non riporta numeri di telefono: Peek elenca solo i recapiti letti 
 
 ## Tracciare un pacco STO Express con Peek
 
-La forma da sola non basta a Peek per confermare STO. Incolla comunque il codice: [Peek](/) segue oltre 4.500 corrieri.
+La forma da sola non basta a Peek per confermare STO. Incolla comunque il codice: [Peek](/) segue oltre 5.500 corrieri.
 
 Per un codice di 15 cifre che inizia con `77`, Peek interroga subito STO Express e BRT mostrando «Verifica dei servizi di tracciamento…». Se STO ha il pacco, appare «STO Express ha questo pacco.» e Peek lo registra lì. Altrimenti indica «non ancora trovato · Peek continua a controllare». Aggiungilo lo stesso: il pacco mostrerà «Probabilmente STO Express» e «In attesa della prima scansione di STO Express», e Peek continuerà a chiedere a STO. Dopo una settimana senza novità, ti chiede di verificare il codice con il mittente o scegliere un altro corriere.
 

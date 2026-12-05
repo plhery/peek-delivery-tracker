@@ -80,7 +80,7 @@ SXW klientas yra pardavėjas, todėl dėl užsakymo pirmiausia klauskite pardav�
 
 ## Sekite SXW Express siuntą su Peek
 
-[Peek](/) iš karto nurodo „SXW Express“ numeriui iš SXW ir dvylikos skaitmenų su žyma „Detected carrier“. Joks kitas vežėjas Peek kataloge nenaudoja tokio formato. Jei pardavėjas davė kito formato numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Norėdami priskirti numerį SXW rankiniu būdu, paspauskite „Change“ ir ieškokite „SXW Express“ (ją rasite ir įvedę Shengxingwang arba 胜兴旺), arba naudokite „Change carrier“ jau pridėtoje siuntoje.
+[Peek](/) iš karto nurodo „SXW Express“ numeriui iš SXW ir dvylikos skaitmenų su žyma „Detected carrier“. Joks kitas vežėjas Peek kataloge nenaudoja tokio formato. Jei pardavėjas davė kito formato numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 5 500 vežėjų. Norėdami priskirti numerį SXW rankiniu būdu, paspauskite „Change“ ir ieškokite „SXW Express“ (ją rasite ir įvedę Shengxingwang arba 胜兴旺), arba naudokite „Change carrier“ jau pridėtoje siuntoje.
 
 Peek klausia paties SXW sekiklio — to, kurį atveria laukelis svetainėje sxwexpress.cn — be paskyros, pašto kodo ar telefono numerio. Jis rodo būseną, kiekvieną žingsnį su jo vieta, kai sekiklis ją pateikia, ir paskirties šalį. Jis praleidžia vardus, adresą, pašto kodus, svorį, pakuočių skaičių, kliento nuorodą, mokėjimo duomenis, parašą ir pristatymo įrodymą, kuriuos įrašas gali turėti. SXW sekiklis nepateikia pristatymo datos, todėl Peek jokios nerodo.
 

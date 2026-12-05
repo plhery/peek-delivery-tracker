@@ -97,7 +97,7 @@ DPD non indica se gli operatori parlino inglese.
 
 ## Tracciare un pacco DPD Paesi Bassi con Peek
 
-Incolla il codice di 14 cifre in [Peek](/), che segue oltre 4.500 corrieri. Poiché anche altri corrieri usano questo formato, Peek interroga i più probabili in base al tuo paese (regione del telefono o posizione sul web). Nei Paesi Bassi interroga presto DPD Paesi Bassi e mostra «DPD Netherlands ha questo pacco.» non appena DPD colloca il pacco nei Paesi Bassi. Finché DPD lo colloca in un altro paese, Peek non lo assegna a DPD Paesi Bassi: un pacco ancora in Germania può apparire sotto DPD Germania e Peek lo segue poi fino ai Paesi Bassi. Se vedi «non ancora trovato · Peek continua a controllare», tocca «Cambia» e scegli DPD Netherlands, oppure usa «Cambia corriere» su un pacco già aggiunto.
+Incolla il codice di 14 cifre in [Peek](/), che segue oltre 5.500 corrieri. Poiché anche altri corrieri usano questo formato, Peek interroga i più probabili in base al tuo paese (regione del telefono o posizione sul web). Nei Paesi Bassi interroga presto DPD Paesi Bassi e mostra «DPD Netherlands ha questo pacco.» non appena DPD colloca il pacco nei Paesi Bassi. Finché DPD lo colloca in un altro paese, Peek non lo assegna a DPD Paesi Bassi: un pacco ancora in Germania può apparire sotto DPD Germania e Peek lo segue poi fino ai Paesi Bassi. Se vedi «non ancora trovato · Peek continua a controllare», tocca «Cambia» e scegli DPD Netherlands, oppure usa «Cambia corriere» su un pacco già aggiunto.
 
 Incolla solo le 14 cifre: con un carattere in più in coda, il controllo di Peek esclude DPD Paesi Bassi. Anche un link myDPD da `www.dpdgroup.com/nl/` con `parcelNumber=` funziona e identifica subito DPD Paesi Bassi.
 

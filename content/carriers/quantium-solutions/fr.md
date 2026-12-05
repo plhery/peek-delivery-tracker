@@ -96,7 +96,7 @@ Pour une commande en ligne, adresse-toi d’abord à la boutique : c’est elle 
 
 ## Suivre un colis Quantium Solutions avec Peek
 
-[Peek](/) ne peut pas reconnaître un numéro Quantium d’après sa seule forme. Colle-le tout de même : Peek suit plus de 4 500 transporteurs. Pour dix chiffres, Peek interroge les transporteurs utilisant ce format, puis les services de suivi (« Vérification des services de suivi… »). Pour un numéro au format postal finissant par `SG` ou `TH`, avec un chiffre de contrôle valide, il indique Singapore Post ou Thailand Post (« Transporteur détecté »). Pour suivre les lignes propres à Quantium, appuie sur « Changer » et choisis Quantium Solutions ; sur un colis déjà ajouté, utilise « Changer de transporteur ». Si tu choisis Quantium pour un numéro d’un autre format, Peek affiche « n’émet pas de numéros comme celui-ci ».
+[Peek](/) ne peut pas reconnaître un numéro Quantium d’après sa seule forme. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pour dix chiffres, Peek interroge les transporteurs utilisant ce format, puis les services de suivi (« Vérification des services de suivi… »). Pour un numéro au format postal finissant par `SG` ou `TH`, avec un chiffre de contrôle valide, il indique Singapore Post ou Thailand Post (« Transporteur détecté »). Pour suivre les lignes propres à Quantium, appuie sur « Changer » et choisis Quantium Solutions ; sur un colis déjà ajouté, utilise « Changer de transporteur ». Si tu choisis Quantium pour un numéro d’un autre format, Peek affiche « n’émet pas de numéros comme celui-ci ».
 
 Un lien vers le suivi de Quantium contenant `trackno=` fonctionne aussi : Peek en extrait le numéro et identifie Quantium Solutions immédiatement.
 

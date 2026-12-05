@@ -87,7 +87,7 @@ Laut der Kontaktseite von transpress.bg (alle Zeiten bulgarische Ortszeit):
 
 ## Ein Transpress-Paket mit Peek verfolgen
 
-[Peek](/) unterstützt mehr als 4.500 Paketdienste, erkennt eine Transpress-Nummer jedoch nicht an ihrer Form. Ein Link zum Transpress-Tracker wählt Transpress sofort aus; bei der bloßen Nummer wählst du den Paketdienst selbst:
+[Peek](/) unterstützt mehr als 5.500 Paketdienste, erkennt eine Transpress-Nummer jedoch nicht an ihrer Form. Ein Link zum Transpress-Tracker wählt Transpress sofort aus; bei der bloßen Nummer wählst du den Paketdienst selbst:
 
 1. Füge die Nummer oben in das Feld ein.
 2. Tippe neben der Paketdienst-Zeile auf „Ändern“ und suche nach Transpress. „Транспрес“ findet ihn ebenfalls, angezeigt mit „Auch …“, ebenso wie „Bulgaria“.

@@ -124,7 +124,7 @@ Oma veebilehel ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) annab HuaHan inf
 
 ## Jälgi HuaHani pakki Peekiga
 
-[Peek](/) määrab `HHW…YQ` numbri põhjal kohe HuaHan Logisticsi („Detected carrier“) ja pärib HuaHani jälgijalt ainult selle täispika numbri alusel: pole vaja kontot, postiindeksit ega telefoninumbrit. Tellimusnumbri puhul küsi müüjalt `HHW…YQ` saatelehte. Kui sul on ainult kohaliku vedaja number, kleebi hoopis see: Peek jälgib üle 4500 vedaja.
+[Peek](/) määrab `HHW…YQ` numbri põhjal kohe HuaHan Logisticsi („Detected carrier“) ja pärib HuaHani jälgijalt ainult selle täispika numbri alusel: pole vaja kontot, postiindeksit ega telefoninumbrit. Tellimusnumbri puhul küsi müüjalt `HHW…YQ` saatelehte. Kui sul on ainult kohaliku vedaja number, kleebi hoopis see: Peek jälgib üle 5500 vedaja.
 
 Peek näitab staatust, iga skaneeringut selle asukohaga ja HuaHani kirjes olevat sihtriiki. HuaHani jälgija trükib kellaajad ilma ajavööndita. Peek loeb HuaHani enda skaneeringuid nende asukoha või teekonnaetapi kella järgi: Hiinas Pekingi aeg. Kohaliku vedaja skaneeringuid pärast `Has been given to local carrier` loetakse sinu riigi aja järgi, kui riigil on üks ajavöönd. Kõiki kellaaegu näidatakse sinu seadme ajavööndis. HuaHan ei anna eeldatavat tarnekuupäeva ega kaalu, nii et Peek ei näita kumbagi.
 

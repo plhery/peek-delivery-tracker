@@ -89,7 +89,7 @@ Za naročilo iz trgovine najprej vprašajte trgovino: ona je naročila dostavo. 
 
 ## Sledite paketu ePost Global s Peekom
 
-[Peek](/) takoj prepozna ePost Global iz EPG in 10 do 15 števk ("Detected carrier") in vpraša sledilnik ePost Global samo s to številko: poštna številka ali račun nista potrebna. Deluje tudi sledilna povezava iz sledilnika ePost Global ali iz PPX Track: Peek iz nje vzame številko, prvo, če jih povezava vsebuje več. Če imate samo številko partnerja, jo vseeno prilepite: Peek spremlja več kot 4500 prevoznikov.
+[Peek](/) takoj prepozna ePost Global iz EPG in 10 do 15 števk ("Detected carrier") in vpraša sledilnik ePost Global samo s to številko: poštna številka ali račun nista potrebna. Deluje tudi sledilna povezava iz sledilnika ePost Global ali iz PPX Track: Peek iz nje vzame številko, prvo, če jih povezava vsebuje več. Če imate samo številko partnerja, jo vseeno prilepite: Peek spremlja več kot 5500 prevoznikov.
 
 Peek prikaže status, vsako vrstico z njenim krajem, ciljno državo ter partnerja z njegovo številko, kadar ju ePost Global poda. Izpusti vrstico napredka sledilnika, poštne številke in številke letalskih tovornih listov. Sledilnik ePost Global ne poda predvidenega datuma dostave, teže ali dokazila o dostavi, zato jih ne prikaže niti Peek. Povezava na strani paketa, "Open the ePost Global website", odpre številko v sledilniku ePost Global.
 

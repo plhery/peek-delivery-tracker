@@ -83,7 +83,7 @@ Para un paquete, llama a la terminal de la localidad de envío o destino y facil
 
 ## Seguir un paquete de Siuntos autobusais con Peek
 
-[Peek](/) no puede identificar un paquete de Siuntos autobusais por su número porque no conoce un formato propio para este servicio. Pega el número igualmente: Peek sigue más de 4.500 transportistas. Mientras lo añades, Peek puede consultar servicios de seguimiento o transportistas cuyos números compartan la misma forma («Comprobando servicios de seguimiento…»). Eso no significa que lleven tu paquete.
+[Peek](/) no puede identificar un paquete de Siuntos autobusais por su número porque no conoce un formato propio para este servicio. Pega el número igualmente: Peek sigue más de 5.500 transportistas. Mientras lo añades, Peek puede consultar servicios de seguimiento o transportistas cuyos números compartan la misma forma («Comprobando servicios de seguimiento…»). Eso no significa que lleven tu paquete.
 
 Para seguirlo como Siuntos autobusais, pulsa «Cambiar» y escribe «Siuntos autobusais» en «Buscar transportista». «Kautra» también lo encuentra. No aparece bajo «Encaja con este número». En un paquete ya añadido, pulsa «Cambiar transportista». Un enlace de siuntosautobusais.lt no sirve: su buscador recoge el número en un formulario, por lo que la dirección web no incluye el número y Peek no puede leerlo.
 

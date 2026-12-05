@@ -56,7 +56,7 @@ El día de entrega, FedEx puede añadir una franja prevista bajo el escaneo de s
 
 ## Seguir un paquete FedEx Polonia con Peek
 
-[Peek](/) sigue a más de 4500 transportistas, pero no puede distinguir FedEx Polonia solo por la forma: 13 cifras que empiezan por `6` encajan también con Correos Chile, [Delhivery](carrier:delhivery), Yunda, Korea Post y otros. Pégalo igualmente: cuando el último dígito pasa la comprobación, Peek consulta a FedEx Polonia y muestra «FedEx Poland tiene este paquete.» en cuanto lo reconoce. Si ninguno lo conoce aún o varios sí, elige FedEx Poland en «Cambiar»; buscar `Opek` o `FedEx Polska` también lo encuentra. Peek solo sugiere FedEx Polonia cuando el dígito de control es válido, pero puedes seleccionarlo manualmente.
+[Peek](/) sigue a más de 5500 transportistas, pero no puede distinguir FedEx Polonia solo por la forma: 13 cifras que empiezan por `6` encajan también con Correos Chile, [Delhivery](carrier:delhivery), Yunda, Korea Post y otros. Pégalo igualmente: cuando el último dígito pasa la comprobación, Peek consulta a FedEx Polonia y muestra «FedEx Poland tiene este paquete.» en cuanto lo reconoce. Si ninguno lo conoce aún o varios sí, elige FedEx Poland en «Cambiar»; buscar `Opek` o `FedEx Polska` también lo encuentra. Peek solo sugiere FedEx Polonia cuando el dígito de control es válido, pero puedes seleccionarlo manualmente.
 
 Un enlace de la página nacional de FedEx (`fds2tracking.emea.fedex.com` o `fedex.com`), o de `poland.fedex.com` con `packageId=`, abre FedEx Polonia al instante («Transportista detectado»).
 

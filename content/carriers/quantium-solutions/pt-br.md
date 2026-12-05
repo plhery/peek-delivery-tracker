@@ -96,7 +96,7 @@ Para compras on-line, procure primeiro a loja que contratou a Quantium.
 
 ## Como rastrear Quantium Solutions no Peek
 
-O [Peek](/) não reconhece um número Quantium apenas pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Para dez dígitos, ele consulta transportadoras de formato parecido e depois serviços de rastreamento ("Consultando serviços de rastreamento…"). Para números no padrão postal terminados em `SG` ou `TH` com dígito verificador válido, ele seleciona Singapore Post ou Thailand Post ("Transportadora detectada"). Para acompanhar direto as linhas da Quantium, toque em "Trocar" e escolha Quantium Solutions; em encomendas já adicionadas, use "Trocar transportadora". Se escolher Quantium para outro formato, o Peek diz que ela "não emite códigos como este".
+O [Peek](/) não reconhece um número Quantium apenas pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Para dez dígitos, ele consulta transportadoras de formato parecido e depois serviços de rastreamento ("Consultando serviços de rastreamento…"). Para números no padrão postal terminados em `SG` ou `TH` com dígito verificador válido, ele seleciona Singapore Post ou Thailand Post ("Transportadora detectada"). Para acompanhar direto as linhas da Quantium, toque em "Trocar" e escolha Quantium Solutions; em encomendas já adicionadas, use "Trocar transportadora". Se escolher Quantium para outro formato, o Peek diz que ela "não emite códigos como este".
 
 Um link do rastreador da Quantium com `trackno=` também funciona: o Peek extrai o número e escolhe Quantium Solutions na hora.
 

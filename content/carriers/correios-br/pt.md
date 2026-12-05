@@ -100,7 +100,7 @@ Unidades de triagem e distribuição não atendem chamadas.
 
 ## Seguir uma encomenda dos Correios com o Peek
 
-O [Peek](/) acompanha mais de 4500 transportadoras e identifica de imediato os Correios para duas letras, nove dígitos e `BR` quando o dígito de controlo está certo («Transportadora detetada»). Se estiver errado, o Peek não nomeia nenhuma transportadora e, se escolheres Correios em «Alterar», indica que não emite números como este: confirma o código. Ligações dos Correios com `objetos=` também funcionam.
+O [Peek](/) acompanha mais de 5500 transportadoras e identifica de imediato os Correios para duas letras, nove dígitos e `BR` quando o dígito de controlo está certo («Transportadora detetada»). Se estiver errado, o Peek não nomeia nenhuma transportadora e, se escolheres Correios em «Alterar», indica que não emite números como este: confirma o código. Ligações dos Correios com `objetos=` também funcionam.
 
 O Peek obtém o histórico dos Correios e apresenta o estado, cada registo em português com cidade e estado, a hora de entrega e a data prevista pelos Correios enquanto a encomenda segue em trânsito e dentro do prazo. As horas são lidas no fuso que os Correios indicam para cada registo no Brasil, e na hora do país que emitiu o código para os registos dos correios de origem, e mostradas no teu fuso («Horas no teu fuso horário:» seguido do nome).
 

@@ -66,7 +66,7 @@ Na página da encomenda no Peek, "Abrir o site de Border Express" abre o seu nú
 
 ## Acompanhe sua encomenda Border Express no Peek
 
-Cole o número no [Peek](/), que acompanha mais de 4.500 transportadoras. O app pode mostrar "Consultando serviços de rastreamento…" enquanto pesquisa. Em seguida, toque em "Trocar" e escolha Border Express: digite Border Express na busca. Digitar BEX também encontra a transportadora, mas lista primeiro a BEX Express, da Sérvia. Para um código de barras de etiqueta, Border Express aparece em "Compatível com este código". Em uma encomenda já adicionada, use "Trocar transportadora". Não é necessário criar conta nem informar código postal ou telefone.
+Cole o número no [Peek](/), que acompanha mais de 5.500 transportadoras. O app pode mostrar "Consultando serviços de rastreamento…" enquanto pesquisa. Em seguida, toque em "Trocar" e escolha Border Express: digite Border Express na busca. Digitar BEX também encontra a transportadora, mas lista primeiro a BEX Express, da Sérvia. Para um código de barras de etiqueta, Border Express aparece em "Compatível com este código". Em uma encomenda já adicionada, use "Trocar transportadora". Não é necessário criar conta nem informar código postal ou telefone.
 
 Se você adicionar o código sem escolher uma transportadora, o Peek nunca consulta o rastreador da Border Express diretamente: ele consulta serviços de rastreamento (e a Colis Privé no caso de 4 letras com 8 dígitos) e mostra "Ainda sem histórico de rastreamento" até que algum deles encontre o pacote. Só quando um serviço de rastreamento identifica Border Express é que o Peek passa a consultar a própria Border Express. Escolher você mesmo a Border Express é o caminho para receber as etapas do rastreador dela.
 

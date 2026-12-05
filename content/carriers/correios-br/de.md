@@ -100,7 +100,7 @@ Sortier- und Zustellzentren nehmen keine Anrufe entgegen.
 
 ## Correios-Paket mit Peek verfolgen
 
-[Peek](/) verfolgt über 4.500 Paketdienste und erkennt zwei Buchstaben, neun Ziffern und `BR` bei gültiger Prüfziffer sofort als Correios („Erkannter Paketdienst“). Stimmt die Prüfziffer nicht, nennt Peek keinen Dienst, und wenn du Correios über „Ändern“ wählst, heißt es, Correios „vergibt keine Nummern wie diese“ — prüfe den Code. Correios-Links mit `objetos=` funktionieren ebenfalls.
+[Peek](/) verfolgt über 5.500 Paketdienste und erkennt zwei Buchstaben, neun Ziffern und `BR` bei gültiger Prüfziffer sofort als Correios („Erkannter Paketdienst“). Stimmt die Prüfziffer nicht, nennt Peek keinen Dienst, und wenn du Correios über „Ändern“ wählst, heißt es, Correios „vergibt keine Nummern wie diese“ — prüfe den Code. Correios-Links mit `objetos=` funktionieren ebenfalls.
 
 Peek ruft den Verlauf bei Correios ab und zeigt Status, jeden Scan auf Portugiesisch mit Ort und Bundesstaat, die Zustellzeit sowie das erwartete Lieferdatum von Correios, solange das Paket pünktlich unterwegs ist. Scan-Zeiten werden in der Zeitzone gelesen, die Correios für jeden Scan in Brasilien angibt, bei Scans der Absenderpost in der Zeit des Landes, das den Code vergeben hat, und in deiner Zeitzone angezeigt („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen).
 

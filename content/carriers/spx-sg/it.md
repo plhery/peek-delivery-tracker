@@ -86,7 +86,7 @@ Per un ordine Shopee, contatta l'assistenza Shopee. Per un altro negozio, rivolg
 
 - **Un numero SPXSG.** Peek seleziona subito SPX Express Singapore («Corriere rilevato») e interroga direttamente il tracker SPX. Con «Cambia» puoi scegliere un altro corriere.
 - **Un link.** Incolla un link del tracker su spx.sg contenente un codice SPXSG (`/track?`, `/m/track?` o `/detail/`) e Peek ne ricava il numero.
-- **Un numero SG.** Da solo questo formato non permette a Peek di essere certo del corriere. Incollalo comunque: Peek segue oltre 4.500 corrieri. Durante la ricerca compare «Verifica dei servizi di tracciamento…». Per scegliere SPX tu stesso, premi «Cambia»: SPX Express Singapore è sotto «Compatibili con questo numero». Meglio comunque usare il codice SPXSG se lo possiedi, perché il tracker SPX spesso trova i pacchi Shopee solo con quello.
+- **Un numero SG.** Da solo questo formato non permette a Peek di essere certo del corriere. Incollalo comunque: Peek segue oltre 5.500 corrieri. Durante la ricerca compare «Verifica dei servizi di tracciamento…». Per scegliere SPX tu stesso, premi «Cambia»: SPX Express Singapore è sotto «Compatibili con questo numero». Meglio comunque usare il codice SPXSG se lo possiedi, perché il tracker SPX spesso trova i pacchi Shopee solo con quello.
 
 Aggiunto senza corriere, il pacco mostra «Nessuna cronologia di tracciamento per ora» mentre Peek interroga i servizi di tracciamento. Se uno indica solo SPX Express Singapore con passaggi datati, Peek assegna il pacco a SPX.
 

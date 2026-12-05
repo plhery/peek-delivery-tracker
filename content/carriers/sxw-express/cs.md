@@ -80,7 +80,7 @@ Zákazníkem SXW je prodejce, proto se ohledně objednávky obraťte nejprve na 
 
 ## Sledování zásilky SXW Express v Peeku
 
-[Peek](/) okamžitě určí SXW Express u čísla složeného z SXW a dvanácti číslic s popiskem „Detected carrier“. Žádný jiný dopravce v katalogu Peeku tento formát nepoužívá. Pokud vám prodejce dal číslo jiného tvaru, vložte jej stejně: Peek sleduje přes 4 500 dopravců. Chcete-li číslo přiřadit k SXW ručně, klepněte na „Change“ a vyhledejte SXW Express (najde jej i zadání Shengxingwang nebo 胜兴旺), případně použijte „Change carrier“ u již přidané zásilky.
+[Peek](/) okamžitě určí SXW Express u čísla složeného z SXW a dvanácti číslic s popiskem „Detected carrier“. Žádný jiný dopravce v katalogu Peeku tento formát nepoužívá. Pokud vám prodejce dal číslo jiného tvaru, vložte jej stejně: Peek sleduje přes 5 500 dopravců. Chcete-li číslo přiřadit k SXW ručně, klepněte na „Change“ a vyhledejte SXW Express (najde jej i zadání Shengxingwang nebo 胜兴旺), případně použijte „Change carrier“ u již přidané zásilky.
 
 Peek se ptá přímo vlastního sledování SXW, které otevírá pole na sxwexpress.cn, bez účtu, PSČ i telefonního čísla. Zobrazuje stav, každý krok s místem, pokud jej sledování uvádí, a cílovou zemi. Vynechává jména, adresu, PSČ, hmotnost, počet kusů, referenci zákazníka, platební údaje, podpis a doklad o doručení, které záznam může obsahovat. Sledování SXW neuvádí datum doručení, takže Peek žádné nezobrazuje.
 

@@ -66,7 +66,7 @@ Auf der Paketseite in Peek öffnet „Website von Border Express öffnen“ dein
 
 ## Ein Border Express Paket mit Peek verfolgen
 
-Füge die Nummer in [Peek](/) ein, das über 4500 Paketdienste verfolgt. Dabei erscheint eventuell „Tracking-Dienste werden geprüft…“, während Peek nachfragt. Tippe dann auf „Ändern“ und wähle Border Express, indem du `Border Express` eintippst (`BEX` findet es auch, listet aber zuerst BEX Express aus Serbien). Bei einem Etiketten-Barcode steht Border Express unter „Passt zu dieser Nummer“. Bei einem schon gespeicherten Paket nutze „Paketdienst ändern“. Konto, Postleitzahl oder Telefonnummer sind nicht nötig.
+Füge die Nummer in [Peek](/) ein, das über 5500 Paketdienste verfolgt. Dabei erscheint eventuell „Tracking-Dienste werden geprüft…“, während Peek nachfragt. Tippe dann auf „Ändern“ und wähle Border Express, indem du `Border Express` eintippst (`BEX` findet es auch, listet aber zuerst BEX Express aus Serbien). Bei einem Etiketten-Barcode steht Border Express unter „Passt zu dieser Nummer“. Bei einem schon gespeicherten Paket nutze „Paketdienst ändern“. Konto, Postleitzahl oder Telefonnummer sind nicht nötig.
 
 Fügst du die Nummer ohne Auswahl eines Paketdienstes hinzu, fragt Peek nie Border Express selbst, sondern Tracking-Dienste an (bei 4 Buchstaben mit 8 Ziffern auch Colis Privé), und zeigt „Noch kein Sendungsverlauf“, bis einer davon das Paket kennt. Erst wenn ein Tracking-Dienst Border Express nennt, fragt Peek dort weiter. Border Express direkt auszuwählen ist daher der sicherste Weg zu dessen eigenen Schritten.
 

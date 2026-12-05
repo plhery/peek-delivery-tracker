@@ -80,7 +80,7 @@ SXW klients ir pārdevējs, tāpēc par savu pasūtījumu vispirms jautājiet p�
 
 ## Sekojiet SXW Express sūtījumam ar Peek
 
-[Peek](/) uzreiz nosauc SXW Express numuram no SXW un divpadsmit cipariem ar „Detected carrier“. Neviens cits pārvadātājs Peek katalogā neizmanto šo formu. Ja pārdevējs iedeva citas formas numuru, ielīmējiet to tik un tā: Peek seko vairāk nekā 4 500 pārvadātājiem. Lai manuāli piešķirtu numuru SXW, nospiediet „Change“ un meklējiet SXW Express (arī Shengxingwang vai 胜兴旺 to atrod), vai izmantojiet „Change carrier“ jau pievienotam sūtījumam.
+[Peek](/) uzreiz nosauc SXW Express numuram no SXW un divpadsmit cipariem ar „Detected carrier“. Neviens cits pārvadātājs Peek katalogā neizmanto šo formu. Ja pārdevējs iedeva citas formas numuru, ielīmējiet to tik un tā: Peek seko vairāk nekā 5 500 pārvadātājiem. Lai manuāli piešķirtu numuru SXW, nospiediet „Change“ un meklējiet SXW Express (arī Shengxingwang vai 胜兴旺 to atrod), vai izmantojiet „Change carrier“ jau pievienotam sūtījumam.
 
 Peek jautā paša SXW izsekotājam — tam, ko atver lauks vietnē sxwexpress.cn — bez konta, pasta indeksa vai tālruņa numura. Tas rāda statusu, katru soli ar tā vietu, kad izsekotājs tādu norāda, un galamērķa valsti. Tas izlaiž vārdus, adresi, pasta indeksus, svaru, vienību skaitu, klienta atsauci, maksājuma datus, parakstu un piegādes pierādījumu, ko ieraksts var saturēt. SXW izsekotājs nedod piegādes datumu, tāpēc Peek nerāda nevienu.
 

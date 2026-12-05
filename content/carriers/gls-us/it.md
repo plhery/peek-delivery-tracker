@@ -81,7 +81,7 @@ Sulla [pagina di assistenza clienti GLS US](https://gls-group.com/US/en/support/
 
 **Un numero SH.** Incollalo nel box sopra. Mentre Peek interroga GLS US, la riga mostra «Verifica dei servizi di tracciamento…». Quando GLS US lo riconosce, indica GLS US con «ha questo pacco» e lo archivia lì. Se non lo conosce ancora, compare «non ancora trovato · Peek continua a controllare». Aggiungilo comunque: mostrerà «Probabilmente GLS US» fino alla prima scansione.
 
-**Un altro numero.** Incollalo comunque: Peek traccia oltre 4.500 corrieri. Poi scegli GLS US manualmente:
+**Un altro numero.** Incollalo comunque: Peek traccia oltre 5.500 corrieri. Poi scegli GLS US manualmente:
 
 1. Premi «Cambia» accanto al corriere e cerca GLS US (lo trovi anche con «GSO», «Golden State Overnight», «General Logistics Systems US» o «United States»).
 2. Seleziona GLS US: la riga mostrerà «Scelto da te». Avvia il tracciamento.

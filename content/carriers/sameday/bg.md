@@ -90,7 +90,7 @@ Sameday нарича номера за проследяване AWB номер �
 
 Ако последното сканиране е отпреди четири дни, а пратката още е на „Label created“, „Received by carrier“ или „In transit“, Peek я отбелязва с деня на това сканиране, например „No tracking update since Mon 12 Oct“. Тогава на страницата на пратката пише „Parcels often go quiet on long flights, at customs or over a weekend.“ и има линк „Get help from Sameday“ към страницата за контакт на sameday.ro. След три седмици без ново сканиране там пише „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
-Известията могат да са „Every scan“, „Important steps“ или „Delivery only“. Peek не може да удължи престоя в easybox, да ви изпрати ПИН кода, да пренасочи пратката или да се свърже вместо вас със Sameday или с магазина. Не знаете кой е куриерът? Поставете номера все пак: Peek следи над 4500 куриерски фирми.
+Известията могат да са „Every scan“, „Important steps“ или „Delivery only“. Peek не може да удължи престоя в easybox, да ви изпрати ПИН кода, да пренасочи пратката или да се свърже вместо вас със Sameday или с магазина. Не знаете кой е куриерът? Поставете номера все пак: Peek следи над 5500 куриерски фирми.
 
 ## Въпроси за проследяването на Sameday
 

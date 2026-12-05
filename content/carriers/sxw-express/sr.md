@@ -80,7 +80,7 @@ Klijent SXW-a je prodavac, pa za svoju porudžbinu prvo pitajte prodavca, a zati
 
 ## Pratite paket SXW Express pomoću Peeka
 
-[Peek](/) odmah imenuje SXW Express za broj od SXW i dvanaest cifara, uz „Detected carrier”. Nijedan drugi prevoznik u katalogu Peeka ne koristi taj oblik. Ako vam je prodavac dao broj drugačijeg oblika, svejedno ga nalepite: Peek prati više od 4.500 prevoznika. Za ručno stavljanje broja pod SXW pritisnite „Change” i potražite SXW Express (upisivanje Shengxingwang ili 胜兴旺 takođe ga nalazi), ili upotrebite „Change carrier” na paketu koji ste već dodali.
+[Peek](/) odmah imenuje SXW Express za broj od SXW i dvanaest cifara, uz „Detected carrier”. Nijedan drugi prevoznik u katalogu Peeka ne koristi taj oblik. Ako vam je prodavac dao broj drugačijeg oblika, svejedno ga nalepite: Peek prati više od 5.500 prevoznika. Za ručno stavljanje broja pod SXW pritisnite „Change” i potražite SXW Express (upisivanje Shengxingwang ili 胜兴旺 takođe ga nalazi), ili upotrebite „Change carrier” na paketu koji ste već dodali.
 
 Peek pita sopstveno praćenje SXW-a — ono koje otvara polje na sxwexpress.cn — bez naloga, poštanskog broja ili broja telefona. Prikazuje status, svaki korak sa njegovim mestom kad ga praćenje navodi, i odredišnu zemlju. Izostavlja imena, adresu, poštanske brojeve, težinu, broj komada, referencu kupca, podatke o plaćanju, potpis i dokaz o dostavi koje zapis može sadržati. Praćenje SXW-a ne daje datum dostave, pa Peek ne prikazuje nijedan.
 

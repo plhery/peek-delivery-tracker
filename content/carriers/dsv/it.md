@@ -94,7 +94,7 @@ Le pagine di supporto DSV non indicano alcun numero di telefono per il tracking.
 
 Incolla un numero di 14 caratteri come `DEKLM482917365` e Peek interroga DSV mentre lo aggiungi («Verifica dei servizi di tracciamento…»), mostrando «DSV ha questo pacco.» appena DSV lo riconosce. Se DSV non lo elenca ancora, compare «In attesa della prima scansione di DSV» con la nota «Probabilmente DSV» mentre Peek continua a verificare; dopo una settimana, Peek suggerisce di controllare il numero o scegliere un altro corriere.
 
-Peek non individua DSV da altri formati. Incollali comunque: Peek traccia oltre 4.500 corrieri. Per scegliere DSV manualmente, premi «Cambia» e cerca DSV (anche «Schenker» lo trova: «Noto anche come DB Schenker»). Su un pacco già aggiunto usa «Cambia corriere». Un link di mydsv.com (`?query=`) assegna subito DSV, così come un link del portale Schenker su dsv.com con `refNumber=`.
+Peek non individua DSV da altri formati. Incollali comunque: Peek traccia oltre 5.500 corrieri. Per scegliere DSV manualmente, premi «Cambia» e cerca DSV (anche «Schenker» lo trova: «Noto anche come DB Schenker»). Su un pacco già aggiunto usa «Cambia corriere». Un link di mydsv.com (`?query=`) assegna subito DSV, così come un link del portale Schenker su dsv.com con `refNumber=`.
 
 Peek interroga prima myDSV. Un ex codice stradale o barcode DB Schenker ignoto a myDSV passa al portale Schenker, che Peek legge solo per spedizioni su strada: per spedizioni aeree o marittime presenti solo lì usa «Track Schenker shipment» su dsv.com.
 

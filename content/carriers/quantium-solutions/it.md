@@ -96,7 +96,7 @@ Per un ordine online rivolgiti prima al negozio: ha prenotato la spedizione ed �
 
 ## Tracciare un pacco Quantium Solutions con Peek
 
-[Peek](/) non riconosce un codice Quantium dalla sola forma. Incollalo comunque: Peek segue oltre 4.500 corrieri. Per dieci cifre interroga i corrieri con quel formato e poi i servizi di tracciamento («Verifica dei servizi di tracciamento…»). Per un codice in formato postale che termina in `SG` o `TH`, con cifra di controllo valida, indica Singapore Post o Thailand Post («Corriere rilevato»). Per leggere le righe proprie di Quantium, tocca «Cambia» e scegli Quantium Solutions; su un pacco già aggiunto usa «Cambia corriere». Scegliendo Quantium per un codice di forma diversa, Peek indica «non emette numeri come questo».
+[Peek](/) non riconosce un codice Quantium dalla sola forma. Incollalo comunque: Peek segue oltre 5.500 corrieri. Per dieci cifre interroga i corrieri con quel formato e poi i servizi di tracciamento («Verifica dei servizi di tracciamento…»). Per un codice in formato postale che termina in `SG` o `TH`, con cifra di controllo valida, indica Singapore Post o Thailand Post («Corriere rilevato»). Per leggere le righe proprie di Quantium, tocca «Cambia» e scegli Quantium Solutions; su un pacco già aggiunto usa «Cambia corriere». Scegliendo Quantium per un codice di forma diversa, Peek indica «non emette numeri come questo».
 
 Anche un link al tracker Quantium con `trackno=` funziona: Peek legge il codice e identifica subito Quantium Solutions.
 

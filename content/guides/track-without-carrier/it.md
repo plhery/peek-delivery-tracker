@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-30
 ---
 
-Per tracciare un pacco non serve sapere il corriere: incolla il numero di tracciamento, il link di tracciamento del corriere o l'intera e-mail o SMS di spedizione nel campo di [Peek](/), e Peek trova il numero, capisce il corriere e apre la pagina del pacco. Su peektracker.com non c'è nessun account da creare, e Peek segue i pacchi di oltre 4.500 corrieri.
+Per tracciare un pacco non serve sapere il corriere: incolla il numero di tracciamento, il link di tracciamento del corriere o l'intera e-mail o SMS di spedizione nel campo di [Peek](/), e Peek trova il numero, capisce il corriere e apre la pagina del pacco. Su peektracker.com non c'è nessun account da creare, e Peek segue i pacchi di oltre 5.500 corrieri.
 
 :::steps
 - Apri peektracker.com | Il campo sotto «Dov’è il mio pacco?» dice «Incolla un numero, link o messaggio».
@@ -78,7 +78,7 @@ Se una lettera sta dove dovrebbe esserci una cifra, o viceversa, e il suo sosia 
 Quando nessun corriere ha risposto, la pagina del pacco ricontrolla. Se il numero ha un carattere di troppo per un corriere e la sua cifra di controllo torna togliendo una di due cifre uguali una accanto all'altra, la pagina indica quel numero, con un pulsante per tracciarlo. Un numero a cui manca una cifra, o che ne ha una in più, rispetto al formato postale di 13 caratteri, e le cui forme corrette appartengono tutte a una stessa posta, riceve una nota che dice che sembra un numero di quella posta e potrebbe contenere un errore di battitura.
 
 :::sources
-- [Peek: home page](https://peektracker.com/it) – il campo, nessun account, oltre 4.500 corrieri
+- [Peek: home page](https://peektracker.com/it) – il campo, nessun account, oltre 5.500 corrieri
 - [Peek: il campo della home page](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/FrontDoor.tsx) – «Incolla», «Incolla e traccia» alla prima visita da telefono, il testo del pulsante
 - [Peek: cosa dice il campo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/LookupFeedback.tsx) – la riga del corriere, più numeri, più corrieri, le note su errori di battitura, ordini e codici di ritiro, i campi in più, il limite giornaliero
 - [Peek: la lettura di un testo incollato](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/lookup/reading.ts) – link, numeri indicati da un'e-mail, cifre di controllo e sosia

@@ -91,7 +91,7 @@ Pentru un colet care nu a sosit, GlobalPost te trimite mai întâi la vânzător
 
 ## Urmărește un colet GlobalPost cu Peek
 
-[Peek](/) numește GlobalPost imediat dintr-un număr GP ("Detected carrier") și întreabă sistemul de urmărire GlobalPost doar după acel număr: nu este nevoie de cod poștal sau cont. Funcționează și un link din sistemul de urmărire GlobalPost. Pentru un număr SDC mai vechi, alege GlobalPost cu "Change". Dacă tot ce ai este numărul companiei de livrare, lipește-l oricum: Peek urmărește peste 4.500 de curieri.
+[Peek](/) numește GlobalPost imediat dintr-un număr GP ("Detected carrier") și întreabă sistemul de urmărire GlobalPost doar după acel număr: nu este nevoie de cod poștal sau cont. Funcționează și un link din sistemul de urmărire GlobalPost. Pentru un număr SDC mai vechi, alege GlobalPost cu "Change". Dacă tot ce ai este numărul companiei de livrare, lipește-l oricum: Peek urmărește peste 5.500 de curieri.
 
 Peek afișează statusul, fiecare scanare cu locul ei, țara de destinație și compania de livrare cu numărul ei atunci când GlobalPost le numește. Omite bara de progres, orașul expeditorului și orașul tău și codurile poștale. GlobalPost nu oferă dată estimată de livrare, greutate sau dovadă de livrare, așa că Peek nu afișează niciuna. "Open the GlobalPost website" deschide numărul în sistemul de urmărire GlobalPost.
 

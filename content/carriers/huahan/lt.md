@@ -124,7 +124,7 @@ Savo svetainėje ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) HuaHan nurodo 
 
 ## Sek HuaHan siuntą su Peek
 
-[Peek](/) iš karto atpažįsta HuaHan Logistics pagal HHW…YQ numerį („Detected carrier“) ir klausia HuaHan sekiklio tik pagal tą visą numerį: paskyros, pašto kodo ar telefono numerio nereikia. Jei turi užsakymo numerį, paprašyk pardavėjo HHW…YQ važtaraščio. Jei turi tik vietinio vežėjo numerį, įklijuok jį vietoj to: Peek seka daugiau nei 4 500 vežėjų.
+[Peek](/) iš karto atpažįsta HuaHan Logistics pagal HHW…YQ numerį („Detected carrier“) ir klausia HuaHan sekiklio tik pagal tą visą numerį: paskyros, pašto kodo ar telefono numerio nereikia. Jei turi užsakymo numerį, paprašyk pardavėjo HHW…YQ važtaraščio. Jei turi tik vietinio vežėjo numerį, įklijuok jį vietoj to: Peek seka daugiau nei 5 500 vežėjų.
 
 Peek rodo statusą, kiekvieną skenavimą su jo vieta ir paskirties šalį iš HuaHan įrašo. HuaHan sekiklis spausdina laikus be laiko juostos. Peek skaito pačios HuaHan skenavimus pagal jų vietos ar atkarpos laikrodį: Pekino laiku Kinijoje. Vietinio vežėjo skenavimai po `Has been given to local carrier` skaitomi pagal tavo šalies laikrodį, kai ji turi vieną laiko juostą. Kiekvienas laikas rodomas tavo įrenginio laiko juostoje. HuaHan nepateikia numatomos pristatymo datos ar svorio, todėl Peek nerodo nė vieno.
 

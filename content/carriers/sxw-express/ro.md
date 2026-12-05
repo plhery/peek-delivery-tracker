@@ -80,7 +80,7 @@ Clientul SXW este vânzătorul, așa că întreabă mai întâi vânzătorul des
 
 ## Urmărește un colet SXW Express cu Peek
 
-[Peek](/) recunoaște imediat SXW Express pentru un număr din SXW și douăsprezece cifre, cu „Detected carrier”. Niciun alt transportator din catalogul Peek nu folosește acea formă. Dacă vânzătorul ți-a dat un număr de altă formă, lipește-l oricum: Peek urmărește peste 4.500 de transportatori. Pentru a trece manual un număr sub SXW, apasă „Change” și caută SXW Express (tastarea Shengxingwang sau 胜兴旺 îl găsește de asemenea), ori folosește „Change carrier” la un colet pe care l-ai adăugat deja.
+[Peek](/) recunoaște imediat SXW Express pentru un număr din SXW și douăsprezece cifre, cu „Detected carrier”. Niciun alt transportator din catalogul Peek nu folosește acea formă. Dacă vânzătorul ți-a dat un număr de altă formă, lipește-l oricum: Peek urmărește peste 5.500 de transportatori. Pentru a trece manual un număr sub SXW, apasă „Change” și caută SXW Express (tastarea Shengxingwang sau 胜兴旺 îl găsește de asemenea), ori folosește „Change carrier” la un colet pe care l-ai adăugat deja.
 
 Peek întreabă sistemul propriu de urmărire al SXW — cel deschis de caseta de pe sxwexpress.cn — fără cont, cod poștal sau număr de telefon. Afișează statusul, fiecare pas cu locul lui atunci când sistemul oferă unul, și țara de destinație. Omite numele, adresa, codurile poștale, greutatea, numărul de piese, referința clientului, detaliile de plată, semnătura și dovada livrării pe care înregistrarea le poate conține. Sistemul SXW nu dă o dată de livrare, așa că Peek nu afișează niciuna.
 

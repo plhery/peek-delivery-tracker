@@ -96,7 +96,7 @@ Colle le numéro à 14 chiffres dans [Peek](/). D'autres transporteurs utilisent
 
 Tu vois « DPD Belgium a ce colis. » lorsque DPD enregistre le colis sous DPD Belgium, comme pour un colis expédié par un client DPD en Belgique. Un colis expédié via DPD dans un autre pays n'est pas attribué à DPD Belgium même une fois arrivé en Belgique : un colis d'une boutique allemande peut par exemple apparaître sous DPD Germany tant qu'il est en Allemagne, puis Peek continue de le suivre jusqu'en Belgique.
 
-Si tu vois « pas encore trouvé · Peek continue de vérifier », appuie sur « Changer » et choisis DPD Belgium, ou utilise « Changer de transporteur » sur un colis déjà ajouté. Sélectionné manuellement, DPD Belgium suit le colis quelle que soit la filiale DPD d'origine. Colle-le tout de même : Peek suit plus de 4 500 transporteurs.
+Si tu vois « pas encore trouvé · Peek continue de vérifier », appuie sur « Changer » et choisis DPD Belgium, ou utilise « Changer de transporteur » sur un colis déjà ajouté. Sélectionné manuellement, DPD Belgium suit le colis quelle que soit la filiale DPD d'origine. Colle-le tout de même : Peek suit plus de 5 500 transporteurs.
 
 Colle uniquement les 14 chiffres : avec un caractère supplémentaire derrière, la vérification automatique écarte DPD Belgium. Un lien myDPD depuis www.dpdgroup.com/be/ ou dpd.com/be/ contenant `parcelNumber=` fonctionne aussi et identifie DPD Belgium aussitôt.
 

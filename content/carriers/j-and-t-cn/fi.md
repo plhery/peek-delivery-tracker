@@ -83,7 +83,7 @@ Itse tilauksen osalta kysy myyjältä.
 
 ## Seuraa J&T Express China -pakettia Peekillä
 
-Pelkän muodon perusteella Peek ei voi tietää, kuuluuko JT-numero J&T Chinalle vai Kaakkois-Aasian J&T Expressille. Liitä se silti: [Peek](/) seuraa yli 4 500 kuljetusyhtiötä.
+Pelkän muodon perusteella Peek ei voi tietää, kuuluuko JT-numero J&T Chinalle vai Kaakkois-Aasian J&T Expressille. Liitä se silti: [Peek](/) seuraa yli 5 500 kuljetusyhtiötä.
 
 - **Liitetty yksinään.** Peek kysyy siitä seurantapalveluilta ja näyttää sillä välin "Checking tracking services…". Jos seurantapalveluilla on paketti ja ne nimeävät J&T Express Chinan päivättyine vaiheineen, Peek kirjaa sen sinne itse. Jos jollakin on paketti mutta kuljetusyhtiö ei ole vielä varma, näet "Tracking history found. Peek will confirm the carrier after saving." Jos millään ei vielä ole sitä, numeron alla lukee "not found yet · Peek keeps checking". Lisää se silti.
 - **Itse valittu.** Napauta "Change" ja valitse J&T Express China kohdasta "Fits this number", tai hae J&T tai 极兔 kohdasta "All carriers". Jo lisäämässäsi paketissa käytä "Change carrier". Tee samoin, jos Peek joskus kirjaa J&T China -paketin J&T Expressin alle.

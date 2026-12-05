@@ -96,7 +96,7 @@ Incolla il numero a 14 cifre in [Peek](/). Altri corrieri usano quel formato, qu
 
 Compare «DPD Belgium ha questo pacco.» quando DPD registra il pacco sotto DPD Belgium, come per le spedizioni di clienti DPD in Belgio. Un pacco spedito tramite DPD in un altro Paese non passa a DPD Belgium neppure dopo l'arrivo in Belgio: un pacco da un negozio tedesco, ad esempio, può risultare sotto DPD Germany finché è ancora in Germania, e Peek lo segue da lì fino in Belgio.
 
-Se vedi «non ancora trovato · Peek continua a controllare», premi «Cambia» e seleziona DPD Belgium, oppure usa «Cambia corriere» su un pacco già aggiunto. Scelto manualmente, DPD Belgium segue il pacco indipendentemente dalla filiale DPD di partenza. Incollalo comunque: Peek traccia oltre 4.500 corrieri.
+Se vedi «non ancora trovato · Peek continua a controllare», premi «Cambia» e seleziona DPD Belgium, oppure usa «Cambia corriere» su un pacco già aggiunto. Scelto manualmente, DPD Belgium segue il pacco indipendentemente dalla filiale DPD di partenza. Incollalo comunque: Peek traccia oltre 5.500 corrieri.
 
 Incolla solo le 14 cifre: con un carattere extra in fondo, il controllo automatico esclude DPD Belgium. Funziona anche un link myDPD da www.dpdgroup.com/be/ o dpd.com/be/ con `parcelNumber=`, che imposta subito DPD Belgium.
 

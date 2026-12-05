@@ -22,7 +22,7 @@ Aj ďalší čínski špeditéri zakončujú svoje nákladné listy písmenami Y
 
 **Kde ho nájsť.** Ak nie je v e-maile o odoslaní od obchodu ani na stránke vašej objednávky, pozrite si [ako nájsť svoje sledovacie číslo](guide:find-tracking-number).
 
-**Namiesto neho môžete dostať číslo kuriéra.** Shouwu necháva predajcu vybrať, ktoré číslo odovzdá ďalej: vlastné číslo Shouwu, ktoré sleduje balík od začiatku do konca, alebo číslo kuriéra, ktorý doručuje vo vašej krajine. Balík Shouwu k vám tak môže doraziť pod číslom [Royal Mail](carrier:royal-mail), Yodel alebo [Evri](carrier:evri) v Spojenom kráľovstve, alebo pod číslom [USPS](carrier:usps) v USA. Vložte ho aj tak: Peek sleduje viac než 4 500 dopravcov.
+**Namiesto neho môžete dostať číslo kuriéra.** Shouwu necháva predajcu vybrať, ktoré číslo odovzdá ďalej: vlastné číslo Shouwu, ktoré sleduje balík od začiatku do konca, alebo číslo kuriéra, ktorý doručuje vo vašej krajine. Balík Shouwu k vám tak môže doraziť pod číslom [Royal Mail](carrier:royal-mail), Yodel alebo [Evri](carrier:evri) v Spojenom kráľovstve, alebo pod číslom [USPS](carrier:usps) v USA. Vložte ho aj tak: Peek sleduje viac než 5 500 dopravcov.
 
 **Odkaz na sledovanie.** Tlačidlo „Copy Link“ pri Shouwu vytvorí odkaz na sledovanie s `?q=` a číslom. Otvorí priamo daný balík a do Peeku môžete vložiť celý odkaz. Sledovanie Shouwu prijíma až 40 čísel naraz, po jednom na riadok.
 

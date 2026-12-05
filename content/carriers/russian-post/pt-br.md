@@ -75,7 +75,7 @@ Para pedidos de loja virtual, fale primeiro com a loja: ela contratou a entrega.
 
 ## Acompanhe uma encomenda Russian Post com o Peek
 
-O [Peek](/) não pode ter certeza de que um código é da Russian Post apenas pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Enquanto você adiciona o código, o Peek mostra "Consultando serviços de rastreamento…".
+O [Peek](/) não pode ter certeza de que um código é da Russian Post apenas pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Enquanto você adiciona o código, o Peek mostra "Consultando serviços de rastreamento…".
 
 - **14 dígitos começando com 80, com dígito verificador válido.** O Peek pergunta ao rastreador da Russian Post, junto com DPD e outras transportadoras compatíveis, se alguma tem a encomenda. Se somente a Russian Post a tiver, o Peek diz "Russian Post está com esta encomenda." e a classifica lá. Se não, toque em "Trocar": a Russian Post aparece em "Compatível com este código", ao lado de DPD e outras transportadoras compatíveis, listando primeiro as do seu país. Escolha-a ali. Em uma encomenda já adicionada, use "Trocar transportadora".
 - **Um código RU.** Quando começa com C, E, L ou R e o dígito verificador está correto, o Peek identifica a Russian Post na hora. Outro código RU com dígito verificador correto aparece como "Operador postal desconhecido": toque em "Trocar" (ou "Trocar transportadora" depois) e selecione Russian Post — digitar Почта России também encontra. O Peek passa então a indicar Russian Post. Em ambos os casos, o Peek pode acompanhar a encomenda até o correio do seu país (abaixo).

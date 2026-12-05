@@ -106,7 +106,7 @@ JS Expressin reklamaatiot kulkevat paketin varanneen myyjän kautta. Tilauksesta
 
 ## Seuraa JS Express -pakettia Peekillä
 
-[Peek](/) tunnistaa JS Expressin numeron sen muodosta — JSE, kaksi kirjainta, kymmenen numeroa ja YQ, jota mikään muu sen luettelon kuljetusyhtiö ei käytä — ja kysyy sillä JS Expressin seurannasta. Jos sinulla on vain paikallisen kuriirin numero, liitä se sen sijaan: Peek seuraa yli 4 500 kuljetusyhtiötä.
+[Peek](/) tunnistaa JS Expressin numeron sen muodosta — JSE, kaksi kirjainta, kymmenen numeroa ja YQ, jota mikään muu sen luettelon kuljetusyhtiö ei käytä — ja kysyy sillä JS Expressin seurannasta. Jos sinulla on vain paikallisen kuriirin numero, liitä se sen sijaan: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
 Peek näyttää JS Expressin englanninkielisen sivun historian, jokaisen skannauksen paikkakuntineen sekä kohdemaan, jonka sivu jättää pois. `到达待取` näkyy tekstinä "Arrived, awaiting collection". Puhelinnumerot poistetaan; kuittaajan nimi säilytetään. Peek jättää pois toimituskuvat ja kaupan tilausnumeron, jotka JS Expressin tietue voi sisältää. Odotettuna toimituspäivänä se näyttää JS Expressin arvion päivän; kun paketti on jakelussa, Straightshipin `Package will be delivered before 9:00pm` mukaan lukien, päivää ei enää näytetä, koska "Out for delivery" tarkoittaa jo tätä päivää. Rivit, jotka eivät ole skannauksia, eivät muuta tilaa.
 

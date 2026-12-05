@@ -88,7 +88,7 @@ Stranica je samo na kineskom i nema posebnu podršku za inozemne primatelje: kon
 
 ## Praćenje paketa Xinghe Freight pomoću Peeka
 
-[Peek](/) odmah prepoznaje broj `GZXH…YQ` (kao i skraćeni `GZXH…Y`) kao Xinghe Freight s oznakom „Detected carrier“. Ako ti je prodavatelj dao broj drugog formata, zalijepi ga svejedno: Peek prati više od 4 500 prijevoznika. Za ručni odabir pritisni „Change“ i potraži Xinghe Freight (ili `星和货运`), odnosno „Change carrier“ na već dodanom paketu.
+[Peek](/) odmah prepoznaje broj `GZXH…YQ` (kao i skraćeni `GZXH…Y`) kao Xinghe Freight s oznakom „Detected carrier“. Ako ti je prodavatelj dao broj drugog formata, zalijepi ga svejedno: Peek prati više od 5 500 prijevoznika. Za ručni odabir pritisni „Change“ i potraži Xinghe Freight (ili `星和货运`), odnosno „Change carrier“ na već dodanom paketu.
 
 Peek izravno pita GZYL-ov sustav, baš kao i polje na stranici Xinghea. Prikazuje status, svaki korak s mjestom i odredišnu zemlju kada je navedena. Vremena se čitaju u pekinškom vremenu i pretvaraju u vremensku zonu tvog uređaja („Times are in your time zone:“ na kraju povijesti). Peek izostavlja imena, adresu, poštanske brojeve, masu, podatke o plaćanju, potpis i potvrdu dostave te ne prikazuje procijenjeni datum dostave jer ga sustav ne daje.
 

@@ -89,7 +89,7 @@ EURODIS 的 [Track & Trace 页面](https://eurodis.com/track-trace/)可用四种
 
 **EURODIS 查询页。** Peek 从 eurodis.com 的追踪页面获取 EURODIS 货件节点。如果该页面未响应，Peek 会转而向追踪服务查询该单号。若各方均未查到，包裹会显示“等待 EURODIS 更新”，并且从第二次查询起，包裹页面会提示“暂时无法连接 EURODIS，Peek 会继续尝试。”Peek 会自行持续查询 EURODIS 及追踪服务，但无法代你联系 EURODIS、其合作伙伴或寄件人。
 
-**当地合作伙伴单号。** 如果你所在国家的合作伙伴提供了它自己的单号，请将其作为独立包裹添加到 Peek：Peek 跟踪 4,500 多家快递公司，包括奥地利邮政和 Express One（匈牙利）。若 Peek 没有显示该合作伙伴，点“更换”选择即可。粘贴带 `ref=` 和单号的 trans-o-flex 查询链接（trans-o-flex.com/sendungsverfolgung/tracking）会归入 trans-o-flex，由 Peek 通过追踪服务查询。
+**当地合作伙伴单号。** 如果你所在国家的合作伙伴提供了它自己的单号，请将其作为独立包裹添加到 Peek：Peek 跟踪 5,500 多家快递公司，包括奥地利邮政和 Express One（匈牙利）。若 Peek 没有显示该合作伙伴，点“更换”选择即可。粘贴带 `ref=` 和单号的 trans-o-flex 查询链接（trans-o-flex.com/sendungsverfolgung/tracking）会归入 trans-o-flex，由 Peek 通过追踪服务查询。
 
 **EURODIS 单号。** Peek 无法仅凭格式判定 EURODIS 单号，因为没有任何格式为 EURODIS 独有。遇到 13 位数字时，Peek 会先查询 [FAN Courier](carrier:fan-courier)，再查询追踪服务（显示“正在查询物流服务…”），均无结果后才尝试 Delhivery、Econt、Ozon 和 Paquetexpress；遇到 24 位数字时，则依次查询 [Austrian Post](carrier:austrian-post)、InPost 和 Ciblex，再查追踪服务，均无结果才查 Express One，从不查 EURODIS。若各方都查不到，包裹会显示“暂无物流记录”。要归类到 EURODIS，请点“更换”，搜索并选择 EURODIS；对已添加的包裹请使用“更换快递公司”。粘贴 eurodis.com 查询页链接则会立即归类到 EURODIS，显示为“识别出的快递公司”。针对 EURODIS，Peek 接受 13 位纯数字，或至少包含一位数字的 24 位字母数字组合；若格式不符，会提示 EURODIS “不使用这种格式的单号”。
 

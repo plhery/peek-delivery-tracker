@@ -89,7 +89,7 @@ Kaupasta tehdyn tilauksen kohdalla kysy ensin kaupalta: se tilasi toimituksen. K
 
 ## Seuraa ePost Global -pakettia Peekillä
 
-[Peek](/) tunnistaa ePost Globalin heti EPG:stä ja 10–15 numerosta ("Detected carrier") ja kysyy ePost Globalin seurannalta pelkällä numerolla: postinumeroa tai tiliä ei tarvita. Myös seurantalinkki ePost Globalin seurannasta tai PPX Trackista toimii: Peek poimii numeron siitä, ensimmäisen jos linkissä on useita. Jos sinulla on vain kumppanin numero, liitä se silti: Peek seuraa yli 4 500 kuljetusyhtiötä.
+[Peek](/) tunnistaa ePost Globalin heti EPG:stä ja 10–15 numerosta ("Detected carrier") ja kysyy ePost Globalin seurannalta pelkällä numerolla: postinumeroa tai tiliä ei tarvita. Myös seurantalinkki ePost Globalin seurannasta tai PPX Trackista toimii: Peek poimii numeron siitä, ensimmäisen jos linkissä on useita. Jos sinulla on vain kumppanin numero, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
 Peek näyttää tilan, jokaisen rivin paikkoineen, kohdemaan sekä kumppanin ja sen numeron, kun ePost Global antaa ne. Se jättää pois seurannan edistymispalkin, postinumerot ja lentorahtikirjanumerot. ePost Globalin seuranta ei anna arvioitua toimituspäivää, painoa eikä toimitustodistusta, joten Peekkään ei näytä niitä. Pakettisivun linkki "Open the ePost Global website" avaa numeron ePost Globalin seurannassa.
 

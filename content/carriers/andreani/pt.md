@@ -81,7 +81,7 @@ Numa compra online, pergunta primeiro à loja: foi ela que marcou a entrega e te
 
 ## Seguir uma encomenda Andreani com o Peek
 
-Um número de 15 dígitos não chega para o [Peek](/) saber só pela forma que é da Andreani. Cola-o na mesma: o Peek acompanha mais de 4 500 transportadoras.
+Um número de 15 dígitos não chega para o [Peek](/) saber só pela forma que é da Andreani. Cola-o na mesma: o Peek acompanha mais de 5 500 transportadoras.
 
 **Um número que começa por `36000`, `31000` ou `30000`.** O Peek pergunta à Andreani e à BRT em simultâneo (a serviços de seguimento só se nenhuma das duas conhecer o número) e mostra entretanto «A verificar serviços de seguimento…». Se a Andreani tiver a encomenda, a linha abaixo do número indica Andreani com «tem esta encomenda» e o Peek regista-a lá. Caso contrário, mostra «ainda não encontrada · o Peek continua a verificar». Adiciona-a na mesma: a encomenda mostra «Provavelmente Andreani» e «À espera do primeiro registo de Andreani», e o Peek continua a perguntar à Andreani de 6 em 6 horas após as primeiras horas na app para iPhone ou Android ou na tua conta. Numa consulta sem conta, o Peek verifica durante as primeiras 6 horas, depois quando abres a ligação (no máximo de 6 em 6 horas e, após os dois primeiros dias, no máximo uma vez por dia) e, com notificações ativas, diariamente até 30 dias após a consulta. Passada uma semana sem novidades, sugere confirmar o número com o remetente ou escolher outra transportadora.
 

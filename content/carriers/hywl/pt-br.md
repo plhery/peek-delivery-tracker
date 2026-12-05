@@ -91,7 +91,7 @@ O vendedor contratou o pacote com a HYWL e é a ele que você deve perguntar sob
 
 ## Rastreie um pacote da HYWL com o Peek
 
-O [Peek](/) não consegue ter certeza de um código da HYWL apenas pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Enquanto você adiciona o código, o Peek consulta o rastreador da HYWL ("Consultando serviços de rastreamento…") e mostra "Huiyi Logistics está com esta encomenda." quando o rastreador conhece o código. Caso contrário, toque em "Trocar" e escolha Huiyi Logistics em "Compatível com este código" (digitar HYWL ou 汇一物流 também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada.
+O [Peek](/) não consegue ter certeza de um código da HYWL apenas pelo formato. Cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Enquanto você adiciona o código, o Peek consulta o rastreador da HYWL ("Consultando serviços de rastreamento…") e mostra "Huiyi Logistics está com esta encomenda." quando o rastreador conhece o código. Caso contrário, toque em "Trocar" e escolha Huiyi Logistics em "Compatível com este código" (digitar HYWL ou 汇一物流 também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada.
 
 Se você adicionar um código TRK sem escolher transportadora e a HYWL ainda não o listar, o Peek mostra "Provavelmente Huiyi Logistics" e "Aguardando a primeira movimentação de Huiyi Logistics", e continua consultando. Depois de uma semana, ele pede para você conferir o código ou escolher outra transportadora.
 

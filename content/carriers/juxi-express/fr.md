@@ -91,7 +91,7 @@ Juxi ne donne aucun contact, formulaire ou bureau pour les destinataires en Belg
 
 ## Suivre un colis Juxi Express avec Peek
 
-[Peek](/) reconnaît tout de suite un numéro Juxi Express de forme JXC. Comme le suivi de DHLink, la plateforme logistique de DHgate, connaît aussi certains numéros avec YI, ZO, US ou ZI après JXC, Peek interroge aussi DHLink pour chaque numéro JXC une fois ajouté : si DHLink le connaît, Peek le suit là-bas ; sinon, il le suit comme colis Juxi Express. Il n'y a pas de lien de suivi Juxi à coller, et il ne faut ni compte, ni code postal, ni numéro de téléphone. Si ton numéro n'a pas cette forme, colle-le quand même : Peek suit plus de 4 500 transporteurs.
+[Peek](/) reconnaît tout de suite un numéro Juxi Express de forme JXC. Comme le suivi de DHLink, la plateforme logistique de DHgate, connaît aussi certains numéros avec YI, ZO, US ou ZI après JXC, Peek interroge aussi DHLink pour chaque numéro JXC une fois ajouté : si DHLink le connaît, Peek le suit là-bas ; sinon, il le suit comme colis Juxi Express. Il n'y a pas de lien de suivi Juxi à coller, et il ne faut ni compte, ni code postal, ni numéro de téléphone. Si ton numéro n'a pas cette forme, colle-le quand même : Peek suit plus de 5 500 transporteurs.
 
 Juxi n'a plus de page de suivi que Peek pourrait lire : le bouton « 在线追踪 » (suivi en ligne) de son site n'ouvre plus rien. Peek suit donc les colis Juxi via des services de suivi et affiche le statut et l'historique qu'ils ont, dans leur formulation ; les libellés exacts qu'il connaît, comme `Delivered`, s'affichent avec ses propres mots en français. Cet historique peut être en retard sur celui du transporteur local, et pour certains colis il n'y a encore rien.
 

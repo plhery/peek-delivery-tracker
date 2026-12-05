@@ -63,7 +63,7 @@ Für Empfänger nennt die Website weder Telefonnummer noch Büroadresse. Nenne b
 
 ## Ein ZipasGo-Paket mit Peek verfolgen
 
-[Peek](/) kann ein ZipasGo-Paket nicht an der Nummer allein erkennen, weil Peek keine Nummernform dafür kennt. Füge sie trotzdem ein: Peek unterstützt über 4.500 Paketdienste. Hat die Nummer das Format eines Partners, etwa von UPS, schlägt Peek womöglich diesen vor.
+[Peek](/) kann ein ZipasGo-Paket nicht an der Nummer allein erkennen, weil Peek keine Nummernform dafür kennt. Füge sie trotzdem ein: Peek unterstützt über 5.500 Paketdienste. Hat die Nummer das Format eines Partners, etwa von UPS, schlägt Peek womöglich diesen vor.
 
 Um das Paket unter ZipasGo zu verfolgen, tippe auf „Ändern“ und gib „ZipasGo“ in „Paketdienste durchsuchen“ ein. Auch „Parcel Stars“ und „Zipas“ finden ihn. Unter „Passt zu dieser Nummer“ taucht er nicht auf. Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“.
 

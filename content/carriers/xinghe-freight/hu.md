@@ -88,7 +88,7 @@ Az oldal kizárólag kínai nyelvű, és nem kínál külön ügyfélszolgálato
 
 ## Xinghe Freight csomag követése a Peekkel
 
-A [Peek](/) azonnal felismeri a `GZXH…YQ` számot (és a végéről lemaradt `Q` nélküli `GZXH…Y` alakot is) Xinghe Freightként a „Detected carrier” jelzéssel. Ha az eladó eltérő formátumú számot adott, akkor is illeszd be: a Peek több mint 4 500 fuvarozót követ. Kézi kiválasztáshoz kattints a „Change” gombra és keress a Xinghe Freight (vagy `星和货运`) névre, vagy már felvett csomagnál válaszd a „Change carrier” opciót.
+A [Peek](/) azonnal felismeri a `GZXH…YQ` számot (és a végéről lemaradt `Q` nélküli `GZXH…Y` alakot is) Xinghe Freightként a „Detected carrier” jelzéssel. Ha az eladó eltérő formátumú számot adott, akkor is illeszd be: a Peek több mint 5 500 fuvarozót követ. Kézi kiválasztáshoz kattints a „Change” gombra és keress a Xinghe Freight (vagy `星和货运`) névre, vagy már felvett csomagnál válaszd a „Change carrier” opciót.
 
 A Peek közvetlenül a GZYL követőrendszerét kérdezi le, ugyanúgy, mint a Xinghe oldalának keresője. Megmutatja a státuszt, minden lépést a helyszínével, valamint a célországot, ha szerepel az adatlapban. Az időpontokat pekingi idő szerint olvassa és az eszközöd időzónájában jeleníti meg („Times are in your time zone:” az előzmények végén). A Peek kihagyja a nevek, cím, irányítószámok, súly, fizetési adatok, aláírás és kézbesítési igazolás mezőit, és becsült kézbesítési napot sem mutat, mert a rendszer nem ad meg ilyet.
 

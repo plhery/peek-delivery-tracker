@@ -63,7 +63,7 @@ Sus páginas no muestran teléfono ni dirección de oficina para destinatarios. 
 
 ## Seguir un paquete de ZipasGo con Peek
 
-[Peek](/) no puede identificar un paquete de ZipasGo solo por el número porque no conoce ninguna forma de número propia. Pégalo igualmente: Peek sigue más de 4.500 transportistas. Si el número tiene el formato de un socio, como UPS, Peek puede nombrar a ese transportista.
+[Peek](/) no puede identificar un paquete de ZipasGo solo por el número porque no conoce ninguna forma de número propia. Pégalo igualmente: Peek sigue más de 5.500 transportistas. Si el número tiene el formato de un socio, como UPS, Peek puede nombrar a ese transportista.
 
 Para seguir el paquete como de ZipasGo, pulsa «Cambiar» y escribe «ZipasGo» en «Buscar transportista». «Parcel Stars» y «Zipas» también lo encuentran. No sale en «Encaja con este número». En un paquete ya añadido, pulsa «Cambiar transportista».
 

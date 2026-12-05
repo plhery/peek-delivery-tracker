@@ -96,7 +96,7 @@ O site da DayOne não indica telefone, chat, formulário de contacto nem morada.
 
 ## Seguir uma encomenda DayOne com o Peek
 
-O [Peek](/) identifica logo a DayOne num número DOT com 16 dígitos («Transportadora detetada»). Ligações de `dayonetrack.com` com `trackNo=` também funcionam. Para qualquer outro número, cola-o na mesma: o Peek acompanha mais de 4500 transportadoras. Quando o formato corresponde a várias transportadoras, o Peek mostra «A verificar serviços de seguimento…» enquanto consulta. Se o Peek não indicar DayOne para o teu número, toca em «Alterar» e escolhe DayOne em «Todas as transportadoras» (pesquisar «Day One» também a encontra), ou usa «Alterar transportadora» numa encomenda já adicionada.
+O [Peek](/) identifica logo a DayOne num número DOT com 16 dígitos («Transportadora detetada»). Ligações de `dayonetrack.com` com `trackNo=` também funcionam. Para qualquer outro número, cola-o na mesma: o Peek acompanha mais de 5500 transportadoras. Quando o formato corresponde a várias transportadoras, o Peek mostra «A verificar serviços de seguimento…» enquanto consulta. Se o Peek não indicar DayOne para o teu número, toca em «Alterar» e escolhe DayOne em «Todas as transportadoras» (pesquisar «Day One» também a encontra), ou usa «Alterar transportadora» numa encomenda já adicionada.
 
 O Peek lê diretamente o site da DayOne tanto para números `DOT0` como para números `DOT1`: estado, cada registo com o local, país de destino e hora de entrega.
 

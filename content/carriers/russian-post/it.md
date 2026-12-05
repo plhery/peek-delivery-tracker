@@ -76,7 +76,7 @@ Per un ordine da un negozio, chiedi prima al negozio: ha prenotato lui la spediz
 
 ## Tracciare un pacco Russian Post con Peek
 
-Incolla il codice in [Peek](/): Peek segue oltre 4.500 corrieri. In base al formato:
+Incolla il codice in [Peek](/): Peek segue oltre 5.500 corrieri. In base al formato:
 
 - **Codice internazionale in `RU` che inizia con C, E, L o R (cifra di controllo valida).** Peek riconosce subito Russian Post («Corriere rilevato»).
 - **Altro codice internazionale in `RU` (altra lettera iniziale).** Peek lo mostra come «Corriere postale sconosciuto». Premi «Cambia» (o in seguito «Cambia corriere») e scegli Russian Post: anche digitando Почта России lo trovi. Peek mostrerà quindi Russian Post.

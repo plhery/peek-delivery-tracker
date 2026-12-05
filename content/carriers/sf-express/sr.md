@@ -95,7 +95,7 @@ Pripremite broj tovarnog lista. Za samu porudžbinu pitajte prodavca.
 
 ## Pratite pošiljku SF Expressa putem Peeka
 
-[Peek](/) odmah prepoznaje SF Express iz broja sa `SF` čija kontrolna cifra odgovara. Broj od 12 cifara odgovara mnogim prevoznicima. Svejedno ga nalepite: Peek prati više od 4.500 prevoznika. Peek ne može da pita SF da li poznaje neki broj, pa ako se SF Express ne pojavi, dodirnite „Change” i izaberite ga pod „Fits this number”, ili upotrebite „Change carrier” na pošiljci. Link na sf-express.com sa `waybill-detail/`, link tajvanskog sajta sa `#search/bill-number/` ili link praćenja SF Internationala sa brojem iza `No=` takođe direktno upućuje na SF Express.
+[Peek](/) odmah prepoznaje SF Express iz broja sa `SF` čija kontrolna cifra odgovara. Broj od 12 cifara odgovara mnogim prevoznicima. Svejedno ga nalepite: Peek prati više od 5.500 prevoznika. Peek ne može da pita SF da li poznaje neki broj, pa ako se SF Express ne pojavi, dodirnite „Change” i izaberite ga pod „Fits this number”, ili upotrebite „Change carrier” na pošiljci. Link na sf-express.com sa `waybill-detail/`, link tajvanskog sajta sa `#search/bill-number/` ili link praćenja SF Internationala sa brojem iza `No=` takođe direktno upućuje na SF Express.
 
 Peek čita englesko praćenje tajvanskog sajta SF-a: status i istoriju rečima SF-a, uključujući redove o dostavi, sa oznakama SF-a kao „Cancelled”, „Forwarded”, „Returned to sender”, „Held” ili „Lost”. Vremena SF-a čita po kineskom satu i prikazuje svako skeniranje u vremenskoj zoni vašeg uređaja, a ne Kine; na peektracker.com i u aplikacijama za iPhone i Android red ispod istorije imenuje tu zonu. Nema očekivanog datuma dostave niti dokaza o dostavi, a Peek prati broj SF-a do kraja, ne broj lokalnog partnera.
 

@@ -76,7 +76,7 @@ W przypadku zamówienia ze sklepu zapytaj najpierw sklep: to on nadał przesyłk
 
 ## Śledzenie przesyłki Russian Post w Peek
 
-Wklej numer do [Peek](/): Peek śledzi ponad 4500 przewoźników. W zależności od formatu numeru:
+Wklej numer do [Peek](/): Peek śledzi ponad 5500 przewoźników. W zależności od formatu numeru:
 
 - **Międzynarodowy numer `RU` zaczynający się od C, E, L lub R (poprawna cyfra kontrolna).** Peek rozpoznaje Russian Post od razu („Wykryty przewoźnik”).
 - **Inny międzynarodowy numer `RU` (inna pierwsza litera).** Peek wyświetla go jako „Nieznany operator pocztowy”. Kliknij „Zmień” (lub później „Zmień przewoźnika”) i wybierz Russian Post — wpisanie Почта России również go znajduje. Peek pokaże wtedy Russian Post.

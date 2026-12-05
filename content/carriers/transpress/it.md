@@ -87,7 +87,7 @@ Secondo la pagina Contatti di transpress.bg (orari in ora bulgara):
 
 ## Tracciare un pacco Transpress con Peek
 
-[Peek](/) segue più di 4.500 corrieri ma non riesce a riconoscere un numero Transpress dalla forma. Un link al tracker di Transpress imposta subito Transpress; con il solo numero, scegli tu il corriere:
+[Peek](/) segue più di 5.500 corrieri ma non riesce a riconoscere un numero Transpress dalla forma. Un link al tracker di Transpress imposta subito Transpress; con il solo numero, scegli tu il corriere:
 
 1. Incolla il numero nella casella qui sopra.
 2. Premi «Cambia» accanto alla riga del corriere e cerca Transpress. Anche «Транспрес» lo trova, mostrato con «Noto anche come …», così come «Bulgaria».

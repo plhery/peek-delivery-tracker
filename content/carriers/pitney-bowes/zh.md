@@ -100,7 +100,7 @@ Pitney Bowes 受卖家或交易平台委托承运，因此请先联系卖家或�
 
 ## 使用 Peek 追踪 Pitney Bowes 包裹
 
-粘贴 `UPAA`、`UPBE` 或 `PBX` 单号后，[Peek](/) 会直接识别为 Pitney Bowes（“识别出的快递公司”），仅凭单号即可查询，无需邮编或账号。来自 trackpb.shipment.co 或 parceltracking.pb.com 的查询链接也可直接使用。如果你只有卖家的头程快递单号或目的国邮政单号，也请直接粘贴：Peek 跟踪 4,500 多家快递公司。对其他格式的单号用“更换”选定 Pitney Bowes 也没有用：Peek 会提示它“不使用这种格式的单号”。
+粘贴 `UPAA`、`UPBE` 或 `PBX` 单号后，[Peek](/) 会直接识别为 Pitney Bowes（“识别出的快递公司”），仅凭单号即可查询，无需邮编或账号。来自 trackpb.shipment.co 或 parceltracking.pb.com 的查询链接也可直接使用。如果你只有卖家的头程快递单号或目的国邮政单号，也请直接粘贴：Peek 跟踪 5,500 多家快递公司。对其他格式的单号用“更换”选定 Pitney Bowes 也没有用：Peek 会提示它“不使用这种格式的单号”。
 
 Peek 展示当前阶段、带地点的每条轨迹以及换算为你常用单位的重量（原查询页按磅和盎司计），但略去下一家快递公司的链接和单号。Pitney Bowes 不提供预计送达日期或签收证明，Peek 也不显示这两项。详情页中的“打开 Pitney Bowes 官网”会在 Pitney Bowes 的查询页打开该单号。
 

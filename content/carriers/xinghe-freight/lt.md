@@ -88,7 +88,7 @@ Svetainėje nėra pagalbos gavėjams užsienyje: kontaktų forma tik atidaro el.
 
 ## Xinghe Freight siuntos sekimas su Peek
 
-[Peek](/) iškart atpažįsta Xinghe Freight pagal `GZXH…YQ` numerį su žyma „Detected carrier“. Jei pardavėjas davė kitokio formato numerį, vis tiek įklijuok jį: Peek seka daugiau nei 4 500 vežėjų. Norėdamas priskirti rankiniu būdu, paspausk „Change“ ir ieškok Xinghe Freight (tinka ir `星和货运`) arba naudok „Change carrier“ jau pridėtai siuntai.
+[Peek](/) iškart atpažįsta Xinghe Freight pagal `GZXH…YQ` numerį su žyma „Detected carrier“. Jei pardavėjas davė kitokio formato numerį, vis tiek įklijuok jį: Peek seka daugiau nei 5 500 vežėjų. Norėdamas priskirti rankiniu būdu, paspausk „Change“ ir ieškok Xinghe Freight (tinka ir `星和货运`) arba naudok „Change carrier“ jau pridėtai siuntai.
 
 Peek užklausia GZYL sistemą lygiai taip pat, kaip pačios Xinghe sekimo langelis. Rodo būseną, kiekvieną etapą su vietove ir paskirties šalį, jei įrašas ją turi. Laikai skaitomi Pekino laiku ir rodomi tavo įrenginio laiko juostoje. Peek nerodo vardų, adreso, pašto kodų, svorio, mokėjimo duomenų, parašo ar pristatymo patvirtinimo, ir nerodo numatomos pristatymo datos, nes sistema jos neduoda.
 

@@ -106,7 +106,7 @@ JS Express pretenzijos teikiamos per pardavėją, užsakiusį siuntą. Dėl užs
 
 ## Sekite JS Express siuntą su Peek
 
-[Peek](/) atpažįsta JS Express numerį iš jo formato — JSE, dvi raidės, dešimt skaitmenų ir YQ, kurio nenaudoja joks kitas vežėjas kataloge — ir pagal jį klausia JS Express sekimo sistemos. Jei turite tik vietinio kurjerio numerį, įklijuokite jį: Peek seka daugiau nei 4 500 vežėjų.
+[Peek](/) atpažįsta JS Express numerį iš jo formato — JSE, dvi raidės, dešimt skaitmenų ir YQ, kurio nenaudoja joks kitas vežėjas kataloge — ir pagal jį klausia JS Express sekimo sistemos. Jei turite tik vietinio kurjerio numerį, įklijuokite jį: Peek seka daugiau nei 5 500 vežėjų.
 
 Peek rodo JS Express angliško puslapio istoriją, kiekvieną skeną su vieta ir paskirties šalį, kurios tas puslapis nerodo. `到达待取` rodoma kaip „Arrived, awaiting collection“. Telefono numeriai pašalinami; pasirašiusiojo vardas paliekamas. Peek praleidžia pristatymo nuotraukas ir parduotuvės užsakymo numerį, kurie gali būti JS Express įraše. Kaip numatomą pristatymą jis rodo JS Express prognozuojamą dieną; kai siunta išvežta pristatyti, įskaitant Straightship `Package will be delivered before 9:00pm`, diena neberodoma, nes „Out for delivery“ jau reiškia šiandien. Eilutės, kurios nėra skenai, būsenos nekeičia.
 

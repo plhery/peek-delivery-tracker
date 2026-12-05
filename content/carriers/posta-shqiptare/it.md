@@ -91,7 +91,7 @@ Posta Shqiptare avverte contro messaggi relativi ai suoi servizi che non proveng
 
 [Peek](/) riconosce come Posta Shqiptare un codice con C, E, L o R, un'altra lettera, nove cifre e `AL` quando la cifra di controllo è valida, e mostra «Corriere rilevato»; «Cambia» permette di sceglierne un altro. Con cifra di controllo errata indica «La cifra di controllo di questo numero non torna.»: controlla il codice o scegli «Traccia così com’è». Funzionano anche i link al tracker e-Posta. Sotto Posta Shqiptare il pacco mostra «In attesa di Posta Shqiptare» fino alla prima scansione.
 
-Un codice che termina in `AL` iniziando con un'altra lettera, come U o V, non viene assegnato a Posta Shqiptare dalla sola forma. Incollalo comunque: Peek segue oltre 4.500 corrieri. Durante la verifica mostra «Verifica dei servizi di tracciamento…», interroga prima Posta Shqiptare e mostra «Posta Shqiptare ha questo pacco.» se lo conosce.
+Un codice che termina in `AL` iniziando con un'altra lettera, come U o V, non viene assegnato a Posta Shqiptare dalla sola forma. Incollalo comunque: Peek segue oltre 5.500 corrieri. Durante la verifica mostra «Verifica dei servizi di tracciamento…», interroga prima Posta Shqiptare e mostra «Posta Shqiptare ha questo pacco.» se lo conosce.
 
 Un pacco in arrivo in Albania con il codice di un altro servizio postale viene assegnato a quest'ultimo, e Peek non interroga Posta Shqiptare da solo. Per seguirlo sul tracker di Posta Shqiptare apri il pacco, scegli «Cambia corriere» e seleziona Posta Shqiptare: Peek mantiene la cronologia durante il controllo.
 

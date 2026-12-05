@@ -103,7 +103,7 @@ Seisuga 16. november 2026 annab TopYou veebisait [szty56.com](https://www.szty56
 
 ## TopYou paki jälgimine Peekiga
 
-[Peek](/) tunneb TopYou numbri ära kuju järgi: TYZR, täht, kümme numbrit ja YQ, mida ei kasuta ükski teine vedaja tema kataloogis. Kui R asemel on mõni muu täht, on kuju vaid nõrk vaste: Peek näitab „Checking tracking services…“ ja küsib TopYou jälgijalt, kas too numbrit tunneb. Peek küsib TopYou jälgijalt ainult nende kahe kujuga numbrite kohta. Kui sul on ainult kohaletoimetava vedaja number, kleebi hoopis see: Peek jälgib enam kui 4500 vedajat.
+[Peek](/) tunneb TopYou numbri ära kuju järgi: TYZR, täht, kümme numbrit ja YQ, mida ei kasuta ükski teine vedaja tema kataloogis. Kui R asemel on mõni muu täht, on kuju vaid nõrk vaste: Peek näitab „Checking tracking services…“ ja küsib TopYou jälgijalt, kas too numbrit tunneb. Peek küsib TopYou jälgijalt ainult nende kahe kujuga numbrite kohta. Kui sul on ainult kohaletoimetava vedaja number, kleebi hoopis see: Peek jälgib enam kui 5500 vedajat.
 
 Peek loeb TopYou enda jälgijat ja näitab staatust, iga skänni TopYou või tema edastatava vedaja sõnadega, sihtriiki ning kaalu TopYou kirjes. Koht, mis on ainult riik, jäetakse TopYou enda skännidelt ära, nii et lennujaamaskänn Hiinas ei paista olevat sinu riigis. Kui TopYou kirje märgib paki kohale toimetatuks või tagastatuks, näitab Peek „Delivered“ või „Returned to sender“, isegi kui viimase skänni sõnad seda ei ütle. TopYou enda skännid on Pekingi ajas. Edastatavate kohaletoimetava vedaja skännide puhul ei anna TopYou jälgija alati õiget ajavööndit, nii et Peek selgitab välja nende aja; kõik kuvatakse sinu seadme ajavööndis. Eeldatavat tarnekuupäeva ei ole: TopYou ei anna ühtegi.
 

@@ -91,7 +91,7 @@ W sprawie zamówienia zapytaj najpierw sprzedawcę — to on wynajął Stone3PL,
 
 [Peek](/) śledzi paczki Stone3PL, ale nie rozpozna numeru Stone3PL po samym układzie znaków. Gdy wkleisz numer złożony z `S` i 18 cyfr, Peek pokazuje „Sprawdzanie usług śledzenia…”, pytając Stone3PL. Jeśli Stone3PL ma paczkę, wyświetla się „Stone3PL ma tę przesyłkę.” i Peek śledzi ją tam. Link do trackera Stone3PL z jednym numerem po `nums=` od razu wskazuje Stone3PL („Wykryty przewoźnik”).
 
-Każdy inny numer również wklej: Peek obsługuje ponad 4500 przewoźników. Gdy układ słabo pasuje do kilku firm, Peek wyświetla „Sprawdzanie usług śledzenia…” podczas zapytań; numer niepasujący do żadnego wzorca jest wyszukiwany po dodaniu. Jeśli Peek nie wskaże przewoźnika, stuknij „Zmień” i wybierz Stone3PL w sekcji „Wszyscy przewoźnicy”, albo użyj „Zmień przewoźnika” w już dodanej paczce.
+Każdy inny numer również wklej: Peek obsługuje ponad 5500 przewoźników. Gdy układ słabo pasuje do kilku firm, Peek wyświetla „Sprawdzanie usług śledzenia…” podczas zapytań; numer niepasujący do żadnego wzorca jest wyszukiwany po dodaniu. Jeśli Peek nie wskaże przewoźnika, stuknij „Zmień” i wybierz Stone3PL w sekcji „Wszyscy przewoźnicy”, albo użyj „Zmień przewoźnika” w już dodanej paczce.
 
 Peek odczytuje status ogólny, każdy wpis z godziną, kraje nadania i docelowy, usługę wysyłki oraz przewoźnika końcowego i jego numer, jeśli zostały podane. Usuwa numery telefonów. Stone3PL nie podaje przewidywanej daty dostawy, wagi, lokalizacji skanów ani potwierdzenia odbioru.
 

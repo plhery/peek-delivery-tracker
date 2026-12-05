@@ -91,7 +91,7 @@ El vendedor contrató el paquete con HYWL y es a quien debes consultar sobre tu 
 
 ## Sigue un paquete de HYWL con Peek
 
-[Peek](/) no puede estar seguro de un número de HYWL solo por su formato. Pégalo igualmente: Peek sigue más de 4.500 transportistas. Mientras lo añades, Peek consulta al rastreador de HYWL ("Comprobando servicios de seguimiento…") y muestra "Huiyi Logistics tiene este paquete." cuando el rastreador conoce el número. Si no, pulsa "Cambiar" y elige Huiyi Logistics bajo "Encaja con este número" (escribir HYWL o 汇一物流 también lo encuentra), o usa "Cambiar transportista" en un paquete que ya hayas añadido.
+[Peek](/) no puede estar seguro de un número de HYWL solo por su formato. Pégalo igualmente: Peek sigue más de 5.500 transportistas. Mientras lo añades, Peek consulta al rastreador de HYWL ("Comprobando servicios de seguimiento…") y muestra "Huiyi Logistics tiene este paquete." cuando el rastreador conoce el número. Si no, pulsa "Cambiar" y elige Huiyi Logistics bajo "Encaja con este número" (escribir HYWL o 汇一物流 también lo encuentra), o usa "Cambiar transportista" en un paquete que ya hayas añadido.
 
 Si añades un número TRK sin elegir transportista y HYWL aún no lo registra, Peek muestra "Probablemente Huiyi Logistics" y "Esperando el primer escaneo de Huiyi Logistics", y sigue preguntando. Tras una semana, te pide que compruebes el número o elijas otro transportista.
 

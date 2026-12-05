@@ -99,7 +99,7 @@ So steht es auf Heppners deutschen Seiten:
 
 ## Heppner-Lieferung mit Peek verfolgen
 
-[Peek](/) kann Heppner, Mondial Relay oder Colisweb nicht fragen, ob sie eine 8-stellige Nummer kennen. Füg die Nummer trotzdem ein, denn Peek verfolgt mehr als 4.500 Paketdienste. Tipp dann auf „Ändern“ und wähle Heppner unter „Passt zu dieser Nummer“. Aus der Schweiz bietet Peek schon das Postleitzahlfeld von Heppner an, aus Frankreich, Belgien, Luxemburg, Spanien oder Portugal das von Mondial Relay: Wähle also zuerst Heppner. Heppner-Links helfen Peek nicht weiter, gib die Ziffern ein.
+[Peek](/) kann Heppner, Mondial Relay oder Colisweb nicht fragen, ob sie eine 8-stellige Nummer kennen. Füg die Nummer trotzdem ein, denn Peek verfolgt mehr als 5.500 Paketdienste. Tipp dann auf „Ändern“ und wähle Heppner unter „Passt zu dieser Nummer“. Aus der Schweiz bietet Peek schon das Postleitzahlfeld von Heppner an, aus Frankreich, Belgien, Luxemburg, Spanien oder Portugal das von Mondial Relay: Wähle also zuerst Heppner. Heppner-Links helfen Peek nicht weiter, gib die Ziffern ein.
 
 Peek fragt dann nach der „Postleitzahl der Lieferadresse“ und kann Heppner ohne sie nicht fragen. Eine vierstellige Postleitzahl sucht es bei Heppner zuerst in der Schweiz, dann in Belgien und Luxemburg. Eine falsche Postleitzahl sieht aus wie eine unbekannte Nummer.
 

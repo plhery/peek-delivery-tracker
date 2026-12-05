@@ -91,7 +91,7 @@ Sobre o seu pedido, fale primeiro com o vendedor: foi ele quem contratou a Stone
 
 O [Peek](/) acompanha encomendas Stone3PL, mas não confirma a transportadora apenas pela aparência do número. Ao colar um código com `S` e 18 dígitos, o Peek mostra "Consultando serviços de rastreamento…" enquanto consulta a Stone3PL. Se a Stone3PL estiver com o pacote, a linha da transportadora diz que a Stone3PL "está com esta encomenda", e o Peek o acompanha por lá. Um link do rastreador da Stone3PL com um número após `nums=` identifica a Stone3PL imediatamente ("Transportadora detectada").
 
-Para qualquer outro número, cole normalmente: o Peek acompanha mais de 4.500 transportadoras. Quando o formato coincide de forma fraca, mostra "Consultando serviços de rastreamento…"; números sem formato reconhecido são consultados após você adicionar. Se o Peek não nomear a transportadora, toque em "Trocar" e escolha Stone3PL em "Todas as transportadoras", ou use "Trocar transportadora" em um pacote já adicionado.
+Para qualquer outro número, cole normalmente: o Peek acompanha mais de 5.500 transportadoras. Quando o formato coincide de forma fraca, mostra "Consultando serviços de rastreamento…"; números sem formato reconhecido são consultados após você adicionar. Se o Peek não nomear a transportadora, toque em "Trocar" e escolha Stone3PL em "Todas as transportadoras", ou use "Trocar transportadora" em um pacote já adicionado.
 
 O Peek lê o status geral, cada linha com horário, países de origem e destino e a transportadora final com o respectivo número quando informados, omitindo telefones. A Stone3PL não fornece previsão de entrega, peso, locais de leitura nem comprovante de entrega.
 

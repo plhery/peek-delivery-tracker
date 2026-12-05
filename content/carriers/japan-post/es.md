@@ -84,7 +84,7 @@ Desde fuera de Japón, contacta con el remitente o la tienda para que solicite b
 
 ## Seguir un paquete Japan Post con Peek
 
-[Peek](/) sigue a más de 4500 transportistas y reconoce al instante dos letras, nueve cifras y `JP` como Japan Post si el dígito de control es válido («Transportista detectado»); «Cambiar» elige otro. Si el dígito falla, avisa «El dígito de control de este número no cuadra.»: comprueba tu correo de envío o elige «Seguir tal como está». Los enlaces del rastreador de Japan Post también funcionan. Los números que empiezan por `U` no se asignan a Japan Post ni se consultan allí, pues Japan Post no los sigue.
+[Peek](/) sigue a más de 5500 transportistas y reconoce al instante dos letras, nueve cifras y `JP` como Japan Post si el dígito de control es válido («Transportista detectado»); «Cambiar» elige otro. Si el dígito falla, avisa «El dígito de control de este número no cuadra.»: comprueba tu correo de envío o elige «Seguir tal como está». Los enlaces del rastreador de Japan Post también funcionan. Los números que empiezan por `U` no se asignan a Japan Post ni se consultan allí, pues Japan Post no los sigue.
 
 Un número nacional de 12 cifras no es exclusivo de Japan Post. Pégalo igualmente: Peek consulta los transportistas compatibles (Yamato y Japan Post primero si buscas desde Japón) y muestra «Japan Post tiene este paquete.» cuando Japan Post lo reconoce. Con 11 cifras, Peek no pregunta a Japan Post: selecciónalo con «Cambiar». Asignado a Japan Post, muestra «Esperando a Japan Post» hasta el primer escaneo, o «Revisa el número de seguimiento» si tras dos días Japan Post sigue sin conocer el número.
 

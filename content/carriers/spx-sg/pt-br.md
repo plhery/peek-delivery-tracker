@@ -86,7 +86,7 @@ O [Peek](/) acompanha uma encomenda SPX apenas com o código: sem conta, telefon
 
 - **Código SPXSG.** O Peek identifica SPX Express Singapore imediatamente ("Transportadora detectada") e consulta o rastreador da SPX. "Trocar" permite escolher outra transportadora.
 - **Link.** Cole um link do rastreador da SPX em spx.sg contendo um código SPXSG (`/track?`, `/m/track?` ou `/detail/`), e o Peek extrai o número.
-- **Código SG.** O Peek não tem certeza da transportadora apenas por esse formato. Cole mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Enquanto verifica, exibe "Consultando serviços de rastreamento…". Para escolher a SPX manualmente, toque em "Trocar": SPX Express Singapore aparece em "Compatível com este código". Melhor ainda, use o código `SPXSG` se tiver: o rastreador da SPX frequentemente encontra encomendas da Shopee apenas por esse número.
+- **Código SG.** O Peek não tem certeza da transportadora apenas por esse formato. Cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Enquanto verifica, exibe "Consultando serviços de rastreamento…". Para escolher a SPX manualmente, toque em "Trocar": SPX Express Singapore aparece em "Compatível com este código". Melhor ainda, use o código `SPXSG` se tiver: o rastreador da SPX frequentemente encontra encomendas da Shopee apenas por esse número.
 
 Adicionada sem transportadora, a encomenda mostra "Ainda sem histórico de rastreamento" enquanto o Peek consulta serviços de rastreamento. Se algum indicar apenas SPX Express Singapore, com etapas datadas, o Peek vincula o pacote à SPX.
 

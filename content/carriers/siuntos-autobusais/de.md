@@ -83,7 +83,7 @@ Für Fragen zu einem Paket rufe das Terminal am Abgangs- oder Zielort an und nen
 
 ## Ein Siuntos-autobusais-Paket mit Peek verfolgen
 
-[Peek](/) kann ein Siuntos-autobusais-Paket nicht anhand der Nummer erkennen, weil kein Nummernformat bekannt ist. Füge die Nummer trotzdem ein: Peek unterstützt mehr als 4.500 Paketdienste. Beim Hinzufügen fragt Peek möglicherweise Tracking-Dienste oder Paketdienste mit derselben Nummernform ab („Tracking-Dienste werden geprüft…“). Das bedeutet nicht, dass diese dein Paket befördern.
+[Peek](/) kann ein Siuntos-autobusais-Paket nicht anhand der Nummer erkennen, weil kein Nummernformat bekannt ist. Füge die Nummer trotzdem ein: Peek unterstützt mehr als 5.500 Paketdienste. Beim Hinzufügen fragt Peek möglicherweise Tracking-Dienste oder Paketdienste mit derselben Nummernform ab („Tracking-Dienste werden geprüft…“). Das bedeutet nicht, dass diese dein Paket befördern.
 
 Um das Paket als Siuntos-autobusais-Sendung zu führen, tippe auf „Ändern“ und gib „Siuntos autobusais“ in „Paketdienste durchsuchen“ ein. Auch „Kautra“ findet den Dienst. Unter „Passt zu dieser Nummer“ erscheint er nicht. Bei einem bereits hinzugefügten Paket tippe auf „Paketdienst ändern“. Ein Link von siuntosautobusais.lt hilft nicht: Der dortige Tracker nimmt die Nummer in einem Formular entgegen, sodass die URL keine Nummer enthält und Peek keine auslesen kann.
 

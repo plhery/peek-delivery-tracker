@@ -22,7 +22,7 @@ Andre kinesiske speditører lader også deres fragtbrevsnumre slutte på YQ, med
 
 **Hvor du finder det.** Hvis det ikke står i butikkens forsendelsesmail eller på din ordreside, så se [hvordan du finder dit sporingsnummer](guide:find-tracking-number).
 
-**Du får måske kurerens nummer i stedet.** Shouwu lader sælgeren vælge, hvilket nummer der gives videre: Shouwus eget, som følger pakken hele vejen, eller nummeret hos den kurer, der leverer i dit land. En Shouwu-pakke kan derfor nå dig under et nummer fra [Royal Mail](carrier:royal-mail), Yodel eller [Evri](carrier:evri) i Storbritannien, eller et [USPS](carrier:usps)-nummer i USA. Indsæt det alligevel: Peek følger over 4.500 transportører.
+**Du får måske kurerens nummer i stedet.** Shouwu lader sælgeren vælge, hvilket nummer der gives videre: Shouwus eget, som følger pakken hele vejen, eller nummeret hos den kurer, der leverer i dit land. En Shouwu-pakke kan derfor nå dig under et nummer fra [Royal Mail](carrier:royal-mail), Yodel eller [Evri](carrier:evri) i Storbritannien, eller et [USPS](carrier:usps)-nummer i USA. Indsæt det alligevel: Peek følger over 5.500 transportører.
 
 **Et sporingslink.** Shouwus knap "Copy Link" giver et link til dens sporing med `?q=` og nummeret. Det åbner den pakke, og du kan indsætte hele linket i Peek. Shouwus sporing tager op til 40 numre på én gang, ét pr. linje.
 

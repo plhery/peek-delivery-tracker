@@ -87,7 +87,7 @@ CACESA non ha un sito in portoghese né una sede in Portogallo; valgono gli stes
 
 ## Seguire i pacchi CACESA con Peek
 
-[Peek](/) traccia oltre 4.500 corrieri, ma nessun formato di codice identifica CACESA da solo, quindi Peek non la seleziona mai in automatico dal numero. Aggiungi il codice e scegli CACESA con «Cambia», oppure incolla un link di tracciamento cacesa.com (`/en/tracking` o `/es/seguimiento` con `busqueda=`), che imposta subito CACESA per qualunque numero. I codici `CNESP` e `CNPRT` riconoscono invece subito [Ecoscooting](carrier:ecoscooting).
+[Peek](/) traccia oltre 5.500 corrieri, ma nessun formato di codice identifica CACESA da solo, quindi Peek non la seleziona mai in automatico dal numero. Aggiungi il codice e scegli CACESA con «Cambia», oppure incolla un link di tracciamento cacesa.com (`/en/tracking` o `/es/seguimiento` con `busqueda=`), che imposta subito CACESA per qualunque numero. I codici `CNESP` e `CNPRT` riconoscono invece subito [Ecoscooting](carrier:ecoscooting).
 
 Peek mostra le diciture inglesi di CACESA così come sono, interpretando gli orari sull’ora di Madrid e mostrandoli nel tuo fuso orario (in fondo alla cronologia compare «Orari nel tuo fuso orario:» con il suo nome). Una riga di consegna risulta come consegnato, `Start Custom clearance Process` come passaggio doganale e lo svincolo su canale verde come proseguimento, ma Peek non mostra importi doganali né consente di pagarli. Poiché CACESA non fornisce località, non ci sono punti sulla mappa, né data prevista di consegna, peso, mittente o destinatario.
 

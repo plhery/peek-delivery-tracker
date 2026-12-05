@@ -22,7 +22,7 @@ I drugi kineski špediteri završavaju svoje tovarne listove sa YQ, sa sopstveni
 
 **Gde ga pronaći.** Ako nije u imejlu o slanju iz prodavnice ili na stranici vaše porudžbine, pogledajte [kako pronaći svoj broj za praćenje](guide:find-tracking-number).
 
-**Umesto njega možete dobiti broj kurira.** Shouwu dozvoljava prodavcu da izabere koji broj prosleđuje: sopstveni broj Shouwu, koji prati paket od početka do kraja, ili broj kurira koji dostavlja u vašoj zemlji. Tako Shouwu paket može stići do vas pod brojem [Royal Maila](carrier:royal-mail), Yodela ili [Evrija](carrier:evri) u Ujedinjenom Kraljevstvu, ili pod brojem [USPS-a](carrier:usps) u SAD. Svejedno ga nalepite: Peek prati više od 4.500 prevoznika.
+**Umesto njega možete dobiti broj kurira.** Shouwu dozvoljava prodavcu da izabere koji broj prosleđuje: sopstveni broj Shouwu, koji prati paket od početka do kraja, ili broj kurira koji dostavlja u vašoj zemlji. Tako Shouwu paket može stići do vas pod brojem [Royal Maila](carrier:royal-mail), Yodela ili [Evrija](carrier:evri) u Ujedinjenom Kraljevstvu, ili pod brojem [USPS-a](carrier:usps) u SAD. Svejedno ga nalepite: Peek prati više od 5.500 prevoznika.
 
 **Link za praćenje.** Dugme „Copy Link” na Shouwu daje link do njegovog praćenja sa `?q=` i brojem. On otvara taj paket, a u Peek možete nalepiti ceo link. Shouwu alat za praćenje prihvata do 40 brojeva odjednom, po jedan u redu.
 

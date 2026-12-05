@@ -86,7 +86,7 @@ Bei Shopee-Bestellungen wendest du dich an Shopee; bei einem anderen Online-Shop
 
 - **Eine SPXSG-Nummer.** Peek erkennt SPX Express Singapore sofort („Erkannter Paketdienst“) und fragt direkt den SPX-Tracker ab. Über „Ändern“ kannst du einen anderen Dienst wählen.
 - **Ein Link.** Füge einen Link zum SPX-Tracker auf spx.sg mit SPXSG-Nummer (`/track?`, `/m/track?` oder `/detail/`) ein; Peek liest die Nummer heraus.
-- **Eine SG-Nummer.** An diesem Format allein kann Peek den Dienst nicht sicher erkennen. Füge sie trotzdem ein: Peek unterstützt über 4.500 Paketdienste. Während der Prüfung erscheint „Tracking-Dienste werden geprüft…“. Über „Ändern“ findest du SPX Express Singapore unter „Passt zu dieser Nummer“. Noch besser ist die SPXSG-Nummer, da der SPX-Tracker Shopee-Pakete oft nur darüber findet.
+- **Eine SG-Nummer.** An diesem Format allein kann Peek den Dienst nicht sicher erkennen. Füge sie trotzdem ein: Peek unterstützt über 5.500 Paketdienste. Während der Prüfung erscheint „Tracking-Dienste werden geprüft…“. Über „Ändern“ findest du SPX Express Singapore unter „Passt zu dieser Nummer“. Noch besser ist die SPXSG-Nummer, da der SPX-Tracker Shopee-Pakete oft nur darüber findet.
 
 Ohne festgelegten Dienst zeigt ein Paket „Noch kein Sendungsverlauf“, während Peek Tracking-Dienste abfragt. Nennt einer davon allein SPX Express Singapore mit datierten Schritten, ordnet Peek das Paket SPX zu.
 

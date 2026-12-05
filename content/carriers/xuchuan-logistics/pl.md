@@ -64,7 +64,7 @@ Menu języka wymienia angielski, lecz strona pozostaje po chińsku. Xuchuan nie 
 
 ## Śledzenie paczki Xuchuan w Peek
 
-[Peek](/) nie rozpoznaje paczki Xuchuan po samym numerze. Powyższy wzór `XC` to tylko słabe dopasowanie, więc Peek nie przypisuje Xuchuan przy dodawaniu. Wklej go mimo to: Peek śledzi ponad 4500 przewoźników. Podczas dodawania Peek pyta usługi śledzenia („Sprawdzanie usług śledzenia…”). Jeśli żadna nie zna jeszcze numeru, pojawi się komunikat „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”
+[Peek](/) nie rozpoznaje paczki Xuchuan po samym numerze. Powyższy wzór `XC` to tylko słabe dopasowanie, więc Peek nie przypisuje Xuchuan przy dodawaniu. Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Podczas dodawania Peek pyta usługi śledzenia („Sprawdzanie usług śledzenia…”). Jeśli żadna nie zna jeszcze numeru, pojawi się komunikat „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”
 
 Aby śledzić paczkę pod Xuchuan, kliknij „Zmień”: Xuchuan International Logistics widnieje pod „Pasują do numeru”, a wpisanie „Xuchuan”, „旭川” lub „xcwl” również go znajduje. Jeśli zostawisz wybór Peek, a usługi wskażą Xuchuan ze skanami pokazującymi ruch, Peek sam przypisze Xuchuan.
 

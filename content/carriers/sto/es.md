@@ -79,7 +79,7 @@ Esta página no incluye teléfono: Peek solo muestra contactos leídos en el tex
 
 ## Seguir un paquete de STO Express con Peek
 
-La forma de un número STO por sí sola no permite a Peek asegurar que pertenece a STO. Pégalo igualmente: [Peek](/) sigue a más de 4500 transportistas.
+La forma de un número STO por sí sola no permite a Peek asegurar que pertenece a STO. Pégalo igualmente: [Peek](/) sigue a más de 5500 transportistas.
 
 Con un número de 15 dígitos empezado por `77`, Peek consulta al instante a STO Express y a BRT mostrando «Comprobando servicios de seguimiento…». Si STO tiene el paquete, aparece «STO Express tiene este paquete.» y Peek lo asigna ahí. Si no, indica «aún no encontrado · Peek seguirá comprobando». Añádelo de todos modos: el paquete mostrará «Probablemente STO Express» y «Esperando el primer escaneo de STO Express», y Peek seguirá preguntando a STO. Tras una semana sin resultados, te pide revisar el número con el remitente o elegir otro transportista.
 

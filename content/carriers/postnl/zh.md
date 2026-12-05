@@ -87,7 +87,7 @@ NL 单号遵循万国邮政联盟（UPU）S10 标准（各国邮政互换邮件�
 
 ## 使用 Peek 追踪荷兰邮政包裹
 
-[Peek](/) 会立刻识别校验位有效的 NL 单号和带 4 位字母客户代码的 3S 条码。带 3 位字母的 3S 条码会归入 [DHL eCommerce 荷兰](carrier:dhl-ecommerce-nl)（尽管 PostNL 自身文档也展示了 3 位字母代码）。客户代码更短时，Peek 无法单凭形态确定承运商（2 位字母时会同时询问 DHL eCommerce 荷兰）：照常粘贴即可，Peek 跟踪 4,500 多家快递公司，查询期间会显示“正在查询物流服务…”；如果匹配了其他快递，点“更换”手动选 PostNL 即可。来自 postnl.post（`/track?barcodes=`）和 Spring GDS 查件页 mailingtechnology.com（`/tracking?tn=`）的链接都会直接识别为 PostNL。输入 3S 条码或 S10 单号时，表单还会提供可选的“收件邮编”栏，并提示：“PostNL 仅在填写收件邮编后才显示荷兰境内寄送的包裹。”填写邮编（荷兰以外邮编还需选择国家）后，Peek 会优先询问 PostNL 自己的追踪系统；未填邮编则改查其他来源。
+[Peek](/) 会立刻识别校验位有效的 NL 单号和带 4 位字母客户代码的 3S 条码。带 3 位字母的 3S 条码会归入 [DHL eCommerce 荷兰](carrier:dhl-ecommerce-nl)（尽管 PostNL 自身文档也展示了 3 位字母代码）。客户代码更短时，Peek 无法单凭形态确定承运商（2 位字母时会同时询问 DHL eCommerce 荷兰）：照常粘贴即可，Peek 跟踪 5,500 多家快递公司，查询期间会显示“正在查询物流服务…”；如果匹配了其他快递，点“更换”手动选 PostNL 即可。来自 postnl.post（`/track?barcodes=`）和 Spring GDS 查件页 mailingtechnology.com（`/tracking?tn=`）的链接都会直接识别为 PostNL。输入 3S 条码或 S10 单号时，表单还会提供可选的“收件邮编”栏，并提示：“PostNL 仅在填写收件邮编后才显示荷兰境内寄送的包裹。”填写邮编（荷兰以外邮编还需选择国家）后，Peek 会优先询问 PostNL 自己的追踪系统；未填邮编则改查其他来源。
 
 Peek 会读取 postnl.post，并在你提供邮编时读取 PostNL 自己的追踪系统，展示当前状态、带所在国家的轨迹记录、签收时间与目的国。时间按你设备的时区显示（在 peektracker.com 及 iPhone、Android 应用中，轨迹底部会写明“时间按你所在的时区显示：”及对应时区名称）；在跨多个时区的国家（如美国、加拿大、澳大利亚），Peek 只能假定其中一个时区，因此部分扫描可能相差数小时。PostNL 不提供寄件人信息；预计送达日或送达时段只有在你提供邮编时，PostNL 自己的追踪系统才会给出。对于 NL 单号，一旦 PostNL 标出目的国，Peek 也会用同一单号询问当地国家邮政（如 Royal Mail 或 USPS），并在对方出现更新进展后切换过去。由于 postnl.post 会把 13 位 3S 条码判为无效，未填邮编时 Peek 会经由[通用物流查询服务](guide:universal-tracker)（英文）查找该包裹。
 

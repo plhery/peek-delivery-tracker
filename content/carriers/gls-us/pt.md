@@ -81,7 +81,7 @@ Na [página de suporte ao cliente da GLS US](https://gls-group.com/US/en/support
 
 **Um número SH.** Cola-o na caixa acima. Enquanto o Peek consulta a GLS US, aparece «A verificar serviços de seguimento…». Quando a GLS US o conhece, a linha mostra GLS US com «tem esta encomenda» e arquiva-a aí. Se ainda não o conhece, surge «ainda não encontrada · o Peek continua a verificar». Adiciona-a na mesma: mostrará «Provavelmente GLS US» até ao primeiro registo.
 
-**Outro número.** Cola-o na mesma: o Peek segue mais de 4500 transportadoras. Depois escolhe GLS US manualmente:
+**Outro número.** Cola-o na mesma: o Peek segue mais de 5500 transportadoras. Depois escolhe GLS US manualmente:
 
 1. Prime «Alterar» junto à linha da transportadora e pesquisa GLS US («GSO», «Golden State Overnight», «General Logistics Systems US» ou «United States» também a encontram).
 2. Seleciona GLS US: a linha passa a «Escolhida por ti». Inicia o seguimento.

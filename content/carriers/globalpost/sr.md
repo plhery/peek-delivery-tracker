@@ -117,7 +117,7 @@ Lokalni poštanski ili komercijalni prevoznik u vašoj odredišnoj zemlji. Alat 
 
 ### Koliko traje dostava uz GlobalPost?
 
-GlobalPost navodi 5 do 6 dana do susednih zemalja i do 20 dana dalje; prodavcima navodi 10 do 14 radnih dana za Economy, 6 do 10 za Standard i Flat Rate i 5 do 8 za Plus (carine i porezi uključeni) od trenutka kad njegov centar za slanje obradi paket.
+GlobalPost navodi 5 do 6 dana do obližnjih zemalja i do 20 dana dalje; prodavcima navodi 10 do 14 radnih dana za Economy, 6 do 10 za Standard i Flat Rate i 5 do 8 za Plus (carine i porezi uključeni) od trenutka kad njegov centar za slanje obradi paket.
 
 ### Kako da kontaktiram GlobalPost ili prijavim nestali paket?
 

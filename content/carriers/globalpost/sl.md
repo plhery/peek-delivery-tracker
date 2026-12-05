@@ -117,7 +117,7 @@ Lokalni poštni ali komercialni prevoznik v vaši ciljni državi. Sledilnik Glob
 
 ### Koliko časa traja dostava z GlobalPost?
 
-GlobalPost navaja 5 do 6 dni v sosednje države in do 20 dni dlje; prodajalcem navaja 10 do 14 delovnih dni za Economy, 6 do 10 za Standard in Flat Rate ter 5 do 8 za Plus (vključno s carinami in davki) od trenutka, ko njegov odpremni center obdela paket.
+GlobalPost navaja 5 do 6 dni v bližnje države in do 20 dni dlje; prodajalcem navaja 10 do 14 delovnih dni za Economy, 6 do 10 za Standard in Flat Rate ter 5 do 8 za Plus (vključno s carinami in davki) od trenutka, ko njegov odpremni center obdela paket.
 
 ### Kako stopim v stik z GlobalPost ali prijavim manjkajoči paket?
 

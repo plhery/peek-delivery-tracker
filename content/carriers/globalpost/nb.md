@@ -97,7 +97,7 @@ Peek viser statusen, hver skanning med stedet sitt, mottakerlandet og leveringss
 
 GlobalPosts klokkeslett har ingen tidssone: Peek leser hver skanning etter klokken på stedet sitt, eller etappen pakken var på, og viser den i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den.
 
-Når GlobalPost oppgir et leveringsselskap som Peek kjenner under det navnet, sier pakkekortet "Delivery with" med det selskapet og viser nummeret dets etter GP-nummeret, og Peek spør det selskapet også. Mens det selskapet bare har forhåndsmeldingen om pakken, uten egen skanning, sier kortet i stedet "Announced to …, not received yet". Med et nummer men uten et selskap Peek kjenner, spør Peek landets ditt post for et postsporingsnummer, eller den ene transportøren nummerets form peker på. Så snart det selskapet har en skanning som er minst like fersk som GlobalPosts nyeste, følger Peek pakken der og beholder GlobalPosts historikk.
+Når GlobalPost oppgir et leveringsselskap som Peek kjenner under det navnet, sier pakkekortet "Delivery with" med det selskapet og viser nummeret dets etter GP-nummeret, og Peek spør det selskapet også. Mens det selskapet bare har forhåndsmeldingen om pakken, uten egen skanning, sier kortet i stedet "Announced to …, not received yet". Med et nummer men uten et selskap Peek kjenner, spør Peek posten i landet ditt for et postsporingsnummer, eller den ene transportøren nummerets form peker på. Så snart det selskapet har en skanning som er minst like fersk som GlobalPosts nyeste, følger Peek pakken der og beholder GlobalPosts historikk.
 
 Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, og opptil hvert 2. minutt (hvert 5. når den må åpne GlobalPosts sporing i en nettleser) fra kl. 06.00 lokal tid den dagen pakken går ut til levering, så lenge GlobalPosts egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers, og etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier"), sjekker den hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når Peek følger pakken hos leveringsselskapet, følger den det selskapets takt. Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Den kan varsle deg ved "Every scan", "Important steps" eller "Delivery only". Peek kan ikke kontakte GlobalPost eller selgeren for deg.
 
@@ -113,7 +113,7 @@ Med GlobalPost Economy slutter sporingen når pakken ankommer landet ditt og gå
 
 ### Hvem leverer GlobalPost-pakker i landet mitt?
 
-En lokal postoperatør eller kommersiell transportør i mottakerlandet ditt. GlobalPosts sporing kan vise transportøren og dens eget sporingsnummer under "Final Mile Tracking By", og Peek spør den transportøren også når den kjenner den, eller landets ditt post for et postsporingsnummer.
+En lokal postoperatør eller kommersiell transportør i mottakerlandet ditt. GlobalPosts sporing kan vise transportøren og dens eget sporingsnummer under "Final Mile Tracking By", og Peek spør den transportøren også når den kjenner den, eller posten i landet ditt for et postsporingsnummer.
 
 ### Hvor lang tid bruker GlobalPost på å levere?
 

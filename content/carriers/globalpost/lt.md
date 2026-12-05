@@ -81,7 +81,7 @@ Iš Jungtinių Valstijų Plus pasiekia daugiau nei 30 šalių, tarp jų Jungtin�
 
 **Pristatyta, bet nieko negavote.** Paklauskite sekime įvardytos pristatančios įmonės, tada pardavėjo. Žr. [pristatyta, bet negauta](guide:delivered-not-received).
 
-**Neįteikta arba grąžinta.** GlobalPost nurodo įprastas priežastis: neteisingas arba neišsamus adresas, nesumokėti muitai ar mokesčiai, praleisti muitinės pranešimai, draudžiamos prekės arba siunta, kurios negalima išmuitinti šalyje. Tada ją tvarko paskirties šalies paštas: daugeliu atvejų ji grįžta pardavėjui arba laukia vietiniame pašte. GlobalPost negali nurodyti grąžinimo datos ir iš pašto negauna jam naujo sekimo numerio. Jo sąlygos neįtraukia neįteiktų siuntų į pretenzijas, todėl paprašykite pardavėjo pinigų grąžinimo arba naujos siuntos. Žr. [grąžinta siuntėjui](guide:returned-to-sender).
+**Nepristatoma arba grąžinta.** GlobalPost nurodo įprastas priežastis: neteisingas arba neišsamus adresas, nesumokėti muitai ar mokesčiai, praleisti muitinės pranešimai, draudžiamos prekės arba siunta, kurios negalima išmuitinti šalyje. Tada ją tvarko paskirties šalies paštas: daugeliu atvejų ji grįžta pardavėjui arba laukia vietiniame pašte. GlobalPost negali nurodyti grąžinimo datos ir iš pašto negauna jam naujo sekimo numerio. Jo sąlygos neįtraukia nepristatomų siuntų į pretenzijas, todėl paprašykite pardavėjo pinigų grąžinimo arba naujos siuntos. Žr. [grąžinta siuntėjui](guide:returned-to-sender).
 
 ## GlobalPost klientų aptarnavimas ir kontaktai
 
@@ -124,7 +124,7 @@ GlobalPost nurodo 5–6 dienas į artimas šalis ir iki 20 dienų toliau; pardav
 Rašykite `info@goglobalpost.com`, skambinkite `(888) 899-1255` (pirmadieniais–penktadieniais, 6:00–18:00 Pacific time) arba naudokite parinktį "Recipient" puslapyje [goglobalpost.com/contact-support](https://www.goglobalpost.com/contact-support/). Jei siunta neatvyko per 30 dienų nuo išsiuntimo, GlobalPost nurodo gavėjams pirmiausia susisiekti su pardavėju, nes pretenziją per 90 dienų pateikia pardavėjas.
 
 :::sources
-- [GlobalPost: FAQs](https://www.goglobalpost.com/faqs/) – Auctane, kaip veikia, sekimas, vėlavimai, pristatymo laikai, grąžinimai, pretenzijos, jokios pretenzijos dėl neįteiktų siuntų
+- [GlobalPost: FAQs](https://www.goglobalpost.com/faqs/) – Auctane, kaip veikia, sekimas, vėlavimai, pristatymo laikai, grąžinimai, pretenzijos, jokios pretenzijos dėl nepristatomų siuntų
 - [GlobalPost: Standard](https://www.goglobalpost.com/standard/) – paslaugų palyginimas: sekimas, muitai, pristatymo laikai
 - [GlobalPost: Contact Support](https://www.goglobalpost.com/contact-support/) – el. paštas, telefonas, darbo laikas, forma, China Post
 - [GlobalPost: Home](https://www.goglobalpost.com/) – šalys, pristatytos siuntos

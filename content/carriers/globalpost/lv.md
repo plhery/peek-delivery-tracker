@@ -117,7 +117,7 @@ Vietējais pasta vai komerciālais pārvadātājs jūsu galamērķa valstī. Glo
 
 ### Cik ilgu laiku aizņem GlobalPost piegāde?
 
-GlobalPost norāda 5 līdz 6 dienas uz kaimiņvalstīm un līdz 20 dienām tālāk; pārdevējiem tas norāda 10 līdz 14 darba dienas Economy, 6 līdz 10 Standard un Flat Rate un 5 līdz 8 Plus (muitas nodokļi un nodokļi iekļauti) kopš brīža, kad nosūtīšanas centrs apstrādā paku.
+GlobalPost norāda 5 līdz 6 dienas uz tuvām valstīm un līdz 20 dienām tālāk; pārdevējiem tas norāda 10 līdz 14 darba dienas Economy, 6 līdz 10 Standard un Flat Rate un 5 līdz 8 Plus (muitas nodokļi un nodokļi iekļauti) kopš brīža, kad nosūtīšanas centrs apstrādā paku.
 
 ### Kā sazināties ar GlobalPost vai ziņot par pazudušu paku?
 

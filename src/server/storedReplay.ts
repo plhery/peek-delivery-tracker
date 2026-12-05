@@ -380,7 +380,15 @@ function replayedStages(parcel: StoredParcel, source: string, ordered: StoredSca
     reasons.push(reason);
   }
   for (const index of lateRegistrations(scans, ordered)) {
-    if (readSinceLateRegistrations(parcel, source, ordered[index])) continue;
+    // One the sync stored, or whose source answered, since keeps that answer's reading: stored in transit, it stays so
+    // over a map that reads its wording as a label, as the next check would put it back.
+    if (readSinceLateRegistrations(parcel, source, ordered[index])) {
+      const scan = ordered[index];
+      if (scan.stage === 'in_transit') {
+        [scans[index], reasons[index]] = [{ stage: scan.stage, stage_source: scan.raw.stage_source ?? null, description: scan.description }, null];
+      }
+      continue;
+    }
     scans[index] = { ...scans[index], stage: 'in_transit', stage_source: 'carrier_map' };
     reasons[index] = 'late';
   }

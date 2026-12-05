@@ -272,7 +272,8 @@ before it (`tie_order`) among scans of one instant; where the stored rows cannot
 its stage. A registration dated over a minute after the
 answer's first movement (a partner's label) is in transit, as the scraper reads each answer; one the sync
 stored, or whose source answered, since Peek ran a release that reads it so keeps that answer's reading by
-design, as the carrier may no longer list the movement before it and the next check would undo the change. A universal provider's row to the
+design, as the carrier may no longer list the movement before it and the next check would undo the change; one
+stored in transit stays so where a map reads its wording as a label. A universal provider's row to the
 minute that the release leaves out as a copy of its row to the second (`withoutMinuteCopies`: an
 answer that listed one scan twice in a minute) is deleted, and the row to the second takes its
 place when it has none, with the identity the sync gives it with that place.

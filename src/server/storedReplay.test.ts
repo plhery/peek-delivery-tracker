@@ -93,6 +93,18 @@ describe('stored scan replay', () => {
       .toEqual([expect.objectContaining({ row: 'label', to: 'in_transit', reason: 'late' })]);
   });
 
+  it('keeps a late registration the sync stored in transit, which the map reads as a label', () => {
+    // The answer gave the label the movement's stage; read alone, its wording is a label, and the next check would
+    // put the stage back.
+    const moved = scan('moved', 'jrt', '2026-10-18T10:00:00Z', 'in_transit', 'Departed from facility', { stage: 'in_transit' });
+    const partner = (createdAt: string): StoredScan => ({
+      ...scan('partner', 'jrt', '2026-10-20T10:00:00Z', 'in_transit', 'Shipment information received', { stage: 'in_transit' }), createdAt,
+    });
+
+    expect(replayParcel(parcel(moved, partner('2026-11-01T11:00:00Z')))).toEqual([]);
+    expect(replayParcel(parcel(moved, partner('2026-10-20T11:00:00Z')))).toEqual([]);
+  });
+
   it('reads a wording Postal Ninja relays for PostNL with PostNL\'s map, as its adapter does', () => {
     const relayed = (id: string, stage: string, description: string, raw: JsonObject) => scan(id, 'unknown', `2026-11-0${id.length % 9}T10:00:00Z`,
       stage, description, { universal_provider: 'Postal Ninja', stage, ...raw });

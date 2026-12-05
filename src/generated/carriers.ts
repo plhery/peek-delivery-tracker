@@ -20850,6 +20850,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-otslezhivanie",
+      "title": "Отслеживание Jifan: номера JFGJ, статусы и время Пекина",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "ozon-logistics",
       "catalog": "ozon-logistics",
       "slug": "ozon-otslezhivanie",
@@ -24150,6 +24158,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-vidstezhennia",
+      "title": "Відстеження Jifan: номери JFGJ, статуси й час Пекіна",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "sto",
       "catalog": "sto",
       "slug": "sto-vidstezhennia",
@@ -24904,6 +24920,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-pakket-volgen",
+      "title": "Jifan volgen: JFGJ-nummers, scans en Pekingtijd",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "dpd-nl",
       "catalog": "dpd-nl",
       "slug": "dpd-nederland-volgen",
@@ -25536,6 +25560,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers spårning: PRO-nummer, statusar och reklamation",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-spara-paket",
+      "title": "Jifan-spårning: JFGJ-nummer, händelser och Pekingtid",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "citymail",
@@ -26172,6 +26204,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-sporing",
+      "title": "Jifan-sporing: JFGJ-numre, scanninger og Beijing-tid",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-spor-pakke",
@@ -26782,6 +26822,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-sporing",
+      "title": "Jifan-sporing: JFGJ-numre, skanninger og Beijing-tid",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sporing",
@@ -27374,6 +27422,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers -seuranta: PRO-numerot, tilat ja vaatimukset",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-paketin-seuranta",
+      "title": "Jifan-seuranta: JFGJ-numerot, skannaukset ja Pekingin aika",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "dpd-nl",
@@ -27994,6 +28050,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-sledovani-zasilky",
+      "title": "Sledování Jifan: čísla JFGJ, skeny a pekingský čas",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sledovani-zasilek",
@@ -28588,6 +28652,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-sledovanie-zasielky",
+      "title": "Sledovanie Jifan: čísla JFGJ, skeny a pekinský čas",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sledovanie-zasielok",
@@ -29172,6 +29244,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers csomagkövetés: PRO-számok, státuszok, igények",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-csomagkovetes",
+      "title": "Jifan csomagkövetés: JFGJ-számok, állapotok, pekingi idő",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "ozon-logistics",

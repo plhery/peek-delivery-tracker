@@ -62609,7 +62609,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#2563eb",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "whatsship",

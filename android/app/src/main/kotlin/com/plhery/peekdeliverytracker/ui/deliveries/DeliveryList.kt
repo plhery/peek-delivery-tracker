@@ -468,6 +468,17 @@ private fun ListColumn(state: DeliveriesState, entries: List<ListEntry>, padding
     val room = with(density) { pull.room.value.toDp() }
     val listState = state.listState
     DisposableEffect(state) { onDispose(state::dropFlights) }
+    // A row put first while the list rests at its top, as the server's notice heard after the list shows, shows there,
+    // as on the iPhone: the column would otherwise keep the row that was first in its place, and the new one above the
+    // screen. The request is made before the column measures the new rows.
+    val firstKey = entries.firstOrNull()?.key
+    val shownFirst = remember(listState) { arrayOfNulls<Any>(1) }
+    SideEffect {
+        val before = shownFirst[0]
+        shownFirst[0] = firstKey
+        val resting = listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 && !listState.isScrollInProgress
+        if (before != null && before != firstKey && resting) listState.requestScrollToItem(0)
+    }
     Box(
         Modifier
             .fillMaxSize()
@@ -622,11 +633,11 @@ private fun listEntries(
     }
 
     val custom = state.hasCustomView
+    appNotice?.let { first("appNotice-${it.id}", "appNotice", it) }
     if (parcels.isNotEmpty()) first(OVERVIEW_KEY, "overview", ListItem.Overview(layout.active.size, sideBySide, change))
     if (custom) first("chips", "chips", ListItem.Chips)
     if (maintenance is ListItem.Maintenance) first("maintenance", "maintenance", maintenance)
     notice?.let { first("notice", "notice", it) }
-    appNotice?.let { first("appNotice-${it.id}", "appNotice", it) }
     if (!loading) {
         if (parcels.isEmpty() && maintenance is ListItem.MaintenanceEmpty) {
             first("maintenanceEmpty", "maintenanceEmpty", maintenance)
@@ -732,9 +743,9 @@ private fun ListNotice(state: DeliveriesState, notice: ListItem.Notice) {
 }
 
 /**
- * The notice the server sets for this app ([AppNotices]), under the store's own: on Peek's soft yellow with corners of
- * 14, as the maintenance banner, "info.circle" in semibold subheadline 10 from the text in subheadline in the ink, and
- * its button, if any, 10 under the text in footnote medium on a paper capsule 34 tall: "appNotice.update" opens Peek's
+ * The notice the server sets for this app ([AppNotices]), first in the list, over the overview: on Peek's soft yellow
+ * with corners of 14, as the maintenance banner, "info.circle" in semibold subheadline 10 from the text in subheadline
+ * in the ink, and its button, if any, 10 under the text in footnote medium on a paper capsule 34 tall: "appNotice.update" opens Peek's
  * page in the store it comes from ([Store.openUpdate]), "appNotice.website" the site's page. An × in caption semibold
  * secondary stands in the top corner, in a target of its own 48 square that the banner leaves room for:
  * "common.close" hides this notice for good.

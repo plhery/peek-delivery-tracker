@@ -367,6 +367,7 @@ class AppContainer(
             widgetPictures = WidgetCardPictures(context),
             analytics = analytics::action,
             importCharges = importCharges,
+            appNotices = appNotices,
         )
     }
 

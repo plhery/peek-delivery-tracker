@@ -125,6 +125,7 @@ internal fun testParcelStore(
     exportFiles: ExportFiles = ExportFiles { name, _ -> throw AssertionError("Unexpected export $name") },
     analytics: (String, DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
     now: () -> Instant = Instant::now,
+    appNotices: AppNotices? = null,
 ): ParcelStore = ParcelStore(
     configuration = configuration,
     session = session,
@@ -149,6 +150,7 @@ internal fun testParcelStore(
     deviceNotifications = deviceNotifications,
     analytics = analytics,
     now = now,
+    appNotices = appNotices,
     noteFileContext = scope.coroutineContext[ContinuationInterceptor] ?: Dispatchers.Default,
 )
 

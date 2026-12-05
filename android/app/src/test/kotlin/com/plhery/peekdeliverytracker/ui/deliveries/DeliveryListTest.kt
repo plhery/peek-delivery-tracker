@@ -760,9 +760,11 @@ class DeliveryListTest {
     }
 
     /**
-     * The server's notice for this app ([com.plhery.peekdeliverytracker.core.AppNotices]): over the cards, in the app's
-     * language, with its button. Update opens Peek's page in its store, "Open <site>" the site's page. The × hides the
-     * notice for good, and another one shows.
+     * The server's notice for this app ([com.plhery.peekdeliverytracker.core.AppNotices]): first in the list, as
+     * ParcelListView's, over the overview, the maintenance banner and the cards, in the app's language, with its button.
+     * Heard after the list shows, it shows at the list's top, where the list rests, not above the screen: else the tap
+     * on Update below lands on the bar over it. Update opens Peek's page in its store, "Open <site>" the site's page.
+     * The × hides the notice for good, and another one shows.
      */
     @Test
     fun theServersNoticeShowsOverTheCardsUntilItsReaderHidesIt() {
@@ -802,6 +804,12 @@ class DeliveryListTest {
         compose.waitForIdle()
         compose.onNodeWithTag(APP_NOTICE).assertExists()
         compose.onNodeWithTag(APP_NOTICE_BUTTON).assertDoesNotExist()
+        // It stays over the overview and the maintenance banner.
+        compose.runOnUiThread { source.serverDown.value = MaintenanceNotice.Unannounced }
+        compose.waitForIdle()
+        val noticeFoot = compose.onNodeWithTag(APP_NOTICE).getBoundsInRoot().bottom
+        assertTrue(noticeFoot < compose.onNodeWithTag(ACTIVE_COUNT).getBoundsInRoot().top)
+        assertTrue(noticeFoot < compose.onNodeWithTag(LIST_MAINTENANCE).getBoundsInRoot().top)
     }
 
     /** As NoticeBanner's at the accessibility sizes: its circle, grown with the text, stands 8 over the words. */

@@ -221,6 +221,8 @@ class ParcelStore(
     private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
     private val now: () -> Instant = AppClock::now,
     importCharges: () -> String? = { null },
+    /** The server's notice at the top of the list, which goes with the account it was heard for. */
+    private val appNotices: AppNotices? = null,
     /** Where the files of notes kept on this phone are read and written, off the main thread. */
     private val noteFileContext: CoroutineContext = Dispatchers.IO,
 ) {
@@ -601,6 +603,7 @@ class ParcelStore(
         refreshTask?.cancel()
         refreshTask = null
         noteUp()
+        appNotices?.heard(null)
         pendingMutations.clear()
         pendingJobIds.clear()
         seenHere.clear()

@@ -1,5 +1,7 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.AppNotice
+import com.plhery.peekdeliverytracker.core.api.AppNoticeText
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
@@ -1216,6 +1218,27 @@ class SessionIsolationTests {
         store.setEmailOnDelivery(true)
         assertNull(store.notificationPreferences?.emailOnDelivery)
         assertTrue(transport.requests.isEmpty())
+    }
+
+    /** The server's notice goes with the account it was heard for, as ParcelStore.swift's `heard(nil)`: a sign-in or the demo shows none. */
+    @Test
+    fun theServersNoticeGoesWithTheIdentityItWasHeardFor() = runTest {
+        val notice = AppNotice(UUID.fromString("51000000-0000-4000-8000-000000000001"), listOf(AppNoticeText("en", "An update is on its way.")))
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        val notices = AppNotices(MemoryDefaults(), header = null)
+        testParcelStore(configuration, session, transport, backgroundScope, defaults, cacheFiles, now = { now }, appNotices = notices)
+        notices.heard(notice)
+        assertEquals(notice, notices.shown.value)
+        authorize(session, transport)
+        assertNull(notices.shown.value)
+
+        val demo = testSessionStore(configuration, backgroundScope, transport = transport, defaults = MemoryDefaults(), now = { now })
+        val demoNotices = AppNotices(MemoryDefaults(), header = null)
+        testParcelStore(configuration, demo, transport, backgroundScope, MemoryDefaults(), MemoryParcelCacheFiles(), appNotices = demoNotices)
+        demoNotices.heard(notice)
+        demo.enterDemo()
+        assertNull(demoNotices.shown.value)
     }
 
     @Test

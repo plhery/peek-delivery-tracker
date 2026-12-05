@@ -4508,6 +4508,10 @@
           "checksum": "sf-express"
         },
         {
+          "pattern": "^SF631\\d{10}$",
+          "confidence": "high"
+        },
+        {
           "pattern": "^SF\\d{13}$",
           "confidence": "low"
         }
@@ -63384,7 +63388,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "jidi-11000miles"
       },
       "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10355&nos={trackingNumber}",
       "linkRules": [],
@@ -122487,6 +122491,79 @@
       "linkRules": [],
       "detectionRules": [],
       "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10185"
+    },
+    "bincheng-international": {
+      "displayName": "BCGJ",
+      "aliases": [
+        "彬诚国际",
+        "彬诚供应链",
+        "东莞市彬诚供应链管理有限公司",
+        "Bincheng International",
+        "DongGuan Bincheng Supply Chain Management"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1d7cff",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bincheng-international"
+      },
+      "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10537&nos={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10537"
+    },
+    "mygo-international": {
+      "displayName": "MYGO",
+      "aliases": [
+        "迈购国际",
+        "深圳迈购国际供应链管理有限责任公司",
+        "Mygo International",
+        "Shenzhen Mygo International Logistics"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#fb9108",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mygo-international"
+      },
+      "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10652&nos={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10652"
+    },
+    "rsd-express": {
+      "displayName": "RSD",
+      "aliases": [
+        "锐速达",
+        "锐速达国际物流",
+        "上海锐速达国际物流有限公司",
+        "RSD Express",
+        "VMN EXPRESS",
+        "维马纳国际物流",
+        "上海维马纳供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#004da1",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rsd-express"
+      },
+      "trackingUrlTemplate": "https://rsdexp.intelink.net.cn/oms/#/logisticsTracking?companyId=10226&nos={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rsdexp.com/index/wuliu.html"
     }
   }
 }

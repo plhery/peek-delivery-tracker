@@ -120580,6 +120580,14 @@
     ]
   },
   {
+    "input": "SF6319999999990",
+    "carrier": "sf-express",
+    "confidence": "high",
+    "candidates": [
+      "sf-express"
+    ]
+  },
+  {
     "input": "SF632454478AJI",
     "carrier": "shadowfax",
     "confidence": "high",

@@ -34,6 +34,8 @@ import java.io.IOException
 import java.util.UUID
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -261,6 +263,7 @@ class ParcelFeedbackScreenshotTest {
         tap(FEEDBACK_NOT_QUITE)
         tap(FEEDBACK_NOT_RECEIVED)
         compose.screenshot("parcel_feedback_missing_light")
+        assertFalse(source.actions.any { it.startsWith("parcel-carrier-claim") })
     }
 
     /** Its note: the sheet takes the note alone, and the step stays with a thanks in place of the way to it. */
@@ -279,7 +282,8 @@ class ParcelFeedbackScreenshotTest {
 
     /**
      * On a parcel a scan says delivered, Swiss Post's coffee: under its help page, the line to its page for claims and
-     * complaints, which the catalog of a server that serves the carriers' pages names; a tap counts it.
+     * complaints, which the catalog of a server that serves the carriers' pages names. It counts as shown once as it
+     * appears, a tap counts it followed, and the note added beside it leaves it standing without counting it again.
      */
     @Test
     fun notReceivedOnADeliveredParcelLinksTheClaimPage() {
@@ -290,12 +294,20 @@ class ParcelFeedbackScreenshotTest {
         )
         CarrierCatalog.install(CarrierCatalog(served.toString().toByteArray()))
         try {
-            show(DemoCards.parcel("Coffee beans"))
+            val coffee = DemoCards.parcel("Coffee beans")
+            show(coffee)
             tap(FEEDBACK_NOT_QUITE)
             tap(FEEDBACK_NOT_RECEIVED)
             compose.screenshot("parcel_feedback_missing_claim_light")
+            assertEquals(listOf("parcel-carrier-claim-shown"), source.actions.filter { it.startsWith("parcel-carrier-claim") })
             tap(FEEDBACK_CLAIM)
-            assertEquals(listOf("parcel-carrier-claim"), source.actions.filter { it == "parcel-carrier-claim" })
+            assertEquals(listOf("parcel-carrier-claim-shown", "parcel-carrier-claim"), source.actions.filter { it.startsWith("parcel-carrier-claim") })
+            tap(FEEDBACK_ADD_NOTE)
+            doing(coffee) { noteField.setTextAndPlaceCursorAtEnd("It says delivered, but nothing came.") }
+            doing(coffee) { sendWords() }
+            toTheEnd()
+            assertTrue(compose.onAllNodes(hasTestTag(FEEDBACK_CLAIM)).fetchSemanticsNodes().isNotEmpty())
+            assertEquals(listOf("parcel-carrier-claim-shown", "parcel-carrier-claim"), source.actions.filter { it.startsWith("parcel-carrier-claim") })
         } finally {
             CarrierCatalog.install(before)
         }

@@ -706,6 +706,7 @@ class ParcelLinkSheetTest {
         open()
         val statuses = compose.onNodeWithTag(PAGE_CARRIER_STATUSES).performScrollTo()
         assertEquals(listOf(text("detail.carrierStatuses", mapOf("carrier" to name))), statuses.fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
+        assertEquals(listOf("parcel-carrier-statuses-shown"), links.actions.filter { it.startsWith("parcel-carrier-statuses") })
         statuses.performClick()
         compose.waitForIdle()
         assertEquals(url, shadowOf(compose.activity.application).nextStartedActivity?.data.toString())

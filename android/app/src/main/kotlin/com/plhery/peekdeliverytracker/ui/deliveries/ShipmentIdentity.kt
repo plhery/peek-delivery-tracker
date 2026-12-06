@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.guidePages
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import java.util.UUID
 
 /**
  * `shipmentIdentity` (B-S06): the parcel's numbers, each but an empty one (a number the link of someone else's parcel
@@ -144,35 +146,42 @@ internal fun ShipmentNumbers(
 
 /**
  * What a parcel's carrier's statuses mean, on its page on the site ([CarrierStatusPages]): the carrier's name for the
- * words, the address, and what a tap does before the browser opens it.
+ * words, the address, the parcel it shows for, what its showing counts and what a tap does before the browser opens it.
  */
-internal class CarrierStatusesLink(val carrier: String, val url: String, val onOpen: () -> Unit)
+internal class CarrierStatusesLink(val carrier: String, val url: String, val parcel: UUID, val onShown: () -> Unit, val onOpen: () -> Unit)
 
 /**
  * [CarrierStatusesLink] for the carrier [parcel] is followed on (`activeTrackingCarrier`, the web's
  * `activeTrackingCarrierId`) on the site at [baseUrl], in the app's language: only where the server serves the
- * carriers' pages ([guidePages]) and that carrier's page in the language explains its statuses.
+ * carriers' pages ([guidePages]) and that carrier's page in the language explains its statuses. It is counted through
+ * [count] as shown (`parcel-carrier-statuses-shown`) and as followed (`parcel-carrier-statuses`).
  */
 @Composable
-internal fun carrierStatusesLink(parcel: Parcel, baseUrl: String, onOpen: () -> Unit): CarrierStatusesLink? {
+internal fun carrierStatusesLink(parcel: Parcel, baseUrl: String, count: (String) -> Unit): CarrierStatusesLink? {
     val served = guidePages()
     val language = LocalLanguage.current
     val identities = LocalCarrierIdentities.current
     if (!served || identities == null) return null
     val carrier = parcel.activeTrackingCarrier
     val url = CarrierStatusPages.shared.url(carrier, baseUrl, language) ?: return null
-    return CarrierStatusesLink(identities.displayName(carrier, language), url, onOpen)
+    return CarrierStatusesLink(
+        identities.displayName(carrier, language), url, parcel.id,
+        onShown = { count("parcel-carrier-statuses-shown") },
+        onOpen = { count("parcel-carrier-statuses") },
+    )
 }
 
 /**
  * The web's "What {carrier}'s statuses mean" under the carriers' pages (`detail.carrierStatuses`), as one of
- * [CarrierLinks]: caption in `tint` with its arrow, 44 tall at least, 10 above and below where `padded`. A tap counts
- * it (`onOpen`), then opens the status section in the browser. TalkBack hears the words alone, as a button.
+ * [CarrierLinks]: caption in `tint` with its arrow, 44 tall at least, 10 above and below where `padded`. It counts as
+ * shown once for its parcel (`onShown`); a tap counts it (`onOpen`), then opens the status section in the browser.
+ * TalkBack hears the words alone, as a button.
  */
 @Composable
 internal fun StatusesLink(link: CarrierStatusesLink, tint: Color, padded: Boolean = true) {
     val type = PeekTheme.type
     val uriHandler = LocalUriHandler.current
+    LaunchedEffect(link.parcel, link.url) { link.onShown() }
     Row(
         Modifier
             .heightIn(min = LINK_HEIGHT)

@@ -442,8 +442,14 @@ internal fun ParcelFeedbackQuestion(
     onHelp: () -> Unit = {},
     /** The carrier's page for a claim or complaint is opened from it, for a parcel shown delivered (`parcel-carrier-claim`). */
     onClaim: () -> Unit = {},
+    /** That claim page's link comes up in the next step, counted once as it appears (`parcel-carrier-claim-shown`). */
+    onClaimShown: () -> Unit = {},
 ) {
     val standing = work.standing ?: return
+    // Counted here rather than in the bubble, which is made again for each moment: the note added beside the link
+    // leaves it standing, not shown anew.
+    val claim = work.page?.missing?.claim?.url?.takeIf { work.moment == Moment.Missing || work.moment == Moment.MissingNoted }
+    LaunchedEffect(claim) { if (claim != null) onClaimShown() }
     var arrived by rememberSaveable { mutableStateOf(false) }
     var hops by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(work) {

@@ -669,6 +669,7 @@ private fun LinkShared(
                             feedback, { viewport[0] },
                             onHelp = { source.action("parcel-carrier-help") },
                             onClaim = { source.action("parcel-carrier-claim") },
+                            onClaimShown = { source.action("parcel-carrier-claim-shown") },
                         )
                     }
                 }
@@ -1524,7 +1525,7 @@ private fun SharedParcelNumber(
         source.action("parcel-carrier-link")
         onVisit(link)
     }
-    val statuses = carrierStatusesLink(parcel, source.linkBaseUrl) { source.action("parcel-carrier-statuses") }
+    val statuses = carrierStatusesLink(parcel, source.linkBaseUrl) { source.action(it) }
     if (hint != null) {
         // A hidden number cannot be copied; the carrier's page takes one typed in.
         Column(Modifier.fillMaxWidth()) {

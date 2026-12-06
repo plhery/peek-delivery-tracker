@@ -337,6 +337,8 @@ class ShipmentIdentityTest {
         val row = bounds(compose.onNodeWithTag(PAGE_CARRIER_STATUSES, useUnmergedTree = true).fetchSemanticsNode())
         assertTrue("Statuses $row under the carrier's page $page", row.top >= page.bottom)
         assertTrue("Statuses $row is 44 tall at least", row.height.value >= 44f - 0.5f)
+        // Counted once as it shows for the parcel, before any tap.
+        assertEquals(listOf("parcel-carrier-statuses-shown"), source.actions.filter { it.startsWith("parcel-carrier-statuses") })
         statuses.performClick()
         compose.waitForIdle()
         val intent = opened()
@@ -351,6 +353,7 @@ class ShipmentIdentityTest {
         open()
         assertEquals(listOf("Open the Chronopost website"), links())
         assertTrue(compose.onAllNodesWithTag(PAGE_CARRIER_STATUSES, useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        assertEquals(emptyList<String>(), source.actions.filter { it.startsWith("parcel-carrier-statuses") })
     }
 
     @Test

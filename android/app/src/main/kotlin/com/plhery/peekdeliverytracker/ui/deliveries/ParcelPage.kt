@@ -350,6 +350,7 @@ private fun PageScroll(state: DeliveriesState, parcel: Parcel, pageId: UUID, fee
                     feedback, { viewport[0] }, Modifier.widthIn(max = FEEDBACK_WIDTH).padding(horizontal = FEEDBACK_SIDE),
                     onHelp = { state.source.action("parcel-carrier-help") },
                     onClaim = { state.source.action("parcel-carrier-claim") },
+                    onClaimShown = { state.source.action("parcel-carrier-claim-shown") },
                 )
             }
             if (frozen) RemoveFromDevice(state, pageId)
@@ -540,7 +541,7 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
             state.source.feedbacks.of(pageId)?.visited(link.name)
         },
         Modifier.testTag(PAGE_IDENTITY),
-        statuses = carrierStatusesLink(parcel, state.source.linkBaseUrl) { state.source.action("parcel-carrier-statuses") },
+        statuses = carrierStatusesLink(parcel, state.source.linkBaseUrl) { state.source.action(it) },
     )
 }
 

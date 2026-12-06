@@ -143,6 +143,8 @@ function source(event: JsonObject): string {
 
 /** A universal provider's rows: their copies of a carrier's scans are providerCopies.ts's. */
 const UNIVERSAL_SOURCE = 'unknown';
+/** The provider a universal row stored without a provider's name stands for in `providerTwins`. */
+const UNNAMED_PROVIDER = ' unnamed';
 
 /**
  * Steps that tell a problem, and the steps beside which such a step is the news: the routine ones, customs and the
@@ -354,11 +356,12 @@ function otherCarrierCopies(
  * only row there, from places that are not apart or of which one names only the country the other's town is in
  * (ParcelsApp names the country of a posting Ship24 places in its town). Each row with the id of the row it is shown
  * under: of those, the one whose place says most, a town before a country before none, then the first stored. Rows in
- * `paired` are in no such group.
+ * `paired` are in no such group. Universal rows stored without a provider's name stand for one more provider (China
+ * Post's scans to the minute, beside 17TRACK's to the second).
  */
 export function providerTwins(events: readonly JsonObject[], paired: ReadonlySet<string> = new Set()): Map<string, string> {
-  const provider = (event: JsonObject) => source(event) === UNIVERSAL_SOURCE && typeof event.universal_provider === 'string'
-    ? event.universal_provider : '';
+  const provider = (event: JsonObject) => source(event) !== UNIVERSAL_SOURCE ? ''
+    : typeof event.universal_provider === 'string' && event.universal_provider ? event.universal_provider : UNNAMED_PROVIDER;
   const minutes = new Map<string, JsonObject[]>();
   for (const event of events) {
     const at = Date.parse(String(event.occurred_at));

@@ -652,6 +652,31 @@ describe('withEventPlaces', () => {
     });
   });
 
+  it('serves a universal row stored without a provider\'s name and a named provider\'s row of that scan as one step', () => {
+    const row = (id: string, provider: string | null, stage: string, occurredAt: string, location: string, description: string) => ({
+      ...event(id, location, occurredAt), stage, description, provider_event_id: `unknown:${id}`,
+      ...provider ? { universal_provider: provider } : {}, stored_at: '2026-11-27T11:16:00Z',
+    });
+    const parcel = {
+      id: 'parcel', carrier: 'china-post', carrier_data: {}, tracking_events: [
+        // China Post's scan to the minute, stored without a provider's name, and 17TRACK's to the second: the town's row
+        // is the step.
+        row('cleared', null, 'customs', '2026-11-07T01:26:00Z', 'China', 'Handed over to customs'),
+        row('cleared-copy', '17TRACK', 'customs', '2026-11-07T01:26:30Z', 'Shenzhen, China', 'Export customs'),
+        // The next minute, or another stage: steps of their own.
+        row('left', null, 'in_transit', '2026-11-07T02:26:00Z', 'China', 'Departed'),
+        row('left-copy', '17TRACK', 'in_transit', '2026-11-07T02:27:10Z', 'Shenzhen, China', 'Departed'),
+        row('flown', null, 'in_transit', '2026-11-07T03:26:00Z', 'China', 'Flown'),
+        row('flown-copy', '17TRACK', 'customs', '2026-11-07T03:26:30Z', 'Shenzhen, China', 'Customs'),
+      ],
+    };
+    const served = (withEventPlaces(parcel) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(Object.fromEntries(served.map(({ id, relay_of }) => [id, relay_of ?? null]))).toEqual({
+      cleared: 'cleared-copy', 'cleared-copy': null,
+      left: null, 'left-copy': null, flown: null, 'flown-copy': null,
+    });
+  });
+
   it('serves a scan that only tells again a step its carrier told before under the copy that has come further', () => {
     const scan = (id: string, source: string, stage: string, occurredAt: string, description: string) => ({
       ...event(id, 'Helsinki', occurredAt), stage, description, provider_event_id: `${source}:${id}`,

@@ -933,7 +933,8 @@ number, which no carrier tracks.
   the same minute and stage when only one instant of it has seconds and no provider has two rows
   in it (ParcelsApp's minute of 17TRACK's second), each its provider's only row there, from places that are not apart or one only the country of the
   other, are served as one step: the others under the row whose place says most
-  (`providerTwins` in `src/server/relayCopies.ts`). A scan La Poste lists twice at one
+  (`providerTwins` in `src/server/relayCopies.ts`). A universal row stored without a provider's name counts as one
+  more provider's (China Post's minute beside 17TRACK's second). A scan La Poste lists twice at one
   instant, as "votre colis" and as "votre Colissimo", is shown once, as the row with a
   place, then the first stored, even when the two were read in different stages, and so are a copying
   carrier's two copies of it (`wordingTwins` in `src/server/scanRepeats.ts`); the later one

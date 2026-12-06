@@ -7836,6 +7836,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Suivi Shipter\u00a0: numéros H3 de Corée du Sud et statuts",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "suivi-jetspeed",
+      "title": "Suivi JETSPEED\u00a0: numéros JSD, statuts et livraison",
+      "name": "JETSPEED",
+      "color": "#ff6600"
+    },
+    {
+      "id": "fsqh",
+      "catalog": "fsqh",
+      "slug": "suivi-foshan-qianhe",
+      "title": "Suivi Foshan Qianhe (FSQH)\u00a0: numéros QH…FS et statuts",
+      "name": "Foshan Qianhe",
+      "color": "#083870"
     }
   ],
   "it": [
@@ -12768,6 +12784,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Seguimiento Shipter: números H3 desde Corea del Sur",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "seguimiento-jetspeed",
+      "title": "Seguimiento JETSPEED: números JSD, estados y entrega",
+      "name": "JETSPEED",
+      "color": "#ff6600"
     },
     {
       "id": "celeritas",
@@ -25062,6 +25086,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "XYL-Ships pakket volgen: NUDE- en XLWL-nummers en statussen",
       "name": "XYL-Ships",
       "color": "#b13c3c"
+    },
+    {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "jetspeed-pakket-volgen",
+      "title": "JETSPEED-pakket volgen: JSD-nummers, statussen, hulp",
+      "name": "JETSPEED",
+      "color": "#ff6600"
+    },
+    {
+      "id": "fsqh",
+      "catalog": "fsqh",
+      "slug": "foshan-qianhe-pakket-volgen",
+      "title": "Foshan Qianhe (FSQH) pakket volgen: QH…FS-nummers en status",
+      "name": "Foshan Qianhe",
+      "color": "#083870"
     }
   ],
   "sv": [
@@ -26146,6 +26186,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "TopYou sporing: TYZR-numre, statusser og levering",
       "name": "TopYou",
       "color": "#045cd7"
+    },
+    {
+      "id": "mayiyinfu",
+      "catalog": "mayiyinfu",
+      "slug": "mayi-yinfu-sporing",
+      "title": "Mayi Yinfu sporing: MY-numre, flyruter og DHL",
+      "name": "Mayi Yinfu",
+      "color": "#000000"
     },
     {
       "id": "jrt",
@@ -31538,6 +31586,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση XYL-Ships: NUDE, XLWL και καταστάσεις",
       "name": "XYL-Ships",
       "color": "#b13c3c"
+    },
+    {
+      "id": "fsqh",
+      "catalog": "fsqh",
+      "slug": "foshan-qianhe-entopismos-dematos",
+      "title": "Foshan Qianhe (FSQH) εντοπισμός: αριθμοί QH…FS, καταστάσεις",
+      "name": "Foshan Qianhe",
+      "color": "#083870"
     }
   ],
   "hr": [

@@ -16072,7 +16072,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm",
+    "helpUrl": "http://yunlianhouyun.com/contact.html"
   },
   "hywl": {
     "displayName": "Huiyi Logistics",
@@ -22652,7 +22653,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm",
+    "helpUrl": "http://mayiyinfu.com.cn/contact.html"
   },
   "cttyex": {
     "displayName": "CTTYEX",
@@ -32983,7 +32985,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://tms.lingdong56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://tms.lingdong56.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://tms.lingdong56.com:8082/trackIndex.htm",
+    "helpUrl": "http://lingdong56.com/lxwm.html"
   },
   "jcex": {
     "displayName": "JCEX",
@@ -34091,7 +34094,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://120.77.149.241:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://120.77.149.241:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://120.77.149.241:8082/trackIndex.htm",
+    "helpUrl": "http://szpy56.com/lxwm/"
   },
   "pin-ag": {
     "displayName": "PIN AG",
@@ -34555,7 +34559,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://193.112.176.17:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://193.112.176.17:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://193.112.176.17:8082/trackIndex.htm",
+    "helpUrl": "http://hyytgz.com/contact.php"
   },
   "quick-rabbit": {
     "displayName": "Quick Rabbit",
@@ -36322,7 +36327,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm",
+    "helpUrl": "http://xinghe-express.cn/contact.html"
   },
   "avis-logistics": {
     "displayName": "Avis Logistics",
@@ -56521,7 +56527,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://xylships.com/"
+    "trackingSearchUrl": "https://xylships.com/",
+    "helpUrl": "https://xylships.com/"
   },
   "baikal-service": {
     "displayName": "Baikal Service",
@@ -57174,7 +57181,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm",
+    "helpUrl": "http://ysdhy.cn/contact.html"
   },
   "memphis-courier": {
     "displayName": "Memphis Courier",
@@ -66295,7 +66303,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://47.111.22.87:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://47.111.22.87:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://47.111.22.87:8082/trackIndex.htm",
+    "helpUrl": "https://finmaship.com/contact/"
   },
   "flow-progressive-logistics": {
     "displayName": "Flow Progressive Logistics",
@@ -66643,7 +66652,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://159.75.210.47:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://159.75.210.47:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://159.75.210.47:8082/trackIndex.htm",
+    "helpUrl": "http://huaexpress.com/index.php?c=category&id=138"
   },
   "ibex-express-bo": {
     "displayName": "IBEX Express",
@@ -69587,7 +69597,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.qlgj168.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://www.qlgj168.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://www.qlgj168.com:8082/trackIndex.htm",
+    "helpUrl": "http://qlgj168.com/kfzx.aspx"
   },
   "coretrails": {
     "displayName": "Coretrails",

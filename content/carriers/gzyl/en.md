@@ -44,7 +44,7 @@ GZYL writes its own steps in English, typos included. In the order a parcel gets
 | `Arrival sorting, distribution center` | At a distribution centre in your country, with its town after the words. | "In transit" |
 | `Leaving the sorting center` | Leaving a sorting centre, with its town. | "In transit" |
 | `Package is on the way` | Moving on in your country, with a town. It doesn't say the parcel is out for delivery. | "In transit" |
-| `Delivered` | The delivery, with the town. It may be a plan, not a scan: see below. | "Delivered", with a note on the fixed schedule, unless Peek holds it back (below) |
+| `Delivered` | The delivery, with the town. It may be a plan, not a scan: see below. | "Delivered", with a note, unless Peek holds it back (below) |
 
 **Through the United States.** A parcel can also show `Los Angeles Processing Center has received it`, with a city in brackets after it: a processing centre in the United States has taken it on its way to its destination. Peek shows "In transit".
 
@@ -68,9 +68,9 @@ Peek found no delivery times from GZYL, and no rules for delivery attempts, pick
 
 **Stuck at customs.** If you're asked for import charges, see [parcels held at customs](guide:customs). In Ireland, since 1 November 2026, an EU handling fee of €2 per distinct item (two identical ones count as one), whatever the parcel's value, comes on top of the duty; if the shop didn't charge both at checkout, the delivery company can ask you for them before it delivers. If the parcel stays there for days, tell the seller.
 
-**GZYL's tracker or a tracking service shows more than Peek.** Peek holds back steps written ahead of the time they show, the `Delivered` that ends GZYL's plan, and steps dated after its last check (below), so the extra steps may be GZYL's plan, not scans. A step GZYL wrote ahead never counts as a scan: it changes no status or expected date and sends no alert. When it has held back steps GZYL wrote ahead, Peek's tracking history opens with one line until the parcel is delivered or returned: "GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." "Show them", after it, lists those steps greyed, newest first, each with the day GZYL gave it ("Predicted for Mon 12 Oct" while that day is ahead, "Written in advance for Mon 12 Oct" once it has passed). If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "GZYL’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller." Go by the delivery estimate the shop gave, and ask the seller once it has passed. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
+**GZYL's tracker or a tracking service shows more than Peek.** Peek holds back steps written ahead of the time they show, the `Delivered` that ends GZYL's plan, and steps dated after its last check (below), so the extra steps may be GZYL's plan, not scans. A step GZYL wrote ahead never counts as a scan: it changes no status or expected date and sends no alert. When it has held back steps GZYL wrote ahead, Peek's tracking history opens with one line until the parcel is delivered or returned: "GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." "Show them", after it, lists those steps greyed, newest first, each with the day GZYL gave it ("Predicted for Mon 12 Oct" while that day is ahead, "Written in advance for Mon 12 Oct" once it has passed). If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL." Go by the delivery estimate the shop gave, and ask the seller once it has passed. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 
-**`Delivered`, but nothing came.** The step may be part of GZYL's plan, not a scan. Unless Swiss Post delivers the parcel, Peek says so under "Delivered": "GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller." Tell the seller the parcel hasn't arrived, and ask which company delivers it and for its number. More in [delivered but not received](guide:delivered-not-received).
+**`Delivered`, but nothing came.** The step may be part of GZYL's plan, not a scan. Unless Swiss Post delivers the parcel, Peek says so under "Delivered": "GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL." Tell the seller the parcel hasn't arrived, and ask which company delivers it and for its number. More in [delivered but not received](guide:delivered-not-received).
 
 **Nothing found.** For a number it doesn't know, GZYL's tracker shows one result with your number under 参考号 (reference) and every other field empty. Peek takes that answer as not found: it shows "Waiting for GZYL", and two days later "Check the tracking number". Compare the number with the seller's message.
 
@@ -102,7 +102,7 @@ Not automatically. `YL`, ten digits and `YQ` is GZYL's layout—Peek names GZYL 
 
 ### Why does GZYL show "Delivered" when nothing arrived?
 
-GZYL often writes much of a parcel's timeline ahead of time and adds `Delivered` on a fixed schedule, not from a local delivery scan. Peek holds back predicted steps and warns that GZYL updates on a fixed schedule—tell the seller nothing arrived and ask which company delivers it.
+GZYL often writes much of a parcel's timeline ahead of time and adds `Delivered` on a fixed schedule, not from a local delivery scan. Peek holds back predicted steps and notes that GZYL shows estimates rather than real scans—tell the seller nothing arrived and ask which company delivers it.
 
 ### Who delivers GZYL parcels in my country?
 

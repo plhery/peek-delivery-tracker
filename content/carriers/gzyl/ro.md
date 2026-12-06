@@ -44,7 +44,7 @@ GZYL își scrie pașii în engleză, cu greșelile de scriere cu tot. Deoarece 
 | `Arrival sorting, distribution center` | La un centru de distribuție din țara ta, cu orașul după text. | „In transit” |
 | `Leaving the sorting center` | Pleacă dintr-un centru de sortare, cu orașul după text. | „In transit” |
 | `Package is on the way` | În drum prin țara ta, cu un oraș. Nu înseamnă că este ieșit cu curierul la livrare. | „In transit” |
-| `Delivered` | Livrare, cu orașul. Poate fi un plan, nu o scanare: vezi mai jos. | „Delivered” cu notă despre programul fix, dacă Peek nu reține pasul (vezi mai jos) |
+| `Delivered` | Livrare, cu orașul. Poate fi un plan, nu o scanare: vezi mai jos. | „Delivered” cu o notă, dacă Peek nu reține pasul (vezi mai jos) |
 
 **Prin Statele Unite.** Poate apărea și `Los Angeles Processing Center has received it` urmat de un oraș în paranteze: un centru de procesare din SUA a preluat coletul în drum spre destinație („In transit”).
 
@@ -70,9 +70,9 @@ Peek nu a găsit termene de livrare de la GZYL și nici reguli despre încercăr
 
 **Blocat la vamă.** Dacă ți se solicită taxe de import, consultă ghidul despre [colete la vamă](guide:customs) (în engleză). Dacă stă acolo mai multe zile, anunță vânzătorul.
 
-**Trackerul GZYL sau alt serviciu arată mai mulți pași decât Peek.** Peek reține pașii scriși înainte de ora pe care o afișează, pasul `Delivered` de la finalul planului GZYL și pașii datați după ultima verificare (vezi mai jos). Un pas scris dinainte nu schimbă statusul și nu trimite notificări. Când Peek reține astfel de pași, istoricul începe până la livrare sau retur cu „GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.”, iar „Show them” îi afișează cu gri și ziua: „Predicted for Mon 12 Oct” cât timp ziua nu a sosit, „Written in advance for Mon 12 Oct” după ce a trecut. Dacă unul dintre acești pași este o livrare a cărei oră a venit și nicio scanare nu arată coletul livrat sau returnat, Peek adaugă sub status: „GZYL’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller.” Urmărește termenul estimat al magazinului și contactează vânzătorul când a trecut. Mai multe în ghidul despre [colete din China](guide:tracking-from-china) (în engleză).
+**Trackerul GZYL sau alt serviciu arată mai mulți pași decât Peek.** Peek reține pașii scriși înainte de ora pe care o afișează, pasul `Delivered` de la finalul planului GZYL și pașii datați după ultima verificare (vezi mai jos). Un pas scris dinainte nu schimbă statusul și nu trimite notificări. Când Peek reține astfel de pași, istoricul începe până la livrare sau retur cu „GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.”, iar „Show them” îi afișează cu gri și ziua: „Predicted for Mon 12 Oct” cât timp ziua nu a sosit, „Written in advance for Mon 12 Oct” după ce a trecut. Dacă unul dintre acești pași este o livrare a cărei oră a venit și nicio scanare nu arată coletul livrat sau returnat, Peek adaugă sub status: „GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL.” Urmărește termenul estimat al magazinului și contactează vânzătorul când a trecut. Mai multe în ghidul despre [colete din China](guide:tracking-from-china) (în engleză).
 
-**`Delivered`, dar nu a venit nimic.** Pasul poate face parte din programul fix al GZYL, nu dintr-o scanare. Cu excepția livrărilor prin Swiss Post, Peek arată sub „Delivered”: „GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller.” Spune-i vânzătorului că nu a ajuns și cere numele și codul curierului local. Mai multe în ghidul despre [livrat, dar neprimit](guide:delivered-not-received) (în engleză).
+**`Delivered`, dar nu a venit nimic.** Pasul poate face parte din programul fix al GZYL, nu dintr-o scanare. Cu excepția livrărilor prin Swiss Post, Peek arată sub „Delivered”: „GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL.” Spune-i vânzătorului că nu a ajuns și cere numele și codul curierului local. Mai multe în ghidul despre [livrat, dar neprimit](guide:delivered-not-received) (în engleză).
 
 **Nimic găsit.** Pentru un cod necunoscut, trackerul GZYL întoarce un rezultat cu codul tău sub `参考号` (referință) și toate celelalte câmpuri goale. Peek afișează „Waiting for GZYL”, iar după două zile „Check the tracking number”. Compară codul cu mesajul vânzătorului.
 
@@ -104,7 +104,7 @@ Nu automat. `YL`, zece cifre și `YQ` este formatul GZYL — Peek identifică im
 
 ### De ce afișează GZYL „Delivered” când nu a sosit nimic?
 
-GZYL scrie adesea dinainte mare parte din traseu și adaugă `Delivered` după un program fix, nu dintr-o scanare locală de livrare. Peek reține pașii programați și avertizează despre programul fix — anunță vânzătorul și cere curierul local.
+GZYL scrie adesea dinainte mare parte din traseu și adaugă `Delivered` după un program fix, nu dintr-o scanare locală de livrare. Peek reține pașii programați și arată că GZYL afișează estimări, nu scanări reale — anunță vânzătorul și cere curierul local.
 
 ### Cine livrează coletele GZYL în România?
 

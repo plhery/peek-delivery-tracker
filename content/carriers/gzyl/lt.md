@@ -44,7 +44,7 @@ GZYL savo etapus rašo angliškai, kartu su pasitaikančiomis rašybos klaidomis
 | `Arrival sorting, distribution center` | Paskirties šalies skirstymo centre, po teksto nurodant miestą. | „In transit“ |
 | `Leaving the sorting center` | Išvyksta iš skirstymo centro, nurodant miestą. | „In transit“ |
 | `Package is on the way` | Juda tavo šalyje, nurodant miestą. Tai nereiškia, kad kurjeris jau veža pristatyti. | „In transit“ |
-| `Delivered` | Pristatymo įrašas su miestu. Tai gali būti planas, o ne skenavimas (žr. žemiau). | „Delivered“ su pastaba apie fiksuotą grafiką, nebent Peek jį sulaiko (žr. žemiau) |
+| `Delivered` | Pristatymo įrašas su miestu. Tai gali būti planas, o ne skenavimas (žr. žemiau). | „Delivered“ su pastaba, nebent Peek jį sulaiko (žr. žemiau) |
 
 **Per Jungtines Valstijas.** Siunta taip pat gali rodyti `Los Angeles Processing Center has received it` su miesto pavadinimu skliaustuose: apdorojimo centras JAV priėmė ją pakeliui į paskirties vietą. Peek rodo „In transit“.
 
@@ -68,9 +68,9 @@ Peek nerado GZYL skelbiamų pristatymo terminų, pristatymo bandymų taisyklių,
 
 **Užstrigo muitinėje.** Jei prašoma sumokėti importo mokesčius, žr. [siuntos, sulaikytos muitinėje](guide:customs) (anglų kalba). Jei siunta muitinėje išbūna kelias dienas be pokyčių, pranešk pardavėjui.
 
-**GZYL svetainė arba kitas sekimo servisas rodo daugiau nei Peek.** Peek sulaiko etapus, įrašytus anksčiau už jų rodomą laiką, GZYL planą užbaigiantį `Delivered` bei įrašus su ateities data pagal paskutinį patikrinimą (žr. žemiau), todėl papildomi įrašai gali būti GZYL planas, o ne tikri skenavimai. Iš anksto GZYL įrašytas etapas niekada nelaikomas skenavimu: jis nekeičia būsenos ar prognozuojamos datos ir nesiunčia pranešimo. Kai Peek sulaiko tokius etapus, sekimo istorija prasideda eilute (iki pristatymo arba grąžinimo): „GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.“ Šalia esantis mygtukas „Show them“ pilkai parodo sulaikytus etapus nuo naujausio, su GZYL nurodyta diena („Predicted for Mon 12 Oct“, kol ta diena dar neatėjo, o jai praėjus „Written in advance for Mon 12 Oct“). Jei vienas iš jų yra pristatymas, kurio laikas jau atėjo, o joks skenavimas nerodo, kad siunta pristatyta ar grąžinta, Peek po būsena prideda: „GZYL’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller.“ Vadovaukis parduotuvės nurodytu pristatymo terminu ir kreipkis į pardavėją jam pasibaigus. Daugiau informacijos — [kodėl sekimas nebeatsinaujina](guide:tracking-not-updating) (anglų kalba).
+**GZYL svetainė arba kitas sekimo servisas rodo daugiau nei Peek.** Peek sulaiko etapus, įrašytus anksčiau už jų rodomą laiką, GZYL planą užbaigiantį `Delivered` bei įrašus su ateities data pagal paskutinį patikrinimą (žr. žemiau), todėl papildomi įrašai gali būti GZYL planas, o ne tikri skenavimai. Iš anksto GZYL įrašytas etapas niekada nelaikomas skenavimu: jis nekeičia būsenos ar prognozuojamos datos ir nesiunčia pranešimo. Kai Peek sulaiko tokius etapus, sekimo istorija prasideda eilute (iki pristatymo arba grąžinimo): „GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.“ Šalia esantis mygtukas „Show them“ pilkai parodo sulaikytus etapus nuo naujausio, su GZYL nurodyta diena („Predicted for Mon 12 Oct“, kol ta diena dar neatėjo, o jai praėjus „Written in advance for Mon 12 Oct“). Jei vienas iš jų yra pristatymas, kurio laikas jau atėjo, o joks skenavimas nerodo, kad siunta pristatyta ar grąžinta, Peek po būsena prideda: „GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL.“ Vadovaukis parduotuvės nurodytu pristatymo terminu ir kreipkis į pardavėją jam pasibaigus. Daugiau informacijos — [kodėl sekimas nebeatsinaujina](guide:tracking-not-updating) (anglų kalba).
 
-**`Delivered`, bet nieko negavai.** Šis etapas gali būti GZYL plano dalis, o ne tikras skenavimas. Jei siuntos nepristato Swiss Post, Peek po „Delivered“ parodo įspėjimą: „GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller.“ Pranešk pardavėjui, kad siunta neatvyko, ir paklausk, kokia įmonė ją pristato bei koks jos numeris. Daugiau žingsnių — [pažymėta kaip pristatyta, bet negauta](guide:delivered-not-received) (anglų kalba).
+**`Delivered`, bet nieko negavai.** Šis etapas gali būti GZYL plano dalis, o ne tikras skenavimas. Jei siuntos nepristato Swiss Post, Peek po „Delivered“ parodo įspėjimą: „GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL.“ Pranešk pardavėjui, kad siunta neatvyko, ir paklausk, kokia įmonė ją pristato bei koks jos numeris. Daugiau žingsnių — [pažymėta kaip pristatyta, bet negauta](guide:delivered-not-received) (anglų kalba).
 
 **Nieko nerasta.** Nežinomam numeriui GZYL sekimo sistema grąžina vieną eilutę su tavo numeriu skiltyje `参考号` (nuoroda), o visi kiti laukai lieka tušti. Peek tokį atsakymą laiko nerastu: rodo „Waiting for GZYL“, o po dviejų dienų — „Check the tracking number“. Palygink numerį su pardavėjo žinute.
 
@@ -102,7 +102,7 @@ Ne automatiškai. `YL`, dešimt skaitmenų ir `YQ` yra GZYL formatas — numeriu
 
 ### Kodėl GZYL rodo „Delivered“, nors siunta neatvyko?
 
-GZYL dažnai surašo didelę dalį siuntos eigos iš anksto ir prideda `Delivered` pagal fiksuotą grafiką, o ne pagal realų vietinio kurjerio skenavimą. Peek sulaiko suplanuotus etapus ir įspėja apie fiksuotą GZYL grafiką — pranešk pardavėjui, kad nieko negavai, ir paklausk, kuri įmonė pristato siuntą.
+GZYL dažnai surašo didelę dalį siuntos eigos iš anksto ir prideda `Delivered` pagal fiksuotą grafiką, o ne pagal realų vietinio kurjerio skenavimą. Peek sulaiko suplanuotus etapus ir pažymi, kad GZYL rodo prognozes, o ne tikrus skenavimus — pranešk pardavėjui, kad nieko negavai, ir paklausk, kuri įmonė pristato siuntą.
 
 ### Kas pristato GZYL siuntas mano šalyje?
 

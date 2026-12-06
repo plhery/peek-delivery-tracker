@@ -44,7 +44,7 @@ GZYL skriver sina steg på engelska, inklusive stavfel. Eftersom Peeks appgräns
 | `Arrival sorting, distribution center` | Vid ett distributionscenter i ditt land, med orten efter texten. | "In transit" |
 | `Leaving the sorting center` | Lämnar ett sorteringscenter, med orten efter texten. | "In transit" |
 | `Package is on the way` | På väg vidare i ditt land, med en ort. Det betyder inte att paketet är ute för utdelning. | "In transit" |
-| `Delivered` | Leveransnotering med orten. Kan vara en plan, inte en skanning: se nedan. | "Delivered", med en notering om fast schema om inte Peek håller tillbaka den (se nedan) |
+| `Delivered` | Leveransnotering med orten. Kan vara en plan, inte en skanning: se nedan. | "Delivered", med en notering, om inte Peek håller tillbaka den (se nedan) |
 
 **Via USA.** Ett paket kan även visa `Los Angeles Processing Center has received it` följt av en stad inom klamrar: ett bearbetningscenter i USA har tagit emot paketet på vägen mot destinationen. Peek visar "In transit".
 
@@ -70,9 +70,9 @@ Peek har inte hittat några leveranstider från GZYL och inga regler om leverans
 
 **Fast i tullen.** Om du ombeds betala importavgifter, se guiden om [paket i tullen](guide:customs) (på engelska). Står paketet still i flera dagar, meddela säljaren.
 
-**GZYL:s spårning eller en annan tjänst visar fler steg än Peek.** Peek håller tillbaka steg skrivna före den tid de visar, `Delivered` som avslutar GZYL:s plan och steg daterade efter senaste kontrollen (se nedan), så de extra stegen kan vara GZYL:s plan och inte skanningar. Ett förprogrammerat steg ändrar aldrig status eller skickar aviseringar. När Peek håller tillbaka förhandssteg öppnas historiken till leverans eller retur med raden "GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.", och "Show them" visar stegen i grått med sin dag: "Predicted for Mon 12 Oct" så länge dagen inte har kommit, "Written in advance for Mon 12 Oct" när den har passerat. Är ett av dem en leverans vars tid har kommit, och ingen skanning säger att paketet levererats eller returnerats, lägger Peek till under statusen: "GZYL’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller." Gå efter butikens uppskattade leveranstid och fråga säljaren när den passerat. Mer i guiden om [paket från Kina](guide:tracking-from-china) (på engelska).
+**GZYL:s spårning eller en annan tjänst visar fler steg än Peek.** Peek håller tillbaka steg skrivna före den tid de visar, `Delivered` som avslutar GZYL:s plan och steg daterade efter senaste kontrollen (se nedan), så de extra stegen kan vara GZYL:s plan och inte skanningar. Ett förprogrammerat steg ändrar aldrig status eller skickar aviseringar. När Peek håller tillbaka förhandssteg öppnas historiken till leverans eller retur med raden "GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.", och "Show them" visar stegen i grått med sin dag: "Predicted for Mon 12 Oct" så länge dagen inte har kommit, "Written in advance for Mon 12 Oct" när den har passerat. Är ett av dem en leverans vars tid har kommit, och ingen skanning säger att paketet levererats eller returnerats, lägger Peek till under statusen: "GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL." Gå efter butikens uppskattade leveranstid och fråga säljaren när den passerat. Mer i guiden om [paket från Kina](guide:tracking-from-china) (på engelska).
 
-**`Delivered`, men inget har kommit.** Steget kan vara del av GZYL:s fasta plan, inte en skanning. Om inte Swiss Post levererar visar Peek under "Delivered": "GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller." Berätta för säljaren att inget kommit och fråga vilket företag som levererar och under vilket nummer. Mer i guiden om [levererat men inte mottaget](guide:delivered-not-received) (på engelska).
+**`Delivered`, men inget har kommit.** Steget kan vara del av GZYL:s fasta plan, inte en skanning. Om inte Swiss Post levererar visar Peek under "Delivered": "GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL." Berätta för säljaren att inget kommit och fråga vilket företag som levererar och under vilket nummer. Mer i guiden om [levererat men inte mottaget](guide:delivered-not-received) (på engelska).
 
 **Inget hittades.** För ett okänt nummer visar GZYL:s spårning ett resultat med ditt nummer under `参考号` (referens) och alla andra fält tomma. Peek tolkar svaret som ej funnet: det visar "Waiting for GZYL" och två dagar senare "Check the tracking number". Jämför numret tecken för tecken med säljarens meddelande.
 
@@ -104,7 +104,7 @@ Inte automatiskt. `YL`, tio siffror och `YQ` är GZYL:s format — Peek väljer 
 
 ### Varför visar GZYL "Delivered" när inget paket har kommit?
 
-GZYL skriver ofta stora delar av resan i förväg och lägger till `Delivered` enligt fast schema snarare än från en lokal leveransskanning. Peek håller tillbaka förhandssteg och varnar om det fasta schemat — meddela säljaren att inget kommit och fråga vilket företag som levererar.
+GZYL skriver ofta stora delar av resan i förväg och lägger till `Delivered` enligt fast schema snarare än från en lokal leveransskanning. Peek håller tillbaka förhandssteg och påpekar att GZYL visar uppskattningar snarare än riktiga skanningar — meddela säljaren att inget kommit och fråga vilket företag som levererar.
 
 ### Vem levererar GZYL-paket i Sverige?
 

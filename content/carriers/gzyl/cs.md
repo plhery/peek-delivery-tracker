@@ -44,7 +44,7 @@ GZYL píše své kroky v angličtině včetně překlepů. Protože rozhraní Pe
 | `Arrival sorting, distribution center` | V distribučním centru v tvé zemi, s městem za textem. | „In transit“ |
 | `Leaving the sorting center` | Opouští třídicí centrum, s městem za textem. | „In transit“ |
 | `Package is on the way` | Pokračuje po cílové zemi, s městem. Neznamená to rozvoz kurýrem. | „In transit“ |
-| `Delivered` | Doručení s městem. Může jít o plán, nikoli sken: viz níže. | „Delivered“ s poznámkou o pevném rozvrhu, pokud Peek krok nezadrží (viz níže) |
+| `Delivered` | Doručení s městem. Může jít o plán, nikoli sken: viz níže. | „Delivered“ s poznámkou, pokud Peek krok nezadrží (viz níže) |
 
 **Přes USA.** Může se objevit i `Los Angeles Processing Center has received it` s městem v závorkách: zpracovatelské centrum v USA přijalo zásilku cestou do cíle („In transit“).
 
@@ -70,9 +70,9 @@ Peek nenašel od GZYL žádné dodací lhůty ani pravidla pro pokusy o doručen
 
 **Zaseknuto na celnici.** Pokud po tobě požadují dovozní poplatky, podívej se na průvodce [balíky na celnici](guide:customs) (anglicky). Stojí-li zásilka několik dní, napiš prodejci.
 
-**Tracker GZYL nebo jiná služba ukazuje víc kroků než Peek.** Peek zadržuje kroky zapsané před časem, který ukazují, závěrečné `Delivered` plánu GZYL i kroky datované po poslední kontrole (viz níže). Předem zapsaný krok nemění stav ani neposílá upozornění. Když Peek takové kroky zadrží, historie do doručení či vrácení začíná větou „GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.“ a „Show them“ je ukáže šedě s datem („Predicted for Mon 12 Oct“, dokud je ten den před námi, a „Written in advance for Mon 12 Oct“, když už minul). Je-li mezi nimi doručení, jehož čas nastal, a žádný sken neříká, že byl balík doručen nebo vrácen, přidá Peek pod stav „GZYL’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller.“ Řiď se odhadem obchodu a zeptej se prodejce, až uplyne. Více v průvodci [balíky z Číny](guide:tracking-from-china) (anglicky).
+**Tracker GZYL nebo jiná služba ukazuje víc kroků než Peek.** Peek zadržuje kroky zapsané před časem, který ukazují, závěrečné `Delivered` plánu GZYL i kroky datované po poslední kontrole (viz níže). Předem zapsaný krok nemění stav ani neposílá upozornění. Když Peek takové kroky zadrží, historie do doručení či vrácení začíná větou „GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.“ a „Show them“ je ukáže šedě s datem („Predicted for Mon 12 Oct“, dokud je ten den před námi, a „Written in advance for Mon 12 Oct“, když už minul). Je-li mezi nimi doručení, jehož čas nastal, a žádný sken neříká, že byl balík doručen nebo vrácen, přidá Peek pod stav „GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL.“ Řiď se odhadem obchodu a zeptej se prodejce, až uplyne. Více v průvodci [balíky z Číny](guide:tracking-from-china) (anglicky).
 
-**`Delivered`, ale nic nepřišlo.** Krok může být součástí pevného plánu GZYL, ne skenem. Pokud nedoručuje Swiss Post, Peek pod „Delivered“ vypíše: „GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller.“ Napiš prodejci a vyžádej si název i číslo místního dopravce. Více v průvodci [doručeno, ale nedorazilo](guide:delivered-not-received) (anglicky).
+**`Delivered`, ale nic nepřišlo.** Krok může být součástí pevného plánu GZYL, ne skenem. Pokud nedoručuje Swiss Post, Peek pod „Delivered“ vypíše: „GZYL shows estimates rather than real scans. If you have any questions, contact the seller or GZYL.“ Napiš prodejci a vyžádej si název i číslo místního dopravce. Více v průvodci [doručeno, ale nedorazilo](guide:delivered-not-received) (anglicky).
 
 **Nic nenalezeno.** Pro neznámé číslo ukáže tracker GZYL jeden výsledek s tvým číslem pod `参考号` (reference) a ostatními poli prázdnými. Peek zobrazí „Waiting for GZYL“ a po dvou dnech „Check the tracking number“. Porovnej číslo se zprávou prodejce.
 
@@ -104,7 +104,7 @@ Ne automaticky. `YL`, deset číslic a `YQ` je formát GZYL — Peek okamžitě 
 
 ### Proč GZYL hlásí „Delivered“, když nic nedorazilo?
 
-GZYL často zapisuje velkou část trasy předem a přidává `Delivered` podle pevného rozvrhu, nikoli na základě místního skenu doručení. Peek předem zapsané kroky zadržuje a upozorňuje na pevný rozvrh — napiš prodejci a zjisti místního dopravce.
+GZYL často zapisuje velkou část trasy předem a přidává `Delivered` podle pevného rozvrhu, nikoli na základě místního skenu doručení. Peek předem zapsané kroky zadržuje a upozorňuje, že GZYL ukazuje odhady, ne skutečné skeny — napiš prodejci a zjisti místního dopravce.
 
 ### Kdo doručuje zásilky GZYL v Česku?
 

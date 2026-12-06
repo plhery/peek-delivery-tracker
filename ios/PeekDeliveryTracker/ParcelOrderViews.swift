@@ -1,9 +1,84 @@
 import SwiftUI
 
+/// A card drawn as a parcel's is, for what has no tracking number yet: an order, or a parcel a shop has yet to ship.
+/// It has the parcel card's room, edge and colours, its mark where the carrier's stands and its name and status line;
+/// `trailing` takes the date's place. A press anywhere opens its page, out of the card as a parcel's opens. It cannot be
+/// swiped or archived. VoiceOver reads the mark (when `spokenMark`), the name and the status as one button, and
+/// `trailing` on its own after it.
+struct PendingParcelCard<Mark: View, Trailing: View>: View {
+    let id: UUID
+    let identity: CarrierVisualIdentity
+    let transition: Namespace.ID
+    /// The card shown beside the list.
+    var selected = false
+    let name: String
+    var noted = false
+    let status: String
+    /// The mark is part of what VoiceOver reads, as a carrier's name is on a parcel's card.
+    var spokenMark = true
+    let onOpen: () -> Void
+    @ViewBuilder let mark: Mark
+    @ViewBuilder let trailing: Trailing
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    mark.fixedSize().accessibilityHidden(true)
+                    Spacer(minLength: 0)
+                    trailing.fixedSize()
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    mark.accessibilityHidden(true)
+                    trailing
+                }
+            }
+            .padding(.bottom, 3)
+            .accessibilityElement(children: .contain)
+            // Read after the name and status.
+            .accessibilitySortPriority(-1)
+            VStack(alignment: .leading, spacing: 5) {
+                ParcelNoteMark.name(name, noted: noted, tint: identity.ink)
+                    .font(.headline.weight(.semibold))
+                    .noteMarkLabel(name, noted: noted, localizer: localizer)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(status)
+                    .font(.caption)
+                    .foregroundStyle(identity.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(spoken))
+            .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+            .accessibilityAction { onOpen() }
+        }
+        .parcelCardRoom()
+        .parcelCardFace(surface: identity.surface, selected: selected)
+        .matchedTransitionSource(id: id, in: transition)
+        // A press as a parcel's card takes one that cannot be archived.
+        .contentShape(Rectangle())
+        .onTapGesture(perform: onOpen)
+        .accessibilityElement(children: .contain)
+    }
+
+    private var spoken: String {
+        let named = ParcelNoteMark.spokenName(name, noted: noted, snippet: nil, localizer: localizer)
+        return (spokenMark ? [identity.fullName, named, status] : [named, status]).joined(separator: ", ")
+    }
+}
+
 /// The orders the reader keeps before they have a tracking number, after the parcels on their way and the waits for
-/// shops: a card each, as the web's `OrderCards` draws them. Nothing while the first read of the list is on its way.
+/// shops: a card each, drawn as a parcel's, as the web's `OrderCards` draws them. Nothing while the first read of the
+/// list is on its way.
 struct OrderCards: View {
-    /// Opens Add to give the order its number.
+    let transition: Namespace.ID
+    /// The page shown beside the list.
+    var selected: UUID?
+    let onOpen: (ParcelOrder) -> Void
+    /// Opens the order's page with its number field ready to type in.
     let onAddNumber: (ParcelOrder) -> Void
 
     @EnvironmentObject private var store: ParcelStore
@@ -12,207 +87,487 @@ struct OrderCards: View {
     var body: some View {
         let orders = store.orders
         if !orders.isEmpty, !(store.loading && store.parcels.isEmpty) {
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(orders) { order in
-                    OrderCard(
-                        order: order,
-                        onAddNumber: { onAddNumber(order) },
-                        onChange: { label, note in try await store.changeOrder(order.id, label: label, note: note) },
-                        onRemove: { Task { await store.removeOrder(order.id) } }
-                    )
+            ForEach(orders) { order in
+                OrderCard(order: order, transition: transition, selected: selected == order.id,
+                          onOpen: { onOpen(order) }, onAddNumber: { onAddNumber(order) })
                     .transition(.opacity.combined(with: .scale(scale: 0.97)))
-                }
             }
             .animation(reduceMotion ? nil : .snappy(duration: 0.32), value: orders.map(\.id))
         }
     }
 }
 
-/// An order without a tracking number yet: drawn like a parcel still to come, with a dashed edge and no fill. It says
-/// calmly that it waits for a number and offers to add it; Edit turns the card into a small form that renames it,
-/// changes its note or removes it. The card opens no page of its own.
+extension CarrierVisualIdentity {
+    /// An order's card and page: the neutral colours of a parcel whose carrier is unknown, and "Order" in the
+    /// carrier's place.
+    @MainActor static func order(localizer: Localizer) -> CarrierVisualIdentity {
+        CarrierVisualIdentity(neutral: localizer.text("order.mark"))
+    }
+}
+
+/// An order without a tracking number yet, as a parcel's card: the awaited mark and "Order", "+ Add number" in the
+/// date's place, its name with the note mark when it has a note, and "Waiting for a tracking number".
 struct OrderCard: View {
     let order: ParcelOrder
+    let transition: Namespace.ID
+    var selected = false
+    let onOpen: () -> Void
     let onAddNumber: () -> Void
-    let onChange: (_ label: String, _ note: String?) async throws -> Void
-    let onRemove: () -> Void
 
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        let identity = CarrierVisualIdentity.order(localizer: localizer)
+        PendingParcelCard(
+            id: order.id, identity: identity, transition: transition, selected: selected, name: order.label,
+            noted: order.note?.nonEmpty != nil, status: localizer.text("order.status"), spokenMark: false, onOpen: onOpen
+        ) {
+            AwaitedFleetMark(identity: identity)
+        } trailing: {
+            // In the date's slot, set as the date is.
+            Button(action: onAddNumber) {
+                HStack(spacing: 3) {
+                    Image(systemName: "plus").font(.caption2.weight(.semibold))
+                    Text(localizer.text("order.addShort"))
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(identity.brand)
+                .contentShape(Rectangle().inset(by: -10))
+            }
+            .buttonStyle(TactileButtonStyle())
+            .accessibilityLabel(localizer.text("order.addNumber"))
+            .accessibilityIdentifier("deliveries.order.addNumber")
+        }
+        .accessibilityIdentifier("deliveries.order")
+    }
+}
+
+/// An order's page, built from a parcel's: its card in the order's neutral colours, with the awaited mark, the name to
+/// rename and the empty track; under it, where a parcel shows its number, a field to give the order its number; the
+/// note; and when it was kept. The ••• menu renames it, writes its note or removes it. A number Add would save as it
+/// stands is added to the order at once, and the page closes on the new parcel; anything more opens Add with the text.
+struct OrderPage: View {
+    let orderID: UUID
+    let transition: Namespace.ID
+    /// The page stands beside the list rather than over it.
+    let besideList: Bool
+    /// The number field takes the keyboard as the page opens: "Add number" opened it.
+    var focusesNumber = false
+    /// Back to the list, off it or from beside it.
+    let leave: () -> Void
+    /// The number was added: the order became this parcel.
+    let added: (UUID) -> Void
+    /// Add is needed for the text typed, on this order.
+    let needsAdd: (ParcelOrder, String) -> Void
+
+    @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var edit: ParcelOrderEdit?
-    @State private var saving = false
-    @State private var errorMessage: String?
-    @FocusState private var nameFocused: Bool
+    @State private var number = ""
+    @State private var adding = false
+    @State private var problem: String?
+    @State private var renaming = false
+    @State private var editedName = ""
+    @State private var editingNote = false
+    @State private var changeFailed = false
+    @FocusState private var numberFocused: Bool
 
-    private static let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+    private var order: ParcelOrder? { store.orders.first { $0.id == orderID } }
 
     var body: some View {
-        Group {
-            if edit != nil { form } else { card }
+        ParcelPageFrame(id: orderID, transition: transition, title: localizer.text("order.details"), besideList: besideList) {
+            if let order {
+                hero(order)
+                numberRow
+                Divider().overlay(Brand.separator)
+                if let note = order.note?.nonEmpty {
+                    ParcelNoteCard(text: note, files: [], fileURL: { _ in nil }, edit: { editingNote = true }, open: { _ in })
+                }
+                if let kept = DateParser.date(order.createdAt) {
+                    Text(localizer.text("order.added", ["date": localizer.shortDate(kept)]))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Brand.secondaryText)
+                }
+            }
         }
-        .padding(.vertical, 13)
-        .padding(.horizontal, 15)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay { Self.shape.strokeBorder(Brand.separator, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4])) }
-        .contentShape(Self.shape)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("deliveries.order")
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: edit != nil)
-    }
-
-    private var card: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(order.label)
-                    .font(.headline.weight(.semibold))
-                    .foregroundStyle(Brand.ink)
-                if let note = order.note, !note.isEmpty {
-                    Text(note)
-                        .font(.subheadline)
-                        .foregroundStyle(Brand.inkSoft)
-                        .lineLimit(2)
-                }
-                HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Image(systemName: "hourglass").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
-                    Text(localizer.text("order.status")).foregroundStyle(Brand.ink)
-                }
-                .font(.caption)
-                .padding(.top, 2)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            HStack(spacing: 0) {
-                Spacer(minLength: 0)
-                action(localizer.text("order.edit"), color: Brand.inkSoft, weight: .regular, id: "deliveries.order.edit") {
-                    errorMessage = nil
-                    edit = ParcelOrderEdit(order)
-                    nameFocused = true
-                }
-                action(localizer.text("order.addNumber"), color: ExperimentalPalette.delivered, weight: .semibold,
-                       id: "deliveries.order.addNumber", action: onAddNumber)
-            }
-            // The words stay where the web puts them, at the card's end; the buttons' room goes round them.
-            .padding(.trailing, -10)
-            .padding(.vertical, -8)
-        }
-    }
-
-    private var form: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            field(localizer.text("design.parcelTitle"), optional: false) {
-                TextField(placeholder: localizer.text("design.parcelTitle"), text: binding(\.label))
-                    .drawnField()
-                    .focused($nameFocused)
-                    .submitLabel(.done)
-                    .onSubmit(save)
-                    .accessibilityIdentifier("deliveries.order.name")
-            }
-            field(localizer.text("order.note"), optional: true) {
-                TextField(placeholder: localizer.text("order.note"), text: binding(\.note), axis: .vertical)
-                    .drawnField()
-                    .lineLimit(2...6)
-                    .accessibilityIdentifier("deliveries.order.note")
-            }
-            if let errorMessage {
-                HStack(alignment: .top, spacing: 8) {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red).accessibilityHidden(true)
-                    Text(errorMessage).fixedSize(horizontal: false, vertical: true)
-                }
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Brand.ink)
-                .accessibilityElement(children: .combine)
-            }
-            HStack(spacing: 0) {
-                action(localizer.text("order.remove"), color: Brand.inkSoft, weight: .regular, id: "deliveries.order.remove") {
-                    edit = nil
-                    onRemove()
-                }
-                .padding(.leading, -10)
-                Spacer(minLength: 8)
-                action(localizer.text("common.cancel"), color: Brand.inkSoft, weight: .regular, id: "deliveries.order.cancel") {
-                    edit = nil
-                    errorMessage = nil
-                }
-                Button(action: save) {
-                    HStack(spacing: 6) {
-                        if saving { ProgressView().controlSize(.small) }
-                        Text(localizer.text("order.save"))
+        .toolbar {
+            if let order {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Section {
+                            Button(localizer.text("order.rename"), systemImage: "pencil") {
+                                editedName = order.label
+                                renaming = true
+                            }
+                            Button(localizer.text(order.note?.nonEmpty == nil ? "note.add" : "note.edit"),
+                                   systemImage: "note.text") { editingNote = true }
+                        }
+                        Section {
+                            Button(localizer.text("order.removeFromList"), systemImage: "trash", role: .destructive) {
+                                remove(order)
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
                     }
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ExperimentalPalette.delivered)
-                    .padding(.horizontal, 10)
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
+                    .accessibilityLabel(localizer.text("order.actions"))
+                    .accessibilityIdentifier("order.actions")
+                    #if os(macOS)
+                    .menuIndicator(.hidden)
+                    #endif
+                }
+            }
+        }
+        .parcelRenameAlert(isPresented: $renaming, name: $editedName, title: localizer.text("order.rename")) { name in
+            guard let order, !name.isEmpty else { return }
+            change(order, label: name, note: order.note)
+        }
+        .sheet(isPresented: $editingNote) {
+            if let order {
+                OrderNoteSheet(order: order) { note in
+                    try await store.changeOrder(order.id, label: order.label, note: note)
+                }
+                .environmentObject(localizer)
+            }
+        }
+        .alert(localizer.text("native.errorTitle"), isPresented: $changeFailed) {
+            Button(localizer.text("common.close"), role: .cancel) {}
+        } message: {
+            Text(localizer.text("order.failed"))
+        }
+        // Gone from the list, its number added or the order removed, the page goes with it.
+        .onChange(of: order == nil) { _, gone in if gone, !adding { leave() } }
+        .task {
+            guard focusesNumber else { return }
+            // Once the page has come in: a field asked for during the zoom doesn't take the keyboard, so it is asked
+            // again until it does.
+            for _ in 0..<6 {
+                try? await Task.sleep(for: .milliseconds(350))
+                if Task.isCancelled || numberFocused { break }
+                numberFocused = true
+            }
+        }
+    }
+
+    private func hero(_ order: ParcelOrder) -> some View {
+        let identity = CarrierVisualIdentity.order(localizer: localizer)
+        return VStack(alignment: .leading, spacing: 16) {
+            AwaitedFleetMark(identity: identity)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Button {
+                    editedName = order.label
+                    renaming = true
+                } label: {
+                    Text(order.label)
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(Brand.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityHint(localizer.text("order.rename"))
+                Text(localizer.text("order.status"))
+                    .font(.subheadline)
+                    .foregroundStyle(identity.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            ExperimentalJourneyRail(stage: nil, tint: identity.ink.opacity(0.45), compact: true, empty: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .parcelPageCard(identity.surface)
+    }
+
+    /// "Tracking number", and the field with its one button: Paste while it is empty, Add once it holds text.
+    private var numberRow: some View {
+        let typed = !number.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(localizer.text("detail.trackingNumber"))
+                .font(.caption2)
+                .foregroundStyle(Brand.secondaryText)
+                .accessibilityHidden(true)
+            HStack(spacing: 8) {
+                // What is typed is set in the monospaced face; the placeholder is not.
+                TextField(text: $number, prompt: Text(localizer.text("order.numberPlaceholder")).font(.body)
+                    .foregroundStyle(Brand.secondaryText)) {
+                    Text(localizer.text("detail.trackingNumber"))
+                }
+                .drawnField()
+                .font(.body.monospaced())
+                .accessibilityLabel(localizer.text("detail.trackingNumber"))
+                .foregroundStyle(Brand.ink)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .focused($numberFocused)
+                .onSubmit(add)
+                .onChange(of: number) { _, _ in problem = nil }
+                .accessibilityIdentifier("order.number")
+                Button(action: typed ? add : paste) {
+                    HStack(spacing: 5) {
+                        if adding {
+                            ProgressView().controlSize(.small).tint(Brand.onAccent)
+                        } else if !typed {
+                            Image(systemName: "doc.on.clipboard").font(.footnote.weight(.semibold))
+                        }
+                        Text(localizer.text(typed ? "order.add" : "add.paste"))
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Brand.onAccent)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 40)
+                    .background(Brand.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .fixedSize()
                 }
                 .buttonStyle(TactileButtonStyle())
-                .opacity(edit?.canSave == true ? 1 : 0.45)
-                .disabled(edit?.canSave != true || saving)
-                .padding(.trailing, -10)
-                .accessibilityIdentifier("deliveries.order.save")
+                .disabled(adding)
+                .accessibilityIdentifier(typed ? "order.add" : "order.paste")
             }
-            .padding(.vertical, -8)
+            .padding(.leading, 14)
+            .padding(.trailing, 6)
+            .padding(.vertical, 6)
+            .frame(minHeight: 50)
+            .background(Brand.yellowSoft.opacity(0.55), in: shape)
+            .overlay(shape.strokeBorder(ExperimentalPalette.ochre.opacity(numberFocused ? 0.8 : 0.45), lineWidth: 1))
+            .contentShape(shape)
+            .onTapGesture { numberFocused = true }
+            if let problem {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+                    Text(problem).fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.footnote)
+                .foregroundStyle(Brand.warning)
+                .accessibilityElement(children: .combine)
+                .onAppear { AccessibilityNotification.Announcement(problem).post() }
+            }
         }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: typed)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: problem)
+    }
+
+    private func paste() {
+        DeliveryAnalytics.shared.action("parcel-paste")
+        guard let value = Clipboard.string?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else {
+            problem = localizer.text("add.pasteFailed")
+            return
+        }
+        problem = nil
+        number = value
+        numberFocused = true
+    }
+
+    /// Adds the number at once when Add would save it as it stands; otherwise Add opens on the order with the text.
+    private func add() {
+        guard let order, !adding else { return }
+        let text = number.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        switch OrderNumberEntry.reading(text, demo: store.isDemo) {
+        case .sheet:
+            numberFocused = false
+            needsAdd(order, text)
+        case .direct(let trackingNumber, let carrier, let trackingURL):
+            numberFocused = false
+            adding = true
+            problem = nil
+            Task {
+                do {
+                    let parcel = try await store.add(
+                        trackingNumber: trackingNumber, label: order.label, carrier: carrier, trackingURL: trackingURL,
+                        dpdPostcode: nil, orderID: order.id
+                    )
+                    added(parcel.id)
+                } catch where error.isCancellation {
+                } catch {
+                    problem = localizer.errorMessage(error)
+                }
+                adding = false
+            }
+        }
+    }
+
+    private func change(_ order: ParcelOrder, label: String, note: String?) {
+        Task {
+            do { try await store.changeOrder(order.id, label: label, note: note) }
+            catch where error.isCancellation {}
+            catch { changeFailed = true }
+        }
+    }
+
+    /// Removes the order at once, asking nothing, and closes the page.
+    private func remove(_ order: ParcelOrder) {
+        Task { await store.removeOrder(order.id) }
+        leave()
+    }
+}
+
+/// An order's note, text alone: the parcel note sheet's heading, field and buttons, without files. An emptied note is
+/// deleted.
+struct OrderNoteSheet: View {
+    let order: ParcelOrder
+    let save: (_ note: String?) async throws -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: String
+    @State private var saving = false
+    @State private var failed = false
+    @State private var contentHeight: CGFloat = 420
+    @State private var detent = PresentationDetent.large
+    @FocusState private var writing: Bool
+
+    init(order: ParcelOrder, save: @escaping (_ note: String?) async throws -> Void) {
+        self.order = order
+        self.save = save
+        _draft = State(initialValue: order.note ?? "")
+    }
+
+    private var existing: Bool { order.note?.nonEmpty != nil }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                heading
+                field
+                if failed {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+                        Text(localizer.text("note.failed")).fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(Brand.warning)
+                    .padding(12)
+                    .background(Brand.warningSoft.opacity(0.6), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .onAppear { AccessibilityNotification.Announcement(localizer.text("note.failed")).post() }
+                }
+                saveButton
+                if existing { deleteButton }
+            }
+            .padding(.horizontal, 22)
+            .padding(.top, 24)
+            .padding(.bottom, 18)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollDismissesKeyboard(.interactively)
+        .sheetGround()
+        .tint(Brand.ink)
+        .environment(\.locale, localizer.language.locale)
+        .fittedSheet(height: contentHeight, detent: $detent)
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Brand.sheet)
+        .interactiveDismissDisabled(saving)
+        .onChange(of: draft) { _, typed in
+            if typed.count > ParcelOrders.noteLimit { draft = String(typed.prefix(ParcelOrders.noteLimit)) }
+            failed = false
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(350))
+            writing = true
+        }
+    }
+
+    private var heading: some View {
+        HStack(alignment: .top, spacing: 16) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(order.label)
+                    .font(.footnote)
+                    .foregroundStyle(Brand.secondaryText)
+                    .lineLimit(2)
+                Text(localizer.text("note.title"))
+                    .font(.title2.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button { dismiss() } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 13, weight: .semibold))
+                    .frame(width: 36, height: 36)
+                    .background(Brand.sheetButton, in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut(.cancelAction)
+            .disabled(saving)
+            .accessibilityLabel(localizer.text("common.close"))
+        }
+    }
+
+    private var field: some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return TextField(text: $draft, prompt: Text(localizer.text("note.placeholder")).foregroundStyle(Brand.secondaryText),
+                         axis: .vertical) {
+            Text(localizer.text("note.fieldNamed", ["name": order.label]))
+        }
+        .drawnField()
+        .font(.body)
+        .lineLimit(5...14)
+        .focused($writing)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .frame(minHeight: 130, alignment: .topLeading)
+        .background(Brand.raised, in: shape)
+        .overlay(shape.strokeBorder(writing ? ExperimentalPalette.ochre : Brand.sheetLine(0.6), lineWidth: writing ? 1.5 : 1))
+        .contentShape(shape)
+        .onTapGesture { writing = true }
+        .accessibilityIdentifier("order.note")
+    }
+
+    private var saveButton: some View {
+        Button { send(draft) } label: {
+            HStack(spacing: 9) {
+                if saving { ProgressView().tint(Brand.onAccent) }
+                Text(localizer.text("note.save")).multilineTextAlignment(.center)
+            }
+            .font(.headline)
+            .foregroundStyle(Brand.onAccent)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 13)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background(Brand.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(TactileButtonStyle())
+        .keyboardShortcut(.return, modifiers: .command)
+        .disabled(saving)
+        .accessibilityIdentifier("order.note.save")
+    }
+
+    private var deleteButton: some View {
+        Button(role: .destructive) { send("") } label: {
+            Text(localizer.text("note.delete"))
+                .font(.body.weight(.medium))
+                .foregroundStyle(Brand.warning)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
         .disabled(saving)
     }
 
-    private func field(_ title: String, optional: Bool, @ViewBuilder input: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(title).font(.subheadline.weight(.medium))
-                if optional { Text(localizer.text("add.optional")).font(.caption).foregroundStyle(Brand.secondaryText) }
-            }
-            .foregroundStyle(Brand.ink)
-            .accessibilityHidden(true)
-            input()
-                .font(.body)
-                .accessibilityLabel(title)
-                .padding(12)
-                .background(Brand.raised, in: RoundedRectangle(cornerRadius: 12))
-                .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.sheetLine(0.3), lineWidth: 1) }
-        }
-    }
-
-    private func binding(_ path: WritableKeyPath<ParcelOrderEdit, String>) -> Binding<String> {
-        Binding(
-            get: { edit?[keyPath: path] ?? "" },
-            set: { value in
-                guard var current = edit else { return }
-                current[keyPath: path] = value
-                current.limit()
-                edit = current
-            }
-        )
-    }
-
-    private func action(_ title: String, color: Color, weight: Font.Weight, id: String,
-                        action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.footnote.weight(weight))
-                .foregroundStyle(color)
-                .multilineTextAlignment(.trailing)
-                .padding(.horizontal, 10)
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(TactileButtonStyle())
-        .accessibilityIdentifier(id)
-    }
-
-    private func save() {
-        guard let edit, edit.canSave, !saving else { return }
-        let change = edit.change
+    private func send(_ text: String) {
+        guard !saving else { return }
+        var edit = ParcelOrderEdit(order)
+        edit.note = text
+        edit.limit()
         saving = true
-        errorMessage = nil
+        failed = false
         Task {
             do {
-                try await onChange(change.label, change.note)
-                self.edit = nil
+                try await save(edit.change.note)
+                dismiss()
             } catch where error.isCancellation {
             } catch {
-                errorMessage = localizer.errorMessage(error, fallback: "order.failed")
+                failed = true
             }
             saving = false
         }

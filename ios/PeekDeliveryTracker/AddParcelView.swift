@@ -326,8 +326,6 @@ struct AddParcelView: View {
                 }
                 .onChange(of: label) { _, value in
                     if value.count > 80 { label = String(value.prefix(80)) }
-                    // A name typed answers "a number or a name".
-                    if keepingOrder { errorMessage = nil }
                 }
                 .padding(14)
                 .background(Brand.raised, in: RoundedRectangle(cornerRadius: 14))
@@ -335,14 +333,6 @@ struct AddParcelView: View {
                     RoundedRectangle(cornerRadius: 14)
                         .strokeBorder(focusedField == .label ? ExperimentalPalette.ochre : Brand.sheetLine(0.3), lineWidth: 1)
                 }
-                .accessibilityHint(keepingOrder ? localizer.text("order.hint") : "")
-            if keepingOrder {
-                Text(localizer.text("order.hint"))
-                    .font(.caption)
-                    .foregroundStyle(Brand.secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityHidden(true)
-            }
         }
         .foregroundStyle(Brand.ink)
     }
@@ -499,10 +489,19 @@ struct AddParcelView: View {
         .transition(.opacity)
     }
 
+    /// "Tracking number or link", and "Optional" beside it where a name alone keeps an order.
     private var trackingLabel: some View {
-        Text(localizer.text("add.tracking"))
-            .font(.subheadline.weight(.medium))
-            .fixedSize(horizontal: false, vertical: true)
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(localizer.text("add.tracking"))
+                .font(.subheadline.weight(.medium))
+                .fixedSize(horizontal: false, vertical: true)
+            if ParcelOrders.numberOptional(keepsOrders: store.keepsOrders, addingNumberTo: orderForNumber) {
+                Text(localizer.text("add.optional"))
+                    .font(.caption)
+                    .foregroundStyle(Brand.secondaryText)
+                    .fixedSize()
+            }
+        }
     }
 
     private var captureActions: some View {
@@ -981,14 +980,15 @@ struct AddParcelView: View {
     private var addButton: some View {
         // Signed in, a shop's link that named no parcel yet is waited for: the button says for which shop.
         let waits = waitForShop
-        // For an account, with no number typed, the name alone keeps an order to add the number of later.
+        // For an account, with no number typed, the name alone keeps an order to add the number of later. The button
+        // still says "Add parcel": it is off while both fields are empty.
         let keeps = keepingOrder
+        let ready = waits || ParcelOrders.canAdd(keepsOrders: store.keepsOrders, addingNumberTo: orderForNumber,
+                                                 label: label, input: trackingInput, canSave: canSave)
         return Button(action: waits ? waitForShopToShip : keeps ? keepOrder : save) {
             HStack(spacing: 10) {
                 if saving { ProgressView().tint(Brand.onAccent) }
-                if keeps, !trimmedLabel.isEmpty {
-                    Text(localizer.text("order.keep"))
-                } else if waits {
+                if waits {
                     Text(ShopLinkNoticeText.waitAction(shopLinkReading, localizer: localizer))
                 } else if saving {
                     Text(localizer.text("add.adding"))
@@ -1008,7 +1008,7 @@ struct AddParcelView: View {
             .frame(maxWidth: .infinity, minHeight: 50)
             .padding(.horizontal, 16)
             .background(Brand.accent, in: RoundedRectangle(cornerRadius: 14))
-            .opacity(canSave || saving || waits || keeps ? 1 : 0.45)
+            .opacity(ready || saving ? 1 : 0.45)
             .contentTransition(.opacity)
         }
         .buttonStyle(TactileButtonStyle())
@@ -1016,8 +1016,8 @@ struct AddParcelView: View {
         .accessibilityIdentifier("addParcel.save")
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: canSave)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: waits)
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: keeps)
-        .disabled(waits || keeps ? saving : !canSave || saving)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: ready)
+        .disabled(!ready || saving)
     }
 
     private var cleanedInput: String {
@@ -1517,15 +1517,10 @@ struct AddParcelView: View {
         }
     }
 
-    /// Keeps an order under the name typed and closes: its card shows on the list. Without a name, asks for a number
-    /// or a name.
+    /// Keeps an order under the name typed and closes: its card shows on the list. Without a name there is nothing to
+    /// keep, and the button is off.
     private func keepOrder() {
-        guard keepingOrder, !saving else { return }
-        guard !trimmedLabel.isEmpty else {
-            errorMessage = localizer.text("order.needsName")
-            focusedField = .tracking
-            return
-        }
+        guard keepingOrder, !saving, !trimmedLabel.isEmpty else { return }
         focusedField = nil
         saving = true
         errorMessage = nil

@@ -1406,6 +1406,43 @@ private struct ParcelNotificationBell: View {
     }
 }
 
+/// The parcel page's ground, column and bar, for the page of what is not a parcel yet: an order waiting for its number,
+/// a parcel a shop has yet to ship. It opens out of its card as a parcel's page does, over the list or beside it.
+struct ParcelPageFrame<Content: View>: View {
+    let id: UUID
+    let transition: Namespace.ID
+    let title: String
+    /// The bar names the page; a parcel's page leaves that to its card.
+    var showsTitle = true
+    /// The page stands beside the list, where the tabs stay at hand.
+    let besideList: Bool
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        let page = ZStack {
+            ExperimentalBackdrop()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) { content }
+                    .padding(18)
+                    .background(Brand.paper, in: RoundedRectangle(cornerRadius: 26))
+                    .padding(.horizontal, 16)
+                    .frame(maxWidth: 640)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 10)
+                    .padding(.bottom, 36)
+            }
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .softTopEdge()
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationTransition(.zoom(sourceID: id, in: transition))
+        .toolbar(besideList ? .automatic : .hidden, for: .tabBar)
+        if showsTitle { page } else { page.toolbar(removing: .title) }
+    }
+}
+
 /// A parcel's menu, a line between its groups: the page's •••, and its card's in the deliveries.
 struct ParcelMenuButtons: View {
     let items: [[ParcelMenuItem]]
@@ -1444,9 +1481,18 @@ enum TrackingNumberCopy {
 }
 
 extension View {
-    /// Asks for a parcel's new name, starting from `name`; `save` gets it trimmed, at most 80 characters.
-    func parcelRenameAlert(isPresented: Binding<Bool>, name: Binding<String>, save: @escaping (String) -> Void) -> some View {
-        modifier(ParcelRenameAlert(isPresented: isPresented, name: name, save: save))
+    /// Asks for a parcel's new name, starting from `name`; `save` gets it trimmed, at most 80 characters. An order's
+    /// asks under its own `title`.
+    func parcelRenameAlert(isPresented: Binding<Bool>, name: Binding<String>, title: String? = nil,
+                           save: @escaping (String) -> Void) -> some View {
+        modifier(ParcelRenameAlert(isPresented: isPresented, name: name, title: title, save: save))
+    }
+
+    /// The parcel page's card: its room, its lit edge and its carrier's colour.
+    func parcelPageCard(_ surface: Color) -> some View {
+        padding(18)
+            .cardEdge(RoundedRectangle(cornerRadius: 18))
+            .background(surface, in: RoundedRectangle(cornerRadius: 18))
     }
 
     /// Asks before a parcel is deleted for good.
@@ -1458,12 +1504,13 @@ extension View {
 private struct ParcelRenameAlert: ViewModifier {
     @Binding var isPresented: Bool
     @Binding var name: String
+    let title: String?
     let save: (String) -> Void
 
     @EnvironmentObject private var localizer: Localizer
 
     func body(content: Content) -> some View {
-        content.alert(localizer.text("detail.editTitle"), isPresented: $isPresented) {
+        content.alert(title ?? localizer.text("detail.editTitle"), isPresented: $isPresented) {
             TextField(localizer.text("common.parcel"), text: $name)
             Button(localizer.text("common.cancel"), role: .cancel) {}
             Button(localizer.text("detail.saveTitle")) {

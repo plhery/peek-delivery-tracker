@@ -300,12 +300,14 @@ struct ExperimentalJourneyRail: View {
     let stage: TrackingStage?
     let tint: Color
     var compact = false
+    /// Nothing has started: every step is empty, as for an order no carrier has yet.
+    var empty = false
 
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let current = max(0, min(stage?.metadata.progress ?? 0, TrackingStage.core.count - 1))
+        let current = empty ? -1 : max(0, min(stage?.metadata.progress ?? 0, TrackingStage.core.count - 1))
 
         HStack(spacing: compact ? 4 : 5) {
             ForEach(Array(TrackingStage.core.enumerated()), id: \.offset) { index, _ in
@@ -317,6 +319,7 @@ struct ExperimentalJourneyRail: View {
         .frame(height: 3)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.24), value: current)
         .accessibilityElement(children: .ignore)
+        .accessibilityHidden(empty)
         .accessibilityLabel(localizer.text("native.deliveryProgress"))
         .accessibilityValue(
             localizer.text("progress.step", [
@@ -407,6 +410,11 @@ struct CarrierBrandAssets: Decodable {
     }
 
     struct Truck: Decodable { let decals: [String: [DecalShape]] }
+    /// A shop platform that holds an order before a carrier does, drawn as a carrier is: its colour and its livery.
+    struct Platform: Decodable {
+        let color: String
+        let decal: String
+    }
     let defaultColor: String
     let fallbackColor: String
     let properties: [String]
@@ -415,6 +423,7 @@ struct CarrierBrandAssets: Decodable {
     let families: [String: String]
     let palettes: [String: [String: String]]
     let decals: [String: String]
+    let platforms: [String: Platform]
     let truck: Truck
 
     static let shared: CarrierBrandAssets = {
@@ -469,13 +478,39 @@ struct CarrierVisualIdentity {
 
     init(id: String, carrier: CarrierDefinition) {
         let assets = CarrierBrandAssets.shared
-        family = assets.families[id] ?? id
-        fullName = carrier.displayName
-        name = ["dhl": "DHL", "gls": "GLS", "ups": "UPS"][family] ?? carrier.displayName
-        decal = assets.decals[id] ?? "default"
-        colors = assets.derivation.map { step in
-            assets.palettes[id]?[step.property] ?? Self.derived(carrier.color, step)
+        let family = assets.families[id] ?? id
+        self.init(family: family, name: ["dhl": "DHL", "gls": "GLS", "ups": "UPS"][family] ?? carrier.displayName,
+                  fullName: carrier.displayName, decal: assets.decals[id] ?? "default",
+                  colors: assets.derivation.map { step in assets.palettes[id]?[step.property] ?? Self.derived(carrier.color, step) })
+    }
+
+    /// Something no carrier has yet, named `name`: the neutral colours a parcel of an unknown carrier takes, and the
+    /// plain truck.
+    init(neutral name: String) {
+        self.init(color: Self.defaultCarrierColor, family: "", name: name, decal: "default")
+    }
+
+    /// A shop platform holding a parcel its shop has yet to ship, drawn as a carrier is, from its colour and its livery
+    /// (`platforms` in `Resources/Brand.json`). A platform the brand doesn't know is drawn neutral, with the plain truck.
+    init(platform: String, name: String) {
+        if let brand = CarrierBrandAssets.shared.platforms[platform] {
+            self.init(color: brand.color, family: platform, name: name, decal: brand.decal)
+        } else {
+            self.init(neutral: name)
         }
+    }
+
+    private init(color: String, family: String, name: String, decal: String) {
+        self.init(family: family, name: name, fullName: name, decal: decal,
+                  colors: CarrierBrandAssets.shared.derivation.map { Self.derived(color, $0) })
+    }
+
+    private init(family: String, name: String, fullName: String, decal: String, colors: [String]) {
+        self.family = family
+        self.name = name
+        self.fullName = fullName
+        self.decal = decal
+        self.colors = colors
         edgeInDark = Color(hex: Self.litEdge(colors[6], on: colors[1], edge: colors[7]))
     }
 
@@ -696,5 +731,57 @@ struct CarrierFleetMark: View {
         .foregroundStyle(identity.brand)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(identity.fullName)
+    }
+}
+
+/// The mark of an order no carrier has yet, where a carrier's mark stands: the truck's outline alone, dashed in the
+/// card's brand colour as something still to come, its wheels rings on the card's surface, and a word in the carrier's
+/// place, as the web's `AwaitedMark` draws it.
+struct AwaitedFleetMark: View {
+    let identity: CarrierVisualIdentity
+
+    var body: some View {
+        HStack(spacing: 7) {
+            AwaitedTruck(identity: identity)
+            Text(identity.name)
+                .font(.caption.weight(.bold))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(identity.brand)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(identity.fullName)
+    }
+}
+
+/// The truck's body, cab and wheels from `CarrierTruckGeometry`, stroked 1 pt wide in dashes, at the size of
+/// `CarrierTruckMark`.
+struct AwaitedTruck: View {
+    let identity: CarrierVisualIdentity
+
+    static let dash: [CGFloat] = [2.1, 1.5]
+
+    var body: some View {
+        Canvas { context, size in
+            let truck = CarrierTruckGeometry.self
+            let scale = CGAffineTransform(scaleX: size.width / truck.viewBox.width, y: size.height / truck.viewBox.height)
+            let style = StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round, dash: Self.dash)
+            let ink = GraphicsContext.Shading.color(identity.brand)
+            let body = Path(roundedRect: truck.body, cornerRadius: truck.bodyCornerRadius).applying(scale)
+            context.stroke(body, with: ink, style: style)
+            let cab = Path { path in
+                path.addLines(truck.cab)
+                path.closeSubpath()
+            }.applying(scale)
+            context.stroke(cab, with: ink, style: style)
+            for center in truck.wheelCenters {
+                let radius = truck.tireRadius
+                let wheel = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
+                    .applying(scale)
+                context.fill(wheel, with: .color(identity.surface))
+                context.stroke(wheel, with: ink, style: style)
+            }
+        }
+        .frame(width: 27, height: 18)
+        .accessibilityHidden(true)
     }
 }

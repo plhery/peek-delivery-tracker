@@ -1,7 +1,8 @@
 import XCTest
 @testable import PeekDeliveryTracker
 
-/// Orders without a tracking number: when Add keeps one, what a card's edit sends, and the store's reads, keeps,
+/// Orders without a tracking number: when Add keeps one, its button, what an order's page adds at once, the cards'
+/// colours, what a change sends, and the store's reads, keeps,
 /// changes, removals and the number that turns an order into a parcel, as the web's tests
 /// (src/components/orders/Orders.test.tsx, src/server/parcelOrdersRoute.test.ts) have them.
 @MainActor
@@ -47,6 +48,76 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertFalse(ParcelOrders.keepsOrder(keepsOrders: false, addingNumberTo: nil, input: ""))
         // Adding an order's number asks for the number.
         XCTAssertFalse(ParcelOrders.keepsOrder(keepsOrders: true, addingNumberTo: Self.order(Self.first, label: "Desk lamp"), input: ""))
+    }
+
+    /// Where a name alone keeps an order, the number is optional too, and Add is off only while both fields are empty.
+    /// Everywhere else, Add waits for a number it can save, as before.
+    func testAddsButtonWaitsForANameOrANumberWhereANameAloneKeepsAnOrder() {
+        let order = Self.order(Self.first, label: "Desk lamp")
+        XCTAssertTrue(ParcelOrders.numberOptional(keepsOrders: true, addingNumberTo: nil))
+        XCTAssertFalse(ParcelOrders.numberOptional(keepsOrders: false, addingNumberTo: nil), "A guest or the demo")
+        XCTAssertFalse(ParcelOrders.numberOptional(keepsOrders: true, addingNumberTo: order), "Adding an order's number")
+
+        func canAdd(keeps: Bool = true, adding: ParcelOrder? = nil, label: String, input: String, canSave: Bool) -> Bool {
+            ParcelOrders.canAdd(keepsOrders: keeps, addingNumberTo: adding, label: label, input: input, canSave: canSave)
+        }
+        XCTAssertFalse(canAdd(label: "", input: "", canSave: false), "Both fields empty")
+        XCTAssertFalse(canAdd(label: "  ", input: " \n", canSave: false), "Only spaces")
+        XCTAssertTrue(canAdd(label: "Desk lamp", input: "", canSave: false), "A name alone keeps an order")
+        XCTAssertTrue(canAdd(label: "", input: "1Z999AA10123456784", canSave: true), "A number Add can save")
+        XCTAssertFalse(canAdd(label: "Desk lamp", input: "204617", canSave: false), "A number typed must be one Add can save")
+        // A guest, the demo, and an order's number: the number is required.
+        XCTAssertFalse(canAdd(keeps: false, label: "Desk lamp", input: "", canSave: false))
+        XCTAssertFalse(canAdd(adding: order, label: "Desk lamp", input: "", canSave: false))
+        XCTAssertTrue(canAdd(adding: order, label: "Desk lamp", input: "1Z999AA10123456784", canSave: true))
+    }
+
+    /// An order's page adds a number at once when Add would save it as it stands; anything more opens Add with the text.
+    func testAnOrdersPageAddsANumberAtOnceOnlyWhenAddWouldSaveItAsItStands() {
+        let ups = OrderNumberEntry.direct(trackingNumber: "1Z999AA10123456784", carrier: .ups, trackingURL: nil)
+        XCTAssertEqual(OrderNumberEntry.reading("1Z999AA10123456784", demo: false), ups)
+        XCTAssertEqual(OrderNumberEntry.reading("  1Z999AA10123456784 \n", demo: false), ups)
+        for text in [
+            "", "   ",
+            // Two numbers to choose between.
+            "1Z999AA10123456784 and 1ZDEMO202600000001",
+            // A pickup code, and a placeholder.
+            "204617", "1234567890",
+            // Amazon's numbers need the account's own page.
+            "TBA999999999980", "FR0000000001",
+            // A carrier asking for the delivery postcode.
+            "3SABCD1234567",
+            // A shop's link names no number.
+            "https://shop.example/orders/track",
+        ] {
+            XCTAssertEqual(OrderNumberEntry.reading(text, demo: false), .sheet, text)
+        }
+        // The demo looks nothing up, and takes a placeholder as it is.
+        XCTAssertNotEqual(OrderNumberEntry.reading("1234567890", demo: true), .sheet)
+    }
+
+    /// An order's card takes the neutral colours of a parcel no carrier is known for, a shop wait's its platform's, and
+    /// a platform the brand doesn't know is drawn neutral with the plain truck.
+    func testAnOrdersCardIsNeutralAndAShopWaitsTakesItsPlatformsColours() {
+        let order = CarrierVisualIdentity.order(localizer: english)
+        XCTAssertEqual(order.name, "Order")
+        XCTAssertEqual(order.decal, "default")
+        let neutral = CarrierVisualIdentity(neutral: "Order")
+        XCTAssertEqual(order.colors, neutral.colors)
+        XCTAssertEqual(neutral.colors.count, CarrierBrandAssets.shared.derivation.count)
+
+        let wait = ShopWait.demo()
+        let platform = CarrierVisualIdentity.of(wait)
+        XCTAssertEqual(platform.name, "parcelLab")
+        XCTAssertEqual(platform.decal, "parcellab")
+        XCTAssertEqual(platform.family, "parcellab")
+        XCTAssertNotEqual(platform.colors, neutral.colors)
+        XCTAssertEqual(CarrierBrandAssets.shared.platforms["parcellab"]?.color.lowercased(), "#000c41")
+
+        let unknown = CarrierVisualIdentity(platform: "shop-platform-to-come", name: "Somewhere")
+        XCTAssertEqual(unknown.name, "Somewhere")
+        XCTAssertEqual(unknown.decal, "default")
+        XCTAssertEqual(unknown.colors, neutral.colors)
     }
 
     func testAnEditSavesATrimmedNameAndSendsABlankNoteAsNull() throws {

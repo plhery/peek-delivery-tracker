@@ -324,6 +324,10 @@ private struct DeliveryListView: View {
     @State private var sharedDraft: SharedParcelDraft?
     /// The order Add gives its number to, when it was opened from the order's card.
     @State private var numberFor: ParcelOrder?
+    /// The pages of orders and shop waits opened from their cards, which the navigation knows only by their ids.
+    @State private var pendingPages: [UUID: PendingPage] = [:]
+    /// The order whose page opens with its number field ready to type in.
+    @State private var focusingNumber: UUID?
     @State private var scanning = false
     @State private var toast: ListToast?
     @State private var actionError: String?
@@ -711,7 +715,57 @@ private struct DeliveryListView: View {
         .safeAreaInset(edge: .bottom, spacing: 8) { bottomControls }
     }
 
-    private func page(_ parcelID: UUID, release: (() -> Void)? = nil) -> some View {
+    @ViewBuilder private func page(_ parcelID: UUID, release: (() -> Void)? = nil) -> some View {
+        switch pendingPages[parcelID] {
+        case .order:
+            OrderPage(
+                orderID: parcelID, transition: parcelTransition, besideList: release != nil,
+                focusesNumber: focusingNumber == parcelID,
+                leave: { leavePending(parcelID, release: release) },
+                added: { addedToOrder($0, from: parcelID, release: release) },
+                needsAdd: { order, text in
+                    sharedDraft = SharedParcelDraft(label: order.label, trackingInput: text)
+                    numberFor = order
+                    showingAdd = true
+                }
+            )
+        case .shopWait:
+            ShopWaitPage(waitID: parcelID, transition: parcelTransition, besideList: release != nil,
+                         leave: { leavePending(parcelID, release: release) })
+        case nil:
+            parcelPage(parcelID, release: release)
+        }
+    }
+
+    /// Opens the page of an order or a shop wait, as a parcel's opens.
+    private func open(_ id: UUID, as page: PendingPage) {
+        pendingPages[id] = page
+        navigation.open(id)
+    }
+
+    /// Back from an order's or a wait's page: beside the list, to the first card; over it, to the list.
+    private func leavePending(_ id: UUID, release: (() -> Void)?) {
+        if let release { release() } else if navigation.shown == id { navigation.path = [] }
+    }
+
+    /// An order's number added on its page: the page closes and the new parcel shows, as after Add.
+    private func addedToOrder(_ parcelID: UUID, from orderID: UUID, release: (() -> Void)?) {
+        if !visibleParcels.contains(where: { $0.id == parcelID }) { clearFilters() }
+        if release != nil {
+            navigation.open(parcelID)
+        } else {
+            if navigation.shown == orderID { navigation.path = [] }
+            revealParcelID = parcelID
+        }
+    }
+
+    /// The order or wait shown beside the list, whose card the ring goes round.
+    private var selectedPending: UUID? {
+        guard windowArrangement == .sideBySide, let shown = navigation.shown, pendingPages[shown] != nil else { return nil }
+        return shown
+    }
+
+    private func parcelPage(_ parcelID: UUID, release: (() -> Void)? = nil) -> some View {
         ParcelDetailView(parcelID: parcelID, transition: parcelTransition,
                          sample: parcelID == FirstOpenJourney.parcelID ? sample : nil, release: release,
                          covering: $pageCovered, listFree: isSelected && !listCovered, chosen: navigation.chosen == parcelID,
@@ -908,11 +962,16 @@ private struct DeliveryListView: View {
                         if let nextParcel = layout.next { nextCard(nextParcel, leaving: leaving) }
                         ForEach(layout.attention) { parcel in card(parcel, flagged: true, leaving: leaving) }
                         ForEach(layout.remaining) { parcel in card(parcel, flagged: false, leaving: leaving) }
-                        ShopWaitCards()
-                        OrderCards { order in
-                            sharedDraft = nil
-                            numberFor = order
-                            showingAdd = true
+                        // Then what has no number yet: the waits for shops, then the orders, each opening a page of its own.
+                        ShopWaitCards(transition: parcelTransition, selected: selectedPending) { wait in
+                            open(wait.id, as: .shopWait)
+                        }
+                        OrderCards(transition: parcelTransition, selected: selectedPending) { order in
+                            focusingNumber = nil
+                            open(order.id, as: .order)
+                        } onAddNumber: { order in
+                            focusingNumber = order.id
+                            open(order.id, as: .order)
                         }
                     }
                     // Someone following parcels without an account is offered one, quietly, and may hide it after a while.
@@ -2187,10 +2246,7 @@ private struct ExperimentalParcelPassCard: View {
             }
             .padding(.trailing, clearance)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 13)
-        .padding(.horizontal, 15)
-        .frame(minHeight: 102)
+        .parcelCardRoom()
         .background(alignment: .trailing) {
             if drawsRoute, let atlas {
                 GeometryReader { proxy in
@@ -2202,13 +2258,7 @@ private struct ExperimentalParcelPassCard: View {
                 .transition(.opacity)
             }
         }
-        .cardEdge(RoundedRectangle(cornerRadius: 16))
-        .background {
-            RoundedRectangle(cornerRadius: 16).fill(Brand.paper)
-                .overlay { RoundedRectangle(cornerRadius: 16).fill(identity.surface.opacity(past ? 0.35 : 1)) }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-        .overlay { SelectedCardRing(shape: RoundedRectangle(cornerRadius: 16), shown: selected) }
+        .parcelCardFace(surface: identity.surface.opacity(past ? 0.35 : 1), selected: selected)
         .modifier(DeliveredPress(arrived: arrived, dip: 1.022, wait: 0.01))
         .task(id: placed) {
             guard placed, atlas == nil else { return }
@@ -2275,8 +2325,30 @@ private struct NewUpdateSaidFirst: ViewModifier {
     }
 }
 
+extension View {
+    /// A parcel card's room: its padding and least height, which the cards of orders and shop waits keep too.
+    func parcelCardRoom() -> some View {
+        frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 13)
+            .padding(.horizontal, 15)
+            .frame(minHeight: 102)
+    }
+
+    /// A parcel card's face: its lit edge, its colour on the paper, its corners, and the ring of the one shown beside
+    /// the list.
+    func parcelCardFace(surface: Color, selected: Bool) -> some View {
+        cardEdge(RoundedRectangle(cornerRadius: 16))
+            .background {
+                RoundedRectangle(cornerRadius: 16).fill(Brand.paper)
+                    .overlay { RoundedRectangle(cornerRadius: 16).fill(surface) }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay { SelectedCardRing(shape: RoundedRectangle(cornerRadius: 16), shown: selected) }
+    }
+}
+
 /// The ring around the card of the parcel shown beside the list.
-private struct SelectedCardRing<Ring: InsettableShape>: View {
+struct SelectedCardRing<Ring: InsettableShape>: View {
     let shape: Ring
     let shown: Bool
 

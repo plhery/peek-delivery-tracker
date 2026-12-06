@@ -1367,6 +1367,7 @@
   "feedback.reason.other": "Autre chose",
   "feedback.reason.notReceived": "Je ne l’ai pas reçu",
   "feedback.missing.delivered": "{{carrier}} indique qu’il a été livré. Regarde chez tes voisins, dans ta boîte aux lettres ou à l’accueil. Toujours rien ? Contacte {{carrier}} et le vendeur.",
+  "feedback.missing.claim": "Réclamations auprès de {{carrier}}",
   "feedback.missing.writtenAhead": "{{carrier}} inscrit ces étapes à l’avance : ce ne sont pas de vrais scans. Demande au vendeur où se trouve ton colis.",
   "feedback.missing.inTransit": "{{carrier}} ne l’a pas encore livré. S’il est en retard, contacte le vendeur ou {{carrier}}.",
   "feedback.missing.noted": "Merci, c’est noté.",

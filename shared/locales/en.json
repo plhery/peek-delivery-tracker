@@ -1367,6 +1367,7 @@
   "feedback.reason.other": "Something else",
   "feedback.reason.notReceived": "I haven’t received it",
   "feedback.missing.delivered": "{{carrier}} says it was delivered. Check with your neighbours, your mailbox or reception. Still nothing? Contact {{carrier}} and ask the seller.",
+  "feedback.missing.claim": "Claims and complaints at {{carrier}}",
   "feedback.missing.writtenAhead": "{{carrier}} writes these steps in advance, so they aren’t real scans. Ask the seller where your parcel is.",
   "feedback.missing.inTransit": "{{carrier}} hasn’t delivered it yet. If it’s late, ask the seller or contact {{carrier}}.",
   "feedback.missing.noted": "Thanks, noted.",

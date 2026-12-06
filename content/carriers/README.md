@@ -20,7 +20,12 @@ name it among the carrier's languages.
   `{ "id", "catalog", "name", "languages" }`. `catalog` is the carrier's id in Universal
   Parcel Scraper's catalog, which gives the page its colour; `name` is the name the page
   uses; `languages` always holds `en`, and may hold the app's other languages and those
-  with pages alone.
+  with pages alone. A carrier with its own page for claims or complaints also has `claim`,
+  that page's https address, which one of its pages must cite in its sources. A parcel its
+  reader says was delivered but never came links it, in the apps and on the site
+  ([`src/generated/carrierClaims.ts`](../../src/generated/carrierClaims.ts), and
+  `carrierPages` in `/api/carriers`). The [Carrier links](../../.github/workflows/carrier-links.yml)
+  workflow asks each one weekly and fails when one is gone; replace it here and in its page's sources.
 - Each id is a folder with one file per listed language, and no other.
 
 After adding or changing a page, run `npm run guides`. It checks every file and rewrites

@@ -201,6 +201,11 @@ test('the carriers’ list names each once, by an id, under a carrier of the scr
   }
 });
 
+test('a carrier’s claim page is an https address one of its pages cites', () => {
+  refusesCarriers(({ index, first, list }) => list([{ ...first, claim: 'http://claims.example/' }, ...index.slice(1)]), /claim "http:\/\/claims\.example\/" is not an https address/);
+  refusesCarriers(({ index, first, list }) => list([{ ...first, claim: 'https://claims.example/' }, ...index.slice(1)]), /claim https:\/\/claims\.example\/ is cited in none of its pages' sources/);
+});
+
 test('a page the list names is there, and nothing it does not name is', () => {
   refusesCarriers(({ first: carrier, file }) => rmSync(file(carrier.id, 'en')), /en\.md is missing: index\.json lists/);
   const unlisted = ['de', 'fr', 'it', 'es', 'pt', 'pl'].find((locale) => !carrierIndex()[0].languages.includes(locale));

@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiParcelFeedbackRequest } from '../../generated/apiContract';
+import { GuidePagesProvider } from '../../guides/GuidePagesContext';
+import { CARRIER_CLAIM_PAGES } from '../../generated/carrierClaims';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback, type FeedbackSubject } from './Feedback';
 import type { FeedbackMemory, FeedbackNotes } from './feedbackModel';
 
@@ -135,6 +137,28 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     expect(within(bubble()).getByText('Thanks, noted.')).toBeVisible();
     expect(within(bubble()).getByText(/^UPS says it was delivered/)).toBeVisible();
     expect(mocks.track).toHaveBeenCalledTimes(1);
+  });
+
+  it('links the claim page of the first carrier whose page cites one, where the site serves the carriers’ pages', async () => {
+    const user = userEvent.setup();
+    const missing: FeedbackSubject['missing'] = { page: 'delivered', carrier: 'Colis Privé',
+      claimants: [{ id: 'no-such-carrier', name: 'Nobody' }, { id: 'colis-prive', name: 'Colis Privé' }] };
+    const subject: FeedbackSubject = { kind: 'found', scan: SCAN, carrier: 'Colis Privé', notes: memoryNotes(), send: vi.fn(async () => undefined), missing };
+    const served = render(<GuidePagesProvider on><Page {...subject} /></GuidePagesProvider>);
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
+    const claim = await within(bubble()).findByRole('link', { name: 'Claims and complaints at Colis Privé' });
+    expect(claim).toHaveAttribute('href', CARRIER_CLAIM_PAGES['colis-prive'].url);
+    expect(claim).toHaveAttribute('target', '_blank');
+    await user.click(claim);
+    expect(mocks.track).toHaveBeenCalledWith('parcel-carrier-claim');
+    served.unmount();
+
+    render(<GuidePagesProvider on={false}><Page {...subject} /></GuidePagesProvider>);
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
+    await act(async () => { await import('../../generated/carrierClaims'); });
+    expect(within(bubble()).queryByRole('link', { name: /^Claims and complaints/ })).toBeNull();
   });
 
   it('words the next step for steps written in advance and for a parcel on its way, with no link where the carrier has no help page', async () => {

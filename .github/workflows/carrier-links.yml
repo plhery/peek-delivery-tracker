@@ -1,0 +1,23 @@
+name: Carrier links
+
+# The carriers' claim pages that a parcel links (content/carriers/index.json), checked weekly: a page that is gone
+# fails the run (scripts/check-claim-links.mjs).
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26
+      - name: Check the claim pages
+        run: node scripts/check-claim-links.mjs

@@ -1367,6 +1367,7 @@
   "feedback.reason.other": "Щось інше",
   "feedback.reason.notReceived": "Посилки в мене немає",
   "feedback.missing.delivered": "За даними {{carrier}}, її доставлено. Запитайте сусідів, перевірте поштову скриньку чи рецепцію. Досі нічого? Зверніться до {{carrier}} і запитайте продавця.",
+  "feedback.missing.claim": "Претензії та скарги до {{carrier}}",
   "feedback.missing.writtenAhead": "{{carrier}} записує ці кроки наперед, тож це не справжні відмітки. Запитайте продавця, де ваша посилка.",
   "feedback.missing.inTransit": "За даними {{carrier}}, її ще не доставлено. Якщо вона запізнюється, запитайте продавця або зверніться до {{carrier}}.",
   "feedback.missing.noted": "Дякуємо, взяли до уваги.",

@@ -572,6 +572,24 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertNil(row.missing)
     }
 
+    /// A parcel a scan says delivered that never came links its carrier's own page for a claim or complaint, where the
+    /// site serves the carriers' pages and that carrier's page cites one.
+    func testADeliveredParcelLinksItsCarriersClaimPage() throws {
+        let bundled = try XCTUnwrap(Bundle.main.url(forResource: "CarrierCatalog", withExtension: "json"))
+        var served = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: bundled)) as? [String: Any])
+        served["guidePages"] = true
+        served["carrierPages"] = ["dhl": ["page": "dhl", "statuses": ["en"], "claim": "https://claims.example/dhl"]]
+        let catalog = try CarrierCatalog(data: JSONSerialization.data(withJSONObject: served))
+        let step = ParcelFeedbackMissingStep.of(parcel(stage: .delivered), carrier: "DHL", language: .en, catalog: catalog)
+        XCTAssertEqual(step.claim?.url.absoluteString, "https://claims.example/dhl")
+        XCTAssertEqual(step.claim?.name, catalog.info(for: .dhl, language: .en).displayName)
+        XCTAssertNil(ParcelFeedbackMissingStep.of(parcel(stage: .inTransit), carrier: "DHL", language: .en, catalog: catalog).claim)
+        XCTAssertNil(ParcelFeedbackMissingStep.of(parcel(carrier: .glsDe, stage: .delivered), carrier: "GLS", language: .en, catalog: catalog).claim)
+        served["guidePages"] = false
+        let off = try CarrierCatalog(data: JSONSerialization.data(withJSONObject: served))
+        XCTAssertNil(ParcelFeedbackMissingStep.of(parcel(stage: .delivered), carrier: "DHL", language: .en, catalog: off).claim)
+    }
+
     func testANoteThatCouldNotBeSentKeepsItsSheetOpen() async {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }

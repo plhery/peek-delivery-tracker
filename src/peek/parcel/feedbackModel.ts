@@ -45,6 +45,11 @@ export interface MissingStep {
   carrier: string;
   /** The help page of the carrier that has the parcel, else of the one it is filed under. */
   help?: { carrier: string; href: string };
+  /**
+   * For a parcel a scan says delivered, the carriers whose own page for a claim or complaint the step links, the first
+   * that has one (`useCarrierClaim`): the carrier that has the parcel, then the one it is filed under.
+   */
+  claimants?: { id: string; name: string }[];
 }
 
 /**
@@ -58,10 +63,14 @@ export function missingStep(parcel: ParcelWithEvents, stage: Stage | null | unde
   const help = helper?.helpUrl ? { carrier: helper.name, href: localizedCarrierUrl(helper.id, helper.helpUrl, locale) } : undefined;
   const written = scheduledDelivery(parcel, stage) || writtenDelivery(parcel, stage) || (stage !== 'delivered' && !!parcel.writtenAheadBy);
   const writer = written && parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : null;
+  const page = written ? 'written_ahead' : stage === 'delivered' ? 'delivered' : 'in_transit';
+  const claimants = [active, displayed].filter((candidate, index, all) => all.findIndex(({ id }) => id === candidate.id) === index)
+    .map(({ id, name }) => ({ id, name }));
   return {
-    page: written ? 'written_ahead' : stage === 'delivered' ? 'delivered' : 'in_transit',
+    page,
     carrier: writer ?? help?.carrier ?? displayed.name,
     ...help ? { help } : {},
+    ...page === 'delivered' ? { claimants } : {},
   };
 }
 

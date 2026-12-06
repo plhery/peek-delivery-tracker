@@ -151,8 +151,8 @@ struct ParcelFeedbackQuestionView: View {
     }
 
     /// What to do about a parcel that hasn't come, in the words that fit what the page says (`feedback.missing.*`);
-    /// under it, 16 apart where they fit, the carrier's help page when it has one and the way to add a note, or the
-    /// thanks once the note went.
+    /// under it, 16 apart where they fit, the carrier's help page when it has one, its page for a claim or complaint
+    /// for a parcel a scan says delivered, and the way to add a note, or the thanks once the note went.
     @ViewBuilder private var nextStep: some View {
         if let step = model.page?.missing {
             VStack(alignment: .leading, spacing: 2) {
@@ -162,6 +162,7 @@ struct ParcelFeedbackQuestionView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 PillFlow(spacing: 16, lineSpacing: 0) {
                     if let help = step.help { helpLink(help) }
+                    if let claim = step.claim { helpLink(claim, key: "feedback.missing.claim", action: "parcel-carrier-claim") }
                     if model.moment == .missing { addNote } else { said("feedback.missing.noted") }
                 }
             }
@@ -172,11 +173,12 @@ struct ParcelFeedbackQuestionView: View {
         }
     }
 
-    /// The carrier's help page: its name in caption semibold, in the ink and underlined in it at 45 %, and an arrow out.
-    private func helpLink(_ help: ParcelFeedbackMissingStep.Help) -> some View {
+    /// The carrier's help page, or another of its pages: its words in caption semibold, in the ink and underlined in it
+    /// at 45 %, and an arrow out.
+    private func helpLink(_ help: ParcelFeedbackMissingStep.Help, key: String = "link.help", action: String = "parcel-carrier-help") -> some View {
         Link(destination: help.url) {
             HStack(spacing: 4) {
-                Text(localizer.text("link.help", ["carrier": help.name]))
+                Text(localizer.text(key, ["carrier": help.name]))
                     .underline(color: Brand.ink.opacity(0.45))
                 Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
                     .accessibilityHidden(true)
@@ -190,7 +192,7 @@ struct ParcelFeedbackQuestionView: View {
         .buttonStyle(.plain)
         .foregroundStyle(Brand.ink)
         .simultaneousGesture(TapGesture().onEnded {
-            DeliveryAnalytics.shared.action("parcel-carrier-help")
+            DeliveryAnalytics.shared.action(action)
         })
     }
 

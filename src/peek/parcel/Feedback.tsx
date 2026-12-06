@@ -1,5 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useCarrierClaim } from '../../carriers/useCarrierClaim';
 import { Icon, SmallPip } from '../../components/Icon';
+import { useGuidePages } from '../../guides/GuidePagesContext';
 import type { ApiParcelFeedbackReason } from '../../generated/apiContract';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
@@ -272,16 +274,22 @@ function Said({ children }: { children: ReactNode }) {
   return <p className="peekfb-said" role="status"><Icon name="check" />{children}</p>;
 }
 
-/** What to do about a parcel that hasn't come, in the words that fit what the page says: who to ask, and a note after it. */
+/**
+ * What to do about a parcel that hasn't come, in the words that fit what the page says: who to ask, and a note after it.
+ * For a parcel a scan says delivered, the carrier's own page for a claim or complaint, where its page cites one.
+ */
 function NextStep({ feedback }: { feedback: ParcelFeedbackState }) {
   const { t } = useI18n();
   const step = feedback.missing;
+  const claim = useCarrierClaim(step?.claimants, useGuidePages());
   if (!step) return <Said>{t('feedback.pip.sent')}</Said>;
   return <>
     <p className="peekfb-next" role="status">{t(MISSING_KEYS[step.page], { carrier: step.carrier })}</p>
     <span className="peekfb-then">
       {step.help && <a className="peekfb-help" href={step.help.href} target="_blank" rel="noopener noreferrer"
         onClick={() => trackAction('parcel-carrier-help')}><span>{t('link.help', { carrier: step.help.carrier })}</span><Icon name="arrow" /></a>}
+      {claim && <a className="peekfb-help" href={claim.href} target="_blank" rel="noopener noreferrer"
+        onClick={() => trackAction('parcel-carrier-claim')}><span>{t('feedback.missing.claim', { carrier: claim.carrier })}</span><Icon name="arrow" /></a>}
       {feedback.moment === 'missing'
         ? <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>
         : <Said>{t('feedback.missing.noted')}</Said>}

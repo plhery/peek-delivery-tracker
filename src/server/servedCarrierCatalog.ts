@@ -64,13 +64,16 @@ export interface ServedCarrierPage {
   page: string;
   /** The languages whose page explains the carrier's statuses, in a section at `#statuses` (`carrierStatusesPath`). */
   statuses: string[];
+  /** The carrier's own page for a claim or complaint about a parcel, which its page cites (`CARRIER_CLAIM_PAGES`). */
+  claim?: string;
 }
 
 /**
- * The carriers' pages the apps link, by the carrier's id in the catalog, from the web's lists by language
- * (`CARRIER_STATUS_PAGES`): `<catalog id>` or `<catalog id>=<page id>`, separated by spaces.
+ * The carriers' pages the apps link, by the carrier's id in the catalog: from the web's lists by language
+ * (`CARRIER_STATUS_PAGES`), `<catalog id>` or `<catalog id>=<page id>` separated by spaces, and its claim pages.
  */
-export function servedCarrierPages(lists: Readonly<Record<string, string>>): Record<string, ServedCarrierPage> {
+export function servedCarrierPages(lists: Readonly<Record<string, string>>,
+  claims: Readonly<Record<string, { page: string; url: string }>> = {}): Record<string, ServedCarrierPage> {
   const pages: Record<string, ServedCarrierPage> = {};
   for (const [language, list] of Object.entries(lists)) {
     for (const entry of list.split(' ')) {
@@ -79,6 +82,9 @@ export function servedCarrierPages(lists: Readonly<Record<string, string>>): Rec
       pages[catalog] ??= { page, statuses: [] };
       pages[catalog].statuses.push(language);
     }
+  }
+  for (const [catalog, { page, url }] of Object.entries(claims)) {
+    pages[catalog] = { ...pages[catalog] ?? { page, statuses: [] }, claim: url };
   }
   return pages;
 }

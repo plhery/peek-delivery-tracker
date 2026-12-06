@@ -1367,6 +1367,7 @@
   "feedback.reason.other": "Outra coisa",
   "feedback.reason.notReceived": "Não recebi a encomenda",
   "feedback.missing.delivered": "{{carrier}} indica que foi entregue. Pergunta aos vizinhos e vê na caixa do correio ou na receção. Ainda nada? Contacta {{carrier}} e o vendedor.",
+  "feedback.missing.claim": "Reclamações junto de {{carrier}}",
   "feedback.missing.writtenAhead": "{{carrier}} escreve estes passos antecipadamente: não são registos reais. Pergunta ao vendedor onde está a tua encomenda.",
   "feedback.missing.inTransit": "{{carrier}} ainda não a entregou. Se estiver atrasada, contacta o vendedor ou {{carrier}}.",
   "feedback.missing.noted": "Obrigado, anotado.",

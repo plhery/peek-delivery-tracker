@@ -15,6 +15,7 @@ const picturesRoot = path.join(root, 'public', 'guide-pictures');
 const outputPath = path.join(root, 'src', 'generated', 'guides.ts');
 const carriersOutputPath = path.join(root, 'src', 'generated', 'carriers.ts');
 const statusesOutputPath = path.join(root, 'src', 'generated', 'carrierStatuses.ts');
+const claimsOutputPath = path.join(root, 'src', 'generated', 'carrierClaims.ts');
 
 /** What a search result shows before it cuts the text, and how much a page holds to be worth finding. */
 const LIMITS = { title: 60, description: [110, 165], words: 600, translated: [.6, 1.6], questions: [3, 5] };
@@ -177,17 +178,37 @@ export function readGuides(directory = contentRoot, carriers = readCarrierIndex(
  * the site's own, and the languages with pages alone (`PAGE_ONLY_LANGUAGES`). Each language has its file in
  * the carrier's folder, and nothing else stands there.
  */
+/** A carrier's own page for a claim or complaint: an https address, as its page's sources cite it. */
+function isClaimPage(value) {
+  if (typeof value !== 'string' || value.length > 500 || /\s/.test(value)) return false;
+  try { return new URL(value).protocol === 'https:'; } catch { return false; }
+}
+
+/** The addresses a page's sources cite. */
+function citedSources(page) {
+  const addresses = [];
+  const visit = (inline) => {
+    if (inline.type === 'link') addresses.push(inline.href);
+    for (const child of inline.children ?? []) visit(child);
+  };
+  for (const block of page.blocks) if (block.type === 'sources') block.items.flat().forEach(visit);
+  return addresses;
+}
+
 export function readCarrierIndex(directory = carriersRoot) {
   const where = 'content/carriers/index.json';
   const carriers = JSON.parse(readFileSync(path.join(directory, 'index.json'), 'utf8'));
   if (!Array.isArray(carriers)) throw new Error(`${where} lists the carriers`);
   for (const carrier of carriers) {
-    const { id, catalog, name, languages } = carrier ?? {};
-    if (Object.keys(carrier ?? {}).sort().join() !== 'catalog,id,languages,name') throw new Error(`${where}: ${JSON.stringify(carrier)} is a carrier's id, catalog, name and languages`);
+    const { id, catalog, name, languages, claim } = carrier ?? {};
+    if (!['catalog,id,languages,name', 'catalog,claim,id,languages,name'].includes(Object.keys(carrier ?? {}).sort().join())) {
+      throw new Error(`${where}: ${JSON.stringify(carrier)} is a carrier's id, catalog, name and languages, and its claim page where it has one`);
+    }
     // An id names the page's screen in the analytics and its `carrier:` links.
     if (typeof id !== 'string' || !GUIDE_SLUG.test(id)) throw new Error(`${where}: ${JSON.stringify(id)} is not an id: lowercase letters, digits and hyphens`);
     if (typeof catalog !== 'string' || !Object.hasOwn(CARRIER_CATALOG, catalog)) throw new Error(`${where}: ${id}'s catalog ${JSON.stringify(catalog)} is no carrier of Universal Parcel Scraper's catalog`);
     if (typeof name !== 'string' || !name.trim()) throw new Error(`${where}: ${id} has no name`);
+    if (claim !== undefined && !isClaimPage(claim)) throw new Error(`${where}: ${id}'s claim ${JSON.stringify(claim)} is not an https address`);
     if (!Array.isArray(languages) || !languages.includes('en') || new Set(languages).size !== languages.length || languages.some((language) => !PAGE_LANGUAGES.includes(language))) {
       throw new Error(`${where}: ${id} is written in English and in other languages a page can be written in, each named once, not ${JSON.stringify(languages)}`);
     }
@@ -251,6 +272,10 @@ export function readCarriers(directory = carriersRoot, guides = JSON.parse(readF
     const words = wordCount(pages.en.blocks);
     if (words < LIMITS.words) throw new Error(`content/carriers/${carrier.id}/en.md has ${words} words; a page worth finding has at least ${LIMITS.words}`);
     for (const locale of carrier.languages) translated(pages[locale], pages.en, `content/carriers/${carrier.id}/${locale}.md`, 'page', LEANER_ENGLISH.has(carrier.id));
+    // The claim page is one the carrier's page cites, so a source replaced on the page leads the list to change it too.
+    if (carrier.claim && !carrier.languages.some((locale) => citedSources(pages[locale]).includes(carrier.claim))) {
+      throw new Error(`content/carriers/index.json: ${carrier.id}'s claim ${carrier.claim} is cited in none of its pages' sources`);
+    }
     const { color } = CARRIER_CATALOG[carrier.catalog];
     if (!/^#[0-9a-f]{6}$/i.test(color ?? '')) throw new Error(`content/carriers/index.json: ${carrier.catalog} has no brand colour in Universal Parcel Scraper's catalog`);
     return { ...carrier, color, pages };
@@ -356,11 +381,27 @@ export const CARRIER_STATUS_PAGES: Record<Locale, string> = ${written(pages)};
 `;
 }
 
+/**
+ * Where a reader who did not receive a parcel its carrier says it delivered can claim or complain: the carriers whose
+ * page cites their own page for it (`claim` in content/carriers/index.json). The parcel views load it only when they ask.
+ */
+export function carrierClaimsModule(carriers) {
+  const claims = Object.fromEntries(carriers.filter(({ claim }) => claim).map(({ id, catalog, claim }) => [catalog, { page: id, url: claim }]));
+  return `// Generated from content/carriers by scripts/generate-guides.mjs. Do not edit.
+
+/**
+ * The carriers' own pages for a claim or complaint about a parcel, by their id in Universal Parcel Scraper's catalog,
+ * with the id of the carrier's page that cites it.
+ */
+export const CARRIER_CLAIM_PAGES: Record<string, { page: string; url: string }> = ${written(claims)};
+`;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   checkDated();
   const carriers = readCarriers();
   const outputs = [[outputPath, guidesModule(readGuides(contentRoot, carriers))], [carriersOutputPath, carriersModule(carriers)],
-    [statusesOutputPath, carrierStatusesModule(carriers)]];
+    [statusesOutputPath, carrierStatusesModule(carriers)], [claimsOutputPath, carrierClaimsModule(carriers)]];
   if (process.argv.includes('--check')) {
     for (const [output, expected] of outputs) {
       if (!existsSync(output) || readFileSync(output, 'utf8') !== expected) throw new Error(`${path.relative(root, output)} is stale. Run npm run guides.`);

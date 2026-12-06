@@ -77,4 +77,14 @@ describe('the carriers’ pages the apps link', () => {
       aliexpress: { page: 'cainiao', statuses: ['en', 'fr'] },
     });
   });
+
+  it('adds a carrier’s claim page, also for a carrier whose page explains no statuses', () => {
+    expect(servedCarrierPages({ en: 'example-post' }, {
+      'example-post': { page: 'example-post', url: 'https://post.example/claims' },
+      'other-post': { page: 'other', url: 'https://other.example/complaints' },
+    })).toEqual({
+      'example-post': { page: 'example-post', statuses: ['en'], claim: 'https://post.example/claims' },
+      'other-post': { page: 'other', statuses: [], claim: 'https://other.example/complaints' },
+    });
+  });
 });

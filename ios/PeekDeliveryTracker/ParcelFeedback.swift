@@ -43,6 +43,8 @@ struct ParcelFeedbackMissingStep: Equatable {
     var pageSaid: ParcelFeedbackPageSaid
     var carrier: String
     var help: Help?
+    /// For a parcel a scan says delivered, the carrier's own page for a claim or complaint (`claimLink`).
+    var claim: Help? = nil
 
     /// What the page says of the parcel: delivered by its carrier's scan; delivered or on its way by steps its carrier
     /// writes in advance (a delivery on a schedule, or a route written ahead); or not delivered yet. The step names the
@@ -53,7 +55,8 @@ struct ParcelFeedbackMissingStep: Equatable {
         let written = parcel.scheduledDelivery || parcel.writtenDelivery || (stage != .delivered && parcel.writtenAheadBy != nil)
         let writer = written ? parcel.writtenAheadBy.map { catalog.info(for: $0, language: language).displayName } : nil
         let said: ParcelFeedbackPageSaid = written ? .writtenAhead : stage == .delivered ? .delivered : .inTransit
-        return ParcelFeedbackMissingStep(pageSaid: said, carrier: writer ?? help?.name ?? carrier, help: help)
+        let claim = said == .delivered ? catalog.claimLink(for: parcel, language: language).map { Help(name: $0.name, url: $0.url) } : nil
+        return ParcelFeedbackMissingStep(pageSaid: said, carrier: writer ?? help?.name ?? carrier, help: help, claim: claim)
     }
 }
 

@@ -102,7 +102,14 @@ describe('the next step for a reader who hasn’t received the parcel', () => {
   const help = { carrier: 'DHL', href: expect.stringContaining('dhl.de') };
 
   it('says a carrier’s scan delivered it, and links the help page of the carrier that has it', () => {
-    expect(missingStep(testParcel({}, ['in_transit', 'delivered']), 'delivered', dhl, 'en')).toEqual({ page: 'delivered', carrier: 'DHL', help });
+    expect(missingStep(testParcel({}, ['in_transit', 'delivered']), 'delivered', dhl, 'en'))
+      .toEqual({ page: 'delivered', carrier: 'DHL', help, claimants: [{ id: 'dhl', name: 'DHL' }] });
+  });
+
+  it('names, for a delivered parcel, the carriers whose claim page it may link: the one that has it, then the one it is filed under', () => {
+    const parcel = testParcel({ carrier: 'aliexpress', trackingSource: 'dhl' }, ['in_transit', 'delivered']);
+    expect(missingStep(parcel, 'delivered', carrierInfo('aliexpress', 'en'), 'en').claimants)
+      .toEqual([{ id: 'dhl', name: 'DHL' }, { id: 'aliexpress', name: carrierInfo('aliexpress', 'en').name }]);
   });
 
   it('says it is on its way before a scan says delivered, and names the carrier the page shows without a help page', () => {
@@ -119,6 +126,6 @@ describe('the next step for a reader who hasn’t received the parcel', () => {
     expect(missingStep(testParcel({ writtenAheadBy: 'xinghe-freight' }), 'in_transit', dhl, 'en').page).toBe('written_ahead');
     // A carrier's scan that says delivered is one, whoever writes the rest ahead.
     expect(missingStep(testParcel({ writtenAheadBy: 'xinghe-freight' }, ['in_transit', 'delivered']), 'delivered', dhl, 'en'))
-      .toEqual({ page: 'delivered', carrier: 'DHL', help });
+      .toEqual({ page: 'delivered', carrier: 'DHL', help, claimants: [{ id: 'dhl', name: 'DHL' }] });
   });
 });

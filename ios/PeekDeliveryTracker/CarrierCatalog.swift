@@ -505,6 +505,8 @@ struct CarrierSitePage: Codable, Equatable, Sendable {
     let page: String
     /// The languages whose page explains the carrier's statuses.
     var statuses: [String] = []
+    /// The carrier's own page for a claim or complaint about a parcel, which its page cites.
+    var claim: String? = nil
 }
 
 final class CarrierCatalog: ObservableObject, @unchecked Sendable {
@@ -1461,6 +1463,19 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard let raw = definition.trackingSearchURL,
               let url = localizedURL(raw, carrier: carrier, language: language) else { return nil }
         return ParcelTrackingLink(carrier: carrier, name: definition.trackingSiteName ?? definition.displayName, url: url, role: .active)
+    }
+
+    /// Where a reader can claim or complain about a parcel shown delivered that never came: the page the carrier that has
+    /// it, else the one it is filed under, cites for it (`carrierPages`). None when neither has one or the site serves no
+    /// pages (`guidePages`).
+    func claimLink(for parcel: Parcel, language: AppLanguage) -> ParcelTrackingLink? {
+        guard guidePages else { return nil }
+        for carrier in [parcel.activeTrackingCarrier, parcel.displayedCarrier] {
+            guard let raw = carrierPages[carrier.rawValue]?.claim, let url = URL(string: raw), url.scheme == "https",
+                  url.host() != nil else { continue }
+            return ParcelTrackingLink(carrier: carrier, name: info(for: carrier, language: language).displayName, url: url, role: .active)
+        }
+        return nil
     }
 
     /// Where to ask about a parcel that stopped moving: the help page of the carrier that has it, else of the one it is

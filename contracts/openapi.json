@@ -123213,6 +123213,11 @@
                             "items": {
                               "type": "string"
                             }
+                          },
+                          "claim": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "The carrier's own https page for a claim or complaint about a parcel, which its page cites. A client links it under a parcel shown delivered that its reader says did not arrive."
                           }
                         }
                       }

@@ -1367,6 +1367,7 @@
   "feedback.reason.other": "其他问题",
   "feedback.reason.notReceived": "我没有收到",
   "feedback.missing.delivered": "{{carrier}} 显示已签收。请问问邻居，看看信箱或前台。还是没有？请联系 {{carrier}} 并询问卖家。",
+  "feedback.missing.claim": "向 {{carrier}} 索赔或投诉",
   "feedback.missing.writtenAhead": "{{carrier}} 会提前写好这些步骤，并非真实扫描。请问问卖家你的包裹在哪里。",
   "feedback.missing.inTransit": "{{carrier}} 还没有送达。如果迟迟未到，请询问卖家或联系 {{carrier}}。",
   "feedback.missing.noted": "谢谢，已记下。",

@@ -92,7 +92,9 @@ are virtual names, never real URLs.
   own browser has no way to it, a tap on "Open in Safari" (`started`, then `error` if the
   page is still in sight a moment later) and copying the link for Safari.
 - **Parcel feedback**: an answer that a parcel's page is right or wrong, or naming the
-  carrier of a parcel none was found for. Never the reasons, the words or the parcel.
+  carrier of a parcel none was found for. Never the reasons, the words or the parcel. Its
+  link to the carrier's claim page, under a delivered parcel that never came, counts
+  `parcel-carrier-claim`.
 - **Rating** (iPhone and Android): each time the app asks for a rating with the system's
   prompt (StoreKit's, Play In-App Review), on the screen it asks from: `parcel` after a "Yes"
   there, `deliveries` after a parcel seen arriving. Neither store says whether the prompt

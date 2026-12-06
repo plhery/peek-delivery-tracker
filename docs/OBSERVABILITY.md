@@ -702,6 +702,16 @@ carrier that could take each parcel, with the reason and the lane of the hourly 
 `private.tracking_gaps` classifies the parcels for both. Annotations mark each scraper
 release, and each release of Peek alone (off by default), from `metrics.releases`.
 
+The "Carrier outages" row follows carriers' sites over months. The health samples last a week, so
+`record_usage_metrics` keeps each UTC day of them in `metrics.carrier_health_days` (rewriting today's with its goals
+and yesterday's once more as of its end): each carrier's own lookups, those its site answered, those that failed and
+those that found no site, and the minutes it was down. Down is what the incidents' outage is (below): every failure
+at its site since it last answered found no site, for two parcels or three lookups over an hour. An outage runs from
+its first failure to the next answer; one still unanswered runs on while the carrier is asked, and ends at its last
+failure once nothing has asked it for a day, as its incident closes. A state timeline shows each day's minutes down
+for the 20 carriers down longest in the range, beside the carriers ranked by hours down. Universal providers are not
+carriers there.
+
 The week's goals and the ten carriers that hold most of the gap:
 
 ```sql

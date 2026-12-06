@@ -804,6 +804,28 @@ describe('a scan its source rewords', () => {
     expect(rewordedScans([out, missed, reworded, delivered], stored).size).toBe(0);
   });
 
+  it('pairs two scans of one instant and stage with the rows of their own words when a release renames their place', () => {
+    // Two notices sent in one minute, stored under the link's text as their place, then under the pickup point's name.
+    const notice = (id: string, description: string, location: string) => ({
+      ...at(id, '2026-12-03T12:10:00Z', description, 'ready_for_pickup'), location,
+    });
+    const rows = [notice('dpd-fr:sms-link', 'The recipient is told by text message', 'See the point'),
+      notice('dpd-fr:email-link', 'The recipient is told by email', 'See the point')];
+    const sms = notice('dpd-fr:sms', 'The recipient is told by text message', 'Pickup point');
+    const email = notice('dpd-fr:email', 'The recipient is told by email', 'Pickup point');
+    expect(pairs(rewordedScans([email, sms], rows))).toEqual([['dpd-fr:email', 'dpd-fr:email-link'], ['dpd-fr:sms', 'dpd-fr:sms-link']]);
+    expect(withIdentities([sms], rewordedScans([sms, email], rows), rows)[0])
+      .toMatchObject({ provider_event_id: 'dpd-fr:sms-link', location: 'Pickup point' });
+    // Beside a scan the release also reworded, the one in its own words still takes its row; the other is a scan of its own.
+    const texted = notice('dpd-fr:texted', 'A text message tells the recipient', 'Pickup point');
+    expect(pairs(rewordedScans([email, texted], rows))).toEqual([['dpd-fr:email', 'dpd-fr:email-link']]);
+    // Two scans in the same words cannot tell their rows apart, nor can one scan two rows in its words.
+    expect(rewordedScans([sms, { ...sms, provider_event_id: 'dpd-fr:sms-again' }], [rows[0]!, { ...rows[0]!, provider_event_id: 'dpd-fr:sms-twice' }]).size).toBe(0);
+    expect(rewordedScans([sms], [rows[0]!, { ...rows[0]!, provider_event_id: 'dpd-fr:sms-twice' }]).size).toBe(0);
+    // A row the answer still lists stays its own scan.
+    expect(pairs(rewordedScans([sms, email, rows[0]!], rows))).toEqual([['dpd-fr:email', 'dpd-fr:email-link']]);
+  });
+
   it('needs the same source, instant and stage, and codes that agree', () => {
     const coded = [out, { ...missed, raw_data: { ...missed.raw_data, provider_code: 'MISSED' } }];
     expect(rewordedScans([out, { ...reworded, raw_data: { ...reworded.raw_data, provider_code: 'MISSED' } }], coded).size).toBe(1);

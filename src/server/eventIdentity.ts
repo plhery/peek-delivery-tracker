@@ -1259,7 +1259,9 @@ function rereadClock(scan: JsonObject, row: JsonObject): boolean {
  * the answer carries it.
  * Scans and rows another rule matched, observations, scans dated by their day alone and
  * universal or app rows are left out, and the match is one to one: two new scans, or two rows,
- * of one instant and stage are scans of their own.
+ * of one instant and stage are scans of their own, unless each of those scans then takes the one
+ * row left there in its own words, whatever the place (a release renamed the pickup point of
+ * DPD France's SMS and email notices of one minute).
  */
 export function rewordedScans(
   events: readonly JsonObject[],
@@ -1279,13 +1281,19 @@ export function rewordedScans(
   const alike = (scan: JsonObject, row: JsonObject) => sourceOf(identity(scan)) === sourceOf(identity(row))
     && instantOf(scan) === instantOf(row) && codesAgree(scan, row)
     && (stageOf(scan) === stageOf(row) || stageless(row) || (providerCode(scan) !== '' && providerCode(scan) === providerCode(row)));
-  for (const scan of scans) {
-    const matching = rows.filter((row) => alike(scan, row));
-    if (matching.length !== 1) continue;
-    const row = matching[0]!;
-    if (scans.filter((other) => alike(other, row)).length !== 1) continue;
-    reworded.set(identity(scan), identity(row));
-  }
+  const pair = (matches: (scan: JsonObject, row: JsonObject) => boolean) => {
+    const taken = new Set(reworded.values());
+    const left = scans.filter((scan) => !reworded.has(identity(scan)));
+    for (const scan of left) {
+      const matching = rows.filter((row) => !taken.has(identity(row)) && matches(scan, row));
+      if (matching.length !== 1) continue;
+      const row = matching[0]!;
+      if (left.filter((other) => matches(other, row)).length !== 1) continue;
+      reworded.set(identity(scan), identity(row));
+    }
+  };
+  pair(alike);
+  pair((scan, row) => alike(scan, row) && wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row));
   return reworded;
 }
 

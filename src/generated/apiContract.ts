@@ -123031,6 +123031,79 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://120.76.43.89:8480/track"
+  },
+  "doordash": {
+    "displayName": "DoorDash",
+    "aliases": [
+      "DashLink",
+      "DoorDash Drive"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#ff3008",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "doordash"
+    },
+    "trackingUrlTemplate": "https://www.doordash.com/orders/drive?trackingNumber={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "doordash.com"
+        ],
+        "pathPattern": "^/orders/drive/?$",
+        "params": [
+          "trackingNumber"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^DD(?=[0-9]*[A-Z])[A-Z0-9]{15}$",
+        "confidence": "low"
+      }
+    ],
+    "helpUrl": "https://help.doordash.com/consumers/s"
+  },
+  "ysd-post": {
+    "displayName": "YSD Post",
+    "aliases": [
+      "YSDPOST",
+      "优时达",
+      "深圳市优时达供应链有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1e3a8a",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ysd-post"
+    },
+    "trackingUrlTemplate": "http://106.55.233.167:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "106.55.233.167"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^YSD\\d{9}YQ$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "http://106.55.233.167:8082/trackIndex.htm"
   }
 } as const;
 
@@ -126979,7 +127052,9 @@ export const CARRIER_IDS = [
   "goex",
   "jet-cargo-service",
   "yes-speed",
-  "jingshengxin"
+  "jingshengxin",
+  "doordash",
+  "ysd-post"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

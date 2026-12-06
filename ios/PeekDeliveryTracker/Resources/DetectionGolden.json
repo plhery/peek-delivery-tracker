@@ -96239,6 +96239,30 @@
     ]
   },
   {
+    "input": "DDNAP5V14ZOD5L6JA",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "doordash"
+    ]
+  },
+  {
+    "input": "DDVMBNMLCRX03B6I9",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "doordash"
+    ]
+  },
+  {
+    "input": "DDVXXGRZTQGYSJCUD",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "doordash"
+    ]
+  },
+  {
     "input": "DE0032063021",
     "carrier": "amazon-logistics",
     "confidence": "high",
@@ -128191,6 +128215,14 @@
     ],
     "asked": [
       "rl-carriers"
+    ]
+  },
+  {
+    "input": "YSD403933969YQ",
+    "carrier": "ysd-post",
+    "confidence": "high",
+    "candidates": [
+      "ysd-post"
     ]
   },
   {

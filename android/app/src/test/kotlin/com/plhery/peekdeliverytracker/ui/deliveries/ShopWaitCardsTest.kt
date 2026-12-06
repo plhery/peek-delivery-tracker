@@ -141,6 +141,8 @@ class ShopWaitCardsTest {
         compose.onNodeWithTag(SHOP_WAIT_CARD).performClick()
         settle()
         assertEquals(coat.id, deliveries.navigator.navigation.shown)
+        // Its page is a screen of its own, apart from a parcel's.
+        assertEquals("shop-wait", source.views.last())
         assertTrue(says("From Example Shop"))
         assertTrue(says("Peek checks every few hours until Wed 11 Nov"))
         assertEquals(listOf("Stop waiting"), compose.onNodeWithTag(SHOP_WAIT_PAGE_STOP).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
@@ -153,6 +155,7 @@ class ShopWaitCardsTest {
         settle()
         assertFalse(key(coat) in keys())
         assertTrue(deliveries.navigator.navigation.shown != coat.id)
+        assertEquals("deliveries", source.views.last())
     }
 
     @Test

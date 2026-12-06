@@ -187,6 +187,8 @@ class OrderCardsTest {
         show()
         openPage()
         assertEquals(shoes.id, shown())
+        // Its page is a screen of its own, apart from a parcel's.
+        assertEquals("order", source.views.last())
         compose.onNode(hasText("Running shoes") and hasTestTag(PAGE_NAME), useUnmergedTree = true).assertExists()
         assertTrue(says(text("order.status")))
         assertTrue(says(text("detail.trackingNumber")))
@@ -224,6 +226,8 @@ class OrderCardsTest {
         assertNull(deliveries.addition)
         assertTrue(shown() != shoes.id)
         assertFalse(keys().toString(), key(shoes) in keys())
+        // The number was given on the order's page, then the list is counted again.
+        assertEquals(listOf("order", "deliveries"), source.views.takeLast(2))
     }
 
     @Test
@@ -237,6 +241,7 @@ class OrderCardsTest {
 
         assertEquals(emptyList<FakeDeliveries.AdditionRequest>(), source.additions)
         assertEquals(shoes.id, deliveries.addition?.order)
+        assertEquals(listOf("order", "add-parcel"), source.views.takeLast(2))
         assertEquals(text("order.addNumber"), title())
         assertEquals("parcel soon", node(ADD_TRACKING).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
         assertEquals("Running shoes", node(ADD_NAME).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
@@ -357,7 +362,7 @@ class OrderCardsTest {
         openAdd()
         node(ADD_SAVE).assertIsNotEnabled().performClick()
         settle()
-        assertFalse(says(text("order.needsName")))
+        assertFalse(exists(ADD_ERROR))
         assertTrue(client.requests.none { it.startsWith("keep") })
 
         node(ADD_TRACKING).performTextReplacement("1Z999AA10123456784")

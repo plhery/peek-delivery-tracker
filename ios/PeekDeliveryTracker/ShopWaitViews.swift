@@ -106,7 +106,7 @@ struct ShopWaitPage: View {
             if let wait {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        Button(ShopWaitCardText(wait, localizer: localizer).action, systemImage: wait.expired ? "trash" : "xmark.circle",
+                        Button(ShopWaitCardText(wait, localizer: localizer).action, systemImage: wait.expired ? "trash" : "xmark",
                                role: .destructive) { remove(wait) }
                     } label: {
                         Image(systemName: "ellipsis")

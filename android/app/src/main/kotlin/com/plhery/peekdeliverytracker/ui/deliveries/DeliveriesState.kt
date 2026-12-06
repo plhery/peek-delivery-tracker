@@ -1113,6 +1113,22 @@ internal class DeliveriesState(
         id?.let { source.shopWaits.waits(ShopWaitsOwner.of(source.session.value)).firstOrNull { wait -> wait.id == it } }
 
     /**
+     * The screen to count for the navigation's [screen]: a page opened as a parcel's counts as its own when it is an
+     * order's (`order`) or a shop wait's (`shop-wait`).
+     */
+    fun countedScreen(screen: String): String = if (screen == "parcel") awaitedScreen() ?: screen else screen
+
+    /** The screen of the order's or the shop wait's page someone opened; none over a parcel's page or the list. */
+    private fun awaitedScreen(): String? {
+        val chosen = navigator.navigation.chosen
+        return when {
+            shownOrder(chosen) != null -> "order"
+            shownWait(chosen) != null -> "shop-wait"
+            else -> null
+        }
+    }
+
+    /**
      * The order's page leaves, removed or turned into a parcel: over the list it goes back into its card, beside it the
      * next card shows in its place ([leaveShown]).
      */
@@ -1223,12 +1239,15 @@ internal class DeliveriesState(
         if (addition?.id == request.id && inFront) addedParcel = parcelId
     }
 
-    /** Its close button, Escape, the back, or its parcel saved (`dismiss()`): Add closes, and goes down. */
+    /**
+     * Its close button, Escape, the back, or its parcel saved (`dismiss()`): Add closes, and goes down. Over an order's
+     * page, which Add opened from, that page is counted again.
+     */
     fun closeAdd() {
         if (addition == null) return
         addition = null
         additionClosing = true
-        source.view("deliveries")
+        source.view(awaitedScreen() ?: "deliveries")
     }
 
     /**

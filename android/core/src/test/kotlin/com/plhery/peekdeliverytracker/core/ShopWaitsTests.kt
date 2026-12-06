@@ -96,6 +96,14 @@ class ShopWaitsTests {
         assertTrue(failed is DeliveryApiError.ServiceFailed)
     }
 
+    @Test
+    fun aWaitsPageIsAScreenAndStoppingItIsCountedWhileReadingTheWaitsIsNot() {
+        val catalog = AnalyticsCatalog.bundled!!
+        assertTrue(catalog.screens.containsAll(listOf("order", "shop-wait")))
+        assertEquals("shop-wait-stop", catalog.event("/api/shop-waits/$coatId", "DELETE", null))
+        assertNull(catalog.event("/api/shop-waits", "GET", null))
+    }
+
     // The card's words
 
     @Test

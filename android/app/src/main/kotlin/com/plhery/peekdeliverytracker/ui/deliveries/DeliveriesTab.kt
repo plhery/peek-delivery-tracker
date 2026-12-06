@@ -345,7 +345,7 @@ internal fun rememberDeliveriesState(source: DeliveriesSource, firstOpen: FirstO
     }
     // A screen the navigation shows also ends the arrival of a card just added.
     navigator.view = { screen ->
-        source.view(screen)
+        source.view(state.countedScreen(screen))
         state.endArrival()
     }
     state.localizer = LocalLocalizer.current

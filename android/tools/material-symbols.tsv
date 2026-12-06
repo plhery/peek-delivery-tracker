@@ -118,7 +118,7 @@ wave.3.right	sensors	0	SettingsViews:486 15 light	none close: waves to both side
 wifi.exclamationmark	android_wifi_3_bar_alert	0	ParcelListView:748 17 semibold; ParcelLinkSheet:340 34 light	close: a Wi-Fi fan with an exclamation mark at its foot, where SF's mark splits the fan
 wifi.slash	wifi_off	0	ParcelNoteViews:853 16 semibold; ParcelNoteViews:903 inherited	close
 wrench.and.screwdriver.fill	construction	1	SignInView:530 17 semibold	close
-xmark	close	0	ParcelFeedbackViews:631 13 semibold; ParcelListView:1201 11 bold; ParcelMapView:145 15 semibold; ParcelShareSheet:124 13 semibold; AddParcelView:217 17 medium; ParcelAlerts:117 13 semibold; SignInView:230 inherited; FriendsView:579 inherited	close
+xmark	close	0	ParcelFeedbackViews:631 13 semibold; ParcelListView:1201 11 bold; ParcelMapView:145 15 semibold; ParcelShareSheet:124 13 semibold; AddParcelView:217 17 medium; ParcelAlerts:117 13 semibold; SignInView:230 inherited; FriendsView:579 inherited; ShopWaitViews:109 menu	close
 xmark.circle.fill	cancel	1	ParcelListView:150 20 regular hierarchical; ParcelListView:983 inherited	close
 25.circle	-	0	FriendsStore:219 none	not drawn: FriendsView.swift:517 writes the stamp's 25 as text
 seal	-	0	FriendsStore:219 none	not drawn: FriendsView.swift:517 writes the stamp's 10 as text

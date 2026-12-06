@@ -23,6 +23,15 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertNil(catalog.event(path: "/api/push/preferences", method: "GET", body: nil))
     }
 
+    func testCarrierLinksCountShownAndFollowedInTheSharedCatalog() throws {
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        // What a carrier's statuses mean, and its claim page under a delivered parcel that never came: each as it shows
+        // and as it is followed.
+        for name in ["parcel-carrier-statuses", "parcel-carrier-statuses-shown", "parcel-carrier-claim", "parcel-carrier-claim-shown"] {
+            XCTAssertTrue(catalog.actions.contains(name), name)
+        }
+    }
+
     @MainActor func testPayloadContainsOnlyFixedNamesAndDeviceMetadata() throws {
         let configuration = DeliveryAnalytics.Configuration(endpoint: URL(string: "https://analytics.example/api/send")!, hostname: "delivery.example", iosWebsite: UUID().uuidString)
         let payload = DeliveryAnalytics.payload(.init(screen: "parcel", name: "parcel-add", outcome: .success, mode: .account), configuration: configuration)

@@ -2561,6 +2561,7 @@ struct CarrierStatusesLink: View {
             .buttonStyle(.plain)
             .foregroundStyle(tint)
             .simultaneousGesture(TapGesture().onEnded { DeliveryAnalytics.shared.action("parcel-carrier-statuses") })
+            .onAppear { DeliveryAnalytics.shared.action("parcel-carrier-statuses-shown") }
         }
     }
 }

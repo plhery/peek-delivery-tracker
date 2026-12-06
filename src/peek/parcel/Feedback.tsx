@@ -282,6 +282,9 @@ function NextStep({ feedback }: { feedback: ParcelFeedbackState }) {
   const { t } = useI18n();
   const step = feedback.missing;
   const claim = useCarrierClaim(step?.claimants, useGuidePages());
+  // The claim link counts as shown once as it appears, as its tap counts as followed.
+  const claimHref = claim?.href;
+  useEffect(() => { if (claimHref) trackAction('parcel-carrier-claim-shown'); }, [claimHref]);
   if (!step) return <Said>{t('feedback.pip.sent')}</Said>;
   return <>
     <p className="peekfb-next" role="status">{t(MISSING_KEYS[step.page], { carrier: step.carrier })}</p>

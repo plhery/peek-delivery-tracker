@@ -52,7 +52,8 @@ are virtual names, never real URLs.
   (`carriers/fr`, `carriers/fr/<id>`), under the language it is written in, including one
   with pages alone (`carriers/nl/<id>`), and so does the page on connecting an assistant
   (`assistants/fr`). A tracked parcel's link to its carrier's status section counts
-  `parcel-carrier-statuses`.
+  `parcel-carrier-statuses-shown` once as it shows for a parcel, and `parcel-carrier-statuses` as
+  it is followed, on the web and in both apps.
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit.
 - **Parcels**: add, rename, change carrier, archive, restore, delete, mute, refresh, copy,
   open carrier link, paste, scan, share-in, and the note on a number no carrier answered for that
@@ -109,7 +110,7 @@ are virtual names, never real URLs.
 - **Parcel feedback**: an answer that a parcel's page is right or wrong, or naming the
   carrier of a parcel none was found for. Never the reasons, the words or the parcel. Its
   link to the carrier's claim page, under a delivered parcel that never came, counts
-  `parcel-carrier-claim`.
+  `parcel-carrier-claim-shown` as it shows and `parcel-carrier-claim` as it is followed.
 - **Rating** (iPhone and Android): each time the app asks for a rating with the system's
   prompt (StoreKit's, Play In-App Review), on the screen it asks from: `parcel` after a "Yes"
   there, `deliveries` after a parcel seen arriving. Neither store says whether the prompt

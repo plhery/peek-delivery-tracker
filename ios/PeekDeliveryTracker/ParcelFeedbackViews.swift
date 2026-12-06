@@ -162,7 +162,10 @@ struct ParcelFeedbackQuestionView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 PillFlow(spacing: 16, lineSpacing: 0) {
                     if let help = step.help { helpLink(help) }
-                    if let claim = step.claim { helpLink(claim, key: "feedback.missing.claim", action: "parcel-carrier-claim") }
+                    if let claim = step.claim {
+                        helpLink(claim, key: "feedback.missing.claim", action: "parcel-carrier-claim")
+                            .onAppear { DeliveryAnalytics.shared.action("parcel-carrier-claim-shown") }
+                    }
                     if model.moment == .missing { addNote } else { said("feedback.missing.noted") }
                 }
             }

@@ -150,15 +150,19 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const claim = await within(bubble()).findByRole('link', { name: 'Claims and complaints at Colis Privé' });
     expect(claim).toHaveAttribute('href', CARRIER_CLAIM_PAGES['colis-prive'].url);
     expect(claim).toHaveAttribute('target', '_blank');
+    expect(mocks.track.mock.calls.filter(([name]) => name === 'parcel-carrier-claim-shown')).toHaveLength(1);
+    expect(mocks.track).not.toHaveBeenCalledWith('parcel-carrier-claim');
     await user.click(claim);
     expect(mocks.track).toHaveBeenCalledWith('parcel-carrier-claim');
     served.unmount();
+    mocks.track.mockClear();
 
     render(<GuidePagesProvider on={false}><Page {...subject} /></GuidePagesProvider>);
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
     await act(async () => { await import('../../generated/carrierClaims'); });
     expect(within(bubble()).queryByRole('link', { name: /^Claims and complaints/ })).toBeNull();
+    expect(mocks.track).not.toHaveBeenCalledWith('parcel-carrier-claim-shown');
   });
 
   it('words the next step for steps written in advance and for a parcel on its way, with no link where the carrier has no help page', async () => {

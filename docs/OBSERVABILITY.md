@@ -1470,7 +1470,8 @@ accounts, how many open their deliveries, the guests, and the parcels added and 
 by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
 connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks,
 assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
-followed, and the pages of orders and shop waits, opened and used on each platform, and the landing's parts, by how
+followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
+statuses mean and to its claim page, shown and followed on each platform, and the landing's parts, by how
 many sessions each was shown to and how many followed its link, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,

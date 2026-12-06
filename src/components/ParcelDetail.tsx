@@ -181,6 +181,8 @@ export function ParcelDetail({
   const amazonGuide = useGuidePages() ? guideHref(locale, 'amazon-orders') : null;
   // What the carrier's statuses mean, on its page in the reader's language, where it has one.
   const statuses = useCarrierStatusesPath(carrier.id, locale, useGuidePages());
+  // Its link counts as shown once for a parcel, as its tap counts as followed.
+  useEffect(() => { if (statuses) trackAction('parcel-carrier-statuses-shown'); }, [statuses, parcel.id]);
   // The carrier's site is down: the parcel waits for it, whatever its own last check said.
   const outage = parcel.carrierOutage && !['delivered', 'returned'].includes(current?.stage ?? '') ? parcel.carrierOutage : undefined;
   // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.

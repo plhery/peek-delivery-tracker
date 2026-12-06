@@ -72,6 +72,7 @@ describe('ParcelPage', () => {
       expectedDelivery: '2099-01-05', lastSyncedAt: ago(2 / 60),
       events: [scan('registered', 24, 'Scan 1'), scan('in_transit', 6, 'Scan 2')],
     } }));
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     open();
     expect(screen.getByRole('status')).toHaveTextContent('Checking for updates');
     expect(document.title).toBe('Checking for updates · Peek');
@@ -90,6 +91,9 @@ describe('ParcelPage', () => {
     expect(screen.getByRole('link', { name: 'Open the DHL website' })).toHaveAttribute('href', expect.stringContaining('1234567899'));
     // Beside it, what its statuses mean: the status section of the carrier's page.
     expect(await screen.findByRole('link', { name: 'What DHL’s statuses mean' })).toHaveAttribute('href', '/carriers/dhl#statuses');
+    // Counted once as it shows for the parcel.
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-statuses-shown')).toHaveLength(1);
+    counted.mockRestore();
     expect(screen.getByText('Scan 2')).toBeVisible();
     // Pip wears the carrier's label, is hidden from assistive tech, and keeps the name the browser moves it by.
     expect(document.querySelector('.peekp-pip .parcel-illustration__label-name')).toHaveTextContent('DHL');
@@ -1224,6 +1228,9 @@ describe('ParcelPage keeping', () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     const user = userEvent.setup();
     const { unmount } = open({ account: 'visitor', signIn: vi.fn(), signInWith });
+    // The page's own count of its statuses link is told elsewhere.
+    await screen.findByRole('link', { name: /statuses mean$/ });
+    counted.mockClear();
     await user.click(await screen.findByRole('button', { name: /^Notify me/ }));
     expect(counted.mock.calls).toEqual([['parcel-link-alerts-open']]);
     await user.click(within(screen.getByText('An email when it arrives').closest('.peeks-account') as HTMLElement).getByRole('button', { name: 'Sign in' }));

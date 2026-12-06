@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ParcelDetail } from './ParcelDetail';
+import { GuidePagesProvider } from '../guides/GuidePagesContext';
 import * as analytics from '../lib/analytics';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import type { ParcelWithEvents } from '../types';
@@ -610,6 +611,31 @@ describe('shipment details', () => {
     // A tracking number's length, or a carrier filed: nothing to tell.
     show({ carrier: 'unknown', trackingNumber: '12345678' });
     expect(screen.queryByRole('button', { name: 'Choose the carrier' })).not.toBeInTheDocument();
+  });
+
+  it('links what the carrier\'s statuses mean, counted once as it shows for a parcel and again as it is followed', async () => {
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
+    const shown = () => tracked.mock.calls.filter(([name]) => name === 'parcel-carrier-statuses-shown').length;
+    const page = (values: Partial<ParcelWithEvents>) => <GuidePagesProvider on><ParcelDetail parcel={{ ...parcel, carrier: 'dhl', ...values }}
+      onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()} onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()}
+      onArchive={vi.fn()} onDelete={vi.fn()} /></GuidePagesProvider>;
+    const view = render(page({}));
+    const link = await screen.findByRole('link', { name: 'What DHL’s statuses mean' });
+    expect(link).toHaveAttribute('href', '/carriers/dhl#statuses');
+    expect(shown()).toBe(1);
+    view.rerender(page({ label: 'Books again' }));
+    expect(shown()).toBe(1);
+    view.rerender(page({ id: 'other' }));
+    expect(shown()).toBe(2);
+    await userEvent.setup().click(screen.getByRole('link', { name: 'What DHL’s statuses mean' }));
+    expect(tracked).toHaveBeenCalledWith('parcel-carrier-statuses');
+    view.unmount();
+    // Where the site serves no carriers' pages: no link, nothing counted.
+    render(<ParcelDetail parcel={{ ...parcel, id: 'third', carrier: 'dhl' }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
+      onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />);
+    expect(screen.queryByRole('link', { name: /statuses mean$/ })).not.toBeInTheDocument();
+    expect(shown()).toBe(2);
   });
 
   it('names the number a digit typed twice would have been, and offers to add it', async () => {

@@ -61,6 +61,8 @@ export function NumberSection({ view, links, onVisit }: {
   const statusCarrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
   // What the carrier's statuses mean, on its page in the reader's language, where it has one.
   const statuses = useCarrierStatusesPath(statusCarrier.id, locale, useGuidePages());
+  // Its link counts as shown once for a parcel, as its tap counts as followed.
+  useEffect(() => { if (statuses) trackAction('parcel-carrier-statuses-shown'); }, [statuses, parcel.id]);
   const [copied, setCopied] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const { numbers, loose } = trackingLinksByNumber(parcel.trackingNumber ? parcelTrackingNumbers(parcel) : [], links);

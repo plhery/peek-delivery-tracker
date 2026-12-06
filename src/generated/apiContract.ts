@@ -4281,6 +4281,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^OLS\\d{13}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^FPX[A-Z]{2}\\d{10}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "https://track.4px.com/#/result/0/{trackingNumber}",
@@ -20208,7 +20212,8 @@ export const CARRIER_CAPABILITIES = {
       "Algeria Post",
       "Algerie Poste",
       "EMS Champion Post Algérie",
-      "EMS Champion Post Algeria"
+      "EMS Champion Post Algeria",
+      "EMS Algeria Post"
     ],
     "countries": [
       "DZ"

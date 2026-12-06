@@ -77,7 +77,7 @@ Foshan Qianhe (**Foshan Qianhe International Supply Chain Management Co., Ltd.**
 
 ### Why does Peek ask Foshan Qianhe first for `QH…FS` numbers?
 
-Foshan Qianhe's 16-character `QH` + 12 digits + `FS` format overlaps loosely with DHLink's broader patterns, so Peek marks Foshan Qianhe as the preferred candidate and checks Foshan Qianhe first automatically.
+DHLink uses the same 16-character `QH` + 12 digits + `FS` format as Foshan Qianhe, so Peek marks Foshan Qianhe as the preferred candidate and checks Foshan Qianhe first automatically.
 
 ### Who delivers a Foshan Qianhe parcel in the US or UK?
 

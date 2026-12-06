@@ -582,32 +582,37 @@ describe('shipment details', () => {
   });
 
   it('tells an order number or a short number no carrier answered for, and offers to choose the carrier', async () => {
-    // Synthetic: a bare Amazon order number and a five-digit one.
-    const view = show({ carrier: 'unknown', trackingNumber: '30245719832294617' });
+    // Synthetic: a bare Amazon order number and a five-digit one, each with the "Tracking added" event every saved
+    // parcel starts with, which is no carrier's answer.
+    const added: ParcelWithEvents['events'] = [{ id: 'added', parcelId: 'parcel', stage: 'pending', description: 'Tracking added', occurredAt: '2026-09-10T12:00:00Z' }];
+    const view = show({ carrier: 'unknown', trackingNumber: '30245719832294617', events: added });
     expect(screen.getByText(/^This looks like an order number from Amazon\./)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Choose the carrier' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     view.unmount();
-    const short = show({ carrier: 'unknown', trackingNumber: '10293' });
+    const short = show({ carrier: 'unknown', trackingNumber: '10293', events: added });
     expect(screen.getByText(/^This is shorter than most tracking numbers\./)).toBeInTheDocument();
     short.unmount();
     // A Shein package number: where the carrier's tracking number is, counted once as it shows, and only then.
     const tracked = vi.spyOn(analytics, 'trackAction');
-    const shein = show({ carrier: 'unknown', trackingNumber: 'C25120374019286' });
+    const shein = show({ carrier: 'unknown', trackingNumber: 'C25120374019286', events: added });
     expect(screen.getByText(/^This looks like a Shein package number,/)).toBeInTheDocument();
-    shein.rerender(<ParcelDetail parcel={{ ...parcel, carrier: 'unknown', trackingNumber: 'C25120374019286' }} onBack={vi.fn()}
+    shein.rerender(<ParcelDetail parcel={{ ...parcel, carrier: 'unknown', trackingNumber: 'C25120374019286', events: added }} onBack={vi.fn()}
       onRename={vi.fn()} onChangeCarrier={vi.fn()} onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()}
       onDelete={vi.fn()} />);
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
     shein.unmount();
-    show({ carrier: 'unknown', trackingNumber: '30245719832294617' }).unmount();
+    show({ carrier: 'unknown', trackingNumber: '30245719832294617', events: added }).unmount();
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
     // A shop's order number's note is counted too, by shop: synthetic Amazon and TikTok Shop order numbers.
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-order-hint-amazon')).toHaveLength(1);
-    const tiktok = show({ carrier: 'unknown', trackingNumber: '576000000000000123' });
+    const tiktok = show({ carrier: 'unknown', trackingNumber: '576000000000000123', events: added });
     expect(screen.getByText(/^This looks like a TikTok Shop order number,/)).toBeInTheDocument();
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-order-hint-tiktok')).toHaveLength(1);
     tiktok.unmount();
+    // Once a scan has come for the number, it is no order number's.
+    show({ carrier: 'unknown', trackingNumber: 'C25120374019286', events: [...added, { id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'In transit', occurredAt: '2026-09-11T08:00:00Z' }] }).unmount();
+    expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
     // A tracking number's length, or a carrier filed: nothing to tell.
     show({ carrier: 'unknown', trackingNumber: '12345678' });
     expect(screen.queryByRole('button', { name: 'Choose the carrier' })).not.toBeInTheDocument();

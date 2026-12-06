@@ -237,9 +237,10 @@ export function ParcelDetail({
   // to choose another.
   const likely = !inputPrompt && !parcel.archivedAt ? likelyCarrier(parcel) : null;
   // Or a number no carrier answered for that looks like a shop's order number or a shipping container's, or is shorter
-  // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier.
+  // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
+  // "Tracking added" event every saved parcel starts with is no answer.
   const shape = !inputPrompt && !likely && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
-    && !current && !numberToCheck(parcel.syncError) ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
+    && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError) ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
   // A shop's order number's note and a Shein package number's are counted once as they show for the parcel, by
   // shop, never with the number.
   const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'

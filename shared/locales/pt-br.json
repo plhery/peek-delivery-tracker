@@ -1280,6 +1280,8 @@
   "native.pasteLead": "Cole um código, um link ou um e-mail inteiro.",
   "door.verification.title": "Uma verificação rápida do navegador",
   "door.verification.body": "Não foi possível concluir a verificação. Faça a verificação se ela aparecer e tente novamente. Seu código continua aqui.",
+  "door.verification.blocked": "Um bloqueador ou sua rede interrompeu a verificação: permita challenges.cloudflare.com ou use outra rede e tente novamente.",
+  "door.verification.unrecognized": "A verificação não reconheceu este navegador: desative a VPN ou as extensões de privacidade e tente novamente.",
   "door.verification.app.title": "Acompanhe no app Peek",
   "door.verification.app.body": "O app normalmente não precisa dessa verificação.",
   "door.verification.agents": "Assistentes de IA têm um acesso próprio ao Peek, sem essa verificação:",

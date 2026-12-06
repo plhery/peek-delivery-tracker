@@ -1280,6 +1280,8 @@
   "native.pasteLead": "粘贴单号、链接或整封邮件。",
   "door.verification.title": "浏览器快速验证",
   "door.verification.body": "验证没能完成。如果页面上出现验证，请先完成，然后重试。你的单号还在这里。",
+  "door.verification.blocked": "拦截插件或你的网络阻止了验证：请允许 challenges.cloudflare.com 或换一个网络，然后重试。",
+  "door.verification.unrecognized": "验证没能识别这个浏览器：请关闭 VPN 或隐私类扩展，然后重试。",
   "door.verification.app.title": "在 Peek App 中跟踪",
   "door.verification.app.body": "App 通常不需要这项验证。",
   "door.verification.agents": "AI 助手可以直接连接 Peek，无需这项验证：",

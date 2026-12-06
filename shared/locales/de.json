@@ -1280,6 +1280,8 @@
   "native.pasteLead": "Füge eine Nummer, einen Link oder eine ganze E-Mail ein.",
   "door.verification.title": "Eine kurze Browserprüfung",
   "door.verification.body": "Die Prüfung konnte nicht abgeschlossen werden. Schließe sie ab, falls sie angezeigt wird, und versuche es erneut. Deine Nummer bleibt erhalten.",
+  "door.verification.blocked": "Ein Blocker oder dein Netzwerk hat die Prüfung gestoppt: Erlaube challenges.cloudflare.com oder nutze ein anderes Netzwerk und versuche es erneut.",
+  "door.verification.unrecognized": "Die Prüfung hat diesen Browser nicht erkannt: Schalte VPN oder Datenschutz-Erweiterungen aus und versuche es erneut.",
   "door.verification.app.title": "In der Peek-App verfolgen",
   "door.verification.app.body": "Die App braucht meist keine Browserprüfung.",
   "door.verification.agents": "KI-Assistenten haben einen eigenen Zugang zu Peek, ohne Browserprüfung:",

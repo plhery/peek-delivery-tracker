@@ -1280,6 +1280,8 @@
   "native.pasteLead": "Paste a number, a link or a whole email.",
   "door.verification.title": "A quick browser check",
   "door.verification.body": "Verification couldn’t finish. Complete the check if it appears, then try again. Your number is still here.",
+  "door.verification.blocked": "A blocker or your network stopped the check: allow challenges.cloudflare.com or try another network, then try again.",
+  "door.verification.unrecognized": "The check didn’t recognize this browser: turn off any VPN or privacy extension, then try again.",
   "door.verification.app.title": "Track it in the Peek app",
   "door.verification.app.body": "The app usually needs no browser check.",
   "door.verification.agents": "AI assistants have their own way into Peek, with no browser check:",

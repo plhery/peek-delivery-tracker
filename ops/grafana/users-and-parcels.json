@@ -56,6 +56,18 @@
         "regex": "",
         "includeAll": false,
         "multi": false
+      },
+      {
+        "name": "umami",
+        "label": "Umami data source",
+        "type": "datasource",
+        "query": "grafana-postgresql-datasource",
+        "current": {},
+        "hide": 0,
+        "refresh": 1,
+        "regex": "/Umami/",
+        "includeAll": false,
+        "multi": false
       }
     ]
   },
@@ -2873,6 +2885,93 @@
       },
       "options": {
         "showHeader": true
+      }
+    },
+    {
+      "type": "row",
+      "id": 41,
+      "title": "Browser check",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 86,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 42,
+      "title": "Browser check: failures by reason per week",
+      "description": "Web sessions whose browser check failed on the front door, each week (from Monday, UTC) by why: its script blocked, by a blocker or the network (the notice asks to allow challenges.cloudflare.com or try another network); a browser the check did not recognize, Turnstile's 600xxx (it asks to turn off a VPN or privacy extension); a timeout; or anything else (the general notice). A session counts once per reason and week; it looked a parcel up after when it made a lookup later in the same session. From Umami's door-verification events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 87,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with failed as (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, min(e.created_at) as at,\n    case when d.string_value = 'script' then '1 Blocked (script)'\n      when d.string_value like 'widget-600%' then '2 Browser not recognized (600)'\n      when d.string_value = 'timeout' then '3 Timed out' else '4 Other' end as reason\n  from website_event e\n  join event_data d on d.website_event_id = e.event_id and d.data_key = 'reason'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_name = 'door-verification'\n    and $__timeFilter(e.created_at)\n  group by 1, 2, 4\n), through as (\n  select f.week, f.reason, exists (\n    select 1 from website_event l\n    where l.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and l.session_id = f.session_id and l.created_at > f.at\n      and l.event_name in ('parcel-lookup', 'carrier-page-lookup')\n      and coalesce((select o.string_value from event_data o where o.website_event_id = l.event_id and o.data_key = 'outcome' limit 1), 'success') = 'success'\n  ) as passed\n  from failed f\n)\nselect week as \"Week\", substr(reason, 3) as \"Reason\", count(*) as \"Sessions\", count(*) filter (where passed) as \"Looked a parcel up after\",\n  round(100.0 * count(*) filter (where passed) / count(*), 1) as \"Share\"\nfrom through group by week, reason order by week desc, reason"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
       }
     }
   ]

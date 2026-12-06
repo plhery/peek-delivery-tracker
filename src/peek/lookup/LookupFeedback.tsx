@@ -8,7 +8,7 @@ import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';
 import { assistantsPath } from '../../assistants/paths';
 import { amazonOrdersUrl } from '../../lib/amazon';
-import { trackAction } from '../../lib/analytics';
+import { trackAction, type VerificationReason } from '../../lib/analytics';
 import { onIPad } from '../../lib/appStore';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, carrierTrackingHintKey, formatTrackingNumber, requirementHelpKey, tracksAutomatically, typedRequirementValue } from '../../lib/carriers';
@@ -103,6 +103,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
   const [beforeSuggestion, afterSuggestion] = around((number) => t('door.typo.suggest', { number }));
   const answer = state.answer?.trackingNumber === found.normalized ? state.answer : null;
   const trouble = state.trouble && state.trouble.kind !== 'validation' ? state.trouble.kind : null;
+  const failedCheck = state.trouble?.kind === 'verification' ? state.trouble.reason : undefined;
 
   return <div className="door-feedback">
     {message && <p id="door-message" className="door-message" role={announce}>{message}</p>}
@@ -256,7 +257,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
     {trouble === 'offline' && <DoorNote icon="offline" title={t('offline.title')} urgent><p>{t('door.offline.body')}</p></DoorNote>}
     {trouble === 'server' && <DoorNote icon="refresh" tone="warm" title={t('door.trouble.title')} urgent><p>{t('door.trouble.body')}</p></DoorNote>}
     {trouble === 'verification' && <DoorNote icon="refresh" tone="warm" title={t('door.verification.title')} urgent>
-      <p>{t('door.verification.body')}</p>
+      <p>{t(checkAdvice(failedCheck))}</p>
       <CheckFreeApp />
       <AssistantsWayIn />
     </DoorNote>}
@@ -265,6 +266,16 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
         : state.paste === 'share-too-large' ? 'add.shareTooLarge' : pointer === 'touch' ? 'door.paste.blocked.touch' : 'door.paste.blocked.keys')}</p>
     </DoorNote>}
   </div>;
+}
+
+/**
+ * What a failed browser check asks of the reader, by why it failed: its script blocked (by an ad or privacy blocker, or
+ * a network that stops challenges.cloudflare.com), the check judging the browser automated after its box was ticked
+ * (Turnstile's 600xxx, which a VPN or a privacy extension also brings), or anything else.
+ */
+function checkAdvice(reason: VerificationReason | undefined): MessageKey {
+  if (reason === 'script') return 'door.verification.blocked';
+  return reason?.startsWith('widget-600') ? 'door.verification.unrecognized' : 'door.verification.body';
 }
 
 /**

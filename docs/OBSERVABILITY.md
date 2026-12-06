@@ -1439,7 +1439,8 @@ as the alert sync does.
 accounts, how many open their deliveries, the guests, and the parcels added and being tracked,
 by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
 connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks and
-assistants' tool calls from Prometheus (choose both data sources at the top). That role can read nothing else, and the schema holds counts
+assistants' tool calls from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
+followed, from Umami's events (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins
 the Supabase stack's network to reach the database.

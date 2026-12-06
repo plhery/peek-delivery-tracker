@@ -1280,6 +1280,8 @@
   "native.pasteLead": "Wklej numer, link albo cały e-mail.",
   "door.verification.title": "Szybkie sprawdzenie przeglądarki",
   "door.verification.body": "Nie udało się zakończyć weryfikacji. Wykonaj sprawdzenie, jeśli się pojawi, i spróbuj ponownie. Twój numer nadal tu jest.",
+  "door.verification.blocked": "Bloker lub Twoja sieć zatrzymały sprawdzenie: zezwól na challenges.cloudflare.com lub użyj innej sieci i spróbuj ponownie.",
+  "door.verification.unrecognized": "Sprawdzenie nie rozpoznało tej przeglądarki: wyłącz VPN lub rozszerzenia chroniące prywatność i spróbuj ponownie.",
   "door.verification.app.title": "Śledź w aplikacji Peek",
   "door.verification.app.body": "Aplikacja zwykle nie potrzebuje tej weryfikacji.",
   "door.verification.agents": "Asystenci AI mają własny dostęp do Peek, bez tej weryfikacji:",

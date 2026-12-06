@@ -708,6 +708,17 @@ describe('FrontDoor', () => {
     counted.mockRestore();
   });
 
+  it.each([
+    ['script', 'A blocker or your network stopped the check: allow challenges.cloudflare.com or try another network'],
+    ['widget-600010', 'The check didn’t recognize this browser: turn off any VPN or privacy extension'],
+    ['timeout', 'Verification couldn’t finish. Complete the check if it appears'],
+  ] as const)('says what a reader can do about a failed browser check: %s', async (reason, advice) => {
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError(reason));
+    const { user, field } = door();
+    await user.type(field, `${UPS}{Enter}`);
+    expect(await screen.findByRole('alert')).toHaveTextContent(advice);
+  });
+
   it('offers a phone the app under a failed browser check, and a computer nothing', async () => {
     const analytics = await import('../lib/analytics');
     const counted = vi.spyOn(analytics, 'trackAction');
@@ -737,8 +748,8 @@ describe('FrontDoor', () => {
     const { user, field, view } = door({ ...PLAIN_SITE, assistants: true });
     await user.type(field, `${UPS}{Enter}`);
     const alert = await screen.findByRole('alert');
-    // What readers read stays as it was, the line for assistants after it.
-    expect(alert).toHaveTextContent('Verification couldn’t finish. Complete the check if it appears, then try again. Your number is still here.');
+    // What readers read comes first, the line for assistants after it.
+    expect(alert).toHaveTextContent('The check didn’t recognize this browser:');
     expect(alert).toHaveTextContent('AI assistants have their own way into Peek, with no browser check:');
     expect(within(alert).getByRole('link', { name: 'Connect Peek to Claude, ChatGPT or Gemini' })).toHaveAttribute('href', '/assistants');
     view.unmount();

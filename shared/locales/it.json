@@ -1280,6 +1280,8 @@
   "native.pasteLead": "Incolla un numero, un link o un’intera e-mail.",
   "door.verification.title": "Una rapida verifica del browser",
   "door.verification.body": "La verifica non è stata completata. Esegui il controllo se appare, poi riprova. Il tuo numero è ancora qui.",
+  "door.verification.blocked": "Un blocco o la tua rete ha fermato il controllo: consenti challenges.cloudflare.com o prova un’altra rete, poi riprova.",
+  "door.verification.unrecognized": "Il controllo non ha riconosciuto questo browser: disattiva la VPN o le estensioni per la privacy, poi riprova.",
   "door.verification.app.title": "Seguilo nell’app Peek",
   "door.verification.app.body": "Di solito l’app non ha bisogno di questa verifica.",
   "door.verification.agents": "Gli assistenti IA hanno un accesso tutto loro a Peek, senza questa verifica:",

@@ -76,7 +76,8 @@ are virtual names, never real URLs.
   (`timeout`), the token refused by Peek (`refused`) or left unanswered (`unanswered`), the proof
   just given refused (`proof`), or `other`. After the widget fails or times out, the page's next check is
   shown, and how it ends is counted once (`door-verification-shown`, outcome `success`, or `error` with
-  the reason). A paste that fails is a paste with outcome `error`.
+  the reason). The notice asks the reader to allow the check's script after `script`, to turn off a VPN or
+  privacy extension after a `widget-600…` code, and to complete the check otherwise. A paste that fails is a paste with outcome `error`.
   Never the text.
 - **Parcel links**: lookup without an account, share or copy the link, change what the
   link shows, stop sharing, open "Notify me", turn a browser's alerts on or off, get the

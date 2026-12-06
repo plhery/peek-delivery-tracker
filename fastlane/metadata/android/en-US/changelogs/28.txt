@@ -1,0 +1,5 @@
+No tracking number yet? Signed in, add the parcel with just a name, and add the number when the shop sends it.
+A carrier that repeats the very same update now shows it once, with “Same update since”.
+Server, in Settings and at sign-in, opens as a sheet and checks an address as you type.
+Peek recognizes DPD France numbers more reliably, and over 130 more carriers are on its list.
+With OpenClaw v2026.12.1 or later, the steps in Settings › Assistants are shorter.

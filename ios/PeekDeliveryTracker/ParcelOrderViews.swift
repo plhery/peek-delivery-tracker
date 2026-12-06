@@ -376,9 +376,11 @@ struct OrderPage: View {
             problem = nil
             Task {
                 do {
+                    // A number added as it stands: its shape named the carrier.
                     let parcel = try await store.add(
                         trackingNumber: trackingNumber, label: order.label, carrier: carrier, trackingURL: trackingURL,
-                        dpdPostcode: nil, orderID: order.id
+                        dpdPostcode: nil, orderID: order.id,
+                        carrierFrom: carrier == .unknown ? CreatePackageRequestCarrierFrom.none : .format
                     )
                     added(parcel.id)
                 } catch where error.isCancellation {

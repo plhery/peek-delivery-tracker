@@ -565,7 +565,9 @@ final class DeviceParcels {
             trackingURL: request.trackingURL, dpdPostcode: request.dpdPostcode,
             dpdPostcodeCountry: request.dpdPostcodeCountry, phoneDigits: request.phoneDigits,
             lookupCountryHint: request.lookupCountryHint,
-            language: AppLanguage.current.rawValue
+            language: AppLanguage.current.rawValue,
+            // Who named the carrier, from Add only: a lookup again in place of a lost link sends none.
+            carrierFrom: request.carrierFrom.flatMap { PublicLookupRequestCarrierFrom(rawValue: $0.rawValue) }
         ))
         guard ParcelLinkRoute.validID(response.link.id) else { throw DeliveryAPIError.invalidResponse }
         var entry = DeviceParcel(linkID: response.link.id, label: request.label ?? "", archivedAt: nil,

@@ -1568,7 +1568,9 @@ struct AddParcelView: View {
                     dpdPostcodeCountry: added.country,
                     phoneDigits: added.phoneDigits,
                     lookupCountry: pickedLookupCountry,
-                    orderID: orderForNumber?.id
+                    orderID: orderForNumber?.id,
+                    carrierFrom: .naming(added.carrier, picked: carrierOverride, suggestion: suggestion, status: recognitionStatus,
+                                         amazon: amazonNumber, shippingConfirmed: shippingConfirmed)
                 )
                 onAdded(parcel.id)
                 dismiss()
@@ -1728,6 +1730,8 @@ struct SuggestedCarrier: Equatable {
     let carrier: CarrierID
     /// The carrier's one field for the number, optional, before a country shapes a postcode's.
     let requirement: CarrierRequirement
+    /// The check's answer named the carrier; otherwise the number's shape did, without the server.
+    let found: Bool
 
     /// Only while the carrier is left automatic (`picked` nil) for a number whose shape names none (`shape`) among its
     /// `candidates`, once the check has settled without a carrier: nobody knew the number, nothing could be asked, or
@@ -1742,9 +1746,11 @@ struct SuggestedCarrier: Equatable {
             field.optional = true
             carrier = suggested
             requirement = field
+            found = true
         } else if let suggested = Self.phoneDigitsCarrier(recognition, number: number, candidates: candidates, catalog: catalog) {
             carrier = suggested.carrier
             requirement = suggested.requirement
+            found = suggested.carrier == Self.suggestedCarrier(recognition, number: number, field: .phoneDigits)
         } else {
             return nil
         }
@@ -1817,6 +1823,23 @@ struct SuggestedCarrier: Equatable {
         case .trackingURL:
             return Added(carrier: otherwise)
         }
+    }
+}
+
+extension CreatePackageRequestCarrierFrom {
+    /// Who named the carrier a parcel is added with (`added`), kept only to count how often Peek does, as the web's Add
+    /// (src/components/AddParcelSheet.tsx): the check of the carriers (`recognized`), the number's shape (`format`) or the
+    /// reader (`reader`); `none` for a parcel added without a carrier. A carrier the check found that the reader then
+    /// picked (`picked`) is the check's, a suggested carrier is the check's when its answer named it (`suggestion`), and an
+    /// Amazon number is the check's once it confirmed Amazon Shipping (`amazon`, `shippingConfirmed`).
+    static func naming(_ added: CarrierID, picked: CarrierID?, suggestion: SuggestedCarrier?,
+                       status: CarrierRecognition.Status, amazon: Bool, shippingConfirmed: Bool) -> CreatePackageRequestCarrierFrom {
+        if added == .unknown { return CreatePackageRequestCarrierFrom.none }
+        if amazon { return shippingConfirmed ? .recognized : .format }
+        if let suggestion, suggestion.carrier == added { return suggestion.found ? .recognized : .format }
+        let found: CarrierID? = if case .recognized(let carrier) = status { carrier } else { nil }
+        guard let picked else { return found == nil ? .format : .recognized }
+        return found == picked ? .recognized : .reader
     }
 }
 

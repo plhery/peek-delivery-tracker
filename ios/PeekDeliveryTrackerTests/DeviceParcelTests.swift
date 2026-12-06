@@ -31,7 +31,10 @@ final class DeviceParcelTests: XCTestCase {
         private var postcodes: [String?] = []
         private var languages: [String?] = []
         private var digits: [String?] = []
+        private var namedBy: [PublicLookupRequestCarrierFrom?] = []
         func add(_ call: String) { lock.withLock { log.append(call) } }
+        func lookupCarrierFrom(_ from: PublicLookupRequestCarrierFrom?) { lock.withLock { namedBy.append(from) } }
+        var lookupCarrierFroms: [PublicLookupRequestCarrierFrom?] { lock.withLock { namedBy } }
         func lookupCountry(_ hint: String?) { lock.withLock { countryHints.append(hint) } }
         func detectCountry(_ hint: String?) { lock.withLock { detectHints.append(hint) } }
         func lookupPostcode(_ postcode: String?) { lock.withLock { postcodes.append(postcode) } }
@@ -94,6 +97,7 @@ final class DeviceParcelTests: XCTestCase {
                 calls.lookupPostcode(request.dpdPostcode)
                 calls.lookupLanguage(request.language)
                 calls.lookupPhoneDigits(request.phoneDigits)
+                calls.lookupCarrierFrom(request.carrierFrom)
                 guard let lookup else { throw DeviceLookupsSpent() }
                 return lookup
             },
@@ -191,13 +195,15 @@ final class DeviceParcelTests: XCTestCase {
         )), storage: Memory())
 
         _ = try await device.add(CreatePackageRequest(
-            trackingNumber: "TESTPARCEL123789", carrier: .dhl, lookupCountryHint: "CH"
+            trackingNumber: "TESTPARCEL123789", carrier: .dhl, lookupCountryHint: "CH", carrierFrom: .recognized
         ))
 
         XCTAssertEqual(calls.lookupCountries, ["CH"])
         // A carrier that words its scans in several languages answers the parcel in the app's.
         XCTAssertEqual(calls.lookupLanguages, [AppLanguage.current.rawValue])
         XCTAssertEqual(calls.all, ["lookup TESTPARCEL123789 dhl"])
+        // Who named the carrier goes with it, to be counted.
+        XCTAssertEqual(calls.lookupCarrierFroms, [.recognized])
     }
 
     func testChangingCarrierMovesTheSameLinkWithTheDeviceCountryAndKeepsItsNameArchiveAndNotifications() async throws {
@@ -252,6 +258,8 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(parcel.label, "Moon lamp")
         XCTAssertEqual(calls.all, ["carrier 22222222222A k dpd", "lookup TESTPARCEL123789 dpd", "forget 22222222222A"])
         XCTAssertEqual(calls.lookupCountries, [ParcelLookupCountry.hint(), ParcelLookupCountry.hint()])
+        // Not a new add: nobody is said to have named the carrier.
+        XCTAssertEqual(calls.lookupCarrierFroms, [nil])
         XCTAssertEqual(storage.parcels.map(\.replaced), [previousID])
         XCTAssertEqual(storage.keys, ["22222222222B": key])
     }
@@ -1780,6 +1788,63 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(suggested.added(postcode: "", country: "FR", otherwise: .unknown), SuggestedCarrier.Added(carrier: .unknown))
         XCTAssertEqual(suggested.added(postcode: "  ", country: "BE", otherwise: .unknown), SuggestedCarrier.Added(carrier: .unknown))
         XCTAssertEqual(suggested.added(postcode: "AB", country: "FR", otherwise: .unknown), SuggestedCarrier.Added(carrier: .unknown))
+    }
+
+    /// Who named the carrier a parcel is added with, as the web's Add counts it (AddParcelSheet.providers.test.tsx): the
+    /// check that found it, the number's shape, the reader, or nobody for a parcel added without one. The numbers are
+    /// synthetic.
+    func testAddSaysWhoNamedTheCarrier() throws {
+        typealias From = CreatePackageRequestCarrierFrom
+        func named(_ added: CarrierID, picked: CarrierID? = nil, suggestion: SuggestedCarrier? = nil,
+                   status: CarrierRecognition.Status = .idle, amazon: Bool = false, confirmed: Bool = false) -> From {
+            From.naming(added, picked: picked, suggestion: suggestion, status: status, amazon: amazon, shippingConfirmed: confirmed)
+        }
+        // Found by the check, left automatic.
+        XCTAssertEqual(named(.dpdDe, status: .recognized(.dpdDe)), .recognized)
+        // The shape alone: nothing asked, nobody knew it, the check failed or several knew it.
+        XCTAssertEqual(named(.swissPost), .format)
+        XCTAssertEqual(named(.swissPost, status: .notFound([.dpdDe])), .format)
+        XCTAssertEqual(named(.swissPost, status: .failed([.dpdDe])), .format)
+        XCTAssertEqual(named(.swissPost, status: .several([.dpdDe, .glsDe])), .format)
+        // Added without a carrier, whoever was asked.
+        XCTAssertEqual(named(.unknown), From.none)
+        XCTAssertEqual(named(.unknown, picked: .unknown, status: .recognized(.dpdDe)), From.none)
+        // A carrier picked over the one the check found, or with no check: the reader's.
+        XCTAssertEqual(named(.glsDe, picked: .glsDe, status: .recognized(.dpdDe)), .reader)
+        XCTAssertEqual(named(.glsDe, picked: .glsDe), .reader)
+        // "Use DPD Germany": the carrier the check found, taken by hand, is the check's.
+        XCTAssertEqual(named(.dpdDe, picked: .dpdDe, status: .recognized(.dpdDe)), .recognized)
+        // An Amazon number: the check's once it confirmed Amazon Shipping, otherwise the shape's.
+        XCTAssertEqual(named(.amazonShipping, amazon: true, confirmed: true), .recognized)
+        XCTAssertEqual(named(.amazonLogistics, amazon: true), .format)
+
+        // A carrier the check suggested for the delivery postcode, added with it: the check's.
+        let number = "76434219"
+        var recognition = CarrierRecognition(settledNumber: number)
+        recognition.answer = CarrierDetectionResponse(trackingNumber: number, carrier: .unknown, asked: [.glsDe],
+                                                      inputSuggested: CarrierDetectionInputSuggested(carrier: .mondialRelay, field: .dpdPostcode))
+        let postcode = try XCTUnwrap(SuggestedCarrier(picked: nil, shape: .unknown, recognition: recognition, number: number, applies: true))
+        XCTAssertTrue(postcode.found)
+        let status = recognition.status(for: number, applies: true)
+        XCTAssertEqual(named(.mondialRelay, suggestion: postcode, status: status), .recognized)
+        // Without the postcode it goes in without a carrier.
+        XCTAssertEqual(named(.unknown, suggestion: postcode, status: status), From.none)
+
+        // J&T China for a phone's digits: the check's when its answer named it, the shape's when the shape alone did.
+        let jt = "JT0805136742918"
+        let input = CarrierCatalog.shared.read(jt)
+        var asked = CarrierRecognition(settledNumber: jt)
+        asked.answer = CarrierDetectionResponse(trackingNumber: jt, carrier: .unknown, asked: [.jAndT])
+        let shaped = try XCTUnwrap(SuggestedCarrier(picked: nil, shape: input.carrier, candidates: input.candidates,
+                                                    recognition: asked, number: jt, applies: true))
+        XCTAssertEqual(shaped.carrier, .jAndTCn)
+        XCTAssertFalse(shaped.found)
+        XCTAssertEqual(named(.jAndTCn, suggestion: shaped, status: asked.status(for: jt, applies: true)), .format)
+        asked.answer?.inputSuggested = CarrierDetectionInputSuggested(carrier: .jAndTCn, field: .phoneDigits)
+        let checked = try XCTUnwrap(SuggestedCarrier(picked: nil, shape: input.carrier, candidates: input.candidates,
+                                                     recognition: asked, number: jt, applies: true))
+        XCTAssertTrue(checked.found)
+        XCTAssertEqual(named(.jAndTCn, suggestion: checked, status: asked.status(for: jt, applies: true)), .recognized)
     }
 
     /// A carrier picked by hand, a carrier that knew the number, several that did, Amazon's numbers, an answer with no

@@ -872,7 +872,8 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// `lookupCountry`: a country picked for this number in the Add sheet, in place of the device's.
+    /// `lookupCountry`: a country picked for this number in the Add sheet, in place of the device's. `carrierFrom`: who
+    /// named the carrier, for a new add only, kept to count how often Peek does.
     @discardableResult
     func add(
         trackingNumber: String,
@@ -883,7 +884,8 @@ final class ParcelStore: ObservableObject {
         dpdPostcodeCountry: String? = nil,
         phoneDigits: String? = nil,
         lookupCountry: String? = nil,
-        orderID: UUID? = nil
+        orderID: UUID? = nil,
+        carrierFrom: CreatePackageRequestCarrierFrom? = nil
     ) async throws -> Parcel {
         let generation = session.generation
         let request = CreatePackageRequest(
@@ -894,7 +896,8 @@ final class ParcelStore: ObservableObject {
             dpdPostcode: dpdPostcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,
             dpdPostcodeCountry: dpdPostcodeCountry,
             phoneDigits: phoneDigits?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,
-            lookupCountryHint: lookupCountry ?? ParcelLookupCountry.hint()
+            lookupCountryHint: lookupCountry ?? ParcelLookupCountry.hint(),
+            carrierFrom: carrierFrom
         )
         let parcel: Parcel
         if isDemo {

@@ -453,11 +453,11 @@ describe('ParcelPage stages and troubles', () => {
     // A synthetic J&T Germany number with a 0 typed twice, whose check digit adds up without it: the note names that
     // number, and the front door looks it up, asking J&T Germany first.
     cleanup();
-    await shown(unknown('JTDE5800057748256'));
-    expect(within(card()).getByText('One character too many for J&T Express Germany: did you mean JTDE580057748256?')).toBeVisible();
+    await shown(unknown('JTDE5800577482005'));
+    expect(within(card()).getByText('One character too many for J&T Express Germany: did you mean JTDE580057748205?')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeVisible();
-    await userEvent.click(screen.getByRole('button', { name: 'Track JTDE580057748256' }));
-    expect(takeCarrierHandoff()).toEqual({ text: 'JTDE580057748256', pick: false, carrier: 'j-and-t-de' });
+    await userEvent.click(screen.getByRole('button', { name: 'Track JTDE580057748205' }));
+    expect(takeCarrierHandoff()).toEqual({ text: 'JTDE580057748205', pick: false, carrier: 'j-and-t-de' });
     // Without a reading whose check digit adds up, the note asks to compare the number, and suggests none.
     cleanup();
     await shown(unknown('JTDE5800057748257'));

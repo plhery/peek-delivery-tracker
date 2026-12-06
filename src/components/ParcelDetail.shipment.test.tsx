@@ -609,12 +609,12 @@ describe('shipment details', () => {
   it('names the number a digit typed twice would have been, and offers to add it', async () => {
     // Synthetic: a J&T Germany number with a 0 typed twice, whose check digit adds up without it.
     const onTrackSuggested = vi.fn();
-    const parcelShown = { ...parcel, carrier: 'unknown' as const, trackingNumber: 'JTDE5800057748256' };
+    const parcelShown = { ...parcel, carrier: 'unknown' as const, trackingNumber: 'JTDE5800577482005' };
     render(<ParcelDetail parcel={parcelShown} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()} onSetNotificationsMuted={vi.fn()}
       onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} onTrackSuggested={onTrackSuggested} />);
-    expect(screen.getByText('One character too many for J&T Express Germany: did you mean JTDE580057748256?')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Track JTDE580057748256' }));
-    expect(onTrackSuggested).toHaveBeenCalledWith(parcelShown, 'JTDE580057748256');
+    expect(screen.getByText('One character too many for J&T Express Germany: did you mean JTDE580057748205?')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Track JTDE580057748205' }));
+    expect(onTrackSuggested).toHaveBeenCalledWith(parcelShown, 'JTDE580057748205');
     expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeInTheDocument();
   });
 

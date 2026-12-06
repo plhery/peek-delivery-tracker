@@ -955,13 +955,16 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTAU12345678901"), .mistyped(carrier: .jAndTAu, change: .missing))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE1234567890123"), .mistyped(carrier: .jAndTDe, change: .extra))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE12345678901"), .mistyped(carrier: .jAndTDe, change: .missing))
-        // A synthetic J&T Germany number whose check digit adds up, JTDE580057748256, with a 0 or a 2 typed twice: the
-        // reading with one taken out is the one whose check digit adds up. With its last digit wrong too, none does.
+        // Synthetic J&T Germany numbers whose check digits add up, JTDE580057748205 with its last 0 typed twice and
+        // JTDE580057748256 with a 2 typed twice: the reading with one taken out is the one whose check digit adds up.
+        // With the last digit wrong too, none does. A 0 of the run after the first two digits typed twice is read as
+        // the number itself, so nothing is suggested.
         // J&T Australia's numbers have no check digit, and China Post's ZA ones start with an international serial.
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800057748256"),
-                       .mistyped(carrier: .jAndTDe, change: .extra, suggestion: "JTDE580057748256"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800577482005"),
+                       .mistyped(carrier: .jAndTDe, change: .extra, suggestion: "JTDE580057748205"))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800577482256"),
                        .mistyped(carrier: .jAndTDe, change: .extra, suggestion: "JTDE580057748256"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("JTDE5800057748256"))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800057748257"), .mistyped(carrier: .jAndTDe, change: .extra))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTAU5582047193650"), .mistyped(carrier: .jAndTAu, change: .extra))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("ZA714334128174"), .mistyped(carrier: .chinaPost, change: .extra))

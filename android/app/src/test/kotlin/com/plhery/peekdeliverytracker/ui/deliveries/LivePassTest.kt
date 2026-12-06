@@ -570,13 +570,13 @@ class LivePassTest {
     @Test
     fun aDigitTypedTwiceIsNamedWithAWayToTrackTheNumberWithoutIt() {
         // Synthetic: a J&T Germany number with a 0 typed twice, whose check digit adds up without it.
-        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "JTDE5800057748256", carrierData = null))
+        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "JTDE5800577482005", carrierData = null))
         val tracked = mutableListOf<String>()
         card({ parcel }, onTrackSuggested = { tracked += it })
-        assertTrue(textExists("One character too many for J&T Express Germany: did you mean JTDE580057748256?"))
+        assertTrue(textExists("One character too many for J&T Express Germany: did you mean JTDE580057748205?"))
         compose.onNode(hasText("Choose the carrier") and hasClickAction()).assertExists()
-        compose.onNode(hasText("Track JTDE580057748256") and hasClickAction()).performClick()
-        assertEquals(listOf("JTDE580057748256"), tracked)
+        compose.onNode(hasText("Track JTDE580057748205") and hasClickAction()).performClick()
+        assertEquals(listOf("JTDE580057748205"), tracked)
 
         // Without a reading whose check digit adds up, the note asks to compare the number, and suggests none.
         parcel = parcel.copy(trackingNumber = "JTDE5800057748257")

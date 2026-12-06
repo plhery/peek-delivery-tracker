@@ -517,6 +517,7 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel) {
  * The parcel's numbers and its carriers' pages ([ShipmentNumbers]), in its carrier's ink: none for the sample, whose
  * number is made up, nor for a number a link hides. A copy says so on its row ([DeliveriesState.copyOnPage]), and a
  * page opened is counted, and the page's question hears of the visit (`feedback.visited`), to ask on the way back.
+ * Under them, what the carrier's statuses mean where its page on the site says ([carrierStatusesLink]), counted.
  */
 @Composable
 private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
@@ -533,6 +534,7 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
             state.source.feedbacks.of(pageId)?.visited(link.name)
         },
         Modifier.testTag(PAGE_IDENTITY),
+        statuses = carrierStatusesLink(parcel, state.source.linkBaseUrl) { state.source.action("parcel-carrier-statuses") },
     )
 }
 

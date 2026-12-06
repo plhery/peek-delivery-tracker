@@ -34,7 +34,7 @@ class SharedDataTest {
         val expected = setOf(
             "Analytics.json", "AssistantSetups.json", "Brand.json", "CarrierCatalog.json", "CarrierNumbers.json", "ContractFixtures.json",
             "CountryNames.json", "DeliveryDemo.json", "EmailFilter.json", "FriendsDemo.json", "Localization.json", "Passport.json",
-            "PostcodeExamples.json", "Reading.json", "TrackingMessages.json", "World.json", "WorldDetail.pack",
+            "PostcodeExamples.json", "Reading.json", "TrackingMessages.json", "World.json", "WorldDetail.pack", "carrierStatuses.ts",
         )
         assertEquals(expected, assets)
     }

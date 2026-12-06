@@ -47,6 +47,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CarrierStatusPages
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.Localizer
@@ -112,15 +113,18 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SURPRISE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_TRY_AGAIN
 import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_STATUSES
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_COPY_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_CARD
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.assertAnnounced
+import com.plhery.peekdeliverytracker.ui.deliveries.guideIdentities
 import com.plhery.peekdeliverytracker.ui.sheet.FullScreenCover
 import com.plhery.peekdeliverytracker.ui.sheet.Sheet
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.hapticFeedbackConstant
 import java.io.IOException
@@ -175,6 +179,7 @@ class ParcelLinkSheetTest {
         links: FakeParcelLinks,
         state: AuthenticationState = links.session.value,
         fontScale: Float = 1f,
+        identities: CarrierIdentities = DemoCards.identities,
         deliveries: (@Composable () -> Unit)? = null,
     ) {
         this.links = links
@@ -184,6 +189,7 @@ class ParcelLinkSheetTest {
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
                 RootHost(
                     state = state, links = links, inbox = inbox, onView = { views += it }, now = { now }, deliveries = deliveries,
+                    identities = identities,
                 )
             }
         }
@@ -690,6 +696,34 @@ class ParcelLinkSheetTest {
         assertFalse(exists(PAGE_COPY_NUMBER))
         compose.onNodeWithTag(PAGE_CARRIER_LINK).performScrollTo().performClick()
         assertEquals(listOf("parcel-carrier-link"), links.actions.filter { it == "parcel-carrier-link" })
+    }
+
+    /** Under the number of `answer`'s parcel (DPD), what its statuses mean opens their page on the site, counted. */
+    private fun assertStatusesOpen(answer: PublicParcelResponse) {
+        val url = checkNotNull(CarrierStatusPages.shared.url(CarrierId.Dpd, "https://example.com/", AppLanguage.En))
+        val name = CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName
+        show(FakeParcelLinks(answer), identities = guideIdentities)
+        open()
+        val statuses = compose.onNodeWithTag(PAGE_CARRIER_STATUSES).performScrollTo()
+        assertEquals(listOf(text("detail.carrierStatuses", mapOf("carrier" to name))), statuses.fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
+        statuses.performClick()
+        compose.waitForIdle()
+        assertEquals(url, shadowOf(compose.activity.application).nextStartedActivity?.data.toString())
+        assertEquals(listOf("parcel-carrier-statuses"), links.actions.filter { it == "parcel-carrier-statuses" })
+    }
+
+    @Test
+    fun underAHiddenNumberWhatTheCarriersStatusesMeanOpensItsPageAndIsCounted() = assertStatusesOpen(LinkFixtures.viewer())
+
+    @Test
+    fun underAWholeNumberWhatTheCarriersStatusesMeanOpensItsPageAndIsCounted() = assertStatusesOpen(LinkFixtures.keepable())
+
+    @Test
+    fun noStatusesUnderTheNumberWhereTheServerServesNoCarrierPages() {
+        show(FakeParcelLinks(LinkFixtures.keepable()))
+        open()
+        compose.onNodeWithTag(PAGE_NUMBER, useUnmergedTree = true).performScrollTo()
+        assertFalse(exists(PAGE_CARRIER_STATUSES))
     }
 
     @Test

@@ -46,6 +46,7 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.hapticFeedbackConstant
 import java.util.UUID
@@ -64,7 +65,8 @@ import org.robolectric.annotation.GraphicsMode
  * is, as its carrier writes it, selectable (B-S06, B-G04); its copy, with the clipboard, the success tap, the word for
  * 2 s and what TalkBack hears (B-H03), and the ••• menu's copy said on the same row; the copy under the number at the
  * accessibility sizes; and the carriers' pages under their numbers or after them with what they are to the parcel,
- * opened in the browser and counted, none for the sample (B-S07, B-G05, B-L05).
+ * opened in the browser and counted, none for the sample (B-S07, B-G05, B-L05); last, what the carrier's statuses
+ * mean, where the server serves the carriers' pages (the web's number section).
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -84,7 +86,7 @@ class ShipmentIdentityTest {
     /** The demo, Birthday gift changed by `change`. */
     private fun demo(change: (Parcel) -> Parcel): List<Parcel> = DemoCards.parcels().map { if (it.id == gift) change(it) else it }
 
-    private fun show(parcels: List<Parcel> = DemoCards.parcels()) {
+    private fun show(parcels: List<Parcel> = DemoCards.parcels(), identities: CarrierIdentities = DemoCards.identities) {
         source = FakeDeliveries(parcels, AuthenticationState.Demo)
         compose.waitsForMaps()
         compose.setContent {
@@ -93,7 +95,7 @@ class ShipmentIdentityTest {
                 LocalDensity provides Density(density.density, fontScale),
                 LocalDeliveriesState provides { deliveries = it },
             ) {
-                RootHost(state = AuthenticationState.Demo, source = source, reduceMotion = true)
+                RootHost(state = AuthenticationState.Demo, source = source, identities = identities, reduceMotion = true)
             }
         }
         compose.waitForIdle()
@@ -322,6 +324,33 @@ class ShipmentIdentityTest {
         assertEquals(Intent.ACTION_VIEW, intent?.action)
         assertEquals(link.url, intent?.data.toString())
         assertEquals(listOf("parcel-carrier-link"), source.actions.filter { it == "parcel-carrier-link" })
+    }
+
+    @Test
+    fun whatTheCarriersStatusesMeanOpensItsPageInTheBrowserAndIsCounted() {
+        show(identities = guideIdentities)
+        open()
+        val statuses = compose.onNodeWithTag(PAGE_CARRIER_STATUSES)
+        assertEquals(listOf("What Chronopost’s statuses mean"), texts(statuses.fetchSemanticsNode()))
+        assertEquals(Role.Button, statuses.fetchSemanticsNode().config[SemanticsProperties.Role])
+        val page = bounds(compose.onNodeWithTag(PAGE_CARRIER_LINK, useUnmergedTree = true).fetchSemanticsNode())
+        val row = bounds(compose.onNodeWithTag(PAGE_CARRIER_STATUSES, useUnmergedTree = true).fetchSemanticsNode())
+        assertTrue("Statuses $row under the carrier's page $page", row.top >= page.bottom)
+        assertTrue("Statuses $row is 44 tall at least", row.height.value >= 44f - 0.5f)
+        statuses.performClick()
+        compose.waitForIdle()
+        val intent = opened()
+        assertEquals(Intent.ACTION_VIEW, intent?.action)
+        assertEquals("https://example.com/carriers/chronopost#statuses", intent?.data.toString())
+        assertEquals(listOf("parcel-carrier-statuses"), source.actions.filter { it == "parcel-carrier-statuses" })
+    }
+
+    @Test
+    fun noStatusesWhereTheServerServesNoCarrierPages() {
+        show()
+        open()
+        assertEquals(listOf("Open the Chronopost website"), links())
+        assertTrue(compose.onAllNodesWithTag(PAGE_CARRIER_STATUSES, useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test

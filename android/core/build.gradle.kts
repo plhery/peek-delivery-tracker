@@ -35,6 +35,11 @@ val syncSharedResources by tasks.registering(Sync::class) {
             "WorldDetail.pack",
         )
     }
+    // Which carriers' pages explain their statuses, in each language: the web's own list, which generate-guides
+    // writes from content/carriers (CarrierStatusPages reads it).
+    from(rootDir.resolve("../src/generated")) {
+        include("carrierStatuses.ts")
+    }
     into(sharedResourcesDir.map { it.dir("peek") })
 }
 

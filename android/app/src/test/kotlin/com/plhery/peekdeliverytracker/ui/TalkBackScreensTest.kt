@@ -208,12 +208,12 @@ class TalkBackScreensTest {
                 "LX123456789DE",
                 "Copy tracking number [button]",
                 "Open the Chronopost website [button]",
+                "What Chronopost’s statuses mean [button]",
                 "Weight",
                 "1.2 kg",
                 "Tracking history, 3 updates [button, Show less]",
                 "yesterday [heading]",
                 "23:11, Customs is taking a look. No peeking., Basel, Switzerland",
-                "Tue 27 Oct [heading]",
             ),
         )
 

@@ -237,7 +237,8 @@ A parcel's status link leads to `/carriers/<id>#statuses` (`/de/carriers/<id>#st
 outside English): `statuses` is a second
 address of the heading that opens the page's status section (`statusHeading` in
 [`src/guides/markdown.ts`](../src/guides/markdown.ts)), which the parcel views link only where the
-carrier's page in the reader's language has one (`src/generated/carrierStatuses.ts`).
+carrier's page in the reader's language has one (`src/generated/carrierStatuses.ts`, which the
+Android build copies in).
 
 To check a deployment, open the app, change a harmless setting, and confirm the page view
 and event in Umami. iPhone changes need a new app build.

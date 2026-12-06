@@ -85,6 +85,9 @@ interface ParcelLinkSource {
     /** `DeliveryAnalytics.shared.action(_:)`. */
     fun action(name: String)
 
+    /** The site the app's server serves, where a carrier's page explains its statuses ([carrierStatusesLink]). */
+    val linkBaseUrl: String
+
     /** `ParcelFeedbackModel()`: the question under the parcel's history, as a page's. */
     fun feedbackModel(): ParcelFeedbackModel
 
@@ -103,6 +106,7 @@ class ContainerParcelLinks(private val container: AppContainer) : ParcelLinkSour
     override val scope get() = container.scope
     override val sheet get() = container.linkSheet
     override val authenticationConfigured get() = container.configuration.authenticationConfigured
+    override val linkBaseUrl: String get() = container.configuration.apiBaseUrl
     override val tracksWithoutAccount get() = container.parcels.tracksWithoutAccount
     override val pushAvailable get() = container.notifications.available
 

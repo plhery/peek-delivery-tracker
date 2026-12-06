@@ -62,9 +62,12 @@ export interface Lookup {
  * Runs the front door's lookup: the state machine, and around it the three
  * things that take time: asking the carriers, the lookup itself, and the
  * countdown of a refusal. Each request is started by the event that calls for
- * it and happens once.
+ * it and happens once. A number the device already follows opens its link,
+ * which `onOpened` hears of.
  */
-export function useLookup(onTracked: (lookup: ParcelLookup) => void, relinking?: { readonly current: Relinking | null }): Lookup {
+export function useLookup(
+  onTracked: (lookup: ParcelLookup) => void, relinking?: { readonly current: Relinking | null }, onOpened?: (id: string) => void,
+): Lookup {
   const recents = useRecents();
   const device = useMemo<DeviceParcel[]>(() => recents.flatMap(({ id, snapshot: { parcel } }) =>
     parcel.trackingNumber ? [{ id, number: normalizeTrackingNumber(parcel.trackingNumber), carrier: parcel.carrier }] : []), [recents]);
@@ -72,9 +75,10 @@ export function useLookup(onTracked: (lookup: ParcelLookup) => void, relinking?:
   const [state, setState] = useState(() => initialLookup('', deviceCountry(), deviceRegion()));
   const [retryIn, setRetryIn] = useState(0);
   // The requests outlive a render: they read and move the latest state, not the one they started from.
-  const live = useRef({ state, device, postcodes, onTracked, relinking });
+  const live = useRef({ state, device, postcodes, onTracked, relinking, onOpened });
   useEffect(() => {
     live.current.device = device; live.current.postcodes = postcodes; live.current.onTracked = onTracked; live.current.relinking = relinking;
+    live.current.onOpened = onOpened;
   });
   const asking = useRef<{ number: string; stop: () => void } | null>(null);
   const working = useRef<{ job: LookupJob; stop: () => void } | null>(null);
@@ -110,6 +114,7 @@ export function useLookup(onTracked: (lookup: ParcelLookup) => void, relinking?:
       working.current?.stop();
       working.current = null;
       if (job?.type === 'open') {
+        live.current.onOpened?.(job.id);
         openParcelLink(job.id);
         dispatch({ type: 'done' });
       } else if (job) {

@@ -124,7 +124,7 @@ describe("a guest's note", () => {
   it('never travels in a move to another device', () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), name: 'Shoes', now: NOW });
     noteParcel(LINK_ID, 'Door code 4812');
-    const url = moveURL([recentFor(LINK_ID)!], 'https://peek.example');
+    const url = moveURL([recentFor(LINK_ID)!], [], 'https://peek.example');
     expect(url).not.toContain('Door');
     expect(parcelsInMove(new URL(url).hash)).toEqual([{ id: LINK_ID, key: OWNER_KEY, name: 'Shoes', archived: false }]);
   });

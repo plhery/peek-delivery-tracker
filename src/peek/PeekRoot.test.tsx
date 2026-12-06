@@ -95,6 +95,20 @@ describe('PeekRoot', () => {
     expect(order.note).toBe('Size 42');
   });
 
+  it('opens the parcel of an order’s number the device already follows, with the order’s name and note, and lets the order go', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: pendingView(), name: 'Box' });
+    keepDeviceOrder('Running shoes', 'Size 42');
+    const user = userEvent.setup();
+    render(<PeekRoot session={visitor} />);
+    const card = await screen.findByRole('article', { name: 'Running shoes' });
+    await user.click(within(card).getByRole('button', { name: 'Add tracking number' }));
+    await user.type(screen.getByRole('textbox', { name: 'Tracking number or link' }), '1234567899{Enter}');
+    await waitFor(() => expect(location.pathname).toBe(`/p/${LINK_ID}`));
+    expect(mocks.lookup).not.toHaveBeenCalled();
+    expect(deviceOrders()).toEqual([]);
+    expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Running shoes', note: 'Size 42' });
+  });
+
   it('lets a lookup take the place of its number’s start, looked up here a minute before', async () => {
     const start = pendingView(OTHER_LINK_ID);
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: {

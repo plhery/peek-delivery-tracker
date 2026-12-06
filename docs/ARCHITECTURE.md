@@ -272,7 +272,8 @@ Key server modules:
     the device's places with its parcels, a hundred in all. The front door offers to keep words
     it finds no number in as one; its card's "Add tracking number" runs the door's lookup, whose
     parcel takes the order's name and its note (a note the parcel already has stays), and the
-    order goes. Signing in offers the orders with the device's parcels and keeps each with
+    order goes; a number the device already follows opens that parcel, which takes them the same
+    way. Signing in offers the orders with the device's parcels and keeps each with
     `POST /api/orders`, then drops the device's copy; one the account has no room for stays, to
     be offered again. The demo keeps none.
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
@@ -297,12 +298,13 @@ Key server modules:
     Its download button saves the list as a JSON file, as the apps do for a guest: each parcel
     as last shown, with its name, link, archive date, note and its files' names, and never its owner key. "Open them
     on another device" shows a QR code (while the address fits in 1,800 characters) and a link,
-    `/move#p=<id>.<key>.<a>.<name>&…`, without notes or files; frozen copies stay behind. The page at `/move` is the one
+    `/move#p=<id>.<key>.<a>.<name>&…&o=<order's name>&…`, without notes or files; frozen copies stay behind. The page at `/move` is the one
     at `/`: `instrumentation-client.ts` takes the `#` out of the address before the router reads
     it, and the page reads each link with its key (a hidden read). A key stays only when the link
     answers as its owner; a parcel already on the device keeps its name and fold, and gains a key
-    it lacked. The device takes no more parcels than it has room for, so none of its own makes
-    way. When a read doesn't get through or the device is full, the page says so, and opening
+    it lacked. An order of a name the device already has stays one, so a link opened again adds
+    only what it left out. The device takes no more parcels and orders than it has room for, so
+    none of its own makes way. When a read doesn't get through or the device is full, the page says so, and opening
     the link again brings the rest. Signed in, the account shows that notice too, and the
     bring-along offer asks to keep the parcels in the account. The apps don't claim `/move`
     yet, so a phone opens it in the browser.

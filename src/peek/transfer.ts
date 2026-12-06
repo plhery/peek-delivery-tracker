@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { trackAction } from '../lib/analytics';
+import { deviceOrders, keepDeviceOrder, type DeviceOrder } from './deviceOrders';
 import { isParcelLinkId } from './linkModel';
 import { readParcelLink, type ParcelLinkRead, type ParcelLinkReadOptions } from './links';
 import { MOVE_PATH, takeHeldMove } from './moveAddress';
@@ -20,8 +21,19 @@ export interface MovedParcel {
   archived: boolean;
 }
 
+/** An order as a move carries it: its name. Its note stays on the device it was written on, as a parcel's does. */
+export interface MovedOrder {
+  name: string;
+}
+
+/** What a move's `#` carries. */
+export interface Move {
+  parcels: MovedParcel[];
+  orders: MovedOrder[];
+}
+
 /**
- * What became of a move's parcels: put on the device, no longer kept by the service (`missed`), not reached by their
+ * What became of a move's parcels and orders: put on the device, no longer kept by the service (`missed`), not reached by their
  * read (`failed`), or left out as the device holds as many parcels as it can (`full`).
  */
 export interface MoveOutcome {
@@ -32,15 +44,17 @@ export interface MoveOutcome {
 }
 
 /**
- * The address that takes the parcels on this device to another one: `/move#p=<id>.<key>.<a>.<name>&p=…`. A
- * frozen copy stays: its link is gone, and only this device holds what it last showed.
+ * The address that takes the parcels and orders on this device to another one:
+ * `/move#p=<id>.<key>.<a>.<name>&p=…&o=<order's name>&o=…`. A frozen copy stays: its link is gone, and only this
+ * device holds what it last showed.
  */
-export function moveURL(recents: readonly RecentParcel[], origin = window.location.origin): string {
+export function moveURL(recents: readonly RecentParcel[], orders: readonly DeviceOrder[] = [], origin = window.location.origin): string {
   const parts = new URLSearchParams();
   for (const recent of recents) {
     if (recent.frozen) continue;
     parts.append('p', [recent.id, recent.key ?? '', recent.archivedAt ? 'a' : '', recent.name ?? ''].join('.'));
   }
+  for (const order of orders) parts.append('o', order.name);
   return `${new URL(MOVE_PATH, origin).href}#${parts}`;
 }
 
@@ -58,28 +72,40 @@ export function parcelsInMove(hash: string): MovedParcel[] {
   return moved;
 }
 
-/**
- * The parcels of a move this page was opened with. `holdMove` took them out of the address before the app started,
- * so the keys stay out of the router, the history and anything the page shares or reports.
- */
-export function takeMove(): MovedParcel[] {
-  const hash = takeHeldMove();
-  return hash ? parcelsInMove(hash) : [];
+/** The orders a move's `#` carries, as many as a device holds; a name that is blank is passed over. */
+export function ordersInMove(hash: string): MovedOrder[] {
+  const moved: MovedOrder[] = [];
+  for (const value of new URLSearchParams(hash.replace(/^#/, '')).getAll('o')) {
+    if (moved.length === MAX_RECENTS) break;
+    const name = cleanParcelName(value);
+    if (name) moved.push({ name });
+  }
+  return moved;
 }
 
 /**
- * Puts a move's parcels on this device, each read through its link first. A key the link does not take as its
- * owner's is dropped, and a parcel the service no longer keeps or a read could not reach is passed over. A parcel
- * already here keeps what it has, and gains the key it lacked. The device takes no more than it has room for, so a
- * move never pushes out a parcel it already holds.
+ * The parcels and orders of a move this page was opened with. `holdMove` took them out of the address before the app
+ * started, so the keys stay out of the router, the history and anything the page shares or reports.
+ */
+export function takeMove(): Move {
+  const hash = takeHeldMove();
+  return hash ? { parcels: parcelsInMove(hash), orders: ordersInMove(hash) } : { parcels: [], orders: [] };
+}
+
+/**
+ * Puts a move's parcels on this device, each read through its link first, then its orders. A key the link does not
+ * take as its owner's is dropped, and a parcel the service no longer keeps or a read could not reach is passed over.
+ * A parcel already here keeps what it has, and gains the key it lacked; an order of a name already here stays one, so
+ * a link opened again adds only what it left out. The device takes no more than it has room for, so a move never
+ * pushes out a parcel or an order it already holds.
  */
 export async function receiveMove(
-  moved: readonly MovedParcel[],
+  { parcels, orders = [] }: { parcels: readonly MovedParcel[]; orders?: readonly MovedOrder[] },
   read: (id: string, options: ParcelLinkReadOptions) => Promise<ParcelLinkRead> = readParcelLink,
 ): Promise<MoveOutcome> {
   const outcome: MoveOutcome = { added: 0, missed: 0, failed: 0, full: 0 };
   let room = recentsRoom();
-  const queue = moved.filter((parcel) => {
+  const queue = parcels.filter((parcel) => {
     const here = recentFor(parcel.id);
     if (here) return !here.key && !!parcel.key && !here.frozen;
     if (room > 0) {
@@ -89,6 +115,17 @@ export async function receiveMove(
     outcome.full += 1;
     return false;
   });
+  // The orders take the room the parcels leave. Each one here answers for one of the same name in the move.
+  const here = deviceOrders().map((order) => order.name);
+  for (const order of orders) {
+    const same = here.indexOf(order.name);
+    if (same >= 0) here.splice(same, 1);
+    else if (room <= 0) outcome.full += 1;
+    else if (keepDeviceOrder(order.name)) {
+      room -= 1;
+      outcome.added += 1;
+    }
+  }
   async function next(): Promise<void> {
     const parcel = queue.shift();
     if (!parcel) return;
@@ -110,13 +147,13 @@ export async function receiveMove(
 }
 
 /**
- * Takes a move this page was opened with, whoever opens it: a visitor finds the parcels on the front door, someone
- * signed in is offered to bring them into the account, as after signing in.
+ * Takes a move this page was opened with, whoever opens it: a visitor finds the parcels and orders on the front door,
+ * someone signed in is offered to bring them into the account, as after signing in.
  */
 export function useMoveArrival(): void {
   useEffect(() => {
     const moved = takeMove();
-    if (!moved.length) return;
+    if (!moved.parcels.length && !moved.orders.length) return;
     void receiveMove(moved).then(({ added, missed, failed, full }) => {
       trackAction('parcels-move-receive', added ? 'success' : 'error');
       // What a move leaves out stays in its link: opened again, it brings the rest and passes over what is here.

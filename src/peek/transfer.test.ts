@@ -3,8 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import type { ParcelLinkRead, ParcelLinkReadOptions } from './links';
 import { holdMove, takeHeldMove } from './moveAddress';
+import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
 import { archiveRecent, forgetAllRecents, freezeRecent, MAX_RECENTS, recentFor, rememberParcel, renameParcel, type RecentParcel } from './recents';
-import { moveURL, parcelsInMove, receiveMove, takeMove, useMoveArrival, type MovedParcel } from './transfer';
+import { moveURL, ordersInMove, parcelsInMove, receiveMove, takeMove, useMoveArrival, type MovedParcel } from './transfer';
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), announce: vi.fn() }));
 vi.mock('./links', async (original) => ({ ...await original<typeof import('./links')>(), readParcelLink: mocks.read }));
@@ -21,6 +22,7 @@ const readAs = (owners: Record<string, string>, unavailable: string[] = []) => v
 afterEach(() => {
   takeHeldMove();
   forgetAllRecents();
+  forgetAllDeviceOrders();
   window.history.replaceState(null, '', '/');
   vi.restoreAllMocks();
 });
@@ -31,7 +33,7 @@ describe('the address that moves the parcels on this device', () => {
     renameParcel(LINK_ID, 'Shoes & socks #2 + 50% off. Café');
     archiveRecent(LINK_ID, true);
     rememberParcel({ id: OTHER_LINK_ID, key: null, view: testView({ id: OTHER_LINK_ID, owner: false }) });
-    const url = new URL(moveURL(onDevice(), 'https://peek.example'));
+    const url = new URL(moveURL(onDevice(), [], 'https://peek.example'));
     expect(`${url.origin}${url.pathname}${url.search}`).toBe('https://peek.example/move');
     const moved = parcelsInMove(url.hash);
     expect(moved).toHaveLength(2);
@@ -41,10 +43,21 @@ describe('the address that moves the parcels on this device', () => {
     ]));
   });
 
+  it('carries the orders by their names, never their notes, and the other device reads them back', () => {
+    keepDeviceOrder('Running shoes', 'Door code 4812');
+    keepDeviceOrder('Lamp. Blue & white #2');
+    keepDeviceOrder('Running shoes');
+    const url = new URL(moveURL([], deviceOrders(), 'https://peek.example'));
+    expect(url.hash).not.toContain('Door');
+    expect(parcelsInMove(url.hash)).toEqual([]);
+    expect(ordersInMove(url.hash)).toEqual([{ name: 'Running shoes' }, { name: 'Lamp. Blue & white #2' }, { name: 'Running shoes' }]);
+    expect(ordersInMove('#o=&o=%20%0A&o=Mug')).toEqual([{ name: 'Mug' }]);
+  });
+
   it('leaves out a copy the service forgot: its link is gone', () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     freezeRecent(LINK_ID);
-    expect(parcelsInMove(new URL(moveURL(onDevice(), 'https://peek.example')).hash)).toEqual([]);
+    expect(parcelsInMove(new URL(moveURL(onDevice(), [], 'https://peek.example')).hash)).toEqual([]);
   });
 
   it('passes over a part that is not a parcel, and a key of the wrong shape', () => {
@@ -64,11 +77,11 @@ describe('the address that moves the parcels on this device', () => {
     holdMove();
     expect(`${window.location.pathname}${window.location.search}${window.location.hash}`).toBe('/move?utm=qr');
     expect(window.history.state).toEqual({ kept: true });
-    expect(takeMove()).toEqual([{ id: LINK_ID, key: OWNER_KEY, name: 'Lamp', archived: false }]);
-    expect(takeMove()).toEqual([]);
+    expect(takeMove()).toEqual({ parcels: [{ id: LINK_ID, key: OWNER_KEY, name: 'Lamp', archived: false }], orders: [] });
+    expect(takeMove()).toEqual({ parcels: [], orders: [] });
     window.history.replaceState(null, '', `/#p=${LINK_ID}.${OWNER_KEY}..`);
     holdMove();
-    expect(takeMove()).toEqual([]);
+    expect(takeMove()).toEqual({ parcels: [], orders: [] });
     expect(window.location.hash).not.toBe('');
   });
 });
@@ -76,11 +89,11 @@ describe('the address that moves the parcels on this device', () => {
 describe('receiving a move', () => {
   it('puts each parcel on the device as its link reads, keeping a key only when the link takes it as its owner’s', async () => {
     const read = readAs({ [LINK_ID]: OWNER_KEY });
-    const outcome = await receiveMove([
+    const outcome = await receiveMove({ parcels: [
       { id: LINK_ID, key: OWNER_KEY, name: 'Lamp', archived: true },
       { id: OTHER_LINK_ID, key: OTHER_KEY, name: null, archived: false },
       { id: THIRD_ID, key: null, name: null, archived: false },
-    ], read);
+    ] }, read);
     expect(outcome).toEqual({ added: 3, missed: 0, failed: 0, full: 0 });
     expect(read).toHaveBeenCalledWith(LINK_ID, { key: OWNER_KEY, hidden: true });
     expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Lamp', archivedAt: expect.any(String) });
@@ -93,10 +106,10 @@ describe('receiving a move', () => {
       if (id === OTHER_LINK_ID) throw new Error('offline');
       return 'unavailable';
     });
-    expect(await receiveMove([
+    expect(await receiveMove({ parcels: [
       { id: LINK_ID, key: OWNER_KEY, name: null, archived: false },
       { id: OTHER_LINK_ID, key: null, name: null, archived: false },
-    ], read)).toEqual({ added: 0, missed: 1, failed: 1, full: 0 });
+    ] }, read)).toEqual({ added: 0, missed: 1, failed: 1, full: 0 });
     expect(recentFor(LINK_ID)).toBeNull();
   });
 
@@ -106,10 +119,10 @@ describe('receiving a move', () => {
     rememberParcel({ id: OTHER_LINK_ID, key: null, view: testView({ id: OTHER_LINK_ID, owner: false }) });
     renameParcel(OTHER_LINK_ID, 'Kept name');
     const read = readAs({ [OTHER_LINK_ID]: OTHER_KEY });
-    expect(await receiveMove([
+    expect(await receiveMove({ parcels: [
       { id: LINK_ID, key: OTHER_KEY, name: 'Theirs', archived: true },
       { id: OTHER_LINK_ID, key: OTHER_KEY, name: 'New name', archived: true },
-    ], read)).toEqual({ added: 1, missed: 0, failed: 0, full: 0 });
+    ] }, read)).toEqual({ added: 1, missed: 0, failed: 0, full: 0 });
     expect(read).toHaveBeenCalledOnce();
     expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Mine' });
     expect(recentFor(LINK_ID)?.archivedAt).toBeUndefined();
@@ -117,15 +130,38 @@ describe('receiving a move', () => {
     expect(recentFor(OTHER_LINK_ID)?.archivedAt).toBeUndefined();
   });
 
+  it('keeps a move’s orders, each one already here answering for one of its name', async () => {
+    keepDeviceOrder('Running shoes', 'Size 42');
+    const read = readAs({});
+    expect(await receiveMove({ parcels: [], orders: [{ name: 'Running shoes' }, { name: 'Lamp' }, { name: 'Running shoes' }] }, read))
+      .toEqual({ added: 2, missed: 0, failed: 0, full: 0 });
+    expect(deviceOrders()).toMatchObject([{ name: 'Running shoes', note: 'Size 42' }, { name: 'Lamp' }, { name: 'Running shoes' }]);
+    expect(deviceOrders()[2].note).toBeUndefined();
+    // The link opened again adds nothing.
+    expect(await receiveMove({ parcels: [], orders: [{ name: 'Running shoes' }, { name: 'Lamp' }, { name: 'Running shoes' }] }, read))
+      .toEqual({ added: 0, missed: 0, failed: 0, full: 0 });
+    expect(deviceOrders()).toHaveLength(3);
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it('gives the orders the room the parcels leave', async () => {
+    for (const id of manyIds(MAX_RECENTS - 2)) rememberParcel({ id, key: OWNER_KEY, view: testView({ id }) });
+    const read = readAs({ [LINK_ID]: OWNER_KEY });
+    expect(await receiveMove({ parcels: [{ id: LINK_ID, key: OWNER_KEY, name: null, archived: false }], orders: [{ name: 'Lamp' }, { name: 'Mug' }] }, read))
+      .toEqual({ added: 2, missed: 0, failed: 0, full: 1 });
+    expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY });
+    expect(deviceOrders()).toMatchObject([{ name: 'Lamp' }]);
+  });
+
   it('takes no more parcels than the device has room for, so none of its own makes way', async () => {
     const own = manyIds(MAX_RECENTS - 1);
     for (const id of own) rememberParcel({ id, key: OWNER_KEY, view: testView({ id }), now: Date.now() - 60_000 });
     const read = readAs({ [LINK_ID]: OWNER_KEY, [OTHER_LINK_ID]: OWNER_KEY });
-    expect(await receiveMove([
+    expect(await receiveMove({ parcels: [
       { id: LINK_ID, key: OWNER_KEY, name: null, archived: false },
       { id: own[0], key: OWNER_KEY, name: null, archived: false },
       { id: OTHER_LINK_ID, key: OWNER_KEY, name: null, archived: false },
-    ], read)).toEqual({ added: 1, missed: 0, failed: 0, full: 1 });
+    ] }, read)).toEqual({ added: 1, missed: 0, failed: 0, full: 1 });
     expect(own.filter((id) => recentFor(id)?.key === OWNER_KEY)).toEqual(own);
     expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY });
     expect(recentFor(OTHER_LINK_ID)).toBeNull();
@@ -170,6 +206,17 @@ describe('a page opened with a move', () => {
     mocks.read.mockResolvedValue('unavailable');
     renderHook(() => useMoveArrival());
     await waitFor(() => expect(mocks.announce).toHaveBeenCalledWith('move.missed'));
+  });
+
+  it('takes a move of orders alone, which reads no link', async () => {
+    mocks.read.mockClear();
+    mocks.announce.mockClear();
+    window.history.replaceState(null, '', '/move#o=Running+shoes&o=Lamp');
+    holdMove();
+    renderHook(() => useMoveArrival());
+    await waitFor(() => expect(mocks.announce).toHaveBeenCalledWith('move.received.many', { count: 2 }, 'success'));
+    expect(deviceOrders()).toMatchObject([{ name: 'Running shoes' }, { name: 'Lamp' }]);
+    expect(mocks.read).not.toHaveBeenCalled();
   });
 });
 

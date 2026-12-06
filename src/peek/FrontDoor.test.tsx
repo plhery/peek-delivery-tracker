@@ -1788,6 +1788,15 @@ describe('FrontDoor: orders without a tracking number', () => {
     expect(onTracked.mock.calls[0][0]).not.toHaveProperty('order');
   });
 
+  it('opens the orders on another device by their names, without their notes', async () => {
+    keepDeviceOrder('Running shoes', 'Size 42');
+    const { user } = door();
+    await user.click(within(screen.getByRole('region', { name: 'On this device' })).getByRole('button', { name: 'Open them on another device' }));
+    const sheet = screen.getByRole('dialog', { name: 'Open on another device' });
+    await user.click(within(sheet).getByRole('button', { name: 'Copy link' }));
+    expect(await navigator.clipboard.readText()).toBe(`${window.location.origin}/move#o=Running+shoes`);
+  });
+
   it('renames an order and changes its note in place', async () => {
     keepDeviceOrder('Running shoes');
     const { user } = door();

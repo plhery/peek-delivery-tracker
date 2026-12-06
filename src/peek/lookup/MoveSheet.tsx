@@ -4,6 +4,7 @@ import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { useSheetDialog } from '../../lib/modal';
+import type { DeviceOrder } from '../deviceOrders';
 import type { RecentParcel } from '../recents';
 import { moveURL } from '../transfer';
 
@@ -34,15 +35,15 @@ function Code({ modules }: { modules: boolean[][] }) {
 }
 
 /**
- * Opens the parcels on this device on another phone or computer: a code to scan, or a link to send oneself. The
- * link carries the owner keys after its `#`, so the other device can do all this one can, and the server never sees
- * them.
+ * Opens the parcels and orders on this device on another phone or computer: a code to scan, or a link to send
+ * oneself. The link carries the owner keys after its `#`, so the other device can do all this one can, and the server
+ * never sees them.
  */
-export function MoveSheet({ recents, onClose }: { recents: readonly RecentParcel[]; onClose: () => void }) {
+export function MoveSheet({ recents, orders, onClose }: { recents: readonly RecentParcel[]; orders: readonly DeviceOrder[]; onClose: () => void }) {
   const { t } = useI18n();
   const close = useRef<HTMLButtonElement>(null);
   const [dialog, dismiss] = useSheetDialog<HTMLDivElement>(true, onClose, close);
-  const [url] = useState(() => moveURL(recents));
+  const [url] = useState(() => moveURL(recents, orders));
   const modules = useCode(url);
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator.share === 'function';

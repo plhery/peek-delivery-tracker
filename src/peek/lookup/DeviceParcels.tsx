@@ -273,8 +273,8 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const [forgetting, setForgetting] = useState<{ done: number; count: number } | null>(null);
   const [failed, setFailed] = useState(false);
   const [moving, setMoving] = useState(false);
-  // A frozen copy cannot go: its link is gone.
-  const movable = recents.some((recent) => !recent.frozen);
+  // A frozen copy cannot go: its link is gone. The orders go by their names.
+  const movable = recents.some((recent) => !recent.frozen) || orders.length > 0;
   const down = useSyncExternalStore(onDeviceListDown, deviceListDown, () => null);
   const question = useRef<HTMLDivElement>(null);
   const list = useRef(recents);
@@ -369,6 +369,6 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
       {account !== 'signed-in' && kept && <>{' '}<button type="button" className="door-link" onClick={onSignIn}>{t('door.recents.signIn')}</button></>}
       {movable && <>{account !== 'signed-in' ? <span aria-hidden="true"> · </span> : ' '}<button type="button" className="door-link" onClick={() => { trackAction('parcels-move', 'started'); setMoving(true); }}>{t('door.recents.move')}</button></>}
     </p>
-    {moving && <MoveSheet recents={recents} onClose={() => setMoving(false)} />}
+    {moving && <MoveSheet recents={recents} orders={orders} onClose={() => setMoving(false)} />}
   </section>;
 }

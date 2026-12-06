@@ -35,14 +35,27 @@ import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
 import { parcelCode } from './parcelCode';
-import { keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
+import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
-import { cleanParcelName, MAX_NAME_LENGTH, recentsRoom, useRecents } from './recents';
+import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 import './FrontDoor.css';
 
 const subscribeToHydration = () => () => undefined;
+
+/**
+ * An order's number the device already follows: its parcel opens with no lookup, and takes the order's name, and its
+ * note when it has none, as the parcel of a lookup does (`PeekRoot`). The order goes.
+ */
+function foldOrder(orderId: string, parcelId: string): void {
+  const ordered = deviceOrderFor(orderId);
+  if (!ordered || !recentFor(parcelId)) return;
+  forgetDeviceOrder(ordered.id);
+  renameParcel(parcelId, ordered.name);
+  if (ordered.note && !recentFor(parcelId)?.note) noteParcel(parcelId, ordered.note);
+  trackAction('order-number', 'success');
+}
 
 /** What the door hands over the moment a lookup answers. */
 export interface TrackedParcel {
@@ -100,7 +113,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const filled = useRef<string | null>(null);
   useEffect(() => { filled.current = filling?.id ?? null; });
   const lookup = useLookup(useCallback(({ id, key, view }: ParcelLookup) =>
-    onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) }), [onTracked]), relinking);
+    onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) }), [onTracked]), relinking,
+  useCallback((id: string) => { if (filled.current) foldOrder(filled.current, id); }, []));
   const { state, found: surveyed, retryIn, send } = lookup;
   // What signing in unlocks is asked here, over the door, and what was typed waits for the deliveries' add sheet.
   const [unlock, setUnlock] = useState<UnlockReason | null>(null);

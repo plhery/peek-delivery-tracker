@@ -7846,6 +7846,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff6600"
     },
     {
+      "id": "dpd-cn",
+      "catalog": "dpd-cn",
+      "slug": "suivi-dpd-chine",
+      "title": "Suivi DPD China (DPD Chine)\u00a0: numéros 8415 et statuts",
+      "name": "DPD China",
+      "color": "#dc0032"
+    },
+    {
       "id": "fsqh",
       "catalog": "fsqh",
       "slug": "suivi-foshan-qianhe",
@@ -12818,12 +12826,28 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff6600"
     },
     {
+      "id": "dpd-cn",
+      "catalog": "dpd-cn",
+      "slug": "seguimiento-dpd-china",
+      "title": "Seguimiento DPD China: números 8415, estados y contacto",
+      "name": "DPD China",
+      "color": "#dc0032"
+    },
+    {
       "id": "celeritas",
       "catalog": "celeritas",
       "slug": "celeritas-seguimiento",
       "title": "Seguimiento Celeritas: referencia, estados y recogida",
       "name": "Celeritas",
       "color": "#009aab"
+    },
+    {
+      "id": "whatsship",
+      "catalog": "whatsship",
+      "slug": "seguimiento-whatsship",
+      "title": "Seguimiento WhatsShip: números WS…DL, estados y contacto",
+      "name": "WhatsShip",
+      "color": "#2563eb"
     },
     {
       "id": "zecheng",
@@ -25128,6 +25152,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff6600"
     },
     {
+      "id": "yypost",
+      "catalog": "yypost",
+      "slug": "yypost-pakket-volgen",
+      "title": "YYpost-pakket volgen: YY…CN-nummers, statussen, hulp",
+      "name": "YYpost",
+      "color": "#0000cc"
+    },
+    {
       "id": "fsqh",
       "catalog": "fsqh",
       "slug": "foshan-qianhe-pakket-volgen",
@@ -35302,6 +35334,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "CNE Express praćenje: 3A5V brojevi, statusi i kontakt",
       "name": "CNE Express",
       "color": "#e83828"
+    },
+    {
+      "id": "russian-post",
+      "catalog": "russian-post",
+      "slug": "ruska-posta-pracenje-posiljke",
+      "title": "Ruska pošta (Почта России) praćenje: RU i 80 brojevi",
+      "name": "Russian Post",
+      "color": "#1928dc"
     },
     {
       "id": "huahan",

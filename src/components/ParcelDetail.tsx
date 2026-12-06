@@ -238,11 +238,13 @@ export function ParcelDetail({
   // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier.
   const shape = !inputPrompt && !likely && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
     && !current && !numberToCheck(parcel.syncError) ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
-  // A Shein package number's note is counted once as it shows for the parcel, never with the number.
-  const sheinNote = shape?.kind === 'sheinPackage';
+  // A shop's order number's note and a Shein package number's are counted once as they show for the parcel, by
+  // shop, never with the number.
+  const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'
+    : shape?.kind === 'order' ? `parcel-order-hint-${shape.shop}` : null;
   useEffect(() => {
-    if (sheinNote) trackAction('parcel-shein-package-hint');
-  }, [sheinNote, parcel.id]);
+    if (hint) trackAction(hint);
+  }, [hint, parcel.id]);
   // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
   const claimingCarrier = parcel.syncError === REFUSED_NUMBER ? carrierClaimingNumber(parcel.trackingNumber, parcel.carrier) : null;
   // A carrier that could not be reached for a parcel with no scans yet: Peek keeps trying.

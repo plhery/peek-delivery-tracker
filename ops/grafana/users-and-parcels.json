@@ -3345,6 +3345,76 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 47,
+      "title": "Order-number notes",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 114,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "table",
+      "id": 48,
+      "title": "Order-number notes: shown and what followed per week",
+      "description": "How often a parcel's page tells its reader that the number no carrier answered for is a shop's order number (by shop, from shared/reading.json's shops and storedOrders) or a Shein package number, and what the same session did next, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. Shown counts each parcel the note showed on, once. Then chose a carrier: the session later changed the parcel's carrier, or tapped the parcel link's \"Choose the carrier\". Then tracked a number: it later added a parcel or looked one up. Only what succeeded counts. From Umami's parcel-order-hint-<shop> and parcel-shein-package-hint events; the apps send them from their release after this panel.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 115,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), shown as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.website_id, e.session_id, e.created_at,\n    case when e.event_name = 'parcel-shein-package-hint' then 'Shein package number'\n      else 'Order number: ' || substr(e.event_name, 19) end as note\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at)\n    and (e.event_name like 'parcel-order-hint-%' or e.event_name = 'parcel-shein-package-hint')\n), after as (\n  select h.*, l.event_name\n  from shown h\n  join website_event l on l.website_id = h.website_id and l.session_id = h.session_id and l.created_at > h.created_at\n    and l.event_name in ('parcel-carrier-change', 'parcel-link-choose-carrier', 'parcel-add', 'parcel-lookup')\n    and coalesce((select o.string_value from event_data o where o.website_event_id = l.event_id and o.data_key = 'outcome' limit 1), 'success')\n      in ('success', 'accepted')\n), followed as (\n  select h.week, h.platform, h.note,\n    exists (select 1 from after a where a.session_id = h.session_id and a.created_at = h.created_at\n      and a.event_name in ('parcel-carrier-change', 'parcel-link-choose-carrier')) as chose,\n    exists (select 1 from after a where a.session_id = h.session_id and a.created_at = h.created_at\n      and a.event_name in ('parcel-add', 'parcel-lookup')) as tracked\n  from shown h\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", note as \"Note\", count(*) as \"Shown\",\n  count(*) filter (where chose) as \"Then chose a carrier\", count(*) filter (where tracked) as \"Then tracked a number\"\nfrom followed\ngroup by week, platform, note\norder by week desc, platform, note"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

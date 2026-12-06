@@ -845,7 +845,9 @@ struct ParcelDetailView: View {
         VStack(alignment: .leading, spacing: 2) {
             switch shape {
             case .order(let shop):
+                // Counted once as it shows, by shop, never with the number, as the Shein package number's.
                 Text(NonTrackingShape.orderNote(shop, localizer: localizer))
+                    .onAppear { DeliveryAnalytics.shared.action("parcel-order-hint-\(shop)") }
             case .sheinPackage:
                 Text(localizer.text("link.notTracking.sheinPackage"))
                     .onAppear { DeliveryAnalytics.shared.action("parcel-shein-package-hint") }

@@ -549,7 +549,7 @@ class LivePassTest {
         assertTrue(textExists("shorter than most tracking numbers"))
     }
 
-    /** A Shein package number's note is counted once for each parcel it shows on, never with the number (d50041bed). */
+    /** A Shein package number's note, and a shop's order number's by shop, are counted once for each parcel they show on, never with the number. */
     @Test
     fun aSheinPackageNumbersNoteIsCountedOnceAsItShows() {
         // Synthetic numbers: a Shein package number's shape, then a number that isn't one.
@@ -565,6 +565,12 @@ class LivePassTest {
         compose.waitForIdle()
         assertTrue(textExists("shorter than most tracking numbers"))
         assertEquals(listOf("parcel-shein-package-hint"), counted)
+
+        // A synthetic TikTok Shop order number: its shop's note, counted by shop.
+        parcel = parcel.copy(trackingNumber = "576000000000000123")
+        compose.waitForIdle()
+        assertTrue(textExists("TikTok Shop order number"))
+        assertEquals(listOf("parcel-shein-package-hint", "parcel-order-hint-tiktok"), counted)
     }
 
     @Test

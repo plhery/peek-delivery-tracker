@@ -55,8 +55,11 @@ are virtual names, never real URLs.
   `parcel-carrier-statuses`.
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit.
 - **Parcels**: add, rename, change carrier, archive, restore, delete, mute, refresh, copy,
-  open carrier link, paste, scan, share-in, and a Shein package number's note, once as it shows
-  for a parcel, on the web and on iPhone, iPad and Mac.
+  open carrier link, paste, scan, share-in, and the note on a number no carrier answered for that
+  it is a shop's order number (`parcel-order-hint-<shop>`, the shop as `shared/reading.json` names
+  it) or a Shein package number (`parcel-shein-package-hint`), once as it shows for a parcel, on
+  the web and in both apps. The usage dashboard's "Order-number notes" table counts them by shop,
+  with what the session did next.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.

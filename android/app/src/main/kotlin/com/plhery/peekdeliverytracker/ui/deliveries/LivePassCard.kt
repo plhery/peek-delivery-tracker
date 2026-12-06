@@ -592,7 +592,7 @@ internal class CarrierPromptCopy(
     val carrier: CarrierId? = null,
     /** The number a mistyped one's note suggests, and the button that adds it. */
     val suggestion: Pair<String, String>? = null,
-    /** The action counted as the note shows, never with the number: the Shein package number's. */
+    /** The action counted as the note shows, never with the number: a shop's order number's, by shop, or the Shein package number's. */
     val shown: String? = null,
 )
 
@@ -642,7 +642,11 @@ internal fun carrierPrompt(
     return CarrierPromptCopy(
         text, localizer.text("link.chooseCarrier"),
         suggestion = suggestion?.let { it to localizer.text("link.notTracking.trackSuggested", mapOf("number" to it)) },
-        shown = "parcel-shein-package-hint".takeIf { shape == NonTrackingShape.SheinPackage },
+        shown = when (shape) {
+            is NonTrackingShape.Order -> "parcel-order-hint-${shape.shop}"
+            NonTrackingShape.SheinPackage -> "parcel-shein-package-hint"
+            else -> null
+        },
     )
 }
 

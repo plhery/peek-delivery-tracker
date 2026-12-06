@@ -448,6 +448,12 @@ describe('ParcelPage stages and troubles', () => {
     await shown(unknown('C25120374019286'));
     expect(within(card()).getByText(/^This looks like a Shein package number,/)).toBeVisible();
     expect(counted.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
+    // A synthetic TikTok Shop order number: its shop's note, counted by shop.
+    cleanup();
+    await shown(unknown('577000000000000001'));
+    expect(within(card()).getByText(/^This looks like a TikTok Shop order number,/)).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-order-hint-tiktok')).toHaveLength(1);
+    expect(counted.mock.calls.filter(([name]) => String(name).startsWith('parcel-order-hint-'))).toHaveLength(1);
     counted.mockRestore();
 
     // A synthetic J&T Germany number with a 0 typed twice, whose check digit adds up without it: the note names that

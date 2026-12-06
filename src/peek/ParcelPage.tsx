@@ -341,11 +341,13 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     const timer = setTimeout(dismissNews, NEWS_MS);
     return () => clearTimeout(timer);
   }, [news, dismissNews]);
-  // A Shein package number's note is counted once as it shows for the parcel, never with the number.
-  const sheinNote = shape?.kind === 'sheinPackage';
+  // A shop's order number's note and a Shein package number's are counted once as they show for the parcel, by
+  // shop, never with the number.
+  const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'
+    : shape?.kind === 'order' ? `parcel-order-hint-${shape.shop}` : null;
   useEffect(() => {
-    if (sheinNote) trackAction('parcel-shein-package-hint');
-  }, [sheinNote, linkId]);
+    if (hint) trackAction(hint);
+  }, [hint, linkId]);
 
   const address = parcelLinkURL(linkId);
   // Forgetting and changing what the link shows are the owner's alone: they need the key this device holds.

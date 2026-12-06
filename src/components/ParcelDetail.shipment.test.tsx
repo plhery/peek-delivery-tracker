@@ -601,6 +601,12 @@ describe('shipment details', () => {
     shein.unmount();
     show({ carrier: 'unknown', trackingNumber: '30245719832294617' }).unmount();
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
+    // A shop's order number's note is counted too, by shop: synthetic Amazon and TikTok Shop order numbers.
+    expect(tracked.mock.calls.filter(([name]) => name === 'parcel-order-hint-amazon')).toHaveLength(1);
+    const tiktok = show({ carrier: 'unknown', trackingNumber: '576000000000000123' });
+    expect(screen.getByText(/^This looks like a TikTok Shop order number,/)).toBeInTheDocument();
+    expect(tracked.mock.calls.filter(([name]) => name === 'parcel-order-hint-tiktok')).toHaveLength(1);
+    tiktok.unmount();
     // A tracking number's length, or a carrier filed: nothing to tell.
     show({ carrier: 'unknown', trackingNumber: '12345678' });
     expect(screen.queryByRole('button', { name: 'Choose the carrier' })).not.toBeInTheDocument();

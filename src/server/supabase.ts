@@ -316,6 +316,14 @@ function parcelShare(value: unknown): ParcelShare {
 }
 
 /** A scan claimed for an email, delivered or ready to collect: what must be sent now. */
+/** The emails sent since midnight UTC (`SupabaseServiceClient.outgoingEmailsToday`). */
+export interface OutgoingEmailsToday {
+  deliverySent: number;
+  signInCodes: number;
+  /** When the send past the line asked about went out, or null while there were no more. */
+  passedAt: Date | null;
+}
+
 export interface DeliveryEmailClaim {
   /** The claim, to end it with. */
   id: string;
@@ -2330,6 +2338,24 @@ export class SupabaseServiceClient extends SupabaseClient {
       })),
       accountCap: Number(result.account_cap ?? 0),
       serviceCap: Number(result.service_cap ?? 0),
+    };
+  }
+
+  /**
+   * The emails sent since midnight UTC, delivery emails and sign-in codes, and when the send after the first `after`
+   * went out, or null while there were no more (`outgoing_emails_today`).
+   */
+  async outgoingEmailsToday(after: number): Promise<OutgoingEmailsToday> {
+    const result = await this.request('/rest/v1/rpc/outgoing_emails_today', { method: 'POST', body: { p_after: after } });
+    const row = Array.isArray(result) ? result[0] : result;
+    if (!isRecord(row) || typeof row.delivery_sent !== 'number' || typeof row.sign_in_codes !== 'number') {
+      throw new SupabaseError('Supabase did not return the outgoing emails of the day');
+    }
+    const passedAt = typeof row.passed_at === 'string' ? new Date(row.passed_at) : null;
+    return {
+      deliverySent: row.delivery_sent,
+      signInCodes: row.sign_in_codes,
+      passedAt: passedAt && Number.isFinite(passedAt.getTime()) ? passedAt : null,
     };
   }
 

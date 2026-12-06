@@ -42,4 +42,30 @@ begin
 end;
 $$;
 
+-- The server's warning reads today's sends, and when the one past its line went out, through its own function.
+do $$
+declare
+  today record;
+  sends integer;
+begin
+  if not has_function_privilege('service_role', 'public.outgoing_emails_today(integer)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.outgoing_emails_today(integer)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.outgoing_emails_today(integer)', 'EXECUTE') then
+    raise exception 'Only the server reads today''s outgoing emails';
+  end if;
+
+  -- The day so far, the two emails and two codes above included, as the dashboard counts it.
+  select delivery_sent + sign_in_codes into sends from metrics.outgoing_emails_daily
+  where day = (now() at time zone 'UTC')::date;
+  select * into today from public.outgoing_emails_today(sends - 1);
+  if today.delivery_sent + today.sign_in_codes <> sends or today.passed_at is distinct from now() then
+    raise exception 'Today read % for % sends', today, sends;
+  end if;
+  select * into today from public.outgoing_emails_today(sends);
+  if today.passed_at is not null then
+    raise exception 'A send past the line was found before it went out: %', today;
+  end if;
+end;
+$$;
+
 rollback;

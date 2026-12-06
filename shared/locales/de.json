@@ -150,6 +150,7 @@
   "auth.readPrivacy": "Datenschutzhinweis lesen.",
   "auth.send": "Code per E-Mail senden",
   "auth.sendFailed": "Der Code konnte nicht gesendet werden. Prüfe deine E-Mail-Adresse und versuche es erneut.",
+  "auth.sendUnavailable": "Der Code kann gerade nicht gesendet werden. Melde dich mit Google oder Apple an oder versuche es später erneut.",
   "auth.sending": "Code wird gesendet…",
   "auth.signingIn": "Anmeldung läuft…",
   "auth.verifyFailed": "Die Anmeldung hat nicht geklappt. Prüfe den Code oder fordere einen neuen an.",

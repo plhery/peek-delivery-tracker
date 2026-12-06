@@ -12,6 +12,10 @@ it.each([
   [new Error('Today’s tracking allowance is used up. Try again tomorrow.'), 'error.allowanceUsed'],
   [new Error('Token has expired or is invalid'), 'error.invalidCode'],
   [new Error('Email rate limit reached'), 'error.rateLimited'],
+  // Auth's mail service refused the code, as when its allowance is used up: the address is not at fault.
+  [Object.assign(new Error('Error sending magic link email'), { status: 500, code: 'unexpected_failure' }), 'auth.sendUnavailable'],
+  [Object.assign(new Error('Error sending confirmation email'), { status: 500 }), 'auth.sendUnavailable'],
+  [new Error('Unable to validate email address: invalid format'), 'error.invalidEmail'],
   [new Error('Failed to fetch'), 'error.connection'],
   [new Error('Delivery postcode required'), 'error.postcode'],
   [new Error('Parcel names can be at most 80 characters'), 'error.nameTooLong'],

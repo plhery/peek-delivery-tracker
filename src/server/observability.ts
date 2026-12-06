@@ -759,6 +759,61 @@ export function captureOverallAllowance(
   return id;
 }
 
+/** A limit on the emails Peek sends, hit or near (src/server/email/limits.ts). */
+export type OutgoingEmailLimit = 'service_cap' | 'account_cap' | 'smtp' | 'sign_in_send' | 'day_warning';
+
+const OUTGOING_EMAIL_LIMITS = {
+  service_cap: {
+    level: 'error',
+    message: "Delivery emails: Peek's cap for all accounts is used up",
+    impact: 'Every delivery email past the cap is skipped for good: readers get no email for those parcels. Sign-in codes still go out.',
+    next_steps: 'Look at "Outgoing emails per day" on the usage dashboard. If the use is ordinary, raise DELIVERY_EMAILS_PER_DAY, within the mail service\'s own daily allowance.',
+  },
+  account_cap: {
+    level: 'error',
+    message: 'Delivery emails: an account reached its cap',
+    impact: "That account's delivery emails past the cap are skipped for good, until its earlier ones are 24 hours old.",
+    next_steps: 'An account that follows many parcels on purpose needs a higher DELIVERY_EMAILS_PER_ACCOUNT_PER_DAY.',
+  },
+  smtp: {
+    level: 'error',
+    message: 'Delivery emails: the mail service refused to send',
+    impact: 'Each email is tried again after 15 minutes and after an hour, three times in all, then given up. If the mail service refuses for a quota, sign-in codes fail too.',
+    next_steps: "smtp_status and error_code say why. A quota refusal means the mail service's daily or monthly allowance is used up: it comes back at its next day or month.",
+  },
+  sign_in_send: {
+    level: 'error',
+    message: 'Sign-in codes: Auth could not send them',
+    impact: 'A reader who asked for a code by email got none, and was told to sign in with Google or Apple, or to try again later.',
+    next_steps: 'Auth\'s errors are in Loki under {app="delivery-tracker-auth"}. A refusal by the mail service usually means its daily or monthly allowance is used up.',
+  },
+  day_warning: {
+    level: 'warning',
+    message: 'Outgoing emails: more sent today than the warning line',
+    impact: "Nothing is refused yet. Delivery emails and sign-in codes share the mail service's daily allowance; past it, both fail until midnight UTC.",
+    next_steps: 'Look at "Outgoing emails per day" on the usage dashboard, and at the mail service\'s plan. OUTGOING_EMAILS_WARNING_PER_DAY sets the line.',
+  },
+} as const satisfies Record<OutgoingEmailLimit, { level: 'error' | 'warning'; message: string; impact: string; next_steps: string }>;
+
+/**
+ * A limit on the emails Peek sends was hit, or a day's sends passed the warning line. One issue per kind, whatever
+ * the email; the title states it and the context its counts. No address, subject or parcel.
+ */
+export function captureOutgoingEmailLimit(kind: OutgoingEmailLimit, details: Record<string, string | number | null>): string | null {
+  if (!initObservability()) return null;
+  const limit = OUTGOING_EMAIL_LIMITS[kind];
+  let id: string | null = null;
+  Sentry.withScope(scope => {
+    scope.setTag('component', 'outgoing-email');
+    scope.setTag('email_limit', kind);
+    scope.setContext('outgoing_email', { ...details, impact: limit.impact, next_steps: limit.next_steps });
+    scope.setFingerprint(['delivery-tracker', 'outgoing-email', kind]);
+    scope.setLevel(limit.level);
+    id = Sentry.captureMessage(limit.message);
+  });
+  return id;
+}
+
 /**
  * A sign that app installs should count their lookups apart (`PUBLIC_LOOKUPS_BY_INSTALL`): an
  * app's lookup refused by an allowance it shares with its address or network (`app_refused`), or

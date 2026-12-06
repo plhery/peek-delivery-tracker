@@ -150,6 +150,7 @@
   "auth.readPrivacy": "Leggi l’informativa sulla privacy.",
   "auth.send": "Inviami un codice",
   "auth.sendFailed": "Impossibile inviare il codice. Controlla l’indirizzo e-mail e riprova.",
+  "auth.sendUnavailable": "Al momento non è possibile inviare il codice. Accedi con Google o Apple, oppure riprova più tardi.",
   "auth.sending": "Invio del codice…",
   "auth.signingIn": "Accesso…",
   "auth.verifyFailed": "Accesso non riuscito. Controlla il codice o richiedine uno nuovo.",

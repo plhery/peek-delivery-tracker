@@ -140,6 +140,12 @@ network: it only waits a minute between emails to the same inbox and caps all em
 `GOTRUE_MAILER_OTP_EXP=1800` so a code lasts 30 minutes. The clients send no CAPTCHA
 token, so leave Auth's CAPTCHA off.
 
+When Auth cannot send the code ("Error sending … email", such as when the SMTP service's
+allowance is used up), the web and the apps say the code can't be sent right now and offer
+Google or Apple sign-in, or a later try (`auth.sendUnavailable`); a refused address keeps its
+own message. The server reports these failures to Sentry
+([OBSERVABILITY.md](OBSERVABILITY.md)).
+
 ## Google
 
 Create a **Web application** OAuth client. Add the app origin as a JavaScript origin and

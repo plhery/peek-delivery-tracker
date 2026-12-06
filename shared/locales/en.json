@@ -150,6 +150,7 @@
   "auth.readPrivacy": "Read the privacy notice.",
   "auth.send": "Email me a code",
   "auth.sendFailed": "Couldn’t send the code. Check your email address and try again.",
+  "auth.sendUnavailable": "The code can’t be sent right now. Sign in with Google or Apple, or try again later.",
   "auth.sending": "Sending code…",
   "auth.signingIn": "Signing in…",
   "auth.verifyFailed": "Couldn’t sign you in. Check the code or request a new one.",

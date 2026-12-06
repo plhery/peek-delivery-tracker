@@ -16,6 +16,7 @@ import {
   type ScheduledCheckIn,
 } from './observability';
 import { deliveryEmailService } from './email/deliveryEmails';
+import { startOutgoingEmailWatch, stopOutgoingEmailWatch } from './email/limits';
 import { readSyncQueueWith, recordParcelAlertRemoved, recordParcelsForgotten, recordPublicLookupUsage } from './metrics';
 import { pushServices } from './push';
 import { EmailAddedPushService, EmailAddedPushWorker } from './emailAddedPush';
@@ -782,6 +783,8 @@ export function startBackgroundServices(): BackgroundRuntime | null {
   reviews.start();
   // A shop's link that named no parcel yet is asked again every few minutes' run (shopWaits.ts).
   startShopWaits(client);
+  // Sign-in codes Auth could not send, and a day's sends near the mail service's allowance (email/limits.ts).
+  startOutgoingEmailWatch(client);
   logOperationalEvent('background_services_started', {
     sync_enabled: true,
     reader_lane: readerWorkers.length > 0,
@@ -819,5 +822,6 @@ export async function drainBackgroundServices(): Promise<void> {
   runtime.emailAddedWorker.stop();
   runtime.reviews.stop();
   stopShopWaits();
+  stopOutgoingEmailWatch();
   await Promise.all([runtime.worker.drain(), ...runtime.readerWorkers.map((reader) => reader.drain())]);
 }

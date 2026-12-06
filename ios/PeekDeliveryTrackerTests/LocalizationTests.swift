@@ -257,6 +257,9 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.eventDescription("Original carrier scan"), "Original carrier scan")
         XCTAssertEqual(localizer.errorMessage(DeliveryAPIError.service("private SQL details")), localizer.text("error.generic"))
         XCTAssertEqual(localizer.errorMessage(AuthenticationError.server("Token has expired or is invalid")), localizer.text("error.invalidCode"))
+        // Auth's mail service refused the code: the address is not at fault.
+        XCTAssertEqual(localizer.errorMessage(AuthenticationError.server("Error sending magic link email")), localizer.text("auth.sendUnavailable"))
+        XCTAssertEqual(localizer.errorMessage(AuthenticationError.server("Error sending confirmation email")), localizer.text("auth.sendUnavailable"))
     }
 
     /// As userMessages.test.tsx: the day's allowance lasts until tomorrow, not a moment.

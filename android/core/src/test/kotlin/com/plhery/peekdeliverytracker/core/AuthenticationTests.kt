@@ -581,6 +581,9 @@ class AuthenticationTests {
         val wrongCode = "Token has expired or is invalid"
         val rateLimit = "Email rate limit exceeded"
         val tooSoon = "For security purposes, you can only request this after 37 seconds."
+        // Auth's mail service refused the code, as when its allowance is used up: the address is not at fault.
+        val unsent = "Error sending magic link email"
+        val unconfirmed = "Error sending confirmation email"
         val cases = listOf(
             Triple("verify", 403, """{"code":403,"error_code":"otp_expired","msg":"$wrongCode"}""") to (wrongCode to "error.invalidCode"),
             Triple("verify", 403, """{"code":"otp_expired","message":"$wrongCode"}""") to (wrongCode to "error.invalidCode"),
@@ -588,6 +591,8 @@ class AuthenticationTests {
             Triple("send", 429, """{"code":"over_email_send_rate_limit","message":"$rateLimit"}""") to (rateLimit to "error.rateLimited"),
             Triple("send", 429, """{"code":429,"error_code":"over_email_send_rate_limit","msg":"$tooSoon"}""") to (tooSoon to "auth.verifyFailed"),
             Triple("send", 429, """{"code":"over_email_send_rate_limit","message":"$tooSoon"}""") to (tooSoon to "auth.verifyFailed"),
+            Triple("send", 500, """{"code":500,"error_code":"unexpected_failure","msg":"$unsent"}""") to (unsent to "auth.sendUnavailable"),
+            Triple("send", 500, """{"code":"unexpected_failure","message":"$unconfirmed"}""") to (unconfirmed to "auth.sendUnavailable"),
         )
         for ((request, expected) in cases) {
             val (call, status, body) = request

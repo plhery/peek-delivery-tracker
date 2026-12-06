@@ -1,0 +1,160 @@
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+import * as observability from '../observability';
+import { SupabaseServiceClient, type OutgoingEmailsToday } from '../supabase';
+import {
+  emailWatchSettings, FAILED_SENDS_QUERY, forgetEmailLimitReports, OutgoingEmailWatch, REPORT_EVERY_MS, reportEmailLimit, WATCH_EVERY_MS,
+} from './limits';
+
+// Synthetic values only: no account, address or network stands behind them.
+const start = new Date('2026-12-06T18:00:00Z');
+const loki = 'http://loki.example:3100';
+
+let reported: MockInstance<typeof observability.captureOutgoingEmailLimit>;
+let client: SupabaseServiceClient;
+let today: MockInstance<SupabaseServiceClient['outgoingEmailsToday']>;
+let clock: Date;
+
+beforeEach(() => {
+  forgetEmailLimitReports();
+  reported = vi.spyOn(observability, 'captureOutgoingEmailLimit').mockReturnValue(null);
+  vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  client = new SupabaseServiceClient('https://database.example', 'test-service-key');
+  today = vi.spyOn(client, 'outgoingEmailsToday').mockResolvedValue({ deliverySent: 40, signInCodes: 10, passedAt: null });
+  clock = start;
+});
+afterEach(() => { vi.restoreAllMocks(); });
+
+const minutes = (count: number) => new Date(start.getTime() + count * 60_000);
+const nanoseconds = (time: Date) => String(BigInt(time.getTime()) * 1_000_000n);
+const sends = (passedAt: Date | null, deliverySent = 70, signInCodes = 11): OutgoingEmailsToday => ({ deliverySent, signInCodes, passedAt });
+
+/** Loki's answer to the failed sends' query: one stream per set of fields, each line a failed send. */
+function lokiAnswer(streams: { error: string; lines: number }[]) {
+  return vi.fn<typeof fetch>(async () => Response.json({
+    status: 'success',
+    data: {
+      resultType: 'streams',
+      result: streams.map(({ error, lines }) => ({
+        stream: { app: 'delivery-tracker-auth', path: '/otp', status: '500', error, remote_addr: '192.0.2.7' },
+        values: Array.from({ length: lines }, (_, index) => [nanoseconds(new Date(start.getTime() + index)), '{"msg":"request completed"}']),
+      })),
+    },
+  }));
+}
+
+function watch(fetcher: typeof fetch = lokiAnswer([]), lokiUrl: string | null = loki) {
+  return new OutgoingEmailWatch(client, { warningPerDay: 80, lokiUrl }, fetcher, () => clock);
+}
+
+describe('a limit on outgoing emails', () => {
+  it('is reported at most once an hour for each kind', () => {
+    const now = start.getTime();
+    expect(reportEmailLimit('service_cap', { emails: 2 }, now)).toBe(true);
+    expect(reportEmailLimit('service_cap', { emails: 5 }, now + REPORT_EVERY_MS - 1)).toBe(false);
+    expect(reportEmailLimit('account_cap', { emails: 1 }, now + 1)).toBe(true);
+    expect(reportEmailLimit('service_cap', { emails: 1 }, now + REPORT_EVERY_MS)).toBe(true);
+    expect(reported.mock.calls).toEqual([
+      ['service_cap', { emails: 2 }], ['account_cap', { emails: 1 }], ['service_cap', { emails: 1 }],
+    ]);
+  });
+
+  it('reads its warning line and Loki from the settings, and keeps the defaults for a bad value', () => {
+    expect(emailWatchSettings({})).toEqual({ warningPerDay: 80, lokiUrl: null });
+    expect(emailWatchSettings({ OUTGOING_EMAILS_WARNING_PER_DAY: '400', LOKI_URL: `${loki}/` })).toEqual({ warningPerDay: 400, lokiUrl: loki });
+    expect(emailWatchSettings({ OUTGOING_EMAILS_WARNING_PER_DAY: 'many', LOKI_URL: 'loki:3100' })).toEqual({ warningPerDay: 80, lokiUrl: null });
+  });
+});
+
+describe("the watch on a day's sends", () => {
+  it('warns once on the day the line is passed', async () => {
+    const watcher = watch();
+    clock = minutes(10);
+    await watcher.look();
+    expect(today).toHaveBeenLastCalledWith(80);
+    expect(reported).not.toHaveBeenCalled();
+
+    today.mockResolvedValue(sends(minutes(15)));
+    clock = minutes(20);
+    await watcher.look();
+    expect(reported).toHaveBeenCalledExactlyOnceWith('day_warning', {
+      line: 80, sent: 81, delivery_sent: 70, sign_in_codes: 11, passed_at: minutes(15).toISOString(),
+    });
+    // The rest of the day it is not asked again.
+    clock = minutes(30);
+    await watcher.look();
+    expect(today).toHaveBeenCalledTimes(2);
+    // The next day is watched again.
+    clock = new Date('2026-12-07T00:05:00Z');
+    today.mockResolvedValue(sends(new Date('2026-12-07T00:01:00Z')));
+    await watcher.look();
+    expect(reported).toHaveBeenCalledTimes(2);
+  });
+
+  it('stays quiet when the line was passed before the server started, which the one before it warned of', async () => {
+    today.mockResolvedValue(sends(minutes(-12)));
+    const watcher = watch();
+    clock = minutes(1);
+    await watcher.look();
+    expect(reported).not.toHaveBeenCalled();
+    clock = minutes(11);
+    await watcher.look();
+    expect(today).toHaveBeenCalledOnce();
+  });
+
+  it('warns when the line was passed while the server was being replaced', async () => {
+    today.mockResolvedValue(sends(minutes(-5)));
+    clock = minutes(1);
+    await watch().look();
+    expect(reported).toHaveBeenCalledExactlyOnceWith('day_warning', expect.objectContaining({ sent: 81 }));
+  });
+});
+
+describe('the watch on sign-in codes Auth could not send', () => {
+  it("reports them once, with Auth's words but never a reader's network", async () => {
+    const fetcher = lokiAnswer([
+      { error: '500: Error sending magic link email', lines: 2 },
+      { error: '500: Error sending confirmation email', lines: 1 },
+    ]);
+    const watcher = watch(fetcher);
+    clock = minutes(10);
+    await watcher.look();
+    const url = new URL(String(fetcher.mock.calls[0]![0]));
+    expect(url.origin + url.pathname).toBe(`${loki}/loki/api/v1/query_range`);
+    expect(url.searchParams.get('query')).toBe(FAILED_SENDS_QUERY);
+    // From the end of the look before a start, a minute early for lines that arrive late, to now, in nanoseconds.
+    expect(url.searchParams.get('start')).toBe(nanoseconds(new Date(start.getTime() - WATCH_EVERY_MS - 60_000)));
+    expect(url.searchParams.get('end')).toBe(nanoseconds(minutes(10)));
+    expect(reported).toHaveBeenCalledExactlyOnceWith('sign_in_send', {
+      failed_sends: 3,
+      since: new Date(start.getTime() - WATCH_EVERY_MS - 60_000).toISOString(),
+      errors: '500: Error sending magic link email | 500: Error sending confirmation email',
+    });
+    expect(JSON.stringify(reported.mock.calls)).not.toContain('192.0.2.7');
+
+    // The next look starts where this one ended, a minute early; within the hour it reports nothing more.
+    clock = minutes(20);
+    await watcher.look();
+    expect(new URL(String(fetcher.mock.calls[1]![0])).searchParams.get('start')).toBe(nanoseconds(minutes(9)));
+    expect(reported).toHaveBeenCalledOnce();
+  });
+
+  it('looks for nothing without Loki, and one failing part does not stop the other', async () => {
+    const fetcher = lokiAnswer([{ error: '500: Error sending magic link email', lines: 1 }]);
+    clock = minutes(10);
+    await watch(fetcher, null).look();
+    expect(fetcher).not.toHaveBeenCalled();
+
+    today.mockRejectedValue(new Error('database unavailable'));
+    await watch(fetcher).look();
+    expect(reported).toHaveBeenCalledExactlyOnceWith('sign_in_send', expect.objectContaining({ failed_sends: 1 }));
+
+    const down = vi.fn<typeof fetch>(async () => new Response('', { status: 502 }));
+    today.mockResolvedValue(sends(minutes(9)));
+    forgetEmailLimitReports();
+    reported.mockClear();
+    await watch(down).look();
+    expect(reported).toHaveBeenCalledExactlyOnceWith('day_warning', expect.objectContaining({ sent: 81 }));
+  });
+});

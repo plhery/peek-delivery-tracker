@@ -776,7 +776,10 @@ Grafana through the "Loki (delivery tracker logs)" data source.
 Lines carry `app`, `container`, `event` and `level` labels, for example
 `{app="delivery-tracker", event="tracking_scrape"} | json | outcome = "error"`. The TRAWL
 browser service's lines come as the app `delivery-tracker-trawl`, with the same labels, in
-logfmt: `{app="delivery-tracker-trawl", event="tier.failure"} | logfmt`. A helper that logs
+logfmt: `{app="delivery-tracker-trawl", event="tier.failure"} | logfmt`. Auth's (GoTrue's)
+come as `delivery-tracker-auth`, warnings and errors only: its other lines are every request,
+with the reader's network. `{app="delivery-tracker-auth"} | json | status >= 500` has the
+requests it failed, such as a sign-in code it could not send. A helper that logs
 JSON gets no `event` label, so filter on its text instead:
 `{app="delivery-tracker-trawl"} |= "zto.verification" | json` has each ZTO verification,
 with every puzzle's solver score or OCR confidence and whether Dingxiang accepted the answer.
@@ -992,7 +995,10 @@ Key JSON events:
   `private.allowance_reports`; if the database cannot say, a server reports it.
 - `delivery_email` (by `package_id`): how one delivery email ended, with its `stage`, `outcome` and
   `reason`; a refusal by the mail server adds `error_code` and `smtp_status`.
-  `delivery_emails_capped` when emails were skipped for a daily allowance, and
+  `delivery_emails_capped` when emails were skipped for a daily allowance,
+  `sign_in_sends_failed` (error, with `failed` and Auth's `errors`) and `outgoing_emails_warning`
+  (warning) from the outgoing email watch, `outgoing_email_watch_failed` when one of its
+  looks could not be made, and
   `delivery_email_finish_failed` when an ending could not be recorded: that email stays
   claimed and is not sent again.
   `delivery_email_card_failed` (warning, with `error_type`) when the map card could not be
@@ -1085,6 +1091,16 @@ provider failure in an `AggregateError` so every cause is visible.
   `allowance_state:app_refused` and `network_half` are the signs to give app installs their
   own allowance (`PUBLIC_LOOKUPS_BY_INSTALL`, [DEPLOYMENT.md](DEPLOYMENT.md)): a warning
   once a day per server, one issue each.
+- **Outgoing emails**: `component:outgoing-email` (src/server/email/limits.ts) has one issue
+  per `email_limit`, reported at most once an hour by each server, with the counts in its
+  `outgoing_email` context and never an address. Errors: `service_cap` and `account_cap` when
+  delivery emails were skipped at Peek's caps, `smtp` when the mail service refused one
+  (`smtp_status`, `error_code`), and `sign_in_send` when Auth could not send sign-in codes:
+  every ten minutes the server reads Auth's failed sends (5xx on its email paths) from Loki
+  (`LOKI_URL`), with Auth's own words in `errors`. A warning, `day_warning`, once on a UTC day
+  whose delivery emails and sign-in codes together pass `OUTGOING_EMAILS_WARNING_PER_DAY`
+  (default 80, under the free plan's 100 a day): a server started after the line was passed
+  stays quiet unless it was passed in its first look's reach.
 - **Allowances for accounts**: `component:account-allowance` warns once an hour when the
   allowance every account shares is half used and the hour's pace uses it up before the
   hour is over, and reports an error when it is used up: every account is then refused

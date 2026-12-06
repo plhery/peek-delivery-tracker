@@ -919,6 +919,8 @@ class Localizer(
             // The day's allowance lasts until tomorrow, not a moment.
             "allowance is used up" to "error.allowanceUsed",
             "rate.?limit|too many requests" to "error.rateLimited",
+            // Auth could not send its email, such as when the mail service's allowance is used up: not the address.
+            "error sending .*email" to "auth.sendUnavailable",
             "otp_expired|invalid.*(code|token)|(code|token).*expired" to "error.invalidCode",
             "email.*(invalid|valid)|invalid.*email" to "error.invalidEmail",
             "amazon shipping could not be checked" to "add.amazonCheckUnavailable",

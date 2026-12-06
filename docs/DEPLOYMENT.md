@@ -337,6 +337,11 @@ set stops the server at startup.
   `DELIVERY_EMAILS_PER_DAY` (default 80) cap the emails of any 24 hours. An email beyond
   one is skipped, not sent later. Keep the second under the provider's allowance, which
   sign-in codes sent through the same service share.
+- **Warnings**: a day whose delivery emails and sign-in codes together pass
+  `OUTGOING_EMAILS_WARNING_PER_DAY` (default 80) raises a Sentry warning, and Peek's caps,
+  the provider's refusals and sign-in codes Auth could not send raise errors
+  ([OBSERVABILITY.md](OBSERVABILITY.md)). The last need `LOKI_URL`, Loki's address as the
+  server reaches it, and Auth's log lines in Loki as `app="delivery-tracker-auth"`.
 - **Unsubscribe links** are signed with a key derived from `SUPABASE_SERVICE_ROLE_KEY` and
   never expire. Rotating that key invalidates the links of emails already sent; the switch
   in the app still works.

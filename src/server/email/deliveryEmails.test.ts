@@ -5,6 +5,7 @@ import { SupabaseError, SupabaseServiceClient, type AuthAccount, type DeliveryEm
 import type { JsonObject } from '../types';
 import type { EmailSettings } from './config';
 import { CLAIMS_PER_RUN, deliveryEmail, DeliveryEmailService, deliveryEmailService } from './deliveryEmails';
+import { forgetEmailLimitReports } from './limits';
 import { EmailSendError, type EmailTransport, type OutgoingEmail } from './transport';
 import { DELIVERY_CARD_CID, type DeliveryEmailContent, type DeliveryEmailInput } from './types';
 import { unsubscribeAccount, unsubscribeToken } from './unsubscribe';
@@ -66,6 +67,7 @@ let accounts: MockInstance<SupabaseServiceClient['getAuthAccount']>;
 let parcels: MockInstance<SupabaseServiceClient['getOwnedPackage']>;
 let counted: MockInstance<typeof metrics.recordDeliveryEmail>;
 let reported: MockInstance<typeof observability.captureOperationalError>;
+let limited: MockInstance<typeof observability.captureOutgoingEmailLimit>;
 let logs: MockInstance[];
 
 /**
@@ -111,6 +113,8 @@ beforeEach(() => {
   places.withEventPlaces.mockImplementation((row: JsonObject) => ({ ...row, placed: true }));
   counted = vi.spyOn(metrics, 'recordDeliveryEmail');
   reported = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
+  forgetEmailLimitReports();
+  limited = vi.spyOn(observability, 'captureOutgoingEmailLimit').mockReturnValue(null);
   logs = [
     vi.spyOn(console, 'log').mockImplementation(() => undefined),
     vi.spyOn(console, 'warn').mockImplementation(() => undefined),
@@ -278,6 +282,14 @@ describe('an email that is not sent', () => {
       expect.objectContaining({ level: 'warning', reason: 'account_cap', emails: 2 }),
       expect.objectContaining({ level: 'warning', reason: 'service_cap', emails: 1 }),
     ]);
+    // Each cap is its own Sentry issue, reported at most hourly: the next run's caps add nothing.
+    expect(limited.mock.calls).toEqual([
+      ['account_cap', { emails: 2, per_account_per_day: 20, per_day: 80 }],
+      ['service_cap', { emails: 1, per_account_per_day: 20, per_day: 80 }],
+    ]);
+    claims([], { serviceCap: 2 });
+    await service.dispatch();
+    expect(limited).toHaveBeenCalledTimes(2);
     // With nothing left to send, the skipped ones are still counted.
     claims([], { serviceCap: 4 });
     expect(await service.dispatch()).toEqual({ sent: 0, failed: 0, skipped: 4 });
@@ -300,8 +312,9 @@ describe('an email that fails', () => {
         error_type: 'EmailSendError', error_code: 'EENVELOPE', smtp_status: 550 }),
       expect.objectContaining({ level: 'error', package_id: claim(2).packageId, error_code: 'ETIMEDOUT', smtp_status: null }),
     ]);
-    // An outage fails every email the same way: it is reported once.
-    expect(reported).toHaveBeenCalledExactlyOnceWith(refused, { component: 'delivery-email', operation: 'smtp' });
+    // An outage fails every email the same way: it is reported once, as the mail service's refusal.
+    expect(limited).toHaveBeenCalledExactlyOnceWith('smtp', { error_type: 'EmailSendError', error_code: 'EENVELOPE', smtp_status: 550 });
+    expect(reported).not.toHaveBeenCalled();
     expect(transport.close).toHaveBeenCalledOnce();
   });
 

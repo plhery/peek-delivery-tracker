@@ -9,6 +9,7 @@ import type { DeliveryEmailClaim, SupabaseServiceClient } from '../supabase';
 import type { JsonObject } from '../types';
 import { emailSettings, undeliverableAddress, type EmailSettings } from './config';
 import { deliveryEmailContent } from './content';
+import { reportEmailLimit } from './limits';
 import { EmailSendError, openTransport, type EmailTransport, type OutgoingEmail } from './transport';
 import { DELIVERY_CARD_CID, type DeliveryEmailContent } from './types';
 import { unsubscribeUrls } from './unsubscribe';
@@ -78,6 +79,9 @@ export class DeliveryEmailService {
         summary.skipped += total;
         recordDeliveryEmail('skipped', reason, total);
         logOperationalEvent('delivery_emails_capped', { reason, emails: total }, 'warning');
+        reportEmailLimit(reason, {
+          emails: total, per_account_per_day: this.settings.perAccountPerDay, per_day: this.settings.perDay,
+        }, this.now().getTime());
       }
     }
     signal?.throwIfAborted();
@@ -175,6 +179,16 @@ export class DeliveryEmailService {
     // An outage fails every email of a run the same way: one report per kind of failure.
     if (error === undefined || reported.has(reason)) return;
     reported.add(reason);
+    // The mail service's refusal is a limit, such as its allowance, more often than a fault: its own issue, at most
+    // hourly (limits.ts).
+    if (reason === 'smtp') {
+      reportEmailLimit('smtp', {
+        error_type: errorType(error),
+        error_code: error instanceof EmailSendError ? error.code : null,
+        smtp_status: error instanceof EmailSendError ? error.smtpStatus : null,
+      }, this.now().getTime());
+      return;
+    }
     captureOperationalError(error, { component: 'delivery-email', operation: reason });
   }
 }

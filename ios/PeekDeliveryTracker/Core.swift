@@ -773,6 +773,8 @@ final class Localizer: ObservableObject {
             // The day's allowance lasts until tomorrow, not a moment.
             ("allowance is used up", "error.allowanceUsed"),
             ("rate.?limit|too many requests", "error.rateLimited"),
+            // Auth could not send its email, such as when the mail service's allowance is used up: not the address.
+            ("error sending .*email", "auth.sendUnavailable"),
             ("otp_expired|invalid.*(code|token)|(code|token).*expired", "error.invalidCode"),
             ("email.*(invalid|valid)|invalid.*email", "error.invalidEmail"),
             ("amazon shipping could not be checked", "add.amazonCheckUnavailable"),

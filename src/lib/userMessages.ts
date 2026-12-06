@@ -34,6 +34,8 @@ export function userErrorKey(error: unknown): MessageKey | null {
   if (status === 429 || /rate.?limit|too many requests|over_email_send_rate_limit/.test(message + code)) {
     return 'error.rateLimited';
   }
+  // Auth could not send its email, such as when the mail service's allowance is used up: the address is not at fault.
+  if (/error sending .*email/.test(message)) return 'auth.sendUnavailable';
   if (/otp_expired|invalid.*(?:code|token)|(?:code|token).*expired/.test(message + code)) return 'error.invalidCode';
   if (/email.*(?:invalid|valid)|invalid.*email/.test(message)) return 'error.invalidEmail';
   if (/amazon shipping could not be checked/.test(message)) return 'add.amazonCheckUnavailable';

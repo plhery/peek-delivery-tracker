@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { afterEach, expect, it, vi } from 'vitest';
 import * as Sentry from '@sentry/node';
 import type { Event } from '@sentry/node';
-import { captureOperationalError, captureOverallAllowance, captureProviderSetting, captureTrackingHealth, flushObservability, initObservability, raiseProviderBlock, reportRoutingEvent,
+import { captureOperationalError, captureOutgoingEmailLimit, captureOverallAllowance, captureProviderSetting, captureTrackingHealth, flushObservability, initObservability, raiseProviderBlock, reportRoutingEvent,
   withTrackingAttempt, type RoutingSignal,
 } from './observability';
 import { UniversalTrackingError } from 'universal-parcel-scraper/node';
@@ -500,4 +500,24 @@ it('sends none of a refusal\'s access values, whichever error carries it', async
     diagnostics: { headers: { 'set-cookie': '[Filtered]', 'cf-mitigated': 'challenge',
       location: 'https://carrier.example/challenge?from=TEST1234&token=[Filtered]' } } });
   expect(reports[1].contexts?.Error).toMatchObject({ cause: { UpstreamHttpError: { request: { headers: { authorization: '[Filtered]' } } } } });
+});
+
+it('reports each limit on outgoing emails as one issue whose title says which', async () => {
+  vi.stubEnv('SENTRY_DSN', 'https://public@example.test/1');
+  vi.stubEnv('SENTRY_ENVIRONMENT', 'test');
+  const capped = captureOutgoingEmailLimit('service_cap', { emails: 3, per_account_per_day: 20, per_day: 80 });
+  const warned = captureOutgoingEmailLimit('day_warning', { line: 80, sent: 81, delivery_sent: 60, sign_in_codes: 21 });
+  await flushObservability();
+  const cap = captured.events.find((event) => event.event_id === capped)!;
+  expect(cap.message).toBe("Delivery emails: Peek's cap for all accounts is used up");
+  expect(cap.level).toBe('error');
+  expect(cap.exception).toBeUndefined();
+  expect(cap.fingerprint).toEqual(['delivery-tracker', 'outgoing-email', 'service_cap']);
+  expect(cap.tags).toMatchObject({ component: 'outgoing-email', email_limit: 'service_cap' });
+  expect(cap.contexts?.outgoing_email).toMatchObject({ emails: 3, per_day: 80, next_steps: expect.stringContaining('DELIVERY_EMAILS_PER_DAY') });
+  const warning = captured.events.find((event) => event.event_id === warned)!;
+  expect(warning.message).toBe('Outgoing emails: more sent today than the warning line');
+  expect(warning.level).toBe('warning');
+  expect(warning.fingerprint).toEqual(['delivery-tracker', 'outgoing-email', 'day_warning']);
+  expect(warning.contexts?.outgoing_email).toMatchObject({ line: 80, sent: 81, impact: expect.stringContaining('Nothing is refused yet') });
 });

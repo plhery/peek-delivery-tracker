@@ -150,6 +150,7 @@
   "auth.readPrivacy": "阅读隐私声明。",
   "auth.send": "发送验证码",
   "auth.sendFailed": "无法发送验证码。请检查邮箱地址后重试。",
+  "auth.sendUnavailable": "暂时无法发送验证码。请使用 Google 或 Apple 登录，或稍后重试。",
   "auth.sending": "正在发送验证码…",
   "auth.signingIn": "正在登录…",
   "auth.verifyFailed": "登录失败。请检查验证码，或重新获取。",

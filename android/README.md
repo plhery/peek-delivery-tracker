@@ -275,7 +275,10 @@ install for each run. `BaselineProfileGenerator` collects a profile from the uns
 Besides its libraries' profiles, the app ships its own, `app/src/main/baselineProfiles/baseline-prof.txt`, as
 `BaselineProfileGenerator` collects it: a start on the welcome and into the demo, a start on the list, the list
 scrolled and a parcel's page opened. R8 rewrites its rules for the shrunk release. Collect it again when those screens
-change, and keep it while the benchmarks show it helps.
+change, and keep it while the benchmarks show it helps. Its startup profile,
+`app/src/main/baselineProfiles/startup-prof.txt`, is what `StartupProfileGenerator` collects from a start on the list:
+R8 puts the code it names in the APK's first dex file, so a cold start reads fewer pages of code from storage. Collect
+it again with the baseline profile.
 
 ```sh
 ./gradlew :app:assemblePlayBenchmark :app:assemblePlayNonMinifiedBenchmark :baselineprofile:assembleBenchmark
@@ -286,9 +289,9 @@ adb shell am instrument -w -r -e class com.plhery.peekdeliverytracker.baselinepr
   com.plhery.peekdeliverytracker.baselineprofile/androidx.test.runner.AndroidJUnitRunner
 ```
 
-`suppressErrors` is for an emulator alone, whose timings vary with the computer's load. For the profile, install the
-`nonMinifiedBenchmark` APK and run `BaselineProfileGenerator`. The results, traces and profile land in
-`/sdcard/Android/media/com.plhery.peekdeliverytracker.baselineprofile/`.
+`suppressErrors` is for an emulator alone, whose timings vary with the computer's load. For the profiles, install the
+`nonMinifiedBenchmark` APK and run `BaselineProfileGenerator` and `StartupProfileGenerator`. The results, traces and
+profiles land in `/sdcard/Android/media/com.plhery.peekdeliverytracker.baselineprofile/`.
 
 ## Core tests on a device
 

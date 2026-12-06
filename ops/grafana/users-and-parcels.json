@@ -3637,7 +3637,7 @@
     },
     {
       "type": "timeseries",
-      "id": 57,
+      "id": 64,
       "title": "Emails read past a link that named a parcel, per day",
       "description": "Emails whose mailing-tool links (click redirects worded like tracking) were followed on after one named a parcel, as an email with two parcels links each (inbound_email_next_link_total): added, a parcel only a later link named was added; none, the later links added no other parcel. Each is one more click recorded at the shop's mailing tool. From Prometheus; the counters restart with each deploy.",
       "datasource": {

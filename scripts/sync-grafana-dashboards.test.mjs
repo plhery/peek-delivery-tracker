@@ -24,7 +24,15 @@ describe('the dashboards', () => {
       assert.equal(dashboard.id ?? null, null, file);
       assert.equal(dashboard.version, undefined, file);
       const uids = JSON.stringify(dashboard).match(/"datasource":\{[^}]*"uid":"[^"]*"/g) ?? [];
-      for (const uid of uids) assert.match(uid, /"uid":"(\$\{\w+\}|-- Grafana --)"/, file);
+      // Grafana's own pseudo sources, `-- Grafana --` and `-- Mixed --` for a panel whose queries name their sources, are the same on every install.
+      for (const uid of uids) assert.match(uid, /"uid":"(\$\{\w+\}|-- Grafana --|-- Mixed --)"/, file);
+    }
+  });
+
+  it('give each panel its own id, those inside a collapsed row included', () => {
+    for (const { file, dashboard } of dashboards) {
+      const ids = dashboard.panels.flatMap(panel => [panel, ...(panel.panels ?? [])]).map(panel => panel.id);
+      assert.deepEqual(ids.filter((id, index) => ids.indexOf(id) !== index), [], file);
     }
   });
 });

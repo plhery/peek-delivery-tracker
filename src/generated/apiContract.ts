@@ -1535,12 +1535,14 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^(?!10)\\d{14}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^[A-Z]{2}\\d{9}[A-Z]{2}$",
         "confidence": "low",
-        "checksum": "s10"
+        "checksum": "s10",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^(?:(?:PZ|XR|XT|XU|XW|XY)\\d{9}[A-Z]{2}|[A-Z]{2}\\d{9}(?:RV|VF))$",
@@ -2326,7 +2328,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?![CELR][A-Z]\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
+        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
         "confidence": "high",
         "checksum": "s10"
       }
@@ -3000,7 +3002,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^\\d{14}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^\\d{21}$",
@@ -3334,7 +3337,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{12}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^\\d{15}$",
@@ -6486,7 +6490,8 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{10}$",
         "confidence": "low",
-        "servedCountryLookupsOnly": true
+        "servedCountryLookupsOnly": true,
+        "lastResort": true
       },
       {
         "pattern": "^[A-Z]{2}\\d{7}0$",
@@ -7216,6 +7221,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
+        "pattern": "^[CELR][A-Z]\\d{9}CZ$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
+      {
         "pattern": "^(?:[BD][A-Z]|N[BPR])\\d{10}[A-Z]$",
         "confidence": "high"
       },
@@ -7326,6 +7336,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [
+      {
+        "pattern": "^[CELR][A-Z]\\d{9}CY$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
       {
         "pattern": "^[A-Z]{2}\\d{9}CY$",
         "confidence": "low",
@@ -8452,7 +8467,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^[CELR][A-Z]\\d{9}RS$",
+        "pattern": "^(?:[CELR][A-Z]|P[EMX])\\d{9}RS$",
         "confidence": "high",
         "checksum": "s10"
       },
@@ -8489,6 +8504,11 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "https://www.ptt.gov.tr/",
     "linkRules": [],
     "detectionRules": [
+      {
+        "pattern": "^[CELR][A-Z]\\d{9}TR$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
       {
         "pattern": "^KP\\d{11}$",
         "confidence": "high"
@@ -11430,6 +11450,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
+        "pattern": "^[CELR][A-Z]\\d{9}BG$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
+      {
         "pattern": "^PS[0-9A-Z]{11}$",
         "confidence": "high"
       },
@@ -11985,6 +12010,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
+        "pattern": "^[CEHLMRS][A-Z]\\d{9}AR$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
+      {
         "pattern": "^[A-Z]{2}\\d{9}AR$",
         "confidence": "low",
         "checksum": "s10",
@@ -12360,7 +12390,8 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{10}$",
         "confidence": "low",
-        "servedCountryLookupsOnly": true
+        "servedCountryLookupsOnly": true,
+        "lastResort": true
       },
       {
         "pattern": "^JND\\d{17}$",
@@ -14350,6 +14381,11 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [
+      {
+        "pattern": "^[CELR][A-Z]\\d{9}RO$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
       {
         "pattern": "^[A-Z]{2}\\d{9}RO$",
         "confidence": "low",
@@ -20666,6 +20702,11 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "https://www.haypost.am/am/track-trace#{trackingNumber}",
     "linkRules": [],
     "detectionRules": [
+      {
+        "pattern": "^[CELR][A-Z]\\d{9}AM$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
       {
         "pattern": "^[A-Z]{2}\\d{9}AM$",
         "confidence": "low",
@@ -123004,7 +123045,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#0b55a5",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -123041,7 +123082,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#ff3008",
+    "color": "#eb1700",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {

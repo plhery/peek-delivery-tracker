@@ -92000,14 +92000,10 @@
   },
   {
     "input": "CC001555871AM",
-    "carrier": "intl-post",
+    "carrier": "haypost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "haypost",
-      "chronopost"
+      "haypost"
     ]
   },
   {
@@ -93664,14 +93660,10 @@
   },
   {
     "input": "CM125686622AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -94216,14 +94208,10 @@
   },
   {
     "input": "CO964345600RO",
-    "carrier": "intl-post",
+    "carrier": "posta-romana",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "posta-romana",
-      "chronopost"
+      "posta-romana"
     ]
   },
   {
@@ -94346,14 +94334,10 @@
   },
   {
     "input": "CP005482548BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
@@ -94369,14 +94353,10 @@
   },
   {
     "input": "CP006456915BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
@@ -94404,14 +94384,10 @@
   },
   {
     "input": "CP078296555TR",
-    "carrier": "intl-post",
+    "carrier": "ptt",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "ptt",
-      "chronopost"
+      "ptt"
     ]
   },
   {
@@ -94712,14 +94688,10 @@
   },
   {
     "input": "CP904407182AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -94736,14 +94708,10 @@
   },
   {
     "input": "CP916453493AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -95173,26 +95141,18 @@
   },
   {
     "input": "CS004311555CZ",
-    "carrier": "intl-post",
+    "carrier": "ceska-posta",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "ceska-posta",
-      "chronopost"
+      "ceska-posta"
     ]
   },
   {
     "input": "CS011354097CZ",
-    "carrier": "intl-post",
+    "carrier": "ceska-posta",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "ceska-posta",
-      "chronopost"
+      "ceska-posta"
     ]
   },
   {
@@ -95362,14 +95322,10 @@
   },
   {
     "input": "CU311474773AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -97270,14 +97226,10 @@
   },
   {
     "input": "EC004004665CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
@@ -97686,26 +97638,18 @@
   },
   {
     "input": "EE002800794AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
     "input": "EE002958007AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -97722,14 +97666,10 @@
   },
   {
     "input": "EE003935515BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
@@ -98023,6 +97963,14 @@
     "confidence": "high",
     "candidates": [
       "korea-post"
+    ]
+  },
+  {
+    "input": "EE305798007CZ",
+    "carrier": "ceska-posta",
+    "confidence": "high",
+    "candidates": [
+      "ceska-posta"
     ]
   },
   {
@@ -98754,14 +98702,10 @@
   },
   {
     "input": "EM020412924TR",
-    "carrier": "intl-post",
+    "carrier": "ptt",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "ptt",
-      "chronopost"
+      "ptt"
     ]
   },
   {
@@ -103440,14 +103384,10 @@
   },
   {
     "input": "HC473288028AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -107653,50 +107593,34 @@
   },
   {
     "input": "LA002388945CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
     "input": "LA004004612CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
     "input": "LA004047502CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
     "input": "LA004047856CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
@@ -109456,14 +109380,10 @@
   },
   {
     "input": "LV000550144CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
@@ -110301,14 +110221,10 @@
   },
   {
     "input": "MC000612060AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -114151,6 +114067,14 @@
     ]
   },
   {
+    "input": "PE757653560RS",
+    "carrier": "posta-srbije",
+    "confidence": "high",
+    "candidates": [
+      "posta-srbije"
+    ]
+  },
+  {
     "input": "PE813271247ZA",
     "carrier": "intl-post",
     "confidence": "high",
@@ -115106,6 +115030,14 @@
     ]
   },
   {
+    "input": "PM009193440RS",
+    "carrier": "posta-srbije",
+    "confidence": "high",
+    "candidates": [
+      "posta-srbije"
+    ]
+  },
+  {
     "input": "PN00019954019",
     "carrier": "unknown",
     "confidence": "low",
@@ -115639,6 +115571,22 @@
     "confidence": "high",
     "candidates": [
       "poczta-polska"
+    ]
+  },
+  {
+    "input": "PX260345052RS",
+    "carrier": "posta-srbije",
+    "confidence": "high",
+    "candidates": [
+      "posta-srbije"
+    ]
+  },
+  {
+    "input": "PX520450890RS",
+    "carrier": "posta-srbije",
+    "confidence": "high",
+    "candidates": [
+      "posta-srbije"
     ]
   },
   {
@@ -116755,14 +116703,10 @@
   },
   {
     "input": "RB007749592CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
@@ -116985,6 +116929,14 @@
     "candidates": []
   },
   {
+    "input": "RC000753059AM",
+    "carrier": "haypost",
+    "confidence": "high",
+    "candidates": [
+      "haypost"
+    ]
+  },
+  {
     "input": "RC032051689ZA",
     "carrier": "intl-post",
     "confidence": "high",
@@ -117149,14 +117101,10 @@
   },
   {
     "input": "RD689292811AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -117567,14 +117515,10 @@
   },
   {
     "input": "RI061232374BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
@@ -117590,74 +117534,50 @@
   },
   {
     "input": "RI213558819BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
     "input": "RI217701087BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
     "input": "RI249719861BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
     "input": "RI258094090BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
     "input": "RI310758456BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
     "input": "RI342985370BG",
-    "carrier": "intl-post",
+    "carrier": "bulgarian-posts",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "bulgarian-posts",
-      "chronopost"
+      "bulgarian-posts"
     ]
   },
   {
@@ -118102,6 +118022,14 @@
     ]
   },
   {
+    "input": "RN290267835RO",
+    "carrier": "posta-romana",
+    "confidence": "high",
+    "candidates": [
+      "posta-romana"
+    ]
+  },
+  {
     "input": "RN700062106IT",
     "carrier": "poste-italiane",
     "confidence": "high",
@@ -118119,14 +118047,10 @@
   },
   {
     "input": "RN766621724RO",
-    "carrier": "intl-post",
+    "carrier": "posta-romana",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "posta-romana",
-      "chronopost"
+      "posta-romana"
     ]
   },
   {
@@ -118139,14 +118063,10 @@
   },
   {
     "input": "RN912334120RO",
-    "carrier": "intl-post",
+    "carrier": "posta-romana",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "posta-romana",
-      "chronopost"
+      "posta-romana"
     ]
   },
   {
@@ -118376,26 +118296,18 @@
   },
   {
     "input": "RQ 029 816 705 CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
     "input": "RQ035037099CY",
-    "carrier": "intl-post",
+    "carrier": "cyprus-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "cyprus-post",
-      "chronopost"
+      "cyprus-post"
     ]
   },
   {
@@ -118630,6 +118542,18 @@
     ],
     "asked": [
       "nipost",
+      "chronopost"
+    ]
+  },
+  {
+    "input": "RR053304012BA",
+    "carrier": "intl-post",
+    "confidence": "high",
+    "candidates": [
+      "intl-post"
+    ],
+    "asked": [
+      "bh-posta",
       "chronopost"
     ]
   },
@@ -118882,14 +118806,10 @@
   },
   {
     "input": "RR383182593TR",
-    "carrier": "intl-post",
+    "carrier": "ptt",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "ptt",
-      "chronopost"
+      "ptt"
     ]
   },
   {
@@ -118965,14 +118885,10 @@
   },
   {
     "input": "RR562174447CZ",
-    "carrier": "intl-post",
+    "carrier": "ceska-posta",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "ceska-posta",
-      "chronopost"
+      "ceska-posta"
     ]
   },
   {
@@ -118997,50 +118913,34 @@
   },
   {
     "input": "RR624024997AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
     "input": "RR644923291AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
     "input": "RR655300173AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
     "input": "RR658356786AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
@@ -121420,26 +121320,18 @@
   },
   {
     "input": "SP903191428AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {
     "input": "SP904542386AR",
-    "carrier": "intl-post",
+    "carrier": "correo-argentino",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "correo-argentino",
-      "chronopost"
+      "correo-argentino"
     ]
   },
   {

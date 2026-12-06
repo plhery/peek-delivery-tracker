@@ -1232,6 +1232,9 @@
   "doora-logistics": {
     "decal": "doora-logistics"
   },
+  "doordash": {
+    "decal": "doordash"
+  },
   "dpd": {
     "decal": "dpd"
   },
@@ -2397,6 +2400,9 @@
   },
   "jikuaida": {
     "decal": "jikuaida"
+  },
+  "jingshengxin": {
+    "decal": "jingshengxin"
   },
   "jitsu": {
     "decal": "jitsu",
@@ -4907,6 +4913,9 @@
   },
   "yqs": {
     "decal": "yqs"
+  },
+  "ysd-post": {
+    "decal": "ysd-post"
   },
   "yto": {
     "decal": "yto"

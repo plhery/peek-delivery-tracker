@@ -1007,6 +1007,7 @@ export const CARRIER_DECALS: Record<string, CarrierDecal> = {
   "domina": "domina",
   "dongdu": "dongdu",
   "doora-logistics": "doora-logistics",
+  "doordash": "doordash",
   "dpd": "dpd",
   "dpd-at": "dpd",
   "dpd-be": "dpd",
@@ -1369,6 +1370,7 @@ export const CARRIER_DECALS: Record<string, CarrierDecal> = {
   "jiehang": "jiehang",
   "jifan": "jifan",
   "jikuaida": "jikuaida",
+  "jingshengxin": "jingshengxin",
   "jitsu": "jitsu",
   "jiufang": "jiufang",
   "jlog": "jlog",
@@ -2151,6 +2153,7 @@ export const CARRIER_DECALS: Record<string, CarrierDecal> = {
   "yoseus": "yoseus",
   "youbang-express": "youbang-express",
   "yqs": "yqs",
+  "ysd-post": "ysd-post",
   "yto": "yto",
   "yto-ph": "yto",
   "yuema-express": "yuema-express",
@@ -2221,4 +2224,4 @@ export const CARRIER_TRUCK: TruckGeometry = {
   }
 };
 
-export const LIVERY_VERSION = "91d3899a18f0";
+export const LIVERY_VERSION = "fa2ba622d72b";

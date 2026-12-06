@@ -1000,6 +1000,9 @@ describe('carrier brand', () => {
       'via-pajucara',
       'yypost',
       'z-leading',
+      'doordash',
+      'ysd-post',
+      'jingshengxin',
     ] as const) {
       for (const shape of SOURCE_DECALS[name]) {
         if (shape.type === 'circle') {

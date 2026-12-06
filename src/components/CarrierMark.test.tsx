@@ -925,6 +925,9 @@ describe('carrier mark', () => {
     'via-pajucara',
     'yypost',
     'z-leading',
+    'doordash',
+    'ysd-post',
+    'jingshengxin',
   ] as const)(
     'renders the declared decoration for %s', (id) => {
       const { container: mark } = render(<CarrierMark carrier={carrierInfo(id)} />);

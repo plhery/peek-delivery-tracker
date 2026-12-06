@@ -882,7 +882,10 @@ export type CarrierDecal = 'default' | 'dhl' | 'ups' | 'fedex' | 'dpd' | 'amazon
   | 'topyou'
   | 'via-pajucara'
   | 'yypost'
-  | 'z-leading';
+  | 'z-leading'
+  | 'doordash'
+  | 'ysd-post'
+  | 'jingshengxin';
 
 /** How one property is mixed out of the carrier's catalog color. */
 export interface BrandDerivationStep {

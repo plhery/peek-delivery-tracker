@@ -2791,6 +2791,11 @@ class CarrierCatalogTests {
         for (typed in listOf("HHWN19999999980YQ", "HHWN0999999998YQ", "HHXN09999999980YQ", "HHWN09999999980YT")) {
             assertEquals(typed, CarrierCatalog.normalize(typed))
         }
+        assertEquals("JTDE100007312985", CarrierCatalog.normalize("jtde 1000 0073 1298 5"))
+        assertEquals("JTDE900000979616", CarrierCatalog.normalize("JTDE9000000979616"))
+        for (typed in listOf("JTDE1000007312984", "JTDE1200107312985", "JTDE0123456789012", "JTDE1000073129855")) {
+            assertEquals(typed, CarrierCatalog.normalize(typed))
+        }
         assertEquals("JD00003099999999999999999", CarrierCatalog.normalize("JD00003099999999999999999"))
     }
 

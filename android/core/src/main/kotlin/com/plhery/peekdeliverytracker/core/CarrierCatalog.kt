@@ -1322,7 +1322,9 @@ class CarrierCatalog private constructor(
          * fourteen digits is a zero, and a letter J a one; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
          * letter of a Juxi Express waybill's line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0
-         * typed for the second letter of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O. */
+         * typed for the second letter of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O;
+         * and JTDE and thirteen digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that
+         * run typed twice, read with one zero fewer when that holds its check digit. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
@@ -1345,6 +1347,10 @@ class CarrierCatalog private constructor(
                 return compact.substring(0, 4) + (if (compact[4] == '1') "I" else "O") + compact.substring(5)
             }
             if (matches(compact, "^HHW[A-Z]0[0-9]{10}YQ$")) return compact.substring(0, 4) + "O" + compact.substring(5)
+            if (matches(compact, "^JTDE[0-9]{2}000[0-9]{8}$")) {
+                val waybill = compact.substring(0, 6) + compact.substring(7)
+                if (isValidJAndTGermanyNumber(waybill)) return waybill
+            }
             return compact
         }
 

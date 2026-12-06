@@ -13,14 +13,15 @@ updated: 2026-11-29
 派万邦运单号共 14 位：以 `PWB` 开头，中间 9 位数字，结尾为 `CN`。以下示例均为虚构：
 
 :::anatomy PWB 482917360 CN
-- PWB | 派万邦（Paiwanbang）前缀
+- PWB | 派万邦单号的固定前缀
 - 482917360 | 9 位运单序号
-- CN | 始发国代码（中国）
+- CN | 固定后缀
 :::
 
 | 单号示例 | 格式说明 | Peek 识别方式 |
 | --- | --- | --- |
 | `PWB482917360CN` | 14 位：`PWB` + 9 位数字 + `CN`。 | 高置信度自动识别为 PWB。 |
+| `http://www.pwbpost.com:8082/trackIndex.htm?documentCode=PWB482917360CN` | 派万邦查件链接（`/trackIndex.htm` 附带 `documentCode=`）。 | 自动识别为 PWB 并提取单号。 |
 | `PWB48291736CN` | 中间仅 8 位数字。 | 不符合 14 位 `PWB…CN` 格式。 |
 
 粘贴单号时，空格、短横线和字母大小写均不影响查询。
@@ -34,7 +35,7 @@ updated: 2026-11-29
 | 派万邦显示 | 实际含义 | Peek 显示 |
 | --- | --- | --- |
 | `货物电子信息已经收到` | 已收到电子运单数据，包裹尚未入仓。 | “已生成面单” |
-| `Order information has been transmitted to DPD.` | 订单预报数据已传输给欧洲承运商 DPD。 | “已加入跟踪” |
+| `Order information has been transmitted to DPD.` | 派万邦已把订单数据交给其海外尾程合作方 DPD；这一行不代表包裹移动，也不给出 DPD 单号。 | 状态保持不变 |
 | `Package received and scanned at warehouse到达收货点` | 包裹已在派万邦国内仓库完成首次入仓扫描。 | “已揽收” |
 | `Package departed from the warehouse`、`Customs export clearance completed`、`预计配载航班…月…日,Expected flight on …`、`Package in transit to destination country`、`Package arrived at destination country`、`目的港已提货 Delivery has been made at the destination port`、`Customs import clearance completed, awaiting pickup by local carrier`、`Package picked up by last-mile carrier` | 包裹离仓、完成中国出口清关、配载航班飞抵目的国、目的港提货完成进口清关并已由当地尾程快递揽收。 | “运输中” |
 
@@ -44,7 +45,7 @@ updated: 2026-11-29
 
 据派万邦网站（`pwbpost.com`）与公司介绍：
 
-- **主要业务：** 跨境电商物流、亚马逊平台跨境物流解决方案、国际快递、空运、海运及全球仓储服务，与 [DHL](carrier:dhl)、[UPS](carrier:ups)、[FedEx](carrier:fedex)、[TNT](carrier:tnt) 及国际邮政小包合作运营多条专线。
+- **主要业务：** 跨境电商物流、亚马逊平台跨境物流解决方案、国际快递、空运、海运及全球仓储服务，与 DHL、[UPS](carrier:ups)、[FedEx](carrier:fedex)、[TNT](carrier:tnt) 及国际邮政小包合作运营多条专线。
 - **目的国由谁派送：** 派万邦负责国内集货、出口清关与国际干线运输，抵达目的国清关后交由当地快递派送（例如欧洲线路的 DPD 等，轨迹中可见 `Order information has been transmitted to DPD.` 与 `Package picked up by last-mile carrier`）。派万邦查件页面不向 Peek 输出单独的尾程合作单号，因此 Peek 持续在 PWB 轨迹下更新；如需当地快递单号，请向卖家确认。
 - **海关与税费：** 跨境包裹在移交当地尾程快递前需完成目的国进口清关（`Customs import clearance completed, awaiting pickup by local carrier`），税费由谁承担取决于目的国政策与卖家所选条款。详见 [包裹海关扣留与清关指南](guide:customs)。
 
@@ -63,7 +64,7 @@ updated: 2026-11-29
 
 Peek 直连派万邦华磊查件页面（`pwbpost.com:8082`），展示当前阶段、带地点的扫描历史、目的国及标准运单号。Peek 会丢弃件数、重量、客户参考号、寄收件人信息、邮编、签收人、签收凭证与付款信息，且因系统不提供预计送达日期或单独的尾程单号而不显示这两项。
 
-当派万邦尚未录入扫描记录时，Peek 显示“等待 PWB 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次，其余时间每小时一次。连续两天无新动态后（包裹仍显示“已生成面单”或“已揽收”时为 12 小时），Peek 改为每小时检查一次；停在“已生成面单”七天无新动态后每 6 小时一次。仅通过物流查询服务时，每小时检查一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”；超过三周无新动态则提示“已超过三周没有新动态。如果还没收到，请联系卖家。”仍停在“已生成面单”的包裹不显示这两条提示，而是显示“寄件人还没有把包裹交给 PWB。”
+当派万邦尚未录入扫描记录时，Peek 显示“等待 PWB 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次（当天进入派送中且在承运商时钟 06:00 之后最快每 2 分钟一次，前提是派万邦自己的追踪系统正常响应），其余时间每小时一次。连续两天无新动态后（包裹仍显示“已生成面单”或“已揽收”时为 12 小时），Peek 改为每小时检查一次；停在“已生成面单”七天无新动态后每 6 小时一次。仅通过物流查询服务时，每小时检查一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”；超过三周无新动态则提示“已超过三周没有新动态。如果还没收到，请联系卖家。”仍停在“已生成面单”的包裹不显示这两条提示，而是显示“寄件人还没有把包裹交给 PWB。”
 
 你可以自由选择“每次扫描”、“重要环节”或“仅派送当天”通知。Peek 仅监控物流状态，无法帮你修改地址或联系派万邦。
 

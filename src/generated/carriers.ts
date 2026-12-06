@@ -7852,6 +7852,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Suivi Foshan Qianhe (FSQH)\u00a0: numéros QH…FS et statuts",
       "name": "Foshan Qianhe",
       "color": "#083870"
+    },
+    {
+      "id": "qlgj",
+      "catalog": "qlgj",
+      "slug": "suivi-qilin-international",
+      "title": "Suivi Qilin International (QLGJ)\u00a0: numéros QL…YQ et statuts",
+      "name": "Qilin International",
+      "color": "#1F6BD6"
     }
   ],
   "it": [
@@ -10318,6 +10326,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Tracciamento Shipter: codici H3 dalla Corea del Sud",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "shengao",
+      "catalog": "shengao",
+      "slug": "tracciamento-shengao",
+      "title": "Tracciamento SHENGAO: numeri SA…GJ, stati e consegna",
+      "name": "SHENGAO",
+      "color": "#084485"
+    },
+    {
+      "id": "pwb",
+      "catalog": "pwb",
+      "slug": "tracciamento-pwb",
+      "title": "Tracciamento PWB (Paiwanbang): numeri PWB…CN e stati",
+      "name": "PWB",
+      "color": "#2da0f8"
     }
   ],
   "es": [
@@ -12800,6 +12824,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Seguimiento Celeritas: referencia, estados y recogida",
       "name": "Celeritas",
       "color": "#009aab"
+    },
+    {
+      "id": "zecheng",
+      "catalog": "zecheng",
+      "slug": "seguimiento-zecheng",
+      "title": "Seguimiento Zecheng: números ZCGJ, estados y contacto",
+      "name": "Zecheng International Logistics",
+      "color": "#0b467e"
     },
     {
       "id": "mailamericas",

@@ -826,6 +826,15 @@ describe('a scan its source rewords', () => {
     expect(pairs(rewordedScans([sms, email, rows[0]!], rows))).toEqual([['dpd-fr:email', 'dpd-fr:email-link']]);
   });
 
+  it('takes over the row of a scan whose place alone the source renamed', () => {
+    // A carrier names its depot by another town in a later answer: same words, same code (synthetic town names).
+    const coded = { ...missed, location: 'Example Town, EX', raw_data: { ...missed.raw_data, provider_code: '48' } };
+    const renamed = { ...coded, provider_event_id: 'dpd-uk:missed-renamed', location: 'Other Town, EX' };
+    expect(pairs(rewordedScans([out, renamed], [out, coded]))).toEqual([['dpd-uk:missed-renamed', 'dpd-uk:missed']]);
+    expect(withIdentities([renamed], rewordedScans([renamed], [coded]), [coded])[0])
+      .toMatchObject({ provider_event_id: 'dpd-uk:missed', location: 'Other Town, EX' });
+  });
+
   it('needs the same source, instant and stage, and codes that agree', () => {
     const coded = [out, { ...missed, raw_data: { ...missed.raw_data, provider_code: 'MISSED' } }];
     expect(rewordedScans([out, { ...reworded, raw_data: { ...reworded.raw_data, provider_code: 'MISSED' } }], coded).size).toBe(1);
@@ -1958,6 +1967,25 @@ describe('every copy at a carrier scan\'s instant', () => {
     expect(skipped([inWords, named(inCapitals, 'ParcelsApp')])).toEqual(['unknown:words']);
     expect(skipped([inWords, inCapitals], [posted, placed(row('poste-italiane:sorted', told, 'In lavorazione', 'accepted'), 'Favara (AG), IT')]))
       .toEqual(['unknown:words']);
+  });
+
+  it('leaves out a provider\'s copy of another provider\'s row at its instant, its place spelled another way', () => {
+    // One provider's row names the place in its script or by the country's code; another's copy of that scan spells
+    // it out, beside its own wording of the scan in the next minute (synthetic places and times).
+    const copy = (id: string, at: string, description: string, location: string, extra: JsonObject = {}) => ({
+      provider_event_id: `unknown:${id}`, occurred_at: at, stage: 'in_transit', description, location,
+      raw_data: { universal_provider: 'ParcelsApp', time: at }, ...extra,
+    });
+    const coded = { provider_event_id: 'unknown:coded', occurred_at: '2026-11-21T13:36:45+00:00', stage: 'in_transit',
+      description: 'Departed from sort facility', location: 'Example Region, EX',
+      raw_data: { time: '2026-11-21T21:36:45+08:00', local_time: '2026-11-21T21:36:45' } };
+    const spelled = copy('spelled', '2026-11-21T13:36:45.000Z', 'Departed from sort facility', 'Example Region, Republic of Examplia');
+    const ownWords = copy('own-words', '2026-11-21T13:37:00.000Z', 'Package left the sorting centre', 'Examplia, Examplia');
+    expect(pairs(sharedScans([spelled, ownWords], [coded]).skipped)).toEqual([['unknown:spelled', 'unknown:coded']]);
+    const script = { ...coded, provider_event_id: 'unknown:script', location: '示例市',
+      raw_data: { universal_provider: '17TRACK', provider_code: 'InTransit_CustomsReleased', time: '2026-11-21T13:36:45.000Z' } };
+    const latin = copy('latin', '2026-11-21T13:36:45.000Z', 'Departed from sort facility', 'Example City, Example Province 00000');
+    expect(pairs(sharedScans([latin], [script]).skipped)).toEqual([['unknown:latin', 'unknown:script']]);
   });
 
   it('absorbs a provider\'s second copy once the carrier\'s scan takes its first over, from any place and in any words', () => {

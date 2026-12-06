@@ -31,6 +31,7 @@ beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
+  vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -162,6 +163,30 @@ it('answers 409 with the parcel when a second add of it races the first', async 
   expect(first.status).toBe(201);
   expect(second.status).toBe(409);
   expect(await second.json()).toEqual({ error: 'This tracking number is already in your delivery box', packageId: parcel.id });
+});
+
+it('keeps whether the number was typed or read by an app\'s camera, and adds the parcel when that fails', async () => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+  vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage').mockResolvedValue(parcel.id);
+  vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackage').mockResolvedValue(parcel);
+  const marked = vi.mocked(SupabaseServiceClient.prototype.markAddedBy);
+  const added = (body: Record<string, unknown>) => POST(new NextRequest('https://delivery.example/api/packages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer add-test' },
+    body: JSON.stringify({ trackingNumber: parcel.tracking_number, carrier: 'swiss-post', ...body }),
+  }), { params: Promise.resolve({}) });
+  expect((await added({})).status).toBe(201);
+  expect((await added({ addedBy: 'scan' })).status).toBe(201);
+  expect((await added({ addedBy: 'hand' })).status).toBe(201);
+  expect(marked.mock.calls).toEqual([
+    [userId, parcel.id, { added_by: 'hand', added_by_assistant: null }],
+    [userId, parcel.id, { added_by: 'scan', added_by_assistant: null }],
+    [userId, parcel.id, { added_by: 'hand', added_by_assistant: null }],
+  ]);
+  marked.mockRejectedValueOnce(new SupabaseError('Supabase PATCH request failed (503)', 503));
+  expect((await added({ addedBy: 'scan' })).status).toBe(201);
 });
 
 it('adds and lists a review demo number in a listed account, with no allowance, check or carrier asked', async () => {

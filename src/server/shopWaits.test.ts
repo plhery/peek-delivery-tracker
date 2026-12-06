@@ -80,6 +80,14 @@ describe('a wait for a shop to ship', () => {
     });
     // The link never travels in an address.
     expect(calls.every(({ path }) => !path.includes('orderNo'))).toBe(true);
+    // Kept without saying how the link came in, it says nothing.
+    expect(insert?.body).not.toHaveProperty('added_by');
+  });
+
+  it('keeps how the link came in, for the parcels it leads to', async () => {
+    const { client, calls } = service((call) => call.method === 'GET' ? [] : [{ ...row('w3') }]);
+    await keepShopWaits(client, USER, [{ platform: 'parcellab', url: LINK, shop: 'hm' }], '', { now: NOW, addedBy: { by: 'email' } });
+    expect(calls.find(({ method }) => method === 'POST')?.body).toMatchObject({ added_by: 'email', added_by_assistant: null });
   });
 
   it('keeps none past the account\'s 20 open waits, and one kept meanwhile is no failure', async () => {
@@ -113,10 +121,19 @@ describe('the scheduled check of waits', () => {
     expect(resolve).toHaveBeenCalledWith({ platform: 'parcellab', url: LINK, shop: 'hm' }, expect.anything());
     expect(added.calls[0][1]).toBe(USER);
     expect(added.calls[0][3]).toBe('H&M');
+    // A wait kept before waits said how their link came in adds its parcels saying nothing.
+    expect(added.calls[0][4]).toEqual({});
     expect(calls.some(({ method, path }) => method === 'DELETE' && path.includes('id=eq.w1'))).toBe(true);
     // Those 14 days old lose their link; those that ran out a month ago go.
     expect(calls.find(({ method, body }) => method === 'PATCH' && body?.link === null)?.path).toContain('expires_at=lte.2026-11-26T01:00:00.000Z');
     expect(calls.find(({ method, path }) => method === 'DELETE' && path.includes('expired_at=lt.'))?.path).toContain('2026-10-27T01:00:00.000Z');
+  });
+
+  it('adds a shipped wait\'s parcels saying how its link came in', async () => {
+    const { result } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [{ trackingNumber: '00340000000000000001', carrier: 'dhl', confidence: 'high' }] },
+      [due({ added_by: 'assistant', added_by_assistant: 'claude' })]);
+    await result;
+    expect(added.calls[0][4]).toEqual({ addedBy: { by: 'assistant', assistant: 'claude' } });
   });
 
   it('asks again in a few hours while the shop hasn\'t shipped, and within the hour when the account could not add', async () => {

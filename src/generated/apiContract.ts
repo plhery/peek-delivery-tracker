@@ -127368,6 +127368,7 @@ export interface ApiCreatePackageRequest {
   "dpdPostcodeCountry"?: string;
   "phoneDigits"?: string;
   "lookupCountryHint"?: string;
+  "addedBy"?: "hand" | "scan";
 }
 
 export interface ApiRenamePackageRequest {

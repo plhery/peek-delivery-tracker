@@ -3,6 +3,7 @@ import 'server-only';
 import { shopTrackingLinks, type ShopLinkFailure, type ShopTrackingLink } from 'universal-parcel-scraper';
 import type { ApiShopWait } from '../generated/apiContract';
 import { shopDisplayName, shopPlatformName } from '../lib/shopNames';
+import { addedByColumns, waitAddedBy, type AddedBy } from './addedBy';
 import { captureOperationalError, errorType, logOperationalEvent } from './observability';
 import { addNumbersToAccount } from './parcelsFromText';
 import { MOST_SHOP_LINKS, parcelNumbers, resolveSafely, type Resolver, type UnresolvedShopLink } from './shopLinks';
@@ -52,6 +53,8 @@ interface DueRow extends WaitRow {
   user_id: string;
   link: string;
   checks: number;
+  added_by?: string | null;
+  added_by_assistant?: string | null;
 }
 
 /** The platform's pause after it refused, by platform. One server asks; a restart forgets, and asks once. */
@@ -97,7 +100,7 @@ export async function keepShopWaits(
   userId: string,
   links: readonly ShopTrackingLink[],
   label: string,
-  { soon = false, now = Date.now() }: { soon?: boolean; now?: number } = {},
+  { soon = false, now = Date.now(), addedBy }: { soon?: boolean; now?: number; addedBy?: AddedBy } = {},
 ): Promise<ApiShopWait[]> {
   if (!links.length) return [];
   const params = new URLSearchParams({ select: `${WAIT_COLUMNS},link`, user_id: `eq.${userId}`, expired_at: 'is.null', limit: String(MOST_OPEN_WAITS + 1) });
@@ -125,6 +128,7 @@ export async function keepShopWaits(
           label: name,
           next_check_at: new Date(now + (soon ? FIRST_CHECK_MS : CHECK_EVERY_MS)).toISOString(),
           expires_at: new Date(now + WAIT_DAYS * 86_400_000).toISOString(),
+          ...addedBy ? addedByColumns(addedBy) : {},
         },
       }));
       room -= 1;
@@ -178,7 +182,7 @@ export async function checkShopWaits(
     method: 'DELETE', prefer: 'return=minimal', signal,
   });
   const due = await service.request<DueRow[]>(`/rest/v1/shop_waits?${new URLSearchParams({
-    select: `${WAIT_COLUMNS},user_id,link,checks`, expired_at: 'is.null', next_check_at: `lte.${at}`, order: 'next_check_at.asc', limit: String(CHECKS_PER_RUN),
+    select: `${WAIT_COLUMNS},user_id,link,checks,added_by,added_by_assistant`, expired_at: 'is.null', next_check_at: `lte.${at}`, order: 'next_check_at.asc', limit: String(CHECKS_PER_RUN),
   })}`, { signal });
   let checked = 0;
   let resolved = 0;
@@ -190,7 +194,8 @@ export async function checkShopWaits(
       method: 'PATCH', body: { checks: wait.checks + 1, ...body }, prefer: 'return=minimal',
     });
     if (resolution.status === 'resolved' && resolution.parcels.length) {
-      const additions = await addNumbersToAccount(service, wait.user_id, parcelNumbers(resolution.parcels), wait.label);
+      const addedBy = waitAddedBy(wait);
+      const additions = await addNumbersToAccount(service, wait.user_id, parcelNumbers(resolution.parcels), wait.label, addedBy ? { addedBy } : {});
       if (additions.some(({ outcome }) => outcome === 'added' || outcome === 'known' || outcome === 'refused')) {
         await service.request(`/rest/v1/shop_waits?${new URLSearchParams({ id: `eq.${wait.id}` })}`, { method: 'DELETE', prefer: 'return=minimal' });
         resolved += 1;

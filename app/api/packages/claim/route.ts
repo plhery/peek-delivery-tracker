@@ -7,6 +7,7 @@ import {
   requireUser,
   requireUserClient,
 } from '../../../../src/server/api';
+import { noteAddedBy } from '../../../../src/server/addedBy';
 import { wakeSyncWorker } from '../../../../src/server/background';
 import { recordParcelClaim } from '../../../../src/server/metrics';
 import { isParcelLinkId, ownerKeyHash } from '../../../../src/server/publicParcels';
@@ -62,6 +63,8 @@ export const POST = apiRoute(async (context) => {
     recordParcelClaim(outcome);
     results.push({ id: link.id, outcome, ...(claimed?.packageId ? { packageId: claimed.packageId } : {}) });
     if (claimed?.outcome !== 'kept' || !claimed.packageId) continue;
+    // Sent with its owner key, the link is this device's own lookup; without, one someone shared.
+    await noteAddedBy(service, userId, claimed.packageId, { by: link.keyHash ? 'lookup' : 'link' });
     try {
       await service.enqueueSyncJob({ userId, packageId: claimed.packageId, reason: 'added' });
       queued = true;

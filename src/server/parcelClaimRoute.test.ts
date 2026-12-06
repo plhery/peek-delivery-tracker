@@ -22,6 +22,7 @@ const claim = (body: unknown, authenticated = true) => POST(new NextRequest('htt
 
 let enqueue: ReturnType<typeof vi.spyOn>;
 let wake: ReturnType<typeof vi.spyOn>;
+let marked: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   vi.stubEnv('SUPABASE_URL', 'https://database.example');
   vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
@@ -31,6 +32,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
   enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
   wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
+  marked = vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -68,6 +70,14 @@ it('keeps each link under the caller\'s own token and queues a check for every k
   expect(enqueue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: kept, reason: 'added' });
   expect(wake).toHaveBeenCalledOnce();
   expect(counted.mock.calls.map(([outcome]) => outcome)).toEqual(['kept', 'already', 'quota', 'unavailable', 'unavailable']);
+  // Kept with its owner key: the device's own lookup.
+  expect(marked).toHaveBeenCalledExactlyOnceWith(userId, kept, { added_by: 'lookup', added_by_assistant: null });
+});
+
+it('says a parcel kept without an owner key came from a link someone shared', async () => {
+  vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink').mockResolvedValue({ outcome: 'kept', packageId: kept });
+  expect((await claim({ links: [{ id: 'sharedLink23' }] })).status).toBe(200);
+  expect(marked).toHaveBeenCalledExactlyOnceWith(userId, kept, { added_by: 'link', added_by_assistant: null });
 });
 
 it('keeps the note each parcel had on the device with it, its lines kept and the rest trimmed', async () => {

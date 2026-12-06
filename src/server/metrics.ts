@@ -43,7 +43,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 26;
+const RUNTIME_VERSION = 27;
 
 interface PrometheusRuntime {
   version: number;
@@ -88,6 +88,7 @@ interface PrometheusRuntime {
   nativeVerificationTotal: Counter<'kind' | 'outcome' | 'reason' | 'platform'>;
   androidAttestationTotal: Counter<'key' | 'play' | 'mode'>;
   lookupProofTotal: Counter<'kind' | 'proof' | 'client'>;
+  assistantToolCallTotal: Counter<'assistant' | 'tool' | 'outcome'>;
   publicLookupClients: Gauge;
   publicLookupsPerClient: Gauge<'stat'>;
   publicDetectionClients: Gauge;
@@ -357,6 +358,12 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['kind', 'proof', 'client'] as const,
       registers: [registry],
     }),
+    assistantToolCallTotal: new Counter({
+      name: 'assistant_tool_calls_total',
+      help: 'Assistant tool calls by assistant kind (claude, chatgpt, …), tool (an MCP tool, or api_parcels) and outcome (ok, refused, scope, failed).',
+      labelNames: ['assistant', 'tool', 'outcome'] as const,
+      registers: [registry],
+    }),
     publicLookupClients: new Gauge({
       name: 'public_lookup_clients',
       help: 'Clients (hashed addresses) that made a lookup without an account yesterday (UTC).',
@@ -623,6 +630,15 @@ export function recordPeekAiServed(says: string): void {
 /** A served scan whose words name a country the parcel could not have reached (`trackingLocationCountries`' implausible). */
 export function recordPlaceCountryImplausible(carrier: string): void {
   count(runtime.placeCountryImplausibleTotal, 'place_country_implausible_total', { carrier });
+}
+
+/**
+ * One assistant tool call: an MCP tool, or `GET /api/parcels` (`api_parcels`), by the kind of assistant (family.ts).
+ * `refused` is the tool's own refusal (no such parcel, an unknown carrier…), `scope` a call outside the token's
+ * scopes, `failed` an error.
+ */
+export function recordAssistantToolCall(assistant: string, tool: string, outcome: 'ok' | 'refused' | 'scope' | 'failed'): void {
+  count(runtime.assistantToolCallTotal, 'assistant_tool_calls_total', { assistant, tool, outcome });
 }
 
 export function recordParcelClaim(outcome: 'kept' | 'already' | 'quota' | 'unavailable'): void {

@@ -8215,6 +8215,7 @@ data class CreatePackageRequest(
     val dpdPostcodeCountry: String? = null,
     val phoneDigits: String? = null,
     val lookupCountryHint: String? = null,
+    val addedBy: CreatePackageRequestAddedBy? = null,
 )
 
 @Serializable
@@ -9403,6 +9404,17 @@ data class EmailNoteItemsItem(
     val quantity: Int,
     val variant: String? = null,
 )
+
+@Serializable
+enum class CreatePackageRequestAddedBy(val rawValue: String) {
+    @SerialName("hand") Hand("hand"),
+    @SerialName("scan") Scan("scan"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): CreatePackageRequestAddedBy? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
 
 @Serializable
 enum class SameParcelRequestAnswer(val rawValue: String) {

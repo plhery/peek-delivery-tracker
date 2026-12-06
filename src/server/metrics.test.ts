@@ -389,6 +389,15 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('lookup_proof_total{kind="lookup",proof="refused",client="linux_chrome"} 1');
   });
 
+  it('counts assistant tool calls by the kind of assistant, the tool and how each ended', async () => {
+    metrics.recordAssistantToolCall('claude', 'add_parcels', 'ok');
+    metrics.recordAssistantToolCall('claude', 'add_parcels', 'ok');
+    metrics.recordAssistantToolCall('home_assistant', 'api_parcels', 'scope');
+    const text = await scraped();
+    expect(text).toContain('assistant_tool_calls_total{assistant="claude",tool="add_parcels",outcome="ok"} 2');
+    expect(text).toContain('assistant_tool_calls_total{assistant="home_assistant",tool="api_parcels",outcome="scope"} 1');
+  });
+
   it('counts delivery emails by how they ended and why, and nothing else', async () => {
     metrics.recordDeliveryEmail('sent', 'none');
     metrics.recordDeliveryEmail('sent', 'none');

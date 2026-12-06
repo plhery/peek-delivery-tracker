@@ -1308,6 +1308,7 @@ dashboard's failure panels leave out.
 | `peek_ai_served_total` (says) | Parcels served with a Peek AI estimate, by what it says (`not_today`, `by_time`, `by_day`…), each counted once a day for each call however often a list left open asks for it: zero while the routes have no model |
 | `place_country_implausible_total` (carrier) | Scans served whose words name a country the parcel could not have reached and left in the time between the scans around it (a region's code after a comma read as a country, as "EXAMPLE TOWN, BO" between scans in Italy), which the passport then doesn't count (`writtenPlaces` in [`eventPlaces.ts`](../src/server/eventPlaces.ts)): each scan once per server process, by the carrier whose words they are (the parcel's for a universal provider's copy). No alert |
 | `parcel_claim_total` (outcome) | Links kept after sign-in: `kept`, `already`, `quota`, `unavailable` |
+| `assistant_tool_calls_total` (assistant, tool, outcome) | Tool calls from connected assistants: each MCP tool, and `GET /api/parcels` as `api_parcels`, by the kind of assistant, read from where its sign-in returned to ([family.ts](../src/server/assistants/family.ts): `claude`, `chatgpt`, `google`, `le_chat`, `home_assistant`, `local` for an app on the user's computer, `personal` for a personal token, `other`), and `ok`, `refused` (the tool's own refusal), `scope` (outside the token's scopes) or `failed`. A request whose token or query is refused names no assistant and is not counted |
 | `parcel_forgotten_total` (kind, reason) | Forgotten links and parcels (`kind`): `asked` by their owner, `expired`, or `stopped` 30 days ago |
 | `parcel_share_total` (kind, change) | Sharing `started`, `changed` (what the link shows) or `stopped`, through a `lookup`'s link or an `account`'s |
 | `parcel_alert_set_total` (outcome, app) | Requests to turn on an alert for a link, from a browser (`web`), the iPhone app (`ios`) or the Android app (`android`): `added`, `updated`, `full` (ten already), `finished` (journey over), `stopped`, `unavailable` |
@@ -1431,8 +1432,8 @@ as the alert sync does.
 [ops/grafana/users-and-parcels.json](../ops/grafana/users-and-parcels.json) shows the
 accounts, how many open their deliveries, the guests, and the parcels added and being tracked,
 by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
-connects as `metrics_reader`, and the guests' lookups by proof, kept lookups and networks from
-Prometheus (choose both data sources at the top). That role can read nothing else, and the schema holds counts
+connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks and
+assistants' tool calls from Prometheus (choose both data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins
 the Supabase stack's network to reach the database.
@@ -1453,6 +1454,13 @@ the Supabase stack's network to reach the database.
   the last 1, 7 and 30 days by platform, and guests by the week they were first seen.
 - `metrics.carrier_page_reads`: readings of carriers' pages each day by page, language and
   part read ([ANALYTICS.md](ANALYTICS.md)), shown as the share of openings that reach each part.
+- `metrics.parcels_added_weeks`: parcels added to accounts each week by how they came in
+  (`packages.added_by`, [its migration](../supabase/migrations/20261206050000_parcel_added_by.sql)):
+  typed or pasted in Add, scanned by an app's camera (the app sends `addedBy`), an email to
+  the account's address, an assistant (with its kind, as in `assistant_tool_calls_total`), a
+  link someone shared, or a lookup kept at sign-in. The server sets it just after adding the
+  parcel; a shop's tracking link that waits for the shop to ship passes it to the parcels it
+  leads to. Counted from the first parcel that says so: older parcels say nothing.
 
 Days from before the schema existed were rebuilt from the rows stored then, so they miss
 the accounts and parcels deleted earlier, and their activity counts sign-ins and session

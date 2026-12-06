@@ -133185,6 +133185,14 @@
             "type": "string",
             "pattern": "^[A-Z]{2}$",
             "description": "Optional ISO country code: the device region on the apps, the country of the browser's time zone on the web when one country keeps it, or a country the reader picked for this number on the Add sheet. Sent, it replaces the visitor's IP country. A weak lookup-order hint, never a delivery destination."
+          },
+          "addedBy": {
+            "type": "string",
+            "enum": [
+              "hand",
+              "scan"
+            ],
+            "description": "How the number came in: typed or pasted (hand, the default), or read by the app's camera (scan). Kept with the parcel to count how parcels are added; never shown."
           }
         }
       },

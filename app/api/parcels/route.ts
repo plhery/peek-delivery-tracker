@@ -1,6 +1,7 @@
 import { apiRoute, HttpError, requireService } from '../../../src/server/api';
 import { tokenOwner } from '../../../src/server/assistants/mcp';
 import { assistantsConfigured } from '../../../src/server/assistants/settings';
+import { recordAssistantToolCall } from '../../../src/server/metrics';
 import {
   knownTimeZone,
   listParcels,
@@ -43,13 +44,20 @@ export const GET = apiRoute(async (context) => {
   const owner = await tokenOwner(settings, service, context.request, context.token);
   if (owner instanceof Response) return owner;
   if (!owner.scopes.includes('parcels:read')) {
+    recordAssistantToolCall(owner.assistant, 'api_parcels', 'scope');
     return Response.json({ error: 'The token may not read parcels' }, {
       status: 403,
       headers: { 'WWW-Authenticate': 'Bearer error="insufficient_scope", scope="parcels:read"' },
     });
   }
-  const parcels = await listParcels(service, owner.userId, {
-    status: status as ParcelStatus | undefined, sort: sort as ParcelSort | undefined, search, limit, timeZone,
-  });
-  return Response.json(parcels, { headers: { 'Cache-Control': 'no-store' } });
+  let outcome: 'ok' | 'failed' = 'failed';
+  try {
+    const parcels = await listParcels(service, owner.userId, {
+      status: status as ParcelStatus | undefined, sort: sort as ParcelSort | undefined, search, limit, timeZone,
+    });
+    outcome = 'ok';
+    return Response.json(parcels, { headers: { 'Cache-Control': 'no-store' } });
+  } finally {
+    recordAssistantToolCall(owner.assistant, 'api_parcels', outcome);
+  }
 }, { authenticated: false, serviceRequired: true, capability: true });

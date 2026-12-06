@@ -12,6 +12,7 @@ import { claimAccountTracking } from './accountTrackingBudget';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
 import { HttpError } from './api';
 import { wakeSyncWorker } from './background';
+import { noteAddedBy, type AddedBy } from './addedBy';
 import { accountLookupCountry, rememberLookupCountry } from './lookupCountry';
 import { captureOperationalError } from './observability';
 import { reviewDemoCarrier, reviewDemoNumbersInText } from './reviewDemo';
@@ -260,6 +261,8 @@ export interface AddingOptions {
    * database files a parcel under such a carrier only with its postcode.
    */
   emailPostcode?: DeliveryPostcode | null;
+  /** How the text came in (addedBy.ts): each parcel it adds, and each shop's wait it keeps, says so. */
+  addedBy?: AddedBy;
 }
 
 /** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
@@ -328,7 +331,7 @@ export async function addNumbersToAccount(
   userId: string,
   numbers: readonly NumberInText[],
   label: string,
-  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode }: AddingOptions = {},
+  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
   const known = await followedNumbers(service, userId, numbers);
   const demos = numbers.some(({ normalized }) => reviewDemoCarrier(userId, normalized));
@@ -432,6 +435,7 @@ export async function addNumbersToAccount(
     }
     known.set(normalized, packageId);
     if (number === pair?.earlier) twin = packageId;
+    if (addedBy) await noteAddedBy(service, userId, packageId, addedBy);
     if (demo) {
       additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId: null });
       continue;
@@ -498,7 +502,7 @@ export async function addParcelsFromText(
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];
   if (waiting.length) {
     try {
-      options.onWaiting?.(await keepShopWaits(service, userId, waiting, label));
+      options.onWaiting?.(await keepShopWaits(service, userId, waiting, label, options.addedBy ? { addedBy: options.addedBy } : {}));
     } catch (error) {
       captureOperationalError(error, { component: 'shop_links', operation: 'keep_wait' });
     }

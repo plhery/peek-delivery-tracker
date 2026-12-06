@@ -213,6 +213,8 @@ describe('emails in the shapes readers forward', () => {
       const db = account();
       await posted(mail(from, subject, [...words, POST, `https://service.post.ch/track?parcel=${POST}`, `https://www.post.ch/manage?id=${POST}&lang=de`].join('\n')));
       expect(created(db)).toEqual([[POST, 'Beispiel Versand', 'swiss-post']]);
+      // The parcel says it came by email.
+      expect(db.addedBy).toHaveBeenCalledExactlyOnceWith(userId, `new-${POST}`, { added_by: 'email', added_by_assistant: null });
       vi.restoreAllMocks();
       vi.spyOn(console, 'log').mockImplementation(() => undefined);
     }
@@ -462,6 +464,7 @@ function account(options: { known?: string[]; allowance?: number; country?: stri
       return { allowed: allowance >= 0, scope: allowance >= 0 ? null : 'account', overallUsed: 1 };
     }),
     create: vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`),
+    addedBy: vi.spyOn(service, 'markAddedBy').mockResolvedValue(undefined),
     reload: vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: '' })),
     update: vi.spyOn(service, 'updatePackage').mockResolvedValue(undefined),
     settle: vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0),

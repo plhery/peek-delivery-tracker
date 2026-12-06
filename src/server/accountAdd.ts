@@ -1,4 +1,5 @@
 import 'server-only';
+import { noteAddedBy } from './addedBy';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
 import { claimAccountTracking } from './accountTrackingBudget';
 import { HttpError, json, readJsonBody, requireService, requireUser, requireUserClient, type ApiContext } from './api';
@@ -64,6 +65,8 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     }
     throw error;
   }
+  // An app says when its camera read the number; anything else was typed or pasted.
+  await noteAddedBy(service, userId, packageId, { by: body.addedBy === 'scan' ? 'scan' : 'hand' });
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new SupabaseError('The new package could not be reloaded');
 

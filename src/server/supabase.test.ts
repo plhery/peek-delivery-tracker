@@ -1675,3 +1675,27 @@ describe('emails to a forwarding address', () => {
     expect(options).toEqual({ method: 'PATCH', body: { label: 'Example Shop' }, prefer: 'return=representation' });
   });
 });
+
+describe('how a parcel came in', () => {
+  it('reads the kind of assistant from the grant\'s redirect host, and names a personal token so', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const token = { user_id: '19000000-0000-4000-a000-000000000001', grant_id: '19000000-0000-4000-a000-000000000002', scopes: ['parcels:read'] };
+    vi.spyOn(client, 'request')
+      .mockResolvedValueOnce({ ...token, kind: 'access', client_id: 'client', expires_at: '2026-12-06T10:00:00Z', redirect_host: 'chatgpt.com' })
+      .mockResolvedValueOnce({ ...token, kind: 'personal', client_id: null, expires_at: null, redirect_host: null })
+      // A database before the redirect host: no kind it could name.
+      .mockResolvedValueOnce({ ...token, kind: 'access', client_id: 'client', expires_at: '2026-12-06T10:00:00Z' });
+    expect(await client.assistantToken('digest')).toMatchObject({ kind: 'access', assistant: 'chatgpt' });
+    expect(await client.assistantToken('digest')).toMatchObject({ kind: 'personal', assistant: 'personal' });
+    expect(await client.assistantToken('digest')).toMatchObject({ assistant: 'other' });
+  });
+
+  it('marks only the account\'s own parcel, and only one that says nothing yet', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockResolvedValue(null);
+    await client.markAddedBy('owner', 'parcel', { added_by: 'assistant', added_by_assistant: 'claude' });
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/packages?id=eq.parcel&user_id=eq.owner&added_by=is.null', {
+      method: 'PATCH', body: { added_by: 'assistant', added_by_assistant: 'claude' }, prefer: 'return=minimal',
+    });
+  });
+});

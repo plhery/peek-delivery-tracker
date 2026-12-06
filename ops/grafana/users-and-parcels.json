@@ -2221,13 +2221,233 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 39,
+      "title": "Parcels added by source, weekly",
+      "description": "Parcels added to accounts each UTC week by how they came in: typed or pasted in Add, scanned by an app's camera, an email to the account's address, an assistant (by kind), a link someone shared, or a lookup kept at sign-in. Counted from the first parcel that says so; Unknown is a parcel added by a path that does not say. A kept lookup counts in its lookup's week. Parcels deleted since are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (week::timestamp at time zone 'UTC') as time,\n  case added_by\n    when 'hand' then 'Typed or pasted'\n    when 'scan' then 'Scanned'\n    when 'email' then 'Email'\n    when 'assistant' then 'Assistant: ' || case assistant\n      when 'claude' then 'Claude' when 'chatgpt' then 'ChatGPT' when 'google' then 'Google' when 'le_chat' then 'Le Chat'\n      when 'home_assistant' then 'Home Assistant' when 'local' then 'app on a computer' when 'personal' then 'personal token'\n      else 'other' end\n    when 'link' then 'Shared link'\n    when 'lookup' then 'Kept lookup'\n    else 'Unknown' end as metric,\n  sum(parcels) as value\nfrom metrics.parcels_added_weeks\nwhere $__timeFilter(week)\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Typed or pasted"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Scanned"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2ca02c"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Email"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#9085e9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Shared link"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d95926"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kept lookup"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e5a50a"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#898781"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1w"
+    },
+    {
+      "type": "timeseries",
+      "id": 40,
+      "title": "Assistant tool calls per day",
+      "description": "Tool calls from connected assistants each day, by kind of assistant (read from where its sign-in returned to; personal tokens apart), from Prometheus: every MCP tool and GET /api/parcels, whatever their outcome (ok, refused, scope, failed in assistant_tool_calls_total). The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 64,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (assistant) (increase(assistant_tool_calls_total[1d]))",
+          "legendFormat": "{{assistant}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 20,
       "title": "Notifications",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 64,
+        "y": 72,
         "w": 24,
         "h": 1
       },
@@ -2244,7 +2464,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 65,
+        "y": 73,
         "w": 5,
         "h": 4
       },
@@ -2307,7 +2527,7 @@
       },
       "gridPos": {
         "x": 5,
-        "y": 65,
+        "y": 73,
         "w": 5,
         "h": 4
       },
@@ -2370,7 +2590,7 @@
       },
       "gridPos": {
         "x": 10,
-        "y": 65,
+        "y": 73,
         "w": 5,
         "h": 4
       },
@@ -2433,7 +2653,7 @@
       },
       "gridPos": {
         "x": 15,
-        "y": 65,
+        "y": 73,
         "w": 5,
         "h": 4
       },
@@ -2496,7 +2716,7 @@
       },
       "gridPos": {
         "x": 20,
-        "y": 65,
+        "y": 73,
         "w": 4,
         "h": 4
       },
@@ -2555,7 +2775,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 69,
+        "y": 77,
         "w": 24,
         "h": 1
       },
@@ -2572,7 +2792,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 70,
+        "y": 78,
         "w": 12,
         "h": 8
       },
@@ -2628,7 +2848,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 70,
+        "y": 78,
         "w": 12,
         "h": 8
       },

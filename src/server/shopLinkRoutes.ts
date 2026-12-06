@@ -53,7 +53,7 @@ export async function keepShopWaitsRoute(context: ApiContext): Promise<Response>
   const label = typeof body.label === 'string' ? body.label : '';
   if ([...label].length > 80) throw new HttpError(400, 'Invalid label');
   const answer: ApiShopWaitsResponse = {
-    shop_waits: await keepShopWaits(requireService(context), user.id, textShopLinks(text), label, { soon: true }),
+    shop_waits: await keepShopWaits(requireService(context), user.id, textShopLinks(text), label, { soon: true, addedBy: { by: 'hand' } }),
   };
   return json(answer);
 }

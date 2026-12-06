@@ -8,6 +8,7 @@ import type { TrackingEvent } from '../types';
 import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types';
 import type { StoredAppNotice } from './appNotices';
 import type { AssistantClient } from './assistants/clients';
+import { assistantFamily, type AssistantFamily } from './assistants/family';
 import type { SyncQueue } from './metrics';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
@@ -410,6 +411,8 @@ export interface AssistantTokenOwner extends AssistantIssue {
   clientId: string | null;
   /** Seconds since the epoch; null for a personal token, which lasts until revoked. */
   expiresAt: number | null;
+  /** The kind of assistant, from where the grant's sign-in returned to: what metrics and added parcels name. */
+  assistant: AssistantFamily;
 }
 
 function grantedScopes(value: unknown): Scope[] {
@@ -1564,6 +1567,15 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
+  /** Says how a parcel the account has just added came in (addedBy.ts); one that says it already keeps its own. */
+  async markAddedBy(userId: string, packageId: string, columns: { added_by: string; added_by_assistant: string | null }): Promise<void> {
+    await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}`, added_by: 'is.null' })}`, {
+      method: 'PATCH',
+      body: columns,
+      prefer: 'return=minimal',
+    });
+  }
+
   /** The account's open parcels added from this sign-in since `since`, with their scans' stages and whether they hold a note. */
   async listAddedFromSession(userId: string, sessionId: string, since: Date): Promise<JsonObject[]> {
     return rows(await this.request(`/rest/v1/packages?${query({
@@ -2131,6 +2143,7 @@ export class SupabaseServiceClient extends SupabaseClient {
       kind: result.kind,
       clientId: typeof result.client_id === 'string' ? result.client_id : null,
       expiresAt: expires ? Math.floor(Date.parse(expires) / 1_000) : null,
+      assistant: assistantFamily(result.kind, typeof result.redirect_host === 'string' ? result.redirect_host : null),
     };
   }
 

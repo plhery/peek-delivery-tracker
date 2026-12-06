@@ -23,9 +23,14 @@ import { forgetAssistantEmails } from './assistants/access';
 import { newClientId, newSecret, pkceChallenge, secretDigest, type Scope } from './assistants/settings';
 import { serverName } from './assistants/tools';
 import { SupabaseAuthenticator } from './auth';
+import { recordAssistantToolCall } from './metrics';
 import { addParcelsFromText } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, type AssistantGrant, type AssistantTokenOwner } from './supabase';
 
+vi.mock('./metrics', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./metrics')>(),
+  recordAssistantToolCall: vi.fn(),
+}));
 vi.mock('./parcelsFromText', async (importOriginal) => ({
   ...await importOriginal<typeof import('./parcelsFromText')>(),
   addParcelsFromText: vi.fn(),
@@ -71,6 +76,7 @@ function connect(scopes: Scope[], user = userId, kind: 'access' | 'personal' = '
     kind,
     clientId: kind === 'access' ? newClientId() : null,
     expiresAt: kind === 'access' ? Math.floor(Date.now() / 1_000) + 3_600 : null,
+    assistant: kind === 'access' ? 'claude' : 'personal',
   });
   return secret;
 }
@@ -96,6 +102,7 @@ beforeEach(() => {
   vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
   peekAiSays.value = null;
   vi.mocked(addParcelsFromText).mockReset();
+  vi.mocked(recordAssistantToolCall).mockClear();
   forgetAssistantEmails();
   owners.clear();
 });
@@ -221,6 +228,7 @@ describe('the MCP endpoint', () => {
     }), none)).json() as { access_token: string };
     owners.set(secretDigest(issued.access_token), {
       userId, grantId: '6c000000-0000-4000-a000-0000000000f4', scopes: ['parcels:read'], kind: 'access', clientId: newClientId(), expiresAt: Math.floor(Date.now() / 1_000) + 3_600,
+      assistant: 'other',
     });
 
     for (let index = 0; index <= 600; index += 1) await mcp(newSecret('access'), 'tools/list', {}, 'legacy', shared);
@@ -719,7 +727,7 @@ describe('the MCP endpoint', () => {
     const writer = connect(['parcels:write']);
     const answer = await call(writer, 'add_parcels', { text: `Shipped with UPS: ${UPS}`, name: '  Example Shop ' });
     // A text an assistant sends may be a number alone, or name one whose carrier Peek can't tell, as the Add sheet takes a typed one.
-    expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, `Shipped with UPS: ${UPS}`, 'Example Shop', [], { trust: 'sent', onWaiting: expect.any(Function) });
+    expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, `Shipped with UPS: ${UPS}`, 'Example Shop', [], { trust: 'sent', onWaiting: expect.any(Function), addedBy: { by: 'assistant', assistant: 'claude' } });
     expect(answer.result!.content![0]!.text).not.toContain('looking for the carrier');
     expect(answer.result!.structuredContent).toEqual({
       parcels: [
@@ -734,6 +742,21 @@ describe('the MCP endpoint', () => {
     expect(addParcelsFromText).toHaveBeenCalledTimes(1);
   });
 
+  it('counts each tool call by the kind of assistant, the tool and how it ended, never the account', async () => {
+    vi.spyOn(service, 'getOwnedPackage').mockResolvedValue(null);
+    const reader = connect(['parcels:read']);
+    await call(reader, 'find_carriers', { search: 'UPS' });
+    await call(reader, 'get_parcel', { parcel: '7d000000-0000-4000-a000-0000000000ff' });
+    await call(reader, 'add_parcels', { text: UPS });
+    await mcp(reader, 'tools/list');
+    expect(vi.mocked(recordAssistantToolCall).mock.calls).toEqual([
+      ['claude', 'find_carriers', 'ok'],
+      ['claude', 'get_parcel', 'refused'],
+      ['claude', 'add_parcels', 'scope'],
+    ]);
+    expect(addParcelsFromText).not.toHaveBeenCalled();
+  });
+
   it('adds parcels with the delivery postcode the assistant gives, and says which took it, never the postcode', async () => {
     // A synthetic DPD Germany number, whose carrier takes a postcode, and UPS's sample, whose carrier takes none.
     const DPD = '09981234567452';
@@ -745,7 +768,7 @@ describe('the MCP endpoint', () => {
     const text = `DPD: ${DPD}\nUPS: ${UPS}`;
     const answer = await call(writer, 'add_parcels', { text, postcode: '10115', postcodeCountry: 'DE' });
     expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, text, '', [], {
-      trust: 'sent', onWaiting: expect.any(Function), postcode: { postcode: '10115', country: 'DE' },
+      trust: 'sent', onWaiting: expect.any(Function), addedBy: { by: 'assistant', assistant: 'claude' }, postcode: { postcode: '10115', country: 'DE' },
     });
     expect(answer.result!.structuredContent).toEqual({ parcels: [
       { trackingNumber: DPD, carrier: 'DPD Germany', outcome: 'added', id: '7d000000-0000-4000-a000-0000000000ab', withPostcode: true },
@@ -756,7 +779,7 @@ describe('the MCP endpoint', () => {
     // An empty postcode is none given, as assistants fill in what they leave out.
     await call(writer, 'add_parcels', { text, carrier: 'dpd-de', postcode: ' ' });
     expect(addParcelsFromText).toHaveBeenLastCalledWith(expect.any(SupabaseServiceClient), userId, text, '', ['dpd-de'], {
-      trust: 'named', onWaiting: expect.any(Function),
+      trust: 'named', onWaiting: expect.any(Function), addedBy: { by: 'assistant', assistant: 'claude' },
     });
   });
 
@@ -867,7 +890,7 @@ describe('the MCP endpoint', () => {
     ]);
     const writer = connect(['parcels:write']);
     const answer = await call(writer, 'add_parcels', { text: 'SYNTHETIC7', name: 'Sofa', carrier: 'jp-home' });
-    expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, 'SYNTHETIC7', 'Sofa', ['jp-home'], { trust: 'named', onWaiting: expect.any(Function) });
+    expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, 'SYNTHETIC7', 'Sofa', ['jp-home'], { trust: 'named', onWaiting: expect.any(Function), addedBy: { by: 'assistant', assistant: 'claude' } });
     expect(answer.result!.structuredContent).toEqual({
       parcels: [{ trackingNumber: 'SYNTHETIC7', carrier: 'JP HOME', outcome: 'added', id: '7d000000-0000-4000-a000-0000000000ab' }],
     });
@@ -879,7 +902,7 @@ describe('the MCP endpoint', () => {
     expect(found).toMatchObject({ total: 1, carriers: [{ id: 'jp-home', name: 'JP HOME', alsoCalled: 'VIR Transport' }] });
     // An empty carrier is none given.
     await call(writer, 'add_parcels', { text: 'SYNTHETIC7', carrier: ' ' });
-    expect(addParcelsFromText).toHaveBeenLastCalledWith(expect.any(SupabaseServiceClient), userId, 'SYNTHETIC7', '', [], { trust: 'sent', onWaiting: expect.any(Function) });
+    expect(addParcelsFromText).toHaveBeenLastCalledWith(expect.any(SupabaseServiceClient), userId, 'SYNTHETIC7', '', [], { trust: 'sent', onWaiting: expect.any(Function), addedBy: { by: 'assistant', assistant: 'claude' } });
   });
 
   it('says Peek waits for a shop whose tracking page names no parcel yet', async () => {
@@ -1487,6 +1510,7 @@ describe('the parcels a token reads as JSON', () => {
     const response = await read(secret);
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(recordAssistantToolCall).toHaveBeenCalledExactlyOnceWith('claude', 'api_parcels', 'ok');
     const body = await response.json();
     expect(body).toEqual((await call(secret, 'list_parcels')).result!.structuredContent);
     expect(body).toMatchObject({ total: 1, parcels: [{ name: 'Synthetic parcel 1', carrier: 'UPS', status: 'in_transit' }] });
@@ -1515,6 +1539,8 @@ describe('the parcels a token reads as JSON', () => {
     expect(writer.status).toBe(403);
     expect(writer.headers.get('www-authenticate')).toBe('Bearer error="insufficient_scope", scope="parcels:read"');
     expect(service.listAccountPackages).not.toHaveBeenCalled();
+    // Only a call from a known assistant counts: a bad query and an unknown token name none.
+    expect(recordAssistantToolCall).toHaveBeenCalledExactlyOnceWith('claude', 'api_parcels', 'scope');
   });
 
   it('shares each grant\'s 120 requests a minute with the MCP endpoint', async () => {

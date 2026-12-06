@@ -130,7 +130,8 @@ describe('a postcode that comes with a text', () => {
     const update = vi.spyOn(service, 'updatePackage').mockResolvedValue(undefined as never);
     vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
     vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true }) as never);
-    return { service, create, update };
+    const marked = vi.spyOn(service, 'markAddedBy').mockResolvedValue(undefined);
+    return { service, create, update, marked };
   }
   // A synthetic DPD Germany number, whose carrier takes a postcode, and UPS's published sample, whose carrier takes none.
   const DPD = '09981234567452';
@@ -145,6 +146,20 @@ describe('a postcode that comes with a text', () => {
       .toEqual([[UPS, 'ups', 'added', false], [DPD, 'dpd-de', 'added', true]]);
     expect(create).toHaveBeenCalledWith('user', DPD, 'Example Shop', 'dpd-de', null, '10115');
     expect(create).toHaveBeenCalledWith('user', UPS, 'Example Shop', 'ups', null, null);
+  });
+
+  it('says how each parcel it adds came in when the caller says, and nothing when it doesn\'t', async () => {
+    const { service, marked } = database();
+    await addParcelsFromText(service, 'user', text, 'Example Shop', ['dpd-de'], {
+      trust: 'named', postcode: { postcode: '10115', country: '' }, addedBy: { by: 'assistant', assistant: 'chatgpt' },
+    });
+    expect(marked.mock.calls).toEqual([
+      ['user', `new-${UPS}`, { added_by: 'assistant', added_by_assistant: 'chatgpt' }],
+      ['user', `new-${DPD}`, { added_by: 'assistant', added_by_assistant: 'chatgpt' }],
+    ]);
+    marked.mockClear();
+    await addParcelsFromText(service, 'user', text, 'Example Shop', ['dpd-de'], { trust: 'named', postcode: { postcode: '10115', country: '' } });
+    expect(marked).not.toHaveBeenCalled();
   });
 
   it('refuses a parcel whose carrier takes no postcode from its country, as the Add sheet does', async () => {

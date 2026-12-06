@@ -8239,6 +8239,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
     var dpdPostcodeCountry: String? = nil
     var phoneDigits: String? = nil
     var lookupCountryHint: String? = nil
+    var addedBy: CreatePackageRequestAddedBy? = nil
 
     private enum CodingKeys: String, CodingKey {
         case trackingNumber
@@ -8249,6 +8250,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
         case dpdPostcodeCountry
         case phoneDigits
         case lookupCountryHint
+        case addedBy
     }
 }
 
@@ -9508,6 +9510,13 @@ struct EmailNoteItemsItem: Codable, Equatable, Hashable, Sendable {
     var name: String
     var quantity: Int
     var variant: String? = nil
+}
+
+enum CreatePackageRequestAddedBy: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case hand
+    case scan
+
+    var id: String { rawValue }
 }
 
 enum SameParcelRequestAnswer: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

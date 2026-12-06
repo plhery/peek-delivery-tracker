@@ -242,6 +242,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
+    addedBy: { by: 'email' },
     emailPostcode: emailPostcode(mail, reading),
     ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks }),
   });

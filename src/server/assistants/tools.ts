@@ -26,7 +26,7 @@ import { HttpError } from '../api';
 import { queueCarrierCheck } from '../carrierCheck';
 import { withEventPlaces } from '../eventPlaces';
 import { wakeAssistantAddedWorker } from '../background';
-import { recordProviderInput } from '../metrics';
+import { recordAssistantToolCall, recordProviderInput } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addParcelsFromText, MOST_TEXT_LENGTH, type ParcelAddition } from '../parcelsFromText';
 import { assistantNote, type AssistantNote } from '../parcelNotes';
@@ -36,6 +36,7 @@ import { assistantServerTitle } from '../siteSettings';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
 import { isRecord, type JsonObject } from '../types';
 import { packageCarrierValues, packageLabel } from '../validation';
+import type { AssistantFamily } from './family';
 import { SCOPES, type Scope } from './settings';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -55,11 +56,15 @@ const MOST_CARRIERS = 10;
 const NO_PARCEL = 'No such parcel in this Peek account.';
 const NO_CARRIER = 'Peek has no carrier with this id: find_carriers gives the ids.';
 
-/** Who a call is for: the account behind the token, the grant it was issued for, and what the token may do. */
+/**
+ * Who a call is for: the account behind the token, the grant it was issued for, what the token may do, and the kind
+ * of assistant (family.ts), which the call is counted under and the parcels it adds say.
+ */
 export interface AssistantCaller {
   userId: string;
   grantId: string;
   scopes: readonly Scope[];
+  assistant: AssistantFamily;
 }
 
 function displayReference(parcel: { carrier: string; trackingNumber: string }): string {
@@ -586,10 +591,21 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + AMAZON_SUMMARY,
     },
   );
-  /** A tool's work, once the token's scopes cover it. */
-  const allowed = <Args, Result>(tool: ToolName, work: (args: Args) => Promise<Result>) => async (args: Args) => (
-    caller.scopes.includes(TOOL_SCOPES[tool]) ? work(args) : missingScope(TOOL_SCOPES[tool], resourceMetadata)
-  );
+  /** A tool's work, once the token's scopes cover it, counted by its outcome (recordAssistantToolCall). */
+  const allowed = <Args, Result>(tool: ToolName, work: (args: Args) => Promise<Result>) => async (args: Args) => {
+    if (!caller.scopes.includes(TOOL_SCOPES[tool])) {
+      recordAssistantToolCall(caller.assistant, tool, 'scope');
+      return missingScope(TOOL_SCOPES[tool], resourceMetadata);
+    }
+    let outcome: 'ok' | 'refused' | 'failed' = 'failed';
+    try {
+      const result = await work(args);
+      outcome = isRecord(result) && result.isError === true ? 'refused' : 'ok';
+      return result;
+    } finally {
+      recordAssistantToolCall(caller.assistant, tool, outcome);
+    }
+  };
 
   server.registerTool('add_parcels', {
     title: 'Add parcels',
@@ -627,9 +643,10 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const postcode = given?.trim() ? { postcode: given, country: postcodeCountry ?? '' } : undefined;
     const waits: ApiShopWait[] = [];
     const onWaiting = (kept: ApiShopWait[]) => { waits.push(...kept); };
+    const addedBy = { by: 'assistant', assistant: caller.assistant } as const;
     const additions = carrier
-      ? await addParcelsFromText(service, caller.userId, text, label, [carrier as CarrierId], { trust: 'named', onWaiting, ...postcode ? { postcode } : {} })
-      : await addParcelsFromText(service, caller.userId, text, label, [], { trust: 'sent', onWaiting, ...postcode ? { postcode } : {} });
+      ? await addParcelsFromText(service, caller.userId, text, label, [carrier as CarrierId], { trust: 'named', onWaiting, addedBy, ...postcode ? { postcode } : {} })
+      : await addParcelsFromText(service, caller.userId, text, label, [], { trust: 'sent', onWaiting, addedBy, ...postcode ? { postcode } : {} });
     await announce(service, caller, additions);
     if (!additions.length && waits.length) {
       const waiting = waits.map((wait) => ({ shop: wait.shop_name, via: wait.platform_name, until: wait.expires_at }));

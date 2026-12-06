@@ -71,8 +71,8 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Peek erkennt Sendungsnummern von DPD France jetzt zuverlässiger.
-• Über 120 weitere Paketdienste sind jetzt in Peeks Liste.
-• Ab OpenClaw v2026.12.1 kannst du Peek hinzufügen, während das Gateway läuft: Die Schritte unter Einstellungen › Assistenten sind kürzer.
-• Wenn du einen Server verlässt oder „Mitteilungen über Peek“ ausschaltest, sorgt Peek jetzt zuerst dafür, dass dieser Server diesem Gerät keine Mitteilungen mehr schickt.
+• Noch keine Sendungsnummer? Mit einem Konto fügst du eine Bestellung nur mit einem Namen hinzu und trägst die Nummer nach, sobald der Shop sie schickt.
+• Wiederholt ein Paketdienst genau dasselbe Update, zeigt Peek es jetzt nur einmal mit „Gleiches Update seit“ an und schickt dir dazu keine Mitteilung mehr.
+• Auf der Seite eines Pakets steht jetzt, wenn sein Paketdienst Schätzungen statt echter Scans zeigt.
+• Die Serverauswahl sieht neu aus: Peek zeigt den Server, den du benutzt, und prüft eine andere Adresse, während du sie eintippst.
 ```

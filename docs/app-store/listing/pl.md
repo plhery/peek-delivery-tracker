@@ -71,8 +71,8 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Peek pewniej rozpoznaje teraz numery przesyłek DPD France.
-• Na liście Peeka jest teraz ponad 120 nowych przewoźników.
-• Od OpenClaw v2026.12.1 możesz dodać Peeka, gdy Gateway działa: kroki w sekcji Ustawienia › Asystenci są krótsze.
-• Gdy opuszczasz serwer albo wyłączasz „Powiadomienia przez Peek”, Peek najpierw upewnia się teraz, że ten serwer przestał wysyłać powiadomienia na to urządzenie.
+• Nie masz jeszcze numeru śledzenia? Jeśli masz konto, dodaj zamówienie z samą nazwą, a numer dodaj, gdy sklep go przyśle.
+• Gdy przewoźnik powtarza dokładnie tę samą aktualizację, Peek pokazuje ją teraz tylko raz, z napisem „Ta sama aktualizacja od”, i nie wysyła już kolejnego powiadomienia.
+• Strona przesyłki informuje teraz, gdy jej przewoźnik pokazuje szacunki zamiast prawdziwych skanów.
+• Wybór serwera ma nowy wygląd: Peek pokazuje serwer, którego używasz, i sprawdza inny adres, gdy go wpisujesz.
 ```

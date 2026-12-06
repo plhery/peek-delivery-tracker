@@ -73,8 +73,8 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Peek reconnaît désormais de façon plus fiable les numéros de suivi DPD France.
-• Plus de 120 nouveaux transporteurs figurent désormais dans la liste de Peek.
-• Avec OpenClaw v2026.12.1 ou plus récent, tu peux ajouter Peek pendant que le Gateway tourne : les étapes dans Réglages › Assistants sont plus courtes.
-• Quand tu quittes un serveur ou désactives « Notifications via Peek », Peek s’assure désormais d’abord que ce serveur n’envoie plus de notifications à cet appareil.
+• Pas encore de numéro de suivi ? Si tu as un compte, ajoute une commande avec juste un nom, et ajoute le numéro quand la boutique l’envoie.
+• Quand un transporteur répète exactement la même mise à jour, Peek ne l’affiche désormais qu’une fois, avec « Même mise à jour depuis », et ne t’envoie plus de notification à son sujet.
+• La page d’un colis indique désormais quand son transporteur affiche des estimations plutôt que de vrais scans.
+• Le choix du serveur change d’apparence : Peek affiche le serveur que tu utilises et vérifie une autre adresse pendant que tu la saisis.
 ```

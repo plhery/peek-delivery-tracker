@@ -71,8 +71,8 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• O Peek agora reconhece com mais confiabilidade os códigos de rastreamento da DPD France.
-• Mais de 120 novas transportadoras agora estão na lista do Peek.
-• Com o OpenClaw v2026.12.1 ou mais recente, você pode adicionar o Peek com o Gateway em execução: os passos em Configurações › Assistentes ficaram mais curtos.
-• Ao sair de um servidor ou desativar “Notificações pelo Peek”, o Peek agora garante primeiro que esse servidor pare de enviar notificações para este dispositivo.
+• Ainda não tem o código de rastreamento? Com uma conta, adicione uma encomenda só com um nome e adicione o código quando a loja enviá-lo.
+• Quando uma transportadora repete exatamente a mesma atualização, o Peek agora a mostra uma só vez com “Mesma atualização desde” e não avisa você de novo.
+• A página de uma encomenda agora indica quando a transportadora mostra estimativas, não movimentações reais.
+• A escolha do servidor tem um novo visual: o Peek mostra o servidor que você usa e verifica outro endereço enquanto você digita.
 ```

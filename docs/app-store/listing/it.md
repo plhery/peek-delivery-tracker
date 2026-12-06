@@ -71,8 +71,8 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Peek ora riconosce in modo più affidabile i numeri di tracciamento di DPD France.
-• Oltre 120 corrieri in più sono ora nell’elenco di Peek.
-• Con OpenClaw v2026.12.1 o successivo puoi aggiungere Peek mentre il Gateway è in esecuzione: i passaggi in Impostazioni › Assistenti sono più brevi.
-• Quando lasci un server o disattivi «Notifiche tramite Peek», Peek ora si assicura prima che quel server smetta di inviare notifiche a questo dispositivo.
+• Non hai ancora il numero di tracciamento? Con un account, aggiungi un ordine solo con un nome e aggiungi il numero quando il negozio lo invia.
+• Quando un corriere ripete esattamente lo stesso aggiornamento, Peek ora lo mostra una sola volta con «Stesso aggiornamento da» e non te lo notifica di nuovo.
+• La pagina di un pacco ora indica quando il suo corriere mostra stime anziché scansioni reali.
+• La scelta del server ha un nuovo aspetto: Peek mostra il server che usi e controlla un altro indirizzo mentre lo digiti.
 ```

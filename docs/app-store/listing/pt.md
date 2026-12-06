@@ -71,8 +71,8 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• O Peek reconhece agora com mais fiabilidade os números de seguimento da DPD France.
-• Mais de 120 transportadoras novas estão agora na lista do Peek.
-• Com o OpenClaw v2026.12.1 ou mais recente, podes adicionar o Peek com o Gateway a correr: os passos em Definições › Assistentes são mais curtos.
-• Ao saíres de um servidor ou desativares «Notificações através do Peek», o Peek garante agora primeiro que esse servidor deixa de enviar notificações para este dispositivo.
+• Ainda não tens o número de seguimento? Com uma conta, adiciona uma encomenda só com um nome e adiciona o número quando a loja o enviar.
+• Quando uma transportadora repete exatamente a mesma atualização, o Peek mostra-a agora uma só vez com «Mesma atualização desde» e não te envia outra notificação sobre ela.
+• A página de uma encomenda indica agora quando a transportadora mostra estimativas em vez de registos reais.
+• A escolha do servidor tem um novo aspeto: o Peek mostra o servidor que usas e verifica outro endereço enquanto o escreves.
 ```

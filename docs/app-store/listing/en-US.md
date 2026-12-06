@@ -73,8 +73,8 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• Peek now recognizes DPD France tracking numbers more reliably.
-• Over 120 more carriers are now on Peek’s list.
-• With OpenClaw v2026.12.1 or later, you can add Peek while its Gateway runs: the steps in Settings › Assistants are shorter.
-• Leaving a server, or turning off “Notifications through Peek”, now first makes sure that server stops sending notifications to this device.
+• No tracking number yet? With an account, add an order with just a name, and add the number when the shop sends it.
+• When a carrier repeats the very same update, Peek now shows it once with “Same update since” and doesn’t notify you about it again.
+• A parcel’s page now says when its carrier shows estimates rather than real scans.
+• Choosing a server has a new look: Peek shows the server you use and checks another address as you type it.
 ```

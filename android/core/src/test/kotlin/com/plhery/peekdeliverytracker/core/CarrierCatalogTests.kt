@@ -2317,6 +2317,71 @@ class CarrierCatalogTests {
         assertNull(catalog.phoneDigitsCandidate(catalog.detect("30517294").candidates, "30517294"))
     }
 
+    /** The bundled catalog as a server sends it with these `carrierPages` (JSON), saying whether it serves its pages. */
+    private fun withCarrierPages(pages: String, guidePages: Boolean = true): ByteArray {
+        val contract = Json.parseToJsonElement(bundledCatalogData.decodeToString()).jsonObject
+        val fields = mapOf("guidePages" to JsonPrimitive(guidePages), "carrierPages" to Json.parseToJsonElement(pages))
+        return JsonObject(contract + fields).toString().toByteArray()
+    }
+
+    /**
+     * `carrierPages` from /api/carriers, one page at a time: an entry this build cannot read is left out, and a field that
+     * isn't an object reads as none. A restart keeps them with the cached catalog, and a 304 leaves them as they are.
+     */
+    @Test
+    fun aRefreshReadsTheCarriersPagesAndCachesThem() = runTest {
+        assertTrue(catalog.carrierPages.isEmpty())
+        val folder = File(System.getProperty("java.io.tmpdir"), "carrier-catalog-${UUID.randomUUID()}")
+        val cacheFile = CarrierCatalog.cacheFile(folder)
+        try {
+            val pages = """{"swiss-post": {"page": "swiss-post", "statuses": ["en", "de"], "claim": "https://claims.example/swiss-post"},
+                "dhl": {"statuses": ["en"]}, "ups": 3}"""
+            val first = CarrierCatalog(
+                bundledCatalogData,
+                cacheFile = cacheFile,
+                loader = { CarrierCatalog.Response(200, headers = mapOf("ETag" to "\"pages-v1\""), body = withCarrierPages(pages)) },
+            )
+            assertTrue(first.carrierPages.isEmpty())
+            assertEquals(CarrierCatalogRefreshResult.Updated, first.refresh("https://delivery.example", force = true))
+            val read = mapOf("swiss-post" to CarrierSitePage("swiss-post", listOf("en", "de"), "https://claims.example/swiss-post"))
+            assertEquals(read, first.carrierPages)
+
+            val restarted = CarrierCatalog(cacheFile = cacheFile, loader = { CarrierCatalog.Response(304, body = ByteArray(0)) })
+            assertEquals(read, restarted.carrierPages)
+            assertEquals(CarrierCatalogRefreshResult.NotModified, restarted.refresh("https://delivery.example", force = true))
+            assertEquals(read, restarted.carrierPages)
+            assertTrue(CarrierCatalog(withCarrierPages("[]")).carrierPages.isEmpty())
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    /**
+     * A parcel shown delivered that never came links the claim page of the carrier that has it, else of the one it is
+     * filed under: only an https address with a host, and only where the site serves the carriers' pages.
+     */
+    @Test
+    fun aClaimLinkIsTheCarriersOwnHttpsPage() {
+        val pages = """{"swiss-post": {"page": "swiss-post", "claim": "https://claims.example/swiss-post"},
+            "dhl": {"page": "dhl", "claim": "http://claims.example/dhl"}, "ups": {"page": "ups", "claim": "https:///ups"}}"""
+        val served = CarrierCatalog(withCarrierPages(pages))
+        fun parcel(carrier: CarrierId, active: CarrierId? = null, original: CarrierId? = null) = parcel(
+            "TESTCLAIM0001", "Parcel", carrier, "2026-09-07T13:00:00Z",
+            carrierData = active?.let { CarrierData(activeTrackingCarrier = it, originalCarrier = original) },
+        )
+        val swissPost = served.claimLink(parcel(CarrierId.SwissPost), AppLanguage.Fr)
+        assertEquals("https://claims.example/swiss-post", swissPost?.url)
+        assertEquals(served.info(CarrierId.SwissPost, AppLanguage.Fr).displayName, swissPost?.name)
+        // The carrier that has the parcel first, then the one it is filed under.
+        assertEquals(CarrierId.SwissPost, served.claimLink(parcel(CarrierId.Dhl, active = CarrierId.SwissPost, original = CarrierId.Dhl), AppLanguage.En)?.carrier)
+        assertEquals(CarrierId.SwissPost, served.claimLink(parcel(CarrierId.SwissPost, active = CarrierId.Ups, original = CarrierId.SwissPost), AppLanguage.En)?.carrier)
+        // Not over plain http, nor without a host, nor for a carrier with none.
+        assertNull(served.claimLink(parcel(CarrierId.Dhl), AppLanguage.En))
+        assertNull(served.claimLink(parcel(CarrierId.Ups), AppLanguage.En))
+        assertNull(served.claimLink(parcel(CarrierId.Fedex), AppLanguage.En))
+        assertNull(CarrierCatalog(withCarrierPages(pages, guidePages = false)).claimLink(parcel(CarrierId.SwissPost), AppLanguage.En))
+    }
+
     /**
      * A build before the field could not read J&T's definition, so it kept its old one beside the new ETag: the cache's
      * name changed with the field, and a cache this build writes keeps it.
@@ -2326,7 +2391,7 @@ class CarrierCatalogTests {
         val folder = File(System.getProperty("java.io.tmpdir"), "carrier-catalog-${UUID.randomUUID()}")
         val cacheFile = CarrierCatalog.cacheFile(folder)
         try {
-            assertEquals("carrier-catalog-v8.json", cacheFile.name)
+            assertEquals("carrier-catalog-v9.json", cacheFile.name)
             val catalog = CarrierCatalog(
                 bundledCatalogData,
                 cacheFile = cacheFile,

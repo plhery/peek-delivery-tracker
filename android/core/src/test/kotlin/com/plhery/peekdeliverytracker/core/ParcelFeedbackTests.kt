@@ -29,6 +29,8 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -1459,5 +1461,27 @@ class ParcelFeedbackTests {
         fun page(parcel: Parcel) = ParcelFeedbackModel.Page(parcel, subject, showsHistory = true, madeUp = false, carrier = "DHL", language = AppLanguage.Fr)
         assertEquals(ParcelFeedbackPageSaid.InTransit, page(parcel())?.missing?.pageSaid)
         assertNull(page(parcel(carrier = CarrierId.Unknown, stage = null))?.missing)
+    }
+
+    /**
+     * A parcel a scan says delivered that never came links its carrier's own page for a claim or complaint, where the
+     * site serves the carriers' pages and that carrier's page cites one.
+     */
+    @Test
+    fun aDeliveredParcelLinksItsCarriersClaimPage() {
+        fun served(guidePages: Boolean): CarrierCatalog {
+            val contract = Json.parseToJsonElement(SharedResources.text("CarrierCatalog.json")).jsonObject
+            val pages = Json.parseToJsonElement("""{"dhl": {"page": "dhl", "statuses": ["en"], "claim": "https://claims.example/dhl"}}""")
+            return CarrierCatalog(JsonObject(contract + mapOf("guidePages" to JsonPrimitive(guidePages), "carrierPages" to pages)).toString().toByteArray())
+        }
+        val catalog = served(guidePages = true)
+        fun claim(parcel: Parcel, catalog: CarrierCatalog) =
+            ParcelFeedbackMissingStep.of(parcel, carrier = "DHL", language = AppLanguage.En, catalog = catalog).claim
+        val step = claim(parcel(stage = TrackingStage.Delivered), catalog)
+        assertEquals("https://claims.example/dhl", step?.url)
+        assertEquals(catalog.info(CarrierId.Dhl, AppLanguage.En).displayName, step?.name)
+        assertNull(claim(parcel(stage = TrackingStage.InTransit), catalog))
+        assertNull(claim(parcel(carrier = CarrierId.GlsDe, stage = TrackingStage.Delivered), catalog))
+        assertNull(claim(parcel(stage = TrackingStage.Delivered), served(guidePages = false)))
     }
 }

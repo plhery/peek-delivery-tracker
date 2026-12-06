@@ -440,6 +440,8 @@ internal fun ParcelFeedbackQuestion(
     modifier: Modifier = Modifier,
     /** The carrier's help page is opened from the next step for a parcel that hasn't come (`parcel-carrier-help`). */
     onHelp: () -> Unit = {},
+    /** The carrier's page for a claim or complaint is opened from it, for a parcel shown delivered (`parcel-carrier-claim`). */
+    onClaim: () -> Unit = {},
 ) {
     val standing = work.standing ?: return
     var arrived by rememberSaveable { mutableStateOf(false) }
@@ -459,7 +461,7 @@ internal fun ParcelFeedbackQuestion(
         ParcelFeedbackQuestion.Found -> if (work.moment == Moment.Quiet) {
             ReportProblem(work, modifier.fillMaxWidth())
         } else {
-            PipQuestion(work, shown, hops, onHelp, modifier.fillMaxWidth().then(arrival))
+            PipQuestion(work, shown, hops, onHelp, onClaim, modifier.fillMaxWidth().then(arrival))
         }
         ParcelFeedbackQuestion.Unknown -> UnknownCarrierRow(work, shown, modifier.fillMaxWidth().then(arrival))
     }
@@ -473,7 +475,7 @@ internal fun ParcelFeedbackQuestion(
  * (`PeekKeyframes.hop`) rises and leans about his feet.
  */
 @Composable
-private fun PipQuestion(work: ParcelFeedbackWork, shown: Boolean, hops: Int, onHelp: () -> Unit, modifier: Modifier) {
+private fun PipQuestion(work: ParcelFeedbackWork, shown: Boolean, hops: Int, onHelp: () -> Unit, onClaim: () -> Unit, modifier: Modifier) {
     val reduceMotion = PeekTheme.reduceMotion
     val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
     val density = LocalDensity.current
@@ -507,7 +509,7 @@ private fun PipQuestion(work: ParcelFeedbackWork, shown: Boolean, hops: Int, onH
             }
         }
         Bubble(
-            work, large, onHelp,
+            work, large, onHelp, onClaim,
             Modifier
                 .weight(1f)
                 .graphicsLayer {
@@ -532,7 +534,7 @@ private fun PipQuestion(work: ParcelFeedbackWork, shown: Boolean, hops: Int, onH
  * the reasons sideways and break their lines again as they come.
  */
 @Composable
-private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit, modifier: Modifier) {
+private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit, onClaim: () -> Unit, modifier: Modifier) {
     val colors = PeekTheme.colors
     val localizer = LocalLocalizer.current
     val shape = UnevenContinuousRoundedShape(topLeading = 18.dp, bottomLeading = if (large) 18.dp else 5.dp, bottomTrailing = 18.dp, topTrailing = 18.dp)
@@ -566,7 +568,7 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
                         }
                     }
                 }
-                Moment.Missing, Moment.MissingNoted -> NextStep(work, moment, onHelp)
+                Moment.Missing, Moment.MissingNoted -> NextStep(work, moment, onHelp, onClaim)
                 Moment.Ask, Moment.Quiet, Moment.Early, Moment.Named -> Beside({ Question(localizer.text("feedback.pip.question")) }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         FeedbackPill(localizer.text("feedback.yes"), FEEDBACK_YES) { work.right() }
@@ -761,31 +763,38 @@ private fun Said(text: String) {
 
 /**
  * `nextStep`: what to do about a parcel that hasn't come, in footnote in the ink, in the words that fit what the page
- * says (`feedback.missing.*`); under it, 16 apart where they fit, the carrier's help page when it has one ([HelpLink])
- * and the way to add a note, or the thanks once the note went.
+ * says (`feedback.missing.*`); under it, 16 apart where they fit, the carrier's help page when it has one ([HelpLink]),
+ * its page for a claim or complaint for a parcel a scan says delivered, and the way to add a note, or the thanks once
+ * the note went.
  */
 @Composable
-private fun NextStep(work: ParcelFeedbackWork, moment: Moment, onHelp: () -> Unit) {
+private fun NextStep(work: ParcelFeedbackWork, moment: Moment, onHelp: () -> Unit, onClaim: () -> Unit) {
     val localizer = LocalLocalizer.current
     val step = work.page?.missing ?: return Said(localizer.text("feedback.pip.sent"))
     Column(Modifier.padding(end = 6.dp, top = 6.dp).testTag(FEEDBACK_NEXT_STEP), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(localizer.text(step), color = PeekTheme.colors.ink, style = PeekTheme.type.footnote.sfLines())
         FeedbackFlow(across = 16.dp, between = 0.dp) {
             step.help?.let { help -> HelpLink(localizer.text("link.help", mapOf("carrier" to help.name)), help.url, onHelp) }
+            step.claim?.let { claim ->
+                HelpLink(localizer.text("feedback.missing.claim", mapOf("carrier" to claim.name)), claim.url, onClaim, FEEDBACK_CLAIM)
+            }
             if (moment == Moment.Missing) AddNote(work::addNote) else Said(localizer.text("feedback.missing.noted"))
         }
     }
 }
 
-/** The carrier's help page: its name in caption semibold, in the ink and underlined in it at 45 %, and an arrow out. */
+/**
+ * The carrier's help page, or another of its pages: its words in caption semibold, in the ink and underlined in it at
+ * 45 %, and an arrow out.
+ */
 @Composable
-private fun HelpLink(text: String, url: String, onHelp: () -> Unit) {
+private fun HelpLink(text: String, url: String, onHelp: () -> Unit, tag: String = FEEDBACK_HELP) {
     val colors = PeekTheme.colors
     val uriHandler = LocalUriHandler.current
     Row(
         Modifier
             .overhang(vertical = 4.dp)
-            .testTag(FEEDBACK_HELP)
+            .testTag(tag)
             // A button to TalkBack, as the quiet note's help link is: Compose has no link role but a link inside a text.
             .button(interactionSource = null, indication = PlainPress, role = Role.Button) {
                 onHelp()
@@ -1585,6 +1594,7 @@ const val FEEDBACK_REASON = "parcelFeedback.reason."
 const val FEEDBACK_NOT_RECEIVED = "parcelFeedback.notReceived"
 const val FEEDBACK_NEXT_STEP = "parcelFeedback.nextStep"
 const val FEEDBACK_HELP = "parcelFeedback.help"
+const val FEEDBACK_CLAIM = "parcelFeedback.claim"
 const val FEEDBACK_ADD_NOTE = "parcelFeedback.addNote"
 const val FEEDBACK_WORD = "parcelFeedback.word"
 const val FEEDBACK_BACK_YES = "parcelFeedback.back.yes"

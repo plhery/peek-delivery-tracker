@@ -64,14 +64,21 @@ val Parcel.feedbackScan: String get() = currentEvent?.let { "${trackingEvents.si
 
 /**
  * The next step for a reader who hasn't received the parcel (`missingStep` on the web): what the page says of it, sent
- * with the answer, the carrier the step names, and the help page of the carrier that has the parcel, else of the one
- * it is filed under ([CarrierCatalog.helpLink]).
+ * with the answer, the carrier the step names, the help page of the carrier that has the parcel, else of the one it is
+ * filed under ([CarrierCatalog.helpLink]), and for a parcel a scan says delivered, the carrier's own page for a claim
+ * or complaint ([CarrierCatalog.claimLink]).
  */
-data class ParcelFeedbackMissingStep(val pageSaid: ParcelFeedbackPageSaid, val carrier: String, val help: ParcelTrackingLink?) {
+data class ParcelFeedbackMissingStep(
+    val pageSaid: ParcelFeedbackPageSaid,
+    val carrier: String,
+    val help: ParcelTrackingLink?,
+    val claim: ParcelTrackingLink? = null,
+) {
     override fun equals(other: Any?): Boolean =
-        other is ParcelFeedbackMissingStep && pageSaid == other.pageSaid && carrier.equalsCanonically(other.carrier) && help == other.help
+        other is ParcelFeedbackMissingStep && pageSaid == other.pageSaid && carrier.equalsCanonically(other.carrier) &&
+            help == other.help && claim == other.claim
 
-    override fun hashCode(): Int = listOf(pageSaid, carrier.canonicalHashCode(), help).hashCode()
+    override fun hashCode(): Int = listOf(pageSaid, carrier.canonicalHashCode(), help, claim).hashCode()
 
     companion object {
         /**
@@ -89,7 +96,8 @@ data class ParcelFeedbackMissingStep(val pageSaid: ParcelFeedbackPageSaid, val c
                 stage == TrackingStage.Delivered -> ParcelFeedbackPageSaid.Delivered
                 else -> ParcelFeedbackPageSaid.InTransit
             }
-            return ParcelFeedbackMissingStep(said, writer ?: help?.name ?: carrier, help)
+            val claim = if (said == ParcelFeedbackPageSaid.Delivered) catalog.claimLink(parcel, language) else null
+            return ParcelFeedbackMissingStep(said, writer ?: help?.name ?: carrier, help, claim)
         }
     }
 }

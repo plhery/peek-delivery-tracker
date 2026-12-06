@@ -349,6 +349,7 @@ private fun PageScroll(state: DeliveriesState, parcel: Parcel, pageId: UUID, fee
                 ParcelFeedbackQuestion(
                     feedback, { viewport[0] }, Modifier.widthIn(max = FEEDBACK_WIDTH).padding(horizontal = FEEDBACK_SIDE),
                     onHelp = { state.source.action("parcel-carrier-help") },
+                    onClaim = { state.source.action("parcel-carrier-claim") },
                 )
             }
             if (frozen) RemoveFromDevice(state, pageId)

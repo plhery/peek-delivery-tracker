@@ -10,6 +10,7 @@ import com.plhery.peekdeliverytracker.core.CatalogExpressions.hits
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matches
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matchesIn
 import java.io.File
+import java.net.URI
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.file.Files
@@ -30,6 +31,17 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonObject
+
+/** A carrier's page on the site, as the catalog's `carrierPages` names it (Swift's `CarrierSitePage`). */
+@Serializable
+data class CarrierSitePage(
+    /** The page's id, which the site leads on to its address in each language. */
+    val page: String,
+    /** The languages whose page explains the carrier's statuses. */
+    val statuses: List<String> = emptyList(),
+    /** The carrier's own page for a claim or complaint about a parcel, which its page cites. */
+    val claim: String? = null,
+)
 
 /**
  * The carrier catalog: the shared engine's carriers, their tracking-number shapes and links, read from the
@@ -52,7 +64,12 @@ class CarrierCatalog private constructor(
         fun header(name: String): String? = headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
     }
 
-    private class Initial(val definitions: Map<CarrierId, CarrierDefinition>, val etag: String?, val guidePages: Boolean)
+    private class Initial(
+        val definitions: Map<CarrierId, CarrierDefinition>,
+        val etag: String?,
+        val guidePages: Boolean,
+        val carrierPages: Map<String, CarrierSitePage> = emptyMap(),
+    )
 
     private class Contract(
         val carriers: Map<String, CarrierDefinition>,
@@ -61,6 +78,8 @@ class CarrierCatalog private constructor(
         /** Whether the server serves its guides and carrier pages: not where it says nothing, as an older server and the
          * bundled catalog don't. */
         val guidePages: Boolean,
+        /** The carriers' pages the server serves, by the carrier's id; none from an older server. */
+        val carrierPages: Map<String, CarrierSitePage>,
     )
 
     private class CatalogException : Exception("Invalid carrier catalog")
@@ -71,7 +90,7 @@ class CarrierCatalog private constructor(
 
     /** A catalog read from `data`, with its `guidePages`; throws when it is not one. */
     constructor(data: ByteArray, cacheFile: File? = null, loader: Loader? = null) :
-        this(decodeContract(data).let { Initial(validatedDefinitions(it.carriers), null, it.guidePages) }, cacheFile, loader)
+        this(decodeContract(data).let { Initial(validatedDefinitions(it.carriers), null, it.guidePages, it.carrierPages) }, cacheFile, loader)
 
     private val state = MutableStateFlow(initial.definitions)
 
@@ -89,6 +108,11 @@ class CarrierCatalog private constructor(
     val guidePagesFlow: StateFlow<Boolean> = guidePagesState.asStateFlow()
 
     val guidePages: Boolean get() = guidePagesState.value
+
+    private val carrierPagesState = MutableStateFlow(initial.carrierPages)
+
+    /** The carriers' pages the site serves, by the carrier's id ([claimLink]), kept with the cached catalog like [guidePages]. */
+    val carrierPages: Map<String, CarrierSitePage> get() = carrierPagesState.value
 
     private fun publish(definitions: Map<CarrierId, CarrierDefinition>) {
         state.value = definitions
@@ -156,8 +180,9 @@ class CarrierCatalog private constructor(
             val etag = response.header("ETag")
             publish(refreshed)
             guidePagesState.value = contract.guidePages
+            carrierPagesState.value = contract.carrierPages
             cachedETag = etag
-            saveCache(carriers, etag, contract.guidePages)
+            saveCache(carriers, etag, contract.guidePages, contract.carrierPages)
             CarrierCatalogRefreshResult.Updated
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -878,6 +903,22 @@ class CarrierCatalog private constructor(
         return null
     }
 
+    /**
+     * Where a reader can claim or complain about a parcel shown delivered that never came: the page the carrier that has
+     * it, else the one it is filed under, cites for it ([carrierPages]). None when neither has one or the site serves no
+     * pages ([guidePages]).
+     */
+    fun claimLink(parcel: Parcel, language: AppLanguage): ParcelTrackingLink? {
+        if (!guidePages) return null
+        for (carrier in listOf(parcel.activeTrackingCarrier, parcel.displayedCarrier)) {
+            val raw = carrierPages[carrier.rawValue]?.claim ?: continue
+            val url = runCatching { URI(raw) }.getOrNull() ?: continue
+            if (url.scheme != "https" || url.host.isNullOrEmpty()) continue
+            return ParcelTrackingLink(carrier, info(carrier, language).displayName, raw, ParcelTrackingLink.Role.Active)
+        }
+        return null
+    }
+
     /** The carrier's own help page, in the reader's language. None when it has no page of its own. */
     fun helpUrl(carrier: CarrierId, language: AppLanguage): String? =
         info(carrier, language).helpUrl?.let { localizedUrl(it, carrier, language) }
@@ -1064,12 +1105,13 @@ class CarrierCatalog private constructor(
             detect(value).confidence != CarrierMatch.Confidence.None
     }
 
-    private fun saveCache(carriers: Map<String, CarrierDefinition>, etag: String?, guidePages: Boolean) {
+    private fun saveCache(carriers: Map<String, CarrierDefinition>, etag: String?, guidePages: Boolean, carrierPages: Map<String, CarrierSitePage>) {
         val cacheFile = cacheFile ?: return
         try {
             val record = buildMap<String, JsonElement> {
                 etag?.let { put("etag", JsonPrimitive(it)) }
-                put("contract", JsonObject(mapOf("guidePages" to JsonPrimitive(guidePages), "x-carriers" to encodeCarriers(carriers))))
+                val pages = JsonObject(carrierPages.mapValues { ApiJson.encodeToJsonElement(CarrierSitePage.serializer(), it.value) })
+                put("contract", JsonObject(mapOf("guidePages" to JsonPrimitive(guidePages), "carrierPages" to pages, "x-carriers" to encodeCarriers(carriers))))
             }
             val directory = cacheFile.absoluteFile.parentFile
             directory.mkdirs()
@@ -1169,7 +1211,7 @@ class CarrierCatalog private constructor(
          * the name when one is added. Each server's catalog is its own: `suffix` is its
          * [AppConfiguration.storageSuffix]. */
         fun cacheFile(cachesDirectory: File, suffix: String = ""): File =
-            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v8$suffix.json")
+            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v9$suffix.json")
 
         /** Carriers the detect route asks at once. */
         const val maximumRecognitions = 5
@@ -1823,7 +1865,7 @@ class CarrierCatalog private constructor(
                     else -> throw CatalogException()
                 }
                 val contract = contract(record.getValue("contract").jsonObject)
-                Initial(validatedDefinitions(contract.carriers), etag, contract.guidePages)
+                Initial(validatedDefinitions(contract.carriers), etag, contract.guidePages, contract.carrierPages)
             } catch (_: Exception) {
                 null
             }
@@ -1854,7 +1896,11 @@ class CarrierCatalog private constructor(
             }
             // Only `true` itself turns them on.
             val guidePages = (json["guidePages"] as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull == true
-            return Contract(carriers, unreadable, guidePages)
+            // One page at a time too, and none where the field isn't an object.
+            val carrierPages = (json["carrierPages"] as? JsonObject).orEmpty().mapNotNull { (key, entry) ->
+                runCatching { key to ApiJson.decodeFromJsonElement(CarrierSitePage.serializer(), entry) }.getOrNull()
+            }.toMap()
+            return Contract(carriers, unreadable, guidePages, carrierPages)
         }
 
         private fun encodeCarriers(carriers: Map<String, CarrierDefinition>): JsonObject =

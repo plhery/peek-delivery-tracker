@@ -23,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
@@ -31,6 +32,8 @@ import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
 import java.io.IOException
 import java.util.UUID
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,7 +42,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The question under a parcel's page, with the iPhone's bars: Pip asking, offering the reasons, thanking for a "Yes",
- * for a reason with the way to a note, and for a note; kept quiet on a later visit after a "Yes"; the row asked where
+ * for a reason with the way to a note, and for a note; the next step for a parcel that hasn't come, with the carrier's
+ * claim page on a delivered one; kept quiet on a later visit after a "Yes"; the row asked where
  * no carrier was found, as it asks, after "Not yet" and once a carrier was named; the words and carrier sheets with
  * what was written; the question asked at the page's foot on the way back from the carrier's site, and an answer that
  * couldn't go. Light and dark, and at the largest Android text size, under Reduce Motion so each stands at rest; Pip
@@ -74,7 +78,7 @@ class ParcelFeedbackScreenshotTest {
         reduceMotion: Boolean = true,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
-        source = FakeDeliveries(listOf(gift, lamp), reader).apply(prepare)
+        source = FakeDeliveries(listOf(gift, lamp) + listOf(parcel).filter { it.id != gift.id && it.id != lamp.id }, reader).apply(prepare)
         compose.waitsForMaps()
         compose.setContent {
             view = LocalView.current
@@ -271,6 +275,30 @@ class ParcelFeedbackScreenshotTest {
         doing { sendWords() }
         toTheEnd()
         compose.screenshot("parcel_feedback_missing_noted_dark")
+    }
+
+    /**
+     * On a parcel a scan says delivered, Swiss Post's coffee: under its help page, the line to its page for claims and
+     * complaints, which the catalog of a server that serves the carriers' pages names; a tap counts it.
+     */
+    @Test
+    fun notReceivedOnADeliveredParcelLinksTheClaimPage() {
+        val before = CarrierCatalog.shared
+        val served = JSONObject(guideCatalogData.decodeToString()).put(
+            "carrierPages",
+            JSONObject().put("swiss-post", JSONObject().put("page", "swiss-post").put("claim", "https://www.post.ch/en/sending-parcels/damage-or-loss")),
+        )
+        CarrierCatalog.install(CarrierCatalog(served.toString().toByteArray()))
+        try {
+            show(DemoCards.parcel("Coffee beans"))
+            tap(FEEDBACK_NOT_QUITE)
+            tap(FEEDBACK_NOT_RECEIVED)
+            compose.screenshot("parcel_feedback_missing_claim_light")
+            tap(FEEDBACK_CLAIM)
+            assertEquals(listOf("parcel-carrier-claim"), source.actions.filter { it == "parcel-carrier-claim" })
+        } finally {
+            CarrierCatalog.install(before)
+        }
     }
 
     // The row asked where no carrier was found.

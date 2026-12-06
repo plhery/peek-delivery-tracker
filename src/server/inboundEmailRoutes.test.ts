@@ -622,6 +622,69 @@ describe('an email to a forwarding address', () => {
     expect(db.keep).toHaveBeenCalledOnce();
   });
 
+  it('imports a six-character shipment ID explicitly labelled in Airmee mail', async () => {
+    const db = account();
+    await posted(mail('Airmee <notice@airmee.com>', 'Your parcel is on its way', 'Shipment ID: qz7x2k'));
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([['QZ7X2K', 'airmee']]);
+    expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Airmee');
+  });
+
+  it.each([
+    'Pickup code: QZ7X2K', 'Order number: QZ7X2K', 'QZ7X2K', 'Tracking number: 864203',
+    'Shipment ID: QZ7X2K\nShipment ID: ZX5M3Y',
+  ])('ignores a short non-shipment or competing value in Airmee mail (%s)', async (body) => {
+    const db = account();
+    expect((await posted(mail('Airmee <notice@airmee.com>', 'Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    'Example Shop <orders@example.test>', 'Airmee <orders@example.test>', 'Airmee <orders@airmee.example>',
+    'Airmee <orders@airmee.com.example>',
+  ])('requires an Airmee sender domain for a short ID in mail from %s', async (from) => {
+    const db = account();
+    const body = 'Your parcel will be delivered by Airmee.\nShipment ID: QZ7X2K';
+    expect((await posted(mail(from, 'Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create).not.toHaveBeenCalled();
+  });
+
+  it('ignores a short ID in the forwarder’s note outside the Airmee message', async () => {
+    const db = account();
+    const body = ['Shipment ID: BX3J7K', '', '---------- Forwarded message ---------',
+      'From: Airmee <notice@airmee.com>', 'Subject: Your parcel is on its way', '', 'No tracking ID here.'].join('\n');
+    expect((await posted(mail('Reader <reader@example.test>', 'Fwd: Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create).not.toHaveBeenCalled();
+  });
+
+  it('reads a short shipment ID in legitimately forwarded Airmee mail', async () => {
+    const db = account();
+    const body = ['---------- Forwarded message ---------', 'From: Airmee <notice@airmee.com>',
+      'Subject: Your parcel is on its way', '', 'Shipment ID: QZ7X2K'].join('\n');
+    expect((await posted(mail('Reader <reader@example.test>', 'Fwd: Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([['QZ7X2K', 'airmee']]);
+  });
+
+  it.each([
+    'AM864203517', 'Shipment ID: QZ7X2K\nAM864203517',
+    'Shipment ID: QZ7X2K\nhttps://tracking.airmee.com/#/shipment-track/AM864203517',
+  ])('preserves an existing Airmee number alongside any short text code (%s)', async (body) => {
+    const db = account();
+    expect((await posted(mail('Airmee <notice@airmee.com>', 'Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([['AM864203517', 'airmee']]);
+  });
+
+  it('uses a parcel from a tracking redirect before any labelled Airmee short code', async () => {
+    const db = account();
+    const wrapped = 'https://u1234567.ct.sendgrid.net/ls/click?upn=synthetic';
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, {
+      status: 302, headers: { Location: `https://www.ups.com/track?tracknum=${UPS}` },
+    }));
+    const body = `Shipment ID: QZ7X2K\nTrack your parcel: ${wrapped}`;
+    expect((await posted(mail('Airmee <notice@airmee.com>', 'Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([[UPS, 'ups']]);
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith(wrapped, expect.objectContaining({ redirect: 'manual' }));
+  });
+
   it('names a carrier\'s parcel after the shop its email carries for, and gives the number its carrier', async () => {
     const db = account();
     await posted(mail('DHL <noreply@dhl.com>', 'Your Example Shop shipment is on its way', 'Sendungsnummer 4612345678 ist unterwegs.'));

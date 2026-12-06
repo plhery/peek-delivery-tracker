@@ -6,7 +6,7 @@ import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAdd
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './noParcelSender';
-import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
+import { addFromMail, airmeeShortIdText, emailPostcode, mailReading, openTo, readText } from './receive';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
 /**
@@ -93,7 +93,9 @@ export async function rereadKeptMail(
   }
 
   // What adding would do, without adding, claiming or following anything a reader would.
-  const { numbers, pairs } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
+  const { numbers, pairs } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers, {
+    airmeeShortIdText: airmeeShortIdText(mail, reading),
+  });
   const followed = await followedNumbers(service, kept.userId, numbers, pairs);
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';
   return report({

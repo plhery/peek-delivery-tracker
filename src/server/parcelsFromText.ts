@@ -71,6 +71,21 @@ const EMPHASIS = /(?<![\p{L}\p{N}*_])([*_]{1,2})(?=[^\s*_])([^*_\n]{1,80}?)(?<=[
  */
 const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?:\r?\n[ \t]*){1,2}(?=(?=[A-Za-z0-9 -]*\d)[A-Za-z0-9][A-Za-z0-9 -]{5,40}[ \t]*(?:\r?\n|$))/gmu;
 
+function labelledLines(text: string): string {
+  return text.replace(EMPHASIS, '$2').replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: ');
+}
+
+// Airmee issues six-character IDs. An explicitly labelled mixed code in its own email can be read even though
+// other carriers and pickup codes share this shape. Two different IDs leave the choice open.
+const AIRMEE_SHIPMENT_ID = /^[ \t]*(?:tracking (?:number|code|id)|shipment (?:number|id)|spårningsnummer|sändnings(?:nummer|[- ]id))[ \t]*:[ \t]*((?=[a-z0-9]{0,5}\d)(?=[a-z0-9]{0,5}[a-z])[a-z0-9]{6})[ \t]*\r?$/gim;
+
+function airmeeNumberInText(text: string): NumberInText | null {
+  const ids = new Set([...labelledLines(text).matchAll(AIRMEE_SHIPMENT_ID)].map(([, id]) => id!.toUpperCase()));
+  if (ids.size !== 1) return null;
+  const [id] = ids;
+  return { normalized: id!, match: { trackingNumber: id!, source: 'text', carrier: 'airmee', confidence: 'low', candidates: ['airmee'], preferred: [] } };
+}
+
 /**
  * The tracking numbers a text names: those a carrier claims with certainty, read as the Add sheet reads a pasted
  * message (`numbersInText`) with its guard that a shop's order number is never one, and after them those the
@@ -89,8 +104,7 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
   const read = text.slice(0, MOST_TEXT_LENGTH).replace(GLUED_CELL, '$1\n');
   const certain = numbersInText(read).filter(({ normalized }) => nonTrackingShape(normalized)?.kind !== 'order');
   const named = new Set(certain.map(({ normalized }) => normalized));
-  const unmarked = read.replace(EMPHASIS, '$2');
-  const labelled = labelledNumbersInText(unmarked.replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: '), trust)
+  const labelled = labelledNumbersInText(labelledLines(read), trust)
     .filter((number) => trust || carriers.length || !unnamedShortNumber(number, read));
   const numbers = [...certain, ...labelled.filter(({ normalized }) => !named.has(normalized))];
   if (!numbers.length) {
@@ -250,6 +264,8 @@ export interface AddingOptions {
   retryEligibility?: boolean;
   /** How far the text is read beyond an email's (trackingNumbersInText). */
   trust?: TextTrust;
+  /** Body attributed to an Airmee sender, read for a labelled short ID if all other readers find none. */
+  airmeeShortIdText?: string;
   /**
    * True for an email, whose two numbers for one package (`twinNumbers`) are followed as one parcel: the account's
    * under either number, else the marketplace's number alone, added. The pair is kept for that parcel, so either
@@ -499,15 +515,20 @@ export async function parcelNumbersInText(
   userId: string,
   text: string,
   carriers: readonly CarrierId[] = [],
-  { trust, redirectLinks = [] }: Pick<AddingOptions, 'trust' | 'redirectLinks'> = {},
+  { trust, redirectLinks = [], airmeeShortIdText }: Pick<AddingOptions, 'trust' | 'redirectLinks' | 'airmeeShortIdText'> = {},
 ): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved']; pairs: NumberPair[]; nextLinks?: string[] }> {
-  const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
+  const bounded = text.slice(0, MOST_TEXT_LENGTH);
+  const demos = reviewDemoNumbersInText(userId, bounded);
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
   const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
-  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects);
+  const links = await shopLinkNumbers(bounded, undefined, redirects);
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
+  if (!numbers.length && airmeeShortIdText) {
+    const short = airmeeNumberInText(airmeeShortIdText.slice(0, MOST_TEXT_LENGTH));
+    if (short) numbers.push(short);
+  }
   // A carrier's own email's values joined by " / " name one parcel.
   const pairs = carriers.length ? slashPairs(text, numbers) : [];
   return { numbers, unresolved: links.unresolved, pairs, ...links.nextLinks ? { nextLinks: links.nextLinks } : {} };

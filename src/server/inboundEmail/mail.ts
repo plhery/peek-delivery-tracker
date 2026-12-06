@@ -6,6 +6,7 @@ import PostalMime, { type Address, type Email } from 'postal-mime';
 import { shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink } from './carrierSender';
+import { opensForwardedMessage } from './deliveryPostcode';
 
 /** What Peek keeps from an email: the text to read numbers from, which it drops after, and who sent it. */
 export interface InboundMail {
@@ -18,6 +19,8 @@ export interface InboundMail {
    * forwarded by hand. Empty when the forwarded part names nobody's address.
    */
   origin: string;
+  /** The body attributed to origin, excluding the forwarder’s note and later quoted messages. */
+  originBody: string;
   /** The subject, as far as it is read. */
   subject: string;
   /** The subject, the body as text, and the links of its HTML, one per line. */
@@ -274,30 +277,53 @@ function forwardedAgain(lines: readonly string[], index: number): boolean {
  * shop's. Some mail apps forward a message whole under its own subject, opened by a line with its date and sender:
  * that sender is read too, unless it is the forwarder's own address.
  */
-function senderOf(email: Email, text: string): { name: string; address: string } {
+type MailSender = { name: string; address: string; quotedFrom?: number; datedFrom?: number };
+
+function senderOf(email: Email, text: string): MailSender {
   if (FORWARDED_SUBJECT.test((email.subject ?? '').slice(0, MOST_SUBJECT_LENGTH))) {
     const lines = text.split('\n', MOST_FORWARD_LINES);
-    let outer: { name: string; address: string } | null = null;
+    let outer: MailSender | null = null;
     for (const [index, line] of lines.entries()) {
       const found = FORWARDED_FROM.exec(line.slice(0, MOST_LINE_LENGTH));
       if (!found) continue;
       const sender = senderOfLine(found[1]!);
       if (!sender.name) continue;
-      if (!forwardedAgain(lines, index)) return sender;
-      outer ??= sender;
+      const quoted = { ...sender, quotedFrom: index };
+      if (!forwardedAgain(lines, index)) return quoted;
+      outer ??= quoted;
     }
     if (outer) return outer;
   }
   const from = mailbox(email.from);
-  const opening = text.split('\n', MOST_FORWARD_LINES).filter((line) => line.trim()).slice(0, DATED_SENDER_LINES);
-  for (const line of opening) {
+  const opening = text.split('\n', MOST_FORWARD_LINES).map((line, index) => ({ line, index }))
+    .filter(({ line }) => line.trim()).slice(0, DATED_SENDER_LINES);
+  for (const { line, index } of opening) {
     const found = DATED_SENDER.exec(line.slice(0, MOST_LINE_LENGTH));
     if (!found) continue;
     const sender = senderOfLine(found[1]!);
-    if (sender.name && sender.address !== from?.address.trim().toLowerCase()) return sender;
+    if (sender.name && sender.address !== from?.address.trim().toLowerCase()) return { ...sender, datedFrom: index };
   }
   if (!from) return { name: '', address: '' };
   return { name: senderName(from.name, from.address), address: from.address.trim().toLowerCase() };
+}
+
+/** Keep the weak short-ID fallback inside the same message as its sender attribution. */
+function attributedBody(text: string, sender: MailSender): string {
+  const lines = text.slice(0, BODY_SHARE).split('\n');
+  if (text.length > BODY_SHARE && text[BODY_SHARE] !== '\n') lines.pop();
+  let start = (sender.datedFrom ?? -1) + 1;
+  if (sender.quotedFrom !== undefined) {
+    // A blank line separates the quoted headers from its body. With no clear boundary, leave the ID unread.
+    const header = sender.quotedFrom;
+    const separator = lines.slice(header + 1, header + FORWARDED_HEADER_LINES + 1)
+      .findIndex((line) => /^[\s>]*$/.test(line));
+    if (separator < 0) return '';
+    start = header + separator + 2;
+  }
+  const quoted = sender.quotedFrom !== undefined || sender.datedFrom !== undefined;
+  const body = lines.slice(start);
+  const marker = body.findIndex((line) => opensForwardedMessage(line) || (!quoted && /^\s*>/.test(line)));
+  return (marker < 0 ? body : body.slice(0, marker)).join('\n');
 }
 
 /** The link as stored, written the one way the database takes: on Google's mail hosts, with no user or port. */
@@ -394,6 +420,7 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     sender: sender.name,
     from,
     origin: sender.address,
+    originBody: attributedBody(body, sender),
     subject,
     text,
     trackingLinks: read.filter((link) => carriers.has(link)),

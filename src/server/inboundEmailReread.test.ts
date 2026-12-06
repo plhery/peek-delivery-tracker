@@ -67,6 +67,18 @@ async function posted(body: unknown, { recipient = 'reread', secret = SECRET } =
 }
 
 describe('a kept email read again', () => {
+  it('previews the same labelled Airmee ID that apply imports', async () => {
+    const db = kept(mail('Airmee <notice@airmee.com>', 'Your parcel is on its way', 'Shipment ID: BX3J7K'), 1);
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({
+      applied: false, numbers: [{ carrier: 'airmee', outcome: 'new' }],
+    });
+    expect(db.create).not.toHaveBeenCalled();
+    expect(await (await posted({ id: 7, apply: true })).json()).toMatchObject({
+      applied: true, numbers: [{ carrier: 'airmee', outcome: 'added' }],
+    });
+    expect(db.create).toHaveBeenCalledOnce();
+  });
+
   it('says what an email would add, by carrier and without its numbers, and adds nothing in a dry run', async () => {
     const db = kept(shipped, 72);
     const response = await posted({ id: 7 });

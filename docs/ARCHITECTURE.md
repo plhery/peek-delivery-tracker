@@ -575,7 +575,11 @@ Key server modules:
     ("DPD", as a marketplace relays the carrier's email) stands for its units whose numbers the
     email holds; a shop that shares a carrier's name keeps it for parcels other carriers bring. A number whose shape proved no carrier is then given the sender's carrier.
     When no number was read, the one number in that carrier's shape that stands without a
-    label is taken, unless a phone number's line holds it. The parcel is named after the
+    label is taken, unless a phone number's line holds it. If those readers and the links find
+    no number, mail originally from `airmee.com` or a subdomain can supply one explicitly
+    labelled six-character shipment ID with both letters and digits from the attributed body. A manual
+    forward’s quoted From is editable and gives attribution only. The re-read preview shares the fallback
+    and, as elsewhere in the preview, does not follow click redirects. The parcel is named after the
     shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop",
     `inboundEmail/shopName.ts`), without its legal form, or left unnamed: a carrier's
     mailbox name says nothing of the parcel. An email eBay passes on to a member's eBay

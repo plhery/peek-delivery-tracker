@@ -227,6 +227,11 @@ export function readText(mail: InboundMail, { linksOnly }: Pick<MailReading, 'li
   return linksOnly ? mail.trackingLinks.join('\n') : mail.text;
 }
 
+/** A claimed Airmee origin can supply a short ID from its own attributed body. A quoted From is editable. */
+export function airmeeShortIdText(mail: InboundMail, { linksOnly }: Pick<MailReading, 'linksOnly'>): string | undefined {
+  return !linksOnly && /^[^@\s]+@(?:[a-z0-9-]+\.)*airmee\.com$/i.test(mail.origin) ? mail.originBody : undefined;
+}
+
 /**
  * The delivery postcode an email gives, for a carrier that finds a parcel only with it (deliveryPostcode.ts). An email
  * read for its links alone gives none, and its owner is asked.
@@ -258,6 +263,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
     addedBy: { by: 'email' },
     emailPostcode: emailPostcode(mail, reading),
+    airmeeShortIdText: airmeeShortIdText(mail, reading),
     ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks, onNextLinks: (numbers) => { nextLinks = numbers; } }),
   });
   if (nextLinks) recordInboundEmailNextLink(nextLinkOutcome(nextLinks, additions));

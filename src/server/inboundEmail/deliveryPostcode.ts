@@ -136,12 +136,17 @@ const FORWARD_START = new RegExp(String.raw`^[\s>*-]*(?:${[
   String.raw`(?:on|op|le|am|el|il|em|w\s+dniu)\s.{0,200}?(?:\d{1,2}:\d{2}|@)`,
 ].join('|')})`, 'u');
 
+/** Whether a line opens a forwarded or quoted message. */
+export function opensForwardedMessage(line: string): boolean {
+  return FORWARD_START.test(fold(line));
+}
+
 /**
  * The postcode in the signature of a reader who forwarded the email by hand: the lines above the forwarded or quoted
  * message (the first is the subject), with a country they name. None in an email no reader wrote above.
  */
 function forwarderPostcodes(lines: readonly string[]): DeliveryPostcode[] {
-  const start = lines.findIndex((line, index) => index > 0 && FORWARD_START.test(fold(line)));
+  const start = lines.findIndex((line, index) => index > 0 && opensForwardedMessage(line));
   if (start < 0) return [];
   return lines.slice(1, start).flatMap((line, index, own) => {
     const postcode = postcodeOn(line, own[index + 1] ?? '');

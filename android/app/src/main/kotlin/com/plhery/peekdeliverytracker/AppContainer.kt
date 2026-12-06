@@ -511,12 +511,10 @@ class AppContainer(
         }
         lifecycle.addObserver(scene)
         heard = { lifecycle.removeObserver(scene) }
-        // The iPhone's detached lookup tables, built before the first card or parcel needs them; the copy too.
+        // The iPhone's detached lookup tables, built before the first card or parcel needs them.
         scope.launch(Dispatchers.Default) {
             CarrierBrandAssets.shared
             TrackingLocation.prepare()
-            // Any line of copy reads Localization.json, half a megabyte.
-            Localizer(AppLanguage.En).text("")
         }
         scope.launch {
             val catalog = withContext(Dispatchers.Default) {

@@ -11,9 +11,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
 import androidx.work.Configuration
 import com.plhery.peekdeliverytracker.core.AppClock
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.FriendInvitationLink
 import com.plhery.peekdeliverytracker.core.LinkDeliveries
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.Maintenance
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
@@ -31,6 +33,7 @@ import com.plhery.peekdeliverytracker.ui.draw.phoneLocales
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import java.io.FileNotFoundException
 import java.time.Instant
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -162,8 +165,10 @@ open class PeekApplication : Application(), Configuration.Provider {
         if (making) return
         making = true
         MainScope().launch {
-            // The carriers' brand data is decoded beside the stores rather than after them: the first window waits for both.
+            // The carriers' brand data and every language's copy are decoded beside the stores rather than after them:
+            // the first window waits for them all, and starting the stores names the notifications' channels in that copy.
             CarrierIdentities.prefetch(this)
+            launch(Dispatchers.Default) { Localizer(AppLanguage.En).text("") }
             val container = makeStores(this@PeekApplication)
             container.start(foreground.lifecycle)
             waitingLink?.let(container.links::open)

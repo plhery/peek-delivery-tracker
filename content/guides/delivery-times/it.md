@@ -4,10 +4,15 @@ description: Orari di consegna di Poste Italiane, BRT, GLS e Amazon: se il sabat
 slug: a-che-ora-consegna-il-corriere
 picture: Un orologio che segna le otto di sera sotto una falce di luna, un calendario con i fine settimana evidenziati, un furgone a fari accesi e Pip che guarda da una finestra.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 Poste Italiane, BRT e GLS non pubblicano un orario fisso di consegna, ma puoi ricevere pacchi fino a sera tardi: fino alle 21:00 con la «Consegna di Sera» di Poste Delivery Business Express e il «Recapito serale» della Posta svizzera, fino alle 22:00 con la consegna in giornata di Amazon. Il sabato non conta come giorno lavorativo per Poste Delivery Express e Standard né per BRT; di sabato consegnano i servizi scelti dal mittente (come Poste Delivery Business Express con «Consegna di Sabato» o GLS SaturdayExpressService), la Posta svizzera con un supplemento e Amazon, che è anche l'unico di questa guida a consegnare la domenica.
+
+:::checker
+:::
+
+Se il tuo pacco è in consegna oggi, Peek lo ricontrolla fino a ogni 2 minuti, mostra la fascia oraria quando il tracking del corriere ne indica una e può avvisarti appena arriva.
 
 ## Orari di consegna: fino a che ora passano Poste Italiane, BRT, GLS e Amazon?
 

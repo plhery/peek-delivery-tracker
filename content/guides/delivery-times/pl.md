@@ -4,10 +4,15 @@ description: Czas dostawy kurierów (InPost, DPD, GLS, Pocztex): o której przyj
 slug: o-ktorej-dostarczaja-paczki
 picture: Zegar wskazujący ósmą wieczorem pod sierpem księżyca, kalendarz z zaznaczonymi weekendami, furgonetka z zapalonymi światłami i Pip patrzący przez okno.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 Kurierzy rozwożą paczki przez cały dzień i prawie żaden nie obiecuje konkretnej godziny. W regulaminach [InPost](carrier:inpost) i Pocztex czas dostawy liczy się w dniach roboczych od poniedziałku do piątku (bez sobót, niedziel i świąt), DPD gwarantuje przesyłkę krajową w 3 dni robocze i podaje dokładny czas dostawy SMS-em lub e-mailem, a sobota i niedziela zależą zwykle od usługi wykupionej przez nadawcę.
+
+:::checker
+:::
+
+Jeśli paczka została dziś wydana do doręczenia, Peek sprawdza ją nawet co 2 minuty, pokazuje okno doręczenia, gdy podaje je śledzenie przewoźnika, i może dać ci znać, gdy dotrze.
 
 ## Czas dostawy i godziny kurierów: InPost, DPD, GLS, Pocztex
 

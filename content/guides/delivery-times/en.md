@@ -4,10 +4,15 @@ description: What time USPS (5 p.m.), UPS (7 p.m.), Royal Mail (4.30 p.m.), Evri
 slug: what-time-do-parcels-get-delivered
 picture: A clock at eight in the evening under a crescent moon, a calendar with its weekends marked, a van with its headlights on, and Pip watching from a window.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 Parcels usually arrive between morning and early evening, though some carriers keep delivering until 8 to 10 p.m. and almost none promise an exact hour. USPS aims to finish by 5 p.m. (sometimes later), UPS delivers to US homes from 9 a.m. to 7 p.m., Royal Mail usually by 4.30 p.m., Evri from 8 a.m. to 8 p.m., InPost UK from 7 a.m. to 9 p.m., and Amazon UK Same-Day by 10 p.m. Saturday is a normal delivery day for most of them; Sunday usually depends on the service the sender paid for.
+
+:::checker
+:::
+
+If your parcel is out for delivery today, Peek checks it up to every 2 minutes, shows the delivery window when the carrier's tracking gives one, and can notify you when it arrives.
 
 ## What time do USPS, UPS, Royal Mail, Evri and other carriers stop delivering?
 

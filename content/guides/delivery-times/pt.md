@@ -4,10 +4,15 @@ description: A que horas passa o carteiro dos CTT? Sem hora fixa, mas o CTT Expr
 slug: a-que-horas-entrega-ctt
 picture: Um relógio a marcar as oito da noite sob uma lua em quarto crescente, um calendário com os fins de semana assinalados, uma carrinha de faróis acesos e o Pip a espreitar de uma janela.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 Os CTT não publicam uma hora fixa para a passagem do carteiro, mas numa Encomenda Expresso as janelas vão das 8h00 às 22h00, e o CTT Now entrega todos os dias das 9h00 às 21h00. Ao sábado, os CTT entregam encomendas «até ao final do dia» (embora o sábado não conte como dia útil nos prazos do Expresso); ao domingo, só entregam nas áreas de maior densidade populacional e no CTT Now. Na DPD o sábado depende da opção contratada pelo remetente, enquanto a GLS e a InPost só distribuem de segunda a sexta.
+
+:::checker
+:::
+
+Se a tua encomenda sair hoje para entrega, o Peek verifica-a até de 2 em 2 minutos, mostra a janela quando o seguimento da transportadora a indica e pode avisar-te quando ela chegar.
 
 ## Até que horas entregam os CTT, o CTT Expresso e as outras transportadoras?
 

@@ -4,10 +4,15 @@ description: Horaires de livraison Colissimo (aucun horaire publié, e-mail 24 h
 slug: a-quelle-heure-livre-colissimo
 picture: Une horloge qui marque huit heures du soir sous un croissant de lune, un calendrier aux week-ends marqués, une camionnette phares allumés, et Pip qui regarde par la fenêtre.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 La Poste ne publie aucun horaire de livraison pour Colissimo, mais envoie un e-mail 24 h avant le passage ; Colissimo et Chronopost livrent aussi le samedi en métropole, Chronopost à une heure qui dépend de l'option choisie par l'expéditeur (par exemple avant 13 h avec Chrono 13, ou avant 10 h avec Chrono 10 selon le code postal). Colis Privé livre de 8 h à 19 h et GLS de 8 h à 18 h du lundi au vendredi ; en Belgique, bpost livre le samedi en point d'enlèvement ou distributeur (8 h à 17 h) et le dimanche à domicile (9 h à 19 h) quand la boutique a un accord.
+
+:::checker
+:::
+
+Si ton colis est en livraison aujourd'hui, Peek le vérifie jusqu'à toutes les 2 minutes, affiche le créneau quand le suivi du transporteur en donne un, et peut te prévenir dès qu'il arrive.
 
 ## Horaires de livraison : à quelle heure livrent Colissimo, Chronopost et les autres ?
 

@@ -4,10 +4,15 @@ description: Correos no reparte paquetes los sábados (solo de lunes a viernes, 
 slug: a-que-hora-reparte-correos
 picture: Un reloj que marca las ocho de la tarde bajo una luna creciente, un calendario con los fines de semana marcados, una furgoneta con los faros encendidos y Pip mirando desde una ventana.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 Correos no reparte paquetes los sábados ni publica horario de reparto: según sus condiciones de paquetería entrega de lunes a viernes (y con Paq Premium quien envía puede elegir franja hasta las 21:00). GLS reparte aproximadamente de 9:00 a 20:00 (los sábados antes de mediodía solo con ExpressSaturday, sin mención a domingos), CTT Express en general de 9:00 a 19:00 (sábados solo en Navidad), y Amazon llega hasta las 22:00 con «Entrega hoy» y también reparte fines de semana con Prime en determinados códigos postales.
+
+:::checker
+:::
+
+Si tu paquete está hoy en reparto, Peek consulta su seguimiento hasta una vez cada 2 minutos, muestra la franja cuando el seguimiento de la empresa da una y puede avisarte en cuanto llegue.
 
 ## ¿Cuándo y a qué hora reparte Correos y hasta qué hora reparten los demás?
 

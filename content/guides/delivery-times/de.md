@@ -4,10 +4,15 @@ description: DHL Lieferzeiten werktags (Mo–Sa, meist 1–2 Werktage, ohne fest
 slug: wann-liefert-dhl-uhrzeit-paketzustellung
 picture: Eine Uhr, die acht Uhr abends zeigt, unter einer Mondsichel, ein Kalender mit markierten Wochenenden, ein Lieferwagen mit eingeschalteten Scheinwerfern und Pip, der aus dem Fenster schaut.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-06
 ---
 
 DHL veröffentlicht keine feste Uhrzeit dafür, wie lange ausgeliefert wird: Inlandspakete in Deutschland kommen werktags (Montag bis Samstag außer an Feiertagen) in der Regel binnen 1 bis 2 Werktagen, und am Liefertag zeigt das Live-Tracking oft ein 90-Minuten-Zeitfenster. Hermes stellt montags bis samstags von 8 bis 20 Uhr zu, DPD nennt am Liefertag ein 2-Stunden-Fenster. Die Schweizerische Post und GLS Österreich liefern montags bis freitags (die Post in der Schweiz samstags nur gegen Aufpreis).
+
+:::checker
+:::
+
+Ist dein Paket heute in Zustellung, fragt Peek bis zu alle 2 Minuten beim Paketdienst nach, zeigt das Zeitfenster, wenn dessen Sendungsverfolgung eins nennt, und kann dir Bescheid geben, sobald es ankommt.
 
 ## DHL Lieferzeiten werktags: bis wie spät liefern DHL, Hermes, DPD und die Post?
 

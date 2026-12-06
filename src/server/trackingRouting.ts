@@ -2616,7 +2616,7 @@ export class TrackingRouter {
       // The provider names the carrier that delivers a parcel filed under one with no adapter of its
       // own (DPD Poland's number for a Z-Leading parcel), or the destination of a postal item, whose post
       // delivers it, whether the item is filed under no post (intl-post) or under a post with no adapter
-      // (Russian Post), as a carrier's own answer does: that carrier is asked, at the gaps of a carrier's
+      // (Georgian Post), as a carrier's own answer does: that carrier is asked, at the gaps of a carrier's
       // named partner, and answers for the parcel once its own scans confirm it. So is the partner of a parcel
       // filed under a carrier whose adapter does not know the number (a Super Parcel number Spee-Dee's shape
       // takes), while that carrier waits out its "not found": unless this check asked it with a partner already

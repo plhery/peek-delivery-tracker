@@ -1158,10 +1158,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
   parcel). That partner is asked the same way, at the same gaps, and once adopted answers for
   the parcel through the filed carrier on every check. The provider's rows stay as stored, and
   no earlier carrier is asked alongside it. A postal item filed under no post (`intl-post`) or
-  under a post with no adapter of its own (Russian Post) is asked at the post of the destination
+  under a post with no adapter of its own (Georgian Post) is asked at the post of the destination
   the provider names, the same way. So is the partner a provider names for a parcel filed under
   a carrier whose adapter does not know the number (a Super Parcel number that Spee-Dee's shape
   takes), while that carrier waits out its "not found", rather than only when it is asked again.
+  A post with its own adapter names the destination itself, as Russian Post's tracker does.
   Parcels filed under no carrier keep their routing.
 - Until then the parcel is followed on the origin. The cards, parcel links and the delivered email
   already name the partner the origin names (`delivery_carrier`) as who delivers, and the cards and

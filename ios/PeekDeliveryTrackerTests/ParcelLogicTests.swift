@@ -2196,21 +2196,6 @@ final class ParcelLogicTests: XCTestCase {
     }
 
     /// As src/lib/carriers.test.ts.
-    /// The bundled catalog with these carriers' help pages set (or taken away, for nil): whether a live carrier has one
-    /// is the scraper catalog's to change, and a test of a carrier with or without one shouldn't follow it.
-    private func catalogWith(helpPages: [CarrierID: String?]) throws -> CarrierCatalog {
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "CarrierCatalog", withExtension: "json"))
-        var root = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
-        var carriers = try XCTUnwrap(root["x-carriers"] as? [String: Any])
-        for (carrier, help) in helpPages {
-            var entry = try XCTUnwrap(carriers[carrier.rawValue] as? [String: Any])
-            if let help { entry["helpUrl"] = help } else { entry.removeValue(forKey: "helpUrl") }
-            carriers[carrier.rawValue] = entry
-        }
-        root["x-carriers"] = carriers
-        return try CarrierCatalog(data: JSONSerialization.data(withJSONObject: root))
-    }
-
     @MainActor func testWrittenDeliveryMatchesWebApp() throws {
         let id = UUID()
         let step = { (stage: TrackingStage) in PlannedTrackingEvent(description: "", stage: stage, occurredAt: "2026-08-08T12:00:00Z") }
@@ -2226,7 +2211,7 @@ final class ParcelLogicTests: XCTestCase {
         defer { localizer.language = originalLanguage }
         localizer.language = .en
         // They are estimates, and the seller is who to ask: Xinghe Freight has no help page to link here, JETSPEED one.
-        let catalog = try catalogWith(helpPages: [.xingheFreight: nil, .jetspeed: "https://www.jetspeed-express.com/cms/c/contactus"])
+        let catalog = try CarrierCatalog.bundled(helpPages: [.xingheFreight: nil, .jetspeed: "https://www.jetspeed-express.com/cms/c/contactus"])
         let unlinked = catalog.estimatesNote(.xingheFreight, localizer: localizer)
         XCTAssertEqual(String(unlinked.characters),
                        "Xinghe Freight shows estimates rather than real scans. If you have any questions, contact the seller.")

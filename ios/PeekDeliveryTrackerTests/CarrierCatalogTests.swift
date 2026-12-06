@@ -2389,8 +2389,9 @@ final class CarrierCatalogTests: XCTestCase {
         parcel.carrier = .swissPost
         let help = try XCTUnwrap(catalog.helpLink(for: parcel, language: .it))
         XCTAssertEqual(help.url.absoluteString, "https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=it")
+        // A carrier with no help page has no link.
         parcel.carrier = .yunexpress
-        XCTAssertNil(catalog.helpLink(for: parcel, language: .en))
+        XCTAssertNil(try CarrierCatalog.bundled(helpPages: [.yunexpress: nil]).helpLink(for: parcel, language: .en))
     }
 
     private static var bundledCatalogData: Data {
@@ -3057,5 +3058,22 @@ private final class SwitchingCatalog: @unchecked Sendable {
         guard let action else { return }
         self.action = nil
         await MainActor.run { action() }
+    }
+}
+
+extension CarrierCatalog {
+    /// The bundled catalog with these carriers' help pages set (or taken away, for nil): whether a live carrier has one
+    /// is the scraper catalog's to change, and a test of a carrier with or without one shouldn't follow it.
+    static func bundled(helpPages: [CarrierID: String?]) throws -> CarrierCatalog {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "CarrierCatalog", withExtension: "json"))
+        var root = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var carriers = try XCTUnwrap(root["x-carriers"] as? [String: Any])
+        for (carrier, help) in helpPages {
+            var entry = try XCTUnwrap(carriers[carrier.rawValue] as? [String: Any])
+            if let help { entry["helpUrl"] = help } else { entry.removeValue(forKey: "helpUrl") }
+            carriers[carrier.rawValue] = entry
+        }
+        root["x-carriers"] = carriers
+        return try CarrierCatalog(data: JSONSerialization.data(withJSONObject: root))
     }
 }

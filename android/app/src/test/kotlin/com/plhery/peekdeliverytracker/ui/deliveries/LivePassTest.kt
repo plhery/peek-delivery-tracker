@@ -84,6 +84,7 @@ import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.map.LocalMapSceneWatch
 import com.plhery.peekdeliverytracker.ui.map.WorldAtlases
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.PeekColors
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.hapticFeedbackConstant
@@ -129,12 +130,16 @@ class LivePassTest {
 
     private val gift get() = DemoCards.parcel("Birthday gift").id
 
-    /** `parcels` in the demo, or before signing in, as `prepare` sets the stores up, made again by `recreation`. */
+    /**
+     * `parcels` in the demo, or before signing in, as `prepare` sets the stores up, made again by `recreation`, their
+     * carriers [identities]'.
+     */
     private fun show(
         session: AuthenticationState = AuthenticationState.Demo,
         parcels: List<Parcel> = DemoCards.parcels(),
         reduceMotion: Boolean = false,
         recreation: Recreation? = null,
+        identities: CarrierIdentities = DemoCards.identities,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
         source = FakeDeliveries(parcels, session).apply(prepare)
@@ -145,7 +150,7 @@ class LivePassTest {
                 LocalDensity provides Density(density.density, fontScale),
                 LocalDeliveriesState provides { deliveries = it },
             ) {
-                RootHost(state = session, source = source, reduceMotion = reduceMotion)
+                RootHost(state = session, source = source, reduceMotion = reduceMotion, identities = identities)
             }
         }
         if (recreation != null) recreation.setContent(content) else compose.setContent(content)
@@ -743,7 +748,8 @@ class LivePassTest {
                 )
             }
         }
-        show(parcels = parcels)
+        // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
+        show(parcels = parcels, identities = helpPageIdentities(CarrierId.Gzyl.rawValue to null))
         open("Cat tree")
         assertTrue(textExists("GZYL shows estimates rather than real scans. If you have any questions, contact the seller."))
     }
@@ -755,10 +761,10 @@ class LivePassTest {
         assertFalse(exists(PAGE_QUIET))
     }
 
-    /** `parcel`'s quiet note on its own, as the page draws it, `onHelp` called by its link. */
-    private fun quietNote(parcel: Parcel, onHelp: () -> Unit = {}) {
+    /** `parcel`'s quiet note on its own, as the page draws it, `onHelp` called by its link, its carriers [identities]'. */
+    private fun quietNote(parcel: Parcel, identities: CarrierIdentities = DemoCards.identities, onHelp: () -> Unit = {}) {
         compose.setContent {
-            CardHost { ParcelQuietNote(parcel, Color.Blue, onHelp, Modifier.testTag(PAGE_QUIET)) }
+            CardHost(identities = identities) { ParcelQuietNote(parcel, Color.Blue, onHelp, Modifier.testTag(PAGE_QUIET)) }
         }
         compose.waitForIdle()
     }
@@ -805,7 +811,10 @@ class LivePassTest {
 
     @Test
     fun aCarrierWithoutAHelpPageHasNoLink() {
-        quietNote(quietParcels().first { it.label.startsWith("Cat tree") }.copy(carrier = CarrierId.Yunexpress, carrierData = null))
+        quietNote(
+            quietParcels().first { it.label.startsWith("Cat tree") }.copy(carrier = CarrierId.Yunexpress, carrierData = null),
+            identities = helpPageIdentities(CarrierId.Yunexpress.rawValue to null),
+        )
         assertTrue(textExists("Parcels often go quiet"))
         assertFalse(textExists("Get help from"))
         compose.onAllNodes(hasClickAction()).assertCountEquals(0)

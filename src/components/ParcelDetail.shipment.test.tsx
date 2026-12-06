@@ -6,8 +6,9 @@ import * as analytics from '../lib/analytics';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import type { ParcelWithEvents } from '../types';
 
-// GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
-vi.mock('../lib/carriers', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl']));
+// GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
+// catalog gives them.
+vi.mock('../lib/carriers', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl', 'yunexpress']));
 
 const parcel: ParcelWithEvents = { id: 'parcel', carrier: 'heppner', trackingNumber: '12345678', label: 'Books', createdAt: '2026-09-10T12:00:00Z', syncStatus: 'ok', events: [] };
 function show(values: Partial<ParcelWithEvents> = {}, onChangeCarrier = vi.fn()) {
@@ -247,7 +248,7 @@ describe('shipment details', () => {
     expect(note.getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
     view.unmount();
 
-    // YunExpress has no help page, as the parcel page's test and the apps' tests take it.
+    // YunExpress has no help page (the mock above takes any away).
     show({ carrier: 'yunexpress', trackingNumber: 'YT0000000000000001', events: [...quiet] });
     expect(document.querySelector('.detail__quiet')).toHaveTextContent(/^Parcels often go quiet on long flights, at customs or over a weekend\.$/);
     expect(within(document.querySelector<HTMLElement>('.detail__quiet')!).queryByRole('link')).toBeNull();

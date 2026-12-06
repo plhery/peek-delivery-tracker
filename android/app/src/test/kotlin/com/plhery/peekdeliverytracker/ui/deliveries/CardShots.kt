@@ -29,6 +29,7 @@ import com.plhery.peekdeliverytracker.ui.ProvideLocalizer
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.map.MapScene
 import com.plhery.peekdeliverytracker.ui.map.WorldDetailPacks
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -72,7 +73,7 @@ internal fun ComposeContentTestRule.everyTileDrawn(drawn: () -> MapScene?): Doub
 /**
  * `content` as the list shows it, in the app's copy for `language` (or `localizer`'s, whose language a test may change),
  * on the list's background with 16 points either side: the iPhone's cards are 408 points wide on its 440. Under Reduce
- * Motion, so each shot shows the card at rest.
+ * Motion, so each shot shows the card at rest. The carriers are the bundled catalog's unless [identities] pins others.
  */
 @Composable
 fun CardHost(
@@ -82,13 +83,14 @@ fun CardHost(
     highContrast: Boolean = false,
     reduceMotion: Boolean = true,
     localizer: Localizer = remember(language) { Localizer(language, variant = "android") },
+    identities: CarrierIdentities = DemoCards.identities,
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
     CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalNow provides { CAPTURED }) {
         PeekTheme(
             dark = dark, highContrast = highContrast, reduceMotion = reduceMotion, reduceTransparency = false,
-            carrierIdentities = DemoCards.identities,
+            carrierIdentities = identities,
         ) {
             ProvideLocalizer(localizer) {
                 Box(

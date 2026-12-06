@@ -28,6 +28,20 @@ internal val guideCatalogData: ByteArray
 /** The bundled catalog's carriers from a server that serves its guides ([guideCatalogData]). */
 internal val guideIdentities: CarrierIdentities by lazy { CarrierIdentities(CarrierCatalog(guideCatalogData)) }
 
+/**
+ * The bundled catalog with these carriers' help pages set, or taken away where null: whether a live carrier has one is
+ * the scraper catalog's to change, and a test of a carrier with or without one shouldn't follow it.
+ */
+internal fun helpPageIdentities(vararg pages: Pair<String, String?>): CarrierIdentities {
+    val root = JSONObject(SharedResources.text("CarrierCatalog.json"))
+    val carriers = root.getJSONObject("x-carriers")
+    for ((id, url) in pages) {
+        val entry = carriers.getJSONObject(id)
+        if (url == null) entry.remove("helpUrl") else entry.put("helpUrl", url)
+    }
+    return CarrierIdentities(CarrierCatalog(root.toString().toByteArray()))
+}
+
 private val PINNED_CARRIERS = listOf(
     "139express", "a-tu-hora-express", "ab-courier", "a-duie-pyle", "a1-post", "aaa-cooper", "abf-freight", "ace-ee",
     "ace-lv", "ace-lt", "aci-express-kr", "acs-courier", "aeropost", "aex-paraguay", "afghan-post", "air-star-xpress",

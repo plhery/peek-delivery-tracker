@@ -198,12 +198,15 @@ class PassNotesTest {
     /** The carrier editor's requests the pass made, each with the carrier it starts on. */
     private val edits = mutableListOf<CarrierId?>()
 
-    /** `parcel`'s pass on its own in the list's card width, as the page draws it, later changed through the fields above. */
-    private fun pass(parcel: Parcel) {
+    /**
+     * `parcel`'s pass on its own in the list's card width, as the page draws it, later changed through the fields above,
+     * its carriers [identities]'.
+     */
+    private fun pass(parcel: Parcel, identities: CarrierIdentities = DemoCards.identities) {
         passParcel = parcel
         compose.waitsForMaps()
         compose.setContent {
-            CardHost(reduceMotion = false) {
+            CardHost(reduceMotion = false, identities = identities) {
                 LivePassCard(
                     passParcel!!, WorldAtlases.loadedOrNull(), sample = sample, readerLink = readerLink, bell = null,
                     working = false, guest = guest, postcodeGiven = postcodeGiven, onMap = {}, onEditCarrier = { carrier, _ -> edits += carrier }, onRename = {}, onShare = {},
@@ -418,7 +421,8 @@ class PassNotesTest {
         val lamp = DemoCards.parcel("Moon lamp").copy(carrier = CarrierId.Gzyl)
         fun words(): List<String> =
             compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes().flatMap(::texts)
-        pass(lamp)
+        // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
+        pass(lamp, identities = helpPageIdentities(CarrierId.Gzyl.rawValue to null))
         val plain = words()
         assertTrue(plain.isNotEmpty())
 

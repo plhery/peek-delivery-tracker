@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import contract from '../../../contracts/openapi.json';
 import { apiRoute } from '../../../src/server/api';
+import { CARRIER_STATUS_PAGES } from '../../../src/generated/carrierStatuses';
 import { guidePagesOn } from '../../../src/server/guideSettings';
-import { type CatalogCarrier, servedCarriers } from '../../../src/server/servedCarrierCatalog';
+import { type CatalogCarrier, servedCarrierPages, servedCarriers } from '../../../src/server/servedCarrierCatalog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -10,11 +11,14 @@ export const runtime = 'nodejs';
 /** The released apps' format, whose carriers and fields stay as they were (`servedCarriers`). */
 const carriers = servedCarriers(contract['x-carriers'] as unknown as Record<string, CatalogCarrier>);
 const digest = createHash('sha256').update(JSON.stringify(carriers)).digest('hex');
+/** The carriers' pages the apps link, served only by a site that serves them (`guidePages`). */
+const carrierPages = servedCarrierPages(CARRIER_STATUS_PAGES);
 /**
- * The catalog's fingerprint, which also covers whether the site serves its guides and carriers' pages, so an app that
- * kept the catalog learns of a change in either.
+ * The catalog's fingerprint, which also covers whether the site serves its guides and carriers' pages, and those
+ * pages, so an app that kept the catalog learns of a change in any of them.
  */
-const etags = Object.fromEntries([true, false].map((pages) => [String(pages), `"${createHash('sha256').update(JSON.stringify({ guidePages: pages, carriers })).digest('hex')}"`]));
+const etags = Object.fromEntries([true, false].map((pages) => [String(pages),
+  `"${createHash('sha256').update(JSON.stringify({ guidePages: pages, carriers, ...(pages ? { carrierPages } : {}) })).digest('hex')}"`]));
 
 function matchesETag(value: string | null, etag: string): boolean {
   return value?.split(',').some((candidate) => {
@@ -37,6 +41,7 @@ export const GET = apiRoute(
       {
         version: `sha256-${digest}`,
         guidePages,
+        ...(guidePages ? { carrierPages } : {}),
         'x-carriers': carriers,
       },
       { headers: cacheHeaders },

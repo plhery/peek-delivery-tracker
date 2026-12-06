@@ -497,6 +497,16 @@ enum CarrierCatalogRefreshResult: Equatable, Sendable {
     case failed
 }
 
+/// A carrier's page on the site, as the catalog's `carrierPages` names it.
+struct CarrierSitePage: Codable, Equatable, Sendable {
+    /// The address of a carrier page's status section, beside its heading's own (the web's `STATUS_ANCHOR`).
+    static let statusAnchor = "statuses"
+    /// The page's id, which the site leads on to its address in each language.
+    let page: String
+    /// The languages whose page explains the carrier's statuses.
+    var statuses: [String] = []
+}
+
 final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     typealias Loader = @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
@@ -504,9 +514,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         var carriers: [String: CarrierDefinition]
         /// Whether the server serves its guides and carrier pages. An older server doesn't say, and links none.
         var guidePages = false
+        /// The carriers' pages the server serves, by the carrier's id; none from an older server.
+        var carrierPages: [String: CarrierSitePage] = [:]
         /// Carriers this build cannot read, such as one asking for an input it does not know.
         var unreadable: Set<String> = []
-        enum CodingKeys: String, CodingKey { case carriers = "x-carriers", guidePages }
+        enum CodingKeys: String, CodingKey { case carriers = "x-carriers", guidePages, carrierPages }
 
         init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -514,6 +526,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             carriers = entries.compactMapValues(\.definition)
             unreadable = Set(entries.filter { $0.value.definition == nil }.keys)
             guidePages = (try? container.decode(Bool.self, forKey: .guidePages)) ?? false
+            carrierPages = ((try? container.decode([String: Lossy<CarrierSitePage>].self, forKey: .carrierPages)) ?? [:])
+                .compactMapValues(\.value)
+        }
+
+        /// A value a newer server may write in a way this build cannot read, read as none.
+        private struct Lossy<Value: Decodable>: Decodable {
+            let value: Value?
+            init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
         }
 
         /// One carrier, which a newer catalog may write in a way this build cannot read.
@@ -547,6 +567,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// (`guideURL`). Kept with the cached catalog; the bundled one doesn't say, so a new install links none until
     /// its first refresh.
     @Published private(set) var guidePages: Bool
+    /// The carriers' pages the site serves (`carrierStatusesURL`), kept with the cached catalog like `guidePages`.
+    @Published private(set) var carrierPages: [String: CarrierSitePage]
 
     /// Views ask for the same input's result many times per render and keystroke.
     private final class Memo<Value>: @unchecked Sendable {
@@ -586,10 +608,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
            let cached = Self.cachedContract(at: cacheURL) {
             definitions = cached.definitions
             guidePages = cached.guidePages
+            carrierPages = cached.carrierPages
             cachedETag = cached.etag
         } else {
             definitions = Self.bundledDefinitions(in: bundle)
             guidePages = false
+            carrierPages = [:]
             cachedETag = nil
         }
     }
@@ -602,6 +626,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let contract = try JSONDecoder().decode(Contract.self, from: data)
         definitions = try Self.validatedDefinitions(contract)
         guidePages = contract.guidePages
+        carrierPages = contract.carrierPages
         self.cacheURL = cacheURL
         self.loader = loader
         cachedETag = nil
@@ -647,6 +672,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let etag = response.value(forHTTPHeaderField: "ETag")
             definitions = refreshed
             guidePages = contract.guidePages
+            carrierPages = contract.carrierPages
             cachedETag = etag
             saveCache(contract: contract, etag: etag)
             return .updated
@@ -664,10 +690,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if let cacheURL, let cached = Self.cachedContract(at: cacheURL) {
             definitions = cached.definitions
             guidePages = cached.guidePages
+            carrierPages = cached.carrierPages
             cachedETag = cached.etag
         } else {
             definitions = Self.bundledDefinitions(in: bundle)
             guidePages = false
+            carrierPages = [:]
             cachedETag = nil
         }
     }
@@ -881,6 +909,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard guidePages else { return nil }
         let language = language.catalogLanguage
         return base.appending(path: language == .en ? "guides/\(id)" : "\(language.rawValue)/guides/\(id)")
+    }
+
+    /// The status section of `carrier`'s page on the site at `base`, for a reader of `language`, or nil where its page
+    /// in that language has none or the site serves no pages (`guidePages`), as the web's `carrierStatusesPath`.
+    /// English has no prefix; the site leads the page's id on to its address in that language.
+    func carrierStatusesURL(_ carrier: CarrierID, base: URL, language: AppLanguage) -> URL? {
+        guard guidePages, let page = carrierPages[carrier.rawValue], page.statuses.contains(language.rawValue),
+              page.page.range(of: "^[a-z0-9]+(?:-[a-z0-9]+)*$", options: .regularExpression) != nil else { return nil }
+        let url = base.appending(path: language == .en ? "carriers/\(page.page)" : "\(language.rawValue)/carriers/\(page.page)")
+        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        components?.fragment = CarrierSitePage.statusAnchor
+        return components?.url
     }
 
     /// Peek's guide to where an Amazon order's carrier and tracking number are, when the site serves it.
@@ -2749,11 +2789,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     private static func cachedContract(
         at url: URL
-    ) -> (definitions: [CarrierID: CarrierDefinition], guidePages: Bool, etag: String?)? {
+    ) -> (definitions: [CarrierID: CarrierDefinition], guidePages: Bool, carrierPages: [String: CarrierSitePage], etag: String?)? {
         guard let data = try? Data(contentsOf: url),
               let record = try? JSONDecoder().decode(CacheRecord.self, from: data),
               let definitions = try? validatedDefinitions(record.contract) else { return nil }
-        return (definitions, record.contract.guidePages, record.etag)
+        return (definitions, record.contract.guidePages, record.contract.carrierPages, record.etag)
     }
 
     private static func validatedDefinitions(
@@ -2791,7 +2831,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     static func defaultCacheURL(suffix: String = "") -> URL? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
             .appending(path: "delivery-tracker", directoryHint: .isDirectory)
-            .appending(path: "carrier-catalog-v7\(suffix).json")
+            .appending(path: "carrier-catalog-v8\(suffix).json")
     }
 
     static let emptyMatch = TrackingInputMatch(

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GET } from '../../app/api/carriers/route';
+import { servedCarrierPages } from './servedCarrierCatalog';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -56,10 +57,24 @@ describe('public carrier catalog route', () => {
     const off = await read();
     vi.stubEnv('GUIDE_PAGES', 'on');
     const on = await read();
-    expect(await on.json()).toMatchObject({ guidePages: true });
+    const served = await on.json() as { guidePages: boolean; carrierPages: Record<string, { page: string; statuses: string[] }> };
+    expect(served).toMatchObject({ guidePages: true });
     expect(on.headers.get('etag')).not.toBe(off.headers.get('etag'));
+    // The carriers' pages come with them, by the carrier's id in the catalog, with the page's own id.
+    expect(await off.json()).not.toHaveProperty('carrierPages');
+    expect(served.carrierPages.aliexpress).toMatchObject({ page: 'cainiao' });
+    expect(served.carrierPages.aliexpress.statuses).toContain('en');
     // An app holding the catalog from before the change gets the whole catalog again.
     const kept = await GET(new NextRequest('https://delivery.example/api/carriers', { headers: { 'If-None-Match': off.headers.get('etag')! } }), context);
     expect(kept.status).toBe(200);
+  });
+});
+
+describe('the carriers’ pages the apps link', () => {
+  it('lists each carrier once, with its page’s id and the languages whose page explains its statuses', () => {
+    expect(servedCarrierPages({ en: 'example-post aliexpress=cainiao', fr: 'aliexpress=cainiao', de: '' })).toEqual({
+      'example-post': { page: 'example-post', statuses: ['en'] },
+      aliexpress: { page: 'cainiao', statuses: ['en', 'fr'] },
+    });
   });
 });

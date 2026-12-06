@@ -27,7 +27,9 @@ APNs key, OAuth secret or SMTP credential in the app.
 - The carrier catalog refreshes from `/api/carriers` (ETag-cached) at launch and on
   foreground, with the generated catalog bundled as offline fallback. New carriers don't
   need an app release. Its `guidePages` says whether that server serves its guides and
-  carrier pages: the app links them only then, so not before its first refresh.
+  carrier pages: the app links them only then, so not before its first refresh. Its
+  `carrierPages` names the carriers' pages a parcel links, such as the status section of
+  its carrier's page in the reader's language.
 
 ## Links that open in the app
 

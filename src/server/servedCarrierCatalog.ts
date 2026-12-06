@@ -57,3 +57,28 @@ export function servedCarriers(carriers: Readonly<Record<string, CatalogCarrier>
     return [id, entry];
   }));
 }
+
+/** A carrier's page on the site, as the apps read it beside the catalog: the page's id there, and its languages. */
+export interface ServedCarrierPage {
+  /** The page's id, which the site leads on to its address in each language. */
+  page: string;
+  /** The languages whose page explains the carrier's statuses, in a section at `#statuses` (`carrierStatusesPath`). */
+  statuses: string[];
+}
+
+/**
+ * The carriers' pages the apps link, by the carrier's id in the catalog, from the web's lists by language
+ * (`CARRIER_STATUS_PAGES`): `<catalog id>` or `<catalog id>=<page id>`, separated by spaces.
+ */
+export function servedCarrierPages(lists: Readonly<Record<string, string>>): Record<string, ServedCarrierPage> {
+  const pages: Record<string, ServedCarrierPage> = {};
+  for (const [language, list] of Object.entries(lists)) {
+    for (const entry of list.split(' ')) {
+      const [catalog, page = catalog] = entry.split('=');
+      if (!catalog) continue;
+      pages[catalog] ??= { page, statuses: [] };
+      pages[catalog].statuses.push(language);
+    }
+  }
+  return pages;
+}

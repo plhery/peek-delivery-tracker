@@ -586,9 +586,9 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertEqual(peek.folder, "DeviceParcels")
         XCTAssertEqual(peek.keychainService, "com.plhery.PeekDeliveryTracker.deviceParcels")
         XCTAssertEqual(peek.forgettingService, "com.plhery.PeekDeliveryTracker.deviceParcels.forgetting")
-        XCTAssertEqual(CarrierCatalog.defaultCacheURL()?.lastPathComponent, "carrier-catalog-v7.json")
+        XCTAssertEqual(CarrierCatalog.defaultCacheURL()?.lastPathComponent, "carrier-catalog-v8.json")
         XCTAssertEqual(CarrierCatalog.defaultCacheURL(suffix: other.storageSuffix)?.lastPathComponent,
-                       "carrier-catalog-v7-parcels.example:8443.json")
+                       "carrier-catalog-v8-parcels.example:8443.json")
 
         // Two servers' files stay apart. Their keys are apart by the services' names above: the Keychain needs a signed
         // build, which CI doesn't make.

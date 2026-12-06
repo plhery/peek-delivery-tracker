@@ -1047,6 +1047,7 @@ struct ParcelDetailView: View {
                 carrierLinks(pages.own[index], own: true, tint: tint)
             }
             carrierLinks(pages.loose, own: false, tint: tint)
+            CarrierStatusesLink(parcel: parcel, tint: tint, padded: true)
         }
         .padding(.horizontal, 2)
     }
@@ -2479,5 +2480,38 @@ struct ParcelQuietNote: View {
         .simultaneousGesture(TapGesture().onEnded {
             DeliveryAnalytics.shared.action("parcel-carrier-help")
         })
+    }
+}
+
+/// What a parcel's tracking carrier's statuses mean: the status section of its page on the site, in the reader's
+/// language, where that page has one (`carrierStatusesURL`). Under the parcel's numbers, on its page and on a shared
+/// parcel's sheet.
+struct CarrierStatusesLink: View {
+    let parcel: Parcel
+    let tint: Color
+    /// The link's own room above and below it, as the carriers' links beside it have.
+    var padded = false
+
+    @EnvironmentObject private var localizer: Localizer
+    @EnvironmentObject private var session: SessionStore
+    @ObservedObject private var catalog = CarrierCatalog.shared
+
+    var body: some View {
+        let carrier = parcel.activeTrackingCarrier
+        if let url = catalog.carrierStatusesURL(carrier, base: session.configuration.apiBaseURL, language: localizer.language) {
+            Link(destination: url) {
+                HStack(spacing: 6) {
+                    Text(localizer.text("detail.carrierStatuses", ["carrier": catalog.info(for: carrier, language: localizer.language).displayName]))
+                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
+                        .accessibilityHidden(true)
+                }
+                .font(.caption)
+                .padding(.vertical, padded ? 10 : 0)
+                .frame(minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(tint)
+            .simultaneousGesture(TapGesture().onEnded { DeliveryAnalytics.shared.action("parcel-carrier-statuses") })
+        }
     }
 }

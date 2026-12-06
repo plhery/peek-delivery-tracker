@@ -899,6 +899,35 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    /// A parcel leads to the status section of its carrier's page in the reader's language, where that page has one,
+    /// as the web's `carrierStatusesPath` does; a page the server lists in a way this build cannot read is left out.
+    func testCarrierStatusesOpenTheCarrierPageInTheReadersLanguage() throws {
+        let base = URL(string: "https://peektracker.com")!
+        let pages: [String: Any] = [
+            "aliexpress": ["page": "cainiao", "statuses": ["en", "fr", "pt-br"]],
+            "future-express": ["page": "future-express", "statuses": ["de"]],
+            "odd": ["page": "../elsewhere", "statuses": ["en"]],
+            "newer": ["statuses": 3],
+        ]
+        let served = try CarrierCatalog(data: Self.catalogData(guidePages: true, carrierPages: pages))
+        XCTAssertEqual(served.carrierStatusesURL(.aliexpress, base: base, language: .en)?.absoluteString,
+                       "https://peektracker.com/carriers/cainiao#statuses")
+        XCTAssertEqual(served.carrierStatusesURL(.aliexpress, base: base, language: .fr)?.absoluteString,
+                       "https://peektracker.com/fr/carriers/cainiao#statuses")
+        XCTAssertEqual(served.carrierStatusesURL(.aliexpress, base: base, language: .ptBR)?.absoluteString,
+                       "https://peektracker.com/pt-br/carriers/cainiao#statuses")
+        XCTAssertNil(served.carrierStatusesURL(.aliexpress, base: base, language: .de), "Its German page explains no statuses")
+        XCTAssertEqual(served.carrierStatusesURL(CarrierID(rawValue: "future-express"), base: base, language: .de)?.absoluteString,
+                       "https://peektracker.com/de/carriers/future-express#statuses")
+        XCTAssertNil(served.carrierStatusesURL(CarrierID(rawValue: "odd"), base: base, language: .en))
+        XCTAssertNil(served.carrierStatusesURL(CarrierID(rawValue: "newer"), base: base, language: .en))
+        XCTAssertNil(served.carrierStatusesURL(.unknown, base: base, language: .en))
+        // A site that serves no pages links none, whatever it lists.
+        let off = try CarrierCatalog(data: Self.catalogData(guidePages: false, carrierPages: pages))
+        XCTAssertNil(off.carrierStatusesURL(.aliexpress, base: base, language: .en))
+        XCTAssertNil(catalog.carrierStatusesURL(.aliexpress, base: base, language: .en))
+    }
+
     func testDetectsInternationalAmazonAndKeepsConfirmedShippingDistinct() {
         for prefix in ["FR", "DE", "BE", "UK", "IT", "ES", "NL", "AT", "IE", "PL", "SE", "PT", "CH"] {
             let number = "\(prefix)0000000001"
@@ -2146,7 +2175,7 @@ final class CarrierCatalogTests: XCTestCase {
             .appending(path: "carrier-catalog-\(UUID().uuidString).json")
         defer { try? FileManager.default.removeItem(at: cacheURL) }
         let site = URL(string: "https://delivery.example")!
-        let served = try Self.catalogData(guidePages: true)
+        let served = try Self.catalogData(guidePages: true, carrierPages: ["aliexpress": ["page": "cainiao", "statuses": ["en"]]])
         let first = try CarrierCatalog(
             data: Self.bundledCatalogData,
             cacheURL: cacheURL,
@@ -2167,6 +2196,7 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(cachedResult, .notModified)
         XCTAssertTrue(cached.guidePages)
         XCTAssertNotNil(cached.amazonGuideURL(base: site, language: .en))
+        XCTAssertNotNil(cached.carrierStatusesURL(.aliexpress, base: site, language: .en), "The carriers' pages are kept with the catalog")
 
         // Without the field, as from an older server, the guides are off again, and stay off in the cache.
         let older = try Self.catalogData(guidePages: nil)
@@ -2186,8 +2216,8 @@ final class CarrierCatalogTests: XCTestCase {
     func testASwitchOfServersReadsThatServersCatalogAndDropsTheLastOnesAnswer() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "catalog-switch-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let peekCache = folder.appending(path: "carrier-catalog-v7.json")
-        let otherCache = folder.appending(path: "carrier-catalog-v7-parcels.example.json")
+        let peekCache = folder.appending(path: "carrier-catalog-v8.json")
+        let otherCache = folder.appending(path: "carrier-catalog-v8-parcels.example.json")
         let site = URL(string: "https://delivery.example")!
         let served = try Self.catalogData(guidePages: true)
         let switching = SwitchingCatalog()
@@ -2454,9 +2484,10 @@ final class CarrierCatalogTests: XCTestCase {
     """.utf8)
 
     /// The future catalog as a server sends it with `guidePages`, or without it (nil) as an older server does.
-    private static func catalogData(guidePages: Bool?) throws -> Data {
+    private static func catalogData(guidePages: Bool?, carrierPages: [String: Any]? = nil) throws -> Data {
         var answer = try XCTUnwrap(JSONSerialization.jsonObject(with: futureCatalogData) as? [String: Any])
         answer["guidePages"] = guidePages
+        answer["carrierPages"] = carrierPages
         return try JSONSerialization.data(withJSONObject: answer)
     }
 

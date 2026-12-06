@@ -123193,6 +123193,30 @@
                       "type": "boolean",
                       "description": "Whether the site serves its guides (/guides) and carrier pages (/carriers). A client links them only when true; a server without the field serves none."
                     },
+                    "carrierPages": {
+                      "type": "object",
+                      "description": "The carriers' pages a client links, by the carrier's id in x-carriers, served only with guidePages. A page's status section is at /carriers/{page}#statuses in English and /{language}/carriers/{page}#statuses in another of its statuses languages; the site leads the page id on to the page's own address.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                          "page",
+                          "statuses"
+                        ],
+                        "properties": {
+                          "page": {
+                            "type": "string",
+                            "description": "The page's id on the site."
+                          },
+                          "statuses": {
+                            "type": "array",
+                            "description": "The languages whose page explains the carrier's statuses.",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
                     "x-carriers": {
                       "type": "object",
                       "additionalProperties": true

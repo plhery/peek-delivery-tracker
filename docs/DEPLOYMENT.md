@@ -460,7 +460,7 @@ Off unless `GUIDE_PAGES=on`. Their texts, under `content/`, are Peek's own and n
 the code ([TRADEMARKS.md](../TRADEMARKS.md)), so only Peek's own site turns them on. Off, every
 address under `/guides` and `/carriers`, in every language, is the site's 404 page; the
 sitemap, and so IndexNow, leaves them out; no page links them; the Amazon message names no
-guide; and `/api/carriers` answers `"guidePages": false`, so the apps link none either. On, they
+guide; and `/api/carriers` answers `"guidePages": false` without `carrierPages`, so the apps link none either. On, they
 are canonical on `CANONICAL_ORIGIN`.
 
 ## Moving to another host

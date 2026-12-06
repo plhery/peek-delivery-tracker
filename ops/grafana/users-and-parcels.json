@@ -2781,13 +2781,314 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 43,
+      "title": "Outgoing emails per day",
+      "description": "Emails sent each UTC day through the SMTP service: delivery emails and sign-in codes, stacked, since both share the provider's allowance. Delivery emails skipped at a daily cap and those that failed are drawn beside them. The dashed lines are the limits: Peek's own cap counts delivery emails only, in any 24 hours (DELIVERY_EMAILS_PER_DAY, default 80); Resend's Free plan counts both kinds together per UTC day. Change the lines here when a cap or the plan changes.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 77,
+        "w": 16,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  delivery_sent as \"Delivery emails sent\",\n  sign_in_codes as \"Sign-in codes\",\n  delivery_capped as \"Delivery emails skipped at a cap\",\n  delivery_failed as \"Delivery emails failed\",\n  80 as \"Peek's cap: 80 delivery emails in 24 h\",\n  100 as \"Resend Free, if that is the plan: 100 a UTC day\"\nfrom metrics.outgoing_emails_daily\nwhere $__timeFilter(day)\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivery emails sent"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sign-in codes"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8f3bb8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivery emails skipped at a cap"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#ff9830"
+                }
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivery emails failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e02f44"
+                }
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Peek's cap: 80 delivery emails in 24 h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#ff9830"
+                }
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Resend Free, if that is the plan: 100 a UTC day"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e02f44"
+                }
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "bargauge",
+      "id": 44,
+      "title": "Outgoing emails per month",
+      "description": "Delivery emails and sign-in codes sent each UTC calendar month, this month and the two before, against 3,000: the monthly quota of Resend's Free plan, if that is the plan.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 77,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select to_char(month, 'YYYY-MM') as \"Month\", total as \"Emails\"\nfrom (\n  select date_trunc('month', day)::date as month, sum(delivery_sent + sign_in_codes)::integer as total\n  from metrics.outgoing_emails_daily\n  where day >= (date_trunc('month', now() at time zone 'UTC') - interval '2 months')::date\n  group by 1\n) as monthly\norder by month desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "max": 3000,
+          "displayName": "${__data.fields.Month}",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3987e5",
+                "value": null
+              },
+              {
+                "color": "#ff9830",
+                "value": 2400
+              },
+              {
+                "color": "#e02f44",
+                "value": 3000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [],
+          "fields": "/^Emails$/"
+        },
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "auto",
+        "sizing": "auto",
+        "minVizHeight": 16,
+        "maxVizHeight": 300
+      }
+    },
+    {
       "type": "row",
       "id": 36,
       "title": "Carrier pages",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 77,
+        "y": 85,
         "w": 24,
         "h": 1
       },
@@ -2804,7 +3105,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 78,
+        "y": 86,
         "w": 12,
         "h": 8
       },
@@ -2860,7 +3161,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 78,
+        "y": 86,
         "w": 12,
         "h": 8
       },
@@ -2894,7 +3195,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 86,
+        "y": 94,
         "w": 24,
         "h": 1
       },
@@ -2911,7 +3212,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 87,
+        "y": 95,
         "w": 14,
         "h": 9
       },

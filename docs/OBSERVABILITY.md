@@ -1468,6 +1468,11 @@ the Supabase stack's network to reach the database.
   link someone shared, or a lookup kept at sign-in. The server sets it just after adding the
   parcel; a shop's tracking link that waits for the shop to ship passes it to the parcels it
   leads to. Counted from the first parcel that says so: older parcels say nothing.
+- `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
+  emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
+  allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily
+  quota, "Outgoing emails per month" against its monthly one; their lines are written in the
+  panels, so change them with a cap or the plan.
 
 Days from before the schema existed were rebuilt from the rows stored then, so they miss
 the accounts and parcels deleted earlier, and their activity counts sign-ins and session

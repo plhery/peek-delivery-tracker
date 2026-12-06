@@ -1064,6 +1064,41 @@ describe('withEventPlaces', () => {
       .toMatchObject({ id: 'accepted-copy', stage: 'in_transit' });
   });
 
+  it('serves the next carrier\'s acceptance after another carrier\'s scan in transit in transit, so the headline is the hand-over', () => {
+    const scan = (id: string, source: string, occurredAt: string, stage = 'in_transit', extra: Record<string, unknown> = {}) => ({
+      ...event(id, null, occurredAt), stage, description: `Fixture ${id}`, provider_event_id: `${source}:${id}`, ...extra,
+    });
+    const serve = (rows: Record<string, unknown>[]) => {
+      const served = (withEventPlaces({
+        id: 'parcel', carrier: 'packeta', carrier_data: { original_carrier: 'packeta', active_tracking_carrier: 'hermes-de' },
+        tracking_events: rows,
+      }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+      const events: TrackingEvent[] = served.map((event) => ({
+        id: String(event.id), parcelId: 'parcel', stage: event.stage as Stage, description: String(event.description),
+        occurredAt: String(event.occurred_at), ...(typeof event.relay_of === 'string' ? { relayOf: event.relay_of } : {}),
+      }));
+      return { stages: Object.fromEntries(served.map(({ id, stage }) => [id, stage])), current: currentEvent(events)?.id };
+    };
+    const announced = scan('announced', 'hermes-de', '2026-12-02T21:23:42Z', 'registered');
+    const depot = scan('depot', 'packeta', '2026-12-04T00:56:47Z');
+    const taken = scan('taken', 'hermes-de', '2026-12-04T12:06:59Z', 'accepted');
+    // Hermes takes over the parcel Packeta carried: the hand-over on the way, the headline until Hermes scans again.
+    expect(serve([scan('posted', 'packeta', '2026-12-02T21:23:02Z', 'accepted'), announced, depot, taken])).toEqual({
+      stages: { posted: 'accepted', announced: 'registered', depot: 'in_transit', taken: 'in_transit' }, current: 'taken',
+    });
+    expect(serve([depot, taken, scan('round', 'hermes-de', '2026-12-05T10:17:02Z', 'out_for_delivery')]).stages.taken).toBe('in_transit');
+    // Not after customs, whose stage the parcel keeps, nor after a universal provider's row, which may tell Hermes's
+    // own scans, nor after Hermes's own scan on the way: that acceptance only tells again what came before.
+    expect(serve([scan('customs', 'packeta', '2026-12-04T00:56:47Z', 'customs'), taken])).toEqual({
+      stages: { customs: 'customs', taken: 'accepted' }, current: 'customs',
+    });
+    expect(serve([scan('told', 'unknown', '2026-12-04T00:56:47Z', 'in_transit', { universal_provider: 'ParcelsApp' }), taken]))
+      .toEqual({ stages: { told: 'in_transit', taken: 'accepted' }, current: 'told' });
+    expect(serve([depot, scan('own', 'hermes-de', '2026-12-04T08:00:00Z'), taken])).toEqual({
+      stages: { depot: 'in_transit', own: 'in_transit', taken: 'accepted' }, current: 'own',
+    });
+  });
+
   it('serves an earlier carrier\'s copy telling a scan\'s second and stage in no word beyond the scan\'s words and place in the scan\'s words', () => {
     const scan = (id: string, source: string, occurredAt: string, location: string | null, description: string, stage = 'in_transit') => ({
       ...event(id, location, occurredAt), stage, description, provider_event_id: `${source}:${id}`,

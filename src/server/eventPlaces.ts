@@ -504,6 +504,35 @@ function relayLeads(events: readonly JsonObject[], relays: Map<string, string>, 
   return shown;
 }
 
+/** The stages before a parcel moves: a scan in one after another carrier's scan in transit is no step of its own. */
+const BEFORE_MOVING: ReadonlySet<unknown> = new Set(['pending', 'registered', 'accepted']);
+
+/**
+ * The acceptances served in transit: a carrier taking over a parcel another named carrier was carrying, its first scan
+ * past an announcement, after that carrier's scan in transit on a step of its own (PostNord's acceptance after JS
+ * Express's scans on the way, Hermes's after Packeta's). It is the hand-over on the way, as the scraper reads a
+ * provider's later acceptance; in its own stage the apps would headline the older scan before it until the new
+ * carrier scanned again. Not after a universal provider's row, which may tell the same carrier's scans, nor after
+ * customs, whose stage the parcel keeps, nor a row shown under another (`under`).
+ */
+function handedOverAcceptances(events: readonly JsonObject[], under: ReadonlySet<string>): Set<string> {
+  const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
+  const named = (source: string) => !['', 'app', 'unknown'].includes(source);
+  const listed = events.filter((event) => !under.has(String(event.id)) && event.stage !== 'pending' && sourceOf(event) !== 'app')
+    .sort(newestFirst);
+  const handed = new Set<string>();
+  listed.forEach((event, index) => {
+    const source = sourceOf(event);
+    if (event.stage !== 'accepted' || !named(source) || !Number.isFinite(time(event))) return;
+    if (events.some((other) => sourceOf(other) === source && !BEFORE_MOVING.has(other.stage) && time(other) < time(event))) return;
+    const before = listed.slice(index + 1).find((other) => !BEFORE_MOVING.has(other.stage));
+    if (before?.stage === 'in_transit' && time(before) < time(event) && named(sourceOf(before)) && sourceOf(before) !== source) {
+      handed.add(String(event.id));
+    }
+  });
+  return handed;
+}
+
 /**
  * Each notice in the stage of its scan before it, with the row it is shown under (stageNotices.ts): that scan, or the
  * row the scan itself is shown under as a copy (`relays`) or a carrier's repeat. A row of a relay pair is no notice,
@@ -799,9 +828,11 @@ function placedEvents(row: JsonObject): JsonObject {
     return other && sameWords(own, other) && own.description !== other.description
       ? { ...own, description: other.description } : own;
   };
+  const handed = handedOverAcceptances(events, new Set([...relays.keys(), ...notices.keys(), ...repeats.keys()]));
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
-    return served(spelt(event, relayOf ? byId.get(relayOf) : undefined),
+    const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
+    return served(spelt(staged, relayOf ? byId.get(relayOf) : undefined),
       relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)));
   };
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};

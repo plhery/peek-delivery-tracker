@@ -1297,6 +1297,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
   acceptance at its second (not a minute's first) and place, both rows naming a place, is served in
   the acceptance's words (YunExpress tells GOFO France's acceptance at its sorting centre as an
   arrival there); other such copies keep their own words.
+  A carrier's acceptance on a step of its own, its first scan past an announcement, after another
+  named carrier's scan in transit is served in transit: the hand-over on the way, as the scraper
+  reads a provider's later acceptance, so the apps headline it rather than the older scan until the
+  new carrier scans again (PostNord's acceptance after JS Express's scans on the way). Not after a
+  universal provider's row or customs ([`eventPlaces.ts`](../src/server/eventPlaces.ts)).
   The rows stay as stored.
   A parcel's card
   reads the other row as its status, whichever is newer. Of a pair, the row

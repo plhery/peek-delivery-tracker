@@ -70,8 +70,13 @@ import { onKeepOutcome, type KeepOutcome } from './peek/pending';
 import type { CarrierId, ParcelWithEvents } from './types';
 import { usePassportNews } from './components/passport/news';
 import { ShopWaitCards } from './components/shopLink/ShopWaitCards';
+import { ShopWaitPage } from './components/shopLink/ShopWaitPage';
 import { useShopWaits } from './components/shopLink/useShopWaits';
 import { OrderCards } from './components/orders/OrderCards';
+import { OrderPage } from './components/orders/OrderPage';
+import { numberAsItStands } from './lib/numberAsItStands';
+import { usePageStep } from './lib/pageStep';
+import { deviceRegion } from './lib/postcodeExample';
 import { useParcelOrders } from './components/orders/useParcelOrders';
 import { keepOrder } from './lib/parcelOrdersApi';
 import type { ApiParcelOrder } from './generated/apiContract';
@@ -153,8 +158,18 @@ export default function App({
   } = useParcels();
   const shopWaits = useShopWaits(mode, apiAuth, () => void refresh());
   const parcelOrders = useParcelOrders(mode, apiAuth);
-  // The order Add gives its number to, when it was opened from the order's card.
-  const [numberFor, setNumberFor] = useState<ApiParcelOrder | null>(null);
+  // The order or the wait for a shop whose page is open, out of its card.
+  const [cardPage, openCardPage, closeCardPage] = usePageStep<
+    { kind: 'order'; id: string; origin: CardOrigin | null; forNumber: boolean } | { kind: 'wait'; id: string; origin: CardOrigin | null }>();
+  const openOrder = cardPage?.kind === 'order' ? parcelOrders.orders.find((order) => order.id === cardPage.id) ?? null : null;
+  const openWait = cardPage?.kind === 'wait' ? shopWaits.waits.find((wait) => wait.id === cardPage.id) ?? null : null;
+  // A page whose order became a parcel, or whose shop shipped, closes: the list shows what took its place.
+  const cardPageGone = Boolean(cardPage) && !openOrder && !openWait;
+  useEffect(() => {
+    if (cardPageGone) closeCardPage();
+  }, [cardPageGone, closeCardPage]);
+  // The order Add gives its number to, with what its page's field held: Add has something to ask about it first.
+  const [numberFor, setNumberFor] = useState<{ order: ApiParcelOrder; text: string } | null>(null);
   // What the passport earned that this device has not shown: a line on the delivered card and a dot on the tab. An
   // account's passport counts once its list was read without an error, not while a first read that failed shows none.
   const passportLoaded = !loading && !error && (mode !== 'api' || readAt !== null);
@@ -530,6 +545,31 @@ export default function App({
   };
   const remainingDeliveries = [...prioritized.arrivingToday, ...prioritized.onTheWay];
   // A shop that hasn't shipped yet is still to come, as in the apps.
+  /** A parcel that was just added shows in the list, and its card celebrates. */
+  function showAdded(id: string) {
+    if (!visibleParcels.some((parcel) => parcel.id === id)) clearView();
+    setViewControlsOpen(false);
+    switchTab('deliveries');
+    setParcelBurst(id);
+  }
+
+  /**
+   * The number an order's page was given: one Add would save as it stands is added at once, and the order becomes its
+   * parcel; for anything else Add's sheet opens over the page, with the text. A refusal is thrown for the page to say.
+   */
+  async function addOrderNumber(order: ApiParcelOrder, text: string) {
+    const number = numberAsItStands(text, deviceRegion());
+    if (!number) {
+      setNumberFor({ order, text });
+      setAdding(true);
+      return;
+    }
+    const parcel = await addParcel({ ...number, label: order.label, orderId: order.id });
+    parcelOrders.taken(order.id);
+    closeCardPage();
+    showAdded(parcel.id);
+  }
+
   const allArrived = !hasCustomView && listed.length > 0 && shopWaits.waits.length === 0 && parcelOrders.orders.length === 0
     && listed.every((parcel) => isDelivered(parcel.events));
   const onTheWayCards = remainingDeliveries.length > 0 ? (
@@ -712,9 +752,13 @@ export default function App({
           </section>
         )}
         {!loading && onTheWayCards}
-        {!loading && <ShopWaitCards waits={shopWaits.waits} onRemove={(id) => void shopWaits.remove(id)} />}
-        {!loading && <OrderCards orders={parcelOrders.orders} onChange={parcelOrders.change} onRemove={(id) => void parcelOrders.remove(id)}
-          onAddNumber={(order) => { setNumberFor(order); setAdding(true); }} />}
+        {/* The parcels still awaited share one grid: those a shop has yet to ship, then the orders without a number. */}
+        {!loading && (shopWaits.waits.length > 0 || parcelOrders.orders.length > 0) && <div className="parcel-grid parcel-awaited">
+          <ShopWaitCards waits={shopWaits.waits}
+            onOpen={(wait, card) => openCardPage({ kind: 'wait', id: wait.id, origin: captureCardOrigin(card) })} />
+          <OrderCards orders={parcelOrders.orders}
+            onOpen={(order, card, forNumber) => openCardPage({ kind: 'order', id: order.id, origin: captureCardOrigin(card), forNumber })} />
+        </div>}
         {!loading && !error && allArrived && (
           <div className="delivery-arrived">
             <Icon name="check" />
@@ -814,18 +858,20 @@ export default function App({
             setNumberFor(null);
           }}
           onAdded={(id) => {
-            if (!visibleParcels.some((parcel) => parcel.id === id)) clearView();
-            setViewControlsOpen(false);
-            switchTab('deliveries');
-            setParcelBurst(id);
+            // The order whose number this was is the parcel now: its card and its page go.
+            if (numberFor) {
+              parcelOrders.taken(numberFor.order.id);
+              closeCardPage();
+            }
+            showAdded(id);
           }}
           onOpenParcel={(parcelId) => openParcelDetail(parcelId)}
           postcodes={givenPostcodes}
           usedCarriers={usedCarriers}
           initialLabel={shared && 'input' in shared ? shared.input.label : undefined}
-          initialTrackingInput={shared && 'input' in shared ? shared.input.trackingInput : undefined}
+          initialTrackingInput={numberFor ? numberFor.text : shared && 'input' in shared ? shared.input.trackingInput : undefined}
           shareError={shared && 'failure' in shared ? t(SHARE_FAILURE_MESSAGES[shared.failure]) : undefined}
-          order={numberFor ?? undefined}
+          order={numberFor?.order}
           onKeepOrder={mode === 'api' && apiAuth && !shared ? async (label) => { await keepOrder(label, apiAuth); } : undefined}
         />
       )}
@@ -835,7 +881,7 @@ export default function App({
           key={apiAuth.userId}
           apiAuth={apiAuth}
           eligible={tab === 'deliveries' && parcels.length > 0 && !loading && !error
-            && !authenticationRequired && !adding && !openParcelId && !parcelBurst
+            && !authenticationRequired && !adding && !openParcelId && !cardPage && !parcelBurst
             && !undoParcel && !refreshNotice}
         />
       )}
@@ -875,6 +921,38 @@ export default function App({
           onRestore={(p) => handleRestore(p)}
           onArchive={(p) => handleArchive(p)}
           onDelete={(p) => handleDelete(p)}
+        />
+      )}
+
+      {cardPage?.kind === 'order' && openOrder && (
+        <OrderPage
+          key={openOrder.id}
+          order={openOrder}
+          origin={cardPage.origin}
+          forNumber={cardPage.forNumber}
+          busy={adding}
+          onClose={closeCardPage}
+          onRename={(label) => parcelOrders.change(openOrder.id, { label })}
+          onSaveNote={(note, keepalive) => parcelOrders.change(openOrder.id, { note }, keepalive)}
+          onRemove={() => {
+            void parcelOrders.remove(openOrder.id);
+            closeCardPage();
+          }}
+          onAddNumber={(text) => addOrderNumber(openOrder, text)}
+          onOpenParcel={(parcelId) => openParcelDetail(parcelId)}
+        />
+      )}
+
+      {cardPage?.kind === 'wait' && openWait && (
+        <ShopWaitPage
+          key={openWait.id}
+          wait={openWait}
+          origin={cardPage.origin}
+          onClose={closeCardPage}
+          onRemove={() => {
+            void shopWaits.remove(openWait.id);
+            closeCardPage();
+          }}
         />
       )}
 

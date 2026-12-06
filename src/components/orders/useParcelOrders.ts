@@ -42,12 +42,17 @@ export function useParcelOrders(mode: string, auth: ApiAuth | undefined) {
     }
   }, [mode, auth, read]);
 
-  /** Renames an order or changes its note; a refusal is thrown for the card to say. */
-  const change = useCallback(async (id: string, changes: { label?: string; note?: string | null }) => {
+  /** Renames an order or changes its note; a refusal is thrown for its page to say. `keepalive` as the page goes away. */
+  const change = useCallback(async (id: string, changes: { label?: string; note?: string | null }, keepalive = false) => {
     if (mode !== 'api' || !auth) return;
-    const changed = await changeOrder(id, changes, auth);
+    const changed = await changeOrder(id, changes, auth, keepalive);
     setAccount((current) => current.map((order) => order.id === id ? changed : order));
   }, [mode, auth]);
 
-  return { orders, remove, change };
+  /** The order became a parcel: its card goes at once, ahead of the next read. */
+  const taken = useCallback((id: string) => {
+    setAccount((current) => current.filter((order) => order.id !== id));
+  }, []);
+
+  return { orders, remove, change, taken };
 }

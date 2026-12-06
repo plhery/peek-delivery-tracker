@@ -1,9 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AddParcelSheet } from '../AddParcelSheet';
 import { keepShopWait, readShopLink } from '../../lib/shopWaitsApi';
-import { ShopWaitCards } from './ShopWaitCards';
+import { NO_CARRIER_STYLE, shopPlatformBrand } from '../../lib/carrierBrand';
+import { findShopWaitCard, ShopWaitCards } from './ShopWaitCards';
+import { ShopWaitPage } from './ShopWaitPage';
 import { demoShopWait } from './useShopWaits';
 import fr from '../../../shared/locales/fr.json';
 import { I18nProvider } from '../../i18n';
@@ -58,33 +60,81 @@ describe('a shop link in Add', () => {
 });
 
 describe('a wait in the list', () => {
-  it('names the shop and its platform, says until when Peek asks, and stops', async () => {
-    const onRemove = vi.fn();
+  it('stands as a parcel\'s card in its platform\'s colours, and opens its page', async () => {
+    const onOpen = vi.fn();
     const wait = demoShopWait(new Date(2026, 10, 26, 12).getTime());
-    render(<ShopWaitCards waits={[wait]} onRemove={onRemove} />);
-    expect(screen.getByText('H&M via parcelLab')).toBeInTheDocument();
-    expect(screen.getByText('Wool coat')).toBeInTheDocument();
-    expect(screen.getByText('Waiting for H&M to ship')).toBeInTheDocument();
-    expect(screen.getByText(/^Peek checks every few hours until /)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Stop waiting' }));
-    expect(onRemove).toHaveBeenCalledWith(wait.id);
+    render(<ShopWaitCards waits={[wait]} onOpen={onOpen} />);
+    const card = screen.getByRole('button', { name: 'Wool coat — Waiting for H&M to ship' });
+    expect(card).toHaveClass('parcel-card');
+    expect(within(card).getByText('parcelLab')).toBeInTheDocument();
+    const colours = shopPlatformBrand('parcellab').style as Record<string, string>;
+    expect(colours['--carrier-brand-light']).toBeTruthy();
+    expect(colours['--carrier-brand-light']).not.toBe((NO_CARRIER_STYLE as Record<string, string>)['--carrier-brand-light']);
+    expect(card.closest<HTMLElement>('[data-shop-wait]')!.style.getPropertyValue('--carrier-brand-light')).toBe(colours['--carrier-brand-light']);
+    // Until when Peek asks, and stopping, are the page's.
+    expect(screen.queryByText(/^Peek checks every few hours until /)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Stop waiting' })).not.toBeInTheDocument();
+    await userEvent.click(card);
+    expect(onOpen).toHaveBeenCalledExactlyOnceWith(wait, card);
+    expect(findShopWaitCard(wait.id)).toBe(card);
   });
 
-  it('names the demo\u2019s wait in the reader\u2019s language, as the demo\u2019s parcels, and an account\u2019s as kept', () => {
+  it('names the demo’s wait in the reader’s language, as the demo’s parcels, and an account’s as kept', () => {
     const { unmount } = render(<I18nProvider initialLocale="fr" initialMessages={fr}>
-      <ShopWaitCards waits={[demoShopWait()]} onRemove={vi.fn()} />
+      <ShopWaitCards waits={[demoShopWait()]} onOpen={vi.fn()} />
     </I18nProvider>);
     expect(screen.getByText('Manteau en laine')).toBeInTheDocument();
     unmount();
-    render(<ShopWaitCards waits={[{ ...demoShopWait(), id: 'kept' }]} onRemove={vi.fn()} />);
+    render(<ShopWaitCards waits={[{ ...demoShopWait(), id: 'kept' }]} onOpen={vi.fn()} />);
     expect(screen.getByText('Wool coat')).toBeInTheDocument();
   });
 
-  it('says plainly when 14 days passed without a parcel, and removes it', () => {
+  it('is named after its shop, then its platform, where the reader gave it no name', () => {
+    const wait = { ...demoShopWait(), id: 'kept', label: '' };
+    const { unmount } = render(<ShopWaitCards waits={[wait]} onOpen={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'H&M — Waiting for H&M to ship' })).toBeInTheDocument();
+    unmount();
+    render(<ShopWaitCards waits={[{ ...wait, shop_name: null }]} onOpen={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'parcelLab — Waiting for the shop to ship' })).toBeInTheDocument();
+  });
+
+  it('says plainly when 14 days passed without a parcel', () => {
     const wait = { ...demoShopWait(), expired_at: new Date().toISOString(), shop_name: null };
-    render(<ShopWaitCards waits={[wait]} onRemove={vi.fn()} />);
+    render(<ShopWaitCards waits={[wait]} onOpen={vi.fn()} />);
     expect(screen.getByText('The shop named no parcel in 14 days')).toBeInTheDocument();
-    expect(screen.getByText('Via parcelLab')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
+  });
+});
+
+describe('a wait\'s page', () => {
+  it('says who is waited for and until when Peek asks, and stops the wait', async () => {
+    const onRemove = vi.fn();
+    const onClose = vi.fn();
+    const wait = demoShopWait(new Date(2026, 10, 26, 12).getTime());
+    const user = userEvent.setup();
+    render(<ShopWaitPage wait={wait} origin={null} onClose={onClose} onRemove={onRemove} />);
+    const page = screen.getByRole('dialog', { name: 'Wool coat' });
+    expect(within(page).getByRole('heading', { level: 1, name: 'Wool coat' })).toBeInTheDocument();
+    expect(within(page).getByText('parcelLab')).toBeInTheDocument();
+    expect(within(page).getByText('From H&M')).toBeInTheDocument();
+    expect(within(page).getByText('Waiting for H&M to ship')).toBeInTheDocument();
+    expect(within(page).getByText(/^Peek checks every few hours until .*9 Dec/)).toBeInTheDocument();
+    // The shop's link stays on the server: the page shows none.
+    expect(within(page).queryByRole('link')).not.toBeInTheDocument();
+    await user.click(within(page).getAllByRole('button', { name: 'Stop waiting' })[0]);
+    await user.click(within(page).getAllByRole('button', { name: 'Stop waiting' })[1]);
+    expect(onRemove).toHaveBeenCalledTimes(2);
+    await user.click(within(page).getByRole('button', { name: 'Back' }));
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  });
+
+  it('says Peek stopped checking once 14 days passed, and offers to remove it', () => {
+    const wait = { ...demoShopWait(), id: 'kept', expired_at: new Date().toISOString(), shop_name: null };
+    render(<ShopWaitPage wait={wait} origin={null} onClose={vi.fn()} onRemove={vi.fn()} />);
+    const page = screen.getByRole('dialog', { name: 'Wool coat' });
+    expect(within(page).getByText('The shop named no parcel in 14 days')).toBeInTheDocument();
+    expect(within(page).getByText('Peek stopped checking. Add the tracking number when the shop sends it.')).toBeInTheDocument();
+    expect(within(page).queryByText(/^From /)).not.toBeInTheDocument();
+    expect(within(page).getAllByRole('button', { name: 'Remove' })).toHaveLength(2);
+    expect(within(page).queryByRole('button', { name: 'Stop waiting' })).not.toBeInTheDocument();
   });
 });

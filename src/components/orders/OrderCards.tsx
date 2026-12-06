@@ -1,92 +1,55 @@
-import { useState, type FormEvent } from 'react';
+import { useRef } from 'react';
 import type { ApiParcelOrder } from '../../generated/apiContract';
 import { useI18n } from '../../i18n';
-import { userErrorMessage } from '../../lib/userMessages';
+import { NO_CARRIER_STYLE } from '../../lib/carrierBrand';
+import { AwaitedMark } from '../CarrierMark';
 import { Icon } from '../Icon';
+import { NameWithMark } from '../note/NoteMark';
+
+/** Opens an order's page out of its card; `forNumber` when "Add number" was pressed, and the field takes the keyboard. */
+export type OpenOrder = (order: ApiParcelOrder, card: HTMLElement, forNumber: boolean) => void;
 
 /**
  * The orders the reader keeps before they have a tracking number: a card each, under the parcels on their way, drawn
- * like a parcel still to come. It says calmly that it waits for a number and offers to add it, which turns the order
- * into a parcel with its title and note; Edit renames it, changes its note or removes it.
+ * as a parcel's card is, with a truck still to come where a carrier's mark stands and "Add number" where a parcel shows
+ * its date. Pressing a card opens the order's page (OrderPage.tsx).
  */
-export function OrderCards({ orders, onAddNumber, onChange, onRemove }: {
-  orders: readonly ApiParcelOrder[];
-  onAddNumber: (order: ApiParcelOrder) => void;
-  onChange: (id: string, changes: { label: string; note: string | null }) => Promise<void>;
-  onRemove: (id: string) => void;
-}) {
+export function OrderCards({ orders, onOpen }: { orders: readonly ApiParcelOrder[]; onOpen: OpenOrder }) {
   if (!orders.length) return null;
   return <div className="parcel-grid parcel-orders">
-    {orders.map((order) => <OrderCard key={order.id} order={order} onAddNumber={onAddNumber} onChange={onChange} onRemove={onRemove} />)}
+    {orders.map((order) => <OrderCard key={order.id} order={order} onOpen={onOpen} />)}
   </div>;
 }
 
-/** One order's card; a visitor's list on the front door draws its own orders with it. */
-export function OrderCard({ order, onAddNumber, onChange, onRemove }: {
-  order: ApiParcelOrder;
-  onAddNumber: (order: ApiParcelOrder) => void;
-  onChange: (id: string, changes: { label: string; note: string | null }) => Promise<void>;
-  onRemove: (id: string) => void;
-}) {
+/** One order's card; on the front door (`door`), a visitor's list draws its own orders with it, as its parcels' cards are. */
+export function OrderCard({ order, onOpen, door = false }: { order: ApiParcelOrder; onOpen: OpenOrder; door?: boolean }) {
   const { t } = useI18n();
-  const [editing, setEditing] = useState(false);
-  const [label, setLabel] = useState(order.label);
-  const [note, setNote] = useState(order.note ?? '');
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  function edit() {
-    setLabel(order.label);
-    setNote(order.note ?? '');
-    setError(null);
-    setEditing(true);
-  }
-
-  async function save(event: FormEvent) {
-    event.preventDefault();
-    if (!label.trim() || saving) return;
-    setSaving(true);
-    setError(null);
-    try {
-      await onChange(order.id, { label: label.trim(), note: note.trim() ? note : null });
-      setEditing(false);
-    } catch (failure) {
-      setError(userErrorMessage(failure, t));
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  if (editing) {
-    return <form className="parcel-card order-card order-card--editing" data-order={order.id} onSubmit={(event) => void save(event)}>
-      <label className="field">
-        <span className="field__label">{t('design.parcelTitle')}</span>
-        <input className="field__input" type="text" value={label} maxLength={80} required autoFocus
-          onChange={(event) => setLabel(event.target.value)} />
-      </label>
-      <label className="field">
-        <span className="field__label">{t('order.note')} <small>{t('add.optional')}</small></span>
-        <textarea className="field__input order-card__note-input" value={note} maxLength={1000} rows={2}
-          onChange={(event) => setNote(event.target.value)} />
-      </label>
-      {error && <p className="sheet__error" role="alert">{error}</p>}
-      <span className="order-card__actions">
-        <button type="button" className="order-card__action order-card__action--quiet" onClick={() => onRemove(order.id)}>{t('order.remove')}</button>
-        <span className="order-card__end">
-          <button type="button" className="order-card__action order-card__action--quiet" onClick={() => setEditing(false)}>{t('common.cancel')}</button>
-          <button type="submit" className="order-card__action" disabled={!label.trim() || saving}>{t('order.save')}</button>
-        </span>
-      </span>
-    </form>;
-  }
-
-  return <article className="parcel-card order-card" data-order={order.id} aria-label={order.label}>
-    <strong className="parcel-card__label">{order.label}</strong>
-    {order.note && <span className="order-card__note">{order.note}</span>}
-    <span className="order-card__state"><Icon name="hourglass" />{t('order.status')}</span>
-    <span className="order-card__actions">
-      <button type="button" className="order-card__action order-card__action--quiet" onClick={edit}>{t('order.edit')}</button>
-      <button type="button" className="order-card__action" onClick={() => onAddNumber(order)}>{t('order.addNumber')}</button>
+  const card = useRef<HTMLButtonElement>(null);
+  const noted = Boolean(order.note?.trim());
+  const spoken = noted ? `${order.label}, ${t('note.hasNote')}` : order.label;
+  const open = (forNumber: boolean) => { if (card.current) onOpen(order, card.current, forNumber); };
+  // The card is one button, and "Add number" a second one over it: a button cannot hold another.
+  const face = <>
+    <button ref={card} type="button" className="order-card__open" aria-label={t('parcel.aria', { name: spoken, status: t('order.status') })}
+      onClick={() => open(false)} />
+    <span className={door ? 'door-parcel__top' : 'parcel-card__top'}>
+      <AwaitedMark name={t('order.mark')} />
+      <button type="button" className="order-card__add" aria-label={t('order.addNumber')} onClick={() => open(true)}>
+        <Icon name="plus" />{t('order.addShort')}
+      </button>
     </span>
-  </article>;
+    <strong className={door ? undefined : 'parcel-card__label'}>{noted ? <NameWithMark name={order.label} /> : order.label}</strong>
+    <span className={door ? 'door-parcel__state' : 'parcel-card__state'}>{t('order.status')}</span>
+  </>;
+  if (door) return <div className="door-parcel order-card order-card__face" data-order={order.id} style={NO_CARRIER_STYLE}>{face}</div>;
+  return <div className="parcel-card-swipe order-card" data-order={order.id} style={NO_CARRIER_STYLE}>
+    <div className="parcel-card-swipe__clip">
+      <div className="parcel-card order-card__face">{face}</div>
+    </div>
+  </div>;
+}
+
+/** The card an order's page goes back into. */
+export function findOrderCard(id: string): HTMLElement | null {
+  return document.querySelector<HTMLElement>(`[data-order="${CSS.escape(id)}"] .order-card__open`);
 }

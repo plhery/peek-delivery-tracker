@@ -2959,3 +2959,12 @@ and [`truck.json`](truck.json).
 | `doordash` | DoorDash's dash mark in white on red | [about.doordash.com](https://about.doordash.com/en-us) — the header's dash mark SVG: a broad band entering with a slanted end at the upper left and curling round to the right and back into a shorter slanted end at the lower left, together a D; the decal draws that path in white, 13 wide, as the body takes the mark's red, and the DOORDASH wordmark is left out |
 | `ysd-post` | YSD in white single-stroke capitals on navy | [ysdpost.com](https://www.ysdpost.com/web/img/ysdlogo.jpeg) — the logo: YSD in heavy blue capitals, the Y's left arm a yellow plane, beside 优时达 over Ysdpost; the body takes the site's navy, YSD is set in white in the app's capitals with a heavier stroke, and the plane, 优时达 and Ysdpost are left out |
 | `jingshengxin` | A white hexagon on its point with JS cut out of it, on blue | [jsxguoji.com](https://www.jsxguoji.com/static/upload/2025/10/22/202510222484.png) — the logo: a hexagon standing on its point, shaded from light blue to navy, with J and S cut out of it, beside 景盛鑫国际供应链 over Shenzhen Jingshengxin International Supply Chain Co., Ltd; the hexagon is drawn in white with JS cut out of it in the app's capitals, so the body's blue shows through, and the names are left out |
+
+## Shop platforms
+
+A shop platform that holds an order before a carrier does is drawn as a carrier, from
+[`platforms.json`](platforms.json).
+
+| Platform | Colour | Decal |
+| --- | --- | --- |
+| `parcellab` | [github.com/parcelLab](https://github.com/parcelLab.png) — its organisation's avatar: flat navy #000c41 (185,826 of 211,600 pixels) behind the white monogram | White hexagon holding a cube, on navy — the avatar's monogram is an L beside a P drawn as a hexagon on its point with a cube inside; the hexagon and its cube are drawn alone, the L and the P's stem left out |

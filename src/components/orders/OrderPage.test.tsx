@@ -1,0 +1,170 @@
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ApiParcelOrder } from '../../generated/apiContract';
+import { ParcelAlreadyExistsError } from '../../types';
+import { OrderPage } from './OrderPage';
+
+const order: ApiParcelOrder = { id: '57000000-0000-4000-a000-000000000001', label: 'Shoes from the shop', note: null, created_at: '2026-12-05T10:00:00Z' };
+// A made-up number with a valid check digit.
+const NUMBER = 'RR123436785FI';
+
+/** The page over an order kept as its owner would keep it. */
+function open(values: Partial<ApiParcelOrder> = {}, props: Partial<Parameters<typeof OrderPage>[0]> = {}) {
+  const handlers = {
+    onClose: vi.fn(),
+    onRename: vi.fn<(label: string) => Promise<void>>(async () => {}),
+    onSaveNote: vi.fn<(note: string | null, keepalive?: boolean) => Promise<void>>(async () => {}),
+    onRemove: vi.fn(),
+    onAddNumber: vi.fn<(text: string) => Promise<void>>(async () => {}),
+    onOpenParcel: vi.fn(),
+  };
+  function Page() {
+    const [shown, setShown] = useState<ApiParcelOrder>({ ...order, ...values });
+    return <OrderPage order={shown} origin={null} {...handlers} {...props}
+      onRename={async (label) => { await handlers.onRename(label); setShown((current) => ({ ...current, label })); }}
+      onSaveNote={async (note, keepalive) => { await handlers.onSaveNote(note, keepalive); setShown((current) => ({ ...current, note })); }} />;
+  }
+  const user = userEvent.setup();
+  render(<Page />);
+  const page = screen.getByRole('dialog', { name: values.label ?? order.label });
+  return { ...handlers, user, page, field: within(page).getByRole('textbox', { name: 'Tracking number' }) };
+}
+
+const menuItems = () => within(document.querySelector<HTMLElement>('.detail__actions-menu > div')!).getAllByRole('button').map((button) => button.textContent);
+
+afterEach(() => { vi.restoreAllMocks(); });
+
+describe('an order’s page', () => {
+  it('is a parcel’s page whose tracking number is still a field', () => {
+    const { page, field } = open();
+    expect(within(page).getByText('Order details')).toBeInTheDocument();
+    expect(within(page).getByRole('heading', { level: 1, name: 'Shoes from the shop' })).toBeInTheDocument();
+    expect(within(page).getByText('Waiting for a tracking number')).toBeInTheDocument();
+    expect(page.querySelector('.detail__hero .carrier-mark__truck--awaited')).not.toBeNull();
+    expect(field).toHaveAttribute('placeholder', 'Paste it when the shop sends it');
+    expect(within(page).getByRole('button', { name: 'Paste' })).toBeInTheDocument();
+    expect(within(page).queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
+    expect(within(page).getByText(/^Added .*5 Dec/)).toBeInTheDocument();
+    expect(menuItems()).toEqual(['Edit name', 'Add a note', 'Remove from my list']);
+    expect(page.textContent).not.toMatch(/unknown|error|fail/i);
+  });
+
+  it('gives its field the keyboard when the card’s "Add number" opened it, and not otherwise', () => {
+    expect(open().field).not.toHaveFocus();
+    cleanup();
+    expect(open({}, { forNumber: true }).field).toHaveFocus();
+  });
+
+  it('pastes the clipboard into the field, then adds what it holds', async () => {
+    const { user, page, field, onAddNumber } = open();
+    let added!: () => void;
+    onAddNumber.mockImplementation(() => new Promise<void>((resolve) => { added = resolve; }));
+    vi.spyOn(navigator.clipboard, 'readText').mockResolvedValueOnce(`  Your parcel is on its way:\n${NUMBER}\n`);
+    await user.click(within(page).getByRole('button', { name: 'Paste' }));
+    // The field is one line: a pasted message keeps its words.
+    await waitFor(() => expect(field).toHaveValue(`Your parcel is on its way: ${NUMBER}`));
+    expect(within(page).queryByRole('button', { name: 'Paste' })).not.toBeInTheDocument();
+    await user.click(within(page).getByRole('button', { name: 'Add' }));
+    expect(onAddNumber).toHaveBeenCalledExactlyOnceWith(`Your parcel is on its way: ${NUMBER}`);
+    const adding = within(page).getByRole('button', { name: 'Adding…' });
+    expect(adding).toBeDisabled();
+    expect(field).toHaveAttribute('readonly');
+    added();
+    await waitFor(() => expect(within(page).getByRole('button', { name: 'Add' })).toBeEnabled());
+  });
+
+  it('adds a typed number on Enter, and nothing while the field holds only spaces', async () => {
+    const { user, field, onAddNumber } = open();
+    await user.type(field, '   {Enter}');
+    expect(onAddNumber).not.toHaveBeenCalled();
+    await user.clear(field);
+    await user.type(field, ` ${NUMBER} {Enter}`);
+    expect(onAddNumber).toHaveBeenCalledExactlyOnceWith(NUMBER);
+  });
+
+  it('says under the field why a number was refused, until the field changes', async () => {
+    const { user, page, field, onAddNumber } = open();
+    onAddNumber.mockRejectedValueOnce(new Error('The server answered 500'));
+    await user.type(field, `${NUMBER}{Enter}`);
+    const alert = await within(page).findByRole('alert');
+    expect(alert).toHaveTextContent('Couldn’t add this parcel. Check the details and try again.');
+    expect(field).toHaveAccessibleDescription('Couldn’t add this parcel. Check the details and try again.');
+    expect(field).toHaveValue(NUMBER);
+    await user.type(field, '1');
+    expect(within(page).queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('opens the parcel that already follows the number', async () => {
+    const { user, page, field, onAddNumber, onOpenParcel } = open();
+    onAddNumber.mockRejectedValueOnce(new ParcelAlreadyExistsError('Already tracked', 'parcel-7'));
+    await user.type(field, `${NUMBER}{Enter}`);
+    expect(await within(page).findByRole('alert')).toHaveTextContent('You’re already tracking this parcel.');
+    await user.click(within(page).getByRole('button', { name: 'Open the existing parcel' }));
+    expect(onOpenParcel).toHaveBeenCalledExactlyOnceWith('parcel-7');
+  });
+
+  it('says when the clipboard could not be read or was empty', async () => {
+    const { user, page, field } = open();
+    const read = vi.spyOn(navigator.clipboard, 'readText').mockRejectedValueOnce(new DOMException('denied', 'NotAllowedError'));
+    await user.click(within(page).getByRole('button', { name: 'Paste' }));
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t paste. Copy the tracking number and try again.');
+    read.mockResolvedValueOnce('  ');
+    await user.click(within(page).getByRole('button', { name: 'Paste' }));
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t paste.');
+    expect(field).toHaveValue('');
+  });
+
+  it('is renamed by pressing its name or from the menu, and says a refusal under the name', async () => {
+    const { user, page, onRename } = open();
+    await user.click(within(page).getByRole('button', { name: 'Shoes from the shop' }));
+    const name = within(page).getByRole('textbox', { name: 'Name' });
+    expect(name).toHaveValue('Shoes from the shop');
+    await user.clear(name);
+    expect(within(page).getByRole('button', { name: 'Save name' })).toBeDisabled();
+    await user.type(name, ' Boots ');
+    onRename.mockRejectedValueOnce(new Error('The server answered 500'));
+    await user.click(within(page).getByRole('button', { name: 'Save name' }));
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t save the name. Try again.');
+    await user.click(within(page).getByRole('button', { name: 'Save name' }));
+    await waitFor(() => expect(within(page).getByRole('heading', { level: 1, name: 'Boots' })).toBeInTheDocument());
+    expect(onRename).toHaveBeenLastCalledWith('Boots');
+
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Edit name' }));
+    expect(within(page).getByRole('textbox', { name: 'Name' })).toHaveValue('Boots');
+    // The same name saves nothing.
+    await user.click(within(page).getByRole('button', { name: 'Save name' }));
+    expect(onRename).toHaveBeenCalledTimes(2);
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Edit name' }));
+    await user.click(within(page).getByRole('button', { name: 'Cancel' }));
+    expect(within(page).queryByRole('textbox', { name: 'Name' })).not.toBeInTheDocument();
+  });
+
+  it('keeps a note of words alone, said to be kept in the browser where no account holds it', async () => {
+    const { user, page, onSaveNote } = open({}, { lock: 'note.guestWeb' });
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Add a note' }));
+    const sheet = screen.getByRole('dialog', { name: 'Your note' });
+    expect(within(sheet).getByText(/Kept in this browser only/)).toBeInTheDocument();
+    // An order keeps no files.
+    expect(within(sheet).queryByRole('button', { name: 'Add a photo or file' })).not.toBeInTheDocument();
+    await user.type(within(sheet).getByRole('textbox', { name: 'Note for Shoes from the shop' }), 'Order 4471');
+    await user.click(within(sheet).getByRole('button', { name: 'Save note' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Your note' })).toBeNull());
+    expect(onSaveNote).toHaveBeenCalledWith('Order 4471', undefined);
+    expect(within(page).getByRole('region', { name: 'Your note' })).toHaveTextContent('Order 4471');
+    expect(menuItems()).toEqual(['Edit name', 'Edit note', 'Remove from my list']);
+  });
+
+  it('is removed from the menu, and closed by Back', async () => {
+    const { user, page, onRemove, onClose } = open();
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Remove from my list' }));
+    expect(onRemove).toHaveBeenCalledOnce();
+    await user.click(within(page).getByRole('button', { name: 'Back' }));
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  });
+});

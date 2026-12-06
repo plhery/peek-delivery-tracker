@@ -406,12 +406,8 @@ export function AddParcelSheet({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (keepingOrder && onKeepOrder) {
-      if (saving) return;
-      if (!label.trim()) {
-        setError(t('order.needsName'));
-        trackingInput.current?.focus();
-        return;
-      }
+      // With neither a number nor a name there is nothing to add: the button is off, and Enter does nothing.
+      if (saving || !label.trim()) return;
       setSaving(true);
       setError(null);
       try {
@@ -509,7 +505,8 @@ export function AddParcelSheet({
             <div className="add-parcel-tracking">
               <div className="field">
                 <div className="field__label">
-                  <label htmlFor="add-parcel-tracking">{t('add.tracking')}</label>
+                  {/* An account can add a parcel by its name alone, before the shop sends its number. */}
+                  <label htmlFor="add-parcel-tracking">{t('add.tracking')}{onKeepOrder && !order && <> <small>{t('add.optional')}</small></>}</label>
                   <button
                     type="button"
                     className="field__inline-action"
@@ -534,7 +531,6 @@ export function AddParcelSheet({
                   onChange={(e) => {
                     setTrackingInputValue(e.target.value);
                     setPasteError(null);
-                    // A number given answers "a number or a name".
                     if (keepingOrder) setError(null);
                     if (pastingTrackingInput.current) {
                       setSettledTrackingInput(e.target.value);
@@ -728,14 +724,12 @@ export function AddParcelSheet({
                 type="text"
                 value={label}
                 placeholder={t('add.contentsPlaceholder')}
-                aria-describedby={keepingOrder ? 'add-parcel-order-hint' : undefined}
                 onChange={(e) => {
                   setLabel(e.target.value);
                   if (keepingOrder) setError(null);
                 }}
                 maxLength={80}
               />
-              {keepingOrder && <small className="field__help" id="add-parcel-order-hint">{t('order.hint')}</small>}
             </div>
             {error && (
               <p className="sheet__error" role="alert">
@@ -768,17 +762,16 @@ export function AddParcelSheet({
             <button
               type="submit"
               className="button button--primary"
-              disabled={keepingOrder || waitForShop ? saving : (
+              disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : (
                 !trackingNumber
                 || accountRequired || pickupCode || placeholder || lookingUp || requiresCarrierConfirmation
                 || !requirementsSatisfied
                 || saving
               )}
             >
-              {keepingOrder && label.trim() ? t('order.keep')
-                : waitForShop
-                  ? (shopLink.shop ? t('shopLink.wait', { shop: shopLink.shop }) : t('shopLink.wait.unnamed'))
-                  : saving ? t('add.adding') : order ? t('order.addNumber') : t('app.addParcel')}
+              {waitForShop
+                ? (shopLink.shop ? t('shopLink.wait', { shop: shopLink.shop }) : t('shopLink.wait.unnamed'))
+                : saving ? t('add.adding') : order ? t('order.addNumber') : t('app.addParcel')}
             </button>
           </div>
         </form>

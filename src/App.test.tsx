@@ -485,9 +485,12 @@ describe('App', () => {
     const delivered = (await repo.list()).filter(parcel => parcel.events.some(event => event.stage === 'delivered'));
     vi.spyOn(repo, 'list').mockResolvedValue(delivered);
     renderApp(repo);
-    expect(await screen.findByText('Waiting for H&M to ship')).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Wool coat — Waiting for H&M to ship' }));
     expect(screen.queryByRole('heading', { name: 'Everything has arrived.' })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Stop waiting' }));
+    // The wait's page stops it.
+    const page = screen.getByRole('dialog', { name: 'Wool coat' });
+    await user.click(within(page).getAllByRole('button', { name: 'Stop waiting' })[1]);
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Wool coat' })).not.toBeInTheDocument());
     expect(await screen.findByRole('heading', { name: 'Everything has arrived.' })).toBeInTheDocument();
     expect(window.localStorage.getItem('sdt.demo.shopWait.stopped.v1')).toBe('1');
   });

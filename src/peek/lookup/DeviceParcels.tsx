@@ -3,6 +3,10 @@ import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
 import { MaintenanceStrip } from '../../components/MaintenanceStrip';
 import { OrderCard } from '../../components/orders/OrderCards';
+import { OrderPage } from '../../components/orders/OrderPage';
+import type { ApiParcelOrder } from '../../generated/apiContract';
+import { captureCardOrigin, type CardOrigin } from '../../lib/cardTransition';
+import { usePageStep } from '../../lib/pageStep';
 import { NameWithMark } from '../../components/note/NoteMark';
 import { ListSearch, NoteMatch, SearchMarked, useListSearch, useNoteMatch } from '../../components/SearchMark';
 import { searchRanges } from '../../lib/searchMatch';
@@ -200,28 +204,22 @@ function orderFound(order: DeviceOrder, query: string): boolean {
   return searchRanges(order.name, query).length > 0 || searchRanges(order.note ?? '', query).length > 0;
 }
 
-/**
- * The orders kept on this device, on the cards an account's orders have: Edit changes them here, and Add tracking
- * number takes the door's field for the order's lookup.
- */
-function DeviceOrders({ orders, onAddNumber, className = '' }: {
+/** A device's order as the account's orders are written, for the card and the page they share. */
+const asOrder = (order: DeviceOrder): ApiParcelOrder => ({ id: order.id, label: order.name, note: order.note ?? null, created_at: order.createdAt });
+
+/** An order's page, open out of its card. */
+interface OpenDeviceOrder { id: string; origin: CardOrigin | null; forNumber: boolean }
+
+/** The orders kept on this device, on the cards an account's orders have: each opens its page. */
+function DeviceOrders({ orders, onOpen, className = '' }: {
   orders: readonly DeviceOrder[];
-  onAddNumber: (order: DeviceOrder) => void;
+  onOpen: (page: OpenDeviceOrder) => void;
   className?: string;
 }) {
   if (!orders.length) return null;
   return <ul className={`door-device__list door-orders ${className}`.trim()}>
     {orders.map((order) => <li key={order.id}>
-      <OrderCard order={{ id: order.id, label: order.name, note: order.note ?? null, created_at: order.createdAt }}
-        onAddNumber={() => onAddNumber(order)}
-        onChange={async (id, { label, note }) => {
-          changeDeviceOrder(id, { name: label, note });
-          trackAction('order-edit', 'success');
-        }}
-        onRemove={(id) => {
-          forgetDeviceOrder(id);
-          trackAction('order-remove', 'success');
-        }} />
+      <OrderCard door order={asOrder(order)} onOpen={(_, card, forNumber) => onOpen({ id: order.id, origin: captureCardOrigin(card), forNumber })} />
     </li>)}
   </ul>;
 }
@@ -252,8 +250,8 @@ function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
  */
 export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = false }: {
   onSignIn: () => void;
-  /** An order's number is to be added: the door's field looks it up for the order. */
-  onAddNumber: (order: DeviceOrder) => void;
+  /** An order's page was given its number: the door's field looks it up for the order. */
+  onAddNumber: (order: DeviceOrder, text: string) => void;
   /** The list is gone: the door takes the focus back. */
   onForgotten: () => void;
   /** A parcel's page lies over the list, and reads its parcel itself. */
@@ -263,6 +261,9 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const { account } = usePeekSession();
   const recents = useRecents();
   const orders = useDeviceOrders();
+  // The order whose page is open: it is renamed, noted and removed in this browser.
+  const [orderPage, openOrderPage, closeOrderPage, leaveOrderPage] = usePageStep<OpenDeviceOrder>();
+  const openOrder = orderPage ? orders.find((order) => order.id === orderPage.id) ?? null : null;
   const noteFiles = useAllDeviceNoteFiles();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
@@ -357,12 +358,12 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         {matches.map((recent) => <li key={recent.id}><DeviceParcel recent={recent} archived={!!recent.archivedAt} /></li>)}
       </ul></ListSearch.Provider>
       : <p className="door-message">{t('view.noResultsTitle')}</p>)}
-    {orderMatches && <DeviceOrders orders={orderMatches} onAddNumber={onAddNumber} className="door-device__found" />}
+    {orderMatches && <DeviceOrders orders={orderMatches} onOpen={openOrderPage} className="door-device__found" />}
     <ul ref={cards} className="door-device__list" hidden={!active.length || !!matches}>
       {lead && <li key={lead.id} className="door-device__lead"><LeadParcel recent={lead} arrived={arrived(lead)} /></li>}
       {active.filter((recent) => recent !== lead).map((recent) => <li key={recent.id}><DeviceParcel recent={recent} arrived={arrived(recent)} /></li>)}
     </ul>
-    {!matches && <DeviceOrders orders={orders} onAddNumber={onAddNumber} />}
+    {!matches && <DeviceOrders orders={orders} onOpen={openOrderPage} />}
     {archived.length > 0 && !matches && <ArchivedParcels archived={archived} />}
     <p className="door-aside">
       {t('door.recents.kept')}
@@ -370,5 +371,32 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
       {movable && <>{account !== 'signed-in' ? <span aria-hidden="true"> · </span> : ' '}<button type="button" className="door-link" onClick={() => { trackAction('parcels-move', 'started'); setMoving(true); }}>{t('door.recents.move')}</button></>}
     </p>
     {moving && <MoveSheet recents={recents} orders={orders} onClose={() => setMoving(false)} />}
+    {orderPage && openOrder && <OrderPage
+      key={openOrder.id}
+      order={asOrder(openOrder)}
+      origin={orderPage.origin}
+      forNumber={orderPage.forNumber}
+      lock="note.guestWeb"
+      onClose={closeOrderPage}
+      onRename={async (label) => {
+        changeDeviceOrder(openOrder.id, { name: label, note: openOrder.note ?? null });
+        trackAction('order-edit', 'success');
+      }}
+      onSaveNote={async (note) => {
+        changeDeviceOrder(openOrder.id, { name: openOrder.name, note });
+        trackAction('order-edit', 'success');
+      }}
+      onRemove={() => {
+        forgetDeviceOrder(openOrder.id);
+        trackAction('order-remove', 'success');
+        closeOrderPage();
+      }}
+      onAddNumber={async (text) => {
+        // The page goes first, and its step in the history with it: the keyboard goes back to the card as a page
+        // closes, and the lookup may open the parcel's page at once. The door's field takes the number after that.
+        await leaveOrderPage();
+        onAddNumber(openOrder, text);
+      }}
+    />}
   </section>;
 }

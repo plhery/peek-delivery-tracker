@@ -328,8 +328,6 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
 /* The orders waiting for a number follow the parcels, on the account's dashed cards. */
 .door-orders { margin-top: 8px; }
 .door-orders:first-of-type, .door-device__list[hidden] + .door-orders { margin-top: 0; }
-.door-orders .order-card { height: 100%; padding: 14px 16px; }
-.door-orders .order-card .parcel-card__label { font-size: 16px; }
 .door-archived { margin-top: 10px; }
 .door-archived > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 9px 4px; border-radius: 15px; color: var(--ink-soft); font-size: 14px; cursor: pointer; }
 .door-archived > summary::-webkit-details-marker { display: none; }

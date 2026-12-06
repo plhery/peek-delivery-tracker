@@ -5,6 +5,8 @@
 .add-parcel-sheet .sheet__form { display: flex; flex-direction: column; min-height: 0; gap: 0; }
 .add-parcel-fields { display: grid; gap: 20px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; margin: -4px; }
 .add-parcel-tracking { display: grid; gap: 10px; min-width: 0; }
+/* "Optional" stands as far from this label as from the name's. */
+.add-parcel-tracking .field__label label small { margin-left: 3px; }
 .add-parcel-sheet .field__input { border-radius: 14px; padding: 13px 14px; min-height: 50px; }
 .add-parcel-sheet .field__input--tracking { min-height: 50px; max-height: 138px; font: inherit; font-size: 16px; line-height: 22px; resize: none; background: var(--paper); border-color: var(--line); }
 .add-parcel-sheet .field__input--tracking::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

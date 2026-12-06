@@ -8,6 +8,7 @@ import {
   CARRIER_TRUCK,
   DEFAULT_CARRIER_COLOR,
   FALLBACK_BRAND_COLOR,
+  SHOP_PLATFORM_BRANDS,
   carrierBrand,
   carrierBrandFamily,
   carrierDecal,
@@ -1003,6 +1004,7 @@ describe('carrier brand', () => {
       'doordash',
       'ysd-post',
       'jingshengxin',
+      'parcellab',
     ] as const) {
       for (const shape of SOURCE_DECALS[name]) {
         if (shape.type === 'circle') {
@@ -1046,6 +1048,15 @@ describe('carrier brand', () => {
     for (const [id, decal] of Object.entries(CARRIER_DECALS)) {
       expect(CARRIER_DEFINITIONS).toHaveProperty(id);
       expect(CARRIER_LIVERIES).toHaveProperty(decal);
+    }
+  });
+
+  it('draws a shop platform as a carrier: a colour of its own and a livery the truck has', () => {
+    expect(SHOP_PLATFORM_BRANDS).toHaveProperty('parcellab');
+    for (const [id, platform] of Object.entries(SHOP_PLATFORM_BRANDS)) {
+      expect(CARRIER_DEFINITIONS).not.toHaveProperty(id);
+      expect(HEX.test(platform.color)).toBe(true);
+      expect(CARRIER_LIVERIES).toHaveProperty(platform.decal);
     }
   });
 

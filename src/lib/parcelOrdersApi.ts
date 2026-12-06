@@ -35,8 +35,8 @@ export async function keepOrder(label: string, auth: ApiAuth, note?: string): Pr
 }
 
 /** Renames an order or changes its note (null deletes it). */
-export async function changeOrder(id: string, changes: { label?: string; note?: string | null }, auth: ApiAuth): Promise<ApiParcelOrder> {
-  return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}`, auth, { method: 'PATCH', body: JSON.stringify(changes) }));
+export async function changeOrder(id: string, changes: { label?: string; note?: string | null }, auth: ApiAuth, keepalive = false): Promise<ApiParcelOrder> {
+  return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}`, auth, { method: 'PATCH', body: JSON.stringify(changes), ...(keepalive ? { keepalive } : {}) }));
 }
 
 export async function removeOrder(id: string, auth: ApiAuth): Promise<void> {

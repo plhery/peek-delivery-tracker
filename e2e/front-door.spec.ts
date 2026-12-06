@@ -112,17 +112,23 @@ test('keeps an order without a tracking number on the device and adds its number
   await field(page).press('Enter');
   await page.getByRole('button', { name: 'Add without a number' }).click();
   await expect(field(page)).toHaveValue('');
-  const order = device(page).getByRole('article', { name: 'Running shoes' });
+  const order = device(page).locator('[data-order]');
+  await expect(order).toContainText('Running shoes');
   await expect(order).toContainText('Waiting for a tracking number');
 
+  // "Add number" opens the order's page with its field ready; the number given there is looked up for the order.
   await order.getByRole('button', { name: 'Add tracking number' }).click();
-  await expect(page.locator('#door-for-order')).toContainText('Running shoes');
-  await field(page).fill('1ZDEMO202600000001');
-  await field(page).press('Enter');
+  const orderPage = page.getByRole('dialog', { name: 'Running shoes' });
+  await expect(orderPage.getByRole('textbox', { name: 'Tracking number' })).toBeFocused();
+  await orderPage.getByRole('textbox', { name: 'Tracking number' }).fill('1ZDEMO202600000001');
+  await orderPage.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(page).toHaveURL(parcelAddress);
+  // One step back is the door again: the order's page took its own step with it.
   await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(orderPage).toBeHidden();
   await expect(device(page).getByRole('link')).toContainText('Running shoes');
-  await expect(device(page).getByRole('article')).toHaveCount(0);
+  await expect(device(page).locator('[data-order]')).toHaveCount(0);
 });
 
 test('asks for the postcode a chosen carrier needs before opening the parcel', async ({ page }) => {

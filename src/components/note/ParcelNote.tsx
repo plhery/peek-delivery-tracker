@@ -263,10 +263,11 @@ function UndoToast({ note, undo, onGone }: { note: NoteController; undo: RefObje
 }
 
 /** The note's sheet: the parcel's name over "Your note", the field, the lock line, the files, and its buttons. */
-function NoteSheet({ note, name, lock, existing, onDismissed, onSaved, onDeleted, undo }: {
+function NoteSheet({ note, name, lock, textOnly, existing, onDismissed, onSaved, onDeleted, undo }: {
   note: NoteController;
   name: string;
   lock: MessageKey;
+  textOnly: boolean;
   existing: boolean;
   onDismissed: () => void;
   onSaved: () => void;
@@ -328,7 +329,7 @@ function NoteSheet({ note, name, lock, existing, onDismissed, onSaved, onDeleted
     chooser.current?.click();
   }
 
-  const carriesFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files');
+  const carriesFiles = (event: DragEvent) => !textOnly && Array.from(event.dataTransfer?.types ?? []).includes('Files');
   function dragOver(event: DragEvent<HTMLDivElement>) {
     if (!carriesFiles(event)) return;
     event.preventDefault();
@@ -396,7 +397,7 @@ function NoteSheet({ note, name, lock, existing, onDismissed, onSaved, onDeleted
             onRetry={() => note.retry(upload.key)} onDismiss={() => note.dismiss(upload.key)} />)}
         </div>}
         <ProblemLines note={note} />
-        <div className="note-sheet__add">
+        {!textOnly && <div className="note-sheet__add">
           <button ref={addButton} type="button" className="note-sheet__add-button" onClick={choose}><Paperclip />{t('note.files.add')}</button>
           <input ref={chooser} type="file" accept={NOTE_FILE_ACCEPT} multiple hidden tabIndex={-1}
             onChange={(event) => {
@@ -404,7 +405,7 @@ function NoteSheet({ note, name, lock, existing, onDismissed, onSaved, onDeleted
               event.target.value = '';
               if (picked.length) note.add(picked);
             }} />
-        </div>
+        </div>}
         {failed && <p className="sheet__error" role="alert">{t('note.failed')}</p>}
         <div className="sheet__actions">
           <button type="button" className="button button--secondary" onClick={dismiss} disabled={saving}>{t('common.cancel')}</button>
@@ -467,7 +468,7 @@ function NoteFileViewer({ file, onClose, onRemove }: { file: NoteFile; onClose: 
  * A parcel's private note, where its page shows it: the card (when there is a note), its sheet, the full view of its
  * photos and the Undo of what was removed. Who keeps it is the store's business: the account, the demo or the browser.
  */
-export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.private', editing, onEditing, fallbackFocus, onBusy }: {
+export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.private', textOnly = false, editing, onEditing, fallbackFocus, onBusy }: {
   text: string;
   files: readonly NoteFile[];
   /** What the shop's email said, shown at the top of the card while the store can remove it. */
@@ -477,6 +478,8 @@ export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.p
   name: string;
   /** Who can see the note, and where it is kept. */
   lock?: MessageKey;
+  /** The note takes words alone, no photos or files: an order's, before it is a parcel. */
+  textOnly?: boolean;
   /** The sheet is open. */
   editing: boolean;
   onEditing: (editing: boolean) => void;
@@ -539,6 +542,7 @@ export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.p
       note={note}
       name={name}
       lock={lock}
+      textOnly={textOnly}
       existing={openedOn ?? note.shown}
       onDismissed={() => onEditing(false)}
       onSaved={() => { closedWith.current = 'saved'; onEditing(false); }}

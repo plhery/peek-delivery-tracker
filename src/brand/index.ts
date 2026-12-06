@@ -5,6 +5,7 @@ import {
   CARRIER_PALETTES as GENERATED_PALETTES,
   CARRIER_TRUCK as GENERATED_TRUCK,
   LIVERY_VERSION as GENERATED_LIVERY_VERSION,
+  SHOP_PLATFORM_BRANDS as GENERATED_PLATFORMS,
 } from '../generated/brand';
 import paletteData from './palette.json';
 import type {
@@ -42,6 +43,9 @@ export const CARRIER_PALETTES = GENERATED_PALETTES;
 
 /** Declared liveries, by carrier id. Everything else wears `default`. */
 export const CARRIER_DECALS = GENERATED_DECALS;
+
+/** The shop platforms drawn as carriers, by platform id (`platforms.json`). Any other platform is drawn neutral. */
+export const SHOP_PLATFORM_BRANDS = GENERATED_PLATFORMS;
 
 /** One truck, rendered by `CarrierMark` on the web and `CarrierFleetMark` on iOS. Its liveries are served apart. */
 export const CARRIER_TRUCK: TruckGeometry = GENERATED_TRUCK;

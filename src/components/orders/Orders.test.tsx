@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AddParcelSheet } from '../AddParcelSheet';
 import { lookupCarrier } from '../../lib/carrierDetection';
-import { OrderCards } from './OrderCards';
+import { findOrderCard, OrderCard, OrderCards } from './OrderCards';
 
 vi.mock('../../lib/carrierDetection', () => ({ lookupCarrier: vi.fn() }));
 afterEach(() => { vi.resetAllMocks(); });
@@ -14,20 +14,26 @@ const order = { id: '57000000-0000-4000-a000-000000000001', label: 'Shoes from t
 const NUMBER = 'RR123436785FI';
 
 describe('an order without a number in Add', () => {
-  it('keeps an order by its name alone, and asks for a number or a name when neither is given', async () => {
+  it('says both fields are optional and keeps an order by its name alone, once Add has something to add', async () => {
     const onKeepOrder = vi.fn().mockResolvedValue(undefined);
     const onAdd = vi.fn();
     const onClose = vi.fn();
     const user = userEvent.setup();
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={onClose} onKeepOrder={onKeepOrder} />);
-    expect(screen.getByText(/No tracking number yet\? Give it a name/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter a tracking number, or a name to add it without one.');
-    expect(onKeepOrder).not.toHaveBeenCalled();
+    // No sentence explains it: each label says so itself.
+    expect(screen.getByText('Tracking number or link').closest('label')).toHaveTextContent('Tracking number or link Optional');
+    expect(screen.getByText('Name').closest('label')).toHaveTextContent('Name Optional');
+    expect(screen.queryByText(/No tracking number yet/)).not.toBeInTheDocument();
+    const add = screen.getByRole('button', { name: /^add parcel$/i });
+    expect(add).toBeDisabled();
 
-    await user.type(screen.getByPlaceholderText('Coffee beans, new shoes…'), '  Shoes from the shop ');
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Add without a number' }));
+    await user.type(screen.getByPlaceholderText('Coffee beans, new shoes…'), '   ');
+    expect(add).toBeDisabled();
+    await user.type(screen.getByPlaceholderText('Coffee beans, new shoes…'), 'Shoes from the shop ');
+    expect(add).toBeEnabled();
+    // The button reads the same with a name alone as with a number.
+    expect(screen.queryByRole('button', { name: 'Add without a number' })).not.toBeInTheDocument();
+    await user.click(add);
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(onKeepOrder).toHaveBeenCalledExactlyOnceWith('Shoes from the shop');
     expect(onAdd).not.toHaveBeenCalled();
@@ -39,17 +45,19 @@ describe('an order without a number in Add', () => {
     const user = userEvent.setup();
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={vi.fn()} onClose={vi.fn()} onKeepOrder={onKeepOrder} />);
     await user.type(screen.getByPlaceholderText('Coffee beans, new shoes…'), 'Lamp');
-    await user.click(screen.getByRole('button', { name: 'Add without a number' }));
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t save this order. Try again.');
     await user.type(screen.getByRole('textbox', { name: /tracking number/i }), NUMBER);
-    expect(screen.queryByText(/No tracking number yet/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Couldn’t save this order. Try again.')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^add parcel$/i })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Add without a number' })).not.toBeInTheDocument();
+    expect(onKeepOrder).toHaveBeenCalledOnce();
   });
 
-  it('offers nothing of the kind without an account', () => {
+  it('asks for the number without an account, where nothing keeps an order', async () => {
+    const user = userEvent.setup();
     render(<AddParcelSheet onAdd={vi.fn()} onClose={vi.fn()} />);
-    expect(screen.queryByText(/No tracking number yet/)).not.toBeInTheDocument();
+    expect(screen.getByText('Tracking number or link').closest('label')).not.toHaveTextContent('Optional');
+    await user.type(screen.getByPlaceholderText('Coffee beans, new shoes…'), 'Lamp');
     expect(screen.getByRole('button', { name: /^add parcel$/i })).toBeDisabled();
   });
 
@@ -61,7 +69,8 @@ describe('an order without a number in Add', () => {
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} order={order} onKeepOrder={onKeepOrder} initialTrackingInput={NUMBER} />);
     expect(screen.getByRole('heading', { name: 'Add tracking number' })).toBeInTheDocument();
     expect(screen.getByPlaceholderText('Coffee beans, new shoes…')).toHaveValue('Shoes from the shop');
-    expect(screen.queryByText(/No tracking number yet/)).not.toBeInTheDocument();
+    // The order waits for its number: here the number is what is asked.
+    expect(screen.getByText('Tracking number or link').closest('label')).not.toHaveTextContent('Optional');
     expect(await screen.findByRole('button', { name: /^Posti has this parcel/ })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Add tracking number' }));
     await waitFor(() => expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({
@@ -72,34 +81,34 @@ describe('an order without a number in Add', () => {
 });
 
 describe('an order in the list', () => {
-  it('waits calmly for its number and offers to add it', async () => {
-    const onAddNumber = vi.fn();
+  it('stands as a parcel\'s card: it opens its page, and "Add number" opens the page on its field', async () => {
+    const onOpen = vi.fn();
     const user = userEvent.setup();
-    render(<OrderCards orders={[order]} onAddNumber={onAddNumber} onChange={vi.fn()} onRemove={vi.fn()} />);
-    const card = screen.getByRole('article', { name: 'Shoes from the shop' });
-    expect(within(card).getByText('Size 42')).toBeInTheDocument();
+    render(<OrderCards orders={[order, { ...order, id: 'plain', label: 'Desk lamp', note: null }]} onOpen={onOpen} />);
+    const card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
+    expect(card).toHaveClass('parcel-card-swipe');
+    expect(within(card).getByText('Order')).toBeInTheDocument();
     expect(within(card).getByText('Waiting for a tracking number')).toBeInTheDocument();
     expect(card.textContent).not.toMatch(/unknown|error|fail/i);
-    await user.click(within(card).getByRole('button', { name: 'Add tracking number' }));
-    expect(onAddNumber).toHaveBeenCalledExactlyOnceWith(order);
+    // The note stays on the page: the card marks that there is one.
+    expect(within(card).queryByText('Size 42')).not.toBeInTheDocument();
+    const open = within(card).getByRole('button', { name: 'Shoes from the shop, has a note — Waiting for a tracking number' });
+    expect(screen.getByRole('button', { name: 'Desk lamp — Waiting for a tracking number' })).toBeInTheDocument();
+
+    await user.click(open);
+    expect(onOpen).toHaveBeenLastCalledWith(order, open, false);
+    const add = within(card).getByRole('button', { name: 'Add tracking number' });
+    expect(add).toHaveTextContent('Add number');
+    await user.click(add);
+    expect(onOpen).toHaveBeenLastCalledWith(order, open, true);
+    expect(onOpen).toHaveBeenCalledTimes(2);
+    expect(findOrderCard(order.id)).toBe(open);
   });
 
-  it('renames an order, changes its note or removes it', async () => {
-    const onChange = vi.fn().mockResolvedValue(undefined);
-    const onRemove = vi.fn();
-    const user = userEvent.setup();
-    render(<OrderCards orders={[order]} onAddNumber={vi.fn()} onChange={onChange} onRemove={onRemove} />);
-    await user.click(screen.getByRole('button', { name: 'Edit' }));
-    const name = screen.getByRole('textbox', { name: 'Name' });
-    await user.clear(name);
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
-    await user.type(name, 'Boots');
-    await user.clear(screen.getByRole('textbox', { name: /Note/ }));
-    await user.click(screen.getByRole('button', { name: 'Save' }));
-    expect(onChange).toHaveBeenCalledExactlyOnceWith(order.id, { label: 'Boots', note: null });
-    await waitFor(() => expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument());
-    await user.click(screen.getByRole('button', { name: 'Edit' }));
-    await user.click(screen.getByRole('button', { name: 'Remove' }));
-    expect(onRemove).toHaveBeenCalledExactlyOnceWith(order.id);
+  it('draws a visitor\'s order on the front door as its parcels\' cards are', () => {
+    render(<OrderCard order={order} onOpen={vi.fn()} door />);
+    const card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
+    expect(card).toHaveClass('door-parcel');
+    expect(within(card).getByRole('button', { name: 'Add tracking number' })).toBeInTheDocument();
   });
 });

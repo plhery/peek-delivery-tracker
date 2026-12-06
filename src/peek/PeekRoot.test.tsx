@@ -74,7 +74,7 @@ describe('PeekRoot', () => {
     const user = userEvent.setup();
     render(<PeekRoot session={visitor} />);
     await user.click(await screen.findByRole('button', { name: 'Add tracking number' }));
-    await user.type(screen.getByRole('textbox', { name: 'Tracking number or link' }), '1234577899{Enter}');
+    await user.type(within(screen.getByRole('dialog', { name: 'Running shoes' })).getByRole('textbox', { name: 'Tracking number' }), '1234577899{Enter}');
     await waitFor(() => expect(location.pathname).toBe(`/p/${LINK_ID}`));
     expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Running shoes', note: 'Size 42' });
     expect(deviceOrders()).toEqual([]);
@@ -87,9 +87,8 @@ describe('PeekRoot', () => {
     mocks.lookup.mockResolvedValue({ id: LINK_ID, key: OWNER_KEY, view: pendingView() });
     const user = userEvent.setup();
     render(<PeekRoot session={visitor} />);
-    const card = await screen.findByRole('article', { name: 'Running shoes' });
-    await user.click(within(card).getByRole('button', { name: 'Add tracking number' }));
-    await user.type(screen.getByRole('textbox', { name: 'Tracking number or link' }), '1234577800{Enter}');
+    await user.click(await screen.findByRole('button', { name: 'Add tracking number' }));
+    await user.type(within(screen.getByRole('dialog', { name: 'Running shoes' })).getByRole('textbox', { name: 'Tracking number' }), '1234577800{Enter}');
     await waitFor(() => expect(deviceOrders()).toEqual([]));
     expect(recentFor(LINK_ID)).toMatchObject({ name: 'Running shoes', note: 'Gift for Sam' });
     expect(order.note).toBe('Size 42');
@@ -100,10 +99,12 @@ describe('PeekRoot', () => {
     keepDeviceOrder('Running shoes', 'Size 42');
     const user = userEvent.setup();
     render(<PeekRoot session={visitor} />);
-    const card = await screen.findByRole('article', { name: 'Running shoes' });
-    await user.click(within(card).getByRole('button', { name: 'Add tracking number' }));
-    await user.type(screen.getByRole('textbox', { name: 'Tracking number or link' }), '1234567899{Enter}');
+    await user.click(await screen.findByRole('button', { name: 'Add tracking number' }));
+    await user.type(within(screen.getByRole('dialog', { name: 'Running shoes' })).getByRole('textbox', { name: 'Tracking number' }), '1234567899{Enter}');
+    // The parcel's page opens at once, and stays: the order's page took its own step back first.
     await waitFor(() => expect(location.pathname).toBe(`/p/${LINK_ID}`));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(location.pathname).toBe(`/p/${LINK_ID}`);
     expect(mocks.lookup).not.toHaveBeenCalled();
     expect(deviceOrders()).toEqual([]);
     expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Running shoes', note: 'Size 42' });

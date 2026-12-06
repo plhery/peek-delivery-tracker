@@ -2,6 +2,9 @@ import type { CSSProperties } from 'react';
 import {
   CARRIER_PALETTES,
   DEFAULT_CARRIER_COLOR,
+  SHOP_PLATFORM_BRANDS,
+  type CarrierDecal,
+  type CarrierPalette,
   carrierBrand as carrierPalette,
   carrierBrandFamily,
   carrierDecal,
@@ -25,10 +28,26 @@ const WORDMARKS: Record<string, string> = { dhl: 'DHL', gls: 'GLS', ups: 'UPS' }
 export function carrierBrand(carrier: CarrierInfo) {
   const family = carrierBrandFamily(carrier.id);
   const palette = carrierPalette(carrier.color, CARRIER_PALETTES[carrier.id]);
-  const style = Object.fromEntries([
+  return { family, name: WORDMARKS[family] ?? carrier.name, decal: carrierDecal(carrier.id), style: brandStyle(palette) };
+}
+
+/** A palette as the custom properties a card, a page and a truck read. */
+function brandStyle(palette: CarrierPalette): CSSProperties {
+  return Object.fromEntries([
     ...Object.entries(palette).map(([property, value]) => [`--carrier-${property}`, value]),
     // The truck's outline on the dark card, which the truck wears in dark only.
     ['--carrier-edge-dark', litEdge(palette.truck, palette['surface-dark'], palette.edge)],
   ]) as CSSProperties;
-  return { family, name: WORDMARKS[family] ?? carrier.name, decal: carrierDecal(carrier.id), style };
+}
+
+/** No carrier has the parcel yet: the neutral colours an unknown carrier's card takes. */
+export const NO_CARRIER_STYLE = brandStyle(carrierPalette(DEFAULT_CARRIER_COLOR));
+
+/**
+ * A shop platform holds an order before a carrier does, and is drawn as one: its own colour and its own truck
+ * (`src/brand/platforms.json`). A platform without an identity is drawn neutral, with the plain truck.
+ */
+export function shopPlatformBrand(platform: string): { decal: CarrierDecal; style: CSSProperties } {
+  const brand = SHOP_PLATFORM_BRANDS[platform];
+  return brand ? { decal: brand.decal, style: brandStyle(carrierPalette(brand.color)) } : { decal: 'default', style: NO_CARRIER_STYLE };
 }

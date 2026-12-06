@@ -1,17 +1,35 @@
-/* An order without a tracking number yet: drawn as a parcel still to come, with a dashed edge on the list's canvas. */
-.parcel-orders { margin-top: 12px; }
-.parcel-card.order-card { min-height: 0; box-shadow: none; background: transparent; border: 1.5px dashed var(--line); cursor: default; }
-.order-card__note { font-size: 13px; line-height: 1.4; color: var(--ink-soft); white-space: pre-line; overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.order-card__state { display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.4; color: var(--ink); }
-.order-card__state svg { width: 14px; height: 14px; flex: none; color: var(--ink-soft); }
-.order-card__actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 2px; }
-.order-card--editing .order-card__actions { justify-content: space-between; }
-.order-card__end { display: flex; gap: 16px; }
-.order-card__action { padding: 6px 10px; margin: -6px -10px; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; color: var(--green); background: none; cursor: pointer; }
-.order-card__action--quiet { color: var(--ink-soft); }
-.order-card__action:hover { background: var(--control); }
-.order-card__action:disabled { opacity: 0.5; cursor: default; }
-.order-card__action:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.order-card--editing { gap: 10px; }
-.order-card__note-input { resize: vertical; min-height: 56px; }
+/* An order without a tracking number yet: a parcel's card and page, in the colours of a parcel no carrier has yet. */
+/* In the list, the shop waits and the orders stand in one grid under the parcels on their way. */
+.parcel-awaited { margin-top: 10px; }
+.parcel-awaited > .parcel-grid { display: contents; }
+
+/* The truck still to come, where a carrier's stands: its outline alone, dashed. */
+.carrier-mark__truck--awaited { width: 27px; height: 18px; flex-shrink: 0; overflow: visible; }
+.carrier-mark__truck--awaited :is(rect, path) { fill: none; stroke: var(--carrier-brand); stroke-width: 1; stroke-dasharray: 2.1 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.carrier-mark__truck--awaited circle { fill: var(--tone-surface); stroke: var(--carrier-brand); stroke-width: 1; }
+
+/* The card is one button under its words, and "Add number" a second one over it. */
+.order-card__face { cursor: pointer; }
+.order-card__face > :not(.order-card__open) { pointer-events: none; }
+.order-card__open { position: absolute; inset: 0; z-index: 0; padding: 0; border-radius: inherit; background: none; outline-offset: -3px; }
+/* Where a parcel shows its date. */
+.order-card__add { pointer-events: auto; position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 4px; margin: -8px -8px -8px 0; padding: 8px; border-radius: 10px; background: none; color: var(--carrier-brand); font-size: 12px; font-weight: 550; line-height: 1.4; outline-offset: -2px; transition: background .2s; }
+.order-card__add svg { width: 12px; height: 12px; stroke-width: 2; }
+@media (hover: hover) { .order-card__add:hover { background: color-mix(in srgb, var(--carrier-brand) 12%, transparent); } }
+
+/* The page's tracking number: a field that takes it, with its one action inside. */
+.detail--postcard .detail__information.order-number { padding: 16px 0 18px; }
+.order-number__label { display: flex; align-items: center; min-height: 20px; margin-bottom: 6px; font-size: 12px; }
+.order-number__row { display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 4px 5px 4px 14px; border: 1px solid color-mix(in srgb, var(--ochre) 30%, transparent); border-radius: 15px; background: color-mix(in srgb, var(--yellow-soft) 42%, var(--paper)); transition: border-color .2s, box-shadow .2s; }
+.order-number__row:focus-within { border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 20%, transparent); }
+/* 16px: a smaller field makes an iPhone zoom into the page. */
+.order-number__input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; outline: none; }
+.order-number__row[data-typed] .order-number__input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: -.2px; }
+.order-number__input::placeholder { color: var(--ink-soft); opacity: .8; }
+.order-number__action { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 13px 6px 11px; border-radius: 11px; background: var(--yellow); color: var(--on-yellow); font-size: 13px; font-weight: 600; transition: scale .18s; }
+.order-number__action:active:not(:disabled) { scale: .975; }
+.order-number__action:disabled { opacity: .6; }
+.order-number__action svg { width: 15px; height: 15px; }
+.order-number__action--add { padding: 6px 16px; }
+.order-number__error { margin: 10px 2px 0; font-size: 12px; line-height: 1.4; color: var(--orange-text); }
+.order-number__error .text-button { display: block; min-height: 36px; padding: 6px 0; color: var(--ink); }

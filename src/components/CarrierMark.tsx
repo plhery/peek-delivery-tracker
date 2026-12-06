@@ -1,7 +1,7 @@
 import { CARRIER_TRUCK, LIVERY_VERSION } from '../brand';
 import type { CarrierDecal } from '../brand';
 import type { CarrierInfo } from '../lib/carriers';
-import { carrierBrand } from '../lib/carrierBrand';
+import { carrierBrand, shopPlatformBrand } from '../lib/carrierBrand';
 
 /** SVG numbers in the compact spelling the markup uses: `0.6` is written `.6`. */
 export function svgNumber(value: number): string {
@@ -115,4 +115,28 @@ export function CarrierMark({ carrier }: { carrier: CarrierInfo }) {
 export function CarrierTruck({ carrier, shared }: { carrier: CarrierInfo; shared?: string }) {
   const { decal, style } = carrierBrand(carrier);
   return <span className="carrier-truck" style={style} aria-hidden="true"><Truck decal={decal} shared={shared} /></span>;
+}
+
+/** A shop platform where a carrier's mark stands: its truck and its name, for a parcel its shop has yet to ship. */
+export function PlatformMark({ platform, name }: { platform: string; name: string }) {
+  return <span className="carrier-mark" title={name} aria-label={name}>
+    <Truck decal={shopPlatformBrand(platform).decal} />
+    <span className="carrier-mark__name" aria-hidden="true">{name}</span>
+  </span>;
+}
+
+/**
+ * The mark of an order no carrier has yet: the truck's outline alone, dashed, as something still to come, and a
+ * word in the carrier's place.
+ */
+export function AwaitedMark({ name }: { name: string }) {
+  const { viewBox, body, cab, wheels } = CARRIER_TRUCK;
+  return <span className="carrier-mark">
+    <svg className="carrier-mark__truck carrier-mark__truck--awaited" viewBox={`0 0 ${n(viewBox.width)} ${n(viewBox.height)}`} fill="none" aria-hidden="true">
+      <rect x={n(body.x)} y={n(body.y)} width={n(body.width)} height={n(body.height)} rx={n(body.rx)} />
+      <path d={cab.d} />
+      {wheels.centers.map(([x, y]) => <circle key={x} cx={n(x)} cy={n(y)} r={n(wheels.tire.r)} />)}
+    </svg>
+    <span className="carrier-mark__name">{name}</span>
+  </span>;
 }

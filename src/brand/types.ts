@@ -885,7 +885,13 @@ export type CarrierDecal = 'default' | 'dhl' | 'ups' | 'fedex' | 'dpd' | 'amazon
   | 'z-leading'
   | 'doordash'
   | 'ysd-post'
-  | 'jingshengxin';
+  | 'jingshengxin' | 'parcellab';
+
+/** A shop platform drawn as a carrier: the colour its card and truck take, and the truck's livery. */
+export interface ShopPlatformBrand {
+  color: string;
+  decal: CarrierDecal;
+}
 
 /** How one property is mixed out of the carrier's catalog color. */
 export interface BrandDerivationStep {

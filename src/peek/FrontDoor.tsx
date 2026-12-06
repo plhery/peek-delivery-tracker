@@ -165,15 +165,6 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     send({ type: 'edit', text: '', via: 'typing' });
     field.current?.focus();
   } : undefined;
-  /** An order's Add tracking number: the field takes its number, and its lookup gives the parcel the order's name. */
-  const addNumber = useCallback((order: DeviceOrder) => {
-    setOrderId(order.id);
-    if (field.current) field.current.value = '';
-    touch();
-    send({ type: 'edit', text: '', via: 'typing' });
-    form.current?.scrollIntoView?.({ block: 'center', behavior: still ? 'instant' : 'smooth' });
-    field.current?.focus({ preventScroll: true });
-  }, [send, still, touch]);
   const beat = useSampleLoop(SAMPLE_COUNT, ready && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
 
   // While a saved sign-in is still being looked for, or a parcel's page lies over the door, nobody is looking at it.
@@ -222,6 +213,16 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     touch();
     send({ type: 'edit', text, via: 'paste' });
   }, [send, touch]);
+
+  /** The number an order's page was given: the field takes it for the order, and its lookup gives the parcel the order's name. */
+  const addNumber = useCallback((order: DeviceOrder, text: string) => {
+    setOrderId(order.id);
+    // A number the device already follows opens its parcel as the field takes it, before the door is drawn again.
+    filled.current = order.id;
+    put(text);
+    form.current?.scrollIntoView?.({ block: 'center', behavior: still ? 'instant' : 'smooth' });
+    field.current?.focus({ preventScroll: true });
+  }, [put, still]);
 
   // A number typed into a carrier's page's box arrives here, never in the address: once the page is live it is
   // put in the field as if pasted, which looks it up. Not while a saved sign-in is still being restored: the

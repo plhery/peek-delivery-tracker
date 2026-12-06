@@ -271,9 +271,9 @@ Key server modules:
   - A guest's orders without a tracking number stay in `localStorage` too
     (`src/peek/deviceOrders.ts`): a name and a note, never sent to the public routes. They take
     the device's places with its parcels, a hundred in all. The front door offers to keep words
-    it finds no number in as one; its card's "Add tracking number" runs the door's lookup, whose
-    parcel takes the order's name and its note (a note the parcel already has stays), and the
-    order goes; a number the device already follows opens that parcel, which takes them the same
+    it finds no number in as one; its card opens the order's page, and a number given there runs
+    the door's lookup, whose parcel takes the order's name and its note (a note the parcel
+    already has stays), and the order goes; a number the device already follows opens that parcel, which takes them the same
     way. Signing in offers the orders with the device's parcels and keeps each with
     `POST /api/orders`, then drops the device's copy; one the account has no room for stays, to
     be offered again. The demo keeps none.

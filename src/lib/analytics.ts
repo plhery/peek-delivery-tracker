@@ -10,8 +10,11 @@ export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' 
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */
 type WidgetFamily = '100' | '102' | '103' | '104' | '105' | '106' | '110' | '120' | '200' | '300' | '400' | '600';
-/** Why the browser check a lookup needs failed, sent with `door-verification` as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
-export type VerificationReason = 'setup' | 'script' | `widget-${WidgetFamily}` | 'widget' | 'timeout' | 'refused' | 'unanswered' | 'proof' | 'other';
+/**
+ * Why the browser check a lookup needs failed, sent with `door-verification` as one fixed word, or a widget
+ * error by its six-digit code ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ */
+export type VerificationReason = 'setup' | 'script' | `widget-${WidgetFamily}${string}` | 'widget' | 'timeout' | 'refused' | 'unanswered' | 'proof' | 'other';
 /** Why a photo or PDF did not join a parcel's note, sent with `parcel-file-add` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type FileReason = 'too-big' | 'type' | 'parcel-full' | 'account-full' | 'device-full' | 'unreadable' | 'offline' | 'failed';
 export type AnalyticsReason = AlertsReason | VerificationReason | FileReason;

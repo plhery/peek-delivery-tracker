@@ -7,6 +7,7 @@ import { SupabaseServiceClient } from './supabase';
 import * as amazon from './amazonShippingEligibility';
 import { lookupClient, requireLookupProof, turnstileSettings, verifyLookupBrowser, verifyLookupRequest } from './lookupVerification';
 import { metricsText } from './metrics';
+import * as observability from './observability';
 
 const request = (proof?: string, ip = '192.0.2.8', hostname = 'peek.example') => new NextRequest(`https://${hostname}/api/public/parcels`, {
   headers: { host: hostname, 'x-real-ip': ip, ...(proof ? { 'x-lookup-proof': proof } : {}) },
@@ -145,20 +146,38 @@ describe('lookup verification', () => {
   });
 
   it.each([
-    { success: false, 'error-codes': ['timeout-or-duplicate'] },
-    { success: true, hostname: 'attacker.example', action: 'parcel_lookup' },
-    { success: true, hostname: 'peek.example', action: 'login' },
-    null,
-  ])('rejects invalid, replayed and incorrectly scoped tokens: %j', async (result) => {
+    [{ success: false, 'error-codes': ['timeout-or-duplicate'] }, 'timeout-or-duplicate'],
+    [{ success: false, 'error-codes': ['not-a-documented-code', 'invalid-input-response'] }, 'invalid-input-response'],
+    [{ success: false, 'error-codes': ['<script>'] }, 'other'],
+    [{ success: false }, 'other'],
+    [{ success: true, hostname: 'attacker.example', action: 'parcel_lookup' }, 'hostname'],
+    [{ success: true, hostname: 'peek.example', action: 'login' }, 'action'],
+    [null, 'unreadable'],
+  ])('rejects invalid, replayed and incorrectly scoped tokens, and logs why: %j', async (result, reason) => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
     vi.mocked(fetch).mockResolvedValueOnce(Response.json(result));
     await expect(verifyLookupBrowser(request(), 'token')).rejects.toMatchObject({ status: 403 });
+    expect(logged).toHaveBeenCalledWith('lookup_verification', { outcome: 'rejected', reason, duration_ms: expect.any(Number) });
   });
 
-  it('fails closed on an outage without exposing upstream diagnostics', async () => {
+  it('logs a verified token without a reason', async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
+    await verifyLookupBrowser(request(), 'token');
+    expect(logged).toHaveBeenCalledWith('lookup_verification', { outcome: 'verified', duration_ms: expect.any(Number) });
+  });
+
+  it('fails closed on an outage without exposing upstream diagnostics, and logs which outage', async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
     vi.mocked(fetch).mockRejectedValueOnce(new Error('private upstream diagnostic'));
     const error = await verifyLookupBrowser(request(), 'token').catch((error: unknown) => error);
     expect(error).toMatchObject({ status: 503 });
     expect(error).not.toHaveProperty('cause');
+    vi.mocked(fetch).mockResolvedValueOnce(new Response('', { status: 502 }));
+    await expect(verifyLookupBrowser(request(), 'token')).rejects.toMatchObject({ status: 503 });
+    vi.mocked(fetch).mockResolvedValueOnce(new Response('not json'));
+    await expect(verifyLookupBrowser(request(), 'token')).rejects.toMatchObject({ status: 503 });
+    expect(logged.mock.calls.filter(([event]) => event === 'lookup_verification').map(([, fields]) => fields?.reason))
+      .toEqual(['unanswered', 'status-502', 'unreadable']);
   });
 
   it('rejects unconfigured hosts and oversized tokens before calling Cloudflare', async () => {

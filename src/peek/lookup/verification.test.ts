@@ -77,7 +77,7 @@ it('shows the check on the retry after the widget failed, and counts how the sho
   const analytics = await import('../../lib/analytics');
   const counted = vi.spyOn(analytics, 'trackAction');
   const first = getLookupProof();
-  const failure = expect(first).rejects.toMatchObject({ reason: 'widget-600' });
+  const failure = expect(first).rejects.toMatchObject({ reason: 'widget-600010' });
   await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalled());
   expect(options.appearance).toBe('interaction-only');
   (options['error-callback'] as (code: string) => void)('600010');
@@ -324,14 +324,17 @@ describe('why a check failed, in one word', () => {
   const rendered = () => vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalled());
 
   it.each([
-    ['300030', 'widget-300'],
-    ['600010', 'widget-600'],
-    ['110200', 'widget-110'],
+    ['300030', 'widget-300030'],
+    ['600010', 'widget-600010'],
+    ['110200', 'widget-110200'],
+    ['110500', 'widget-110500'],
     ['110600', 'timeout'],
     ['110620', 'timeout'],
     ['999999', 'widget'],
+    ['6000', 'widget'],
+    ['600010<b>', 'widget'],
     [undefined, 'widget'],
-  ])('names the widget error %s by its family: %s', async (code, word) => {
+  ])('names the widget error %s by its code: %s', async (code, word) => {
     const failed = reason(getLookupProof());
     await rendered();
     (options['error-callback'] as (code?: string) => void)(code);
@@ -380,7 +383,7 @@ describe('why a check failed, in one word', () => {
     const failed = reason(createApiLinks(request).detectCarrierPublic('TEST123456'));
     await rendered();
     (options['error-callback'] as (code: string) => void)('300030');
-    await expect(failed).resolves.toBe('widget-300');
+    await expect(failed).resolves.toBe('widget-300030');
     const refusedProof = reason(createApiLinks(request).detectCarrierPublic('TEST123456'));
     await vi.waitFor(() => expect(window.turnstile?.render).toHaveBeenCalledTimes(2));
     await complete();

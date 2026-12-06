@@ -1,7 +1,10 @@
 # Observability
 
 `lookup_verification` records the outcome and server verification duration,
-without tokens, IP addresses or parcel inputs. Compare rejections and service
+without tokens, IP addresses or parcel inputs. A token not verified says why in
+`reason`: Siteverify's first error code (`timeout-or-duplicate`, `invalid-input-response`…,
+`other` for none it documents), a `hostname` or `action` that does not match, or, when
+the service is unavailable, `unanswered`, its HTTP status (`status-500`) or `unreadable`. Compare rejections and service
 failures with completed public lookups and the API's `403`/`429` rates when
 tuning protection. Client lookup failures remain in the existing parcel-lookup
 analytics event; `public_lookup` logs how each lookup ended on the server.

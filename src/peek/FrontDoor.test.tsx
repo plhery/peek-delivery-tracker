@@ -699,11 +699,11 @@ describe('FrontDoor', () => {
   it('says in one word why the browser check failed with its notice, and nothing more', async () => {
     const analytics = await import('../lib/analytics');
     const counted = vi.spyOn(analytics, 'trackAction');
-    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-300'));
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-300030'));
     const { user, field } = door();
     await user.type(field, `${UPS}{Enter}`);
     await screen.findByRole('alert');
-    expect(counted.mock.calls.filter(([name]) => name === 'door-verification')).toEqual([['door-verification', undefined, undefined, 'widget-300']]);
+    expect(counted.mock.calls.filter(([name]) => name === 'door-verification')).toEqual([['door-verification', undefined, undefined, 'widget-300030']]);
     expect(JSON.stringify(counted.mock.calls)).not.toContain(UPS);
     counted.mockRestore();
   });
@@ -712,7 +712,7 @@ describe('FrontDoor', () => {
     const analytics = await import('../lib/analytics');
     const counted = vi.spyOn(analytics, 'trackAction');
     const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)');
-    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600'));
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600010'));
     const { user, field, view } = door({ ...PLAIN_SITE, appStore: { id: '123456789', providerToken: null } });
     await user.type(field, `${UPS}{Enter}`);
     const alert = await screen.findByRole('alert');
@@ -724,7 +724,7 @@ describe('FrontDoor', () => {
     expect(counted).toHaveBeenCalledWith('door-verification-app');
     agent.mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0');
     view.unmount();
-    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600'));
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600010'));
     const desktop = door({ ...PLAIN_SITE, appStore: { id: '123456789', providerToken: null } });
     await desktop.user.type(desktop.field, `${UPS}{Enter}`);
     expect(within(await screen.findByRole('alert')).queryByRole('link', { name: 'Get' })).toBeNull();
@@ -733,7 +733,7 @@ describe('FrontDoor', () => {
   });
 
   it('shows assistants their own way in under a failed browser check, where they can connect', async () => {
-    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600'));
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600010'));
     const { user, field, view } = door({ ...PLAIN_SITE, assistants: true });
     await user.type(field, `${UPS}{Enter}`);
     const alert = await screen.findByRole('alert');
@@ -742,7 +742,7 @@ describe('FrontDoor', () => {
     expect(alert).toHaveTextContent('AI assistants have their own way into Peek, with no browser check:');
     expect(within(alert).getByRole('link', { name: 'Connect Peek to Claude, ChatGPT or Gemini' })).toHaveAttribute('href', '/assistants');
     view.unmount();
-    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600'));
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600010'));
     const plain = door(PLAIN_SITE);
     await plain.user.type(plain.field, `${UPS}{Enter}`);
     expect(await screen.findByRole('alert')).not.toHaveTextContent('AI assistants');

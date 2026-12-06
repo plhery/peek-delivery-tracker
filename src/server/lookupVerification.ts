@@ -187,6 +187,23 @@ export async function verifyLookupRequest(request: Request, service: SupabaseSer
   }
 }
 
+/** Siteverify's own error codes, which a refused token's log names (Cloudflare's server-side validation). */
+const SITEVERIFY_ERRORS = ['missing-input-secret', 'invalid-input-secret', 'missing-input-response', 'invalid-input-response',
+  'bad-request', 'timeout-or-duplicate', 'internal-error'];
+
+/** Why Siteverify's answer refuses the token, as one fixed word: its first known error code, or what did not match. */
+function refusal(verified: { success?: unknown; hostname?: unknown; action?: unknown; 'error-codes'?: unknown } | null,
+  hostname: string): string | undefined {
+  if (!verified) return 'unreadable';
+  if (verified.success !== true) {
+    const codes = Array.isArray(verified['error-codes']) ? verified['error-codes'] : [];
+    return SITEVERIFY_ERRORS.find((code) => codes.includes(code)) ?? 'other';
+  }
+  if (verified.hostname !== hostname) return 'hostname';
+  if (verified.action !== ACTION) return 'action';
+  return undefined;
+}
+
 /** Only the single-use Cloudflare token is exchanged; parcel inputs never go to Siteverify. */
 export async function verifyLookupBrowser(request: Request, token: unknown): Promise<{ proof: string; expiresAt: number }> {
   const settings = turnstileSettings();
@@ -196,6 +213,8 @@ export async function verifyLookupBrowser(request: Request, token: unknown): Pro
   if (!settings.hostnames.includes(hostname)) throw new HttpError(403, 'Browser verification is unavailable on this hostname');
   const started = performance.now();
   let outcome = 'unavailable';
+  /** Why the token was not verified: no answer, Siteverify's HTTP status, an unreadable answer, or its refusal. */
+  let reason: string | undefined = 'unanswered';
   try {
     const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
@@ -203,10 +222,11 @@ export async function verifyLookupBrowser(request: Request, token: unknown): Pro
       body: JSON.stringify({ secret: settings.secret, response: token }),
       signal: AbortSignal.timeout(8_000),
     });
-    if (!response.ok) throw new Error('Verification service unavailable');
+    if (!response.ok) { reason = `status-${response.status}`; throw new Error('Verification service unavailable'); }
+    reason = 'unreadable';
     const result: unknown = await response.json();
-    const verified = result as { success?: unknown; hostname?: unknown; action?: unknown } | null;
-    if (!verified || verified.success !== true || verified.hostname !== hostname || verified.action !== ACTION) {
+    reason = refusal(result && typeof result === 'object' ? result : null, hostname);
+    if (reason) {
       outcome = 'rejected';
       throw new HttpError(403, 'Please verify your browser and try again.');
     }
@@ -219,6 +239,6 @@ export async function verifyLookupBrowser(request: Request, token: unknown): Pro
     // Never attach upstream request diagnostics, which could contain the secret or token.
     throw new HttpError(503, 'Browser verification is temporarily unavailable. Try again shortly.', { 'Retry-After': '5' });
   } finally {
-    logOperationalEvent('lookup_verification', { outcome, duration_ms: Math.round(performance.now() - started) });
+    logOperationalEvent('lookup_verification', { outcome, ...(reason ? { reason } : {}), duration_ms: Math.round(performance.now() - started) });
   }
 }

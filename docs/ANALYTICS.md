@@ -71,8 +71,8 @@ are virtual names, never real URLs.
   carriers to choose from, a carrier asking for a postcode or link, an Amazon account, a
   refused input, a lookup limit, offline, a server error or a failed verification. A failed
   verification says why in one word (`reason`): no check settings from Peek (`setup`), Cloudflare's
-  script not loaded (`script`), a widget error by its code's family, the code's first three digits
-  (`widget-300`; `widget` for a code outside the known families), a challenge not passed in time
+  script not loaded (`script`), a widget error by its six-digit code (`widget-600010`; `widget` for
+  a code outside Cloudflare's known families), a challenge not passed in time
   (`timeout`), the token refused by Peek (`refused`) or left unanswered (`unanswered`), the proof
   just given refused (`proof`), or `other`. After the widget fails or times out, the page's next check is
   shown, and how it ends is counted once (`door-verification-shown`, outcome `success`, or `error` with

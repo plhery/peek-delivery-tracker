@@ -21,15 +21,13 @@ export class LookupVerificationError extends Error {
 }
 
 /** Turnstile's error code families, a code's first three digits (Cloudflare's client-side error codes). */
-const WIDGET_FAMILIES: readonly VerificationReason[] = ['widget-100', 'widget-102', 'widget-103', 'widget-104', 'widget-105',
-  'widget-106', 'widget-110', 'widget-120', 'widget-200', 'widget-300', 'widget-400', 'widget-600'];
+const WIDGET_FAMILIES = ['100', '102', '103', '104', '105', '106', '110', '120', '200', '300', '400', '600'];
 
-/** The widget's error code as its family; its own timeouts (1106xx) as a timeout. */
+/** The widget's error code in full, in one of the known families; its own timeouts (1106xx) as a timeout. */
 function widgetFailure(code: unknown): VerificationReason {
   const text = String(code ?? '');
   if (/^1106\d\d$/.test(text)) return 'timeout';
-  const family = /^\d{6}$/.test(text) ? WIDGET_FAMILIES.find((word) => word === `widget-${text.slice(0, 3)}`) : undefined;
-  return family ?? 'widget';
+  return /^\d{6}$/.test(text) && WIDGET_FAMILIES.includes(text.slice(0, 3)) ? `widget-${text}` as VerificationReason : 'widget';
 }
 
 const PROOF_KEY = 'sdt.lookup-proof.v1';

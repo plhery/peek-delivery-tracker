@@ -612,7 +612,7 @@
       "type": "table",
       "id": 86,
       "title": "What each provider's requests brought",
-      "description": "Each universal provider over the full UTC days of the time range: the lookups the checks sent it a day, and how they ended. Returned history, found nothing (no such number, nothing held for it, or an input asked for) and failed (a refusal, a challenge, a timeout) add up to all the requests. Changed the parcel: requests that returned history in a check a provider answered and that changed what the parcel shows. Parcels it answers now: unfinished parcels whose latest answer came from it, which would go without news if it refused the app.",
+      "description": "Each universal provider over the full UTC days of the time range: the lookups the checks sent it a day, and how they ended. Returned history, found nothing (no such number, nothing held for it, or an input asked for) and failed (a refusal, a challenge, a timeout) add up to all the requests. Brought news: requests that returned history in a check a provider answered and that changed what the parcel shows. Parcels it answers now: unfinished parcels whose latest answer came from it, which would go without news if it refused the app.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
       "gridPos": {"x": 0, "y": 24, "w": 12, "h": 8},
       "transformations": [
@@ -626,7 +626,7 @@
               "with_history": "Returned history",
               "without_history": "Found nothing",
               "failed": "Failed",
-              "with_news": "Changed the parcel",
+              "with_news": "Brought news",
               "parcels_now": "Parcels it answers now"
             }
           }
@@ -652,7 +652,7 @@
             "properties": [{"id": "unit", "value": "percent"}, {"id": "decimals", "value": 0}]
           },
           {
-            "matcher": {"id": "byName", "options": "Changed the parcel"},
+            "matcher": {"id": "byName", "options": "Brought news"},
             "properties": [{"id": "unit", "value": "percent"}, {"id": "decimals", "value": 1}]
           },
           {
@@ -686,7 +686,7 @@
       "type": "table",
       "id": 87,
       "title": "What each reason's requests brought",
-      "description": "Why the checks asked a universal provider, over the full UTC days of the time range, with how those lookups ended. A reason with many requests and few that changed a parcel is where asking less costs least. No scan yet: the parcel had shown no scan, the kind a wrong number or an order number stays. No carrier adapter: filed under no carrier, or under one whose own adapter answered no check in the 30 days before. Adapter failed: the carrier's adapter failed in that check. Adapter not asked or empty: the carrier's adapter was resting after failures, waiting for an input or set aside, or held no history. Carrier shows a label only: the carrier answered and the parcel had not moved. Beside the carrier's answer: the carrier answered a moving parcel and a provider was asked to complete it. Returned history, found nothing (no such number, nothing held for it, or an input asked for) and failed (a refusal, a challenge, a timeout) add up to all the requests. Changed the parcel: requests that returned history in a check a provider answered and that changed what the parcel shows.",
+      "description": "Why the checks asked a universal provider, over the full UTC days of the time range, with how those lookups ended. A reason with many requests and few that changed a parcel is where asking less costs least. No scan yet: the parcel had shown no scan, the kind a wrong number or an order number stays. No carrier adapter: filed under no carrier, or under one whose own adapter answered no check in the 30 days before. Adapter failed: the carrier's adapter failed in that check. Adapter not asked or empty: the carrier's adapter was resting after failures, waiting for an input or set aside, or held no history. Carrier shows a label only: the carrier answered and the parcel had not moved. Beside the carrier's answer: the carrier answered a moving parcel and a provider was asked to complete it. Returned history, found nothing (no such number, nothing held for it, or an input asked for) and failed (a refusal, a challenge, a timeout) add up to all the requests. Brought news: requests that returned history in a check a provider answered and that changed what the parcel shows.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
       "gridPos": {"x": 12, "y": 24, "w": 12, "h": 8},
       "transformations": [
@@ -700,7 +700,7 @@
               "with_history": "Returned history",
               "without_history": "Found nothing",
               "failed": "Failed",
-              "with_news": "Changed the parcel"
+              "with_news": "Brought news"
             }
           }
         }
@@ -725,7 +725,7 @@
             "properties": [{"id": "unit", "value": "percent"}, {"id": "decimals", "value": 0}]
           },
           {
-            "matcher": {"id": "byName", "options": "Changed the parcel"},
+            "matcher": {"id": "byName", "options": "Brought news"},
             "properties": [{"id": "unit", "value": "percent"}, {"id": "decimals", "value": 1}]
           },
           {

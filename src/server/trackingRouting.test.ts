@@ -4494,38 +4494,40 @@ describe('coverage-based provider order', () => {
 describe('rechecks of a number nobody has answered', () => {
   const sources = (universal: ReturnType<typeof vi.fn>) => universal.mock.calls.map(([source]) => source);
   const recheck = (check: ReturnType<typeof setup>, input: JsonObject) => check.router.fetch(input, true, undefined, false, true);
+  // A number detection points to no carrier (TEST1234's shape lists GLS Germany, whose parcels ParcelsApp holds).
+  const unseen = (overrides: JsonObject = {}) => parcel({ tracking_number: 'TEST12', ...overrides });
   it('contacts one universal provider at most, where a full check asks each in turn', async () => {
     const full = setup();
     full.universal.mockRejectedValue(new NotFoundError('Provider'));
-    await full.router.fetch(parcel(), true).catch(() => null);
+    await full.router.fetch(unseen(), true).catch(() => null);
     expect(sources(full.universal)).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
     const first = setup();
     first.universal.mockRejectedValue(new NotFoundError('Provider'));
-    const deferred = await recheck(first, parcel()).catch((error: unknown) => error);
+    const deferred = await recheck(first, unseen()).catch((error: unknown) => error);
     expect(deferred).toBeInstanceOf(RoutingDeferred);
     expect(sources(first.universal)).toEqual(['ParcelsApp']);
     // The discovery cursor moves on: the next recheck of a number pointing to no provider starts with Ship24.
     const { routing } = deferred as RoutingDeferred;
     const next = setup(new Date('2026-09-12T12:00:00Z'));
     next.universal.mockRejectedValue(new NotFoundError('Provider'));
-    await recheck(next, parcel({ carrier_data: { routing } })).catch(() => null);
+    await recheck(next, unseen({ carrier_data: { routing } })).catch(() => null);
     expect(sources(next.universal)).toEqual(['Ship24']);
   });
   it('skips a provider in backoff or cooling down for the next one it may ask', async () => {
     const cooling = setup();
     cooling.health.acquireTrackingProvider.mockResolvedValueOnce({ token: null, retry_at: '2026-09-10T13:00:00Z' });
-    const answered = await recheck(cooling, parcel());
+    const answered = await recheck(cooling, unseen());
     expect(sources(cooling.universal)).toEqual(['Ship24']);
     // A first answer joins the regular flow.
     expect(answered.result).toMatchObject({ tracking_provider: 'Ship24', routing: { last_success_at: time.toISOString() } });
     const backoff = setup();
     backoff.universal.mockRejectedValue(new NotFoundError('Provider'));
-    await recheck(backoff, parcel({ carrier_data: { routing: state({
+    await recheck(backoff, unseen({ carrier_data: { routing: state({
       failures: { ParcelsApp: { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' } } }) } })).catch(() => null);
     expect(sources(backoff.universal)).toEqual(['Ship24']);
     // 17TRACK, which nothing points to, is not asked even when both are out.
     const out = setup();
-    await recheck(out, parcel({ carrier_data: { routing: state({ failures: {
+    await recheck(out, unseen({ carrier_data: { routing: state({ failures: {
       ParcelsApp: { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' },
       Ship24: { count: 3, kind: 'not_found', retry_at: '2026-09-11T00:00:00Z' } } }) } })).catch(() => null);
     expect(out.universal).not.toHaveBeenCalled();

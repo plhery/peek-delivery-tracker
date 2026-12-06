@@ -34,23 +34,23 @@ updated: 2026-11-29
 
 | YYpost 显示 | 实际含义 | Peek 显示 |
 | --- | --- | --- |
-| `create, Shipment order created` | 尾程网络的电子运单，在包裹离开远邮仓库后才记录。 | “运输中” |
+| `create, Shipment order created` | 尾程网络的电子运单，在包裹离开远邮仓库后才记录。 | 仅有这一条记录时为“已生成面单” |
 | `Has been put into storage` | 包裹已在远邮深圳仓库入库扫描。 | “已揽收” |
 | `Has left the warehouse`、`Export customs clearance completed`、`Handover to airline`、`Flight departure`、`Flight arrival` | 已离开发货仓、完成中国出口清关并交航司发往目的国。 | “运输中” |
-| `Import clearance start` | 正在目的国办理进口清关。 | “清关中” |
-| `Import customs clearance completed`、`Shipment been picked up by the destination partner`、`Loaded on Vehicle`、`Departed GOFO Regional Hub`、`In Transit to Next Facility`、`Arrived at GOFO Delivery Station`、`Sorting center outbound…` | 完成进口清关并进入当地合作快递分拨网络。 | “运输中” |
+| `Import clearance start`、`Waiting for import clearance` | 正在目的国办理或等待办理进口清关。 | “清关中” |
+| `Import customs clearance completed`、`Shipment been picked up by the destination partner`、`Loaded on Vehicle`、`Departed GOFO Regional Hub`、`In Transit to Next Facility`、`Arrived at GOFO Regional Destination Facility`、`Arrived at GOFO Delivery Station`、`Sorting center outbound…`、`Package departed from sorting center` | 完成进口清关并进入当地合作快递分拨网络。 | “运输中” |
 | `Out of delivery` | 当地快递员已安排派送（转交 [EcoScooting](carrier:ecoscooting) 时，Peek 会把首条接收性质的 `Out of delivery` 归为“运输中”，后续再归为“派送中”）。 | “派送中” |
 | `Delivery Exception, …`（如 `Incorrect/Insufficient Address`） | 当地派送商回传的派送异常（地址错误或不完整等）。 | “派送未成功” |
 | `Address Corrected` | 地址已更正，包裹重新进入转运。 | “运输中” |
 | 签收扫描（可能附签收人姓名） | 已送达收件地址。 | “已签收” |
 
-如果包裹已有入仓或运输记录，尾程承运商随后补记的 `create, Shipment order created` 不会让状态退回“已生成面单”；iMile 回传的预约派送日提示也不会改变当前阶段。
+如果包裹已有其他扫描记录，尾程承运商的 `create, Shipment order created` 不会让状态退回“已生成面单”，包裹保持原有阶段；iMile 回传的预约派送日提示也不会改变当前阶段。
 
 **时间显示。** 远邮国际接口返回不带时区偏移的当地时间，Peek 默认按原样显示；当记录带有高置信度的 [EcoScooting](carrier:ecoscooting) 转运单号且该条回传无远邮代码与地点时，Peek 会按西班牙时间（`Europe/Madrid`）换算为你的本地时间。
 
 ## 尾程派送、海关清关与联系说明
 
-- **目的国由谁派送：** 远邮国际负责中国段收件、出口清关及国际航空干线，抵达目的国后交由当地快递或邮政网络完成派送（例如美国的 [GOFO](carrier:gofo)、[EcoScooting](carrier:ecoscooting)、[iMile](carrier:imile)，或 [PostNL](carrier:postnl)、[中国邮政](carrier:china-post) 等邮路）。当远邮接口返回合作单号（`channel_hawbcode`）且属于 Peek 能识别的承运商时，Peek 会自动衔接尾程跟踪；如未返回可识别单号，请向卖家确认目的国派送商。
+- **目的国由谁派送：** 远邮国际负责中国段收件、出口清关及国际航空干线，抵达目的国后交由当地快递或邮政网络完成派送（例如美国的 [GOFO](carrier:gofo)、[EcoScooting](carrier:ecoscooting)、[iMile](carrier:imile)，或 [PostNL](carrier:postnl)、[中国邮政](carrier:china-post) 等邮路）。当远邮接口返回合作单号（`channel_hawbcode`）且属于 Peek 能识别的承运商时，Peek 会向该承运商查询。若远邮未传回单号，或传回的是国际邮政格式的单号，Peek 会用该单号或 `YY…CN` 单号本身，向远邮显示的目的国邮政查询：例如寄往比利时的包裹会查询 [bpost](carrier:bpost)（荷兰的 PostNL 除外：Peek 只用 PostNL 自己的单号向它查询）。无论哪种情况，只有当该承运商出现不早于远邮最新记录的扫描时，Peek 才会转由它跟踪，远邮的记录仍保留在历史中。如果都不适用，请向卖家确认目的国派送商。
 - **海关与税费：** 中国发出的跨境包裹需在目的国办理进口清关（`Import clearance start` 至 `Import customs clearance completed`），是否需要收件人缴税取决于目的地规定及卖家所选渠道。详见 [包裹海关扣留与清关指南](guide:customs)。
 - **联系客服：** 远邮国际公开网站（`http://www.yypostal.com/`）未公布经核实的收件人客服电话或邮箱。遇到延误、丢件、破损或未收到等情况，请直接联系下单网店或平台处理——卖家作为远邮的签约寄件方负责发起查件、补发或退款。
 
@@ -81,7 +81,7 @@ Peek 直连远邮国际查询接口（`szyy.rtb56.com`），展示当前阶段�
 
 ### 远邮包裹到达目的国后由谁派送？
 
-包裹完成目的国清关后由当地合作快递或邮政网络派送（如 GOFO、iMile、EcoScooting 或各国邮政）。当远邮返回 Peek 能识别的尾程单号时，Peek 会自动衔接跟踪；否则请向卖家询问。
+包裹完成目的国清关后由当地合作快递或邮政网络派送（如 GOFO、iMile、EcoScooting 或各国邮政）。当远邮返回 Peek 能识别的尾程单号时，Peek 可以转由该承运商跟踪；没有这样的单号时，也可以转由目的国邮政跟踪，例如比利时的 bpost。否则请向卖家询问。
 
 ### 为什么轨迹后面又出现 `create, Shipment order created`？
 
@@ -94,5 +94,5 @@ Peek 直连远邮国际查询接口（`szyy.rtb56.com`），展示当前阶段�
 :::sources
 - [深圳市远邮国际物流有限公司主页](http://www.yypostal.com/) – 企业全称与备案号 `ICP备2022023631号-1`、主营欧洲与北欧国家及荷邮/瑞邮/澳邮/新邮/中邮邮路
 - [深圳远邮轨迹查询页](http://www.yypostal.com/track.html) – `深圳远邮 -轨迹查询` 查询页面
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10 高置信度检测规则、`szyy.rtb56.com` 直连 JSONP 接口、英文状态映射、GOFO/iMile/EcoScooting 回传处理、签收人与尾程单号提取及时间/字段规则
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10 高置信度检测规则、`szyy.rtb56.com` 直连 JSONP 接口、英文状态映射、GOFO/iMile/EcoScooting 回传处理、签收人与尾程单号提取、转交尾程承运商或目的国邮政的规则及时间/字段规则
 :::

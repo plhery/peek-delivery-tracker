@@ -69,18 +69,18 @@ updated: 2026-11-26
 
 ## 俄罗斯邮政客服与联系方式
 
-由于 Peek 无法读取俄罗斯邮政网站，本页不列电话或邮箱：Peek 只给出在快递公司自己的页面上读到的联系方式。俄罗斯邮政帮助中心位于 info.pochta.ru。包裹停止更新时，Peek 会通过“向 Russian Post 寻求帮助”链接到俄罗斯邮政的物流帮助页。
+Peek 无法打开俄罗斯邮政主站 pochta.ru，而位于 info.pochta.ru 的物流帮助页也没有列出电话或邮箱，因此本页不列电话或邮箱：Peek 只给出在快递公司自己的页面上读到的联系方式。包裹停止更新时，Peek 会通过“向 Russian Post 寻求帮助”链接到该帮助页。
 
 网购订单请先联系商家：派送是它预订的。
 
 ## 用 Peek 跟踪俄罗斯邮政包裹
 
-仅看单号形态，[Peek](/) 无法完全确认包裹属于俄罗斯邮政。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。添加过程中 Peek 会显示“正在查询物流服务…”。
+仅看单号形态，[Peek](/) 并不总能确认包裹属于俄罗斯邮政。照样粘贴即可：Peek 跟踪 5,500 多家快递公司。添加过程中 Peek 会显示“正在查询物流服务…”。
 
 - **校验位有效的 80 开头 14 位数字。** Peek 会同时向俄罗斯邮政以及 DPD 等符合该格式的承运商查询是否收录该包裹。如果只有俄罗斯邮政查到，Peek 会提示“Russian Post 有这个包裹的记录。”并归入该承运商。否则点“更换”：俄罗斯邮政列在“符合这个单号”下，与 DPD 等其他匹配承运商并列，你所在国家的承运商排在前面，从中选择即可。已添加的包裹请用“更换快递公司”。
 - **RU 国际单号。** 以 C、E、L 或 R 开头且校验位正确时，Peek 立刻识别为俄罗斯邮政。其他字母开头但校验位正确的 RU 单号会显示为“Unknown postal carrier”：点“更换”（或稍后点“更换快递公司”）选择俄罗斯邮政，输入 Почта России 也能搜到，之后 Peek 就会标为俄罗斯邮政。无论哪种方式，Peek 都可以把包裹继续跟进到你所在国家的邮政（见下文）。
 
-Peek 读取俄罗斯邮政自有查询系统，该系统以英语回复 Peek。页面会按俄罗斯邮政原文（多为英文）显示每一步，例如 `Sorting`、`Arrived at the local distribution center` 或 `Forwarded to the postman`（“派送中”），并附时间、城镇和国家以及目的国。`Available for pickup at the Post Office` 显示为“待取件”，`Handed over for temporary storage` 显示为“需要留意”。出现同样标为“需要留意”的 `Returned to the sender` 后，包裹开始退回，最终退回送达会显示为“已退回寄件人”。俄罗斯邮政不提供预计送达日期。在查询系统查到单号前，Peek 显示“等待 Russian Post 更新”；未指定快递公司添加的 80 开头单号则显示“等待 Russian Post 的首次扫描”。当俄罗斯邮政查询系统未响应 Peek 时，Peek 改为依次询问物流查询服务——ParcelsApp、Ship24 和 17TRACK，RU 单号最后再问万国邮政联盟（UPU）查询——并按最先查到包裹的服务原文展示历史记录，更新可能落后于 pochta.ru。未查到单号的服务会在一天后再试。
+Peek 读取俄罗斯邮政自有查询系统，该系统以英语回复 Peek。页面会按俄罗斯邮政原文（多为英文）显示每一步，例如 `Sorting`、`Arrived at the local distribution center` 或 `Forwarded to the postman`（“派送中”），并附时间、城镇和国家以及目的国。`Available for pickup at the Post Office` 显示为“待取件”，`Handed over for temporary storage` 显示为“需要留意”。出现同样标为“需要留意”的 `Returned to the sender` 后，包裹开始退回，最终退回送达会显示为“已退回寄件人”。俄罗斯邮政不提供预计送达日期。在查询系统查到单号前，Peek 显示“等待 Russian Post 更新”；未指定快递公司添加的 80 开头单号则显示“等待 Russian Post 的首次扫描”。当俄罗斯邮政查询系统未响应 Peek 时，Peek 改为询问物流查询服务——Ship24、ParcelsApp 和 17TRACK，先后顺序因单号而定（多数单号先问 Ship24），RU 单号最后再问万国邮政联盟（UPU）查询——并按最先查到包裹的服务原文展示历史记录，更新可能落后于 pochta.ru。未查到单号的服务会在一天后再试。
 
 对于未选快递公司添加的 80 开头单号，或显示为“Unknown postal carrier”的 RU 单号，在包裹添加后的前 30 天里、询问物流查询服务之前，Peek 还会先问可能承运它的公司：80 单号先问俄罗斯邮政，再问 DPD 等。只要其中一家显示包裹在移动，Peek 就会转移过去。若未指定快递公司添加的 80 单号由物流查询服务唯一指名俄罗斯邮政并带有带日期的步骤，Peek 会自行将其归入俄罗斯邮政；而显示为“Unknown postal carrier”的 RU 单号，仅靠物流查询服务指名还不够，必须俄罗斯邮政查询系统自身查到包裹，或由你手动选择俄罗斯邮政。
 
@@ -90,7 +90,7 @@ Peek 不提供直达俄罗斯邮政查询页的链接。如果由物流查询服
 
 **你所在国家的邮政。** 对于归入俄罗斯邮政的 RU 单号，俄罗斯邮政查询系统会给出目的国；如果 Peek 读取该国邮政自己的查件系统（例如 [USPS](carrier:usps)、[Royal Mail](carrier:royal-mail)、An Post、[Canada Post](carrier:canada-post) 和 [Australia Post](carrier:australia-post)），Peek 也会用同一 RU 单号询问该国邮政。对于显示为“Unknown postal carrier”的包裹，只要查到包裹的物流查询服务给出了末端邮政及单号（或对 RU 单号给出了目的国），Peek 也会同样询问该国邮政。一旦该国邮政出现不晚于俄罗斯邮政或物流查询服务最新记录的扫描，Peek 便转到那里跟进。
 
-在俄罗斯邮政查询系统正常响应期间，当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次，在俄罗斯邮政扫描派送当天的当地时间早上 6 点起最多每 2 分钟查询一次；其余时间每小时查询一次。当只有物流查询服务响应时，Peek 每小时查询一次，最新扫描满一天后每 3 小时查询一次，在派送当天你打开包裹页或开启通知时最多每 15 分钟查询一次。连续两天无新动态后（若仍停留在“已生成面单”或“已揽收”，则为 12 小时后），Peek 每小时检查一次，停在“已生成面单”七天无新动态后每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。你可以选择接收“每次扫描”、“重要环节”或“仅派送当天”提醒。Peek 无法替你联系俄罗斯邮政或寄件人。
+在俄罗斯邮政查询系统正常响应期间，当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次，在俄罗斯邮政扫描派送当天按承运商时间早上 6 点起最多每 2 分钟查询一次；其余时间每小时查询一次。当只有物流查询服务响应时，Peek 每小时查询一次，最新扫描满一天后每 3 小时查询一次，在派送当天你打开包裹页或开启通知时最多每 15 分钟查询一次。连续两天无新动态后（若仍停留在“已生成面单”或“已揽收”，则为 12 小时后），Peek 每小时检查一次，停在“已生成面单”七天无新动态后每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。你可以选择接收“每次扫描”、“重要环节”或“仅派送当天”提醒。Peek 无法替你联系俄罗斯邮政或寄件人。
 
 ## 关于俄罗斯邮政物流查询的常见问题
 
@@ -111,6 +111,7 @@ Peek 以英语读取俄罗斯邮政查询系统，因此大多数步骤显示俄
 可以。粘贴寄件人给你的单号即可。Peek 会先按签发该单号的承运商跟进，只有当其物流记录指名俄罗斯邮政负责派送时才会转交俄罗斯邮政。
 
 :::sources
+- [俄罗斯邮政：Как узнать, где посылка, письмо или бандероль](https://info.pochta.ru/support/popular-questions/tracking/products-location) – 俄罗斯邮政的物流查询帮助页，未列出电话或邮箱
 - [Universal Parcel Scraper: Russian Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/russian-post) – 名称、80 与 RU 单号形态及校验位与弱匹配、Peek 读取的查询系统与英文步骤、地点、目的国与阶段、帮助页
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Qwintry 查询页展示的俄罗斯邮政步骤及阶段、以邮局为地点、QR 单号及其接受的 RU 单号、pochta.ru 链接
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 非 C/E/L/R 开头的 RU 单号归为未知邮政承运商、优先询问的承运商、物流查询服务顺序、向目的国邮政及向俄罗斯邮政的交接

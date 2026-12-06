@@ -34,23 +34,23 @@ YYpost's tracker returns English scan descriptions covering warehouse intake in 
 
 | YYpost shows | What it means for your parcel | Peek shows |
 | --- | --- | --- |
-| `create, Shipment order created` | The onward network's shipment order, recorded once the parcel has left YYpost's warehouse. | "In transit" |
+| `create, Shipment order created` | The onward network's shipment order, recorded once the parcel has left YYpost's warehouse. | "Label created" when it's the only step |
 | `Has been put into storage` | Parcel scanned into YYpost's warehouse in Shenzhen. | "Received by carrier" |
 | `Has left the warehouse`, `Export customs clearance completed`, `Handover to airline`, `Flight departure`, `Flight arrival` | Dispatched from Shenzhen, cleared Chinese export customs and flown to the destination country. | "In transit" |
-| `Import clearance start` | Undergoing destination import customs clearance. | "At customs" |
-| `Import customs clearance completed`, `Shipment been picked up by the destination partner`, `Loaded on Vehicle`, `Departed GOFO Regional Hub`, `In Transit to Next Facility`, `Arrived at GOFO Delivery Station`, `Sorting center outbound…` | Cleared import customs and moving through the local destination partner's hubs and stations. | "In transit" |
+| `Import clearance start`, `Waiting for import clearance` | Undergoing, or waiting for, destination import customs clearance. | "At customs" |
+| `Import customs clearance completed`, `Shipment been picked up by the destination partner`, `Loaded on Vehicle`, `Departed GOFO Regional Hub`, `In Transit to Next Facility`, `Arrived at GOFO Regional Destination Facility`, `Arrived at GOFO Delivery Station`, `Sorting center outbound…`, `Package departed from sorting center` | Cleared import customs and moving through the local destination partner's hubs and stations. | "In transit" |
 | `Out of delivery` | Out for final delivery on the local carrier's route (for [EcoScooting](carrier:ecoscooting) hand-offs, Peek treats the first `Out of delivery` acceptance row as "In transit" and later ones as delivery rounds). | "Out for delivery" |
 | `Delivery Exception, …` (for example `Incorrect/Insufficient Address`) | Failed delivery attempt relayed from the local courier. | "Delivery attempted" |
 | `Address Corrected` | Address issue resolved and parcel returning to transit. | "In transit" |
 | Delivered scan (with optional signatory name) | Delivered at the destination address. | "Delivered" |
 
-When a parcel already has warehouse or transit scans, a later `create, Shipment order created` row from the onward carrier won't move the parcel backwards to "Label created". An iMile delivery-day-booked notice also leaves the parcel at its previous stage.
+When the parcel has other scans, a `create, Shipment order created` row from the onward carrier leaves it where it was rather than moving it back to "Label created". An iMile delivery-day-booked notice also leaves the parcel at its previous stage.
 
 **Scan clocks.** YYpost's tracker returns local wall-clock times without timezone offsets, so Peek keeps scans on their local wall clock — except relayed [EcoScooting](carrier:ecoscooting) rows without a YYpost code or place, which Peek converts from `Europe/Madrid` time when a high-confidence EcoScooting hand-off number is present.
 
 ## Delivery partners, customs and support
 
-- **Who delivers locally:** YYpost handles origin collection, export consolidation and international air freight from China, then hands parcels over to a local destination carrier or postal operator (such as [GOFO](carrier:gofo) in the United States, [EcoScooting](carrier:ecoscooting), [iMile](carrier:imile) or postal lines including [PostNL](carrier:postnl) and [China Post](carrier:china-post)). When YYpost's reply includes an onward partner tracking number (`channel_hawbcode`) that Peek recognises, Peek follows that carrying partner automatically. If no recognised partner number appears, ask the seller which local courier handles final delivery.
+- **Who delivers locally:** YYpost handles origin collection, export consolidation and international air freight from China, then hands parcels over to a local destination carrier or postal operator (such as [GOFO](carrier:gofo) in the United States, [EcoScooting](carrier:ecoscooting), [iMile](carrier:imile) or postal lines including [PostNL](carrier:postnl) and [China Post](carrier:china-post)). When YYpost's reply includes an onward partner tracking number (`channel_hawbcode`) that Peek recognises, Peek asks that carrying partner. When YYpost passes on no number, or one in the same international postal format as the `YY…CN` number, Peek asks the post of the destination country YYpost shows, with that number or the `YY…CN` number itself: [bpost](carrier:bpost) for a parcel to Belgium, for example, but not PostNL, which Peek asks only with a PostNL number. Either way, Peek follows the parcel there once that carrier shows a scan at least as recent as YYpost's newest, keeping YYpost's scans in the history. Otherwise, ask the seller which local courier handles final delivery.
 - **Customs and import charges:** Cross-border parcels shipped from China clear destination import customs (`Import clearance start` to `Import customs clearance completed`). Any VAT, duties or handling fees depend on the destination country's rules and how the seller shipped the order. See [customs clearance and import fees](guide:customs).
 - **Contacting YYpost:** YYpost's public site (`http://www.yypostal.com/`) does not publish a verified recipient hotline or customer-service email address. For missing, delayed, damaged or misdelivered orders, contact the seller or marketplace where you bought the item — the seller is YYpost's contracting customer and can request an investigation, replacement or refund.
 
@@ -81,7 +81,7 @@ YYpost issues 13-character UPU S10 tracking numbers (`YY` + nine digits + `CN`) 
 
 ### Who delivers a YYpost parcel in my country?
 
-YYpost transfers parcels after import customs clearance to a destination last-mile carrier or postal operator (such as GOFO, iMile, EcoScooting or national postal channels). When YYpost's record returns an onward tracking number Peek recognises, Peek follows that partner automatically; otherwise ask the seller which local carrier delivers it.
+YYpost transfers parcels after import customs clearance to a destination last-mile carrier or postal operator (such as GOFO, iMile, EcoScooting or national postal channels). When YYpost's record returns an onward tracking number Peek recognises, Peek can follow the parcel with that partner; without one, it can follow it with the destination country's post, such as bpost in Belgium. Otherwise ask the seller which local carrier delivers it.
 
 ### Why did tracking jump back to `create, Shipment order created`?
 
@@ -94,5 +94,5 @@ YYpost does not publish a verified recipient support phone or email on its publi
 :::sources
 - [YYpost (Shenzhen Yuanyou International Logistics): Home](http://www.yypostal.com/) – legal name `深圳市远邮国际物流有限公司` (`ICP备2022023631号-1`), focus destinations (UK, France, Germany, Italy, Spain, Portugal, Netherlands, Belgium, Sweden, Denmark, Norway, Finland) and postal routes (PostNL, Swiss Post, Australia Post, Singapore Post, China Post ePacket/EMS/ETK)
 - [YYpost: Tracking Page](http://www.yypostal.com/track.html) – official `深圳远邮 -轨迹查询` tracking page
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10 high-confidence detection rule, direct JSONP lookup (`szyy.rtb56.com`), English scan map, GOFO/iMile/EcoScooting relayed-scan handling, signatory and onward `channel_hawbcode` extraction, local wall clocks and discarded fields
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10 high-confidence detection rule, direct JSONP lookup (`szyy.rtb56.com`), English scan map, GOFO/iMile/EcoScooting relayed-scan handling, signatory and onward `channel_hawbcode` extraction, hand-overs to the onward partner or the destination country's post, local wall clocks and discarded fields
 :::

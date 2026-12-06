@@ -2,14 +2,15 @@ import 'server-only';
 import { assistantAddedNotificationCopy, WEB_NOTIFICATION_PICTURES } from './push';
 import { QueuedPushService, QueuedPushWorker, type PushTransports } from './queuedPush';
 import type { JsonObject } from './types';
+import type { PushKind } from '../lib/pushKinds';
 
 /** "Added by Claude": the parcel's name and carrier, opening the parcel as its other notifications do. */
 export function assistantAddedNotification(row: JsonObject): { web: JsonObject; native: JsonObject } {
   const { locale, title, body } = assistantAddedNotificationCopy(row.locale, row.assistant, row.label, row.carrier);
   const id = String(row.package_id);
   return {
-    web: { title, body, lang: locale, ...WEB_NOTIFICATION_PICTURES, tag: `parcel-${id}`, data: { url: `/?parcel=${id}` } },
-    native: { aps: { alert: { title, body }, sound: 'default', badge: 1, 'thread-id': id }, parcel_id: id },
+    web: { title, body, lang: locale, ...WEB_NOTIFICATION_PICTURES, tag: `parcel-${id}`, data: { url: `/?parcel=${id}`, kind: 'assistant-added' satisfies PushKind } },
+    native: { aps: { alert: { title, body }, sound: 'default', badge: 1, 'thread-id': id }, parcel_id: id, push_kind: 'assistant-added' satisfies PushKind },
   };
 }
 

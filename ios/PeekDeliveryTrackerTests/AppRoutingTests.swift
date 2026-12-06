@@ -131,6 +131,19 @@ final class AppRoutingTests: XCTestCase {
         XCTAssertNil(NativeRoute(remoteNotification: ["friend_id": friendID.uuidString]))
     }
 
+    func testANotificationNamesItsKindForItsTapToBeCounted() {
+        let kinds: [(String, PushKind)] = [("delivery", .delivery), ("link", .link), ("email-added", .emailAdded),
+                                           ("assistant-added", .assistantAdded), ("friend", .friend)]
+        for (raw, kind) in kinds {
+            XCTAssertEqual(PushKind(remoteNotification: ["parcel_id": UUID().uuidString, "push_kind": raw]), kind)
+        }
+        // The test notification, one from an older server, and a kind this app doesn't know count nothing.
+        XCTAssertNil(PushKind(remoteNotification: [:]))
+        XCTAssertNil(PushKind(remoteNotification: ["parcel_id": UUID().uuidString]))
+        XCTAssertNil(PushKind(remoteNotification: ["kind": "friend_accepted", "friend_id": UUID().uuidString]))
+        XCTAssertNil(PushKind(remoteNotification: ["push_kind": "Delivery"]))
+    }
+
     func testParcelLinksOpenFromTheAppsOwnHostAndScheme() {
         let base = URL(string: "https://peektracker.com")!
         let id = "k7Qm2xHd9RtW"

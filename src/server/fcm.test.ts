@@ -230,7 +230,7 @@ describe('an Android phone\'s notifications', () => {
     const { message } = sentBody(request!);
     expect(message.data).toEqual({ title: aps.alert.title, body: aps.alert.body, ...fields });
     // A delivery carries its time for the phone's clock.
-    expect(Object.keys(message.data).sort()).toEqual(['body', 'body_12_hour', 'body_other_day', 'body_same_day', 'date_locale', 'parcel_id', 'scan_at', 'title']);
+    expect(Object.keys(message.data).sort()).toEqual(['body', 'body_12_hour', 'body_other_day', 'body_same_day', 'date_locale', 'parcel_id', 'push_kind', 'scan_at', 'title']);
     expect(Object.values(message.data).every((value) => typeof value === 'string')).toBe(true);
     expect(message.notification).toBeUndefined();
     expect(message.token).toBe(deviceToken);
@@ -285,9 +285,9 @@ describe('an Android phone\'s notifications', () => {
     const alert = { link_id: 'k7Qm2xHd9RtW', locale: 'en', stage: 'out_for_delivery', occurred_at: '2026-10-02T12:30:00Z', event_has_time: true };
     await service.send({ token: deviceToken }, link.appPayload(alert), 'link-k7Qm2xHd9RtW');
     const [friendMessage, linkMessage] = sends().map((request) => sentBody(request).message);
-    expect(friendMessage!.data).toEqual({ title: expect.any(String), body: expect.any(String), kind: 'friend_accepted', friend_id: 'friend-7' });
+    expect(friendMessage!.data).toEqual({ title: expect.any(String), body: expect.any(String), kind: 'friend_accepted', friend_id: 'friend-7', push_kind: 'friend' });
     expect(friendMessage!.android.collapse_key).toBe('friend-friend-7');
-    expect(linkMessage!.data).toEqual({ title: expect.any(String), body: expect.any(String), link_id: 'k7Qm2xHd9RtW' });
+    expect(linkMessage!.data).toEqual({ title: expect.any(String), body: expect.any(String), link_id: 'k7Qm2xHd9RtW', push_kind: 'link' });
     expect(linkMessage!.android.collapse_key).toBeUndefined();
   });
 });

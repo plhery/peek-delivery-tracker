@@ -4111,6 +4111,277 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 60,
+      "title": "Notifications opened",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 165,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 61,
+      "title": "Notifications sent per day, by platform and kind",
+      "description": "Notifications sent each UTC day, from metrics.push_sends_daily: one per send to a browser or phone, which may tell several of a parcel's events at once. Parcel news is a parcel's news to its account, link alerts a parcel link's alerts. The notices that a parcel was added from an email or by an assistant, and friends' notices, keep their sends a few hours or days only and are not counted. A send to a browser, phone or link alert removed since, or about a parcel deleted since, is not counted, so older days read a little lower.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 166,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  case platform when 'web' then 'Web' when 'apple' then 'iPhone, iPad and Mac' else 'Android' end || case kind when 'delivery' then ' · parcel news' else ' · link alerts' end as metric,\n  sum(sent) as value\nfrom metrics.push_sends_daily\nwhere $__timeFilter(day)\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "table",
+      "id": 62,
+      "title": "Notifications opened of sent, per week",
+      "description": "Each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: the notifications sent (parcel news and link alerts, from metrics.push_sends_daily), how many of those were opened (Umami's notification-open with that kind), and the share. Opened, any kind also counts the notices of a parcel added from an email or by an assistant, friends' notices, and the apps' taps that name no kind. The web counts a tap with its kind since this panel was added. The apps send the kind from their next release, so until then their share reads 0 and their taps show under any kind only, and they miss a tap that starts the app. Umami counts nothing from a browser that asks not to be tracked, so the share is a floor.",
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 174,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select date_trunc('week', day)::date as \"Week\",\n  case platform when 'web' then 'Web' when 'apple' then 'iPhone, iPad and Mac' else 'Android' end as \"Platform\",\n  sum(sent)::bigint as \"Sent\"\nfrom metrics.push_sends_daily\nwhere $__timeFilter(day)\ngroup by 1, 2"
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "B",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, 'Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, 'iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, 'Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", s.platform as \"Platform\",\n  count(*) filter (where d.string_value in ('delivery', 'link')) as \"Opened\",\n  count(*) as \"Opened, any kind\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data d on d.website_event_id = e.event_id and d.data_key = 'spot'\nwhere $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'notification-open'\ngroup by 1, 2"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Opened of sent",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Opened"
+                }
+              },
+              "operator": "/",
+              "right": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Sent"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "renameByName": {},
+            "indexByName": {
+              "Week": 0,
+              "Platform": 1,
+              "Sent": 2,
+              "Opened": 3,
+              "Opened of sent": 4,
+              "Opened, any kind": 5
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Opened of sent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        },
+        "sortBy": [
+          {
+            "displayName": "Week",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "id": 63,
+      "title": "Notifications opened per week, by kind",
+      "description": "Taps on a notification each week (from Monday, UTC), on each platform, by what the notification was about: a parcel's news to its account, a parcel link's alert, a parcel added from an email or by an assistant, or a friend's. No kind is an app's tap from a release before it sent one. From Umami's notification-open events, whose spot is the kind.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 174,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, 'Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, 'iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, 'Android')\n), kinds(spot, place, name) as (values\n  ('delivery', 1, 'Parcel news'), ('link', 2, 'Link alert'), ('email-added', 3, 'Added from an email'),\n  ('assistant-added', 4, 'Added by an assistant'), ('friend', 5, 'Friend')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", s.platform as \"Platform\", coalesce(k.name, 'No kind') as \"Kind\",\n  count(*) as \"Opened\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data d on d.website_event_id = e.event_id and d.data_key = 'spot'\nleft join kinds k on k.spot = d.string_value\nwhere $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'notification-open'\ngroup by 1, 2, 3, k.place\norder by 1 desc, 2 desc, k.place nulls last"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

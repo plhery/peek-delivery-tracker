@@ -2,14 +2,15 @@ import 'server-only';
 import { friendNotificationCopy, WEB_NOTIFICATION_PICTURES } from './push';
 import { QueuedPushService, QueuedPushWorker, type PushTransports } from './queuedPush';
 import type { JsonObject } from './types';
+import type { PushKind } from '../lib/pushKinds';
 
 export function friendshipNotification(row: JsonObject): { web: JsonObject; native: JsonObject } {
   const { locale, title, body } = friendNotificationCopy(row.locale, String(row.nickname ?? ''));
   const id = String(row.friend_id);
   return {
     web: { title, body, lang: locale, ...WEB_NOTIFICATION_PICTURES,
-      tag: `friend-${id}`, data: { url: `/?view=friends&friend=${encodeURIComponent(id)}` } },
-    native: { aps: { alert: { title, body }, sound: 'default', badge: 1, 'thread-id': 'friends' }, kind: 'friend_accepted', friend_id: id },
+      tag: `friend-${id}`, data: { url: `/?view=friends&friend=${encodeURIComponent(id)}`, kind: 'friend' satisfies PushKind } },
+    native: { aps: { alert: { title, body }, sound: 'default', badge: 1, 'thread-id': 'friends' }, kind: 'friend_accepted', friend_id: id, push_kind: 'friend' satisfies PushKind },
   };
 }
 

@@ -142,6 +142,16 @@ are virtual names, never real URLs.
 - **Delivery email**: switched on or off in Settings, the one-time offer accepted or
   declined, the example opened, and the email's opt-out page used. That page counts
   nothing until its button is pressed.
+- **Notifications opened** (`notification-open`): `spot` names what the notification was
+  about: `delivery` for a parcel's news to its account, `link` for a parcel link's alert,
+  `email-added` and `assistant-added` for a parcel added from an email or by an assistant,
+  `friend` for a friend's. The server puts the kind in each notification (`data.kind` for a
+  browser, `push_kind` for a phone; [src/lib/pushKinds.ts](../src/lib/pushKinds.ts)). On the
+  web the service worker marks the address it opens with it (`opened=push-<kind>`), and the
+  page counts the tap and drops the mark. The iPhone counts it where every tap arrives
+  (`AppDelegate`), the one that starts the app included. The test notification has no kind
+  and counts nothing. The usage dashboard's "Notifications opened" row sets the taps beside the
+  notifications sent ([OBSERVABILITY.md](OBSERVABILITY.md)).
 
 API actions report one final `outcome`: `success`, `error`, or `accepted` for a queued
 (HTTP 202) request. `accepted` means the work was queued, not that carriers answered.
@@ -188,8 +198,9 @@ Gaps:
   only a `parcel-lookup` just before tells them apart.
 - `parcel-link-keep` counts requests, not parcels: one keeps the parcel on its page, one
   brings a device's parcels along after sign-in, which the iPhone does on its own.
-- Installing the web app isn't counted; later events just carry `platform=pwa`. A web
-  notification opened isn't counted either; the iPhone counts `notification-open`.
+- Installing the web app isn't counted; later events just carry `platform=pwa`.
+- Android counts `notification-open` with no kind, and only where the deliveries or a link's
+  sheet hear the tap: a tap that starts the app isn't counted.
 
 Downloads of the iPhone app are App Store Connect's to count, not Umami's. Each link to the
 App Store carries a campaign token (`ct`) naming its place on the site, listed in

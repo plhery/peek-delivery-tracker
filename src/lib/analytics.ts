@@ -1,6 +1,7 @@
 import catalog from '../../shared/analytics.json';
 import { countBrowser, forgetCountingId } from './counting';
 import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
+import type { PushKind } from './pushKinds';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
 type Configuration = { endpoint: string; hostname: string; webWebsite: string; iosWebsite: string; androidWebsite?: string };
@@ -9,8 +10,11 @@ type Configuration = { endpoint: string; hostname: string; webWebsite: string; i
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
 export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 'reviews' | 'auto-email' | 'auto-assistant' | 'more' | 'more-rating' | 'who';
-/** Where on a screen an invitation stands, when one screen holds it in more than one place, or the landing's part an event is about. */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | LandingPart;
+/**
+ * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
+ * about, or the kind of notification opened.
+ */
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */

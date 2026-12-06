@@ -137,6 +137,12 @@ self.addEventListener('notificationclick', (event) => {
     target = new URL('/', self.location.origin);
   }
   if (target.origin !== self.location.origin) target = new URL('/', self.location.origin);
+  // The page counts the tap by the notification's kind (`notification-open`, src/lib/notificationOpen.ts) and drops the
+  // mark from its address. A notification without a kind, as the test one, is not counted.
+  const kind = event.notification.data?.kind;
+  if (typeof kind === 'string' && /^[a-z]+(?:-[a-z]+)*$/.test(kind) && kind.length <= 24) {
+    target.searchParams.set('opened', `push-${kind}`);
+  }
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clients) => {

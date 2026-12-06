@@ -2,6 +2,7 @@
 
 import './cascade';
 import { startAnalytics } from './lib/analytics';
+import { countNotificationOpen } from './lib/notificationOpen';
 import { useEffect, useMemo } from 'react';
 import { accountCode } from './accountCode';
 import { ApiApplication } from './ApiApplication';
@@ -63,6 +64,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
 
   useEffect(() => {
     void startAnalytics();
+    countNotificationOpen();
     const disableReload = enablePwaLiveReload();
     let disposed = false;
     let disableUpdateChecks = () => {};

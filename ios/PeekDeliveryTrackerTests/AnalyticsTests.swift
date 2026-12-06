@@ -44,6 +44,11 @@ final class AnalyticsTests: XCTestCase {
             XCTAssertEqual(payload["device"] as? String, device)
         }
         for key in ["id", "referrer", "userID", "email", "trackingNumber", "token"] { XCTAssertNil(payload[key]) }
+        XCTAssertNil((payload["data"] as? [String: String])?["spot"])
+        // A notification opened says what it was about.
+        let opened = DeliveryAnalytics.payload(.init(screen: "welcome", name: "notification-open", outcome: nil, mode: .anonymous,
+                                                     spot: PushKind.emailAdded.rawValue), configuration: configuration)
+        XCTAssertEqual((opened["data"] as? [String: String])?["spot"], "email-added")
         XCTAssertTrue(configuration.valid(for: URL(string: "https://delivery.example")!))
         XCTAssertFalse(configuration.valid(for: URL(string: "https://another.example")!))
     }

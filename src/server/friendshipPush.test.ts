@@ -24,8 +24,8 @@ describe('friendship receipts', () => {
     expect(payload.web.title).toBe(title);
     expect(String(payload.web.body).length).toBeGreaterThan(10);
     expect(payload.web).toMatchObject({ badge: '/icons/badge-96.png' });
-    expect(payload.web.data).toEqual({ url: `/?view=friends&friend=${friendID}` });
-    expect(payload.native).toMatchObject({ aps: { alert: { title } }, kind: 'friend_accepted', friend_id: friendID });
+    expect(payload.web.data).toEqual({ url: `/?view=friends&friend=${friendID}`, kind: 'friend' });
+    expect(payload.native).toMatchObject({ aps: { alert: { title } }, kind: 'friend_accepted', friend_id: friendID, push_kind: 'friend' });
     expect(JSON.stringify(payload)).not.toContain('PRIVATE');
     expect(payload.native).not.toHaveProperty('parcel_id');
   });

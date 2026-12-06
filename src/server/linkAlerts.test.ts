@@ -352,7 +352,7 @@ describe('what an alert says', () => {
       badge: '/icons/badge-96.png',
       tag: `parcel-link-${linkId}`,
       lang: 'en',
-      data: { url: `/p/${linkId}` },
+      data: { url: `/p/${linkId}`, kind: 'link' },
     });
     expect(JSON.stringify(payload)).not.toMatch(/Sneakers|TESTPARCEL|package-1|alert-1|synthetic/);
   });
@@ -389,7 +389,7 @@ describe('what an alert says', () => {
     });
     const travelling = alerts.appPayload(row());
     expect(travelling.aps).not.toHaveProperty('mutable-content');
-    expect(Object.keys(travelling)).toEqual(['aps', 'link_id']);
+    expect(Object.keys(travelling)).toEqual(['aps', 'link_id', 'push_kind']);
   });
 
   it.each(SUPPORTED_LOCALES)('announces a gift on its way as one, without the place of the scan, in %s', (locale) => {
@@ -404,7 +404,7 @@ describe('what an alert says', () => {
     expect(here.title).not.toBe(gift.title);
     expect(here.title).not.toBe(plain.title);
     expect(String(here.body)).toContain('Example Town');
-    expect(gift.data).toEqual({ url: `/p/${linkId}` });
+    expect(gift.data).toEqual({ url: `/p/${linkId}`, kind: 'link' });
   });
 
   it('words a gift in English as its page does', () => {
@@ -541,14 +541,15 @@ describe('what an alert says', () => {
     const payload = alerts.payload(row({ gift: true }));
     listeners.push!({ data: { json: () => payload }, waitUntil: () => undefined });
     expect(shown).toEqual([['Something’s on its way to you', expect.objectContaining({
-      body: payload.body, tag: `parcel-link-${linkId}`, lang: 'en', data: { url: `/p/${linkId}` },
+      body: payload.body, tag: `parcel-link-${linkId}`, lang: 'en', data: { url: `/p/${linkId}`, kind: 'link' },
     })]]);
     listeners.notificationclick!({
       notification: { close: () => undefined, data: shown[0]![1].data },
       waitUntil: (promise: Promise<unknown>) => { settled = promise; },
     });
     await settled;
-    expect(opened).toEqual([`https://delivery.example/p/${linkId}`]);
+    // Marked for the page to count the tap as a link's alert opened.
+    expect(opened).toEqual([`https://delivery.example/p/${linkId}?opened=push-link`]);
   });
 });
 
@@ -748,7 +749,7 @@ describe('alerts in the iPhone app', () => {
     const words = alerts.payload(appRow({ locale: 'fr' }));
     expect(apns).toHaveBeenCalledExactlyOnceWith({ token, environment: 'development' }, {
       aps: { alert: { title: words.title, body: words.body }, sound: 'default', badge: 1, 'thread-id': `link-${linkId}` },
-      link_id: linkId,
+      link_id: linkId, push_kind: 'link',
     }, `link-${linkId}`);
     // Neither the parcel's own id nor its number: the app knows the link only.
     expect(JSON.stringify(apns.mock.calls)).not.toContain('package-1');

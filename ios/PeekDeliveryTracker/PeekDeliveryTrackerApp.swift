@@ -256,7 +256,6 @@ struct RootView: View {
             parcels.showDeviceParcels()
             AppDelegate.openParcel(parcelID)
         } else {
-            DeliveryAnalytics.shared.action("notification-open")
             links.open(ParcelLinkRoute(id: linkID))
         }
     }

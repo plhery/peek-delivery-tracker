@@ -28,8 +28,8 @@ describe('"Added from your email"', () => {
   ])('names the parcel and its carrier in the device\'s language, and opens the parcel: %s', (locale, title) => {
     const payload = emailAddedNotification({ ...row, locale, tracking_number: 'PRIVATE', email: 'PRIVATE' });
     expect(payload.web).toMatchObject({ title, body: 'Example Shop · La Poste / Colissimo', badge: '/icons/badge-96.png', tag: `parcel-${parcelID}` });
-    expect(payload.web.data).toEqual({ url: `/?parcel=${parcelID}` });
-    expect(payload.native).toEqual({ aps: { alert: { title, body: 'Example Shop · La Poste / Colissimo' }, sound: 'default', badge: 1, 'thread-id': parcelID }, parcel_id: parcelID });
+    expect(payload.web.data).toEqual({ url: `/?parcel=${parcelID}`, kind: 'email-added' });
+    expect(payload.native).toEqual({ aps: { alert: { title, body: 'Example Shop · La Poste / Colissimo' }, sound: 'default', badge: 1, 'thread-id': parcelID }, parcel_id: parcelID, push_kind: 'email-added' });
     expect(JSON.stringify(payload)).not.toContain('PRIVATE');
   });
 
@@ -43,7 +43,7 @@ describe('"Added from your email"', () => {
 
   it('reaches an Android phone with the parcel to open, as its other notifications do', () => {
     expect(fcmData(emailAddedNotification({ ...row, locale: 'en' }).native)).toEqual({
-      title: 'Added from your email', body: 'Example Shop · La Poste / Colissimo', parcel_id: parcelID,
+      title: 'Added from your email', body: 'Example Shop · La Poste / Colissimo', parcel_id: parcelID, push_kind: 'email-added',
     });
   });
 

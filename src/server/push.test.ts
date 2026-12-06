@@ -51,8 +51,10 @@ describe('friendly parcel notifications', () => {
       title: 'It’s arrived', body: 'Coffee beans · delivered at 14:32',
     });
     // Keep tapping the notification linked to the same parcel.
-    expect(web.payload(delivered).data).toEqual({ url: '/?parcel=package-1' });
+    expect(web.payload(delivered).data).toEqual({ url: '/?parcel=package-1', kind: 'delivery' });
     expect(native.eventPayload(delivered).parcel_id).toBe('package-1');
+    // Its kind, for a tap on it to be counted as a parcel's news opened.
+    expect(native.eventPayload(delivered).push_kind).toBe('delivery');
   });
 
   it.each([
@@ -394,6 +396,8 @@ describe('useful, localized tracking updates', () => {
     await browser.sendTest({ locale });
     await browser.sendTest({ locale: 'en' });
     expect(sent[0]).toMatchObject({ lang: locale, badge: '/icons/badge-96.png', data: { url: '/' } });
+    // No kind: a tap on the test notification is not counted.
+    expect(sent[0]!.data).toEqual({ url: '/' });
     expect(String(sent[0]!.title)).toContain('Peek');
     // Chinese says as much in fewer characters.
     expect(String(sent[0]!.body).length).toBeGreaterThan(locale === 'zh' ? 20 : 40);
@@ -523,6 +527,34 @@ describe('service worker fallback copy', () => {
     listeners.push!({ data: { json: () => ({}) }, waitUntil: (promise: Promise<unknown>) => { settled = promise; } });
     await settled;
     expect(postMessage).toHaveBeenCalledWith({ type: 'sdt:server-update' });
+  });
+
+  // The page counts the tap by the notification's kind (src/lib/notificationOpen.ts); the test notification has none.
+  it.each([
+    [{ url: '/?parcel=package-1', kind: 'delivery' }, 'https://delivery.example/?parcel=package-1&opened=push-delivery'],
+    [{ url: '/?view=friends&friend=friend-7', kind: 'friend' }, 'https://delivery.example/?view=friends&friend=friend-7&opened=push-friend'],
+    [{ url: '/' }, 'https://delivery.example/'],
+    [{ url: '/?parcel=package-1', kind: 'Delivery<script>' }, 'https://delivery.example/?parcel=package-1'],
+    [{ url: 'https://elsewhere.example/?parcel=package-1', kind: 'delivery' }, 'https://delivery.example/?opened=push-delivery'],
+  ])('opens %j marked with its kind', async (data, expected) => {
+    const listeners: Record<string, (event: unknown) => void> = {};
+    const opened: string[] = [];
+    let settled: Promise<unknown> = Promise.resolve();
+    runInNewContext(worker, {
+      URL,
+      caches: { delete: async () => true },
+      self: {
+        addEventListener: (type: string, listener: (event: unknown) => void) => { listeners[type] = listener; },
+        location: { origin: 'https://delivery.example' },
+        clients: { matchAll: async () => [], openWindow: async (url: string) => { opened.push(url); } },
+      },
+    });
+    listeners.notificationclick!({
+      notification: { close: () => undefined, data },
+      waitUntil: (promise: Promise<unknown>) => { settled = promise; },
+    });
+    await settled;
+    expect(opened).toEqual([expected]);
   });
 });
 

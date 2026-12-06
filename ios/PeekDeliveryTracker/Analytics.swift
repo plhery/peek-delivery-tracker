@@ -153,6 +153,8 @@ final class DeliveryAnalytics {
         let name: String?
         let outcome: Outcome?
         let mode: Mode
+        /// Where it happened, in one fixed word: the kind of notification opened (`PushKind`).
+        var spot: String? = nil
         /// Why it failed, in one fixed word, such as a file that did not join a note (`NoteFileProblem`).
         var reason: String? = nil
     }
@@ -236,9 +238,9 @@ final class DeliveryAnalytics {
         enqueue(Event(screen: screen, name: nil, outcome: nil, mode: mode))
     }
 
-    func action(_ name: String, _ outcome: Outcome? = nil, reason: String? = nil) {
+    func action(_ name: String, _ outcome: Outcome? = nil, spot: String? = nil, reason: String? = nil) {
         guard AnalyticsCatalog.bundled?.actions.contains(name) == true else { return }
-        enqueue(Event(screen: screen, name: name, outcome: outcome, mode: mode, reason: reason))
+        enqueue(Event(screen: screen, name: name, outcome: outcome, mode: mode, spot: spot, reason: reason))
     }
 
     private func enqueue(_ event: Event) {
@@ -252,6 +254,7 @@ final class DeliveryAnalytics {
         let platform = platform ?? .current
         var properties = ["platform": platform.rawValue, "mode": event.mode.rawValue]
         if let outcome = event.outcome { properties["outcome"] = outcome.rawValue }
+        if let spot = event.spot { properties["spot"] = spot }
         if let reason = event.reason { properties["reason"] = reason }
         var result: [String: Any] = [
             "website": configuration.iosWebsite, "hostname": configuration.hostname,
@@ -387,8 +390,5 @@ struct AnalyticsLifecycleObserver: View {
             }
             .onChange(of: localizer.language) { _, _ in DeliveryAnalytics.shared.action("language-change") }
             .onOpenURL { _ in DeliveryAnalytics.shared.action("deep-link-open") }
-            .onReceive(NotificationCenter.default.publisher(for: .didOpenFriendNotification)) { _ in
-                DeliveryAnalytics.shared.action("notification-open")
-            }
     }
 }

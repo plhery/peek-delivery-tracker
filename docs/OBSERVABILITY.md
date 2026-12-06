@@ -1471,8 +1471,8 @@ by UTC day. It reads the database's `metrics` schema through a PostgreSQL data s
 connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks,
 assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
-statuses mean and to its claim page, shown and followed on each platform, and the landing's parts, by how
-many sessions each was shown to and how many followed its link, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+statuses mean and to its claim page, shown and followed on each platform, the landing's parts, by how
+many sessions each was shown to and how many followed its link, and notifications opened, by kind, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins
@@ -1514,6 +1514,13 @@ the Supabase stack's network to reach the database.
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily
   quota, "Outgoing emails per month" against its monthly one; their lines are written in the
   panels, so change them with a cap or the plan.
+- `metrics.push_sends_daily`: notifications sent each UTC day by platform (web, Apple, Android)
+  and kind (`delivery`, a parcel's news to its account; `link`, a parcel link's alert), one per
+  send to a browser or phone. The notices of a parcel added from an email or by an assistant,
+  and friends', keep their sends a few hours or days only and are left out. A send goes with
+  its browser, phone, link alert or parcel when that is removed, so a week reads a little
+  lower the later it is read. The "Notifications opened" row sets beside them the taps counted
+  as `notification-open` of the same kinds, and the share opened.
 
 Days from before the schema existed were rebuilt from the rows stored then, so they miss
 the accounts and parcels deleted earlier, and their activity counts sign-ins and session

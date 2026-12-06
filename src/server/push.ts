@@ -15,6 +15,7 @@ import { dayAndTime } from '../lib/format';
 import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
 import { deliveryWallClock, languageTags } from '../lib/messages';
 import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
+import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
 import { toParcel } from '../store/apiRepo';
 import { capitalized } from '../peek/parcel/summary';
@@ -1190,7 +1191,7 @@ export class WebPushNotificationService {
       ...WEB_NOTIFICATION_PICTURES,
       tag: `parcel-${packageId}`,
       lang: locale,
-      data: { url: `/?parcel=${packageId}` },
+      data: { url: `/?parcel=${packageId}`, kind: 'delivery' satisfies PushKind },
     };
   }
 }
@@ -1418,7 +1419,7 @@ export class ParcelLinkAlertService {
       ...WEB_NOTIFICATION_PICTURES,
       tag: `parcel-link-${linkId}`,
       lang: locale,
-      data: { url: `/p/${linkId}` },
+      data: { url: `/p/${linkId}`, kind: 'link' satisfies PushKind },
     };
   }
 
@@ -1447,6 +1448,7 @@ export class ParcelLinkAlertService {
         ...Object.keys(clock).length ? { 'mutable-content': 1 } : {},
       },
       link_id: linkId,
+      push_kind: 'link' satisfies PushKind,
       ...clock,
     };
   }
@@ -1738,7 +1740,7 @@ abstract class AppPushNotificationService {
     const locale = this.locale(row);
     const now = this.now() * 1_000;
     const { body, body_12_hour } = notificationBodies(row, locale, now);
-    return this.payload(
+    const payload = this.payload(
       notificationTitle(row, locale),
       body,
       stringField(row, 'package_id'),
@@ -1747,6 +1749,7 @@ abstract class AppPushNotificationService {
         ...body_12_hour ? { body_12_hour } : {},
       },
     );
+    return { ...payload, push_kind: 'delivery' satisfies PushKind };
   }
 
   /** `clock` lets the app's notification service write a delivery's time on the device's clock (`deviceClockFields`). */

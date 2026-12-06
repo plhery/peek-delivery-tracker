@@ -162,6 +162,10 @@ final class AppDelegate: NSObject, PlatformApplicationDelegate, UNUserNotificati
         didReceive response: UNNotificationResponse
     ) async {
         let payload = response.notification.request.content.userInfo
+        // Counted here, where every tap arrives, the one that starts the app included, by what it was about.
+        if let kind = PushKind(remoteNotification: payload) {
+            DeliveryAnalytics.shared.action("notification-open", spot: kind.rawValue)
+        }
         if case .friend(let friendID) = NativeRoute(remoteNotification: payload) {
             Self.pendingFriendID = friendID
             NotificationCenter.default.post(name: .didOpenFriendNotification, object: friendID)

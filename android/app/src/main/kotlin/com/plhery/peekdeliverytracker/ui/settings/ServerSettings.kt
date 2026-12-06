@@ -454,6 +454,7 @@ private fun Found(chooser: ServerChooser, choice: ServerChoice, onSwitch: (Serve
     ServerFoundRow(
         choice.instance.name, detail = hostOf(choice.origin), badge = if (inUse) localized("server.inUse") else null,
         Modifier.padding(top = 10.dp).testTag(SERVER_FOUND).semantics { liveRegion = LiveRegionMode.Polite; stateDescription = found },
+        peek = peek,
     )
     if (inUse) return
     // Android's words: the notifications come through a UnifiedPush app there, or the inbox.
@@ -528,7 +529,7 @@ private fun ServerPill(text: String, foreground: Color, background: Color, dot: 
 
 /** The server an address answered as: its tile, its name, a line under it, and a badge when it is in use or too old. */
 @Composable
-private fun ServerFoundRow(name: String, detail: String?, badge: String?, modifier: Modifier = Modifier) {
+private fun ServerFoundRow(name: String, detail: String?, badge: String?, modifier: Modifier = Modifier, peek: Boolean = false) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val shape = ContinuousRoundedShape(16.dp)
@@ -542,7 +543,7 @@ private fun ServerFoundRow(name: String, detail: String?, badge: String?, modifi
         horizontalArrangement = Arrangement.spacedBy(11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ServerTile(36.dp)
+        if (peek) PeekMark(36.dp) else ServerTile(36.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(name, color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines())
             if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())

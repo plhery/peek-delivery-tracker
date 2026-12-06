@@ -1511,6 +1511,13 @@ struct ServerSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                #if os(macOS)
+                // A Mac's sheet names itself in line with what it holds, rather than in a bar inset past its edge.
+                Text(localizer.text("server.title")).font(.title3.weight(.semibold)).foregroundStyle(Brand.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, 12)
+                    .padding(.bottom, 14)
+                #endif
                 currentCard
                 if onPeek || choosingAnother {
                     anotherServer.padding(.top, 22)
@@ -1567,6 +1574,8 @@ struct ServerSettingsView: View {
         .navigationTitle(localizer.text("server.title"))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #else
+        .toolbar(removing: .title)
         #endif
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -1642,7 +1651,7 @@ struct ServerSettingsView: View {
                 note(localizer.text("server.checking", ["host": origin.host ?? ""]))
             case .refused(let origin, let failure):
                 if failure == .tooOld {
-                    ServerFoundRow(name: origin.host ?? "", detail: nil, badge: localizer.text("server.olderBadge"))
+                    ServerFoundRow(name: origin.host ?? "", peek: false, detail: nil, badge: localizer.text("server.olderBadge"))
                         .padding(.top, 10)
                 }
                 Label {
@@ -1705,7 +1714,8 @@ struct ServerSettingsView: View {
     @ViewBuilder private func found(_ found: ServerChoice) -> some View {
         let inUse = found.origin.host == session.configuration.apiBaseURL.host && found.origin.port == session.configuration.apiBaseURL.port
         let notifies = ServerSetting.isBuiltIn(found.origin, .builtIn) || ServerSetting.sendsAppNotifications(found.instance)
-        ServerFoundRow(name: found.instance.name, detail: inUse || notifies ? found.origin.host : localizer.text("server.noAlerts"),
+        ServerFoundRow(name: found.instance.name, peek: ServerSetting.isBuiltIn(found.origin, .builtIn),
+                       detail: inUse || notifies ? found.origin.host : localizer.text("server.noAlerts"),
                        badge: inUse ? localizer.text("server.inUse") : nil)
             .padding(.top, 10)
             .accessibilityIdentifier("server.found")
@@ -1811,12 +1821,13 @@ private struct ServerPill: View {
 /// The server an address answered as: its name, a line under it, and a pill when it is in use or too old.
 private struct ServerFoundRow: View {
     let name: String
+    let peek: Bool
     let detail: String?
     let badge: String?
 
     var body: some View {
         HStack(spacing: 11) {
-            ServerTile(size: 36)
+            if peek { PeekMark(size: 36) } else { ServerTile(size: 36) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ink)
                 if let detail {
@@ -1840,18 +1851,20 @@ struct ServerSheet: View {
 
     var body: some View {
         NavigationStack { ServerSettingsView() }
-            .serverSheetDetents(onPeek: session.configuration.storageSuffix.isEmpty, accessibilitySize: dynamicTypeSize.isAccessibilitySize)
+            .serverSheetDetents(halfHeight: session.configuration.storageSuffix.isEmpty && !dynamicTypeSize.isAccessibilitySize,
+                                formSheet: DeviceIdiom.isPad)
     }
 }
 
 extension View {
-    /// Server's sheet: half the height on Peek's server at ordinary text sizes, the whole height otherwise; a Mac gives
-    /// it a window-sized sheet.
-    func serverSheetDetents(onPeek: Bool, accessibilitySize: Bool) -> some View {
+    /// Server's sheet: on an iPhone, half the height on Peek's server at ordinary text sizes and the whole height
+    /// otherwise; an iPad keeps its centred form sheet, which detents would turn into a bottom sheet; a Mac gives it a
+    /// window-sized sheet.
+    @ViewBuilder func serverSheetDetents(halfHeight: Bool, formSheet: Bool) -> some View {
         #if os(macOS)
         frame(minWidth: 460, minHeight: 460)
         #else
-        presentationDetents(onPeek && !accessibilitySize ? [.medium, .large] : [.large])
+        if formSheet { self } else { presentationDetents(halfHeight ? [.medium, .large] : [.large]) }
         #endif
     }
 }

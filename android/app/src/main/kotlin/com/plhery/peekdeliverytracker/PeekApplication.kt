@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
+import androidx.work.Configuration
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.FriendInvitationLink
@@ -40,9 +41,10 @@ import kotlinx.coroutines.withContext
 
 /**
  * The process: :core reads the shared data (brand, catalog, copy, map) from the app's assets. Open for the tests' own,
- * which sets the clock first.
+ * which sets the clock first. WorkManager starts the first time work is scheduled or a widget is drawn, with
+ * [workManagerConfiguration], rather than with the process.
  */
-open class PeekApplication : Application() {
+open class PeekApplication : Application(), Configuration.Provider {
     private val containerState = MutableStateFlow<AppContainer?>(null)
 
     /** The app's stores once made and started ([makeContainer]); null until then. */
@@ -104,6 +106,9 @@ open class PeekApplication : Application() {
             friendActivity = { container.value?.friendActivity() },
         )
     }
+
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder().build()
 
     override fun onCreate() {
         super.onCreate()

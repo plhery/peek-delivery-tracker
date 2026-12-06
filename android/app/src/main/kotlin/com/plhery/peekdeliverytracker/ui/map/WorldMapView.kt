@@ -215,9 +215,13 @@ fun WorldMapView(
                         }
                     },
             ) {
-                Canvas(Modifier.fillMaxSize()) { drawPicture(drawn.base) }
-                if (live && !reduceMotion && drawn.current != null) PulsingHalo(colors.resolve(palette.accent), drawn.current)
-                Canvas(Modifier.fillMaxSize()) { drawPicture(drawn.marks) }
+                val halo = drawn.current?.takeIf { live && !reduceMotion }
+                // A pulsing map drawn in a layer of its own keeps each of its pictures in a layer too, drawn once, so
+                // the halo between them is all its pulse draws again each frame, rather than the whole map.
+                val still = if (halo != null && (fades || fadesIn)) Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen } else Modifier
+                Canvas(Modifier.fillMaxSize().then(still)) { drawPicture(drawn.base) }
+                if (halo != null) PulsingHalo(colors.resolve(palette.accent), halo)
+                Canvas(Modifier.fillMaxSize().then(still)) { drawPicture(drawn.marks) }
             }
             val card = palette.card
             if (drawn.pip != null && card != null) {

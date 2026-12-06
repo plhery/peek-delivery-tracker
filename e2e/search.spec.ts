@@ -56,7 +56,7 @@ test('robots.txt lets everything be fetched and names the sitemap by its whole a
   expect(lines).toEqual(['User-Agent: *', 'Allow: /', `Sitemap: ${baseURL}/sitemap.xml`]);
 });
 
-test('sitemap.xml lists the landing, the guides and the carriers’ pages in every language, the privacy notice, the terms, the help page and the accessibility page, dating only the guides and the carriers’ pages', async ({ request, baseURL }) => {
+test('sitemap.xml lists the landing, the guides, the carriers’ pages and the page on connecting an assistant in every language, the privacy notice, the terms, the help page and the accessibility page, dating only the guides and the carriers’ pages', async ({ request, baseURL }) => {
   test.skip(test.info().project.name !== 'desktop-chromium', 'The server answers the same whatever the browser.');
   // Hundreds of pages, each drawn when it is asked for.
   test.setTimeout(120_000);
@@ -70,14 +70,18 @@ test('sitemap.xml lists the landing, the guides and the carriers’ pages in eve
   // At the end, the static documents.
   const documents = ['/privacy.html', '/terms.html', '/support.html', '/accessibility.html'].map((path) => `${baseURL}${path}`);
   expect(addresses.slice(-documents.length)).toEqual(documents);
-  // Between them, the guides: their own page in every language, then each guide in every language.
+  // Before them, the page on connecting an assistant in every language: metadata.test.ts holds what each entry names.
+  const assistants = [`${baseURL}/assistants`, ...languages.map((language) => `${baseURL}/${language}/assistants`)];
+  const after = assistants.length + documents.length;
+  expect(addresses.slice(-after, -documents.length)).toEqual(assistants);
+  // Between the landings and those, the guides: their own page in every language, then each guide in every language.
   const under = (section: string) => (address: string) => new RegExp(`^(?:/(?:${languages.join('|')}))?/${section}(?:/[a-z0-9-]+)?$`).test(new URL(address).pathname);
-  const guides = addresses.slice(landings.length, -documents.length).filter(under('guides'));
+  const guides = addresses.slice(landings.length, -after).filter(under('guides'));
   expect(guides.slice(0, GUIDE_LANGUAGES.length)).toEqual([`${baseURL}/guides`, ...guideLanguages.map((language) => `${baseURL}/${language}/guides`)]);
   expect(guides.length % GUIDE_LANGUAGES.length).toBe(0);
   // Then the carriers' pages: their own page in every language a carrier's page is written in, then each carrier's page
   // in each of its languages. A language with none yet leaves its empty list out.
-  const carriers = addresses.slice(landings.length + guides.length, -documents.length);
+  const carriers = addresses.slice(landings.length + guides.length, -after);
   const carrierLanguages = CARRIER_LOCALES.filter((language) => language !== 'en');
   const hubCount = carrierLanguages.length + 1;
   expect(carriers.slice(0, hubCount)).toEqual([`${baseURL}/carriers`, ...carrierLanguages.map((language) => `${baseURL}/${language}/carriers`)]);
@@ -103,7 +107,7 @@ test('sitemap.xml lists the landing, the guides and the carriers’ pages in eve
   }
   // The carriers' own page names every language it is in, dated by its newest carrier's page; a carrier's page names only
   // the languages it is written in, English first and for a reader of none, dated by the day it was checked.
-  const [hubs, pages] = [entries.slice(landings.length + guides.length, landings.length + guides.length + hubCount), entries.slice(landings.length + guides.length + hubCount, -documents.length)];
+  const [hubs, pages] = [entries.slice(landings.length + guides.length, landings.length + guides.length + hubCount), entries.slice(landings.length + guides.length + hubCount, -after)];
   hubs.forEach((entry, at) => {
     expect(Object.keys(Object.fromEntries(alternates(entry)))).toEqual(['en', ...carrierLanguages.map(hrefLanguage), 'x-default']);
     const own = new URL(carriers[at]).pathname;
@@ -130,7 +134,7 @@ test('sitemap.xml lists the landing, the guides and the carriers’ pages in eve
     pagesOf.get(language)!.push(address);
   }
   const ends = [...pagesOf.values()].flatMap((listed) => [...new Set([listed[0], listed.at(-1)!])]);
-  const asked = [...addresses.slice(0, landings.length + guides.length + hubCount), ...ends, ...documents];
+  const asked = [...addresses.slice(0, landings.length + guides.length + hubCount), ...ends, ...assistants, ...documents];
   await fewAtATime(asked, async (address) => { expect((await request.get(address)).status(), address).toBe(200); });
 });
 

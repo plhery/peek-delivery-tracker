@@ -26,16 +26,24 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
 /* "Where's my parcel?": the first section. */
 .door-hero { position: relative; isolation: isolate; }
 .door-body { width: min(100%, 680px); margin: 0 auto; text-align: center; }
-.door-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin-bottom: 18px; padding: 0 13px 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 550; text-decoration: none; }
+/* Up to three pills above the title, on one row where the page is wide enough: the row may reach past the title's column. */
+.door-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 calc(-1 * max(0px, (min(100vw - 64px, 960px) - 100%) / 2)) 18px; }
+.door-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 13px 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 550; text-decoration: none; }
 /* A finger gets more than the pill's own height. */
-.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
+a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-pill svg { width: 14px; height: 14px; }
 .door-pill__dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-soft); }
+.door-pill--rating { gap: 7px; }
+.door-pill--rating .landing-stars svg { width: 12px; height: 12px; }
+.door-pill--ai { gap: 6px; }
+.door-pill--ai .peek-ai-sparkle { width: 13px; height: 13px; }
 .door-body h1 { margin: 0; font-size: clamp(44px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -.039em; font-weight: 650; }
 .door-lead { margin: 16px 0 0; color: var(--ink-soft); font-size: 17px; }
 .door-form { margin-top: 34px; text-align: start; }
-/* On arrival the pill, the title, the line and the field rise one after the other. */
+/* On arrival the pills, the title, the line and the field rise one after the other. */
 .door[data-view=first] :is(.door-pill, .door-body h1, .door-lead, .door-form) { animation: door-rise .6s var(--spring) both; }
+.door[data-view=first] .door-pill:nth-child(2) { animation-delay: .03s; }
+.door[data-view=first] .door-pill:nth-child(3) { animation-delay: .06s; }
 .door[data-view=first] .door-body h1 { animation-delay: .06s; }
 .door[data-view=first] .door-lead { animation-delay: .12s; }
 .door[data-view=first] .door-form { animation-delay: .18s; }
@@ -361,7 +369,7 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
   .door { padding: env(safe-area-inset-top) 16px 0; }
   .door-header { min-height: 76px; padding: 0 8px; }
   .door-github { display: none; }
-  .door-pill { margin-bottom: 14px; }
+  .door-pills { gap: 6px; margin-bottom: 14px; }
   .door-body h1 { font-size: 40px; line-height: 1.06; letter-spacing: -1.6px; }
   /* The question takes two lines, as a title does on a phone. */
   .door[data-view=first] .door-body h1 { max-width: 300px; margin-inline: auto; text-wrap: wrap; }
@@ -411,6 +419,11 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
   /* With nothing to track yet the field's own Paste leads; the button stays reachable by keyboard. */
   .door[data-view=device] .door-action[data-idle]:not(:focus-within) { opacity: 0; pointer-events: none; }
   .door[data-view=device][data-engaged] .landing-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+/* A narrow phone keeps the rating and what follows it on one row: one whole star says it. */
+@media (max-width: 380px) {
+  .door-pill--rating .landing-stars svg:nth-child(n + 2) { display: none; }
+  .door-pill--rating .landing-stars__on { width: 100% !important; }
 }
 @media (max-width: 360px) {
   .door { padding-left: 12px; padding-right: 12px; }

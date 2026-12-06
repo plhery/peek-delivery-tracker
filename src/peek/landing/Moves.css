@@ -34,8 +34,17 @@
 .landing-journey__live[data-pulse] i::before { animation: landing-pulse 2.4s var(--ease-out) infinite; }
 .landing-journey__text { position: relative; padding: 0 22px 22px; }
 .landing-journey__text strong { display: block; font-size: 30px; line-height: 1.12; letter-spacing: -.8px; font-weight: 650; text-wrap: balance; }
-.landing-journey__text .landing-stack span { display: block; margin-top: 6px; color: var(--tone); font-size: 14px; font-weight: 500; }
-.landing-journey__text .landing-stack span::first-letter { text-transform: uppercase; }
+.landing-journey__text .landing-stack > div > span { display: block; margin-top: 6px; color: var(--tone); font-size: 14px; font-weight: 500; }
+.landing-journey__text .landing-stack > div > span::first-letter { text-transform: uppercase; }
+/* On the last mile, the carrier's word, then Peek AI's own estimate. */
+.landing-journey__text .landing-stack > div > .landing-journey__ai { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
+.landing-journey__ai > span:first-child::first-letter { text-transform: uppercase; }
+.landing-journey__ai i { font-style: normal; }
+/* The pill's small capitals sit on the line of the words around it. */
+.landing-journey__ai .peek-ai-sig { position: relative; top: 1px; }
+/* It comes a moment after the carrier's word, as it does in the app. */
+.landing-stack > [data-on] > .landing-journey__ai > :is(i, .peek-ai-phrase) { animation: landing-fade .4s var(--ease-out) .45s both; }
+.landing-chips__ai .peek-ai-sparkle { width: 13px; height: 13px; }
 .landing-journey .progress-track { gap: 4px; margin-top: 16px; }
 .landing-journey .progress-track__dot { background: color-mix(in srgb, var(--tone) 13%, transparent); }
 .landing-journey .progress-track__dot--filled { background: color-mix(in srgb, var(--tone) 55%, var(--tone-surface)); }
@@ -70,5 +79,6 @@
   .landing-journey__text strong { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .landing-journey .landing-journey__canvas, .landing-journey__card[data-scan="0"] .landing-journey__canvas svg, .landing-journey__live[data-pulse] i::before, .landing-ping[data-on] { animation: none; }
+  .landing-journey .landing-journey__canvas, .landing-journey__card[data-scan="0"] .landing-journey__canvas svg, .landing-journey__live[data-pulse] i::before, .landing-ping[data-on],
+  .landing-stack > [data-on] > .landing-journey__ai > :is(i, .peek-ai-phrase) { animation: none; }
 }

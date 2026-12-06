@@ -4,8 +4,13 @@ import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
 type Configuration = { endpoint: string; hostname: string; webWebsite: string; iosWebsite: string; androidWebsite?: string };
-/** Where on a screen an invitation stands, when one screen holds it in more than one place. */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app';
+/**
+ * A part of the landing, sent with `landing-view` as it is shown and `landing-open` as its link is followed
+ * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ */
+export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 'reviews' | 'auto-email' | 'auto-assistant' | 'more' | 'more-rating' | 'who';
+/** Where on a screen an invitation stands, when one screen holds it in more than one place, or the landing's part an event is about. */
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | LandingPart;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */

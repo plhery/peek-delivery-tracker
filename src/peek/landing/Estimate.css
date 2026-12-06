@@ -1,0 +1,43 @@
+/* "When will it really arrive?": the words, then Peek AI's own sheets. */
+.landing-ai { display: grid; justify-items: center; gap: 44px; }
+.landing-ai__text { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.landing-ai__text p { max-width: 620px; }
+.landing-ai__text .landing-chips { justify-content: center; }
+/* Peek AI's name in the sentence, with its sparkle. */
+.landing-ai__inline { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); font-weight: 650; white-space: nowrap; vertical-align: baseline; }
+.landing-ai__inline .peek-ai-sparkle { width: 14px; height: 14px; }
+.landing-ai__more { color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+/* Three of the things it says, side by side and of one height: the estimate's own block takes what a shorter one leaves. */
+.landing-ai__picture { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; }
+/* The app's sheet, standing in the page: it neither covers it nor scrolls. It arrives as the page's other pictures do (`.landing-rise`). */
+.landing-ai__sheet.sheet { display: flex; flex-direction: column; width: 100%; max-width: none; max-height: none; overflow: visible; padding: 16px; border-radius: 24px; box-shadow: 0 16px 40px rgb(32 37 30 / 8%); text-align: start; }
+.landing-ai__sheet.sheet:not([data-rise=go]) { animation: none; }
+.landing-ai__name { display: flex; align-items: center; gap: 6px; margin: 2px 2px 10px; font-size: 17px; font-weight: 650; letter-spacing: -.6px; }
+.landing-ai__name .peek-ai-sparkle { width: 15px; height: 15px; }
+.landing-ai__sheet .peeks-preview { flex: 1; }
+.landing-ai__sheet .parcel-illustration * { animation: none; }
+/* Side by side the sheets keep to the estimate: why, and how often it is right, are in the words above. */
+.landing-ai__sheet .peeks-switches { display: none; }
+/* Its hours or days come in one after the other, once the sheet stands. */
+.landing-ai__sheet[data-rise=go] .peek-ai-strip__cells > span { animation: landing-fade .4s var(--ease-out) calc(var(--rise-after, 0s) + .3s + var(--cell, 0) * .055s) both; }
+.landing-ai__sheet .peek-ai-strip__cells > :nth-child(2) { --cell: 1; }
+.landing-ai__sheet .peek-ai-strip__cells > :nth-child(3) { --cell: 2; }
+.landing-ai__sheet .peek-ai-strip__cells > :nth-child(4) { --cell: 3; }
+.landing-ai__sheet .peek-ai-strip__cells > :nth-child(5) { --cell: 4; }
+.landing-ai__sheet .peek-ai-strip__cells > :nth-child(6) { --cell: 5; }
+
+/* One column: the hour's sheet alone, whole, as a phone shows it. */
+@media (max-width: 1000px) {
+  .landing-ai { gap: 28px; }
+  .landing-ai__text { gap: 10px; }
+  .landing-ai__text .landing-chips { margin-top: 6px; }
+  .landing-ai__picture { grid-template-columns: minmax(0, 420px); justify-content: center; }
+  .landing-ai__sheet + .landing-ai__sheet { display: none; }
+  .landing-ai__sheet.sheet { padding: 20px; border-radius: 28px; box-shadow: 0 30px 70px rgb(32 37 30 / 12%); }
+  .landing-ai__name { margin-bottom: 14px; font-size: 22px; }
+  .landing-ai__name .peek-ai-sparkle { width: 19px; height: 19px; }
+  .landing-ai__sheet .peeks-switches { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-ai__sheet[data-rise=go] .peek-ai-strip__cells > span { animation: none; }
+}

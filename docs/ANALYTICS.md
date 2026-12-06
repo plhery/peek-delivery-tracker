@@ -85,6 +85,14 @@ are virtual names, never real URLs.
   the reason). The notice asks the reader to allow the check's script after `script`, to turn off a VPN or
   privacy extension after a `widget-600…` code, and to complete the check otherwise. A paste that fails is a paste with outcome `error`.
   Never the text.
+- **Landing** (web): each part of the landing as it is shown (`landing-view`), once per page
+  load, after half of it has stayed on screen for a second, and each of its links as it is
+  followed (`landing-open`). `spot` names the part: above the title, the iPhone app's rating
+  and "AI-ready" (`pill-rating`, `pill-ai`); the sections, each by its title, on a parcel's
+  moves, Peek AI, the reviews, the list an account keeps and who is behind Peek (`moves`,
+  `estimate`, `reviews`, `more`, `who`); the cards on forwarding an email and on assistants
+  (`auto-email`, `auto-assistant`); and the rating under the apps' buttons (`more-rating`).
+  `moves`, `more` and `who` count as shown only: their links are counted elsewhere or not at all.
 - **Parcel links**: lookup without an account, share or copy the link, change what the
   link shows, stop sharing, open "Notify me", turn a browser's alerts on or off, get the
   iPhone app or open the parcel in it, add the delivery to a calendar, sign in (and apart from it, sign in for the email), keep in the
@@ -196,7 +204,7 @@ terms, or any query string but the campaign below. A parcel page is the `parcel-
 sees the IP, user agent, basic device data and language.
 
 On the web, every event carries the app's language (`locale`) when the page declares one, the
-Android test's events the place they come from (`spot`), and a failed `parcel-link-alerts` or
+Android test's events the place they come from and the landing's the part they are about (`spot`), and a failed `parcel-link-alerts` or
 `door-verification` or `door-verification-shown` its `reason`.
 A page load's first page view also says where the visitor came from, since Umami counts
 sources from page views only: the `referrer`, as origin and path without query or fragment,

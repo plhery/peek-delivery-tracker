@@ -107,6 +107,21 @@ describe('each setting', () => {
     expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example' }))).not.toHaveProperty('assistants');
   });
 
+  it('tells the landing of assistants and of adding parcels by email only where every account has them', () => {
+    const set = {
+      ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://colis.example',
+      INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com', INBOUND_EMAIL_SECRET: 'x'.repeat(32), INBOUND_EMAIL_ACCOUNTS: '*',
+    };
+    expect(siteSettings(env(set))).toMatchObject({ assistants: true, assistantsForAll: true, emailImportForAll: true });
+    // Open to a few accounts, both work for them and the landing says nothing.
+    const few = siteSettings(env({ ...set, ASSISTANT_ACCOUNTS: 'someone@example.com', INBOUND_EMAIL_ACCOUNTS: 'someone@example.com' }));
+    expect(few.assistants).toBe(true);
+    expect(few).not.toHaveProperty('assistantsForAll');
+    expect(few).not.toHaveProperty('emailImportForAll');
+    // A set the server cannot take email with offers none.
+    expect(siteSettings(env({ ...set, INBOUND_EMAIL_SECRET: 'short' }))).not.toHaveProperty('emailImportForAll');
+  });
+
   it('names the server to other services by the site and its canonical origin', () => {
     expect(siteUserAgent(env({ SITE_NAME: 'Colis', CANONICAL_ORIGIN: 'https://colis.example' }))).toBe('Colis (https://colis.example)');
     expect(siteUserAgent(env({ SITE_NAME: 'Colis' }))).toBe('Colis');

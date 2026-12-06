@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Icon } from '../../components/Icon';
 import { PeekMark } from '../../components/PeekMark';
 import { LanguageControl, useI18n, type MessageKey } from '../../i18n';
@@ -8,9 +8,11 @@ import { appStoreLink } from '../../lib/appStore';
 import { LANDING_PATH, landingAtRoot } from '../../lib/experience';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
+import { useShown } from './counts';
 import { AndroidRobotCredit, LandingIcon, XLogo } from './glyphs';
 import { GuidesLink } from './Guides';
 import { AUTHOR_URL, OTHER_SITES } from './links';
+import { WhoReviews } from './Reviews';
 import './Who.css';
 
 const FACTS: readonly { icon: ReactNode; title: MessageKey; body: MessageKey }[] = [
@@ -21,13 +23,16 @@ const FACTS: readonly { icon: ReactNode; title: MessageKey; body: MessageKey }[]
 
 /**
  * "Who's behind Peek?": an open-source project, no account needed, a parcel forgotten on its own, and the ways to its
- * code and, where the site names them (`AUTHOR_LINKS`), its author.
+ * code and, where the site names them (`AUTHOR_LINKS`), its author. Where the site shows its iPhone app's reviews,
+ * three more of them close the card.
  */
 export function Who() {
   const { t } = useI18n();
   const { source, author } = useSite();
+  const title = useRef<HTMLHeadingElement>(null);
+  useShown(title, 'who');
   return <section className="landing-who" aria-labelledby="landing-who-title">
-    <h2 id="landing-who-title">{t('landing.who.title')}</h2>
+    <h2 ref={title} id="landing-who-title">{t('landing.who.title')}</h2>
     <ul className="landing-who__facts">
       {FACTS.map(({ icon, title, body }) => <li key={title}>
         <span className="landing-who__icon">{icon}</span>
@@ -39,6 +44,7 @@ export function Who() {
       <a className="button landing-who__source" href={source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />{t('landing.who.github')}</a>
       {author && <a className="button landing-who__author" href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" aria-label={t('landing.who.x')}><XLogo />@plhery</a>}
     </div>
+    <WhoReviews />
   </section>;
 }
 

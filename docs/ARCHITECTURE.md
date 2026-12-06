@@ -856,6 +856,16 @@ only keeps "Sign in" out of sight for a browser that holds a sign-in. The map an
 sample parcels of the landing load when their sections come near; a visitor with parcels
 on the device gets the map at once, for the routes on their cards.
 
+Below the field the landing answers a visitor's next questions, a section each
+(`src/peek/landing/`). Three depend on the site's settings ([DEPLOYMENT.md](DEPLOYMENT.md)):
+the iPhone app's rating shows where the site states one, its reviews
+([`appReviews.ts`](../src/peek/landing/appReviews.ts)) where the app is the one they were
+written about, and the section on adding parcels by email or through an assistant where
+every account may. Peek AI's sheets are the app's own, drawn on the server on a fixed day
+so the page is the same for every reader, and again in the browser on its own today. A
+picture that starts below the screen rises into place when it is scrolled to, except for a
+reader who asked for less motion.
+
 `/` answers in the reader's language: the one they chose (the `sdt.locale` cookie), else
 the browser's. A crawler sends neither and reads English, so every other language has an
 address of its own, one page per language under `app/`, written in that language from the

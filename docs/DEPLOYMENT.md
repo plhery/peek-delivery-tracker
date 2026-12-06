@@ -360,7 +360,8 @@ in the app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and 
   goes, such as `add+{token}@in.example.com`. `INBOUND_EMAIL_SECRET` (32 characters or more,
   such as `openssl rand -base64 48`) signs what the Worker posts. `INBOUND_EMAIL_ACCOUNTS`
   lists the accounts that see the setting, by id or email, or `*` for everyone; with none
-  listed, nobody does. A partial or malformed set stops the server at startup.
+  listed, nobody does. With `*`, the landing says parcels can be added by email. A partial
+  or malformed set stops the server at startup.
 - **Allowances**: `INBOUND_EMAILS_PER_ACCOUNT_PER_DAY` (default 30) and
   `INBOUND_EMAILS_PER_HOUR` (default 200, every address together) count the emails read;
   `INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY` (default 300) counts every email an address
@@ -388,7 +389,8 @@ Optional. An account it is open to can connect Claude, ChatGPT, Gemini or anothe
 client to Peek. Without the setting, nothing in the app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 
 - **App**: `ASSISTANT_ACCOUNTS` lists the accounts that may connect, by id or email, or `*`
-  for everyone. It needs `CANONICAL_ORIGIN`, which is the OAuth issuer; `<origin>/mcp` is
+  for everyone; with `*`, the landing says so ("AI-ready", and a section that leads to
+  `/assistants`). It needs `CANONICAL_ORIGIN`, which is the OAuth issuer; `<origin>/mcp` is
   the address assistants connect to. A malformed list stops the server at startup.
   `PERSONAL_TOKENS=on` turns on personal tokens for scripts, which Settings doesn't make.
 - **Directories**: `OPENAI_APPS_CHALLENGE` holds the token OpenAI's dashboard gives to
@@ -443,6 +445,11 @@ comes from. Peek's own site sets each of them.
   and `/app` sends it to the home page. Computers and Android phones keep both apps' links, and
   a later version brings everything back by itself, except on the home page a service worker
   keeps (`/`, `/move`): that copy is the one the last deploy stored, and changes with the next.
+  `APP_STORE_RATING` states the app's rating out of 5 on the landing, such as `4.8`, or `off`
+  for none. Unset, the server works it out from the App Store's public lookup of every
+  storefront, each weighed by the ratings behind it, every twelve hours, and the landing
+  states it from 4 up once the first round after a start has ended. The landing's reviews
+  are of Peek's own app: a site with another `APP_STORE_ID` shows its rating without them.
 - `ANDROID_APP_PACKAGE` is the Android app on Google Play; without it no page offers one.
   `ANDROID_TEST_GROUP` is the Google Group of its closed test's testers: with it, the site
   invites Android phones to the test at `/android`; without it, the Android buttons lead to

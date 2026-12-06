@@ -18,6 +18,7 @@ import { useSite } from '../SiteContext';
 import type { CarrierId } from '../types';
 import { CarrierRibbon } from './landing/CarrierRibbon';
 import { LandingIcon } from './landing/glyphs';
+import { HeroPills } from './landing/HeroPills';
 import { HeroPip } from './landing/HeroPip';
 import { Landing } from './landing/Landing';
 import { LandingFooter } from './landing/Who';
@@ -376,10 +377,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
       <section ref={hero} className="door-hero" aria-labelledby="door-title" data-resting={(ready && !live) || undefined}>
         {opening && named && <div className="door-wash" aria-hidden="true" />}
         <div className="door-body">
-          {firstVisit && <a className="door-pill" href={source} target="_blank" rel="noopener noreferrer">
-            {/* The spaces are for a screen reader: the dot between the two says nothing. */}
-            <LandingIcon name="github" />{t('link.source')}{' '}<span className="door-pill__dot" aria-hidden="true" />{' '}{t('landing.pill.carriers')}
-          </a>}
+          {firstVisit && <HeroPills />}
           <h1 id="door-title">{t('peek.title')}</h1>
           {firstVisit && <p className="door-lead">{t('landing.lead')}</p>}
           <form ref={form} className="door-form" noValidate onSubmit={track}>

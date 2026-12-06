@@ -24,10 +24,13 @@
 .landing-phone__tabs span[data-current] { background: var(--yellow); color: var(--on-yellow); }
 .landing-phone__tabs svg { width: 19px; height: 19px; }
 /* The app's own cards. Their place is kept while they load, so nothing below them moves. */
-.landing-list { display: grid; align-content: start; gap: 10px; min-height: 475px; }
+.landing-list { display: grid; align-content: start; gap: 10px; min-height: 500px; }
 .landing-list.app--deliveries .delivery-next { margin-bottom: 0; }
 .landing-list.app--deliveries .parcel-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .landing-list .parcel-card { cursor: default; pointer-events: none; animation: landing-fade .4s var(--ease-out) both; }
+/* In the phone's narrow card Peek AI takes a line of its own, so no dot is left hanging before it. */
+.landing-list .parcel-card__summary > span[aria-hidden]:has(+ .peek-ai-phrase) { display: none; }
+.landing-list .parcel-card__summary > .peek-ai-phrase { flex-basis: 100%; }
 /* The next parcel's Pip bobs on his map. */
 .landing-list [data-pip] svg { animation: landing-bob 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
 
@@ -96,7 +99,7 @@
 }
 @media (max-width: 760px) {
   .landing-more { margin-top: 48px; }
-  .landing-list { min-height: 474px; }
+  .landing-list { min-height: 499px; }
   .landing-more__buttons, .landing-more__actions { display: grid; justify-content: normal; gap: 6px; }
   .landing-more__actions a.button { min-height: 44px; padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 550; }
   .landing-more__actions a.button svg { width: 17px; height: 17px; }

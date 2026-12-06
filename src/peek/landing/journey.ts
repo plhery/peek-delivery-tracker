@@ -13,12 +13,12 @@ export interface JourneyScan {
   /** What the card says: its headline, and what is known about the arrival. */
   headline(t: Translate): string;
   detail(t: Translate): string;
+  /** What Peek AI adds to it, where it has an estimate of its own. */
+  peekAi?(t: Translate): string;
   /** The notification that drops in with the scan: its title, and what follows the parcel's name. */
   ping(t: Translate, carrier: string): string;
   pingDetail(t: Translate): string;
 }
-
-const WINDOW = '13:00–17:00';
 
 export const JOURNEY: readonly JourneyScan[] = [
   {
@@ -33,8 +33,9 @@ export const JOURNEY: readonly JourneyScan[] = [
   },
   {
     stage: 'out_for_delivery', place: 'zurich',
-    headline: (t) => t('stage.out_for_delivery'), detail: (t) => `${t('time.today')}, ${WINDOW}`,
-    ping: (t) => t('stage.out_for_delivery'), pingDetail: (t) => `${t('time.today')}, ${WINDOW}`,
+    // The carrier names the day and no hour: the hour is Peek AI's.
+    headline: (t) => t('stage.out_for_delivery'), detail: (t) => t('time.today'), peekAi: (t) => t('peekAi.claim.byTime', { time: '15:00' }),
+    ping: (t) => t('stage.out_for_delivery'), pingDetail: (t) => t('time.today'),
   },
   {
     stage: 'delivered', place: 'zurich',

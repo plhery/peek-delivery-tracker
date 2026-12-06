@@ -959,6 +959,9 @@ Key JSON events:
 - `app_store_lookup_failed` (warning): the App Store did not say which version of the
   iPhone app is out; the server asks again ten minutes later and offers the app until then
   as it last knew.
+- `app_store_rating_failed` (warning): too many of the App Store's storefronts
+  (`storefronts_failed`) did not give the iPhone app's rating; the landing keeps the rating
+  it had and the server asks again half an hour later.
 - `app_notice_sent`: an app bug notice went to a device (src/server/appBugNotices.ts), with
   its `device_id` (the account's device, when known), its `build`, the `notice` (`bug` or
   `fixed`) and the `path` that found it: for `bug`, `a` the sweep, `b` its call, `c` a
@@ -1467,8 +1470,9 @@ accounts, how many open their deliveries, the guests, and the parcels added and 
 by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
 connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks,
 assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
-followed, and the pages of orders and shop waits, opened and used on each platform, from Umami's events (choose the
-three data sources at the top). That role can read nothing else, and the schema holds counts
+followed, and the pages of orders and shop waits, opened and used on each platform, and the landing's parts, by how
+many sessions each was shown to and how many followed its link, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+(choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins
 the Supabase stack's network to reach the database.

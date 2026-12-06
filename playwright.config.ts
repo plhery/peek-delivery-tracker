@@ -54,6 +54,14 @@ export default defineConfig({
       ...PEEK_ENV,
       // No version of the iPhone app held back: the journeys never depend on the App Store's live version.
       APP_STORE_HELD_BACK: '',
+      // Nor on its rating there, which the landing states; and they read what the landing says of assistants and of
+      // adding parcels by email, both open to every account as on Peek's site.
+      APP_STORE_RATING: '4.8',
+      ASSISTANT_ACCOUNTS: '*',
+      CANONICAL_ORIGIN: baseURL,
+      INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com',
+      INBOUND_EMAIL_ACCOUNTS: '*',
+      INBOUND_EMAIL_SECRET: 'a-secret-for-the-browser-journeys-only',
       HOSTNAME: '127.0.0.1',
       NEXT_PUBLIC_USE_API: 'false',
       PORT: port,

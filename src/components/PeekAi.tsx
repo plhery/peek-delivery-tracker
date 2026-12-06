@@ -79,17 +79,24 @@ const BULB = 'M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3ZM9.5 20h5';
 const CHART = 'M4 19V5m0 14h16M8 15v-3m4 3V8m4 7v-5';
 const EYE = 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Zm9.5 2.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z';
 
+/** The sheet's drawing beside why Peek AI thinks so. */
+export const PeekAiWhyGlyph = () => line(BULB);
+/** The sheet's drawing beside how often it is right. */
+export const PeekAiRecordGlyph = () => line(CHART);
+
 /** The days Peek AI expects, each shaded by its chance, the carrier's date ringed; or, out for delivery, the hours. */
-function PeekAiStrip({ ai, carrier, wording }: { ai: PeekAi; carrier: string; wording: PeekAiWording }) {
+export function PeekAiStrip({ ai, carrier, wording }: { ai: PeekAi; carrier: string; wording: PeekAiWording }) {
   const { t } = wording;
   const strip = peekAiStrip(ai, wording);
   if (!strip) return null;
   // Its shades and ring say how likely each day is and which is the carrier's: a screen reader hears them in words.
+  // The landing draws the strip on the server too: a weekday and a list's commas are the engine's own (Intl), and a
+  // browser may write them differently.
   return <div className="peek-ai-strip">
-    <p className="sr-only">{peekAiStripSpoken(strip, carrier, wording)}</p>
+    <p className="sr-only" suppressHydrationWarning>{peekAiStripSpoken(strip, carrier, wording)}</p>
     <div className="peek-ai-strip__cells" aria-hidden="true">
       {strip.cells.map((cell) => <span key={cell.key} data-level={cell.level} data-carrier={cell.carrier || undefined} data-past={cell.past || undefined}>
-        {cell.over && <span>{cell.over}</span>}<b>{cell.main}</b>
+        {cell.over && <span suppressHydrationWarning>{cell.over}</span>}<b>{cell.main}</b>
       </span>)}
     </div>
     <div className="peek-ai-strip__key" aria-hidden="true">
@@ -126,11 +133,11 @@ export function PeekAiSheet({ parcel, ai, auth, onClose }: { parcel: ParcelWithE
     <PeekAiStrip ai={ai} carrier={carrier.name} wording={wording} />
     <div className="peeks-switches">
       <div className="peeks-switch peek-ai-fact"><div>
-        <span className="peeks-switch__icon">{line(BULB)}</span>
+        <span className="peeks-switch__icon"><PeekAiWhyGlyph /></span>
         <span className="peeks-switch__text"><strong>{t('peekAi.sheet.why')}</strong><small>{peekAiReason(ai, carrier.name, wording)}</small></span>
       </div></div>
       <div className="peeks-switch peek-ai-fact"><div>
-        <span className="peeks-switch__icon">{line(CHART)}</span>
+        <span className="peeks-switch__icon"><PeekAiRecordGlyph /></span>
         <span className="peeks-switch__text"><strong>{t('peekAi.sheet.sure')}</strong><small>{peekAiRecord(ai, wording)}</small></span>
       </div></div>
       <SwitchRow icon={line(EYE)} title={t('peekAi.sheet.show')} hint={t('peekAi.sheet.showHint')} checked={shown}

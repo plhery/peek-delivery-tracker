@@ -70,10 +70,13 @@ async function watchLayout(page: Page) {
 const shifts = (page: Page) => page.evaluate(() => (window as unknown as { __shifts: { value: number; at: number; input: boolean; what: string[] }[] }).__shifts
   .filter((shift) => shift.at > 500 && !shift.input));
 
-test('asks four questions in order, with the field first and the name, the code and the language at the foot', async ({ page, request }) => {
-  // The page arrives with its words: nothing of it waits for the map or the sample parcels.
+test('asks its questions in order, with the field first and the name, the code and the language at the foot', async ({ page, request }) => {
+  // The page arrives with its words, Peek AI's sheets and the reviews: nothing of it waits for the map or the sample parcels.
   const html = await (await request.get('/')).text();
-  for (const text of ['Where’s my parcel?', 'Will I know when it moves?', 'Following more than one?', 'Who’s behind Peek?', 'parcel-illustration']) expect(html).toContain(text);
+  for (const text of [
+    'Where’s my parcel?', 'Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Do I have to paste every number?',
+    'Following more than one?', 'Who’s behind Peek?', 'parcel-illustration', 'Likely by 16:00', 'The BEST parcel tracker',
+  ]) expect(html).toContain(text);
   expect(html).not.toContain('landing-journey__canvas');
   expect(html).not.toContain('parcel-card');
   expect(html).toContain('<title>Peek — Where’s my parcel? Universal Package &amp; Parcel Tracker</title>');
@@ -81,12 +84,38 @@ test('asks four questions in order, with the field first and the name, the code 
   await openLanding(page);
   await expect(page).toHaveTitle('Peek — Where’s my parcel? Universal Package & Parcel Tracker');
   await expect(page.locator('.door h1, .door h2:not(.door-device h2)')).toHaveText([
-    'Where’s my parcel?', 'Will I know when it moves?', 'Following more than one?', 'Who’s behind Peek?',
+    'Where’s my parcel?', 'Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Do I have to paste every number?',
+    'Following more than one?', 'Who’s behind Peek?',
   ]);
-  await expect(page.getByRole('link', { name: 'Open source 5,500+ carriers' })).toBeVisible();
+  // Above the title: the code and the carriers, the iPhone app's rating, and what an assistant can do.
+  await expect(page.locator('.door-pills').getByRole('link')).toHaveText(['Open source 5,500+ carriers', '4.8 on the App Store', 'AI-ready']);
+  await expect(page.locator('.door-pill--rating')).toHaveAttribute('href', /[?&]ct=web-rating(&|$)/);
   await expect(page.getByRole('img', { name: 'Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers' })).toBeVisible();
   const moves = page.getByRole('region', { name: 'Will I know when it moves?' });
-  await expect(moves.getByRole('listitem')).toHaveText(['Checked up to every 10 min', 'Every 2 min on delivery day']);
+  await expect(moves.getByRole('listitem')).toHaveText(['Checked up to every 10 min', 'Every 2 min on delivery day', 'Peek AI estimates the hour']);
+
+  // Peek AI in the app's own sheets: three of the things it says on a wide screen, the hour alone on a phone. The page
+  // arrives on the 24-hour clock and a browser writes the hour on its reader's, here the 12-hour one.
+  const estimate = page.getByRole('region', { name: 'When will it really arrive?' });
+  await estimate.locator('.landing-ai__picture').evaluate((element) => element.scrollIntoView({ block: 'center' }));
+  const wide = page.viewportSize()!.width > 1000;
+  await expect(estimate.locator('.landing-ai__sheet:visible .peeks-preview__text > strong'))
+    .toHaveText(wide ? [/^Likely by 4:00\sPM$/, 'Maybe sooner, from tomorrow', 'Today is unlikely'] : [/^Likely by 4:00\sPM$/]);
+  for (const sheet of await estimate.locator('.landing-ai__sheet:visible').all()) await expect(sheet).toHaveCSS('opacity', '1');
+  await expect(estimate.getByRole('link', { name: 'About Peek AI' })).toHaveAttribute('href', /^\/guides\/[a-z-]+$/);
+
+  // What people say of the iPhone app, under its rating.
+  const reviews = page.getByRole('region', { name: 'Is it any good?' });
+  await expect(reviews.locator('.landing-reviews__rating')).toHaveText('4.8 out of 5 on the App Store');
+  await expect(reviews.locator('figcaption')).toHaveText(['b1ob · United Kingdom', 'andersonozin · Brazil', 'rk7410 · Norway']);
+  await expect(reviews.getByRole('link', { name: 'More reviews on the App Store' })).toHaveAttribute('href', /[?&]ct=web-reviews(&|$)/);
+
+  // The ways a parcel reaches the list by itself, with their pictures where there is room for them.
+  const auto = page.getByRole('region', { name: 'Do I have to paste every number?' });
+  await expect(auto.getByRole('heading', { level: 3 })).toHaveText(['Forward the shipping emailBeta', 'Ask Claude, ChatGPT or GeminiBeta']);
+  await expect(auto.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', /^\/guides\/[a-z-]+$/);
+  await expect(auto.getByRole('link', { name: 'Connect an assistant' })).toHaveAttribute('href', '/assistants');
+  await expect(auto.locator('.landing-auto__picture:visible')).toHaveCount(wide ? 2 : 0);
 
   // The heavy parts arrive when their sections come near: the journey on the app's own map, the list in the app's own cards.
   await journey(page).scrollIntoViewIfNeeded();
@@ -100,8 +129,11 @@ test('asks four questions in order, with the field first and the name, the code 
   await expect(phone.locator('.parcel-card').first()).toBeDisabled();
   await expect(page.getByRole('button', { name: /Kind of Blue/ })).toHaveCount(0);
 
+  await expect(page.getByRole('region', { name: 'Following more than one?' }).getByRole('link', { name: '4.8 on the App Store' }))
+    .toHaveAttribute('href', /[?&]ct=web-more-rating(&|$)/);
   const who = page.getByRole('region', { name: 'Who’s behind Peek?' });
   await expect(who.getByRole('listitem')).toHaveCount(3);
+  await expect(who.locator('figcaption')).toHaveText(['stuckonadream · Canada', 'CupCakeArmy · Germany', 'Elis.24 · Italy']);
   await expect(who.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', 'https://github.com/plhery/peek-delivery-tracker');
   await expect(who.getByRole('link', { name: '@plhery on X' })).toHaveAttribute('href', 'https://x.com/plhery');
   const footer = page.getByRole('contentinfo');
@@ -110,6 +142,38 @@ test('asks four questions in order, with the field first and the name, the code 
   await footer.getByRole('combobox', { name: 'Language' }).selectOption('de');
   await expect(page.getByRole('heading', { level: 2, name: 'Wer steckt hinter Peek?' })).toBeVisible();
   await expect(page).toHaveTitle('Peek — Wo ist mein Paket? Universelle Paketverfolgung');
+});
+
+test('"AI-ready" leads down the page to the section that says how, and hands it the keyboard', async ({ page }) => {
+  await openLanding(page);
+  const auto = page.getByRole('region', { name: 'Do I have to paste every number?' });
+  await expect(auto).not.toBeInViewport();
+  await page.getByRole('link', { name: 'AI-ready' }).click();
+  await expect(auto).toBeFocused();
+  await expect(auto).toBeInViewport();
+  // The address stays the landing's own.
+  expect(page.url()).not.toContain('#');
+  // The next Tab is the section's first link.
+  await page.keyboard.press(test.info().project.use.browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(auto.getByRole('link', { name: 'How it works' })).toBeFocused();
+});
+
+test('a picture below the screen rises into place when it is scrolled to, and stays there', async ({ page }) => {
+  await openLanding(page);
+  // Three kinds of cards, each waiting out of sight.
+  for (const selector of ['.landing-ai__sheet', '.landing-review', '.landing-auto__card']) {
+    const card = page.locator(selector).first();
+    await expect(card).toHaveAttribute('data-rise', 'wait');
+    await expect(card).toHaveCSS('opacity', '0');
+    await card.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await expect(card).toHaveAttribute('data-rise', 'go');
+    await expect(card).toHaveCSS('opacity', '1');
+  }
+  // Scrolled away and back, they are where they landed.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  for (const selector of ['.landing-ai__sheet', '.landing-review', '.landing-auto__card']) {
+    await expect(page.locator(selector).first()).toHaveAttribute('data-rise', 'go');
+  }
 });
 
 test('the field shows what it takes until someone touches it, then never again', async ({ page }) => {
@@ -204,7 +268,7 @@ test('everything that can be used is reached by keyboard, and Pip opens with Ent
   // setting is on; Option-Tab stops at everything, as Tab does in other browsers.
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
   const reached: string[] = [];
-  for (let step = 0; step < 24; step += 1) {
+  for (let step = 0; step < 34; step += 1) {
     await page.keyboard.press(tab);
     const name = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement | null;
@@ -215,7 +279,10 @@ test('everything that can be used is reached by keyboard, and Pip opens with Ent
     if (name) reached.push(name);
   }
   expect(reached).not.toContain('INSIDE A PICTURE');
-  for (const name of ['Sign in', 'Paste', 'Open a sample parcel', 'Sign in to keep them all', 'Try the demo', 'View on GitHub', '@plhery on X', 'Privacy', 'Language']) expect(reached).toContain(name);
+  for (const name of [
+    'Sign in', '4.8 on the App Store', 'AI-ready', 'Paste', 'Open a sample parcel', 'About Peek AI', 'More reviews on the App Store', 'How it works',
+    'Connect an assistant', 'Sign in to keep them all', 'Try the demo', 'View on GitHub', '@plhery on X', 'Privacy', 'Language',
+  ]) expect(reached).toContain(name);
   // The field comes before Pip, and Pip before what the page says below.
   expect(reached.indexOf('Paste')).toBeLessThan(reached.indexOf('Open a sample parcel'));
   expect(reached.indexOf('Open a sample parcel')).toBeLessThan(reached.indexOf('Sign in to keep them all'));
@@ -272,6 +339,9 @@ test('shows still frames to someone who asked for less motion, and Pip still ope
   await expect(card).toHaveAttribute('data-scan', '2');
   await page.locator('.landing-phone').scrollIntoViewIfNeeded();
   await expect(page.locator('.landing-phone .parcel-card')).toHaveCount(3);
+  // Nothing waits below the screen to rise: every picture is in its place.
+  await expect(page.locator('.landing-rise').first()).toBeAttached();
+  await expect(page.locator('[data-rise]')).toHaveCount(0);
   const running = await page.evaluate(() => document.getAnimations().filter((animation) => {
     const timing = animation.effect?.getComputedTiming();
     return animation.playState === 'running' && Number(timing?.duration) > 1;

@@ -10,8 +10,10 @@ import { appStoreLink } from '../../lib/appStore';
 import { DEMO_PATH } from '../../lib/experience';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
+import { useShown } from './counts';
 import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
+import { RatingLine } from './Reviews';
 import { lazyPicture, useNear, useRise } from './useLive';
 import './More.css';
 
@@ -38,7 +40,7 @@ const DELIVERED = 10;
  * "Following more than one?": the deliveries list as the app shows it, what
  * signing in adds, and the passport, where a stamp lands each time the
  * journey above delivers. The demo deliveries are there to try before signing in, and the site's apps, where it has
- * any, to install.
+ * any, to install, with the iPhone app's rating under them where the site states one.
  */
 export function More({ onSignIn, landed }: {
   onSignIn: () => void;
@@ -55,9 +57,11 @@ export function More({ onSignIn, landed }: {
   const phone = useRef<HTMLDivElement>(null);
   const near = useNear(phone);
   const rise = useRise(phone);
+  const title = useRef<HTMLHeadingElement>(null);
+  useShown(title, 'more');
   return <section className="landing-section landing-more" aria-labelledby="landing-more-title">
     <div className="landing-more__intro">
-      <h2 id="landing-more-title">{t('landing.more.title')}</h2>
+      <h2 ref={title} id="landing-more-title">{t('landing.more.title')}</h2>
       <p>{t(mine ? 'landing.more.account' : 'landing.more.body')}</p>
     </div>
     {/* A picture of the app: on a wide screen it stands in a phone. Nothing in it is read out. */}
@@ -112,6 +116,7 @@ export function More({ onSignIn, landed }: {
           {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
           {android && <a className="button button--android" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
         </div>}
+        <RatingLine campaign="web-more-rating" part="more-rating" className="landing-more__rating" />
       </div>
       {/* On a computer either phone is a scan away: the code's address, `/app`, sends each on to its own app. A site
           without an iPhone app has no such address. */}

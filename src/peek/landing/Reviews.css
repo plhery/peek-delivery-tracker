@@ -1,0 +1,52 @@
+/* Stars, filled as far as the rating goes. */
+.landing-stars { position: relative; display: inline-flex; flex: none; line-height: 0; }
+.landing-stars > span { display: inline-flex; gap: 1px; white-space: nowrap; }
+.landing-stars svg { flex: none; width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.landing-stars__off { color: color-mix(in srgb, var(--ink) 16%, transparent); }
+.landing-stars__on { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #e8a900; }
+
+/* The rating as a quiet line. */
+.landing-rating { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--ink-soft); font-size: 13px; text-decoration: none; }
+.landing-rating:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Under the apps' buttons. */
+.landing-more__rating { justify-self: start; margin-top: -2px; }
+
+/* "Is it any good?": the rating, then three reviews side by side. */
+.landing-reviews { display: grid; justify-items: center; gap: 36px; }
+.landing-reviews__intro { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.landing-reviews .landing-reviews__rating { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 550; }
+.landing-reviews__rating .landing-stars svg { width: 18px; height: 18px; }
+/* The stars fill as the line is first scrolled to. */
+.landing-reviews__rating[data-rise=wait] .landing-stars__on { visibility: hidden; }
+.landing-reviews__rating[data-rise=go] .landing-stars__on { animation: landing-stars .9s var(--ease-out) .15s both; }
+.landing-reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; width: 100%; }
+.landing-review { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 22px 22px 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); text-align: start; }
+.landing-review > strong { font-size: 15px; font-weight: 650; letter-spacing: -.2px; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
+.landing-review blockquote { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.landing-review figcaption { margin-top: auto; padding-top: 8px; color: var(--ink-soft); font-size: 12px; overflow-wrap: anywhere; }
+.landing-reviews__more { min-height: 44px; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 550; }
+.landing-reviews__more svg { width: 16px; height: 16px; }
+
+/* Inside "Who's behind Peek?": three more, smaller, under the card's facts. */
+.landing-who__quotes { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
+.landing-who__quotes .landing-review { padding: 18px 18px 14px; border-radius: 18px; background: var(--canvas); }
+.landing-who__quotes .landing-review blockquote { font-size: 13px; line-height: 1.5; }
+
+@keyframes landing-stars { from { width: 0; } }
+
+@media (max-width: 1000px) {
+  .landing-reviews__list { grid-template-columns: minmax(0, 1fr); width: min(100%, 620px); }
+  .landing-who__quotes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .landing-reviews { gap: 22px; }
+  .landing-reviews__intro { gap: 10px; }
+  .landing-reviews__rating .landing-stars svg { width: 15px; height: 15px; }
+  .landing-reviews__list { gap: 10px; }
+  .landing-review { padding: 18px 18px 14px; border-radius: 20px; }
+  .landing-who__quotes { grid-row: 4; margin-top: 24px; padding-top: 22px; }
+  .landing-more__rating { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-reviews__rating[data-rise=go] .landing-stars__on { animation: none; }
+}

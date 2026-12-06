@@ -35,3 +35,6 @@ import './components/passport/passport.css';
 import './components/shopLink/shopWaits.css';
 import './components/orders/orders.css';
 import './components/FriendPassports.css';
+import './peek/landing/Estimate.css';
+import './peek/landing/Reviews.css';
+import './peek/landing/Auto.css';

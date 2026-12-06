@@ -8,6 +8,7 @@ import { ENTRY_HINT_BOOTSTRAP } from '../src/lib/entryHintConfig';
 import { ERROR_REPORTS_META } from '../src/lib/errorReportsConfig';
 import { documentLanguage, manifestPath } from '../src/lib/locale';
 import { SiteProvider } from '../src/SiteContext';
+import { appStoreRating } from '../src/server/appStoreRating';
 import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';
 import { browserErrorReporting } from '../src/server/browserErrors';
 import { requestLocale, requestPageLanguage } from '../src/server/requestLocale';
@@ -64,6 +65,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // Where the page's scripts report their errors. A page keeps it with the scripts it loaded, so
   // a page open across a deploy still names the release its scripts belong to.
   const errorReports = browserErrorReporting();
+  const rating = appStoreRating();
   return (
     <html lang={documentLanguage(await requestPageLanguage())} suppressHydrationWarning>
       <head>
@@ -74,7 +76,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>
       {/* What the server's settings say about the site, such as whether the pages link the guides, which only the server knows. */}
-      <body><SiteProvider site={{ ...siteSettings(), appStoreHeldBack: appStoreHeldBack() }}>{children}</SiteProvider></body>
+      <body><SiteProvider site={{ ...siteSettings(), appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }) }}>{children}</SiteProvider></body>
     </html>
   );
 }

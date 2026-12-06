@@ -1,6 +1,7 @@
-import { Suspense, type CSSProperties, type RefObject } from 'react';
+import { Suspense, useRef, type CSSProperties, type RefObject } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
+import { PeekAiPhrase, PeekAiSparkle } from '../../components/PeekAi';
 import { PeekMark } from '../../components/PeekMark';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { useI18n } from '../../i18n';
@@ -8,6 +9,7 @@ import { appStoreLink } from '../../lib/appStore';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo } from '../../lib/carriers';
 import { useAppStore } from '../../SiteContext';
+import { useShown } from './counts';
 import { JOURNEY, JOURNEY_CARRIER } from './journey';
 import { lazyPicture, useNear } from './useLive';
 import './Moves.css';
@@ -17,8 +19,9 @@ const JourneyMap = lazyPicture(() => import('./JourneyMap'));
 
 /**
  * "Will I know when it moves?": one parcel travels scan by scan on the app's
- * own map, and a notification drops in for each scan. The moving picture is
- * one image to a screen reader; the words beside it say what it shows.
+ * own map, and a notification drops in for each scan. On the last mile the
+ * carrier names the day and Peek AI adds its hour. The moving picture is one
+ * image to a screen reader; the words beside it say what it shows.
  */
 export function Moves({ scan, card }: {
   /** Which scan of the journey shows. */
@@ -28,6 +31,8 @@ export function Moves({ scan, card }: {
 }) {
   const { t, locale } = useI18n();
   const near = useNear(card);
+  const title = useRef<HTMLHeadingElement>(null);
+  useShown(title, 'moves');
   const carrier = carrierInfo(JOURNEY_CARRIER, locale);
   const parcel = t('landing.parcel.sneakers');
   // The iPhone the answer names is the way to the app, where the site has one.
@@ -36,11 +41,12 @@ export function Moves({ scan, card }: {
   const iphone = t('landing.moves.iphone');
   return <section className="landing-section landing-moves" aria-labelledby="landing-moves-title">
     <div className="landing-moves__text">
-      <h2 id="landing-moves-title">{t('landing.moves.title')}</h2>
+      <h2 ref={title} id="landing-moves-title">{t('landing.moves.title')}</h2>
       <p>{before}{appStore ? <a href={appStoreLink(appStore, 'web-moves')} target="_blank" rel="noopener noreferrer">{iphone}</a> : iphone}{after}</p>
       <ul className="landing-chips">
         <li><Icon name="clock" />{t('landing.moves.every10')}</li>
         <li><Icon name="truck" />{t('landing.moves.lastMile')}</li>
+        <li className="landing-chips__ai"><PeekAiSparkle />{t('landing.moves.peekAi')}</li>
       </ul>
     </div>
     <div ref={card} className="landing-journey" style={carrierBrand(carrier).style as CSSProperties}>
@@ -56,8 +62,11 @@ export function Moves({ scan, card }: {
         </div>
         <div className="landing-journey__text">
           <div className="landing-stack">
-            {JOURNEY.map(({ stage, headline, detail }, index) => <div key={stage} data-on={index === scan || undefined}>
-              <strong>{headline(t)}</strong><span>{detail(t)}</span>
+            {JOURNEY.map(({ stage, headline, detail, peekAi }, index) => <div key={stage} data-on={index === scan || undefined}>
+              <strong>{headline(t)}</strong>
+              {peekAi
+                ? <span className="landing-journey__ai"><span>{detail(t)}</span><i>·</i><PeekAiPhrase words={peekAi(t)} /></span>
+                : <span>{detail(t)}</span>}
             </div>)}
           </div>
           <ProgressTrack stage={JOURNEY[scan].stage} />

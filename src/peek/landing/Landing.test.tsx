@@ -1,4 +1,5 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import type { Site } from '../../lib/site';
 import { UPSTREAM_SOURCE } from '../../lib/source';
 import { SiteProvider } from '../../SiteContext';
 import { PEEK_SITE, renderOnPeek } from '../../test/site';
@@ -7,8 +8,11 @@ import type { ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider, loadMessages, type Locale } from '../../i18n';
+import { servingGuides } from '../../test/guidePages';
 import { scroll, stubIntersections } from '../../test/intersections';
 import { PeekSessionProvider } from '../session';
+import { reviewsFor } from './appReviews';
+import { resetShown, SHOWN_AFTER_MS } from './counts';
 import { Landing } from './Landing';
 import { OTHER_SITES } from './links';
 import { LandingFooter } from './Who';
@@ -24,6 +28,9 @@ const journey = () => screen.getByRole('img', { name: 'A parcel’s journey, sca
 /** What the card says now: the line that shows among those that take turns. */
 const showing = (selector: string) => document.querySelector(`${selector}[data-on]`)!.textContent;
 const pass = (milliseconds: number) => act(() => { vi.advanceTimersByTime(milliseconds); });
+const questions = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+/** A wrapper for Peek's own site with more of its settings said, and its guides served. */
+const peekWith = (site: Partial<Site>) => ({ children }: { children: ReactNode }) => servingGuides({ children: <SiteProvider site={{ ...PEEK_SITE, ...site }}>{children}</SiteProvider> });
 function motion(reduced: boolean) {
   vi.stubGlobal('matchMedia', vi.fn((query: string) => ({ matches: reduced && query.includes('reduce'), addEventListener: vi.fn(), removeEventListener: vi.fn() })));
 }
@@ -32,17 +39,17 @@ beforeEach(() => {
   vi.clearAllMocks();
   stubIntersections();
   motion(false);
+  resetShown();
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); history.replaceState(null, '', '/'); });
 
 describe('Landing', () => {
-  it('asks the visitor’s next three questions, in order, and answers each in words', () => {
+  it('asks the visitor’s next questions, in order, and answers each in words', () => {
     renderOnPeek(<Landing onSignIn={onSignIn} />);
-    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
-      'Will I know when it moves?', 'Following more than one?', 'Who’s behind Peek?',
-    ]);
+    expect(questions()).toEqual(['Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Following more than one?', 'Who’s behind Peek?']);
     const moves = screen.getByRole('region', { name: 'Will I know when it moves?' });
-    expect(within(moves).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Checked up to every 10 min', 'Every 2 min on delivery day']);
+    expect(within(moves).getAllByRole('listitem').map((item) => item.textContent))
+      .toEqual(['Checked up to every 10 min', 'Every 2 min on delivery day', 'Peek AI estimates the hour']);
     const more = screen.getByRole('region', { name: 'Following more than one?' });
     expect(within(more).getAllByRole('listitem')).toHaveLength(3);
     expect(within(more).getByText('Notifications for the steps you choose')).toBeVisible();
@@ -63,11 +70,204 @@ describe('Landing', () => {
       .map((item) => item.querySelector('strong')!.textContent);
     const { unmount } = renderOnPeek(<Landing onSignIn={onSignIn} />);
     expect(benefits()).toHaveLength(3);
-    expect(document.body).not.toHaveTextContent(/e-?mail/i);
+    expect(screen.getByRole('region', { name: 'Following more than one?' })).not.toHaveTextContent(/e-?mail/i);
     unmount();
     renderOnPeek(<PeekSessionProvider value={{ account: 'visitor', signIn: vi.fn(), deliveryEmails: true }}><Landing onSignIn={onSignIn} /></PeekSessionProvider>);
     expect(benefits()).toEqual(['One list, the next one on its map', 'Notifications for the steps you choose', 'An email when it arrives', 'A passport of deliveries']);
     expect(screen.getByText('A short email when a parcel is ready for pickup or delivered, to the address you sign in with. Only if you turn it on.')).toBeVisible();
+  });
+
+  it('answers when it will really arrive with Peek AI: what it adds in words, and three of its sheets as a picture', () => {
+    // The sheets are timed from the day the page is read.
+    vi.useFakeTimers({ now: new Date(2026, 2, 10, 9), toFake: ['Date'] });
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({}) });
+    const estimate = screen.getByRole('region', { name: 'When will it really arrive?' });
+    expect(estimate).toHaveTextContent('Carriers give a date, or none. Peek AI adds Peek’s own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.');
+    expect(within(estimate).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Right at least 8 times in 10', 'Learned from the parcels Peek has followed']);
+    expect(within(estimate).getByRole('link', { name: 'About Peek AI' })).toHaveAttribute('href', expect.stringMatching(/^\/guides\/[a-z-]+$/));
+    // An hour, a day sooner than the carrier's, and a day that will not happen: the words above say what they show.
+    const picture = estimate.querySelector<HTMLElement>('.landing-ai__picture')!;
+    expect(picture).toHaveAttribute('aria-hidden', 'true');
+    expect([...picture.querySelectorAll('.peeks-preview__text > strong')].map((heading) => heading.textContent))
+      .toEqual(['Likely by 16:00', 'Maybe sooner, from tomorrow', 'Today is unlikely']);
+    expect([...picture.querySelectorAll('.peeks-preview__detail')].map((detail) => detail.textContent))
+      .toEqual(['Royal Mail names no hour', 'Royal Mail says Fri 13 Mar', 'Royal Mail says today']);
+    expect(picture.querySelectorAll('.peek-ai-strip')).toHaveLength(3);
+    expect(picture).toHaveTextContent('This one went out at 08:12.');
+  });
+
+  it('shows what people say of the iPhone app in their own words: three reviews under a question, the next three with who is behind it', () => {
+    renderOnPeek(<Landing onSignIn={onSignIn} />);
+    const by = (region: HTMLElement) => [...region.querySelectorAll('figcaption')].map((caption) => caption.textContent);
+    const reviews = screen.getByRole('region', { name: 'Is it any good?' });
+    expect(by(reviews)).toEqual(['b1ob · United Kingdom', 'andersonozin · Brazil', 'rk7410 · Norway']);
+    expect(within(reviews).getAllByRole('img', { name: '5 out of 5' })).toHaveLength(3);
+    expect(within(reviews).getByText('The BEST parcel tracker')).toBeVisible();
+    expect(within(reviews).getByRole('link', { name: 'More reviews on the App Store' })).toHaveAttribute('href', expect.stringContaining('&ct=web-reviews&'));
+    const who = screen.getByRole('region', { name: 'Who’s behind Peek?' });
+    expect(by(who)).toEqual(['stuckonadream · Canada', 'CupCakeArmy · Germany', 'Elis.24 · Italy']);
+    // One written in another language than the page's says which, for a screen reader's voice.
+    expect(within(who).getByText(/^App per monitorare le consegne/)).toHaveAttribute('lang', 'it');
+    expect(within(who).getByText(/^The only parcel tracker anyone will ever need/)).not.toHaveAttribute('lang');
+    // No rating is stated until the site knows one.
+    expect(document.querySelector('.landing-reviews__rating, .landing-rating')).toBeNull();
+  });
+
+  it('reads the reviews in the reader’s language first, then in English, each once', () => {
+    expect(reviewsFor('fr').map((review) => review.lang)).toEqual(['fr', 'fr', 'en', 'en', 'en', 'en', 'en', 'it', 'pt']);
+    expect(reviewsFor('pt-br').slice(0, 2).map((review) => review.by)).toEqual(['budegass', 'b1ob']);
+    expect(reviewsFor('en').map((review) => review.by)).toEqual(reviewsFor('zh').map((review) => review.by));
+    expect(new Set(reviewsFor('it').map((review) => review.by)).size).toBe(9);
+  });
+
+  it('states the App Store’s rating where the site knows it, as the reader writes numbers: over the reviews and under the apps’ buttons', async () => {
+    const english = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8 }) });
+    const stated = document.querySelector('.landing-reviews__rating')!;
+    expect(stated).toHaveTextContent('4.8 out of 5 on the App Store');
+    // The stars are filled as far as the rating goes.
+    expect(stated.querySelector('.landing-stars__on')).toHaveStyle({ width: '96%' });
+    const line = screen.getByRole('link', { name: '4.8 on the App Store' });
+    expect(line).toHaveAttribute('href', expect.stringContaining('&ct=web-more-rating&'));
+    expect(line.closest('.landing-more__buttons')).not.toBeNull();
+    english.unmount();
+
+    render(<I18nProvider initialLocale="fr" initialMessages={await loadMessages('fr')}><Landing onSignIn={onSignIn} /></I18nProvider>, { wrapper: peekWith({ appStoreRating: 4.8 }) });
+    expect(screen.getByRole('link', { name: '4,8 sur l’App Store' })).toBeInTheDocument();
+    expect([...document.querySelectorAll('.landing-reviews figcaption')].map((caption) => caption.textContent?.split(' · ')[0])).toEqual(['LS_MTR', 'TheLewlew', 'b1ob']);
+  });
+
+  it('keeps the reviews to the app they were written about: another site’s app has its rating alone', () => {
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStore: { id: '1234567890', providerToken: null }, appStoreRating: 4.6 }) });
+    expect(questions()).not.toContain('Is it any good?');
+    expect(document.querySelector('.landing-review')).toBeNull();
+    expect(screen.getByRole('link', { name: '4.6 on the App Store' })).toHaveAttribute('href', expect.stringContaining('id1234567890'));
+  });
+
+  it('says how parcels reach the list without pasting each number, where every account may: a forwarded email, an assistant', () => {
+    const auto = () => screen.getByRole('region', { name: 'Do I have to paste every number?' });
+    const both = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, assistantsForAll: true, emailImportForAll: true }) });
+    // After the reviews, before the list an account keeps.
+    expect(questions()).toEqual([
+      'Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Do I have to paste every number?', 'Following more than one?', 'Who’s behind Peek?',
+    ]);
+    expect(auto()).toHaveTextContent('Not with an account: forward the shipping email, or leave it to your assistant.');
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Forward the shipping emailBeta', 'Ask Claude, ChatGPT or GeminiBeta']);
+    expect(within(auto()).getByText(/Peek never connects to your mailbox\.$/)).toBeVisible();
+    expect(within(auto()).getByRole('link', { name: 'How it works' })).toHaveAttribute('href', expect.stringMatching(/^\/guides\/[a-z-]+$/));
+    expect(within(auto()).getByRole('link', { name: 'Connect an assistant' })).toHaveAttribute('href', '/assistants');
+    // The pictures show what the words say: a screen reader passes them.
+    const pictures = [...auto().querySelectorAll('.landing-auto__picture')];
+    expect(pictures.map((picture) => picture.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
+    expect(pictures[0]).toHaveTextContent('Your new trainers are on their way with DHL. Tracking number: 1234567899');
+    expect(pictures[1]).toHaveTextContent('What’s arriving this week?');
+    expect(auto().querySelector('.landing-auto__cards')).not.toHaveAttribute('data-alone');
+    // The hero's pill leads here, and hands the section the focus.
+    expect(auto()).toHaveAttribute('id', 'landing-auto');
+    expect(auto()).toHaveAttribute('tabindex', '-1');
+    both.unmount();
+
+    // One way alone takes the section, in words of its own.
+    const email = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ emailImportForAll: true }) });
+    expect(auto()).toHaveTextContent('Not with an account: forward the shipping email and Peek adds the parcel.');
+    expect(within(auto()).getAllByRole('heading', { level: 3 })).toHaveLength(1);
+    expect(within(auto()).queryByRole('link', { name: 'Connect an assistant' })).not.toBeInTheDocument();
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-alone');
+    email.unmount();
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, assistantsForAll: true }) });
+    expect(auto()).toHaveTextContent('Not with an account: your assistant can add them for you.');
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Ask Claude, ChatGPT or GeminiBeta']);
+  });
+
+  it('says nothing of an email or an assistant that only some accounts have', () => {
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true }) });
+    expect(questions()).not.toContain('Do I have to paste every number?');
+    expect(document.querySelector('.landing-auto')).toBeNull();
+  });
+
+  it('lets what starts below the screen rise as it is scrolled to, each card by itself', () => {
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, assistantsForAll: true, emailImportForAll: true }) });
+    const rising = [...document.querySelectorAll<HTMLElement>('.landing-rise')];
+    // Three sheets, three reviews, two ways to add a parcel, three more reviews.
+    expect(rising.map((element) => element.className.split(' ').find((name) => /^landing-(?!rise)/.test(name)))).toEqual([
+      'landing-ai__sheet', 'landing-ai__sheet', 'landing-ai__sheet', 'landing-review', 'landing-review', 'landing-review',
+      'landing-auto__card', 'landing-auto__card', 'landing-review', 'landing-review', 'landing-review',
+    ]);
+    for (const element of rising) expect(element).not.toHaveAttribute('data-rise');
+    // Below the screen it waits, and goes when it comes into view; its neighbour still waits.
+    scroll(rising[0], 0);
+    scroll(rising[1], 0);
+    expect(rising.slice(0, 2).map((element) => element.dataset.rise)).toEqual(['wait', 'wait']);
+    scroll(rising[0], .3);
+    expect(rising.slice(0, 2).map((element) => element.dataset.rise)).toEqual(['go', 'wait']);
+    // What was on screen from the start never hides.
+    scroll(rising[3], 1);
+    expect(rising[3]).not.toHaveAttribute('data-rise');
+    // The rating's stars fill when its line comes into view.
+    const stated = document.querySelector<HTMLElement>('.landing-reviews__rating')!;
+    scroll(stated, 0);
+    expect(stated).toHaveAttribute('data-rise', 'wait');
+    scroll(stated, 1);
+    expect(stated).toHaveAttribute('data-rise', 'go');
+  });
+
+  it('counts each part once it has stayed on screen for a second, once a page load, and each new link as it is followed', async () => {
+    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const everything = peekWith({ appStoreRating: 4.8, assistants: true, assistantsForAll: true, emailImportForAll: true });
+    const view = render(<Landing onSignIn={onSignIn} />, { wrapper: everything });
+    const title = (name: string) => screen.getByRole('heading', { level: 2, name });
+    // A section counts by its title, after a second on screen.
+    scroll(title('When will it really arrive?'), 1);
+    pass(SHOWN_AFTER_MS - 1);
+    expect(counted).not.toHaveBeenCalled();
+    pass(1);
+    expect(counted.mock.calls).toEqual([['landing-view', undefined, 'estimate']]);
+    // One scrolled past within the second was not shown, nor one of which a sliver shows.
+    scroll(title('Is it any good?'), 1);
+    pass(SHOWN_AFTER_MS / 2);
+    scroll(title('Is it any good?'), 0);
+    pass(SHOWN_AFTER_MS);
+    scroll(title('Is it any good?'), .3);
+    pass(SHOWN_AFTER_MS);
+    expect(counted).toHaveBeenCalledOnce();
+    // Each part under its own name: the sections, the two ways to add a parcel, the rating under the apps' buttons.
+    const cards = [...document.querySelectorAll('.landing-auto__card')];
+    const parts = [
+      title('Will I know when it moves?'), title('Is it any good?'), cards[0], cards[1], title('Following more than one?'),
+      screen.getByRole('link', { name: '4.8 on the App Store' }), title('Who’s behind Peek?'),
+    ];
+    for (const part of parts) scroll(part, 1);
+    pass(SHOWN_AFTER_MS);
+    expect(counted.mock.calls.slice(1)).toEqual(['moves', 'reviews', 'auto-email', 'auto-assistant', 'more', 'more-rating', 'who'].map((part) => ['landing-view', undefined, part]));
+    // Shown is counted once: nothing watches a part any more.
+    for (const part of parts) scroll(part, 1);
+    pass(SHOWN_AFTER_MS);
+    expect(counted).toHaveBeenCalledTimes(8);
+
+    // The links the parts lead out by; the test stays on its page.
+    counted.mockClear();
+    const stay = (event: Event) => event.preventDefault();
+    document.addEventListener('click', stay);
+    for (const name of ['About Peek AI', 'More reviews on the App Store', 'How it works', 'Connect an assistant', '4.8 on the App Store'])
+      fireEvent.click(screen.getByRole('link', { name }));
+    document.removeEventListener('click', stay);
+    expect(counted.mock.calls).toEqual(['estimate', 'reviews', 'auto-email', 'auto-assistant', 'more-rating'].map((part) => ['landing-open', undefined, part]));
+
+    // The landing opened again in the same page load, as after a look at the sample parcel, shows nothing new.
+    counted.mockClear();
+    view.unmount();
+    render(<Landing onSignIn={onSignIn} />, { wrapper: everything });
+    scroll(title('When will it really arrive?'), 1);
+    pass(SHOWN_AFTER_MS);
+    expect(counted).not.toHaveBeenCalled();
+  });
+
+  it('keeps everything in place for a reader who asked for less motion', () => {
+    motion(true);
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, assistantsForAll: true, emailImportForAll: true }) });
+    const rising = [...document.querySelectorAll<HTMLElement>('.landing-rise, .landing-reviews__rating')];
+    for (const element of rising) scroll(element, 0);
+    for (const element of rising) expect(element).not.toHaveAttribute('data-rise');
   });
 
   it('keeps the moving pictures out of a screen reader’s way', () => {
@@ -204,6 +404,10 @@ describe('Landing', () => {
     expect(document.querySelector('.landing-qr, .landing-more__actions .button--apple')).toBeNull();
     expect(screen.queryByRole('link', { name: '@plhery on X' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', UPSTREAM_SOURCE);
+    // Nor a rating, reviews of an app that is not its own, or what only an operator's settings open.
+    expect(questions()).toEqual(['Will I know when it moves?', 'When will it really arrive?', 'Following more than one?', 'Who’s behind Peek?']);
+    expect(document.querySelector('.landing-review, .landing-stars, .landing-auto')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'About Peek AI' })).not.toBeInTheDocument();
     landing.unmount();
 
     render(<LandingFooter />);
@@ -257,6 +461,15 @@ describe('Landing', () => {
     expect(html).not.toContain('sample-list');
   });
 
+  it('draws Peek AI’s sheets on the server on a day of its own, so the page it sends is the same every day', () => {
+    vi.useFakeTimers({ now: new Date(2026, 2, 10, 9), toFake: ['Date'] });
+    const sent = renderToString(<Landing onSignIn={onSignIn} />);
+    expect(sent).toContain('Likely by 16:00');
+    expect(sent).toContain('Wed 14');
+    vi.setSystemTime(new Date(2026, 7, 30, 22));
+    expect(renderToString(<Landing onSignIn={onSignIn} />)).toBe(sent);
+  });
+
   it('loads the map and the cards only when their sections come near', async () => {
     renderOnPeek(<Landing onSignIn={onSignIn} />);
     expect(screen.queryByTestId('journey-map')).not.toBeInTheDocument();
@@ -287,8 +500,10 @@ describe('Landing: the journey', () => {
     expect(showing('.landing-stack > div')).toBe('Cleared customsArrives tomorrow');
     expect(showing('.landing-ping')).toContain('New trainers · Basel, 23:05');
     pass(SCAN_MS);
-    expect(showing('.landing-stack > div')).toBe('Out for deliverytoday, 13:00–17:00');
-    expect(showing('.landing-ping')).toContain('New trainers · today, 13:00–17:00');
+    // The carrier names the day; the hour is Peek AI's.
+    expect(showing('.landing-stack > div')).toBe('Out for deliverytoday·Peek AIlikely by 15:00');
+    expect(document.querySelector('.landing-stack > [data-on] .peek-ai-phrase')).toHaveTextContent('Peek AIlikely by 15:00');
+    expect(showing('.landing-ping')).toContain('New trainers · today');
     expect(document.querySelector('.landing-journey__live')).toHaveAttribute('data-pulse');
     expect(document.querySelector('.landing-stamp--new')).not.toHaveAttribute('data-landed');
 
@@ -335,7 +550,7 @@ describe('Landing: the journey', () => {
     renderOnPeek(<Landing onSignIn={onSignIn} />);
     scroll(card(), 1);
     expect(journey()).toHaveAttribute('data-scan', '2');
-    expect(showing('.landing-stack > div')).toBe('Out for deliverytoday, 13:00–17:00');
+    expect(showing('.landing-stack > div')).toBe('Out for deliverytoday·Peek AIlikely by 15:00');
     expect(showing('.landing-ping')).toContain('Out for delivery');
     pass(10 * SCAN_MS);
     expect(journey()).toHaveAttribute('data-scan', '2');

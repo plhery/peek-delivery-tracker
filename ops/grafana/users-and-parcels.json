@@ -3634,6 +3634,109 @@
         }
       },
       "interval": "1d"
+    },
+    {
+      "type": "row",
+      "id": 52,
+      "title": "Landing",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 133,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 53,
+      "title": "Landing: parts shown and used per week",
+      "description": "Web sessions the landing's parts were shown to, each week (from Monday, UTC), and those that followed a part's link: the iPhone app's rating and \"AI-ready\" above the title, the sections by their titles, the cards on forwarding an email and on assistants, and the rating under the apps' buttons. A part is shown once half of it has stayed on screen for a second; a session counts once per part and week. \"Of landing sessions\" is the share of the week's sessions that opened the front door. Three sections have no link of their own. The landing is on the web only. From Umami's landing-view and landing-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 134,
+        "w": 16,
+        "h": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with counted as (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, e.event_name, d.string_value as part\n  from website_event e\n  join event_data d on d.website_event_id = e.event_id and d.data_key = 'spot'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_name in ('landing-view', 'landing-open')\n    and $__timeFilter(e.created_at)\n  group by 1, 2, 3, 4\n), parts (part, place, name, leads) as (values\n  ('pill-rating', 1, 'Rating above the title', true), ('pill-ai', 2, '\"AI-ready\" above the title', true),\n  ('moves', 3, 'Will I know when it moves?', false), ('estimate', 4, 'Peek AI: When will it really arrive?', true),\n  ('reviews', 5, 'Reviews: Is it any good?', true), ('auto-email', 6, 'Forward the shipping email', true),\n  ('auto-assistant', 7, 'Ask Claude, ChatGPT or Gemini', true), ('more', 8, 'Following more than one?', false),\n  ('more-rating', 9, 'Rating under the apps'' buttons', true), ('who', 10, 'Who''s behind Peek?', false)\n), doors as (\n  select date_trunc('week', created_at)::date as week, count(distinct session_id) as sessions\n  from website_event\n  where website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and event_type = 1 and url_path = '/front-door'\n    and $__timeFilter(created_at)\n  group by 1\n)\nselect c.week as \"Week\", p.name as \"Part\",\n  count(*) filter (where c.event_name = 'landing-view') as \"Shown\",\n  round(100.0 * count(*) filter (where c.event_name = 'landing-view') / nullif(max(d.sessions), 0), 1) as \"Of landing sessions\",\n  case when p.leads then count(*) filter (where c.event_name = 'landing-open') end as \"Used\",\n  case when p.leads then round(100.0 * count(*) filter (where c.event_name = 'landing-open')\n    / nullif(count(*) filter (where c.event_name = 'landing-view'), 0), 1) end as \"Used of shown\"\nfrom counted c join parts p using (part) left join doors d using (week)\ngroup by c.week, p.place, p.name, p.leads\norder by c.week desc, p.place"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Of landing sessions"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Used of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

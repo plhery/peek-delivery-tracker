@@ -33,8 +33,9 @@
 /* Its sheet. */
 .peek-ai-strip { margin: 12px 0 4px; padding: 12px 14px; border-radius: 16px; background: var(--control); color: var(--ink); }
 .peek-ai-strip__cells { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 4px; }
-/* Shaded by chance in four steps of the ink, the likeliest strongest and in bold: --fill is each step's share of ink. */
-.peek-ai-strip__cells > span { --fill: 0%; display: grid; justify-items: center; gap: 1px; padding: 5px 0 6px; border-radius: 9px;
+/* Shaded by chance in four steps of the ink, the likeliest strongest and in bold: --fill is each step's share of ink.
+   An hour on the 12-hour clock takes two lines in a narrow cell ("10:00" over "AM"), centred like the rest. */
+.peek-ai-strip__cells > span { --fill: 0%; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 5px 0 6px; border-radius: 9px; text-align: center;
   background: color-mix(in srgb, var(--ink) var(--fill), transparent); color: var(--ink-soft); font-size: 10px; line-height: 1.25; }
 .peek-ai-strip__cells b { color: var(--ink); font-size: 12px; font-weight: 500; }
 .peek-ai-strip [data-level="1"] { --fill: 5%; }

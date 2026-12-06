@@ -80,6 +80,10 @@ describe('JourneyMap', () => {
     expect(JOURNEY[STILL_SCAN].stage).toBe('out_for_delivery');
     expect(JOURNEY.map((scan) => scan.headline(t))).toEqual(['In transit', 'Cleared customs', 'Out for delivery', 'Delivered']);
     expect(JOURNEY.map((scan) => scan.ping(t, 'DHL'))).toEqual(['Collected by DHL', 'Cleared customs', 'Out for delivery', 'Delivered']);
+    // On the last mile the carrier names the day, and Peek AI adds its hour.
+    expect(JOURNEY.map((scan) => [scan.detail(t), scan.peekAi?.(t)])).toEqual([
+      ['Arrives in 2 days', undefined], ['Arrives tomorrow', undefined], ['today', 'likely by 15:00'], ['Left in your letterbox at 14:12', undefined],
+    ]);
   });
 });
 
@@ -92,7 +96,9 @@ describe('SampleList', () => {
     await waitFor(() => expect(next.querySelector('[data-scale]')).toHaveAttribute('data-scale', 'world'));
     await waitFor(() => expect(within(next).getByText('Cologne')).toHaveAttribute('data-kind', 'current'));
     expect(screen.getByRole('button', { name: /^Moon lamp — In transit — expected: tomorrow/ })).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Birthday gift — At customs' })).toBeVisible();
+    // Two carry Peek AI's own estimate, which their names say after the carrier's.
+    expect(next).toHaveAccessibleName(/ — expected: .+\. Peek AI: maybe sooner$/);
+    expect(screen.getByRole('button', { name: /^Birthday gift — At customs\. Peek AI: by .+$/ })).toBeVisible();
     expect(screen.getAllByRole('button')).toHaveLength(3);
   });
 
@@ -103,6 +109,12 @@ describe('SampleList', () => {
     expect(parcels.map((parcel) => currentStage(parcel.events))).toEqual(['in_transit', 'in_transit', 'customs']);
     expect(parcels.map((parcel) => t(parcelDisplayStatusKey(parcel)))).toEqual(['In transit', 'In transit', 'At customs']);
     expect(parcels.map((parcel) => parcel.expectedDelivery)).toEqual(['2026-03-12', '2026-03-11', undefined]);
+    // Peek AI: a day sooner than the carrier's date, and a day where the carrier gives none.
+    expect(parcels.map((parcel) => parcel.peekAi)).toEqual([
+      { says: 'sooner', why: 'ahead', day: '2026-03-11', carrier_day: '2026-03-12', sure: 0.82 },
+      undefined,
+      { says: 'by_day', why: 'no_date', day: '2026-03-12', sure: 0.81 },
+    ]);
     for (const parcel of parcels) {
       expect(parcel.events.every((event) => Date.parse(event.occurredAt) <= now)).toBe(true);
       expect(parcel.trackingNumber).toMatch(/DEMO/);

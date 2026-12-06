@@ -5,6 +5,7 @@ import { PLAIN_SITE, type Site } from '../lib/site';
 import { UPSTREAM_SOURCE } from '../lib/source';
 import { assistantsConfigured } from './assistants/settings';
 import { guidePagesOn } from './guideSettings';
+import { inboundEmailConfigured } from './inboundEmail/settings';
 import { canonicalOrigin } from './siteHosts';
 
 /*
@@ -121,6 +122,7 @@ export function siteUserAgent(env: NodeJS.ProcessEnv = process.env): string {
 
 /** Everything above that the pages read too, for `SiteProvider`. */
 export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
+  const assistants = assistantsConfigured(env);
   return {
     name: siteName(env),
     guidePages: guidePagesOn(env),
@@ -130,6 +132,9 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     author: authorLinksOn(env),
     legalPages: legalPagesOn(env),
     privacy: privacyAddress(env),
-    ...(assistantsConfigured(env) ? { assistants: true } : {}),
+    ...(assistants ? { assistants: true } : {}),
+    // The landing offers what any visitor who signs in gets, not what a few listed accounts try out.
+    ...(assistants?.accounts.everyone ? { assistantsForAll: true } : {}),
+    ...(inboundEmailConfigured(env)?.accounts.everyone ? { emailImportForAll: true } : {}),
   };
 }

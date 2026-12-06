@@ -20,10 +20,16 @@ export interface Site {
    * leads to (src/server/appStoreRelease.ts). Absent, they offer it.
    */
   appStoreHeldBack?: boolean;
+  /** The iPhone app's rating on the App Store, out of 5, where the landing states one (src/server/appStoreRating.ts). Absent, it states none. */
+  appStoreRating?: number;
   /** The Android app, or null. */
   android: AndroidApp | null;
   /** Whether assistants can connect (`ASSISTANT_ACCOUNTS`): the page on connecting one is served. Absent, they can't. */
   assistants?: boolean;
+  /** Whether every account may connect one (`ASSISTANT_ACCOUNTS` lists `*`): the landing then says so. Absent, it says nothing of them. */
+  assistantsForAll?: boolean;
+  /** Whether every account may add parcels by email (`INBOUND_EMAIL_ACCOUNTS` lists `*`): the landing then says so. Absent, it says nothing of it. */
+  emailImportForAll?: boolean;
   /** Where the code lives. */
   source: string;
   /** Whether the landing names its author and the other sites they make (`AUTHOR_LINKS`). */

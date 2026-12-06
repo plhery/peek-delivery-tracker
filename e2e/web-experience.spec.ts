@@ -45,7 +45,7 @@ test('opens the box on arriving at sign-in from the front door, then leaves demo
   await expect(page.getByRole('button', { name: /Explore the demo/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Tap to open your parcel' })).toHaveCount(0);
   // Pip waits on the door, closed and looping.
-  expect(await page.locator('.door .parcel-illustration__body').evaluate((element) => getComputedStyle(element).animationIterationCount)).toBe('infinite');
+  expect(await page.locator('.door-hero .parcel-illustration__body').evaluate((element) => getComputedStyle(element).animationIterationCount)).toBe('infinite');
   await openSignIn(page);
   const arrival = page.locator('.arrival');
   // The box opens where sign-in keeps it: flaps folded back, the card raised, Pip's eyes happy.
@@ -62,7 +62,7 @@ test('opens the box on arriving at sign-in from the front door, then leaves demo
   await page.getByRole('button', { name: 'Exit demo', exact: true }).click();
   await expect(frontDoor(page)).toBeVisible();
   await expect(page.getByRole('button', { name: /Explore the demo/ })).toHaveCount(0);
-  expect(await page.locator('.door .parcel-illustration__body').evaluate((element) => getComputedStyle(element).animationIterationCount)).toBe('infinite');
+  expect(await page.locator('.door-hero .parcel-illustration__body').evaluate((element) => getComputedStyle(element).animationIterationCount)).toBe('infinite');
   await page.reload();
   await expect(frontDoor(page)).toBeVisible();
   await expect(page.locator('.demo-banner')).toHaveCount(0);
@@ -114,12 +114,12 @@ test('leads every header with the name: the lockup where it stands alone, the ma
 
 test('Pip blinks on the front door’s closed parcel, and keeps still when motion is reduced', async ({ page }) => {
   await page.goto('/');
-  const eyes = page.locator('.door .parcel-illustration__eye');
+  const eyes = page.locator('.door-hero .parcel-illustration__eye');
   await expect(eyes).toHaveCount(2);
   await expect(eyes.first()).toHaveCSS('animation-name', 'pip-blink');
   await expect(eyes.first()).toHaveCSS('animation-iteration-count', 'infinite');
   await expect(eyes.last()).toHaveCSS('animation-delay', '0.02s');
-  await expect(page.locator('.door .parcel-illustration__happy-eye').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.door-hero .parcel-illustration__happy-eye').first()).toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(eyes.first()).toHaveCSS('animation-name', 'none');
 });

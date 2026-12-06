@@ -4,12 +4,14 @@ import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { scroll, stubIntersections } from '../test/intersections';
+import { PEEK_SITE } from '../test/site';
 import { MemoryIndexedDB } from '../test/memoryIndexedDB';
 import '../test/parcelCode';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import type { EventPlace, Stage } from '../types';
 import { FrontDoor } from './FrontDoor';
 import { ASK_PATIENCE_MS } from './lookup/useLookup';
+import { resetShown } from './landing/counts';
 import { FIRST_SAMPLE_MS, SAMPLE_PERIOD_MS } from './landing/useSampleLoop';
 import { ParcelLinkError, type ParcelLookup } from './links';
 import { forgetDeviceChecks } from './lookup/deviceList';
@@ -81,6 +83,7 @@ const stillMotion = (still: boolean) => vi.stubGlobal('matchMedia', vi.fn((query
 
 beforeEach(() => {
   vi.clearAllMocks();
+  resetShown();
   stillMotion(true);
   mocks.lookup.mockResolvedValue(lookup);
   mocks.detect.mockImplementation(async (trackingNumber: string) => ({ trackingNumber, carrier: 'unknown' }));
@@ -1458,12 +1461,54 @@ describe('FrontDoor: the landing', () => {
     expect(screen.getByText('Paste a tracking number, a carrier link or a whole shipping email. No account needed.')).toBeVisible();
     expect(screen.getByRole('link', { name: 'Open a sample parcel' })).toHaveAttribute('href', '/sample');
     expect(screen.getByRole('img', { name: /^Works with Swiss Post, DHL, UPS/ })).toBeVisible();
-    // Four sections, each a visitor's question.
+    // Five sections, each a visitor's question.
     expect(screen.getAllByRole('heading').filter((heading) => /^H[12]$/.test(heading.tagName)).map((heading) => heading.textContent)).toEqual([
-      'Where’s my parcel?', 'Will I know when it moves?', 'Following more than one?', 'Who’s behind Peek?',
+      'Where’s my parcel?', 'Will I know when it moves?', 'When will it really arrive?', 'Following more than one?', 'Who’s behind Peek?',
     ]);
+    // A site that states no rating and opens no assistant to everyone says neither above the title.
+    expect(document.querySelectorAll('.door-pill')).toHaveLength(1);
     expect(document.querySelector('.door')).toHaveAttribute('data-view', 'first');
     expect(document.title).toBe('Peek — Where’s my parcel? Universal Package & Parcel Tracker');
+  });
+
+  it('says more above the title where the site has it: the iPhone app’s rating, and "AI-ready", which leads down the page; each counted as shown and as followed', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    stillMotion(false);
+    stubIntersections();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = scrolled;
+    door({ ...PEEK_SITE, appStoreRating: 4.8, assistants: true, assistantsForAll: true });
+    const [source, rating, ready] = within(document.querySelector<HTMLElement>('.door-pills')!).getAllByRole('link');
+    expect(source).toHaveAccessibleName('Open source 5,500+ carriers');
+    expect(rating).toHaveAccessibleName('4.8 on the App Store');
+    expect(rating).toHaveAttribute('href', expect.stringContaining('&ct=web-rating&'));
+    expect(rating.querySelector('.landing-stars__on')).toHaveStyle({ width: '96%' });
+    expect(ready).toHaveAccessibleName('AI-ready');
+    expect(ready).toHaveAttribute('href', '#landing-auto');
+
+    // Each counts as shown once it has stayed on screen for a second.
+    scroll(rating, 1);
+    scroll(ready, 1);
+    expect(counted).not.toHaveBeenCalledWith('landing-view', undefined, expect.anything());
+    pass(1_000);
+    expect(counted).toHaveBeenCalledWith('landing-view', undefined, 'pill-rating');
+    expect(counted).toHaveBeenCalledWith('landing-view', undefined, 'pill-ai');
+
+    // "AI-ready" scrolls to the section that says how, and hands it the focus: the keyboard goes on from there.
+    const section = screen.getByRole('region', { name: 'Do I have to paste every number?' });
+    fireEvent.click(ready);
+    expect(scrolled).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    expect(scrolled.mock.contexts).toEqual([section]);
+    expect(section).toHaveFocus();
+    expect(counted).toHaveBeenCalledWith('landing-open', undefined, 'pill-ai');
+    // A click that asks for a new tab is the browser's to follow.
+    expect(fireEvent.click(ready, { metaKey: true })).toBe(true);
+    expect(scrolled).toHaveBeenCalledOnce();
+
+    rating.addEventListener('click', (event) => event.preventDefault());
+    fireEvent.click(rating);
+    expect(counted).toHaveBeenCalledWith('landing-open', undefined, 'pill-rating');
   });
 
   it('gives the tab back to the app when the landing closes', () => {

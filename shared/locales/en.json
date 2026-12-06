@@ -460,6 +460,7 @@
   "link.notTracking.digitMissing": "This looks like a tracking number from {{carrier}} but is one digit short, so it may be mistyped. Compare it with your shipping message.",
   "link.notTracking.digitExtra": "This looks like a tracking number from {{carrier}} but has one digit too many, so it may be mistyped. Compare it with your shipping message.",
   "link.notTracking.mercadolibre": "This looks like a Mercado Libre order number, which no carrier tracks. Open the purchase in My purchases: its shipping section shows the carrier’s tracking number when a carrier delivers it.",
+  "link.notTracking.tiktok": "This looks like a TikTok Shop order number, which no carrier tracks. In the TikTok app, open the order in your orders: once it has shipped, it shows the carrier and its tracking number. Track that number instead.",
   "link.notTracking.sheinPackage": "This looks like a Shein package number, not the carrier’s tracking number. In My orders, tap Track on the order: Shein shows the carrier and its tracking number for each parcel. Track that number instead.",
   "link.notTracking.missing": "This starts like a {{carrier}} tracking number but is one character short, so it may be mistyped. Compare it with your shipping message.",
   "link.notTracking.order": "This looks like an order number from {{shop}}. The tracking number is in the shipping email or on the order page.",

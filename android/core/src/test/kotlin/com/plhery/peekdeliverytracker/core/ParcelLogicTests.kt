@@ -821,6 +821,13 @@ class ParcelLogicTests {
         assertEquals(
             localizer.text("link.notTracking.order", mapOf("shop" to "AliExpress")), NonTrackingShape.orderNote("aliexpress", localizer, AppLanguage.En),
         )
+        // TikTok Shop's order ids (synthetic): 18 digits that start 576 or 577; its note points to the order in TikTok.
+        assertEquals(NonTrackingShape.Order(shop = "tiktok"), CarrierCatalog.nonTrackingShape("576123456789012345"))
+        assertEquals(NonTrackingShape.Order(shop = "tiktok"), CarrierCatalog.nonTrackingShape("577000000000000001"))
+        assertNull(CarrierCatalog.nonTrackingShape("578123456789012345"))
+        assertNull(CarrierCatalog.nonTrackingShape("57612345678901234"))
+        assertEquals(localizer.text("link.notTracking.tiktok"), NonTrackingShape.orderNote("tiktok", localizer, AppLanguage.En))
+        assertTrue(NonTrackingShape.orderNote("tiktok", localizer, AppLanguage.En).contains("TikTok app"))
         assertEquals(NonTrackingShape.Order(shop = "temu"), CarrierCatalog.nonTrackingShape("PO00012345678901234567"))
         // Synthetic Shein package numbers: C2, a date and 8 digits; a month that is no date's isn't one.
         assertEquals(NonTrackingShape.SheinPackage, CarrierCatalog.nonTrackingShape("C25120374019286"))

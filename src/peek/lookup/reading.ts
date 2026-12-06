@@ -132,11 +132,12 @@ const STORED_ORDER_NUMBERS = rules.storedOrders.map(({ shop, pattern }) => ({ sh
 const SHEIN_PACKAGE = new RegExp(rules.sheinPackage.pattern);
 
 /** A shop whose order numbers a parcel page tells from tracking numbers once no carrier answered for one. */
-export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre';
+export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok';
 
 /** Shops by the name a page writes. */
 export const SHOP_NAMES: Record<StoredOrderShop, string> = {
   amazon: 'Amazon', aliexpress: 'AliExpress', mercadolibre: 'Mercado Libre', shein: 'Shein', shopee: 'Shopee', temu: 'Temu',
+  tiktok: 'TikTok Shop',
 };
 
 /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */
@@ -304,6 +305,7 @@ export function nonTrackingShape(normalized: string): NonTrackingShape | null {
 /** What a parcel says about its number's shape, where it would say that no carrier knows the number yet. */
 export function nonTrackingNote(shape: NonTrackingShape, t: Translate, locale?: string): string {
   if (shape.kind === 'order' && shape.shop === 'mercadolibre') return t('link.notTracking.mercadolibre');
+  if (shape.kind === 'order' && shape.shop === 'tiktok') return t('link.notTracking.tiktok');
   if (shape.kind === 'sheinPackage') return t('link.notTracking.sheinPackage');
   if (shape.kind === 'order') return t('link.notTracking.order', { shop: shopName(shape.shop, locale) });
   if (shape.kind === 'mistyped' && shape.suggestion) {

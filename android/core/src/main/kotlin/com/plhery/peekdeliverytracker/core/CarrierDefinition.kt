@@ -269,7 +269,7 @@ sealed interface NonTrackingShape {
     /** A character missing from a number, or one too many. */
     enum class Change { Missing, Extra }
 
-    /** The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee or temu. */
+    /** The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee, temu or tiktok. */
     data class Order(val shop: String) : NonTrackingShape
 
     /** Shein's package number: the carrier's tracking number is on the order in Shein's app. */
@@ -301,7 +301,7 @@ sealed interface NonTrackingShape {
         /** The shop by the name the app writes. */
         val shopNames = mapOf(
             "amazon" to "Amazon", "aliexpress" to "AliExpress", "mercadolibre" to "Mercado Libre", "shein" to "Shein",
-            "shopee" to "Shopee", "temu" to "Temu",
+            "shopee" to "Shopee", "temu" to "Temu", "tiktok" to "TikTok Shop",
         )
 
         /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */
@@ -312,11 +312,13 @@ sealed interface NonTrackingShape {
 
         /**
          * Where the tracking number of a shop's order is: Mercado Libre's buyers find it in the purchase's shipping
-         * section (`nonTrackingNote` in src/peek/lookup/reading.ts).
+         * section, and TikTok Shop's in the order in the TikTok app (`nonTrackingNote` in src/peek/lookup/reading.ts).
          */
-        fun orderNote(shop: String, localizer: Localizer, language: AppLanguage): String =
-            if (shop == OrderShop.MercadoLibre.rawValue) localizer.text("link.notTracking.mercadolibre")
-            else localizer.text("link.notTracking.order", mapOf("shop" to shopName(shop, language)))
+        fun orderNote(shop: String, localizer: Localizer, language: AppLanguage): String = when (shop) {
+            OrderShop.MercadoLibre.rawValue -> localizer.text("link.notTracking.mercadolibre")
+            "tiktok" -> localizer.text("link.notTracking.tiktok")
+            else -> localizer.text("link.notTracking.order", mapOf("shop" to shopName(shop, language)))
+        }
     }
 }
 

@@ -171,6 +171,13 @@ describe('a looked-up number no carrier answered for', () => {
     ['200012345678901', null],
     ['20001234567890123', null],
     ['2001123456789012', null],
+    // TikTok Shop's order ids (synthetic): 18 digits that start 576 or 577. 575 or 578, or a digit fewer or more, isn't one.
+    ['576123456789012345', { kind: 'order', shop: 'tiktok' }],
+    ['577000000000000001', { kind: 'order', shop: 'tiktok' }],
+    ['575123456789012345', null],
+    ['578123456789012345', null],
+    ['57612345678901234', null],
+    ['5761234567890123456', null],
     // The door's own shops, as a lookup stores their numbers.
     ['PO00012345678901234567', { kind: 'order', shop: 'temu' }],
     ['GSH0A1B2C3D4E5F', { kind: 'order', shop: 'shein' }],
@@ -239,6 +246,9 @@ describe('a looked-up number no carrier answered for', () => {
     expect(nonTrackingNote({ kind: 'order', shop: 'mercadolibre' }, t, 'pt-br')).toBe('link.notTracking.mercadolibre');
     expect(shopName('mercadolibre', 'pt-br')).toBe('Mercado Livre');
     expect(shopName('mercadolibre', 'pt')).toBe('Mercado Libre');
+    // TikTok Shop's says where in the TikTok app its buyers find the number.
+    expect(nonTrackingNote({ kind: 'order', shop: 'tiktok' }, t)).toBe('link.notTracking.tiktok');
+    expect(shopName('tiktok', 'de')).toBe('TikTok Shop');
     expect(nonTrackingNote({ kind: 'order', shop: 'amazon' }, t, 'pt-br')).toBe('link.notTracking.order:Amazon');
     expect(nonTrackingNote({ kind: 'sheinPackage' }, t)).toBe('link.notTracking.sheinPackage');
     expect(nonTrackingNote({ kind: 'container' }, t)).toBe('link.notTracking.container');

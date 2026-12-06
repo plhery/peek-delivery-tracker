@@ -280,7 +280,7 @@ enum NonTrackingShape: Equatable, Sendable {
         case missing, extra
     }
 
-    /// The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee or temu.
+    /// The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee, temu or tiktok.
     case order(shop: String)
     /// Shein's package number: the carrier's tracking number is on the order in Shein's app.
     case sheinPackage
@@ -304,7 +304,7 @@ enum NonTrackingShape: Equatable, Sendable {
     /// The shop by the name the app writes.
     static let shopNames = [
         "amazon": "Amazon", "aliexpress": "AliExpress", "mercadolibre": "Mercado Libre", "shein": "Shein", "shopee": "Shopee",
-        "temu": "Temu",
+        "temu": "Temu", "tiktok": "TikTok Shop",
     ]
 
     /// The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil.
@@ -316,10 +316,13 @@ enum NonTrackingShape: Equatable, Sendable {
     }
 
     /// Where the tracking number of a shop's order is: Mercado Libre's buyers find it in the purchase's shipping
-    /// section (`nonTrackingNote` in src/peek/lookup/reading.ts).
+    /// section, and TikTok Shop's in the order in the TikTok app (`nonTrackingNote` in src/peek/lookup/reading.ts).
     @MainActor static func orderNote(_ shop: String, localizer: Localizer) -> String {
-        shop == OrderShop.mercadolibre.rawValue ? localizer.text("link.notTracking.mercadolibre")
-            : localizer.text("link.notTracking.order", ["shop": shopName(shop, language: localizer.language)])
+        switch shop {
+        case OrderShop.mercadolibre.rawValue: localizer.text("link.notTracking.mercadolibre")
+        case "tiktok": localizer.text("link.notTracking.tiktok")
+        default: localizer.text("link.notTracking.order", ["shop": shopName(shop, language: localizer.language)])
+        }
     }
 }
 

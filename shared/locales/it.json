@@ -460,6 +460,7 @@
   "link.notTracking.digitMissing": "Sembra un numero di tracciamento di {{carrier}}, ma manca una cifra: forse c’è un errore di battitura. Confrontalo con il messaggio di spedizione.",
   "link.notTracking.digitExtra": "Sembra un numero di tracciamento di {{carrier}}, ma ha una cifra in più: forse c’è un errore di battitura. Confrontalo con il messaggio di spedizione.",
   "link.notTracking.mercadolibre": "Sembra un numero d’ordine Mercado Libre, che nessun corriere traccia. Apri l’acquisto tra i tuoi acquisti su Mercado Libre: la sezione della spedizione mostra il numero di tracciamento del corriere, quando a consegnare è un corriere.",
+  "link.notTracking.tiktok": "Sembra un numero d’ordine TikTok Shop, che nessun corriere traccia. Nell’app TikTok, apri l’ordine tra i tuoi ordini: una volta spedito, mostra il corriere e il suo numero di tracciamento. Traccia quel numero.",
   "link.notTracking.sheinPackage": "Sembra un numero di pacco Shein, non il numero di tracciamento del corriere. In «I miei ordini», tocca «Traccia» sull’ordine: Shein mostra il corriere e il suo numero di tracciamento per ogni pacco. Traccia quel numero.",
   "link.notTracking.missing": "Inizia come un numero di tracciamento di {{carrier}}, ma manca un carattere: forse c’è un errore di battitura. Confrontalo con il messaggio di spedizione.",
   "link.notTracking.order": "Sembra un numero d’ordine {{shop}}. Il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine.",

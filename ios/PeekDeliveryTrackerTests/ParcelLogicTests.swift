@@ -933,6 +933,13 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(NonTrackingShape.orderNote("mercadolibre", localizer: localizer).contains("My purchases"))
         XCTAssertEqual(NonTrackingShape.orderNote("aliexpress", localizer: localizer),
                        localizer.text("link.notTracking.order", ["shop": "AliExpress"]))
+        // TikTok Shop's order ids (synthetic): 18 digits that start 576 or 577; its note points to the order in TikTok.
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("576123456789012345"), .order(shop: "tiktok"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("577000000000000001"), .order(shop: "tiktok"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("578123456789012345"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("57612345678901234"))
+        XCTAssertEqual(NonTrackingShape.orderNote("tiktok", localizer: localizer), localizer.text("link.notTracking.tiktok"))
+        XCTAssertTrue(NonTrackingShape.orderNote("tiktok", localizer: localizer).contains("TikTok app"))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("PO00012345678901234567"), .order(shop: "temu"))
         // Synthetic Shein package numbers: C2, a date and 8 digits; a month that is no date's isn't one.
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("C25120374019286"), .sheinPackage)

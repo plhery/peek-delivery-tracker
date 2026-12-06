@@ -41,6 +41,11 @@
       "shop": "mercadolibre",
       "shape": "Mercado Libre's (Mercado Livre in Brazil) order and pack ids: 16 digits that start 2000, as in its developer documentation's /orders and /packs examples (developers.mercadolibre.com.ar/en_us/manage-sales). Its Mercado Envíos shipments have ids of another shape.",
       "pattern": "^2000[0-9]{12}$"
+    },
+    {
+      "shop": "tiktok",
+      "shape": "TikTok Shop's order ids: 18 digits that start 576 or 577, as AfterShip's TikTok Shipping API guide describes them (support.aftership.com/en/shipping/articles/15380822-tiktok-shipping-api-integration-guide-for-merchants). No carrier's numbers have this shape: only generic, low guesses at any 18 digits take it.",
+      "pattern": "^57[67][0-9]{15}$"
     }
   ],
   "sheinPackage": {

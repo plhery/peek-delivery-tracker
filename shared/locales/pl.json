@@ -460,6 +460,7 @@
   "link.notTracking.digitMissing": "Wygląda jak numer śledzenia przewoźnika {{carrier}}, ale brakuje jednej cyfry: może jest w nim literówka. Porównaj go z wiadomością o wysyłce.",
   "link.notTracking.digitExtra": "Wygląda jak numer śledzenia przewoźnika {{carrier}}, ale ma o jedną cyfrę za dużo: może jest w nim literówka. Porównaj go z wiadomością o wysyłce.",
   "link.notTracking.mercadolibre": "To wygląda na numer zamówienia Mercado Libre, którego nie śledzi żaden przewoźnik. Otwórz ten zakup na liście zakupów w Mercado Libre: w sekcji wysyłki jest numer śledzenia przewoźnika, jeśli paczkę dostarcza przewoźnik.",
+  "link.notTracking.tiktok": "To wygląda na numer zamówienia TikTok Shop, którego nie śledzi żaden przewoźnik. W aplikacji TikTok otwórz to zamówienie na liście zamówień: po wysyłce widać tam przewoźnika i jego numer śledzenia. Śledź ten numer.",
   "link.notTracking.sheinPackage": "To wygląda na numer paczki Shein, a nie numer śledzenia przewoźnika. W „Moich zamówieniach” stuknij „Śledź” przy zamówieniu: Shein pokazuje tam przewoźnika i jego numer śledzenia dla każdej paczki. Śledź ten numer.",
   "link.notTracking.missing": "Zaczyna się jak numer śledzenia przewoźnika {{carrier}}, ale brakuje jednego znaku: może jest w nim literówka. Porównaj go z wiadomością o wysyłce.",
   "link.notTracking.order": "To wygląda na numer zamówienia {{shop}}. Numer śledzenia znajdziesz w e-mailu o wysyłce albo na stronie zamówienia.",

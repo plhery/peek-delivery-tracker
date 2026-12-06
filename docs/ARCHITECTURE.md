@@ -132,8 +132,9 @@ Key server modules:
   ([ROUTING.md](ROUTING.md#handoffs-two-carriers)), nor any source's scan stored after a
   newer scan of that source (a carrier publishing a scan late), unless it tells a problem
   the newer one doesn't, nor a universal provider's copy the
-  timeline leaves out: of a parcel with a confirmed carrier, when its batch holds a
-  provider's row, its rows are read once to find them (`src/server/providerCopies.ts`), nor
+  timeline leaves out: of a parcel with a confirmed carrier that holds a provider's row,
+  its rows are read once to find them (`src/server/providerCopies.ts`), nor the carrier's
+  row of a scan such a copy told before in its stage, nor
   a provider's row the timeline shows as one step with another provider's row of the scan
   stored before it (`providerTwins`). None of
   these moves a Live Activity either. A scheduled run sends a

@@ -416,12 +416,57 @@ it.each(['web', 'native'] as const)('records a provider\'s copy the timeline lea
     return send.mock.calls.map(([event]) => event.event_id);
   };
   expect(await dispatched('copy')).toEqual([]);
-  expect(copies).toHaveBeenLastCalledWith(['copy']);
+  expect(copies).toHaveBeenLastCalledWith(['pkg']);
   // The provider's own news in the same batch is announced as ever.
   expect(await dispatched('copy', 'out')).toEqual(['out']);
   // A failed lookup announces as before.
   copies.mockRejectedValueOnce(new Error('down'));
   expect(await dispatched('copy')).toEqual(['copy']);
+});
+
+it.each(['web', 'native'] as const)('records the carrier\'s row of a scan a provider\'s copy told before as handled, for %s', async (channel) => {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const clock = clocks('2026-10-08T15:26:00Z');
+  const apns = new NativePushNotificationService(client, 'team', 'key', privateKey, 'app', clock.apns);
+  const service = channel === 'web' ? new WebPushNotificationService(client, '', '', '', clock.web) : apns;
+  const send = vi.spyOn(service, 'send').mockResolvedValue();
+  const ack = channel === 'web' ? vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue() : vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();
+  const pending = channel === 'web' ? vi.spyOn(client, 'listPendingPushNotifications') : vi.spyOn(client, 'listPendingNativePushNotifications');
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-10-01T08:00:00Z']]));
+  vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', '2026-10-08T14:20:10Z']]));
+  // A provider told Posti's sort first, and it was announced; Posti's own answer brings the scan hours later.
+  const stored = (id: string, source: string, stage: string, occurred_at: string, created_at: string, extra = {}) => ({
+    id, stage, occurred_at, created_at, provider_event_id: `${source}:${id}`, ...extra,
+  });
+  const scans = [
+    stored('copy', 'unknown', 'in_transit', '2026-10-08T14:20:10Z', '2026-10-08T14:25:00Z', { universal_provider: 'Ship24' }),
+    stored('sorted', 'posti', 'in_transit', '2026-10-08T14:20:07Z', '2026-10-08T15:25:00Z'),
+    stored('out', 'posti', 'out_for_delivery', '2026-10-08T14:20:00Z', '2026-10-08T15:25:00Z'),
+  ];
+  const copies = vi.mocked(client.providerCopyScans).mockResolvedValue([{
+    id: 'pkg', carrier_data: { routing: { confirmed_carrier: 'posti' } }, tracking_events: scans,
+  }]);
+  const dispatched = async (...ids: string[]) => {
+    pending.mockResolvedValueOnce(ids.map((id) => {
+      const { stage, occurred_at, created_at } = scans.find((scan) => scan.id === id)!;
+      return { subscription_id: 'sub', device_id: 'device', package_id: 'pkg', event_id: id, stage, occurred_at, event_created_at: created_at };
+    }));
+    send.mockClear(); ack.mockClear();
+    await service.dispatch();
+    expect(ack).toHaveBeenCalledExactlyOnceWith(channel === 'web' ? 'sub' : 'device', ids);
+    return send.mock.calls.map(([event]) => event.event_id);
+  };
+  // A batch of the carrier's rows alone still reads the parcel's copies.
+  expect(await dispatched('sorted')).toEqual([]);
+  expect(copies).toHaveBeenLastCalledWith(['pkg']);
+  // Waited for with the copy, the carrier's row is the scan's news.
+  expect(await dispatched('copy', 'sorted')).toEqual(['sorted']);
+  // A row of the copy's minute in another stage tells what the copy did not.
+  expect(await dispatched('out')).toEqual(['out']);
+  copies.mockRejectedValueOnce(new Error('down'));
+  expect(await dispatched('sorted')).toEqual(['sorted']);
 });
 
 it('moves no Live Activity for a provider\'s copy the timeline leaves out', async () => {

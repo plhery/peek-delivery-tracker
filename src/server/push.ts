@@ -25,7 +25,7 @@ import { NonPublicAddressError, postToPublicEndpoint, type AddressLookup } from 
 import { servedPlannedSteps, servedWrittenSteps } from './plannedSteps';
 import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent } from './metrics';
 import { errorType, logOperationalEvent } from './observability';
-import { providerCopies } from './providerCopies';
+import { providerCopies, providerCopyScans } from './providerCopies';
 import { copyTellsProblem, lateScans, providerTwins, relayRepeats } from './relayCopies';
 import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
@@ -879,16 +879,30 @@ function twinRepeats(scans: readonly RecentScan[], fresh: ReadonlySet<string>): 
 }
 
 /**
+ * The carrier's rows of the scans a universal provider's copy repeats (`providerCopyScans`) in the copy's stage, each
+ * with that copy: once the copy was told, the carrier's row of its scan is no news.
+ */
+function copiedScans(rows: readonly JsonObject[]): [scan: string, copy: string][] {
+  return rows.flatMap((row) => {
+    const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [];
+    const stage = new Map(events.map((event) => [String(event.id), event.stage]));
+    return [...providerCopyScans(row)].flatMap(([copy, scans]) => [...scans]
+      .filter((scan) => stage.get(scan) === stage.get(copy)).map((scan): [string, string] => [scan, copy]));
+  });
+}
+
+/**
  * The scans of the batches whose news their parcel already had: the rows of a
  * scan two carriers tell but the first stored, in a handed-over parcel or one
  * that holds the rows of the carrier it was filed under before a correction,
  * a handed-over parcel's late scans (relayCopies.ts), the universal
  * copies its timeline leaves out (providerCopies.ts) or shows under another
- * provider's row of the scan stored before (`twinRepeats`), a carrier's repeats
+ * provider's row of the scan stored before (`twinRepeats`), the carrier's row of
+ * a scan such a copy told before in its stage (`copiedScans`), a carrier's repeats
  * of a scan it had sent (scanRepeats.ts), its notices in the stage of the
  * scan before them (stageNotices.ts) and a source's scans stored after a newer
  * one of its own (`storedLate`). Copies are looked for only in
- * parcels with a confirmed carrier whose batch holds a universal row. A
+ * parcels with a confirmed carrier that hold a universal row. A
  * generated track's moves are no news either (generatedTrack.ts): they are
  * looked for in parcels whose batch holds a scan in transit. A repeat is told
  * from news by the scans the batch's own device still waits for: a scan only
@@ -914,11 +928,10 @@ export function storedLate(scans: readonly RecentScan[], notices: ReadonlySet<st
 }
 
 async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObject[][]) {
-  const eventIds = batches.flat().map((event) => stringField(event, 'event_id')).filter(Boolean);
   const moving = new Set(batchParcels(batches.filter((events) => events.some((event) => stringField(event, 'stage') === 'in_transit'))));
   const [relayed, copied, recent] = await Promise.all([
     orNone(() => client.relayScans(batchParcels(batches)), []),
-    orNone(() => client.providerCopyScans(eventIds), []),
+    orNone(() => client.providerCopyScans(batchParcels(batches)), []),
     batches.length ? orNone(() => client.recentScans(batchParcels(batches)), NO_SCANS) : NO_SCANS,
   ]);
   const notices = noticesIn(recent);
@@ -926,11 +939,13 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     ...copied.flatMap((row) => [...providerCopies(row)]),
     ...notices,
     ...[...recent].flatMap(([packageId, scans]) => moving.has(packageId) ? generatedScans(scans).map((scan) => scan.id) : [])]);
+  const copiedFirst = copiedScans(copied);
   const known: KnownScans = (batch) => {
-    const scans = batch.length ? recent.get(stringField(batch[0]!, 'package_id')) : undefined;
-    if (!scans) return always;
     const waiting = new Set(batch.map((event) => stringField(event, 'event_id')).filter(Boolean));
-    return new Set([...always, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
+    const told = copiedFirst.flatMap(([scan, copy]) => waiting.has(scan) && !waiting.has(copy) ? [scan] : []);
+    const scans = batch.length ? recent.get(stringField(batch[0]!, 'package_id')) : undefined;
+    if (!scans) return told.length ? new Set([...always, ...told]) : always;
+    return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
   return { known, recent, notices };

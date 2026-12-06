@@ -1134,19 +1134,19 @@ export class SupabaseClient {
   }
 
   /**
-   * The parcels whose new rows (`eventIds`) include a universal provider's, among those with a
-   * confirmed carrier, with what providerCopies.ts reads: the confirmed carrier, the copy record
-   * and the parcel's rows. No other parcel's rows are loaded.
+   * The packages among these that hold a universal provider's row, among those with a confirmed
+   * carrier, with what providerCopies.ts reads: the confirmed carrier, the copy record and the
+   * parcel's rows. No other parcel's rows are loaded.
    */
-  async providerCopyScans(eventIds: string[]): Promise<JsonObject[]> {
+  async providerCopyScans(packageIds: string[]): Promise<JsonObject[]> {
     const pages = (ids: string[]) => Array.from({ length: Math.ceil(ids.length / 100) }, (_, page) => ids.slice(page * 100, page * 100 + 100));
-    const universal = await Promise.all(pages([...new Set(eventIds)]).map(async (page) => rows(await this.request(`/rest/v1/tracking_events?${query([
-      ['id', `in.(${page.join(',')})`],
+    const universal = await Promise.all(pages([...new Set(packageIds)]).map(async (page) => rows(await this.request(`/rest/v1/tracking_events?${query([
+      ['package_id', `in.(${page.join(',')})`],
       ['provider_event_id', 'like.unknown:*'],
       ['select', 'package_id'],
     ])}`))));
-    const packageIds = [...new Set(universal.flat().flatMap((row) => typeof row.package_id === 'string' ? [row.package_id] : []))];
-    const found = await Promise.all(pages(packageIds).map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
+    const holding = [...new Set(universal.flat().flatMap((row) => typeof row.package_id === 'string' ? [row.package_id] : []))];
+    const found = await Promise.all(pages(holding).map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
       ['id', `in.(${page.join(',')})`],
       ['carrier_data->routing->>confirmed_carrier', 'not.is.null'],
       ['select', 'id,confirmed_carrier:carrier_data->routing->>confirmed_carrier,direct_history:carrier_data->direct_history,'

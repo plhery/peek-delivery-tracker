@@ -24,7 +24,7 @@ describe('automatic unknown-carrier lookup', () => {
     await waitFor(() => expect(lookupCarrier).toHaveBeenCalledWith(trackingNumber, apiAuth, expect.anything(), null));
     expect(await screen.findByRole('button', { name: new RegExp(`^${name} has this parcel`) })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber, carrier }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber, carrier, carrierFrom: 'recognized' }));
   });
 
   it('preserves the postal fallback when no direct carrier recognizes it', async () => {
@@ -35,7 +35,7 @@ describe('automatic unknown-carrier lookup', () => {
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={trackingNumber} />, { wrapper: servingGuides });
     expect(await screen.findByText('not found yet · Peek keeps checking')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber, carrier: 'intl-post' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber, carrier: 'intl-post', carrierFrom: 'format' }));
   });
 
   it('files a printed PostLogistics reference under its carrier', async () => {
@@ -60,7 +60,7 @@ describe('automatic unknown-carrier lookup', () => {
     expect(screen.queryByRole('option', { name: '17TRACK' })).not.toBeInTheDocument();
     expect(screen.queryByRole('option', { name: 'ParcelsApp' })).not.toBeInTheDocument();
     await user.click(button);
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: number, carrier: 'unknown' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: number, carrier: 'unknown', carrierFrom: 'none' }));
   });
 
   it('detects the YunExpress YT family directly instead of leaving it unknown', async () => {
@@ -91,7 +91,7 @@ describe('GLS carrier lookup', () => {
     await user.type(postcode, '8000');
     expect(button).toBeEnabled();
     await user.click(button);
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'gls-de', dpdPostcode: '8000' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'gls-de', dpdPostcode: '8000', carrierFrom: 'recognized' }));
   });
 
   it('keeps the manual selection when an earlier lookup finishes', async () => {
@@ -105,7 +105,7 @@ describe('GLS carrier lookup', () => {
     finish({ trackingNumber: '123456589018', carrier: 'gls-de' });
     expect(await screen.findByText('GLS knows this number.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'ups' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'ups', carrierFrom: 'reader' }));
   });
 
   it('allows the usual unknown-carrier flow when the lookup is unavailable', async () => {
@@ -187,7 +187,7 @@ describe('DPD carrier lookup', () => {
     expect(within(carrierPicker()).getByRole('option', { name: /^Detect automatically/ })).not.toHaveTextContent('Recommended');
     await user.click(within(known).getByRole('option', { name: 'Hermes Germany' }));
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'hermes-de' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'hermes-de', carrierFrom: 'reader' }));
   });
 
   it('points out the carrier that knows a number filed under a forwarder, without blocking it', async () => {
@@ -200,7 +200,8 @@ describe('DPD carrier lookup', () => {
     expect(screen.getByRole('button', { name: /^add parcel$/i })).toBeEnabled();
     await user.click(screen.getByRole('button', { name: 'Use DPD Switzerland' }));
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'dpd' }));
+    // The check named it; the reader took it.
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'dpd', carrierFrom: 'recognized' }));
   });
 
   it('keeps a carrier picked while the check runs, and names the one that has the parcel', async () => {
@@ -215,7 +216,7 @@ describe('DPD carrier lookup', () => {
     expect(await screen.findByText('DPD Switzerland knows this number.')).toBeInTheDocument();
     expect(carrierLine(/^SEUR Chosen by you/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'seur' }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'seur', carrierFrom: 'reader' }));
   });
 
   it('says before adding that a carrier picked by hand issues no number like this one', async () => {

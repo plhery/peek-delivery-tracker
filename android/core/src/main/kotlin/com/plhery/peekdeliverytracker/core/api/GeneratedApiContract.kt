@@ -8216,6 +8216,7 @@ data class CreatePackageRequest(
     val phoneDigits: String? = null,
     val lookupCountryHint: String? = null,
     val addedBy: CreatePackageRequestAddedBy? = null,
+    val carrierFrom: CreatePackageRequestCarrierFrom? = null,
 )
 
 @Serializable
@@ -8792,6 +8793,7 @@ data class PublicLookupRequest(
     val phoneDigits: String? = null,
     val lookupCountryHint: String? = null,
     val language: String? = null,
+    val carrierFrom: PublicLookupRequestCarrierFrom? = null,
 )
 
 @Serializable
@@ -9417,6 +9419,19 @@ enum class CreatePackageRequestAddedBy(val rawValue: String) {
 }
 
 @Serializable
+enum class CreatePackageRequestCarrierFrom(val rawValue: String) {
+    @SerialName("format") Format("format"),
+    @SerialName("recognized") Recognized("recognized"),
+    @SerialName("reader") Reader("reader"),
+    @SerialName("none") None("none"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): CreatePackageRequestCarrierFrom? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
 enum class SameParcelRequestAnswer(val rawValue: String) {
     @SerialName("merge") Merge("merge"),
     @SerialName("keep_both") KeepBoth("keep_both"),
@@ -9587,6 +9602,19 @@ data class PublicPackageCarrierData(
     @SerialName("return_held") val returnHeld: Boolean? = null,
     @SerialName("return_followed_until") val returnFollowedUntil: String? = null,
 )
+
+@Serializable
+enum class PublicLookupRequestCarrierFrom(val rawValue: String) {
+    @SerialName("format") Format("format"),
+    @SerialName("recognized") Recognized("recognized"),
+    @SerialName("reader") Reader("reader"),
+    @SerialName("none") None("none"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): PublicLookupRequestCarrierFrom? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
 
 @Serializable
 enum class ClaimParcelResultOutcome(val rawValue: String) {

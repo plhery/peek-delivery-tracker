@@ -15,7 +15,7 @@ import type { MaintenanceNotice } from '../lib/maintenance';
 import { currentEvent, sortEventsDesc } from '../lib/stages';
 import { userErrorKey } from '../lib/userMessages';
 import { toParcel } from '../store/apiRepo';
-import type { CarrierId, ParcelWithEvents, TrackingEvent } from '../types';
+import type { CarrierFrom, CarrierId, ParcelWithEvents, TrackingEvent } from '../types';
 
 /** A parcel link as the server describes it for this device: its role, and what it may do. */
 export type ParcelLink = ApiParcelLink;
@@ -77,6 +77,8 @@ export interface ParcelLookupInput {
   dpdPostcodeCountry?: string;
   /** The last 4 digits of a phone, for a carrier that shows a parcel only with them. */
   phoneDigits?: string;
+  /** Who named `carrier`; a carrier left out is the format's (`detectCarrier`). Sent with a new lookup only. */
+  carrierFrom?: CarrierFrom;
 }
 
 /** A lookup's answer: the new link, its owner key (given once) and the parcel as the owner sees it. */

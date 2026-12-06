@@ -133268,6 +133268,16 @@
               "scan"
             ],
             "description": "How the number came in: typed or pasted (hand, the default), or read by the app's camera (scan). Kept with the parcel to count how parcels are added; never shown."
+          },
+          "carrierFrom": {
+            "type": "string",
+            "enum": [
+              "format",
+              "recognized",
+              "reader",
+              "none"
+            ],
+            "description": "Who named the carrier sent with the number: its format as Add read it (format), Add's check of the carriers, or the carrier that check said wants a postcode or a phone's digits (recognized), the reader by hand (reader), or nobody (none: the carrier is unknown). Kept with the parcel to count how often Peek names the carrier; never shown, and left out it says nothing."
           }
         }
       },
@@ -135250,6 +135260,16 @@
             "type": "string",
             "pattern": "^[a-z]{2}$",
             "description": "Optional app language the lookup was made in. A carrier that words its scans in several languages answers the parcel in it while no account owns it. A language the app does not speak is ignored."
+          },
+          "carrierFrom": {
+            "type": "string",
+            "enum": [
+              "format",
+              "recognized",
+              "reader",
+              "none"
+            ],
+            "description": "Who named the carrier sent with the number: its format as Add read it (format), Add's check of the carriers, or the carrier that check said wants a postcode or a phone's digits (recognized), the reader by hand (reader), or nobody (none: the carrier is unknown). Kept with the parcel to count how often Peek names the carrier; never shown, and left out it says nothing."
           }
         }
       },

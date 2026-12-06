@@ -207,8 +207,11 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
 
     async lookupParcel(input, signal) {
       const details = lookupDetails(input);
+      const carrierFrom = details.carrier === 'unknown' ? 'none' : input.carrier ? input.carrierFrom : 'format';
       // A Tiui folio and a JRS Express reference keep their hyphens, which their trackers need.
-      const body: ApiPublicLookupRequest = { trackingNumber: carrierTrackingNumber(input.trackingNumber, details.carrier), ...details };
+      const body: ApiPublicLookupRequest = {
+        trackingNumber: carrierTrackingNumber(input.trackingNumber, details.carrier), ...details, ...(carrierFrom ? { carrierFrom } : {}),
+      };
       const response = await protectedPost('/api/public/parcels', body, signal);
       if (!response.ok) throw await failure(response);
       const result = await answer<ApiPublicLookupResponse>(response);

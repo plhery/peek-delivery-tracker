@@ -1502,6 +1502,12 @@ the Supabase stack's network to reach the database.
   leads to. Counted from the first parcel that says so: older parcels say nothing.
   `metrics.parcels_added_days` counts them by UTC day: the "Emails to forwarding addresses" row sets those emails
   added beside the emails received each day by how they ended (`inbound_email_total`).
+- `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
+  they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
+  format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the
+  server keeps it on a new parcel only, and an unknown carrier as nobody's. Parcels from emails,
+  assistants and shared links say nothing. The "Who names the carrier" row shows the days and
+  the share Peek named.
 - `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
   emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily

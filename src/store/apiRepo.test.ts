@@ -317,6 +317,7 @@ describe('createApiRepo', () => {
         trackingNumber: '993412345699999980',
         label: 'Coffee beans',
         carrier: 'swiss-post',
+        carrierFrom: 'format',
       }),
       cache: 'no-store',
       redirect: 'manual',
@@ -334,6 +335,7 @@ describe('createApiRepo', () => {
         trackingNumber: '449999999999999980',
         label: 'Quickpac parcel',
         carrier: 'quickpac',
+        carrierFrom: 'format',
       }),
     }));
 
@@ -341,6 +343,11 @@ describe('createApiRepo', () => {
     expect(fetch).toHaveBeenLastCalledWith('/api/packages', expect.objectContaining({
       body: JSON.stringify({ trackingNumber: '24-61-7035', label: '', carrier: 'tiui' }),
     }));
+    // Add says who named a carrier it gives; a number with no carrier is named by nobody.
+    await createApiRepo().add({ trackingNumber: '24-61-7035', label: '', carrier: 'tiui', carrierFrom: 'reader' });
+    expect(JSON.parse(String(fetch.mock.lastCall![1].body)).carrierFrom).toBe('reader');
+    await createApiRepo().add({ trackingNumber: 'TESTPARCEL983456', label: '' });
+    expect(JSON.parse(String(fetch.mock.lastCall![1].body))).toMatchObject({ carrier: 'unknown', carrierFrom: 'none' });
 
     await createApiRepo().add({
       trackingNumber: 'ambiguous-123',

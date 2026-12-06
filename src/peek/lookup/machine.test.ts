@@ -54,24 +54,24 @@ describe('going on', () => {
     const state = run([typed(UPS), rested(UPS)]);
     expect(state.job).toBeNull();
     expect(survey(state)).toMatchObject({ carrier: 'ups', source: 'shape', certain: true, need: null });
-    expect(run([track], [], state).job).toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: UPS, carrier: 'ups' } });
+    expect(run([track], [], state).job).toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' } });
   });
 
   it('goes straight on after a paste when the carrier is certain and nothing else is needed', () => {
-    expect(run([pasted(`Your parcel ${UPS} is on its way`)]).job).toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: UPS, carrier: 'ups' } });
+    expect(run([pasted(`Your parcel ${UPS} is on its way`)]).job).toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' } });
     expect(run([pasted('https://www.dhl.com/ch-en/home/tracking.html?tracking-id=1234577899')]).job)
       .toMatchObject({ input: { trackingNumber: '1234577899', carrier: 'dhl' } });
   });
 
   it('sends the number and the carrier and nothing else', () => {
     const { job } = run([pasted('99.34.123456.78901234')]);
-    expect(job).toEqual({ type: 'lookup', carrier: 'swiss-post', input: { trackingNumber: '993412345678901234', carrier: 'swiss-post' } });
+    expect(job).toEqual({ type: 'lookup', carrier: 'swiss-post', input: { trackingNumber: '993412345678901234', carrier: 'swiss-post', carrierFrom: 'format' } });
   });
 
   it('sends a Tiui folio with its hyphens, which Tiui needs, and the same shape under another carrier without them', () => {
     const typing = run([typed('24-61-7035')]);
     expect(run([{ type: 'choose', carrier: 'tiui' }, track], [], typing).job)
-      .toEqual({ type: 'lookup', carrier: 'tiui', input: { trackingNumber: '24-61-7035', carrier: 'tiui' } });
+      .toEqual({ type: 'lookup', carrier: 'tiui', input: { trackingNumber: '24-61-7035', carrier: 'tiui', carrierFrom: 'reader' } });
     expect(run([{ type: 'choose', carrier: 'seino' }, track], [], typing).job)
       .toMatchObject({ input: { trackingNumber: '24617035', carrier: 'seino' } });
   });
@@ -93,17 +93,17 @@ describe('asking the carriers', () => {
     expect(survey(waiting)).toMatchObject({ ask: number, carrier: 'intl-post', certain: false,
       check: { status: 'asking', asked: [] }, need: 'wait' });
     const found = run([{ type: 'answer', answer: { trackingNumber: number, carrier, asked: [...asked] } }], [], waiting);
-    expect(found.job).toEqual({ type: 'lookup', carrier, input: { trackingNumber: number, carrier } });
+    expect(found.job).toEqual({ type: 'lookup', carrier, input: { trackingNumber: number, carrier, carrierFrom: 'recognized' } });
   });
 
   it('keeps the postal fallback and manual choices when direct recognition finds nothing', () => {
     const number = 'RR123436785FI';
     const waiting = run([pasted(number)]);
     const none = run([{ type: 'answer', answer: { trackingNumber: number, carrier: 'intl-post', asked: ['posti', 'chronopost'] } }], [], waiting);
-    expect(none.job).toEqual({ type: 'lookup', carrier: 'intl-post', input: { trackingNumber: number, carrier: 'intl-post' } });
+    expect(none.job).toEqual({ type: 'lookup', carrier: 'intl-post', input: { trackingNumber: number, carrier: 'intl-post', carrierFrom: 'format' } });
     expect(survey(none)).toMatchObject({ carrier: 'intl-post', certain: false, check: { status: 'none' } });
     const chosen = run([{ type: 'choose', carrier: 'ups' }, track], [], waiting);
-    expect(chosen.job).toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: number, carrier: 'ups' } });
+    expect(chosen.job).toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: number, carrier: 'ups', carrierFrom: 'reader' } });
   });
 
   it('asks the carrier whose page handed the number over about a number of no known shape', () => {
@@ -133,7 +133,13 @@ describe('asking the carriers', () => {
     expect(asking.intent).toBe('paste');
     // The carrier found needs nothing: straight on.
     const found = run([{ type: 'answer', answer: { trackingNumber: SHARED, carrier: 'seur', asked: ['dpd', 'seur'] } }], [], asking);
-    expect(found.job).toEqual({ type: 'lookup', carrier: 'seur', input: { trackingNumber: SHARED, carrier: 'seur' } });
+    expect(found.job).toEqual({ type: 'lookup', carrier: 'seur', input: { trackingNumber: SHARED, carrier: 'seur', carrierFrom: 'recognized' } });
+  });
+
+  it('says the check named a carrier the visitor then took, and the visitor named any other', () => {
+    const found = run([typed(SHARED), { type: 'blur' }, { type: 'answer', answer: { trackingNumber: SHARED, carrier: 'seur', asked: ['dpd', 'seur'] } }]);
+    expect(run([{ type: 'choose', carrier: 'seur' }, track], [], found).job).toMatchObject({ input: { carrier: 'seur', carrierFrom: 'recognized' } });
+    expect(run([{ type: 'choose', carrier: 'dpd' }, track], [], found).job).toMatchObject({ input: { carrier: 'dpd', carrierFrom: 'reader' } });
   });
 
   it('continues a paste into universal discovery when no carrier knows the number', () => {
@@ -141,7 +147,7 @@ describe('asking the carriers', () => {
     const none = run([{ type: 'answer', answer: { trackingNumber: SHARED, carrier: 'unknown', asked: ['dpd', 'seur'], unanswered: [] } }], [], asking);
     expect(none.intent).toBe('none');
     expect(survey(none)).toMatchObject({ check: { status: 'none' }, certain: false, need: null });
-    expect(none.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHARED } });
+    expect(none.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHARED, carrierFrom: 'none' } });
   });
 
   it.each(['unknown', 'failed'] as const)('looks up a pasted Express-shaped number after %s recognition', (outcome) => {
@@ -151,20 +157,20 @@ describe('asking the carriers', () => {
       ? { trackingNumber: EXPRESS, carrier: 'unknown' as const, asked: ['dhl-express' as const] }
       : unanswered(EXPRESS);
     const found = run([{ type: 'answer', answer }], [], waiting);
-    expect(found.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: EXPRESS } });
+    expect(found.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: EXPRESS, carrierFrom: 'none' } });
   });
 
   it('keeps a typed unconfirmed number for Track after recognition', () => {
     const asking = run([typed(EXPRESS), { type: 'blur' }]);
     const found = run([{ type: 'answer', answer: unanswered(EXPRESS) }], [], asking);
     expect(found.job).toBeNull();
-    expect(run([track], [], found).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: EXPRESS } });
+    expect(run([track], [], found).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: EXPRESS, carrierFrom: 'none' } });
   });
 
   it('looks up a pasted number with no recognition candidates', () => {
     const found = run([pasted(SHAPELESS)]);
     expect(survey(found).ask).toBeNull();
-    expect(found.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHAPELESS } });
+    expect(found.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHAPELESS, carrierFrom: 'none' } });
   });
 
   it('holds a Track until the carriers answer, and degrades quietly when they do not', () => {
@@ -172,7 +178,7 @@ describe('asking the carriers', () => {
     expect(waiting).toMatchObject({ job: null, intent: 'track' });
     const refused = run([{ type: 'answer', answer: unanswered(SHARED) }], [], waiting);
     expect(survey({ ...refused, job: null }).check.status).toBe('failed');
-    expect(refused.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHARED } });
+    expect(refused.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHARED, carrierFrom: 'none' } });
     // An answer about another number is not this number's answer.
     expect(run([{ type: 'answer', answer: { trackingNumber: '99999994999999', carrier: 'dpd' } }], [], waiting)).toBe(waiting);
   });
@@ -258,7 +264,7 @@ describe('input edge cases', () => {
     expect(survey(first).typo).not.toBeNull();
     const second = run([track], [], first);
     expect(second.asTyped).toBe(TYPO);
-    expect(second.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: TYPO } });
+    expect(second.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: TYPO, carrierFrom: 'none' } });
   });
 
   it('tracks a number as typed when asked to, and the suggestion when that is taken', () => {
@@ -314,7 +320,7 @@ describe('input edge cases', () => {
     expect(run([pasted('204 617')]).job).toBeNull();
     const chosen = run([{ type: 'choose', carrier: 'pannon-xp' }, track], [], typing);
     expect(survey(chosen).pickup).toBe(false);
-    expect(chosen.job).toEqual({ type: 'lookup', carrier: 'pannon-xp', input: { trackingNumber: PICKUP, carrier: 'pannon-xp' } });
+    expect(chosen.job).toEqual({ type: 'lookup', carrier: 'pannon-xp', input: { trackingNumber: PICKUP, carrier: 'pannon-xp', carrierFrom: 'reader' } });
   });
 
   it('holds a placeholder such as the demo number back, under any carrier, and asks nobody about it', () => {
@@ -350,7 +356,7 @@ describe('what a carrier asks for', () => {
     expect(refused.trouble).toEqual({ kind: 'validation', message: 'error.postcode' });
     const filled = run([{ type: 'fill', carrier: GLS, field: 'dpdPostcode', value: '8004' }], [], refused);
     expect(filled.trouble).toBeNull();
-    expect(run([track], [], filled).job).toEqual({ type: 'lookup', carrier: GLS, input: { trackingNumber: SHARED, carrier: GLS, dpdPostcode: '8004' } });
+    expect(run([track], [], filled).job).toEqual({ type: 'lookup', carrier: GLS, input: { trackingNumber: SHARED, carrier: GLS, dpdPostcode: '8004', carrierFrom: 'reader' } });
     // Another carrier never sees it.
     const other = run([{ type: 'choose', carrier: 'seur' }, track], [], filled);
     expect(other.job).toMatchObject({ input: { trackingNumber: SHARED, carrier: 'seur' } });
@@ -369,7 +375,7 @@ describe('what a carrier asks for', () => {
     expect(pasting.job).toBeNull();
     expect(survey(pasting)).toMatchObject({ carrier: 'dpd', source: 'found', fields: [{ field: 'dpdPostcode', optional: true }], need: null });
     // With the field in front of them, Track goes on without it.
-    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'dpd', input: { trackingNumber: SHARED, carrier: 'dpd' } });
+    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'dpd', input: { trackingNumber: SHARED, carrier: 'dpd', carrierFrom: 'recognized' } });
     // Typed: Track was pressed before the field existed.
     const pressed = run([typed(SHARED), track, answer]);
     expect(pressed.job).toBeNull();
@@ -395,12 +401,12 @@ describe('the country of a postcode', () => {
     expect(belgian.trouble).toBeNull();
     expect(survey(belgian)).toMatchObject({ postcodeCountry: 'BE', fields: [{ placeholder: '1000' }], missing: null });
     expect(run([track], [], belgian).job).toEqual({ type: 'lookup', carrier: 'spring-gds',
-      input: { trackingNumber: POSTNL, carrier: 'spring-gds', dpdPostcode: '1000', dpdPostcodeCountry: 'BE' } });
+      input: { trackingNumber: POSTNL, carrier: 'spring-gds', dpdPostcode: '1000', dpdPostcodeCountry: 'BE', carrierFrom: 'reader' } });
     // The carrier's own country goes without one.
     const dutch = run([{ type: 'country', carrier: 'spring-gds', country: 'NL' },
       { type: 'fill', carrier: 'spring-gds', field: 'dpdPostcode', value: '1012 AB' }, track], [], belgian);
     expect(dutch.job).toEqual({ type: 'lookup', carrier: 'spring-gds',
-      input: { trackingNumber: POSTNL, carrier: 'spring-gds', dpdPostcode: '1012 AB' } });
+      input: { trackingNumber: POSTNL, carrier: 'spring-gds', dpdPostcode: '1012 AB', carrierFrom: 'reader' } });
   });
 });
 
@@ -415,9 +421,9 @@ describe('a carrier that may have the number', () => {
       fields: [{ field: 'dpdPostcode', optional: true }], missing: null, need: null });
     expect(pasting.offered).toBe(`paack:${SHEIN}`);
     // Without the postcode the lookup goes on as before; with it, it names the carrier.
-    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHEIN } });
+    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHEIN, carrierFrom: 'none' } });
     const filled = run([{ type: 'fill', carrier: 'paack', field: 'dpdPostcode', value: '1201' }, track], [], pasting);
-    expect(filled.job).toEqual({ type: 'lookup', carrier: 'paack', input: { trackingNumber: SHEIN, carrier: 'paack', dpdPostcode: '1201' } });
+    expect(filled.job).toEqual({ type: 'lookup', carrier: 'paack', input: { trackingNumber: SHEIN, carrier: 'paack', dpdPostcode: '1201', carrierFrom: 'recognized' } });
   });
 
   it('gives way to a carrier chosen by hand, and offers nothing without a suggestion', () => {
@@ -425,7 +431,7 @@ describe('a carrier that may have the number', () => {
     expect(survey(run([{ type: 'choose', carrier: 'gls-es' }], [], pasting))).toMatchObject({ suggested: null, carrier: 'gls-es' });
     const unknown = run([pasted(SHEIN), { type: 'answer', answer: { trackingNumber: SHEIN, carrier: 'unknown' } }]);
     expect(survey(unknown)).toMatchObject({ suggested: null, fields: [] });
-    expect(unknown.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHEIN } });
+    expect(unknown.job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: SHEIN, carrierFrom: 'none' } });
   });
 });
 
@@ -437,18 +443,22 @@ describe('a carrier that shows the number with the phone’s digits', () => {
   it('offers its field, optional, and names the carrier only with the digits', () => {
     const pasting = run([pasted(JT), answer]);
     expect(pasting.job).toBeNull();
-    expect(survey(pasting)).toMatchObject({ carrier: 'unknown', source: 'none', suggested: 'j-and-t-cn', inputCarrier: 'j-and-t-cn',
-      fields: [{ field: 'phoneDigits', optional: true }], missing: null, need: null });
-    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: JT } });
+    expect(survey(pasting)).toMatchObject({ carrier: 'unknown', source: 'none', suggested: 'j-and-t-cn', suggestedBy: 'shape',
+      inputCarrier: 'j-and-t-cn', fields: [{ field: 'phoneDigits', optional: true }], missing: null, need: null });
+    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: JT, carrierFrom: 'none' } });
     const filled = run([{ type: 'fill', carrier: 'j-and-t-cn', field: 'phoneDigits', value: '0123' }, track], [], pasting);
-    expect(filled.job).toEqual({ type: 'lookup', carrier: 'j-and-t-cn', input: { trackingNumber: JT, carrier: 'j-and-t-cn', phoneDigits: '0123' } });
+    expect(filled.job).toEqual({ type: 'lookup', carrier: 'j-and-t-cn', input: { trackingNumber: JT, carrier: 'j-and-t-cn', phoneDigits: '0123', carrierFrom: 'format' } });
   });
 
   it('offers the carrier the server names for the digits over the one the shape points to', () => {
     // Synthetic: the server's word decides, even for a carrier the app's catalog would not pick.
     const named = run([pasted(JT), { type: 'answer', answer: { trackingNumber: JT, carrier: 'unknown', asked: ['j-and-t'],
       inputSuggested: { carrier: 'j-and-t-mx', field: 'phoneDigits' } } }]);
-    expect(survey(named)).toMatchObject({ suggested: 'j-and-t-mx', inputCarrier: 'j-and-t-mx', fields: [{ field: 'phoneDigits', optional: true }] });
+    expect(survey(named)).toMatchObject({ suggested: 'j-and-t-mx', suggestedBy: 'found', inputCarrier: 'j-and-t-mx',
+      fields: [{ field: 'phoneDigits', optional: true }] });
+    // The server named it: the lookup says so.
+    expect(run([{ type: 'fill', carrier: 'j-and-t-mx', field: 'phoneDigits', value: '0123' }, track], [], named).job)
+      .toMatchObject({ input: { carrier: 'j-and-t-mx', carrierFrom: 'recognized' } });
   });
 
   it('asks nothing once a carrier knows the number, or for a carrier chosen by hand', () => {
@@ -470,7 +480,7 @@ describe('a postcode this device gave before', () => {
     expect(survey(chosen, [], postcodes)).toMatchObject({ need: null, missing: null, remembered: { postcode: '8004' } });
     expect(survey(chosen, [], postcodes).input('dpdPostcode')).toBe('8004');
     expect(run([track], [], chosen, postcodes).job)
-      .toEqual({ type: 'lookup', carrier: GLS, input: { trackingNumber: SHARED, carrier: GLS, dpdPostcode: '8004' } });
+      .toEqual({ type: 'lookup', carrier: GLS, input: { trackingNumber: SHARED, carrier: GLS, dpdPostcode: '8004', carrierFrom: 'reader' } });
     const cleared = run([{ type: 'fill', carrier: GLS, field: 'dpdPostcode', value: '' }], [], chosen, postcodes);
     expect(survey(cleared, [], postcodes)).toMatchObject({ need: 'input', missing: { field: 'dpdPostcode' } });
   });
@@ -480,7 +490,7 @@ describe('a postcode this device gave before', () => {
     const chosen = choose('dpd', postcodes);
     expect(survey(chosen, [], postcodes)).toMatchObject({ remembered: { postcode: '8004' } });
     expect(survey(chosen, [], postcodes).input('dpdPostcode')).toBe('');
-    expect(run([track], [], chosen, postcodes).job).toEqual({ type: 'lookup', carrier: 'dpd', input: { trackingNumber: SHARED, carrier: 'dpd' } });
+    expect(run([track], [], chosen, postcodes).job).toEqual({ type: 'lookup', carrier: 'dpd', input: { trackingNumber: SHARED, carrier: 'dpd', carrierFrom: 'reader' } });
   });
 
   it("prefers the same carrier's, and skips one the field does not take", () => {
@@ -497,7 +507,7 @@ describe('a postcode this device gave before', () => {
     const chosen = run([typed(MONDIAL), { type: 'choose', carrier: 'mondial-relay' }], [], initialLookup('', 'FR'), postcodes);
     expect(survey(chosen, [], postcodes)).toMatchObject({ postcodeCountry: 'BE', remembered: { postcode: '1000', country: 'BE' }, missing: null });
     expect(run([track], [], chosen, postcodes).job).toEqual({ type: 'lookup', carrier: 'mondial-relay',
-      input: { trackingNumber: MONDIAL, carrier: 'mondial-relay', dpdPostcode: '1000', dpdPostcodeCountry: 'BE' } });
+      input: { trackingNumber: MONDIAL, carrier: 'mondial-relay', dpdPostcode: '1000', dpdPostcodeCountry: 'BE', carrierFrom: 'reader' } });
     // Another country named beside it leaves it out.
     const french = run([{ type: 'country', carrier: 'mondial-relay', country: 'FR' }], [], chosen, postcodes);
     expect(survey(french, [], postcodes)).toMatchObject({ postcodeCountry: 'FR', remembered: null, missing: { field: 'dpdPostcode' } });
@@ -510,7 +520,7 @@ describe('a postcode this device gave before', () => {
   it('is never sent with a carrier that asks for no postcode', () => {
     const postcodes = [{ carrier: 'dpd', postcode: '8004' }] as const;
     expect(run([pasted(UPS)], [], initialLookup(), postcodes).job)
-      .toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: UPS, carrier: 'ups' } });
+      .toEqual({ type: 'lookup', carrier: 'ups', input: { trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' } });
   });
 });
 
@@ -554,7 +564,7 @@ describe('Amazon numbers', () => {
     expect(waiting.job).toBeNull();
     expect(survey(waiting)).toMatchObject({ amazon: true, account: 'checking', ask: AMAZON, need: 'wait' });
     const confirmed = run([{ type: 'answer', answer: { trackingNumber: AMAZON, carrier: 'amazon-shipping', amazonShippingStatus: 'available' } }], [], waiting);
-    expect(confirmed.job).toEqual({ type: 'lookup', carrier: 'amazon-shipping', input: { trackingNumber: AMAZON, carrier: 'amazon-shipping' } });
+    expect(confirmed.job).toEqual({ type: 'lookup', carrier: 'amazon-shipping', input: { trackingNumber: AMAZON, carrier: 'amazon-shipping', carrierFrom: 'recognized' } });
   });
 
   it("asks Amazon's tracker nothing about a placeholder in Amazon's shape", () => {

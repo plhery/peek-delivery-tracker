@@ -17,7 +17,7 @@ import {
 } from '../../lib/carriers';
 import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
 import { rememberedPostcode, type GivenPostcode, type RememberedPostcode } from '../../lib/postcodeMemory';
-import type { CarrierId } from '../../types';
+import type { CarrierFrom, CarrierId } from '../../types';
 import type { CarrierAnswer, ParcelLookupInput } from '../linkModel';
 import { checkDigitTrouble, readText, type CheckDigitTrouble, type NumberInText, type OrderShop, type Reading } from './reading';
 
@@ -172,6 +172,8 @@ export interface Survey {
    * lookup names the carrier only once it is filled in.
    */
   suggested: CarrierId | null;
+  /** Who suggested it: the server's check of the carriers (`found`), or the number's shape. */
+  suggestedBy: 'found' | 'shape' | null;
   /** The carrier the inputs are for: the lookup's, or the suggested one. */
   inputCarrier: CarrierId;
   /** The inputs to show for the carrier. */
@@ -260,6 +262,7 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
   const phoneSuggested = !nobodyKnew ? null : answer?.inputSuggested?.field === 'phoneDigits' ? answer.inputSuggested.carrier
     : phoneDigitsCandidate(match.candidates, match.trackingNumber) ?? null;
   const suggested = postcodeSuggested ?? phoneSuggested;
+  const suggestedBy = !suggested ? null : answer?.inputSuggested?.carrier === suggested ? 'found' : 'shape';
   const inputCarrier = suggested ?? carrier;
   const carrierFields = !match || onDevice ? []
     : postcodeSuggested ? carrierRequirements(postcodeSuggested, match.trackingNumber)
@@ -296,18 +299,29 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
     reading, several, match, normalized, nothing, order: order && (state.raised || calm.order) ? order : null, typo,
     pickup: code && (state.raised || settledNumber === normalized),
     placeholder: placeholder && (state.raised || settledNumber === normalized), onDevice, amazon, account,
-    check, carrier, source, certain, suggested, inputCarrier, fields, missing, input, remembered, ask, askTyped, need, postcodeCountry,
+    check, carrier, source, certain, suggested, suggestedBy, inputCarrier, fields, missing, input, remembered, ask, askTyped, need, postcodeCountry,
     postcodeCountries: match && postcodeField ? postcodeCountries(inputCarrier, match.trackingNumber) : [],
   };
 }
 
+/** Who named the carrier, as the server keeps it to count how often Peek does. */
+const NAMED_BY: Record<Exclude<Survey['source'], 'device'>, CarrierFrom> = {
+  chosen: 'reader', found: 'recognized', shape: 'format', none: 'none',
+};
+
 /**
- * What the lookup sends: the number, the carrier when one is known, and the
- * inputs that carrier asked for. A suggested carrier goes only with its field
- * filled in.
+ * What the lookup sends: the number, the carrier when one is known, who named
+ * it, and the inputs that carrier asked for. A suggested carrier goes only with
+ * its field filled in.
  */
 function lookupInput(found: Survey): ParcelLookupInput {
-  const carrier = found.suggested && found.fields.some(({ field }) => found.input(field).trim()) ? found.suggested : found.carrier;
+  const suggested = found.suggested && found.fields.some(({ field }) => found.input(field).trim()) ? found.suggested : null;
+  const carrier = suggested ?? found.carrier;
+  // A carrier the check found and the visitor then took is the check's, as in Add.
+  const carrierFrom = suggested ? found.suggestedBy === 'found' ? 'recognized' : 'format'
+    : found.source === 'device' ? undefined
+      : found.source === 'chosen' && found.check.status === 'found' && found.check.carrier === carrier ? 'recognized'
+        : NAMED_BY[found.source];
   const wanted = (field: CarrierInputField) =>
     carrierRequirements(carrier, found.match!.trackingNumber).some((requirement) => requirement.field === field);
   const trackingUrl = wanted('trackingUrl') ? found.input('trackingUrl').trim() : found.match!.carrier === carrier ? found.match!.trackingUrl : undefined;
@@ -322,6 +336,7 @@ function lookupInput(found: Survey): ParcelLookupInput {
     ...(dpdPostcode ? { dpdPostcode } : {}),
     ...(dpdPostcodeCountry ? { dpdPostcodeCountry } : {}),
     ...(phoneDigits ? { phoneDigits } : {}),
+    ...(carrierFrom ? { carrierFrom } : {}),
   };
 }
 

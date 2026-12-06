@@ -1,4 +1,5 @@
 import type { AssistantFamily } from './assistants/family';
+import type { CarrierNamedBy } from './carrierNamedBy';
 import { captureOperationalError } from './observability';
 import type { SupabaseServiceClient } from './supabase';
 
@@ -29,12 +30,18 @@ export function waitAddedBy(row: { added_by?: unknown; added_by_assistant?: unkn
 }
 
 /**
- * Says how a parcel the account has just added came in. Only counted: any failure leaves the parcel unlabelled and is
- * reported, and the parcel is added all the same.
+ * Says how a parcel the account has just added came in, and who named its carrier when Add said so. Only counted: any
+ * failure leaves the parcel unlabelled and is reported, and the parcel is added all the same.
  */
-export async function noteAddedBy(service: SupabaseServiceClient, userId: string, packageId: string, added: AddedBy): Promise<void> {
+export async function noteAddedBy(
+  service: SupabaseServiceClient,
+  userId: string,
+  packageId: string,
+  added: AddedBy,
+  namedBy?: CarrierNamedBy | null,
+): Promise<void> {
   try {
-    await service.markAddedBy(userId, packageId, addedByColumns(added));
+    await service.markAddedBy(userId, packageId, { ...addedByColumns(added), ...(namedBy ? { carrier_named_by: namedBy } : {}) });
   } catch (error) {
     captureOperationalError(error, { component: 'packages', operation: 'added_by' });
   }

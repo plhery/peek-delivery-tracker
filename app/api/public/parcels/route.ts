@@ -2,6 +2,7 @@ import { verifyAmazonShippingAddition } from '../../../../src/server/amazonShipp
 import { verifyLookupRequest } from '../../../../src/server/lookupVerification';
 import { apiRoute, clientIp, HttpError, json, readJsonBody, requireService, type ApiContext } from '../../../../src/server/api';
 import { wakeSyncWorker } from '../../../../src/server/background';
+import { carrierNamedBy, noteLookupCarrierNamedBy } from '../../../../src/server/carrierNamedBy';
 import { lookupCountry, rememberLookupCountry } from '../../../../src/server/lookupCountry';
 import { recordPublicLookup, type PublicLookupOutcome } from '../../../../src/server/metrics';
 import { settleTypedSupportCases } from '../../../../src/server/reviewQueues';
@@ -64,6 +65,9 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
   const created = await service.createOneOffParcel(values, ownerKeyHash(key)!);
   if (created.created) {
     await rememberLookupCountry(service, created.package, country, values.dpdPostcodeCountry, body.language);
+    // Add says who named the carrier, only to be counted.
+    const namedBy = carrierNamedBy(body.carrierFrom, values.carrier);
+    if (namedBy) await noteLookupCarrierNamedBy(service, String(created.package.id), namedBy);
   }
   await settleTypedSupportCases(service, values.trackingNumber);
   recordLookup(created.created ? 'created' : 'reused', context.requestId, progress.parcel);

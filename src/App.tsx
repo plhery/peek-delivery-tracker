@@ -566,7 +566,9 @@ export default function App({
       setAdding(true);
       return;
     }
-    const parcel = await addParcel({ ...number, label: order.label, orderId: order.id });
+    const parcel = await addParcel({
+      ...number, label: order.label, orderId: order.id, carrierFrom: number.carrier === 'unknown' ? 'none' : 'format',
+    });
     parcelOrders.taken(order.id);
     closeCardPage();
     showAdded(parcel.id);

@@ -187,6 +187,12 @@ it('keeps whether the number was typed or read by an app\'s camera, and adds the
   ]);
   marked.mockRejectedValueOnce(new SupabaseError('Supabase PATCH request failed (503)', 503));
   expect((await added({ addedBy: 'scan' })).status).toBe(201);
+  // Who named the carrier goes with it; an unknown carrier was named by nobody, and a word Add never sends says nothing.
+  marked.mockClear();
+  expect((await added({ carrierFrom: 'recognized' })).status).toBe(201);
+  expect((await added({ carrierFrom: 'format', carrier: 'unknown' })).status).toBe(201);
+  expect((await added({ carrierFrom: 'guess' })).status).toBe(201);
+  expect(marked.mock.calls.map(([, , columns]) => columns.carrier_named_by)).toEqual(['recognized', 'none', undefined]);
 });
 
 it('adds and lists a review demo number in a listed account, with no allowance, check or carrier asked', async () => {

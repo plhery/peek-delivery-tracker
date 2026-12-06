@@ -188,7 +188,15 @@ describe('the API backend', () => {
   it('sends the carrier a number’s shape says when none was chosen', async () => {
     const { links, request } = api(json(owner, 201));
     await links.lookupParcel({ trackingNumber: '993411111122222222' });
-    expect(JSON.parse(String(request.mock.calls[0][1]!.body))).toEqual({ trackingNumber: '993411111122222222', carrier: 'swiss-post' });
+    expect(JSON.parse(String(request.mock.calls[0][1]!.body))).toEqual({ trackingNumber: '993411111122222222', carrier: 'swiss-post', carrierFrom: 'format' });
+  });
+
+  it('says who named the carrier of a new lookup, and never with a carrier change', async () => {
+    const { links, request } = api(json(owner, 201), json(owner, 201), json(owner));
+    await links.lookupParcel({ trackingNumber: 'TESTPARCEL983456', carrier: 'ups', carrierFrom: 'reader' });
+    await links.lookupParcel({ trackingNumber: 'TESTPARCEL983456' });
+    await links.changeParcelCarrier(ID, KEY, { trackingNumber: 'TESTPARCEL983456', carrier: 'dpd', carrierFrom: 'reader' });
+    expect(request.mock.calls.map(([, init]) => JSON.parse(String(init!.body)).carrierFrom)).toEqual(['reader', 'none', undefined]);
   });
 
   it('sends a Tiui folio with its hyphens, which Tiui needs', async () => {

@@ -8240,6 +8240,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
     var phoneDigits: String? = nil
     var lookupCountryHint: String? = nil
     var addedBy: CreatePackageRequestAddedBy? = nil
+    var carrierFrom: CreatePackageRequestCarrierFrom? = nil
 
     private enum CodingKeys: String, CodingKey {
         case trackingNumber
@@ -8251,6 +8252,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
         case phoneDigits
         case lookupCountryHint
         case addedBy
+        case carrierFrom
     }
 }
 
@@ -8925,6 +8927,7 @@ struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
     var phoneDigits: String? = nil
     var lookupCountryHint: String? = nil
     var language: String? = nil
+    var carrierFrom: PublicLookupRequestCarrierFrom? = nil
 
     private enum CodingKeys: String, CodingKey {
         case trackingNumber
@@ -8935,6 +8938,7 @@ struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
         case phoneDigits
         case lookupCountryHint
         case language
+        case carrierFrom
     }
 }
 
@@ -9519,6 +9523,15 @@ enum CreatePackageRequestAddedBy: String, Codable, CaseIterable, Hashable, Senda
     var id: String { rawValue }
 }
 
+enum CreatePackageRequestCarrierFrom: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case format
+    case recognized
+    case reader
+    case none
+
+    var id: String { rawValue }
+}
+
 enum SameParcelRequestAnswer: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case merge
     case keepBoth = "keep_both"
@@ -9647,6 +9660,15 @@ struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var likelyCarrier: LikelyCarrier? = nil
     var returnHeld: Bool? = nil
     var returnFollowedUntil: String? = nil
+}
+
+enum PublicLookupRequestCarrierFrom: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case format
+    case recognized
+    case reader
+    case none
+
+    var id: String { rawValue }
 }
 
 enum ClaimParcelResultOutcome: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

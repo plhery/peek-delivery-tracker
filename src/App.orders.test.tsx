@@ -108,7 +108,9 @@ describe('an account’s orders and shop waits in the deliveries', () => {
     await user.type(within(page).getByRole('textbox', { name: 'Tracking number' }), SWISS_POST);
     await user.click(within(page).getByRole('button', { name: 'Add' }));
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Running shoes' })).not.toBeInTheDocument());
-    expect(add).toHaveBeenCalledExactlyOnceWith({ trackingNumber: SWISS_POST, carrier: 'swiss-post', label: 'Running shoes', orderId: ORDER.id });
+    expect(add).toHaveBeenCalledExactlyOnceWith({
+      trackingNumber: SWISS_POST, carrier: 'swiss-post', label: 'Running shoes', orderId: ORDER.id, carrierFrom: 'format',
+    });
     // The card goes at once, ahead of the next read of the orders.
     expect(card(ORDER.id)).toBeNull();
     expect(card(LAMP.id)).not.toBeNull();

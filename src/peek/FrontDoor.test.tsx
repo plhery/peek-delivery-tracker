@@ -126,7 +126,7 @@ describe('FrontDoor', () => {
     expect(mocks.lookup).not.toHaveBeenCalled();
     await user.click(track);
     await waitFor(() => expect(onTracked).toHaveBeenCalledWith({ id: LINK_ID, key: OWNER_KEY, carrier: 'dhl', response: lookup.view }));
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: '993411111122222222', carrier: 'swiss-post' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: '993411111122222222', carrier: 'swiss-post', carrierFrom: 'format' }, expect.any(AbortSignal));
     // The name never travels with a lookup, and a certain carrier is not asked about.
     expect(Object.keys(mocks.lookup.mock.calls[0][0])).not.toContain('label');
     expect(mocks.detect).not.toHaveBeenCalled();
@@ -138,7 +138,7 @@ describe('FrontDoor', () => {
     expect(mocks.lookup).not.toHaveBeenCalled();
     await user.type(field, '{Enter}');
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
   });
 
   it('leaves the Enter that picks an input method’s candidate to the input method', async () => {
@@ -156,7 +156,7 @@ describe('FrontDoor', () => {
     const { user, field, track } = door();
     await user.click(field);
     await user.paste(`Your order has shipped: ${UPS}`);
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
     // The recognise beat: the field shows the number alone, the label is on the box, the card is on its way.
     expect(document.querySelector('.door-field__number')).toHaveTextContent(UPS);
     expect(document.querySelector('.door-field__check')).toBeInTheDocument();
@@ -204,7 +204,7 @@ describe('FrontDoor', () => {
     expect(screen.getByText(SHARED, { selector: 'strong' })).toBeVisible();
     expect(mocks.lookup).not.toHaveBeenCalled();
     await act(async () => { answer({ trackingNumber: SHARED, carrier: 'seur', asked: ['dpd', 'seur'] }); });
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'seur' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'seur', carrierFrom: 'recognized' }, expect.any(AbortSignal));
     expect(document.querySelector('.door-line')).toHaveTextContent('SEUR has this parcel');
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
   });
@@ -216,7 +216,7 @@ describe('FrontDoor', () => {
     await user.click(field);
     await user.paste(`DHL Express tracking: ${number}`);
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
-    expect(mocks.lookup).toHaveBeenCalledExactlyOnceWith({ trackingNumber: number }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledExactlyOnceWith({ trackingNumber: number, carrierFrom: 'none' }, expect.any(AbortSignal));
     expect(mocks.detect).toHaveBeenCalledOnce();
   });
 
@@ -227,7 +227,7 @@ describe('FrontDoor', () => {
     await user.paste(SHARED);
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(mocks.lookup).toHaveBeenCalledExactlyOnceWith({ trackingNumber: SHARED }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledExactlyOnceWith({ trackingNumber: SHARED, carrierFrom: 'none' }, expect.any(AbortSignal));
     expect(mocks.detect).toHaveBeenCalledOnce();
   });
 
@@ -239,7 +239,7 @@ describe('FrontDoor', () => {
     fireEvent.submit(field.closest('form')!);
     expect(mocks.lookup).not.toHaveBeenCalled();
     await act(async () => { await vi.advanceTimersByTimeAsync(ASK_PATIENCE_MS); });
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrierFrom: 'none' }, expect.any(AbortSignal));
     expect((mocks.detect.mock.calls[0][1] as AbortSignal).aborted).toBe(true);
   });
 
@@ -257,7 +257,7 @@ describe('FrontDoor', () => {
     await user.click(choices[1]);
     await user.click(screen.getByRole('button', { name: 'Track the SEUR parcel' }));
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'seur' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'seur', carrierFrom: 'reader' }, expect.any(AbortSignal));
   });
 
   it('lists several numbers found in one text and tracks the chosen one', async () => {
@@ -276,7 +276,7 @@ describe('FrontDoor', () => {
     await user.click(numbers[2]);
     await user.click(screen.getByRole('button', { name: 'Track this one' }));
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: '993412345678901234', carrier: 'swiss-post' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: '993412345678901234', carrier: 'swiss-post', carrierFrom: 'format' }, expect.any(AbortSignal));
   });
 
   it('asks about a check digit that does not add up once typing rests, and takes the suggested number', async () => {
@@ -292,7 +292,7 @@ describe('FrontDoor', () => {
     expect([...suggestion.querySelectorAll('mark')].map((mark) => mark.textContent)).toEqual(['8']);
     fireEvent.click(suggestion);
     expect(field.value).toBe('LX123436785DE');
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'LX123436785DE', carrier: 'dhl' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'LX123436785DE', carrier: 'dhl', carrierFrom: 'format' }, expect.any(AbortSignal));
   });
 
   it('tracks a doubtful number as typed when asked to', async () => {
@@ -304,7 +304,7 @@ describe('FrontDoor', () => {
     expect(mocks.lookup).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Track it as typed' }));
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'LX1234367B5DE' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'LX1234367B5DE', carrierFrom: 'none' }, expect.any(AbortSignal));
   });
 
   it('says so when the text holds no tracking number, without asking anyone, and shows what numbers look like', async () => {
@@ -335,7 +335,7 @@ describe('FrontDoor', () => {
     await user.paste(link);
     // A visitor's link is read without an account.
     expect(shopLinks.read).toHaveBeenCalledWith(link, undefined, expect.any(AbortSignal));
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
     expect(screen.queryByText(notFound)).not.toBeInTheDocument();
   });
 
@@ -421,7 +421,7 @@ describe('FrontDoor', () => {
     mocks.detect.mockResolvedValueOnce({ trackingNumber: 'TBA123476789013', carrier: 'amazon-shipping', amazonShippingStatus: 'available' });
     await user.clear(field);
     await user.type(field, 'TBA123476789013{Enter}');
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'TBA123476789013', carrier: 'amazon-shipping' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'TBA123476789013', carrier: 'amazon-shipping', carrierFrom: 'recognized' }, expect.any(AbortSignal)));
   });
 
   it('asks for the postcode a carrier needs before looking the parcel up', async () => {
@@ -444,7 +444,7 @@ describe('FrontDoor', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     await user.type(postcode, '{Enter}');
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'gls-ch', dpdPostcode: '8004' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'gls-ch', dpdPostcode: '8004', carrierFrom: 'recognized' }, expect.any(AbortSignal));
     // The device keeps the postcode apart from the parcel, for the next one.
     expect(JSON.parse(localStorage.getItem(POSTCODES_STORAGE_KEY) ?? '[]')).toEqual([{ carrier: 'gls-ch', postcode: '8004', country: 'CH' }]);
     expect(JSON.stringify(recentFor(LINK_ID))).not.toContain('8004');
@@ -461,7 +461,7 @@ describe('FrontDoor', () => {
     expect(screen.queryByRole('button', { name: 'Use 8004' })).not.toBeInTheDocument();
     expect(mocks.lookup).not.toHaveBeenCalled();
     await user.click(track);
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'gls-ch', dpdPostcode: '8004' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'gls-ch', dpdPostcode: '8004', carrierFrom: 'recognized' }, expect.any(AbortSignal)));
   });
 
   it.each([
@@ -525,7 +525,7 @@ describe('FrontDoor', () => {
     expect(screen.getByRole('textbox', { name: 'Delivery postcode' })).toHaveFocus();
     await user.keyboard('8004');
     await user.click(track);
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO447120', carrier: 'gls-ch', dpdPostcode: '8004' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO447120', carrier: 'gls-ch', dpdPostcode: '8004', carrierFrom: 'reader' }, expect.any(AbortSignal)));
   });
 
   it('says before tracking that a carrier picked by hand issues no number like this one', async () => {
@@ -543,7 +543,7 @@ describe('FrontDoor', () => {
       method: 'POST', body: JSON.stringify({ carrier: 'nz-couriers', trackingNumber: 'DEMO4471204' }) }));
     // A warning, not a refusal: the reader may track it anyway.
     await user.click(track);
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471204', carrier: 'nz-couriers' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471204', carrier: 'nz-couriers', carrierFrom: 'reader' }, expect.any(AbortSignal)));
   });
 
   it('leads to the chosen carrier’s field when the choice lands just after the door redrew', async () => {
@@ -804,7 +804,7 @@ describe('FrontDoor', () => {
     const { user } = door();
     await navigator.clipboard.writeText(`Your order has shipped: ${UPS}`);
     await user.click(screen.getByRole('button', { name: 'Paste' }));
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
     expect(screen.queryByRole('button', { name: 'Paste' })).not.toBeInTheDocument();
   });
 
@@ -852,7 +852,7 @@ describe('FrontDoor', () => {
     expect(field.value).toBe(UPS);
     expect(container.querySelector('.door-line')).toHaveTextContent('UPS Detected carrier');
     fireEvent.click(within(container).getByRole('button', { name: 'Track' }));
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
     act(() => root.unmount());
     container.remove();
   });
@@ -862,7 +862,7 @@ describe('FrontDoor', () => {
     writeCarrierHandoff('DEMO447120', Date.now(), { carrier: 'mtscn' });
     render(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} />, { wrapper: servingGuides });
     expect(mocks.detect).toHaveBeenCalledWith('DEMO447120', expect.any(AbortSignal), false, 'mtscn');
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO447120', carrier: 'mtscn' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO447120', carrier: 'mtscn', carrierFrom: 'recognized' }, expect.any(AbortSignal)));
   });
 
   it('looks up a number typed into a carrier’s page’s box once it opens, and only that once', async () => {
@@ -870,7 +870,7 @@ describe('FrontDoor', () => {
     const view = render(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} />, { wrapper: servingGuides });
     // Put in as if pasted: a certain carrier goes straight on, the field hidden behind the number it found.
     expect(document.querySelector('textarea')).toHaveValue(`Your order has shipped: ${UPS}`);
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
     expect(document.querySelector('.door-field__number')).toHaveTextContent(UPS);
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     expect(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)).toBeNull();
@@ -891,7 +891,7 @@ describe('FrontDoor', () => {
     await user.click(within(picker).getByRole('option', { name: /^UPS/ }));
     expect(document.querySelector('.door-line')).toHaveTextContent('UPS Chosen by you');
     await user.click(screen.getByRole('button', { name: 'Track' }));
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471205', carrier: 'ups' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471205', carrier: 'ups', carrierFrom: 'reader' }, expect.any(AbortSignal)));
     expect(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)).toBeNull();
   });
 
@@ -908,7 +908,7 @@ describe('FrontDoor', () => {
     await user.click(within(picker).getByRole('option', { name: /^UPS/ }));
     await user.click(screen.getByRole('button', { name: 'Track' }));
     await waitFor(() => expect(onTracked).toHaveBeenCalledExactlyOnceWith({ id: LINK_ID, key: OWNER_KEY, carrier: 'ups', response: moved.view }));
-    expect(mocks.change).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: 'DEMO4471205', carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.change).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: 'DEMO4471205', carrier: 'ups', carrierFrom: 'reader' }, expect.any(AbortSignal));
     expect(mocks.lookup).not.toHaveBeenCalled();
   });
 
@@ -928,7 +928,7 @@ describe('FrontDoor', () => {
     await user.type(digits, '0123');
     await user.click(screen.getByRole('button', { name: 'Track' }));
     await waitFor(() => expect(onTracked).toHaveBeenCalledExactlyOnceWith({ id: LINK_ID, key: OWNER_KEY, carrier: 'j-and-t-cn', response: moved.view }));
-    expect(mocks.change).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: JT, carrier: 'j-and-t-cn', phoneDigits: '0123' }, expect.any(AbortSignal));
+    expect(mocks.change).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: JT, carrier: 'j-and-t-cn', phoneDigits: '0123', carrierFrom: 'reader' }, expect.any(AbortSignal));
   });
 
   it('looks the number up afresh when this device no longer holds the key of the link that handed it back', async () => {
@@ -939,7 +939,7 @@ describe('FrontDoor', () => {
     await user.type(within(picker).getByRole('combobox', { name: 'Search carriers' }), 'UPS');
     await user.click(within(picker).getByRole('option', { name: /^UPS/ }));
     await user.click(screen.getByRole('button', { name: 'Track' }));
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471205', carrier: 'ups' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471205', carrier: 'ups', carrierFrom: 'reader' }, expect.any(AbortSignal)));
     expect(mocks.change).not.toHaveBeenCalled();
   });
 
@@ -952,7 +952,7 @@ describe('FrontDoor', () => {
     // Nobody is signed in after all: this landing takes it.
     view.rerender(<PeekSessionProvider value={{ account: 'visitor', signIn: () => undefined }}><FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} /></PeekSessionProvider>);
     expect(document.querySelector('textarea')).toHaveValue(UPS);
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
     expect(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)).toBeNull();
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     view.unmount();
@@ -977,7 +977,7 @@ describe('FrontDoor', () => {
       const drafts = draft(`Your order has shipped: ${UPS}`);
       const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
       const { field } = door();
-      await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal)));
+      await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
       expect(field).toHaveValue(`Your order has shipped: ${UPS}`);
       expect(drafts()).toEqual([`/share-target/draft/${id}`]);
       expect(counted).toHaveBeenCalledWith('parcel-share-received');
@@ -1016,7 +1016,7 @@ describe('FrontDoor', () => {
       expect(window.location.search).toBe(`?share-target=${id}`);
       // Nobody is signed in after all: this landing takes it.
       view.rerender(<PeekSessionProvider value={{ account: 'visitor', signIn: () => undefined }}><FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} /></PeekSessionProvider>);
-      await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal)));
+      await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
       expect(window.location.search).toBe('');
       view.unmount();
     });
@@ -1573,7 +1573,7 @@ describe('FrontDoor: the landing', () => {
     // The sample is gone, and with it everything that belonged to it.
     expect(document.querySelector('.door-sample')).toBeNull();
     expect(line()).toBeNull();
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
     expect(mocks.lookup).toHaveBeenCalledOnce();
     // The recognise beat, then the hand-over.
     await act(async () => { await vi.advanceTimersByTimeAsync(300); });
@@ -1635,7 +1635,7 @@ describe('FrontDoor: the landing', () => {
     expect(both.closest('.door-action')).toHaveAttribute('data-paste');
     await navigator.clipboard.writeText(`Your order has shipped: ${UPS}`);
     await user.click(both);
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
     expect(screen.queryByRole('button', { name: 'Paste and track' })).not.toBeInTheDocument();
     expect(document.querySelector('.door-action')).not.toHaveAttribute('data-paste');
   });
@@ -1836,7 +1836,7 @@ describe('FrontDoor: orders without a tracking number', () => {
     const strip = document.getElementById('door-for-order')!;
     expect(strip).toHaveTextContent('Running shoes · Add tracking number');
     expect(field).toHaveAccessibleDescription('Running shoes · Add tracking number');
-    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
     answer(lookup);
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     expect(onTracked).toHaveBeenCalledWith(expect.objectContaining({ id: LINK_ID, key: OWNER_KEY, order: order.id }));

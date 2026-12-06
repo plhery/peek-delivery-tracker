@@ -882,6 +882,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'reader',
       trackingNumber: '06080000000002',
       label: '',
       carrier: 'dpd',
@@ -905,6 +906,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'reader',
       trackingNumber: '06080000000001',
       label: '',
       carrier: 'dpd',
@@ -1003,6 +1005,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'reader',
       trackingNumber: '76434219',
       label: '',
       carrier: 'mondial-relay',
@@ -1050,6 +1053,7 @@ describe('App', () => {
     expect(within(sheet).getByRole('combobox', { name: 'Delivery country' })).toHaveValue('BE');
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'reader',
       trackingNumber: '76434219',
       label: '',
       carrier: 'mondial-relay',
@@ -1160,6 +1164,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'reader',
       trackingNumber: 'ambiguous-123',
       label: '',
       carrier: 'planzer',
@@ -1186,6 +1191,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'format',
       trackingNumber: '91346097999999999980',
       label: '',
       carrier: 'planzer',
@@ -1219,6 +1225,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'format',
       trackingNumber: '06080000000002',
       label: '',
       carrier: 'dpd',
@@ -1244,6 +1251,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'format',
       trackingNumber: '999.90.99999987',
       label: '',
       carrier: 'planzer',
@@ -1270,6 +1278,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'format',
       trackingNumber: '9019999999986',
       label: '',
       carrier: 'dachser',
@@ -1301,6 +1310,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(add).toHaveBeenCalledWith({
+      carrierFrom: 'format',
       trackingNumber: '999.90.99999987',
       label: '',
       carrier: 'planzer',

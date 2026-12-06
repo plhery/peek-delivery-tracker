@@ -1576,10 +1576,23 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /** Says how a parcel the account has just added came in (addedBy.ts); one that says it already keeps its own. */
-  async markAddedBy(userId: string, packageId: string, columns: { added_by: string; added_by_assistant: string | null }): Promise<void> {
+  async markAddedBy(
+    userId: string,
+    packageId: string,
+    columns: { added_by: string; added_by_assistant: string | null; carrier_named_by?: string },
+  ): Promise<void> {
     await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}`, added_by: 'is.null' })}`, {
       method: 'PATCH',
       body: columns,
+      prefer: 'return=minimal',
+    });
+  }
+
+  /** Says who named a new lookup's carrier, on a lookup that says nothing yet (carrierNamedBy.ts). */
+  async markLookupCarrierNamedBy(packageId: string, namedBy: string): Promise<void> {
+    await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, one_off: 'eq.true', carrier_named_by: 'is.null' })}`, {
+      method: 'PATCH',
+      body: { carrier_named_by: namedBy },
       prefer: 'return=minimal',
     });
   }

@@ -1698,4 +1698,13 @@ describe('how a parcel came in', () => {
       method: 'PATCH', body: { added_by: 'assistant', added_by_assistant: 'claude' }, prefer: 'return=minimal',
     });
   });
+
+  it('says who named a lookup\'s carrier only on a lookup, and only once', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockResolvedValue(null);
+    await client.markLookupCarrierNamedBy('parcel', 'format');
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/packages?id=eq.parcel&one_off=eq.true&carrier_named_by=is.null', {
+      method: 'PATCH', body: { carrier_named_by: 'format' }, prefer: 'return=minimal',
+    });
+  });
 });

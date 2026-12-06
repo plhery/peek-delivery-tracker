@@ -29,6 +29,7 @@ import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemo
 import { canAskCarrier, carrierCheck, carrierChoiceSections, carrierChoiceTags, carrierNameList, shapeCarrier } from '../lib/carrierPicker';
 import {
   ParcelAlreadyExistsError,
+  type CarrierFrom,
   type CarrierId,
   type NewParcelInput,
 } from '../types';
@@ -446,6 +447,14 @@ export function AddParcelSheet({
       : undefined;
     // A suggested carrier goes only with its postcode or the phone's digits.
     const savedCarrier = suggested && postcode ? suggested : phoneSuggested && phoneDigits ? phoneSuggested : resolvedCarrier;
+    // Who named it, kept to count how often Peek does: the check of the carriers (a carrier it named and the reader
+    // took counts as its), the number's format, or the reader.
+    const carrierFrom: CarrierFrom = savedCarrier === 'unknown' ? 'none'
+      : amazonNumber ? shippingConfirmed ? 'recognized' : 'format'
+      : savedCarrier === suggested ? 'recognized'
+      : savedCarrier === phoneSuggested ? currentRecognition?.inputSuggested?.carrier === phoneSuggested ? 'recognized' : 'format'
+      : selectedCarrier === 'auto' ? recognizedCarrier ? 'recognized' : 'format'
+      : check.status === 'found' && check.carrier === selectedCarrier ? 'recognized' : 'reader';
     try {
       const parcel = await onAdd({
         trackingNumber: trackingNumber.trim(),
@@ -458,6 +467,7 @@ export function AddParcelSheet({
         dpdPostcodeCountry: postcode ? sentPostcodeCountry(savedCarrier, postcodeCountry) : undefined,
         phoneDigits,
         lookupCountry: picked,
+        carrierFrom,
         ...(order ? { orderId: order.id } : {}),
       });
       if (!mounted.current) return;

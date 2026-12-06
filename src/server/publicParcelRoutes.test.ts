@@ -252,6 +252,24 @@ describe('looking up a parcel without an account', () => {
     expect(update).toHaveBeenLastCalledWith(packageId, { carrier_data: expect.objectContaining({ lookup_language: 'pl' }) });
   });
 
+  it('keeps who named the carrier of a new lookup, and the lookup goes on when that cannot be kept', async () => {
+    allow();
+    const created = store();
+    const named = vi.spyOn(SupabaseServiceClient.prototype, 'markLookupCarrierNamedBy').mockResolvedValue(undefined);
+    expect((await lookup({ trackingNumber, carrier: 'planzer', carrierFrom: 'reader' }, nextIp())).status).toBe(201);
+    expect(named).toHaveBeenCalledExactlyOnceWith(packageId, 'reader');
+    // Left out, or a word Add never sends, it says nothing.
+    expect((await lookup({ trackingNumber, carrier: 'planzer' }, nextIp())).status).toBe(201);
+    expect((await lookup({ trackingNumber, carrier: 'planzer', carrierFrom: 'guess' }, nextIp())).status).toBe(201);
+    expect(named).toHaveBeenCalledOnce();
+    named.mockRejectedValueOnce(new Error('database down'));
+    expect((await lookup({ trackingNumber, carrier: 'planzer', carrierFrom: 'format' }, nextIp())).status).toBe(201);
+    // A lookup already made says nothing new.
+    created.mockResolvedValue({ link: storedLink({ owner: true }), package: storedPackage(), created: false });
+    expect((await lookup({ trackingNumber, carrier: 'planzer', carrierFrom: 'reader' }, nextIp())).status).toBe(201);
+    expect(named).toHaveBeenCalledTimes(2);
+  });
+
   it('stores the phone digits a lookup gives its carrier, and never answers them', async () => {
     allow();
     const create = vi.spyOn(SupabaseServiceClient.prototype, 'createOneOffParcel').mockResolvedValue({

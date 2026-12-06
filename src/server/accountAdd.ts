@@ -1,6 +1,7 @@
 import 'server-only';
 import { noteAddedBy } from './addedBy';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
+import { carrierNamedBy } from './carrierNamedBy';
 import { claimAccountTracking } from './accountTrackingBudget';
 import { HttpError, json, readJsonBody, requireService, requireUser, requireUserClient, type ApiContext } from './api';
 import { replaceHalfTyped } from './halfTypedParcels';
@@ -65,8 +66,9 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     }
     throw error;
   }
-  // An app says when its camera read the number; anything else was typed or pasted.
-  await noteAddedBy(service, userId, packageId, { by: body.addedBy === 'scan' ? 'scan' : 'hand' });
+  // An app says when its camera read the number; anything else was typed or pasted. Add says who named the carrier.
+  await noteAddedBy(service, userId, packageId, { by: body.addedBy === 'scan' ? 'scan' : 'hand' },
+    demo ? null : carrierNamedBy(body.carrierFrom, values.carrier));
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new SupabaseError('The new package could not be reloaded');
 

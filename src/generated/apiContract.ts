@@ -127415,6 +127415,7 @@ export interface ApiCreatePackageRequest {
   "phoneDigits"?: string;
   "lookupCountryHint"?: string;
   "addedBy"?: "hand" | "scan";
+  "carrierFrom"?: "format" | "recognized" | "reader" | "none";
 }
 
 export interface ApiRenamePackageRequest {
@@ -127867,6 +127868,7 @@ export interface ApiPublicLookupRequest {
   "phoneDigits"?: string;
   "lookupCountryHint"?: string;
   "language"?: string;
+  "carrierFrom"?: "format" | "recognized" | "reader" | "none";
 }
 
 export interface ApiPublicLookupResponse {

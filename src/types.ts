@@ -257,7 +257,15 @@ export interface NewParcelInput {
   lookupCountry?: string;
   /** The account's order without a number this number is for: the parcel takes its place, its title and its note. */
   orderId?: string;
+  /** Who named `carrier`, kept to count how often Peek does; left out when Add did not choose it (a lookup kept). */
+  carrierFrom?: CarrierFrom;
 }
+
+/**
+ * Who named the carrier a number is added with: its format (`format`), Add's check of the carriers (`recognized`),
+ * the reader by hand (`reader`), or nobody, the carrier being unknown (`none`).
+ */
+export type CarrierFrom = 'format' | 'recognized' | 'reader' | 'none';
 
 export interface ParcelCarrierInput {
   providerPostcode?: string;

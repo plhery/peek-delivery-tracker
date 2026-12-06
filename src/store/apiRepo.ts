@@ -583,6 +583,8 @@ export function createApiRepo(
         dpdPostcodeCountry: input.dpdPostcode?.trim() ? input.dpdPostcodeCountry : undefined,
         phoneDigits: input.phoneDigits?.trim() || undefined,
         lookupCountryHint: input.lookupCountry ?? timeZoneRegion() ?? undefined,
+        // A carrier left out is the format's, as detectCarrier reads it.
+        carrierFrom: input.carrier ? input.carrierFrom : carrier === 'unknown' ? 'none' : 'format',
       };
       // An order's number turns the order into this parcel (parcelOrdersApi.ts).
       const path = input.orderId ? `/api/orders/${encodeURIComponent(input.orderId)}/number` : '/api/packages';

@@ -1012,7 +1012,8 @@ number, which no carrier tracks.
   delivers on, without the holidays of the country the parcel goes to as the carrier keeps
   them (`closedDays`). Each kind of call was right at least 8 times
   in 10 on the parcels Peek has followed; below that, once the carrier has planned the
-  delivery among its steps, while an hour or slot it names for today is still to come, or
+  delivery among its steps, when it writes the timeline ahead or the newest moves look
+  generated, while an hour or slot it names for today is still to come, or
   against a window of days it gives, it says nothing. "By a time" is said only of a round that
   left before the carrier's usual start (`start_before`): later rounds end later. "Today or
   tomorrow" after a carrier's day that has passed waits for the server's own parcels, as the

@@ -561,8 +561,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * site is down says so (`carrier_outage`, carrierOutages.ts), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts), and one Peek has a strong hint for says when Peek thinks it will
- * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or the caller shows no
- * estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
+ * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
+ * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
  * the parcel is addressed to (`destination: true`, `destination_place`, destinationPlace.ts), which no one else reads.
  */
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false }:
@@ -578,8 +578,9 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const outage = servedCarrierOutage(row, shown);
   const passed = passedEstimateDay(row, served);
   const round = deliveryRound(row, served);
-  // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date.
-  const ai = !withPeekAi || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
+  // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
+  // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
+  const ai = !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
   const town = withDestination ? destinationPlace(row, served) : null;
   if (!planned.length && !ahead && !outage && !passed && !round && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},

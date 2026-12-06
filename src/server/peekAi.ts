@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { DateTime, FixedOffsetZone, IANAZone, type Zone } from 'luxon';
 import { placesForEvents, placeTimeZone, type EventPoint } from 'universal-parcel-scraper/places';
 import type { ApiPackageRow, ApiPeekAi, ApiPeekAiParcelsAbout, ApiPeekAiSays } from '../generated/apiContract';
+import { generatedScans } from '../lib/generatedTrack';
 import { currentEvent } from '../lib/stages';
 import { toParcel } from '../store/apiRepo';
 import { scanDay } from './eventIdentity';
@@ -706,8 +707,8 @@ function namesHour(value: unknown): boolean {
 
 /**
  * What Peek AI says of a stored parcel at `now` (see the module's comment), or null: for an archived parcel, one
- * delivered, returned, waiting at a pickup point or after a delivery attempt by the scans the apps show (`served`), and
- * whenever no hint is strong enough.
+ * delivered, returned, waiting at a pickup point or after a delivery attempt by the scans the apps show (`served`), one
+ * whose newest moves look generated (`generatedScans`), and whenever no hint is strong enough.
  */
 export function peekAiFor(row: JsonObject, served: JsonObject, now = new Date(), blob = state.blob): PeekAi | null {
   return peekAiCall(row, served, now, blob)?.ai ?? null;
@@ -719,6 +720,8 @@ export function peekAiCall(row: JsonObject, served: JsonObject, now = new Date()
   const shown = toParcel(served as unknown as ApiPackageRow);
   const stage = currentEvent(shown.events, shown.returnHeld)?.stage;
   if (stage && NOT_DUE.has(stage)) return null;
+  // Made-up moves say nothing of when it will come, and the apps tell the reader they look generated.
+  if (generatedScans(shown.events).length) return null;
   const c = modelCarrier(row);
   const placed = placedScans(row, c);
   const zone = parcelClock(row, placed.scans, blob);

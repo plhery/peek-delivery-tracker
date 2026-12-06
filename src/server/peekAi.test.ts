@@ -391,6 +391,15 @@ describe('parcels Peek AI says nothing of', () => {
     expect(ai(row({}, [ACCEPTED, scan('returned', '2026-11-19T10:00:00Z'), IN_TRANSIT]), now)).toBeNull();
   });
 
+  it('says nothing of a track whose newest moves look generated', () => {
+    const now = '2026-11-20T14:30:00Z';
+    // Four moves, each to a new place six hours on: seconds apart beyond that, a generated track; on whole minutes, a carrier's.
+    const moves = (drift: number) => ['00', '06', '12', '18'].map((hour, index) =>
+      scan('in_transit', `2026-11-19T${hour}:00:${String(drift * index).padStart(2, '0')}Z`, { location: `Hub ${index + 1}` }));
+    expect(ai(row({}, [ACCEPTED, ...moves(0)]), now)).toMatchObject({ says: 'today_or_tomorrow' });
+    expect(ai(row({}, [ACCEPTED, ...moves(7)]), now)).toBeNull();
+  });
+
   it("reads only the carrier's own dated scans, as the model was trained on them", () => {
     const now = '2026-11-20T14:30:00Z';
     // Peek's own row and a scan stamped with when the carrier's system wrote it are not the carrier's journey.
@@ -437,6 +446,18 @@ describe('served', () => {
     expect(withEventPlaces(planned('in_transit')).peek_ai).toMatchObject({ says: 'today_or_tomorrow' });
     expect(withEventPlaces(planned('out_for_delivery'))).not.toHaveProperty('peek_ai');
     expect(withEventPlaces(planned('delivered'))).not.toHaveProperty('peek_ai');
+  });
+
+  it('says nothing of a parcel whose carrier writes the timeline ahead, its steps estimates', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-20T14:30:00Z'));
+    setPeekAiBlob(blob());
+    const ahead = row({ carrier_data: { timezone: 'Europe/Zurich', routing: { version: 1, written_ahead: {
+      number: 'TEST00000001', carriers: { 'swiss-post': ['2026-11-19T18:00:00+01:00'] },
+    } } } });
+    expect(withEventPlaces(row()).peek_ai).toMatchObject({ says: 'today_or_tomorrow' });
+    expect(withEventPlaces(ahead)).toMatchObject({ written_ahead_by: 'swiss-post' });
+    expect(withEventPlaces(ahead)).not.toHaveProperty('peek_ai');
   });
 
   it('counts a parcel once a day for each call, however often a list left open serves it', () => {

@@ -320,7 +320,7 @@ private fun stillAhead(parcel: Parcel, time: Instant): Boolean {
  * alone, or the appearance changing, shows at once. TalkBack reads it as one element: "Delivery progress", and the step.
  */
 @Composable
-fun JourneyRail(stage: TrackingStage?, tint: Color, modifier: Modifier = Modifier, compact: Boolean = false) {
+fun JourneyRail(stage: TrackingStage?, tint: Color, modifier: Modifier = Modifier, compact: Boolean = false, empty: Boolean = false) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val reduceMotion = PeekTheme.reduceMotion
@@ -346,7 +346,7 @@ fun JourneyRail(stage: TrackingStage?, tint: Color, modifier: Modifier = Modifie
         horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 5.dp),
     ) {
         repeat(steps) { index ->
-            val fill by animateColorAsState(if (index <= current) tint else rest, fills, label = "journey step")
+            val fill by animateColorAsState(if (!empty && index <= current) tint else rest, fills, label = "journey step")
             Box(Modifier.weight(1f).fillMaxHeight().background(fill, CapsuleShape))
         }
     }

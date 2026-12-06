@@ -263,7 +263,8 @@ internal fun PageToolbar(state: DeliveriesState, backdrop: MaterialBackdrop?) {
         0.dp
     }
     val shown = state.navigator.navigation.shown
-    val parcel = state.liveMenuParcel(shown)
+    // An order's or a shop wait's page has a ••• menu too.
+    val parcel = state.liveMenuParcel(shown) ?: rememberAwaited(state, shown)
     Box(Modifier.readFirst().fillMaxWidth().padding(top = barRowTop()).height(ROW_HEIGHT)) {
         GlassSurface(
             CapsuleShape,

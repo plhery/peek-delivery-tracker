@@ -330,9 +330,6 @@ internal class AddForm(
     var didFocus = didFocus
     var pasteFailed by mutableStateOf(pasteFailed)
 
-    /** Add pressed with neither a number nor a name, where an account can keep an order by its name alone. */
-    var needsName by mutableStateOf(false)
-
     /** What the shop links the field holds named, once read: kept for those links alone. */
     var shopLink by mutableStateOf(shopLink)
 
@@ -588,7 +585,6 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
 
     val error = when {
         form.pasteFailed -> localizer.text("add.pasteFailed")
-        form.needsName -> localizer.text("order.needsName")
         else -> work.failure(request.id)
     }
     val duplicate = work.duplicate(request.id)
@@ -605,7 +601,9 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val signedIn = session is AuthenticationState.SignedIn
     // With no number at all, an account keeps the order by its name until the shop sends one (the web's `keepingOrder`);
     // not where Add gives an order its number.
-    val keepingOrder = signedIn && !demo && request.order == null && form.trackingInput.isBlank()
+    // Both fields are then optional, and Add is off only while both are empty.
+    val optionalNumber = signedIn && !demo && request.order == null
+    val keepingOrder = optionalNumber && form.trackingInput.isBlank()
     actions.keepingOrder = keepingOrder
     val shopLinkQuery = addition.shopLinkQuery
     LaunchedEffect(shopLinkQuery) {
@@ -672,7 +670,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        TrackingSection(addition, form, focus, actions, scannerAvailable, source.linkBaseUrl, shopNotice)
+                        TrackingSection(addition, form, focus, actions, scannerAvailable, source.linkBaseUrl, shopNotice, optional = optionalNumber)
                         val found = addition.parsed.trackingNumber.isNotEmpty()
                         val shownFeedback = remember { Kept(addition) }
                         if (found) shownFeedback.value = addition
@@ -686,7 +684,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                     AddRows(details, motion.duration ?: STATE_MOTION, reduceMotion, Modifier.testTag(ADD_DETAILS)) {
                         RequiredDetails(state, shownDetails.value, form, focus, actions)
                     }
-                    NameField(form, focus, actions, addition, hint = keepingOrder)
+                    NameField(form, focus, actions, addition)
                     val shownError = remember { Kept(Triple(error, duplicate, spent && guest)) }
                     if (error != null) shownError.value = Triple(error, duplicate, spent && guest)
                     AddRows(error != null, STATE_MOTION, reduceMotion, fadeOnly = true) {
@@ -701,8 +699,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                 }
             }
         }
-        // A name typed with no number keeps the order by it ("Add without a number").
-        val keepWords = if (keepingOrder && form.label.isNotBlank()) localizer.text("order.keep") else null
+        // A name typed with no number keeps the order by it, under the same "Add parcel".
         AddButton(
             addition, saving, error, cover,
             when {
@@ -710,7 +707,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                 keepingOrder -> actions::keepOrder
                 else -> actions::save
             },
-            Modifier.onSizeChanged { buttonHeight = it.height }, wait = waitWords ?: keepWords, open = keepingOrder,
+            Modifier.onSizeChanged { buttonHeight = it.height }, wait = waitWords, open = keepingOrder && form.label.isNotBlank(),
             title = if (request.order != null) localizer.text("order.addNumber") else null,
         )
     }
@@ -773,7 +770,6 @@ private class AddActions(
 
     private fun clearErrors() {
         form.pasteFailed = false
-        form.needsName = false
         state.source.pageWork.dismiss(request.id)
     }
 
@@ -876,7 +872,7 @@ private class AddActions(
     fun submitName() {
         when {
             shopWait != null -> waitForShop()
-            keepingOrder -> keepOrder()
+            keepingOrder && form.label.isNotBlank() -> keepOrder()
             current().canSave -> save()
             else -> focus.request(ParcelAddition.Field.Tracking)
         }
@@ -933,17 +929,11 @@ private class AddActions(
 
     /**
      * "Add without a number" (the web's `onKeepOrder`): the account keeps an order named as the name field says, while
-     * Add waits as for a save; once kept, Add closes, and the list shows its card. With no name either, Add asks for a
-     * number or a name, and goes back to the number.
+     * Add waits as for a save; once kept, Add closes, and the list shows its card. With no name either, Add is off and
+     * nothing happens.
      */
     fun keepOrder() {
-        if (saving) return
-        if (form.label.isBlank()) {
-            clearErrors()
-            form.needsName = true
-            focus.request(ParcelAddition.Field.Tracking)
-            return
-        }
+        if (saving || form.label.isBlank()) return
         saving = true
         focusManager.clearFocus()
         clearErrors()
@@ -1067,6 +1057,7 @@ private fun TrackingSection(
     scanner: Boolean,
     linkBaseUrl: String,
     shopNotice: ShopLinkNotice?,
+    optional: Boolean = false,
 ) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
@@ -1077,7 +1068,13 @@ private fun TrackingSection(
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(localized("add.tracking"), Modifier.padding(end = 4.dp), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines())
+            // Where a name alone keeps an order, the number is optional too, tagged as the name is.
+            Row(Modifier.padding(end = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(localized("add.tracking"), Modifier.alignByBaseline(), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines())
+                if (optional) {
+                    Text(localized("add.optional"), Modifier.alignByBaseline().testTag(ADD_TRACKING_OPTIONAL), color = colors.secondaryText, style = type.caption.sfLines())
+                }
+            }
             // `captureActions`, 12 apart.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 PasteButton(actions::paste)
@@ -1847,7 +1844,7 @@ private fun RequirementField(title: String, help: String, optional: Boolean = fa
  * where it can, else goes back to the number.
  */
 @Composable
-private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addition: ParcelAddition, hint: Boolean) {
+private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addition: ParcelAddition) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1857,11 +1854,7 @@ private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addit
         }
         AddTextField(
             value = form.label,
-            onValueChange = {
-                form.label = ParcelAddition.label(it)
-                // A name given answers "a number or a name".
-                form.needsName = false
-            },
+            onValueChange = { form.label = ParcelAddition.label(it) },
             kept = LabelKept,
             placeholder = localized("add.contentsPlaceholder"),
             label = localized("design.parcelTitle"),
@@ -1873,7 +1866,6 @@ private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addit
             onSubmit = actions::submitName,
             inked = true,
         )
-        if (hint) Text(localized("order.hint"), color = colors.secondaryText, style = type.caption.sfLines())
     }
 }
 
@@ -2304,6 +2296,7 @@ internal const val ADD_FOUND = "addParcel.found"
 internal const val ADD_FEEDBACK = "addParcel.feedback"
 internal const val ADD_DETAILS = "addParcel.details"
 internal const val ADD_HINT = "addParcel.hint"
+internal const val ADD_TRACKING_OPTIONAL = "addParcel.trackingOptional"
 internal const val ADD_NOT_FOUND = "addParcel.notFound"
 internal const val ADD_SHOP_LINK = "addParcel.shopLink"
 internal const val ADD_ANNOUNCEMENT = "addParcel.announcement"

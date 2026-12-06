@@ -171,8 +171,10 @@ internal val LocalPageStack = staticCompositionLocalOf<PageStack?> { null }
 internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
     val menuParcel = state.liveMenuParcel(parcelId)
     val parcel = state.sample(parcelId) ?: menuParcel
+    // An order's or a shop wait's page is drawn on the same frame, from the parcel page's parts.
+    val awaited = if (parcel == null) rememberAwaited(state, parcelId) else null
     val colors = PeekTheme.colors
-    val title = localized("detail.label")
+    val title = localized(if (awaited is AwaitedPage.Order) "order.details" else "detail.label")
     // Under the demo's bar, or clear of the page's own bar's row.
     val top = LocalPageTop.current ?: (barRowTop() + BAR_HEIGHT)
     val padding = tabContentPadding()
@@ -197,6 +199,9 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
             Box(Modifier.fillMaxSize().materialBackdrop(backdrop)) {
                 PageScroll(state, parcel, parcelId, feedback, PageMargins(start, top, end, bottom))
             }
+            if (top > 0.dp) SoftTopEdge(top)
+        } else if (awaited != null) {
+            AwaitedPageScroll(state, awaited, parcelId, PageMargins(start, top, end, bottom))
             if (top > 0.dp) SoftTopEdge(top)
         } else {
             ContentUnavailable(
@@ -264,7 +269,7 @@ private fun feedbackPage(state: DeliveriesState, pageId: UUID, parcel: Parcel?):
 }
 
 /** The window's safe sides the page keeps clear of, and its top under the bar. */
-private class PageMargins(val start: Dp, val top: Dp, val end: Dp, val bottom: Dp)
+internal class PageMargins(val start: Dp, val top: Dp, val end: Dp, val bottom: Dp)
 
 /**
  * The page's place, kept with the window. A window made again (a rotation, a change of theme) lays the page out once
@@ -643,7 +648,8 @@ private fun SyncStatus(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
  */
 @Composable
 internal fun ParcelPageBar(state: DeliveriesState, parcelId: UUID) {
-    val parcel = state.liveMenuParcel(parcelId)
+    // An order's or a shop wait's page has a ••• menu too.
+    val parcel = state.liveMenuParcel(parcelId) ?: rememberAwaited(state, parcelId)
     val padding = tabContentPadding()
     val direction = LocalLayoutDirection.current
     val navigator = state.navigator
@@ -690,8 +696,9 @@ internal fun ParcelPageBar(state: DeliveriesState, parcelId: UUID) {
 @Composable
 internal fun PageMenuButton(state: DeliveriesState, pageId: UUID, modifier: Modifier = Modifier) {
     val focus = remember { AccessibilityFocus() }
+    val order = rememberAwaited(state, pageId) is AwaitedPage.Order
     PageBarButton(
-        "ellipsis", localized("detail.parcelActions"), PAGE_MENU_BUTTON,
+        "ellipsis", localized(if (order) "order.actions" else "detail.parcelActions"), PAGE_MENU_BUTTON,
         modifier.onGloballyPositioned { state.pageMenuButton = it.boundsInWindow() }.accessibilityFocus(focus),
     ) {
         if (state.modal) return@PageBarButton
@@ -840,7 +847,11 @@ internal fun PageMenuHost(state: DeliveriesState) {
  */
 @Composable
 private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
-    val density = LocalDensity.current
+    // An order's or a shop wait's page has a menu of its own.
+    if (rememberAwaited(state, request.pageId) != null) {
+        AwaitedMenuOverlay(state, request)
+        return
+    }
     val parcel = state.liveMenuParcel(request.pageId)
     val gone = parcel == null || state.navigator.navigation.shown != request.pageId
     LaunchedEffect(gone) { if (gone) state.pageMenu = null }
@@ -875,7 +886,26 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
         }
     }
     MenuKeys(shortcuts, items, choose)
+    PageMenuGlass(state, request, menu, title, width = { room -> parcelMenuWidth(items, shortcuts, room = room, carrier = help?.name) }) {
+        MenuItems(items, shortcuts, busy = state.pageWorking(request.pageId), choose, menu.first, carrier = help?.name)
+    }
+}
 
+/**
+ * The page's ••• menu's glass over the window, growing out of the button from its top trailing corner, over nothing
+ * dimmed; as tall as the window's safe area allows below the button's top, scrolling past that, [width] wide for the
+ * room it has. A tap outside or the back closes it ([menu]). TalkBack reads it as [title].
+ */
+@Composable
+internal fun PageMenuGlass(
+    state: DeliveriesState,
+    request: PageMenuRequest,
+    menu: MenuPresence,
+    title: String,
+    width: @Composable (room: Float) -> Float,
+    content: @Composable () -> Unit,
+) {
+    val density = LocalDensity.current
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
@@ -891,7 +921,7 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
         val margin = with(density) { MENU_SIDE.toPx() }
         val leftmost = insets.getLeft(density, direction) + margin
         val rightmost = max(leftmost, windowWidth - insets.getRight(density, direction) - margin)
-        val menuWidth = parcelMenuWidth(items, shortcuts, room = rightmost - leftmost, carrier = help?.name)
+        val menuWidth = width(rightmost - leftmost)
         val frame = with(density) {
             val left = (anchor.right - menuWidth).coerceIn(leftmost, max(leftmost, rightmost - menuWidth))
             val top = max(anchor.top, insets.getTop(this).toFloat())
@@ -903,8 +933,8 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
             ContinuousRoundedShape(MENU_RADIUS),
             Modifier
                 .layout { measurable, _ ->
-                    val width = menuWidth.roundToInt()
-                    val placeable = measurable.measure(Constraints(width, width, 0, frame.height.roundToInt()))
+                    val shown = menuWidth.roundToInt()
+                    val placeable = measurable.measure(Constraints(shown, shown, 0, frame.height.roundToInt()))
                     layout(placeable.width, placeable.height) { placeable.place(frame.left.roundToInt(), frame.top.roundToInt()) }
                 }
                 .growingMenu(menu, TransformOrigin(1f, 0f))
@@ -913,7 +943,7 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
                 .dropShadow(ContinuousRoundedShape(MENU_RADIUS), MENU_SHADOW),
         ) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = MENU_PADDING)) {
-                MenuItems(items, shortcuts, busy = state.pageWorking(request.pageId), choose, menu.first, carrier = help?.name)
+                content()
             }
         }
     }
@@ -922,23 +952,23 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
 /** How long a page made again waits for its room before it takes its place back. */
 private const val ROOM_MILLIS = 500L
 
-private val PAGE_SIDE = 16.dp
-private val PAGE_TOP = 10.dp
-private val PAGE_BOTTOM = 36.dp
-private val PAGE_SPACING = 26.dp
-private val SINGLE_COLUMN_WIDTH = 640.dp
+internal val PAGE_SIDE = 16.dp
+internal val PAGE_TOP = 10.dp
+internal val PAGE_BOTTOM = 36.dp
+internal val PAGE_SPACING = 26.dp
+internal val SINGLE_COLUMN_WIDTH = 640.dp
 private val STACK_SPACING = 20.dp
-private val PASS_SPACING = 12.dp
-private val PAPER_RADIUS = 26.dp
-private val PAPER_PADDING = 18.dp
+internal val PASS_SPACING = 12.dp
+internal val PAPER_RADIUS = 26.dp
+internal val PAPER_PADDING = 18.dp
 private val FEEDBACK_WIDTH = 608.dp
 private val FEEDBACK_SIDE = 8.dp
 private val BAR_ROW = 44.dp
 private val BAR_BUTTON = 44.dp
 private val BAR_MARGIN = 20.dp
 private val MENU_SIDE = 16.dp
-private val REMOVE_HEIGHT = 44.dp
-private val REMOVE_SIDE = 8.dp
+internal val REMOVE_HEIGHT = 44.dp
+internal val REMOVE_SIDE = 8.dp
 private const val BAR_SYMBOL = 17f
 
 /** The test tags of the page's parts, its bar's buttons and its menu. */

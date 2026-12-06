@@ -723,7 +723,7 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         is ListItem.Header -> SectionHeader(item.kind, item.count, item.change)
         is ListItem.SectionCard -> SectionCard(state, item)
         is ListItem.Foot -> DeliveriesFoot(item.homePageUrl, item.privacyUrl)
-        is ListItem.ShopWait -> ShopWaitCard(item.wait) { state.source.stopWaiting(item.wait.id) }
+        is ListItem.ShopWait -> ShopWaitCard(state, item.wait)
         is ListItem.Order -> OrderCard(state, item.order)
         ListItem.DeviceAccount -> DeviceAccountRow(
             state.source.accountInvitation, onSignIn = { state.source.askToSignIn(UnlockReason.Account) }, onClose = state::closeAccountInvitation,

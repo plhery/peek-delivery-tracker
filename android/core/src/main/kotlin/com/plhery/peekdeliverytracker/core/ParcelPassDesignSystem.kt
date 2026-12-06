@@ -85,9 +85,18 @@ data class CarrierBrandAssets(
     val families: Map<String, String>,
     val palettes: Map<String, Map<String, String>>,
     val decals: Map<String, String>,
+    /**
+     * The shop platforms that hold an order before a carrier does, each with its colour and its truck's livery, drawn
+     * as a carrier is ([CarrierVisualIdentity.platform]).
+     */
+    val platforms: Map<String, Platform> = emptyMap(),
     /** Read apart from the rest of Brand.json ([shared]). */
     @Transient val truck: Truck = Truck(emptyMap()),
 ) {
+    /** A shop platform's colour, which its livery is derived from as a carrier's is, and its truck's decal. */
+    @Serializable
+    data class Platform(val color: String, val decal: String)
+
     /** How one property is mixed out of the carrier's catalog colour, then settled by [tone] if it has one. */
     @Serializable
     data class Step(val property: String, val base: String, val amount: Double, val tone: Tone? = null)
@@ -328,6 +337,28 @@ class CarrierVisualIdentity private constructor(
         val fallbackColor: String get() = CarrierBrandAssets.shared.fallbackColor
 
         private val cache = ConcurrentHashMap<String, CarrierVisualIdentity>()
+
+        /**
+         * No carrier has the parcel yet (an order waiting for its number): the neutral colours of a carrier the brand
+         * data does not name, and the plain truck, under [name].
+         */
+        fun none(name: String): CarrierVisualIdentity = neutral(name)
+
+        /**
+         * A shop platform (parcelLab) holds the order before a carrier does, and is drawn as one: its colour derived as a
+         * carrier's is, and its own truck, under [name]. A platform the brand data does not know is drawn as [none].
+         */
+        fun platform(platform: String, name: String, assets: CarrierBrandAssets = CarrierBrandAssets.shared): CarrierVisualIdentity {
+            val brand = assets.platforms[platform] ?: return neutral(name, assets)
+            return cache.getOrPut("platform|$platform|$name") {
+                CarrierVisualIdentity(platform, name, name, assets.derivation.map { derived(brand.color, it) }, brand.decal)
+            }
+        }
+
+        private fun neutral(name: String, assets: CarrierBrandAssets = CarrierBrandAssets.shared): CarrierVisualIdentity =
+            cache.getOrPut("none|$name") {
+                CarrierVisualIdentity("unknown", name, name, assets.derivation.map { derived(assets.defaultColor, it) }, "default")
+            }
 
         /** Cards rebuild whenever the list changes; derive each carrier's livery once. */
         fun of(carrier: CarrierId, catalog: CarrierCatalog = CarrierCatalog.shared, language: AppLanguage): CarrierVisualIdentity {

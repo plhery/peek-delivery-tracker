@@ -56,6 +56,8 @@ import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.theme.PeekKeyframes
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.Radii
+import androidx.compose.foundation.layout.BoxScope
+import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.ui.theme.keyframeAnimator
 import com.plhery.peekdeliverytracker.ui.theme.rememberMapInk
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
@@ -253,6 +255,72 @@ fun ParcelPassCard(
     }
 }
 
+/**
+ * A card drawn as a parcel's is, for what has no carrier yet (an order, a shop's wait): the parcel card's shape, colours
+ * from [identity], padding and type, [mark] where the carrier stands, [trailing] in the date's slot, the name with the
+ * note's mark ([noteSymbol]), and [status]. It opens as a parcel's card does ([onOpen]); it has no swipe and no menu.
+ * TalkBack reads it as one button, [label]. [over] is drawn over the card, outside its one element: a button of its own.
+ */
+@Composable
+internal fun PlainPassCard(
+    identity: CarrierVisualIdentity,
+    label: String,
+    name: String,
+    status: String,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    noteSymbol: String? = null,
+    selected: Boolean = false,
+    mark: @Composable () -> Unit,
+    trailing: (@Composable () -> Unit)? = null,
+    over: @Composable BoxScope.() -> Unit = {},
+) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val shape = ContinuousRoundedShape(Radii.card)
+    val surface = colors.resolve(identity.surface)
+    val ink = colors.resolve(identity.ink)
+    // The caller's modifier (its tag, the zoom's source, TalkBack's return) goes on the card's one element; what goes
+    // [over] it stands beside, outside it.
+    Box(Modifier.fillMaxWidth()) {
+        Box(
+            modifier
+                .fillMaxWidth()
+                .cardButton(
+                    decorative = false, label = label, hint = null, selected = selected, onOpen = onOpen, onLongClick = null,
+                    cornerRadius = Radii.card, shadow = false,
+                )
+                .clip(shape)
+                .background(colors.paper, shape)
+                .background(surface, shape)
+                .litEdge(shape)
+                .fillMaxWidth(),
+        ) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 102.dp)
+                    .padding(horizontal = 15.dp, vertical = 13.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically),
+            ) {
+                CardHeader(mark = mark, dates = listOfNotNull(trailing), modifier = Modifier.padding(bottom = 3.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    val (marked, markContent) = noteMarked(name, noteSymbol)
+                    Text(
+                        marked,
+                        color = colors.label,
+                        style = type.style(IosTextStyle.Headline, FontWeight.SemiBold).sfLines(),
+                        inlineContent = markContent,
+                    )
+                    Text(status, color = ink, style = type.caption.sfLines())
+                }
+            }
+            SelectedCardRing(selected, Radii.card, Modifier.matchParentSize())
+        }
+        over()
+    }
+}
+
 /** `CardRoute.width(in:)` wide at the card's trailing edge, as tall as the card. */
 private fun androidx.compose.ui.layout.MeasureScope.trailingRoute(
     measurable: androidx.compose.ui.layout.Measurable,
@@ -269,7 +337,7 @@ private fun androidx.compose.ui.layout.MeasureScope.trailingRoute(
  * space between; else the dates under the carrier, 6 points down.
  */
 @Composable
-private fun CardHeader(mark: @Composable () -> Unit, dates: List<@Composable () -> Unit>, modifier: Modifier = Modifier) {
+internal fun CardHeader(mark: @Composable () -> Unit, dates: List<@Composable () -> Unit>, modifier: Modifier = Modifier) {
     Layout(content = { mark(); dates.forEach { it() } }, modifier = modifier) { measurables, constraints ->
         val spacing = 12.dp.roundToPx()
         val between = 2.dp.roundToPx()

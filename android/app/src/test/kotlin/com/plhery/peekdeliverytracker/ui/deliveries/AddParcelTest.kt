@@ -358,8 +358,8 @@ class AddParcelTest {
         // Above the form, which scrolls under it.
         compose.onNode(hasTestTag(ADD_TITLE) and hasAnyAncestor(hasScrollAction())).assertDoesNotExist()
         node(ADD_TRACKING).assertIsFocused()
-        // An account's Add can keep an order by its name alone, so its button is on before a number comes.
-        node(ADD_SAVE).assertIsEnabled()
+        // An account's Add keeps an order by its name alone, but its button is off while both fields are empty.
+        node(ADD_SAVE).assertIsNotEnabled()
         assertEquals(text("app.addParcel"), description(ADD_SAVE))
         assertTrue(deliveries.modal)
         node(ADD_CLOSE).performClick()
@@ -711,8 +711,8 @@ class AddParcelTest {
         assertTrue(exists(ADD_COUNTRY))
         val name = CarrierCatalog.shared.info(CarrierId.MondialRelay, AppLanguage.En).displayName
         compose.onNode(hasText(text("detail.inputSuggested", mapOf("carrier" to name)))).assertExists()
-        // "Optional" beside it, as beside the name.
-        compose.onAllNodes(hasText(text("add.optional"))).assertCountEquals(2)
+        // "Optional" beside it, as beside the name and, for an account, the number.
+        compose.onAllNodes(hasText(text("add.optional"))).assertCountEquals(3)
         // It never holds Add.
         node(ADD_SAVE).assertIsEnabled()
         node(ADD_USE_POSTCODE).assert(hasText(text("add.usePostcode", mapOf("postcode" to "1000")))).performClick()

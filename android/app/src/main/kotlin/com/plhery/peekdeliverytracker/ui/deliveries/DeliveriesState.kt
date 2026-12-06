@@ -53,17 +53,22 @@ import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.ParcelStore
 import com.plhery.peekdeliverytracker.core.ParcelTrackingNumber
 import com.plhery.peekdeliverytracker.core.PullToRefreshModel
+import com.plhery.peekdeliverytracker.core.Rect as CoreRect
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
+import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
-import com.plhery.peekdeliverytracker.core.ordersOwner
-import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
+import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
+import com.plhery.peekdeliverytracker.core.orders
+import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.parcelName
+import com.plhery.peekdeliverytracker.core.trackingNumbers
+import com.plhery.peekdeliverytracker.core.waits
 import com.plhery.peekdeliverytracker.platform.Device
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.setTextIfChanged
@@ -76,6 +81,10 @@ import com.plhery.peekdeliverytracker.ui.zoom.ZoomStack
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomTransition
 import java.time.Instant
 import java.util.UUID
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.random.Random
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -87,11 +96,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.random.Random
-import com.plhery.peekdeliverytracker.core.Rect as CoreRect
 
 /**
  * ParcelListView's navigation: the parcel shown and how it came to be shown ([DeliveriesNavigation]), the parcel kept
@@ -1057,7 +1061,10 @@ internal class DeliveriesState(
                 form.sentPhoneDigits, form.pickedLookupCountry, request.order,
             )
             // The order became this parcel: its card goes, and the orders are read again.
-            request.order?.let { order -> source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order) } }
+            request.order?.let { order ->
+                source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order) }
+                leaveAwaited(order)
+            }
             parcel.id
         }
     }
@@ -1066,10 +1073,125 @@ internal class DeliveriesState(
      * An order's "Add tracking number": Add opens titled so, its name filled in, and gives the order its number, which
      * turns it into a parcel. TalkBack goes back to [focus] once Add has gone.
      */
-    fun addNumber(order: ParcelOrder, focus: AccessibilityFocus? = null) {
+    fun addNumber(order: ParcelOrder, focus: AccessibilityFocus? = null, draft: String? = null) {
         if (addition != null) return
-        open(AddRequest(UUID.randomUUID(), draft = null, label = order.label, order = order.id), focus)
+        open(AddRequest(UUID.randomUUID(), draft = draft, label = order.label, order = order.id), focus)
     }
+
+    /**
+     * An order's or a shop wait's card: its page opens as a parcel's does, out of the card; with [number], the order's
+     * page opens with its number's field focused (the card's "Add number"). TalkBack goes back to [focus] as it closes.
+     */
+    fun openAwaited(id: UUID, focus: AccessibilityFocus? = null, number: Boolean = false) {
+        if (modal) return
+        focusNumber = if (number) id else null
+        navigator.open(id)
+    }
+
+    /** The order whose page opens with its number's field focused, until the page has taken it ([numberFocused]). */
+    var focusNumber: UUID? by mutableStateOf(null)
+        private set
+
+    fun numberFocused(id: UUID) {
+        if (focusNumber == id) focusNumber = null
+    }
+
+    /** The order whose page is writing its note in place, from the note's pen or the ••• menu's "Add a note". */
+    var writingOrderNote: UUID? by mutableStateOf(null)
+        private set
+
+    fun writeOrderNote(pageId: UUID?) {
+        writingOrderNote = pageId
+    }
+
+    /** The account's order with [id], as the list shows it now; none for anyone else's. */
+    fun shownOrder(id: UUID?): ParcelOrder? =
+        id?.let { source.parcelOrders.orders(source.session.value.ordersOwner).firstOrNull { order -> order.id == it } }
+
+    /** The shop's wait with [id], as the list shows it now. */
+    fun shownWait(id: UUID?): ShopWait? =
+        id?.let { source.shopWaits.waits(ShopWaitsOwner.of(source.session.value)).firstOrNull { wait -> wait.id == it } }
+
+    /**
+     * The order's page leaves, removed or turned into a parcel: over the list it goes back into its card, beside it the
+     * next card shows in its place ([leaveShown]).
+     */
+    fun leaveAwaited(id: UUID) {
+        if (navigator.navigation.shown != id) return
+        pageMenu = null
+        if (writingOrderNote == id) writingOrderNote = null
+        leaveShown(rows)
+    }
+
+    /** The order's page's name, tapped, or its ••• menu's "Edit name": the rename alert asks for its new name. */
+    fun renameOrderOnPage(pageId: UUID, focus: AccessibilityFocus?) {
+        if (modal) return
+        val order = shownOrder(pageId) ?: return
+        returnFocus = focus
+        renameText = order.label
+        renamingParcel = null
+        renaming = RenameRequest(order.id, pageId)
+    }
+
+    /**
+     * The order's page's "Your note", saved: its name kept, [note] its note, none once empty. While it saves the page
+     * waits; once saved, [then]; once failed, the page says why ([PageWork.failure]).
+     */
+    fun saveOrderNote(pageId: UUID, note: String, then: () -> Unit) {
+        val order = shownOrder(pageId) ?: return
+        val owner = source.session.value.ordersOwner ?: return
+        source.pageWork.run(pageId, source.scope, ::orderFailure) {
+            source.parcelOrders.change(owner, order.id, order.label, note.trim().ifEmpty { null })
+            then()
+        }
+    }
+
+    /** The order page's ••• "Remove from my list": the order goes at once, with no question, and its page closes. */
+    fun removeOrderOnPage(pageId: UUID) {
+        source.removeOrder(pageId)
+        leaveAwaited(pageId)
+    }
+
+    /** The shop wait page's "Stop waiting", or "Remove" once it ran out: the wait goes at once, and its page closes. */
+    fun stopWaitingOnPage(pageId: UUID) {
+        source.stopWaiting(pageId)
+        leaveAwaited(pageId)
+    }
+
+    /**
+     * The order page's Add, with the number's field holding [text]: where the Add sheet would save it as it stands
+     * ([OrderNumber.direct]), it goes straight to the order (`POST /api/orders/{id}/number`) while the page waits, and once
+     * added the page closes and the parcel arrives on the list as after an Add; a refusal is said on the page and the order
+     * stays. Where Add needs more, the Add sheet opens for the order with the text filled in.
+     */
+    fun addOrderNumber(pageId: UUID, text: String, demo: Boolean, region: String?, lookupCountry: String?, focus: AccessibilityFocus?) {
+        val order = shownOrder(pageId) ?: return
+        val catalog = identities?.catalog ?: CarrierCatalog.shared
+        val addition = OrderNumber.direct(text, catalog, demo, region, lookupCountry)
+        if (addition == null) {
+            addNumber(order, focus, draft = text)
+            return
+        }
+        val message = { error: Throwable ->
+            if (error is DeliveryApiError.DuplicateTracking) localizer?.text("add.alreadyExists") ?: source.errorMessage(error) else source.errorMessage(error)
+        }
+        source.pageWork.run(pageId, source.scope, message) {
+            val parcel = source.add(
+                addition.parsed.trackingNumber, order.label, addition.sentCarrier, addition.sentTrackingUrl, addition.sentPostcode,
+                addition.sentPostcodeCountry, addition.sentPhoneDigits, addition.pickedLookupCountry, order.id,
+            )
+            source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order.id) }
+            leaveAwaited(pageId)
+            if (inFront) {
+                if (layout.visible.none { it.id == parcel.id }) clearFilters()
+                revealWaits = true
+                revealParcel = parcel.id
+            }
+        }
+    }
+
+    /** Why an order's change failed: the server's words where it gave some, else "Couldn't save this order". */
+    private fun orderFailure(error: Throwable): String = localizer?.errorMessage(error, "order.failed") ?: source.errorMessage(error)
 
     /**
      * Add's "Add without a number" (the web's `onKeepOrder`): the account keeps an order named by the trimmed `label`,
@@ -2061,8 +2183,17 @@ internal class DeliveriesState(
         val asked = renamingParcel?.takeIf { it.id == request.parcelId }
         renaming = null
         renamingParcel = null
-        val label = parcelName(renameText)
         val pageId = request.pageId
+        val order = shownOrder(pageId)
+        if (pageId != null && order != null) {
+            // An order's name: 1 to 80 characters, its note kept.
+            val name = renameText.trim().take(ORDER_NAME_LENGTH)
+            val owner = source.session.value.ordersOwner
+            if (name.isEmpty() || name == order.label || owner == null) return
+            source.pageWork.run(pageId, source.scope, ::orderFailure) { source.parcelOrders.change(owner, order.id, name, order.note) }
+            return
+        }
+        val label = parcelName(renameText)
         if (pageId != null) {
             val parcel = menuParcel(pageId) ?: return
             workOnPage(pageId) { source.rename(parcel, label) }

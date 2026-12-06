@@ -4,9 +4,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -36,9 +38,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The list's waits for shops that haven't shipped yet (the web's `ShopWaitCards`): a card each after the cards on
- * their way, read as the list opens, comes back to the foreground, checks every parcel and every 10 minutes; Stop
- * waiting takes one away at once, and one that goes by itself reads the parcels again.
+ * The list's waits for shops that haven't shipped yet: a parcel's card each, in the platform's colours, after the cards
+ * on their way, read as the list opens, comes back to the foreground, checks every parcel and every 10 minutes. Pressed,
+ * its page, whose Stop waiting takes it away at once and closes the page; one that goes by itself reads the parcels
+ * again.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -80,15 +83,36 @@ class ShopWaitCardsTest {
 
     private fun keys(): List<String> = deliveries.itemKeys.map { it.toString() }
 
-    private fun reads() = client.requests.count { it == "list" }
+    private fun lists() = client.requests.count { it == "list" }
 
     private fun scrollTo(wait: ShopWait) {
         compose.onNodeWithTag(PARCEL_LIST).performScrollToKey(key(wait))
         compose.waitForIdle()
     }
 
-    private fun words(): List<String> =
-        compose.onNodeWithTag(SHOP_WAIT_CARD).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text }
+    private fun reads(): String? =
+        compose.onNodeWithTag(SHOP_WAIT_CARD).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
+
+    private fun says(words: String): Boolean = compose.onAllNodes(hasText(words), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    private fun settle() {
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    /** The wait's page, opened from its card. */
+    private fun openPage(wait: ShopWait) {
+        scrollTo(wait)
+        compose.onNodeWithTag(SHOP_WAIT_CARD).performClick()
+        settle()
+    }
+
+    /** Stop waiting, from the wait's page. */
+    private fun stop(wait: ShopWait) {
+        openPage(wait)
+        compose.onNodeWithTag(SHOP_WAIT_PAGE_STOP).performClick()
+        settle()
+    }
 
     @Test
     fun theWaitStandsAfterTheCardsOnTheirWay() {
@@ -100,33 +124,45 @@ class ShopWaitCardsTest {
         assertEquals(keys.toString(), 2, onTheWay.size)
         assertTrue(keys.toString(), onTheWay.all { it < wait })
         assertTrue(keys.toString(), keys.indexOf("section-Delivered") > wait)
-        assertEquals(1, reads())
+        assertEquals(1, lists())
     }
 
     @Test
-    fun theCardReadsAsOneWithItsButtonOnItsOwn() {
+    fun theCardReadsAsOneButtonThatOpensTheWaitsPage() {
         show()
         scrollTo(coat)
-        assertEquals(
-            listOf("Example Shop via parcelLab", "Wool coat", "Waiting for Example Shop to ship", "Peek checks every few hours until Wed 11 Nov"),
-            words(),
-        )
-        compose.onNodeWithTag(SHOP_WAIT_CARD).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
-        compose.onNodeWithTag(SHOP_WAIT_BUTTON)
+        assertEquals("parcelLab, Wool coat, Waiting for Example Shop to ship", reads())
+        compose.onNodeWithTag(SHOP_WAIT_CARD)
             .assertHasClickAction()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
-        assertEquals(listOf("Stop waiting"), compose.onNodeWithTag(SHOP_WAIT_BUTTON).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
+        assertFalse(says("Peek checks every few hours until Wed 11 Nov"))
+        assertFalse(says("Stop waiting"))
+
+        compose.onNodeWithTag(SHOP_WAIT_CARD).performClick()
+        settle()
+        assertEquals(coat.id, deliveries.navigator.navigation.shown)
+        assertTrue(says("From Example Shop"))
+        assertTrue(says("Peek checks every few hours until Wed 11 Nov"))
+        assertEquals(listOf("Stop waiting"), compose.onNodeWithTag(SHOP_WAIT_PAGE_STOP).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
+
+        // The ••• menu holds Stop waiting alone.
+        compose.onNodeWithTag(PAGE_MENU_BUTTON).performClick()
+        settle()
+        assertTrue(compose.onAllNodesWithTag(SHOP_WAIT_MENU_STOP).fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithTag(SHOP_WAIT_MENU_STOP).performClick()
+        settle()
+        assertFalse(key(coat) in keys())
+        assertTrue(deliveries.navigator.navigation.shown != coat.id)
     }
 
     @Test
     fun anExpiredWaitSaysSoAndOffersRemove() {
         show(waits = listOf(ShopWaitFixtures.expired))
         scrollTo(ShopWaitFixtures.expired)
-        assertEquals(
-            listOf("Example Shop via parcelLab", "Boots", "Example Shop named no parcel in 14 days", "Peek stopped checking. Add the tracking number when the shop sends it."),
-            words(),
-        )
-        assertEquals(listOf("Remove"), compose.onNodeWithTag(SHOP_WAIT_BUTTON).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
+        assertEquals("parcelLab, Boots, Example Shop named no parcel in 14 days", reads())
+        openPage(ShopWaitFixtures.expired)
+        assertTrue(says("Peek stopped checking. Add the tracking number when the shop sends it."))
+        assertEquals(listOf("Remove"), compose.onNodeWithTag(SHOP_WAIT_PAGE_STOP).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
     }
 
     @Test
@@ -137,8 +173,7 @@ class ShopWaitCardsTest {
         assertTrue(compose.onAllNodesWithTag(EMPTY_SAMPLE).fetchSemanticsNodes().isEmpty())
 
         // Once the reader stops waiting, the empty list is back.
-        compose.onNodeWithTag(SHOP_WAIT_BUTTON).performClick()
-        compose.waitForIdle()
+        stop(coat)
         assertTrue(keys().toString(), "empty" in keys())
         assertFalse(keys().toString(), key(coat) in keys())
     }
@@ -157,11 +192,10 @@ class ShopWaitCardsTest {
         val demo = demoShopWait(CAPTURED)
         assertEquals(DEMO_SHOP_WAIT_ID, demo.id)
         scrollTo(demo)
-        assertEquals(listOf("H&M via parcelLab", "Wool coat", "Waiting for H&M to ship", "Peek checks every few hours until Wed 11 Nov"), words())
+        assertEquals("parcelLab, Wool coat, Waiting for H&M to ship", reads())
 
         // Stopping in the demo asks no server.
-        compose.onNodeWithTag(SHOP_WAIT_BUTTON).performClick()
-        compose.waitForIdle()
+        stop(demo)
         assertFalse(key(demo) in keys())
         assertEquals(emptyList<String>(), client.requests)
     }
@@ -176,11 +210,9 @@ class ShopWaitCardsTest {
     @Test
     fun stopWaitingTakesTheCardAwayAtOnce() {
         show()
-        scrollTo(coat)
         val reloads = source.reloads
         client.removing = CompletableDeferred()
-        compose.onNodeWithTag(SHOP_WAIT_BUTTON).performClick()
-        compose.waitForIdle()
+        stop(coat)
         assertFalse(key(coat) in keys())
         assertEquals(listOf("list", "remove ${coat.id}"), client.requests)
 
@@ -194,11 +226,9 @@ class ShopWaitCardsTest {
     @Test
     fun aFailedRemovalBringsTheWaitBackAndReadsAgain() {
         show()
-        scrollTo(coat)
         client.removing = CompletableDeferred()
         client.removeFailure = DeliveryApiError.ServiceFailed(502)
-        compose.onNodeWithTag(SHOP_WAIT_BUTTON).performClick()
-        compose.waitForIdle()
+        stop(coat)
         assertFalse(key(coat) in keys())
 
         compose.runOnUiThread { client.removing?.complete(Unit) }
@@ -210,25 +240,25 @@ class ShopWaitCardsTest {
     @Test
     fun theWaitsAreReadAgainWhileTheListShows() {
         show()
-        assertEquals(1, reads())
+        assertEquals(1, lists())
 
         // Every 10 minutes.
         compose.mainClock.advanceTimeBy(10 * 60_000L)
         compose.waitForIdle()
-        assertEquals(2, reads())
+        assertEquals(2, lists())
 
         // As a check of every parcel starts.
         compose.runOnUiThread { source.refreshing.value = true }
         compose.waitForIdle()
         compose.runOnUiThread { source.refreshing.value = false }
         compose.waitForIdle()
-        assertEquals(3, reads())
+        assertEquals(3, lists())
 
         // Back in the foreground.
         compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
-        assertEquals(4, reads())
+        assertEquals(4, lists())
     }
 
     @Test

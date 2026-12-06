@@ -662,6 +662,53 @@ private fun MenuItemRow(
     }
 }
 
+/**
+ * A row of a menu that holds no parcel's items (an order's, a shop wait's), drawn as [MenuItemRow] draws one: [symbol]
+ * and [title], in [ink] where it is given (the destructive red), else the menu's vibrant label.
+ */
+@Composable
+internal fun PlainMenuRow(title: String, symbol: String, tag: String, onClick: () -> Unit, ink: Color? = null, modifier: Modifier = Modifier) {
+    val type = PeekTheme.type
+    val colors = PeekTheme.colors
+    val shown = ink ?: colors.label.copy(alpha = 0.8f)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = ROW_HEIGHT)
+            .testTag(tag)
+            .clickable(interactionSource = null, indication = PlainPress) { onClick() }
+            .clearAndSetSemantics {
+                contentDescription = title
+                role = Role.Button
+                onClick {
+                    onClick()
+                    true
+                }
+            }
+            .padding(start = ROW_START, end = ROW_END, top = ROW_PADDING, bottom = ROW_PADDING),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(type.menuSymbolColumn()), contentAlignment = Alignment.Center) {
+            PeekSymbol(symbol, font = type.body, tint = shown)
+        }
+        Spacer(Modifier.width(SYMBOL_GAP))
+        Text(title, Modifier.weight(1f), color = shown, style = menuFont())
+    }
+}
+
+/** The width of a menu of [PlainMenuRow]s, as [parcelMenuWidth] gives a parcel's. */
+@Composable
+internal fun plainMenuWidth(titles: List<String>, room: Float): Float {
+    val density = LocalDensity.current
+    val narrow = with(density) { MENU_WIDTH.toPx() }
+    if (!PeekTheme.dynamicTypeSize.isAccessibilitySize) return narrow
+    val font = menuFont()
+    val measurer = rememberTextMeasurer()
+    val widest = titles.maxOfOrNull { measurer.measure(it, font, maxLines = 1, softWrap = false).size.width } ?: 0
+    val chrome = with(density) { (ROW_START + PeekTheme.type.menuSymbolColumn() + SYMBOL_GAP + ROW_END).toPx() }
+    return (widest + chrome).coerceIn(narrow, max(narrow, room))
+}
+
 /** A row's words: the body's size, its lines SF's line apart as UIKit sets a title's (20 at Large), not its leading (22). */
 @Composable
 private fun menuFont(): TextStyle = PeekTheme.type.let { it.fixed(IosTextStyle.Body.pointSize(it.size)).sfLines() }
@@ -964,7 +1011,7 @@ private fun RenameAlert(state: DeliveriesState, request: RenameRequest) {
         heading.request()
     }
     BackHandler(onBack = state::cancelRename)
-    val title = localizer.text("detail.editTitle")
+    val title = localizer.text(if (state.shownOrder(request.parcelId) != null) "order.rename" else "detail.editTitle")
     val font = type.body
     val bars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     val keyboard = WindowInsets.ime

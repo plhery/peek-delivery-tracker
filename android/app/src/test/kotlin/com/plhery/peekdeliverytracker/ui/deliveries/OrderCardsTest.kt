@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -20,6 +21,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -39,10 +41,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Orders without a tracking number yet (the web's `OrderCards` and its use in `AddParcelSheet`): a calm card each after
- * the cards on their way, read with the list; Edit in place, Remove, and Add tracking number, which gives the order its
- * number through Add. Add keeps an order by its name alone for an account ("Add without a number"), and asks for a
- * number or a name when given neither. Guests and the demo get none of it.
+ * Orders without a tracking number yet: a parcel's card each, in no carrier's colours, after the cards on their way;
+ * pressed, the order's page, whose number field adds the number at once where Add would save it as it stands and opens
+ * Add with it otherwise; its ••• renames, writes the note and removes. Add keeps an order by its name alone for an
+ * account, both fields optional and the button "Add parcel". Guests and the demo get none of it.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -102,7 +104,25 @@ class OrderCardsTest {
         compose.waitForIdle()
     }
 
-    private fun words(): List<String> = node(ORDER_CARD).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text }
+    private fun reads(tag: String = ORDER_CARD): String? =
+        compose.onAllNodesWithTag(tag)[0].fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
+
+    private fun shown(): UUID? = deliveries.navigator.navigation.shown
+
+    private fun openPage(order: ParcelOrder = shoes) {
+        scrollTo(order)
+        compose.onAllNodesWithTag(ORDER_CARD)[0].performClick()
+        settle()
+    }
+
+    private fun menu(item: String) {
+        node(PAGE_MENU_BUTTON).performClick()
+        settle()
+        node(item).performClick()
+        settle()
+    }
+
+    private fun says(words: String): Boolean = compose.onAllNodes(hasText(words), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     private fun buttonReads(words: String): Boolean =
         compose.onAllNodes(hasText(words) and hasAnyAncestor(hasTestTag(ADD_SAVE)), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -117,7 +137,7 @@ class OrderCardsTest {
     // The list
 
     @Test
-    fun theOrderStandsAfterTheCardsOnTheirWayAndReadsAsOne() {
+    fun theOrderStandsAfterTheCardsOnTheirWayAndReadsItsNameThenItsStatus() {
         show()
         val keys = keys()
         val order = keys.indexOf(key(shoes))
@@ -127,9 +147,8 @@ class OrderCardsTest {
         assertTrue(keys.toString(), keys.indexOf("section-Delivered") > order)
 
         scrollTo(shoes)
-        assertEquals(listOf("Running shoes", "Size 42, blue", "Waiting for a tracking number"), words())
-        assertTrue(exists(ORDER_EDIT))
-        assertTrue(exists(ORDER_ADD_NUMBER))
+        assertEquals("Running shoes, Waiting for a tracking number", reads())
+        assertEquals(text("order.addNumber"), reads(ORDER_ADD_NUMBER))
         assertEquals(listOf("list"), client.requests)
     }
 
@@ -161,99 +180,168 @@ class OrderCardsTest {
         assertEquals(emptyList<String>(), client.requests)
     }
 
-    // Edit
+    // The order's page
 
     @Test
-    fun editRenamesTheOrderAndSetsItsNoteInPlace() {
+    fun theCardOpensTheOrdersPage() {
         show()
-        scrollTo(shoes)
-        node(ORDER_EDIT).performClick()
-        settle()
-        node(ORDER_NAME_FIELD).performTextReplacement("  Trail shoes ")
-        node(ORDER_NOTE_FIELD).performTextReplacement("")
-        node(ORDER_SAVE).assertIsEnabled().performClick()
-        settle()
-
-        assertEquals("change ${shoes.id} Trail shoes ", client.requests.last())
-        assertFalse(exists(ORDER_NAME_FIELD))
-        assertEquals(listOf("Trail shoes", "Waiting for a tracking number"), words())
+        openPage()
+        assertEquals(shoes.id, shown())
+        compose.onNode(hasText("Running shoes") and hasTestTag(PAGE_NAME), useUnmergedTree = true).assertExists()
+        assertTrue(says(text("order.status")))
+        assertTrue(says(text("detail.trackingNumber")))
+        assertTrue(says("Size 42, blue"))
+        assertTrue(says(localizer.text("order.added", mapOf("date" to "Wed 28 Oct"))))
+        assertTrue(exists(ORDER_PAGE_PASTE))
+        assertFalse(exists(PAGE_BELL))
+        assertFalse(exists(PAGE_SHARE))
+        assertFalse(exists(PAGE_GLOBE))
+        assertEquals(text("order.actions"), reads(PAGE_MENU_BUTTON))
     }
 
     @Test
-    fun aNameIsNeededAndARefusalStaysOnTheCard() {
-        show()
-        scrollTo(shoes)
-        node(ORDER_EDIT).performClick()
-        settle()
-        node(ORDER_NAME_FIELD).performTextReplacement("   ")
-        node(ORDER_SAVE).assertIsNotEnabled()
-
-        node(ORDER_NAME_FIELD).performTextReplacement("Trail shoes")
-        client.changeFailure = IllegalStateException("offline")
-        node(ORDER_SAVE).performClick()
-        settle()
-        assertTrue(exists(ORDER_ERROR))
-        compose.onNode(hasText(text("order.failed"))).assertExists()
-        assertTrue(exists(ORDER_NAME_FIELD))
-
-        // Cancel leaves the order as it was.
-        node(ORDER_CANCEL).performClick()
-        settle()
-        assertEquals(listOf("Running shoes", "Size 42, blue", "Waiting for a tracking number"), words())
-    }
-
-    @Test
-    fun removeTakesTheOrderAwayAtOnce() {
-        show(orders = listOf(shoes, lamp))
-        scrollTo(shoes)
-        compose.onAllNodesWithTag(ORDER_EDIT)[0].performClick()
-        settle()
-        node(ORDER_REMOVE).performClick()
-        settle()
-
-        assertFalse(keys().toString(), key(shoes) in keys())
-        assertTrue(keys().toString(), key(lamp) in keys())
-        assertTrue(client.requests.contains("remove ${shoes.id}"))
-    }
-
-    // Add tracking number
-
-    @Test
-    fun addTrackingNumberGivesTheOrderItsNumberAndItsCardGoes() {
+    fun addNumberOpensThePageWithTheFieldFocused() {
         show()
         scrollTo(shoes)
         node(ORDER_ADD_NUMBER).performClick()
         settle()
+        assertEquals(shoes.id, shown())
+        node(ORDER_PAGE_NUMBER).assertIsFocused()
+    }
 
-        assertEquals(text("order.addNumber"), title())
-        assertEquals("Running shoes", node(ADD_NAME).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
-        assertFalse(compose.onAllNodes(hasText(text("order.hint")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        node(ADD_TRACKING).performTextReplacement("1Z999AA10123456784")
+    @Test
+    fun aNumberAddSavesAsItStandsGoesStraightToTheOrder() {
+        show()
+        openPage()
+        node(ORDER_PAGE_NUMBER).performTextReplacement("1Z999AA10123456784")
         settle()
-        assertTrue(buttonReads(text("order.addNumber")))
-        node(ADD_SAVE).assertIsEnabled().performClick()
+        node(ORDER_PAGE_ADD).performClick()
         settle()
 
         val addition = source.additions.single()
         assertEquals(shoes.id, addition.order)
         assertEquals("Running shoes", addition.label)
         assertNull(deliveries.addition)
+        assertTrue(shown() != shoes.id)
         assertFalse(keys().toString(), key(shoes) in keys())
     }
 
-    // Add without a number
+    @Test
+    fun textAddCannotSaveAsItStandsOpensAddForTheOrder() {
+        show()
+        openPage()
+        node(ORDER_PAGE_NUMBER).performTextReplacement("parcel soon")
+        settle()
+        node(ORDER_PAGE_ADD).performClick()
+        settle()
+
+        assertEquals(emptyList<FakeDeliveries.AdditionRequest>(), source.additions)
+        assertEquals(shoes.id, deliveries.addition?.order)
+        assertEquals(text("order.addNumber"), title())
+        assertEquals("parcel soon", node(ADD_TRACKING).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
+        assertEquals("Running shoes", node(ADD_NAME).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
+        assertFalse(exists(ADD_TRACKING_OPTIONAL))
+
+        node(ADD_TRACKING).performTextReplacement("1Z999AA10123456784")
+        settle()
+        assertTrue(buttonReads(text("order.addNumber")))
+        node(ADD_SAVE).assertIsEnabled().performClick()
+        settle()
+        assertEquals(shoes.id, source.additions.single().order)
+        assertNull(deliveries.addition)
+        assertFalse(keys().toString(), key(shoes) in keys())
+    }
 
     @Test
-    fun aNameAloneKeepsAnOrderThatTheListShows() {
+    fun aRefusalIsSaidUnderTheFieldAndTheOrderStays() {
+        show()
+        openPage()
+        source.failure = DeliveryApiError.DuplicateTracking(UUID(0, 9))
+        node(ORDER_PAGE_NUMBER).performTextReplacement("1Z999AA10123456784")
+        node(ORDER_PAGE_ADD).performClick()
+        settle()
+        assertEquals(shoes.id, shown())
+        assertTrue(exists(ORDER_PAGE_FAILURE))
+        assertTrue(says(text("add.alreadyExists")))
+        assertTrue(key(shoes) in keys())
+    }
+
+    @Test
+    fun pasteFillsTheFieldAndAFailedOneSaysSo() {
+        show()
+        openPage()
+        deliveries.readClipboard = { null }
+        node(ORDER_PAGE_PASTE).performClick()
+        settle()
+        assertTrue(says(text("add.pasteFailed")))
+
+        deliveries.readClipboard = { " 1Z999AA10123456784 " }
+        node(ORDER_PAGE_PASTE).performClick()
+        settle()
+        assertFalse(says(text("add.pasteFailed")))
+        assertEquals("1Z999AA10123456784", node(ORDER_PAGE_NUMBER).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text)
+        assertTrue(exists(ORDER_PAGE_ADD))
+    }
+
+    @Test
+    fun theMenuRenamesTheOrder() {
+        show()
+        openPage()
+        menu(ORDER_MENU_RENAME)
+        assertTrue(says(text("order.rename")))
+        node(RENAME_FIELD).performTextReplacement("  Trail shoes ")
+        node(RENAME_SAVE).performClick()
+        settle()
+        assertEquals("change ${shoes.id} Trail shoes Size 42, blue", client.requests.last())
+        compose.onNode(hasText("Trail shoes") and hasTestTag(PAGE_NAME), useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun theMenuWritesTheNote() {
+        show(orders = listOf(lamp))
+        openPage(lamp)
+        assertFalse(exists(PARCEL_NOTE_CARD))
+        node(PAGE_MENU_BUTTON).performClick()
+        settle()
+        assertTrue(says(text("note.add")))
+        node(ORDER_MENU_NOTE).performClick()
+        settle()
+        node(ORDER_NOTE_FIELD).performTextReplacement("Order 4471, size M")
+        node(ORDER_NOTE_SAVE).performClick()
+        settle()
+        assertEquals("change ${lamp.id} Desk lamp Order 4471, size M", client.requests.last())
+        assertFalse(exists(ORDER_NOTE_FIELD))
+        assertTrue(says("Order 4471, size M"))
+    }
+
+    @Test
+    fun removeFromMyListTakesTheOrderAwayAndClosesThePage() {
+        show(orders = listOf(shoes, lamp))
+        openPage()
+        menu(ORDER_MENU_REMOVE)
+        assertTrue(shown() != shoes.id)
+        assertFalse(keys().toString(), key(shoes) in keys())
+        assertTrue(keys().toString(), key(lamp) in keys())
+        assertTrue(client.requests.contains("remove ${shoes.id}"))
+    }
+
+    // Add: both fields optional
+
+    @Test
+    fun aNameAloneKeepsAnOrderUnderAddParcel() {
         show(orders = emptyList())
         openAdd()
         assertEquals(text("add.title"), title())
-        compose.onNode(hasText(text("order.hint")), useUnmergedTree = true).assertExists()
-        node(ADD_SAVE).assertIsEnabled()
+        assertTrue(exists(ADD_TRACKING_OPTIONAL))
+        assertFalse(says(text("order.hint")))
+        node(ADD_SAVE).assertIsNotEnabled()
+        assertTrue(buttonReads(text("app.addParcel")))
 
         node(ADD_NAME).performTextReplacement("  Desk lamp ")
         settle()
-        assertTrue(buttonReads(text("order.keep")))
+        node(ADD_SAVE).assertIsEnabled()
+        assertTrue(buttonReads(text("app.addParcel")))
+        assertFalse(buttonReads(text("order.keep")))
         node(ADD_SAVE).performClick()
         settle()
 
@@ -264,19 +352,17 @@ class OrderCardsTest {
     }
 
     @Test
-    fun neitherANumberNorANameAsksForOne() {
+    fun neitherANumberNorANameLeavesAddOffAndSilent() {
         show(orders = emptyList())
         openAdd()
-        node(ADD_SAVE).performClick()
+        node(ADD_SAVE).assertIsNotEnabled().performClick()
         settle()
-        compose.onNode(hasText(text("order.needsName")), useUnmergedTree = true).assertExists()
+        assertFalse(says(text("order.needsName")))
         assertTrue(client.requests.none { it.startsWith("keep") })
 
-        // A number typed answers it, and brings Add back as it was.
         node(ADD_TRACKING).performTextReplacement("1Z999AA10123456784")
         settle()
-        assertFalse(compose.onAllNodes(hasText(text("order.needsName")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        assertFalse(compose.onAllNodes(hasText(text("order.hint")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        node(ADD_SAVE).assertIsEnabled()
         assertTrue(buttonReads(text("app.addParcel")))
     }
 
@@ -290,19 +376,18 @@ class OrderCardsTest {
         node(ADD_SAVE).performClick()
         settle()
         assertTrue(exists(ADD_ERROR))
-        compose.onNode(hasText(text("order.failed")), useUnmergedTree = true).assertExists()
+        assertTrue(says(text("order.failed")))
         assertTrue(exists(ADD_PARCEL))
-        assertTrue(buttonReads(text("order.keep")))
+        assertTrue(buttonReads(text("app.addParcel")))
     }
 
     @Test
     fun aGuestsAddStillNeedsANumber() {
         show(session = AuthenticationState.Welcome, orders = emptyList())
         openAdd()
-        assertFalse(compose.onAllNodes(hasText(text("order.hint")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        assertFalse(exists(ADD_TRACKING_OPTIONAL))
         node(ADD_NAME).performTextReplacement("Desk lamp")
         settle()
-        assertFalse(buttonReads(text("order.keep")))
         node(ADD_SAVE).assertIsNotEnabled()
     }
 }

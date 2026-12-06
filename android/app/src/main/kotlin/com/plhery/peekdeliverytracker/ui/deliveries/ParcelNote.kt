@@ -764,7 +764,7 @@ private fun EmailNoteButton(title: String, tag: String, enabled: Boolean, action
  * then More, which shows them all and becomes Less. TalkBack hears More as "note.moreLabel".
  */
 @Composable
-private fun NoteText(text: String) {
+internal fun NoteText(text: String) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -925,8 +925,13 @@ internal fun noteMarkSymbol(parcel: Parcel): String? = when {
  * word by a no-break space so that it never wraps alone. TalkBack hears "has a note" in the card's label instead.
  */
 @Composable
-internal fun noteMarked(name: String, parcel: Parcel): Pair<AnnotatedString, Map<String, InlineTextContent>> {
-    val symbol = noteMarkSymbol(parcel) ?: return AnnotatedString(name) to emptyMap()
+internal fun noteMarked(name: String, parcel: Parcel): Pair<AnnotatedString, Map<String, InlineTextContent>> =
+    noteMarked(name, noteMarkSymbol(parcel))
+
+/** A name with the note mark [symbol] after it, as a parcel's card has it; the name alone without one. */
+@Composable
+internal fun noteMarked(name: String, symbol: String?): Pair<AnnotatedString, Map<String, InlineTextContent>> {
+    if (symbol == null) return AnnotatedString(name) to emptyMap()
     val colors = PeekTheme.colors
     val font = PeekTheme.type.footnote
     val text = remember(name) {
@@ -1693,7 +1698,7 @@ private fun ViewerAction(title: String, symbol: String, action: () -> Unit) {
     }
 }
 
-private val NOTE_CARD_RADIUS = 18.dp
+internal val NOTE_CARD_RADIUS = 18.dp
 private val CARD_TILE = 56.dp
 private val SHEET_TILE = 72.dp
 private val NOTE_SHEET_WIDTH = 560.dp

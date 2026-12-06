@@ -243,15 +243,16 @@ class TalkBackScreensTest {
             listOf(
                 "Add a parcel [heading]",
                 "Close [button]",
+                // An account can keep an order by its name alone: both fields are optional, and the button is off
+                // while both are empty.
                 "Tracking number or link",
+                "Optional",
                 "Paste [button]",
                 "Tracking number or link, Paste a number, link or message [edit box]",
                 "Name",
                 "Optional",
                 "Name, Coffee beans, new shoes… [edit box]",
-                // An account can keep an order by its name alone: the button is on before a number comes.
-                "No tracking number yet? Give it a name and add the number when the shop sends it.",
-                "Add parcel [button]",
+                "Add parcel [button, unavailable]",
             ),
         )
     }

@@ -1016,11 +1016,58 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 101,
+      "title": "Provider calls by purpose, hourly",
+      "description": "Lookups sent to the universal providers per hour, from Prometheus, by why they were sent: to name a number's carrier before one is filed (the preflight of the Add sheet and of a carrier check), or to follow a parcel. The counters restart with each deploy. Whatever the carrier filter.",
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "gridPos": {"x": 0, "y": 49, "w": 24, "h": 8},
+      "interval": "1h",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "refId": "A",
+          "expr": "sum by (purpose) (increase(carrier_lookup_total{carrier=~\".*[A-Z].*\"}[1h]))",
+          "legendFormat": "{{purpose}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "barAlignment": -1,
+            "stacking": {"mode": "normal", "group": "A"}
+          },
+          "color": {"mode": "fixed", "fixedColor": "#3987e5"}
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "recognition"},
+            "properties": [{"id": "displayName", "value": "Naming the carrier"}, {"id": "color", "value": {"mode": "fixed", "fixedColor": "#c98500"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "tracking"},
+            "properties": [{"id": "displayName", "value": "Following a parcel"}]
+          }
+        ]
+      },
+      "options": {"legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
       "type": "row",
       "id": 91,
       "title": "Carriers to fix",
       "collapsed": false,
-      "gridPos": {"x": 0, "y": 49, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 57, "w": 24, "h": 1},
       "panels": []
     },
     {
@@ -1029,7 +1076,7 @@
       "title": "Where the gap is",
       "description": "Unfinished parcels with a scan whose latest answer came from a universal provider, and followed ones that went 24 h without an answer or whose checks fail, counted now: by the carrier that could take them, why it does not, and the lane where the fix belongs. Carriers with the most come first; Cumulative is the share of all such parcels that the carriers up to this rank hold.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 50, "w": 16, "h": 14},
+      "gridPos": {"x": 0, "y": 58, "w": 16, "h": 14},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1098,7 +1145,7 @@
       "title": "Gap held by the top carriers",
       "description": "Unfinished parcels with a scan whose latest answer came from a universal provider, and followed ones that went 24 h without an answer or whose checks fail, counted now; and the share of them the 5, 10 and 20 carriers with the most hold. A high share means fixing a few carriers closes most of the gap.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 16, "y": 50, "w": 8, "h": 5},
+      "gridPos": {"x": 16, "y": 58, "w": 8, "h": 5},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1143,7 +1190,7 @@
       "title": "Refreshes served by a universal provider",
       "description": "Per configured carrier, in the time range. A carrier with its own adapter should stay near zero: every point above it is a direct failure followed by the router's cooldown. Universal-only carriers, such as unknown, read 100%.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 16, "y": 55, "w": 8, "h": 9},
+      "gridPos": {"x": 16, "y": 63, "w": 8, "h": 9},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1209,7 +1256,7 @@
       "id": 45,
       "title": "Tracking quality",
       "collapsed": false,
-      "gridPos": {"x": 0, "y": 64, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 72, "w": 24, "h": 1},
       "panels": []
     },
     {
@@ -1218,7 +1265,7 @@
       "title": "Readers who say it's right, 7 days",
       "description": "At each UTC day's end: the share of readers' answers in the 7 days before that say the parcel is right. Few answers make the share swing; the next panel counts them.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 65, "w": 8, "h": 7},
+      "gridPos": {"x": 0, "y": 73, "w": 8, "h": 7},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1258,7 +1305,7 @@
       "title": "Readers' answers, 7 days",
       "description": "At each UTC day's end: how many readers answered whether their parcel was right in the 7 days before, and apart, how many said it hasn't come (\"Not received\"), which the share of right answers leaves out.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 8, "y": 65, "w": 8, "h": 7},
+      "gridPos": {"x": 8, "y": 73, "w": 8, "h": 7},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1308,7 +1355,7 @@
       "title": "Checks with an anomaly",
       "description": "Share of the checks each UTC day that carry at least one anomaly code, out of those that ended updated, unchanged, waiting, error or abandoned. The Sync anomalies table below names the codes.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 16, "y": 65, "w": 8, "h": 7},
+      "gridPos": {"x": 16, "y": 73, "w": 8, "h": 7},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1347,7 +1394,7 @@
       "title": "Scans no map read",
       "description": "Of the scans stored each UTC day that record where their stage came from: the share no carrier map or wording rule read (Unmapped), and the share a wording rule read instead of a carrier map.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 72, "w": 8, "h": 7},
+      "gridPos": {"x": 0, "y": 80, "w": 8, "h": 7},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1395,7 +1442,7 @@
       "title": "New unmapped wordings",
       "description": "Status wordings first collected as unmapped each UTC day.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 8, "y": 72, "w": 8, "h": 7},
+      "gridPos": {"x": 8, "y": 80, "w": 8, "h": 7},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1435,7 +1482,7 @@
       "title": "Parcels showing a provider's copy",
       "description": "Parcels being tracked with a scan that show a universal provider's copy of a carrier's scan: the same stage at the same second, or the same wording a whole number of quarter hours up to 14 h away. Counted live only, so days recorded after the fact are empty.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 16, "y": 72, "w": 8, "h": 7},
+      "gridPos": {"x": 16, "y": 80, "w": 8, "h": 7},
       "targets": [
         {
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -1474,7 +1521,7 @@
       "title": "Answers not good, and Peek's to fix, weekly",
       "description": "Each UTC week from Monday, by parcel: of the parcels whose readers judged the page (right, wrong or found elsewhere), those with an answer that wasn't good (wrong or found elsewhere), and those whose answer was closed with the outcome ours, Peek's to fix. An answer has an outcome only once it is closed, and those closed before outcomes were kept have none: the dashed line is the share of the not good answers that have one.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 79, "w": 24, "h": 7},
+      "gridPos": {"x": 0, "y": 87, "w": 24, "h": 7},
       "timeFrom": "90d",
       "targets": [
         {
@@ -1532,7 +1579,7 @@
       "title": "Peek AI estimates right, weekly",
       "description": "Each week from Monday, by the day an estimate was served on the parcel's clock: of Peek AI's estimates of each kind whose outcome is known, the share that was right. An estimate counts once for each parcel and day. It is known once the parcel arrived (its first delivered, pickup or attempt scan) or was checked an hour after the estimate's end with no arrival. \"Not today\" is right when the parcel had not arrived by the end of that day; every other call is right when it had arrived by its end (the hour, or the end of the day it names; \"maybe sooner\" before the carrier's day). A kind shows from 10 known estimates in a week; recent weeks fill in as parcels arrive. The definition is in supabase/migrations/20261206000000_peek_ai_estimates.sql.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 86, "w": 24, "h": 8},
+      "gridPos": {"x": 0, "y": 94, "w": 24, "h": 8},
       "timeFrom": "90d",
       "targets": [
         {
@@ -1572,7 +1619,7 @@
       "id": 49,
       "title": "Scrapers at a glance",
       "collapsed": false,
-      "gridPos": {"x": 0, "y": 94, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 102, "w": 24, "h": 1},
       "panels": []
     },
     {
@@ -1581,7 +1628,7 @@
       "title": "Lookups",
       "description": "Carrier and provider lookups in the time range.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 0, "y": 95, "w": 4, "h": 4},
+      "gridPos": {"x": 0, "y": 103, "w": 4, "h": 4},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1616,7 +1663,7 @@
       "title": "Lookups lost",
       "description": "Share of lookups that failed after every step. Answers about the number (not found, no history yet, missing or invalid input) are not failures.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 4, "y": 95, "w": 4, "h": 4},
+      "gridPos": {"x": 4, "y": 103, "w": 4, "h": 4},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1658,7 +1705,7 @@
       "title": "Fallbacks",
       "description": "Recovery steps run after an earlier step failed.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 8, "y": 95, "w": 4, "h": 4},
+      "gridPos": {"x": 8, "y": 103, "w": 4, "h": 4},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1693,7 +1740,7 @@
       "title": "Refreshes",
       "description": "Parcel refreshes in the time range, whoever served them.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 12, "y": 95, "w": 4, "h": 4},
+      "gridPos": {"x": 12, "y": 103, "w": 4, "h": 4},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1728,7 +1775,7 @@
       "title": "Refresh errors",
       "description": "Share of refreshes that ended in error.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 16, "y": 95, "w": 4, "h": 4},
+      "gridPos": {"x": 16, "y": 103, "w": 4, "h": 4},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1770,7 +1817,7 @@
       "title": "Unmapped statuses",
       "description": "Share of persisted events whose stage neither the carrier's map nor the wording classifier decided.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 20, "y": 95, "w": 4, "h": 4},
+      "gridPos": {"x": 20, "y": 103, "w": 4, "h": 4},
       "targets": [
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -1811,7 +1858,7 @@
       "id": 17,
       "title": "Refreshes",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 99, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 107, "w": 24, "h": 1},
       "panels": [
         {
           "type": "timeseries",
@@ -1819,7 +1866,7 @@
           "title": "Answered directly, hourly",
           "description": "Each hour, from Prometheus: the share of answered refreshes that a carrier's adapter served. Hourly, to see a release land; the counters restart with each deploy. The carrier filter applies.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 100, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 108, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -1859,7 +1906,7 @@
           "title": "Refreshes that failed, hourly",
           "description": "Each hour, from Prometheus: the share of refreshes that ended in error. Hourly, to see a release land; the counters restart with each deploy. The carrier filter applies.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 100, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 108, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -1898,7 +1945,7 @@
           "title": "Refresh outcomes",
           "description": "Parcel refreshes per hour: updated (a new scan or stage), unchanged, waiting, error or superseded.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 108, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 116, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -1959,7 +2006,7 @@
           "title": "Who served refreshes",
           "description": "Updated and unchanged refreshes per hour by who answered: the carrier's adapter, another carrier's adapter, a universal provider, or nobody.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 108, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 116, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2016,7 +2063,7 @@
           "title": "Scheduled runs that gave way, hourly",
           "description": "Scheduled runs per hour that stopped for an account's or a lookup's check queued ahead of them and were queued again. Routine while lookups are opened and added: the next run checks first the parcels a stopped one left. Whether checks fall behind shows in Longest wait for a check. The carrier filter does not apply; the counters restart with each deploy.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 116, "w": 6, "h": 8},
+          "gridPos": {"x": 0, "y": 124, "w": 6, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2065,7 +2112,7 @@
           "title": "Longest wait for a check",
           "description": "How long the longest-waiting parcel the scheduled run found due had been due when the run started (due), and how long the oldest check queued for the sync worker had waited (queued), by account or lookup. A lookup due for hours is checked late. Unfollowed lookups, which can be days late, have the next panel. The carrier filter does not apply.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 6, "y": 116, "w": 6, "h": 8},
+          "gridPos": {"x": 6, "y": 124, "w": 6, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2102,7 +2149,7 @@
           "title": "Longest wait for an unfollowed lookup",
           "description": "How long the longest-waiting unfollowed lookup the scheduled run found due had been due when the run started. A run takes one only when the followed parcels leave room, so it can be days late. The carrier filter does not apply.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 116, "w": 6, "h": 8},
+          "gridPos": {"x": 12, "y": 124, "w": 6, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2132,7 +2179,7 @@
           "title": "Checks waiting for the sync worker",
           "description": "Parcels the scheduled run found due when it started (due), and checks queued for the sync worker (queued), by account, lookup, the scheduled run or a scraper release's re-check. The carrier filter does not apply.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 18, "y": 116, "w": 6, "h": 8},
+          "gridPos": {"x": 18, "y": 124, "w": 6, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2170,7 +2217,7 @@
           "title": "Silent carriers",
           "description": "Carriers with lookups in the last 7 days and none in the last 48 hours, whatever the time range or carrier filter. Silence isn't success: a carrier with active parcels and no lookups is worth a look.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 124, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 132, "w": 12, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2208,7 +2255,7 @@
       "id": 29,
       "title": "Review signals",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 132, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 140, "w": 24, "h": 1},
       "panels": [
         {
           "type": "table",
@@ -2216,7 +2263,7 @@
           "title": "Routing signals",
           "description": "What checks learnt that the catalog, detection or the adapters could act on, by signal, the parcel's carrier and the carrier the signal is about (uncatalogued: a name a provider gave). Postgres keeps each number in tracking_routing_signals for the hourly review.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 133, "w": 8, "h": 8},
+          "gridPos": {"x": 0, "y": 141, "w": 8, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2250,7 +2297,7 @@
           "title": "Sync anomalies",
           "description": "Suspicious decisions of checks, by carrier and anomaly code. Each stays on its attempt in tracking_sync_attempts; none reaches Sentry.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 8, "y": 133, "w": 8, "h": 8},
+          "gridPos": {"x": 8, "y": 141, "w": 8, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2284,7 +2331,7 @@
           "title": "Health incidents",
           "description": "Refresh, provider and direct-tracking incidents that opened (or still fail six hours on), recovered, or closed with no sample left. Open ones are also Sentry issues; the others are not.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 16, "y": 133, "w": 8, "h": 8},
+          "gridPos": {"x": 16, "y": 141, "w": 8, "h": 8},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2318,7 +2365,7 @@
           "title": "Verification abstentions",
           "description": "Scheduled JD lookups whose browser matcher declined an unreadable puzzle. Counts remain in the database for 24 hours; these are neither successful lookups nor actionable outages. Other failures still alert.",
           "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-          "gridPos": {"x": 0, "y": 141, "w": 24, "h": 8},
+          "gridPos": {"x": 0, "y": 149, "w": 24, "h": 8},
           "targets": [
             {
               "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
@@ -2358,7 +2405,7 @@
       "id": 22,
       "title": "Statuses and detection",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 149, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 157, "w": 24, "h": 1},
       "panels": [
         {
           "type": "table",
@@ -2366,7 +2413,7 @@
           "title": "Status mapping source by carrier",
           "description": "Persisted events in the time range by how their stage was decided: the carrier's map, the wording classifier, or neither. Unmapped events are new wording to review in tracking_status_observations.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 150, "w": 12, "h": 9},
+          "gridPos": {"x": 0, "y": 158, "w": 12, "h": 9},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2456,7 +2503,7 @@
           "title": "Unmapped status share",
           "description": "Share of each carrier's events over the trailing 24 hours that no map or wording decided. Carriers with none are hidden. A rising line is new wording.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 150, "w": 12, "h": 9},
+          "gridPos": {"x": 12, "y": 158, "w": 12, "h": 9},
           "interval": "1h",
           "targets": [
             {
@@ -2494,7 +2541,7 @@
           "title": "Detection confidence",
           "description": "Tracking-number detections served to clients in the time range, by confidence.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 159, "w": 6, "h": 7},
+          "gridPos": {"x": 0, "y": 167, "w": 6, "h": 7},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2528,7 +2575,7 @@
           "title": "Checksum rejections",
           "description": "Parcels a carrier's own lookup confirmed although detection had left that carrier out on a failed check digit, by carrier and rule id. A rule that keeps counting has a wrong check digit.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 6, "y": 159, "w": 6, "h": 7},
+          "gridPos": {"x": 6, "y": 167, "w": 6, "h": 7},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2562,7 +2609,7 @@
           "title": "Provider postcode requests",
           "description": "Whether relaying a provider's postcode request pays off: asked, supplied, then each lookup made with it.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 159, "w": 6, "h": 7},
+          "gridPos": {"x": 12, "y": 167, "w": 6, "h": 7},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2596,7 +2643,7 @@
           "title": "DPD app sessions",
           "description": "DPD app sessions taken up at start, and openings that ended opened or failed, by what began them. Openings by lookup or refused mean lookups waited for one.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 18, "y": 159, "w": 6, "h": 7},
+          "gridPos": {"x": 18, "y": 167, "w": 6, "h": 7},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -2631,7 +2678,7 @@
       "id": 7,
       "title": "Lookups",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 166, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 174, "w": 24, "h": 1},
       "panels": [
         {
           "type": "timeseries",
@@ -2639,7 +2686,7 @@
           "title": "Successful lookups by serving step",
           "description": "Which step produced the result, per hour. A step that never serves can be removed; a direct step that never serves means the direct path is dead.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 167, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 175, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2704,7 +2751,7 @@
           "title": "Lookup outcomes",
           "description": "Every lookup by how it ended, per hour. Recognition, asking a carrier whether it knows a number filed under another carrier or none, is one bar of its own, so not_found counts the parcels filed under the carrier.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 167, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 175, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2812,7 +2859,7 @@
           "title": "Lookups lost after every step",
           "description": "Lookups that failed once every step was used, per hour, excluding answers about the number. Each one benches that adapter for the router's cooldown and sends the parcel to a universal provider.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 175, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 183, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2852,7 +2899,7 @@
           "title": "Lookups saved by a later step",
           "description": "Successful lookups that needed more than one step attempt, per hour. For La Poste, final_step=retry with attempts 2, 3 or 4 is a 403 incident page recovered by the first, second or third retry; an attempts value that never appears is a retry that never helps.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 175, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 183, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2893,7 +2940,7 @@
       "id": 12,
       "title": "Steps",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 183, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 191, "w": 24, "h": 1},
       "panels": [
         {
           "type": "timeseries",
@@ -2901,7 +2948,7 @@
           "title": "Step failures",
           "description": "Failed step attempts by carrier, step, error class and reason, per hour, including those a later step recovered. Answers about the number are left out.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 184, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 192, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2941,7 +2988,7 @@
           "title": "Fallbacks",
           "description": "Recovery steps run after an earlier step failed, per hour, by reason. A rising count with successful lookups means a hidden regression of the direct path.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 184, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 192, "w": 12, "h": 8},
           "interval": "1h",
           "targets": [
             {
@@ -2981,7 +3028,7 @@
           "title": "Step p95 duration",
           "description": "95th percentile of one step attempt's duration over the past hour. Few attempts make it coarse: the histogram's buckets stop at 0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 30, 60 and 120 s.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 192, "w": 15, "h": 9},
+          "gridPos": {"x": 0, "y": 200, "w": 15, "h": 9},
           "interval": "1h",
           "targets": [
             {
@@ -3026,7 +3073,7 @@
           "title": "Direct-path success by carrier",
           "description": "Share of direct step attempts that succeeded in the time range, worst first.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 15, "y": 192, "w": 9, "h": 9},
+          "gridPos": {"x": 15, "y": 200, "w": 9, "h": 9},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -3091,7 +3138,7 @@
       "id": 60,
       "title": "FedEx second browser attempt",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 201, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 209, "w": 24, "h": 1},
       "panels": [
         {
           "type": "stat",
@@ -3099,7 +3146,7 @@
           "title": "FedEx retries",
           "description": "FedEx only, independent of the carrier filter. Completed browser retries after a challenge; first attempts and optional API fallback excluded. Counters start at instrumentation deployment. A recovered history does not measure completeness.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 202, "w": 8, "h": 4},
+          "gridPos": {"x": 0, "y": 210, "w": 8, "h": 4},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -3134,7 +3181,7 @@
           "title": "FedEx successful challenge retries",
           "description": "FedEx only, independent of the carrier filter. Successful browser retries after a challenge; first attempts and optional API fallback excluded. Counters start at instrumentation deployment. Includes status-only replies.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 8, "y": 202, "w": 8, "h": 4},
+          "gridPos": {"x": 8, "y": 210, "w": 8, "h": 4},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -3169,7 +3216,7 @@
           "title": "FedEx retry success rate",
           "description": "FedEx only, independent of the carrier filter. Completed browser retries after a challenge; first attempts and optional API fallback excluded. Counters start at instrumentation deployment. A recovered history does not measure completeness.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 16, "y": 202, "w": 8, "h": 4},
+          "gridPos": {"x": 16, "y": 210, "w": 8, "h": 4},
           "targets": [
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
@@ -3206,7 +3253,7 @@
           "title": "FedEx retries by network route",
           "description": "Same-window comparison of completed FedEx retries. Dated history requires successful parsing; datacenter history also requires verified page and API tunnels. No retries means no rate.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 206, "w": 8, "h": 5},
+          "gridPos": {"x": 0, "y": 214, "w": 8, "h": 5},
           "targets": [
             {
               "refId": "A",
@@ -3243,7 +3290,7 @@
           "title": "FedEx dated-history recovery by route",
           "description": "Same-window comparison of completed FedEx retries. Dated history requires successful parsing; datacenter history also requires verified page and API tunnels. No retries means no rate.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 8, "y": 206, "w": 8, "h": 5},
+          "gridPos": {"x": 8, "y": 214, "w": 8, "h": 5},
           "targets": [
             {
               "refId": "A",
@@ -3280,7 +3327,7 @@
           "title": "FedEx datacenter retries lost in transport",
           "description": "Same-window comparison of completed FedEx retries. Dated history requires successful parsing; datacenter history also requires verified page and API tunnels. No retries means no rate.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 16, "y": 206, "w": 8, "h": 5},
+          "gridPos": {"x": 16, "y": 214, "w": 8, "h": 5},
           "targets": [
             {
               "refId": "A",
@@ -3317,7 +3364,7 @@
           "title": "FedEx retry outcomes by route",
           "description": "Same-window comparison of completed FedEx retries. Dated history requires successful parsing; datacenter history also requires verified page and API tunnels. No retries means no rate.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 211, "w": 16, "h": 5},
+          "gridPos": {"x": 0, "y": 219, "w": 16, "h": 5},
           "targets": [
             {
               "refId": "A",
@@ -3354,7 +3401,7 @@
           "title": "FedEx retry latency p95",
           "description": "Same-window comparison of completed FedEx retries. Dated history requires successful parsing; datacenter history also requires verified page and API tunnels. No retries means no rate.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 16, "y": 211, "w": 8, "h": 5},
+          "gridPos": {"x": 16, "y": 219, "w": 8, "h": 5},
           "targets": [
             {
               "refId": "A",
@@ -3391,7 +3438,7 @@
           "title": "Browser retries by network route",
           "description": "Existing eligible browser retries by selected route. Successful dated history requires identity binding and route proof when configured; compare repeated parcel cohorts with care.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 216, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 224, "w": 12, "h": 8},
           "targets": [
             {
               "refId": "A",
@@ -3427,7 +3474,7 @@
           "title": "Browser dated-history recovery by route",
           "description": "Existing eligible browser retries by selected route. Successful dated history requires identity binding and route proof when configured; compare repeated parcel cohorts with care.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 216, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 224, "w": 12, "h": 8},
           "targets": [
             {
               "refId": "A",
@@ -3464,7 +3511,7 @@
           "title": "Browser retry outcomes by route",
           "description": "Existing eligible browser retries by selected route. Successful dated history requires identity binding and route proof when configured; compare repeated parcel cohorts with care.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 224, "w": 12, "h": 8},
+          "gridPos": {"x": 0, "y": 232, "w": 12, "h": 8},
           "targets": [
             {
               "refId": "A",
@@ -3500,7 +3547,7 @@
           "title": "Browser retry latency p95",
           "description": "Existing eligible browser retries by selected route. Successful dated history requires identity binding and route proof when configured; compare repeated parcel cohorts with care.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 12, "y": 224, "w": 12, "h": 8},
+          "gridPos": {"x": 12, "y": 232, "w": 12, "h": 8},
           "targets": [
             {
               "refId": "A",
@@ -3537,7 +3584,7 @@
           "title": "Browser recovered histories by completeness",
           "description": "Existing eligible browser retries by selected route. Successful dated history requires identity binding and route proof when configured; compare repeated parcel cohorts with care.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 232, "w": 24, "h": 8},
+          "gridPos": {"x": 0, "y": 240, "w": 24, "h": 8},
           "targets": [
             {
               "refId": "A",
@@ -3571,7 +3618,7 @@
           "title": "Browser retry proxy payload bytes",
           "description": "Encrypted tunnel payload observed during attempts, including dependencies. Missing transport replies and idle traffic are excluded; this is not billing usage.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 240, "w": 24, "h": 8},
+          "gridPos": {"x": 0, "y": 248, "w": 24, "h": 8},
           "targets": [
             {
               "refId": "A",
@@ -3608,7 +3655,7 @@
       "id": 96,
       "title": "Proxy traffic",
       "collapsed": true,
-      "gridPos": {"x": 0, "y": 202, "w": 24, "h": 1},
+      "gridPos": {"x": 0, "y": 210, "w": 24, "h": 1},
       "panels": [
         {
           "type": "stat",
@@ -3616,7 +3663,7 @@
           "title": "Proxy traffic in the last 24 hours",
           "description": "Every tunnel of the tracking proxy routes, both ways, and residential browser reads. Australia Post's browser reads through its residential proxy are left out; its daily share caps them. Orange from 60 MB, where \"Peek proxy traffic high\" fires; red from 100 MB, a 3 GB month's daily share.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 0, "y": 203, "w": 8, "h": 6},
+          "gridPos": {"x": 0, "y": 211, "w": 8, "h": 6},
           "targets": [
             {
               "refId": "A",
@@ -3652,7 +3699,7 @@
           "title": "Proxy traffic by routed host",
           "description": "What the tunnels to each host routed through a tracking proxy carried over the dashboard's range, counted when each tunnel closes.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
-          "gridPos": {"x": 8, "y": 203, "w": 16, "h": 6},
+          "gridPos": {"x": 8, "y": 211, "w": 16, "h": 6},
           "targets": [
             {
               "refId": "A",

@@ -525,8 +525,9 @@ export const prometheusStepRecorder: StepRecorder = {
 
 /**
  * Why a carrier was asked: `recognition` when the question was whether it knows a number filed under another carrier
- * or none (the Add sheet's and a check's recognition, by HTTP or in a browser), `tracking` for every other lookup. A
- * carrier's `not_found` then counts the parcels filed under it apart from the numbers it was only asked about.
+ * or none (the Add sheet's and a check's recognition, by HTTP or in a browser, and the universal providers its
+ * preflight asks before a carrier is filed), `tracking` for every other lookup. A carrier's `not_found` then counts the
+ * parcels filed under it apart from the numbers it was only asked about.
  */
 export type LookupPurpose = 'tracking' | 'recognition';
 /** A lookup that a check delivers after the call that asked it has ended carries its purpose on the record. */

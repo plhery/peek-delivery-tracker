@@ -9,7 +9,7 @@ import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
 import { refusesNumber } from './numberRefusal';
 import { reportRoutingEvent } from './observability';
-import { recordProviderBudgetSpent } from './metrics';
+import { recordProviderBudgetSpent, withLookupPurpose } from './metrics';
 import { providerMisses } from './providerMisses';
 import { providerAllowed, providerRefusedGuest } from './providerPolicy';
 import { carrierErrorReason } from './trackingFailure';
@@ -166,7 +166,8 @@ export async function preflightTracking(number: string, health: ProviderHealth, 
   if (!active) {
     if (state.pending.size >= 20) return { providers: [] };
     const controller = new AbortController();
-    const promise = lookup(number, health, controller.signal).then((answer) => {
+    // The providers are asked to name the number's carrier, before any is filed: their lookups count as recognition.
+    const promise = withLookupPurpose('recognition', () => lookup(number, health, controller.signal)).then((answer) => {
       remember(state.answers, number, { at: Date.now(), answer }); return answer;
     }).finally(() => { if (state.pending.get(number)?.controller === controller) state.pending.delete(number); });
     active = { controller, promise, users: 0 }; state.pending.set(number, active);

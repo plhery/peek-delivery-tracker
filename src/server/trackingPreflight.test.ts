@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { IndeterminateError, InputRequiredError, InvalidInputError, NotFoundError, RateLimitedError, UpstreamNetworkError, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
+import { currentLookupPurpose } from './metrics';
 import type { ProviderHealth } from './trackingRouting';
 import { preflightInputNeeded, preflightTracking, takePreflightHistory } from './trackingPreflight';
 // The host's telemetry: metrics, logs and Sentry.
@@ -28,6 +29,16 @@ it('shares concurrent work and lets one caller cancel while another reuses anony
   expect(takePreflightHistory('Ship24', '1234567880', null)).toBeUndefined();
   expect(takePreflightHistory('Ship24', '1234567891', null)).toMatchObject(history);
   expect(takePreflightHistory('Ship24', '1234567891', null)).toBeUndefined();
+});
+it('counts its providers\' lookups as recognition: they name a carrier before one is filed', async () => {
+  const purposes: unknown[] = [];
+  vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockImplementation(async (source) => {
+    purposes.push(currentLookupPurpose());
+    throw new NotFoundError(source);
+  });
+  await preflightTracking('1234500031', health());
+  expect(purposes).toEqual(['recognition', 'recognition']);
+  expect(currentLookupPurpose()).toBeUndefined();
 });
 it('takes a reused number\'s old label as no history, naming no carrier', async () => {
   vi.useFakeTimers({ now: new Date('2026-10-20T17:48:00Z'), toFake: ['Date'] });

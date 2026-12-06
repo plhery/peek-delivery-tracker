@@ -120,7 +120,7 @@ describe('Landing', () => {
     expect(new Set(reviewsFor('it').map((review) => review.by)).size).toBe(9);
   });
 
-  it('states the App Store’s rating where the site knows it, as the reader writes numbers: over the reviews and under the apps’ buttons', async () => {
+  it('states the App Store’s rating where the site knows it, as the reader writes numbers: over the reviews and in the apps’ card', async () => {
     const english = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8 }) });
     const stated = document.querySelector('.landing-reviews__rating')!;
     expect(stated).toHaveTextContent('4.8 out of 5 on the App Store');
@@ -128,7 +128,7 @@ describe('Landing', () => {
     expect(stated.querySelector('.landing-stars__on')).toHaveStyle({ width: '96%' });
     const line = screen.getByRole('link', { name: '4.8 on the App Store' });
     expect(line).toHaveAttribute('href', expect.stringContaining('&ct=web-more-rating&'));
-    expect(line.closest('.landing-more__buttons')).not.toBeNull();
+    expect(line.closest('.landing-apps')).not.toBeNull();
     english.unmount();
 
     render(<I18nProvider initialLocale="fr" initialMessages={await loadMessages('fr')}><Landing onSignIn={onSignIn} /></I18nProvider>, { wrapper: peekWith({ appStoreRating: 4.8 }) });
@@ -307,11 +307,11 @@ describe('Landing', () => {
     const iphone = screen.getByRole('link', { name: 'your iPhone' });
     expect(iphone).toHaveAttribute('href', expect.stringContaining('&ct=web-moves&'));
     expect(iphone.parentElement).toHaveTextContent(/Peek notifies you when it matters, on your iPhone or in your browser\.$/);
-    // A computer is shown one code to scan, for either phone.
-    const code = screen.getByText('Scan with your phone').closest('.landing-qr');
-    expect(code).toHaveTextContent('Opens Peek for your phone, iPhone or Android.');
-    expect(code?.querySelector('img')).toHaveAttribute('src', '/landing/app-qr.svg');
-    expect(document.querySelectorAll('.landing-qr')).toHaveLength(1);
+    // A computer is shown one code to scan, for either phone, in the card that holds the apps.
+    const card = screen.getByText('Get the app').closest('.landing-apps')!;
+    expect(card).toContainElement(screen.getByRole('link', { name: 'iPhone app' }));
+    expect(card.querySelector('.landing-apps__code')).toHaveAttribute('src', '/landing/app-qr.svg');
+    expect(document.querySelectorAll('.landing-apps__code')).toHaveLength(1);
   });
 
   it('holds the iPhone app back from an iPhone or an iPad while the site does, still offering it to a computer and the Android app to all', () => {
@@ -324,13 +324,13 @@ describe('Landing', () => {
     const computer = render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
     expect(screen.getAllByRole('link', { name: 'iPhone app' })).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'your iPhone' })).toBeInTheDocument();
-    expect(document.querySelector('.landing-qr')).not.toBeNull();
+    expect(document.querySelector('.landing-apps__code')).not.toBeNull();
     computer.unmount();
     const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1');
     try {
       render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
       expect(screen.queryByRole('link', { name: /iPhone/ })).not.toBeInTheDocument();
-      expect(document.querySelector('.landing-qr, .landing-more__actions .button--apple, a[href*="apps.apple.com"]')).toBeNull();
+      expect(document.querySelector('.landing-apps__code, a[href*="apps.apple.com"]')).toBeNull();
       expect(screen.getByText(/Peek notifies you when it matters, on your iPhone or in your browser\.$/)).toBeInTheDocument();
       expect(screen.getAllByRole('link', { name: 'Android app' })).toHaveLength(2);
     } finally {
@@ -338,13 +338,15 @@ describe('Landing', () => {
     }
   });
 
-  it('offers the Android app beside the iPhone app, each in its platform\'s colour, the Android one through the closed test\'s steps', () => {
+  it('offers the Android app beside the iPhone app, both in the same ink, the Android one through the closed test\'s steps', () => {
     renderOnPeek(<Landing onSignIn={onSignIn} />);
     const android = screen.getByRole('link', { name: 'Android app' });
     const iphone = screen.getByRole('link', { name: 'iPhone app' });
     expect(android).toHaveAttribute('href', '/android');
     expect(android.parentElement).toBe(iphone.parentElement);
-    expect([iphone.className, android.className]).toEqual(['button button--apple', 'button button--android']);
+    expect(android.parentElement).toHaveClass('landing-apps__buttons');
+    // Neither takes its platform's colour: the card gives both the same ink.
+    expect([iphone.className, android.className]).toEqual(['button', 'button']);
     // The steps say what the early access takes, once the link is followed.
     expect(screen.queryByText(/early access/)).not.toBeInTheDocument();
   });
@@ -401,7 +403,7 @@ describe('Landing', () => {
     expect(screen.queryByRole('link', { name: /iPhone/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Android app' })).not.toBeInTheDocument();
     expect(screen.getByText(/Peek notifies you when it matters, on your iPhone or in your browser\.$/)).toBeInTheDocument();
-    expect(document.querySelector('.landing-qr, .landing-more__actions .button--apple')).toBeNull();
+    expect(document.querySelector('.landing-apps')).toBeNull();
     expect(screen.queryByRole('link', { name: '@plhery on X' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', UPSTREAM_SOURCE);
     // Nor a rating, reviews of an app that is not its own, or what only an operator's settings open.

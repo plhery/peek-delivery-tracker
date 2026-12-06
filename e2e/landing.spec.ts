@@ -103,6 +103,14 @@ test('asks its questions in order, with the field first and the name, the code a
     .toHaveText(wide ? [/^Likely by 4:00\sPM$/, 'Maybe sooner, from tomorrow', 'Today is unlikely'] : [/^Likely by 4:00\sPM$/]);
   for (const sheet of await estimate.locator('.landing-ai__sheet:visible').all()) await expect(sheet).toHaveCSS('opacity', '1');
   await expect(estimate.getByRole('link', { name: 'About Peek AI' })).toHaveAttribute('href', /^\/guides\/[a-z-]+$/);
+  // Its name stands on the sentence's own line, no higher and no lower than the words beside it.
+  const [name, beside] = await estimate.locator('.landing-ai__inline').evaluate((strong) => {
+    const lines = (node: Node) => { const range = document.createRange(); range.selectNodeContents(node); return [...range.getClientRects()]; };
+    const own = lines(strong.lastChild!)[0];
+    const sentence = [strong.previousSibling!, strong.nextSibling!].flatMap(lines).find(({ top, bottom }) => top < own.bottom - 4 && bottom > own.top + 4)!;
+    return [own, sentence].map(({ top, bottom }) => [top, bottom]);
+  });
+  expect(Math.abs(name[0] - beside[0]) + Math.abs(name[1] - beside[1])).toBeLessThan(.5);
 
   // What people say of the iPhone app, under its rating.
   const reviews = page.getByRole('region', { name: 'Is it any good?' });
@@ -380,7 +388,7 @@ test('a section in one column stands on the page’s middle, and a tablet keeps 
   // A small window: one column, as wide as the journey's card, centred like the field above it.
   await page.setViewportSize({ width: 800, height: 900 });
   await openLanding(page);
-  for (const selector of ['.landing-moves h2', '.landing-moves__text p', '.landing-chips', '.landing-journey__card', '.landing-more h2', '.landing-phone', '.landing-more__actions', '.landing-more__actions + .landing-more__actions']) {
+  for (const selector of ['.landing-moves h2', '.landing-moves__text p', '.landing-chips', '.landing-journey__card', '.landing-more h2', '.landing-phone', '.landing-more__lead', '.landing-apps']) {
     expect(await offCentre(page, selector), selector).toBeLessThan(2);
   }
   expect(await passportOffCentre(page)).toBeLessThan(2);
@@ -414,6 +422,11 @@ test('a section in one column stands on the page’s middle, and a tablet keeps 
   const column = (await page.locator('.landing-more__rest').boundingBox())!;
   const signIn = (await page.getByRole('button', { name: 'Sign in to keep them all' }).boundingBox())!;
   expect(Math.round(signIn.width)).toBe(Math.round(column.width));
+  // The apps' card is as wide again, its two buttons side by side and as wide as each other.
+  const apps = page.locator('.landing-apps');
+  expect(Math.round((await apps.boundingBox())!.width)).toBe(Math.round(column.width));
+  const [iphone, android] = await Promise.all(['iPhone app', 'Android app'].map(async (name) => (await apps.getByRole('link', { name }).boundingBox())!));
+  expect([Math.round(android.y), Math.round(android.width)]).toEqual([Math.round(iphone.y), Math.round(iphone.width)]);
 });
 
 test('nothing on the page moves another part of it: the layout holds while every loop runs', async ({ page }) => {

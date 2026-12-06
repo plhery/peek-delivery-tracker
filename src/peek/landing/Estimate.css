@@ -3,9 +3,10 @@
 .landing-ai__text { display: grid; justify-items: center; gap: 16px; text-align: center; }
 .landing-ai__text p { max-width: 620px; }
 .landing-ai__text .landing-chips { justify-content: center; }
-/* Peek AI's name in the sentence, with its sparkle. */
-.landing-ai__inline { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); font-weight: 650; white-space: nowrap; vertical-align: baseline; }
-.landing-ai__inline .peek-ai-sparkle { width: 14px; height: 14px; }
+/* Peek AI's name in the sentence, on the sentence's own line: its words are the line's words, and the sparkle sits
+   before them at their height. */
+.landing-ai__inline { color: var(--ink); font-weight: 650; white-space: nowrap; }
+.landing-ai__inline .peek-ai-sparkle { display: inline-block; width: .875em; height: .875em; margin-inline-end: 3px; vertical-align: -.06em; }
 .landing-ai__more { color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
 /* Three of the things it says, side by side and of one height: the estimate's own block takes what a shorter one leaves. */
 .landing-ai__picture { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; }

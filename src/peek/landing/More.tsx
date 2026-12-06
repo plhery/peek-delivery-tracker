@@ -39,8 +39,9 @@ const DELIVERED = 10;
 /**
  * "Following more than one?": the deliveries list as the app shows it, what
  * signing in adds, and the passport, where a stamp lands each time the
- * journey above delivers. The demo deliveries are there to try before signing in, and the site's apps, where it has
- * any, to install, with the iPhone app's rating under them where the site states one.
+ * journey above delivers. One button signs in, with the demo deliveries a link beside it to try first; the site's apps,
+ * where it has any, stand in one card, with the iPhone app's rating under them where the site states one and, on a
+ * computer, a code to scan.
  */
 export function More({ onSignIn, landed }: {
   onSignIn: () => void;
@@ -99,32 +100,33 @@ export function More({ onSignIn, landed }: {
           <span className="landing-stamp landing-stamp--new tone-green" data-landed={landed || undefined}><Seal icon="houses" /></span>
         </div>
       </div>
-      <div className="landing-more__buttons">
-        <div className="landing-more__actions">
+      {/* What to do next: one main action with the demo as a quiet link beside it, then the apps in one card. */}
+      <div className="landing-more__next">
+        <div className="landing-more__lead">
           {/* The page has two ways to sign in; this one says what it is for. */}
           {mine
             // eslint-disable-next-line @next/next/no-html-link-for-pages -- followed in place: the app itself answers at `/`
             ? <a className="button button--primary" href="/" onClick={(event) => followInPlace(event, () => mine())}>{t('landing.mine')}</a>
-            : <button type="button" className="button button--primary" onClick={onSignIn}>
-              <span>{t('arrival.signInTitle')}{' '}<span className="sr-only">{t('landing.more.signInFor')}</span></span>
-            </button>}
-          <a className="button button--secondary" href={DEMO_PATH} onClick={followDemoLink}>{t('landing.more.demo')}</a>
+            : <button type="button" className="button button--primary" onClick={onSignIn}>{t('landing.more.signIn')}</button>}
+          <a className="landing-more__demo" href={DEMO_PATH} onClick={followDemoLink}>{t('landing.more.demo')}<Icon name="chevron" /></a>
         </div>
-        {/* The two apps side by side, on a row of their own, each in its platform's colour. */}
-        {(appStore || android) && <div className="landing-more__actions">
-          {appStore && <a className="button button--apple" href={appStoreLink(appStore, 'web-more')} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
-          {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
-          {android && <a className="button button--android" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
+        {(appStore || android) && <div className="landing-apps">
+          {/* On a computer either phone is a scan away: the code's address, `/app`, sends each on to its own app. A site
+              without an iPhone app has no such address. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing, fetched only where it shows */}
+          {appStore && <img className="landing-apps__code" src="/landing/app-qr.svg" alt="" width={100} height={100} loading="lazy" />}
+          <div className="landing-apps__stores">
+            <strong className="landing-apps__title">{t('phoneApp.title')}</strong>
+            {/* The two apps side by side, in the same ink: neither leads. */}
+            <div className="landing-apps__buttons">
+              {appStore && <a className="button" href={appStoreLink(appStore, 'web-more')} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
+              {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
+              {android && <a className="button" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
+            </div>
+            <RatingLine campaign="web-more-rating" part="more-rating" />
+          </div>
         </div>}
-        <RatingLine campaign="web-more-rating" part="more-rating" className="landing-more__rating" />
       </div>
-      {/* On a computer either phone is a scan away: the code's address, `/app`, sends each on to its own app. A site
-          without an iPhone app has no such address. */}
-      {appStore && <div className="landing-qr">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing, fetched only where it shows */}
-        <img src="/landing/app-qr.svg" alt="" width={92} height={92} loading="lazy" />
-        <span><strong>{t('landing.more.qr.title')}</strong><span>{t('landing.more.qr.body')}</span></span>
-      </div>}
     </div>
   </section>;
 }

@@ -39,14 +39,14 @@ export function useRating(): { value: number; text: string } | null {
  * The rating as a quiet line that leads to the app's page: nothing where the site states none or the page does not
  * offer the app. `part` is the name it is counted under.
  */
-export function RatingLine({ campaign, part, className = '' }: { campaign: AppStoreCampaign; part: LandingPart; className?: string }) {
+export function RatingLine({ campaign, part }: { campaign: AppStoreCampaign; part: LandingPart }) {
   const { t } = useI18n();
   const appStore = useAppStore();
   const rating = useRating();
   const line = useRef<HTMLAnchorElement>(null);
   useShown(line, part);
   if (!appStore || !rating) return null;
-  return <a ref={line} className={`landing-rating ${className}`} href={appStoreLink(appStore, campaign)} target="_blank" rel="noopener noreferrer" suppressHydrationWarning
+  return <a ref={line} className="landing-rating" href={appStoreLink(appStore, campaign)} target="_blank" rel="noopener noreferrer" suppressHydrationWarning
     onClick={() => followed(part)}>
     <Stars value={rating.value} />{t('landing.pill.rating', { rating: rating.text })}
   </a>;

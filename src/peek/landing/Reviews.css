@@ -8,8 +8,6 @@
 /* The rating as a quiet line. */
 .landing-rating { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--ink-soft); font-size: 13px; text-decoration: none; }
 .landing-rating:hover { text-decoration: underline; text-underline-offset: 3px; }
-/* Under the apps' buttons. */
-.landing-more__rating { justify-self: start; margin-top: -2px; }
 
 /* "Is it any good?": the rating, then three reviews side by side. */
 .landing-reviews { display: grid; justify-items: center; gap: 36px; }
@@ -45,7 +43,6 @@
   .landing-reviews__list { gap: 10px; }
   .landing-review { padding: 18px 18px 14px; border-radius: 20px; }
   .landing-who__quotes { grid-row: 4; margin-top: 24px; padding-top: 22px; }
-  .landing-more__rating { justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing-reviews__rating[data-rise=go] .landing-stars__on { animation: none; }

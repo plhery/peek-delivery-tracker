@@ -1885,11 +1885,13 @@
         {
           "pattern": "^\\d{14}$",
           "confidence": "low",
+          "servedCountryLookupsOnly": true,
           "lastResort": true
         },
         {
           "pattern": "^\\d{24}$",
           "confidence": "low",
+          "servedCountryLookupsOnly": true,
           "lastResort": true
         }
       ],
@@ -2244,6 +2246,13 @@
         },
         {
           "domains": [
+            "go.mygls.be"
+          ],
+          "path": "^/[a-z]{2}/shipments/[^/]+/parcels/([A-Za-z0-9]+)/?$",
+          "detectFromNumber": true
+        },
+        {
+          "domains": [
             "gls-pakete.de"
           ],
           "params": [
@@ -2322,7 +2331,7 @@
       "linkRules": [],
       "detectionRules": [
         {
-          "pattern": "^(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?![CELR][A-Z]\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![CEGLRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
+          "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?![CELR][A-Z]\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
           "confidence": "high",
           "checksum": "s10"
         }
@@ -4087,7 +4096,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{10}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         },
         {
           "pattern": "^(?:\\d{22}|\\d{15}[A-Z0-9]{7})$",
@@ -4268,6 +4278,10 @@
           "pattern": "^311\\d{9}$",
           "confidence": "low",
           "preferred": true
+        },
+        {
+          "pattern": "^OLS\\d{13}$",
+          "confidence": "low"
         }
       ],
       "trackingUrlTemplate": "https://track.4px.com/#/result/0/{trackingNumber}",
@@ -4330,7 +4344,8 @@
       "detectionRules": [
         {
           "pattern": "^[1-9]\\d{11,12}[0-6]$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingUrlTemplate": "https://www.delhivery.com/tracking",
@@ -4912,7 +4927,7 @@
         "mode": "automatic",
         "adapter": "australia-post",
         "browserRecognitionRank": 500,
-        "browserRecognitionPattern": "^(?:\\d{2}(?!\\d{3})[A-Z0-9]{3}\\d{7}|(?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3}Z\\d{8}|R\\d{24}|0[0-3]\\d{20}|[A-Z]{2}\\d{9}AU)$"
+        "browserRecognitionPattern": "^(?:\\d{2}(?!\\d{3})[A-Z0-9]{3}\\d{7}|(?![A-Z]{2}\\d)(?!\\d{3})[A-Z0-9]{3}\\d{7}|(?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3}Z\\d{8}|R\\d{24}|0[0-3]\\d{20}|[A-Z]{2}\\d{9}AU)$"
       },
       "linkRules": [
         {
@@ -4949,7 +4964,7 @@
           "checksum": "australia-post"
         },
         {
-          "pattern": "^\\d{2}(?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3}\\d{9}00[1-9]\\d{6}$",
+          "pattern": "^(?!MA\\d{19}$|JJD\\d{18}$)(?:\\d{2})?(?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3}\\d{9}00[1-9]\\d{6}$",
           "confidence": "high",
           "checksum": "australia-post"
         },
@@ -6475,7 +6490,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{10}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         },
         {
           "pattern": "^[A-Z]{2}\\d{7}0$",
@@ -7127,7 +7143,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{10}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://boxnow.cy/track",
@@ -8247,6 +8264,10 @@
         {
           "pattern": "^MGR[A-Z]{2}\\d{10}YQ$",
           "confidence": "low"
+        },
+        {
+          "pattern": "^LPP\\d{13}UA$",
+          "confidence": "low"
         }
       ],
       "trackingSearchUrl": "https://t.meest-group.com/n/"
@@ -8582,6 +8603,12 @@
           "confidence": "low",
           "checksum": "gs1",
           "preferred": true
+        },
+        {
+          "pattern": "^[1-46]\\d{13}$",
+          "confidence": "low",
+          "checksum": "gs1",
+          "servedCountryLookupsOnly": true
         },
         {
           "pattern": "^[CELR][A-Z]\\d{9}RU$",
@@ -9300,7 +9327,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{9,10}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://www.dpd.ie/tracking/",
@@ -9469,6 +9497,11 @@
         }
       ],
       "detectionRules": [
+        {
+          "pattern": "^[A-TV-Z][A-Z]\\d{9}GR$",
+          "confidence": "high",
+          "checksum": "s10"
+        },
         {
           "pattern": "^[A-Z]{2}\\d{9}GR$",
           "confidence": "low",
@@ -10261,7 +10294,8 @@
       "detectionRules": [
         {
           "pattern": "^[2-9]\\d{10}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://www.ppl.cz/?form=track-and-trace",
@@ -11919,7 +11953,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{11}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://rastreo.coordinadora.com/",
@@ -12329,7 +12364,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{10}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         },
         {
           "pattern": "^JND\\d{17}$",
@@ -13271,7 +13307,7 @@
       ],
       "detectionRules": [
         {
-          "pattern": "^[CEGLRU][A-Z]\\d{9}KZ$",
+          "pattern": "^[ACEGLPRU][A-Z]\\d{9}KZ$",
           "confidence": "high",
           "checksum": "s10"
         },
@@ -13524,7 +13560,8 @@
       "detectionRules": [
         {
           "pattern": "^\\d{11}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://www.mainfreight.com/tracking",
@@ -122962,6 +122999,43 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://www.yes-speed.com:84/track"
+    },
+    "jingshengxin": {
+      "displayName": "Jingshengxin International Supply Chain",
+      "aliases": [
+        "景盛鑫国际供应链",
+        "景盛鑫"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jingshengxin",
+        "recognitionRank": 658
+      },
+      "trackingUrlTemplate": "http://120.76.43.89:8480/track?waybillnumber={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "120.76.43.89"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "waybillnumber"
+          ]
+        }
+      ],
+      "detectionRules": [
+        {
+          "pattern": "^J20\\d{2}(?:0[1-9]|1[0-2])\\d{7}$",
+          "confidence": "low"
+        }
+      ],
+      "trackingSearchUrl": "http://120.76.43.89:8480/track"
     }
   },
   "servers": [
@@ -131565,7 +131639,8 @@
           "dpd-ar",
           "goex",
           "jet-cargo-service",
-          "yes-speed"
+          "yes-speed",
+          "jingshengxin"
         ]
       },
       "Stage": {

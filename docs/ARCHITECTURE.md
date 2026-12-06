@@ -537,7 +537,8 @@ Key server modules:
     written before it in the text part): one at a time until one names a parcel, at most three,
     within the same eight seconds, to the carrier's or the platform's link, which is never
     loaded. Following one counts as the reader's click, so a newsletter's, read for its links
-    alone, are never followed, and none is kept as a wait.
+    alone, are never followed, and none is kept as a wait. A redirect that the scraper recognizes
+    without its link text can name a separate parcel and leaves these click redirects eligible.
     `src/server/parcelsFromText.ts` is that step.
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery

@@ -76,6 +76,7 @@ interface PrometheusRuntime {
   accountPushSentTotal: Counter<'outcome' | 'app' | 'transport'>;
   parcelFeedbackTotal: Counter<'answer' | 'via' | 'app' | 'outcome'>;
   deliveryEmailTotal: Counter<'outcome' | 'reason'>;
+  inboundEmailTotal: Counter<'ending' | 'reason'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
   typoCandidateTotal: Counter<'checksum' | 'carrier' | 'origin' | 'first_check'>;
@@ -284,6 +285,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'delivery_email_total',
       help: 'Delivery emails by outcome (sent, failed, skipped) and reason (none when sent).',
       labelNames: ['outcome', 'reason'] as const,
+      registers: [registry],
+    }),
+    inboundEmailTotal: new Counter({
+      name: 'inbound_email_total',
+      help: 'Emails received at accounts\' forwarding addresses, by how each ended (ending, as inbound_email logs its outcome) and why (reason, none when the outcome says it all).',
+      labelNames: ['ending', 'reason'] as const,
       registers: [registry],
     }),
     providerInputTotal: new Counter({
@@ -731,6 +738,19 @@ export function recordDeliveryEmail(
   if (total > 0) afterFirstScrape(`delivery_email_total${JSON.stringify({ outcome, reason })}`,
     () => runtime.deliveryEmailTotal.inc({ outcome, reason }, 0),
     () => runtime.deliveryEmailTotal.inc({ outcome, reason }, total));
+}
+
+/**
+ * An email received at an account's forwarding address, by how it ended (inboundEmail/receive.ts): a parcel added
+ * (`added`), the parcel limit or an allowance (`full`, `limited`), a followed parcel named or already followed
+ * (`named`, `known`), the shop still to ship (`waiting`), a delivery told of (`delivered`), nothing read (`none`),
+ * left unread (`ignored`), Gmail's forwarding request (`confirmation`), or no account to take it (`dropped`), with
+ * the reason the log line gives, `none` without one. Never the address, the sender or the account.
+ */
+export function recordInboundEmail(ending: string, reason = 'none'): void {
+  afterFirstScrape(`inbound_email_total${JSON.stringify({ ending, reason })}`,
+    () => runtime.inboundEmailTotal.inc({ ending, reason }, 0),
+    () => runtime.inboundEmailTotal.inc({ ending, reason }));
 }
 
 export type ProviderInputStep = 'asked' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';

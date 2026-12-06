@@ -5,6 +5,7 @@ import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
+import { recordInboundEmail } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
@@ -326,6 +327,7 @@ export async function receiveInboundMail(
 }
 
 function finish(outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0, noted = false, checked = 0): InboundOutcome {
+  recordInboundEmail(outcome, reason);
   logOperationalEvent('inbound_email', {
     outcome, ...(reason ? { reason } : {}), numbers, added, named, ...(noted ? { noted } : {}), ...(checked ? { checked } : {}),
   });

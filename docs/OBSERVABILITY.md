@@ -1341,6 +1341,7 @@ dashboard's failure panels leave out.
 | `provider_input_total` (provider, step) | Whether relaying a provider's postcode request pays off: a parcel starts asking its owner for a postcode, or to check the one it holds (`asked`), the owner gives one (`supplied`, at the next check when given in the carrier's field), then each lookup made with it, or with one given in the carrier's field that check's lookups: `history`, `still_required`, `no_history` or `failed`. Every provider receives the postcode; supported sources can submit it |
 | `dpd_app_session_total` (outcome, trigger) | DPD app sessions `taken_up` at start, and openings that ended `opened` or `failed`, by what began them: `start`, `retry`, `refused` or `lookup`. `refused` counts the sessions DPD stopped accepting, and openings by `lookup` mean lookups waited for one |
 | `delivery_email_total` (outcome, reason) | Delivery emails: `sent`; `failed` and tried again later (`smtp`, `content`, `account`, `parcel`, `interrupted`); `skipped` for good (`no_address`, `relay_address`, `parcel_gone`, `account_cap`, `service_cap`) |
+| `inbound_email_total` (ending, reason) | Emails received at accounts' forwarding addresses, by how each ended, as its `inbound_email` line's `outcome`: `added`, `full`, `limited`, `named`, `known`, `waiting`, `delivered`, `none`, `ignored`, `confirmation` or `dropped`, and that line's `reason` (`none` without one), such as `subject` or `sender` for one ignored and `address` or `closed` for one dropped |
 | `public_lookup_clients` | Clients that made a lookup yesterday (UTC) |
 | `public_lookups_per_client` (stat) | Yesterday's lookups per client: `p50`, `p90`, `max` |
 | `public_detection_clients` | Clients that had carriers asked about a number yesterday (UTC) |
@@ -1454,8 +1455,8 @@ as the alert sync does.
 [ops/grafana/users-and-parcels.json](../ops/grafana/users-and-parcels.json) shows the
 accounts, how many open their deliveries, the guests, and the parcels added and being tracked,
 by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
-connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks and
-assistants' tool calls from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
+connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks,
+assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, from Umami's events (choose the
 three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
@@ -1485,6 +1486,8 @@ the Supabase stack's network to reach the database.
   link someone shared, or a lookup kept at sign-in. The server sets it just after adding the
   parcel; a shop's tracking link that waits for the shop to ship passes it to the parcels it
   leads to. Counted from the first parcel that says so: older parcels say nothing.
+  `metrics.parcels_added_days` counts them by UTC day: the "Emails to forwarding addresses" row sets those emails
+  added beside the emails received each day by how they ended (`inbound_email_total`).
 - `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
   emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily

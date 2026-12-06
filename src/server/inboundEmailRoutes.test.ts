@@ -13,6 +13,7 @@ import { SupabaseAuthenticator } from './auth';
 import * as background from './background';
 import * as inboundMail from './inboundEmail/mail';
 import { mailResult } from './inboundEmail/receive';
+import * as metrics from './metrics';
 import * as monitoring from './observability';
 import * as parcelOrders from './parcelOrders';
 import * as shopWaits from './shopWaits';
@@ -839,12 +840,15 @@ describe('an email to a forwarding address', () => {
     db.keep.mockRejectedValue(failure);
     const report = vi.spyOn(monitoring, 'captureOperationalError').mockReturnValue(null);
     const logged = vi.spyOn(monitoring, 'logOperationalEvent');
+    const counted = vi.spyOn(metrics, 'recordInboundEmail');
     expect((await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Tracking: ${UPS}`))).status).toBe(202);
     expect(db.create).toHaveBeenCalledOnce();
     expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Example Shop');
     expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'inbound-email', operation: 'keep' });
     expect(logged).toHaveBeenCalledWith('inbound_email_keep_failed', { error_type: 'SupabaseError' }, 'error');
     expect(logged).toHaveBeenCalledWith('inbound_email', expect.objectContaining({ outcome: 'added', added: 1 }));
+    // Counted by how it ended too, for the usage dashboard.
+    expect(counted).toHaveBeenCalledWith('added', undefined);
   });
 
   it('notes what the email did by its most telling outcome', () => {

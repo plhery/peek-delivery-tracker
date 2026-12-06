@@ -2,7 +2,7 @@
 begin;
 
 -- How a parcel came in: one of the known ways, with the assistant's kind for an assistant's and for no other. Grafana
--- reads the weekly counts, never the parcels.
+-- reads the weekly and daily counts, never the parcels.
 do $$
 declare
   typed public.packages;
@@ -12,8 +12,9 @@ declare
   counted jsonb;
 begin
   if not has_table_privilege('metrics_reader', 'metrics.parcels_added_weeks', 'SELECT')
+      or not has_table_privilege('metrics_reader', 'metrics.parcels_added_days', 'SELECT')
       or has_table_privilege('metrics_reader', 'public.packages', 'SELECT') then
-    raise exception 'Grafana reads the parcels themselves, or not their weekly counts';
+    raise exception 'Grafana reads the parcels themselves, or not their weekly and daily counts';
   end if;
 
   insert into public.packages (user_id, tracking_number, carrier)
@@ -62,6 +63,11 @@ begin
   from metrics.parcels_added_weeks as added where added.week = this_week;
   if counted is distinct from '{"hand": 1, "assistant/claude": 1, "unknown": 1}'::jsonb then
     raise exception 'The week counted %', counted;
+  end if;
+  select jsonb_object_agg(added.added_by || coalesce('/' || added.assistant, ''), added.parcels) into counted
+  from metrics.parcels_added_days as added where added.day = (now() at time zone 'UTC')::date;
+  if counted is distinct from '{"hand": 1, "assistant/claude": 1, "unknown": 1}'::jsonb then
+    raise exception 'The day counted %', counted;
   end if;
 end;
 $$;

@@ -416,6 +416,17 @@ describe('prometheus carrier metrics', () => {
     expect(series.every((line) => /^delivery_email_total\{outcome="[a-z]+",reason="[a-z_]+"\} \d+$/.test(line))).toBe(true);
   });
 
+  it('counts emails received at forwarding addresses by how they ended and why', async () => {
+    metrics.recordInboundEmail('added', 'carrier');
+    metrics.recordInboundEmail('added', 'carrier');
+    metrics.recordInboundEmail('ignored', 'subject');
+    metrics.recordInboundEmail('confirmation');
+    const text = await scraped();
+    expect(text).toContain('inbound_email_total{ending="added",reason="carrier"} 2');
+    expect(text).toContain('inbound_email_total{ending="ignored",reason="subject"} 1');
+    expect(text).toContain('inbound_email_total{ending="confirmation",reason="none"} 1');
+  });
+
   it('counts provider postcode requests by provider and step', async () => {
     metrics.recordProviderInput('ParcelsApp', 'asked');
     metrics.recordProviderInput('ParcelsApp', 'supplied');

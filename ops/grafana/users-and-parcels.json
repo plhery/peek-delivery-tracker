@@ -3636,13 +3636,108 @@
       "interval": "1d"
     },
     {
+      "type": "timeseries",
+      "id": 57,
+      "title": "Emails read past a link that named a parcel, per day",
+      "description": "Emails whose mailing-tool links (click redirects worded like tracking) were followed on after one named a parcel, as an email with two parcels links each (inbound_email_next_link_total): added, a parcel only a later link named was added; none, the later links added no other parcel. Each is one more click recorded at the shop's mailing tool. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 133,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (outcome) (increase(inbound_email_next_link_total[1d]))",
+          "legendFormat": "{{outcome}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "added"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2ca02c"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "none"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#898781"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 52,
       "title": "Landing",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 133,
+        "y": 141,
         "w": 24,
         "h": 1
       },
@@ -3659,7 +3754,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 134,
+        "y": 142,
         "w": 16,
         "h": 12
       },
@@ -3745,7 +3840,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 146,
+        "y": 154,
         "w": 24,
         "h": 1
       },
@@ -3762,7 +3857,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 147,
+        "y": 155,
         "w": 16,
         "h": 8
       },
@@ -3888,7 +3983,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 147,
+        "y": 155,
         "w": 8,
         "h": 8
       },

@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readInboundMail } from './inboundEmail/mail';
-import { shopLinkNumbers, withShopLinkNumbers } from './shopLinks';
+import { nextLinkOutcome, shopLinkNumbers, withShopLinkNumbers } from './shopLinks';
 import { trackingNumbersInText } from './parcelsFromText';
 
 // Made-up numbers and order keys; UPS's is its published sample.
@@ -27,7 +27,7 @@ describe('shop tracking-page links in a text', () => {
       .resolves.toMatchObject({ numbers: [], unresolved: [{ reason: 'unavailable' }] });
   });
 
-  it('follows an email\'s worded redirects after the text\'s own shop links, one at a time until one names a parcel', async () => {
+  it('follows an email\'s worded redirects after the text\'s own shop links, one at a time and three links in all', async () => {
     const redirect = (p: string) => ({ platform: 'redirect' as const, url: `https://link.shop.example/u/nrd.php?p=${p}` });
     const asked: string[] = [];
     const reading = await shopLinkNumbers(`Follow package: ${ORDER}`, async (link) => {
@@ -37,8 +37,10 @@ describe('shop tracking-page links in a text', () => {
         ? { platform: 'redirect', status: 'resolved', parcels: [{ trackingNumber: UPS, carrier: 'ups', confidence: 'high' }] }
         : { platform: 'redirect', status: 'unresolved', reason: 'unsupported' };
     }, [redirect('a'), redirect('a'), redirect('b'), redirect('c')]);
-    // Each followed once, and none after the one that named the parcel.
+    // Each followed once, the shop's own link and two redirects.
     expect(asked).toEqual([ORDER, redirect('a').url, redirect('b').url]);
+    // None was followed after the one that named the parcel.
+    expect(reading.nextLinks).toBeUndefined();
     expect(reading.numbers.map(({ normalized, match }) => `${normalized} ${match.carrier}`)).toEqual([`${UPS} ups`]);
     expect(reading.unresolved.map(({ reason }) => reason)).toEqual(['not_found', 'unsupported']);
   });
@@ -57,5 +59,83 @@ describe('shop tracking-page links in a text', () => {
     const raw = new TextEncoder().encode(`From: H&M <noreply@email.hm.com>\r\nTo: reader@example.test\r\nSubject: Your order has been shipped\r\nContent-Type: text/html; charset=utf-8\r\n\r\n${html}`);
     const mail = await readInboundMail(raw);
     expect(mail.text).toContain(ORDER);
+  });
+});
+
+describe('an email\'s wrapped links, a parcel each', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+  const HERMES = 'H1234567890123456';
+  const wrapped = (n: number) => ({ platform: 'redirect' as const, url: `https://u1234567.ct.sendgrid.net/ls/click?upn=u001.${n}` });
+  const hermes = `https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation#${HERMES}`;
+  const dhl = `https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=${DHL}`;
+  const parcel = (trackingNumber: string, carrier: 'ups' | 'dhl' | 'hermes-de') => ({ platform: 'redirect' as const, status: 'resolved' as const,
+    parcels: [{ trackingNumber, carrier, confidence: 'high' as const }] });
+  /** The mailing tool, answering each address it knows with a redirect; any other request fails the test. */
+  function mailingTool(redirects: Record<string, string>) {
+    return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (!(url in redirects)) throw new Error(`unexpected request ${url}`);
+      return new Response(null, { status: 302, headers: { Location: redirects[url] } });
+    });
+  }
+  const asked = (fetcher: ReturnType<typeof mailingTool>) => fetcher.mock.calls.map(([input]) => String(input));
+
+  it('follows the next wrapped link after one names a parcel, so an email with two parcels adds both', async () => {
+    const fetcher = mailingTool({ [wrapped(1).url]: hermes, [wrapped(2).url]: dhl });
+    const reading = await shopLinkNumbers('', undefined, [wrapped(1), wrapped(2)]);
+    expect(reading.numbers.map(({ normalized, match }) => `${normalized} ${match.carrier}`)).toEqual([`${HERMES} hermes-de`, `${DHL} dhl`]);
+    expect(asked(fetcher)).toEqual([wrapped(1).url, wrapped(2).url]);
+    // The second parcel came from the link followed after the first named one.
+    expect(reading.nextLinks).toEqual([DHL]);
+    // Two links to one parcel: the second click names nothing new.
+    await expect(shopLinkNumbers('', async () => parcel(UPS, 'ups'), [wrapped(1), wrapped(2)])).resolves.toMatchObject({ nextLinks: [] });
+  });
+
+  it('follows three wrapped links at most', async () => {
+    const followed: string[] = [];
+    const numbers = [UPS, DHL, HERMES, 'H1234567890123457'];
+    const reading = await shopLinkNumbers('', async (link) => {
+      followed.push(link.url);
+      return parcel(numbers[followed.length - 1], followed.length === 1 ? 'ups' : followed.length === 2 ? 'dhl' : 'hermes-de');
+    }, [wrapped(1), wrapped(2), wrapped(3), wrapped(4)]);
+    expect(followed).toEqual([wrapped(1).url, wrapped(2).url, wrapped(3).url]);
+    expect(reading.numbers.map(({ normalized }) => normalized)).toEqual([UPS, DHL, HERMES]);
+    expect(reading.nextLinks).toEqual([DHL, HERMES]);
+  });
+
+  it('never follows an unsubscribe link in second place, nor a tracking link that redirects to unsubscribing', async () => {
+    const html = `<html><body><p>Your order has shipped in two parcels</p>
+      <a href="${wrapped(1).url}">Track your first parcel</a>
+      <a href="${wrapped(2).url}">Unsubscribe</a>
+      <a href="${wrapped(3).url}">Track your second parcel</a></body></html>`;
+    const raw = new TextEncoder().encode(`From: Shop <noreply@shop.example>\r\nTo: reader@example.test\r\nSubject: Your order has shipped\r\nContent-Type: text/html; charset=utf-8\r\n\r\n${html}`);
+    const mail = await readInboundMail(raw);
+    expect(mail.redirectLinks.map(({ url }) => url)).toEqual([wrapped(1).url, wrapped(3).url]);
+    // The second tracking link leads to the mailing tool's subscription centre, which is not asked.
+    const centre = 'https://view.s7.exct.net/subscription_center.aspx?qs=0a1b2c3d4e';
+    const fetcher = mailingTool({ [wrapped(1).url]: hermes, [wrapped(3).url]: centre });
+    const reading = await shopLinkNumbers('', undefined, mail.redirectLinks);
+    expect(asked(fetcher)).toEqual([wrapped(1).url, wrapped(3).url]);
+    expect(reading.numbers.map(({ normalized }) => normalized)).toEqual([HERMES]);
+    expect(reading.unresolved).toEqual([expect.objectContaining({ platform: 'redirect', reason: 'unsupported' })]);
+    expect(reading.nextLinks).toEqual([]);
+  });
+
+  it('refuses a wrapped link that redirects to a private address, and still follows the next', async () => {
+    for (const inside of ['http://10.0.0.8/ls/click?upn=u001.9', 'http://169.254.169.254/ss/c/u001.9', 'http://localhost/ls/click?upn=u001.9']) {
+      vi.restoreAllMocks();
+      const fetcher = mailingTool({ [wrapped(1).url]: inside, [wrapped(2).url]: dhl });
+      const reading = await shopLinkNumbers('', undefined, [wrapped(1), wrapped(2)]);
+      expect(asked(fetcher), inside).toEqual([wrapped(1).url, wrapped(2).url]);
+      expect(reading.unresolved, inside).toEqual([expect.objectContaining({ platform: 'redirect', reason: 'unavailable' })]);
+      expect(reading.numbers.map(({ normalized }) => normalized), inside).toEqual([DHL]);
+    }
+  });
+
+  it('says whether an email added a parcel only a later link named', () => {
+    const added = (trackingNumber: string) => ({ trackingNumber, carrier: 'dhl', outcome: 'added' });
+    expect(nextLinkOutcome([DHL], [added(UPS), added(DHL)])).toBe('added');
+    expect(nextLinkOutcome([DHL], [added(UPS), { trackingNumber: DHL, carrier: 'dhl', outcome: 'known' }])).toBe('none');
+    expect(nextLinkOutcome([], [added(UPS)])).toBe('none');
   });
 });

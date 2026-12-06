@@ -539,10 +539,13 @@ Key server modules:
     A shipping email with no link to a carrier's site or a shop's platform, whose text names no
     parcel with a sure carrier, has its mailing tool's click redirects followed instead when the
     link's words read like tracking ("Sendung verfolgen", its text or an image's, or the words
-    written before it in the text part): one at a time until one names a parcel, at most three,
-    within the same eight seconds, to the carrier's or the platform's link, which is never
-    loaded. Following one counts as the reader's click, so a newsletter's, read for its links
-    alone, are never followed, and none is kept as a wait.
+    written before it in the text part): one at a time, at most three, within the same eight
+    seconds, to the carrier's or the platform's link, which is never loaded. One that names a
+    parcel does not stop the next, as an email with two parcels links each. A redirect stops
+    unasked at an address that reads like unsubscribing or managing mail. Following one counts
+    as the reader's click, so a newsletter's, read for its links alone, are never followed, and
+    none is kept as a wait. `inbound_email_next_link_total` counts the emails whose links were
+    followed on after one named a parcel, and whether that added another.
     `src/server/parcelsFromText.ts` is that step.
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery

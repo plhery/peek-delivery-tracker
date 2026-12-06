@@ -27,6 +27,11 @@ export interface UnresolvedShopLink {
 export interface ShopLinkReading {
   numbers: NumberInText[];
   unresolved: UnresolvedShopLink[];
+  /**
+   * Set when a redirect was followed after an earlier one named a parcel, one more click at the shop's mailing tool:
+   * the numbers only those later redirects named.
+   */
+  nextLinks?: string[];
 }
 
 export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal; timeoutMs: number }) => Promise<ShopLinkResolution>;
@@ -40,10 +45,11 @@ export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingL
 /**
  * The parcels a text's shop tracking-page links name (parcelLab's `delivery-status.com`, as H&M's "Follow package"),
  * each with the carrier the shop's platform names, read with a few anonymous requests to that platform. `redirects`,
- * an email's mailing-tool redirects worded like tracking, come after them, one at a time until one names a parcel,
- * since following one counts as the reader's click: each is followed to the carrier's or the platform's link, never
- * loading a page that is neither. All take `RESOLVE_MS` together. Nothing of the page but the number and the carrier
- * is kept: no name, no address.
+ * an email's mailing-tool redirects worded like tracking, come after them, one at a time and `MOST_SHOP_LINKS` links in
+ * all: one that names a parcel does not stop the next, as an email's second parcel has its own link, though following
+ * each counts as the reader's click. Each is followed to the carrier's or the platform's link, never loading a page
+ * that is neither. All take `RESOLVE_MS` together. Nothing of the page but the number and the carrier is kept: no
+ * name, no address.
  */
 export async function shopLinkNumbers(
   text: string,
@@ -63,11 +69,29 @@ export async function shopLinkNumbers(
   const resolutions = await Promise.all(direct.map((link) => resolveSafely(link, resolve)));
   resolutions.forEach((resolution, index) => read(direct[index], resolution));
   const followed = [...new Map(redirects.filter(({ url }) => !known.has(url)).map((link) => [link.url, link])).values()];
+  // How many parcels were named when a redirect first named one, and whether one was followed after it.
+  let named: number | undefined;
+  let next = false;
   for (const link of followed.slice(0, MOST_SHOP_LINKS - direct.length)) {
     const left = deadline - Date.now();
-    if (left < 1_000 || read(link, await resolveSafely(link, resolve, left))) break;
+    if (left < 1_000) break;
+    next ||= named !== undefined;
+    if (read(link, await resolveSafely(link, resolve, left))) named ??= numbers.length;
   }
-  return { numbers: parcelNumbers(numbers), unresolved };
+  const found = parcelNumbers(numbers);
+  if (!next) return { numbers: found, unresolved };
+  const earlier = new Set(parcelNumbers(numbers.slice(0, named)).map(({ normalized }) => normalized));
+  return { numbers: found, unresolved, nextLinks: found.map(({ normalized }) => normalized).filter((number) => !earlier.has(number)) };
+}
+
+/**
+ * Whether a text's additions hold a parcel only redirects followed after one that named a parcel named
+ * (ShopLinkReading.nextLinks): `added`, or `none` when those later clicks added nothing.
+ */
+export function nextLinkOutcome(nextLinks: readonly string[], additions: readonly { outcome: string; trackingNumber: string }[]): 'added' | 'none' {
+  const later = new Set(nextLinks);
+  return additions.some(({ outcome, trackingNumber }) => outcome === 'added' && later.has(normalizeTrackingNumber(trackingNumber) ?? trackingNumber))
+    ? 'added' : 'none';
 }
 
 /** What one link names, a failure of the resolver itself read as the platform being unavailable. */

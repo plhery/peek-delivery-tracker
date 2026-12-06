@@ -247,6 +247,11 @@ export interface AddingOptions {
    */
   redirectLinks?: readonly ShopTrackingLink[];
   /**
+   * Called when a redirect was followed after an earlier one named a parcel (ShopLinkReading.nextLinks), with the
+   * numbers only those later redirects named, before any is added.
+   */
+  onNextLinks?: (numbers: readonly string[]) => void;
+  /**
    * The delivery postcode, and the country it is from ("" for the carrier's own), that comes with the text, as an
    * assistant gives it: each parcel whose carrier takes a postcode is added with it, as the Add sheet sends the one
    * typed in its carrier's field. A postcode its carrier refuses refuses the parcel, as the sheet does; a carrier that
@@ -469,7 +474,7 @@ export async function parcelNumbersInText(
   text: string,
   carriers: readonly CarrierId[] = [],
   { trust, redirectLinks = [] }: Pick<AddingOptions, 'trust' | 'redirectLinks'> = {},
-): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved']; pairs: NumberPair[] }> {
+): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved']; pairs: NumberPair[]; nextLinks?: string[] }> {
   const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
@@ -479,7 +484,7 @@ export async function parcelNumbersInText(
   const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
   // A carrier's own email's values joined by " / " name one parcel.
   const pairs = carriers.length ? slashPairs(text, numbers) : [];
-  return { numbers, unresolved: links.unresolved, pairs };
+  return { numbers, unresolved: links.unresolved, pairs, ...links.nextLinks ? { nextLinks: links.nextLinks } : {} };
 }
 
 /**
@@ -497,7 +502,8 @@ export async function addParcelsFromText(
   carriers: readonly CarrierId[] = [],
   options: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const { numbers, unresolved, pairs } = await parcelNumbersInText(userId, text, carriers, options);
+  const { numbers, unresolved, pairs, nextLinks } = await parcelNumbersInText(userId, text, carriers, options);
+  if (nextLinks) options.onNextLinks?.(nextLinks);
   // A link that names no parcel yet waits, unless the text names the parcel itself.
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];
   if (waiting.length) {

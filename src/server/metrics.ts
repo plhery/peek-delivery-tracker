@@ -77,6 +77,7 @@ interface PrometheusRuntime {
   parcelFeedbackTotal: Counter<'answer' | 'via' | 'app' | 'outcome'>;
   deliveryEmailTotal: Counter<'outcome' | 'reason'>;
   inboundEmailTotal: Counter<'ending' | 'reason'>;
+  inboundEmailNextLinkTotal: Counter<'outcome'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
   typoCandidateTotal: Counter<'checksum' | 'carrier' | 'origin' | 'first_check'>;
@@ -291,6 +292,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'inbound_email_total',
       help: 'Emails received at accounts\' forwarding addresses, by how each ended (ending, as inbound_email logs its outcome) and why (reason, none when the outcome says it all).',
       labelNames: ['ending', 'reason'] as const,
+      registers: [registry],
+    }),
+    inboundEmailNextLinkTotal: new Counter({
+      name: 'inbound_email_next_link_total',
+      help: 'Emails whose mailing-tool links were followed on after one named a parcel, one more click each at the shop\'s mailing tool, by outcome: added (a parcel only a later link named was added) or none.',
+      labelNames: ['outcome'] as const,
       registers: [registry],
     }),
     providerInputTotal: new Counter({
@@ -751,6 +758,14 @@ export function recordInboundEmail(ending: string, reason = 'none'): void {
   afterFirstScrape(`inbound_email_total${JSON.stringify({ ending, reason })}`,
     () => runtime.inboundEmailTotal.inc({ ending, reason }, 0),
     () => runtime.inboundEmailTotal.inc({ ending, reason }));
+}
+
+/**
+ * An email whose mailing-tool redirects were followed on after one named a parcel (shopLinks.ts), as an email with two
+ * parcels links each: `added` when a parcel only a later link named was added, `none` when the later links added none.
+ */
+export function recordInboundEmailNextLink(outcome: 'added' | 'none'): void {
+  count(runtime.inboundEmailNextLinkTotal, 'inbound_email_next_link_total', { outcome });
 }
 
 export type ProviderInputStep = 'asked' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';

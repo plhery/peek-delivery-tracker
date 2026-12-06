@@ -427,6 +427,15 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('inbound_email_total{ending="confirmation",reason="none"} 1');
   });
 
+  it('counts emails whose links were followed on after one named a parcel, by whether another parcel came', async () => {
+    metrics.recordInboundEmailNextLink('added');
+    metrics.recordInboundEmailNextLink('none');
+    metrics.recordInboundEmailNextLink('added');
+    const text = await scraped();
+    expect(text).toContain('inbound_email_next_link_total{outcome="added"} 2');
+    expect(text).toContain('inbound_email_next_link_total{outcome="none"} 1');
+  });
+
   it('counts provider postcode requests by provider and step', async () => {
     metrics.recordProviderInput('ParcelsApp', 'asked');
     metrics.recordProviderInput('ParcelsApp', 'supplied');

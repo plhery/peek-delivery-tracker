@@ -5,9 +5,10 @@ import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
-import { recordInboundEmail } from '../metrics';
+import { recordInboundEmail, recordInboundEmailNextLink } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
+import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { carrierNames, carriersNamed, carriersOfAddress } from './carrierSender';
 import { deliveredSubject } from './delivered';
@@ -240,13 +241,15 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
   const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
   let waiting = false;
+  let nextLinks: readonly string[] | undefined;
   // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
     addedBy: { by: 'email' },
     emailPostcode: emailPostcode(mail, reading),
-    ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks }),
+    ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks, onNextLinks: (numbers) => { nextLinks = numbers; } }),
   });
+  if (nextLinks) recordInboundEmailNextLink(nextLinkOutcome(nextLinks, additions));
   const named = await nameFollowedParcels(service, userId, additions, name);
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);

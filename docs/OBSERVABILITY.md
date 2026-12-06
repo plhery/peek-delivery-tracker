@@ -1355,6 +1355,7 @@ dashboard's failure panels leave out.
 | `dpd_app_session_total` (outcome, trigger) | DPD app sessions `taken_up` at start, and openings that ended `opened` or `failed`, by what began them: `start`, `retry`, `refused` or `lookup`. `refused` counts the sessions DPD stopped accepting, and openings by `lookup` mean lookups waited for one |
 | `delivery_email_total` (outcome, reason) | Delivery emails: `sent`; `failed` and tried again later (`smtp`, `content`, `account`, `parcel`, `interrupted`); `skipped` for good (`no_address`, `relay_address`, `parcel_gone`, `account_cap`, `service_cap`) |
 | `inbound_email_total` (ending, reason) | Emails received at accounts' forwarding addresses, by how each ended, as its `inbound_email` line's `outcome`: `added`, `full`, `limited`, `named`, `known`, `waiting`, `delivered`, `none`, `ignored`, `confirmation` or `dropped`, and that line's `reason` (`none` without one), such as `subject` or `sender` for one ignored and `address` or `closed` for one dropped |
+| `inbound_email_next_link_total` (outcome) | Emails whose mailing-tool click redirects were followed on after one named a parcel, as an email with two parcels links each, one more click each at the shop's mailing tool: `added` when a parcel only a later link named was added, `none` when they added none |
 | `public_lookup_clients` | Clients that made a lookup yesterday (UTC) |
 | `public_lookups_per_client` (stat) | Yesterday's lookups per client: `p50`, `p90`, `max` |
 | `public_detection_clients` | Clients that had carriers asked about a number yesterday (UTC) |
@@ -1502,7 +1503,8 @@ the Supabase stack's network to reach the database.
   parcel; a shop's tracking link that waits for the shop to ship passes it to the parcels it
   leads to. Counted from the first parcel that says so: older parcels say nothing.
   `metrics.parcels_added_days` counts them by UTC day: the "Emails to forwarding addresses" row sets those emails
-  added beside the emails received each day by how they ended (`inbound_email_total`).
+  added beside the emails received each day by how they ended (`inbound_email_total`), and shows the emails whose
+  links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`).
 - `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
   they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
   format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the

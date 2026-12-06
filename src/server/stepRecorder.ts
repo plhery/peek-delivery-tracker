@@ -67,7 +67,7 @@ function failure(outcome: string, error: unknown) {
 }
 
 export const sentryStepRecorder: StepRecorder = {
-  step(record: StepRecord & { networkBytes?: number }) {
+  step(record: StepRecord & { networkBytes?: number; browserWindow?: 'headed' | 'headless' }) {
     const attributes = {
       carrier: record.carrier, phase: record.step, outcome: outcomeLabel(record), error_type: record.errorType ?? 'none',
     };
@@ -91,7 +91,8 @@ export const sentryStepRecorder: StepRecorder = {
         attempt: record.attempt, fallback_from: record.fallbackFrom ?? undefined,
         fallback_reason: record.fallbackReason ? stepOutcome(record.fallbackReason, record.fallbackError) : undefined,
         ...(record.networkRoute ? { network_route: record.networkRoute,
-          network_attempt: record.networkAttempt, network_bytes: record.networkBytes, network_family: record.networkFamily ?? 'unknown', history_available: record.historyAvailable === true, history_partial: record.historyPartial === true } : {}),
+          network_attempt: record.networkAttempt, network_bytes: record.networkBytes, network_family: record.networkFamily ?? 'unknown', history_available: record.historyAvailable === true, history_partial: record.historyPartial === true,
+          ...(record.browserWindow ? { browser_window: record.browserWindow } : {}) } : {}),
         ...failure(attributes.outcome, record.error),
       });
     } catch { /* Preserve the result even if logging fails. */ }

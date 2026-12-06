@@ -59,7 +59,7 @@ describe('prometheus carrier metrics', () => {
     const text = await scraped();
     expect(text).toContain('fedex_network_attempt_total{attempt="retry",route="datacenter",outcome="ok",family="unknown",history="yes"} 1');
     expect(text).toContain('fedex_network_attempt_total{attempt="retry",route="datacenter",outcome="challenge",family="unknown",history="no"} 1');
-    expect(text).toContain('browser_network_attempt_total{carrier="fedex",attempt="retry",route="datacenter",outcome="ok",family="unknown",partial="no",history="yes"} 1');
+    expect(text).toContain('browser_network_attempt_total{carrier="fedex",attempt="retry",route="datacenter",outcome="ok",family="unknown",partial="no",history="yes",window="none",reason="none"} 1');
     expect(text).toContain('browser_network_bytes_total{carrier="fedex",attempt="retry",route="datacenter"} 800');
   });
 
@@ -71,10 +71,23 @@ describe('prometheus carrier metrics', () => {
     metrics.prometheusStepRecorder.step({ ...record, networkRoute: 'default', historyAvailable: false, historyPartial: false });
     metrics.prometheusStepRecorder.step({ ...record, outcome: 'transport' });
     const text = await scraped();
-    expect(text).toContain('browser_network_attempt_total{carrier="poste-italiane",attempt="retry",route="residential",outcome="ok",family="unknown",partial="yes",history="yes"} 1');
-    expect(text).toContain('browser_network_attempt_total{carrier="poste-italiane",attempt="retry",route="default",outcome="ok",family="unknown",partial="no",history="no"} 1');
-    expect(text).toContain('browser_network_attempt_total{carrier="poste-italiane",attempt="retry",route="residential",outcome="transport",family="unknown",partial="no",history="no"} 1');
+    expect(text).toContain('browser_network_attempt_total{carrier="poste-italiane",attempt="retry",route="residential",outcome="ok",family="unknown",partial="yes",history="yes",window="none",reason="none"} 1');
+    expect(text).toContain('browser_network_attempt_total{carrier="poste-italiane",attempt="retry",route="default",outcome="ok",family="unknown",partial="no",history="no",window="none",reason="none"} 1');
+    expect(text).toContain('browser_network_attempt_total{carrier="poste-italiane",attempt="retry",route="residential",outcome="transport",family="unknown",partial="no",history="no",window="none",reason="none"} 1');
     expect(text).toContain('browser_network_attempt_duration_seconds_count{carrier="poste-italiane",attempt="retry",route="residential",outcome="ok"} 1');
+  });
+
+  it('counts a browser window trial by window and failure reason', async () => {
+    const record = { carrier: 'royal-mail', step: 'browser', attempt: 1, outcome: 'challenge', errorType: 'ChallengeError',
+      durationMs: 9000, fallbackFrom: null, fallbackReason: null, fallbackErrorType: null,
+      error: new ChallengeError('Royal Mail', 'refused', { reason: 'edge_refused' }),
+      networkAttempt: 'initial', networkRoute: 'default', historyAvailable: false, historyPartial: false, browserWindow: 'headed' } as const;
+    metrics.prometheusStepRecorder.step(record);
+    const headless = { ...record, outcome: 'ok', errorType: null, error: undefined, historyAvailable: true, browserWindow: 'headless' } as const;
+    metrics.prometheusStepRecorder.step(headless);
+    const text = await scraped();
+    expect(text).toContain('browser_network_attempt_total{carrier="royal-mail",attempt="initial",route="default",outcome="challenge",family="unknown",partial="no",history="no",window="headed",reason="edge_refused"} 1');
+    expect(text).toContain('browser_network_attempt_total{carrier="royal-mail",attempt="initial",route="default",outcome="ok",family="unknown",partial="no",history="yes",window="headless",reason="none"} 1');
   });
 
   it('records steps, fallbacks and lookups with low-cardinality labels', async () => {

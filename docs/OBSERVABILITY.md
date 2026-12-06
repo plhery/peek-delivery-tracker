@@ -105,6 +105,11 @@ outcome. The counter separates dated history from a successful empty result and 
 partial-history flag and verified IP family; a residential proxy selection alone leaves family unknown. Compare
 retry arms within the same window, including their denominators and failures. The existing
 FedEx counters remain available. Proxy credentials and addresses never enter these series.
+The counter also names the carrier's failure reason and, while an adapter compares a worker
+whose Chrome has a window with one without (Royal Mail with
+`ROYAL_MAIL_BROWSER_HEADED_WS_ENDPOINT`), the window of the worker the lookup drew; the
+`tracking_scrape` line carries it as `browser_window`. The carrier dashboard's "Royal Mail
+headed browser trial" row compares the edge's refusals by window.
 
 ## Postgres audit
 

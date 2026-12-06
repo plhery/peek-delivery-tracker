@@ -34,6 +34,18 @@ describe('sentryStepRecorder', () => {
     expect(observability.reportRoutingEvent).not.toHaveBeenCalled();
   });
 
+  it('logs the route of a browser trial and the window it compares', () => {
+    const record = {
+      carrier: 'royal-mail', step: 'retry', attempt: 2, outcome: 'ok', errorType: null, durationMs: 9000,
+      fallbackFrom: 'browser', fallbackReason: 'challenge', fallbackErrorType: 'ChallengeError',
+      networkRoute: 'default', networkAttempt: 'retry', historyAvailable: true, historyPartial: false, browserWindow: 'headed',
+    } as const;
+    sentryStepRecorder.step(record);
+    expect(observability.logOperationalEvent).toHaveBeenCalledWith('tracking_scrape', expect.objectContaining({
+      network_route: 'default', network_attempt: 'retry', history_available: true, browser_window: 'headed',
+    }));
+  });
+
   it('counts a fallback and reports the transport_fallback warning for recovery steps', () => {
     const previous = new Error('challenged');
     sentryStepRecorder.step({

@@ -3838,6 +3838,87 @@
           }
         }
       ]
+    },
+    {
+      "type": "row",
+      "id": 105,
+      "title": "Royal Mail headed browser trial",
+      "collapsed": true,
+      "gridPos": {"x": 0, "y": 222, "w": 24, "h": 1},
+      "panels": [
+        {
+          "type": "stat",
+          "id": 106,
+          "title": "Royal Mail edge refusals by browser window",
+          "description": "Share of Royal Mail browser reads the edge refused (reason edge_refused), by the window of the worker the lookup drew and by read. A lookup draws one worker for its read and its retry; compare initial reads first, since a retry follows only a failed read.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 0, "y": 223, "w": 12, "h": 8},
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "(sum by (window,attempt) (increase(browser_network_attempt_total{carrier=\"royal-mail\",window!=\"none\",reason=\"edge_refused\"}[$__range])) or (0 * sum by (window,attempt) (increase(browser_network_attempt_total{carrier=\"royal-mail\",window!=\"none\"}[$__range])))) / (sum by (window,attempt) (increase(browser_network_attempt_total{carrier=\"royal-mail\",window!=\"none\"}[$__range])) > 0)",
+              "legendFormat": "{{window}} {{attempt}}",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percentunit",
+              "decimals": 1,
+              "noValue": "No trial reads",
+              "color": {"mode": "thresholds"},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "textMode": "value_and_name",
+            "wideLayout": true
+          }
+        },
+        {
+          "type": "stat",
+          "id": 107,
+          "title": "Royal Mail reads by browser window",
+          "description": "Royal Mail browser reads during the headed trial, by window, read, outcome and failure reason.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 12, "y": 223, "w": 12, "h": 8},
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum by (window,attempt,outcome,reason) (increase(browser_network_attempt_total{carrier=\"royal-mail\",window!=\"none\"}[$__range]))",
+              "legendFormat": "{{window}} {{attempt}} · {{outcome}} {{reason}}",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 0,
+              "noValue": "No trial reads",
+              "color": {"mode": "thresholds"},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "textMode": "value_and_name",
+            "wideLayout": true
+          }
+        }
+      ]
     }
   ]
 }

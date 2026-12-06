@@ -55,7 +55,7 @@ interface PrometheusRuntime {
   recoveryTotal: Counter<'carrier' | 'from_step' | 'to_step' | 'reason' | 'outcome'>;
   browserNetworkBytes: Counter<'carrier' | 'attempt' | 'route'>;
   trackingProxyBytes: Counter<'host'>;
-  browserNetworkTotal: Counter<'carrier' | 'attempt' | 'route' | 'family' | 'outcome' | 'history' | 'partial'>;
+  browserNetworkTotal: Counter<'carrier' | 'attempt' | 'route' | 'family' | 'outcome' | 'history' | 'partial' | 'window' | 'reason'>;
   browserNetworkDuration: Histogram<'carrier' | 'attempt' | 'route' | 'outcome'>;
   fedexNetworkTotal: Counter<'attempt' | 'route' | 'family' | 'outcome' | 'history'>;
   fedexNetworkDuration: Histogram<'attempt' | 'route' | 'outcome'>;
@@ -166,8 +166,8 @@ function createRuntime(): PrometheusRuntime {
     }),
     browserNetworkTotal: new Counter({
       name: 'browser_network_attempt_total',
-      help: 'Opt-in browser route trial outcomes by carrier and observed connection family.',
-      labelNames: ['carrier', 'attempt', 'route', 'family', 'outcome', 'history', 'partial'] as const, registers: [registry],
+      help: 'Opt-in browser route trial outcomes by carrier and observed connection family, with the browser window a trial compares and the failure reason.',
+      labelNames: ['carrier', 'attempt', 'route', 'family', 'outcome', 'history', 'partial', 'window', 'reason'] as const, registers: [registry],
     }),
     browserNetworkDuration: new Histogram({
       name: 'browser_network_attempt_duration_seconds',
@@ -487,7 +487,7 @@ function networkRoute(route: StepRecord['networkRoute'] | string): 'default' | '
 }
 
 export const prometheusStepRecorder: StepRecorder = {
-  step(record: StepRecord & { networkBytes?: number }) {
+  step(record: StepRecord & { networkBytes?: number; browserWindow?: 'headed' | 'headless' }) {
     const timing = { carrier: record.carrier, step: record.step, outcome: stepOutcome(record.outcome, record.error) };
     afterFirstScrape(METRICS.stepDuration + JSON.stringify(timing), () => runtime.stepDuration.zero(timing),
       () => runtime.stepDuration.observe(timing, record.durationMs / 1000));
@@ -502,7 +502,9 @@ export const prometheusStepRecorder: StepRecorder = {
       }
       const family = record.networkFamily === 'IPv6' ? 'ipv6' : record.networkFamily === 'IPv4' ? 'ipv4' : 'unknown';
       count(runtime.browserNetworkTotal, 'browser_network_attempt_total', { ...labels, family, partial: timing.outcome === 'ok' && record.historyPartial === true ? 'yes' : 'no',
-        history: timing.outcome === 'ok' && record.historyAvailable === true ? 'yes' : 'no' });
+        history: timing.outcome === 'ok' && record.historyAvailable === true ? 'yes' : 'no',
+        window: record.browserWindow === 'headed' || record.browserWindow === 'headless' ? record.browserWindow : 'none',
+        reason: carrierErrorReason(record.error) ?? 'none' });
       afterFirstScrape('browser_network_attempt_duration_seconds' + JSON.stringify(labels),
         () => runtime.browserNetworkDuration.zero(labels), () => runtime.browserNetworkDuration.observe(labels, record.durationMs / 1000));
     }

@@ -1132,6 +1132,25 @@ describe('status observation collection', () => {
     }], 'ctt')).toEqual([]);
   });
 
+  it('counts a registration told again after the parcel moved as mapped, served on the parcel’s stage without a source', () => {
+    const scan = (carrier: string, description: string, stage: string, stage_source = 'none') => ({
+      package_id: 'package-1', stage, description,
+      provider_event_id: `${carrier}:${description}:${stage}`, raw_data: { stage_source },
+    });
+    const echoes = [
+      scan('usps', 'Shipping Label Created, USPS Awaiting Item', 'in_transit'),
+      scan('usps', 'Shipping Label Created, USPS Awaiting Item', 'customs'),
+      scan('unknown', 'Shipment information received', 'accepted'),
+    ];
+    expect(collectStatusObservations(echoes, 'usps')).toEqual([]);
+    expect(collectMappedStatusKeys(echoes, 'usps')).toHaveLength(2);
+    // No map reads it as registered, or it was served in an early stage without a source: still unmapped.
+    expect(collectStatusObservations([
+      scan('usps', 'Item moved along', 'in_transit'),
+      scan('usps', 'Shipping Label Created, USPS Awaiting Item', 'pending'),
+    ], 'usps').map((observation) => observation.chosen_stage)).toEqual(['in_transit', 'pending']);
+  });
+
   it('keys the wording a carrier map resolved in every scan that carried it', () => {
     const scan = (description: string, stage_source: string, provider_code = '5') => ({
       package_id: 'package-1', stage: 'in_transit', description,

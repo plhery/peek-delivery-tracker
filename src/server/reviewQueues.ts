@@ -234,6 +234,22 @@ export function carrierMapAgrees(observation: JsonObject): boolean {
 }
 
 /**
+ * Whether a scan is a registration told again after the parcel moved: the scraper serves a late
+ * registration that repeats one from before the movement word for word as a notice on the stage the
+ * parcel had, with no source of its own (`readLateRegistrations`). The map that reads its wording as
+ * registered stands behind it: the scraper's universal map, after a wording rule scoped as for
+ * `universalMapAgrees`, for a universal provider's scan.
+ */
+export function registrationEcho(observation: JsonObject, scope: WordingScope = {}): boolean {
+  if (observation.stage_source !== 'none' || ['pending', 'registered'].includes(String(observation.chosen_stage ?? ''))) return false;
+  const scoped = observation.carrier === UNIVERSAL_CARRIER
+    ? scopedWordingStage(String(observation.description_normalized ?? ''), scope) : undefined;
+  if (scoped) return scoped === 'registered';
+  const answer = observedAnswer(observation);
+  return answer.kind === 'mapped' && answer.stage === 'registered';
+}
+
+/**
  * How the scraper this server runs closes an observed wording: as mapped when
  * its carrier's status map gives it a stage, as ignored with the map's note
  * when the map leaves it without one on purpose. Null while no map knows it.

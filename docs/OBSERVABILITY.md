@@ -438,6 +438,9 @@ provider did. A row no provider names, a carrier's scan that took a copy over, i
 parcel's carrier whose map knows its code and wording, else by the one tracking it. A copy the carrier's map reads as accepted, filed in transit as the carrier's row
 is (USPS's acceptance at a distribution centre the parcel reached), counts as mapped too. A
 third carrier's scan a provider relays stays under `unknown`.
+A registration the carrier tells again word for word after the parcel moved, which the scraper
+serves on the parcel's stage with no source of its own, counts as mapped when the map reads its
+wording as registered.
 There is one row per carrier, provider code and normalized
 description. A code longer than the row's 100 characters keys the row whole and is stored as
 its start and a short hash of the whole code, so codes that start alike keep their own rows.

@@ -5419,7 +5419,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-12-05</lastmod>
+<lastmod>2026-12-06</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/it/carriers</loc>
@@ -5435,7 +5435,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-29</lastmod>
+<lastmod>2026-12-06</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/es/carriers</loc>
@@ -5451,7 +5451,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-12-05</lastmod>
+<lastmod>2026-12-06</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/pt/carriers</loc>
@@ -107008,13 +107008,23 @@
 <url>
 <loc>https://peektracker.com/carriers/zecheng-tracking</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/zecheng-tracking" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-zecheng" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/zecheng-wuliu-danhao-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/zecheng-tracking" />
 <lastmod>2026-11-29</lastmod>
 </url>
 <url>
+<loc>https://peektracker.com/es/carriers/seguimiento-zecheng</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/zecheng-tracking" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-zecheng" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/zecheng-wuliu-danhao-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/zecheng-tracking" />
+<lastmod>2026-12-06</lastmod>
+</url>
+<url>
 <loc>https://peektracker.com/zh/carriers/zecheng-wuliu-danhao-chaxun</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/zecheng-tracking" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-zecheng" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/zecheng-wuliu-danhao-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/zecheng-tracking" />
 <lastmod>2026-11-29</lastmod>
@@ -107036,13 +107046,23 @@
 <url>
 <loc>https://peektracker.com/carriers/shengao-tracking</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/shengao-tracking" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracciamento-shengao" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/shengao-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/shengao-tracking" />
 <lastmod>2026-11-29</lastmod>
 </url>
 <url>
+<loc>https://peektracker.com/it/carriers/tracciamento-shengao</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/shengao-tracking" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracciamento-shengao" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/shengao-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/shengao-tracking" />
+<lastmod>2026-12-06</lastmod>
+</url>
+<url>
 <loc>https://peektracker.com/zh/carriers/shengao-wuliu-chaxun</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/shengao-tracking" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracciamento-shengao" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/shengao-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/shengao-tracking" />
 <lastmod>2026-11-29</lastmod>
@@ -107064,13 +107084,23 @@
 <url>
 <loc>https://peektracker.com/carriers/pwb-tracking</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/pwb-tracking" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracciamento-pwb" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/pwb-paiwanbang-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/pwb-tracking" />
 <lastmod>2026-11-29</lastmod>
 </url>
 <url>
+<loc>https://peektracker.com/it/carriers/tracciamento-pwb</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/pwb-tracking" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracciamento-pwb" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/pwb-paiwanbang-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/pwb-tracking" />
+<lastmod>2026-12-06</lastmod>
+</url>
+<url>
 <loc>https://peektracker.com/zh/carriers/pwb-paiwanbang-wuliu-chaxun</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/pwb-tracking" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracciamento-pwb" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/pwb-paiwanbang-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/pwb-tracking" />
 <lastmod>2026-11-29</lastmod>
@@ -107156,13 +107186,23 @@
 <url>
 <loc>https://peektracker.com/carriers/qilin-international-tracking</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/qilin-international-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-qilin-international" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/qilin-guoji-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/qilin-international-tracking" />
 <lastmod>2026-11-29</lastmod>
 </url>
 <url>
+<loc>https://peektracker.com/fr/carriers/suivi-qilin-international</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/qilin-international-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-qilin-international" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/qilin-guoji-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/qilin-international-tracking" />
+<lastmod>2026-12-06</lastmod>
+</url>
+<url>
 <loc>https://peektracker.com/zh/carriers/qilin-guoji-wuliu-chaxun</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/qilin-international-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-qilin-international" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/qilin-guoji-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/qilin-international-tracking" />
 <lastmod>2026-11-29</lastmod>

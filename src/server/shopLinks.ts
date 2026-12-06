@@ -6,6 +6,7 @@ import {
 } from 'universal-parcel-scraper';
 import type { NumberInText } from '../peek/lookup/reading';
 import { captureOperationalError } from './observability';
+import { publicFetch } from './publicFetch';
 
 /** The most shop tracking-page links one text is resolved for: an email links its order's page once or twice. */
 export const MOST_SHOP_LINKS = 3;
@@ -31,6 +32,12 @@ export interface ShopLinkReading {
 export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal; timeoutMs: number }) => Promise<ShopLinkResolution>;
 
 /**
+ * What a link names, its requests kept to the public internet (`publicFetch`): a link a reader pastes or an email
+ * brings may name any host, and none in the server's own network is asked.
+ */
+export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingLink(link, { ...options, fetcher: publicFetch });
+
+/**
  * The parcels a text's shop tracking-page links name (parcelLab's `delivery-status.com`, as H&M's "Follow package"),
  * each with the carrier the shop's platform names, read with a few anonymous requests to that platform. `redirects`,
  * an email's mailing-tool redirects worded like tracking, come after them, one at a time until one names a parcel,
@@ -40,7 +47,7 @@ export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal;
  */
 export async function shopLinkNumbers(
   text: string,
-  resolve: Resolver = resolveShopTrackingLink,
+  resolve: Resolver = resolvePublicly,
   redirects: readonly ShopTrackingLink[] = [],
 ): Promise<ShopLinkReading> {
   const deadline = Date.now() + RESOLVE_MS;
@@ -64,7 +71,7 @@ export async function shopLinkNumbers(
 }
 
 /** What one link names, a failure of the resolver itself read as the platform being unavailable. */
-export async function resolveSafely(link: ShopTrackingLink, resolve: Resolver = resolveShopTrackingLink, timeoutMs = RESOLVE_MS): Promise<ShopLinkResolution> {
+export async function resolveSafely(link: ShopTrackingLink, resolve: Resolver = resolvePublicly, timeoutMs = RESOLVE_MS): Promise<ShopLinkResolution> {
   try {
     return await resolve(link, { timeoutMs });
   } catch (error) {

@@ -533,7 +533,9 @@ Key server modules:
     package") adds the parcels the shop's platform names, with the carrier it names, after the
     text's own numbers; a number the text names itself keeps its place. At most three such links
     are read, in eight seconds, anonymously and read-only; only the number and carrier are kept
-    (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`).
+    (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). Their requests stay on the
+    public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
+    connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
     A shipping email with no link to a carrier's site or a shop's platform, whose text names no
     parcel with a sure carrier, has its mailing tool's click redirects followed instead when the
     link's words read like tracking ("Sendung verfolgen", its text or an image's, or the words

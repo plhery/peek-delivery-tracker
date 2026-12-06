@@ -79,7 +79,9 @@ internal fun MacrobenchmarkScope.lengthenTheList() {
 
 /** Opens the first parcel's page and waits for it to settle. */
 internal fun MacrobenchmarkScope.openFirstParcelAndWait() {
-    val card = checkNotNull(device.findObject(By.res(PARCEL_LIST))?.findObject(By.clickable(true).descContains(", "))) { "No parcel" }
+    // On a fresh install the list can show a moment before the demo's parcels fill it.
+    val list = checkNotNull(device.findObject(By.res(PARCEL_LIST))) { "The list didn't open" }
+    val card = checkNotNull(list.wait(Until.findObject(By.clickable(true).descContains(", ")), 5_000)) { "No parcel" }
     card.click()
     check(device.wait(Until.hasObject(By.res(PAGE_CONTENT)), 5_000)) { "The page didn't open" }
     device.waitForIdle()

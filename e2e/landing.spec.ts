@@ -124,6 +124,27 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(auto.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', /^\/guides\/[a-z-]+$/);
   await expect(auto.getByRole('link', { name: 'Connect an assistant' })).toHaveAttribute('href', '/assistants');
   await expect(auto.locator('.landing-auto__picture:visible')).toHaveCount(wide ? 2 : 0);
+  if (wide) {
+    // The words come first, on the same lines in both cards; the pictures under them are as tall, and each shows a
+    // browser's window whole: no tab is cut short, and the notification stays inside its picture. Where each stands is
+    // read from the layout, which a card still rising into place does not change.
+    const cards = await auto.locator('.landing-auto__card').evaluateAll((all) => all.map((card) => {
+      const [link, picture] = [card.querySelector<HTMLElement>(':scope > a')!, card.querySelector<HTMLElement>('.landing-auto__picture')!];
+      const [frame, last] = [picture.getBoundingClientRect(), card.querySelector('.landing-note, .landing-chat__it')!.getBoundingClientRect()];
+      return {
+        link: link.offsetTop, top: picture.offsetTop, height: picture.offsetHeight, under: picture.offsetTop - link.offsetTop - link.offsetHeight,
+        inside: Math.min(frame.right - last.right, frame.bottom - last.bottom),
+        cut: [...card.querySelectorAll('.landing-window__tabs li > span')].filter((tab) => tab.scrollWidth > tab.clientWidth).length,
+      };
+    }));
+    expect(cards).toHaveLength(2);
+    for (const key of ['link', 'top', 'height'] as const) expect(Math.abs(cards[0][key] - cards[1][key])).toBeLessThan(1);
+    for (const card of cards) {
+      expect(card.under).toBeGreaterThan(0);
+      expect(card.inside).toBeGreaterThanOrEqual(8);
+      expect(card.cut).toBe(0);
+    }
+  }
 
   // The heavy parts arrive when their sections come near: the journey on the app's own map, the list in the app's own cards.
   await journey(page).scrollIntoViewIfNeeded();

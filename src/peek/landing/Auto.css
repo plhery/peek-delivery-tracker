@@ -6,66 +6,91 @@
 .landing-auto__intro p { max-width: 620px; }
 .landing-auto__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; }
 .landing-auto__cards[data-alone] { grid-template-columns: minmax(0, 541px); justify-content: center; }
-.landing-auto__card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 14px 22px; border: 1px solid var(--line); border-radius: 28px; background: var(--paper); text-align: start; }
-.landing-auto__card > :not(.landing-auto__picture) { margin-inline: 10px; }
-/* Both pictures are as tall, so the words under them start on one line. */
-.landing-auto__picture { display: grid; place-items: center; align-self: stretch; height: 350px; margin-bottom: 10px; padding: 24px; border-radius: 18px; background: var(--yellow-soft); }
+/* The words first, then the picture. Both cards share their rows, so the names, the words, the links and the pictures
+   each start on one line, and the pictures are as tall as the taller needs. */
+.landing-auto__card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; justify-items: start; row-gap: 10px; padding: 26px 14px 14px; border: 1px solid var(--line); border-radius: 28px; background: var(--paper); text-align: start; }
+.landing-auto__card > :not(.landing-auto__picture) { margin-inline: 12px; }
+.landing-auto__card > h3 { grid-row: 1; }
+.landing-auto__card > p { grid-row: 2; }
+.landing-auto__card > a { grid-row: 3; }
 .landing-auto__icon { display: none; margin-bottom: 4px; }
 .landing-auto__icon .peek-ai-sparkle { width: 18px; height: 18px; }
 .landing-auto__card h3 { margin-block: 0; font-size: 19px; font-weight: 650; letter-spacing: -.3px; line-height: 1.3; overflow-wrap: anywhere; }
-.landing-auto__card p { margin-block: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
-.landing-auto__card > a { margin-top: auto; padding-top: 6px; color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.landing-auto__card > p { margin-block: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+.landing-auto__card > a { color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+/* A browser's window stands in each picture, so it reads as a screen: it reaches past the picture's foot, which cuts
+   it. `--side` is the room beside the window, `--over` how far the notification reaches into it. */
+.landing-auto__picture { --side: 28px; --over: 36px; grid-row: 4; justify-self: stretch; display: grid; justify-items: center; margin-top: 14px; padding: 28px var(--side) 0; overflow: hidden; border-radius: 18px; background: var(--yellow-soft); }
+.landing-window { display: flex; flex-direction: column; width: min(100%, 400px); min-width: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0; background: var(--paper); box-shadow: 0 10px 34px rgb(32 37 30 / 10%); text-align: start; }
+.landing-window__bar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 12px; border-bottom: 1px solid var(--line); border-radius: 13px 13px 0 0; background: var(--canvas); }
+.landing-window__dots { display: flex; flex: none; gap: 5px; }
+.landing-window__dots i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.landing-window__tabs { display: flex; gap: 2px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.landing-window__tabs li { display: flex; align-items: center; gap: 6px; min-width: 0; height: 26px; padding: 0 10px; border-radius: 8px; color: var(--ink-soft); font-size: 11.5px; font-weight: 550; white-space: nowrap; }
+.landing-window__tabs li[data-open] { background: var(--paper); box-shadow: 0 0 0 1px var(--line); color: var(--ink); }
+.landing-window__tabs li > span { overflow: hidden; text-overflow: ellipsis; }
+.landing-window__tabs svg { flex: none; width: 13px; height: 13px; }
+.landing-window__page { flex: 1; min-width: 0; padding: 18px; }
 /* "Beta", beside a way's name. */
 .landing-beta { display: inline-flex; align-items: center; height: 18px; margin-inline-start: 8px; padding: 0 7px; border-radius: 999px; background: var(--control); color: var(--ink-soft); font-size: 10.5px; font-style: normal; font-weight: 600; letter-spacing: .02em; vertical-align: middle; }
 
-/* A shipping email, and what Peek makes of it. */
-.landing-mail { display: grid; justify-items: center; gap: 10px; width: min(100%, 330px); }
-.landing-mail__email { display: grid; gap: 8px; width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 6px 24px rgb(0 0 0 / 6%); text-align: start; }
+/* A shipping email open in the reader's webmail, and the notification that Peek added its parcel. */
+.landing-mail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .landing-mail__head { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .landing-mail__head > span:last-child { display: grid; min-width: 0; }
 .landing-mail__avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--control); color: var(--ink); font-size: 13px; font-weight: 650; }
 .landing-mail__head strong { font-size: 13px; font-weight: 650; }
 .landing-mail__head small { color: var(--ink-soft); font-size: 11.5px; }
-.landing-mail__subject { font-size: 14px; font-weight: 650; letter-spacing: -.2px; }
-.landing-mail__email p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
-.landing-mail__email mark { padding: 1px 4px; border-radius: 5px; background: var(--yellow-soft); color: var(--ink); font-variant-numeric: tabular-nums; }
-.landing-mail__arrow { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink-soft); }
-.landing-mail__arrow svg { width: 14px; height: 14px; rotate: -90deg; }
-.landing-note { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 6px 24px rgb(0 0 0 / 8%); text-align: start; }
+.landing-mail__subject { margin-top: 4px; font-size: 15px; font-weight: 650; letter-spacing: -.2px; }
+.landing-mail p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
+.landing-mail mark { padding: 1px 4px; border-radius: 5px; background: var(--yellow-soft); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* The rest of the email, without words: what was ordered, and two lines about it. */
+.landing-mail__rest { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.landing-mail__rest i { display: block; border-radius: 4px; background: var(--control); }
+.landing-mail__rest > i { flex: none; width: 40px; height: 40px; border-radius: 10px; }
+.landing-mail__rest > span { display: grid; flex: 1; gap: 8px; }
+.landing-mail__rest > span i { width: 52%; height: 8px; }
+.landing-mail__rest > span i + i { width: 30%; }
+/* The notification comes over the email and reaches past the window's side: as wide as the email and that reach, at most. */
+.landing-note { display: flex; align-items: flex-start; justify-self: end; gap: 12px; width: min(100% + var(--over), 300px); margin: -6px calc(-1 * var(--over)) 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 8px 28px rgb(32 37 30 / 14%); text-align: start; }
 .landing-note > span { display: grid; flex: 1; gap: 1px; min-width: 0; }
 .landing-note > span > span:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.landing-note strong { min-width: 0; overflow: hidden; font-size: 13px; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
+.landing-note strong { min-width: 0; font-size: 13px; font-weight: 650; line-height: 1.3; }
 .landing-note small { flex-shrink: 0; color: var(--ink-soft); font-size: 11px; }
 .landing-note > span > span:last-child { color: var(--ink-soft); font-size: 12.5px; line-height: 1.4; }
 
 /* A question to an assistant, and its answer. */
-.landing-chat { display: grid; gap: 10px; width: min(100%, 330px); text-align: start; }
-.landing-chat__names { justify-content: center; margin-bottom: 4px; }
+.landing-chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .landing-chat__you { justify-self: end; max-width: 88%; padding: 9px 14px; border-radius: 18px 18px 6px 18px; background: var(--ink); color: var(--paper); font-size: 13.5px; line-height: 1.4; }
-.landing-chat__it { justify-self: start; display: grid; gap: 8px; width: 92%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px 18px 18px 6px; background: var(--paper); box-shadow: 0 6px 24px rgb(0 0 0 / 6%); font-size: 13px; line-height: 1.5; }
-.landing-chat__tool { display: inline-flex; align-items: center; justify-self: start; gap: 6px; height: 22px; padding: 0 9px 0 3px; border-radius: 999px; background: var(--canvas); color: var(--ink-soft); font-size: 11px; font-weight: 600; }
+.landing-chat__it { justify-self: start; display: grid; gap: 8px; width: 94%; padding: 12px 14px; border-radius: 18px 18px 18px 6px; background: var(--canvas); font-size: 13px; line-height: 1.5; }
+.landing-chat__tool { display: inline-flex; align-items: center; justify-self: start; gap: 6px; height: 22px; padding: 0 9px 0 3px; border-radius: 999px; background: var(--paper); box-shadow: 0 0 0 1px var(--line); color: var(--ink-soft); font-size: 11px; font-weight: 600; }
 .landing-chat__it p { margin: 0; }
 .landing-chat__it ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .landing-chat__it li { display: grid; }
 .landing-chat__it li b { font-weight: 650; }
 .landing-chat__it li span { color: var(--ink-soft); font-size: 12px; }
 
-/* Once its card stands, a picture tells its story: the email is forwarded and the parcel added; the question is asked, then answered. */
-.landing-auto__card[data-rise=go] .landing-mail__arrow { animation: landing-fade .3s var(--ease-out) calc(var(--rise-after, 0s) + .55s) both; }
+/* Once its card stands, a picture tells its story: the email is open and the parcel added; the question is asked, then answered. */
 .landing-auto__card[data-rise=go] .landing-note { animation: landing-ping .36s var(--ease-out) calc(var(--rise-after, 0s) + .75s) both; }
 .landing-auto__card[data-rise=go] .landing-chat__you { animation: door-in .36s var(--ease-out) calc(var(--rise-after, 0s) + .45s) both; }
 .landing-auto__card[data-rise=go] .landing-chat__it { animation: door-in .4s var(--ease-out) calc(var(--rise-after, 0s) + .9s) both; }
 
+/* Two narrow cards: the windows take more of their pictures, and three tabs still fit their bar. */
+@media (max-width: 900px) {
+  .landing-auto__picture { --side: 20px; --over: 28px; padding-top: 22px; }
+  .landing-window__bar { gap: 10px; padding: 0 10px; }
+  .landing-window__tabs li { padding: 0 8px; }
+}
 /* One column, and no pictures: a drawing stands for each way. */
 @media (max-width: 760px) {
   .landing-auto { gap: 22px; }
   .landing-auto__intro { gap: 10px; }
   .landing-auto__cards, .landing-auto__cards[data-alone] { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 12px; }
-  .landing-auto__card { padding: 24px 14px; border-radius: 24px; }
+  .landing-auto__card { display: flex; flex-direction: column; align-items: flex-start; grid-row: auto; padding: 24px 14px; border-radius: 24px; }
   .landing-auto__picture { display: none; }
   .landing-auto__icon { display: grid; }
   .landing-auto__card h3 { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .landing-auto__card[data-rise=go] :is(.landing-mail__arrow, .landing-note, .landing-chat__you, .landing-chat__it) { animation: none; }
+  .landing-auto__card[data-rise=go] :is(.landing-note, .landing-chat__you, .landing-chat__it) { animation: none; }
 }

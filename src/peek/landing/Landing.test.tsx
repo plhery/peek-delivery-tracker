@@ -160,6 +160,10 @@ describe('Landing', () => {
     expect(pictures.map((picture) => picture.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
     expect(pictures[0]).toHaveTextContent('Your new trainers are on their way with DHL. Tracking number: 1234567899');
     expect(pictures[1]).toHaveTextContent('What’s arriving this week?');
+    // Each is read after its words, and stands in a browser's window: the email in its tab, an assistant in each of three.
+    expect(pictures.map((picture) => picture.parentElement?.lastElementChild === picture)).toEqual([true, true]);
+    expect(pictures.map((picture) => [...picture.querySelectorAll('.landing-window__tabs li')].map((tab) => tab.textContent))).toEqual([['Your order has shipped'], ['Claude', 'ChatGPT', 'Gemini']]);
+    expect(pictures[0].querySelector('.landing-note')).toHaveTextContent('Added from your emailnowExample Shop · DHL');
     expect(auto().querySelector('.landing-auto__cards')).not.toHaveAttribute('data-alone');
     // The hero's pill leads here, and hands the section the focus.
     expect(auto()).toHaveAttribute('id', 'landing-auto');

@@ -27,51 +27,76 @@ const ARRIVING: readonly { name: MessageKey; status: MessageKey; carrier: Carrie
   { name: 'landing.parcel.gift', status: 'stage.customs', carrier: 'swiss-post' },
 ];
 
-/** The journey's parcel again: its shipping email, forwarded, and the notification that it was added. */
-function MailPicture() {
-  const { t, locale } = useI18n();
-  const carrier = carrierInfo(JOURNEY_CARRIER, locale).name;
-  const shop = t('landing.auto.mail.shop');
-  const [before, after] = t('landing.auto.mail.text', { carrier }).split('{{number}}');
-  return <div className="landing-mail">
-    <div className="landing-mail__email">
-      <div className="landing-mail__head">
-        <span className="landing-mail__avatar">{shop.charAt(0)}</span>
-        <span><strong>{shop}</strong><small>{t('landing.auto.mail.forwarded')}</small></span>
-      </div>
-      <strong className="landing-mail__subject">{t('landing.auto.mail.subject')}</strong>
-      <p>{before}<mark>{NUMBER}</mark>{after}</p>
-    </div>
-    <span className="landing-mail__arrow"><Icon name="back" /></span>
-    <div className="landing-note">
-      <PeekMark size={34} />
-      <span>
-        <span><strong>{t('landing.auto.mail.added')}</strong><small>{t('landing.ping.now')}</small></span>
-        <span>{shop} · {carrier}</span>
-      </span>
-    </div>
-  </div>;
-}
-
-/** A question to an assistant, and what it answers from Peek. */
-function ChatPicture() {
-  const { t, locale } = useI18n();
-  return <div className="landing-chat">
-    <ul className="landing-chips landing-chat__names"><li>Claude</li><li>ChatGPT</li><li>Gemini</li></ul>
-    <div className="landing-chat__you">{t('landing.auto.chat.ask')}</div>
-    <div className="landing-chat__it">
-      <span className="landing-chat__tool"><PeekMark size={16} />{t('app.title')}</span>
-      <p>{t('landing.auto.chat.answer')}</p>
-      <ul>
-        {ARRIVING.map(({ name, status, carrier }) => <li key={name}><b>{t(name)}</b><span>{t(status)} · {carrierInfo(carrier, locale).name}</span></li>)}
+/**
+ * A browser's window around a picture, so it reads as a screen: the bar with its tabs, the first of them open, then
+ * the page. It reaches past the picture's foot, which cuts it.
+ */
+function Window({ tabs, children }: { tabs: readonly { name: string; icon?: ReactNode }[]; children: ReactNode }) {
+  return <div className="landing-window">
+    <div className="landing-window__bar">
+      <span className="landing-window__dots"><i /><i /><i /></span>
+      <ul className="landing-window__tabs">
+        {tabs.map(({ name, icon }, index) => <li key={name} data-open={index === 0 || undefined}>{icon}<span>{name}</span></li>)}
       </ul>
     </div>
+    <div className="landing-window__page">{children}</div>
   </div>;
 }
 
 /**
- * One way a parcel reaches the list by itself: its picture on a wide screen, its drawing on a phone, then the words.
- * `part` is the name it is counted under.
+ * The journey's parcel again: its shipping email, forwarded, open in the reader's webmail, and the notification that
+ * it was added, over the rest of the email.
+ */
+function MailPicture() {
+  const { t, locale } = useI18n();
+  const carrier = carrierInfo(JOURNEY_CARRIER, locale).name;
+  const shop = t('landing.auto.mail.shop');
+  const subject = t('landing.auto.mail.subject');
+  const [before, after] = t('landing.auto.mail.text', { carrier }).split('{{number}}');
+  return <Window tabs={[{ name: subject, icon: <Icon name="mail" /> }]}>
+    <div className="landing-mail">
+      <div className="landing-mail__head">
+        <span className="landing-mail__avatar">{shop.charAt(0)}</span>
+        <span><strong>{shop}</strong><small>{t('landing.auto.mail.forwarded')}</small></span>
+      </div>
+      <strong className="landing-mail__subject">{subject}</strong>
+      <p>{before}<mark>{NUMBER}</mark>{after}</p>
+      {/* What the shop ordered goes on with: a picture of the order and its lines, without words. */}
+      <span className="landing-mail__rest"><i /><span><i /><i /></span></span>
+      <div className="landing-note">
+        <PeekMark size={34} />
+        <span>
+          <span><strong>{t('landing.auto.mail.added')}</strong><small>{t('landing.ping.now')}</small></span>
+          <span>{shop} · {carrier}</span>
+        </span>
+      </div>
+    </div>
+  </Window>;
+}
+
+/** The three assistants, each in a tab of the window. */
+const ASSISTANTS = [{ name: 'Claude' }, { name: 'ChatGPT' }, { name: 'Gemini' }];
+
+/** A question to an assistant, and what it answers from Peek. */
+function ChatPicture() {
+  const { t, locale } = useI18n();
+  return <Window tabs={ASSISTANTS}>
+    <div className="landing-chat">
+      <div className="landing-chat__you">{t('landing.auto.chat.ask')}</div>
+      <div className="landing-chat__it">
+        <span className="landing-chat__tool"><PeekMark size={16} />{t('app.title')}</span>
+        <p>{t('landing.auto.chat.answer')}</p>
+        <ul>
+          {ARRIVING.map(({ name, status, carrier }) => <li key={name}><b>{t(name)}</b><span>{t(status)} · {carrierInfo(carrier, locale).name}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </Window>;
+}
+
+/**
+ * One way a parcel reaches the list by itself: the words first, under a drawing on a phone and over a picture of it on
+ * a wide screen. `part` is the name it is counted under.
  */
 function Way({ part, picture, icon, title, tag, body, link }: {
   part: LandingPart; picture: ReactNode; icon: ReactNode; title: string; tag: string; body: string; link: { href: string; label: string } | null;
@@ -80,12 +105,12 @@ function Way({ part, picture, icon, title, tag, body, link }: {
   const rise = useRise(card);
   useShown(card, part);
   return <article ref={card} className="landing-auto__card landing-rise" data-rise={rise}>
-    {/* Nothing in the picture is pressed, and the words under it say what it shows. */}
-    <div className="landing-auto__picture" aria-hidden="true">{picture}</div>
     <span className="landing-benefits__icon landing-auto__icon" aria-hidden="true">{icon}</span>
     <h3>{title}<em className="landing-beta">{tag}</em></h3>
     <p>{body}</p>
     {link && <a href={link.href} onClick={() => followed(part)}>{link.label}</a>}
+    {/* Nothing in the picture is pressed, and the words over it say what it shows. */}
+    <div className="landing-auto__picture" aria-hidden="true">{picture}</div>
   </article>;
 }
 

@@ -165,6 +165,8 @@ export default function App({
   const openWait = cardPage?.kind === 'wait' ? shopWaits.waits.find((wait) => wait.id === cardPage.id) ?? null : null;
   // A page whose order became a parcel, or whose shop shipped, closes: the list shows what took its place.
   const cardPageGone = Boolean(cardPage) && !openOrder && !openWait;
+  // Each page counts as a screen of its own: what is done on it is counted there.
+  const awaitedPage = openOrder ? 'order' : openWait ? 'shop-wait' : null;
   useEffect(() => {
     if (cardPageGone) closeCardPage();
   }, [cardPageGone, closeCardPage]);
@@ -224,8 +226,8 @@ export default function App({
   const scrollPositions = useRef({ deliveries: 0, passport: 0, friends: 0 });
 
   useEffect(() => {
-    trackScreen(adding ? 'add-parcel' : openParcelId ? 'parcel' : tab, mode === 'demo' ? 'demo' : 'account');
-  }, [adding, openParcelId, tab, mode]);
+    trackScreen(adding ? 'add-parcel' : openParcelId ? 'parcel' : awaitedPage ?? tab, mode === 'demo' ? 'demo' : 'account');
+  }, [adding, openParcelId, awaitedPage, tab, mode]);
   useEffect(() => {
     if (!query.trim()) return;
     const timer = setTimeout(() => trackAction('search'), 800);

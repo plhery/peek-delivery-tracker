@@ -325,7 +325,7 @@ struct OrderPage: View {
                 }
                 .buttonStyle(TactileButtonStyle())
                 .disabled(adding)
-                .accessibilityIdentifier(typed ? "order.add" : "order.paste")
+                .accessibilityIdentifier("order.number.action")
             }
             .padding(.leading, 14)
             .padding(.trailing, 6)

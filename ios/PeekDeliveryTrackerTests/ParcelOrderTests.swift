@@ -162,6 +162,22 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["order-add", "order-number", "order-edit", "order-remove"]))
     }
 
+    func testAnOrdersPageAndAShopWaitsCountAsScreensOfTheirOwnAndAWaitIsCountedAsItStops() throws {
+        XCTAssertEqual(PendingPage.screen("parcel", opened: .order), "order")
+        XCTAssertEqual(PendingPage.screen("parcel", opened: .shopWait), "shop-wait")
+        XCTAssertEqual(PendingPage.screen("parcel", opened: nil), "parcel")
+        XCTAssertEqual(PendingPage.screen("deliveries", opened: .order), "deliveries")
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.screens).isSuperset(of: ["order", "shop-wait"]))
+        let id = Self.first.uuidString.lowercased()
+        // Stopping a wait names no link; the request that starts one holds it, and is never counted (ShopLinkTests).
+        XCTAssertNil(catalog.event(path: "/api/shop-waits", method: "GET", body: nil))
+        XCTAssertNil(catalog.event(path: "/api/shop-waits", method: "POST", body: nil))
+        XCTAssertEqual(catalog.event(path: "/api/shop-waits/\(id)", method: "DELETE", body: nil), "shop-wait-stop")
+        XCTAssertTrue(catalog.actions.contains("shop-wait-stop"))
+    }
+
     // MARK: - The store
 
     func testTheStoreReadsKeepsChangesRemovesAndTurnsAnOrderIntoAParcel() async throws {

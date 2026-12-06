@@ -3,6 +3,15 @@ import SwiftUI
 /// The page an id on the deliveries' navigation opens when it is not a parcel's.
 enum PendingPage: Hashable {
     case order, shopWait
+
+    /// The screen its page counts as, apart from a parcel's.
+    var screen: String { self == .order ? "order" : "shop-wait" }
+
+    /// The screen to count for the navigation's `screen`: a page opened as a parcel's counts as its own when it is
+    /// an order's or a wait's.
+    static func screen(_ screen: String, opened: PendingPage?) -> String {
+        screen == "parcel" ? opened?.screen ?? screen : screen
+    }
 }
 
 /// The parcels the reader waits for a shop to ship, under the parcels on their way: a card each, drawn as a parcel's,

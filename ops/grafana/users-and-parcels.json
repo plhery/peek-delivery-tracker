@@ -3274,6 +3274,77 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 45,
+      "title": "Orders and shop waits",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 104,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 46,
+      "title": "Orders and shop waits: pages opened and used per week",
+      "description": "How often the page of an order without a tracking number, and of a parcel a shop has yet to ship, is opened and used, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. Order pages opened and shop-wait pages opened are the pages' views. Numbers added to orders counts every order that became a parcel, and how many of them on the order's own page, without Add. Orders kept by name are those Add kept without a number; waits stopped are the shop's parcels let go. Only what succeeded counts. From Umami's order and shop-wait screens, and its order-add, order-number and shop-wait-stop events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 105,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), seen as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.event_id, e.event_type, e.url_path, e.event_name\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at)\n    and ((e.event_type = 1 and e.url_path in ('/order', '/shop-wait'))\n      or e.event_name in ('order-add', 'order-number', 'shop-wait-stop'))\n), counted as (\n  select s.* from seen s\n  where s.event_type = 1 or exists (\n    select 1 from event_data d\n    where d.website_event_id = s.event_id and d.data_key = 'outcome' and d.string_value in ('success', 'accepted'))\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where event_type = 1 and url_path = '/order') as \"Order pages opened\",\n  count(*) filter (where event_name = 'order-number') as \"Numbers added to orders\",\n  count(*) filter (where event_name = 'order-number' and url_path = '/order') as \"Added on the order's page\",\n  count(*) filter (where event_name = 'order-add') as \"Orders kept by name\",\n  count(*) filter (where event_type = 1 and url_path = '/shop-wait') as \"Shop-wait pages opened\",\n  count(*) filter (where event_name = 'shop-wait-stop') as \"Waits stopped\"\nfrom counted\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

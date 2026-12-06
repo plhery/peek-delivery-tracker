@@ -23,7 +23,7 @@ import type { CardList } from '../../lib/deliveredMove';
 import { carrierInfo, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
 import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { labelDayCarrier, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelStatusLabel } from '../../lib/parcelStatus';
-import { trackAction } from '../../lib/analytics';
+import { trackAction, trackOverlay } from '../../lib/analytics';
 import { noteSearchText } from '../../lib/parcelNote';
 import { parcelMatchesSearch } from '../../lib/parcelView';
 import { peekAiCardWords } from '../../lib/peekAi';
@@ -264,6 +264,9 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   // The order whose page is open: it is renamed, noted and removed in this browser.
   const [orderPage, openOrderPage, closeOrderPage, leaveOrderPage] = usePageStep<OpenDeviceOrder>();
   const openOrder = orderPage ? orders.find((order) => order.id === orderPage.id) ?? null : null;
+  // The page counts as a screen of its own while it lies over the door.
+  const pageShown = Boolean(openOrder);
+  useEffect(() => pageShown ? trackOverlay('order') : undefined, [pageShown]);
   const noteFiles = useAllDeviceNoteFiles();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');

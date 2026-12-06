@@ -1781,8 +1781,12 @@ describe('FrontDoor: orders without a tracking number', () => {
     const order = keepDeviceOrder('Running shoes', 'Size 42')!;
     let answer!: (found: typeof lookup) => void;
     mocks.lookup.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const overlay = vi.spyOn(await import('../lib/analytics'), 'trackOverlay');
     const { user, field } = door();
     await give(user, 'Running shoes', UPS);
+    // The page counted as a screen of its own.
+    expect(overlay).toHaveBeenCalledExactlyOnceWith('order');
+    overlay.mockRestore();
     expect(field).toHaveValue(UPS);
     const strip = document.getElementById('door-for-order')!;
     expect(strip).toHaveTextContent('Running shoes · Add tracking number');

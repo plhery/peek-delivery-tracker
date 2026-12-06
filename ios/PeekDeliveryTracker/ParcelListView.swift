@@ -571,11 +571,16 @@ private struct DeliveryListView: View {
         }
         .onChange(of: navigation) { before, now in
             guard let screen = now.screen(after: before) else { return }
-            DeliveryAnalytics.shared.view(screen)
+            // An order's page and a shop wait's count as screens of their own, and what is done on them there.
+            DeliveryAnalytics.shared.view(PendingPage.screen(screen, opened: now.chosen.flatMap { pendingPages[$0] }))
             revealParcelID = nil
             parcelBurstID = nil
         }
-        .onChange(of: showingAdd) { _, open in DeliveryAnalytics.shared.view(open ? "add-parcel" : "deliveries"); if open { revealParcelID = nil; parcelBurstID = nil } }
+        .onChange(of: showingAdd) { _, open in
+            // Add closed over an order's page leaves that page in front.
+            DeliveryAnalytics.shared.view(open ? "add-parcel" : navigation.chosen.flatMap { pendingPages[$0] }?.screen ?? "deliveries")
+            if open { revealParcelID = nil; parcelBurstID = nil }
+        }
         .onChange(of: showingAccount) { _, open in DeliveryAnalytics.shared.view(open ? "account" : "deliveries"); if open { revealParcelID = nil; parcelBurstID = nil } }
         .onChange(of: showingFilters) { _, open in settleSheets(); if open { DeliveryAnalytics.shared.action("filters-open"); revealParcelID = nil; parcelBurstID = nil } }
         .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in

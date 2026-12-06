@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
+import * as analytics from './lib/analytics';
 import { lookupCarrier } from './lib/carrierDetection';
 import { changeOrder, listOrders, removeOrder } from './lib/parcelOrdersApi';
 import { getNotificationPreferences, inspectPushState } from './lib/pushNotifications';
@@ -82,14 +83,19 @@ describe('an account’s orders and shop waits in the deliveries', () => {
   });
 
   it('opens an order’s page out of its card, and the browser’s Back closes it', async () => {
+    const seen = vi.spyOn(analytics, 'trackScreen');
     const { user } = account();
     await user.click(await screen.findByRole('button', { name: 'Running shoes, has a note — Waiting for a tracking number' }));
     const page = screen.getByRole('dialog', { name: 'Running shoes' });
     expect(within(page).getByRole('region', { name: 'Your note' })).toHaveTextContent('Order 4471');
     expect(within(page).getByRole('textbox', { name: 'Tracking number' })).not.toHaveFocus();
     expect(window.location.search).toBe('');
+    // The page counts as a screen of its own, and the deliveries again once it has closed.
+    expect(seen).toHaveBeenLastCalledWith('order', 'account');
     act(() => { window.history.back(); });
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Running shoes' })).not.toBeInTheDocument());
+    expect(seen).toHaveBeenLastCalledWith('deliveries', 'account');
+    seen.mockRestore();
 
     await user.click(within(card(LAMP.id)!).getByRole('button', { name: 'Add tracking number' }));
     expect(within(screen.getByRole('dialog', { name: 'Desk lamp' })).getByRole('textbox', { name: 'Tracking number' })).toHaveFocus();
@@ -172,9 +178,12 @@ describe('an account’s orders and shop waits in the deliveries', () => {
   });
 
   it('opens a shop wait’s page out of its card and stops the wait from it', async () => {
+    const seen = vi.spyOn(analytics, 'trackScreen');
     const { user, apiAuth } = account();
     await user.click(await screen.findByRole('button', { name: 'Wool coat — Waiting for H&M to ship' }));
     const page = screen.getByRole('dialog', { name: 'Wool coat' });
+    expect(seen).toHaveBeenLastCalledWith('shop-wait', 'account');
+    seen.mockRestore();
     expect(within(page).getByText(/^Peek checks every few hours until .*19 Dec/)).toBeInTheDocument();
     await user.click(within(page).getAllByRole('button', { name: 'Stop waiting' })[1]);
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Wool coat' })).not.toBeInTheDocument());

@@ -59,6 +59,9 @@ are virtual names, never real URLs.
   for a parcel, on the web and on iPhone, iPad and Mac.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
+  An order's page is a screen (`order`), so a number added on it is told from one added through Add.
+- **Shop waits**: the page of a parcel a shop has yet to ship is a screen (`shop-wait`), and stopping
+  its wait an action (`shop-wait-stop`). The requests that hold a shop's link are never counted.
 - **Notes**: a parcel's private note saved or deleted, and a photo or PDF added or removed, in
   an account or on a guest's device. A file that did not join the note says why in one word
   (`reason`): too big (`too-big`), not a photo or PDF (`type`), the parcel's five files

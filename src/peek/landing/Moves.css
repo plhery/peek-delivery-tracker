@@ -50,7 +50,7 @@
 .landing-journey .progress-track__dot--filled { background: color-mix(in srgb, var(--tone) 55%, var(--tone-surface)); }
 
 /* A ping drops in for each scan and gives way to the next. */
-.landing-pings { position: absolute; z-index: 2; top: -16px; right: max(-44px, 16px - (100vw - min(100vw - 64px, 1100px)) / 2); display: grid; width: 300px; pointer-events: none; }
+.landing-pings { position: absolute; z-index: 2; top: -22px; right: max(-44px, 16px - (100vw - min(100vw - 64px, 1100px)) / 2); display: grid; width: 300px; pointer-events: none; }
 .landing-ping { grid-area: 1 / 1; align-self: start; display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 6px 24px rgb(0 0 0 / 8%); opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease-out), transform .3s var(--ease-out); }
 .landing-ping[data-on] { opacity: 1; transform: none; animation: landing-ping .36s var(--ease-out) both; }
 .landing-ping__text { display: grid; flex: 1; gap: 1px; min-width: 0; text-align: start; }
@@ -71,8 +71,10 @@
   .landing-moves__text { justify-items: center; gap: 10px; text-align: center; }
   .landing-moves__text p { max-width: 620px; }
   .landing-moves__text .landing-chips { justify-content: center; margin-top: 6px; }
-  .landing-journey { width: min(100%, 620px); margin: 52px auto 0; padding-top: 0; }
-  .landing-pings { top: -40px; right: auto; left: 50%; width: min(322px, 100% - 20px); translate: -50% 0; }
+  .landing-journey { width: min(100%, 620px); margin: 64px auto 0; padding-top: 0; }
+  /* It stands on the card's top edge by its foot, however tall its words make it: the carrier's mark and the time under it stay free. */
+  .landing-pings { top: auto; right: auto; bottom: calc(100% - 10px); left: 50%; width: min(322px, 100% - 20px); translate: -50% 0; }
+  .landing-ping { align-self: end; }
 }
 @media (max-width: 760px) {
   .landing-journey__map { height: 250px; }

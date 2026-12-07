@@ -364,6 +364,15 @@ test('shows still frames to someone who asked for less motion, and Pip still ope
   await expect(card.locator('.landing-stack [data-on] strong')).toHaveText('Out for delivery');
   await expect(card.locator('path[data-kind="travelled"]')).toHaveCount(2);
   await expect(page.locator('.landing-ping[data-on]')).toContainText('Out for delivery');
+  // The ping stands over the card's corner or its top edge, and covers neither the carrier's mark nor the time under it.
+  const covered = await page.locator('.landing-journey').evaluate((journey) => {
+    const ping = journey.querySelector('.landing-ping[data-on]')!.getBoundingClientRect();
+    return [...journey.querySelectorAll('.landing-journey__top > *')].filter((part) => {
+      const box = part.getBoundingClientRect();
+      return box.left < ping.right && ping.left < box.right && box.top < ping.bottom && ping.top < box.bottom;
+    }).length;
+  });
+  expect(covered).toBe(0);
   await page.waitForTimeout(3_500);
   await expect(card).toHaveAttribute('data-scan', '2');
   await page.locator('.landing-phone').scrollIntoViewIfNeeded();

@@ -348,7 +348,10 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 
 @keyframes door-in { from { opacity: 0; transform: translateY(7px); } }
 @keyframes door-fade { from { opacity: 0; } }
-@keyframes door-rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+/* It rises from nearly clear, not from clear: a browser leaves out of its largest-paint timing what it first paints
+   wholly transparent, so the title would count only at its next repaint, and the field's buttons, greyed until the
+   page's script has run, would count when they turn on. */
+@keyframes door-rise { from { opacity: .01; transform: translateY(18px) scale(.98); } }
 @keyframes door-drop { 0% { opacity: 0; transform: translateY(-46px); } 55% { opacity: 1; transform: translateY(0) scale(1.08, .9); } 75% { transform: translateY(-6px) scale(.97, 1.03); } 100% { opacity: 1; transform: none; } }
 @keyframes door-flash { 0%, 11% { background-color: var(--yellow-soft); } 100% { background-color: transparent; } }
 @keyframes door-press { 40% { transform: scale(.92); } }

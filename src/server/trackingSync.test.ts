@@ -3115,6 +3115,33 @@ describe('TrackingSyncService', () => {
     expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ carrier: 'ups', current_stage: 'accepted' });
   });
 
+  it('keeps the stage the stored scans show when the carrier the router swapped to only accepts the parcel after them', async () => {
+    // Synthetic wording and times: the earlier carrier's scans hand the parcel over in transit, and the
+    // carrier the router swaps to lists only its pick-up, later. The next check reads the same rows alike.
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T09:17:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+    const handedOver = { time: '2026-09-10T02:23:00Z', description: 'Handed over to final mile carrier', stage: 'in_transit' };
+    const pickedUp = { time: '2026-09-10T04:22:00Z', description: 'Picked up', stage: 'accepted' };
+    const adapter = { fetch: vi.fn().mockRejectedValueOnce(new Error('wrong carrier')).mockResolvedValue({ status: 'in_transit',
+      current_stage: 'accepted', last_status_text: 'Picked up', last_update: pickedUp.time, events: [pickedUp] }),
+    fetchUniversal: vi.fn() };
+    let now = new Date('2026-09-10T09:16:00Z');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    const row = (carrier: string, scan: { time: string; description: string; stage: string }) => ({ stage: scan.stage,
+      description: scan.description, occurred_at: scan.time, provider_event_id: providerEventId(carrier, scan.time, '', scan.description) });
+    let parcel: JsonObject = { id: 'swapped-after-handover', carrier: 'dhl', tracking_number: '1Z999AA10123456784',
+      current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: [row('dhl', handedOver)] };
+    await service.syncPackage(parcel);
+    expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ carrier: 'ups', current_stage: 'in_transit' });
+    parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1],
+      [STORED_EVENT_IDENTITIES]: [row('dhl', handedOver), row('ups', pickedUp)] };
+    now = new Date('2026-09-10T11:16:00Z');
+    await service.syncPackage(parcel);
+    expect(adapter.fetch).toHaveBeenCalledTimes(3);
+    expect({ ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] }).toMatchObject({ carrier: 'ups', current_stage: 'in_transit' });
+  });
+
   it('reads scans of one second by delivery progress when the summary waits', async () => {
     // Accepted and moved on within one second (synthetic wording and times),
     // the acceptance listed first: the parcel is in transit.

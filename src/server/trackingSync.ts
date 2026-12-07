@@ -3570,11 +3570,13 @@ export class TrackingSyncService {
           // A carrier the router swapped to may rightly know less than a mistaken one did, but not
           // when its own answer shows a scan in the saved stage or as far (any moving stage for one at
           // customs or out for delivery): then the parcel is the one the saved stage was read from (a
-          // provider's copies of its scans, for a parcel filed under none).
+          // provider's copies of its scans, for a parcel filed under none). Either way the stored scans
+          // show what they show, as at every later check: its acceptance after the earlier carrier's
+          // scans in transit (Post Haste's pick-up once 4PX handed the parcel over) is a notice.
           const swappedBehind = fetched.correction && !events.some((event) => event.stage === previousStage
             || (stageRank(previousStage) >= 0 && stageRank(String(event.stage)) >= stageRank(previousStage)));
           const kept = swappedBehind ? selectedStage : stageToSave(heldStage(parcel, previousStage, rows), selectedStage);
-          values.current_stage = swappedBehind ? kept : stageShown(kept, rows, now, stored);
+          values.current_stage = stageShown(kept, rows, now, stored);
           const shownText = values.current_stage !== selectedStage
             ? shownScanText(values.last_status_text, String(values.current_stage), rows, now, stored) : null;
           if (shownText) values.last_status_text = shownText;

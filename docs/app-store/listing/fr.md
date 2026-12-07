@@ -73,8 +73,9 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Pas encore de numéro de suivi ? Si tu as un compte, ajoute une commande avec juste un nom, et ajoute le numéro quand la boutique l’envoie.
-• Quand un transporteur répète exactement la même mise à jour, Peek ne l’affiche désormais qu’une fois, avec « Même mise à jour depuis », et ne t’envoie plus de notification à son sujet.
-• La page d’un colis indique désormais quand son transporteur affiche des estimations plutôt que de vrais scans.
-• Le choix du serveur change d’apparence : Peek affiche le serveur que tu utilises et vérifie une autre adresse pendant que tu la saisis.
+• Les commandes sans numéro de suivi et les boutiques dont tu attends un envoi s’affichent désormais sous forme de cartes dans ta liste, chacune avec sa propre page.
+• La page d’un colis propose désormais un lien vers ce que veulent dire les statuts de son transporteur.
+• Quand un colis est indiqué comme livré et que tu réponds « Je ne l’ai pas reçu », Peek renvoie vers la page de réclamations du transporteur, s’il en a une.
+• Pour un numéro de commande TikTok Shop, qu’aucun transporteur ne suit, Peek t’indique désormais où l’app TikTok affiche le numéro de suivi.
+• Peek suit désormais les colis de Purolator International et d’autres transporteurs, et reconnaît un numéro J&T Express Germany avec un zéro tapé deux fois.
 ```

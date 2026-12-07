@@ -71,8 +71,9 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Noch keine Sendungsnummer? Mit einem Konto fügst du eine Bestellung nur mit einem Namen hinzu und trägst die Nummer nach, sobald der Shop sie schickt.
-• Wiederholt ein Paketdienst genau dasselbe Update, zeigt Peek es jetzt nur einmal mit „Gleiches Update seit“ an und schickt dir dazu keine Mitteilung mehr.
-• Auf der Seite eines Pakets steht jetzt, wenn sein Paketdienst Schätzungen statt echter Scans zeigt.
-• Die Serverauswahl sieht neu aus: Peek zeigt den Server, den du benutzt, und prüft eine andere Adresse, während du sie eintippst.
+• Bestellungen ohne Sendungsnummer und Shops, auf deren Versand du wartest, erscheinen jetzt als Karten in deiner Liste, jeweils mit eigener Seite.
+• Auf der Seite eines Pakets führt jetzt ein Link dazu, was die Status seines Paketdienstes bedeuten.
+• Wenn ein Paket als zugestellt gemeldet ist und du „Ich habe es nicht erhalten“ antwortest, verlinkt Peek auf die Seite des Paketdienstes für Reklamationen und Beschwerden, sofern er eine hat.
+• Bestellnummern von TikTok Shop verfolgt kein Paketdienst. Bei einer solchen Nummer erfährst du jetzt, wo du die Sendungsnummer in der TikTok-App findest.
+• Peek verfolgt jetzt Sendungen von Purolator International und weiteren Paketdiensten und erkennt eine Sendungsnummer von J&T Express Germany auch dann, wenn darin eine Null doppelt getippt ist.
 ```

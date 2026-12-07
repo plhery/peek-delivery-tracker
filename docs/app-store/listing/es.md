@@ -71,8 +71,9 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• ¿Aún no tienes número de seguimiento? Con una cuenta, añade un pedido solo con un nombre y añade el número cuando la tienda lo envíe.
-• Cuando un transportista repite exactamente la misma actualización, Peek ahora la muestra una sola vez con «Misma actualización desde» y no te la vuelve a notificar.
-• La página de un paquete ahora indica cuando su transportista muestra estimaciones, no escaneos reales.
-• La elección del servidor tiene un nuevo aspecto: Peek muestra el servidor que usas y comprueba otra dirección mientras la escribes.
+• Los pedidos sin número de seguimiento y las tiendas de las que esperas un envío ahora aparecen como tarjetas en tu lista, cada una con su propia página.
+• La página de un paquete ahora tiene un enlace que explica qué significan los estados de su transportista.
+• Cuando un paquete figura como entregado y respondes «No lo he recibido», Peek enlaza con la página de reclamaciones del transportista, si la tiene.
+• Con un número de pedido de TikTok Shop, que ningún transportista sigue, Peek ahora te dice dónde muestra la app de TikTok el número de seguimiento.
+• Peek ahora sigue los envíos de Purolator International y de otros transportistas, y reconoce un número de J&T Express Germany con un cero escrito dos veces.
 ```

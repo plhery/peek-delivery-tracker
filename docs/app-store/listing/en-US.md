@@ -73,8 +73,9 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• No tracking number yet? With an account, add an order with just a name, and add the number when the shop sends it.
-• When a carrier repeats the very same update, Peek now shows it once with “Same update since” and doesn’t notify you about it again.
-• A parcel’s page now says when its carrier shows estimates rather than real scans.
-• Choosing a server has a new look: Peek shows the server you use and checks another address as you type it.
+• Orders without a tracking number and shops you’re waiting on now show as cards in your list, each with a page of its own.
+• A parcel’s page now links to what its carrier’s statuses mean.
+• When a parcel says delivered and you answer “I haven’t received it”, Peek links to the carrier’s claims and complaints page, where it has one.
+• A TikTok Shop order number, which no carrier tracks, now tells you where the TikTok app shows the tracking number.
+• Peek now tracks Purolator International and more carriers, and reads a J&T Express Germany number with one zero typed twice.
 ```

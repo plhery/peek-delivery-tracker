@@ -176,7 +176,7 @@ struct RootView: View {
             if let friendID = AppDelegate.consumePendingFriendID() { friendsActivity.reveal(friendID) }
             while !Task.isCancelled {
                 await friendsActivity.refresh(session: session)
-                do { try await Task.sleep(for: .seconds(30)) } catch { return }
+                do { try await ListPolling.next() } catch { return }
             }
         }
     }

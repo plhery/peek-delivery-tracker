@@ -132,10 +132,48 @@ enum MenuBarDock {
     }
 }
 
+/// Whether Peek is in front: the app the person is using, with its window on screen. A window left open behind other
+/// apps, on another Space or covered stays active for SwiftUI, so its lists are read again every few minutes rather
+/// than every 30 seconds (`ListPolling`), and at once as Peek comes back to the front.
+@MainActor
+enum MacFront {
+    static var isInFront: Bool {
+        NSApp.isActive && NSApp.windows.contains {
+            MenuBarDock.keepsDock($0) && $0.isVisible && $0.occlusionState.contains(.visible)
+        }
+    }
+
+    /// The window or Settings is open, on screen or not.
+    static var windowOpen: Bool {
+        NSApp.windows.contains { MenuBarDock.keepsDock($0) && ($0.isVisible || $0.isMiniaturized) }
+    }
+
+    /// Returns as soon as Peek is in front, after `limit` at the latest, or when the task is cancelled.
+    static func wait(upTo limit: Duration) async {
+        guard !isInFront else { return }
+        let changes = AsyncStream<Void> { continuation in
+            let center = NotificationCenter.default
+            let observers = [NSApplication.didBecomeActiveNotification, NSWindow.didChangeOcclusionStateNotification]
+                .map { center.addObserver(forName: $0, object: nil, queue: .main) { _ in continuation.yield() } }
+            let timeout = Task {
+                try? await Task.sleep(for: limit)
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in
+                timeout.cancel()
+                for observer in observers { center.removeObserver(observer) }
+            }
+        }
+        for await _ in changes where isInFront { return }
+    }
+}
+
 extension ParcelStore {
     /// Keeps the menu bar's deliveries current, with the window closed too: they are read again every 15 minutes and
     /// when a parcel's notification comes in, from the list the window reads. That asks no carrier, so it spends none
-    /// of the signed checks, and it isn't a look at the parcels: the service checks them no sooner for it.
+    /// of the signed checks, and it isn't a look at the parcels: the service checks them no sooner for it. The
+    /// notification brings an open window's list up to date too, behind other apps as well, where the list is read
+    /// only every few minutes.
     func keepMenuBarCurrent() {
         Task { [weak self] in
             while !Task.isCancelled {
@@ -147,7 +185,7 @@ extension ParcelStore {
         Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .didReceiveParcelNotification) {
                 guard let self else { return }
-                if MenuBarExtraSettings.shown { await self.load(hidden: true) }
+                if MenuBarExtraSettings.shown || MacFront.windowOpen { await self.load(hidden: true) }
             }
         }
     }

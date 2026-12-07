@@ -2732,7 +2732,7 @@ final class ParcelStore: ObservableObject {
         pollingTask?.cancel()
         pollingTask = Task { [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(30))
+                try? await ListPolling.next()
                 guard !Task.isCancelled, let self else { return }
                 if self.isActive { await self.load(showSpinner: false) }
                 if self.isActive, self.shopWaits.due() { await self.loadShopWaits() }
@@ -2803,7 +2803,7 @@ final class ParcelStore: ObservableObject {
             while !Task.isCancelled {
                 guard let waiting = self?.device.isWaiting else { return }
                 let soon = waiting && round < 6
-                try? await Task.sleep(for: .seconds(soon ? 2 * pow(1.5, Double(round)) : 30))
+                if soon { try? await Task.sleep(for: .seconds(2 * pow(1.5, Double(round)))) } else { try? await ListPolling.next() }
                 guard !Task.isCancelled, let self, self.isGuest else { return }
                 round = soon ? round + 1 : 0
                 if self.isActive { await self.loadDeviceParcels() }
@@ -2881,6 +2881,25 @@ final class ParcelStore: ObservableObject {
             if AppDelegate.deviceTokenFailures != failures { return nil }
         }
         return nil
+    }
+}
+
+/// When a list on screen is read again: the parcels, and the friends' activity. Every 30 seconds while the app is in
+/// front. On the Mac, Peek's window stays active behind other apps too: there, 5 minutes after the last read, or at
+/// once as Peek comes back to the front, once 30 seconds have passed. A read every few minutes still counts as a look,
+/// so the parcels keep their full schedule meanwhile.
+@MainActor
+enum ListPolling {
+    static let interval: Duration = .seconds(30)
+    static let behindInterval: Duration = .seconds(5 * 60)
+
+    /// Waits until the list is due; throws when the task is cancelled.
+    static func next() async throws {
+        try await Task.sleep(for: interval)
+        #if os(macOS)
+        if !MacFront.isInFront { await MacFront.wait(upTo: behindInterval - interval) }
+        try Task.checkCancellation()
+        #endif
     }
 }
 

@@ -1244,13 +1244,17 @@ export class TrackingRouter {
       report(kind === 'input_required' ? 'carrier_input_required' : 'provider_failed', provider, kind, error);
       return failure;
     };
+    // The origin this check asks while the filed carrier, which issues the number, knows nothing of it yet (Cainiao
+    // before J&T Mexico): its answer naming no other carrier for the last leg is the leg before the filed carrier.
+    let originBeforeIssuer: string | undefined;
     // A carrier that hands the parcel to the filed one under this same number,
     // such as a customs agent before the local courier, is an earlier leg of
     // the parcel, not a correction. A handoff the lookup already made counts too.
     const earlierLeg = (carrier: string, value: RoutedResult) => {
       if (carrier === declared) return false;
       const partner = deliveryHandoff(carrier, number, value.result);
-      return value.sourceCarrierId === declared || (partner?.carrier === declared && partner.number === number);
+      return value.sourceCarrierId === declared || (partner?.carrier === declared && partner.number === number)
+        || (carrier === originBeforeIssuer && value.sourceCarrierId === carrier && !partner && !value.result.delivery_carrier);
     };
     // The carrier's own label for this very number, nothing past it, handed to no one.
     const ownLabel = (carrier: string, value: RoutedResult) => value.sourceCarrierId === carrier && !value.earlierResult
@@ -1838,9 +1842,26 @@ export class TrackingRouter {
     // that follows the number beside the carrier it names (GoFo's GFUS numbers). Its movement, not a
     // label of its own, serves the check: the leg before the filed carrier when it names that carrier
     // as its delivery partner (GoFo), which stays filed, else filed under Cainiao.
-    if (partialDirect && primary !== 'aliexpress' && (detected.candidates.includes('aliexpress') || detected.origins?.includes('aliexpress'))) {
+    // It is asked too, as that origin only, while the filed carrier detection names for the number knows nothing of the
+    // parcel yet and no provider's history serves it: J&T Mexico has no history of a JMX parcel still on Cainiao's leg,
+    // or shows nothing without the phone digits the reader did not give, and UniUni does not find a UUSC parcel it has
+    // not received. Its movement then serves as the leg before that carrier, which stays filed and is asked first on
+    // every check, whatever Cainiao says of the destination. An answer it set aside (its label alone, an older
+    // one) waits an hour, then 6 h, as the providers beside a partial answer that filled nothing do; its "not found"
+    // waits as its failure says.
+    const issuerFailure = state.failures[declared];
+    const issuerSilent = !partialDirect && primary === declared && universalNumber === number && !metadata.original_carrier
+      && typeof metadata.tracking_provider !== 'string' && detected.confidence === 'high' && detected.carrier === declared
+      && Boolean(detected.origins?.includes('aliexpress')) && (issuerFailure?.kind === 'no_history'
+        || issuerFailure?.kind === 'input_required' || (issuerFailure?.kind === 'not_found' && !issuerFailure.passing));
+    const originAside = state.set_aside?.aliexpress;
+    const originDue = !originAside || now().getTime() - millis(originAside.checked_at) >= (originAside.count > 1 ? 6 * HOUR : HOUR);
+    if (primary !== 'aliexpress' && ((partialDirect && (detected.candidates.includes('aliexpress') || detected.origins?.includes('aliexpress')))
+      || (issuerSilent && originDue))) {
+      if (issuerSilent) originBeforeIssuer = 'aliexpress';
       const value = await tryDirect('aliexpress', true, undefined, true);
       if (value) return persistResult(value, 'aliexpress');
+      originBeforeIssuer = undefined;
     }
     // A carrier chosen by hand that has its own adapter comes first from now on:
     // the one confirmed before it is set aside unless it just tracked the number,

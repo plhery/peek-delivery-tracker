@@ -3301,6 +3301,120 @@ describe('persistent tracking routing', () => {
         });
       });
     });
+
+    describe('a number whose carrier knows nothing of it yet, detection naming Cainiao as an origin', () => {
+      // Synthetic numbers in J&T Mexico's JMX and UniUni's UUSC shapes: detection names those carriers, Cainiao as an origin.
+      const jtmx = (overrides: JsonObject = {}) => parcel({ carrier: 'j-and-t-mx', tracking_number: 'JMX000000000001', phone_digits: '1234', ...overrides });
+      const cainiao = (extra: CarrierResult = {}): RoutedResult => ({ sourceCarrierId: 'aliexpress', swissPostReady: null, handoffFallbackErrorType: null,
+        result: { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-10T09:00:00Z', destination_country_name: 'Mexico', events: [
+          { time: '2026-09-10T09:00:00Z', description: 'Departed from the sorting center', stage: 'in_transit' },
+          { time: '2026-09-08T10:00:00Z', description: 'Received by the sorting center', stage: 'accepted' },
+        ], ...extra } });
+      const cainiaoLabel = () => cainiao({ status: 'pending', current_stage: 'registered', last_update: '2026-09-09T10:00:00Z',
+        events: [{ time: '2026-09-09T10:00:00Z', description: 'Order created', stage: 'registered' }] });
+      const answers = (issuer: () => RoutedResult, origin: () => RoutedResult) => async (_parcel: JsonObject, carrier: string) =>
+        carrier === 'aliexpress' ? origin() : issuer();
+      const nothing = (): RoutedResult => { throw new NoHistoryError('j-and-t-mx'); };
+      const asked = (direct: ReturnType<typeof setup>['direct']) => direct.mock.calls.map(([, carrier]) => carrier);
+
+      it.each([
+        ['finds no history for it', nothing],
+        ['shows nothing without the phone digits the reader did not give', (): RoutedResult => {
+          throw new InputRequiredError('j-and-t-mx', 'phoneDigits', 'Phone digits'); }],
+      ] as const)('asks Cainiao before the providers when J&T Mexico %s, and serves its leg with J&T Mexico still filed', async (_case, issuer) => {
+        fixedPlan('ParcelsApp');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(answers(issuer, () => cainiao()));
+        const result = await router.fetch(jtmx(), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
+        expect(result.sourceCarrierId).toBe('aliexpress');
+        expect(result).not.toHaveProperty('correction');
+        expect(result.result).toMatchObject({ active_tracking_carrier: 'aliexpress' });
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
+        expect(routingOf(result).confirmed_carrier).toBeUndefined();
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      it('keeps J&T Mexico filed when Cainiao names no destination', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct } = setup();
+        direct.mockImplementation(answers(nothing, () => cainiao({ destination_country_name: undefined })));
+        const result = await router.fetch(jtmx(), false);
+        expect(result.sourceCarrierId).toBe('aliexpress');
+        expect(result).not.toHaveProperty('correction');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
+      });
+
+      it('asks Cainiao when UniUni does not find a UUSC parcel it has not received, UniUni still filed', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => {
+          if (carrier === 'aliexpress') return cainiao({ destination_country_name: 'United States' });
+          throw new NotFoundError(carrier);
+        });
+        const result = await router.fetch(parcel({ carrier: 'uniuni', tracking_number: 'UUSC000000000001' }), false);
+        expect(asked(direct)).toEqual(['uniuni', 'aliexpress']);
+        expect(result.sourceCarrierId).toBe('aliexpress');
+        expect(result).not.toHaveProperty('correction');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'uniuni' });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        ['does not know the number', (): RoutedResult => { throw new NotFoundError('aliexpress'); }],
+        ['holds a label of its own', cainiaoLabel],
+      ] as const)('leaves the parcel to the providers when Cainiao %s', async (_case, origin) => {
+        fixedPlan('ParcelsApp');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(answers(nothing, origin));
+        const result = await router.fetch(jtmx(), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
+        expect(result.result.tracking_provider).toBe('ParcelsApp');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
+        expect(universal).toHaveBeenCalledOnce();
+      });
+
+      it.each([
+        [1, '11:15', false], [1, '10:59', true], [2, '06:15', false], [2, '05:59', true],
+      ] as const)('asks Cainiao again only an hour after it set an answer aside, then 6 h (%i set aside at %s: asked %s)', async (count, at, again) => {
+        fixedPlan('ParcelsApp');
+        const { router, direct } = setup();
+        direct.mockImplementation(answers(nothing, () => cainiao()));
+        await router.fetch(jtmx({ carrier_data: { routing: state({ configured_carrier: 'j-and-t-mx',
+          set_aside: { aliexpress: { reason: 'no_movement', checked_at: `2026-09-10T${at}:00Z`, count } } }) } }), false);
+        expect(asked(direct).includes('aliexpress')).toBe(again);
+      });
+
+      it('leaves a parcel a provider\'s history serves to the providers', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(answers(nothing, () => cainiao()));
+        const result = await router.fetch(jtmx({ carrier_data: { tracking_provider: 'ParcelsApp',
+          routing: state({ configured_carrier: 'j-and-t-mx' }) } }), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx']);
+        expect(result.result.tracking_provider).toBe('ParcelsApp');
+        expect(universal).toHaveBeenCalledOnce();
+      });
+
+      it('serves J&T Mexico\'s own scans once it answers, without asking Cainiao', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct, universal } = setup();
+        direct.mockResolvedValue({ ...directValue('j-and-t-mx') });
+        const result = await router.fetch(jtmx({ carrier_data: { active_tracking_carrier: 'aliexpress', routing: state({ configured_carrier: 'j-and-t-mx',
+          failures: { 'j-and-t-mx': { kind: 'no_history', count: 2, retry_at: '2026-09-10T11:00:00Z' } } }) } }), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx']);
+        expect(result.sourceCarrierId).toBe('j-and-t-mx');
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      it('asks no Cainiao for a number detection names it no origin of', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => { throw new NoHistoryError(carrier); });
+        await router.fetch(parcel({ carrier: 'ups', tracking_number: '1Z999AA10123456784' }), false);
+        expect(asked(direct)).not.toContain('aliexpress');
+      });
+    });
   });
   describe('China Post partial history backfills', () => {
     const input = (extra: JsonObject = {}) => parcel({ carrier: 'china-post', tracking_number: 'ZA00000000001', current_stage: 'in_transit', ...extra });

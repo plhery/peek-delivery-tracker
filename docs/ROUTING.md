@@ -466,6 +466,17 @@ check. When Cainiao names the filed carrier as its delivery partner, as for GoFo
 the leg before that carrier, which stays filed and asked first; otherwise the parcel is filed
 under Cainiao. Its label alone or a miss leaves the rest to the providers.
 
+Cainiao is asked the same way, as that origin only, while the filed carrier, the one detection
+names for the number, knows nothing of the parcel yet and no provider's history serves it: its
+answer without history, its "not found" (one in passing apart) or a request for an input the
+parcel lacks. J&T Mexico has no history of a `JMX` parcel still on Cainiao's leg and shows
+nothing without the phone digits, and UniUni does not find a `UUSC` parcel it has not received.
+Cainiao's movement then serves as the leg before that carrier, which stays filed and asked first
+on every check, so its own scans serve once it has them, whatever Cainiao says of the destination,
+unless Cainiao names another carrier for the last leg. After an answer the check set aside (its
+label alone, an older one) Cainiao waits an hour, then 6 h after another; after its "not found",
+its failure's backoff.
+
 **Rate limits (429).** If the last successful retrieval is recent (under 1 h), the parcel keeps its progress and skips fallback until that window or the
 retry time runs out. Otherwise the router tries another provider. It never retries the
 throttled one early.

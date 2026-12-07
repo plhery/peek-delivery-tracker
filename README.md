@@ -4,7 +4,7 @@
 
 # Peek
 
-**Universal parcel tracker for iPhone and the web. Open source.**
+**Universal parcel tracker for iPhone, Android and the web. Open source.**
 
 Paste a tracking number, a carrier link or a whole shipping email.<br>
 Peek finds the carrier, draws the journey, notifies you when the parcel moves.
@@ -13,8 +13,9 @@ Peek finds the carrier, draws the journey, notifies you when the parcel moves.
 
 [![CI](https://github.com/plhery/peek-delivery-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/plhery/peek-delivery-tracker/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![App Store: 4.8 out of 5](https://img.shields.io/badge/App%20Store-%E2%98%85%204.8-blue.svg)](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
 
-[Try it: peektracker.com](https://peektracker.com) · [Run it locally](#run-it-locally) · [iPhone app](#iphone-app) · [Run your own](#run-your-own)
+[Try it: peektracker.com](https://peektracker.com) · [App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) · [Run it locally](#run-it-locally) · [Run your own](#run-your-own)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
@@ -31,11 +32,37 @@ page of its own: the journey on a map, every scan, the day it should arrive. No 
 needed.
 
 **Will I know when it moves?**<br>
-Yes. Choose every scan, the important steps or delivery only, on your iPhone or in
+Yes. Choose every scan, the important steps or delivery only, on your phone or in
 your browser. Quiet hours keep the night quiet, and an email can tell you it arrived.
 
+**When will it really arrive?**<br>
+Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an
+hour, a likelier day, or that today won't happen. Right at least 8 times in 10, or it says
+nothing. [About Peek AI](https://peektracker.com/guides/when-will-my-parcel-arrive)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/peek-ai-dark.webp">
+    <img src="docs/assets/peek-ai-light.webp" width="860" alt="Three Peek AI estimates for Royal Mail parcels: “Likely by 16:00” where Royal Mail names no hour, “Maybe sooner, from tomorrow” where it says Thursday, and “Today is unlikely” where it says today. Under each, the likely hours or days are shaded by their chance.">
+  </picture>
+</p>
+
+**Do I have to paste every number?**<br>
+Not with an account.
+[Forward the shipping email](https://peektracker.com/guides/add-parcels-by-email) to your own
+Peek address and Peek adds the parcel, or
+[connect Claude, ChatGPT or Gemini](https://peektracker.com/assistants) and leave it to your
+assistant.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/email-assistant-dark.webp">
+    <img src="docs/assets/email-assistant-light.webp" width="860" alt="Two browser windows. In the first, a shop's email “Your order has shipped” was forwarded to a Peek address, and a notification says “Added from your email”. In the second, an assistant asked “What's arriving this week?” answers through Peek with three parcels and when each arrives.">
+  </picture>
+</p>
+
 **Following more than one?**<br>
-Sign in and they share one list, on the web and on the iPhone. Every delivery counts in your
+Sign in and they share one list, on the web and in the apps. Every delivery counts in your
 passport and some earn a stamp; compare passports with friends while your parcels stay private.
 
 **Someone else waiting for it?**<br>
@@ -51,9 +78,14 @@ until it arrives.
 
 <p align="center"><sub>A parcel's page · its journey · shared as a gift · the passport. Every parcel in these pictures is made up.</sub></p>
 
-Also in the box: light and dark themes, ten languages (English, German, French, Italian,
-Spanish, Portuguese, Brazilian Portuguese, Polish, Russian and Simplified Chinese), a web app you can install, and on iPhone a barcode
-scanner, a Share extension and widgets. Times, distances, weights and parcel sizes follow your device's own settings,
+**Is it any good?**<br>
+People give the iPhone app 4.8 out of 5 on the App Store. “Thought out interface and open
+source. Love everything about it, thanks!”, wrote one of them.
+[Read the reviews](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
+
+Also in the box: light and dark themes, eleven languages (English, German, French, Italian,
+Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Ukrainian and Simplified Chinese), a web app you can install, and in the iPhone and Android apps a barcode
+scanner, sharing from other apps and widgets. Times, distances, weights and parcel sizes follow your device's own settings,
 a 12- or 24-hour clock, kilometres or miles, and kilograms and centimetres or (in US units) pounds and inches;
 **Time format**, **Distance** and **Weight** in **Settings → Preferences** choose them yourself, sizes
 going in inches with pounds.
@@ -72,7 +104,7 @@ universal trackers such as ParcelsApp, Ship24 and 17TRACK only where it has to, 
 everyone's wording into the same delivery stages.
 
 Peek installs it from npm and builds the rest around it: accounts, checks in the
-background, notifications and the two apps.
+background, notifications and the apps.
 
 - A carrier is missing, or tracks wrongly?
   [Tell the scraper](https://github.com/plhery/universal-parcel-scraper/issues/new/choose).
@@ -105,9 +137,9 @@ For real accounts and real tracking, copy [`.env.example`](.env.example) to `.en
 fill in your Supabase project and set `NEXT_PUBLIC_USE_API=true`.
 [Authentication](docs/AUTHENTICATION.md) has the steps.
 
-## iPhone app
+## The apps
 
-A native SwiftUI app for iOS 18 and later, [on the App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8).
+**iPhone.** A native SwiftUI app for iOS 18 and later, [on the App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8).
 To build it yourself, open [`ios/PeekDeliveryTracker.xcodeproj`](ios/PeekDeliveryTracker.xcodeproj)
 in Xcode 27 or newer, pick the `PeekDeliveryTracker` scheme and an iPhone simulator, and
 press Run. It starts with sample parcels, so it needs no account, no server and no Apple
@@ -116,7 +148,7 @@ team.
 The [iPhone guide](ios/README.md) covers connecting it to a server, signing it for a real
 phone, notifications and widgets.
 
-The Android app is [on Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker). A build without Google's libraries, signed with Peek's own key, is in [Peek's F-Droid repository](https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7) and on [GitHub Releases](https://github.com/plhery/peek-delivery-tracker/releases).
+**Android.** A native Kotlin and Compose app, [on Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker). A build without Google's libraries, signed with Peek's own key, is in [Peek's F-Droid repository](https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7) and on [GitHub Releases](https://github.com/plhery/peek-delivery-tracker/releases).
 To add the repository, open the F-Droid app, go to Settings → Repositories → +, and paste
 the whole address, `?fingerprint=…` included:
 
@@ -125,6 +157,8 @@ https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?finge
 ```
 
 Opened in a browser, the address shows a 404 page; that's expected.
+
+The [Android guide](android/README.md) covers the two builds, their tests and notifications.
 
 ## Run your own
 
@@ -201,7 +235,9 @@ about every 15 minutes.
 **Off by default.** A copy starts with no App Store or Android app, no author links and
 none of Peek's own pages, and where the code names the site it says "Parcel Tracker".
 Name yours with `SITE_NAME`, add your apps with `APP_STORE_ID` and `ANDROID_APP_PACKAGE`,
-and link your own privacy notice with `PRIVACY_URL`. Peek's privacy notice, terms, help
+and link your own privacy notice with `PRIVACY_URL`. Peek AI says nothing on a copy: its
+model is trained on the parcels Peek's own server has followed and is not in this repository.
+Peek's privacy notice, terms, help
 and accessibility pages (`LEGAL_PAGES`) name Peek's operator, and its guides and carrier
 pages (`GUIDE_PAGES`) are not licensed with the code, so a copy keeps both off and nothing
 links them ([Trademarks and content](#trademarks-and-content)). [Deployment](docs/DEPLOYMENT.md)
@@ -213,7 +249,8 @@ replaces them before it is published or run as a public service.
 
 ## Under the hood
 
-Next.js, React and TypeScript for the web and the API, SwiftUI for the iPhone. Supabase
+Next.js, React and TypeScript for the web and the API, SwiftUI for the iPhone, Kotlin and
+Compose for Android. Supabase
 Auth and Postgres row-level security keep accounts apart, and a queue in the database runs
 the carrier checks and the notifications.
 
@@ -227,7 +264,7 @@ the carrier checks and the notifications.
 - [Friends](docs/FRIENDS.md): how passports are shared, and what never is
 - [Analytics](docs/ANALYTICS.md): optional usage analytics with Umami
 - [Localization](docs/LOCALIZATION.md): which language carrier text shows up in
-- [iPhone](ios/README.md): the native app
+- [iPhone](ios/README.md) and [Android](android/README.md): the native apps
 
 ## Contributing
 

@@ -52,4 +52,5 @@ HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
   CMD ["curl", "--fail", "--silent", "--show-error", "--max-time", "5", "http://127.0.0.1:3000/health"]
 # Reap the helper processes left by browser lookups.
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["node", "server.js"]
+# The preload serves the scripts and stylesheets compressed with Brotli at build time (docs/DEPLOYMENT.md).
+CMD ["node", "--import", "./precompressed-static.mjs", "server.js"]

@@ -11,7 +11,7 @@ import { carrierInfo } from '../../lib/carriers';
 import { useAppStore } from '../../SiteContext';
 import { useShown } from './counts';
 import { JOURNEY, JOURNEY_CARRIER } from './journey';
-import { lazyPicture, useNear } from './useLive';
+import { lazyPicture, useLive, useNear } from './useLive';
 import './Moves.css';
 
 // The map and its data are for whoever scrolls this far.
@@ -31,6 +31,8 @@ export function Moves({ scan, card }: {
 }) {
   const { t, locale } = useI18n();
   const near = useNear(card);
+  // The live dot, the map's pulse and Pip move only while some of the card shows.
+  const onScreen = useLive(card);
   const title = useRef<HTMLHeadingElement>(null);
   useShown(title, 'moves');
   const carrier = carrierInfo(JOURNEY_CARRIER, locale);
@@ -49,7 +51,7 @@ export function Moves({ scan, card }: {
         <li className="landing-chips__ai"><PeekAiSparkle />{t('landing.moves.peekAi')}</li>
       </ul>
     </div>
-    <div ref={card} className="landing-journey" style={carrierBrand(carrier).style as CSSProperties}>
+    <div ref={card} className="landing-journey" style={carrierBrand(carrier).style as CSSProperties} data-paused={!onScreen || undefined}>
       <div className="landing-journey__card" role="img" aria-label={t('landing.journey.label')} data-scan={scan}>
         <div className="landing-journey__map">
           {near && <Suspense fallback={null}><JourneyMap scan={scan} /></Suspense>}

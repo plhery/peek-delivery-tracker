@@ -14,7 +14,7 @@ import { useShown } from './counts';
 import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
 import { RatingLine } from './Reviews';
-import { lazyPicture, useNear, useRise } from './useLive';
+import { lazyPicture, useLive, useNear, useRise } from './useLive';
 import './More.css';
 
 // The cards and their sample parcels are for whoever scrolls this far.
@@ -58,6 +58,8 @@ export function More({ onSignIn, landed }: {
   const phone = useRef<HTMLDivElement>(null);
   const near = useNear(phone);
   const rise = useRise(phone);
+  // The sample's Pip and its maps' pulses move only while some of the picture shows.
+  const onScreen = useLive(phone);
   const title = useRef<HTMLHeadingElement>(null);
   useShown(title, 'more');
   return <section className="landing-section landing-more" aria-labelledby="landing-more-title">
@@ -66,7 +68,7 @@ export function More({ onSignIn, landed }: {
       <p>{t(mine ? 'landing.more.account' : 'landing.more.body')}</p>
     </div>
     {/* A picture of the app: on a wide screen it stands in a phone. Nothing in it is read out. */}
-    <div ref={phone} className="landing-phone" data-rise={rise} aria-hidden="true">
+    <div ref={phone} className="landing-phone" data-rise={rise} data-paused={!onScreen || undefined} aria-hidden="true">
       <div className="landing-phone__screen">
         <div className="landing-phone__view">
           <div className="landing-phone__header">

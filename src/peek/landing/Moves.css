@@ -32,6 +32,10 @@
 .landing-journey__live i::before, .landing-journey__live i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
 .landing-journey__live i::before { opacity: 0; }
 .landing-journey__live[data-pulse] i::before { animation: landing-pulse 2.4s var(--ease-out) infinite; }
+/* Off screen and in a background tab the dot, the map's pulse and Pip's bobbing and glints hold still, and go on from there
+   once seen again. The map's strokes and Pip's faces play as they come. */
+.landing-journey[data-paused] .landing-journey__live i::before,
+.landing-journey[data-paused] .landing-journey__canvas :is([data-kind=current] > *, [data-mood], [style*='--twinkle']) { animation-play-state: paused; }
 .landing-journey__text { position: relative; padding: 0 22px 22px; }
 .landing-journey__text strong { display: block; font-size: 30px; line-height: 1.12; letter-spacing: -.8px; font-weight: 650; text-wrap: balance; }
 .landing-journey__text .landing-stack > div > span { display: block; margin-top: 6px; color: var(--tone); font-size: 14px; font-weight: 500; }

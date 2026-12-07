@@ -548,7 +548,25 @@ describe('Landing: the journey', () => {
     act(() => { document.dispatchEvent(new Event('visibilitychange')); });
     pass(5 * SCAN_MS);
     expect(journey()).toHaveAttribute('data-scan', '1');
+    expect(card()).toHaveAttribute('data-paused');
     vi.restoreAllMocks();
+  });
+
+  it('keeps the live dot, the map’s pulse and Pip still while none of the card shows, and the list’s Pip and pulses while none of its picture does', () => {
+    renderOnPeek(<Landing onSignIn={onSignIn} />);
+    const phone = document.querySelector<HTMLElement>('.landing-phone')!;
+    expect(card()).toHaveAttribute('data-paused');
+    expect(phone).toHaveAttribute('data-paused');
+    // A sliver is enough for them, though the story waits for more of the card.
+    scroll(card(), .1);
+    expect(card()).not.toHaveAttribute('data-paused');
+    scroll(phone, .1);
+    expect(phone).not.toHaveAttribute('data-paused');
+    scroll(card(), 0);
+    expect(card()).toHaveAttribute('data-paused');
+    expect(phone).not.toHaveAttribute('data-paused');
+    scroll(phone, 0);
+    expect(phone).toHaveAttribute('data-paused');
   });
 
   it('shows someone who asked for less motion the parcel on its last mile, and never moves', () => {

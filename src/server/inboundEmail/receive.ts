@@ -17,7 +17,7 @@ import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './noParcelSender';
 import { sentByReader, sentName } from './sentByReader';
-import { shopNameOf, shopNamedIn } from './shopName';
+import { relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 import { shippingSubject } from './shippingSubject';
 import { inboundEmailOpenTo, tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -196,8 +196,13 @@ export function mailReading(mail: InboundMail): MailReading {
   const linksOnly = !own.length && !delivered && !shippingSubject(mail.subject);
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
   const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
-    : mail.byReader ? '' : shopNameOf(mail.sender, mail.origin, mail.text);
+    : mail.byReader ? '' : senderShop(mail);
   return { carriers, delivered, linksOnly, label };
+}
+
+/** The shop an email's sender stands for: the seller a marketplace's relay passes on for (`relayedShopName`), else its own name. */
+function senderShop(mail: InboundMail): string {
+  return relayedShopName(mail.origin, mail.subject, mail.text) ?? shopNameOf(mail.sender, mail.origin, mail.text);
 }
 
 /**
@@ -305,7 +310,7 @@ export async function receiveInboundMail(
     return finish('confirmation');
   }
   const ignored = async (reason: string) => {
-    await service.recordInboundMail(userId, 'ignored', 0, null, shopNameOf(mail.sender, mail.origin, mail.text));
+    await service.recordInboundMail(userId, 'ignored', 0, null, senderShop(mail));
     return finish('ignored', reason);
   };
   // A ride or meal receipt is about no parcel, whatever its subject: its links' tokens are never read as numbers.

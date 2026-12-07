@@ -629,6 +629,31 @@ describe('an email to a forwarding address', () => {
     expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'UPS');
   });
 
+  it('names a carrier\'s notice that eBay passes on from a member after the seller it names, never after the member', async () => {
+    /** A made-up Royal Mail number, its check digit right. */
+    const ROYAL_MAIL = 'RR582036175GB';
+    // An Outlook hand forward of a Royal Mail notice that came through eBay's relay to the reader's eBay address.
+    const relayed = (subject: string, lines: string[]) => mail('Alex Sample <alex@example.com>', `FW: ${subject}`, [
+      '________________________________', 'From: eBay - sample.member1 <a1b2c3d4@members.ebay.com>', 'Sent: Monday, 7 December 2026 05:14',
+      'To: Alex Sample <alex@example.com>', `Subject: ${subject}`, '', '[Royal Mail]', 'Alex Sample', '', ...lines,
+      '', 'Want to', 'track your parcel?', '', ROYAL_MAIL, '', 'Track Parcel',
+    ].join('\n'));
+    let db = account();
+    await posted(relayed('Your parcel from Example Traders Limited is on its way',
+      ["We've received your parcel from Example Traders Limited. Delivery is due:", '', 'Tuesday, 8 December 2026*']));
+    expect(db.create.mock.calls.map(([, number, label, carrier]) => [number, label, carrier])).toEqual([[ROYAL_MAIL, 'Example Traders', 'royal-mail']]);
+    expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Example Traders');
+    // Its "due today" notice gives the followed parcel the seller's name when it has none.
+    vi.restoreAllMocks();
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    db = account({ known: [ROYAL_MAIL] });
+    db.name.mockResolvedValue(true);
+    await posted(relayed('Your parcel from Example Traders Limited is due to be delivered today',
+      ['Your parcel from Example Traders Limited is due to be delivered today.', '', 'Delivery is estimated between 11:40am and 3:40pm*']));
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.name).toHaveBeenCalledExactlyOnceWith(userId, `known-${ROYAL_MAIL}`, 'Example Traders');
+  });
+
   it('keeps the name of a shop that shares a carrier\'s name for a parcel another carrier brings', async () => {
     const db = account();
     await posted(mail('"DHL" <orders@example-shop.com>', 'Shipped', `Tracking: ${UPS}`));

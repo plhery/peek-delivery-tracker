@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shopNameOf, shopNamedIn } from './shopName';
+import { relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 
 // Made-up shops only.
 describe('the shop a carrier\'s email names', () => {
@@ -157,5 +157,23 @@ describe('a shop known only by its address', () => {
     expect(shopNameOf('Example Shop', 'no-reply@example-shop.com', 'Thank you for shopping at Other Shop.')).toBe('Example Shop');
     // A domain that is not the address's is the name its sender gave.
     expect(shopNameOf('example.org', 'no-reply@example-shop.com', 'Thank you for shopping at Other Shop.')).toBe('example.org');
+  });
+});
+
+describe('an email eBay passes on from one of its members', () => {
+  const notice = "We've received your parcel from Example Traders Limited. Delivery is due:\n\nTuesday, 8 December 2026*";
+
+  it('names the seller a carrier\'s notice says the parcel comes from, whatever the member is called', () => {
+    expect(relayedShopName('a1b2c3d4@members.ebay.com', 'FW: Your parcel from Example Traders Limited is on its way', notice)).toBe('Example Traders');
+    expect(relayedShopName('a1b2c3d4@members.ebay.co.uk', 'FW: Your parcel from Example Traders Limited is due to be delivered today', notice))
+      .toBe('Example Traders');
+    expect(relayedShopName('a1b2c3d4@members.ebay.de', 'Update', notice)).toBe('Example Traders');
+  });
+
+  it('is eBay\'s when the email names no seller, and is no name at all from anywhere else', () => {
+    expect(relayedShopName('a1b2c3d4@members.ebay.com', 'A message from a member', 'Hello, thanks for your order.')).toBe('eBay');
+    for (const origin of ['orders@ebay.com', 'a1b2c3d4@members.ebay.com.example.net', 'a1b2c3d4@members.example.com']) {
+      expect(relayedShopName(origin, 'FW: Your parcel from Example Traders Limited is on its way', notice)).toBeNull();
+    }
   });
 });

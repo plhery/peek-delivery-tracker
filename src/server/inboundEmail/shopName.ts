@@ -210,6 +210,19 @@ function withoutTeam(sender: string, origin: string): string {
 }
 
 /**
+ * eBay passes on what is written to a member's eBay address from its members' domain, under "eBay - <member>": that
+ * member's name, never a shop's. A carrier's notice that comes this way names the seller the parcel comes from ("Your
+ * parcel from Example Traders is on its way"), and the parcel takes that name; any other takes eBay's. Null for an
+ * email from anywhere else.
+ */
+export function relayedShopName(origin: string, subject: string, text: string): string | null {
+  const domain = origin.trim().toLowerCase().split('@')[1] ?? '';
+  return MEMBER_RELAY.test(domain) ? shopNamedIn(subject, text) || 'eBay' : null;
+}
+
+const MEMBER_RELAY = /^members\.ebay\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
+
+/**
  * The shop a carrier's email says it carries for, or empty. `carrierNames` are the carrier's own names, which its
  * emails also write where a shop's would stand ("Your DHL Express shipment").
  */

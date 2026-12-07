@@ -575,7 +575,9 @@ Key server modules:
     label is taken, unless a phone number's line holds it. The parcel is named after the
     shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop",
     `inboundEmail/shopName.ts`), without its legal form, or left unnamed: a carrier's
-    mailbox name says nothing of the parcel.
+    mailbox name says nothing of the parcel. An email eBay passes on to a member's eBay
+    address ("eBay - <member>", from its members' domain) is named after the seller it says
+    the parcel comes from, else "eBay": the member's name is never the shop's.
   - An email that names exactly two numbers, a marketplace's own logistics number
     (AliExpress's) and another carrier's, names one package: the account follows it once.
     It adds the marketplace's number alone, whose tracker follows the whole journey and

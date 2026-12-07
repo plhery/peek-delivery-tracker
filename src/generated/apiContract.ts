@@ -32074,7 +32074,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:200|218|220|226|247|500|555)\\d{9}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "lastResort": true
+      }
+    ],
     "trackingSearchUrl": "https://dpex.com/track-and-trace/",
     "helpUrl": "https://dpex.com/contact/"
   },
@@ -34091,7 +34098,7 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "dpd-hu",
-      "recognitionRank": 804
+      "recognitionRank": 145
     },
     "trackingUrlTemplate": "https://www.dpdgroup.com/hu/mydpd/my-parcels/search?lang=en&parcelNumber={trackingNumber}",
     "linkRules": [
@@ -88251,7 +88258,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^XSTD\\d{8}CN$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "http://xstd.hailei2018.com:8082/trackIndex.htm"
   },
   "yingfengda-supply-chain": {
@@ -123732,6 +123744,42 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://01110.cxtsoftware.net/rapidship/#/track-order"
+  },
+  "dpd-group": {
+    "displayName": "DPD",
+    "color": "#dc0032",
+    "selectable": false,
+    "timezone": "Europe/Brussels",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "dpd-group",
+      "requirements": [
+        {
+          "field": "dpdPostcode",
+          "validator": "internationalPostcode",
+          "optional": true,
+          "showsMore": true,
+          "label": "Delivery postcode",
+          "type": "text",
+          "help": "Optional. DPD uses it to unlock verified scans.",
+          "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$",
+          "maxLength": 12,
+          "inputMode": "text",
+          "autoComplete": "postal-code"
+        }
+      ],
+      "recognitionRank": 804
+    },
+    "trackingUrlTemplate": "https://www.dpdgroup.com/be/mydpd/my-parcels/track?lang=en&parcelNumber={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{14}$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "https://www.dpd.com/be/en/receiving/track-trace/",
+    "helpUrl": "https://www.dpd.com/be/en/contact/"
   }
 } as const;
 
@@ -127701,7 +127749,8 @@ export const CARRIER_IDS = [
   "pearl-transportation",
   "rtd-logistics",
   "rush-expediting",
-  "vital-delivery-solutions"
+  "vital-delivery-solutions",
+  "dpd-group"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

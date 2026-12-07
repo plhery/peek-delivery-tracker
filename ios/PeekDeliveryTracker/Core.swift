@@ -623,7 +623,10 @@ final class Localizer: ObservableObject {
             trackingMessages = TrackingMessages(events: [:], failures: [:])
         }
         language = AppLanguage.current
-        if let url = bundle.url(forResource: "Localization", withExtension: "json"),
+        // The app's own copy is the one it reads through `ExtensionLocalizer` too, held once.
+        if bundle == .main, !ExtensionLocalizer.bundledDictionaries.isEmpty {
+            dictionaries = ExtensionLocalizer.bundledDictionaries
+        } else if let url = bundle.url(forResource: "Localization", withExtension: "json"),
            let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode([String: [String: String]].self, from: data) {
             dictionaries = decoded

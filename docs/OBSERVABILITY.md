@@ -1524,6 +1524,11 @@ the Supabase stack's network to reach the database.
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily
   quota, "Outgoing emails per month" against its monthly one; their lines are written in the
   panels, so change them with a cap or the plan.
+- `metrics.email_follows`: delivery email links to a parcel followed each UTC day, as the
+  website counted them ([ANALYTICS.md](ANALYTICS.md)). "Delivery emails sent and links followed
+  per day" sets them beside the delivery emails sent, and "Delivery email links followed of
+  sent, per week" gives the share. It is rough: opted-out readers count nothing, mail scanners
+  that run pages add some, and a follow can come days after its email.
 - `metrics.push_sends_daily`: notifications sent each UTC day by platform (web, Apple, Android)
   and kind (`delivery`, a parcel's news to its account; `link`, a parcel link's alert), one per
   send to a browser or phone. The notices of a parcel added from an email or by an assistant,

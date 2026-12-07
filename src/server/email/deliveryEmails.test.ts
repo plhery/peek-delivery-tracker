@@ -140,7 +140,7 @@ describe('telling an account that its parcel was delivered', () => {
       timezone: 'Europe/Zurich',
       clock: '12',
       distance: 'mi',
-      journeyUrl: `https://peek.example.com/?parcel=${claim(1).packageId}`,
+      journeyUrl: `https://peek.example.com/?parcel=${claim(1).packageId}&from=email`,
       // The page it opens speaks the email's language.
       offUrl: `https://peek.example.com/email/off?lang=de#t=${token}`,
       deliveredTime: 'timed',

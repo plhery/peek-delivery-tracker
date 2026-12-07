@@ -3082,13 +3082,195 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 65,
+      "title": "Delivery emails sent and links followed per day",
+      "description": "Each UTC day: delivery emails sent (metrics.outgoing_emails_daily) and the times their link to the parcel was followed (metrics.email_follows). The link says it comes from an email (from=email) and nothing else; the website counts it once when it opens it and drops the mark, so a reload counts nothing. A follow counts on the day it happens, often a day after its email, so read weeks rather than days. Emails sent before the mark carry none and count nothing; days before the first follow show none. The website sends nothing when the reader turned analytics off or the browser asks not to be tracked, and a mail scanner that runs pages can add some: read it as a rough share, not a count of readers.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 85,
+        "w": 16,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  coalesce(sent.delivery_sent, 0) as \"Delivery emails sent\",\n  case when day >= (select min(day) from metrics.email_follows) then coalesce(followed.follows, 0) end as \"Links followed\"\nfrom (select day, delivery_sent from metrics.outgoing_emails_daily where $__timeFilter(day)) as sent\nfull join (select day, follows from metrics.email_follows where $__timeFilter(day)) as followed using (day)\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Delivery emails sent"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Links followed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56a64b"
+                }
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 66,
+      "title": "Delivery email links followed of sent, per week",
+      "description": "Each week (from Monday, UTC) since the links were first counted: delivery emails sent, the times their link to the parcel was followed, and the share. An email can be followed more than once or not at all, and a follow can fall in the week after its email. The share is rough: readers who turned analytics off or whose browser asks not to be tracked count nothing, and a mail scanner that runs pages can add some. The first week misses the follows of emails sent before the mark.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 85,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with days as (\n  select day, coalesce(sent.delivery_sent, 0) as sent, coalesce(followed.follows, 0) as followed\n  from (select day, delivery_sent from metrics.outgoing_emails_daily) as sent\n  full join metrics.email_follows as followed using (day)\n  where $__timeFilter(day) and day >= (select min(day) from metrics.email_follows)\n)\nselect date_trunc('week', day)::date as \"Week\", sum(sent)::bigint as \"Sent\", sum(followed)::bigint as \"Followed\",\n  sum(followed)::numeric / nullif(sum(sent), 0) as \"Followed of sent\"\nfrom days\ngroup by 1\norder by 1 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Followed of sent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        },
+        "sortBy": [
+          {
+            "displayName": "Week",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
       "type": "row",
       "id": 36,
       "title": "Carrier pages",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 85,
+        "y": 93,
         "w": 24,
         "h": 1
       },
@@ -3105,7 +3287,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 86,
+        "y": 94,
         "w": 12,
         "h": 8
       },
@@ -3161,7 +3343,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 86,
+        "y": 94,
         "w": 12,
         "h": 8
       },
@@ -3195,7 +3377,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 94,
+        "y": 102,
         "w": 24,
         "h": 1
       },
@@ -3212,7 +3394,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 95,
+        "y": 103,
         "w": 14,
         "h": 9
       },
@@ -3282,7 +3464,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 104,
+        "y": 112,
         "w": 24,
         "h": 1
       },
@@ -3299,7 +3481,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 105,
+        "y": 113,
         "w": 24,
         "h": 9
       },
@@ -3353,7 +3535,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 114,
+        "y": 122,
         "w": 24,
         "h": 1
       }
@@ -3369,7 +3551,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 115,
+        "y": 123,
         "w": 24,
         "h": 9
       },
@@ -3423,7 +3605,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 124,
+        "y": 132,
         "w": 24,
         "h": 1
       },
@@ -3440,7 +3622,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 125,
+        "y": 133,
         "w": 12,
         "h": 8
       },
@@ -3565,7 +3747,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 125,
+        "y": 133,
         "w": 12,
         "h": 8
       },
@@ -3646,7 +3828,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 133,
+        "y": 141,
         "w": 12,
         "h": 8
       },
@@ -3737,7 +3919,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 141,
+        "y": 149,
         "w": 24,
         "h": 1
       },
@@ -3754,7 +3936,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 142,
+        "y": 150,
         "w": 16,
         "h": 12
       },
@@ -3840,7 +4022,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 154,
+        "y": 162,
         "w": 24,
         "h": 1
       },
@@ -3857,7 +4039,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 155,
+        "y": 163,
         "w": 16,
         "h": 8
       },
@@ -3983,7 +4165,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 155,
+        "y": 163,
         "w": 8,
         "h": 8
       },
@@ -4053,7 +4235,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 155,
+        "y": 163,
         "w": 24,
         "h": 1
       },
@@ -4070,7 +4252,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 156,
+        "y": 164,
         "w": 12,
         "h": 9
       },
@@ -4144,7 +4326,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 156,
+        "y": 164,
         "w": 12,
         "h": 9
       },
@@ -4214,7 +4396,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 165,
+        "y": 173,
         "w": 24,
         "h": 1
       },
@@ -4231,7 +4413,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 166,
+        "y": 174,
         "w": 24,
         "h": 8
       },
@@ -4296,7 +4478,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 174,
+        "y": 182,
         "w": 12,
         "h": 9
       },
@@ -4431,7 +4613,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 174,
+        "y": 182,
         "w": 12,
         "h": 9
       },

@@ -454,7 +454,8 @@ Key server modules:
   server has confirmed it. `delivery_emails` is service-role only.
   - Addresses stay out of logs, metric labels and error reports.
   - The email has no tracking pixel, no rewritten link and no remote content: its picture
-    travels inside it.
+    travels inside it. Its link to the parcel ends with `from=email` and nothing of the
+    reader's; the web app counts the follow and drops the mark ([ANALYTICS.md](ANALYTICS.md)).
   - Every email carries a token that names its account, signed with a key derived from the
     service-role key. With it, and without a sign-in, `POST /api/email/unsubscribe` switches
     that account's delivery email off or back on, and nothing else. A token this server did

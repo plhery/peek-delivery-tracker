@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 5 December 2026
+Effective: 7 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -282,8 +282,10 @@ address you sign in with and contains the name you gave the parcel, the
 carrier, the time and a picture of the journey with its towns. For a parcel
 ready for pickup, it also names the pickup point the carrier gave, with its
 address and a link that opens it in Google Maps, as Directions or Show on map
-does. It never contains the tracking number. It has no tracking pixel, no tracked links
-and no remote images. Peek sends at most these two per parcel and nothing
+does. It never contains the tracking number. It has no tracking pixel, no redirected links
+and no remote images. The link to your parcel says it comes from an email, with nothing
+that identifies you, so that the website can count how many are followed each day, unless
+it sends nothing to Umami. Peek sends at most these two per parcel and nothing
 else: no newsletter and no promotion.
 
 These emails rest on your consent. Turn them off at any time with the same

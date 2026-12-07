@@ -3465,6 +3465,10 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
+  async recordEmailFollow(): Promise<void> {
+    await this.request('/rest/v1/rpc/record_email_follow', { method: 'POST', body: {} });
+  }
+
   async recordInstallSeen(install: string, platform: string, signedIn: boolean, parcels: number): Promise<void> {
     await this.request('/rest/v1/rpc/record_install_seen', {
       method: 'POST',

@@ -125055,6 +125055,28 @@
         }
       }
     },
+    "/api/public/email-follows": {
+      "post": {
+        "operationId": "countEmailFollow",
+        "summary": "Count a delivery email's link followed",
+        "description": "A delivery email's link to its parcel ends with from=email. The website sends this request, with no body, when it opens such a link, then drops the mark from the address, so a reload counts nothing. The service only adds one to that day's count. The website sends nothing when the browser sends Do Not Track or Global Privacy Control, or when the website sends nothing to its analytics. Never sent with an account, a link, a parcel or a tracking number.",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Counted"
+          },
+          "403": {
+            "description": "Sent by a page on another site"
+          },
+          "415": {
+            "description": "Sent with a body that is not JSON"
+          },
+          "429": {
+            "description": "Too many from this network this minute. Retry-After says when to try again."
+          }
+        }
+      }
+    },
     "/api/public/parcels": {
       "post": {
         "operationId": "lookUpParcel",

@@ -144,8 +144,9 @@ export class DeliveryEmailService {
         timezone: claim.timezone,
         clock: claim.clock,
         distance: claim.distance,
-        // What a notification opens.
-        journeyUrl: `${this.settings.origin}/?parcel=${encodeURIComponent(claim.packageId)}`,
+        // What a notification opens, marked as followed from an email and with nothing of the reader's
+        // (src/lib/emailFollow.ts counts it and drops the mark).
+        journeyUrl: `${this.settings.origin}/?parcel=${encodeURIComponent(claim.packageId)}&from=email`,
         offUrl: links.page,
         deliveredTime: claim.deliveredTime,
         now: this.now(),

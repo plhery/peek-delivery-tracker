@@ -267,5 +267,16 @@ address of the heading that opens the page's status section (`statusHeading` in
 carrier's page in the reader's language has one (`src/generated/carrierStatuses.ts`, which the
 Android build copies in).
 
+## Delivery email links followed
+
+A delivery email's link to its parcel ends with `from=email`
+([`src/server/email/deliveryEmails.ts`](../src/server/email/deliveryEmails.ts)), and nothing of
+the reader's. When the web app opens `/` with it, it sends `POST /api/public/email-follows`, with
+no body, under the same opt-outs as Umami and never from a browser a program drives, then drops
+the mark from the address, so a reload or a shared address counts nothing
+([`src/lib/emailFollow.ts`](../src/lib/emailFollow.ts)). The phone apps don't open `/`, so every
+follow goes through the website. The server keeps only `metrics.email_follows`: follows each
+UTC day. Emails sent before the mark carry none and count nothing.
+
 To check a deployment, open the app, change a harmless setting, and confirm the page view
 and event in Umami. iPhone changes need a new app build.

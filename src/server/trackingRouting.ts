@@ -50,6 +50,21 @@ const CARRIER_RETRY_AWAIT_MAX_MS = HOUR;
  */
 const RECORD_HOLDERS: Readonly<Record<string, string>> = { parcel_de_division: 'dhl' };
 /**
+ * The network of the carrier's own brand that its answer without history hands the number to, under the same
+ * number, which holds the parcel's record as RECORD_HOLDERS' carriers do: Evri UK's tracking sends an Evri
+ * International parcel to Evri International. A partner of another brand is a later leg, not the parcel's carrier.
+ */
+function sisterHolder(carrier: string, number: string, error: unknown): string | undefined {
+  const brand = carrierBrand(carrier);
+  let current = error;
+  for (let i = 0; brand && i < 8 && current instanceof Error; i++, current = current.cause) {
+    if (!(current instanceof NoHistoryError)) continue;
+    const { deliveryCarrier: partner, deliveryTrackingNumber: partnerNumber } = current;
+    if (partner && partner !== carrier && carrierBrand(partner) === brand && (!partnerNumber || partnerNumber === number)) return partner;
+  }
+  return undefined;
+}
+/**
  * A carrier's answers without history that show it has the order: the shipment listed, booked or labelled without a
  * scan (`listed`), or only steps it wrote ahead of their time (`written_ahead`).
  */
@@ -92,7 +107,7 @@ export interface RoutedResult {
  * leaves out. `wrong_number`: the carrier's answer said the number is wrong (R+L's failed check digit).
  */
 /**
- * `holder`: the carrier the failure says holds the number's record (RECORD_HOLDERS). `listed`: the carrier's own
+ * `holder`: the carrier the failure says holds the number's record (RECORD_HOLDERS, sisterHolder). `listed`: the carrier's own
  * answer without history lists the shipment, booked or labelled without a scan, or holds only the steps it wrote
  * ahead of their time (KNOWN_REASONS), so it knows the number. `withheld`: the carrier's own answer holds the number
  * but withholds its scans (WITHHELD_REASON), and is asked again 6 h on, then daily.
@@ -1207,7 +1222,8 @@ export class TrackingRouter {
       const unseen = kind === 'no_history' || (kind === 'not_found' && !daily);
       const abstained = kind === 'verification' && ABSTAINED_REASONS.has(carrierErrorReason(error) ?? '');
       const wrongNumber = kind === 'invalid_input' && carrierErrorReason(error) === 'wrong_number';
-      const holder = universalSource ? undefined : RECORD_HOLDERS[carrierErrorReason(error) ?? ''];
+      const holder = universalSource ? undefined
+        : RECORD_HOLDERS[carrierErrorReason(error) ?? ''] ?? sisterHolder(provider, number, error);
       const listed = !universalSource && kind === 'no_history' && KNOWN_REASONS.has(carrierErrorReason(error) ?? '');
       const failure: Failure = { count, kind, ...(userError ? { user_error: userError } : {}), ...(abstained ? { abstained: true as const } : {}),
         ...(wrongNumber ? { wrong_number: true as const } : {}), ...(holder && holder !== provider ? { holder } : {}),

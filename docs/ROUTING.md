@@ -898,7 +898,11 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   carrier in the same check is adopted the same way, with the delivery carrier as the parcel's
   current leg. So is the carrier the filed one's failure says holds the record: DHL Express
   finding only DHL Paket's record of a piece in its range (`parcel_de_division`) has DHL Paket
-  asked under the same number, in that check and while DHL Express waits out the failure. A carrier that needs the user's input is saved as
+  asked under the same number, in that check and while DHL Express waits out the failure. So is a
+  network of the filed carrier's own brand that its answer without history hands the same number to:
+  Evri UK's tracking sends an Evri International parcel to Evri International, which files it, as it
+  does a parcel filed under Evri UK because a provider named Evri. A partner of another brand is a
+  later leg, not the parcel's carrier. A carrier that needs the user's input is saved as
   `routing.input_needed`, and the parcel asks the user for it. So is one whose lookup finds
   the parcel behind an input it lists as optional (DHL's postcode, when several shipments
   share a twelve-digit number, and GLS Austria's); a lookup that fails on the way leaves the request.

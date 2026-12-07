@@ -449,6 +449,32 @@ describe('persistent tracking routing', () => {
       expect(JSON.stringify(result)).not.toContain('"holder"');
     });
   });
+  describe('a parcel its carrier hands to a network of its own brand', () => {
+    const number = 'H00AAA0000000001';
+    const international = (deliveryCarrier: string, deliveryTrackingNumber?: string) => new NoHistoryError('Evri UK',
+      'An Evri International parcel', { deliveryCarrier, ...(deliveryTrackingNumber ? { deliveryTrackingNumber } : {}) });
+    it('asks Evri International when Evri UK hands it the number, and files the parcel there', async () => {
+      const { router, direct, universal } = setup();
+      direct.mockImplementation(async (_parcel, asked) => {
+        if (asked === 'evri-uk') throw international('evri');
+        return directValue('evri');
+      });
+      const routing = state({ configured_carrier: 'evri-uk', discovered_carrier: 'evri-uk' });
+      const result = await router.fetch(parcel({ carrier: 'evri-uk', tracking_number: number, carrier_data: { routing } }), true);
+      expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual(['evri-uk', 'evri']);
+      expect(result.correction?.carrier).toBe('evri');
+      expect(result.result.routing).toMatchObject({ confirmed_carrier: 'evri', configured_carrier: 'evri' });
+      expect(universal).not.toHaveBeenCalled();
+    });
+    it.each([['another brand', 'royal-mail', undefined], ['another number', 'evri', 'H00AAA0000000002']])(
+      'asks no other carrier for a partner of %s', async (_case, partner, partnerNumber) => {
+        const { router, direct } = setup();
+        direct.mockRejectedValue(international(partner!, partnerNumber));
+        const result = await router.fetch(parcel({ carrier: 'evri-uk', tracking_number: number }), true).catch((error: unknown) => error);
+        expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual(['evri-uk']);
+        expect(JSON.stringify(result)).not.toContain('"holder"');
+      });
+  });
   it('saves a correction and clears inputs belonging to the wrong carrier', async () => {
     const { router, direct } = setup();
     direct.mockRejectedValueOnce(new Error('wrong carrier'));

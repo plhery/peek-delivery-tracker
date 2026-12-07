@@ -284,9 +284,10 @@ ready for pickup, it also names the pickup point the carrier gave, with its
 address and a link that opens it in Google Maps, as Directions or Show on map
 does. It never contains the tracking number. It has no tracking pixel, no redirected links
 and no remote images. The link to your parcel says it comes from an email, with nothing
-that identifies you, so that the website can count how many are followed each day, unless
-it sends nothing to Umami. Peek sends at most these two per parcel and nothing
-else: no newsletter and no promotion.
+that identifies you, so that the website can count how many are followed each day.
+Nothing is counted if your browser asks not to be tracked (Do Not Track or Global
+Privacy Control) or Umami's local opt-out is set. Peek sends at most these two per
+parcel and nothing else: no newsletter and no promotion.
 
 These emails rest on your consent. Turn them off at any time with the same
 switch, for one parcel in that parcel's notification settings, or with the

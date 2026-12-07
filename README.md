@@ -19,7 +19,7 @@ Peek finds the carrier, draws the journey, notifies you when the parcel moves.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
-  <img src="docs/assets/hero-light.webp" width="860" alt="Peek in a browser and on an iPhone. The browser lists deliveries as coloured cards, the next one drawn on a map of its route. The iPhone asks “Where's my parcel?” over a field to paste a tracking number, under a globe that follows a sample parcel from Shenzhen to Zürich.">
+  <img src="docs/assets/hero-light.webp" width="860" alt="Peek in a browser and on an iPhone. The browser lists deliveries as coloured cards, the next one drawn on a map of its route, another with Peek AI's estimate of its day. The iPhone asks “Where's my parcel?” over a field to paste a tracking number, under a globe that follows a sample parcel from Shenzhen to Zürich.">
 </picture>
 
 </div>
@@ -40,26 +40,12 @@ Carriers give a date, or none. Peek AI adds its own estimate when it has a stron
 hour, a likelier day, or that today won't happen. Right at least 8 times in 10, or it says
 nothing. [About Peek AI](https://peektracker.com/guides/when-will-my-parcel-arrive)
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/peek-ai-dark.webp">
-    <img src="docs/assets/peek-ai-light.webp" width="860" alt="Three Peek AI estimates for Royal Mail parcels: “Likely by 16:00” where Royal Mail names no hour, “Maybe sooner, from tomorrow” where it says Thursday, and “Today is unlikely” where it says today. Under each, the likely hours or days are shaded by their chance.">
-  </picture>
-</p>
-
 **Do I have to paste every number?**<br>
 Not with an account.
 [Forward the shipping email](https://peektracker.com/guides/add-parcels-by-email) to your own
 Peek address and Peek adds the parcel, or
 [connect Claude, ChatGPT or Gemini](https://peektracker.com/assistants) and leave it to your
 assistant.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/email-assistant-dark.webp">
-    <img src="docs/assets/email-assistant-light.webp" width="860" alt="Two browser windows. In the first, a shop's email “Your order has shipped” was forwarded to a Peek address, and a notification says “Added from your email”. In the second, an assistant asked “What's arriving this week?” answers through Peek with three parcels and when each arrives.">
-  </picture>
-</p>
 
 **Following more than one?**<br>
 Sign in and they share one list, on the web and in the apps. Every delivery counts in your
@@ -79,9 +65,15 @@ until it arrives.
 <p align="center"><sub>A parcel's page · its journey · shared as a gift · the passport. Every parcel in these pictures is made up.</sub></p>
 
 **Is it any good?**<br>
-People give the iPhone app 4.8 out of 5 on the App Store. “Thought out interface and open
-source. Love everything about it, thanks!”, wrote one of them.
-[Read the reviews](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
+Here is what people write on the App Store.
+[Read all the reviews](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/reviews-dark.webp">
+    <img src="docs/assets/reviews-light.webp" width="860" alt="Five stars and “4.8 out of 5 on the App Store” over three five-star reviews: “The BEST parcel tracker”, “The best shipment app that I've used in my whole life” and “Amazing”.">
+  </picture>
+</p>
 
 Also in the box: light and dark themes, eleven languages (English, German, French, Italian,
 Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Ukrainian and Simplified Chinese), a web app you can install, and in the iPhone and Android apps a barcode

@@ -1,7 +1,8 @@
 import { expect, it, vi } from 'vitest';
 import { CARRIER_LINKS } from '../generated/carriers';
 import { PAGE_ONLY_LANGUAGES, SUPPORTED_LOCALES } from '../lib/locale';
-import { carrierDestination, carrierPageLanguage, carrierPath, carrierPathLanguage, namesNoCarrier } from './paths';
+import { carrierDestination, namesNoCarrier } from './pageAddresses';
+import { carrierPageLanguage, carrierPath, carrierPathLanguage } from './paths';
 
 // A carrier's page in Finnish, a language with pages alone, as the list would hold one.
 vi.mock('../generated/carriers', async (original) => {

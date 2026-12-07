@@ -14,6 +14,7 @@ const carriersRoot = path.join(root, 'content', 'carriers');
 const picturesRoot = path.join(root, 'public', 'guide-pictures');
 const outputPath = path.join(root, 'src', 'generated', 'guides.ts');
 const carriersOutputPath = path.join(root, 'src', 'generated', 'carriers.ts');
+const carrierLocalesOutputPath = path.join(root, 'src', 'generated', 'carrierLocales.ts');
 const statusesOutputPath = path.join(root, 'src', 'generated', 'carrierStatuses.ts');
 const claimsOutputPath = path.join(root, 'src', 'generated', 'carrierClaims.ts');
 
@@ -333,16 +334,15 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = ${writte
 /**
  * What the app needs of the carriers' pages without reading their files: in each language a page can be
  * written in, the carriers written in it, where each page lives and what it is called, set as its language
- * sets it; and Peek's languages a carrier's page is written in, which have the carriers' own page.
+ * sets it.
  */
 export function carriersModule(carriers) {
   const links = Object.fromEntries(PAGE_LANGUAGES.map((locale) => [
     locale,
     carriers.filter(({ pages }) => pages[locale]).map(({ id, catalog, name, color, pages }) => ({ id, catalog, slug: pages[locale].slug, title: typeset(pages[locale], locale).title, name, color })),
   ]));
-  const listed = SUPPORTED_LOCALES.filter((locale) => links[locale].length > 0);
   return `// Generated from content/carriers by scripts/generate-guides.mjs. Do not edit.
-import type { Locale, PageLanguage } from '../lib/locale';
+import type { PageLanguage } from '../lib/locale';
 
 /**
  * A carrier's page in one language: the carrier's id, its id in Universal Parcel Scraper's catalog, its name
@@ -351,6 +351,20 @@ import type { Locale, PageLanguage } from '../lib/locale';
 export interface CarrierLink { id: string; catalog: string; slug: string; title: string; name: string; color: string }
 
 export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = ${written(links)};
+
+/** Written in ./carrierLocales, which the landing's script reads without this list. */
+export { CARRIER_LOCALES } from './carrierLocales';
+`;
+}
+
+/**
+ * Peek's languages a carrier's page is written in, apart from the list of pages: the landing links the carriers'
+ * list in its reader's language, and its script would otherwise carry every carrier's page in every language.
+ */
+export function carrierLocalesModule(carriers) {
+  const listed = SUPPORTED_LOCALES.filter((locale) => carriers.some(({ pages }) => pages[locale]));
+  return `// Generated from content/carriers by scripts/generate-guides.mjs. Do not edit.
+import type { Locale } from '../lib/locale';
 
 /**
  * Peek's languages a carrier's page is written in. Each has its carriers' own page; a language without one
@@ -401,7 +415,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   checkDated();
   const carriers = readCarriers();
   const outputs = [[outputPath, guidesModule(readGuides(contentRoot, carriers))], [carriersOutputPath, carriersModule(carriers)],
-    [statusesOutputPath, carrierStatusesModule(carriers)], [claimsOutputPath, carrierClaimsModule(carriers)]];
+    [carrierLocalesOutputPath, carrierLocalesModule(carriers)], [statusesOutputPath, carrierStatusesModule(carriers)], [claimsOutputPath, carrierClaimsModule(carriers)]];
   if (process.argv.includes('--check')) {
     for (const [output, expected] of outputs) {
       if (!existsSync(output) || readFileSync(output, 'utf8') !== expected) throw new Error(`${path.relative(root, output)} is stale. Run npm run guides.`);

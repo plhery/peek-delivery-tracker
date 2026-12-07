@@ -29,8 +29,11 @@ name it among the carrier's languages.
 - Each id is a folder with one file per listed language, and no other.
 
 After adding or changing a page, run `npm run guides`. It checks every file and rewrites
-the list the app links ([`src/generated/carriers.ts`](../../src/generated/carriers.ts)).
-`npm run test:scripts` fails while a page is incomplete or that list is stale.
+the list the app links ([`src/generated/carriers.ts`](../../src/generated/carriers.ts)) and
+Peek's languages that have carriers' pages
+([`src/generated/carrierLocales.ts`](../../src/generated/carrierLocales.ts), apart so the
+landing's script does not carry the whole list). `npm run test:scripts` fails while a page is
+incomplete or either file is stale.
 
 ## A page's file
 

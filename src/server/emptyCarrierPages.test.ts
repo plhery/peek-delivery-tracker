@@ -12,11 +12,11 @@ vi.mock('next/server', async (original) => ({ ...await original<typeof import('n
 /** German as if no carrier's page were written in it yet, as a language of the site is until its first one. */
 vi.mock('../generated/carriers', async (original) => {
   const generated = await original<typeof import('../generated/carriers')>();
-  return {
-    ...generated,
-    CARRIER_LINKS: { ...generated.CARRIER_LINKS, de: [] },
-    CARRIER_LOCALES: generated.CARRIER_LOCALES.filter((locale) => locale !== 'de'),
-  };
+  return { ...generated, CARRIER_LINKS: { ...generated.CARRIER_LINKS, de: [] } };
+});
+vi.mock('../generated/carrierLocales', async (original) => {
+  const generated = await original<typeof import('../generated/carrierLocales')>();
+  return { ...generated, CARRIER_LOCALES: generated.CARRIER_LOCALES.filter((locale) => locale !== 'de') };
 });
 
 const { CARRIER_LINKS } = await import('../generated/carriers');

@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 import { CARRIER_CATALOG } from 'universal-parcel-scraper';
-import { carriersModule, checkDated, guidesModule, readCarrierIndex, readCarriers, readGuides } from './generate-guides.mjs';
+import { carrierLocalesModule, carriersModule, checkDated, guidesModule, readCarrierIndex, readCarriers, readGuides } from './generate-guides.mjs';
 import { SUPPORTED_LOCALES } from '../src/lib/locale.ts';
 
 const content = fileURLToPath(new URL('../content/guides', import.meta.url));
 const generated = fileURLToPath(new URL('../src/generated/guides.ts', import.meta.url));
 const carrierContent = fileURLToPath(new URL('../content/carriers', import.meta.url));
 const carriersGenerated = fileURLToPath(new URL('../src/generated/carriers.ts', import.meta.url));
+const carrierLocalesGenerated = fileURLToPath(new URL('../src/generated/carrierLocales.ts', import.meta.url));
 
 /** A copy of the guides to break in one place. */
 function copy(change) {
@@ -148,11 +149,14 @@ test('French titles are listed as French guides are set, the no-break spaces wri
 
 /** The carriers' list as the site has it. */
 const carrierIndex = () => JSON.parse(readFileSync(path.join(carrierContent, 'index.json'), 'utf8'));
-/** The links a written module lists in each language, and Peek's languages it has carriers' pages in. */
-const listedIn = (written) => ({
-  links: JSON.parse(written.slice(written.indexOf('= {') + 2, written.indexOf(';\n', written.indexOf('= {')))),
-  locales: JSON.parse(/export const CARRIER_LOCALES: readonly Locale\[\] = (.*);/.exec(written)[1]),
-});
+/** The links the written modules list in each language, and Peek's languages they have carriers' pages in. */
+const listedIn = (carriers) => {
+  const written = carriersModule(carriers);
+  return {
+    links: JSON.parse(written.slice(written.indexOf('= {') + 2, written.indexOf(';\n', written.indexOf('= {')))),
+    locales: JSON.parse(/export const CARRIER_LOCALES: readonly Locale\[\] = (.*);/.exec(carrierLocalesModule(carriers))[1]),
+  };
+};
 
 /** A copy of the carriers' pages to break in one place. */
 function copyCarriers(change) {
@@ -186,7 +190,9 @@ function asking(source, ...questions) {
 }
 
 test('every carrier’s page is complete in its languages, and the list the app links is current', () => {
-  assert.equal(readFileSync(carriersGenerated, 'utf8'), carriersModule(readCarriers()), 'src/generated/carriers.ts is stale. Run npm run guides.');
+  const carriers = readCarriers();
+  assert.equal(readFileSync(carriersGenerated, 'utf8'), carriersModule(carriers), 'src/generated/carriers.ts is stale. Run npm run guides.');
+  assert.equal(readFileSync(carrierLocalesGenerated, 'utf8'), carrierLocalesModule(carriers), 'src/generated/carrierLocales.ts is stale. Run npm run guides.');
 });
 
 test('the carriers’ list names each once, by an id, under a carrier of the scraper’s catalog, in English and other languages a page can be written in', () => {
@@ -292,10 +298,11 @@ test('the list the app links holds, in each language, its carriers in order with
   });
   try {
     const index = JSON.parse(readFileSync(path.join(directory, 'index.json'), 'utf8'));
-    const written = carriersModule(readCarriers(directory));
+    const carriers = readCarriers(directory);
+    const written = carriersModule(carriers);
     assert.match(written, /"title": "Colis\\u00a0: où est-il\\u202f\?"/);
     assert.doesNotMatch(written, /[  ]/);
-    const { links, locales } = listedIn(written);
+    const { links, locales } = listedIn(carriers);
     assert.deepEqual(locales, SUPPORTED_LOCALES.filter((locale) => index.some(({ languages }) => languages.includes(locale))));
     for (const locale of SUPPORTED_LOCALES) {
       const listed = index.filter(({ languages }) => languages.includes(locale));
@@ -318,9 +325,9 @@ test('a page in a language with pages alone is listed under its language, and li
   };
   const directory = copyCarriers(finnish(`[${other.name}](carrier:${other.id}).`));
   try {
-    const written = carriersModule(readCarriers(directory));
-    assert.match(written, /export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink\[\]>/);
-    const { links, locales } = listedIn(written);
+    const carriers = readCarriers(directory);
+    assert.match(carriersModule(carriers), /export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink\[\]>/);
+    const { links, locales } = listedIn(carriers);
     assert.deepEqual(Object.keys(links), ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'uk', 'nl', 'sv', 'da', 'nb', 'fi', 'cs', 'sk', 'hu', 'ro', 'bg', 'el', 'hr', 'sl', 'lt', 'lv', 'et', 'sr']);
     assert.deepEqual(links.fi.filter(({ id }) => id === carrier.id).map(({ id, slug }) => ({ id, slug })), [{ id: carrier.id, slug: 'lahetysten-seuranta' }]);
     // A language no carrier is written in lists none, and Peek's own have their carriers' page only once one is.

@@ -14,7 +14,7 @@ AWB steht für *Air Way Bill* – so nennt Cargus die Nummer, die jede Sendung i
 
 Wo du sie findest:
 
-- **In der Versand-E-Mail des Shops.** Ein Online-Shop sendet die AWB erst, sobald das Paket im System von Cargus erfasst ist.
+- **In der Versandmail des Shops.** Ein Online-Shop sendet die AWB erst, sobald das Paket im System von Cargus erfasst ist.
 - **In einer SMS** vom Shop.
 - **Auf dem Etikett**, als Barcode.
 

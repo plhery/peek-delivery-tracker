@@ -6,7 +6,7 @@ published: 2026-11-17
 updated: 2026-11-17
 ---
 
-MRW ist ein spanisches Express-Franchisenetzwerk mit mehr als 550 Niederlassungen in Spanien, Portugal, Andorra und Gibraltar. Um ein Paket zu verfolgen, gibst du die Sendungsnummer im Feld „No abonados“ auf der [Tracking-Seite von MRW](https://www.mrw.es/seguimiento/) ein (in Portugal im Feld „Não assinante“ auf [mrw.pt](https://www.mrw.pt/seguimiento/)) oder fügst sie direkt oben in das Suchfeld ein. Du findest die Nummer in der Versand-E-Mail des Onlineshops, in der SMS von MRW oder – falls du selbst versendet hast – auf dem Einlieferungsbeleg der MRW-Filiale.
+MRW ist ein spanisches Express-Franchisenetzwerk mit mehr als 550 Niederlassungen in Spanien, Portugal, Andorra und Gibraltar. Um ein Paket zu verfolgen, gibst du die Sendungsnummer im Feld „No abonados“ auf der [Tracking-Seite von MRW](https://www.mrw.es/seguimiento/) ein (in Portugal im Feld „Não assinante“ auf [mrw.pt](https://www.mrw.pt/seguimiento/)) oder fügst sie direkt oben in das Suchfeld ein. Du findest die Nummer in der Versandmail des Onlineshops, in der SMS von MRW oder – falls du selbst versendet hast – auf dem Einlieferungsbeleg der MRW-Filiale.
 
 ## MRW Sendungsnummer: Aufbau und Fundort
 
@@ -24,7 +24,7 @@ Wo du die Nummer findest:
 - **Onlinebestellung:** in der Versandbestätigung des Shops oder in der Bestellübersicht.
 - **Per SMS:** MRW versendet eine kostenlose Zustellvorankündigung per SMS, wenn der Absender deine Mobilnummer angegeben hat; die Seite `concertarmrw.asp` („Concertar entrega“ / „Agendar entrega“) dient der Terminvereinbarung, nicht der allgemeinen Sendungsverfolgung.
 
-Reine 12-stellige Ziffernfolgen passen ebenso zu [FedEx](carrier:fedex), DPD France, [Mondial Relay](carrier:mondial-relay), Colis Privé, [BRT](carrier:brt), [SF Express](carrier:sf-express) und weiteren Diensten. Kennt MRW deine Nummer nicht, prüfe den Paketdienst in der Versand-E-Mail oder lies unseren Ratgeber zu [Sendungsnummern-Formaten](guide:tracking-number-formats).
+Reine 12-stellige Ziffernfolgen passen ebenso zu [FedEx](carrier:fedex), DPD France, [Mondial Relay](carrier:mondial-relay), Colis Privé, [BRT](carrier:brt), [SF Express](carrier:sf-express) und weiteren Diensten. Kennt MRW deine Nummer nicht, prüfe den Paketdienst in der Versandmail oder lies unseren Ratgeber zu [Sendungsnummern-Formaten](guide:tracking-number-formats).
 
 Meldet MRW „Envío no encontrado“ (`mrw.es`) bzw. „Envio não encontrado“ (`mrw.pt`), kontrolliere die Ziffern; stimmen sie, weist der Hinweis von MRW selbst darauf hin, dass das Paket bei MRW schlicht noch nicht eingetroffen ist („pendiente de recibir en MRW“).
 

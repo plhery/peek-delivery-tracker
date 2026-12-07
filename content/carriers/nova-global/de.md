@@ -10,7 +10,7 @@ Nova Global (rechtlich *LLC „Nova Poshta Global“* / *LLC NP GLOBAL*, Teil de
 
 ## Nova-Global-Sendungsnummern: NPG- und NGUS-Formate
 
-Deine internationale Frachtbriefnummer steht in der Versand-E-Mail des Händlers, in deinem Forwarding-Konto oder in der Nova-Post-App. Frachtbriefe von Nova Global treten in drei Hauptformen auf:
+Deine internationale Frachtbriefnummer steht in der Versandmail des Händlers, in deinem Forwarding-Konto oder in der Nova-Post-App. Frachtbriefe von Nova Global treten in drei Hauptformen auf:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

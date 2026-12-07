@@ -10,7 +10,7 @@ BJS Home Delivery (*BJS Distribution Limited*, mit Sitz in Wednesbury, West Midl
 
 ## Sendungsnummern von BJS Home Delivery: B-Referenzformat
 
-Schau in der Versand-E-Mail deines Händlers, in der Buchungs-SMS oder in der Lieferbestätigung nach deiner BJS-Sendungsreferenz. BJS druckt die Referenz als `B`, gefolgt von 7 Ziffern, einem Bindestrich und 4 Ziffern (12 alphanumerische Zeichen ohne Bindestrich):
+Schau in der Versandmail deines Händlers, in der Buchungs-SMS oder in der Lieferbestätigung nach deiner BJS-Sendungsreferenz. BJS druckt die Referenz als `B`, gefolgt von 7 Ziffern, einem Bindestrich und 4 Ziffern (12 alphanumerische Zeichen ohne Bindestrich):
 
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |

@@ -16,7 +16,7 @@ Post Haste verwendet verschiedene Freightways-Etikettenformate — je nachdem, o
 | --- | --- |
 | `PH48291736` | Kurier-Ticket oder Express-Pack-Versandtasche: Produktcode aus 2–4 Buchstaben (z. B. `PE` oder `PH`) + 5–8-stellige Ticketnummer (ohne Leerzeichen eingeben). |
 | `73918462` | 8-stellige Post-Haste-Abrechnungsnummer (*charge label*). |
-| `KLM4829173` | Vom Kunden gedruckte Frachtbriefnummer (Buchstaben + 6–8 Ziffern); manche selbst gedruckten Etiketten benötigen zusätzlich die Kundennummer des Absenders, die im Link deiner Versand-E-Mail steckt (`receiver.posthaste.co.nz/?consignmentid=CU..…`). |
+| `KLM4829173` | Vom Kunden gedruckte Frachtbriefnummer (Buchstaben + 6–8 Ziffern); manche selbst gedruckten Etiketten benötigen zusätzlich die Kundennummer des Absenders, die im Link deiner Versandmail steckt (`receiver.posthaste.co.nz/?consignmentid=CU..…`). |
 
 Hat dir der Händler einen Link von `receiver.posthaste.co.nz` oder `posthaste.co.nz` per E-Mail oder SMS geschickt, **füge diesen vollständigen Link direkt in Peek ein** — so übernimmt Peek automatisch sowohl die Frachtbriefnummer als auch bei Bedarf den Kontocode des Absenders. Siehe auch den Leitfaden zu [Sendungsnummern-Formaten](guide:tracking-number-formats).
 
@@ -48,7 +48,7 @@ Laut [Post Haste Sending & Receiving](https://posthaste.co.nz/services/sending-a
 ## Post-Haste-Paket verzögert, gelagert oder verschwunden
 
 - **Übergabe aufs Land wirkt anderswo wie „zugestellt“:** Meldet ein Scan `Delivered by courier or branch` oder `Delivery Handed Over`, wurde das Paket meist an einen ländlichen Subunternehmer (`3P`) übergeben statt an deiner Tür abgegeben — rechne 2–3 Werktage für die ländliche Runde (`3P/D`) ein. Peek belässt ländliche Übergaben auf „Unterwegs“, statt sie verfrüht als zugestellt zu werten.
-- **Keine Scans nach Etikett oder Stillstand im Depot:** Wird ein selbst gedruckter Frachtbrief allein über die Nummer nicht gefunden, füge den vollständigen Link `receiver.posthaste.co.nz` aus deiner Versand-E-Mail ein, damit Peek den Kontocode des Absenders mitgibt. Hängt ein Paket in einer Niederlassung fest, kontaktiere dein örtliches Post-Haste-Depot oder den Verkäufer.
+- **Keine Scans nach Etikett oder Stillstand im Depot:** Wird ein selbst gedruckter Frachtbrief allein über die Nummer nicht gefunden, füge den vollständigen Link `receiver.posthaste.co.nz` aus deiner Versandmail ein, damit Peek den Kontocode des Absenders mitgibt. Hängt ein Paket in einer Niederlassung fest, kontaktiere dein örtliches Post-Haste-Depot oder den Verkäufer.
 - **Verlust- oder Schadensmeldungen:** Lies die Richtlinien von Post Haste auf [help.posthaste.co.nz/category/receiving-parcels/](https://help.posthaste.co.nz/category/receiving-parcels/) und wende dich zuerst an den Händler, der den Versand gebucht hat. Siehe auch [zugestellt, aber nicht erhalten](guide:delivered-not-received), [verlorenes Paket](guide:lost-parcel), [beschädigtes Paket](guide:damaged-parcel), [zurück an den Absender](guide:returned-to-sender) und [stehengebliebene Sendungsverfolgung](guide:tracking-not-updating).
 
 ## Kundenservice und Niederlassungen von Post Haste
@@ -63,7 +63,7 @@ Offizielle Kontakte und Filialverzeichnisse auf [posthaste.co.nz/about-us/contac
 
 ## Post Haste mit Peek verfolgen
 
-Am einfachsten fügst du eine Post-Haste-Sendung in [Peek](/) hinzu, indem du den vollständigen Tracking-Link aus deiner Versand-E-Mail einfügst (`receiver.posthaste.co.nz/?consignmentid=CU..…` oder `posthaste.co.nz/track?query=`), den Peek sofort als Post Haste erkennt und nutzt, um bei Bedarf das Absenderkonto auszulesen. Gibst du eine bloße Ticket-, Abrechnungs- oder Frachtbriefnummer ein (`PH48291736`, `73918462` oder `KLM4829173`, erfunden), erkennt Peek Post Haste nicht allein an der Nummer (bei einem Ticket wie `PH48291736` fragt es TNT Italien und bei einem Frachtbrief wie `KLM4829173` Australia Post). Tippe daher beim Hinzufügen auf „Ändern“ oder auf der Paketseite auf „Paketdienst ändern“ und wähle **Post Haste** (auch „Post Haste Couriers“ oder „Posthaste“ findet den Dienst). Peek bietet anschließend ein optionales Feld „Vollständiger Tracking-Link“ für den Link aus deiner Versand-E-Mail an, der das für manche Pakete erforderliche Absenderkonto enthält.
+Am einfachsten fügst du eine Post-Haste-Sendung in [Peek](/) hinzu, indem du den vollständigen Tracking-Link aus deiner Versandmail einfügst (`receiver.posthaste.co.nz/?consignmentid=CU..…` oder `posthaste.co.nz/track?query=`), den Peek sofort als Post Haste erkennt und nutzt, um bei Bedarf das Absenderkonto auszulesen. Gibst du eine bloße Ticket-, Abrechnungs- oder Frachtbriefnummer ein (`PH48291736`, `73918462` oder `KLM4829173`, erfunden), erkennt Peek Post Haste nicht allein an der Nummer (bei einem Ticket wie `PH48291736` fragt es TNT Italien und bei einem Frachtbrief wie `KLM4829173` Australia Post). Tippe daher beim Hinzufügen auf „Ändern“ oder auf der Paketseite auf „Paketdienst ändern“ und wähle **Post Haste** (auch „Post Haste Couriers“ oder „Posthaste“ findet den Dienst). Peek bietet anschließend ein optionales Feld „Vollständiger Tracking-Link“ für den Link aus deiner Versandmail an, der das für manche Pakete erforderliche Absenderkonto enthält.
 
 Peek ruft die Freightways-Abfrage unter dem Namen Post Haste ab und zeigt die Stufe („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Zustellversuch“, „Zugestellt“), den Scan-Wortlaut, Vorort und Region, den voraussichtlichen Zustelltag (wenn Post Haste einen nennt) sowie den Zustellzeitpunkt an. Scan-Typen und Untertypen legen die Stufe fest und bleiben in allen Peek-Apps verborgen. Zeitstempel kommen als UTC-Zeitpunkte und erscheinen in der Uhrzeit deines Geräts. Stammt der neueste Scan von einem anderen Freightways-Netzwerk wie Castle Parcels, zeigt die Paketseite „Zustellung durch“ samt dem Namen dieses Netzwerks. Unterschrift und Namen des Unterzeichners, Zustellfotos, den Abstellgenehmigungs-Hinweis, Postleitzahlen und den Fahrer speichert Peek nicht.
 
@@ -77,7 +77,7 @@ Als Benachrichtigungen stehen „Jeden Scan“, „Wichtige Schritte“ oder „
 
 ### Welche Sendungsnummern funktionieren bei Post Haste?
 
-Post Haste verfolgt Kurier-Tickets und Express Packs (2–4 Buchstaben + 5–8 Ziffern, z. B. `PH48291736`, erfunden), 8-stellige Abrechnungsetiketten (`73918462`, erfunden), 20-stellige SSCC-Barcodes sowie vom Kunden gedruckte Frachtbriefnummern (`KLM4829173`, erfunden) — oder füge direkt den vollständigen Link `receiver.posthaste.co.nz` aus deiner Versand-E-Mail ein.
+Post Haste verfolgt Kurier-Tickets und Express Packs (2–4 Buchstaben + 5–8 Ziffern, z. B. `PH48291736`, erfunden), 8-stellige Abrechnungsetiketten (`73918462`, erfunden), 20-stellige SSCC-Barcodes sowie vom Kunden gedruckte Frachtbriefnummern (`KLM4829173`, erfunden) — oder füge direkt den vollständigen Link `receiver.posthaste.co.nz` aus deiner Versandmail ein.
 
 ### Warum wird meine vom Absender gedruckte Post-Haste-Frachtbriefnummer nicht gefunden?
 

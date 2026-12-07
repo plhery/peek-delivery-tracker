@@ -6,7 +6,7 @@ published: 2026-11-03
 updated: 2026-11-20
 ---
 
-USPS, der United States Postal Service, ist die Post der USA. Bei vielen Sendungen ist die Sendungsverfolgung (USPS Tracking) ohne Aufpreis dabei, auch bei vielen, aber nicht allen internationalen Produkten. Gib die Trackingnummer in USPS Tracking auf usps.com ein oder füg sie oben ins Feld ein; in den USA kannst du sie auch per SMS an 28777 schicken. Die Nummer bekommst du vom Absender, meist in der Versand-E-Mail des Shops.
+USPS, der United States Postal Service, ist die Post der USA. Bei vielen Sendungen ist die Sendungsverfolgung (USPS Tracking) ohne Aufpreis dabei, auch bei vielen, aber nicht allen internationalen Produkten. Gib die Trackingnummer in USPS Tracking auf usps.com ein oder füg sie oben ins Feld ein; in den USA kannst du sie auch per SMS an 28777 schicken. Die Nummer bekommst du vom Absender, meist in der Versandmail des Shops.
 
 ## USPS Trackingnummer: wo sie steht und wie sie aussieht
 
@@ -23,7 +23,7 @@ USPS-Nummern sind 13 bis 34 Zeichen lang. Die häufigsten, mit erfundenen Ziffer
 
 Auch die Nummer unter dem Strichcode der Benachrichtigungskarte PS Form 3849, die ein Zusteller in den USA hinterlässt, funktioniert in USPS Tracking.
 
-Manche Nummernformen nutzen auch andere Paketdienste: 22-stellige Nummern, die mit `9261` oder `9361` beginnen, etwa DHL eCommerce, und 20-stellige Nummern. Findet USPS nichts, schau, welchen Paketdienst die Versand-E-Mail nennt. Siehe [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
+Manche Nummernformen nutzen auch andere Paketdienste: 22-stellige Nummern, die mit `9261` oder `9361` beginnen, etwa DHL eCommerce, und 20-stellige Nummern. Findet USPS nichts, schau, welchen Paketdienst die Versandmail nennt. Siehe [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
 
 ## USPS Sendungsverfolgung: was die Status bedeuten
 

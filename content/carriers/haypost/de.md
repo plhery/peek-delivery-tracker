@@ -10,7 +10,7 @@ HayPost (*„Haypost“ Closed Joint-Stock Company*, armenisch *Հայփոստ*)
 
 ## HayPost-Sendungsnummern: S10-Format und Fundort
 
-Deine Sendungsnummer steht auf dem Einlieferungsbeleg der Postfiliale oder in der Versand-E-Mail des Onlineshops. HayPost verfolgt standardmäßige 13-stellige UPU-S10-Barcodes mit Prüfziffer:
+Deine Sendungsnummer steht auf dem Einlieferungsbeleg der Postfiliale oder in der Versandmail des Onlineshops. HayPost verfolgt standardmäßige 13-stellige UPU-S10-Barcodes mit Prüfziffer:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

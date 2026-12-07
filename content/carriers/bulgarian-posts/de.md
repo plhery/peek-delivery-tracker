@@ -10,7 +10,7 @@ Bulgarian Posts (*Български пощи ЕАД*) ist Bulgariens nationaler
 
 ## Bulgarian-Posts-Sendungsnummern: PS- und S10-Formate
 
-Den 13-stelligen Barcode findest du auf deinem Einlieferungsbeleg, in der Versand-E-Mail des Onlineshops oder auf der schriftlichen Benachrichtigungskarte (*служебно известие*). Auf [bgpost.bg/en/postal-services/track-package](https://www.bgpost.bg/en/postal-services/track-package) nennt Bulgarian Posts zwei verfolgbare Formate:
+Den 13-stelligen Barcode findest du auf deinem Einlieferungsbeleg, in der Versandmail des Onlineshops oder auf der schriftlichen Benachrichtigungskarte (*служебно известие*). Auf [bgpost.bg/en/postal-services/track-package](https://www.bgpost.bg/en/postal-services/track-package) nennt Bulgarian Posts zwei verfolgbare Formate:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

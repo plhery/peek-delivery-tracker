@@ -21,11 +21,11 @@ Der Rest dieses Ratgebers nimmt Deutschland als Beispiel.
 
 ## Welcher Paketdienst liefert meine PcComponentes-Bestellung?
 
-Das erfährst du erst beim Versand. Einen Paketdienst für Deutschland nennt die deutsche Hilfe nicht: „Wir verwenden die Transportagentur, die zu diesem Zeitpunkt verfügbar ist.“ Die Versand-E-Mail sagt dir, welche Agentur es ist, und gibt dir die Nummer.
+Das erfährst du erst beim Versand. Einen Paketdienst für Deutschland nennt die deutsche Hilfe nicht: „Wir verwenden die Transportagentur, die zu diesem Zeitpunkt verfügbar ist.“ Die Versandmail sagt dir, welche Agentur es ist, und gibt dir die Nummer.
 
 | Wie du sie bekommst | Wer liefert | Wohin |
 | --- | --- | --- |
-| Lieferung nach Hause | Die Agentur aus der Versand-E-Mail | Zu dir nach Hause, in 3 bis 5 Werktagen |
+| Lieferung nach Hause | Die Agentur aus der Versandmail | Zu dir nach Hause, in 3 bis 5 Werktagen |
 | „Abholstelle“ | Die Agentur | Eine Apotheke, ein Zeitungsladen oder ein anderer Laden, den du an der Kasse wählst |
 | Drucker, Fernseher, Laptops | Ein spezieller Versandservice | Zu dir nach Hause, im Originalkarton des Herstellers |
 | Sperrige Artikel | Die Agentur | Notfalls nur bis zur Straße; du darfst kostenlos ablehnen |
@@ -46,7 +46,7 @@ Ein Laptop oder ein Fernseher fällt auf: Er reist im Karton des Herstellers, oh
 
 Schau an diesen Stellen:
 
-- **Die Versand-E-Mail.** Sobald die Transportagentur die Bestellung übernommen hat, bekommst du eine E-Mail mit dem Tracking-Link, der Agentur und der Sendungsverfolgungsnummer. Solange die Bestellung nicht verschickt ist, gibt es noch keine.
+- **Die Versandmail.** Sobald die Transportagentur die Bestellung übernommen hat, bekommst du eine E-Mail mit dem Tracking-Link, der Agentur und der Sendungsverfolgungsnummer. Solange die Bestellung nicht verschickt ist, gibt es noch keine.
 - **Dein Kundenkonto.** Unter „Bestellungen, Rückgaben und Rechnungen“ siehst du den Status von der Bestätigung bis zur Lieferung, das voraussichtliche Lieferdatum, die Proforma-Rechnung und die endgültige Rechnung.
 - **Teillieferungen.** Kommen deine Artikel aus verschiedenen Lagern, treffen sie getrennt und an unterschiedlichen Tagen ein. PcComponentes gibt dir für jede Teillieferung eine eigene Sendungsverfolgungsnummer.
 - **An der Abholstelle.** Du zeigst deinen Personalausweis und „die Kennung oder den Tracking-Code“ deiner Bestellung. PcComponentes benachrichtigt dich, wenn sie da ist.
@@ -85,7 +85,7 @@ Ohne vereinbartes Datum muss ein Händler in der EU innerhalb von 30 Tagen liefe
 In dieser Reihenfolge:
 
 :::steps
-- Sendung prüfen | Öffne die Bestellung unter „Bestellungen, Rückgaben und Rechnungen“ und den Link aus der Versand-E-Mail. Sieh auch in die Nachrichten der Agentur, Spam eingeschlossen. Bei Teillieferungen prüfst du jede Nummer.
+- Sendung prüfen | Öffne die Bestellung unter „Bestellungen, Rückgaben und Rechnungen“ und den Link aus der Versandmail. Sieh auch in die Nachrichten der Agentur, Spam eingeschlossen. Bei Teillieferungen prüfst du jede Nummer.
 - Umsehen und nachfragen | Schau dich vor der Tür um und frag, wer zu Hause war, und die Nachbarn. Laut Kaufbedingungen kann die Agentur ein nicht zugestelltes Paket auch an der nächstgelegenen Abholstelle abgeben.
 - PcComponentes kontaktieren | Ist das Lieferdatum vorbei oder steht „zugestellt“ da, obwohl nichts angekommen ist, schreib dem Kundenservice mit deiner Bestellnummer: über das Kontaktformular, Montag bis Freitag von 7 bis 20 Uhr und Samstag von 9 bis 14 Uhr. PcComponentes verspricht eine Antwort auf E-Mails und Tickets in weniger als 24 Stunden.
 - Vorfall | Paket beschädigt oder geöffnet, Artikel fehlen oder es ist das falsche Produkt: Erstelle einen Vorfall in deinem Kundenbereich. Such die Bestellung, klick auf „Rücksendung“ (auf manchen Hilfeseiten „Rückgabe“) und wähl den Grund, etwa „Das Produkt oder die Bestellung ist beschädigt/beschädigt angekommen“, „Artikel fehlen in meiner Bestellung“ oder „Stimmt nicht mit dem überein, was ich bestellt habe“. Dafür hast du 7 Kalendertage ab Erhalt, auch bei Marktplatz-Verkäufern.
@@ -106,7 +106,7 @@ Ist das Produkt abgeholt oder bei PcComponentes eingegangen, ist die Rücksendun
 
 ## Kann ich ein PcComponentes-Paket in Peek verfolgen?
 
-Ja, mit der Nummer der Agentur. Kopier sie aus der Versand-E-Mail und füg sie in [Peek](/) ein, egal welche Agentur es ist: Peek verfolgt mehr als 5.500 Paketdienste. Haben mehrere Paketdienste dasselbe Nummernformat, fragt Peek die wahrscheinlichen ab und zeigt dir den, der die Nummer kennt. Kennen sie mehrere, tipp auf „Wählen“; zeigt Peek den falschen, tipp auf „Ändern“ und wähl die Agentur aus der E-Mail.
+Ja, mit der Nummer der Agentur. Kopier sie aus der Versandmail und füg sie in [Peek](/) ein, egal welche Agentur es ist: Peek verfolgt mehr als 5.500 Paketdienste. Haben mehrere Paketdienste dasselbe Nummernformat, fragt Peek die wahrscheinlichen ab und zeigt dir den, der die Nummer kennt. Kennen sie mehrere, tipp auf „Wählen“; zeigt Peek den falschen, tipp auf „Ändern“ und wähl die Agentur aus der E-Mail.
 
 Ein Artikel eines Marktplatz-Verkäufers hat nur dann eine eigene Nummer, wenn der Verkäufer ihn mit Sendungsverfolgung verschickt. Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den neuen, behält Peek den Verlauf von Anfang an und folgt dem neuen Paketdienst. Die Bestellnummer von PcComponentes ist keine Sendungsnummer: Peek kann sie nicht verfolgen.
 

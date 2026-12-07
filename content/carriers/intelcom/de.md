@@ -6,7 +6,7 @@ published: 2026-11-23
 updated: 2026-11-23
 ---
 
-Intelcom ist ein Kurierdienst aus Montréal für die letzte Meile, der Onlinebestellungen in ganz Kanada für Händler wie Amazon, Walmart und Canadian Tire zustellt. Außerhalb von Québec tritt das Unternehmen als Dragonfly (Dragonfly Shipping) auf, sodass auf demselben Paket beide Namen vorkommen können. Du kannst eine Sendung auf [dragonflyshipping.ca](https://dragonflyshipping.ca/en/track-your-package/) mit der Nummer aus der Versand-E-Mail oder Bestellseite des Shops verfolgen oder die Nummer oben einfügen.
+Intelcom ist ein Kurierdienst aus Montréal für die letzte Meile, der Onlinebestellungen in ganz Kanada für Händler wie Amazon, Walmart und Canadian Tire zustellt. Außerhalb von Québec tritt das Unternehmen als Dragonfly (Dragonfly Shipping) auf, sodass auf demselben Paket beide Namen vorkommen können. Du kannst eine Sendung auf [dragonflyshipping.ca](https://dragonflyshipping.ca/en/track-your-package/) mit der Nummer aus der Versandmail oder Bestellseite des Shops verfolgen oder die Nummer oben einfügen.
 
 ## Intelcom-Sendungsnummer: wo sie steht und wie sie aussieht
 

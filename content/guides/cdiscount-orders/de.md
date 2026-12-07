@@ -7,7 +7,7 @@ published: 2026-10-17
 updated: 2026-10-28
 ---
 
-Cdiscount verkauft online auf cdiscount.com, einer Seite nur auf Französisch, und liefert nach Frankreich und in neun weitere europäische Länder, darunter Deutschland und Österreich, aber nicht in die Schweiz. Die Sendungsverfolgung steht in deinem Kundenkonto unter „Mes commandes“ (meine Bestellungen), und die Versand-E-Mail nennt den Paketdienst. Die eigenen Pakete von Cdiscount bringen Colissimo, Chronopost, DPD, Mondial Relay oder Relais Colis, sperrige Artikel kommen mit Termin. Marktplatz-Verkäufer, die selbst verschicken, nehmen ihren eigenen Paketdienst, mit Sendungsnummer nur bei einem Versand mit Sendungsverfolgung.
+Cdiscount verkauft online auf cdiscount.com, einer Seite nur auf Französisch, und liefert nach Frankreich und in neun weitere europäische Länder, darunter Deutschland und Österreich, aber nicht in die Schweiz. Die Sendungsverfolgung steht in deinem Kundenkonto unter „Mes commandes“ (meine Bestellungen), und die Versandmail nennt den Paketdienst. Die eigenen Pakete von Cdiscount bringen Colissimo, Chronopost, DPD, Mondial Relay oder Relais Colis, sperrige Artikel kommen mit Termin. Marktplatz-Verkäufer, die selbst verschicken, nehmen ihren eigenen Paketdienst, mit Sendungsnummer nur bei einem Versand mit Sendungsverfolgung.
 
 ## Wo verkauft und liefert Cdiscount?
 
@@ -52,7 +52,7 @@ Der Marktplatz hat 10.000 Verkäufer. Deine Bestellung sagt, wer verschickt:
 An zwei Stellen:
 
 - **Dein Kundenkonto.** Wähle in „Mes commandes“ deine Bestellung. Sie läuft von „En cours de validation“ (wird geprüft) und „Validée“ (bestätigt) über „En cours de préparation“ (wird vorbereitet) und „Expédiée“ (verschickt) bis „Livrée“ (zugestellt). „Suivre ma livraison“ (meine Lieferung verfolgen) zeigt die Nummer jedes Pakets.
-- **E-Mails und SMS.** Die Versand-E-Mail nennt den Paketdienst und das voraussichtliche Datum; die volle Sendungsverfolgung steht dann auf der Seite des Paketdienstes. Der Paketdienst meldet sich per E-Mail oder SMS und schickt auf demselben Weg den Code einer Paketstation.
+- **E-Mails und SMS.** Die Versandmail nennt den Paketdienst und das voraussichtliche Datum; die volle Sendungsverfolgung steht dann auf der Seite des Paketdienstes. Der Paketdienst meldet sich per E-Mail oder SMS und schickt auf demselben Weg den Code einer Paketstation.
 
 Andere Shops: [Sendungsnummer finden](guide:find-tracking-number).
 
@@ -118,7 +118,7 @@ Die Grenze für kostenlosen Versand gilt pro Paket, und eine Bestellung bei mehr
 Erst nachsehen, dann melden. In dieser Reihenfolge:
 
 :::steps
-- Sendung prüfen | Öffne in „Mes commandes“ „Suivre ma livraison“ und dann die Sendungsverfolgung des Paketdienstes aus der Versand-E-Mail. Eine Bestellung kann in mehreren Paketen kommen.
+- Sendung prüfen | Öffne in „Mes commandes“ „Suivre ma livraison“ und dann die Sendungsverfolgung des Paketdienstes aus der Versandmail. Eine Bestellung kann in mehreren Paketen kommen.
 - Umsehen und nachfragen | Such nach einer Benachrichtigungskarte. Frag beim Nachbarn oder Hausmeister nach, schau in Briefkasten, Garten oder an einen geschützten Ort, und frag den Paketdienst.
 - Cdiscount kontaktieren | Auch 24 Stunden nach dem angezeigten Lieferdatum nichts? Klick in „Suivre ma livraison“ auf „Je n'ai pas reçu mon colis“ (ich habe mein Paket nicht erhalten), spätestens 30 Tage nach diesem Datum. Oder ruf an: 09 70 80 90 50 in Frankreich, 0800 627 9980 aus Deutschland oder 0800 70 10 07 aus Österreich.
 - Cdiscount greift ein | Bei einem Paket, das Cdiscount verschickt hat, verpflichtet sich Cdiscount, die Ursache der Verspätung und eine Lösung für die Lieferung zu finden. Bei einem Verkäufer, der selbst verschickt, geht deine Reklamation über „Mes commandes“ an ihn; antwortet er nicht oder löst er den Streit nicht, kann Cdiscount eingreifen, und der Verkäufer muss die gefundene Lösung akzeptieren.
@@ -145,14 +145,14 @@ Nach französischem Recht hast du nach einem Online-Kauf mindestens 14 Tage, um 
 
 ## Kann ich ein Cdiscount-Paket mit Peek verfolgen?
 
-Ja, mit der Nummer des Paketdienstes: Kopiere sie aus „Suivre ma livraison“ oder der Versand-E-Mail und füge sie in [Peek](/) ein. Diese Nummern erkennt Peek allein an der Form: Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern, Chronopost-Nummern, die mit `XR`, `XT`, `XU`, `XW`, `XY` oder `PZ` beginnen, Relais-Colis-Nummern mit `CC` sowie DPD-France-Nummern aus `250` und 12 Ziffern. Bei einer Nummer von C Chez Vous fragt Peek bei C Chez Vous nach und nennt den Paketdienst, sobald C Chez Vous die Nummer kennt.
+Ja, mit der Nummer des Paketdienstes: Kopiere sie aus „Suivre ma livraison“ oder der Versandmail und füge sie in [Peek](/) ein. Diese Nummern erkennt Peek allein an der Form: Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern, Chronopost-Nummern, die mit `XR`, `XT`, `XU`, `XW`, `XY` oder `PZ` beginnen, Relais-Colis-Nummern mit `CC` sowie DPD-France-Nummern aus `250` und 12 Ziffern. Bei einer Nummer von C Chez Vous fragt Peek bei C Chez Vous nach und nennt den Paketdienst, sobald C Chez Vous die Nummer kennt.
 
-Bei einer Form, die sich mehrere Dienste teilen, etwa 14 Ziffern bei DPD und Chronopost, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“ und nimmst den aus der Versand-E-Mail; zeigt Peek nur einen und ist es der falsche, tippst du auf „Ändern“. Bei 8, 10 oder 12 Ziffern nennt Peek Mondial Relay womöglich nicht von selbst: Dann tippst du auf „Ändern“ und wählst Mondial Relay.
+Bei einer Form, die sich mehrere Dienste teilen, etwa 14 Ziffern bei DPD und Chronopost, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“ und nimmst den aus der Versandmail; zeigt Peek nur einen und ist es der falsche, tippst du auf „Ändern“. Bei 8, 10 oder 12 Ziffern nennt Peek Mondial Relay womöglich nicht von selbst: Dann tippst du auf „Ändern“ und wählst Mondial Relay.
 
 Wechselt das Paket eines Verkäufers unterwegs den Paketdienst und nennt der erste Dienst den nächsten, behält Peek den Verlauf vom Start und wechselt, sobald die eigene Sendungsverfolgung des neuen Dienstes weitergeht. Peek zeigt, was der Paketdienst veröffentlicht; Meldungen, Erstattungen und Rücksendungen bleiben in deinem Cdiscount-Konto.
 
 :::sources
-- [Cdiscount: Comment suivre ma livraison ?](https://clients.cdiscount.com/frequentlyaskedquestions.html?userinput=Comment%20suivre%20ma%20livraison%20%3F) – „Mes commandes“, Status, „Suivre ma livraison“, Versand-E-Mail
+- [Cdiscount: Comment suivre ma livraison ?](https://clients.cdiscount.com/frequentlyaskedquestions.html?userinput=Comment%20suivre%20ma%20livraison%20%3F) – „Mes commandes“, Status, „Suivre ma livraison“, Versandmail
 - [Cdiscount: Comment contacter un transporteur ?](https://clients.cdiscount.com/frequentlyaskedquestions.html?userinput=Comment%20contacter%20un%20transporteur%20%3F) – Paketdienste, darunter Relais Colis, C Chez Vous und Agrikolis
 - [Cdiscount: Comment faire si un colis est manquant à la livraison ?](https://clients.cdiscount.com/frequentlyaskedquestions.html?userinput=Comment%20faire%20si%20un%20colis%20est%20manquant%20%C3%A0%20la%20livraison%20%3F) – wo suchen, 24 Stunden, 30 Tage
 - [Cdiscount: Destinations de livraison](https://clients.cdiscount.com/frequentlyaskedquestions.html?userinput=Destinations%20de%20livraison) – Lieferländer, ColisExpat

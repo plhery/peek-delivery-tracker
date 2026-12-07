@@ -20,7 +20,7 @@ Techlink veröffentlicht auf seiner Website keine Formatbeschreibung. Seine Frac
 
 Groß-/Kleinschreibung und Leerzeichen spielen in Peek keine Rolle. Andere Nummernmuster erklärt der Ratgeber [Formate von Sendungsnummern](guide:tracking-number-formats).
 
-**Wo du sie findest.** Kunden von Techlink sind Onlinehändler. Laut Startseite bedienen seine Kleinpaket-Linien nach Europa und Amerika Verkäufer auf Amazon, Walmart und `TK` sowie unabhängige Onlineshops; AliExpress, Temu oder Shein nennt Techlink nicht. Der Händler bucht den Versand und teilt dir die Nummer per Versand-E-Mail oder in der Bestellübersicht mit. Fehlt sie dort, hilft [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du sie findest.** Kunden von Techlink sind Onlinehändler. Laut Startseite bedienen seine Kleinpaket-Linien nach Europa und Amerika Verkäufer auf Amazon, Walmart und `TK` sowie unabhängige Onlineshops; AliExpress, Temu oder Shein nennt Techlink nicht. Der Händler bucht den Versand und teilt dir die Nummer per Versandmail oder in der Bestellübersicht mit. Fehlt sie dort, hilft [Sendungsnummer finden](guide:find-tracking-number).
 
 ## Techlink Statusmeldungen erklärt
 

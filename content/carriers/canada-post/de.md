@@ -6,7 +6,7 @@ published: 2026-11-03
 updated: 2026-11-21
 ---
 
-Canada Post ist die Post Kanadas. Ein Paket verfolgst du in der Sendungsverfolgung von Canada Post auf canadapost-postescanada.ca oder hier: Füg die Trackingnummer oben ins Feld ein. Die Nummer bekommst du vom Absender, meist in der Versand-E-Mail des Shops. Endet sie auf `CA`, fragt Peek mit derselben Nummer auch die Post deines Landes.
+Canada Post ist die Post Kanadas. Ein Paket verfolgst du in der Sendungsverfolgung von Canada Post auf canadapost-postescanada.ca oder hier: Füg die Trackingnummer oben ins Feld ein. Die Nummer bekommst du vom Absender, meist in der Versandmail des Shops. Endet sie auf `CA`, fragt Peek mit derselben Nummer auch die Post deines Landes.
 
 ## Canada Post Trackingnummer: wie sie aussieht
 
@@ -19,7 +19,7 @@ Diese zwei Formen ordnet Peek Canada Post zu, hier mit erfundenen Ziffern:
 
 Canada Post findet ein Paket auch über die 15-stellige Nummer der Benachrichtigungskarte (delivery notice card), die ein Zusteller in Kanada hinterlässt, und über Referenznummern, die nur aus Ziffern bestehen (mindestens 11). Peek nutzt beide, wenn du Canada Post selbst auswählst; wie, steht weiter unten.
 
-Purolator, ein anderer Paketdienst aus Kanada, vergibt eigene Nummern: 12 Ziffern oder 3 Buchstaben und 9 Ziffern. Bei solchen Nummern fragt Peek von sich aus nicht Canada Post. Findet Canada Post nichts, schau, welchen Paketdienst die Versand-E-Mail nennt. Mehr in [Sendungsnummer finden](guide:find-tracking-number) und [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
+Purolator, ein anderer Paketdienst aus Kanada, vergibt eigene Nummern: 12 Ziffern oder 3 Buchstaben und 9 Ziffern. Bei solchen Nummern fragt Peek von sich aus nicht Canada Post. Findet Canada Post nichts, schau, welchen Paketdienst die Versandmail nennt. Mehr in [Sendungsnummer finden](guide:find-tracking-number) und [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
 
 ## Canada Post Sendungsverfolgung: was die Status bedeuten
 

@@ -6,7 +6,7 @@ published: 2026-11-22
 updated: 2026-11-22
 ---
 
-Border Express, kurz BEX, ist ein Paket- und Frachtdienst, den Peeks Katalog ausschließlich in Australien führt. Hat ein Online-Shop deine Bestellung über Border Express verschickt, ist die maßgebliche Nummer die Consignment-Nummer: Füge sie oben ins Feld ein. Der Shop nennt sie in der Versand-E-Mail oder auf deiner Bestellseite. Der eigene Tracker von Border Express ist Quick Track auf BEX Online (`bexonline.borderexpress.com.au`). Da Peek die Website von Border Express für diese Seite nicht abrufen konnte, stützt sich das Folgende auf das, was Peeks Code über diesen Tracker weiß.
+Border Express, kurz BEX, ist ein Paket- und Frachtdienst, den Peeks Katalog ausschließlich in Australien führt. Hat ein Online-Shop deine Bestellung über Border Express verschickt, ist die maßgebliche Nummer die Consignment-Nummer: Füge sie oben ins Feld ein. Der Shop nennt sie in der Versandmail oder auf deiner Bestellseite. Der eigene Tracker von Border Express ist Quick Track auf BEX Online (`bexonline.borderexpress.com.au`). Da Peek die Website von Border Express für diese Seite nicht abrufen konnte, stützt sich das Folgende auf das, was Peeks Code über diesen Tracker weiß.
 
 ## Border Express Sendungsnummer: wie sie aussieht
 
@@ -82,7 +82,7 @@ Ein Tracking-Link von Border Express funktioniert ebenfalls und benennt Border E
 
 ### Was ist eine Border Express Consignment-Nummer?
 
-Die Nummer, unter der Border Express eine Lieferung verfolgt: 8 Ziffern oder die 4 Buchstaben des Absenders gefolgt von Ziffern. Jedes Packstück der Lieferung gehört dazu. Der Shop nennt sie in der Versand-E-Mail oder auf deiner Bestellseite.
+Die Nummer, unter der Border Express eine Lieferung verfolgt: 8 Ziffern oder die 4 Buchstaben des Absenders gefolgt von Ziffern. Jedes Packstück der Lieferung gehört dazu. Der Shop nennt sie in der Versandmail oder auf deiner Bestellseite.
 
 ### Kann ich Border Express mit dem Barcode auf dem Etikett verfolgen?
 

@@ -10,7 +10,7 @@ Sameday ist ein rumänischer Paketdienst, der auch in Bulgarien tätig ist und e
 
 ## Sameday AWB: deine Sendungsnummer
 
-Sameday nennt die Sendungsnummer AWB: 5 bis 50 Buchstaben und Ziffern, die in der SAMEDAY App, in E-Mails oder SMS von Sameday sowie meist in der Versand-E-Mail des Shops stehen. Beispiele mit erfundenen Ziffern:
+Sameday nennt die Sendungsnummer AWB: 5 bis 50 Buchstaben und Ziffern, die in der SAMEDAY App, in E-Mails oder SMS von Sameday sowie meist in der Versandmail des Shops stehen. Beispiele mit erfundenen Ziffern:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

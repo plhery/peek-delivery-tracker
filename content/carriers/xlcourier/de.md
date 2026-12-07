@@ -10,7 +10,7 @@ XLCourier (*XL Courier Limited* mit Sitz in Birmingham) ist ein britischer Kurie
 
 ## XLCourier-Sendungsnummern: XLC- und ZX-Formate
 
-Deine Nummer steht in der Versand-E-Mail des Händlers, einer SMS oder der Bestellübersicht. XLCourier-Codes nutzen zwei Präfixe:
+Deine Nummer steht in der Versandmail des Händlers, einer SMS oder der Bestellübersicht. XLCourier-Codes nutzen zwei Präfixe:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

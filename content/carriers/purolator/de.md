@@ -19,7 +19,7 @@ Purolator nennt seine Sendungsnummer PIN (Package Identification Number). Jede S
 
 Purolators Tracker akzeptiert zudem eine Absenderreferenz mit bis zu 15 Zeichen, falls der Absender eine hinterlegt hat (etwa Bestellnummer oder Code) – sie funktioniert wie eine PIN.
 
-Zwölf Ziffern sind ein weit verbreitetes Format: Auch DPD France, Mondial Relay, Colis Privé, BRT, FedEx und mehrere chinesische Dienste nutzen 12 Ziffern. Prüfe also, welchen Dienst die Versand-E-Mail nennt. Eine 16-stellige Nummer ist nie Purolator (häufig [Canada Post](carrier:canada-post)), und 13 Zeichen mit `CA` am Ende (`RR482917367CA`) gehören zu Canada Post. Mehr dazu unter [Sendungsnummer-Formate](guide:tracking-number-formats).
+Zwölf Ziffern sind ein weit verbreitetes Format: Auch DPD France, Mondial Relay, Colis Privé, BRT, FedEx und mehrere chinesische Dienste nutzen 12 Ziffern. Prüfe also, welchen Dienst die Versandmail nennt. Eine 16-stellige Nummer ist nie Purolator (häufig [Canada Post](carrier:canada-post)), und 13 Zeichen mit `CA` am Ende (`RR482917367CA`) gehören zu Canada Post. Mehr dazu unter [Sendungsnummer-Formate](guide:tracking-number-formats).
 
 Unterwegs kann eine Sendung eine neue PIN erhalten: Der Verlauf zeigt dann einen Scan mit der neuen Nummer.
 

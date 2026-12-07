@@ -10,7 +10,7 @@ GLS Poland (*General Logistics Systems Poland Sp. z o.o.*, mit Sitz in Głuchowo
 
 ## GLS-Poland-Sendungsnummer und Track-ID: Formate
 
-Deine Paketnummer findest du in der Versand-E-Mail des Onlineshops, in der GLS-E-Mail oder -SMS oder auf einer Benachrichtigungskarte (*awizo*). Das Suchfeld von GLS akzeptiert außerdem die Track-ID aus den GLS-Benachrichtigungen.
+Deine Paketnummer findest du in der Versandmail des Onlineshops, in der GLS-E-Mail oder -SMS oder auf einer Benachrichtigungskarte (*awizo*). Das Suchfeld von GLS akzeptiert außerdem die Track-ID aus den GLS-Benachrichtigungen.
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

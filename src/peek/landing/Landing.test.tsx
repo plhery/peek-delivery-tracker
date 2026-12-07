@@ -305,12 +305,13 @@ describe('Landing', () => {
     window.removeEventListener('popstate', arrived);
   });
 
-  it('offers the iPhone app where the answer names it and after the list, each link counted under its own campaign', () => {
+  it('offers the apps where the answer names the phone and after the list, each link counted under its own campaign', () => {
     renderOnPeek(<Landing onSignIn={onSignIn} />);
     expect(screen.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=8');
-    const iphone = screen.getByRole('link', { name: 'your iPhone' });
-    expect(iphone).toHaveAttribute('href', expect.stringContaining('&ct=web-moves&'));
-    expect(iphone.parentElement).toHaveTextContent(/Peek notifies you when it matters, on your iPhone or in your browser\.$/);
+    // "your phone" leads to `/app`, which sends each phone on to its own app (the App Store counts it as `web-moves`).
+    const phone = screen.getByRole('link', { name: 'your phone' });
+    expect(phone).toHaveAttribute('href', '/app?utm_source=landing-moves');
+    expect(phone.parentElement).toHaveTextContent(/Peek notifies you when it matters, on your phone or in your browser\.$/);
     // A computer is shown one code to scan, for either phone, in the card that holds the apps.
     const card = screen.getByText('Get the app').closest('.landing-apps')!;
     expect(card).toContainElement(screen.getByRole('link', { name: 'iPhone app' }));
@@ -327,7 +328,7 @@ describe('Landing', () => {
     // A computer gets it as soon as the page runs.
     const computer = render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
     expect(screen.getAllByRole('link', { name: 'iPhone app' })).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'your iPhone' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'your phone' })).toBeInTheDocument();
     expect(document.querySelector('.landing-apps__code')).not.toBeNull();
     computer.unmount();
     const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1');
@@ -335,7 +336,7 @@ describe('Landing', () => {
       render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
       expect(screen.queryByRole('link', { name: /iPhone/ })).not.toBeInTheDocument();
       expect(document.querySelector('.landing-apps__code, a[href*="apps.apple.com"]')).toBeNull();
-      expect(screen.getByText(/Peek notifies you when it matters, on your iPhone or in your browser\.$/)).toBeInTheDocument();
+      expect(screen.getByText(/Peek notifies you when it matters, on your phone or in your browser\.$/)).toBeInTheDocument();
       expect(screen.getAllByRole('link', { name: 'Android app' })).toHaveLength(2);
     } finally {
       agent.mockRestore();
@@ -406,7 +407,7 @@ describe('Landing', () => {
     const landing = render(<Landing onSignIn={onSignIn} />);
     expect(screen.queryByRole('link', { name: /iPhone/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Android app' })).not.toBeInTheDocument();
-    expect(screen.getByText(/Peek notifies you when it matters, on your iPhone or in your browser\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/Peek notifies you when it matters, on your phone or in your browser\.$/)).toBeInTheDocument();
     expect(document.querySelector('.landing-apps')).toBeNull();
     expect(screen.queryByRole('link', { name: '@plhery on X' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', UPSTREAM_SOURCE);

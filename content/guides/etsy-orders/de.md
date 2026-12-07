@@ -25,7 +25,7 @@ Unter **Einkäufe und Bewertungen** (App: **Du** → **Einkäufe**) hat jede Bes
 
 `Verschickt` heißt nicht immer, dass ein Versanddienst das Paket hat. Ein Shop kann das Versanddatum bis zu 3 Tage im Voraus setzen, und Etsy schreibt dir an diesem Tag. Nur bei auf Etsy gekauften Etiketten von Asendia, Evri, FedEx, USPS (außer Briefen) oder UPS wartet die E-Mail auf den ersten Scan. Ist der Liefertermin vorbei und steht die Bestellung noch auf `Nicht verschickt`, hat der Shop laut Etsy vielleicht vergessen, sie abzuschließen, oder noch nicht verschickt: Frag über **Hilfe bei einer Bestellung** nach.
 
-Wo die Nummer auf Etsy und in der Versand-E-Mail steht: [Sendungsnummer finden](guide:find-tracking-number).
+Wo die Nummer auf Etsy und in der Versandmail steht: [Sendungsnummer finden](guide:find-tracking-number).
 
 ## Welcher Versanddienst liefert eine Etsy-Bestellung?
 

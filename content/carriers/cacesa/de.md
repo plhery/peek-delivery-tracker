@@ -10,7 +10,7 @@ CACESA (Compañía Auxiliar al Cargo Express, S.A.) ist ein Zollagent mit Sitz i
 
 ## CACESA Sendungsnummer: welche Nummer gilt
 
-CACESA veröffentlicht kein eigenes Nummernformat. Die Sendungsverfolgung verlangt die „Shipment number“, also jene Nummer, die der Shop oder sein chinesischer Konsolidierer mit dem Paket übermittelt hat. Du findest sie in der Versand-E-Mail oder auf der Bestellseite; CACESA hat keinen direkten Kontakt zu dem Online-Shop, bei dem du bestellt hast.
+CACESA veröffentlicht kein eigenes Nummernformat. Die Sendungsverfolgung verlangt die „Shipment number“, also jene Nummer, die der Shop oder sein chinesischer Konsolidierer mit dem Paket übermittelt hat. Du findest sie in der Versandmail oder auf der Bestellseite; CACESA hat keinen direkten Kontakt zu dem Online-Shop, bei dem du bestellt hast.
 
 Typische Nummernformen in der CACESA-Sendungsverfolgung (erfundene Ziffern):
 
@@ -46,7 +46,7 @@ Die Meldung über den Ausgang aus den CACESA-Anlagen ist meist der letzte Eintra
 
 ## CACESA Zustellung, verpasste Lieferungen und Rücksendungen
 
-CACESA sagt es offen: Nicht CACESA liefert aus, sondern das vom Online-Händler beauftragte Transportunternehmen. CACESA nennt diesen Dienst nicht; schau deshalb in die Versand-E-Mail oder Bestellübersicht des Shops.
+CACESA sagt es offen: Nicht CACESA liefert aus, sondern das vom Online-Händler beauftragte Transportunternehmen. CACESA nennt diesen Dienst nicht; schau deshalb in die Versandmail oder Bestellübersicht des Shops.
 
 Zustelltag, Abholstellen, Paketstationen und eventuelle Samstagszustellungen legt allein dieser Paketdienst fest. CACESA macht dazu keine Angaben. Nach der vorgesehenen Zahl an Zustellversuchen sendet das Transportunternehmen das Paket an den Verkäufer zurück; eine genaue Anzahl nennt CACESA nicht.
 
@@ -103,7 +103,7 @@ CACESA, teils auch Cacesa Postal oder CACESA Logistics genannt, ist der Madrider
 
 ### Wer stellt ein CACESA-Paket zu?
 
-Das vom Verkäufer ausgewählte Transportunternehmen, nicht CACESA. Dessen Name steht in der Versand-E-Mail oder auf der Bestellseite des Shops; CACESA nennt es nicht.
+Das vom Verkäufer ausgewählte Transportunternehmen, nicht CACESA. Dessen Name steht in der Versandmail oder auf der Bestellseite des Shops; CACESA nennt es nicht.
 
 ### Übernimmt CACESA den Zoll für AliExpress?
 

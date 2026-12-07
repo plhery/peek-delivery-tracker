@@ -6,7 +6,7 @@ published: 2026-10-10
 updated: 2026-11-27
 ---
 
-Für die YunExpress Sendungsverfolgung (auch Yun Express) fügst du die Nummer mit `YT` und 16 Ziffern aus deiner Versand-E-Mail oder Bestellübersicht oben ins Feld ein – oder gibst sie auf [yuntrack.com](https://www.yuntrack.com/) ein (nur auf Englisch). Der Logistiker aus Shenzhen verschickt Bestellungen aus China für Händler etwa auf Amazon, Temu oder SHEIN und übergibt sie im Zielland an einen lokalen Paketdienst (einen festen Partner nennt YunExpress nicht; in den Verläufen tauchen DHL und DPD auf): „Delivered to local carrier“ heißt daher Übergabe an den Zusteller, nicht Zustellung an dich.
+Für die YunExpress Sendungsverfolgung (auch Yun Express) fügst du die Nummer mit `YT` und 16 Ziffern aus deiner Versandmail oder Bestellübersicht oben ins Feld ein – oder gibst sie auf [yuntrack.com](https://www.yuntrack.com/) ein (nur auf Englisch). Der Logistiker aus Shenzhen verschickt Bestellungen aus China für Händler etwa auf Amazon, Temu oder SHEIN und übergibt sie im Zielland an einen lokalen Paketdienst (einen festen Partner nennt YunExpress nicht; in den Verläufen tauchen DHL und DPD auf): „Delivered to local carrier“ heißt daher Übergabe an den Zusteller, nicht Zustellung an dich.
 
 ## YunExpress Trackingnummer: YT und 16 Ziffern
 

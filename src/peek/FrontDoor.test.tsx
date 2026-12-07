@@ -1731,7 +1731,7 @@ describe('FrontDoor: for someone signed in', () => {
     expect(header).toHaveAttribute('href', '/');
     expect(header).toHaveTextContent('PMy deliveries');
     expect(section).toHaveClass('button--primary');
-    expect(screen.getByText('Peek keeps them all, on the web and on your iPhone. The next one rides on its map.')).toBeInTheDocument();
+    expect(screen.getByText('Peek keeps them all, on the web and on your phone. The next one rides on its map.')).toBeInTheDocument();
     await user.click(header);
     await user.click(section);
     expect(openDeliveries).toHaveBeenCalledTimes(2);

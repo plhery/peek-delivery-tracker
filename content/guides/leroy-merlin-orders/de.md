@@ -35,7 +35,7 @@ Manche Artikel auf leroymerlin.fr stammen von Marktplatz-Verkäufern. Auf einem 
 Schau hier nach:
 
 - **Deine Bestellung.** Fang mit der Bestellung in deinem Kundenkonto auf leroymerlin.fr an und mit den E-Mails, die Leroy Merlin dir dazu geschickt hat.
-- **Die Versand-E-Mail.** Die Sendungsnummer eines Pakets kommt vom Paketdienst, also achte auf den Namen des Dienstes daneben.
+- **Die Versandmail.** Die Sendungsnummer eines Pakets kommt vom Paketdienst, also achte auf den Namen des Dienstes daneben.
 - **Marktplatz-Artikel.** Frag den Verkäufer, der in deiner Bestellung steht.
 - **Keine Sondertarife.** Ein Verkäufer darf dir eine Hotline zum Preis eines Ortsgesprächs anbieten, aber nichts, womit du deine Bestellung verfolgst, darf zu einem Sondertarif abgerechnet werden.
 
@@ -93,7 +93,7 @@ Für einen fehlerhaften Artikel gilt die gesetzliche Gewährleistung mindestens 
 
 ## Kann ich ein Leroy-Merlin-Paket mit Peek verfolgen?
 
-Ja, mit der Sendungsnummer des Paketdienstes aus der Versand-E-Mail oder aus deiner Bestellung: Füg sie in [Peek](/) ein. Die meisten Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern erkennt Peek allein an ihrer Form, etwa `6A12345678905` (erfunden).
+Ja, mit der Sendungsnummer des Paketdienstes aus der Versandmail oder aus deiner Bestellung: Füg sie in [Peek](/) ein. Die meisten Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern erkennt Peek allein an ihrer Form, etwa `6A12345678905` (erfunden).
 
 Die Nummern von Mondial Relay mit 8, 10 oder 12 Ziffern teilen sich ihre Form mit Nummern anderer Dienste. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“; zeigt Peek den falschen, tippst du auf „Ändern“ und wählst den richtigen Dienst. Für jeden anderen Paketdienst füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
 

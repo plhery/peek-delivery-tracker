@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { PEEK_SITE } from '../test/site';
 import { appStoreLink } from './appStore';
 import {
-  iPhoneAppDestination, PHONE_APP_QR_SOURCE, PHONE_APP_SETTINGS_QR_SOURCE, PHONE_APP_SETTINGS_SOURCE, phoneAppDestination, phoneAppLink, phoneAppSource,
+  iPhoneAppDestination, PHONE_APP_MOVES_SOURCE, PHONE_APP_QR_SOURCE, PHONE_APP_SETTINGS_QR_SOURCE, PHONE_APP_SETTINGS_SOURCE, phoneAppDestination, phoneAppLink, phoneAppSource,
 } from './phoneApp';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
@@ -31,6 +31,9 @@ describe('the code for both phones', () => {
     expect(phoneAppDestination(peek, ANDROID, PHONE_APP_SETTINGS_QR_SOURCE)).toBe('/android?utm_source=settings-qr');
     for (const source of ['footer', 'constructor', '__proto__']) expect(phoneAppDestination(peek, IPHONE, source)).toBe(appStoreLink(store, 'web-app'));
     expect(phoneAppLink(PHONE_APP_SETTINGS_SOURCE)).toBe('/app?utm_source=settings');
+    // The landing's "your phone" keeps the App Store campaign its link had.
+    expect(phoneAppDestination(peek, IPHONE, PHONE_APP_MOVES_SOURCE)).toBe(appStoreLink(store, 'web-moves'));
+    expect(phoneAppDestination(peek, ANDROID, PHONE_APP_MOVES_SOURCE)).toBe('/android?utm_source=landing-moves');
   });
 
   it('sends an Android phone to the test’s steps, with the source for their page view', () => {

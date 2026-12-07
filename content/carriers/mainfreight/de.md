@@ -20,7 +20,7 @@ Mit erfundenen Ziffern:
 
 Peeks Katalog kennt Mainfreight auch als Mainfreight Group, Mainfreight Transport und Mainfreight Air & Ocean.
 
-**Wo du sie findest.** In der Versand-E-Mail oder auf deiner Bestellseite; bei gewerblicher Fracht frage beim Absender nach. Siehe [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du sie findest.** In der Versandmail oder auf deiner Bestellseite; bei gewerblicher Fracht frage beim Absender nach. Siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 **Andere Dienste mit 11 Ziffern.** Elf Ziffern passen auch zu [GLS Germany](carrier:gls-de), [GLS France](carrier:gls-fr), DHL eCommerce Poland, PostLogistics und anderen. Nennt deine E-Mail einen davon, nutze diesen. Mehr unter [Sendungsnummer-Formate](guide:tracking-number-formats).
 

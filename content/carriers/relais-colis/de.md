@@ -19,7 +19,7 @@ Das Formular von Relais Colis verlangt eine „numéro de colis“ mit 12 bis 16
 | `18492037164829` | 14 Ziffern. Passt zu DPD, SEUR, BRT, [Ciblex](carrier:ciblex) und anderen; Peek fragt Relais Colis dafür nicht. |
 | `VD4829103756` | `VD` und 10 Ziffern. Passt auch zu Colis Privé. |
 
-Bei einer Online-Bestellung schaust du in die Versand-E-Mail oder Bestellseite des Shops. Keine Nummer? Mit der Suche „Je n’ai pas mon numéro de colis“ auf relaiscolis.com kannst du mit E-Mail oder Telefonnummer des Empfängers und dem Namen des Shops suchen; siehe auch [wie du eine Sendungsnummer findest](guide:find-tracking-number).
+Bei einer Online-Bestellung schaust du in die Versandmail oder Bestellseite des Shops. Keine Nummer? Mit der Suche „Je n’ai pas mon numéro de colis“ auf relaiscolis.com kannst du mit E-Mail oder Telefonnummer des Empfängers und dem Namen des Shops suchen; siehe auch [wie du eine Sendungsnummer findest](guide:find-tracking-number).
 
 Nennt der Shop einen anderen Paketdienst, gehört die Nummer vermutlich dorthin: siehe [Formate von Sendungsnummern](guide:tracking-number-formats).
 

@@ -8,7 +8,7 @@ updated: 2026-11-27
 
 Verfolge dein DPD-Paket in Deutschland (DPD Deutschland GmbH, Aschaffenburg, 10.000 Paketshops im Geopost-Netz) mit der 14-stelligen Paketnummer oben im Feld oder mit deiner Postleitzahl auf dpd.de. Die Empfänger-Hotline ist `06021 150415` (`info@dpd.de`). Je nachdem, was du hast:
 
-- **Predict-Nachricht oder Versand-E-Mail:** Darin steht die Paketnummer, bei Predict auch das Zeitfenster von 2 Stunden am Zustelltag. Umleiten kannst du in der DPD App oder in der Sendungsverfolgung.
+- **Predict-Nachricht oder Versandmail:** Darin steht die Paketnummer, bei Predict auch das Zeitfenster von 2 Stunden am Zustelltag. Umleiten kannst du in der DPD App oder in der Sendungsverfolgung.
 - **Paketinfokarte im Briefkasten:** Die Nummer unter dem QR-Code ist die Paketnummer, der QR-Code zeigt, wo das Paket liegt.
 - **Abholung im Paketshop:** Geh erst hin, wenn DPD meldet, dass es bereitliegt; du brauchst nur deinen Lichtbildausweis.
 - **Rücksendung:** mit dem Retourenschein des Shops, mehr unten.
@@ -24,7 +24,7 @@ Laut DPD steht die Paketnummer in der Versandbestätigung des Shops oder in DPDs
 
 Das 15. Zeichen erklärt DPD nicht. Laut Peeks Code ist es ein Prüfzeichen, das auf Etiketten und Paketinfokarten hinter den 14 Ziffern steht. Zum Verfolgen reichen die 14 Ziffern. Eine Referenznummer hilft nicht: Laut DPD brauchst du immer die Paketnummer.
 
-Auch [DPD Schweiz](carrier:dpd-ch), DPD Frankreich, DPD UK, SEUR, BRT und [Hermes](carrier:hermes-de) vergeben 14-stellige Nummern. Schau deshalb in der Versand-E-Mail des Shops nach, welchen Paketdienst sie nennt.
+Auch [DPD Schweiz](carrier:dpd-ch), DPD Frankreich, DPD UK, SEUR, BRT und [Hermes](carrier:hermes-de) vergeben 14-stellige Nummern. Schau deshalb in der Versandmail des Shops nach, welchen Paketdienst sie nennt.
 
 ## DPD Sendungsverfolgung: was die Status bedeuten
 

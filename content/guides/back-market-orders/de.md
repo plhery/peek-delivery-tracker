@@ -7,7 +7,7 @@ published: 2026-10-27
 updated: 2026-10-27
 ---
 
-Back Market ist ein Marktplatz für generalüberholte Smartphones, Laptops und andere Elektronik. Die Verkäufer, professionelle Wiederaufbereiter, verpacken und verschicken jede Bestellung selbst, mit einem Paketdienst ihrer Wahl. Zu jeder Bestellung gibt es eine Sendungsnummer, in deinem Back Market-Konto unter „Bestellungen“ und verlinkt in der Versand-E-Mail. Ist ein Paket verspätet, verschwunden oder beschädigt, klickst du in der Bestellung auf „Hilfe erhalten“: Die Anfrage geht an den Verkäufer, und Back Market kann eingreifen, wenn er das Problem nicht löst. Du hast 30 Tage für eine Rückgabe und 12 Monate Garantie.
+Back Market ist ein Marktplatz für generalüberholte Smartphones, Laptops und andere Elektronik. Die Verkäufer, professionelle Wiederaufbereiter, verpacken und verschicken jede Bestellung selbst, mit einem Paketdienst ihrer Wahl. Zu jeder Bestellung gibt es eine Sendungsnummer, in deinem Back Market-Konto unter „Bestellungen“ und verlinkt in der Versandmail. Ist ein Paket verspätet, verschwunden oder beschädigt, klickst du in der Bestellung auf „Hilfe erhalten“: Die Anfrage geht an den Verkäufer, und Back Market kann eingreifen, wenn er das Problem nicht löst. Du hast 30 Tage für eine Rückgabe und 12 Monate Garantie.
 
 ## Wo verkauft Back Market?
 
@@ -43,7 +43,7 @@ Manche Verkäufer liefern kostenlos, andere berechnen Versandkosten je nach Grö
 
 Die Verkäufer müssen eine Sendungsnummer und ihren Paketdienst angeben, und du bekommst die Nummer innerhalb von 24 Stunden nach der Bestellung. Schau hier:
 
-- **Die Versand-E-Mail.** Sobald das Produkt verschickt ist, bekommst du eine E-Mail mit einem Link zur Sendungsverfolgung.
+- **Die Versandmail.** Sobald das Produkt verschickt ist, bekommst du eine E-Mail mit einem Link zur Sendungsverfolgung.
 - **Dein Back Market-Konto.** Unter „Bestellungen“ wählst du „Mehr Details“ oder „Mein Paket verfolgen“. „Weitere Informationen zur Lieferung“, unter der Sendungsverfolgung, führt direkt auf die Seite des Paketdienstes, wo du auch seinen Kundenservice erreichst.
 - **Mehrere Produkte.** Jeder Kauf läuft für sich, und mehrere Produkte können getrennt geliefert werden. Prüf jedes Paket einzeln.
 
@@ -119,7 +119,7 @@ Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den nächsten, 
 - [Back Market Österreich: In welches Land kann ich liefern lassen?](https://help.backmarket.com/de-at/articles/844991-in-welches-land-kann-ich-liefern-lassen-und-wie-viel-kostet-mich-das) – backmarket.at
 - [Back Market Deutschland: AGB](https://www.backmarket.de/de-de/legal/terms-of-sale) – Plattformbetreiber, Bestätigung, Lieferung in Deutschland, Lieferkosten, 30 Tage, getrennte Käufe, Reklamation, Widerruf, Rücksendekosten, Erstattung, Einsatz von Back Market
 - [Back Market Deutschland: Die detaillierte Sendungsverfolgung finden](https://help.backmarket.com/de-de/articles/845011-die-detaillierte-sendungsverfolgung-finden) – „Mein Paket verfolgen“, „Weitere Informationen zur Lieferung“
-- [Back Market Deutschland: Informationen zur Lieferung und zum Versand](https://help.backmarket.com/de-de/articles/844899-wo-finde-ich-informationen-zur-lieferung-und-zum-versand) – Sendungsnummer und Paketdienst, Versand-E-Mail, „Mehr Details“, Versandzeiten, „Hilfe erhalten“
+- [Back Market Deutschland: Informationen zur Lieferung und zum Versand](https://help.backmarket.com/de-de/articles/844899-wo-finde-ich-informationen-zur-lieferung-und-zum-versand) – Sendungsnummer und Paketdienst, Versandmail, „Mehr Details“, Versandzeiten, „Hilfe erhalten“
 - [Back Market Deutschland: Wann kommt meine Bestellung?](https://help.backmarket.com/de-de/articles/844964-wann-sollte-ich-mit-der-lieferung-meiner-back-market-bestellung-rechnen) – Lieferdatum, Werktage, 24 Std., Verzögerungen, Unterschrift, Paketdienst
 - [Back Market Deutschland: Express-Lieferung](https://help.backmarket.com/de-de/articles/844956-wie-kann-ich-eine-express-lieferung-erhalten) – Express, Gebühr, Zeiten
 - [Back Market Deutschland: Mein Paket ist weg](https://help.backmarket.com/de-de/articles/844934-mein-paket-ist-weg-was-mache-ich-jetzt) – Orte zum Nachsehen, DHL, UPS, FedEx, 14 Tage, Lichtbildausweis

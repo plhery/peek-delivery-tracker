@@ -6,7 +6,7 @@ published: 2026-11-22
 updated: 2026-11-22
 ---
 
-Aramex New Zealand, ehemals Fastway Couriers, ist ein Franchise-Kuriernetz, das Pakete für Shops von Kaitaia bis Bluff ausliefert. Verfolge ein Paket mit seiner Etikettennummer auf [aramex.co.nz](https://www.aramex.co.nz/tools/track/) oder füge sie oben ein. Da der Shop das Etikett erstellt, steht die Nummer in der Versand-E-Mail oder auf deiner Bestellseite.
+Aramex New Zealand, ehemals Fastway Couriers, ist ein Franchise-Kuriernetz, das Pakete für Shops von Kaitaia bis Bluff ausliefert. Verfolge ein Paket mit seiner Etikettennummer auf [aramex.co.nz](https://www.aramex.co.nz/tools/track/) oder füge sie oben ein. Da der Shop das Etikett erstellt, steht die Nummer in der Versandmail oder auf deiner Bestellseite.
 
 ## Aramex NZ Sendungsnummer: Format und Fundort
 

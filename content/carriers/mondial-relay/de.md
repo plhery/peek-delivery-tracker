@@ -12,7 +12,7 @@ Im deutschsprachigen Raum begegnet dir Mondial Relay vor allem bei Bestellungen 
 
 ## Mondial Relay Sendungsnummer: Formate und wo du sie findest
 
-Mondial Relay nennt den Code *numéro d'expédition*: eine 8-stellige Ziffernfolge in der Versand-E-Mail, per SMS oder im Vinted-Chat unter „Sendung verfolgen“. Findest du keine Nummer, frag den Absender oder lies [wo du deine Sendungsnummer findest](guide:find-tracking-number). Auf Etiketten und in Benelux-Portalen tauchen auch längere Ziffernfolgen auf:
+Mondial Relay nennt den Code *numéro d'expédition*: eine 8-stellige Ziffernfolge in der Versandmail, per SMS oder im Vinted-Chat unter „Sendung verfolgen“. Findest du keine Nummer, frag den Absender oder lies [wo du deine Sendungsnummer findest](guide:find-tracking-number). Auf Etiketten und in Benelux-Portalen tauchen auch längere Ziffernfolgen auf:
 
 | Format (erfundenes Beispiel) | Was dahintersteckt |
 | --- | --- |

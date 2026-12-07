@@ -6,7 +6,7 @@ published: 2026-11-22
 updated: 2026-11-22
 ---
 
-Slovenská pošta (die Slowakische Post) ist der nationale Postdienst der Slowakei. Du kannst eine Sendung auf der englischen Seite [Tracking of Items](https://www.posta.sk/en/tracking-of-items), in der mobilen App oder über das Eingabefeld oben verfolgen. Die Sendungsnummer erhältst du vom Absender – sie steht in der Versand-E-Mail oder auf der Bestellseite des Shops.
+Slovenská pošta (die Slowakische Post) ist der nationale Postdienst der Slowakei. Du kannst eine Sendung auf der englischen Seite [Tracking of Items](https://www.posta.sk/en/tracking-of-items), in der mobilen App oder über das Eingabefeld oben verfolgen. Die Sendungsnummer erhältst du vom Absender – sie steht in der Versandmail oder auf der Bestellseite des Shops.
 
 ## Slovenská pošta Sendungsnummer
 

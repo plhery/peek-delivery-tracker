@@ -17,7 +17,7 @@ Kun Express veröffentlicht kein festes Nummernformat, doch die im Tracking gese
 | `KUN4829173650` | KUN und 10 Ziffern: Kun Express. |
 | `9400148291736504829172` | 22 Ziffern beginnend mit 94: eine USPS-Nummer. |
 
-**Wo du sie findest.** Kun Express arbeitet für Händler: Onlineshops, Dropshipper und Verkäufer auf TikTok, Temu und Amazon. Der Verkäufer bucht das Paket und nennt die Nummer in der Versand-E-Mail oder auf deiner Bestellseite. Wenn du sie nicht findest, hilft dir [Sendungsnummer finden](guide:find-tracking-number). Die Tracking-Seite von Kun Express findet eine Sendung auch über die eigene Referenznummer des Verkäufers und zeigt dann ihre KUN-Nummer an.
+**Wo du sie findest.** Kun Express arbeitet für Händler: Onlineshops, Dropshipper und Verkäufer auf TikTok, Temu und Amazon. Der Verkäufer bucht das Paket und nennt die Nummer in der Versandmail oder auf deiner Bestellseite. Wenn du sie nicht findest, hilft dir [Sendungsnummer finden](guide:find-tracking-number). Die Tracking-Seite von Kun Express findet eine Sendung auch über die eigene Referenznummer des Verkäufers und zeigt dann ihre KUN-Nummer an.
 
 **Stattdessen eine USPS-Nummer.** Kun Express erklärt Händlern, dass ein Paket auf der US-Linie vorab bei USPS angemeldet wird und durchgehend eine einzige Nummer behält, die auf Marktplätzen wie Amazon und Walmart genutzt werden kann. Deine Bestellseite kann daher direkt eine USPS-Nummer zeigen: Verfolge sie als [USPS](carrier:usps)-Paket.
 

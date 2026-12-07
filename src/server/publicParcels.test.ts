@@ -489,6 +489,9 @@ describe('what a link shows', () => {
     const link = { id: 'k7Qm2xHd9RtW', shared: false, show_number: false, created_at: '2026-10-02T08:00:00+00:00' };
     // These two fixtures are answers from before sharing: the server now adds what a link says about gifts, sharing and alerts.
     const since = <Answer extends { link: object }>(answer: Answer) => ({ ...answer, link: { ...answer.link, gift: false, shared: true, alerts } });
+    // And they are from before checked_at: with no answer in the routing state, the last check is when the carrier last answered.
+    const checked = <Answer extends { package: { last_synced_at: string | null } }>(answer: Answer) =>
+      ({ ...answer, package: { ...answer.package, checked_at: answer.package.last_synced_at } });
     expect(publicParcelResponse({
       link: { ...link, owner: false, forget_at: '2026-12-31T08:05:00+00:00' },
       package: {
@@ -497,7 +500,7 @@ describe('what a link shows', () => {
         carrier_data: { sender_name: 'Example Shop', weight_kg: 1.2, destination_country: 'CH', routing: { confirmed_postcode: '9999' } },
         tracking_events: [{ ...publicParcel.package.tracking_events[0], place: undefined, point: null }],
       },
-    }, alerts)).toEqual(since(publicParcel));
+    }, alerts)).toEqual(checked(since(publicParcel)));
     expect({
       ...publicParcelResponse({
         link: { ...link, owner: true, forget_at: '2026-12-31T08:00:00+00:00' },
@@ -532,7 +535,7 @@ describe('what a link shows', () => {
             location: 'Hamburg, DE', occurred_at: '2026-10-01T08:00:00+00:00' },
         ],
       },
-    }, alerts)).toEqual(publicGiftParcel);
+    }, alerts)).toEqual(checked(publicGiftParcel));
     expect(contractFixture.parcelShare.link).toEqual({
       id: publicGiftParcel.link.id, showNumber: false, gift: true, createdAt: publicGiftParcel.link.createdAt,
     });

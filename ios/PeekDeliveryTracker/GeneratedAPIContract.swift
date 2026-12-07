@@ -8096,6 +8096,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var peekAi: PeekAi? = nil
     var lastStatusText: String? = nil
     var lastSyncedAt: String? = nil
+    var checkedAt: String? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -8131,6 +8132,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case peekAi
         case lastStatusText
         case lastSyncedAt
+        case checkedAt
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -8860,6 +8862,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var peekAi: PeekAi? = nil
     var lastStatusText: String? = nil
     var lastSyncedAt: String? = nil
+    var checkedAt: String? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -8889,6 +8892,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case peekAi
         case lastStatusText
         case lastSyncedAt
+        case checkedAt
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -9827,6 +9831,7 @@ extension Parcel {
         peekAi = try? values.decodeIfPresent(PeekAi.self, forKey: .peekAi)
         lastStatusText = try values.decodeIfPresent(String.self, forKey: .lastStatusText)
         lastSyncedAt = try values.decodeIfPresent(String.self, forKey: .lastSyncedAt)
+        checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)
@@ -9908,6 +9913,7 @@ extension PublicPackage {
         peekAi = try? values.decodeIfPresent(PeekAi.self, forKey: .peekAi)
         lastStatusText = try values.decodeIfPresent(String.self, forKey: .lastStatusText)
         lastSyncedAt = try values.decodeIfPresent(String.self, forKey: .lastSyncedAt)
+        checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)

@@ -439,6 +439,16 @@ describe('shipment details', () => {
     expect(screen.queryByText(/shows more with the delivery postcode/)).not.toBeInTheDocument();
   });
 
+  it('dates “Last checked” by when the carrier last answered, not by a later check no source answered', () => {
+    const minutesAgo = (count: number) => new Date(Date.now() - count * 60_000).toISOString();
+    const view = show({ lastSyncedAt: minutesAgo(2), checkedAt: minutesAgo(180) });
+    expect(screen.getByText('Last checked: 3 h ago')).toBeInTheDocument();
+    view.unmount();
+    // A server from before checked_at: the last check.
+    show({ lastSyncedAt: minutesAgo(2) });
+    expect(screen.getByText('Last checked: 2 min ago')).toBeInTheDocument();
+  });
+
   it('says when the parcel’s own carrier found no parcel with its postcode, and opens the editor to change it', async () => {
     const view = show({ carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1234 AB', postcodeRefused: true });
     expect(screen.getByText(/PostNL didn’t find this parcel with postcode 1234 AB\./)).toBeInTheDocument();

@@ -7,6 +7,7 @@ import type { ApiPackageRow, ApiPeekAi, ApiPeekAiParcelsAbout, ApiPeekAiSays } f
 import { generatedScans } from '../lib/generatedTrack';
 import { currentEvent } from '../lib/stages';
 import { toParcel } from '../store/apiRepo';
+import { checkedAt } from './checkedAt';
 import { scanDay } from './eventIdentity';
 import { captureOperationalError, logOperationalEvent } from './observability';
 import {
@@ -19,7 +20,8 @@ import { isRecord, type JsonObject } from './types';
  * Peek AI: when Peek has a strong hint of when a parcel will come, it says so (`peek_ai`), as Peek's own estimate
  * beside the carrier's. Five hints held up on the parcels Peek has followed, each right at least 8 times in 10:
  *
- * - the carrier says today, nothing has gone out for delivery by the afternoon and a check has just looked: not today;
+ * - the carrier says today, nothing has gone out for delivery by the afternoon and a check has just heard from the
+ *   carrier: not today;
  * - out for delivery on a round that left in the morning: by the hour most of that carrier's deliveries come by, or,
  *   late in the day, not today;
  * - the carrier's day passed yesterday and a scan came since: today or tomorrow, once the server has seen it right on
@@ -773,7 +775,8 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   const delivers: Delivers = (day) => days.includes(mod(day + 3, 7)) && !closed.has(day);
   const estimate = /^\d{4}-\d{2}-\d{2}/.exec(typeof row.expected_delivery === 'string' ? row.expected_delivery.trim() : '')?.[0];
   const carrierDay = estimate ? dayOf(estimate) : null;
-  const checked = Date.parse(String(row.last_synced_at));
+  // A check no source answered tells nothing of the parcel: the time counts from the last one that did.
+  const checked = Date.parse(String(checkedAt(row)));
   const checkedHours = Number.isFinite(checked) ? (local.toMillis() - checked) / 3_600_000 : Infinity;
   const localIso = (scan: PlacedScan) => DateTime.fromSeconds(scan.ts, { zone }).toISO({ suppressMilliseconds: true })!;
   const hourNow = local.hour + local.minute / 60;

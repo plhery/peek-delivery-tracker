@@ -207,6 +207,7 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
     sameParcelAs: row.carrier_data?.same_parcel_as ?? undefined,
     lastStatusText: row.last_status_text ?? undefined,
     lastSyncedAt: row.last_synced_at ?? undefined,
+    checkedAt: row.checked_at ?? undefined,
     syncStatus: row.sync_status,
     syncError: row.sync_error ?? undefined,
     trackingUrl: row.tracking_url ?? undefined,

@@ -87,7 +87,7 @@ describe('what the service held when an answer arrived', () => {
     const shown = shownParcel(storedPackage());
     expect(shown).toEqual({
       stage: 'in_transit', status: 'In transit', sync_status: 'ok', sync_error: null, last_synced_at: '2026-10-02T09:00:00+00:00',
-      expected_delivery: '2026-10-03', provider: 'ParcelsApp', active_carrier: 'swiss-post', delivery_carrier: null,
+      checked_at: '2026-10-02T09:00:00+00:00', expected_delivery: '2026-10-03', provider: 'ParcelsApp', active_carrier: 'swiss-post', delivery_carrier: null,
       event_count: 2,
       events: [
         { stage: 'in_transit', description: 'Sorted', location: 'Zürich', occurred_at: '2026-10-01T10:00:00+00:00' },
@@ -98,6 +98,9 @@ describe('what the service held when an answer arrived', () => {
     for (const secret of ['SECRET', '9999', 'Private', 'PIN-4711', 'private-identity', 'A name that stays', userId, packageId]) {
       expect(text).not.toContain(secret);
     }
+    // When the carrier last answered, before checks no source answered.
+    expect(shownParcel(storedPackage({ carrier_data: { routing: { last_success_at: '2026-10-02T03:00:00+00:00' } } })))
+      .toMatchObject({ last_synced_at: '2026-10-02T09:00:00+00:00', checked_at: '2026-10-02T03:00:00+00:00' });
   });
 
   it('leaves out Peek\'s own opening row once carrier scans reach back to it, as the timeline does', () => {

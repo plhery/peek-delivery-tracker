@@ -589,7 +589,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     entrance={entrance}
     live={live}
     news={!!news}
-    banner={frozen ? <p className="peekp-offline" role="status"><Glyph name="info" />{t('link.frozen.banner', { time: momentLabel(parcel.lastSyncedAt ?? seenAt ?? '', wording) })}</p>
+    banner={frozen ? <p className="peekp-offline" role="status"><Glyph name="info" />{t('link.frozen.banner', { time: momentLabel(parcel.checkedAt ?? parcel.lastSyncedAt ?? seenAt ?? '', wording) })}</p>
       : offline ? <p className="peekp-offline" role="status"><Glyph name="offline" />{t('link.offline', { time: momentLabel(scan ?? seenAt ?? '', wording) })}</p>
       : down && <MaintenanceStrip notice={down} at={scan ?? seenAt ?? null} kind="parcel" className="peekp-offline peekp-maintenance" />}
     controls={present ? undefined : <>

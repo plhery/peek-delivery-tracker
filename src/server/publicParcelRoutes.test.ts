@@ -576,6 +576,7 @@ describe('reading a parcel link', () => {
       expected_delivery: '2026-10-03',
       last_status_text: 'In transit',
       last_synced_at: '2026-10-02T09:00:00+00:00',
+      checked_at: '2026-10-02T09:00:00+00:00',
       sync_status: 'ok',
       sync_error: null,
       tracking_url: null,

@@ -127,7 +127,7 @@ function wrappedGift(parcel: ParcelWithEvents): ParcelWithEvents {
   return {
     id: parcel.id, trackingNumber: '', label: '', carrier: parcel.carrier, createdAt: parcel.createdAt,
     expectedDelivery: parcel.expectedDelivery, expectedDeliveryFrom: parcel.expectedDeliveryFrom, importCharges: parcel.importCharges,
-    lastSyncedAt: parcel.lastSyncedAt, syncStatus: parcel.syncStatus, syncError: parcel.syncError,
+    lastSyncedAt: parcel.lastSyncedAt, checkedAt: parcel.checkedAt, syncStatus: parcel.syncStatus, syncError: parcel.syncError,
     trackingSource: parcel.trackingSource, originalCarrier: parcel.originalCarrier, destinationCountry: parcel.destinationCountry,
     events: wrappedGiftEvents(parcel.events, parcel.destinationCountry?.toUpperCase() ?? null),
   };

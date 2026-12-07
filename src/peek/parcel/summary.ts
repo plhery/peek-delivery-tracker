@@ -165,7 +165,8 @@ export function parcelFreshness({ parcel, checking, offline, trouble, seenAt }: 
   if (stage && isFinal(stage) && current) {
     return { kind: 'ended', label: capitalized(localizedScanAge(current, t, languageTag, now), languageTag), dot: false };
   }
-  const checkedAt = parcel.lastSyncedAt ?? seenAt;
+  // When the carrier last answered: a check no source answered is no news of the parcel.
+  const checkedAt = parcel.checkedAt ?? parcel.lastSyncedAt ?? seenAt;
   if (checking || !checkedAt || Number.isNaN(Date.parse(checkedAt))) {
     return { kind: 'live', label: t('link.live'), dot: true };
   }

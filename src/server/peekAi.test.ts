@@ -83,6 +83,11 @@ describe('the carrier says today', () => {
     // Too early, or no recent check.
     expect(ai(today, '2026-11-20T12:30:00Z')).toBeNull();
     expect(ai(row({ expected_delivery: '2026-11-20', last_synced_at: '2026-11-20T10:00:00Z' }), '2026-11-20T14:30:00Z')).toBeNull();
+    // A recent check no source answered is no look: the carrier last answered in the morning.
+    expect(ai(row({ expected_delivery: '2026-11-20', carrier_data: { timezone: 'Europe/Zurich', routing: { last_success_at: '2026-11-20T10:00:00Z' } } }),
+      '2026-11-20T14:30:00Z')).toBeNull();
+    expect(ai(row({ expected_delivery: '2026-11-20', carrier_data: { timezone: 'Europe/Zurich', routing: { last_success_at: '2026-11-20T13:55:00Z' } } }),
+      '2026-11-20T14:30:00Z')).toMatchObject({ says: 'not_today', why: 'no_out_for_delivery' });
     // A carrier for which it never held.
     expect(ai(row({ carrier: 'gofo', expected_delivery: '2026-11-20' }), '2026-11-20T14:30:00Z')).toBeNull();
   });

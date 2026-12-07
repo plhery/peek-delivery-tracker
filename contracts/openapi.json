@@ -132556,6 +132556,11 @@
             ],
             "format": "date-time"
           },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When Peek last heard from the parcel's carrier: the last check a source answered with something that counts, or last_synced_at when the parcel's routing records no answer; never later than last_synced_at, and absent while last_synced_at is null. The sync line (\"Last checked\", \"Updated\") reads it. last_synced_at says when Peek last asked, which every check moves, one no source answered included. Older servers leave it out: a client falls back to last_synced_at."
+          },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"
           },
@@ -135097,6 +135102,11 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When Peek last heard from the parcel's carrier: the last check a source answered with something that counts, or last_synced_at when the parcel's routing records no answer; never later than last_synced_at, and absent while last_synced_at is null. The sync line (\"Last checked\", \"Updated\") reads it. last_synced_at says when Peek last asked, which every check moves, one no source answered included. Older servers leave it out: a client falls back to last_synced_at."
           },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"

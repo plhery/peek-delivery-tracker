@@ -120,7 +120,10 @@ export interface Parcel {
   originalTrackingNumber?: string;
   originalTrackingUrl?: string;
   lastStatusText?: string;
+  /** When Peek last asked the carrier, whether or not anyone answered. */
   lastSyncedAt?: string;
+  /** When Peek last heard from the carrier (served `checked_at`), which the sync line shows; older servers send none. */
+  checkedAt?: string;
   syncStatus: SyncStatus;
   syncError?: string;
   trackingUrl?: string;

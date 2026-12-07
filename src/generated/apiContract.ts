@@ -127322,6 +127322,7 @@ export interface ApiPackageRow {
   "peek_ai"?: ApiPeekAi;
   "last_status_text": string | null;
   "last_synced_at": string | null;
+  "checked_at"?: string;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;
@@ -127863,6 +127864,7 @@ export interface ApiPublicPackage {
   "peek_ai"?: ApiPeekAi;
   "last_status_text": string | null;
   "last_synced_at": string | null;
+  "checked_at"?: string;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;

@@ -18,6 +18,7 @@ import { passedEstimateDay } from './passedEstimate';
 import { deliveryRound } from './deliveryRound';
 import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
 import { datedAfterCheck } from './futureScans';
+import { checkedAt } from './checkedAt';
 import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
@@ -586,7 +587,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * listed before they happen and that are still ahead are served apart from the scans, each with its place
  * (`planned_events`, plannedSteps.ts and `placedSteps`), and so is the carrier that writes the timeline in advance
  * (`written_ahead_by`, `servedWrittenAhead`), with the steps it wrote whose time has passed (`written_ahead_events`,
- * `servedWrittenSteps`). `news_at` dates the parcel's latest scan as Peek stored it (`newsAt`). A parcel whose carrier's
+ * `servedWrittenSteps`). `news_at` dates the parcel's latest scan as Peek stored it (`newsAt`), and `checked_at` when Peek
+ * last heard from its carrier (checkedAt.ts). A parcel whose carrier's
  * site is down says so (`carrier_outage`, carrierOutages.ts), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts), and one Peek has a strong hint for says when Peek thinks it will
@@ -599,7 +601,8 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const shown = shownEvents(row);
   const placed = placedEvents(row);
   const news = newsAt(shown, storedAsCopies(row), shownUnder(placed));
-  const served = news ? { ...placed, news_at: news } : placed;
+  const checked = checkedAt(row);
+  const served = news || checked ? { ...placed, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : placed;
   const answered = withoutPlaceholderAnswers(row);
   const planned = placedSteps(row, servedPlannedSteps(answered, shown));
   const ahead = servedWrittenAhead(answered);

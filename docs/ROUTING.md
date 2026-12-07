@@ -305,7 +305,9 @@ free (the next check time, or the earliest turn when every source waits, below),
 (`routing.early_recheck`), its carrier's interval still counting and its hour keeping its minute. If that check fails
 too, the chip appears. When no source is free within the hour, the chip appears at the first failed check. An answer with progress, or one for a parcel
 awaiting its first movement, resets the streak. Thin answers for a universal-only parcel
-count as missed checks and keep the time of the last successful check. Checks that only
+count as missed checks and keep the time of the last successful check. The apps' sync line ("Last checked",
+"Updated") and Peek AI read that time, served as `checked_at` (`last_synced_at` when the routing state records no
+answer), not `last_synced_at`, which every check moves, a failed one included. Checks that only
 wait for cooldowns leave it unchanged. Provider failures remain in the audit and health
 evidence while the chip is hidden. When every source answered without a scan (not found, listed
 without history, or, for a source other than the parcel's own carrier, refusing the number as none it

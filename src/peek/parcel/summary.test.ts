@@ -136,6 +136,13 @@ describe('how fresh a parcel is', () => {
     for (const waiting of quiet) expect(parcelFreshness({ ...base, parcel: waiting }, wording)).toMatchObject({ kind: 'checked', label: 'Last checked: 5 min ago', dot: true });
   });
 
+  it('dates the line by when the carrier last answered, not by a check no source answered', () => {
+    expect(parcelFreshness({ ...base, parcel: moving({ lastSyncedAt: at(2, 11, 58), checkedAt: at(2, 9, 30) }) }, wording).label)
+      .toBe('Updated: 2 h ago');
+    expect(parcelFreshness({ ...base, trouble: true, parcel: moving({ lastSyncedAt: at(2, 11, 58), checkedAt: at(2, 9, 14) }) }, wording).label)
+      .toBe('As of 09:14');
+  });
+
   it('says “Live” until there is a check to date, “Offline” without a connection, and “As of” after a failure', () => {
     expect(parcelFreshness({ ...base, checking: true, parcel: moving({ lastSyncedAt: at(2, 11, 58) }) }, wording)).toMatchObject({ kind: 'live', label: 'Live' });
     expect(parcelFreshness({ ...base, parcel: moving() }, wording)).toMatchObject({ kind: 'live' });

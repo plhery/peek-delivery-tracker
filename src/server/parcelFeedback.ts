@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { laterAtOneInstant } from '../lib/stages';
+import { checkedAt } from './checkedAt';
 import { rowsShownUnder, shownEvents, shownStage, withEventPlaces, withoutPlaceholderAnswers } from './eventPlaces';
 import { recordParcelFeedback } from './metrics';
 import { logOperationalEvent } from './observability';
@@ -26,7 +27,8 @@ function cut(value: unknown, limit: number): string | null {
 
 /**
  * What the service holds about a parcel when an answer arrives: its stage,
- * which heads its page (`shownStage`: an account's read has none of its own), its carrier's status line, its last check and its newest scans, as its timeline shows them: without
+ * which heads its page (`shownStage`: an account's read has none of its own), its carrier's status line, its last check, when
+ * its carrier last answered (`checked_at`, checkedAt.ts) and its newest scans, as its timeline shows them: without
  * a provider's copies of its carrier's scans, or Peek's own "Tracking added"
  * once carrier scans reach back to it, each marked `under` when the timeline shows it as a line
  * under another row (another carrier's copy of that scan, a repeat or a notice), the carrier the page says writes the
@@ -43,6 +45,7 @@ export function shownParcel(row: JsonObject): JsonObject {
       || String(b.id).localeCompare(String(a.id)));
   const under = rowsShownUnder(row);
   const ai = withEventPlaces(row).peek_ai;
+  const checked = checkedAt(row);
   row = withoutPlaceholderAnswers(row);
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
   const writtenAheadBy = servedWrittenAhead(row);
@@ -60,6 +63,7 @@ export function shownParcel(row: JsonObject): JsonObject {
     sync_status: cut(row.sync_status, 40),
     sync_error: cut(row.sync_error, 200),
     last_synced_at: cut(row.last_synced_at, 40),
+    checked_at: cut(checked, 40),
     expected_delivery: cut(row.expected_delivery, 40),
     provider: cut(carrierData.tracking_provider, 60),
     active_carrier: cut(carrierData.active_tracking_carrier, 60),

@@ -270,8 +270,10 @@ export function ParcelDetail({
   const numberLabel = ({ carrier: numberCarrier, tracksAs, merged }: { carrier: CarrierId; tracksAs?: boolean; merged?: boolean }) => merged
     ? t('detail.mergedNumber') : tracksAs ? t('detail.tracksAs', { carrier: carrierInfo(numberCarrier, locale).name })
       : severalNumbers ? carrierInfo(numberCarrier, locale).name : t('detail.trackingNumber');
-  const lastChecked = parcel.lastSyncedAt
-    ? localizedRelativeTime(parcel.lastSyncedAt, t, languageTag)
+  // When the carrier last answered: a check no source answered is no news of the parcel.
+  const checkedAt = parcel.checkedAt ?? parcel.lastSyncedAt;
+  const lastChecked = checkedAt
+    ? localizedRelativeTime(checkedAt, t, languageTag)
     : null;
   const lastUpdate = current && current.stage !== 'pending'
     ? localizedScanAge(current, t, languageTag)

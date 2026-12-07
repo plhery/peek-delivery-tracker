@@ -388,6 +388,20 @@ describe('emails in the shapes readers forward', () => {
     expect(inbound()).not.toHaveProperty('checked');
   });
 
+  it('names no parcel after a carrier group whose email a marketplace relays under the group\'s name', async () => {
+    const relayed = () => posted(mail('"DPD" <relay@notify.example.com>', 'Ihr Paket kommt in 1-2 Werktagen',
+      ['Wir stellen Ihr Paket in 1-2 Werktagen zu.', `https://tracking.dpd.de/status/de_DE/parcel/${DPD}`].join('\n')));
+    let db = account({ known: [DPD] });
+    await relayed();
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.name).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    db = account();
+    await relayed();
+    expect(created(db)).toEqual([[DPD, '', 'dpd-de']]);
+  });
+
   it('adds a GLS number with the postcode its forwarder signs with, and asks the reader for it when the email gives none', async () => {
     /** A made-up number in GLS's link, which GLS Germany tracks only with the delivery postcode. */
     const GLS = '403517390125';

@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { carrierBrand } from 'universal-parcel-scraper/app';
 import type { CarrierId } from '../../types';
 import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
@@ -207,13 +208,18 @@ function senderShop(mail: InboundMail): string {
 
 /**
  * The carriers an email from none of their sites writes for: those it goes by the name of, once its numbers are all
- * theirs. A shop that shares a carrier's name keeps it for the parcels other carriers bring.
+ * theirs. A group's name ("DPD", as a marketplace relays the carrier's email) stands for its units whose numbers the
+ * email gives (DPD Germany's). A shop that shares a carrier's name keeps it for the parcels other carriers bring.
  */
 function carriersByTheirName(mail: InboundMail, linksOnly: boolean): readonly CarrierId[] {
   const named = carriersNamed(mail.sender);
   if (!named.length) return [];
   const numbers = trackingNumbersInText(readText(mail, { linksOnly }));
-  return numbers.length && numbers.every(({ match }) => named.includes(match.carrier as CarrierId)) ? named : [];
+  if (!numbers.length) return [];
+  if (numbers.every(({ match }) => named.includes(match.carrier as CarrierId))) return named;
+  const brands = new Set(named.map((carrier) => carrierBrand(carrier)).filter(Boolean));
+  const units = [...new Set(numbers.map(({ match }) => match.carrier as CarrierId))];
+  return brands.size && units.every((unit) => brands.has(carrierBrand(unit))) ? units : [];
 }
 
 /** The text of an email that is read for its numbers: an email about no parcel gives its tracking links alone. */

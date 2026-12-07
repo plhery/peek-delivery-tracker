@@ -7451,6 +7451,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^(?:AL|AT|BA|BE|BG|CH|CY|CZ|DE|DK|EE|ES|FI|FR|GB|GR|HR|HU|IE|IS|IT|LI|LT|LU|LV|MD|ME|MK|MT|NL|NO|PL|PT|RO|RS|SE|SI|SK|TR|UA)[A-Z]{3}\\d{9}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^00\\d{18}$",
+        "confidence": "low",
+        "checksum": "sscc"
       }
     ],
     "trackingSearchUrl": "https://mydsv.com/track-shipment",
@@ -36799,7 +36804,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "tracking.airmee.com"
         ],
-        "fragment": "^/shipment-track/([A-Za-z0-9]{4,40})(?:\\?.*)?$"
+        "fragment": "^/(?:shipment-)?track/([A-Za-z0-9]{4,40})(?:\\?.*)?$"
       }
     ],
     "detectionRules": [

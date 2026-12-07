@@ -3960,6 +3960,24 @@ value class CarrierId(val rawValue: String) {
         val Doordash: CarrierId get() = CarrierId("doordash")
         val YsdPost: CarrierId get() = CarrierId("ysd-post")
         val PurolatorInternational: CarrierId get() = CarrierId("purolator-international")
+        val AbcDelivery: CarrierId get() = CarrierId("abc-delivery")
+        val Biotouch: CarrierId get() = CarrierId("biotouch")
+        val CfiDelivery: CarrierId get() = CarrierId("cfi-delivery")
+        val ClipperCourierLogistics: CarrierId get() = CarrierId("clipper-courier-logistics")
+        val DeliverySolutionsOfAmerica: CarrierId get() = CarrierId("delivery-solutions-of-america")
+        val FalconExpressTransportation: CarrierId get() = CarrierId("falcon-express-transportation")
+        val HotShotFinalMile: CarrierId get() = CarrierId("hot-shot-final-mile")
+        val JesCourier: CarrierId get() = CarrierId("jes-courier")
+        val LuxMedicalLogistics: CarrierId get() = CarrierId("lux-medical-logistics")
+        val MaddenCorporation: CarrierId get() = CarrierId("madden-corporation")
+        val MapTransportation: CarrierId get() = CarrierId("map-transportation")
+        val Mgc: CarrierId get() = CarrierId("mgc")
+        val OnTimeCouriers: CarrierId get() = CarrierId("on-time-couriers")
+        val OneHourMessenger: CarrierId get() = CarrierId("one-hour-messenger")
+        val PearlTransportation: CarrierId get() = CarrierId("pearl-transportation")
+        val RtdLogistics: CarrierId get() = CarrierId("rtd-logistics")
+        val RushExpediting: CarrierId get() = CarrierId("rush-expediting")
+        val VitalDeliverySolutions: CarrierId get() = CarrierId("vital-delivery-solutions")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7878,6 +7896,24 @@ private object CarrierIdEntries3 {
         "doordash",
         "ysd-post",
         "purolator-international",
+        "abc-delivery",
+        "biotouch",
+        "cfi-delivery",
+        "clipper-courier-logistics",
+        "delivery-solutions-of-america",
+        "falcon-express-transportation",
+        "hot-shot-final-mile",
+        "jes-courier",
+        "lux-medical-logistics",
+        "madden-corporation",
+        "map-transportation",
+        "mgc",
+        "on-time-couriers",
+        "one-hour-messenger",
+        "pearl-transportation",
+        "rtd-logistics",
+        "rush-expediting",
+        "vital-delivery-solutions",
     )
 }
 

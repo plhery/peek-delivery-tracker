@@ -3963,6 +3963,24 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let doordash = CarrierID(rawValue: "doordash")
     static let ysdPost = CarrierID(rawValue: "ysd-post")
     static let purolatorInternational = CarrierID(rawValue: "purolator-international")
+    static let abcDelivery = CarrierID(rawValue: "abc-delivery")
+    static let biotouch = CarrierID(rawValue: "biotouch")
+    static let cfiDelivery = CarrierID(rawValue: "cfi-delivery")
+    static let clipperCourierLogistics = CarrierID(rawValue: "clipper-courier-logistics")
+    static let deliverySolutionsOfAmerica = CarrierID(rawValue: "delivery-solutions-of-america")
+    static let falconExpressTransportation = CarrierID(rawValue: "falcon-express-transportation")
+    static let hotShotFinalMile = CarrierID(rawValue: "hot-shot-final-mile")
+    static let jesCourier = CarrierID(rawValue: "jes-courier")
+    static let luxMedicalLogistics = CarrierID(rawValue: "lux-medical-logistics")
+    static let maddenCorporation = CarrierID(rawValue: "madden-corporation")
+    static let mapTransportation = CarrierID(rawValue: "map-transportation")
+    static let mgc = CarrierID(rawValue: "mgc")
+    static let onTimeCouriers = CarrierID(rawValue: "on-time-couriers")
+    static let oneHourMessenger = CarrierID(rawValue: "one-hour-messenger")
+    static let pearlTransportation = CarrierID(rawValue: "pearl-transportation")
+    static let rtdLogistics = CarrierID(rawValue: "rtd-logistics")
+    static let rushExpediting = CarrierID(rawValue: "rush-expediting")
+    static let vitalDeliverySolutions = CarrierID(rawValue: "vital-delivery-solutions")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7858,6 +7876,24 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .doordash,
         .ysdPost,
         .purolatorInternational,
+        .abcDelivery,
+        .biotouch,
+        .cfiDelivery,
+        .clipperCourierLogistics,
+        .deliverySolutionsOfAmerica,
+        .falconExpressTransportation,
+        .hotShotFinalMile,
+        .jesCourier,
+        .luxMedicalLogistics,
+        .maddenCorporation,
+        .mapTransportation,
+        .mgc,
+        .onTimeCouriers,
+        .oneHourMessenger,
+        .pearlTransportation,
+        .rtdLogistics,
+        .rushExpediting,
+        .vitalDeliverySolutions,
     ]
 
     init(from decoder: Decoder) throws {

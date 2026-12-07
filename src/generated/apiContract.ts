@@ -5778,7 +5778,7 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 990,
       "browserRecognitionRank": 750
     },
-    "trackingUrlTemplate": "https://mydhl.express.dhl/gb/en/tracking.html#/results?id={trackingNumber}",
+    "trackingUrlTemplate": "https://www.dhl.com/gb-en/home/tracking/tracking-express.html?submit=1&tracking-id={trackingNumber}",
     "linkRules": [
       {
         "domains": [

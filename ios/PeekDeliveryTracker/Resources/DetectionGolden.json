@@ -112203,6 +112203,12 @@
     "candidates": []
   },
   {
+    "input": "ML44502458869135551",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "ML545911751MH",
     "carrier": "unknown",
     "confidence": "low",
@@ -113065,6 +113071,12 @@
     ]
   },
   {
+    "input": "MZ202611316686PC",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "MZ465962009GB",
     "carrier": "royal-mail",
     "confidence": "high",
@@ -113324,6 +113336,14 @@
     "confidence": "high",
     "candidates": [
       "correios-br"
+    ]
+  },
+  {
+    "input": "NE000000000000FFLG",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
     ]
   },
   {

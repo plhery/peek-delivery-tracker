@@ -65,6 +65,7 @@ describe('App', () => {
     const view = renderOnPeek(<ParcelsProvider repo={createDemoRepo(window.localStorage)}>
       <App accountEmail="owner@example.test" onSignOut={vi.fn()} onOpenLanding={onOpenLanding} />
     </ParcelsProvider>);
+    await waitFor(() => expect(view.container.querySelector('.app-foot')).not.toBeNull());
     const foot = view.container.querySelector<HTMLElement>('.app-foot')!;
     expect(foot).toHaveTextContent('Peek · Universal Parcel Tracker');
     expect(within(foot).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');
@@ -83,6 +84,19 @@ describe('App', () => {
     view.unmount();
     // Where nothing shows the landing, there is no foot.
     expect(renderApp().container.querySelector('.app-foot')).toBeNull();
+  });
+
+  it('keeps the foot back while the placeholders stand, so it does not jump down when the parcels come in', async () => {
+    const repo = createDemoRepo(window.localStorage);
+    const list = repo.list.bind(repo);
+    let release!: () => void;
+    vi.spyOn(repo, 'list').mockImplementationOnce(() => new Promise((done) => { release = () => done(list()); }));
+    const view = renderOnPeek(<ParcelsProvider repo={repo}><App onOpenLanding={vi.fn()} /></ParcelsProvider>);
+    expect(screen.getByLabelText('Loading parcels')).toBeInTheDocument();
+    expect(view.container.querySelector('.app-foot')).toBeNull();
+    release();
+    await waitFor(() => expect(view.container.querySelector('.app-foot')).not.toBeNull());
+    expect(screen.queryByLabelText('Loading parcels')).not.toBeInTheDocument();
   });
 
   it('adds a Dutch postal shipment with automatic PostNL tracking', async () => {

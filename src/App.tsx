@@ -845,8 +845,9 @@ export default function App({
         </div>
         </div>
         </ListSearch.Provider>
-        {/* The foot ends the deliveries and moves with them when they are pulled. */}
-        {openLanding && <AppFoot onOpenLanding={openLanding} />}
+        {/* The foot ends the deliveries and moves with them when they are pulled. It waits for them: under the
+            placeholders it would stand mid-screen, then jump below the fold when they come in. */}
+        {openLanding && !loading && <AppFoot onOpenLanding={openLanding} />}
         </PullToRefresh>
         {tab === 'passport' && <Passport news={passportNews} loading={loading} />}
         {tab === 'friends' && <Friends key={apiAuth?.userId ?? 'demo'} client={friendsClient} parcels={parcels} demo={mode === 'demo'} onExitDemo={onExitDemo} />}

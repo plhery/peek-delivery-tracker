@@ -6,9 +6,16 @@ const RETRY_MS = [1_000, 3_000];
 const RELOAD_KEY = 'sdt.code-reload.v1';
 const RELOAD_EVERY_MS = 60_000;
 
-/** After a deployment the page's own files may be gone: a reload brings the new page, at most once a minute. */
-export function reloadForNewCode(): void {
-  if (claimReload(RELOAD_KEY, RELOAD_EVERY_MS)) window.location.reload();
+const reloadPage = () => window.location.reload();
+
+/**
+ * After a deployment the page's own files may be gone: a reload brings the new page, at most once a minute.
+ * Whether the page is reloading.
+ */
+export function reloadForNewCode(reload: () => void = reloadPage): boolean {
+  if (!claimReload(RELOAD_KEY, RELOAD_EVERY_MS)) return false;
+  reload();
+  return true;
 }
 
 const never = () => () => undefined;

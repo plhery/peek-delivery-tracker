@@ -1,6 +1,7 @@
 import { defaultCache } from '@serwist/next/worker';
 import type { PrecacheEntry, SerwistGlobalConfig, SerwistPlugin } from 'serwist';
 import { ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist } from 'serwist';
+import { namesOnly } from '../src/lib/builtFiles';
 import { pageServerDown } from '../src/lib/maintenance';
 import { isShareDraftId, SHARE_DRAFTS, shareDraftAddress, shareTargetAddress, type ShareFailure } from '../src/lib/shareTarget';
 import { WORKER_WITHOUT_DOCUMENTS } from '../src/lib/site';
@@ -8,6 +9,8 @@ import { WORKER_WITHOUT_DOCUMENTS } from '../src/lib/site';
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
     __SW_MANIFEST: (PrecacheEntry | string)[] | undefined;
+    /** The built scripts this worker leaves to the network, which a page of its build may name all the same. */
+    __SW_LEFT_OUT: string[] | undefined;
   }
 }
 
@@ -157,8 +160,29 @@ const precacheEntries = keepsNoDocuments
   ? self.__SW_MANIFEST?.filter((entry) => (typeof entry === 'string' ? entry : entry.url) !== '/privacy.html')
   : self.__SW_MANIFEST;
 
+const builtFiles = new Set([
+  ...(self.__SW_MANIFEST ?? []).map((entry) => (typeof entry === 'string' ? entry : entry.url)),
+  ...(self.__SW_LEFT_OUT ?? []),
+]);
+
+/**
+ * A page is kept only when the scripts and stylesheets it names are this build's. While a deployment starts, the
+ * server of the build before answers some of the requests: its page, kept beside this build's scripts, would ask on
+ * every opening for scripts no server has any more. Refused, the installation fails: the worker before goes on with
+ * its own page and scripts, and the browser installs this one at its next check.
+ */
+const fromThisBuild: SerwistPlugin = {
+  cacheWillUpdate: async ({ response }) => {
+    // Serwist's own check of what it keeps, which a plugin with this callback takes the place of.
+    if (response.status >= 400) return null;
+    if (!response.headers.get('Content-Type')?.includes('text/html')) return response;
+    return namesOnly(await response.clone().text(), builtFiles) ? response : null;
+  },
+};
+
 const serwist: Serwist = new Serwist({
   precacheEntries,
+  precacheOptions: { plugins: [fromThisBuild] },
   skipWaiting: true,
   clientsClaim: true,
   // The app shell comes from the precache, so a preload request would go unused.

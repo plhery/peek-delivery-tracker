@@ -551,6 +551,17 @@ to a new build by itself, in the background or after a few idle seconds, and nev
 something is open or being typed. It comes back to the same tab, parcel and scroll
 position.
 
+While the new container takes over, the two builds answer in turn for some seconds, and
+neither has the other's scripts; afterwards the old build's are gone. The worker precaches
+every script and stylesheet, whatever its size, and keeps a page only when it names no
+other file (`app/sw.ts`): a new worker handed the old build's page fails to install, and
+the browser tries again at its next check. A page that asks for a script its server does
+not have reloads by itself, at most once a minute: for the code of a screen fetched as it
+opens (`src/lib/laterCode.ts`), for a language file, and for a script the page itself
+names, which React would otherwise answer with the error screen
+(`src/components/ErrorScreen.tsx`). Where it may not reload again, the error screen's
+button reloads the page.
+
 `npm run test:deployment` (run in CI after the build) stops the built server during a job
 that never ends, checks the handoff, restarts and finishes the job.
 

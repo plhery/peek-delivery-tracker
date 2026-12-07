@@ -1185,7 +1185,8 @@ without a DSN report nothing.
   the first ten wait for it. Most visits never download it.
 - **Quiet**: an error is reported only when its stack runs through the site's `/_next/`
   scripts and through no extension's code. Failed and aborted requests, cancelled
-  navigations, scripts that did not load and `ResizeObserver` loops are dropped
+  navigations, scripts that did not load (the page reloads for those,
+  [DEPLOYMENT.md](DEPLOYMENT.md)) and `ResizeObserver` loops are dropped
   (`IGNORED_ERRORS` in `src/lib/errorReporter.ts`), so is a repeat of the last report,
   and a page sends five reports at most. An error rendered on the server reaches the page with only
   a `digest`: the server reported it. No tracing, replay or breadcrumbs.

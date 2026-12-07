@@ -142,6 +142,11 @@ class ParcelLinkTests {
         // The carrier's site down goes along, with its page for the number.
         val outage = CarrierOutage(carrier = CarrierId.Dpd, since = "2026-10-02T09:00:00Z", trackingUrl = "https://example.com/track")
         assertEquals(outage, Parcel(shared = shared.copy(carrierOutage = outage)).shownCarrierOutage)
+        // When the carrier last answered goes along and dates the parcel over its last check; without it, the check does.
+        val answered = Parcel(shared = shared.copy(checkedAt = "2026-10-02T07:40:00+00:00"))
+        assertEquals("2026-10-02T07:40:00+00:00", answered.checkedAt)
+        assertEquals("2026-10-02T07:40:00+00:00", answered.answeredAt)
+        assertEquals("2026-10-02T08:05:00+00:00", parcel.answeredAt)
     }
 
     @Test

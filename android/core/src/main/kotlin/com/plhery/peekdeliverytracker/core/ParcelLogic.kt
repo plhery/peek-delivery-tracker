@@ -339,6 +339,12 @@ val Parcel.pickupPlace: String?
 val Parcel.hasCarrierUpdate: Boolean get() = currentEvent?.let { it.stage != TrackingStage.Pending } ?: false
 val Parcel.isUnannounced: Boolean get() = !hasCarrierUpdate && syncStatus == SyncStatus.Waiting
 val Parcel.isArchived: Boolean get() = archivedAt != null
+
+/**
+ * When the carrier last answered (`checked_at`), else its last check (`last_synced_at`) from a server that doesn't say:
+ * what "Last checked", "Updated" and a forgotten copy's banner date the parcel by, as the web's sync line.
+ */
+val Parcel.answeredAt: String? get() = checkedAt ?: lastSyncedAt
 val Parcel.isDelivered: Boolean get() = currentStage == TrackingStage.Delivered
 val Parcel.isReturned: Boolean get() = currentStage == TrackingStage.Returned
 val Parcel.isActive: Boolean get() = !isArchived && !(currentStage?.isFinal ?: false)

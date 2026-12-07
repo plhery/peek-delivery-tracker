@@ -144,6 +144,16 @@ class SyncLineTest {
         assertEquals(Role.Button, compose.onNodeWithTag(PAGE_REFRESH).fetchSemanticsNode().config[SemanticsProperties.Role])
     }
 
+    /** "Last checked" dates the carrier's last answer (`checked_at`) over a later check nobody answered. */
+    @Test
+    fun theLineDatesTheCarriersLastAnswerOverALaterCheckNobodyAnswered() {
+        val answered = DateParser.isoString(CAPTURED.minus(Duration.ofHours(3)))
+        show(demo { it.copy(checkedAt = answered) })
+        open()
+        assertEquals("Last checked: ${localizer.relativeTime(answered, CAPTURED)}", lines().first { it.startsWith("Last checked") })
+        assertEquals("Last checked: ${localizer.text("time.hoursAgo", mapOf("count" to 3))}", lines().first { it.startsWith("Last checked") })
+    }
+
     /** The next check on screen is written again on the clock chosen in Settings, and on the phone's again for Automatic. */
     @Test
     fun theNextCheckIsWrittenAgainWhenTheClockChanges() {

@@ -59,6 +59,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         peekAi = shared.peekAi,
         lastStatusText = shared.lastStatusText,
         lastSyncedAt = shared.lastSyncedAt,
+        checkedAt = shared.checkedAt,
         syncStatus = shared.syncStatus,
         syncError = shared.syncError,
         trackingUrl = shared.trackingUrl,
@@ -618,7 +619,7 @@ class ParcelLinkStore(
                     PublicPackage(
                         id = routed.id, trackingNumber = routed.trackingNumber, label = "", carrier = routed.carrier,
                         createdAt = routed.createdAt, expectedDelivery = routed.expectedDelivery, lastStatusText = routed.lastStatusText,
-                        lastSyncedAt = routed.lastSyncedAt, syncStatus = routed.syncStatus,
+                        lastSyncedAt = routed.lastSyncedAt, checkedAt = routed.checkedAt, syncStatus = routed.syncStatus,
                         carrierData = PublicPackageCarrierData(
                             senderName = routed.carrierData?.senderName, destinationCountry = routed.carrierData?.destinationCountry,
                         ),

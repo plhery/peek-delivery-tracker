@@ -110,6 +110,7 @@ import com.plhery.peekdeliverytracker.core.PipLabel
 import com.plhery.peekdeliverytracker.core.PullToRefreshModel
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
@@ -1216,7 +1217,7 @@ private fun LinkRefreshButton(parcel: Parcel, refreshing: Boolean, shade: Color,
     val localizer = LocalLocalizer.current
     val type = PeekTheme.type
     val now = LocalNow.current
-    val checked = parcel.lastSyncedAt
+    val checked = parcel.answeredAt
     // `TimelineView(.periodic(from: .now, by: 60))`: the age is written out, so it is kept current while the sheet stays.
     val time by produceState(now(), checked) {
         while (checked != null) {

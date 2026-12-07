@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.currentEvent
@@ -49,7 +50,7 @@ internal fun SyncLine(parcel: Parcel, tint: Color, working: Boolean, onRefresh: 
     LocalUse24HourTime.current
     val now = LocalNow.current()
     val next = parcel.carrierData?.routing?.nextCheckAt?.let(DateParser::date)?.takeUnless { parcel.isArchived }
-    val checked = parcel.lastSyncedAt
+    val checked = parcel.answeredAt
     val update = parcel.currentEvent?.takeIf { it.stage != TrackingStage.Pending }
     if (next == null && checked == null && update == null && onRefresh == null) return
     val type = PeekTheme.type

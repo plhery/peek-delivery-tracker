@@ -83,6 +83,7 @@ import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.ParcelPageColumns
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.attention
@@ -369,7 +370,7 @@ private fun FrozenNote(parcel: Parcel) {
     val localizer = LocalLocalizer.current
     LocalUse24HourTime.current
     val now = LocalNow.current()
-    val time = DateParser.date(parcel.lastSyncedAt ?: parcel.createdAt)?.let { localizer.moment(it, now) }.orEmpty()
+    val time = DateParser.date(parcel.answeredAt ?: parcel.createdAt)?.let { localizer.moment(it, now) }.orEmpty()
     MaintenanceBanner(localizer.text("link.frozen.banner", mapOf("time" to time)), Modifier.testTag(PAGE_FROZEN))
 }
 

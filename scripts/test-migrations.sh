@@ -635,10 +635,11 @@ fi
 # A repeat of a closed case is listed as a case of its own; one of an open case counts under it.
 psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_support_repeats.sql"
 review=$(psql "$database_url" -X -A -F '|' -v hours=24 -v until=2026-01-01T09:00Z -f "$repo_root/ops/review/signals.sql")
-psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.tracking_support_cases where tracking_number like 'REVIEW%'"
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.tracking_support_cases where tracking_number like 'REVIEW%'" \
+  -c "delete from auth.users where id = '19000000-0000-0000-0000-000000000063'"
 support=$(awk '/^== Support cases/ { section = 1; next } /^== / { section = 0 } section' <<< "$review")
-if [[ "$(awk '/^unknown\|/' <<< "$support" | cut -d '|' -f 5-6)" != "2|1" ]]; then
-  echo "support cases: cases|repeats = '$(awk '/^unknown\|/' <<< "$support" | cut -d '|' -f 5-6)'" >&2
+if [[ "$(awk '/^unknown\|-\|unknown_shape\|/' <<< "$support" | cut -d '|' -f 5-6)" != "2|1" ]]; then
+  echo "support cases: cases|repeats = '$(awk '/^unknown\|-\|unknown_shape\|/' <<< "$support" | cut -d '|' -f 5-6)'" >&2
   exit 1
 fi
 # A case whose filed carrier tracked the number is listed apart: nothing waits on it.
@@ -646,6 +647,15 @@ learn=$(awk '/^== Shapes detection could learn/ { section = 1; next } /^== / { s
   | awk '/^paack\|/' | cut -d '|' -f 3-5)
 if grep -q '^paack|' <<< "$support" || [[ "$learn" != "recognition_unknown|carriers|1" ]]; then
   echo "a case its carrier tracked: support cases '$(grep '^paack|' <<< "$support")', shapes to learn '$learn'" >&2
+  exit 1
+fi
+# So is one whose check began under no carrier and filed its parcel under the carrier that tracked the number; one whose
+# parcel is still filed under no carrier stays a support case.
+learn=$(awk '/^== Shapes detection could learn/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
+  | awk '/^yunda\|/' | cut -d '|' -f 3-5)
+still=$(awk '/^unknown\|-\|recognition_unknown\|/' <<< "$support" | cut -d '|' -f 5)
+if [[ "$learn" != "recognition_unknown|carriers|1" || "$still" != "1" ]]; then
+  echo "a case its check filed under the carrier that tracked it: shapes to learn '$learn', support cases '$still' (1)" >&2
   exit 1
 fi
 

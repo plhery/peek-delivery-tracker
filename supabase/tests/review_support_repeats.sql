@@ -25,6 +25,24 @@ begin
     '2025-12-31T12:01:00Z', 'attempt:review-6');
   assert (select direct_verified_carrier = 'paack' and reasons = array['recognition_unknown']
     from public.tracking_support_cases where tracking_number = 'REVIEWPAACK1234'), 'setup: Paack tracked it';
+  -- Recognition ran out of time on two numbers, and the check of the parcel saved with each, which began under no
+  -- carrier, tracked it with Yunda. The first's check filed its parcel under Yunda: a shape to learn too. The second's
+  -- parcel is still filed under no carrier: a support case.
+  insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000063', 'review-support@example.test');
+  insert into public.packages (id, user_id, tracking_number, carrier, current_stage, sync_status)
+  values ('19000000-0000-0000-0000-000000006301', '19000000-0000-0000-0000-000000000063', 'REVIEWTIMEOUT01', 'yunda',
+      'in_transit', 'ok'),
+    ('19000000-0000-0000-0000-000000006302', '19000000-0000-0000-0000-000000000063', 'REVIEWSTILL0002', 'unknown',
+      'in_transit', 'ok');
+  perform public.record_tracking_support_observation(number,
+    '{"configured_carrier":"unknown","reasons":["recognition_unknown"]}', '{}', '2025-12-31T13:00:00Z', 'detection:' || number)
+  from unnest(array['REVIEWTIMEOUT01', 'REVIEWSTILL0002']) as number;
+  perform public.record_tracking_support_observation(number, '{"configured_carrier":"unknown","reasons":[]}',
+    jsonb_build_object('outcome', 'updated', 'support_direct_progress', true, 'source_carrier', 'yunda',
+      'support_lookup_number', number), '2025-12-31T13:00:05Z', 'attempt:' || number)
+  from unnest(array['REVIEWTIMEOUT01', 'REVIEWSTILL0002']) as number;
+  assert (select count(*) from public.tracking_support_cases where tracking_number in ('REVIEWTIMEOUT01', 'REVIEWSTILL0002')
+    and configured_carrier = 'unknown' and direct_verified_carrier = 'yunda') = 2, 'setup: Yunda tracked both';
 end;
 $$;
 commit;

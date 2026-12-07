@@ -592,7 +592,8 @@ own wording as relayed by it, beside the carrier of its sample's parcel), a univ
 wording rule read, on parcels not delivered (a misread keeps no wording, so the replay cannot re-read it: the row is removed by hand once
 the scraper's rule is fixed), new open support cases that still give a reason (with, for each shape, how many numbers of it
 were filed in the 30 days before and how many of those were ignored; apart, the ones whose filed carrier
-tracked the number with dated scans of its own: the parcel is tracked, and only detection has the shape to learn), health incidents notified in the
+tracked the number with dated scans of its own, or whose check began under no carrier and filed the parcel under the
+carrier that tracked it, as when recognition ran out of time: the parcel is tracked, and only detection has the shape to learn), health incidents notified in the
 window or open and failing in it, lookups and refreshes only (an open one nothing checked, or
 whose checks answered, waits unlisted until it fails, recovers or closes), carriers whose direct step failed ten times
 or more while the check still answered (no alert reads these; the weekly review runs the file with `hours=168`, as

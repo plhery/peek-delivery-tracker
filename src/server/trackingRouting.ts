@@ -1276,12 +1276,16 @@ export class TrackingRouter {
     let originBeforeIssuer: string | undefined;
     // A carrier that hands the parcel to the filed one under this same number,
     // such as a customs agent before the local courier, is an earlier leg of
-    // the parcel, not a correction. A handoff the lookup already made counts too.
+    // the parcel, not a correction. A handoff the lookup already made counts too,
+    // and so does one naming no carrier when detection offers the filed one for the
+    // number, as CACESA's customs leg of the SHEIN parcels Paack delivers.
     const earlierLeg = (carrier: string, value: RoutedResult) => {
       if (carrier === declared) return false;
       const partner = deliveryHandoff(carrier, number, value.result);
       return value.sourceCarrierId === declared || (partner?.carrier === declared && partner.number === number)
-        || (carrier === originBeforeIssuer && value.sourceCarrierId === carrier && !partner && !value.result.delivery_carrier);
+        || (carrier === originBeforeIssuer && value.sourceCarrierId === carrier && !partner && !value.result.delivery_carrier)
+        || (value.result.delivery_tracking_number === number && !value.result.delivery_carrier && !partner
+          && (detectCarrierMatch(number).candidates as readonly string[]).includes(declared));
     };
     // The carrier's own label for this very number, nothing past it, handed to no one.
     const ownLabel = (carrier: string, value: RoutedResult) => value.sourceCarrierId === carrier && !value.earlierResult

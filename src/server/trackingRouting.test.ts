@@ -1081,6 +1081,19 @@ describe('persistent tracking routing', () => {
     await next.router.fetch(parcel({ carrier: 'ecoscooting', tracking_number: number, carrier_data: result.result }), false);
     expect(next.direct.mock.calls[0]?.[1]).toBe('ecoscooting');
   });
+  it('keeps a SHEIN parcel under Paack when CACESA, the customs leg, hands it on under the same number', async () => {
+    // C, the order date and eight digits: detection offers Paack and Ecoscooting, and claims it for neither.
+    const number = 'C26010100000001';
+    const { router, direct, universal } = setup();
+    direct.mockImplementation(async (_parcel, carrier) => {
+      if (carrier === 'paack') throw new RateLimitedError('Paack');
+      return { ...directValue(carrier), result: { ...history(), delivery_tracking_number: number } };
+    });
+    universal.mockResolvedValue({ ...history('2026-09-10T10:00:00Z'), discovered_carrier: 'cacesa' });
+    const result = await router.fetch(parcel({ carrier: 'paack', tracking_number: number }), false);
+    expect(result.correction).toBeUndefined();
+    expect(vi.mocked(monitoring.reportRoutingEvent).mock.calls.map(([code]) => code)).not.toContain('carrier_mismatch_confirmed');
+  });
   it('does not relabel an established cross-border journey', async () => {
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new Error('down'));

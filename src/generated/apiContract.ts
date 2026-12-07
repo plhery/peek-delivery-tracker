@@ -13125,7 +13125,13 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(\\d{12,13})/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://interrapidisimo.com/",
     "helpUrl": "https://interrapidisimo.com/centro-de-ayuda/pqrs"
   },

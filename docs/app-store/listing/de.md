@@ -19,7 +19,7 @@ Peek: Paket-Sendungsverfolgung
 ## Promotional text
 
 ```text
-Füge eine Sendungsnummer, einen Link oder eine ganze Versandmail ein. Peek findet den Paketdienst, zeichnet die Reise auf eine Karte und meldet sich, wenn sich etwas tut.
+Füge eine Sendungsnummer ein. Peek findet den Paketdienst, zeigt die Reise auf einer Karte und schätzt den Ankunftstag, wenn keiner genannt ist. Ohne Konto, ohne Werbung.
 ```
 
 (170 characters)
@@ -29,35 +29,38 @@ Füge eine Sendungsnummer, einen Link oder eine ganze Versandmail ein. Peek find
 ```text
 Wo ist mein Paket?
 
-Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, oder scanne den Barcode auf dem Etikett. Peek findet heraus, welcher von über 5500 Paketdiensten das Paket hat, und zeigt seine Reise auf einer Karte, jeden Scan und den Tag, an dem es ankommen soll.
+Füge eine Sendungsnummer ein, und Peek zeigt dir, welcher von über 5500 Paketdiensten das Paket hat, wo es auf der Karte gerade ist, jeden Scan und den Tag, an dem es ankommen soll. Ein Link vom Paketdienst, eine ganze Versand-E-Mail oder der Barcode auf dem Etikett funktioniert auch.
 
 Kein Konto nötig. Keine Werbung.
 
 ERFAHRE ICH, WENN SICH ETWAS TUT?
-Melde dich mit Apple, Google oder einem Code per E-Mail an, und Peek schickt dir Mitteilungen: bei jedem Scan, nur bei wichtigen Schritten oder nur bei der Zustellung. Auf Wunsch sagt dir auch eine E-Mail, dass das Paket angekommen ist.
+Ja, mit oder ohne Konto. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
+
+WANN KOMMT ES WIRKLICH AN?
+Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 8 von 10 Fällen richtig oder sagt gar nichts.
+
+MUSS ICH JEDE NUMMER EINFÜGEN?
+Nicht mit Konto. Leite die Versand-E-Mail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini. Beides ist noch in der Betaphase.
 
 MEHR ALS EIN PAKET UNTERWEGS?
-Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem iPhone und im Web unter peektracker.com. Ein Widget zeigt deine nächste Lieferung auf dem Home-Bildschirm.
+Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem iPhone und im Web unter peektracker.com.
 
 WARTET NOCH JEMAND DARAUF?
 Teile die Seite des Pakets per Link. Zum Öffnen braucht es weder App noch Konto. Verpacke es als Geschenk, und was drin ist, bleibt bis zur Zustellung eine Überraschung.
-
-EIN REISEPASS VOLLER LIEFERUNGEN
-Mit einem Konto zählt jede Zustellung in deinem Reisepass, und für manche gibt es eine Briefmarke. Vergleiche Reisepässe mit Freunden; deine Pakete bleiben privat.
 
 5500+ PAKETDIENSTE
 DHL, Hermes, DPD, GLS, UPS, FedEx, Österreichische Post, Schweizerische Post, PostNL, La Poste, Royal Mail, InPost, China Post, Cainiao, YunExpress und Tausende weitere: nationale Postgesellschaften, Kurierdienste und die Zustelldienste großer Onlineshops.
 
 AUSSERDEM IM PAKET
-• Ein Barcode-Scanner
+• Ein Widget für den Home-Bildschirm und ein Barcode-Scanner
 • Sendungsnummern und Tracking-Links aus Mail, Nachrichten oder Safari direkt mit Peek teilen
-• Helle und dunkle Darstellung
-• Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, brasilianisches Portugiesisch, Polnisch, Russisch, vereinfachtes Chinesisch und Ukrainisch
+• Mit Konto ein Reisepass voller Lieferungen, den du mit Freunden vergleichen kannst
+• Helle und dunkle Darstellung, in elf Sprachen
 
 PRIVAT UND OPEN SOURCE
-Peek zeigt keine Werbung und verkauft keine Daten. Die Karten zeichnet Peek selbst, also sieht kein Kartendienst, wohin deine Pakete reisen. Ohne Konto wird ein Paket 30 Tage nach der Ankunft vergessen. Lade deine Daten herunter oder lösche dein Konto in der App, wann immer du willst. Jede Zeile Code liegt auf GitHub: github.com/plhery/peek-delivery-tracker
+Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sieht kein Kartendienst, wohin deine Pakete reisen. Ohne Konto wird ein Paket 30 Tage nach der Ankunft vergessen. Jede Zeile Code liegt auf GitHub: github.com/plhery/peek-delivery-tracker
 
-Peek ist unabhängig von den Paketdiensten, deren Sendungsverfolgung die App abfragt. Die Namen gehören den jeweiligen Inhabern.
+Peek ist unabhängig von den Paketdiensten, deren Sendungsverfolgung die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
 ## Keywords

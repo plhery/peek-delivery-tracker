@@ -19,7 +19,7 @@ Qualquer pacote, sem cadastro
 ## Promotional text
 
 ```text
-Cole um código de rastreamento, um link ou o e-mail de envio inteiro. O Peek descobre a transportadora, desenha o trajeto num mapa e avisa quando a encomenda se mexer.
+Cole um código de rastreamento. O Peek descobre a transportadora, desenha o trajeto num mapa e estima o dia da chegada quando ela não informa. Sem conta, sem anúncios.
 ```
 
 (167 characters)
@@ -29,35 +29,38 @@ Cole um código de rastreamento, um link ou o e-mail de envio inteiro. O Peek de
 ```text
 Cadê minha encomenda?
 
-Cole um código de rastreamento, um link da transportadora ou um e-mail de envio inteiro, ou escaneie o código de barras da etiqueta. O Peek descobre qual das mais de 5.500 transportadoras está com a encomenda e mostra o trajeto num mapa, cada movimentação e o dia em que ela deve chegar.
+Cole um código de rastreamento e o Peek mostra: qual das mais de 5.500 transportadoras está com a encomenda, onde ela está no mapa, cada movimentação e o dia em que deve chegar. Também funciona com um link da transportadora, um e-mail de envio inteiro ou o código de barras da etiqueta.
 
 Não precisa de conta. Sem anúncios.
 
 VOU SABER QUANDO ELA SE MEXER?
-Entre com a Apple, com o Google ou com um código enviado para o seu e-mail, e o Peek manda notificações: a cada movimentação, só nas etapas importantes ou só na entrega. Um e-mail também pode avisar quando ela chegar.
+Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só a entrega) e para receber um e-mail quando ela chegar.
+
+QUANDO CHEGA DE VERDADE?
+As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
+
+TENHO QUE COLAR CADA CÓDIGO?
+Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o Claude, o ChatGPT ou o Gemini. Os dois recursos estão em beta.
 
 RASTREANDO MAIS DE UMA?
-Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu iPhone e na web, em peektracker.com. Um widget deixa a próxima entrega na sua Tela de Início.
+Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu iPhone e na web, em peektracker.com.
 
 MAIS ALGUÉM ESPERANDO POR ELA?
 Compartilhe a página da encomenda com um link. Quem abrir não precisa de app nem de conta. Embrulhe para presente, e o que tem dentro fica em segredo até ela chegar.
-
-UM PASSAPORTE DE ENTREGAS
-Com uma conta, toda entrega conta no seu passaporte, e algumas valem um selo. Compare passaportes com os amigos; suas encomendas continuam privadas.
 
 MAIS DE 5.500 TRANSPORTADORAS
 Correios, Jadlog, Loggi, Total Express, J&T Express, SPX Express, Azul Cargo Express, Mandaê, AliExpress/Cainiao, China Post, YunExpress, DHL, FedEx, UPS e milhares de outras: correios nacionais, empresas de entrega expressa e as transportadoras das grandes lojas online.
 
 TAMBÉM VEM NA CAIXA
-• Um leitor de código de barras
+• Um widget para a Tela de Início e um leitor de código de barras
 • Compartilhamento de um código ou link de rastreamento direto do Mail, do Mensagens ou do Safari para o Peek
-• Temas claro e escuro
-• Português do Brasil, inglês, alemão, francês, italiano, espanhol, português de Portugal, polonês, russo, chinês simplificado e ucraniano
+• Com uma conta, um passaporte de entregas para comparar com os amigos
+• Temas claro e escuro, em onze idiomas
 
 PRIVADO E DE CÓDIGO ABERTO
-O Peek não mostra anúncios nem vende dados. Ele desenha os próprios mapas, então nenhum serviço de mapas vê por onde suas encomendas passam. Uma encomenda acompanhada sem conta é esquecida 30 dias depois de chegar. Baixe seus dados ou exclua sua conta pelo app, quando quiser. Cada linha de código está no GitHub: github.com/plhery/peek-delivery-tracker
+Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas, então nenhum serviço de mapas vê por onde suas encomendas passam. Uma encomenda acompanhada sem conta é esquecida 30 dias depois de chegar. Cada linha de código está no GitHub: github.com/plhery/peek-delivery-tracker
 
-O Peek é independente das transportadoras que consulta. Os nomes delas pertencem aos respectivos donos.
+O Peek é independente das transportadoras que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
 ```
 
 ## Keywords

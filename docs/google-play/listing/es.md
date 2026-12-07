@@ -23,35 +23,38 @@ Sigue tus paquetes de cualquier transportista en un mapa, sin cuenta.
 ```text
 ¿Dónde está mi paquete?
 
-Pega un número de seguimiento, un enlace del transportista o un correo de envío entero, o escanea el código de barras de la etiqueta. Peek averigua cuál de los más de 5500 transportistas que conoce tiene el paquete y muestra su viaje en un mapa, cada escaneo y el día en que debería llegar.
+Pega un número de seguimiento y Peek te dice cuál de los más de 5500 transportistas lo tiene, dónde está en el mapa, cada escaneo y el día en que debería llegar. También vale un enlace del transportista, un correo de envío entero o el código de barras de la etiqueta.
 
 No hace falta cuenta. Sin anuncios.
 
-¿ME ENTERARÉ CUANDO LLEGUE?
-Inicia sesión con Google o un código por correo y, si quieres, Peek te escribe un correo cuando llega.
+¿ME ENTERARÉ CUANDO SE MUEVA?
+Sí, con cuenta o sin ella. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
+
+¿CUÁNDO LLEGARÁ DE VERDAD?
+Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 8 de cada 10 veces, o no dice nada.
+
+¿TENGO QUE PEGAR CADA NÚMERO?
+Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga Claude, ChatGPT o Gemini. Las dos opciones están en beta.
 
 ¿SIGUES MÁS DE UNO?
-Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu móvil y en la web, en peektracker.com. Un widget muestra tu próxima entrega en la pantalla de inicio.
+Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu móvil y en la web, en peektracker.com.
 
 ¿LO ESPERA ALGUIEN MÁS?
 Comparte la página del paquete con un enlace: para abrirla no hace falta app ni cuenta. Envuélvelo como regalo y lo que lleva dentro seguirá siendo una sorpresa hasta que llegue.
-
-UN PASAPORTE DE ENTREGAS
-Con una cuenta, cada entrega suma en tu pasaporte y algunas te dan un sello. Compara pasaportes con tus amigos; tus paquetes siguen siendo privados.
 
 MÁS DE 5500 TRANSPORTISTAS
 Correos, Correos Express, SEUR, MRW, NACEX, CTT Express, GLS, DHL, UPS, FedEx, InPost, DPD, TIPSA, Mondial Relay, Cainiao, China Post, YunExpress y miles más: correos de cada país, empresas de mensajería y transportistas de las grandes tiendas online.
 
 TAMBIÉN VIENE EN LA CAJA
-• Un lector de códigos de barras
+• Un widget para la pantalla de inicio y un lector de códigos de barras para etiquetas de envío
 • Compartir un número o un enlace de seguimiento con Peek directamente desde cualquier app
-• Modo claro y modo oscuro
-• Español, inglés, alemán, francés, italiano, portugués, portugués de Brasil, polaco, ruso, chino simplificado y ucraniano
+• Con una cuenta, un pasaporte de entregas para comparar con tus amigos
+• Modo claro y modo oscuro, en once idiomas
 
 PRIVADO Y DE CÓDIGO ABIERTO
-Peek no muestra anuncios ni vende datos. Dibuja sus propios mapas: ningún servicio de mapas ve el trayecto de tus paquetes. Sin cuenta, un paquete se olvida 30 días después de llegar. Descarga tus datos o elimina tu cuenta desde la app cuando quieras. Todo el código está en GitHub: github.com/plhery/peek-delivery-tracker
+Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio de mapas ve el trayecto de tus paquetes. Sin cuenta, un paquete se olvida 30 días después de llegar. Todo el código está en GitHub: github.com/plhery/peek-delivery-tracker
 
-Peek es independiente de los transportistas que consulta. Sus nombres pertenecen a sus respectivos propietarios.
+Peek es independiente de los transportistas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2161 characters)
+(2412 characters)

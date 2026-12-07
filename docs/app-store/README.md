@@ -59,7 +59,7 @@ Peek follows parcels from more than 5,500 carriers. It is free and sells nothing
 
 Without an account: paste or type a tracking number on the first screen. Peek finds the carrier and shows the parcel's journey. The server keeps these parcels without an account, and only that iPhone lists them.
 
-An account adds notifications, sync with the web app and Friends. Sign in with Apple creates one in a step, so no demo account is needed. Google and a one-time email code are also offered.
+Notifications work without an account. An account adds the choice of which ones to get, sync with the web app, adding parcels by forwarding a shipping email or through an assistant, and Friends. Sign in with Apple creates one in a step, so no demo account is needed. Google and a one-time email code are also offered.
 
 Deleting an account: Account, then Delete account, then type the account's email. An account that uses Sign in with Apple is asked to sign in with Apple once more, and the server revokes its Apple tokens before deleting it.
 

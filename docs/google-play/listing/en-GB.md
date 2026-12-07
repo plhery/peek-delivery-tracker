@@ -23,35 +23,38 @@ Track any parcel or order, from any carrier, on a map. No account needed.
 ```text
 Where’s my parcel?
 
-Track any parcel or order: paste a tracking number, a carrier link or a whole shipping email, or scan the barcode on the label. Peek works out which of 5,500+ carriers has the shipment and shows its journey on a map, every scan and the day it should arrive.
+Track any parcel or order: paste a tracking number and Peek tells you which of 5,500+ carriers has the shipment, where it is on a map, every scan and the day it should arrive. A carrier link, a whole shipping email or the barcode on the label works too.
 
 No account needed. No ads.
 
-WILL I KNOW WHEN IT ARRIVES?
-Sign in with Google or a code sent to your email, and an email can tell you it has arrived.
+WILL I KNOW WHEN IT MOVES?
+Yes, account or not. Sign in to choose how much Peek tells you (every scan, the important steps or delivery only) and to get an email when it arrives.
+
+WHEN WILL IT REALLY ARRIVE?
+Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
+
+DO I HAVE TO PASTE EVERY NUMBER?
+Not with an account. Forward the shipping email to your Peek address and Peek adds the parcel, or leave it to Claude, ChatGPT or Gemini. Both are in beta.
 
 TRACKING MORE THAN ONE?
-Your parcels and orders share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com. A widget keeps your next delivery on the home screen.
+Your parcels and orders share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com.
 
 SOMEONE ELSE WAITING FOR IT?
 Share the parcel’s page with a link. They need no app and no account. Wrap it as a gift, and what’s inside stays a surprise until it arrives.
-
-A PASSPORT OF DELIVERIES
-With an account, every delivery counts in your passport, and some earn a stamp. Compare passports with friends; your parcels stay private.
 
 5,500+ CARRIERS
 Royal Mail, Evri, DPD, DHL, UPS, FedEx, GLS, An Post, USPS, Canada Post, Australia Post, La Poste, Swiss Post, PostNL, Correos, Poste Italiane, InPost, China Post, Cainiao, YunExpress and thousands more: national posts, couriers and marketplace shippers, for domestic and international shipments.
 
 ALSO IN THE BOX
-• A barcode scanner for shipping labels
+• A home screen widget and a barcode scanner for shipping labels
 • Sharing a number or a tracking link from any app straight into Peek
-• Light and dark themes
-• English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Simplified Chinese and Ukrainian
+• With an account, a passport of deliveries to compare with friends
+• Light and dark themes, in eleven languages
 
 PRIVATE AND OPEN SOURCE
-Peek shows no ads and sells no data. It draws its own maps, so no map service sees where your parcels travel. A parcel followed without an account is forgotten 30 days after it arrives. Download your data or delete your account from the app, whenever you like. Every line of code is on GitHub: github.com/plhery/peek-delivery-tracker
+No ads, and no data sold. Peek draws its own maps, so no map service sees where your parcels travel. A parcel followed without an account is forgotten 30 days after it arrives. Every line of code is on GitHub: github.com/plhery/peek-delivery-tracker
 
-Peek is independent of the carriers it reads. Their names belong to their owners.
+Peek is independent of the carriers it reads and the assistants it works with. Their names belong to their owners.
 ```
 
-(2048 characters)
+(2225 characters)

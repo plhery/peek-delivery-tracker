@@ -19,45 +19,48 @@ Każdy przewoźnik, bez konta
 ## Promotional text
 
 ```text
-Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce. Peek znajdzie przewoźnika, narysuje trasę na mapie i powiadomi cię, gdy paczka ruszy.
+Wklej numer przesyłki. Peek znajdzie przewoźnika, narysuje trasę na mapie i oszacuje dzień dostawy, gdy przewoźnik go nie podaje. Bez konta, bez reklam.
 ```
 
-(156 characters)
+(152 characters)
 
 ## Description
 
 ```text
 Gdzie jest moja paczka?
 
-Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce. Możesz też zeskanować kod kreskowy z etykiety. Peek ustali, który z ponad 5500 przewoźników ma paczkę, i pokaże jej trasę na mapie, każdy skan oraz dzień, w którym powinna dotrzeć.
+Wklej numer przesyłki, a Peek pokaże, który z ponad 5500 przewoźników ma paczkę, gdzie jest ona na mapie, każdy skan i dzień, w którym powinna dotrzeć. Zadziała też link od przewoźnika, cały e-mail o wysyłce albo kod kreskowy z etykiety.
 
 Bez konta. Bez reklam.
 
 CZY DOWIEM SIĘ, GDY RUSZY?
-Zaloguj się przez Apple, Google albo kodem wysłanym e-mailem, a Peek cię powiadomi: o każdym skanie, tylko o ważnych etapach albo tylko o doręczeniu. Możesz też dostać e-mail, gdy paczka dotrze.
+Tak, z kontem i bez. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
+
+KIEDY NAPRAWDĘ DOTRZE?
+Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 8 razy na 10 albo nic nie mówi.
+
+CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
+Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to Claude, ChatGPT lub Gemini. Obie funkcje są w wersji beta.
 
 ŚLEDZISZ WIĘCEJ NIŻ JEDNĄ?
-Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na iPhonie i w przeglądarce, pod adresem peektracker.com. Widżet pokazuje najbliższą dostawę na ekranie początkowym.
+Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na iPhonie i w przeglądarce, pod adresem peektracker.com.
 
 KTOŚ JESZCZE NA NIĄ CZEKA?
 Udostępnij link do strony paczki. Żeby ją otworzyć, nie trzeba aplikacji ani konta. Zapakuj ją na prezent, a to, co jest w środku, pozostanie niespodzianką aż do doręczenia.
-
-PASZPORT DOSTAW
-Z kontem każda dostawa liczy się w twoim paszporcie, a za niektóre dostajesz znaczek. Porównuj paszporty ze znajomymi; twoje paczki pozostają prywatne.
 
 PONAD 5500 PRZEWOŹNIKÓW
 InPost, Poczta Polska, DPD, DHL, GLS, UPS, FedEx, Packeta, Nova Poshta, Cainiao, China Post, YunExpress i tysiące innych: poczty narodowe, firmy kurierskie i przewoźnicy dużych platform zakupowych.
 
 W PACZCE ZNAJDZIESZ TEŻ
-• Skaner kodów kreskowych
+• Widżet na ekranie początkowym i skaner kodów kreskowych
 • Udostępnianie numeru lub linku śledzenia z aplikacji Mail, Wiadomości albo Safari prosto do Peeka
-• Jasny i ciemny motyw
-• Polski, angielski, niemiecki, francuski, włoski, hiszpański, portugalski, brazylijski portugalski, rosyjski, chiński uproszczony i ukraiński
+• Z kontem: paszport dostaw do porównywania ze znajomymi
+• Jasny i ciemny motyw oraz jedenaście języków
 
 PRYWATNIE I Z OTWARTYM KODEM
-Peek nie wyświetla reklam i nie sprzedaje danych. Sam rysuje swoje mapy: żaden serwis z mapami nie widzi, którędy jadą twoje paczki. O paczce śledzonej bez konta zapomina 30 dni po jej doręczeniu. Pobierz swoje dane albo usuń konto w aplikacji, kiedy chcesz. Każda linijka kodu jest na GitHubie: github.com/plhery/peek-delivery-tracker
+Bez reklam i bez sprzedawania danych. Peek sam rysuje swoje mapy: żaden serwis z mapami nie widzi, którędy jadą twoje paczki. O paczce śledzonej bez konta Peek zapomina 30 dni po jej doręczeniu. Każda linijka kodu jest na GitHubie: github.com/plhery/peek-delivery-tracker
 
-Peek jest niezależny od przewoźników, których dane odczytuje. Ich nazwy należą do odpowiednich właścicieli.
+Peek jest niezależny od przewoźników, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
 ```
 
 ## Keywords

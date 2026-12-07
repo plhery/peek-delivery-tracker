@@ -1359,8 +1359,8 @@ class CarrierCatalog private constructor(
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
          * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
-         * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero;
-         * SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE waybill's
+         * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
+         * and the waybill typed without its FS gets it back; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE waybill's
          * fourteen digits is a zero, and a letter J a one; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
          * letter of a Juxi Express waybill's line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0
@@ -1375,7 +1375,7 @@ class CarrierCatalog private constructor(
             australiaPostBarcodeArticleId(compact)?.let { return it }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
             if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
-            if (matches(compact, "^AMTS[0-9O]{9}FS$") && 'O' in compact.substring(4, 13)) {
+            if (matches(compact, "^AMTS[0-9O]{9}(FS)?$") && (compact.length == 13 || 'O' in compact.substring(4, 13))) {
                 return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"
             }
             if (matches(compact, "^SWENC[0-9]{12}YQ$")) return "SWECN" + compact.substring(5)

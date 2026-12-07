@@ -1120,8 +1120,9 @@ provider failure in an `AggregateError` so every cause is visible.
   every ten minutes the server reads Auth's failed sends (5xx on its email paths) from Loki
   (`LOKI_URL`), with Auth's own words in `errors`. A warning, `day_warning`, once on a UTC day
   whose delivery emails and sign-in codes together pass `OUTGOING_EMAILS_WARNING_PER_DAY`
-  (default 80, under the free plan's 100 a day): a server started after the line was passed
-  stays quiet unless it was passed in its first look's reach.
+  (default 80, under the free plan's 100 a day), or whose emails of the one kind
+  `OUTGOING_EMAILS_WARNING_COUNTS` names do, as `counted` says: a server started after the
+  line was passed stays quiet unless it was passed in its first look's reach.
 - **Allowances for accounts**: `component:account-allowance` warns once an hour when the
   allowance every account shares is half used and the hour's pace uses it up before the
   hour is over, and reports an error when it is used up: every account is then refused

@@ -1,13 +1,14 @@
 import 'server-only';
 
 import { captureOutgoingEmailLimit, errorType, inBackgroundScope, logOperationalEvent, type OutgoingEmailLimit } from '../observability';
-import type { SupabaseServiceClient } from '../supabase';
+import type { CountedEmails, SupabaseServiceClient } from '../supabase';
 
 /**
  * The limits on the emails Peek sends, reported to Sentry: Peek's caps on delivery emails and the mail service's
  * refusals as they happen (`DeliveryEmailService`), and, from this watch, sign-in codes Auth could not send and a day
- * whose sends pass the warning line. Delivery emails and sign-in codes go through the same mail service and share its
- * allowance (docs/DEPLOYMENT.md).
+ * whose sends pass the warning line. Delivery emails and sign-in codes share a mail service's allowance, and the line
+ * counts both, unless they go through two services: `OUTGOING_EMAILS_WARNING_COUNTS` then names the kind whose
+ * service has the allowance (docs/DEPLOYMENT.md).
  */
 
 /** Each kind is reported at most once in this time by a server: its issue's events then say how long it lasted. */
@@ -51,17 +52,21 @@ export function forgetEmailLimitReports(): void {
 }
 
 export interface EmailWatchSettings {
-  /** The day's sends, delivery emails and sign-in codes together, past which the watch warns. */
+  /** The day's sends past which the watch warns. */
   warningPerDay: number;
+  /** The sends the line counts: both kinds, or the one that goes through the mail service with the allowance. */
+  counted: CountedEmails;
   /** Loki, as the server reaches it, for Auth's failed sends; without it they are not looked for. */
   lokiUrl: string | null;
 }
 
 export function emailWatchSettings(env: Record<string, string | undefined> = process.env): EmailWatchSettings {
   const line = Number(env.OUTGOING_EMAILS_WARNING_PER_DAY?.trim() || DEFAULT_WARNING_PER_DAY);
+  const counted = env.OUTGOING_EMAILS_WARNING_COUNTS?.trim();
   const loki = env.LOKI_URL?.trim().replace(/\/+$/, '') ?? '';
   return {
     warningPerDay: Number.isInteger(line) && line > 0 ? line : DEFAULT_WARNING_PER_DAY,
+    counted: counted === 'delivery_emails' || counted === 'sign_in_codes' ? counted : 'all',
     lokiUrl: /^https?:\/\//.test(loki) ? loki : null,
   };
 }
@@ -129,17 +134,15 @@ export class OutgoingEmailWatch {
   private async lookAtTheDay(now: Date, since: Date): Promise<void> {
     const day = now.toISOString().slice(0, 10);
     if (this.#warnedDay === day) return;
-    const line = this.settings.warningPerDay;
-    const today = await this.client.outgoingEmailsToday(line);
+    const { warningPerDay: line, counted } = this.settings;
+    const today = await this.client.outgoingEmailsToday(line, counted);
     if (today.passedAt === null) return;
     this.#warnedDay = day;
     if (today.passedAt.getTime() < since.getTime()) return;
-    const sent = today.deliverySent + today.signInCodes;
-    logOperationalEvent('outgoing_emails_warning', { line, sent, delivery_sent: today.deliverySent, sign_in_codes: today.signInCodes }, 'warning');
-    captureOutgoingEmailLimit('day_warning', {
-      line, sent, delivery_sent: today.deliverySent, sign_in_codes: today.signInCodes,
-      passed_at: today.passedAt.toISOString(),
-    });
+    const sent = (counted === 'sign_in_codes' ? 0 : today.deliverySent) + (counted === 'delivery_emails' ? 0 : today.signInCodes);
+    const counts = { line, counted, sent, delivery_sent: today.deliverySent, sign_in_codes: today.signInCodes };
+    logOperationalEvent('outgoing_emails_warning', counts, 'warning');
+    captureOutgoingEmailLimit('day_warning', { ...counts, passed_at: today.passedAt.toISOString() });
   }
 
   private async lookForFailedSends(now: Date, since: Date): Promise<void> {

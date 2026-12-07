@@ -790,8 +790,8 @@ const OUTGOING_EMAIL_LIMITS = {
   day_warning: {
     level: 'warning',
     message: 'Outgoing emails: more sent today than the warning line',
-    impact: "Nothing is refused yet. Delivery emails and sign-in codes share the mail service's daily allowance; past it, both fail until midnight UTC.",
-    next_steps: 'Look at "Outgoing emails per day" on the usage dashboard, and at the mail service\'s plan. OUTGOING_EMAILS_WARNING_PER_DAY sets the line.',
+    impact: "Nothing is refused yet. Past the mail service's daily allowance, the emails that go through it fail until midnight UTC: counted says which the line counts, delivery emails and sign-in codes together unless they go through two services.",
+    next_steps: 'Look at "Outgoing emails per day" on the usage dashboard, and at the mail service\'s plan. OUTGOING_EMAILS_WARNING_PER_DAY sets the line, OUTGOING_EMAILS_WARNING_COUNTS the kind it counts.',
   },
 } as const satisfies Record<OutgoingEmailLimit, { level: 'error' | 'warning'; message: string; impact: string; next_steps: string }>;
 

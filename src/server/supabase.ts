@@ -316,6 +316,9 @@ function parcelShare(value: unknown): ParcelShare {
 }
 
 /** A scan claimed for an email, delivered or ready to collect: what must be sent now. */
+/** The emails a line on the day's sends counts: both kinds, or the one whose mail service has the allowance. */
+export type CountedEmails = 'all' | 'delivery_emails' | 'sign_in_codes';
+
 /** The emails sent since midnight UTC (`SupabaseServiceClient.outgoingEmailsToday`). */
 export interface OutgoingEmailsToday {
   deliverySent: number;
@@ -2356,10 +2359,12 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * The emails sent since midnight UTC, delivery emails and sign-in codes, and when the send after the first `after`
-   * went out, or null while there were no more (`outgoing_emails_today`).
+   * of the kind `counted` went out, or null while there were no more (`outgoing_emails_today`).
    */
-  async outgoingEmailsToday(after: number): Promise<OutgoingEmailsToday> {
-    const result = await this.request('/rest/v1/rpc/outgoing_emails_today', { method: 'POST', body: { p_after: after } });
+  async outgoingEmailsToday(after: number, counted: CountedEmails = 'all'): Promise<OutgoingEmailsToday> {
+    const result = await this.request('/rest/v1/rpc/outgoing_emails_today', {
+      method: 'POST', body: { p_after: after, p_counted: counted },
+    });
     const row = Array.isArray(result) ? result[0] : result;
     if (!isRecord(row) || typeof row.delivery_sent !== 'number' || typeof row.sign_in_codes !== 'number') {
       throw new SupabaseError('Supabase did not return the outgoing emails of the day');

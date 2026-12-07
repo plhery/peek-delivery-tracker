@@ -1,12 +1,12 @@
 import 'server-only';
 
 import { isAmazonTrackingNumber } from '../lib/amazon';
-import { carrierRequirements } from '../lib/carriers';
+import { carrierRequirements, detectCarrierMatch } from '../lib/carriers';
 import {
   carrierNumberInText, fromCarrier, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText, type NumberInText, type TextTrust,
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
-import type { ShopTrackingLink } from 'universal-parcel-scraper';
+import { CARRIER_DEFINITIONS, type ShopTrackingLink } from 'universal-parcel-scraper';
 import type { CarrierId } from '../types';
 import { claimAccountTracking } from './accountTrackingBudget';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
@@ -82,20 +82,46 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
  * their shape is taken (`carrierNumberInText`).
  *
- * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`).
+ * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
+ * as short as an order's names one of the couriers it fits (`unnamedShortNumber`).
  */
 export function trackingNumbersInText(text: string, carriers: readonly CarrierId[] = [], trust?: TextTrust): NumberInText[] {
   const read = text.slice(0, MOST_TEXT_LENGTH).replace(GLUED_CELL, '$1\n');
   const certain = numbersInText(read).filter(({ normalized }) => nonTrackingShape(normalized)?.kind !== 'order');
   const named = new Set(certain.map(({ normalized }) => normalized));
   const unmarked = read.replace(EMPHASIS, '$2');
-  const labelled = labelledNumbersInText(unmarked.replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: '), trust);
+  const labelled = labelledNumbersInText(unmarked.replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: '), trust)
+    .filter((number) => trust || carriers.length || !unnamedShortNumber(number, read));
   const numbers = [...certain, ...labelled.filter(({ normalized }) => !named.has(normalized))];
   if (!numbers.length) {
     const bare = carrierNumberInText(read, carriers) ?? (trust ? numberAlone(read, trust === 'named') : null);
     if (bare) numbers.push(bare);
   }
   return numbers.slice(0, MOST_NUMBERS_PER_TEXT).map((number) => fromCarrier(number, carriers));
+}
+
+/** The longest labelled number that a shop's email must back with a courier's name: an order's or a shop's own shipment's length. */
+const MOST_SHORT_LABELLED = 8;
+
+/** A text's letters and digits only, lowercased: "Mondial Relay" and mondialrelay.fr alike. */
+const compact = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/**
+ * Whether a labelled number is as short as a shop's own shipment or order number ("Shipment Number: 48291736" in its
+ * notice that a pre-order is packed) and the text names none of the couriers whose shape it fits: no courier is then
+ * likely to know it. A courier's 8-digit number in a shop's email comes with the courier's name or link.
+ */
+function unnamedShortNumber(number: NumberInText, text: string): boolean {
+  if (number.normalized.length > MOST_SHORT_LABELLED) return false;
+  const words = compact(text);
+  const { candidates = [] } = detectCarrierMatch(number.normalized, { inText: true });
+  return !candidates.some((carrier) => {
+    const definition = CARRIER_DEFINITIONS[carrier];
+    return definition && [definition.displayName, ...definition.aliases ?? []].some((name) => {
+      const short = compact(name);
+      return short.length > 2 && words.includes(short);
+    });
+  });
 }
 
 /**

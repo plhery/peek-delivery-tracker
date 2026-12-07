@@ -18,6 +18,18 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Tracking ID: AB12CD34EF')).toEqual([]);
   });
 
+  it('takes a labelled number as short as an order\'s from a shop\'s email only when it names a courier the number fits', () => {
+    // Eight digits fit some couriers' shapes, and a shop's own shipment or order number.
+    expect(read('Your pre-order has arrived and we have processed your order.\nShipment Number: 48291736')).toEqual([]);
+    expect(read('Numéro d\'expédition : 48291736\nLivré en point relais Mondial Relay')).toEqual(['48291736 unknown']);
+    expect(read('Shipment Number: 48291736\nhttps://www.mondialrelay.fr/suivi-de-colis/')).toEqual(['48291736 unknown']);
+    // A courier's own email, or a text someone chose to send, needs no name.
+    expect(read('Shipment Number: 48291736', ['mondial-relay'])).toEqual(['48291736 mondial-relay']);
+    expect(read('Shipment Number: 48291736', [], 'sent')).toEqual(['48291736 unknown']);
+    // A longer number is read as before.
+    expect(read('Shipment Number: 4829173651')).toEqual(['4829173651 unknown']);
+  });
+
   it('reads a label alone on its line above its number, as a shop\'s table prints one', () => {
     expect(read('Livraison\n\nExpress \n\nVotre numéro de colis\n\n1234567899 \n\nPaiement')).toEqual(['1234567899 unknown']);
     expect(read('Tracking number\n1234567899')).toEqual(['1234567899 unknown']);

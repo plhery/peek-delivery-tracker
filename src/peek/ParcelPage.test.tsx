@@ -1228,8 +1228,9 @@ describe('ParcelPage keeping', () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     const user = userEvent.setup();
     const { unmount } = open({ account: 'visitor', signIn: vi.fn(), signInWith });
-    // The page's own count of its statuses link is told elsewhere.
+    // The page's own count of its statuses link is told elsewhere. Its effect can run after the link shows: wait for it.
     await screen.findByRole('link', { name: /statuses mean$/ });
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('parcel-carrier-statuses-shown'));
     counted.mockClear();
     await user.click(await screen.findByRole('button', { name: /^Notify me/ }));
     expect(counted.mock.calls).toEqual([['parcel-link-alerts-open']]);

@@ -224,7 +224,8 @@ const MEMBER_RELAY = /^members\.ebay\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
 
 /**
  * The shop a carrier's email says it carries for, or empty. `carrierNames` are the carrier's own names, which its
- * emails also write where a shop's would stand ("Your DHL Express shipment").
+ * emails also write where a shop's would stand ("Your DHL Express shipment"), whole or by their first words ("Your DPD
+ * parcel" from DPD Germany).
  */
 export function shopNamedIn(subject: string, text: string, carrierNames: readonly string[] = []): string {
   const title = subject.slice(0, 1_000);
@@ -240,7 +241,12 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
   ];
   for (const candidate of candidates) {
     const name = candidate();
-    if (name && !own.some((carrier) => name.toLowerCase().startsWith(carrier))) return name;
+    if (name && !own.some((carrier) => isCarriersName(name.toLowerCase(), carrier))) return name;
   }
   return '';
+}
+
+/** A name is the carrier's when it starts with the carrier's name, or is that name's first words. */
+function isCarriersName(name: string, carrier: string): boolean {
+  return name.startsWith(carrier) || (carrier.startsWith(name) && /^\s/u.test(carrier.slice(name.length)));
 }

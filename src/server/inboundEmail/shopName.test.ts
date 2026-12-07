@@ -83,6 +83,10 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Your Example Express shipment is on its way', '', ['Example Express'])).toBe('');
     expect(shopNamedIn('Ihre neue Example Express Sendung', '', ['Example Express'])).toBe('');
     expect(shopNamedIn('Info', 'Absender: Example Express AG', ['Example Express'])).toBe('');
+    expect(shopNamedIn('Ihr Example Paket kommt heute', '', ['Example Germany', 'Example Deutschland'])).toBe('');
+    expect(shopNamedIn('Your Example parcel is on its way', '', ['Example Express'])).toBe('');
+    expect(shopNamedIn('Your Exam parcel is on its way', '', ['Example Express'])).toBe('Exam');
+    expect(shopNamedIn('Ihr Example Paket kommt heute', 'Ihr Paket von Example Shop kommt heute.', ['Example Germany'])).toBe('Example Shop');
   });
 });
 

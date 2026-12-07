@@ -80,7 +80,7 @@ Follow [AUTHENTICATION.md](AUTHENTICATION.md). In short:
 
 ## 3. Build and run
 
-Public Supabase values are build arguments:
+Public Supabase values can be passed as build arguments, or omitted at build time (`docker build -t delivery-tracker .`) and supplied at runtime through `SUPABASE_PUBLIC_URL` (or `SUPABASE_URL`), `SUPABASE_PUBLISHABLE_KEY` and `AUTH_*`:
 
 ```bash
 docker build \
@@ -89,7 +89,7 @@ docker build \
   -t delivery-tracker .
 ```
 
-The build fails early unless API mode is on and at least one sign-in method is enabled.
+The build fails early unless API mode is on and, when public build values are passed, both Supabase values are present and at least one sign-in method is enabled.
 
 `IMAGE_COMMIT` is an optional build argument too: the full commit the image is built from.
 It names the Sentry release, unless the platform sets `IMAGE_COMMIT` at runtime, and
@@ -129,11 +129,11 @@ optional:
   deleted ([AUTHENTICATION.md](AUTHENTICATION.md)).
 
 `GET /api/public/instance` tells an app what the server offers: the version of the API it
-speaks, the Supabase values and sign-in methods its page uses (the `NEXT_PUBLIC_*` settings), and
-which apps it sends alerts to (the APNs bundle ID, the Firebase project and the VAPID key), and
-whether it asks about parcels and reminds guests of accounts (`PARCEL_FEEDBACK`,
-`ACCOUNT_REMINDERS`; an app takes a server that leaves them out as off). All of it is public
-already.
+speaks, the Supabase values and sign-in methods its page uses (from the runtime `SUPABASE_*` /
+`AUTH_*` settings or the `NEXT_PUBLIC_*` build defaults), which apps it sends alerts to (the
+APNs bundle ID, the Firebase project and the VAPID key), and whether it asks about parcels and
+reminds guests of accounts (`PARCEL_FEEDBACK`, `ACCOUNT_REMINDERS`; an app takes a server that
+leaves them out as off). All of it is public already.
 
 The iPhone, iPad and Mac apps read it when someone chooses this server (Settings › Account & data
 › Advanced › Server), over HTTPS only. They sign in with its Supabase and the methods its page
@@ -172,16 +172,17 @@ relay stays on.
 
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.
-[`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values and
-`NEXT_PUBLIC_USE_API=true`, remove the optional services you don't use, and start the
-container:
+[`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values
+(and `NEXT_PUBLIC_USE_API=true` when running `npm run build` outside Docker), remove the optional
+services you don't use, and start the container:
 
 ```bash
 docker run -d --name delivery-tracker --restart unless-stopped \
   --env-file .env -p 3000:3000 delivery-tracker
 ```
 
-The public Supabase values must be the same at build time and at runtime.
+When public Supabase values are passed at build time, keep them aligned with the server's runtime
+Supabase project.
 
 **Links that open in the iPhone app.** `/.well-known/apple-app-site-association` lets iOS
 open parcel links and invitations (`/p/…`, `/i/…`, `/invite`) in the app. It names the app

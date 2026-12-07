@@ -187,10 +187,11 @@ email and OpenID Connect.
 **The env.** Copy [`.env.example`](.env.example) to `.env` and delete the services you
 don't use. What every server needs:
 
-- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, at build time and
-  at runtime, with the same values;
 - `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, at runtime
-  only;
+  (plus `SUPABASE_PUBLIC_URL` when browsers reach Supabase at a different address than the
+  container does);
+- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, when baking public
+  Supabase values into the image at build time rather than supplying them at runtime;
 - `CANONICAL_ORIGIN`, the address people reach the site at;
 - `TRUST_PROXY_HEADERS=true`, but only behind a proxy that overwrites the client's address
   headers.
@@ -198,15 +199,14 @@ don't use. What every server needs:
 **First run.**
 
 ```bash
-docker build \
-  --build-arg NEXT_PUBLIC_SUPABASE_URL=https://supabase.example.com \
-  --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_example \
-  -t peek .
+docker build -t peek .
 docker run -d --name peek --restart unless-stopped --env-file .env -p 3000:3000 peek
 ```
 
-The image turns on the API and email sign-in by default; `NEXT_PUBLIC_AUTH_*` build
-arguments change the sign-in methods. `GET /health` answers 200 once the database answers
+The image turns on the API and email sign-in by default; `AUTH_*` runtime variables (or
+`NEXT_PUBLIC_AUTH_*` build arguments) change the sign-in methods, and `--build-arg
+NEXT_PUBLIC_SUPABASE_URL=…` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…` can still freeze
+public Supabase values at build time. `GET /health` answers 200 once the database answers
 and the worker runs, and `scripts/smoke-url.sh https://your-host` checks the site from
 outside.
 

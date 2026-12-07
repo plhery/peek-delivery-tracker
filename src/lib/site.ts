@@ -1,3 +1,4 @@
+import type { AuthConfig } from '../auth/AuthContext';
 import type { AndroidApp } from './androidTest';
 import type { AppStoreApp } from './appStore';
 import { UPSTREAM_SOURCE } from './source';
@@ -47,6 +48,8 @@ export interface Site {
   legalPages: boolean;
   /** Where the privacy notice is, or null where the site links none. */
   privacy: string | null;
+  /** The site's sign-in settings (`SUPABASE_PUBLIC_URL`, `SUPABASE_PUBLISHABLE_KEY`, `AUTH_*`). Absent, the page uses what the build wrote in. */
+  auth?: AuthConfig;
 }
 
 /** A site whose settings set nothing: what the pages assume outside a provider. */

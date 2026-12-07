@@ -23,6 +23,18 @@ describe('production browser configuration', () => {
     });
   });
 
+  it('accepts a generic API-mode build whose Supabase values are supplied at runtime', () => {
+    assert.deepEqual(validateProductionConfig({ NEXT_PUBLIC_USE_API: 'true' }), {
+      supabaseUrl: null,
+      providers: {
+        NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: false,
+        NEXT_PUBLIC_AUTH_APPLE_ENABLED: false,
+        NEXT_PUBLIC_AUTH_EMAIL_OTP_ENABLED: true,
+      },
+      oidc: null,
+    });
+  });
+
   it('accepts a custom provider alone or alongside existing providers', () => {
     for (const google of ['true', 'false']) {
       const config = validateProductionConfig({

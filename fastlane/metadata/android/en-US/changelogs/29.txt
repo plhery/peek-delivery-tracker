@@ -1,0 +1,5 @@
+Orders still waiting for a tracking number now sit among your parcels as cards, each with a page of its own.
+Parcel pages link to what a carrier’s statuses mean, and a delivered parcel that never came links to its carrier’s claims page.
+A TikTok Shop order number now says where to find its tracking number.
+If a sign-in code can’t be sent, Peek says so rather than blaming your address.
+Peek starts faster, and its live maps use less battery.

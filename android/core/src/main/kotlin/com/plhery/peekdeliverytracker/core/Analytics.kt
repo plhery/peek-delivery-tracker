@@ -166,6 +166,8 @@ class DeliveryAnalytics(
         val name: String?,
         val outcome: Outcome?,
         val mode: Mode,
+        /** Where it happened, in one fixed word: the kind of notification opened ([PushKind]). */
+        val spot: String? = null,
     )
 
     private var configuration: Configuration? = null
@@ -230,9 +232,9 @@ class DeliveryAnalytics(
         enqueue(Event(screen, null, null, this.mode))
     }
 
-    fun action(name: String, outcome: Outcome? = null) {
+    fun action(name: String, outcome: Outcome? = null, spot: String? = null) {
         if (catalog?.actions?.any { it.equalsCanonically(name) } != true) return
-        enqueue(Event(screen, name, outcome, mode))
+        enqueue(Event(screen, name, outcome, mode, spot))
     }
 
     private fun enqueue(event: Event) {
@@ -318,6 +320,7 @@ class DeliveryAnalytics(
         fun payload(event: Event, configuration: Configuration, platform: Platform, language: String): JsonObject {
             val properties = linkedMapOf<String, JsonElement>("platform" to JsonPrimitive(platform.rawValue), "mode" to JsonPrimitive(event.mode.rawValue))
             event.outcome?.let { properties["outcome"] = JsonPrimitive(it.rawValue) }
+            event.spot?.let { properties["spot"] = JsonPrimitive(it) }
             val result = linkedMapOf<String, JsonElement>(
                 "website" to JsonPrimitive(configuration.androidWebsite), "hostname" to JsonPrimitive(configuration.hostname),
                 "url" to JsonPrimitive("/${event.screen}"), "title" to JsonPrimitive(event.screen),
@@ -410,9 +413,6 @@ class AnalyticsLifecycleObserver(private val analytics: DeliveryAnalytics, priva
 
     /** `.onOpenURL`: a link opened the app. */
     fun urlOpened() = analytics.action("deep-link-open")
-
-    /** `.didOpenFriendNotification`: a friend's notification was opened. */
-    fun friendNotificationOpened() = analytics.action("notification-open")
 
     companion object {
         fun mode(isDemo: Boolean, signedIn: Boolean): DeliveryAnalytics.Mode = when {

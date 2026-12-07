@@ -57,7 +57,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.FriendsStore
 import com.plhery.peekdeliverytracker.core.Localizer
-import com.plhery.peekdeliverytracker.core.NativeRoute
+import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.core.api.FriendUpdate
 import com.plhery.peekdeliverytracker.core.api.FriendsAction
 import com.plhery.peekdeliverytracker.core.api.FriendsActivity
@@ -175,7 +175,9 @@ class FriendsTest {
 
     /** What opening the notification of friend `id` who accepted the invitation starts, as the app posts it. */
     private fun friendNotification(id: UUID) =
-        notificationTap(mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to "$id"))
+        notificationTap(
+            mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to "$id", "push_kind" to "friend"),
+        )
 
     private fun choose(label: String) {
         compose.onNode(hasContentDescription(label) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
@@ -468,14 +470,14 @@ class FriendsTest {
     /** A friend's notification opened (C-W15): revealed while someone is signed in and the window is in front, counted. */
     @Test
     fun aFriendsNotificationRevealsThemCounted() {
-        val opened = mutableListOf<NativeRoute>()
+        val opened = mutableListOf<PushKind>()
         val inbox = DeliveriesInbox(notificationOpened = { opened += it })
         show(choose = false, inbox = inbox)
         compose.runOnUiThread { inbox.follow(friendNotification(FriendFixtures.cy.id)) }
         settle()
         assertTrue(exists(PeekTab.Friends.screen))
         assertEquals(listOf("Cy", "Ada", "Bo", "Di"), cards())
-        assertEquals(listOf<NativeRoute>(NativeRoute.Friend(FriendFixtures.cy.id)), opened)
+        assertEquals(listOf(PushKind.Friend), opened)
         assertNull(inbox.notifiedFriend.value)
     }
 

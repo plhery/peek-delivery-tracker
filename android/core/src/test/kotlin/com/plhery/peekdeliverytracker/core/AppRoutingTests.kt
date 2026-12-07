@@ -448,6 +448,22 @@ class AppRoutingTests {
     }
 
     @Test
+    fun aNotificationNamesItsKindForItsTapToBeCounted() {
+        val kinds = listOf(
+            "delivery" to PushKind.Delivery, "link" to PushKind.Link, "email-added" to PushKind.EmailAdded,
+            "assistant-added" to PushKind.AssistantAdded, "friend" to PushKind.Friend,
+        )
+        for ((raw, kind) in kinds) {
+            assertEquals(kind, PushKind(remoteNotification = mapOf("parcel_id" to UUID.randomUUID().uuidString, "push_kind" to raw)))
+        }
+        // The test notification, one from an older server, and a kind this app doesn't know count nothing.
+        assertNull(PushKind(remoteNotification = emptyMap()))
+        assertNull(PushKind(remoteNotification = mapOf("parcel_id" to UUID.randomUUID().uuidString)))
+        assertNull(PushKind(remoteNotification = mapOf("kind" to "friend_accepted", "friend_id" to UUID.randomUUID().uuidString)))
+        assertNull(PushKind(remoteNotification = mapOf("push_kind" to "Delivery")))
+    }
+
+    @Test
     fun aNotificationAboutAFollowedLinkOpensThatLink() {
         val payload: Map<String, Any?> = mapOf(
             "aps" to mapOf("alert" to mapOf("title" to "Out for delivery"), "thread-id" to "link-k7Qm2xHd9RtW"),

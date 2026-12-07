@@ -185,8 +185,8 @@ class AppNotifications(
         /** The tag of the friends' group's summary. */
         const val FRIENDS_SUMMARY = "friends"
 
-        /** The push's keys the service sends, all strings. */
-        val KEYS = listOf("title", "body", "kind", "friend_id", "link_id", "parcel_id")
+        /** The push's keys the service sends, all strings: `push_kind` says what it is about ([com.plhery.peekdeliverytracker.core.PushKind]). */
+        val KEYS = listOf("title", "body", "kind", "push_kind", "friend_id", "link_id", "parcel_id")
 
         /** How the tag of a notification without a collapse id begins, a random UUID after it. */
         private const val OWN_TAG = "push-"

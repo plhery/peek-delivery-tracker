@@ -9,8 +9,8 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
-import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
+import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.notificationTap
 import com.plhery.peekdeliverytracker.ui.PHONE
@@ -27,10 +27,10 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** A window of the app as far as a notification opened goes: its own inbox, the routes it counted, and its screens. */
+/** A window of the app as far as a notification opened goes: its own inbox, the kinds it counted, and its screens. */
 class NotifiedWindow : ComponentActivity() {
     val views = mutableListOf<String>()
-    val opened = mutableListOf<NativeRoute>()
+    val opened = mutableListOf<PushKind>()
     lateinit var inbox: DeliveriesInbox
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,8 +51,8 @@ class NotifiedWindow : ComponentActivity() {
  * this phone's parcels when nobody is signed in and this phone follows it, once the session is read; the window made
  * again doesn't follow it again, and its intent forgets the push's data. A friend or a link still waiting is kept
  * through a turn and after Android ended the process. An intent any app could send, with a notification's action and
- * data, is followed by nothing. Each is counted once by the app ([NotifiedWindow.opened]); friends' are revealed in
- * FriendsTest, the app's counts in ParcelLinkActivityTest.
+ * data, is followed by nothing. Each tap is counted once, by its kind, where it arrives ([NotifiedWindow.opened]), and
+ * one that names no kind not at all; friends' are revealed in FriendsTest, the app's counts in ParcelLinkActivityTest.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -77,11 +77,13 @@ class NotificationTapTest {
      */
     private fun tapped(data: Map<String, String>): Intent = notificationTap(data)
 
-    private fun parcelPush() = mapOf("title" to "Kind of Blue", "body" to "Out for delivery", "parcel_id" to "$parcel")
+    private fun parcelPush(kind: String? = "delivery") =
+        mapOf("title" to "Kind of Blue", "body" to "Out for delivery", "parcel_id" to "$parcel") + listOfNotNull(kind?.let { "push_kind" to it })
 
-    private fun linkPush() = mapOf("title" to "Books", "body" to "Delivered", "link_id" to link)
+    private fun linkPush() = mapOf("title" to "Books", "body" to "Delivered", "link_id" to link, "push_kind" to "link")
 
-    private fun friendPush() = mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to "$friend")
+    private fun friendPush() =
+        mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to "$friend", "push_kind" to "friend")
 
     /**
      * Android ending the process while the window is in the background, and starting it again as it comes back: its
@@ -110,7 +112,7 @@ class NotificationTapTest {
     fun aParcelsNotificationThatStartsTheWindowOpensTheParcel() {
         val window = window(tapped(parcelPush()))
         assertEquals(listOf("parcel"), window.get().views)
-        assertEquals(listOf<NativeRoute>(NativeRoute.Parcel(parcel)), window.get().opened)
+        assertEquals(listOf(PushKind.Delivery), window.get().opened)
         assertNull(window.get().inbox.parcel.value)
         assertNull("The push's data forgotten", AppNotifications.payload(window.get().intent))
     }
@@ -121,7 +123,7 @@ class NotificationTapTest {
         window.newIntent(tapped(parcelPush()))
         settle()
         assertEquals(listOf("parcel"), window.get().views)
-        assertEquals(listOf<NativeRoute>(NativeRoute.Parcel(parcel)), window.get().opened)
+        assertEquals(listOf(PushKind.Delivery), window.get().opened)
     }
 
     /**
@@ -141,7 +143,7 @@ class NotificationTapTest {
         val again = Robolectric.buildActivity(NotifiedWindow::class.java, held).setup(saved).also { settle() }
         assertNull("The push's data forgotten", AppNotifications.payload(again.get().intent))
         assertEquals(emptyList<String>(), again.get().views)
-        assertEquals(emptyList<NativeRoute>(), again.get().opened)
+        assertEquals(emptyList<PushKind>(), again.get().opened)
     }
 
     /**
@@ -152,7 +154,7 @@ class NotificationTapTest {
     fun recentsAfterARestartDoesNotFollowItAgain() {
         val again = window(tapped(parcelPush()).addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY))
         assertEquals(emptyList<String>(), again.get().views)
-        assertEquals(emptyList<NativeRoute>(), again.get().opened)
+        assertEquals(emptyList<PushKind>(), again.get().opened)
     }
 
     /** `pendingFriendID` while nobody is signed in: kept through a turn and after Android ended the process, counted once. */
@@ -162,16 +164,16 @@ class NotificationTapTest {
         val intent = tapped(friendPush())
         val window = window(intent)
         assertEquals(friend, window.get().inbox.notifiedFriend.value)
-        assertEquals(listOf<NativeRoute>(NativeRoute.Friend(friend)), window.get().opened)
+        assertEquals(listOf(PushKind.Friend), window.get().opened)
 
         window.recreate()
         settle()
         assertEquals("Through a turn", friend, window.get().inbox.notifiedFriend.value)
-        assertEquals(emptyList<NativeRoute>(), window.get().opened)
+        assertEquals(emptyList<PushKind>(), window.get().opened)
 
         val restored = window.processEnded(intent)
         assertEquals("After the process ended", friend, restored.get().inbox.notifiedFriend.value)
-        assertEquals(emptyList<NativeRoute>(), restored.get().opened)
+        assertEquals(emptyList<PushKind>(), restored.get().opened)
     }
 
     /** `pendingLinkID` while the session is read: kept through a turn and after Android ended the process, then opened. */
@@ -182,6 +184,7 @@ class NotificationTapTest {
         val intent = tapped(linkPush())
         val window = window(intent)
         assertEquals(link, window.get().inbox.notifiedLink.value)
+        assertEquals(listOf(PushKind.Link), window.get().opened)
 
         window.recreate()
         settle()
@@ -193,8 +196,8 @@ class NotificationTapTest {
         compose.runOnIdle { links.session.value = AuthenticationState.Welcome }
         settle()
         assertEquals(ParcelLinkRoute(id = link), links.links.route)
-        assertEquals(listOf("notification-open"), links.actions)
-        assertEquals(emptyList<NativeRoute>(), restored.get().opened)
+        assertEquals("Counted where the tap arrived, not again", emptyList<String>(), links.actions)
+        assertEquals(emptyList<PushKind>(), restored.get().opened)
     }
 
     /** An intent any app can send the window, with a notification's action and data: nothing opens, nothing is counted. */
@@ -207,7 +210,7 @@ class NotificationTapTest {
         window.newIntent(Intent(tapped(linkPush())).setComponent(forged.component))
         settle()
         assertEquals(emptyList<String>(), window.get().views)
-        assertEquals(emptyList<NativeRoute>(), window.get().opened)
+        assertEquals(emptyList<PushKind>(), window.get().opened)
         assertNull(links.links.route)
         assertEquals(emptyList<String>(), links.actions)
     }
@@ -218,9 +221,9 @@ class NotificationTapTest {
         val links = links(AuthenticationState.Welcome)
         val window = window(tapped(linkPush()))
         assertEquals(ParcelLinkRoute(id = link), links.links.route)
-        assertEquals(listOf("notification-open"), links.actions)
+        assertEquals("Counted where the tap arrived, not again", emptyList<String>(), links.actions)
         assertEquals(0, links.deviceParcelsShown)
-        assertEquals(listOf<NativeRoute>(NativeRoute.Link(link)), window.get().opened)
+        assertEquals(listOf(PushKind.Link), window.get().opened)
         assertNull(window.get().inbox.notifiedLink.value)
     }
 
@@ -231,7 +234,7 @@ class NotificationTapTest {
         val window = window(tapped(linkPush()))
         assertNull(links.links.route)
         assertEquals(1, links.deviceParcelsShown)
-        assertEquals(listOf("notification-open"), links.actions)
+        assertEquals("Counted where the tap arrived, not again", emptyList<String>(), links.actions)
         assertEquals(listOf("parcel"), window.get().views)
     }
 
@@ -243,7 +246,7 @@ class NotificationTapTest {
         window(tapped(linkPush()))
         assertEquals(ParcelLinkRoute(id = link), links.links.route)
         assertEquals(0, links.deviceParcelsShown)
-        assertEquals(listOf("notification-open"), links.actions)
+        assertEquals("Counted where the tap arrived, not again", emptyList<String>(), links.actions)
     }
 
     @Test
@@ -257,5 +260,24 @@ class NotificationTapTest {
         settle()
         assertEquals(ParcelLinkRoute(id = link), links.links.route)
         assertNull(window.get().inbox.notifiedLink.value)
+    }
+
+    /** Each kind the server names is counted as itself: a parcel added from an email or by an assistant opens as a parcel's. */
+    @Test
+    fun eachKindIsCountedAsItself() {
+        for (kind in listOf("delivery", "email-added", "assistant-added")) {
+            val window = window(tapped(parcelPush(kind)))
+            assertEquals(listOf("parcel"), window.get().views)
+            assertEquals(listOfNotNull(PushKind(remoteNotification = mapOf("push_kind" to kind))), window.get().opened)
+            window.pause().stop().destroy()
+        }
+    }
+
+    /** The test notification, or one posted before the server named its kind: followed, and not counted. */
+    @Test
+    fun aNotificationWithoutAKindOpensUncounted() {
+        val window = window(tapped(parcelPush(kind = null)))
+        assertEquals(listOf("parcel"), window.get().views)
+        assertEquals(emptyList<PushKind>(), window.get().opened)
     }
 }

@@ -70,6 +70,13 @@ class AnalyticsTests {
         assertEquals("/parcel", payload.string("url"))
         assertEquals("parcel-add", payload.string("name"))
         assertEquals(DeliveryAnalytics.Platform.Android.rawValue, payload["data"]!!.jsonObject.string("platform"))
+        assertNull(payload["data"]!!.jsonObject["spot"])
+        // A notification opened says what it was about.
+        val opened = DeliveryAnalytics.payload(
+            DeliveryAnalytics.Event("welcome", "notification-open", null, DeliveryAnalytics.Mode.Anonymous, spot = PushKind.EmailAdded.rawValue),
+            configuration, DeliveryAnalytics.Platform.Android, "en",
+        )
+        assertEquals("email-added", opened["data"]!!.jsonObject.string("spot"))
         for ((platform, device) in listOf(
             DeliveryAnalytics.Platform.Android to "mobile",
             DeliveryAnalytics.Platform.AndroidTablet to "tablet",
@@ -119,6 +126,20 @@ class AnalyticsTests {
             configurationAnswer.replace(",\"androidWebsite\":\"$website\"", ""))) {
             assertTrue(body, runCatching { decode(body) }.exceptionOrNull() is DecodingError)
         }
+    }
+
+    /** A notification that starts the app is opened before the configuration is read: its count waits, kind and all. */
+    @Test
+    fun aNotificationOpenedBeforeStartingWaitsWithItsKind() = runTest {
+        val transport = collector()
+        val analytics = analytics(transport)
+        analytics.action("notification-open", spot = PushKind.Delivery.rawValue)
+        runCurrent()
+        assertTrue(transport.events.isEmpty())
+        analytics.start()
+        runCurrent()
+        val opened = transport.events.single { it.url == "https://analytics.example/api/send" && it.payload.string("name") == "notification-open" }
+        assertEquals("delivery", opened.payload["data"]!!.jsonObject.string("spot"))
     }
 
     @Test
@@ -346,13 +367,12 @@ class AnalyticsTests {
         observer.foreground()
         observer.languageChanged()
         observer.urlOpened()
-        observer.friendNotificationOpened()
         runCurrent()
         val sent = transport.events.drop(1).map { request -> request.payload.let { it["name"]?.jsonPrimitive?.content ?: it.string("url") } }
         assertEquals(
             listOf(
                 "/front-door", "app-open", "/parcel-link", "/parcel-link", "/deliveries",
-                "app-foreground", "language-change", "deep-link-open", "notification-open",
+                "app-foreground", "language-change", "deep-link-open",
             ),
             sent,
         )

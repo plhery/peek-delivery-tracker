@@ -27,6 +27,7 @@ import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.parcelOrdersClient
 import com.plhery.peekdeliverytracker.core.shopWaitsClient
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.core.CarrierBrandAssets
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierCatalogRefreshResult
@@ -643,8 +644,8 @@ class AppContainer(
         scope.launch { friendsActivity.refresh() }
     }
 
-    /** `notification-open`: a notification was opened, counted as the iPhone counts it ([PeekApplication.notificationOpened]). */
-    fun notificationOpened() = analytics.action("notification-open")
+    /** `notification-open`: a notification was opened, with what it was about ([PeekApplication.notificationOpened]). */
+    fun notificationOpened(kind: PushKind) = analytics.action("notification-open", spot = kind.rawValue)
 
     private fun analyticsMode(): DeliveryAnalytics.Mode = when {
         session.isDemo -> DeliveryAnalytics.Mode.Demo

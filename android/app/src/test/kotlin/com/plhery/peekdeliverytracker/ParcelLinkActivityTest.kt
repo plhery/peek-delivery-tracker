@@ -73,8 +73,8 @@ import org.robolectric.annotation.GraphicsMode
  * it: cold, the window opens the sheet once its stores are made; with the app running, the sheet opens over what is up
  * in the window brought forward. A friend's invitation (`/i/<id>`, `/invite#<code>`, the scheme's `invite`) comes in
  * the same way and stands over the window. Each link the app is opened with is counted once (`deep-link-open`), by
- * the trampoline or by the window, cold or running, and not again as the window turns; a notification opened as the
- * iPhone counts one (`notification-open`), and an intent from elsewhere with a notification's data not at all. The
+ * the trampoline or by the window, cold or running, and not again as the window turns; a notification opened once, by
+ * its kind (`notification-open`), and an intent from elsewhere with a notification's data not at all. The
  * same link again within a second is followed once (A-L01), by the trampoline or the window alike, and counted each
  * time, but for the list's own routes, which open again. Add's link (`add?tracking=`) goes to the window, which opens
  * Add with its text, counted even where no list hears it; sign-in's callback is never counted. Web sign-in opens over
@@ -153,6 +153,11 @@ class ParcelLinkActivityTest {
                 AppContainer(application, api, http = PeekHttp.client(MemoryCookieJar()).newBuilder().addInterceptor(answers).build())
             }.also { made = it }
         }
+    }
+
+    /** The kinds the notifications opened were counted with, in order. */
+    private fun spots(): List<String> = synchronized(sent) {
+        sent.filter { it.optString("name") == NOTIFICATION_OPEN }.map { it.getJSONObject("data").optString("spot") }
     }
 
     /** How many times the app was counted opened with a link, or as [event] says. */
@@ -377,14 +382,16 @@ class ParcelLinkActivityTest {
     }
 
     /**
-     * A notification opened is counted as the iPhone counts it (`notification-open`), and as no link: a friend's once
-     * the stores are made, even as it starts the app, and not again as the window turns; a parcel's while the
-     * deliveries are there to hear it.
+     * A notification opened is counted once, by what it was about (`notification-open`, its kind as the spot), and as no
+     * link, where the tap arrives, as the iPhone's `AppDelegate` counts it: one that starts the app once the stores are
+     * made, and not again as the window turns; one that comes to the window; a link's once, as its sheet opens.
      */
     @Test
-    fun aNotificationOpenedIsCountedAsTheIPhoneCountsIt() {
+    fun aNotificationOpenedIsCountedOnceByItsKind() {
         counting()
-        val friend = mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to FRIEND)
+        val friend = mapOf(
+            "title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to FRIEND, "push_kind" to "friend",
+        )
         val window = Robolectric.buildActivity(MainActivity::class.java, notification(friend)).setup()
         val stores = awaitStores()
         awaitSession(stores)
@@ -392,17 +399,32 @@ class ParcelLinkActivityTest {
         assertOpens(1, NOTIFICATION_OPEN)
         window.recreate()
         assertOpens(1, NOTIFICATION_OPEN)
-        window.newIntent(notification(mapOf("title" to "Books", "body" to "Out for delivery", "parcel_id" to PARCEL)))
+        window.newIntent(notification(mapOf("title" to "Books", "body" to "Out for delivery", "parcel_id" to PARCEL, "push_kind" to "delivery")))
         assertOpens(2, NOTIFICATION_OPEN)
+        window.newIntent(notification(mapOf("title" to "Books", "body" to "Delivered", "link_id" to id, "push_kind" to "link")))
+        assertOpens(3, NOTIFICATION_OPEN)
+        assertEquals(listOf("friend", "delivery", "link"), spots())
         assertOpens(0)
     }
 
-    /** ParcelListView's `.onAppear` takes the parcel of a notification that starts the app without counting it. */
+    /** A parcel's notification that starts the app is counted too, by its kind, once the stores are made. */
     @Test
-    fun aParcelsNotificationThatStartsTheAppIsNotCounted() {
+    fun aParcelsNotificationThatStartsTheAppIsCounted() {
         counting()
-        Robolectric.buildActivity(MainActivity::class.java, notification(mapOf("title" to "Books", "body" to "Out for delivery", "parcel_id" to PARCEL))).setup()
+        val push = mapOf("title" to "Books", "body" to "Out for delivery", "parcel_id" to PARCEL, "push_kind" to "email-added")
+        Robolectric.buildActivity(MainActivity::class.java, notification(push)).setup()
         awaitSession(awaitStores())
+        assertOpens(1, NOTIFICATION_OPEN)
+        assertEquals(listOf("email-added"), spots())
+    }
+
+    /** The test notification, or one posted before the server named its kind: followed, never counted. */
+    @Test
+    fun aNotificationWithoutAKindIsNotCounted() {
+        counting()
+        val window = Robolectric.buildActivity(MainActivity::class.java, notification(mapOf("title" to "Peek", "body" to "Test", "parcel_id" to PARCEL))).setup()
+        awaitSession(awaitStores())
+        window.newIntent(notification(mapOf("title" to "Books", "body" to "Delivered", "link_id" to id)))
         assertOpens(0, NOTIFICATION_OPEN)
     }
 
@@ -413,11 +435,13 @@ class ParcelLinkActivityTest {
     @Test
     fun aNotificationsIntentFromAnotherAppIsNotFollowed() {
         counting()
-        val friend = notification(mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to FRIEND))
+        val friend = notification(
+            mapOf("title" to "Peek", "body" to "A friend accepted your invitation", "kind" to "friend_accepted", "friend_id" to FRIEND, "push_kind" to "friend"),
+        )
         val window = Robolectric.buildActivity(MainActivity::class.java, Intent(friend).setClass(app, MainActivity::class.java)).setup()
         val stores = awaitStores()
         awaitSession(stores)
-        window.newIntent(Intent(notification(mapOf("title" to "Books", "body" to "Delivered", "link_id" to id))).setClass(app, MainActivity::class.java))
+        window.newIntent(Intent(notification(mapOf("title" to "Books", "body" to "Delivered", "link_id" to id, "push_kind" to "link"))).setClass(app, MainActivity::class.java))
         assertOpens(0, NOTIFICATION_OPEN)
         assertNull(stores.links.route)
         assertOpens(0)

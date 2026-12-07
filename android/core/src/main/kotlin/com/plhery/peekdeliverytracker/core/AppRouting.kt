@@ -330,6 +330,28 @@ sealed class NativeRoute {
     }
 }
 
+/**
+ * What a notification was about, as the server names it (`push_kind`, src/lib/pushKinds.ts): a parcel's news to its
+ * account, a parcel link's alert, a parcel added from an email or by an assistant, or a friend's. A tap on it counts
+ * `notification-open` with the kind as its spot; the test notification has none and counts nothing.
+ */
+enum class PushKind(val rawValue: String) {
+    Delivery("delivery"),
+    Link("link"),
+    Friend("friend"),
+    EmailAdded("email-added"),
+    AssistantAdded("assistant-added"),
+    ;
+
+    companion object {
+        /** Swift's `init?(remoteNotification:)`: the kind a push's payload names, or null for none this app knows. */
+        operator fun invoke(remoteNotification: Map<String, Any?>): PushKind? {
+            val raw = remoteNotification["push_kind"] as? String ?: return null
+            return entries.firstOrNull { it.rawValue == raw }
+        }
+    }
+}
+
 object OAuthFlow {
     const val callbackScheme = "peekdeliverytracker"
     const val callbackHost = "auth-callback"

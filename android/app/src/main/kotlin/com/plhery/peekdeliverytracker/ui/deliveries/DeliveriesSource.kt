@@ -33,6 +33,7 @@ import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.ImportChargesPreview
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.NativeRoute
+import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.OnTheWayRecord
 import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
@@ -1202,7 +1203,7 @@ class DeliveriesInbox(
     private val opened: () -> Unit = {},
     notifiedFriend: UUID? = null,
     notifiedLink: String? = null,
-    private val notificationOpened: (NativeRoute) -> Unit = {},
+    private val notificationOpened: (PushKind) -> Unit = {},
     add: AddLink? = null,
     private val repeated: (String) -> Boolean = { false },
     private val shortcutUsed: (String) -> Unit = {},
@@ -1331,11 +1332,12 @@ class DeliveriesInbox(
      * `userNotificationCenter(_:didReceive:)` (C-W15): the route of the notification opened (`NativeRoute
      * (remoteNotification:)`), held until it is taken, as it is when the window starts with it: a parcel opens on the
      * deliveries as a link's does ([parcel], `openParcel`), a friend waits to be revealed ([notifiedFriend]) and a link
-     * to be opened ([notifiedLink]). Each is counted as the iPhone counts it ([notificationOpened]).
+     * to be opened ([notifiedLink]). Each tap is counted here, by what the notification was about, before it is
+     * followed, the one that starts the app included ([notificationOpened]); one that names no kind isn't counted.
      */
     private fun notificationTapped(payload: Map<String, String>) {
+        PushKind(remoteNotification = payload)?.let(notificationOpened)
         val route = NativeRoute(remoteNotification = payload) ?: return
-        notificationOpened(route)
         when (route) {
             is NativeRoute.Parcel -> open(route.id)
             is NativeRoute.Friend -> notifiedFriendState.value = route.id
@@ -1369,7 +1371,7 @@ class DeliveriesInbox(
          * been read, and with it any owner key it carried. What another app shared comes from [sharedDrafts], which
          * takes it away, and [sharedDraftWaiting] says whether it waits. Each link followed is counted once ([opened]), and not again as the window is made again.
          * A notification opened is followed the same way, the window's own or one that comes after, its push's data
-         * forgotten once read, and counted once ([notificationOpened]). Add's text waits as the parcel does. A link
+         * forgotten once read, and counted once by its kind ([notificationOpened]). Add's text waits as the parcel does. A link
          * the app had just followed, in this window or another, is not followed again ([repeated]). A shortcut on the
          * app's icon that opened the window is reported used once ([shortcutUsed]).
          */
@@ -1380,7 +1382,7 @@ class DeliveriesInbox(
             parcelLink: (String) -> Boolean = { false },
             invitationLink: (String) -> Boolean = { false },
             opened: () -> Unit = {},
-            notificationOpened: (NativeRoute) -> Unit = {},
+            notificationOpened: (PushKind) -> Unit = {},
             repeated: (String) -> Boolean = { false },
             shortcutUsed: (String) -> Unit = {},
         ): DeliveriesInbox {

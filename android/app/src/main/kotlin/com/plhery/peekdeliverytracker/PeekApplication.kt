@@ -12,12 +12,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.work.Configuration
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
-import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.FriendInvitationLink
 import com.plhery.peekdeliverytracker.core.LinkDeliveries
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.Maintenance
-import com.plhery.peekdeliverytracker.core.NativeRoute
+import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.core.ServerChoice
@@ -82,8 +81,8 @@ open class PeekApplication : Application(), Configuration.Provider {
     /** The links the app was opened with before the stores were made, counted once they are ([linkOpened]). */
     private var waitingOpens = 0
 
-    /** The friends' notifications opened before the stores were made, counted once they are ([notificationOpened]). */
-    private var waitingNotificationOpens = 0
+    /** The kinds of the notifications opened before the stores were made, counted once they are ([notificationOpened]). */
+    private val waitingNotificationOpens = mutableListOf<PushKind>()
 
     /** The app in front or left, as the stores follow it: its windows', the share card's aside ([AppForeground]). */
     internal val foreground = AppForeground()
@@ -177,8 +176,8 @@ open class PeekApplication : Application(), Configuration.Provider {
             waitingInvitation = null
             repeat(waitingOpens) { container.linkOpened() }
             waitingOpens = 0
-            repeat(waitingNotificationOpens) { container.notificationOpened() }
-            waitingNotificationOpens = 0
+            waitingNotificationOpens.forEach(container::notificationOpened)
+            waitingNotificationOpens.clear()
             containerState.value = container
         }
     }
@@ -267,22 +266,12 @@ open class PeekApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * `notification-open` for a notification opened, as the iPhone counts it: a friend's always (`.didOpenFriendNotification`),
-     * once the stores are made if it comes before; a parcel's only when the deliveries are there to hear it, signed in, in
-     * the demo or following parcels on this phone (ParcelListView's `.onReceive`), so not at a cold start, whose list
-     * takes it as it appears; a link's as it opens ([com.plhery.peekdeliverytracker.ui.NotificationLinkEffects]). On
+     * `notification-open` for a notification opened, with what it was about, as the iPhone's `AppDelegate` counts it:
+     * every tap, once, the one that starts the app included, counted once the stores are made if it comes before. On
      * the main thread.
      */
-    fun notificationOpened(route: NativeRoute) {
+    fun notificationOpened(kind: PushKind) {
         val container = container.value
-        when (route) {
-            is NativeRoute.Friend -> if (container != null) container.notificationOpened() else waitingNotificationOpens++
-            is NativeRoute.Parcel -> if (container != null && container.session.state.listShown) container.notificationOpened()
-            else -> Unit
-        }
+        if (container != null) container.notificationOpened(kind) else waitingNotificationOpens += kind
     }
 }
-
-/** Whether the deliveries are what the session shows (ParcelListView): signed in, the demo, or this phone's own parcels. */
-private val AuthenticationState.listShown: Boolean
-    get() = this is AuthenticationState.SignedIn || this == AuthenticationState.Demo || this == AuthenticationState.Welcome

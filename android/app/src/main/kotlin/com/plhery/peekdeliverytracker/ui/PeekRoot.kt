@@ -322,8 +322,8 @@ internal fun PeekRoot(
 /**
  * RootView's `openLinkNotification()` (A-L10): the notification of a parcel followed through its link
  * ([DeliveriesInbox.notifiedLink]), taken once the session is read. Nobody signed in and the parcel followed on this
- * phone, it opens among this phone's parcels (`showDeviceParcels()`, `openParcel`), counted `notification-open` where
- * the deliveries were there to hear it; otherwise the link's sheet opens, counted `notification-open`.
+ * phone, it opens among this phone's parcels (`showDeviceParcels()`, `openParcel`); otherwise the link's sheet opens.
+ * The tap was counted where it arrived ([DeliveriesInbox]).
  */
 @Composable
 internal fun NotificationLinkEffects(links: ParcelLinkSource?, inbox: DeliveriesInbox?) {
@@ -334,11 +334,9 @@ internal fun NotificationLinkEffects(links: ParcelLinkSource?, inbox: Deliveries
             inbox.consumeNotifiedLink(link)
             val parcelId = if (state is AuthenticationState.SignedIn) null else links.followedHere(link)
             if (parcelId != null) {
-                if (state == AuthenticationState.Welcome || state == AuthenticationState.Demo) links.action("notification-open")
                 links.showDeviceParcels()
                 inbox.open(parcelId)
             } else {
-                links.action("notification-open")
                 links.links.open(ParcelLinkRoute(link))
             }
         }

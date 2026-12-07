@@ -148,8 +148,8 @@ are virtual names, never real URLs.
   `friend` for a friend's. The server puts the kind in each notification (`data.kind` for a
   browser, `push_kind` for a phone; [src/lib/pushKinds.ts](../src/lib/pushKinds.ts)). On the
   web the service worker marks the address it opens with it (`opened=push-<kind>`), and the
-  page counts the tap and drops the mark. The iPhone counts it where every tap arrives
-  (`AppDelegate`), the one that starts the app included. The test notification has no kind
+  page counts the tap and drops the mark. The iPhone (`AppDelegate`) and Android (the window's
+  inbox) count it where every tap arrives, the one that starts the app included. The test notification has no kind
   and counts nothing. The usage dashboard's "Notifications opened" row sets the taps beside the
   notifications sent ([OBSERVABILITY.md](OBSERVABILITY.md)).
 
@@ -199,8 +199,6 @@ Gaps:
 - `parcel-link-keep` counts requests, not parcels: one keeps the parcel on its page, one
   brings a device's parcels along after sign-in, which the iPhone does on its own.
 - Installing the web app isn't counted; later events just carry `platform=pwa`.
-- Android counts `notification-open` with no kind, and only where the deliveries or a link's
-  sheet hear the tap: a tap that starts the app isn't counted.
 
 Downloads of the iPhone app are App Store Connect's to count, not Umami's. Each link to the
 App Store carries a campaign token (`ct`) naming its place on the site, listed in

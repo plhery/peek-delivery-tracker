@@ -65640,6 +65640,22 @@
     ]
   },
   {
+    "input": "6165957",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
+    "input": "6177728",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
     "input": "618145969064",
     "carrier": "unknown",
     "confidence": "low",
@@ -72325,6 +72341,15 @@
     ]
   },
   {
+    "input": "713775188",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog"
+    ]
+  },
+  {
     "input": "71445621",
     "carrier": "unknown",
     "confidence": "low",
@@ -72548,6 +72573,12 @@
       "geniki-taxydromiki",
       "packeta"
     ]
+  },
+  {
+    "input": "72184",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "722-8085-2453",
@@ -78628,6 +78659,12 @@
     ]
   },
   {
+    "input": "83168",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "8317584424",
     "carrier": "unknown",
     "confidence": "low",
@@ -80117,6 +80154,33 @@
       "gls-de",
       "gls-ch",
       "postlogistics"
+    ]
+  },
+  {
+    "input": "870450257844",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fedex",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "preferred": [
+      "fedex"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -92341,6 +92405,12 @@
     ]
   },
   {
+    "input": "BM889493738484",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "BN55100094737324",
     "carrier": "benniao-express",
     "confidence": "high",
@@ -97349,6 +97419,12 @@
     "asked": [
       "gls-it"
     ]
+  },
+  {
+    "input": "D3920200507094921617",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "D420007390000048510001",
@@ -112752,6 +112828,21 @@
     "candidates": []
   },
   {
+    "input": "MY-2604-000109",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
+    ],
+    "asked": [
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
+    ]
+  },
+  {
     "input": "MY10002706",
     "carrier": "unknown",
     "confidence": "low",
@@ -125776,6 +125867,12 @@
   },
   {
     "input": "UAE9TB6GB",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "UAFQRMZKB",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []

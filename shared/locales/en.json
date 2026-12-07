@@ -408,7 +408,7 @@
   "landing.pill.ai": "AI-ready",
   "landing.moves.peekAi": "Peek AI estimates the hour",
   "landing.ai.title": "When will it really arrive?",
-  "landing.ai.body": "Carriers give a date, or none. {{peekAi}} adds Peek’s own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.",
+  "landing.ai.body": "Carriers give a date, or none. {{peekAi}} adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.",
   "landing.ai.right": "Right at least 8 times in 10",
   "landing.ai.learned": "Learned from the parcels Peek has followed",
   "landing.reviews.title": "Is it any good?",

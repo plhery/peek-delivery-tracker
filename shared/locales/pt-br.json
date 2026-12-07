@@ -408,7 +408,7 @@
   "landing.pill.ai": "Pronto para IA",
   "landing.moves.peekAi": "O Peek IA estima o horário",
   "landing.ai.title": "Quando chega de verdade?",
-  "landing.ai.body": "As transportadoras dão uma data, ou nenhuma. O {{peekAi}} adiciona uma estimativa do próprio Peek quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega.",
+  "landing.ai.body": "As transportadoras dão uma data, ou nenhuma. O {{peekAi}} adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega.",
   "landing.ai.right": "Acerta pelo menos 8 em cada 10 vezes",
   "landing.ai.learned": "Aprendido com as encomendas que o Peek acompanhou",
   "landing.reviews.title": "É bom mesmo?",

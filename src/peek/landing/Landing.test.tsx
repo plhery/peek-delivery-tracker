@@ -82,7 +82,7 @@ describe('Landing', () => {
     vi.useFakeTimers({ now: new Date(2026, 2, 10, 9), toFake: ['Date'] });
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({}) });
     const estimate = screen.getByRole('region', { name: 'When will it really arrive?' });
-    expect(estimate).toHaveTextContent('Carriers give a date, or none. Peek AI adds Peek’s own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.');
+    expect(estimate).toHaveTextContent('Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.');
     expect(within(estimate).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Right at least 8 times in 10', 'Learned from the parcels Peek has followed']);
     expect(within(estimate).getByRole('link', { name: 'About Peek AI' })).toHaveAttribute('href', expect.stringMatching(/^\/guides\/[a-z-]+$/));
     // An hour, a day sooner than the carrier's, and a day that will not happen: the words above say what they show.

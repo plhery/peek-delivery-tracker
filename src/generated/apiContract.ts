@@ -315,6 +315,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^JMX\\d{12}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^HRBC\\d{10}$",
         "confidence": "low"
       },
@@ -123156,6 +123160,43 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://106.55.233.167:8082/trackIndex.htm"
+  },
+  "purolator-international": {
+    "displayName": "Purolator International",
+    "aliases": [
+      "Purolator International Inc."
+    ],
+    "countries": [
+      "US",
+      "CA"
+    ],
+    "color": "#da291c",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "purolator-international"
+    },
+    "trackingUrlTemplate": "https://purolator.ts2000.net/Login/QuickTrack/?iframe=1&SearchOn=Multi&SearchFor={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "purolator.ts2000.net"
+        ],
+        "params": [
+          "SearchFor",
+          "searchFor"
+        ]
+      },
+      {
+        "domains": [
+          "purolator.ts2000.net"
+        ],
+        "path": "^/[Ll]ogin/[Qq]uick[Tt]rack/([A-Za-z0-9-]{6,40})/\\d/?$"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.purolatorinternational.com/track-shipment/"
   }
 } as const;
 
@@ -127106,7 +127147,8 @@ export const CARRIER_IDS = [
   "yes-speed",
   "jingshengxin",
   "doordash",
-  "ysd-post"
+  "ysd-post",
+  "purolator-international"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

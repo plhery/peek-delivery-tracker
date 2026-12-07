@@ -46,10 +46,15 @@ tablet. On Android that value is the boolean `sdt.debug.storeScreenshots` in the
 `shared_prefs/user_defaults.xml`, written through `adb shell run-as`; SystemUI's demo mode tidies
 the status bar.
 
-Play takes only 9:16 and 16:9 screenshots, so size the emulator's screen to them with `adb shell wm
-size` and `wm density`: the phone at 1080 × 1920, the 7" tablet at 1440 × 2560 (density 384) and
-the 10" tablet at 2560 × 1440 (density 320). The translations show the default language's
-screenshots unless they have their own.
+The phone's are store frames, as on the App Store: eight for each language, 1080 × 1920, each a
+headline in that language above the app's screen. The English (United States) frames say “package”
+where the English (United Kingdom) ones say “parcel”. The lock screen with its notifications is
+drawn, since the demo sends none. The tablets' are the screens alone.
+
+Play takes only 9:16 and 16:9 screenshots, and eight for a device at most, so size the emulator's
+screen to them with `adb shell wm size` and `wm density`: the phone at 1080 × 1920, the 7" tablet at
+1440 × 2560 (density 384) and the 10" tablet at 2560 × 1440 (density 320). The translations show the
+default language's screenshots unless they have their own.
 
 ## Closed test
 

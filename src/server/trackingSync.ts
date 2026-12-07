@@ -2763,7 +2763,7 @@ export class TrackingSyncService {
       if (context.signal?.reason instanceof WorkerShutdown) await audit.interrupt();
       // A deletion or carrier change that the lease renewal noticed before the check's next write
       // ends it as that write would have, so its attempt is not left running.
-      else if (await this.withdrawn(context)) await audit.finish({ outcome: 'superseded' });
+      else if (await this.withdrawn(context, String(parcel.id))) await audit.finish({ outcome: 'superseded' });
       throw error;
     }
   }
@@ -2792,10 +2792,10 @@ export class TrackingSyncService {
     }
   }
 
-  /** Whether the check stopped because a deletion or a carrier change took its job. */
-  private async withdrawn(context: SyncRunContext): Promise<boolean> {
+  /** Whether the check stopped because a deletion, a carrier change or a link to another parcel took its job. */
+  private async withdrawn(context: SyncRunContext, packageId: string): Promise<boolean> {
     if (!(context.signal?.reason instanceof SyncJobLeaseLost) || !context.lease) return false;
-    return await this.client.syncJobWithdrawn(context.lease.jobId).catch(() => false);
+    return await this.client.syncJobWithdrawn(context.lease.jobId, packageId).catch(() => false);
   }
 
   /** One parcel's check, from choosing its carrier to the end of its audit. */

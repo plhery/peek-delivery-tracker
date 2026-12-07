@@ -196,6 +196,17 @@ describe('the audit of a check whose parcel was deleted', () => {
       expect.objectContaining({ component: 'tracking-sync-audit', operation: 'start_attempt' }));
   });
 
+  it('is skipped without a report when linking the parcel as an earlier leg moved its job before it started', async () => {
+    const { audit: attempt, client, start, logged, report, events } = audit({ trigger: 'refresh', jobId: 'job', lease: { jobId: 'job', workerId: 'worker' } });
+    start.mockRejectedValue(new SyncJobLeaseLost());
+    const withdrawn = vi.spyOn(client, 'syncJobWithdrawn').mockResolvedValue(true);
+    await attempt.start();
+    expect(withdrawn).toHaveBeenCalledExactlyOnceWith('job', 'parcel');
+    expect(logged).toHaveBeenCalledWith('tracking_sync_audit_skipped', expect.objectContaining({ operation: 'start_attempt' }));
+    expect(events()).not.toContain('tracking_sync_audit_write_failed');
+    expect(report).not.toHaveBeenCalled();
+  });
+
   it('ends the check as superseded, with nothing reported', async () => {
     const { report, events } = monitor();
     const lease = { jobId: 'job', workerId: 'worker' };
@@ -245,7 +256,7 @@ describe('the audit of a check whose parcel was deleted', () => {
     const { report } = monitor();
     const { client, check } = renewalLost(true);
     await expect(check).rejects.toBeInstanceOf(SyncJobLeaseLost);
-    expect(client.syncJobWithdrawn).toHaveBeenCalledExactlyOnceWith('job');
+    expect(client.syncJobWithdrawn).toHaveBeenCalledExactlyOnceWith('job', 'parcel');
     expect(client.completeSyncAttempt).toHaveBeenCalledExactlyOnceWith(
       expect.any(String), expect.objectContaining({ outcome: 'superseded' }), expect.any(Array),
     );
@@ -267,7 +278,7 @@ describe('the job lease client', () => {
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce([]);
     await expect(client.syncJobWithdrawn('job-1')).resolves.toBe(true);
     expect(request).toHaveBeenCalledExactlyOnceWith(
-      '/rest/v1/sync_jobs?select=state%2Clast_error&id=eq.job-1&limit=1', { timeoutMs: 3_000 },
+      '/rest/v1/sync_jobs?select=state%2Clast_error%2Cpackage_id&id=eq.job-1&limit=1', { timeoutMs: 3_000 },
     );
     request.mockResolvedValueOnce([{ state: 'failed', last_error: 'Superseded because the package carrier changed.' }]);
     await expect(client.syncJobWithdrawn('job-1')).resolves.toBe(true);
@@ -280,6 +291,22 @@ describe('the job lease client', () => {
     ]) {
       request.mockResolvedValueOnce([job]);
       await expect(client.syncJobWithdrawn('job-1')).resolves.toBe(false);
+    }
+  });
+
+  it('reads a job as withdrawn when linking its parcel as an earlier leg moved it to the delivery', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request');
+    request.mockResolvedValueOnce([{ state: 'running', last_error: null, package_id: 'delivery' }]);
+    await expect(client.syncJobWithdrawn('job-1', 'leg')).resolves.toBe(true);
+    // Still its parcel's, a scheduled run's (no parcel), or asked without the parcel: its lease went otherwise.
+    for (const [job, packageId] of [
+      [{ state: 'running', last_error: null, package_id: 'leg' }, 'leg'],
+      [{ state: 'running', last_error: null, package_id: null }, 'leg'],
+      [{ state: 'running', last_error: null, package_id: 'delivery' }, undefined],
+    ] as const) {
+      request.mockResolvedValueOnce([job]);
+      await expect(client.syncJobWithdrawn('job-1', packageId)).resolves.toBe(false);
     }
   });
 

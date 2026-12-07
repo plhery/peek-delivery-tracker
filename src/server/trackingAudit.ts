@@ -704,11 +704,11 @@ export class TrackingSyncAudit {
     }
   }
 
-  /** Whether a write lost its job's lease because the job was withdrawn: deleted with its parcel, or superseded. */
+  /** Whether a write lost its job's lease because the job was withdrawn: deleted with its parcel, superseded, or moved to another. */
   private async withdrawn(error: unknown): Promise<boolean> {
     if (!(error instanceof SyncJobLeaseLost) || !this.context.lease) return false;
     try {
-      return await this.client.syncJobWithdrawn(this.context.lease.jobId);
+      return await this.client.syncJobWithdrawn(this.context.lease.jobId, this.packageId);
     } catch {
       return false;
     }

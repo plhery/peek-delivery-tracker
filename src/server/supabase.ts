@@ -2987,13 +2987,15 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * Whether a job was taken from its worker on purpose: its row went with its
-   * parcel or account, or a carrier change ended it as superseded. A lease that
-   * expired, or that another worker took, is not withdrawn.
+   * parcel or account, a carrier change ended it as superseded, or linking the
+   * parcel (`packageId`) as a delivery's earlier leg moved it to that delivery.
+   * A lease that expired, or that another worker took, is not withdrawn.
    */
-  async syncJobWithdrawn(jobId: string): Promise<boolean> {
-    const params = query({ select: 'state,last_error', id: `eq.${jobId}`, limit: '1' });
+  async syncJobWithdrawn(jobId: string, packageId?: string): Promise<boolean> {
+    const params = query({ select: 'state,last_error,package_id', id: `eq.${jobId}`, limit: '1' });
     const job = rows(await this.request(`/rest/v1/sync_jobs?${params}`, { timeoutMs: 3_000 }))[0];
     if (!job) return true;
+    if (packageId !== undefined && typeof job.package_id === 'string' && job.package_id !== packageId) return true;
     return job.state === 'failed' && typeof job.last_error === 'string' && job.last_error.startsWith('Superseded');
   }
 

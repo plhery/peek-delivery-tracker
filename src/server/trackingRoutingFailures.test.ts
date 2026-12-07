@@ -367,3 +367,69 @@ it.each([
   expect(failures.jrt).toBeUndefined();
   expect(failures.dhl).toEqual(kept ? dhl : undefined);
 });
+
+describe('the first missed check of a parcel nothing has answered for over 3 h', () => {
+  // Four hours before the checks below, at 11:00.
+  const old = '2026-09-10T07:00:00.000Z';
+  const answer = { result: { status: 'in_transit', current_stage: 'in_transit' },
+    sourceCarrierId: 'la-poste', swissPostReady: null, handoffFallbackErrorType: null };
+  const at = (routing: JsonObject) => Date.parse(String(routing.next_check_at));
+
+  it('brings the next check forward, within the hour, and shows no chip when that check answers', async () => {
+    const run = setup();
+    const first = await missed(run.router(), parcel({ last_success_at: old, slot_minute: 40 }), true);
+    expect(first).toMatchObject({ stale: false, attempted: 4, routing: { consecutive_failures: 1, early_recheck: true, slot_minute: 40 } });
+    const wait = at(first.routing) - Date.parse('2026-09-10T11:00:00Z');
+    expect(wait).toBeGreaterThan(0);
+    expect(wait).toBeLessThanOrEqual(HOUR);
+    run.advance(wait);
+    run.direct.mockResolvedValue(answer);
+    const { result } = await run.router().fetch(parcel(first.routing), true);
+    expect(result.routing).toMatchObject({ consecutive_failures: 0, slot_minute: 40 });
+    expect(result.routing).not.toHaveProperty('early_recheck');
+  });
+
+  it('shows the chip when that check fails too, and brings no later check forward', async () => {
+    const run = setup();
+    const first = await missed(run.router(), parcel({ last_success_at: old }), true);
+    run.advance(at(first.routing) - Date.parse('2026-09-10T11:00:00Z'));
+    const second = await missed(run.router(), parcel({ ...first.routing, failures: {} }), true);
+    expect(second).toMatchObject({ stale: true, routing: { consecutive_failures: 2 } });
+    expect(second.routing).not.toHaveProperty('early_recheck');
+    run.advance(3 * HOUR);
+    const third = await missed(run.router(), parcel({ ...second.routing, failures: {} }), true);
+    expect(third).toMatchObject({ stale: true, routing: { consecutive_failures: 3 } });
+    expect(third.routing).not.toHaveProperty('early_recheck');
+  });
+
+  it.each([
+    ['answered within 3 h', { last_success_at: '2026-09-10T09:00:00.000Z' }],
+    ['never answered', { last_success_at: undefined }],
+    ['already missing checks', { last_success_at: old, consecutive_failures: 1 }],
+  ])('leaves a parcel %s to its cadence', async (_, routing: JsonObject) => {
+    const run = setup();
+    const snapshot = parcel(routing);
+    if (routing.last_success_at === undefined) snapshot.sync_status = 'waiting';
+    const missedCheck = await missed(run.router(), snapshot, true);
+    expect(missedCheck.routing).not.toHaveProperty('early_recheck');
+  });
+
+  it('waits for the earliest turn a source is free when every source waits past the next check', async () => {
+    const run = setup();
+    // The providers are free at 11:40, La Poste at 11:50: the check waits for La Poste rather than ask a provider alone.
+    run.direct.mockRejectedValue(new RateLimitedError('La Poste', 50 * 60_000, 'Too many requests'));
+    run.universal.mockRejectedValue(new RateLimitedError('Provider', 40 * 60_000, 'Too many requests'));
+    const held = await missed(run.router(), parcel({ last_success_at: old }), true);
+    expect(held).toMatchObject({ stale: false, routing: { consecutive_failures: 1, early_recheck: true,
+      next_check_at: '2026-09-10T11:40:00.000Z', quiet_until: '2026-09-10T11:50:00.000Z' } });
+  });
+
+  it('shows the chip at once when no source is free within the hour', async () => {
+    const run = setup();
+    run.direct.mockRejectedValue(new RateLimitedError('La Poste', 3 * HOUR, 'Too many requests'));
+    run.universal.mockRejectedValue(new RateLimitedError('Provider', 3 * HOUR, 'Too many requests'));
+    const held = await missed(run.router(), parcel({ last_success_at: old }), true);
+    expect(held).toMatchObject({ stale: true, routing: { consecutive_failures: 1, quiet_until: '2026-09-10T14:00:00.000Z' } });
+    expect(held.routing).not.toHaveProperty('early_recheck');
+  });
+});

@@ -180,6 +180,13 @@ export interface RoutingState extends JsonObject {
    * (`next_check_at`), not after its carrier's interval, until a check runs from that turn on.
    */
   paced_turn?: true;
+  /**
+   * The check that started the parcel's streak of missed checks came over 3 h after its last answer: it is due again
+   * at `next_check_at` (scheduled checks wait for `quiet_until` too), whatever its cadence, rather than show
+   * "updated" over the missed check for hours. Once per streak: the next check clears it, and shows the stale chip
+   * if it fails too (`defer`). Its carrier's interval still counts, and `slot_minute` stays.
+   */
+  early_recheck?: true;
   /** A carrier that knows the number but cannot track it without the user's input. */
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
@@ -379,7 +386,8 @@ export function routingState(parcel: JsonObject): RoutingState {
     discovery_cursor: Number.isSafeInteger(state.discovery_cursor) ? state.discovery_cursor! : 0,
     consecutive_failures: !changed && Number.isSafeInteger(state.consecutive_failures) && state.consecutive_failures! > 0
       ? Math.min(20, state.consecutive_failures!) : 0,
-    ...(changed ? { direct_retry_at: undefined, next_check_at: undefined, browser_check: undefined, paced_turn: undefined } : {}),
+    ...(changed ? { direct_retry_at: undefined, next_check_at: undefined, browser_check: undefined, paced_turn: undefined,
+      early_recheck: undefined } : {}),
     // Migration compatibility: an ok fetch is a success; failed attempts are not.
     last_success_at: typeof state.last_success_at === 'string' ? state.last_success_at
       : parcel.sync_status === 'ok' && typeof parcel.last_synced_at === 'string' ? parcel.last_synced_at : undefined,
@@ -402,6 +410,8 @@ export function clearConfirmation(routing: JsonObject): void {
 
 /** How recent the last successful check is while it still stands for the parcel's progress, around the clock. */
 export const FRESHNESS_WINDOW_MS = HOUR;
+/** How old the last answer is when a parcel's first missed check brings its next check forward (`early_recheck`). */
+const EARLY_RECHECK_AFTER_MS = 3 * HOUR;
 
 /** An account's parcel: lookups without an account have no owner (`one_off`), and every account's parcel has one. */
 export function accountParcel(parcel: JsonObject): boolean {
@@ -1022,6 +1032,7 @@ export class TrackingRouter {
     delete state.carrier_named_at;
     delete state.quiet_until;
     delete state.paced_turn;
+    delete state.early_recheck;
     // A carrier whose minimum interval has passed may be asked again: its ask is forgotten.
     const pacedAsks = Object.entries(isRecord(state.paced_asks) ? state.paced_asks : {})
       .filter(([carrier, at]) => millis(at) + minimumInterval(carrier) > now().getTime());
@@ -1296,6 +1307,7 @@ export class TrackingRouter {
       // streak. Count this check once even if a later rate limit deferred it.
       state.consecutive_failures = withoutProgress && !directCarrier(declared)
         ? Math.min(20, previousFailures + 1) : 0;
+      delete state.early_recheck;
       // A future-dated scan must not make every later real update look older.
       const eventTime = Math.min(now().getTime(), Math.max(latest(value), value.earlierResult && !value.earlierFollowUp
         ? latestResultTime(value.earlierResult, value.earlierCarrierId ?? value.sourceCarrierId) : 0));
@@ -1442,9 +1454,21 @@ export class TrackingRouter {
     const attempted = () => attemptedDirect.size - pacedDirect.size - probeContacts + attempts;
     const defer = (stale = !recent(), awaitsCarrier = false): never => {
       const contacts = attempted();
+      const first = contacts > 0 && state.consecutive_failures === 0;
       // A cooldown-only check supplies no new evidence of failure.
       if (contacts > 0) state.consecutive_failures = Math.min(20, state.consecutive_failures + 1);
-      throw new RoutingDeferred(state, stale && state.consecutive_failures >= 2, contacts, awaitsCarrier);
+      let shown = stale && state.consecutive_failures >= 2;
+      // The first missed check of a parcel nothing has answered for over 3 h brings the next one forward, to when a
+      // source is free, rather than leave it to the parcel's cadence (3 to 6 h on); the chip shows if that check
+      // fails too. A source free only more than an hour on shows it at once.
+      const since = millis(state.last_success_at);
+      if (stale && first && since > 0 && now().getTime() - since > EARLY_RECHECK_AFTER_MS) {
+        const free = Math.max(millis(state.next_check_at), millis(state.quiet_until));
+        if (free - now().getTime() > HOUR) shown = true;
+        else if (free > now().getTime()) state.early_recheck = true;
+      }
+      if (shown) delete state.early_recheck;
+      throw new RoutingDeferred(state, shown, contacts, awaitsCarrier);
     };
     // A candidate whose newest scan is older than the parcel's newest is no
     // fresher source, unless the provider's copies of the candidate's own

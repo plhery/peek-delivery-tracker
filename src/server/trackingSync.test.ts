@@ -4916,6 +4916,31 @@ describe('TrackingSyncService', () => {
     await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
+  it.each([
+    // A check at 10:20, four hours after the last answer, found every source failing: its next check comes at 10:40, when
+    // a source is free, rather than when the parcel's hour opens again at :20.
+    { routing: { early_recheck: true }, last: '10:20:15', time: '10:35:00', checked: 0 },
+    { routing: { early_recheck: true }, last: '10:20:15', time: '10:40:00', checked: 1 },
+    { routing: {}, last: '10:20:15', time: '10:40:00', checked: 0 },
+    // A check ran since, a refresh by hand: the parcel keeps its cadence.
+    { routing: { early_recheck: true }, last: '10:41:15', time: '10:45:00', checked: 0 },
+    // Every source a scheduled check may ask waits its turn until 10:55: the check waits for it.
+    { routing: { early_recheck: true, quiet_until: '2026-09-09T10:55:00.000Z' }, last: '10:20:15', time: '10:40:00', checked: 0 },
+    { routing: { early_recheck: true, quiet_until: '2026-09-09T10:55:00.000Z' }, last: '10:20:15', time: '10:55:00', checked: 1 },
+    // The carrier's own interval, 30 minutes for AliExpress, still counts from the missed check.
+    { carrier: 'aliexpress', routing: { early_recheck: true }, last: '10:20:15', time: '10:40:00', checked: 0 },
+    { carrier: 'aliexpress', routing: { early_recheck: true }, last: '10:20:15', time: '10:46:00', checked: 1 },
+  ])('brings the check after a first missed one forward: $checked checks at $time', async ({ carrier = 'swiss-post', routing, last, time, checked }) => {
+    const client = fakeClient([{ id: 'missed', user_id: 'a', carrier, current_stage: 'in_transit', tracking_number: 'TEST1234',
+      last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok',
+      carrier_data: { routing: { version: 1, configured_carrier: carrier, rules: catalogRules(), last_success_at: '2026-09-09T06:20:00.000Z',
+        consecutive_failures: 1, next_check_at: '2026-09-09T10:40:00.000Z', slot_minute: 20, ...routing } } }]);
+    client.listWaitingPackages.mockResolvedValue(new Map([['missed', 'alert']]));
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
+  });
+
   // The longest due first: the lookup someone opened since 00:05, the account's parcel with an alert on
   // since 00:48, and the lookup nobody opened since 05:48.
   it.each([
@@ -9647,6 +9672,23 @@ describe('TrackingSyncService', () => {
     expect(client.recordTrackingHealth).toHaveBeenLastCalledWith(expect.any(String), 'stale',
       expect.arrayContaining([expect.objectContaining({ kind: 'refresh', healthy: false,
         details: { error_type: 'RoutingDeferredError', provider_failures: expect.stringContaining('dhl:transport') } })]));
+  });
+
+  it('records the first missed check four hours after the last answer as bringing the next check forward, with no chip', async () => {
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const adapter = { fetch: vi.fn().mockRejectedValue(new UpstreamHttpError('DHL', 502)),
+      fetchUniversal: vi.fn().mockRejectedValue(new Error('provider down')) };
+    const parcel = { id: 'missed', carrier: 'dhl', tracking_number: 'TEST1234', current_stage: 'in_transit', sync_status: 'ok',
+      carrier_data: { routing: { version: 1, configured_carrier: 'dhl', consecutive_failures: 0, last_success_at: '2026-09-10T08:00:00.000Z' } } };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-09-10T12:00:00Z'));
+    await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ errors: 0 });
+    expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ sync_status: 'ok', sync_error: null,
+      carrier_data: { routing: { consecutive_failures: 1, early_recheck: true } } });
+    expect(client.completeSyncAttempt).toHaveBeenCalledWith(expect.any(String), expect.anything(),
+      expect.arrayContaining([expect.objectContaining({ step: 'fetch', status: 'failed', details: expect.objectContaining({ early_recheck: true }) })]));
   });
 
   it('preserves progressed shipment data when a carrier later reports not found', async () => {

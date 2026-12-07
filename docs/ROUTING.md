@@ -299,7 +299,11 @@ delivery, for one a provider answers for, and when the carrier's answer cannot b
 
 When every source fails, the parcel keeps its last progress. The error chip appears only
 after two consecutive checks fail and the last successful check
-is at least 1 h old. An answer with progress, or one for a parcel
+is at least 1 h old. A first failed check more than 3 h after the last answer brings the next check forward, whatever
+the parcel's cadence, so the parcel does not show "updated" over the missed check for hours: it is due when a source is
+free (the next check time, or the earliest turn when every source waits, below), once per streak
+(`routing.early_recheck`), its carrier's interval still counting and its hour keeping its minute. If that check fails
+too, the chip appears. When no source is free within the hour, the chip appears at the first failed check. An answer with progress, or one for a parcel
 awaiting its first movement, resets the streak. Thin answers for a universal-only parcel
 count as missed checks and keep the time of the last successful check. Checks that only
 wait for cooldowns leave it unchanged. Provider failures remain in the audit and health

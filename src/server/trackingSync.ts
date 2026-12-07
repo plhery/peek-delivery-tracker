@@ -471,7 +471,8 @@ function sharedAnswers(checks: ParcelLookups | undefined): JsonObject {
 
 /** Which tiers a deferred lookup gave up on, as provider ids and failure kinds only. */
 function deferredFetchDetails(error: RoutingDeferred): JsonObject {
-  return { providers_attempted: error.attempted, provider_failures: providerFailureSummary(error.routing.failures) ?? '' };
+  return { providers_attempted: error.attempted, provider_failures: providerFailureSummary(error.routing.failures) ?? '',
+    ...(error.routing.early_recheck ? { early_recheck: true } : {}) };
 }
 
 export function isTrackingSyncDue(parcel: JsonObject, now: Date): boolean {
@@ -568,6 +569,16 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
 function awaitsPacedTurn(parcel: JsonObject): boolean {
   const routing = routingState(parcel);
   return routing.paced_turn === true && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
+}
+
+/**
+ * Whether the parcel's first missed check, over 3 h after its last answer, brought its next one forward to
+ * `next_check_at` (`early_recheck`) and none has run since: a scheduled check is due then, whatever its cadence. Unlike
+ * a paced turn, the check asked someone, so its carrier's interval still counts (trackingSyncDueAt).
+ */
+function awaitsEarlyRecheck(parcel: JsonObject): boolean {
+  const routing = routingState(parcel);
+  return routing.early_recheck === true && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
 }
 
 /** Whether the first carrier error in the chain is an inconclusive answer, such as a national post's miss. */
@@ -897,7 +908,7 @@ function scheduledSyncDue(
   // Every source a scheduled check may ask still waits its turn: it would ask nobody. Opening one of
   // the parcel's links still checks it as before.
   if (!opened && quietUntil(parcel) > now.getTime()) return false;
-  if (awaitsPacedTurn(parcel)) return true;
+  if (awaitsPacedTurn(parcel) || awaitsEarlyRecheck(parcel)) return true;
   const unseen = unseenFor(parcel, now);
   if (oneOff && unseen !== null && (unfollowed || unseen >= UNSEEN_HOURLY_MS)) {
     // A carrier recognition asked gave no answer (its outage): a lookup someone follows is checked at that
@@ -3026,7 +3037,10 @@ export class TrackingSyncService {
             || (failures.length > 0 && failures.every((failure) => ['not_found', 'no_history', 'input_required'].includes(failure.kind))));
         if (!hasProgress && (isUnannouncedTrackingError(error) || routingUnannounced)) {
           // A carrier saying the label has no scans is an answer, not a missed check.
-          if (error instanceof RoutingDeferred) error.routing.consecutive_failures = 0;
+          if (error instanceof RoutingDeferred) {
+            error.routing.consecutive_failures = 0;
+            delete error.routing.early_recheck;
+          }
           // A parcel with nothing yet whose own carrier, asked directly, still does not know the number two days after it
           // first said so asks its owner to check the number or the carrier; a check that could not ask the carrier keeps
           // that. Any answer clears it.

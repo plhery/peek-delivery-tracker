@@ -139,7 +139,8 @@ All tables and views here are service-role only.
 - `tracking_sync_steps`: `selected`, `fetch`, `normalize`, `persist_events`,
   `persist_package`, `complete`, each with status and duration. `selected` has
   `earlier_parcel_rows` when the check deleted the stored rows of a reused number's earlier
-  parcel first ([ROUTING.md](ROUTING.md)). `persist_events` has
+  parcel first ([ROUTING.md](ROUTING.md)). A failed `fetch` has `early_recheck` when it brought the parcel's
+  next check forward ([ROUTING.md](ROUTING.md)). `persist_events` has
   `events_persisted`, the rows written, `events_new`, and `copies_absorbed`, the universal
   copies of the carrier's scans it deleted. `persist_package` has `selected_stage` and
   `saved_stage`, the stage the parcel keeps, and `stage_held` when the two differ:

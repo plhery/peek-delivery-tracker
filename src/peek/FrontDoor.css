@@ -7,6 +7,8 @@
 .door-github svg { width: 15px; height: 15px; }
 .door-signin { flex-shrink: 0; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 550; line-height: 1.35; white-space: nowrap; transition: scale .18s var(--spring); }
 .door-signin:active:not(:disabled) { scale: .96; }
+/* Until the page's script has run it does nothing, and is greyed like the field's buttons. */
+.door-signin:disabled { opacity: .48; }
 /* A visitor's settings, kept in this browser (GuestSettings). */
 .door-settings { margin-inline: -8px; color: var(--ink-soft); }
 .door-settings svg { width: 20px; height: 20px; }
@@ -77,6 +79,8 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-field__check svg { width: 18px; height: 18px; stroke-width: 2; }
 .door-paste { align-self: center; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 12px; border-radius: 12px; background: var(--control); font-size: 13px; font-weight: 550; transition: scale .18s var(--spring); }
 .door-paste:active:not(:disabled) { scale: .96; }
+/* Greyed, like Track, until the page's script has run. */
+.door-paste:disabled { opacity: .48; }
 .door-paste svg { width: 16px; height: 16px; }
 .door-action { flex-shrink: 0; display: flex; }
 .door-action .button { min-height: 60px; padding: 0 30px; font-size: 15px; white-space: nowrap; }

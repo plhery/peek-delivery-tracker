@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDetectionRequest
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheckOutcome
@@ -698,6 +699,28 @@ data class ParcelAddition(
 
     /** The phone digits `save()` sends: only while the carrier asks for them, and none when empty. */
     val sentPhoneDigits: String? get() = phoneDigitsRequirement?.normalizedValue(phoneDigits)?.nonEmpty
+
+    /**
+     * Who named the carrier `save()` sends ([sentCarrier]), kept only to count how often Peek does, as the web's Add
+     * (src/components/AddParcelSheet.tsx): the check of the carriers (`recognized`), the number's shape (`format`) or the
+     * reader (`reader`); `none` for a parcel added without a carrier. A carrier the check found that the reader then
+     * picked is the check's, a suggested carrier is the check's when its answer suggested it, and an Amazon number is the
+     * check's once it confirmed Amazon Shipping.
+     */
+    val carrierFrom: CreatePackageRequestCarrierFrom
+        get() {
+            val added = sentCarrier
+            if (added == CarrierId.Unknown) return CreatePackageRequestCarrierFrom.None
+            if (amazonNumber) return if (shippingConfirmed) CreatePackageRequestCarrierFrom.Recognized else CreatePackageRequestCarrierFrom.Format
+            suggestedCarrier?.takeIf { it == added }?.let { carrier ->
+                val asked = carrier == postcodeSuggested || carrier == suggested(CarrierDetectionInputSuggestedField.PhoneDigits)
+                return if (asked) CreatePackageRequestCarrierFrom.Recognized else CreatePackageRequestCarrierFrom.Format
+            }
+            val found = (recognitionStatus as? CarrierRecognition.Status.Recognized)?.carrier
+            val picked = carrierOverride
+                ?: return if (found == null) CreatePackageRequestCarrierFrom.Format else CreatePackageRequestCarrierFrom.Recognized
+            return if (found == picked) CreatePackageRequestCarrierFrom.Recognized else CreatePackageRequestCarrierFrom.Reader
+        }
 
     /** The last postcode given that fits the field, this carrier's first (`previousPostcode(for:requirement:)`). */
     fun previousPostcode(requirement: CarrierRequirement, given: List<GivenPostcode>): String? =

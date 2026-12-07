@@ -49,6 +49,7 @@ import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationStage
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
@@ -510,6 +511,9 @@ class FakeDeliveries(
     /** What each addition sent. */
     val additions = mutableListOf<AdditionRequest>()
 
+    /** Who named the carrier of each of [additions], in turn: counted only, so kept apart from what is added. */
+    val carriersFrom = mutableListOf<CreatePackageRequestCarrierFrom?>()
+
     /** What `detectCarrier` answers for each number, until `detecting` lets it go; a number without one fails. */
     val detections = mutableMapOf<String, CarrierDetectionResponse>()
 
@@ -534,11 +538,13 @@ class FakeDeliveries(
         phoneDigits: String?,
         lookupCountry: String?,
         order: UUID?,
+        carrierFrom: CreatePackageRequestCarrierFrom?,
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
         additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order)
+        carriersFrom += carrierFrom
         if (order != null) parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order }
         val parcel = Parcel(
             id = addedId ?: UUID.randomUUID(), trackingNumber = CarrierCatalog.normalize(trackingNumber), label = label.trim(),

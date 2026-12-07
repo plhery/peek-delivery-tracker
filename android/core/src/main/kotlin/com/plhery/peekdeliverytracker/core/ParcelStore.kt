@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
@@ -889,6 +890,7 @@ class ParcelStore(
     /**
      * `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's.
      * `order`: the account's order the number is for, which the parcel takes the place of ([ParcelOrdersStore]).
+     * `carrierFrom`: who named the carrier, for a new add only, kept to count how often Peek does.
      */
     suspend fun add(
         trackingNumber: String,
@@ -900,6 +902,7 @@ class ParcelStore(
         phoneDigits: String? = null,
         lookupCountry: String? = null,
         order: UUID? = null,
+        carrierFrom: CreatePackageRequestCarrierFrom? = null,
     ): Parcel {
         val generation = session.generation
         val request = CreatePackageRequest(
@@ -911,6 +914,7 @@ class ParcelStore(
             dpdPostcodeCountry = dpdPostcodeCountry,
             phoneDigits = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty,
             lookupCountryHint = lookupCountry ?: ParcelLookupCountry.hint(region()),
+            carrierFrom = carrierFrom,
         )
         val parcel: Parcel
         if (isDemo) {

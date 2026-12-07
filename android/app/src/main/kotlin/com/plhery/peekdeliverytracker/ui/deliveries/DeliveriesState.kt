@@ -58,6 +58,7 @@ import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
@@ -1058,7 +1059,7 @@ internal class DeliveriesState(
         source.pageWork.add(request.id, source.scope, source::errorMessage) {
             val parcel = source.add(
                 form.parsed.trackingNumber, label, form.sentCarrier, form.sentTrackingUrl, form.sentPostcode, form.sentPostcodeCountry,
-                form.sentPhoneDigits, form.pickedLookupCountry, request.order,
+                form.sentPhoneDigits, form.pickedLookupCountry, request.order, form.carrierFrom,
             )
             // The order became this parcel: its card goes, and the orders are read again.
             request.order?.let { order ->
@@ -1195,6 +1196,8 @@ internal class DeliveriesState(
             val parcel = source.add(
                 addition.parsed.trackingNumber, order.label, addition.sentCarrier, addition.sentTrackingUrl, addition.sentPostcode,
                 addition.sentPostcodeCountry, addition.sentPhoneDigits, addition.pickedLookupCountry, order.id,
+                // A number added as it stands: its shape named the carrier.
+                if (addition.sentCarrier == CarrierId.Unknown) CreatePackageRequestCarrierFrom.None else CreatePackageRequestCarrierFrom.Format,
             )
             source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order.id) }
             leaveAwaited(pageId)

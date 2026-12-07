@@ -21,6 +21,7 @@ import com.plhery.peekdeliverytracker.core.api.ParcelLinkPostcodeRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
 import com.plhery.peekdeliverytracker.core.api.PublicLookupRequest
+import com.plhery.peekdeliverytracker.core.api.PublicLookupRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.PublicLookupResponse
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
@@ -776,6 +777,8 @@ class DeviceParcels(
                 trackingUrl = request.trackingUrl, dpdPostcode = request.dpdPostcode,
                 dpdPostcodeCountry = request.dpdPostcodeCountry, phoneDigits = request.phoneDigits,
                 lookupCountryHint = request.lookupCountryHint, language = language().rawValue,
+                // Who named the carrier, from Add only: a lookup again or a carrier change sends none.
+                carrierFrom = request.carrierFrom?.let { PublicLookupRequestCarrierFrom.fromRawValue(it.rawValue) },
             ),
         )
         if (!ParcelLinkRoute.validId(response.link.id)) throw DeliveryApiError.InvalidResponse()

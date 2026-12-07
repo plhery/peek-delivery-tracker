@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.isDelivered
@@ -223,6 +224,8 @@ class OrderCardsTest {
         val addition = source.additions.single()
         assertEquals(shoes.id, addition.order)
         assertEquals("Running shoes", addition.label)
+        // Added as it stands: the number's shape named the carrier.
+        assertEquals(listOf(CreatePackageRequestCarrierFrom.Format), source.carriersFrom)
         assertNull(deliveries.addition)
         assertTrue(shown() != shoes.id)
         assertFalse(keys().toString(), key(shoes) in keys())

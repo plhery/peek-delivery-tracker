@@ -15,6 +15,7 @@ import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteParcelAppAlertRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
@@ -105,17 +106,20 @@ class DeviceParcelTests {
         private val postcodes = mutableListOf<String?>()
         private val languages = mutableListOf<String?>()
         private val digits = mutableListOf<String?>()
+        private val namedBy = mutableListOf<String?>()
 
         fun add(call: String) = synchronized(this) { log += call }
         fun lookupCountry(hint: String?) = synchronized(this) { countryHints += hint }
         fun lookupPostcode(postcode: String?) = synchronized(this) { postcodes += postcode }
         fun lookupLanguage(language: String?) = synchronized(this) { languages += language }
         fun lookupPhoneDigits(phoneDigits: String?) = synchronized(this) { digits += phoneDigits }
+        fun lookupCarrierFrom(carrierFrom: String?) = synchronized(this) { namedBy += carrierFrom }
         val all: List<String> get() = synchronized(this) { log.toList() }
         val lookupCountries: List<String?> get() = synchronized(this) { countryHints.toList() }
         val lookupPostcodes: List<String?> get() = synchronized(this) { postcodes.toList() }
         val lookupLanguages: List<String?> get() = synchronized(this) { languages.toList() }
         val lookupPhoneDigits: List<String?> get() = synchronized(this) { digits.toList() }
+        val lookupCarrierFroms: List<String?> get() = synchronized(this) { namedBy.toList() }
     }
 
     private val key = "k".repeat(43)
@@ -170,6 +174,7 @@ class DeviceParcelTests {
             calls.lookupPostcode(request.dpdPostcode)
             calls.lookupLanguage(request.language)
             calls.lookupPhoneDigits(request.phoneDigits)
+            calls.lookupCarrierFrom(request.carrierFrom?.rawValue)
             lookup ?: throw DeviceLookupsSpent()
         },
         read = { linkId, key ->
@@ -314,9 +319,16 @@ class DeviceParcelTests {
             language = AppLanguage.Pl,
         )
 
-        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", carrier = CarrierId.Dhl, lookupCountryHint = "CH"))
+        device.add(
+            CreatePackageRequest(
+                trackingNumber = "TESTPARCEL123789", carrier = CarrierId.Dhl, lookupCountryHint = "CH",
+                carrierFrom = CreatePackageRequestCarrierFrom.Recognized,
+            ),
+        )
 
         assertEquals(listOf<String?>("CH"), calls.lookupCountries)
+        // Who named the carrier on Add, to be counted.
+        assertEquals(listOf<String?>("recognized"), calls.lookupCarrierFroms)
         // A carrier that words its scans in several languages answers the parcel in the app's.
         assertEquals(listOf<String?>(AppLanguage.Pl.rawValue), calls.lookupLanguages)
         assertEquals(listOf("lookup TESTPARCEL123789 dhl"), calls.all)
@@ -343,6 +355,8 @@ class DeviceParcelTests {
         // The region the app gives, here French in Switzerland.
         assertEquals(listOf<String?>("CH"), calls.lookupCountries)
         assertEquals(listOf("lookup TESTPARCEL123789 dpd", "forget 22222222222A"), calls.all)
+        // A change of carrier is no new add: it says nothing of who named it.
+        assertEquals(listOf<String?>(null), calls.lookupCarrierFroms)
         assertEquals(listOf(previousId), storage.parcels.map { it.replaced })
         assertNull(storage.keys["22222222222A"])
     }

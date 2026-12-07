@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDetectionRequest
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheck
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheckOutcome
@@ -621,6 +622,73 @@ class ParcelAdditionTests {
      * goes to J&T China with the digits, and on automatic without them, as before. A carrier that knows the number, or
      * one picked by hand, asks for nothing.
      */
+    /**
+     * Who named the carrier the parcel goes with (`carrierFrom`), kept only to count how often Peek does, as the web's
+     * Add (src/components/AddParcelSheet.providers.test.tsx): the check of the carriers, the number's shape, the reader,
+     * or none without a carrier.
+     */
+    @Test
+    fun theParcelSaysWhoNamedItsCarrier() {
+        fun ParcelAddition.answered(answer: CarrierDetectionResponse) = copy(recognition = recognition.copy(answer = answer))
+        val number = "12345478901"
+        val settled = addition(number).settling(number)
+        val gls = listOf(CarrierId.GlsCh)
+        // The check found it; the reader taking the one it found ("Use GLS") leaves it the check's, another is the reader's.
+        val found = settled.answered(CarrierDetectionResponse(number, carrier = CarrierId.GlsCh, asked = gls))
+        assertEquals(CarrierId.GlsCh, found.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Recognized, found.carrierFrom)
+        assertEquals(CreatePackageRequestCarrierFrom.Recognized, found.copy(carrierOverride = CarrierId.GlsCh).carrierFrom)
+        assertEquals(CreatePackageRequestCarrierFrom.Reader, found.copy(carrierOverride = CarrierId.Dpd).carrierFrom)
+        // Nobody knew it: it goes without a carrier, unless the reader picks one.
+        val unknown = settled.answered(CarrierDetectionResponse(number, carrier = CarrierId.Unknown, asked = gls))
+        assertEquals(CarrierId.Unknown, unknown.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.None, unknown.carrierFrom)
+        assertEquals(CreatePackageRequestCarrierFrom.Reader, unknown.copy(carrierOverride = CarrierId.Dpd).carrierFrom)
+
+        // The number's shape: a UPS number, which nobody is asked about, and a postal one the check found nobody else for.
+        val ups = addition("1Z999AA10123456784").settling("1Z999AA10123456784")
+        assertEquals(CarrierId.Ups, ups.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Format, ups.carrierFrom)
+        val postal = "RR123436785FI"
+        val posted = addition(postal).settling(postal).answered(CarrierDetectionResponse(postal, carrier = CarrierId.Unknown))
+        assertEquals(CarrierId.InternationalPost, posted.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Format, posted.carrierFrom)
+
+        // A carrier the check suggested for a postcode is its own once the postcode goes with it.
+        val relay = CarrierDetectionInputSuggested(CarrierId.MondialRelay, CarrierDetectionInputSuggestedField.DpdPostcode)
+        val suggested = addition("76434219", region = "BE").settling("76434219")
+            .answered(CarrierDetectionResponse("76434219", carrier = CarrierId.Unknown, inputSuggested = relay))
+        assertEquals(CreatePackageRequestCarrierFrom.None, suggested.carrierFrom)
+        assertEquals(CarrierId.MondialRelay, suggested.copy(deliveryPostcode = "1000").sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Recognized, suggested.copy(deliveryPostcode = "1000").carrierFrom)
+
+        // J&T China for the phone's digits: the check's when its answer suggested it, the shape's when only the number did.
+        val jt = "JT0805136742918"
+        val shapedJt = addition(jt).settling(jt).answered(CarrierDetectionResponse(jt, carrier = CarrierId.Unknown, asked = listOf(CarrierId.JAndT)))
+            .copy(phoneDigits = "0123")
+        assertEquals(CarrierId.JAndTCn, shapedJt.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Format, shapedJt.carrierFrom)
+        val askedJt = shapedJt.answered(
+            CarrierDetectionResponse(
+                jt, carrier = CarrierId.Unknown, asked = listOf(CarrierId.JAndT),
+                inputSuggested = CarrierDetectionInputSuggested(CarrierId.JAndTCn, CarrierDetectionInputSuggestedField.PhoneDigits),
+            ),
+        )
+        assertEquals(CarrierId.JAndTCn, askedJt.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Recognized, askedJt.carrierFrom)
+
+        // An Amazon number: the check's once it confirmed Amazon Shipping, the shape's otherwise.
+        val amazon = "FR4829173650"
+        val logistics = addition(amazon).settling(amazon)
+        assertEquals(CarrierId.AmazonLogistics, logistics.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Format, logistics.carrierFrom)
+        val shipping = logistics.copy(
+            verifiedCarrier = CarrierDetectionResponse(amazon, CarrierDetectionResponseAmazonShippingStatus.Available, CarrierId.AmazonShipping),
+        )
+        assertEquals(CarrierId.AmazonShipping, shipping.sentCarrier)
+        assertEquals(CreatePackageRequestCarrierFrom.Recognized, shipping.carrierFrom)
+    }
+
     @Test
     fun aCarrierThatShowsTheNumberOnlyWithThePhonesDigitsIsSuggestedOnceNobodyKnewIt() {
         val number = "JT0805136742918"

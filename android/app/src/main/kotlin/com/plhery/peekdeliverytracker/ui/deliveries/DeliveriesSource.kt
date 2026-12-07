@@ -51,6 +51,7 @@ import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -241,7 +242,8 @@ interface DeliveriesSource {
     /**
      * `store.add(trackingNumber:label:carrier:trackingURL:dpdPostcode:dpdPostcodeCountry:phoneDigits:)`: the parcel
      * added, once [parcels] holds it. `lookupCountry`: the country picked on Add for the number; none for the phone's.
-     * `order`: the account's order the number is for, which the parcel takes the place of.
+     * `order`: the account's order the number is for, which the parcel takes the place of. `carrierFrom`: who named the
+     * carrier, kept to count how often Peek does.
      */
     suspend fun add(
         trackingNumber: String,
@@ -253,6 +255,7 @@ interface DeliveriesSource {
         phoneDigits: String? = null,
         lookupCountry: String? = null,
         order: UUID? = null,
+        carrierFrom: CreatePackageRequestCarrierFrom? = null,
     ): Parcel
 
     /**
@@ -665,7 +668,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         phoneDigits: String?,
         lookupCountry: String?,
         order: UUID?,
-    ): Parcel = container.parcels.add(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order)
+        carrierFrom: CreatePackageRequestCarrierFrom?,
+    ): Parcel = container.parcels.add(
+        trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, carrierFrom,
+    )
 
     override suspend fun detectCarrier(trackingNumber: String, typed: String?, country: String?): CarrierDetectionResponse =
         container.parcels.detectCarrier(trackingNumber, typed, country)

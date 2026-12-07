@@ -87,6 +87,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggestedFie
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
@@ -860,6 +861,8 @@ class AddParcelTest {
             listOf(FakeDeliveries.AdditionRequest(JT_NUMBER, "", CarrierId.JAndTCn, null, null, null, phoneDigits = "0123")),
             source.additions,
         )
+        // The check suggested no carrier: the number's shape named J&T China.
+        assertEquals(listOf(CreatePackageRequestCarrierFrom.Format), source.carriersFrom)
     }
 
     /**

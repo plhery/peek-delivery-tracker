@@ -1686,6 +1686,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that run typed
     /// twice, read with one zero fewer when that holds its check digit.
     static func normalize(_ raw: String) -> String {
+        let key = raw as NSString
+        if let known = normalizedNumbers.object(forKey: key) { return known as String }
+        let value = normalized(raw)
+        normalizedNumbers.setObject(value as NSString, forKey: key)
+        return value
+    }
+
+    /// Lists and pages ask for the same parcels' numbers at every update, each through a dozen expressions.
+    private static let normalizedNumbers: NSCache<NSString, NSString> = {
+        let cache = NSCache<NSString, NSString>()
+        cache.countLimit = 4_000
+        return cache
+    }()
+
+    private static func normalized(_ raw: String) -> String {
         let value = raw.uppercased()
         guard let separators = expression(separatorPattern) else { return value }
         let typed = separators.stringByReplacingMatches(

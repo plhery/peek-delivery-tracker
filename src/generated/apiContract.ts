@@ -323,6 +323,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^HRBZ\\d{10}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^AENM\\d{10}$",
         "confidence": "low"
       },

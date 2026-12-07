@@ -149,6 +149,7 @@ enum DeliveryWidgetPictures {
                 .environment(\.locale, localizer.language.locale)
                 .environment(\.colorScheme, dark ? .dark : .light)
                 .environment(\.dynamicTypeSize, .large)
+                .environment(\.drawnOffscreen, true)
         )
         renderer.scale = scale ?? Self.scale
         renderer.isOpaque = false

@@ -1340,6 +1340,7 @@ struct WorldMapView: View {
     var onFreeChange: (Bool) -> Void = { _ in }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.drawnOffscreen) private var drawnOffscreen
     @Environment(\.distanceUnit) private var distanceUnit
     /// Where a hand has put the map, while it is held there.
     @State private var camera: GlobeCamera?
@@ -1386,8 +1387,8 @@ struct WorldMapView: View {
                                                 tiles: close.tiles, tiled: close.tiled)
                             MapPainter.drawLegs(&context, overlay, palette: palette, quiet: quiet)
                         }
-                        if live, !reduceMotion, let dot = overlay.dots.first(where: { $0.kind == .current }) {
-                            PulsingHalo(color: palette.accent).position(dot.point)
+                        if live, !reduceMotion, !drawnOffscreen, let dot = overlay.dots.first(where: { $0.kind == .current }) {
+                            PulsingHalo(color: palette.accent).frame(width: 10, height: 10).allowsHitTesting(false).position(dot.point)
                         }
                         Canvas { context, _ in
                             MapPainter.drawMarks(&context, overlay, palette: palette, moving: moving, quiet: quiet)
@@ -1550,19 +1551,109 @@ struct WorldMapView: View {
     }
 }
 
-private struct PulsingHalo: View {
-    let color: Color
-    @State private var expanded = false
+extension EnvironmentValues {
+    /// Set where a view is drawn into a picture rather than shown, which draws no platform views.
+    @Entry var drawnOffscreen = false
+}
 
-    var body: some View {
-        Circle()
-            .fill(color)
-            .frame(width: 10, height: 10)
-            .scaleEffect(expanded ? 3.4 : 1)
-            .opacity(expanded ? 0 : 0.35)
-            .allowsHitTesting(false)
-            .onAppear {
-                withAnimation(.easeOut(duration: 2.4).repeatForever(autoreverses: false)) { expanded = true }
+#if os(iOS)
+private typealias HaloHost = UIView
+private typealias HaloRepresentable = UIViewRepresentable
+#else
+private typealias HaloHost = NSView
+private typealias HaloRepresentable = NSViewRepresentable
+#endif
+
+/// The pulse around the parcel's dot: from 10 points wide at 35% to 34 points and gone, easing out, every 2.4 seconds.
+/// Core Animation runs it: as a SwiftUI animation, it updated the map on the main thread every frame for as long as a
+/// live parcel's map showed.
+private struct PulsingHalo: HaloRepresentable {
+    let color: Color
+
+    #if os(iOS)
+    func makeUIView(context: Context) -> HaloView { HaloView() }
+    func updateUIView(_ view: HaloView, context: Context) { view.paint(color.resolve(in: context.environment).cgColor) }
+    #else
+    func makeNSView(context: Context) -> HaloView { HaloView() }
+    func updateNSView(_ view: HaloView, context: Context) { view.paint(color.resolve(in: context.environment).cgColor) }
+    #endif
+
+    final class HaloView: HaloHost {
+        private let halo = CALayer()
+
+        init() {
+            super.init(frame: CGRect(x: 0, y: 0, width: 10, height: 10))
+            #if os(iOS)
+            isUserInteractionEnabled = false
+            layer.addSublayer(halo)
+            NotificationCenter.default.addObserver(self, selector: #selector(cameBack), name: UIApplication.willEnterForegroundNotification, object: nil)
+            #else
+            wantsLayer = true
+            layer?.addSublayer(halo)
+            #endif
+            // Only the pulse moves it.
+            halo.actions = ["bounds": NSNull(), "position": NSNull(), "backgroundColor": NSNull()]
+            halo.bounds = CGRect(x: 0, y: 0, width: 10, height: 10)
+            halo.position = CGPoint(x: 5, y: 5)
+            halo.cornerRadius = 5
+            halo.opacity = 0.35
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+        func paint(_ color: CGColor) {
+            if halo.backgroundColor != color { halo.backgroundColor = color }
+        }
+
+        #if os(iOS)
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            halo.position = CGPoint(x: bounds.midX, y: bounds.midY)
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window != nil { pulse() }
+        }
+
+        @objc private func cameBack() {
+            if window != nil { pulse() }
+        }
+        #else
+        override func layout() {
+            super.layout()
+            halo.position = CGPoint(x: bounds.midX, y: bounds.midY)
+        }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if window != nil { pulse() }
+        }
+
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+        #endif
+
+        /// SwiftUI's `.easeOut` is Core Animation's: the same curve.
+        private func pulse() {
+            guard halo.animation(forKey: "pulse") == nil else { return }
+            let grow = CABasicAnimation(keyPath: "transform.scale")
+            grow.fromValue = 1
+            grow.toValue = 3.4
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = 0.35
+            fade.toValue = 0
+            for part in [grow, fade] {
+                part.duration = 2.4
+                part.timingFunction = CAMediaTimingFunction(name: .easeOut)
             }
+            let pulse = CAAnimationGroup()
+            pulse.animations = [grow, fade]
+            pulse.duration = 2.4
+            pulse.repeatCount = .infinity
+            // Kept through a spell in the background; added again should it have gone all the same.
+            pulse.isRemovedOnCompletion = false
+            halo.add(pulse, forKey: "pulse")
+        }
     }
 }

@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { CARRIER_DEFINITIONS, recognitionCandidates, type CarrierId, type CarrierResult } from 'universal-parcel-scraper';
 import { latestResultTime } from 'universal-parcel-scraper/app';
 import type { ApiCarrierDetectionResponse, ApiCarrierId } from '../generated/apiContract';
-import { detectCarrierMatch, isPickupCode } from '../lib/carriers';
+import { detectCarrierMatch, isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
 import { directHistoryNumber } from './directLocalHistory';
 import { captureOperationalError, errorType, logOperationalEvent } from './observability';
 import type { SupabaseServiceClient } from './supabase';
@@ -103,9 +103,14 @@ export function trackingSupportGap(
     ...(settling.some(failed) ? { support_gap_undecided: true } : {}) };
 }
 
-/** Whether the Add sheet's recognition asks the carrier over plain HTTP; any other it asks through a browser, if at all. */
-function recognizedOverHttp(carrier: string): boolean {
-  return CARRIER_DEFINITIONS[carrier as CarrierId]?.tracking.recognitionRank != null;
+/**
+ * Whether the Add sheet's recognition asks the carrier about this number over plain HTTP; any other it asks through a
+ * browser, if at all. A carrier whose catalog entry names the numbers its HTTP recognition answers is asked only about those.
+ */
+function recognizedOverHttp(carrier: string, number: string): boolean {
+  const tracking = CARRIER_DEFINITIONS[carrier as CarrierId]?.tracking;
+  if (tracking?.recognitionRank == null) return false;
+  return tracking.recognitionPattern === undefined || new RegExp(tracking.recognitionPattern).test(normalizeTrackingNumber(number));
 }
 
 /** Keep unresolved submissions even when the visitor never saves a parcel. */
@@ -166,7 +171,7 @@ export function trackingSupportEvidence(
     support_direct_progress: directProgress,
     // A carrier the Add sheet's recognition could not ask over HTTP tracked the number, which, filed
     // under it, leaves no gap: what a held case waits for.
-    support_settled: directProgress && typeof number === 'string' && !recognizedOverHttp(sourceCarrier)
+    support_settled: directProgress && typeof number === 'string' && !recognizedOverHttp(sourceCarrier, number)
       && (trackingSupportContext(number, sourceCarrier, sourceCarrier).reasons as string[]).length === 0,
   };
 }

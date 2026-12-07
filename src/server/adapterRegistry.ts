@@ -51,7 +51,7 @@ export function hostAdapterEnvironment(env: Record<string, string | undefined> =
     fetcher: hostFetcher(env),
     trawlRoutes: datacenterUrl ? { 'fedex-datacenter': new HostTrawlClient(datacenterUrl) } : undefined,
     trawl: trawlUrl ? new HostTrawlClient(trawlUrl) : null,
-    browserExecutablePath: env.TRACKING_CHROMIUM_PATH?.trim() || null,
+    browserExecutablePath: env.TRACKING_CHROMIUM_CDP_URL?.trim() || env.TRACKING_CHROMIUM_PATH?.trim() || null,
     recorder: hostStepRecorder(),
     env,
   };

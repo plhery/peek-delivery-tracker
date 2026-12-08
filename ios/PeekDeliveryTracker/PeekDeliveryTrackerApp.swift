@@ -15,6 +15,10 @@ struct PeekDeliveryTrackerApp: App {
     #endif
 
     init() {
+        // The stores read the carrier catalog and the copy once the window is up. Read them meanwhile, off the main
+        // thread, while it waits for the system to bring the window up.
+        Task.detached(priority: .userInitiated) { _ = CarrierCatalog.shared }
+        Task.detached(priority: .userInitiated) { _ = ExtensionLocalizer.bundledDictionaries }
         CrashReports.start()
         AppNotices.nameApp()
         _app = StateObject(wrappedValue: AppStores())

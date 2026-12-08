@@ -20,7 +20,7 @@ HYWL-Nummern gibt es in zwei Formen, beide 15 Zeichen lang. Mit erfundenen Zeich
 
 Kein anderer Paketdienst im Peek-Katalog verwendet eine dieser Formen, aber beide sind nur schwache Treffer — deshalb fragt Peek zuerst bei HYWLs Tracker nach, bevor es eine Nummer HYWL zuordnet (mehr dazu unten). Leerzeichen, Bindestriche und Kleinschreibung spielen in Peek keine Rolle. HYWLs eigener Tracker liest die Nummer exakt wie getippt: Gib sie dort in Großbuchstaben ein.
 
-**Wo du sie findest.** Der Verkäufer bucht das Paket bei HYWL und gibt dir die Nummer in der Versand-E-Mail oder auf deiner Bestellseite weiter. Findest du sie nicht, lies [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du sie findest.** Der Verkäufer bucht das Paket bei HYWL und gibt dir die Nummer in der Versandmail oder auf deiner Bestellseite weiter. Findest du sie nicht, lies [Sendungsnummer finden](guide:find-tracking-number).
 
 **Ein Tracking-Link.** Ein Link zu HYWLs Tracker, der auf `?number=` oder `?trackingNumber=` gefolgt von einer Nummer endet, öffnet genau dieses Paket. Füge den ganzen Link in Peek ein: Peek liest die Nummer aus und ordnet das Paket sofort Huiyi Logistics zu.
 

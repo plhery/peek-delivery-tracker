@@ -19,7 +19,7 @@ SF nennt sie Frachtbriefnummer (waybill number). Seine Sendungsverfolgung fragt 
 
 Groß- und Kleinschreibung und Leerzeichen spielen in Peek keine Rolle.
 
-**Wo du sie findest.** Sie steht auf dem Frachtbrief, dem Etikett auf dem Paket. Hat ein Shop das Paket geschickt, steht die Nummer in der Versand-E-Mail oder in deiner Bestellübersicht. Findest du sie nicht, hilft dir [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du sie findest.** Sie steht auf dem Frachtbrief, dem Etikett auf dem Paket. Hat ein Shop das Paket geschickt, steht die Nummer in der Versandmail oder in deiner Bestellübersicht. Findest du sie nicht, hilft dir [Sendungsnummer finden](guide:find-tracking-number).
 
 **Sendungsverfolgung auf SFs Seiten.** Die Seite für Taiwan lässt dich zuerst ein Bilderrätsel lösen und fragt nach der Telefonnummer von Absender oder Empfänger, bevor sie die Details eines Frachtbriefs öffnet. Steht ein Frachtbrief „under privacy protection“, also unter Datenschutz, zeigt sie die Zeilen des Verlaufs, aber keine Karte. Für Frachtbriefe aus Festlandchina verweist SF International auf die Website von SF Express, bei der du dich dafür anmeldest.
 

@@ -134,6 +134,19 @@ describe('the question on a parcel’s page', () => {
     expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible();
   });
 
+  it('waits for the check opening the link queued, and is asked about what it brought', async () => {
+    const stale = view({ owner: false, parcel: { lastSyncedAt: ago(24 * 20) } });
+    const queued: ParcelLinkView = { ...stale, checkQueued: true };
+    history.replaceState(null, '', `/p/${LINK_ID}`);
+    mocks.read.mockResolvedValueOnce(queued).mockResolvedValue(view({ owner: false, events: arrived }));
+    render(<ParcelPage linkId={LINK_ID} />);
+    await screen.findByRole('heading', { level: 1 });
+    expect(bubble()).toBeNull();
+    expect(row()).toBeNull();
+    await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(2), { timeout: 4_000 });
+    await waitFor(() => expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible());
+  });
+
   it('is not asked about the sample, nor before the carrier was first asked', async () => {
     const shown = view({ parcel: { label: 'Moon lamp' } });
     const sample = await open({ ...shown, link: { ...shown.link, id: SAMPLE_LINK_ID, forgetAt: null, canKeep: false } }, SAMPLE_LINK_ID);

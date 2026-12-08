@@ -171,6 +171,29 @@ describe('useParcelLink', () => {
     expect(mocks.read).toHaveBeenCalledTimes(14);
   });
 
+  it('is catching up until its first answer, and for two minutes at most while an answer says a check is on its way', async () => {
+    const queued = { ...testView(), checkQueued: true as const };
+    rememberParcel({ id: LINK_ID, view: testView() });
+    answers(queued, queued, testView());
+    const hook = renderHook(() => useParcelLink(LINK_ID));
+    // The device's last answer shows at once, before the link was read.
+    expect(hook.result.current).toMatchObject({ status: 'ready', catchingUp: true });
+    await pass(0);
+    expect(hook.result.current.catchingUp).toBe(true);
+    await pass(2_000);
+    expect(hook.result.current.catchingUp).toBe(true);
+    await pass(3_000);
+    expect(hook.result.current.catchingUp).toBe(false);
+    // The next check is queued at the 30 s read; one that has not landed after two minutes holds nothing back.
+    mocks.read.mockResolvedValue(queued);
+    await pass(30_000);
+    expect(hook.result.current.catchingUp).toBe(true);
+    await pass(100_000);
+    expect(hook.result.current.catchingUp).toBe(true);
+    await pass(30_000);
+    expect(hook.result.current.catchingUp).toBe(false);
+  });
+
   it('keeps its pace while the tab is hidden, and reads at once when it is shown again', async () => {
     const hook = renderHook(() => useParcelLink(LINK_ID));
     await pass(0);

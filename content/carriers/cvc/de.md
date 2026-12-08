@@ -20,7 +20,7 @@ Das Tracking von CVC verlangt eine Frachtbriefnummer (*товарителниц�
 | Ein Link zum CVC-Tracking: `my.e-cvc.bg/track?wb=`, dann die Nummer | Peek liest die Nummer aus dem Link und erkennt CVC sofort („Erkannter Paketdienst“). |
 | Eine Nummer, die laut Shop zu einem anderen Dienst gehört | Verfolge sie bei diesem Dienst: die E-Mail des Shops ist der beste Hinweis auf den Zusteller. |
 
-**Wo du sie findest.** In der Versand-E-Mail des Shops oder auf deiner Bestellseite, teils als Frachtbriefnummer (*waybill*). Bei Privatsendungen frag den Absender. Keine Nummer? Siehe [wie du eine Sendungsnummer findest](guide:find-tracking-number) und [Formate von Sendungsnummern](guide:tracking-number-formats) für andere Paketdienste.
+**Wo du sie findest.** In der Versandmail des Shops oder auf deiner Bestellseite, teils als Frachtbriefnummer (*waybill*). Bei Privatsendungen frag den Absender. Keine Nummer? Siehe [wie du eine Sendungsnummer findest](guide:find-tracking-number) und [Formate von Sendungsnummern](guide:tracking-number-formats) für andere Paketdienste.
 
 ## Bedeutung der CVC Tracking-Status in Peek
 

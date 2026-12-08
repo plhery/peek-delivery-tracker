@@ -78,6 +78,11 @@ carrier taking a postcode, is the provider misreading the number: it counts as
 `no_history` and asks the owner nothing.
 Clients show the earliest next-check eligibility; polling windows can delay the actual run.
 
+An ID of 6 to 40 letters alone that no carrier's rule claims, typed alone, is added as it is
+(`unrecognizedTrackingNumber`): no preflight asks anyone, Add says Peek doesn't recognize it, and the
+parcel is filed under no carrier or under the one the reader picks. The universal providers refuse a
+number without a digit, so its checks reach only a picked carrier whose adapter takes it.
+
 ## Source order
 
 The server can route each tracking hostname through its country's egress using
@@ -669,6 +674,13 @@ through the browser service, as TopYou's and Spee-Dee's do, opens no browser and
 parcels keep the regular cadence, and the 15 minutes routing waits after each of its
 answers, even while someone is looking. A parcel counts as served by a universal provider
 while the summary it shows came from one (`tracking_provider` in `carrier_data`).
+
+**A quiet round** slows down: once Peek stored the parcel's newest scan 4 hours ago (its
+row's `created_at`, whatever time the scan bears, as some carriers publish theirs hours late),
+the last mile asks every 5 minutes, and from 8 hours at the regular cadence. Deliveries come
+mostly in a round's first hours, and one the carrier has not scanned for most of a day often
+comes the next. A round with a delivery window (below) keeps the 2 minutes
+through it, and a parcel loaded without its rows keeps them too.
 
 **A round from an earlier day** is over: when the carrier's newest scan, timed or dated
 alone (`last_update_local`), is from an earlier day on its clock, the parcel is checked
@@ -1295,8 +1307,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   Post's own) goes under that row before any pairing, and that row pairs for both. The earlier carrier may tell the new
   carrier's one scan of a minute as several rows at one instant (DHL tells La Poste's platform scan as its arrival in the
   country, at the parcel centre and its departure): when its copy is on a minute's first second or at the scan's own
-  second, the new carrier has no other row in that minute, and no two of the rows name places that conflict (a place
-  naming a postcode alone conflicts with none) or two countries, its other rows at that instant, in transit or in the scan's stage, go under that scan too. The apps show the words of the row with
+  second, the new carrier has no other row in that minute but rows at the scan's instant that each have a copy under them
+  (Royal Mail's customs check and receipt at the hub, which Spring GDS tells as three rows), and no two of the rows name
+  places that conflict (a place naming a postcode alone conflicts with none) or two countries, its other rows at that
+  instant, in transit or in the scan's stage, go under that scan too, a row in transit under the new carrier's row in transit. The apps show the words of the row with
   `relay_of` as a line under the other row instead of a step of its own, unless they are the other
   row's words: a row in those words spelt otherwise, case, spacing and punctuation aside (4PX's
   "designated facility" for SpeedX's "Designated Facility"), is served in the other row's spelling.
@@ -1320,10 +1334,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
   the acceptance's words (YunExpress tells GOFO France's acceptance at its sorting centre as an
   arrival there); other such copies keep their own words.
   A carrier's acceptance on a step of its own, its first scan past an announcement, after another
-  named carrier's scan in transit is served in transit: the hand-over on the way, as the scraper
-  reads a provider's later acceptance, so the apps headline it rather than the older scan until the
-  new carrier scans again (PostNord's acceptance after JS Express's scans on the way). Not after a
-  universal provider's row or customs ([`eventPlaces.ts`](../src/server/eventPlaces.ts)).
+  named carrier's or a universal provider's scan in transit is served in transit: the hand-over on
+  the way, as the scraper reads a provider's later acceptance, so the apps headline it rather than
+  the older scan until the new carrier scans again (PostNord's acceptance after JS Express's scans
+  on the way, La Poste's after ParcelsApp's). A provider's copies of the carrier's own scans are
+  left out before it, as above. Not after customs ([`eventPlaces.ts`](../src/server/eventPlaces.ts)).
   The rows stay as stored.
   A parcel's card
   reads the other row as its status, whichever is newer. Of a pair, the row
@@ -1598,7 +1613,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `foreign_history_rejected` | A source returned an older parcel for the number (`provider` is the universal, or the carrier whose own adapter answered): one never delivered or returned, or, from a universal, another carrier's or a stranger's delivery for a short number, or a delivery the carrier's own stored scans moved on from. With `category` `refused_number`, a universal's finished journey with a carrier whose adapter refuses the number, which names neither the filed carrier nor a country that carrier or the reader's lookup is in: a stranger's parcel. A journey still under way stands, as the leg before the filed carrier's |
 | `carrier_input_needed` | A recognized carrier needs the user's input (the GLS postcode, DHL's for a parcel it holds behind one, or the filed PostNL's for a 3S barcode sent within the Netherlands); the parcel asks for it |
 | `direct_support_opportunity` | Signal: a carrier without an adapter of its own is tracked through a provider, a candidate for an adapter. Reported once per number |
-| `unread_delivery_estimate` | Signal: the carrier's adapter answered with a reply field it names in `unread_estimates`, one that holds a delivery estimate or slot it does not read yet. `subject` is the carrier and the field (`australia-post: timeWindow`); the number stays with the row for the adapters' review to capture the reply |
+| `unread_delivery_estimate` | Signal: the carrier's adapter answered with a reply field it names in `unread_estimates`, one that holds a delivery estimate or slot it does not read yet. `subject` is the carrier and the field (`australia-post: timeWindow`); the number stays with the row for the adapters' review to capture the reply. When the scraper gives the field's value (`unread_estimate_values`) and it is a number, a boolean or a string of up to 64 characters, `samples` keeps it with the time a check first met it, each change, the newest 64 (Australia Post's minutes and stops away on the run, filled only in the last minutes before delivery) |
 | `carrier_coverage_discovered` | Signal: a provider named a carrier the catalog doesn't know |
 | `fresher_provider_found` | A shadow check found newer history at another provider and the parcel moved to it. Evidence to revisit the default order |
 | `delivery_disputed` | The parcel's own carrier disputed a provider's delivery in the same check, which was left out. Evidence for the provider's status map |

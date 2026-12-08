@@ -6,7 +6,7 @@ published: 2026-10-10
 updated: 2026-11-17
 ---
 
-Quickpac ist ein Schweizer Paketdienst, seit 2024 Teil von Planzer Paket, und bringt Pakete von Shops und Firmen zu Privatpersonen in ausgewählten Postleitzahlgebieten der Schweiz. Die 18-stellige Sendungsnummer bekommst du vom Absender, meist in der Versand-E-Mail, und sie steht unter dem Barcode auf dem Paket. Gib sie auf [Quickpacs Tracking-Seite](https://quickpac.ch/de/tracking) ein oder füg sie oben ins Feld ein.
+Quickpac ist ein Schweizer Paketdienst, seit 2024 Teil von Planzer Paket, und bringt Pakete von Shops und Firmen zu Privatpersonen in ausgewählten Postleitzahlgebieten der Schweiz. Die 18-stellige Sendungsnummer bekommst du vom Absender, meist in der Versandmail, und sie steht unter dem Barcode auf dem Paket. Gib sie auf [Quickpacs Tracking-Seite](https://quickpac.ch/de/tracking) ein oder füg sie oben ins Feld ein.
 
 ## Quickpac Tracking-Nummer: wo die Sendungsnummer steht
 

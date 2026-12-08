@@ -81,7 +81,7 @@ import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resu
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
 import { confirmationLookup } from './trackingHealth';
-import { carrierMapAgrees, deployedVersion, registrationEcho, statusMapClosings, universalMapAgrees } from './reviewQueues';
+import { carrierMapAgrees, deployedVersion, registrationEcho, sourceLeftToScanBefore, statusMapClosings, universalMapAgrees } from './reviewQueues';
 import { isReviewDemoParcel } from './reviewDemo';
 import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, type ParcelLookups } from './sharedLookups';
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
@@ -157,6 +157,14 @@ const LAST_MILE_MINUTES = 2;
  * browser service or a local Chromium, so it is not asked every 2 minutes.
  */
 const BROWSER_LAST_MILE_MINUTES = 5;
+/**
+ * The last mile slows as its round goes quiet: from this long after Peek stored the parcel's newest
+ * scan it is asked every QUIET_LAST_MILE_MINUTES, and from twice as long at the regular cadence.
+ * Deliveries come mostly in a round's first hours, and one the carrier has not scanned for most of
+ * a day often comes the next.
+ */
+const LAST_MILE_QUIET_MS = 4 * 60 * 60_000;
+const QUIET_LAST_MILE_MINUTES = 5;
 /**
  * After a check on the last mile fails, the next waits this long: a carrier that refused a
  * lookup with a bot check, was down or answered without the parcel's progress rarely answers
@@ -598,6 +606,15 @@ function newestEvent(parcel: JsonObject): number | null {
   return times.length ? Math.max(...times) : null;
 }
 
+/**
+ * How long ago Peek stored the parcel's newest row (`created_at`), whatever the time the scan bears: a carrier that
+ * publishes its scans hours late tells its round when Peek reads it. 0 for a parcel loaded without its rows.
+ */
+function quietFor(parcel: JsonObject, now: Date): number {
+  const stored = storedEventIdentities(parcel).map((row) => Date.parse(String(row.created_at ?? ''))).filter(Number.isFinite);
+  return stored.length ? Math.max(0, now.getTime() - Math.max(...stored)) : 0;
+}
+
 /** The newest carrier event or the parcel's creation, whichever is later; null when neither is known. */
 function lastActivity(parcel: JsonObject): number | null {
   const times = [newestEvent(parcel) ?? Number.NaN, Date.parse(String(parcel.created_at ?? ''))].filter(Number.isFinite);
@@ -998,12 +1015,16 @@ function scheduledSyncDue(
     const quiet = newest !== null && now.getTime() - newest >= PROVIDED_QUIET_AFTER_MS;
     return lastChecked < hourStart.minus({ hours: (quiet ? PROVIDED_QUIET_HOURS : 1) - 1 }).toMillis();
   }
+  // A round without a delivery window slows once Peek has stored nothing new of it for LAST_MILE_QUIET_MS, and
+  // leaves the last mile after twice as long; one with a window is asked through it.
   const opens = delivering ? deliveryWindowOpens(parcel) : null;
+  const quiet = opens === null ? quietFor(parcel, now) : 0;
   const lastMile = delivering && !minimum && answeredByCarrier(parcel)
     && (opens === null || now.getTime() >= opens - BEFORE_WINDOW_MS)
-    && DateTime.fromJSDate(now, { zone: carrierClock(parcel) }).hour >= LAST_MILE_FROM_HOUR;
+    && DateTime.fromJSDate(now, { zone: carrierClock(parcel) }).hour >= LAST_MILE_FROM_HOUR
+    && quiet < 2 * LAST_MILE_QUIET_MS;
   const intervalMinutes = !lastMile ? Math.max(10, minimum ?? 0)
-    : checkedInBrowser(parcel) ? BROWSER_LAST_MILE_MINUTES : LAST_MILE_MINUTES;
+    : Math.max(checkedInBrowser(parcel) ? BROWSER_LAST_MILE_MINUTES : LAST_MILE_MINUTES, quiet >= LAST_MILE_QUIET_MS ? QUIET_LAST_MILE_MINUTES : 0);
   const activity = lastActivity(parcel);
   const idleAfter = NOT_YET_MOVING.has(String(parcel.current_stage)) ? EARLY_IDLE_AFTER_MS : IDLE_AFTER_MS;
   const idle = activity !== null && now.getTime() - activity >= idleAfter;
@@ -1715,6 +1736,7 @@ function observedWording(event: JsonObject, fallbackCarrierId: string, copies: R
   const scope = copy ? {} : { carrier: named, provider };
   const mapped = source === 'carrier_map'
     || (copy ? carrierMapAgrees(observation) : universalMapAgrees(observation, scope))
+    || (!copy && sourceLeftToScanBefore({ ...observation, stage_source: source }))
     || registrationEcho({ ...observation, stage_source: source }, scope);
   const providerCode = wholeCode === null ? null : storedProviderCode(wholeCode);
   return { key, carrier, providerCode, description: wording, source, chosenStage, eventId, mapped };
@@ -3439,9 +3461,10 @@ export class TrackingSyncService {
         || (['delivered', 'returned'].includes(previousStage) && selectedStage !== previousStage && !disputedRows.length && !returnHeld(parcel)
           && !endReread && !returnAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime));
       // The steps a carrier plans are routing's to keep (`routing.planned`), never the parcel's data,
-      // and the estimate fields an adapter does not read are the review's (`unread_delivery_estimate`).
+      // and the estimate fields an adapter does not read, and their values, are the review's (`unread_delivery_estimate`).
       const carrierData: JsonObject = Object.fromEntries(
-        Object.entries(result).filter(([key, value]) => key !== 'events' && key !== 'planned_events' && key !== 'unread_estimates' && value != null),
+        Object.entries(result).filter(([key, value]) => !['events', 'planned_events', 'unread_estimates', 'unread_estimate_values'].includes(key)
+          && value != null),
       );
       // The saved watermark takes the same correction, so later replies are compared with the carrier's clock.
       const routing = isRecord(result.routing) ? { ...result.routing } : null;

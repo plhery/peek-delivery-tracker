@@ -1059,8 +1059,9 @@ internal class DeliveriesState(
         source.pageWork.add(request.id, source.scope, source::errorMessage) {
             val parcel = source.add(
                 form.parsed.trackingNumber, label, form.sentCarrier, form.sentTrackingUrl, form.sentPostcode, form.sentPostcodeCountry,
-                form.sentPhoneDigits, form.pickedLookupCountry, request.order, form.carrierFrom,
+                form.sentPhoneDigits, form.pickedLookupCountry, request.order, form.carrierFrom, asTyped = form.parsed.unrecognized,
             )
+            if (form.parsed.unrecognized) source.action("parcel-add-unrecognized")
             // The order became this parcel: its card goes, and the orders are read again.
             request.order?.let { order ->
                 source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order) }

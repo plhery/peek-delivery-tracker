@@ -19,7 +19,7 @@ FAR veröffentlicht kein offizielles Format. Diese Struktur erkennt Peek als FAR
 
 Kleinbuchstaben, Leerzeichen und Bindestriche spielen in Peek keine Rolle. FARs Tracker erwartet die vollständige Nummer und verarbeitet bis zu 50 Nummern gleichzeitig, eine pro Zeile.
 
-**Wo du sie findest.** In der Versand-E-Mail oder auf der Bestellseite. Sonst helfen [Sendungsnummer finden](guide:find-tracking-number) sowie die Seiten zu [Temu-Bestellungen](guide:temu-orders) und [SHEIN-Bestellungen](guide:shein-orders).
+**Wo du sie findest.** In der Versandmail oder auf der Bestellseite. Sonst helfen [Sendungsnummer finden](guide:find-tracking-number) sowie die Seiten zu [Temu-Bestellungen](guide:temu-orders) und [SHEIN-Bestellungen](guide:shein-orders).
 
 **Eine zweite Nummer.** Die Ergebnisseite von FAR kann zusätzlich eine Nummer für die letzte Meile (尾程单号) anzeigen: Das ist die Nummer des Zustelldienstes in deinem Land, mit der du dort direkt weitersuchen kannst.
 

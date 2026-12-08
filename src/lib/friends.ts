@@ -4,6 +4,7 @@ import type { ApiFriendCard, ApiFriendProfile, ApiFriendsActionRequest, ApiFrien
 import type { MessageKey } from '../i18n';
 import type { ParcelWithEvents } from '../types';
 import { authenticatedFetch, type ApiAuth } from './apiClient';
+import { FriendsError } from './friendsError';
 import { currentStage } from './stages';
 import { sharedPassport } from './passport';
 
@@ -33,9 +34,7 @@ export function ownFriendCard(parcels: readonly ParcelWithEvents[], profile: Api
     })()) : null,
   };
 }
-export class FriendsError extends Error {
-  constructor(readonly key: MessageKey) { super(key); }
-}
+export { FriendsError };
 export function createFriendsClient(demo: boolean, auth?: ApiAuth) {
   let local = structuredClone(fixture) as ApiFriendsSnapshot;
   const snapshot = (parcels: readonly ParcelWithEvents[]): ApiFriendsSnapshot => ({ ...structuredClone(local), ownCard: local.profile ? ownFriendCard(parcels, local.profile) : null });

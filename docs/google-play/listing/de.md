@@ -23,7 +23,7 @@ Verfolge Pakete von über 5500 Paketdiensten auf einer Karte, ganz ohne Konto.
 ```text
 Wo ist mein Paket?
 
-Verfolge jedes Paket und jede Bestellung: Füge eine Sendungsnummer ein, und Peek zeigt dir, welcher von über 5500 Paketdiensten die Sendung hat, wo sie auf der Karte gerade ist, jeden Scan und den Tag, an dem sie ankommen soll. Ein Link vom Paketdienst, eine ganze Versand-E-Mail oder der Barcode auf dem Etikett funktioniert auch.
+Verfolge jedes Paket und jede Bestellung: Füge eine Sendungsnummer ein, und Peek zeigt dir, welcher von über 5500 Paketdiensten die Sendung hat, wo sie auf der Karte gerade ist, jeden Scan und den Tag, an dem sie ankommen soll. Ein Link vom Paketdienst, eine ganze Versandmail oder der Barcode auf dem Etikett funktioniert auch.
 
 Kein Konto nötig. Keine Werbung.
 
@@ -34,7 +34,7 @@ WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 8 von 10 Fällen richtig oder sagt gar nichts.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto. Leite die Versand-E-Mail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini. Beides ist noch in der Betaphase.
+Nicht mit Konto. Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini. Beides ist noch in der Betaphase.
 
 MEHR ALS EIN PAKET UNTERWEGS?
 Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem Smartphone und im Web unter peektracker.com.

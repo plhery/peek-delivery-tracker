@@ -20,7 +20,7 @@ Meist hat die Sendungsnummer von Chronopost 13 Zeichen: zwei Buchstaben, neun Zi
 | `00000000000000U` | 15 Zeichen, 14 Ziffern und ein Prüfzeichen (Buchstabe oder Ziffer): die Form der DPD-Paketnummern, die auch Chronopost verfolgt. |
 | `20000000000000` | 14 Ziffern, nicht mit 10 am Anfang: kann eine Chronopost-Nummer sein, aber auch DPD und andere Paketdienste nutzen diese Form. |
 
-Die 13-stellige Form ist das internationale Format der Postgesellschaften. Eine Nummer mit FR am Ende kann auch zu Colissimo von La Poste gehören, eine mit AT, CH oder DE zur Post dieses Landes, etwa zur [Österreichischen Post](carrier:austrian-post) oder zur [Schweizerischen Post](carrier:swiss-post). Die 15-stellige Form nutzt auch DPD; das Paket kann also bei [DPD Schweiz](carrier:dpd-ch), [DPD Deutschland](carrier:dpd-de), DPD Portugal oder DPD UK sein. Kennt Chronopost die Nummer nicht, schau, welchen Paketdienst die Versand-E-Mail des Shops nennt. Mehr in [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
+Die 13-stellige Form ist das internationale Format der Postgesellschaften. Eine Nummer mit FR am Ende kann auch zu Colissimo von La Poste gehören, eine mit AT, CH oder DE zur Post dieses Landes, etwa zur [Österreichischen Post](carrier:austrian-post) oder zur [Schweizerischen Post](carrier:swiss-post). Die 15-stellige Form nutzt auch DPD; das Paket kann also bei [DPD Schweiz](carrier:dpd-ch), [DPD Deutschland](carrier:dpd-de), DPD Portugal oder DPD UK sein. Kennt Chronopost die Nummer nicht, schau, welchen Paketdienst die Versandmail des Shops nennt. Mehr in [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
 
 ## Chronopost Sendungsverfolgung: was die Statusmeldungen bedeuten
 

@@ -399,6 +399,7 @@ private fun ParcelLinkSheet(source: ParcelLinkSource, state: ParcelLinkSheetStat
     val route by links.routeFlow.collectAsState()
     val presentation by links.presentationIdFlow.collectAsState()
     val phase by links.phaseFlow.collectAsState()
+    val catchingUp by links.catchingUpFlow.collectAsState()
     val session by source.session.collectAsState()
     val loadingSession = session == AuthenticationState.Loading
     val signedIn = links.previewsSignedIn || session is AuthenticationState.SignedIn
@@ -432,7 +433,9 @@ private fun ParcelLinkSheet(source: ParcelLinkSource, state: ParcelLinkSheetStat
     val language = LocalLanguage.current
     // A build without a server reads no link: what it shows is made up, but under a debug build's question preview.
     val madeUp = !source.tracksWithoutAccount && source.feedbackPreview == null
-    val feedbackPage = remember(shown, route, language, madeUp) { feedbackPage(shown?.response, route, madeUp, language) }
+    val feedbackPage = remember(shown, route, catchingUp, language, madeUp) {
+        feedbackPage(shown?.response?.takeIf { !catchingUp }, route, madeUp, language)
+    }
     LaunchedEffect(feedback, feedbackPage) { feedback?.show(feedbackPage, route?.let { source.feedbackClient(it.id) }, source.feedbackPreview) }
     var covered by remember { mutableStateOf(false) }
     var announcement by remember { mutableStateOf<Announcement?>(null) }
@@ -468,8 +471,10 @@ private fun ParcelLinkSheet(source: ParcelLinkSource, state: ParcelLinkSheetStat
 }
 
 /**
- * `feedbackPage`: what the question under the history is asked about. A gift as its recipient sees it and a link that
- * shows no parcel ask nothing; what a build without a server shows is made up ([madeUp]).
+ * `feedbackPage`: what the question under the history is asked about. A gift as its recipient sees it, a link that
+ * shows no parcel, and one whose check opening it queued is on its way (no [response] while the store is catching up:
+ * it may still show the parcel as it stood weeks ago) ask nothing; what a build without a server shows is made up
+ * ([madeUp]).
  */
 private fun feedbackPage(response: PublicParcelResponse?, link: ParcelLinkRoute?, madeUp: Boolean, language: AppLanguage): ParcelFeedbackModel.Page? {
     if (response == null || link == null || response.gift == ParcelLinkGift.Wrapped || response.gift == ParcelLinkGift.Opened) return null

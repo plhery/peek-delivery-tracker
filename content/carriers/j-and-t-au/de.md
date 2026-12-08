@@ -6,7 +6,7 @@ published: 2026-11-21
 updated: 2026-11-21
 ---
 
-J&T Express Australia (*J&T Express Australia Pty Ltd* mit Sitz in Villawood, New South Wales) ist der australische Zweig der Paketgruppe J&T Express aus Südostasien und Festlandchina. Das Unternehmen stellt in ganz Australien Pakete für E-Commerce-Plattformen, Marken und Händler zu – auch Auslandsbestellungen nach der Einfuhrverzollung. Sendungsnummern beginnen mit `JTAU`: Füge deine Nummer oben ein oder prüfe sie im [offiziellen Tracker von J&T Australia](https://www.jtexpress.au/tracking). Du findest sie in der Versand-E-Mail oder Bestellübersicht des Shops.
+J&T Express Australia (*J&T Express Australia Pty Ltd* mit Sitz in Villawood, New South Wales) ist der australische Zweig der Paketgruppe J&T Express aus Südostasien und Festlandchina. Das Unternehmen stellt in ganz Australien Pakete für E-Commerce-Plattformen, Marken und Händler zu – auch Auslandsbestellungen nach der Einfuhrverzollung. Sendungsnummern beginnen mit `JTAU`: Füge deine Nummer oben ein oder prüfe sie im [offiziellen Tracker von J&T Australia](https://www.jtexpress.au/tracking). Du findest sie in der Versandmail oder Bestellübersicht des Shops.
 
 ## Sendungsnummer von J&T Express Australia: Aufbau
 

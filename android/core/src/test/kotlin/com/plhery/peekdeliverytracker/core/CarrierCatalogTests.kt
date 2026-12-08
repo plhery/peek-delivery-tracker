@@ -1584,6 +1584,11 @@ class CarrierCatalogTests {
         assertEquals(listOf(CarrierId.DhlExpress), express.preferred)
         assertEquals(CarrierId.DhlExpress, catalog.recognitionCandidates("1234567891").firstOrNull())
         assertFalse(catalog.detect("1234567890").candidates.contains(CarrierId.DhlExpress))
+        // FedEx's fifteen digits rest on their check digit alone, behind a lookahead, so STO's 77 shape outranks them.
+        val sto = catalog.detect("779999999999996")
+        assertEquals(listOf(CarrierId.Sto), sto.preferred)
+        assertEquals(CarrierId.Sto, sto.candidates.first())
+        assertTrue(sto.candidates.contains(CarrierId.Fedex))
         assertEquals(listOf(CarrierId.Tnt), catalog.detect("123456785").preferred)
         assertFalse(catalog.detect("123456789").candidates.contains(CarrierId.Tnt))
         assertTrue(catalog.detect("1234567890123456").candidates.contains(CarrierId.Tnt))
@@ -2560,6 +2565,43 @@ class CarrierCatalogTests {
         assertEquals(mismatches.take(10).joinToString("\n"), emptyList<String>(), mismatches)
     }
 
+    @Serializable
+    private data class ParseGoldenEntry(
+        val input: String,
+        val trackingNumber: String,
+        val carrier: String,
+        val confidence: String,
+        val candidates: List<String>,
+        val source: String,
+        val trackingUrl: String? = null,
+        val gap: String? = null,
+    )
+
+    /**
+     * What the scraper's parser makes of every input its own tests hand it (`npm run ios:resources` answers
+     * shared/parse-inputs.json); the port must read each the same, but for those shared/parse-gaps.json lists. The
+     * candidates compare as a set, as in the detection golden.
+     */
+    @Test
+    fun parsingMatchesTheSharedGoldenFile() {
+        val entries = ApiJson.decodeFromString(ListSerializer(ParseGoldenEntry.serializer()), SharedResources.text("ParseGolden.json"))
+        assertTrue(entries.size > 1000)
+        val mismatches = entries.filter { it.gap == null }.mapNotNull { entry ->
+            val match = catalog.parse(entry.input)
+            val confidence = when (match.confidence) {
+                CarrierMatch.Confidence.High -> "high"
+                CarrierMatch.Confidence.Low -> "low"
+                CarrierMatch.Confidence.None -> "none"
+            }
+            val read = listOf(match.trackingNumber, match.carrier.rawValue, confidence, match.source.rawValue,
+                match.candidates.map { it.rawValue }.sorted().toString(), match.trackingUrl.toString())
+            val expected = listOf(entry.trackingNumber, entry.carrier, entry.confidence, entry.source,
+                entry.candidates.sorted().toString(), entry.trackingUrl.toString())
+            if (read == expected) null else "${entry.input}: expected $expected, got $read"
+        }
+        assertEquals(mismatches.take(10).joinToString("\n"), emptyList<String>(), mismatches)
+    }
+
     /**
      * The scraper's published checksum vectors record what each TypeScript validator answers for synthetic inputs;
      * the checksum of the same id must agree.
@@ -2654,6 +2696,40 @@ class CarrierCatalogTests {
                 assertNotNull("$language $shop", messages["door.order.${shop.rawValue}.body"])
             }
         }
+    }
+
+    @Serializable
+    private data class UnrecognizedExample(val text: String, val number: String, val unrecognized: Boolean = false)
+
+    @Serializable
+    private data class UnrecognizedExamples(val unrecognized: List<UnrecognizedExample>)
+
+    /**
+     * The web's Add examples (shared/reading.json): an ID of 6 to 40 letters alone that no carrier's rule claims is
+     * read as typed, under no carrier, and nothing else is.
+     */
+    @Test
+    fun anIdNoCarrierRecognizesReadsAsTheWebReadsIt() {
+        val file = ApiJson.decodeFromString(UnrecognizedExamples.serializer(), SharedResources.text("Reading.json"))
+        assertTrue(file.unrecognized.size > 10)
+        val mismatches = mutableListOf<String>()
+        fun quoted(value: String) = Json.encodeToString(String.serializer(), value)
+        for (example in file.unrecognized) {
+            val match = catalog.readTrackingInput(example.text)
+            val text = quoted(example.text)
+            if (match.trackingNumber != example.number) {
+                mismatches += "$text: expected to read ${quoted(example.number)}, got ${quoted(match.trackingNumber)}"
+            }
+            if (match.unrecognized != example.unrecognized) mismatches += "$text: expected unrecognized=${example.unrecognized}"
+            if (example.unrecognized && (match.carrier != CarrierId.Unknown || match.confidence != CarrierMatch.Confidence.None ||
+                    match.source != TrackingInputMatch.Source.Number)) {
+                mismatches += "$text: expected no carrier from the number, got ${match.carrier.rawValue}/${match.confidence}/${match.source}"
+            }
+            if (catalog.unrecognizedTrackingNumber(example.text) != example.unrecognized) {
+                mismatches += "$text: expected unrecognizedTrackingNumber=${example.unrecognized}"
+            }
+        }
+        assertEquals(mismatches.joinToString("\n"), emptyList<String>(), mismatches)
     }
 
     @Serializable
@@ -2771,6 +2847,21 @@ class CarrierCatalogTests {
         }
     }
 
+    /** No number is read out of a host name that follows a tracking word in a link, as the front door reads it (`HOST_NAME`). */
+    @Test
+    fun noNumberIsReadOutOfAHostNameAfterATrackingWordInALink() {
+        // A mailing tool's click domain, and the same name in a link's path: only the message's own numbers.
+        val two = "1ZDEMO202600000001 RR123456785CH"
+        assertEquals(listedTwo, listed("$two\nYour order is on its way\nhttps://clicktracking-ab1.email-examplebrand.com/qx/3x9QwErTy7uIoP"))
+        assertEquals(listedTwo, listed("$two\nhttps://tracking-ab1.example.com/c/x"))
+        assertEquals(listedTwo, listed("$two\nhttps://shop.example/r/tracking-ab1.email-examplebrand.com"))
+        // A number a link names after its tracking word is still read.
+        assertEquals(
+            listOf("RR123456785CH" to CarrierId.SwissPost, "1ZDEMO202600000001" to CarrierId.Ups),
+            listed("RR123456785CH\nhttps://shop.example/tracking-1ZDEMO202600000001"),
+        )
+    }
+
     /** No number is read after a tax or company number's label: made-up VAT numbers in Amazon's country-and-ten-digits shape. */
     @Test
     fun noNumberIsReadAfterATaxLabel() {
@@ -2817,6 +2908,57 @@ class CarrierCatalogTests {
         )
     }
 
+    /** A shop's footer gives its phone after "T:" or "Fax": a German area code, a slash and a number fit NACEX's shape. */
+    @Test
+    fun noNumberIsReadAfterAPhoneLabel() {
+        // Made-up German phone numbers, area code, slash and number, in NACEX's four digits, a slash and eight.
+        for (line in listOf(
+            "Beispiel GmbH, Musterweg 12, 12345 Musterstadt, T: 0421/38475926",
+            "F. 0421/38475927 · M: 0171/52839460",
+            "Telefon: 0421/38475926 | Fax 0421/38475927 | Tel.: +49 0421/38475926",
+        )) {
+            assertEquals(line, listedTwo, listed("$line\n1ZDEMO202600000001 RR123456785CH"))
+        }
+        // The same shape with no such label is still read, even on a line that gives a phone number.
+        for (line in listOf("Envío 0421/38475926 en camino", "Tel. 0800 123 456, expedición 0421/38475926", "Paket T1234567890, at: 0421/38475926")) {
+            assertEquals(line, listOf("0421/38475926" to CarrierId.Nacex, "RR123456785CH" to CarrierId.SwissPost), listed("$line\nRR123456785CH"))
+        }
+    }
+
+    /** A firm's own number in Amazon's shape, printed with one more digit after a hyphen, as the scraper's parser reads it. */
+    @Test
+    fun noCountryCodeAndTenDigitsThatAHyphenAndADigitContinueAreRead() {
+        for (text in listOf("Acme GmbH · DE0123456789-1", "Acme GmbH\nDE0123456789-1\nwww.example.com", "ID DE 01234 56789-1")) {
+            assertNotEquals(text, CarrierId.AmazonLogistics, catalog.parse(text).carrier)
+        }
+        // The same number printed whole elsewhere is read, and so is one a spaced dash or a word follows.
+        assertEquals("DE0123456789", catalog.parse("Acme GmbH DE0123456789-1\nTracking: DE0123456789").trackingNumber)
+        assertEquals("DE0123456789", catalog.parse("Your parcel DE0123456789 - 1 item").trackingNumber)
+        assertEquals("DE0123456789", catalog.parse("Your parcel DE0123456789-Amazon").trackingNumber)
+    }
+
+    /** A shop's click-tracking token holds runs in mixed letter cases: none is a number, as the scraper's parser reads a link. */
+    @Test
+    fun noRunMixingLetterCasesIsTakenOutOfALink() {
+        // Synthetic: SpeedPAK's shape, E, then E, S or X, 13 digits and 13 letters or digits, its letters' case mixed.
+        val run = "Es1012345678901Ab1234567890c"
+        val number = run.uppercase()
+        assertEquals(CarrierId.Speedpak, catalog.detect(run).carrier)
+        for (link in listOf(
+            "https://click.example.test/x/ab1-cd2-ef3/Kq3_zRt8Lm2Vx9Wb4Np7Ys1~~/AbCdEfG~/Hx7Qa9Rt-$run-a12Bc",
+            "https://click.example.test/x/ab1-cd2-ef3/Kq3_zRt8Lm2Vx9Wb4Np7Ys1~~/AbCdEfG~/$run/x",
+        )) {
+            assertEquals(link, "", catalog.parse(link).trackingNumber)
+            assertEquals(link, "", catalog.parse("Your order is ready for pickup. $link Thank you.").trackingNumber)
+        }
+        // Typed alone it is still the visitor's number, and a link printing a number in one case still gives it.
+        assertEquals(CarrierId.Speedpak, catalog.parse(run).carrier)
+        val shop = catalog.parse("https://shop.example/track/$number")
+        assertEquals(listOf(number, CarrierId.Speedpak, TrackingInputMatch.Source.Link), listOf(shop.trackingNumber, shop.carrier, shop.source))
+        val ups = catalog.parse("https://shop.example/orders/1z999aa10123456784")
+        assertEquals(listOf(CarrierId.Ups, TrackingInputMatch.Source.Link), listOf(ups.carrier, ups.source))
+    }
+
     /** The shared engine's patterns and separators are JavaScript's. */
     @Test
     fun patternsAndSeparatorsReadAsInTheSharedEngine() {
@@ -2837,6 +2979,9 @@ class CarrierCatalogTests {
         assertEquals("JSEAA9999999999YQ", CarrierCatalog.normalize("jseaa 9999999999 qy"))
         assertEquals("JSEAA999999999QY", CarrierCatalog.normalize("JSEAA999999999QY"))
         assertEquals("JJD000030999999999999999999", CarrierCatalog.normalize("JD000030999999999999999999"))
+        assertEquals("OMGO0000000999999", CarrierCatalog.normalize("omg0 0000 0009 99999"))
+        assertEquals("OMG0000000099999", CarrierCatalog.normalize("OMG0000000099999"))
+        assertEquals("OMG10000000999999", CarrierCatalog.normalize("OMG10000000999999"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amtsO99999999fs"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("AMTS099999999FS"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amts 0999 9999 9"))

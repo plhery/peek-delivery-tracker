@@ -6,7 +6,7 @@ published: 2026-11-22
 updated: 2026-11-27
 ---
 
-Hrvatska pošta (Kroatische Post) ist die nationale Post Kroatiens und betreibt auch den Paketdienst Paket24. Um dein Paket zu verfolgen, füg deine Sendungsnummer (meist 13 Zeichen mit Endung `HR` oder eine internationale Postnummer) oben ins Feld ein oder nutze die [englische Tracking-Seite](https://posiljka.posta.hr/en/tracking) — die reine Adresse posiljka.posta.hr öffnet auf Kroatisch. Die Nummer findest du in der Versand-E-Mail des Shops sowie in SMS- und E-Mail-Hinweisen von Hrvatska pošta.
+Hrvatska pošta (Kroatische Post) ist die nationale Post Kroatiens und betreibt auch den Paketdienst Paket24. Um dein Paket zu verfolgen, füg deine Sendungsnummer (meist 13 Zeichen mit Endung `HR` oder eine internationale Postnummer) oben ins Feld ein oder nutze die [englische Tracking-Seite](https://posiljka.posta.hr/en/tracking) — die reine Adresse posiljka.posta.hr öffnet auf Kroatisch. Die Nummer findest du in der Versandmail des Shops sowie in SMS- und E-Mail-Hinweisen von Hrvatska pošta.
 
 ## Hrvatska pošta Sendungsnummer
 

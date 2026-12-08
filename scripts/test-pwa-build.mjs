@@ -52,8 +52,21 @@ assert.match(workerSource, /matchPrecache\('\/'\)/, 'app launches must open the 
 assert.match(workerSource, /request\.mode === 'navigate' && \(url\.pathname === '\/' \|\| url\.pathname === '\/move'\),/, 'only `/` and a move, the same page, open from the precached shell: a language address is the page the server wrote');
 assert.doesNotMatch(worker, /["']\/(?:fonts\/|auth-emails\/|og\.(?:png|svg))/, 'server-only public files must not be downloaded by browsers');
 const { polyfillFiles, rootMainFiles } = JSON.parse(buildManifest);
-for (const file of polyfillFiles) assert.ok(!worker.includes(`/_next/${file}`), 'the nomodule polyfills modern browsers skip must not be precached');
-for (const file of rootMainFiles) assert.ok(worker.includes(`/_next/${file}`), 'the App Router entry must stay precached');
+// A file the worker keeps is an entry of its list, `url:"<address>"`; one it only knows of is a bare string.
+const precaches = (asset) => worker.includes(`url:"${encodeURI(asset)}"`) || worker.includes(`"url":"${encodeURI(asset)}"`);
+const polyfills = new Set(polyfillFiles.map((file) => `/_next/${file}`));
+for (const file of polyfills) {
+  assert.ok(!precaches(file), 'the nomodule polyfills modern browsers skip must not be precached');
+  assert.ok(worker.includes(`"${file}"`), 'the worker must know the polyfills a page of its build names');
+}
+for (const file of rootMainFiles) assert.ok(precaches(`/_next/${file}`), 'the App Router entry must stay precached');
+const builtFiles = staticEntries
+  .filter((entry) => entry.isFile() && /\.(?:js|css)$/.test(entry.name))
+  .map((entry) => `/_next/${relative(next, resolve(entry.parentPath, entry.name)).replaceAll('\\', '/')}`);
+for (const file of builtFiles) {
+  if (!polyfills.has(file)) assert.ok(precaches(file), `${file} must be precached, whatever its size: the worker keeps a page only with every script and stylesheet it names`);
+}
+assert.match(workerSource, /precacheOptions: \{ plugins: \[fromThisBuild\] \}/, 'a page of another build, answered while a deployment starts, must not be kept beside this build’s scripts');
 assert.doesNotMatch(worker, /\.map["']/, 'only Sentry reads the source maps: browsers must not download them');
 const entry = new Set(rootMainFiles.map((file) => `/_next/${file}`));
 const reporters = javascriptSources.filter(({ source }) => source.includes('"/api/errors"'));

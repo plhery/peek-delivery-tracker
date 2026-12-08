@@ -5,7 +5,7 @@ import type { ApiAuth } from '../lib/apiClient';
 import { useMarkNewUpdatesChoice } from '../lib/newUpdate';
 import { useShowPeekAiChoice } from '../lib/peekAi';
 import { clockPreference, distancePreference, weightPreference } from '../lib/units';
-import { PeekAiSparkle } from './PeekAi';
+import { PeekAiSparkle } from './PeekAiParts';
 import './Settings.css';
 
 /**

@@ -78,7 +78,7 @@ GOFO hat das Paket für die Fahrt zwischen zwei eigenen Standorten verladen, bev
 
 ### Warum funktioniert meine GOFO-Sendungsnummer nicht?
 
-Prüfe zuerst das Präfix: GOFO Canada nutzt `GFCA` plus 14 Ziffern. `GFUS`, `GFFR` oder `GFIT` gehören zum US-, französischen oder italienischen GOFO-Netz, die Peek unter eigenem Namen führt. Findet auch eine `GFCA`-Nummer nichts, vergleiche sie mit der Versand-E-Mail und frag beim Shop nach.
+Prüfe zuerst das Präfix: GOFO Canada nutzt `GFCA` plus 14 Ziffern. `GFUS`, `GFFR` oder `GFIT` gehören zum US-, französischen oder italienischen GOFO-Netz, die Peek unter eigenem Namen führt. Findet auch eine `GFCA`-Nummer nichts, vergleiche sie mit der Versandmail und frag beim Shop nach.
 
 :::sources
 - [Corporations Canada: GOFO EXPRESS CANADA INC.](https://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?corpId=18073627) – aktive Bundesgesellschaft 1807362-7, fortgeführt am 8. Juli 2026 aus Ontario, Sitz in Mississauga

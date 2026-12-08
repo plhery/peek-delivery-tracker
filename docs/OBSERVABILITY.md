@@ -353,7 +353,10 @@ needs no change; future sightings still accumulate.
 ## Reader feedback
 
 A parcel's page asks its reader whether it is right, or who carries a parcel no carrier
-was found for. `parcel_feedback` keeps one row per answer, service-role only: the
+was found for. A link's page on the web asks once its first answer has come and the check
+that opening the link queued has landed, or after two minutes, so no reader judges how the
+parcel stood when it was last checked weeks ago. The iPhone and Android apps' link sheets wait
+for that check too, until it lands or their quick reads for it end after about a minute. `parcel_feedback` keeps one row per answer, service-role only: the
 tracking number, the carrier, the answer (`right`, `wrong` with its reasons and note,
 `found_elsewhere` with a carrier name or tracking page, or `not_received` with what the
 page said of the parcel in `page_said` and maybe a note), where it was asked, the app's
@@ -386,7 +389,9 @@ routed or handled, with what became of it as its review note. A reader's note ca
 personal details, so a review note says what was off in other words. Once known, an answer
 also takes an outcome: `ours` (Peek showed it wrong: fixed or to fix), `carrier` (the
 carrier's own tracking said so), `late` (the parcel was simply late), `reader` (the reader's
-mistake) or `unclear`. The same command sets it on an answer closed before, appending the note:
+mistake), `unclear`, or `stale` (asked before the page caught up with a check on its way, so it
+judged how the parcel stood weeks ago). The same command sets it on an answer closed before,
+appending the note:
 
 ```sh
 psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v outcome=ours] -f ops/review/close-feedback.sql
@@ -394,8 +399,9 @@ psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v out
 
 `metrics.reader_answer_weeks` counts, each UTC week and by parcel, those whose answers judged
 the page (right, wrong or found elsewhere), those with one that was not good (wrong or found
-elsewhere), those of these with an outcome and those whose outcome is `ours`; the carrier
-dashboard draws the shares weekly. Answers closed before outcomes were kept have none.
+elsewhere), those of these with an outcome and those whose outcome is `ours`, leaving out
+answers whose outcome is `stale`; the carrier dashboard draws the shares weekly. Answers closed
+before outcomes were kept have none.
 
 Each Peek AI estimate served is kept once a day for each parcel and call (`peek_ai_estimates`),
 with what it stood on, how sure it was, the carrier's date then and, later, the parcel's
@@ -451,6 +457,9 @@ third carrier's scan a provider relays stays under `unknown`.
 A registration the carrier tells again word for word after the parcel moved, which the scraper
 serves on the parcel's stage with no source of its own, counts as mapped when the map reads its
 wording as registered.
+So does a carrier's scan the scraper serves with no source of its own as the scan before told
+again, such as iMile's attempt end after the failed attempt it ends, when the carrier's map gives
+its wording the stage it was served with.
 There is one row per carrier, provider code and normalized
 description. A code longer than the row's 100 characters keys the row whole and is stored as
 its start and a short hash of the whole code, so codes that start alike keep their own rows.
@@ -1185,7 +1194,8 @@ without a DSN report nothing.
   the first ten wait for it. Most visits never download it.
 - **Quiet**: an error is reported only when its stack runs through the site's `/_next/`
   scripts and through no extension's code. Failed and aborted requests, cancelled
-  navigations, scripts that did not load and `ResizeObserver` loops are dropped
+  navigations, scripts that did not load (the page reloads for those,
+  [DEPLOYMENT.md](DEPLOYMENT.md)) and `ResizeObserver` loops are dropped
   (`IGNORED_ERRORS` in `src/lib/errorReporter.ts`), so is a repeat of the last report,
   and a page sends five reports at most. An error rendered on the server reaches the page with only
   a `digest`: the server reported it. No tracing, replay or breadcrumbs.
@@ -1364,6 +1374,7 @@ dashboard's failure panels leave out.
 | `dpd_app_session_total` (outcome, trigger) | DPD app sessions `taken_up` at start, and openings that ended `opened` or `failed`, by what began them: `start`, `retry`, `refused` or `lookup`. `refused` counts the sessions DPD stopped accepting, and openings by `lookup` mean lookups waited for one |
 | `delivery_email_total` (outcome, reason) | Delivery emails: `sent`; `failed` and tried again later (`smtp`, `content`, `account`, `parcel`, `interrupted`); `skipped` for good (`no_address`, `relay_address`, `parcel_gone`, `account_cap`, `service_cap`) |
 | `inbound_email_total` (ending, reason) | Emails received at accounts' forwarding addresses, by how each ended, as its `inbound_email` line's `outcome`: `added`, `full`, `limited`, `named`, `known`, `waiting`, `delivered`, `none`, `ignored`, `confirmation` or `dropped`, and that line's `reason` (`none` without one), such as `subject` or `sender` for one ignored and `address` or `closed` for one dropped |
+| `inbound_email_redirect_link_total` (outcome) | Shipping emails' mailing-tool click redirects worded like tracking, when the email names no parcel with a sure carrier: `followed`, one click each at the shop's mailing tool, or `skipped_order_confirmation`, held back unfollowed because the email confirms an order before it ships |
 | `inbound_email_next_link_total` (outcome) | Emails whose mailing-tool click redirects were followed on after one named a parcel, as an email with two parcels links each, one more click each at the shop's mailing tool: `added` when a parcel only a later link named was added, `none` when they added none |
 | `public_lookup_clients` | Clients that made a lookup yesterday (UTC) |
 | `public_lookups_per_client` (stat) | Yesterday's lookups per client: `p50`, `p90`, `max` |
@@ -1482,7 +1493,7 @@ connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, ne
 assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
 statuses mean and to its claim page, shown and followed on each platform, the landing's parts, by how
-many sessions each was shown to and how many followed its link, and notifications opened, by kind, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+many sessions each was shown to and how many followed its link, notifications opened, by kind, and the pages that reloaded for code a deploy replaced, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins
@@ -1513,13 +1524,19 @@ the Supabase stack's network to reach the database.
   leads to. Counted from the first parcel that says so: older parcels say nothing.
   `metrics.parcels_added_days` counts them by UTC day: the "Emails to forwarding addresses" row sets those emails
   added beside the emails received each day by how they ended (`inbound_email_total`), and shows the emails whose
-  links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`).
+  links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`),
+  beside the mailing-tool links followed and those order confirmations held back (`inbound_email_redirect_link_total`).
 - `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
   they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
   format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the
   server keeps it on a new parcel only, and an unknown carrier as nobody's. Parcels from emails,
   assistants and shared links say nothing. The "Who names the carrier" row shows the days and
   the share Peek named.
+- `metrics.unrecognized_number_weeks`: parcels added with an ID of letters alone that no carrier's
+  rule recognizes, which Add takes all the same (`packages.unrecognized_number`: under no carrier
+  or a carrier picked by hand), by week of addition, with how many of those 7 days old had a scan
+  within 7 days. The "IDs Peek doesn't recognize" row shows them beside Add's note about them,
+  shown and followed by an add on each platform.
 - `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
   emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily

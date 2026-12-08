@@ -10,7 +10,7 @@ J&T Express Mexico (rechtlich betrieben von *Conejo Corriendo, S. de R.L. de C.V
 
 ## J&T Express Mexico Sendungsnummer: JMX-Format und Telefonprüfung
 
-Suche die Frachtbriefnummer (*número de guía*) in der Versand-E-Mail des Online-Shops, in deiner Bestellübersicht oder auf dem Einlieferungsbeleg. J&T-Express-Mexico-Nummern bestehen aus `JMX` gefolgt von 12 Ziffern (insgesamt 15 Zeichen):
+Suche die Frachtbriefnummer (*número de guía*) in der Versandmail des Online-Shops, in deiner Bestellübersicht oder auf dem Einlieferungsbeleg. J&T-Express-Mexico-Nummern bestehen aus `JMX` gefolgt von 12 Ziffern (insgesamt 15 Zeichen):
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

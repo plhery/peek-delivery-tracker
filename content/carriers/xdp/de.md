@@ -10,7 +10,7 @@ XDP (XDP Express) ist ein britisches Paket- und Frachtnetzwerk, das große und s
 
 ## XDP Sendungsnummer: die Consignment-Nummer
 
-XDP nennt sie Consignment-Nummer. Die Tracking-Seite sagt deutlich: Du bekommst sie von dem Unternehmen, das deinen Artikel per XDP verschickt — schau also in die Versand-E-Mail des Shops oder auf deine Bestellseite. Eigene SMS und E-Mails von XDP folgen erst später, wenn das Paket unterwegs zu dir ist.
+XDP nennt sie Consignment-Nummer. Die Tracking-Seite sagt deutlich: Du bekommst sie von dem Unternehmen, das deinen Artikel per XDP verschickt — schau also in die Versandmail des Shops oder auf deine Bestellseite. Eigene SMS und E-Mails von XDP folgen erst später, wenn das Paket unterwegs zu dir ist.
 
 XDP veröffentlicht kein Format; die Nummern sehen so aus:
 

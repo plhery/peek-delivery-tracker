@@ -20,7 +20,7 @@ TForces Tracking-Seite sucht Sendungen per PRO-Nummer oder per Frachtbriefnummer
 
 Eine neunstellige PRO mit Endziffer 7, 8 oder 9 enthält einen Tippfehler. Peeks Katalog kennt TForce Freight auch als UPS Freight und TForce.
 
-**Wo du sie findest.** In der Versand-E-Mail des Shops oder auf deiner Bestellseite; bei gewerblicher Fracht frage den Absender. Siehe [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du sie findest.** In der Versandmail des Shops oder auf deiner Bestellseite; bei gewerblicher Fracht frage den Absender. Siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 **Gleiches Format bei anderen Diensten.** Neun Ziffern mit derselben Prüfziffer passen auch zu [TNT](carrier:tnt) und XPO. TForce Logistics (TForce Final Mile), deren Nummern mit `TF` beginnen, ist ein eigener Paketdienst in Peek. Nennt deine E-Mail einen davon, wähle diesen Dienst. Mehr unter [Sendungsnummern-Formate](guide:tracking-number-formats).
 

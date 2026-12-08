@@ -32,7 +32,7 @@ Bestellst du bei mehreren Verkäufern, verschickt jeder seine Artikel selbst. Ei
 
 ## Wo finde ich die Sendungsverfolgung bei Kaufland?
 
-In der Versand-E-Mail von Kaufland. Kaufland erklärt Händlern: Melden sie einen Artikel mit Tracking-Link und Namen des Paketdienstes als versendet, schickt Kaufland Global Marketplace dir beides per E-Mail, mit einem Link zur Sendungsverfolgung. Kommt die Bestellung in mehreren Paketen, kann der Verkäufer für jedes eine Sendungsnummer hinterlegen.
+In der Versandmail von Kaufland. Kaufland erklärt Händlern: Melden sie einen Artikel mit Tracking-Link und Namen des Paketdienstes als versendet, schickt Kaufland Global Marketplace dir beides per E-Mail, mit einem Link zur Sendungsverfolgung. Kommt die Bestellung in mehreren Paketen, kann der Verkäufer für jedes eine Sendungsnummer hinterlegen.
 
 Manche Pakete haben keine Sendungsnummer. Kaufland erwartet von Händlern, dass sie mindestens 80 % ihrer Artikel mit einer gültigen Tracking-Nummer verschicken, und wer keine Nummer angeben kann, meldet den Artikel ohne sie als versendet: Kauflands Beispiel ist ein Buch, das per DHL als „Büchersendung“ verschickt wird und keine Sendungsnummer hat. Andere Shops: [Sendungsnummer finden](guide:find-tracking-number).
 
@@ -60,7 +60,7 @@ Wann Warten noch normal ist: [Sendungsverfolgung aktualisiert sich nicht](guide:
 Erst die Sendung prüfen, dann zum Verkäufer. In dieser Reihenfolge:
 
 :::steps
-- Sendung prüfen | Öffne den Tracking-Link aus der Versand-E-Mail von Kaufland und schau, was der Paketdienst zuletzt gescannt hat. Ein Paket kann auch in einer Packstation oder einem Paketshop auf dich warten.
+- Sendung prüfen | Öffne den Tracking-Link aus der Versandmail von Kaufland und schau, was der Paketdienst zuletzt gescannt hat. Ein Paket kann auch in einer Packstation oder einem Paketshop auf dich warten.
 - Umsehen und nachfragen | Steht „zugestellt“ in der Sendungsverfolgung, schau an deinem Ablageort nach und frag deine Nachbarn.
 - Verkäufer kontaktieren | Deine Nachricht wird ein Ticket zur Bestellung, und Kaufland gibt dem Verkäufer 48 Stunden (werktags) für die Antwort. Gründe sind etwa „Lieferverzug“, „Lieferung nicht erhalten“, „Unvollständige Lieferung“, „Falschlieferung“ und „Defekt/Schaden“.
 - Kundenservice einschalten | Hilft dir der Verkäufer bei einem fehlenden oder beschädigten Paket nicht, erreichst du den Kaufland-Kundenservice über deine Bestellübersicht oder den Hilfebereich. Auch der Verkäufer kann dein Ticket mit „Kundenservice einschalten“ abgeben; dann übernimmt der Kaufland-Support die Kommunikation mit dir. Auf Kauflands Seiten für Händler stehen Stornierungen durch den Händler oder durch Kaufland, etwa wegen „keine Reaktion des Händlers“ oder „Ware nicht erhalten“.
@@ -112,14 +112,14 @@ Tickets gibt es auf jedem Kaufland-Marktplatz: Die Antwortzeit der Verkäufer re
 
 ## Kann ich ein Kaufland-Paket mit Peek verfolgen?
 
-Ja: Füg die Sendungsnummer aus der Versand-E-Mail von Kaufland in [Peek](/) ein. Peek erkennt allein an ihrer Form:
+Ja: Füg die Sendungsnummer aus der Versandmail von Kaufland in [Peek](/) ein. Peek erkennt allein an ihrer Form:
 
 - DHL: die meisten Nummern aus `JJD` und 18 Ziffern, die meisten 20-stelligen Nummern ab `00340434`, wie `00340434100000000007`, und die meisten internationalen Nummern mit `DE` am Ende, wie `RR000000005DE`.
 - Hermes: `H` und 16 bis 19 Ziffern, wie `H1000000000000000`.
 - UPS: `1Z` und 16 Buchstaben oder Ziffern.
 - Österreichische Post: internationale Nummern mit `AT` am Ende, wie `RR000000005AT`.
 
-Die 12-stelligen Nummern von DHL, die 14-stelligen von Hermes und DPD, die 11 oder 12 Ziffern von GLS und die 22-stelligen der Österreichischen Post teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, listet Peek jeden mit „Kennt diese Nummer“ auf; zeigt Peek den falschen, tippst du auf „Ändern“. In beiden Fällen wählst du den Paketdienst aus der Versand-E-Mail von Kaufland, wenn der Verkäufer ihn angegeben hat. Für DPD Austria oder Schenker füg die Nummer ein, und zeigt Peek einen anderen Dienst, tippst du auf „Ändern“ und wählst ihn; Schenker steht in Peek unter DSV. Für eine andere Spedition, einen Händler im Ausland oder einen Dienst, den dieser Ratgeber nicht nennt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
+Die 12-stelligen Nummern von DHL, die 14-stelligen von Hermes und DPD, die 11 oder 12 Ziffern von GLS und die 22-stelligen der Österreichischen Post teilen sich ihre Form mit anderen Diensten. Dann fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, listet Peek jeden mit „Kennt diese Nummer“ auf; zeigt Peek den falschen, tippst du auf „Ändern“. In beiden Fällen wählst du den Paketdienst aus der Versandmail von Kaufland, wenn der Verkäufer ihn angegeben hat. Für DPD Austria oder Schenker füg die Nummer ein, und zeigt Peek einen anderen Dienst, tippst du auf „Ändern“ und wählst ihn; Schenker steht in Peek unter DSV. Für eine andere Spedition, einen Händler im Ausland oder einen Dienst, den dieser Ratgeber nicht nennt, füg die Nummer trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Kommt die Bestellung in mehreren Paketen, füg jede Nummer hinzu.
 
 Wechselt ein Paket unterwegs den Paketdienst und nennt der erste den nächsten, behält Peek den Verlauf von Anfang an und folgt dem neuen Dienst. Peek zeigt, was der Paketdienst veröffentlicht. Tickets, Stornierungen, Erstattungen und Rücksendungen laufen weiter über Kaufland und den Verkäufer.
 

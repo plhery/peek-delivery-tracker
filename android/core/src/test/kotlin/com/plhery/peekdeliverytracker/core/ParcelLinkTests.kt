@@ -535,6 +535,40 @@ class ParcelLinkTests {
         assertEquals(ParcelLinkStore.Phase.Shown(queued), limited.phase)
     }
 
+    /** The sheet asks nothing while the check opening the link queued is on its way, as the web page does. */
+    @Test
+    fun theSheetIsCatchingUpWhileTheCheckOpeningTheLinkQueuedIsOnItsWay() = runTest {
+        val checked = fixture().publicParcel.let { it.copy(parcel = it.parcel.copy(syncStatus = SyncStatus.Ok), checkQueued = null) }
+        val queued = checked.copy(checkQueued = true)
+
+        // Opening the link queued a check: catching up from the first answer until the check lands.
+        var answers = mutableListOf(queued, queued, checked)
+        val store = ParcelLinkStore(defaults = MemoryDefaults(), read = { _, _ -> answers.removeFirstOrNull() ?: checked })
+        store.open(ParcelLinkRoute(linkId))
+        assertFalse(store.catchingUp)
+        store.load()
+        assertTrue(store.catchingUp)
+        val seen = mutableListOf<Boolean>()
+        store.followCheck { seen.add(store.catchingUp) }
+        assertEquals(listOf(true, true), seen)
+        assertFalse(store.catchingUp)
+
+        // A check that has not landed once the quick reads end holds nothing back, nor does a later answer about it.
+        answers = MutableList(20) { queued }
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+        assertTrue(store.catchingUp)
+        store.followCheck { }
+        assertFalse(store.catchingUp)
+        store.load()
+        assertFalse(store.catchingUp)
+
+        // Opening a link again starts over.
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+        assertTrue(store.catchingUp)
+    }
+
     /** The app's API client stands in for `DeliveryAPIClient.publicParcel`, failing as a request to links.test would. */
     @Test
     fun aBuildWithoutAServerNeverReadsALink() = runTest {

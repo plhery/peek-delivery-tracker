@@ -1848,6 +1848,58 @@ class DeviceParcelTests {
         assertEquals(listOf(given(CarrierId.Dpd, "75001"), given(CarrierId.GlsCh, "8000")), memory.entries)
     }
 
+    /**
+     * An ID no carrier's rule recognises goes as typed, its case kept, a guest's lookup and an account's alike; any other
+     * number goes as the carrier keeps it.
+     */
+    @Test
+    fun anIdNoCarrierRecognizesIsSentAsTyped() = runTest {
+        val user = AuthUser(id = UUID.randomUUID(), email = "test@example.com", isAnonymous = false)
+        val signedIn = JsonEncoder.deliveryTracker.encode(
+            AuthSession.serializer(),
+            AuthSession(
+                accessToken = "access", tokenType = "bearer", expiresIn = 3600, expiresAt = Instant.now().epochSecond + 3600,
+                refreshToken = "refresh", user = user,
+            ),
+        ).decodeToString()
+        fun added(number: String) = JsonEncoder.deliveryTracker.encode(
+            CreatePackageResponse.serializer(),
+            CreatePackageResponse(
+                Parcel(
+                    id = UUID.randomUUID(), trackingNumber = number, label = "", carrier = CarrierId.Unknown, createdAt = "2026-10-02T08:00:00Z",
+                    syncStatus = SyncStatus.Pending, notificationsMuted = false,
+                ),
+                emptyList(),
+            ),
+        ).decodeToString()
+        val transport = RecordingTransport { request ->
+            when (request.method to request.path) {
+                "POST" to "/auth/v1/verify" -> jsonResponse(200, signedIn)
+                "POST" to "/api/packages" -> jsonResponse(
+                    201, added(Json.parseToJsonElement(request.body!!.decodeToString()).jsonObject["trackingNumber"]!!.jsonPrimitive.content),
+                )
+                else -> jsonResponse(404)
+            }
+        }
+        val calls = Calls()
+        val found = PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(UUID.randomUUID()))
+        val device = device(client(calls, lookup = found), Memory(), backgroundScope)
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        store.add(trackingNumber = " QvRmTzLpKw ", label = "", carrier = CarrierId.Unknown, trackingUrl = null, dpdPostcode = null, asTyped = true)
+        assertEquals(listOf("lookup QvRmTzLpKw unknown"), calls.all.filter { it.startsWith("lookup") })
+
+        session.verifyCode(email = "test@example.com", code = "123456")
+        store.add(trackingNumber = "QvRmTzLpKwHx", label = "", carrier = CarrierId.Unknown, trackingUrl = null, dpdPostcode = null, asTyped = true)
+        store.add(trackingNumber = "testparcel456", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null)
+        val sent = transport.requests.filter { it.method == "POST" && it.path == "/api/packages" }
+            .map { Json.parseToJsonElement(it.body!!.decodeToString()).jsonObject["trackingNumber"]?.jsonPrimitive?.content }
+        assertEquals(listOf("QvRmTzLpKwHx", "TESTPARCEL456"), sent)
+    }
+
     /** The country picked on Add goes with the parcel added, a guest's lookup and an account's alike; else the phone's. */
     @Test
     fun aParcelAddedKeepsTheCountryPickedForItsNumber() = runTest {

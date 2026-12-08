@@ -32,6 +32,8 @@ export interface ShopLinkReading {
    * the numbers only those later redirects named.
    */
   nextLinks?: string[];
+  /** The redirects followed, each one click at the shop's mailing tool; absent when none was. */
+  clicks?: number;
 }
 
 export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal; timeoutMs: number }) => Promise<ShopLinkResolution>;
@@ -72,16 +74,19 @@ export async function shopLinkNumbers(
   // How many parcels were named when a redirect first named one, and whether one was followed after it.
   let named: number | undefined;
   let next = false;
+  let clicks = 0;
   for (const link of followed.slice(0, MOST_SHOP_LINKS - direct.length)) {
     const left = deadline - Date.now();
     if (left < 1_000) break;
     next ||= named !== undefined;
+    clicks++;
     if (read(link, await resolveSafely(link, resolve, left))) named ??= numbers.length;
   }
   const found = parcelNumbers(numbers);
-  if (!next) return { numbers: found, unresolved };
+  const clicked = clicks ? { clicks } : {};
+  if (!next) return { numbers: found, unresolved, ...clicked };
   const earlier = new Set(parcelNumbers(numbers.slice(0, named)).map(({ normalized }) => normalized));
-  return { numbers: found, unresolved, nextLinks: found.map(({ normalized }) => normalized).filter((number) => !earlier.has(number)) };
+  return { numbers: found, unresolved, nextLinks: found.map(({ normalized }) => normalized).filter((number) => !earlier.has(number)), ...clicked };
 }
 
 /**

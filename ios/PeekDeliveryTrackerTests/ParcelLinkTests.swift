@@ -416,6 +416,43 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(limited.phase, .shown(queued))
     }
 
+    @MainActor func testTheSheetIsCatchingUpWhileTheCheckOpeningTheLinkQueuedIsOnItsWay() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var checked = try fixture().publicParcel
+        checked.package.syncStatus = .ok
+        checked.checkQueued = nil
+        var queued = checked
+        queued.checkQueued = true
+
+        // Opening the link queued a check: catching up from the first answer until the check lands.
+        var answers = [queued, queued, checked]
+        let store = ParcelLinkStore(defaults: defaults, read: { _, _ in answers.isEmpty ? checked : answers.removeFirst() })
+        store.open(ParcelLinkRoute(id: linkID))
+        XCTAssertFalse(store.catchingUp)
+        await store.load()
+        XCTAssertTrue(store.catchingUp)
+        var seen: [Bool] = []
+        await store.followCheck(sleep: { _ in seen.append(store.catchingUp) })
+        XCTAssertEqual(seen, [true, true])
+        XCTAssertFalse(store.catchingUp)
+
+        // A check that has not landed once the quick reads end holds nothing back, nor does a later answer about it.
+        answers = Array(repeating: queued, count: 20)
+        store.open(ParcelLinkRoute(id: linkID))
+        await store.load()
+        XCTAssertTrue(store.catchingUp)
+        await store.followCheck(sleep: { _ in })
+        XCTAssertFalse(store.catchingUp)
+        await store.load()
+        XCTAssertFalse(store.catchingUp)
+
+        // Opening a link again starts over.
+        store.open(ParcelLinkRoute(id: linkID))
+        await store.load()
+        XCTAssertTrue(store.catchingUp)
+    }
+
     @MainActor func testABuildWithoutAServerNeverReadsALink() async {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }

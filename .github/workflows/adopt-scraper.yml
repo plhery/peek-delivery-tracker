@@ -80,11 +80,13 @@ env:
     ios/PeekDeliveryTracker/Resources/CarrierCatalog.json
     ios/PeekDeliveryTracker/Resources/CarrierNumbers.json
     ios/PeekDeliveryTracker/Resources/DetectionGolden.json
+    ios/PeekDeliveryTracker/Resources/ParseGolden.json
     ios/PeekDeliveryTracker/Resources/ChecksumVectors.json
     ios/PeekDeliveryTracker/Resources/Reading.json
     ios/PeekDeliveryTracker/Resources/TrackingMessages.json
     src/generated/carriers.ts
     src/generated/carrierStatuses.ts
+    src/generated/landingCarriers.ts
 
 jobs:
   # A scheduled run, one a CI run on main started, or the timer's backup in

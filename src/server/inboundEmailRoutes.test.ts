@@ -729,6 +729,21 @@ describe('an email to a forwarding address', () => {
       ['Your parcel from Example Traders Limited is due to be delivered today.', '', 'Delivery is estimated between 11:40am and 3:40pm*']));
     expect(db.create).not.toHaveBeenCalled();
     expect(db.name).toHaveBeenCalledExactlyOnceWith(userId, `known-${ROYAL_MAIL}`, 'Example Traders');
+    // Its delivered notice is the carrier's word, as its own email would be: the followed parcel is checked at once.
+    expect(db.queue).not.toHaveBeenCalled();
+    const wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
+    await posted(relayed('Your parcel from Example Traders Limited has been delivered',
+      ['Your parcel from Example Traders Limited has been delivered.']));
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.queue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: `known-${ROYAL_MAIL}`, reason: 'refresh' });
+    expect(wake).toHaveBeenCalledOnce();
+    // One that gives two carriers' numbers is a seller's word: the schedule checks the parcel.
+    db.queue.mockClear();
+    await posted(mail('Alex Sample <alex@example.com>', 'FW: Your orders have been delivered', [
+      '________________________________', 'From: eBay - sample.member1 <a1b2c3d4@members.ebay.com>',
+      'Subject: Your orders have been delivered', '', `Tracking: ${ROYAL_MAIL}`, `Tracking: ${UPS}`,
+    ].join('\n')));
+    expect(db.queue).not.toHaveBeenCalled();
   });
 
   it('keeps the name of a shop that shares a carrier\'s name for a parcel another carrier brings', async () => {

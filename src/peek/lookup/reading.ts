@@ -55,8 +55,21 @@ const ORDER_LABEL = new RegExp(String.raw`(?<![\p{L}0-9])(?:(?:${ORDER_NUMBER_WO
 function followsOrderLabel(line: string, index: number): boolean {
   return ORDER_LABEL.test(line.slice(Math.max(0, index - 48), index));
 }
-/** Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's or an order's. */
-const followsOtherLabel = (line: string, index: number) => followsTaxLabel(line, index) || followsOrderLabel(line, index);
+/**
+ * A phone's label: "Tel.:", "Telefon", "Fon", "Fax", "Mobil", or an address footer's one letter, "T:", "F." or "M:",
+ * with a country's code after it if any ("+49 (0)"). A number right after one is the phone's, whatever courier's
+ * shape its digits fit, as NACEX's four digits, a slash and eight, which is how Germany writes an area code and a
+ * number.
+ */
+const PHONE_LABEL = new RegExp(String.raw`(?<![\p{L}\d])(?:(?:t[eé]l(?:[eé]fono|[eé]phone|efon[eo]?|efoon)?|phone|fon|fax|hotline|mobile?|handy|whatsapp)\s*[.:]{0,2}|[tfm]\s*[.:]{1,2})`
+  + String.raw`\s*(?:\+[\d\s()]*)?$`, 'iu');
+/** Whether the number starting at `index` of a line follows a phone's label on it (PHONE_LABEL). */
+function followsPhoneLabel(line: string, index: number): boolean {
+  return PHONE_LABEL.test(line.slice(Math.max(0, index - 32), index));
+}
+/** Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's, an order's or a phone's. */
+const followsOtherLabel = (line: string, index: number) => followsTaxLabel(line, index) || followsOrderLabel(line, index)
+  || followsPhoneLabel(line, index);
 /** Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one. */
 const IBAN_LENGTHS: Readonly<Record<string, number>> = {
   AD: 24, AT: 20, BE: 16, BG: 22, CH: 21, CY: 28, CZ: 24, DE: 22, DK: 18, EE: 20, ES: 24, FI: 18, FO: 18, FR: 27,
@@ -113,6 +126,12 @@ const standsInLink = (link: string, number: string) => {
   }
   return false;
 };
+/**
+ * A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing
+ * tool's click domain): names joined by dots, the last of letters alone. A carrier's number written with dots ends in
+ * digits or in a country after them.
+ */
+const HOST_NAME = /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 /** Each shop's order number, tried in turn and read without regard to case. The iPhone reads the same file. */
 const ORDER_NUMBERS = rules.shops.map(({ shop, pattern }) => ({ shop: shop as OrderShop, pattern: new RegExp(pattern, 'i') }));
 
@@ -344,8 +363,9 @@ const CANDIDATE_PATTERNS = TRACKING_CANDIDATE_PATTERNS.map((pattern) => new RegE
  * escape is no part of a number, in a link the parser read as text or in the
  * rest of one an email's text wrapped onto the next line. A number after a
  * tax or company-number label ("VAT: BE0123456789") or inside a bank
- * account's IBAN is a business's, which Amazon's shape also fits, and one
- * after an order's label is the shop's order number.
+ * account's IBAN is a business's, which Amazon's shape also fits, one
+ * after an order's label is the shop's order number, and one after a
+ * phone's label ("T: 0421/38475926") is the phone's.
  */
 export function numbersInText(text: string): NumberInText[] {
   const found = new Map<string, NumberInText>();
@@ -369,7 +389,8 @@ export function numbersInText(text: string): NumberInText[] {
       if (links.has(link) || links.size >= MOST_LINKS_READ) continue;
       links.add(link);
       const match = parseTrackingInput(link);
-      if (match.trackingNumber && (match.source === 'link' || standsInLink(link, match.trackingNumber))) keep(match);
+      if (!match.trackingNumber) continue;
+      if (match.source === 'link' || (standsInLink(link, match.trackingNumber) && !HOST_NAME.test(match.trackingNumber))) keep(match);
     }
     const prose = withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' ').replace(PERCENT_ESCAPE, ' ');
     const candidates: { index: number; end: number; text: string; detection: CarrierDetection }[] = [];

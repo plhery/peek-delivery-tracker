@@ -346,7 +346,7 @@ describe('looking up a parcel without an account', () => {
 
   it.each([
     [{ trackingNumber: '!!' }, 'Enter a tracking number between 4 and 40 characters'],
-    [{ trackingNumber: 'ABCDE' }, 'Tracking numbers use letters and numbers and include a digit, unless a carrier issues them as letters alone'],
+    [{ trackingNumber: 'ABCDE' }, 'Tracking numbers use letters and numbers, with a digit unless they are 6 to 40 letters alone'],
     [{ trackingNumber, carrier: 'not-a-carrier' }, 'Choose a supported carrier'],
     [{ trackingNumber, carrier: 'gls-ch' }, expect.stringContaining('postcode')],
     [{ trackingNumber: 'TBA999999999980', carrier: 'amazon-logistics' }, AMAZON_ACCOUNT_MESSAGE],

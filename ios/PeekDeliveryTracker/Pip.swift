@@ -840,12 +840,8 @@ struct InkPip: View {
         // The flaps swing faster than he bobs: a box that has opened is drawn at every frame.
         let interval: Double? = unboxing == nil ? 1.0 / 30 : nil
         let shape: CGFloat = PipGeometry.frame.width / PipGeometry.frame.height
-        return TimelineView(.animation(minimumInterval: interval, paused: !moves || still)) { (timeline: TimelineViewDefaultContext) in
-            Canvas { (context: inout GraphicsContext, size: CGSize) in
-                let scale: CGFloat = size.width / PipGeometry.frame.width
-                context.scaleBy(x: scale, y: scale)
-                draw(context, palette, moves: moves, at: clock(timeline.date))
-            }
+        return PipFrames(palette: palette, interval: interval, paused: !moves || still) { context, palette, date in
+            draw(context, palette, moves: moves, at: clock(date))
         }
         .aspectRatio(shape, contentMode: .fit)
         // He fades in while rising into place.
@@ -912,6 +908,119 @@ struct InkPip: View {
         PipArtwork.ink(context, palette, mood: mood, side: side, below: below,
                        time: moves ? time(at: date) : nil,
                        opening: mood == .joy ? opening : nil, before: unboxing?.from)
+    }
+}
+
+/// Pip drawn at each frame. On a screen he has a hosting view of his own, so each frame he moves updates him alone:
+/// in the page's own views, SwiftUI went over the whole page 30 times a second for as long as he moved, which on an
+/// iPhone or iPad is as long as his parcel's page shows. Drawn into a picture, where there are no platform views,
+/// he stays in the page's views.
+private struct PipFrames: View {
+    let palette: PipPalette
+    let interval: Double?
+    let paused: Bool
+    let draw: (GraphicsContext, PipPalette, Date) -> Void
+
+    @Environment(\.drawnOffscreen) private var drawnOffscreen
+
+    var body: some View {
+        if drawnOffscreen {
+            PipFrameContent(frames: self, palette: palette)
+        } else {
+            PipFrameHost(frames: self)
+        }
+    }
+}
+
+private struct PipFrameContent: View {
+    let frames: PipFrames
+    /// The palette as resolved where he stands: his own host doesn't share that place's environment.
+    let palette: PipPalette
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: frames.interval, paused: frames.paused)) { (timeline: TimelineViewDefaultContext) in
+            Canvas { (context: inout GraphicsContext, size: CGSize) in
+                let scale: CGFloat = size.width / PipGeometry.frame.width
+                context.scaleBy(x: scale, y: scale)
+                frames.draw(context, palette, timeline.date)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+#if os(iOS)
+private struct PipFrameHost: UIViewControllerRepresentable {
+    let frames: PipFrames
+
+    func makeUIViewController(context: Context) -> UIHostingController<PipFrameContent> {
+        let host = UIHostingController(rootView: content(in: context.environment))
+        // He takes the size he is given, ignores the safe area as the page's own views around him do, and lets
+        // touches through to the map under him.
+        host.sizingOptions = []
+        host.safeAreaRegions = []
+        host.view.backgroundColor = .clear
+        host.view.isUserInteractionEnabled = false
+        host.view.accessibilityElementsHidden = true
+        return host
+    }
+
+    func updateUIViewController(_ host: UIHostingController<PipFrameContent>, context: Context) {
+        host.rootView = content(in: context.environment)
+    }
+
+    /// The size offered, as a Canvas takes it, without asking his own views.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiViewController: UIHostingController<PipFrameContent>, context: Context) -> CGSize? {
+        proposal.replacingUnspecifiedDimensions()
+    }
+
+    private func content(in environment: EnvironmentValues) -> PipFrameContent {
+        PipFrameContent(frames: frames, palette: frames.palette.resolved(in: environment))
+    }
+}
+#else
+private struct PipFrameHost: NSViewRepresentable {
+    /// Clicks go through him to the map under him.
+    final class HostView: NSHostingView<PipFrameContent> {
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+
+    let frames: PipFrames
+
+    func makeNSView(context: Context) -> HostView {
+        let host = HostView(rootView: content(in: context.environment))
+        host.sizingOptions = []
+        host.safeAreaRegions = []
+        host.setAccessibilityElement(false)
+        return host
+    }
+
+    func updateNSView(_ host: HostView, context: Context) {
+        host.rootView = content(in: context.environment)
+    }
+
+    /// The size offered, as a Canvas takes it, without asking his own views.
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: HostView, context: Context) -> CGSize? {
+        proposal.replacingUnspecifiedDimensions()
+    }
+
+    private func content(in environment: EnvironmentValues) -> PipFrameContent {
+        PipFrameContent(frames: frames, palette: frames.palette.resolved(in: environment))
+    }
+}
+#endif
+
+extension PipPalette {
+    /// Its colours as they show in `environment`.
+    func resolved(in environment: EnvironmentValues) -> PipPalette {
+        let fixed = { (color: Color) in Color(color.resolve(in: environment)) }
+        return PipPalette(
+            inside: fixed(inside), right: fixed(right), left: fixed(left), backLeft: fixed(backLeft), backRight: fixed(backRight),
+            frontRight: fixed(frontRight), frontLeft: fixed(frontLeft), tape: fixed(tape), seam: fixed(seam),
+            hairline: fixed(hairline), highlight: fixed(highlight), eyeWhite: fixed(eyeWhite), features: fixed(features),
+            catchlight: fixed(catchlight), blush: fixed(blush), glints: glints.map(fixed), shadow: fixed(shadow),
+            speedLines: fixed(speedLines)
+        )
     }
 }
 

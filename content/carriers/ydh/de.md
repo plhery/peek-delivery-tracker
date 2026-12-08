@@ -10,7 +10,7 @@ YDH (*YDH Express* / *YDH Cross Border*, chinesisch *义达跨境*) ist ein 2005
 
 ## YDH-Sendungsnummern: YQ- und AZ-Formate
 
-Deine Frachtbriefnummer findest du in der Bestellübersicht des Marktplatzes oder in der Versand-E-Mail. YDH-Sendungsnummern sind 15 Zeichen lang, beginnen mit `YDH`, gefolgt von 10 Ziffern und enden auf `YQ` oder `AZ`:
+Deine Frachtbriefnummer findest du in der Bestellübersicht des Marktplatzes oder in der Versandmail. YDH-Sendungsnummern sind 15 Zeichen lang, beginnen mit `YDH`, gefolgt von 10 Ziffern und enden auf `YQ` oder `AZ`:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

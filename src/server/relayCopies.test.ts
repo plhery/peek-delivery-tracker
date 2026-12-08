@@ -251,6 +251,24 @@ describe('relayCopies', () => {
       placed('b-centre', 'dhl', '2026-09-09T05:12:00Z'),
       placed('c-departed', 'dhl', '2026-09-09T05:12:00Z'),
     ]))).toEqual(new Map([['a-arrived', 'platform'], ['b-centre', 'platform-again']]));
+    // But when the new carrier tells the scan as rows of one instant that each hold a copy, a row in transit goes under
+    // its row in transit (Spring GDS tells Royal Mail's customs check and receipt at the hub as three rows).
+    const told = (id: string, source: string, stage: string, location: string) => placed(id, source,
+      source === 'dhl' ? '2026-09-09T05:12:00Z' : '2026-09-09T05:12:37Z', location, stage);
+    expect(relayCopies(handedOver([
+      told('checked', 'swiss-post', 'customs', 'Example Hub'),
+      told('received', 'swiss-post', 'in_transit', 'Example Hub'),
+      told('a-customs', 'dhl', 'customs', 'Switzerland'),
+      told('b-arrived', 'dhl', 'in_transit', 'Switzerland'),
+      told('c-processed', 'dhl', 'in_transit', 'Switzerland'),
+    ]))).toEqual(new Map([['a-customs', 'checked'], ['b-arrived', 'received'], ['c-processed', 'received']]));
+    // Not when one of them holds none: the row may tell it.
+    expect(relayCopies(handedOver([
+      told('checked', 'swiss-post', 'customs', 'Example Hub'),
+      told('received', 'swiss-post', 'in_transit', 'Example Hub'),
+      told('b-arrived', 'dhl', 'in_transit', 'Switzerland'),
+      told('c-processed', 'dhl', 'in_transit', 'Switzerland'),
+    ]))).toEqual(new Map([['b-arrived', 'received'], ['c-processed', 'checked']]));
     // Nor when a row names a place another conflicts with, or another country.
     for (const location of ['Other City', 'Switzerland']) {
       expect(relayCopies(handedOver([
@@ -467,17 +485,23 @@ describe('relayCopies', () => {
     ] })).toEqual(new Map([['departed-copy', 'departed'], ['picked-up-copy', 'picked-up']]));
   });
 
-  it('pairs the earlier carrier\'s copy of a scan in the same second when its place adds the postcode', () => {
-    const told = (id: string, source: string, location: string) => ({
-      ...scan(id, source, 'in_transit', '2026-11-14T15:09:03Z'), description: 'Processing at Designated Facility', location,
+  it('pairs the earlier carrier\'s copy of a scan in the same second when its place adds the postcode or leaves out the state', () => {
+    const told = (id: string, source: string, location: string, stage = 'in_transit') => ({
+      ...scan(id, source, stage, '2026-11-14T15:09:03Z'), description: 'Processing at Designated Facility', location,
+    });
+    const speedX = (earlier: string, location: string, stage?: string) => relayCopies({
+      carrier: earlier, carrier_data: { original_carrier: earlier, active_tracking_carrier: 'speedx' },
+      tracking_events: [told('facility', 'speedx', 'Testville, NJ'), told('facility-copy', earlier, location, stage)],
     });
     // JS Express and WanB Express tell SpeedX's US scans in its words and second, with the facility's postcode.
     for (const earlier of ['js-express', 'wanbexpress']) {
-      expect(relayCopies({ carrier: earlier, carrier_data: { original_carrier: earlier, active_tracking_carrier: 'speedx' }, tracking_events: [
-        told('facility', 'speedx', 'Testville, NJ'),
-        told('facility-copy', earlier, 'Testville, NJ 00001'),
-      ] }), earlier).toEqual(new Map([['facility-copy', 'facility']]));
+      expect(speedX(earlier, 'Testville, NJ 00001'), earlier).toEqual(new Map([['facility-copy', 'facility']]));
     }
+    // JD Logistics tells them with the town alone, in SpeedX's stage or another; another town's row is another scan.
+    for (const stage of ['in_transit', 'accepted']) {
+      expect(speedX('jd-logistics', 'Testville', stage), stage).toEqual(new Map([['facility-copy', 'facility']]));
+    }
+    expect(speedX('jd-logistics', 'Otherville', 'accepted')).toEqual(new Map());
   });
 
   it('pairs the earlier carrier\'s copy of a scan in the same second when it tells it in another language', () => {

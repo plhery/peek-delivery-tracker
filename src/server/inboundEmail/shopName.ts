@@ -216,8 +216,12 @@ function withoutTeam(sender: string, origin: string): string {
  * email from anywhere else.
  */
 export function relayedShopName(origin: string, subject: string, text: string): string | null {
-  const domain = origin.trim().toLowerCase().split('@')[1] ?? '';
-  return MEMBER_RELAY.test(domain) ? shopNamedIn(subject, text) || 'eBay' : null;
+  return fromMemberRelay(origin) ? shopNamedIn(subject, text) || 'eBay' : null;
+}
+
+/** Whether an email comes through eBay's relay to its members' addresses (`relayedShopName`). */
+export function fromMemberRelay(origin: string): boolean {
+  return MEMBER_RELAY.test(origin.trim().toLowerCase().split('@')[1] ?? '');
 }
 
 const MEMBER_RELAY = /^members\.ebay\.[a-z]{2,3}(?:\.[a-z]{2})?$/;

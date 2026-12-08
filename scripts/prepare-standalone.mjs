@@ -41,7 +41,8 @@ async function main() {
     await rm(destination, { recursive: true, force: true });
     await cp(source, destination, { recursive: true });
   }
-  await cp(resolve(root, 'scripts/precompressed-static.mjs'), resolve(standalone, 'precompressed-static.mjs'));
+  // The preload, and the archive of earlier builds' static files it keeps (STATIC_ARCHIVE_DIR).
+  for (const name of ['precompressed-static.mjs', 'static-archive.mjs']) await cp(resolve(root, 'scripts', name), resolve(standalone, name));
   const compressed = await precompress(resolve(standaloneNext, 'static'));
 
   console.log(`Prepared the self-contained Next.js server (${compressed} scripts and stylesheets compressed with Brotli).`);

@@ -22,6 +22,9 @@ const { manifestEntries, count, size, warnings } = await getManifest({
   ],
   // Modern browsers skip the nomodule polyfills, and only Sentry reads the source maps.
   globIgnores: [...polyfillFiles.map((file) => `.next/${file}`), '.next/static/**/*.map'],
+  // Whatever its size: a script left out would come from the network, where the server of another build may answer
+  // while a deployment starts.
+  maximumFileSizeToCacheInBytes: Number.MAX_SAFE_INTEGER,
   // Next names its built files after their contents.
   dontCacheBustURLsMatching: /^\.next\/static\//,
   manifestTransforms: [async (entries) => {
@@ -53,6 +56,8 @@ await build({
   define: {
     'process.env.NODE_ENV': '"production"',
     'self.__SW_MANIFEST': JSON.stringify(manifestEntries),
+    // The page names the polyfills too: the worker keeps a page only when it knows every built file it names.
+    'self.__SW_LEFT_OUT': JSON.stringify(polyfillFiles.map((file) => `/_next/${file}`)),
   },
   logLevel: 'warning',
 });

@@ -18,6 +18,8 @@ import { SAMPLE_LINK_ID } from './sample';
 const FIRST_CHECK_MS = 2_000;
 const FIRST_CHECK_MAX_MS = 10_000;
 const QUEUED_CHECK_MS = 60_000;
+/** The page is catching up with a check on its way for two minutes at most: nearly every one opening a link queues lands within it. */
+const CATCH_UP_MS = 2 * 60_000;
 /**
  * Afterwards the page asks 30 s after an answer that brought something new, and twice as
  * long after each that did not, up to the pace the server checks the parcel at: every
@@ -75,6 +77,12 @@ export interface ParcelLinkState {
   frozen: boolean;
   /** The carrier has not been asked yet: the first check is still to land. */
   checking: boolean;
+  /**
+   * What the page shows may be about to change: no answer came since it opened, so it shows the device's last one, or
+   * the newest answer says a check is queued or under way, for two minutes at most. Opening a link nobody read for a
+   * while queues one, and the page shows the parcel as it last stood until it lands.
+   */
+  catchingUp: boolean;
   /** The page is reading on its own, in a tab someone is looking at. */
   live: boolean;
   /** A manual check is running. */
@@ -132,6 +140,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const { locale } = useI18n();
   const language = useRef(locale);
   const [refreshing, setRefreshing] = useState(false);
+  const [catchingUp, setCatchingUp] = useState(!initial);
   const reader = useRef<(advance: boolean) => Promise<boolean>>(async () => false);
   const first = useRef(initial);
   // Nothing is left to follow: no later answer brings the link back.
@@ -203,6 +212,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         // An answer while a check was on its way, and the one it lands in, say nothing of how quiet the parcel is.
         const waited = queuedSince !== null || result.checkQueued === true;
         queuedSince = result.checkQueued ? queuedSince ?? Date.now() : null;
+        setCatchingUp(queuedSince !== null && Date.now() - queuedSince < CATCH_UP_MS);
         const told = story(result);
         quiet = told === heard ? quiet + (waited ? 0 : 1) : 0;
         heard = told;
@@ -307,6 +317,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
     trouble: frozen ? null : answer.trouble,
     frozen,
     checking: !frozen && !!view && !firstCheckLanded(view),
+    catchingUp: !frozen && catchingUp,
     live: visible && !answer.gone && !frozen,
     refreshing,
     seenAt: recent?.lastSeenAt ?? null,

@@ -8,6 +8,9 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.icu.text.DateTimePatternGenerator
+import android.icu.text.SimpleDateFormat
+import android.icu.util.TimeZone
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -65,6 +68,7 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
+import java.util.Date
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -80,9 +84,20 @@ private const val ADDRESS = "peektracker.com"
 /** The year a card is offered for: this one, in December only, by the device's calendar. */
 internal fun cardYear(now: Instant, zone: ZoneId = ZoneId.systemDefault()): Int? = now.atZone(zone).takeIf { it.monthValue == 12 }?.year
 
-/** A country stamp's day, as its ink carries it: "12 AUG 2026". */
-internal fun inkDay(at: Instant, language: AppLanguage, zone: ZoneId = ZoneId.systemDefault()): String =
-    formatted(at, "yMMMd", language, zone).replace(".", "").uppercase(dateLocale(language))
+/**
+ * A date pattern as ink writes it, with the day, the month and the year alone: what the language puts between them
+ * with a space (", ", " 'de' ", the " 'г'." after a year) is one space, "年" and "/" stay.
+ */
+internal fun inkPattern(pattern: String): String =
+    Regex("(?:'(?:[^']|'')*'|[^A-Za-z'])+").replace(pattern) { if (it.value.any(Char::isWhitespace)) " " else it.value }.trim()
+
+/** A country stamp's day, as its ink carries it: "12 AUG 2026", "14 OUT 2026" where the language says "14 de out. de 2026". */
+internal fun inkDay(at: Instant, language: AppLanguage, zone: ZoneId = ZoneId.systemDefault()): String {
+    val locale = dateLocale(language)
+    val pattern = inkPattern(DateTimePatternGenerator.getInstance(locale).getBestPattern("yMMMd"))
+    return SimpleDateFormat(pattern, locale).apply { timeZone = TimeZone.getTimeZone(zone.id) }.format(Date.from(at))
+        .replace(".", "").uppercase(locale)
+}
 
 /** The card's words, and what TalkBack reads for its picture. */
 internal class CardWords(

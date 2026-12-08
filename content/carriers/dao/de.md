@@ -10,7 +10,7 @@ DAO (Dansk Avis Omdeling) ist ein dänischer Paketdienst, der seit 1921 Zeitunge
 
 ## Wo du deine DAO-Sendungsnummer findest
 
-Der Shop schickt die Nummer in seiner Versand-E-Mail. Wartet ein Paket in einem daoSHOP, sendet DAO dir per SMS und E-Mail die Paketnummer und einen 5-stelligen Abholcode. Die dao-App fügt deine Pakete automatisch hinzu, sobald die Sendung erstellt wird.
+Der Shop schickt die Nummer in seiner Versandmail. Wartet ein Paket in einem daoSHOP, sendet DAO dir per SMS und E-Mail die Paketnummer und einen 5-stelligen Abholcode. Die dao-App fügt deine Pakete automatisch hinzu, sobald die Sendung erstellt wird.
 
 Laut DAO haben die Paketnummern 9, 13 oder 20 Ziffern (Ziffern unten erfunden):
 

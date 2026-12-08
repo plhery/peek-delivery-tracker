@@ -10,7 +10,7 @@ Um ein Paket von **DHL eCommerce Netherlands** (früher *DHL Parcel*, in Belgien
 
 ## Sendungsnummer von DHL eCommerce Niederlande
 
-Die Nummer steht in der Versand-E-Mail von DHL oder in der Bestell-E-Mail des Shops. Auf dem Etikett ist es der Code unten, der mit `JVGL` beginnt. Gar keine Nummer erhalten? Laut DHL hat der Absender sie immer, frage also beim Shop nach; siehe auch [Sendungsnummer finden](guide:find-tracking-number).
+Die Nummer steht in der Versandmail von DHL oder in der Bestell-E-Mail des Shops. Auf dem Etikett ist es der Code unten, der mit `JVGL` beginnt. Gar keine Nummer erhalten? Laut DHL hat der Absender sie immer, frage also beim Shop nach; siehe auch [Sendungsnummer finden](guide:find-tracking-number).
 
 | Format (erfunden) | Bedeutung |
 | --- | --- |

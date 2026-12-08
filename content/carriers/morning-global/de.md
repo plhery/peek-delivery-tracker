@@ -19,7 +19,7 @@ Morning Global veröffentlicht kein Nummernschema. Peeks Katalog kennt ein Muste
 
 Kleinschreibung, Leerzeichen und Bindestriche spielen in Peek keine Rolle. Morning Globals Tracker nimmt bis zu 20 durch Kommas getrennte Nummern gleichzeitig an.
 
-**Wo du sie findest.** In der Versand-E-Mail des Händlers oder in deiner Bestellübersicht ([Sendungsnummer finden](guide:find-tracking-number) und [Pakete aus China verfolgen](guide:tracking-from-china)).
+**Wo du sie findest.** In der Versandmail des Händlers oder in deiner Bestellübersicht ([Sendungsnummer finden](guide:find-tracking-number) und [Pakete aus China verfolgen](guide:tracking-from-china)).
 
 **Abweichende Formate.** Wählst du Morning Global manuell aus, fragt Peek dessen Tracker für jede 8- bis 40-stellige Folge ab, die Buchstaben und Ziffern mischt (sonst meldet Peek, dass der Dienst „vergibt keine Nummern wie diese“).
 

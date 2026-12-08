@@ -1,7 +1,8 @@
 -- Closes a reader's answer once it is routed or handled: sets reviewed_at, the review note and,
 -- once known, its outcome: ours (Peek showed it wrong: fixed or to fix), carrier (the carrier's
--- own tracking said so), late (the parcel was simply late), reader (the reader's mistake) or
--- unclear (can't tell). The note says what was off and what became of it in other words than the
+-- own tracking said so), late (the parcel was simply late), reader (the reader's mistake),
+-- unclear (can't tell) or stale (asked before the page caught up with a check on its way, so it
+-- judged an old state and counts in no share). The note says what was off and what became of it in other words than the
 -- reader's, since their note can hold personal details.
 --
 -- An answer closed before, without an outcome or with another one, takes the outcome given and

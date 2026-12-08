@@ -451,6 +451,8 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/carrier_named_by.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
+  -f "$repo_root/supabase/tests/unrecognized_numbers.sql"
+psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/outgoing_emails.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/email_follows.sql"
@@ -616,7 +618,7 @@ for correction in 'dhl|delivered|returned|' 'dhl|returned|delivered|'; do
     exit 1
   fi
 done
-# A linked parcel's two legs are read apart: neither stepped back.
+# A linked parcel's two legs, and a parcel and the same one merged into it, are read apart: neither stepped back.
 if grep -q '39000000' <<< "$step_section"; then
   echo "stage step-backs read across a linked parcel's legs: $(grep '39000000' <<< "$step_section")" >&2
   exit 1

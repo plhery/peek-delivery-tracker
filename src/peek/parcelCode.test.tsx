@@ -29,6 +29,8 @@ async function page() {
   vi.resetModules();
   mocks.fetched = 0;
   parcelScreens();
+  // What reads the door's field is in hand, as on a page that has fetched it: the parcel screens' code comes after it.
+  await import('../test/doorCode');
   const { PeekRoot } = await import('./PeekRoot');
   const { rememberParcel, forgetAllRecents } = await import('./recents');
   return { PeekRoot, rememberParcel, forgetAllRecents };

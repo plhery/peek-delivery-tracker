@@ -41,9 +41,9 @@ class CarrierCatalogParityTests {
         )
         // A host that is not ASCII is a link too, whose number is read from it.
         assertLink(linkMatch(ctt, CarrierId.CttExpress), "https://münchen.de/t/$ctt")
-        // A query value that is not UTF-8 is nil, so the link's number is found in the rest.
+        // A link whose escapes are not UTF-8 names nothing, as the web reads it, so its number is found in the text.
         assertLink(
-            linkMatch(ctt, CarrierId.CttExpress),
+            linkMatch(ctt, CarrierId.CttExpress).copy(source = TrackingInputMatch.Source.Text),
             "https://www.ups.com/track?tracknum=${ctt}%FF",
         )
         val numbers = catalog.numbers("https://münchen.de/t/1ZDEMO202600000001 or 1ZDEMO202600000029")

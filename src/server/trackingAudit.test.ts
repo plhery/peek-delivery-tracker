@@ -658,6 +658,8 @@ describe('review signals', () => {
     // A correction detection expected is no signal.
     audit.reportRouting('carrier_auto_swapped', { carrier: 'unknown', provider: 'gls', category: 'detected' });
     audit.reportRouting('carrier_auto_swapped', { carrier: 'dhl', provider: 'ups', trackingNumber: 'TEST1234' });
+    // An unread estimate keeps its value.
+    audit.reportRouting('unread_delivery_estimate', { carrier: 'australia-post', provider: 'australia-post: timeWindow.minutesAway', value: 12 });
     // Outside a check, a signal has nowhere to go.
     reportRoutingEvent('direct_support_opportunity', { carrier: 'fedex', provider: 'fedex' });
     expect(client.recordTrackingRoutingSignals).not.toHaveBeenCalled();
@@ -665,11 +667,13 @@ describe('review signals', () => {
     expect(client.recordTrackingRoutingSignals).toHaveBeenCalledExactlyOnceWith(audit.attemptId, 'synthetic-package', 'TEST1234', [
       { signal: 'carrier_coverage_discovered', carrier: 'unknown', subject: 'Example Parcel Co' },
       { signal: 'carrier_auto_swapped', carrier: 'dhl', subject: 'ups' },
+      { signal: 'unread_delivery_estimate', carrier: 'australia-post', subject: 'australia-post: timeWindow.minutesAway', value: 12 },
     ]);
     expect(client.completeSyncAttempt.mock.invocationCallOrder[0])
       .toBeLessThan(client.recordTrackingRoutingSignals.mock.invocationCallOrder[0]);
     expect(vi.mocked(recordRoutingSignal).mock.calls).toEqual([
       ['carrier_coverage_discovered', 'unknown', 'Example Parcel Co'], ['carrier_auto_swapped', 'dhl', 'ups'],
+      ['unread_delivery_estimate', 'australia-post', 'australia-post: timeWindow.minutesAway'],
     ]);
   });
 

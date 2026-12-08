@@ -17,7 +17,7 @@ Liccardi versieht jede Sendung mit zwei numerischen Referenzen — einem 13-stel
 | `6604829173605` | 13-stelliger Paket-Barcode von Liccardi (`660` + 8-stellige Sendungsnummer + 2 Prüf-/Packstückziffern). |
 | `48291736` | 7- oder 8-stellige Sendungsnummer von Liccardi (*LDV* / *lettera di vettura*). |
 
-Schau in die Versand-E-Mail deines Händlers oder in die Lieferbenachrichtigung von Liccardi nach einem der beiden Codes; beide verweisen im Liccardi-System auf dieselbe Sendung. Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
+Schau in die Versandmail deines Händlers oder in die Lieferbenachrichtigung von Liccardi nach einem der beiden Codes; beide verweisen im Liccardi-System auf dieselbe Sendung. Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
 
 ## Was die Sendungsstatus von Liccardi Express Courier bedeuten
 

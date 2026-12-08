@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { scroll, stubIntersections } from '../test/intersections';
 import { PEEK_SITE } from '../test/site';
 import { MemoryIndexedDB } from '../test/memoryIndexedDB';
+import '../test/doorCode';
 import '../test/parcelCode';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import type { EventPlace, Stage } from '../types';
@@ -1731,7 +1732,7 @@ describe('FrontDoor: for someone signed in', () => {
     expect(header).toHaveAttribute('href', '/');
     expect(header).toHaveTextContent('PMy deliveries');
     expect(section).toHaveClass('button--primary');
-    expect(screen.getByText('Peek keeps them all, on the web and on your iPhone. The next one rides on its map.')).toBeInTheDocument();
+    expect(screen.getByText('Peek keeps them all, on the web and on your phone. The next one rides on its map.')).toBeInTheDocument();
     await user.click(header);
     await user.click(section);
     expect(openDeliveries).toHaveBeenCalledTimes(2);

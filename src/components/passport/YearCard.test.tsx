@@ -38,6 +38,15 @@ describe('the year in parcels card', () => {
     expect(inkDay(Date.UTC(2026, 7, 12, 12), 'en-GB')).toBe('12 AUG 2026');
   });
 
+  it('inks a stamp with the day, the month and the year alone', () => {
+    const day = Date.UTC(2026, 9, 14, 12);
+    expect(inkDay(day, 'pt-BR')).toBe('14 OUT 2026');
+    expect(inkDay(day, 'ru-RU')).toBe('14 ОКТ 2026');
+    expect(inkDay(day, 'uk-UA')).toBe('14 ЖОВТ 2026');
+    expect(inkDay(day, 'de-CH')).toBe('14 OKT 2026');
+    expect(inkDay(day, 'zh-CN')).toBe('2026年10月14日');
+  });
+
   it('dates a country by the year\'s first delivery through it', () => {
     const year = yearInParcels(passportBook([parcel('a', '2025-12-01T12:00:00Z', 'Wien, AT'), parcel('b', '2026-03-02T12:00:00Z', 'Graz, AT')]), 2026);
     expect(year.countries.map((country) => [country.code, country.count, new Date(country.firstAt).toISOString()])).toEqual([['AT', 1, '2026-03-02T12:00:00.000Z']]);

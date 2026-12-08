@@ -29,7 +29,7 @@ Füge eine Sendungsnummer ein. Peek findet den Paketdienst, zeigt die Reise auf 
 ```text
 Wo ist mein Paket?
 
-Füge eine Sendungsnummer ein, und Peek zeigt dir, welcher von über 5500 Paketdiensten das Paket hat, wo es auf der Karte gerade ist, jeden Scan und den Tag, an dem es ankommen soll. Ein Link vom Paketdienst, eine ganze Versand-E-Mail oder der Barcode auf dem Etikett funktioniert auch.
+Füge eine Sendungsnummer ein, und Peek zeigt dir, welcher von über 5500 Paketdiensten das Paket hat, wo es auf der Karte gerade ist, jeden Scan und den Tag, an dem es ankommen soll. Ein Link vom Paketdienst, eine ganze Versandmail oder der Barcode auf dem Etikett funktioniert auch.
 
 Kein Konto nötig. Keine Werbung.
 
@@ -40,7 +40,7 @@ WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 8 von 10 Fällen richtig oder sagt gar nichts.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto. Leite die Versand-E-Mail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini. Beides ist noch in der Betaphase.
+Nicht mit Konto. Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini. Beides ist noch in der Betaphase.
 
 MEHR ALS EIN PAKET UNTERWEGS?
 Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem iPhone und im Web unter peektracker.com.
@@ -74,9 +74,10 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Bestellungen ohne Sendungsnummer und Shops, auf deren Versand du wartest, erscheinen jetzt als Karten in deiner Liste, jeweils mit eigener Seite.
-• Auf der Seite eines Pakets führt jetzt ein Link dazu, was die Status seines Paketdienstes bedeuten.
-• Wenn ein Paket als zugestellt gemeldet ist und du „Ich habe es nicht erhalten“ antwortest, verlinkt Peek auf die Seite des Paketdienstes für Reklamationen und Beschwerden, sofern er eine hat.
-• Bestellnummern von TikTok Shop verfolgt kein Paketdienst. Bei einer solchen Nummer erfährst du jetzt, wo du die Sendungsnummer in der TikTok-App findest.
-• Peek verfolgt jetzt Sendungen von Purolator International und weiteren Paketdiensten und erkennt eine Sendungsnummer von J&T Express Germany auch dann, wenn darin eine Null doppelt getippt ist.
+• Öffnest du einen Link zu einem Paket, wartet Peek jetzt auf eine aktuelle Antwort des Paketdienstes und fragt erst dann, ob der Status des Pakets richtig ist.
+• Peek hält in Links und eingefügtem Text nicht mehr so schnell etwas für eine Sendungsnummer: keine Telefon- oder Faxnummern, Kontonummern, Bestell- oder Steuernummern und keine Teile von Links aus Werbe-E-Mails mehr.
+• „Zuletzt geprüft“ zeigt bei einem Paket jetzt, wann sein Paketdienst zuletzt geantwortet hat.
+• Die Seite eines Pakets und seine Karte verbrauchen weniger Akku, während sich Pip und der Live-Punkt bewegen.
+• Im Reisepass passt das Datum eines Stempels auf brasilianischem Portugiesisch, Russisch und Ukrainisch jetzt in den Stempel.
+• Peek kennt jetzt 20 weitere Paketdienste, die meisten davon lokale Kurierdienste in den USA.
 ```

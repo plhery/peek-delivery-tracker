@@ -17,7 +17,7 @@ Die öffentliche Sendungsverfolgung von Onlog Express nutzt einen 12-stelligen O
 | `AA4829173605` | 12-stelliger Objektcode von Onlog Express (`AA` + 10 Ziffern). |
 | `AA7391846208` | Alternative 12-stellige `AA`-Paketreferenz von Onlog Express. |
 
-Schau in die Versand-E-Mail deines Händlers oder in den Tracking-Link `onlog.app.br/rastreio/...` nach der `AA`-Referenz. Hast du den Code nicht, erlaubt das Onlog-Webportal unter [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php) auch die Suche mit brasilianischer CPF oder CNPJ (sowie eine separate Abfrage für Sendungen vor dem 01.01.2025). Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
+Schau in die Versandmail deines Händlers oder in den Tracking-Link `onlog.app.br/rastreio/...` nach der `AA`-Referenz. Hast du den Code nicht, erlaubt das Onlog-Webportal unter [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php) auch die Suche mit brasilianischer CPF oder CNPJ (sowie eine separate Abfrage für Sendungen vor dem 01.01.2025). Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
 
 ## Was die Sendungsstatus von Onlog Express bedeuten
 

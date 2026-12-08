@@ -11,6 +11,8 @@
 // label and the delivered or returned ones still checked that no row then shows so, and move a parcel to the
 // stage its current scan reads once the changes apply (followedScans in storedReplay.ts), printing each row
 // and parcel it changes first (its backup), and needs `--from`. `--source <a,b>` keeps the rows of those sources only.
+// `--from-app <commit>` reads with the earlier release the app's code at that commit too, so a change of the app's own
+// reading (a gap note it now reads as a notice) shows as a release's changes do; `--from` may then name this release.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -27,11 +29,11 @@ const option = (name) => {
 // The module lives in the app's TypeScript; bundled into node_modules, it resolves the installed
 // packages, or an earlier scraper release unpacked beside it.
 const cache = resolve(root, 'node_modules/.cache/replay-stored-scans');
-async function replayModule(directory) {
+async function replayModule(directory, source = root) {
   const output = resolve(directory, 'storedReplay.mjs');
   mkdirSync(directory, { recursive: true });
   await build({
-    entryPoints: [resolve(root, 'src/server/storedReplay.ts')], outfile: output,
+    entryPoints: [resolve(source, 'src/server/storedReplay.ts')], outfile: output,
     bundle: true, platform: 'node', format: 'esm', packages: 'external', logLevel: 'error',
   });
   return import(pathToFileURL(output).href);
@@ -43,7 +45,7 @@ if (args.includes('--query')) {
   process.exit(0);
 }
 
-async function earlierRelease(version) {
+async function earlierRelease(version, app) {
   const directory = resolve(cache, version);
   const unpacked = resolve(directory, 'node_modules/universal-parcel-scraper');
   if (!existsSync(resolve(unpacked, 'package.json'))) {
@@ -51,7 +53,16 @@ async function earlierRelease(version) {
     const tarball = execFileSync('npm', ['pack', `universal-parcel-scraper@${version}`, '--silent', '--pack-destination', directory], { encoding: 'utf8' }).trim().split('\n').at(-1);
     execFileSync('tar', ['-xzf', resolve(directory, tarball), '-C', unpacked, '--strip-components', '1']);
   }
-  return replayModule(directory);
+  if (!app) return replayModule(directory);
+  // The app's code at that commit, built beside the release it imports.
+  const commit = execFileSync('git', ['rev-parse', '--verify', `${app}^{commit}`], { cwd: root, encoding: 'utf8' }).trim();
+  const appDirectory = resolve(directory, `app-${commit}`);
+  const source = resolve(appDirectory, 'source');
+  if (!existsSync(resolve(source, 'src/server/storedReplay.ts'))) {
+    mkdirSync(source, { recursive: true });
+    execFileSync('sh', ['-c', 'git archive "$1" src | tar -x -C "$2"', 'archive', commit, source], { cwd: root });
+  }
+  return replayModule(appDirectory, source);
 }
 
 const sources = option('--source')?.split(',') ?? null;
@@ -65,7 +76,12 @@ if (args.includes('--sql') && !from) {
 const lines = readFileSync(0, 'utf8').split('\n').map((line) => line.trim()).filter((line) => line.startsWith('{'));
 const parcels = lines.map((line) => JSON.parse(line)).map((parcel) => ({ ...parcel, events: parcel.events ?? [] }));
 const key = (change) => `${change.kind} ${change.row} ${change.to}`;
-const earlier = from ? new Set(parcels.flatMap((await earlierRelease(from)).replayParcel).map(key)) : new Set();
+const fromApp = option('--from-app');
+if (fromApp && !from) {
+  console.error('--from-app needs --from <release>: the release the earlier reading imports, this one for a change of the app alone.');
+  process.exit(1);
+}
+const earlier = from ? new Set(parcels.flatMap((await earlierRelease(from, fromApp)).replayParcel).map(key)) : new Set();
 const replayed = parcels.flatMap(replayParcel).filter((change) => !sources || sources.includes(change.source));
 const changes = replayed.filter((change) => change.kind === 'copy' || !earlier.has(key(change)));
 const stepBacks = steppedBack(parcels, changes);
@@ -76,7 +92,7 @@ const short = (id) => id.slice(0, 8);
 const minute = (iso) => iso.slice(0, 16).replace('T', ' ') + 'Z';
 
 console.log(`Replayed ${parcels.reduce((sum, parcel) => sum + parcel.events.length, 0)} stored rows of ${parcels.length} parcels with universal-parcel-scraper ${version}.`);
-if (from) console.log(`Left out ${replayed.length - changes.length} rows ${from} already reads as this release does, otherwise than they are stored.`);
+if (from) console.log(`Left out ${replayed.length - changes.length} rows ${from}${fromApp ? ` with the app at ${fromApp}` : ''} already reads as this release does, otherwise than they are stored.`);
 const titles = { clock: 'Clocks', stage: 'Stages', copy: 'Copies to the minute' };
 for (const kind of ['clock', 'stage', 'copy']) {
   const found = changes.filter((change) => change.kind === kind);

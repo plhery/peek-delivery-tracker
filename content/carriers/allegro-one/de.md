@@ -6,7 +6,7 @@ published: 2026-11-21
 updated: 2026-11-21
 ---
 
-Allegro One ist das eigene Zustellnetz des polnischen Marktplatzes Allegro (Allegro sp. z o.o. mit Sitz in Poznań): Paketautomaten Allegro One Box, Abholstellen Allegro One Punkt und Haustürzustellung Allegro One Kurier, gebündelt in Allegro Delivery innerhalb Polens. Du verfolgst dein Paket auf allegro.pl oder in der Allegro-App unter *Moje przesyłki* (Meine Sendungen), auf der Tracking-Seite von Allegro Delivery oder indem du die Nummer oben einfügst. Sie steht in den Kaufdetails, in der App und in der Versand-E-Mail von Allegro.
+Allegro One ist das eigene Zustellnetz des polnischen Marktplatzes Allegro (Allegro sp. z o.o. mit Sitz in Poznań): Paketautomaten Allegro One Box, Abholstellen Allegro One Punkt und Haustürzustellung Allegro One Kurier, gebündelt in Allegro Delivery innerhalb Polens. Du verfolgst dein Paket auf allegro.pl oder in der Allegro-App unter *Moje przesyłki* (Meine Sendungen), auf der Tracking-Seite von Allegro Delivery oder indem du die Nummer oben einfügst. Sie steht in den Kaufdetails, in der App und in der Versandmail von Allegro.
 
 ## Wo du deine Allegro-One-Sendungsnummer findest
 
@@ -112,7 +112,7 @@ Bis 20 kg und 64 × 41 × 38 cm für One Box und One Punkt; bis 31,5 kg, 120 cm 
 - [Allegro: The Allegro Delivery program — information for sellers](https://help.allegro.com/en/sell/a/the-allegro-delivery-program-information-for-sellers-MR7exl1wYS4) – Optionen, Partner, Same Day (16:00–22:00), Maße, Nachnahme, Lagerfristen, Reklamationen und Automaten-Hotline
 - [Allegro: Program dostaw Allegro Delivery – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/program-dostaw-allegro-delivery-informacje-dla-sprzedajacych-9gzevkzEGs1) – polnische Programmübersicht und 0-PLN-Versand
 - [Allegro: How to correctly dispatch parcels with orders](https://help.allegro.com/en/sell/a/how-to-correctly-dispatch-parcels-with-orders-a-guide-for-sellers-GRv326wwXF1) – Anzeige für Käufer, automatische Nummern und nicht integrierte Dienste
-- [Allegro: Regulamin Allegro](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – Versand-E-Mail mit Paketdienst und Sendungsnummer
+- [Allegro: Regulamin Allegro](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – Versandmail mit Paketdienst und Sendungsnummer
 - [Allegro: Regulamin usługi Allegro Delivery](https://policies.allegro.com/doc/e5cf7a904b3b08d908db62830a8bdac17b22cf354baf748e7853adff00fea84c) – Allegro sp. z o.o., Zustellgebiet Polen, Next Day / Same Day, Abholung, Ersatzautomat, Umleitung, Awizo, Schadensprotokoll, Verlust nach 30 Tagen, Reklamation und UKE
 - [Allegro: How to solve problems with purchases in the Messages tab](https://help.allegro.com/en/sell/a/how-to-solve-problems-with-purchases-in-the-messages-tab-in-the-sales-center-or-in-the-message-center-Bv0zrVqDVIX) – Kaufprobleme seit 28. Oktober 2026, Fristen 24 Std. / 7 Tage und Käuferschutz
 - [Allegro: Jak rozwiązywać problemy z zakupem w zakładce Wiadomości](https://help.allegro.com/pl/sell/a/jak-rozwiazywac-problemy-z-zakupem-w-zakladce-wiadomosci-w-sales-center-lub-w-centrum-wiadomosci-x5ZVrvzXPuP) – Schaltfläche Pomoc Allegro

@@ -355,17 +355,25 @@ enum PassportDates {
         }
     }
 
-    private static func formatter(_ template: String, language: AppLanguage, timeZone: TimeZone) -> DateFormatter {
+    private static func formatter(_ template: String, ink: Bool = false, language: AppLanguage, timeZone: TimeZone) -> DateFormatter {
         lock.lock(); defer { lock.unlock() }
-        let key = "\(language.rawValue)|\(timeZone.identifier)|\(template)"
+        let key = "\(language.rawValue)|\(timeZone.identifier)|\(template)|\(ink)"
         if let formatter = formatters[key] { return formatter }
         let formatter = DateFormatter()
         formatter.locale = locale(language)
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.timeZone = timeZone
         formatter.setLocalizedDateFormatFromTemplate(template)
+        if ink { formatter.dateFormat = inkPattern(formatter.dateFormat) }
         formatters[key] = formatter
         return formatter
+    }
+
+    /// A date pattern as ink writes it, with the day, the month and the year alone: what the language puts between them
+    /// with a space (", ", " 'de' ", the " 'г'." after a year) is one space, "年" and "/" stay.
+    static func inkPattern(_ pattern: String) -> String {
+        pattern.replacing(#/(?:'(?:[^']|'')*'|[^A-Za-z'])+/#) { $0.output.contains(where: \.isWhitespace) ? " " : String($0.output) }
+            .trimmingCharacters(in: .whitespaces)
     }
 
     /// The day a stamp was earned, as it is written under it: "12 Aug", with the year when the app's dates want it.
@@ -387,9 +395,9 @@ enum PassportDates {
         return formatter("MMMMy", language: language, timeZone: utc).string(from: date)
     }
 
-    /// A country stamp's day, as its ink carries it: "12 AUG 2026".
+    /// A country stamp's day, as its ink carries it: "12 AUG 2026", "14 OUT 2026" where the language says "14 de out. de 2026".
     static func inkDay(_ date: Date, language: AppLanguage, timeZone: TimeZone = .current) -> String {
-        formatter("dMMMy", language: language, timeZone: timeZone).string(from: date)
+        formatter("dMMMy", ink: true, language: language, timeZone: timeZone).string(from: date)
             .replacingOccurrences(of: ".", with: "").uppercased(with: locale(language))
     }
 }

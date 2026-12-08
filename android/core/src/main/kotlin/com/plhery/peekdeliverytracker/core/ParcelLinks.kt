@@ -298,6 +298,7 @@ class ParcelLinkStore(
     private val refreshFailureState = MutableStateFlow<ParcelLinkFailure?>(null)
     private val claimState = MutableStateFlow<ParcelLinkClaim?>(null)
     private val arrivalState = MutableStateFlow<Arrival?>(null)
+    private val catchingUpState = MutableStateFlow(false)
 
     val routeFlow: StateFlow<ParcelLinkRoute?> = routeState.asStateFlow()
     val presentationIdFlow: StateFlow<UUID> = presentationIdState.asStateFlow()
@@ -305,6 +306,7 @@ class ParcelLinkStore(
     val refreshFailureFlow: StateFlow<ParcelLinkFailure?> = refreshFailureState.asStateFlow()
     val claimFlow: StateFlow<ParcelLinkClaim?> = claimState.asStateFlow()
     val arrivalFlow: StateFlow<Arrival?> = arrivalState.asStateFlow()
+    val catchingUpFlow: StateFlow<Boolean> = catchingUpState.asStateFlow()
 
     var route: ParcelLinkRoute?
         get() = routeState.value
@@ -344,8 +346,22 @@ class ParcelLinkStore(
             arrivalState.value = value
         }
 
+    /**
+     * An answer says a check is queued or under way, as opening a link nobody read for a while queues one, and the
+     * sheet still reads quickly for it ([followCheck]): the parcel it shows may be about to change, so the sheet asks
+     * nothing about it until the check lands or those reads end.
+     */
+    var catchingUp: Boolean
+        get() = catchingUpState.value
+        private set(value) {
+            catchingUpState.value = value
+        }
+
     private var queuedArrival: Arrival? = null
     private var generation = 0
+
+    /** The quick reads for a check on its way are over for this presentation. */
+    private var followed = false
 
     /** Swift's `Date` in JSON: seconds since 2001. */
     @Serializable
@@ -364,6 +380,8 @@ class ParcelLinkStore(
         phase = Phase.Loading
         refreshFailure = null
         claim = null
+        catchingUp = false
+        followed = false
     }
 
     /** Reads the link, again when asked to refresh. */
@@ -390,6 +408,7 @@ class ParcelLinkStore(
                 // Swift compares the words canonically: the same words written another way keep the route.
                 if (!next.equalsCanonically(route)) this.route = next
                 phase = Phase.Shown(response)
+                catchingUp = response.checkQueued == true && !followed
             } else {
                 gone()
             }
@@ -408,22 +427,30 @@ class ParcelLinkStore(
      * Reads the link again while its parcel waits for a check: until the first one lands, and while an answer says one
      * is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 2 s, then
      * ever more slowly up to 10 s, for about a minute, as the web page does: the check's result shows as it lands
-     * rather than at the next pull. A link opened again or gone, or the service asking for a pause, ends it.
+     * rather than at the next pull. A link opened again or gone, or the service asking for a pause, ends it, and with
+     * it [catchingUp].
      */
     suspend fun followCheck(sleep: suspend (Duration) -> Unit = { delay(it) }) {
         val presentation = presentationId
-        var wait = checkReadFirst
-        var waited = Duration.ZERO
-        while (waited < checkReadFor && presentationId == presentation && route != null &&
-            refreshFailure != ParcelLinkFailure.RateLimited
-        ) {
-            val response = (phase as? Phase.Shown)?.response ?: return
-            if (!awaitsCheck(response)) return
-            sleep(wait)
-            if (!currentCoroutineContext().isActive || presentationId != presentation) return
-            waited += wait
-            wait = minOf(wait * 1.5, checkReadMax)
-            load()
+        try {
+            var wait = checkReadFirst
+            var waited = Duration.ZERO
+            while (waited < checkReadFor && presentationId == presentation && route != null &&
+                refreshFailure != ParcelLinkFailure.RateLimited
+            ) {
+                val response = (phase as? Phase.Shown)?.response ?: return
+                if (!awaitsCheck(response)) return
+                sleep(wait)
+                if (!currentCoroutineContext().isActive || presentationId != presentation) return
+                waited += wait
+                wait = minOf(wait * 1.5, checkReadMax)
+                load()
+            }
+        } finally {
+            if (presentationId == presentation) {
+                followed = true
+                catchingUp = false
+            }
         }
     }
 

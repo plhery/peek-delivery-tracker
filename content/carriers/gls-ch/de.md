@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-11-27
 ---
 
-GLS hat in der Schweiz keine eigene Gesellschaft: Partner für die Schweiz und Liechtenstein ist **Swiss Post GLS** in Basel, ein Exportdienst der Post, und die Post verzollt die Pakete aus dem GLS-Netzwerk und stellt sie zu. Du verfolgst ein GLS-Paket in der [Sendungsverfolgung von GLS](https://gls-group.com/EU/en/parcel-tracking) mit Paketnummer und vierstelliger Schweizer Postleitzahl oder direkt oben im Feld; die Nummer steht in der Versand-E-Mail des Shops.
+GLS hat in der Schweiz keine eigene Gesellschaft: Partner für die Schweiz und Liechtenstein ist **Swiss Post GLS** in Basel, ein Exportdienst der Post, und die Post verzollt die Pakete aus dem GLS-Netzwerk und stellt sie zu. Du verfolgst ein GLS-Paket in der [Sendungsverfolgung von GLS](https://gls-group.com/EU/en/parcel-tracking) mit Paketnummer und vierstelliger Schweizer Postleitzahl oder direkt oben im Feld; die Nummer steht in der Versandmail des Shops.
 
 ## GLS Paketnummer und Track-ID: so sehen sie aus
 

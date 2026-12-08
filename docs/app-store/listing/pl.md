@@ -74,9 +74,10 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Zamówienia bez numeru śledzenia i sklepy, na których wysyłkę czekasz, pojawiają się teraz na twojej liście jako karty, każda z własną stroną.
-• Strona przesyłki ma teraz link do wyjaśnienia, co znaczą statusy jej przewoźnika.
-• Gdy przesyłka jest oznaczona jako doręczona, a ty odpowiadasz „Przesyłka do mnie nie dotarła”, Peek podaje link do strony reklamacji przewoźnika, jeśli ten ma taką stronę.
-• Numerów zamówień TikTok Shop nie śledzi żaden przewoźnik. Przy takim numerze Peek podpowiada teraz, gdzie w aplikacji TikTok widać numer śledzenia.
-• Peek śledzi teraz przesyłki Purolator International i innych przewoźników oraz rozpoznaje numer J&T Express Germany, w którym jedno zero wpisano dwa razy.
+• Gdy otwierasz link do przesyłki, Peek czeka teraz na świeżą odpowiedź jej przewoźnika, zanim zapyta, czy dobrze odczytał status przesyłki.
+• Peek ostrożniej decyduje, co w linkach i wklejonym tekście uznać za numer śledzenia: koniec z numerami telefonu lub faksu, numerami kont bankowych, numerami zamówień lub numerami podatkowymi oraz fragmentami linków z e-maili marketingowych.
+• „Ostatnio sprawdzono” przy przesyłce pokazuje teraz, kiedy jej przewoźnik ostatnio odpowiedział.
+• Strona przesyłki i jej mapa zużywają mniej baterii, gdy Pip i kropka na żywo są w ruchu.
+• W brazylijskim portugalskim, rosyjskim i ukraińskim daty na pieczątkach w Paszporcie mieszczą się teraz w pieczątce.
+• Peek zna teraz 20 kolejnych przewoźników, w większości lokalne firmy kurierskie w USA.
 ```

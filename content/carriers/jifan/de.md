@@ -20,7 +20,7 @@ Jifans Website erläutert das Nummernformat nicht, doch alle Sendungen folgen ei
 
 Auf `peektracker.com` erhält eine um ein Zeichen zu kurze `JFGJ…CN`-Nummer den Hinweis: „Das beginnt wie eine Sendungsnummer von Jifan, aber ein Zeichen fehlt. Vielleicht ist es ein Tippfehler: Vergleiche die Nummer mit deiner Versandnachricht.“ In Peek spielen Kleinschreibung, Leerzeichen und Bindestriche keine Rolle. Auf Jifans eigener Seite musst du die Nummer in Großbuchstaben und ohne Leerzeichen eingeben.
 
-**Wo du die Nummer findest.** In der Versand-E-Mail des Händlers oder in deiner Bestellübersicht. Falls sie fehlt, lies [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du die Nummer findest.** In der Versandmail des Händlers oder in deiner Bestellübersicht. Falls sie fehlt, lies [Sendungsnummer finden](guide:find-tracking-number).
 
 **Auf Jifans Website.** Die Startseite (`szjf56.cn`, Bereich `单号查询`) nimmt bis zu 10 durch Zeilenumbruch getrennte Nummern entgegen; die Tracking-Seite `快件跟踪` mit der Schaltfläche `跟踪(Track)` erlaubt bis zu 20 Nummern gleichzeitig, findet aber nur Pakete aus den letzten zwei Monaten (`2个月内的包裹`).
 

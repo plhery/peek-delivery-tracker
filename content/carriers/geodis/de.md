@@ -10,7 +10,7 @@ GEODIS ist ein französischer Transport- und Logistikkonzern, der seit 2008 zu 1
 
 ## GEODIS Sendungsnummer: Aufbau, Fundort und echte Benachrichtigungen
 
-Laut GEODIS erhältst du die Sendungsnummer vom Absender oder Onlineshop, meist in der Bestellbestätigung oder der Versand-E-Mail. Warst du beim Zustellversuch nicht zu Hause, notiert der Fahrer die `1G`-Nummer auch auf der Benachrichtigungskarte im Briefkasten. Keine Nummer gefunden? Frag beim Shop nach oder lies unter [Sendungsnummer finden](guide:find-tracking-number) weiter.
+Laut GEODIS erhältst du die Sendungsnummer vom Absender oder Onlineshop, meist in der Bestellbestätigung oder der Versandmail. Warst du beim Zustellversuch nicht zu Hause, notiert der Fahrer die `1G`-Nummer auch auf der Benachrichtigungskarte im Briefkasten. Keine Nummer gefunden? Frag beim Shop nach oder lies unter [Sendungsnummer finden](guide:find-tracking-number) weiter.
 
 Hat der Absender Benachrichtigungen aktiviert, schickt GEODIS dir außerdem eine SMS oder E-Mail am Vortag oder zwei Tage vor der Zustellung sowie eine zweite Nachricht am Zustellmorgen. Laut GEODIS’ FAQ enthalten diese Nachrichten einen Link, über den du in deinen Empfängerbereich gelangst (Beispiel dort: `edesti.com/1G123GEODIS0`). Bist du bei einer SMS unsicher, gib deine `1G`-Nummer direkt auf `espace-client.geodis.com/services/destinataires/` ein; woran du gefälschte Nachrichten erkennst, erklärt [Fake-Paket-SMS erkennen](guide:delivery-scam-texts).
 
@@ -21,7 +21,7 @@ Der Empfängerbereich akzeptiert zwei Kennungen (hier mit frei erfundenen Beispi
 | `1GGDXF0B27F1` | **1G-Sendungsnummer** (*Numéro de suivi 1G*): 12 Großbuchstaben und Ziffern, beginnend mit `1G`. Reicht allein zur Verfolgung in GEODIS’ Portal und in Peek. |
 | `19847263510492` | **14-stellige Beleg- oder Sendungsnummer** (*n° de récépissé* / *numéro d'envoi*): 14 Ziffern. Funktioniert im *Espace destinataire* nur zusammen mit der Empfänger-Postleitzahl; Peek ordnet sie nicht GEODIS zu. |
 
-Die allgemeine [Sendungsverfolgung auf geodis.com](https://geodis.com/de-de/ihre-sendungsverfolgung) sucht Luftfracht-, Seefracht- und Last-Mile-Sendungen und verweist für Straßentransporte auf das eigene Tracking-Werkzeug. Eine 8-stellige Zahl ist in Peek keine GEODIS-Nummer, sondern kann etwa zu [Heppner](carrier:heppner) oder [Mondial Relay](carrier:mondial-relay) gehören – prüf in der Versand-E-Mail, welchen Dienst der Shop nennt, oder vergleiche die Muster unter [Sendungsnummer-Formate](guide:tracking-number-formats). Sendungen, die älter als 12 Monate sind, findet GEODIS’ Empfängerbereich laut seiner Fehlermeldung nicht mehr.
+Die allgemeine [Sendungsverfolgung auf geodis.com](https://geodis.com/de-de/ihre-sendungsverfolgung) sucht Luftfracht-, Seefracht- und Last-Mile-Sendungen und verweist für Straßentransporte auf das eigene Tracking-Werkzeug. Eine 8-stellige Zahl ist in Peek keine GEODIS-Nummer, sondern kann etwa zu [Heppner](carrier:heppner) oder [Mondial Relay](carrier:mondial-relay) gehören – prüf in der Versandmail, welchen Dienst der Shop nennt, oder vergleiche die Muster unter [Sendungsnummer-Formate](guide:tracking-number-formats). Sendungen, die älter als 12 Monate sind, findet GEODIS’ Empfängerbereich laut seiner Fehlermeldung nicht mehr.
 
 ## GEODIS Statusmeldungen: was die Schritte bedeuten
 

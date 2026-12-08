@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent } from 'react';
-import { PeekAiSparkle } from '../../components/PeekAi';
+import { PeekAiSparkle } from '../../components/PeekAiParts';
 import { useI18n } from '../../i18n';
 import { appStoreLink } from '../../lib/appStore';
 import { useAppStore, useSite } from '../../SiteContext';

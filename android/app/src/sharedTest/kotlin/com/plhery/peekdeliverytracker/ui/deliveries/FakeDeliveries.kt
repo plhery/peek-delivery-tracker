@@ -539,11 +539,12 @@ class FakeDeliveries(
         lookupCountry: String?,
         order: UUID?,
         carrierFrom: CreatePackageRequestCarrierFrom?,
+        asTyped: Boolean,
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
-        additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order)
+        additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, asTyped)
         carriersFrom += carrierFrom
         if (order != null) parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order }
         val parcel = Parcel(
@@ -923,6 +924,7 @@ class FakeDeliveries(
         val phoneDigits: String? = null,
         val lookupCountry: String? = null,
         val order: UUID? = null,
+        val asTyped: Boolean = false,
     )
 
     private companion object {

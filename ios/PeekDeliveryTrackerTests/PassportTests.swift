@@ -478,6 +478,21 @@ final class PassportTests: XCTestCase {
         XCTAssertEqual(YearCard.journeyDuration(20, language: .en), "1m")
     }
 
+    func testAStampIsInkedWithTheDayTheMonthAndTheYearAlone() throws {
+        let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let day = try XCTUnwrap(DateParser.date("2026-10-14T12:00:00Z"))
+        XCTAssertEqual(PassportDates.inkDay(day, language: .ptBR, timeZone: utc), "14 OUT 2026")
+        XCTAssertEqual(PassportDates.inkDay(day, language: .ru, timeZone: utc), "14 ОКТ 2026")
+        XCTAssertEqual(PassportDates.inkDay(day, language: .uk, timeZone: utc), "14 ЖОВТ 2026")
+        XCTAssertEqual(PassportDates.inkDay(day, language: .de, timeZone: utc), "14 OKT 2026")
+        XCTAssertEqual(PassportDates.inkDay(day, language: .zh, timeZone: utc), "2026年10月14日")
+        XCTAssertEqual(PassportDates.inkPattern("d 'de' MMM 'de' y"), "d MMM y")
+        XCTAssertEqual(PassportDates.inkPattern("d MMM y 'г'."), "d MMM y")
+        XCTAssertEqual(PassportDates.inkPattern("MMM d, y"), "MMM d y")
+        XCTAssertEqual(PassportDates.inkPattern("y年M月d日"), "y年M月d日")
+        XCTAssertEqual(PassportDates.inkPattern("dd/MM/y"), "dd/MM/y")
+    }
+
     func testTheYearsCardLaysOutUpToSixCountryStampsRowsCentred() {
         let five = YearCard.countryLayout(5, top: 430, bottom: 900)
         XCTAssertEqual(five.map { [Int($0.minX.rounded()), Int($0.minY.rounded())] }, [[120, 461], [416, 461], [712, 461], [268, 685], [564, 685]])

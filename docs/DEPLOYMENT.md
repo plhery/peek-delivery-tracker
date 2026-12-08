@@ -221,6 +221,13 @@ Google's servers fetch it like Apple's, so the same rule about edge protection a
   asked about before a lookup, without an account, per UTC day, per client and overall.
   Past them, and with `0`, a carrier is detected from the number's shape only.
 - Set the platform's stop grace period to **30 s** (Coolify: *Stop Grace Period*).
+- Mount a volume at `/app/static-archive` that every container of the site shares (Coolify:
+  *Persistent Storage*, a volume). Each server copies its build's static files there as it
+  starts, before it listens, and answers a request for a file of another build from there
+  ([scripts/static-archive.mjs](../scripts/static-archive.mjs)). The folder keeps the files of
+  the last five builds and of every build replaced in the last 14 days. An empty volume takes
+  the folder's owner. `STATIC_ARCHIVE_DIR` names another folder. Without a shared volume,
+  each server has only its own build's files.
 - Don't set `NEXT_DEPLOYMENT_ID`: it changes every asset URL on each deploy, so returning
   browsers re-download everything.
 
@@ -550,6 +557,20 @@ Open browsers keep their build. Assets are content-hashed and precached. The app
 to a new build by itself, in the background or after a few idle seconds, and never while
 something is open or being typed. It comes back to the same tab, parcel and scroll
 position.
+
+While the new container takes over, the two builds answer in turn for some seconds. Each
+serves the other's scripts from the volume they share (section 3), and the old build's stay
+there afterwards. Where a script is missing all the same, on a server without that volume
+or in a tab open longer than the volume keeps its build, the worker and the page cope. The
+worker precaches every script and stylesheet, whatever its size, and keeps a page only when
+it names no other file (`app/sw.ts`): a new worker handed another build's page fails to
+install, and the browser tries again at its next check. A page that asks for a script its
+server does not have reloads by itself, at most once a minute: for the code of a screen fetched as it
+opens (`src/lib/laterCode.ts`), for a language file, and for a script the page itself
+names, which React would otherwise answer with the error screen
+(`src/components/ErrorScreen.tsx`). Where it may not reload again, the error screen's
+button reloads the page. Umami counts these reloads and screens (`code-reload`,
+`code-error-shown`, [ANALYTICS.md](ANALYTICS.md)).
 
 `npm run test:deployment` (run in CI after the build) stops the built server during a job
 that never ends, checks the handoff, restarts and finishes the job.

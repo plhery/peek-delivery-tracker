@@ -4,6 +4,7 @@ import {
   countdown,
   initialLookup,
   lookupStep,
+  RESTING_SURVEY,
   secondsLeft,
   startsDeviceParcel,
   survey,
@@ -36,6 +37,18 @@ const typed = (text: string): LookupEvent => ({ type: 'edit', text, via: 'typing
 const pasted = (text: string): LookupEvent => ({ type: 'edit', text, via: 'paste' });
 const track: LookupEvent = { type: 'submit' };
 const rested = (text: string): LookupEvent => ({ type: 'pause', text });
+
+describe('an empty field', () => {
+  it('is what the door shows before the code that reads it is here', () => {
+    const postcodes: GivenPostcode[] = [{ carrier: 'dpd', postcode: '8001' }];
+    for (const [region, dialling] of [[null, null], ['CH', 'CH'], ['US', 'US'], ['DE', 'FR']] as const) {
+      const { input, ...found } = survey(initialLookup('', region, dialling), [{ id: 'p1', number: UPS, carrier: 'ups' }], postcodes);
+      const { input: restingInput, ...resting } = RESTING_SURVEY;
+      expect(found).toEqual(resting);
+      expect(input('dpdPostcode')).toBe(restingInput('dpdPostcode'));
+    }
+  });
+});
 
 describe('going on', () => {
   it('accepts the printed examples in the GLS US and CTTYEX guides', () => {

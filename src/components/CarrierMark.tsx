@@ -100,7 +100,7 @@ function Truck({ decal, shared }: { decal: CarrierDecal; shared?: string }) {
   </svg>;
 }
 
-export function CarrierMark({ carrier }: { carrier: CarrierInfo }) {
+export function CarrierMark({ carrier }: { carrier: Pick<CarrierInfo, 'id' | 'name' | 'color'> }) {
   const { family, name, decal } = carrierBrand(carrier);
   return <span className="carrier-mark" data-family={family} title={carrier.name} aria-label={carrier.name}>
     <Truck decal={decal} />
@@ -112,7 +112,7 @@ export function CarrierMark({ carrier }: { carrier: CarrierInfo }) {
  * The carrier's truck alone, in its own livery, beside a name written elsewhere. In a long list, `shared` is the id
  * of the list's `TruckDefinitions`.
  */
-export function CarrierTruck({ carrier, shared }: { carrier: CarrierInfo; shared?: string }) {
+export function CarrierTruck({ carrier, shared }: { carrier: Pick<CarrierInfo, 'id' | 'name' | 'color'>; shared?: string }) {
   const { decal, style } = carrierBrand(carrier);
   return <span className="carrier-truck" style={style} aria-hidden="true"><Truck decal={decal} shared={shared} /></span>;
 }

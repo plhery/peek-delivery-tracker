@@ -6,7 +6,7 @@ import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
-import { recordInboundEmail, recordInboundEmailNextLink } from '../metrics';
+import { recordInboundEmail, recordInboundEmailNextLink, recordInboundEmailRedirectLinks } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
@@ -17,8 +17,9 @@ import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './noParcelSender';
+import { orderConfirmationSubject } from './orderConfirmation';
 import { sentByReader, sentName } from './sentByReader';
-import { relayedShopName, shopNameOf, shopNamedIn } from './shopName';
+import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 import { shippingSubject } from './shippingSubject';
 import { inboundEmailOpenTo, tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -97,9 +98,10 @@ async function announce(service: SupabaseServiceClient, userId: string, addition
 }
 
 /**
- * A carrier's email saying the parcels it names were delivered: each the account follows is checked at once, as a refresh
- * is, so its page shows the delivery without waiting for the schedule. The carrier's own interval between checks still
- * holds. Returns how many it queued. A failure leaves the parcels to the schedule, and is reported.
+ * A carrier's email, or its notice a marketplace's relay passes on (`relaysCarrier`), saying the parcels it names were
+ * delivered: each the account follows is checked at once, as a refresh is, so its page shows the delivery without
+ * waiting for the schedule. The carrier's own interval between checks still holds. Returns how many it queued. A failure
+ * leaves the parcels to the schedule, and is reported.
  */
 async function checkDelivered(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[]): Promise<number> {
   const parcels = new Set(additions.flatMap((addition) => (addition.outcome === 'known' && addition.packageId ? [addition.packageId] : [])));
@@ -113,6 +115,18 @@ async function checkDelivered(service: SupabaseServiceClient, userId: string, ad
     captureOperationalError(error, { component: 'inbound-email', operation: 'check_delivered' });
     return 0;
   }
+}
+
+/**
+ * Whether a marketplace's relay passes on a carrier's notice (`fromMemberRelay`): every number the email gives is surely
+ * one carrier's. Its parcels keep the seller's name and the email reads as the shop's, but its word of a delivery is the
+ * carrier's, and checks them at once (`checkDelivered`).
+ */
+function relaysCarrier(mail: InboundMail, reading: MailReading): boolean {
+  if (!fromMemberRelay(mail.origin)) return false;
+  const numbers = trackingNumbersInText(readText(mail, reading));
+  const carrier = numbers[0]?.match.carrier;
+  return Boolean(carrier) && numbers.every(({ match }) => match.confidence === 'high' && match.carrier === carrier);
 }
 
 /** The one parcel the email names, or null: each number it read is that parcel, which the account follows. */
@@ -187,6 +201,11 @@ export interface MailReading {
    * else (H&M's notice that a parcel is on its way may name only the order and its "Follow package" link).
    */
   linksOnly: boolean;
+  /**
+   * It confirms an order, by its subject ("Order #1001 confirmed"): it comes before the parcel ships, so its mailing
+   * tool's redirects lead to the order, and none is followed.
+   */
+  orderConfirmation: boolean;
   /** The name its parcels take: the shop's, tidied, or the one a carrier's email names; none for the reader's own (`byReader`). */
   label: string;
 }
@@ -198,7 +217,7 @@ export function mailReading(mail: InboundMail): MailReading {
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
   const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
     : mail.byReader ? '' : senderShop(mail);
-  return { carriers, delivered, linksOnly, label };
+  return { carriers, delivered, linksOnly, orderConfirmation: orderConfirmationSubject(mail.subject), label };
 }
 
 /** The shop an email's sender stands for: the seller a marketplace's relay passes on for (`relayedShopName`), else its own name. */
@@ -253,25 +272,31 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   checked: number;
   result: InboundMailResult | 'unavailable';
 }> {
-  const { carriers, delivered, linksOnly, label } = reading;
+  const { carriers, delivered, linksOnly, orderConfirmation, label } = reading;
   // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
   const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
   let waiting = false;
   let nextLinks: readonly string[] | undefined;
-  // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
+  // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel,
+  // and an order confirmation's to the order, before it ships.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
     addedBy: { by: 'email' },
     emailPostcode: emailPostcode(mail, reading),
     airmeeShortIdText: airmeeShortIdText(mail, reading),
-    ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks, onNextLinks: (numbers) => { nextLinks = numbers; } }),
+    ...(linksOnly ? {} : {
+      redirectLinks: mail.redirectLinks,
+      ...orderConfirmation ? { holdRedirects: 'order_confirmation' as const } : {},
+      onRedirects: recordInboundEmailRedirectLinks,
+      onNextLinks: (numbers) => { nextLinks = numbers; },
+    }),
   });
   if (nextLinks) recordInboundEmailNextLink(nextLinkOutcome(nextLinks, additions));
   const named = await nameFollowedParcels(service, userId, additions, name);
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
   await announce(service, userId, additions);
-  const checked = delivered && carriers.length ? await checkDelivered(service, userId, additions) : 0;
+  const checked = delivered && (carriers.length || relaysCarrier(mail, reading)) ? await checkDelivered(service, userId, additions) : 0;
   return { additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }) };
 }
 

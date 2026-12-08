@@ -243,7 +243,7 @@ interface DeliveriesSource {
      * `store.add(trackingNumber:label:carrier:trackingURL:dpdPostcode:dpdPostcodeCountry:phoneDigits:)`: the parcel
      * added, once [parcels] holds it. `lookupCountry`: the country picked on Add for the number; none for the phone's.
      * `order`: the account's order the number is for, which the parcel takes the place of. `carrierFrom`: who named the
-     * carrier, kept to count how often Peek does.
+     * carrier, kept to count how often Peek does. `asTyped`: an ID no carrier's rule recognises, sent as typed.
      */
     suspend fun add(
         trackingNumber: String,
@@ -256,6 +256,7 @@ interface DeliveriesSource {
         lookupCountry: String? = null,
         order: UUID? = null,
         carrierFrom: CreatePackageRequestCarrierFrom? = null,
+        asTyped: Boolean = false,
     ): Parcel
 
     /**
@@ -669,8 +670,9 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         lookupCountry: String?,
         order: UUID?,
         carrierFrom: CreatePackageRequestCarrierFrom?,
+        asTyped: Boolean,
     ): Parcel = container.parcels.add(
-        trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, carrierFrom,
+        trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, carrierFrom, asTyped,
     )
 
     override suspend fun detectCarrier(trackingNumber: String, typed: String?, country: String?): CarrierDetectionResponse =

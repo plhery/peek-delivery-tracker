@@ -369,6 +369,9 @@ describe('tracking event normalization', () => {
     // After a delivery it is pending, as any notice.
     expect(stages('royal-mail', retention('2026-09-10T06:12:40Z'), scan('2026-09-10T06:12:00Z', 'delivered')).map((row) => row[1]))
       .toEqual(['pending', 'delivered']);
+    // A map that says so in other words: SZCTC's record of the parcel's data, which moves nothing.
+    expect(stages('szctc', { time: '2026-09-10T06:12:40Z', description: 'Parcel data received' }, scan('2026-09-10T06:12:00Z', 'accepted')))
+      .toEqual([['Parcel data received', 'accepted', 'none'], ['Fixture accepted scan', 'accepted', 'carrier_map']]);
     // Another carrier's map says nothing of it: news that the parcel moves.
     expect(stages('dpd', retention('2026-09-10T06:12:40Z'), scan('2026-09-10T06:12:00Z', 'customs'))).toEqual([
       ['Item Retention', 'in_transit', 'none'], ['Fixture customs scan', 'customs', 'carrier_map'],
@@ -1149,6 +1152,25 @@ describe('status observation collection', () => {
       scan('usps', 'Item moved along', 'in_transit'),
       scan('usps', 'Shipping Label Created, USPS Awaiting Item', 'pending'),
     ], 'usps').map((observation) => observation.chosen_stage)).toEqual(['in_transit', 'pending']);
+  });
+
+  it('counts a carrier’s scan served without a source as the scan before told again as mapped, when its map gives that stage', () => {
+    const scan = (description: string, stage: string) => ({
+      package_id: 'package-1', stage, description,
+      provider_event_id: `imile:${description}:${stage}`, raw_data: { stage_source: 'none', provider_code: '1003' },
+    });
+    // iMile's attempt end after the failed attempt it ends (`readAttemptEnds`): its map reads it as failed_attempt.
+    const attemptEnd = scan('Delivery attempt finished,return to Local logistics company warehouse.', 'failed_attempt');
+    expect(collectStatusObservations([attemptEnd], 'imile')).toEqual([]);
+    expect(collectMappedStatusKeys([attemptEnd], 'imile')).toHaveLength(1);
+    // Served in another stage than its map's, or wording no map reads: still unmapped.
+    expect(collectStatusObservations([
+      scan('Delivery attempt finished,return to Local logistics company warehouse.', 'in_transit'),
+      scan('Fixture notice 12', 'failed_attempt'),
+    ], 'imile').map((observation) => [observation.description_normalized, observation.chosen_stage])).toEqual([
+      ['delivery attempt finished,return to local logistics company warehouse.', 'in_transit'],
+      ['fixture notice 12', 'failed_attempt'],
+    ]);
   });
 
   it('keys the wording a carrier map resolved in every scan that carried it', () => {
@@ -2007,7 +2029,8 @@ describe('TrackingSyncService', () => {
     const scans = [
       { time: '2026-10-26T18:00:00Z', description: 'Departed facility', stage: 'in_transit' },
       { time: '2026-10-26T10:00:00Z', description: 'Picked up', stage: 'accepted' }];
-    const answer = (status: CarrierResult['status'], dates: { expected_delivery?: string; expected_delivery_from?: string; unread_estimates?: string[] },
+    const answer = (status: CarrierResult['status'], dates: { expected_delivery?: string; expected_delivery_from?: string; unread_estimates?: string[];
+      unread_estimate_values?: Record<string, string> },
       ...newer: Array<{ time: string; description: string; stage: string }>): CarrierResult => {
       const events = [...newer, ...scans];
       return { status, current_stage: events[0]!.stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events, ...dates };
@@ -2042,10 +2065,12 @@ describe('TrackingSyncService', () => {
 
     it('stays while an answer without one comes, from a provider or the carrier, until its day has passed', async () => {
       const check = parcel();
-      const first = await check('2026-10-26T20:00:00Z', answer('in_transit', { ...dated, unread_estimates: ['timeWindow'] }));
+      const first = await check('2026-10-26T20:00:00Z', answer('in_transit',
+        { ...dated, unread_estimates: ['timeWindow'], unread_estimate_values: { timeWindow: 'Monday' } }));
       expect(first).toMatchObject({ expected_delivery: '2026-10-29' });
-      // The fields the adapter does not read are the review's, never the parcel's data.
+      // The fields the adapter does not read, and their values, are the review's, never the parcel's data.
       expect(first.carrier_data).not.toHaveProperty('unread_estimates');
+      expect(first.carrier_data).not.toHaveProperty('unread_estimate_values');
       const relayed = await check('2026-10-27T07:00:00Z', new Error('down'), answer('in_transit', {}, hub));
       expect(relayed).toMatchObject({ current_stage: 'in_transit', expected_delivery: '2026-10-29',
         carrier_data: { tracking_provider: 'ParcelsApp', expected_delivery_from: '2026-10-28' } });
@@ -5766,6 +5791,37 @@ describe('TrackingSyncService', () => {
     await expect(service.syncPackage(parcel)).resolves.toMatchObject({ checked: 1 });
     now = new Date('2026-09-09T20:02:00Z');
     await expect(service.sync()).resolves.toMatchObject({ checked: 1 });
+  });
+
+  it('slows the last mile once Peek has stored nothing new of the round for 4 hours, leaves it after 8, and keeps it through a window', async () => {
+    // Swiss Post scanned the parcel out for delivery at 07:10 in Zurich; Peek stored the scan at `stored`.
+    const checked = async (stored: string, last: string, time: string, fields: JsonObject = {}) => {
+      const parcel = {
+        id: 'quiet', carrier: 'swiss-post', current_stage: 'out_for_delivery', tracking_number: 'TEST1234',
+        last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok',
+        carrier_data: { routing: { version: 1, configured_carrier: 'swiss-post', last_event_at: '2026-09-09T05:10:00Z' } },
+        [STORED_EVENT_IDENTITIES]: [
+          { provider_event_id: 'swiss-post:in-transit', occurred_at: '2026-09-08T18:00:00Z', stage: 'in_transit', created_at: '2026-09-08T18:04:00Z' },
+          { provider_event_id: 'swiss-post:out', occurred_at: '2026-09-09T05:10:00Z', stage: 'out_for_delivery', created_at: `2026-09-09T${stored}Z` },
+        ],
+        ...fields,
+      };
+      const service = new TrackingSyncService(fakeClient([parcel]) as unknown as SupabaseServiceClient,
+        { fetch: vi.fn().mockResolvedValue({ status: 'out_for_delivery' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+      return (await service.sync()).checked;
+    };
+    // Under 4 hours after the scan was stored: every 2 minutes.
+    expect(await checked('07:10:00', '11:00:15', '11:02:00')).toBe(1);
+    // From 4 hours, every 5 minutes.
+    expect(await checked('07:00:00', '11:00:15', '11:02:00')).toBe(0);
+    expect(await checked('07:00:00', '11:00:15', '11:05:00')).toBe(1);
+    // From 8 hours, the regular 10 minutes.
+    expect(await checked('03:00:00', '11:00:15', '11:05:00')).toBe(0);
+    expect(await checked('03:00:00', '11:00:15', '11:10:00')).toBe(1);
+    // A window the carrier announced keeps the 2 minutes through it, however quiet the round.
+    expect(await checked('03:00:00', '13:30:15', '13:32:00', { expected_delivery: '2026-09-09 15:00–17:00' })).toBe(1);
+    // A parcel loaded without its rows keeps the 2 minutes.
+    expect(await checked('03:00:00', '11:00:15', '11:02:00', { [STORED_EVENT_IDENTITIES]: undefined })).toBe(1);
   });
 
   it.each([

@@ -10,7 +10,7 @@ Chukou1 (*CK1*, chinesisch *出口易*, betrieben von *Guangzhou Beifayi Informa
 
 ## Chukou1-Sendungsnummern (EC-FirstClass-Verarbeitungsformat)
 
-Suche die Verarbeitungsnummer von Chukou1 auf der Bestellseite des Marktplatzes oder in der Versand-E-Mail. Die eigenen Nummern von Chukou1 bestehen aus einem 3-stelligen Service-Präfix aus Buchstaben, einem 6-stelligen Auftragsdatum (`JJMMTT`), einem 3- oder 4-stelligen Händlercode und einer 6- oder 7-stelligen Seriennummer (insgesamt 18 bis 20 Zeichen):
+Suche die Verarbeitungsnummer von Chukou1 auf der Bestellseite des Marktplatzes oder in der Versandmail. Die eigenen Nummern von Chukou1 bestehen aus einem 3-stelligen Service-Präfix aus Buchstaben, einem 6-stelligen Auftragsdatum (`JJMMTT`), einem 3- oder 4-stelligen Händlercode und einer 6- oder 7-stelligen Seriennummer (insgesamt 18 bis 20 Zeichen):
 
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |

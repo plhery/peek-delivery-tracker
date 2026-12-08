@@ -14,6 +14,7 @@ import {
 import type { PendingReport } from './errorReports';
 import type { ErrorReportsConfig } from './errorReportsConfig';
 import { scrubAddress, scrubValue, withoutCredentials } from './credentials';
+import { MISSING_CODE } from './missingCode';
 
 /** Past this many reports a page is broken in a way the first ones already tell. */
 const MAX_REPORTS = 5;
@@ -25,9 +26,8 @@ export const IGNORED_ERRORS: RegExp[] = [
   /^(?:TypeError: )?(?:cancell?ed|annulé|abgebrochen|cancelado|annullato|anulowano)$/i,
   /^(?:AbortError|TimeoutError)\b/,
   /\b(?:The operation was aborted|The user aborted a request|signal is aborted without reason|signal timed out)/i,
-  // A script that did not arrive.
-  /^ChunkLoadError\b/,
-  /Failed to load chunk|Loading chunk [\w-]+ failed|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i,
+  // A script that did not arrive: the error screen reloads the page for it (ErrorScreen.tsx).
+  ...MISSING_CODE,
   /^ResizeObserver loop/,
 ];
 

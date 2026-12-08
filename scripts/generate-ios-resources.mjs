@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { carrierTrackingNumber, normalizeTrackingNumber, TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
+import {
+  carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS, TRACKING_LINK_RULES,
+} from 'universal-parcel-scraper';
+import { carrierBrand, carrierIdFromName, isAmbiguousBrandName } from 'universal-parcel-scraper/app';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
   infoPlistStrings, intentStrings, keysNamingOnlyTheIPhone, keysWithoutAMacVariant, nativeLocalizationReferences, nativeSwiftSources,
@@ -72,7 +75,63 @@ const HYPHENATED_INPUTS = [
   'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP', '１２３４-ab12',
   `1-${'2'.repeat(63)}`,
 ];
-// What the scraper's carrierTrackingNumber gives for them under every carrier of the catalog: the number each input
+// Synthetic typing slips that the scraper's normalizeTrackingNumber repairs: a number pasted twice (but not one character
+// repeated, nor a checked barcode whose halves repeat), a letter O typed for a zero and a zero for a letter O in the
+// shapes it names, and the near misses it leaves as typed.
+const TYPED_SLIPS = [
+  'AB1234567890AB1234567890', 'ab12 3456 7890 ab12-3456-7890', 'AAAAAAAAAAAAAAAAAAAA', '00728838220072883822',
+  'JDO10123456789012345', 'JJDO10123456789012345J', 'JRTO1234567890MM', 'JRT12345O7890MM', 'GFUSO1234567890123',
+  'GFCAO1234567890123', 'ADOBC123456789012', 'AD0BC12345678901O', 'JSEA01234567890YQ', 'JSEAB12345O7890YQ',
+  'WNBAA12345O7890YQ', 'BR1234567890O2A', 'R0123456785AT', 'P0123456785AT', 'RAO23456782IR', 'RAO23456789IR',
+  'RAO23456782IRRAO23456782IR',
+];
+const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS];
+// A carrier's name as the scraper looks it up: accents fold to their letter, and letters of every script and digits
+// stay, but for Latin letters outside a–z.
+const nameKey = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/[^\p{L}0-9]/gu, '').replace(/(?![a-z])\p{Script=Latin}/gu, '');
+
+// The names a label can give a carrier by, as the scraper's parser reads them: each brand's networks, which the brand
+// named bare stands for; the names that stand for no one carrier; and the names whose carrier is not the one the
+// catalog's names give it alone, found among the words of the catalog's names. Both apps look the rest up in the
+// catalog's names and other names.
+function carrierNames() {
+  const carriers = contract['x-carriers'];
+  const brands = {};
+  for (const id of Object.keys(carriers).sort()) {
+    const brand = carrierBrand(id);
+    if (brand) (brands[brand] ??= []).push(id);
+  }
+  const named = new Map();
+  for (const [id, carrier] of Object.entries(carriers)) {
+    if (id === 'unknown') continue;
+    for (const name of [carrier.displayName, ...(carrier.aliases ?? [])]) named.set(nameKey(name), (named.get(nameKey(name)) ?? new Set()).add(id));
+  }
+  const words = new Set();
+  for (const [id, carrier] of Object.entries(carriers)) {
+    for (const name of [carrier.displayName, ...(carrier.aliases ?? []), id.replaceAll('-', ' ')]) {
+      const parts = name.split(/[\s-]+/).filter(Boolean);
+      for (let start = 0; start < parts.length; start++) {
+        for (let end = start + 1; end <= Math.min(parts.length, start + 3); end++) words.add(parts.slice(start, end).join(' '));
+      }
+    }
+  }
+  const ambiguous = [...new Set([...words].filter((name) => isAmbiguousBrandName(name)).map(nameKey))].sort();
+  const aliases = {};
+  for (const name of words) {
+    const key = nameKey(name);
+    const carrier = carrierIdFromName(name);
+    const own = ambiguous.includes(key) || named.get(key)?.size !== 1 ? undefined : [...named.get(key)][0];
+    if (carrier && carrier !== own) aliases[key] = carrier;
+  }
+  return {
+    brands: Object.fromEntries(Object.entries(brands).sort(([left], [right]) => left.localeCompare(right))),
+    ambiguous,
+    aliases: Object.fromEntries(Object.entries(aliases).sort(([left], [right]) => left.localeCompare(right))),
+  };
+}
+
+// What the scraper's carrierTrackingNumber gives for these inputs under every carrier of the catalog: the number each input
 // normalizes to, and the carriers that keep another, which the iPhone's and Android's ports replay. Also the NextSLS
 // forwarders, which the ports read here: the carriers that keep a reference with an underscore, as only a NextSLS
 // tracker's does, so the list follows the scraper's at each adoption.
@@ -80,7 +139,7 @@ function carrierNumberVectors() {
   const carriers = Object.keys(contract['x-carriers']).sort();
   const kept = {};
   for (const carrier of carriers) {
-    const own = Object.fromEntries(HYPHENATED_INPUTS.flatMap((input) => {
+    const own = Object.fromEntries(NUMBER_INPUTS.flatMap((input) => {
       const number = carrierTrackingNumber(input, carrier);
       return number === normalizeTrackingNumber(input) ? [] : [[input, number]];
     }));
@@ -88,9 +147,40 @@ function carrierNumberVectors() {
   }
   return {
     nextSls: carriers.filter((carrier) => carrierTrackingNumber('ab_12-3', carrier) === 'AB_12-3'),
-    normalized: Object.fromEntries(HYPHENATED_INPUTS.map((input) => [input, normalizeTrackingNumber(input)])),
+    normalized: Object.fromEntries(NUMBER_INPUTS.map((input) => [input, normalizeTrackingNumber(input)])),
     kept,
   };
+}
+
+// Synthetic inputs the scraper's tests lack, replayed with theirs: links whose query or fragment has an escape that
+// does not decode (a lone %, %ZZ, a byte that is not UTF-8), which name nothing when a rule reads that part.
+const APP_PARSE_INPUTS = [
+  'https://www.tnt.com/track?cons=12345678&searchType=CON&source=50%',
+  'https://www.tnt.com/track?cons=12345678&searchType=CON&source=%ZZ',
+  'https://www.tnt.com/track?cons=12345678&searchType=CON&source=%E9',
+  'https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation?TrackID=H1234567890123456#%E9',
+  'https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation#H1234567890123456&x=%',
+  'https://www.royalmail.com/track-your-item?x=%ZZ#/tracking-results/ZZ123456785GB',
+  'https://www.royalmail.com/track-your-item?trackNumber=ZZ123456785GB#%',
+  'https://auspost.com.au/mypost/track#/search?lang=en&id=33ZZZ0000001&q=100%',
+];
+
+// What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by
+// scripts/parse-golden.mjs) and of the app's own above, which the iPhone's and Android's readers replay. An input listed
+// in shared/parse-gaps.json carries its group: the apps do not read it as the web does yet.
+function parseGolden() {
+  const recorded = JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-inputs.json'), 'utf8'));
+  const inputs = [...recorded, ...APP_PARSE_INPUTS.filter((input) => !recorded.includes(input))];
+  const gaps = new Map(Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-gaps.json'), 'utf8')))
+    .flatMap(([group, listed]) => listed.map((input) => [input, group])));
+  const unknown = [...gaps.keys()].filter((input) => !inputs.includes(input));
+  if (unknown.length) throw new Error(`shared/parse-gaps.json lists inputs that shared/parse-inputs.json lacks: ${unknown.join(' | ')}`);
+  const records = inputs.map((input) => {
+    const { trackingNumber, carrier, confidence, candidates, source, trackingUrl } = parseTrackingInput(input);
+    const gap = gaps.get(input);
+    return { input, trackingNumber, carrier, confidence, candidates, source, ...(trackingUrl ? { trackingUrl } : {}), ...(gap ? { gap } : {}) };
+  });
+  return `[\n${records.map((record) => JSON.stringify(record)).join(',\n')}\n]\n`;
 }
 
 // The common scans' words in every language, by template: a scan the server serves with a template reads in them.
@@ -124,6 +214,10 @@ const outputs = new Map([
   ['Reading.json', `${JSON.stringify({
     ...JSON.parse(fs.readFileSync(path.join(root, 'shared', 'reading.json'), 'utf8')),
     candidates: TRACKING_CANDIDATE_PATTERNS.map(({ source, flags }) => ({ source, flags })),
+    carrierNames: carrierNames(),
+    // The carriers with link rules in the order the shared engine tries them (`TRACKING_LINK_RULES`), which breaks a tie
+    // between two rules that read a link equally well.
+    linkCarriers: [...new Set(TRACKING_LINK_RULES.map(({ carrier }) => carrier))],
   }, null, 2)}\n`],
   // How to add Peek to each assistant, which Settings › Assistants shows as the web does.
   ['AssistantSetups.json', `${JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'assistant-setups.json'), 'utf8')), null, 2)}\n`],
@@ -145,6 +239,7 @@ const outputs = new Map([
   // The passport's country inks, outlines, stamp glyphs and the cases all three platforms replay.
   ['Passport.json', fs.readFileSync(path.join(root, 'shared', 'passport.json'), 'utf8')],
   ['PassportCases.json', fs.readFileSync(path.join(root, 'shared', 'passport-cases.json'), 'utf8')],
+  ['ParseGolden.json', parseGolden()],
 ]);
 const files = new Map([
   ...[...outputs].map(([name, contents]) => [path.join(resources, name), contents]),

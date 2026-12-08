@@ -59,6 +59,35 @@ describe('Add parcel feedback while typing', () => {
     expect(screen.getByRole('dialog', { name: 'Carrier' })).toBeInTheDocument();
   });
 
+  it('adds an ID of letters alone that no carrier recognises, saying so once typing pauses', async () => {
+    const onAdd = vi.fn().mockResolvedValue({ id: 'parcel' });
+    render(<AddParcelSheet onAdd={onAdd} onClose={vi.fn()} />);
+    const tracking = screen.getByRole('textbox', { name: /^Tracking number or link/ });
+    const add = screen.getByRole('button', { name: 'Add parcel' });
+    const unrecognized = /doesn’t recognize this number/;
+
+    fireEvent.change(tracking, { target: { value: 'QvRmTzLpKw' } });
+    expect(screen.getByRole('button', { name: /^Detect automatically/ })).toBeInTheDocument();
+    expect(add).toBeEnabled();
+    expect(screen.queryByText(unrecognized)).not.toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(800));
+    expect(screen.getByText(unrecognized)).toBeInTheDocument();
+    expect(screen.queryByText(notFound)).not.toBeInTheDocument();
+
+    await act(async () => { fireEvent.click(add); });
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: 'QvRmTzLpKw', carrier: 'unknown', carrierFrom: 'none' }));
+  });
+
+  it('still finds no number in fewer than six letters, several words or a link', () => {
+    const tracking = renderSheet();
+    for (const value of ['QvRmT', 'QvRmT zLpKw', 'example.com/QvRmTzLpKw']) {
+      fireEvent.change(tracking, { target: { value } });
+      act(() => vi.advanceTimersByTime(800));
+      expect(screen.getByText(notFound)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Add parcel' })).toBeDisabled();
+    }
+  });
+
   it('takes six digits for a pickup code, and adds them only under a carrier picked by hand', () => {
     const tracking = renderSheet();
     const add = screen.getByRole('button', { name: 'Add parcel' });

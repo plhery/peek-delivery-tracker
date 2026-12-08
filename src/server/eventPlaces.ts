@@ -509,12 +509,14 @@ function relayLeads(events: readonly JsonObject[], relays: Map<string, string>, 
 const BEFORE_MOVING: ReadonlySet<unknown> = new Set(['pending', 'registered', 'accepted']);
 
 /**
- * The acceptances served in transit: a carrier taking over a parcel another named carrier was carrying, its first scan
- * past an announcement, after that carrier's scan in transit on a step of its own (PostNord's acceptance after JS
- * Express's scans on the way, Hermes's after Packeta's). It is the hand-over on the way, as the scraper reads a
- * provider's later acceptance; in its own stage the apps would headline the older scan before it until the new
- * carrier scanned again. Not after a universal provider's row, which may tell the same carrier's scans, nor after
- * customs, whose stage the parcel keeps, nor a row shown under another (`under`).
+ * The acceptances served in transit: a carrier taking over a parcel, its first scan past an announcement, after a scan
+ * in transit on a step of its own of another named carrier that was carrying it (PostNord's acceptance after JS
+ * Express's scans on the way, Hermes's after Packeta's) or of a universal provider, which tells a leg the carrier does
+ * not (La Poste's acceptance after ParcelsApp's scans on the way): the timeline leaves out a provider's copies of the
+ * carrier's own scans, and the carrier's own scan on the way before its acceptance keeps it as it is. It is the
+ * hand-over on the way, as the scraper reads a provider's later acceptance; in its own stage the apps would headline
+ * the older scan before it until the new carrier scanned again. Not after customs, whose stage the parcel keeps, nor a
+ * row shown under another (`under`).
  */
 function handedOverAcceptances(events: readonly JsonObject[], under: ReadonlySet<string>): Set<string> {
   const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
@@ -527,7 +529,7 @@ function handedOverAcceptances(events: readonly JsonObject[], under: ReadonlySet
     if (event.stage !== 'accepted' || !named(source) || !Number.isFinite(time(event))) return;
     if (events.some((other) => sourceOf(other) === source && !BEFORE_MOVING.has(other.stage) && time(other) < time(event))) return;
     const before = listed.slice(index + 1).find((other) => !BEFORE_MOVING.has(other.stage));
-    if (before?.stage === 'in_transit' && time(before) < time(event) && named(sourceOf(before)) && sourceOf(before) !== source) {
+    if (before?.stage === 'in_transit' && time(before) < time(event) && sourceOf(before) !== '' && sourceOf(before) !== source) {
       handed.add(String(event.id));
     }
   });

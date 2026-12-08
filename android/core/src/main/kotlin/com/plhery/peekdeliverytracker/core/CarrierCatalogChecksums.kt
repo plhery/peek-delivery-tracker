@@ -394,7 +394,7 @@ fun CarrierCatalog.Companion.isValidDpdParcelNumber(value: String): Boolean {
  * The ninth of nine digits checks the first eight: weights 8, 6, 4, 2, 3, 5, 9, 7, then 11 minus the sum
  * mod 11, where 10 becomes 0 and 11 becomes 5.
  */
-private fun hasS10CheckDigit(digits: String): Boolean {
+internal fun hasS10CheckDigit(digits: String): Boolean {
     if (digits.length != 9 || !digits.all { it in '0'..'9' }) return false
     val values = digits.digits()
     val weights = intArrayOf(8, 6, 4, 2, 3, 5, 9, 7)

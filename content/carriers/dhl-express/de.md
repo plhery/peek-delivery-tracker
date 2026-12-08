@@ -10,7 +10,7 @@ Füg eine Frachtbriefnummer von DHL Express oder einen MyDHL+-Link oben ins Feld
 
 ## DHL Express Sendungsverfolgungsnummer: wo sie steht und wie sie aussieht
 
-Die Sendungsnummer von DHL Express ist die Frachtbriefnummer (englisch „waybill number“). Schau in die Versand-E-Mail des Shops oder auf deine Bestellseite; ein MyDHL+-Link enthält die Nummer hinter `id=`. Hat der Versender DHL Express deine E-Mail-Adresse gegeben, schickt dir laut dhl.de auch DHL Express die Sendungsnummer per E-Mail. Mehr Tipps in [Sendungsnummer finden](guide:find-tracking-number).
+Die Sendungsnummer von DHL Express ist die Frachtbriefnummer (englisch „waybill number“). Schau in die Versandmail des Shops oder auf deine Bestellseite; ein MyDHL+-Link enthält die Nummer hinter `id=`. Hat der Versender DHL Express deine E-Mail-Adresse gegeben, schickt dir laut dhl.de auch DHL Express die Sendungsnummer per E-Mail. Mehr Tipps in [Sendungsnummer finden](guide:find-tracking-number).
 
 | Nummer (erfunden) | Was sie ist |
 | --- | --- |
@@ -100,7 +100,7 @@ Nicht in Peek: DHL Express ist ein eigener Paketdienst, getrennt von [DHL Paket]
 
 ### Wo finde ich die DHL Waybill Number?
 
-Die Waybill Number ist die 10-stellige Frachtbriefnummer. Sie steht meist in der Versand-E-Mail oder Bestellbestätigung des Shops. Die `JD01`-Nummer gehört nur zu einem einzelnen Paket.
+Die Waybill Number ist die 10-stellige Frachtbriefnummer. Sie steht meist in der Versandmail oder Bestellbestätigung des Shops. Die `JD01`-Nummer gehört nur zu einem einzelnen Paket.
 
 ### Kann ich DHL Express ohne Frachtbriefnummer verfolgen?
 

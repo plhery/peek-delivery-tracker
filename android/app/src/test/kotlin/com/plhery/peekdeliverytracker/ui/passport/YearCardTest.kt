@@ -127,6 +127,21 @@ class YearCardTest {
     }
 
     @Test
+    fun aStampIsInkedWithTheDayTheMonthAndTheYearAlone() {
+        val day = Instant.parse("2026-10-14T12:00:00Z")
+        assertEquals("14 OUT 2026", inkDay(day, AppLanguage.PtBr, ZoneOffset.UTC))
+        assertEquals("14 ОКТ 2026", inkDay(day, AppLanguage.Ru, ZoneOffset.UTC))
+        assertEquals("14 ЖОВТ 2026", inkDay(day, AppLanguage.Uk, ZoneOffset.UTC))
+        assertEquals("14 OKT 2026", inkDay(day, AppLanguage.De, ZoneOffset.UTC))
+        assertEquals("2026年10月14日", inkDay(day, AppLanguage.Zh, ZoneOffset.UTC))
+        assertEquals("d MMM y", inkPattern("d 'de' MMM 'de' y"))
+        assertEquals("d MMM y", inkPattern("d MMM y 'г'."))
+        assertEquals("MMM d y", inkPattern("MMM d, y"))
+        assertEquals("y年M月d日", inkPattern("y年M月d日"))
+        assertEquals("dd/MM/y", inkPattern("dd/MM/y"))
+    }
+
+    @Test
     fun theCardLaysOutUpToSixCountryStampsRowsCentred() {
         val five = countryLayout(5, 430f, 900f)
         assertEquals(

@@ -28,7 +28,6 @@ import {
   authConfiguration,
   deliveryServiceConfigured,
   pageSupabaseOrigins,
-  publicSupabaseOrigin,
   serviceClient,
 } from './runtime';
 import * as observability from './observability';
@@ -52,7 +51,6 @@ import {
 
 const originalEnvironment = {
   SUPABASE_URL: process.env.SUPABASE_URL,
-  SUPABASE_PUBLIC_URL: process.env.SUPABASE_PUBLIC_URL,
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_PUBLISHABLE_KEY,
   SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
@@ -79,11 +77,9 @@ afterEach(() => {
 describe('server runtime configuration', () => {
   it('distinguishes an intentionally absent service from malformed configuration', () => {
     delete process.env.SUPABASE_URL;
-    delete process.env.SUPABASE_PUBLIC_URL;
     delete process.env.SUPABASE_PUBLISHABLE_KEY;
     delete process.env.SUPABASE_ANON_KEY;
     delete process.env.SUPABASE_SERVICE_ROLE_KEY;
-    expect(publicSupabaseOrigin()).toBeNull();
     expect(authConfiguration()).toBeNull();
     expect(serviceClient()).toBeNull();
     expect(deliveryServiceConfigured()).toBe(false);
@@ -91,34 +87,25 @@ describe('server runtime configuration', () => {
     process.env.SUPABASE_URL = 'not-a-url';
     process.env.SUPABASE_PUBLISHABLE_KEY = 'public-key';
     process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-key';
-    expect(publicSupabaseOrigin()).toBeNull();
     expect(() => authConfiguration()).toThrow('required');
     expect(() => serviceClient()).toThrow('required');
     expect(deliveryServiceConfigured()).toBe(false);
   });
 
-  it('lets pages reach the Supabase built into them and the configured public one', () => {
+  it('lets pages reach only the Supabase built into them, never the address inside the server', () => {
     process.env.SUPABASE_URL = 'http://supabase.internal:8000/';
-    process.env.SUPABASE_PUBLIC_URL = 'https://supabase-old.example.com/';
-    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://auth.example.com';
-    expect(pageSupabaseOrigins()).toEqual(['https://auth.example.com', 'https://supabase-old.example.com']);
-
-    process.env.SUPABASE_PUBLIC_URL = 'https://auth.example.com/';
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://auth.example.com/';
     expect(pageSupabaseOrigins()).toEqual(['https://auth.example.com']);
 
     delete process.env.NEXT_PUBLIC_SUPABASE_URL;
-    delete process.env.SUPABASE_PUBLIC_URL;
-    delete process.env.SUPABASE_URL;
     expect(pageSupabaseOrigins()).toEqual([]);
   });
 
-  it('normalizes valid origins, prefers the public URL, and reuses the service client', () => {
+  it('normalizes valid origins and reuses the service client', () => {
     process.env.SUPABASE_URL = 'http://supabase.internal:8000/';
-    process.env.SUPABASE_PUBLIC_URL = 'https://supabase.example.com/';
     process.env.SUPABASE_PUBLISHABLE_KEY = 'public-key';
     process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-key';
 
-    expect(publicSupabaseOrigin()).toBe('https://supabase.example.com');
     expect(authConfiguration()).toEqual({
       url: 'http://supabase.internal:8000',
       publishableKey: 'public-key',
@@ -768,10 +755,10 @@ describe('input validation', () => {
       carrier: 'unknown',
       trackingUrl: '',
       dpdPostcode: '',
-    })).toThrow('include a digit');
+    })).toThrow('6 to 40 letters alone');
   });
 
-  it('takes letters alone for a number only in a shape a carrier issues', () => {
+  it('takes letters alone for a number from 6 letters, as one ID typed alone', () => {
     const lettersOnly = (trackingNumber: string) => newPackageValues({
       trackingNumber, label: 'Parcel', carrier: 'unknown', trackingUrl: '', dpdPostcode: '',
     });
@@ -779,8 +766,10 @@ describe('input validation', () => {
     expect(lettersOnly(' abcdef ').trackingNumber).toBe('ABCDEF');
     // Eight letters are also a Loggi tracking code.
     expect(lettersOnly(' abcdefgh ').trackingNumber).toBe('ABCDEFGH');
-    for (const word of ['bonjour', 'confirmation', 'abc def']) {
-      expect(() => lettersOnly(word)).toThrow('include a digit');
+    // No carrier claims these, but an ID typed alone is the reader's.
+    expect(lettersOnly('confirmation').trackingNumber).toBe('CONFIRMATION');
+    for (const word of ['lette', 'abc def', 'abc-def']) {
+      expect(() => lettersOnly(word)).toThrow('6 to 40 letters alone');
     }
   });
 

@@ -19,6 +19,8 @@ export const PHONE_APP_SETTINGS_SOURCE = 'settings';
 export const PHONE_APP_SETTINGS_QR_SOURCE = 'settings-qr';
 /** The `utm_source` of the app row under a failed browser check on a phone or a tablet (`web-check`). */
 export const PHONE_APP_CHECK_SOURCE = 'door-check';
+/** The `utm_source` of "your phone" in the landing's answer about notifications (`web-moves`). */
+export const PHONE_APP_MOVES_SOURCE = 'landing-moves';
 
 /** The App Store campaign of each source of the site's own; any other source counts as `/app` itself, `web-app`. */
 const STORE_CAMPAIGNS = new Map<string, AppStoreCampaign>([
@@ -26,6 +28,7 @@ const STORE_CAMPAIGNS = new Map<string, AppStoreCampaign>([
   [PHONE_APP_SETTINGS_SOURCE, 'web-settings'],
   [PHONE_APP_SETTINGS_QR_SOURCE, 'web-settings-qr'],
   [PHONE_APP_CHECK_SOURCE, 'web-check'],
+  [PHONE_APP_MOVES_SOURCE, 'web-moves'],
 ]);
 
 /** `/app`, with the source its link or code carries. */

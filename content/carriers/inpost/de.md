@@ -121,7 +121,7 @@ Ja. Die in Polen gegründete InPost-Gruppe (`InPost S.A.` mit Sitz in Luxemburg)
 
 ### Warum funktioniert mein 6- oder 9-stelliger InPost-Code nicht im Tracking?
 
-Weil die 6-stellige PIN (Spanien, Portugal) bzw. der 9-stellige britische Collection Code nur das Schließfach öffnet oder die Abholung im Shop bestätigt. Zum Verfolgen brauchst du die Sendungsnummer aus der Versand-E-Mail, etwa mit 24 Ziffern, 8 Ziffern oder beginnend mit `JD`, `JJD`, `8YDR` oder `FV`.
+Weil die 6-stellige PIN (Spanien, Portugal) bzw. der 9-stellige britische Collection Code nur das Schließfach öffnet oder die Abholung im Shop bestätigt. Zum Verfolgen brauchst du die Sendungsnummer aus der Versandmail, etwa mit 24 Ziffern, 8 Ziffern oder beginnend mit `JD`, `JJD`, `8YDR` oder `FV`.
 
 ### Wie lange bleibt ein Paket im InPost-Locker liegen?
 

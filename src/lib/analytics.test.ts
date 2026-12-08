@@ -44,6 +44,17 @@ describe('safe analytics collection', () => {
     expect(requests.filter((r) => r.url === config.endpoint)).toHaveLength(3);
   });
 
+  it('counts a reload for code a newer build replaced on the page it brought, once', async () => {
+    sessionStorage.setItem('sdt.code-reload.cause', `${Date.now()} error-screen`);
+    const a = await import('./analytics');
+    await a.startAnalytics(); await settle();
+    const sent = requests.filter((r) => r.url === config.endpoint).map((r) => JSON.parse(r.init!.body as string).payload);
+    expect(sent.map((payload) => payload.name)).toEqual(['app-open', 'code-reload']);
+    expect(sent[1].data.reason).toBe('error-screen');
+    expect(sessionStorage.getItem('sdt.code-reload.cause')).toBeNull();
+    sessionStorage.clear();
+  });
+
   it('counts a guides page under its language and the guide, and nothing else shaped like an address', async () => {
     const [{ id }] = GUIDE_LINKS.fr;
     const a = await import('./analytics');

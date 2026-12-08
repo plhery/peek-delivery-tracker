@@ -25,7 +25,7 @@ BRTs Suchformular verlangt für den BRTcode allerdings 19 Ziffern; so lange Numm
 
 Findet BRT nichts, ist die Nummer vielleicht vertippt oder die Sendung noch nicht in BRTs System. Die [erweiterte Suche](https://vas.brt.it/vas/sped_numspe_par.htm) von BRT (Rintraccia spedizione) reicht 12 Monate zurück, mit einer Paket-ID nur 2 Monate.
 
-14-stellige Nummern vergeben auch DPD in Deutschland, der Schweiz und Großbritannien, 12-stellige auch Mondial Relay, Colis Privé und andere. Schau deshalb in der Versand-E-Mail des Shops oder in der SMS nach, welchen Paketdienst sie nennt. Mehr in [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
+14-stellige Nummern vergeben auch DPD in Deutschland, der Schweiz und Großbritannien, 12-stellige auch Mondial Relay, Colis Privé und andere. Schau deshalb in der Versandmail des Shops oder in der SMS nach, welchen Paketdienst sie nennt. Mehr in [Sendungsnummer: Welcher Paketdienst steckt dahinter?](guide:tracking-number-formats)
 
 ## BRT Sendungsverfolgung: was die Statusmeldungen bedeuten
 

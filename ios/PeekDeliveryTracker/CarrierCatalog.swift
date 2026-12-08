@@ -263,6 +263,8 @@ struct TrackingInputMatch: Equatable, Sendable {
     let candidates: [CarrierID]
     let trackingURL: String?
     let source: Source
+    /// An ID of letters alone that no carrier's rule claims, which Add takes as typed (`readTrackingInput`).
+    var unrecognized = false
 }
 
 /// A shop whose order numbers Add tells from tracking numbers, as the front door does (`shared/reading.json`).
@@ -565,6 +567,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             readings.removeAllObjects()
             orders.removeAllObjects()
             numbersRead.removeAllObjects()
+            carriersByNameMemo.removeAllObjects()
         }
     }
 
@@ -585,6 +588,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private let readings = NSCache<NSString, Memo<TrackingInputMatch>>()
     private let orders = NSCache<NSString, Memo<OrderShop?>>()
     private let numbersRead = NSCache<NSString, Memo<[NumberInText]>>()
+    private let carriersByNameMemo = NSCache<NSString, Memo<[String: Set<CarrierID>]>>()
     private static let expressions = NSCache<NSString, NSRegularExpression>()
 
     private static let refreshInterval: TimeInterval = 15 * 60
@@ -1219,12 +1223,44 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The number Add reads out of a text, as the front door reads it (`readText` in src/peek/lookup/reading.ts):
     /// the parser's, or else the one number a message introduces though its shape proves no carrier.
     func read(_ raw: String) -> TrackingInputMatch {
-        let parsed = parse(raw)
-        guard parsed.trackingNumber.isEmpty else { return parsed }
         if let memo = readings.object(forKey: raw as NSString) { return memo.value }
-        let match = uncertainNumber(in: raw) ?? parsed
+        let parsed = parsedBesideOrders(raw)
+        let match = parsed.trackingNumber.isEmpty ? uncertainNumber(in: raw) ?? parsed : parsed
         readings.setObject(Memo(match), forKey: raw as NSString)
         return match
+    }
+
+    /// Whether Add takes the input as an ID no carrier's rule recognises (`unrecognizedTrackingNumber` in
+    /// src/lib/carriers.ts): one token of 6 to 40 letters alone, which the scraper's gate refuses.
+    func unrecognizedTrackingNumber(_ raw: String) -> Bool {
+        let token = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Self.matches(token, pattern: "^[A-Za-z]{6,40}$") && !valid(token)
+    }
+
+    /// The number Add reads out of what is typed or pasted in its field (`readTrackingInput` in src/lib/carriers.ts):
+    /// `read`'s, or else an ID no carrier's rule recognises, typed alone, which goes as typed, its case kept, under no
+    /// carrier, and nobody is asked about it. A text with several numbers still needs a digit in each.
+    func readTrackingInput(_ raw: String) -> TrackingInputMatch {
+        let read = read(raw)
+        guard read.trackingNumber.isEmpty, unrecognizedTrackingNumber(raw) else { return read }
+        return TrackingInputMatch(
+            trackingNumber: raw.trimmingCharacters(in: .whitespacesAndNewlines), carrier: read.carrier, confidence: read.confidence,
+            candidates: read.candidates, trackingURL: read.trackingURL, source: .number, unrecognized: true
+        )
+    }
+
+    /// The number the parser reads out of a text, as the front door has it (`parse` in src/peek/lookup/reading.ts). The
+    /// parser knows no shop's order number, and its labels would take "PO-000" from "Parcel PO-000 12345678901234567", so
+    /// its rules for prose run again on the text without its order numbers, and the whole text stays its last resort.
+    private func parsedBesideOrders(_ raw: String) -> TrackingInputMatch {
+        let parsed = parse(raw)
+        guard parsed.source == .text, Self.orderShop(in: raw) != nil else { return parsed }
+        let prose = Self.withoutOrders(raw)
+        var setAside = Set<String>()
+        if let recognized = recognizedNumber(in: prose, setAside: &setAside) { return makeMatch(recognized, source: .text) }
+        if let labelled = labelledTrackingNumber(prose) { return namedDetection(labelled.number, carriers: labelled.carriers) }
+        let whole = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !whole.contains("://") && valid(whole) ? makeMatch(whole, source: .number) : Self.emptyMatch
     }
 
     /// The shop whose order number the input is, read as the front door reads it: a number a carrier
@@ -1242,6 +1278,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// to choose from, as the front door does (`numbersInText` in src/peek/lookup/reading.ts). Links count through
     /// their own number; each line is read on its own, so numbers on neighbouring lines never run together. A percent
     /// escape is no part of a number, in a link read as text or in the rest of one an email's text wrapped onto the next line.
+    /// A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's IBAN is a business's,
+    /// which Amazon's shape also fits, one after an order's label is the shop's order number, and one after a phone's
+    /// label ("T: 0421/38475926") is the phone's.
     func numbers(in raw: String) -> [NumberInText] {
         if let memo = numbersRead.object(forKey: raw as NSString) { return memo.value }
         var found: [NumberInText] = []
@@ -1253,16 +1292,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         for line in raw.components(separatedBy: "\n") {
             for link in Self.matches(in: line, pattern: Self.linkPattern, caseInsensitive: true) {
                 let match = parse(link)
-                if !match.trackingNumber.isEmpty, match.source == .link || Self.standsInLink(link, match.trackingNumber) { keep(match) }
+                guard !match.trackingNumber.isEmpty else { continue }
+                if match.source == .link || (Self.standsInLink(link, match.trackingNumber) && !Self.isHostName(match.trackingNumber)) {
+                    keep(match)
+                }
             }
             let prose = Self.blanking(Self.percentEscapePattern,
-                                      in: Self.blanking(Self.linkPattern, in: line, caseInsensitive: true), caseInsensitive: true)
+                                      in: Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true),
+                                      caseInsensitive: true)
             var candidates: [(range: NSRange, number: String)] = []
             for shape in Self.candidatePatterns {
                 for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
                     let number = hit.text.trimmingCharacters(in: .whitespacesAndNewlines)
                     // A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number.
-                    guard Self.matches(number, pattern: "[0-9]"), detect(number).confidence == .high else { continue }
+                    guard Self.matches(number, pattern: "[0-9]"), !Self.followsOtherLabel(prose, at: hit.range.location),
+                          detect(number).confidence == .high else { continue }
                     // A shape inside another certain one is the same number read twice.
                     let overlaps = candidates.contains {
                         hit.range.location < NSMaxRange($0.range) && NSMaxRange(hit.range) > $0.range.location
@@ -1280,97 +1324,408 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     private func parseTrimmed(_ input: String) -> TrackingInputMatch {
-        for pasted in Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) {
-            let cleaned = pasted
-                .trimmingCharacters(
-                    in: CharacterSet.whitespacesAndNewlines
-                        .union(CharacterSet(charactersIn: "<>'\"()[],;.!?"))
-                )
-            guard let components = URLComponents(string: cleaned),
-                  let host = components.host?.lowercased() else { continue }
-            var matchingRules: [(carrier: CarrierID, rule: CarrierDefinition.LinkRule)] = []
-            for (carrier, definition) in definitions {
-                for rule in definition.linkRules where rule.domains.contains(where: {
-                    host == $0 || host.hasSuffix(".\($0)")
-                }) {
-                    if let pattern = rule.pathPattern,
-                       Self.matches(in: components.path, pattern: pattern, caseInsensitive: true).isEmpty { continue }
-                    matchingRules.append((carrier, rule))
-                }
-            }
-            func specificity(_ rule: CarrierDefinition.LinkRule) -> Int {
-                rule.domains.filter { host == $0 || host.hasSuffix("." + $0) }.map(\.count).max() ?? 0
-            }
-            matchingRules.sort {
-                let left = specificity($0.rule), right = specificity($1.rule)
-                return left == right ? $0.carrier.rawValue < $1.carrier.rawValue : left > right
-            }
-            for firstMatch in matchingRules {
-                let queryValue = components.queryItems?.first { item in
-                    firstMatch.rule.params?.contains {
-                        $0.caseInsensitiveCompare(item.name) == .orderedSame
-                    } == true
-                }?.value
-                let bareQueryValue = firstMatch.rule.query.flatMap {
-                    Self.capture(components.query ?? "", pattern: $0, caseInsensitive: true)
-                }
-                var pathValue: String?
-                if let path = firstMatch.rule.path {
-                    pathValue = Self.capture(components.path, pattern: path, caseInsensitive: true)
-                }
-                let fragmentValue = firstMatch.rule.fragment.flatMap {
-                    Self.capture(components.fragment ?? "", pattern: $0, caseInsensitive: true)
-                }
-                let candidate = (queryValue ?? bareQueryValue ?? pathValue ?? fragmentValue ?? "")
-                    .split(whereSeparator: { $0 == "," || $0 == "|" }).first.map(String.init) ?? ""
-                if valid(candidate) {
-                    let detected = detect(candidate)
-                    let suggested = matchingRules.filter { detected.candidates.contains($0.carrier) }
-                    let uniqueSuggestions = Set(suggested.map { $0.carrier })
-                    if firstMatch.rule.detectFromNumber == true,
-                       detected.confidence == .high || (detected.confidence == .low && uniqueSuggestions.count > 1) {
-                        return makeMatch(candidate, source: .link)
-                    }
-                    let selected = detected.confidence == .high
-                        ? matchingRules.first(where: { $0.carrier == detected.carrier }) ?? firstMatch
-                        : (uniqueSuggestions.count == 1 ? suggested[0] : firstMatch)
-                    if selected.rule.ownNumbersOnly == true, !detected.candidates.contains(selected.carrier) {
-                        return makeMatch(candidate, source: .link)
-                    }
-                    // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's, names that carrier.
-                    let carrier = detected.confidence == .high && coversTrackingPage(selected.rule, of: detected.carrier)
-                        ? detected.carrier : selected.carrier
-                    return TrackingInputMatch(
-                        trackingNumber: candidate,
-                        carrier: carrier,
-                        confidence: .high,
-                        candidates: [carrier],
-                        trackingURL: selected.rule.keepsCapabilityURL == true ? cleaned : nil,
-                        source: .link
-                    )
-                }
-            }
-            let decoded = cleaned.removingPercentEncoding ?? cleaned
-            if let recognized = recognizedNumber(in: decoded) {
-                return makeMatch(recognized, source: .link)
-            }
+        // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
+        var setAside = Set<String>()
+        for pasted in Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) + bareTrackingLinks(input) {
+            if let match = linkMatch(Self.trimmedLink(pasted), setAside: &setAside) { return match }
         }
 
         // No part of a shop's order number is read as a tracking number, nor a link's percent escape: a link whose
         // decoded text named nothing is read here as it was pasted, where "%3D" before nine digits fits WeDo's shape.
         let prose = Self.withoutOrders(Self.blanking(Self.percentEscapePattern, in: input, caseInsensitive: true))
-        if let recognized = recognizedNumber(in: prose) {
+        if let recognized = recognizedNumber(in: prose, setAside: &setAside) {
             return makeMatch(recognized, source: input == recognized ? .number : .text)
         }
 
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890" stays whole.
         if let whole = numberEnteredWhole(input) { return makeMatch(whole.number, source: whole.labelled ? .text : .number) }
-        if let labelled = Self.capture(prose, pattern: Self.labelledNumberPattern, caseInsensitive: true) {
-            // A sentence can end right after its number.
-            let keyword = labelled.replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
-            if Self.validInText(keyword) { return makeMatch(keyword, source: .text) }
-        }
+        // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
+        if let labelled = labelledTrackingNumber(input) { return namedDetection(labelled.number, carriers: labelled.carriers) }
         return Self.emptyMatch
+    }
+
+    /// How deep carried addresses are read: a redirect's own, and one that address carries in turn.
+    private static let mostCarriedHops = 2
+
+    /// A pasted link without the spaces, brackets and punctuation around it.
+    private static func trimmedLink(_ pasted: String) -> String {
+        pasted.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "<>'\"()[],;.!?")))
+    }
+
+    /// The number one link names, by its host's link rules or else by the candidates it holds, as the shared engine reads
+    /// it (`linkMatch`). A link that carries the address it leads to in a query value, as a click redirect does
+    /// (`/gp/r.html?…&U=<address>&H=<hash>`), is read through that address: its other values are the redirect's own
+    /// hashes and ids, which no carrier issued, and the text read after the links skips them too. A link whose query or
+    /// fragment doesn't decode names nothing once a rule reads that part, as the shared engine's `decodeURIComponent` throws.
+    private func linkMatch(_ cleaned: String, setAside: inout Set<String>, hops: Int = 0) -> TrackingInputMatch? {
+        try? readLink(cleaned, setAside: &setAside, hops: hops)
+    }
+
+    private func readLink(_ cleaned: String, setAside: inout Set<String>, hops: Int) throws -> TrackingInputMatch? {
+        guard let components = URLComponents(string: cleaned),
+              let host = components.host?.lowercased() else { return nil }
+        let printed = PrintedParts(cleaned)
+        let hostRules = linkRules(forHost: host)
+        // The paths are matched as the link prints them, percent escapes and all.
+        let path = components.percentEncodedPath
+        func specificity(_ rule: CarrierDefinition.LinkRule) -> Int {
+            rule.domains.filter { host == $0 || host.hasSuffix("." + $0) }.map(\.utf16.count).max() ?? 0
+        }
+        // The longer matching domain comes first, then a rule bound to a path on it, then the shared engine's order.
+        let rules = hostRules.filter { entry in
+            entry.rule.pathPattern.map { Self.matches(path, pattern: $0, caseInsensitive: true) } ?? true
+        }.enumerated().sorted { left, right in
+            let leftSpecificity = specificity(left.element.rule), rightSpecificity = specificity(right.element.rule)
+            if leftSpecificity != rightSpecificity { return leftSpecificity > rightSpecificity }
+            let leftBound = left.element.rule.pathPattern != nil, rightBound = right.element.rule.pathPattern != nil
+            if leftBound != rightBound { return leftBound }
+            return left.offset < right.offset
+        }.map(\.element)
+        for firstMatch in rules {
+            guard let number = try numberFromRule(components, printed: printed, carrier: firstMatch.carrier, rule: firstMatch.rule)
+            else { continue }
+            // A link no carrier owns, an aggregator's or the DPD group site's for a country no network here serves, leaves
+            // its number to the number's own detection.
+            if firstMatch.carrier == .unknown { return makeMatch(number, source: .link) }
+            let detected = detect(number)
+            // Only a rule that reads this link can name its carrier: GETOnline's page is SkyNet's under one member id and
+            // DPEX's under another.
+            let suggested = try rules.filter {
+                try detected.candidates.contains($0.carrier)
+                    && numberFromRule(components, printed: printed, carrier: $0.carrier, rule: $0.rule) != nil
+            }
+            let suggestedCarriers = Set(suggested.map(\.carrier))
+            // A group-wide link leaves a shared number to detection, as when its number prefers another network with links
+            // of its own on this host. When that network is the only one of the number's carriers with links here, and has
+            // one for this page, the link names it.
+            let hostCarriers = Set(hostRules.map(\.carrier).filter { detected.candidates.contains($0) })
+            let named = suggestedCarriers.count == 1 && hostCarriers.count == 1
+            if firstMatch.rule.detectFromNumber == true, detected.confidence == .high || (detected.confidence == .low
+                && (suggestedCarriers.count > 1 || (!named && detected.preferred.contains { carrier in
+                    carrier != firstMatch.carrier && hostRules.contains { $0.carrier == carrier }
+                }))) {
+                return makeMatch(number, source: .link)
+            }
+            let selected = detected.confidence == .high
+                ? rules.first(where: { $0.carrier == detected.carrier }) ?? firstMatch
+                : (suggestedCarriers.count == 1 ? suggested[0] : firstMatch)
+            if selected.rule.ownNumbersOnly == true, !detected.candidates.contains(selected.carrier) {
+                return makeMatch(number, source: .link)
+            }
+            // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's, names that carrier.
+            let carrier = detected.confidence == .high && coversTrackingPage(selected.rule, of: detected.carrier)
+                ? detected.carrier : selected.carrier
+            return TrackingInputMatch(
+                trackingNumber: number,
+                carrier: carrier,
+                confidence: .high,
+                candidates: [carrier],
+                trackingURL: selected.rule.keepsCapabilityURL == true ? cleaned : nil,
+                source: .link
+            )
+        }
+        let values = (components.queryItems ?? []).compactMap(\.value)
+        let isAddress = { (value: String) in Self.matches(value, pattern: "^https?://\\S+$", caseInsensitive: true) }
+        let carried = values.filter(isAddress)
+        guard !carried.isEmpty else {
+            // A link whose escapes don't decode names nothing, and the text read after the links reads it.
+            guard let decoded = cleaned.removingPercentEncoding else { return nil }
+            return recognizedNumber(in: decoded, link: true, setAside: &setAside).map { makeMatch($0, source: .link) }
+        }
+        for address in hops < Self.mostCarriedHops ? carried : [] {
+            if let match = linkMatch(Self.trimmedLink(address), setAside: &setAside, hops: hops + 1) { return match }
+        }
+        for value in values where !isAddress(value) { _ = recognizedNumber(in: value, link: true, setAside: &setAside, aside: true) }
+        // The redirect's path is still read, and its fragment as printed.
+        let origin = "\(components.scheme ?? "https")://\(host)\(components.port.map { ":\($0)" } ?? "")"
+        guard let address = (origin + components.percentEncodedPath).removingPercentEncoding,
+              let fragment = printed.fragment else { return nil }
+        let decoded = address + (fragment.isEmpty ? "" : "#" + fragment)
+        return recognizedNumber(in: decoded, link: true, setAside: &setAside).map { makeMatch($0, source: .link) }
+    }
+
+    /// A link's query and fragment as it prints them, as `url.search` and `url.hash` give them to the shared engine, each
+    /// decoded as `decodeURIComponent` decodes it: nil when an escape doesn't decode (a lone `%`, `%ZZ`, bytes that are
+    /// not UTF-8). URLComponents encodes a component with a stray `%` again, so its getters decode what the web can't.
+    private struct PrintedParts {
+        let query: String?
+        let fragment: String?
+
+        init(_ link: String) {
+            // The URL parser drops tabs and line breaks.
+            let printed = String(link.unicodeScalars.filter { !["\t", "\n", "\r"].contains($0) })
+            let hash = printed.firstIndex(of: "#")
+            let beforeHash = hash.map { printed[..<$0] } ?? printed[...]
+            let question = beforeHash.firstIndex(of: "?")
+            query = String(question.map { beforeHash[beforeHash.index(after: $0)...] } ?? "").removingPercentEncoding
+            fragment = String(hash.map { printed[printed.index(after: $0)...] } ?? "").removingPercentEncoding
+        }
+    }
+
+    /// A query or fragment a rule reads that doesn't decode: the link names nothing, as when `decodeURIComponent` throws.
+    private struct BrokenEscape: Error {}
+
+    /// The link rules naming the host or a domain it belongs to, in the shared engine's order (`linkRulesForHost`): the
+    /// carriers in the order of `linkCarriers` in Reading.json, each with its rules in its own order.
+    private func linkRules(forHost host: String) -> [(carrier: CarrierID, rule: CarrierDefinition.LinkRule)] {
+        var found: [(carrier: CarrierID, rule: CarrierDefinition.LinkRule, index: Int)] = []
+        for (carrier, definition) in definitions {
+            for (index, rule) in definition.linkRules.enumerated()
+            where rule.domains.contains(where: { host == $0 || host.hasSuffix(".\($0)") }) {
+                found.append((carrier, rule, index))
+            }
+        }
+        return found.sorted { left, right in
+            let leftOrder = Self.linkCarrierOrder[left.carrier.rawValue] ?? .max
+            let rightOrder = Self.linkCarrierOrder[right.carrier.rawValue] ?? .max
+            if leftOrder != rightOrder { return leftOrder < rightOrder }
+            if left.carrier != right.carrier { return left.carrier.rawValue < right.carrier.rawValue }
+            return left.index < right.index
+        }.map { ($0.carrier, $0.rule) }
+    }
+
+    /// Links printed without their scheme, as text messages and labels give them ("spx.com.br/track?…"), read as https
+    /// links, but only on a host a link rule names: any other dotted word with a slash stays text (`bareTrackingLinks`).
+    private func bareTrackingLinks(_ input: String) -> [String] {
+        Self.matches(in: input, pattern: Self.bareLinkPattern).map { "https://" + $0 }.filter { link in
+            guard let host = URLComponents(string: Self.trimmedLink(link))?.host?.lowercased() else { return false }
+            return !linkRules(forHost: host).isEmpty
+        }
+    }
+
+    /// The number a link rule reads in a link, as the shared engine reads it (`numberFromRule`): a named query value, or
+    /// what its patterns capture in the query, the path as printed or the fragment. A query or fragment that doesn't decode
+    /// throws `BrokenEscape` once a pattern reads it, whatever the other parts hold.
+    private func numberFromRule(
+        _ url: URLComponents, printed: PrintedParts, carrier: CarrierID, rule: CarrierDefinition.LinkRule
+    ) throws -> String? {
+        let fromQuery = rule.params.flatMap { names in
+            url.queryItems?.first { item in
+                names.contains { $0.caseInsensitiveCompare(item.name) == .orderedSame }
+                    && item.value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+            }?.value
+        }
+        let fromBareQuery = try rule.query.flatMap { pattern -> String? in
+            guard let query = printed.query else { throw BrokenEscape() }
+            return Self.capture(query, pattern: pattern, caseInsensitive: true)
+        }
+        let fromPath = rule.path.flatMap { Self.capture(url.percentEncodedPath, pattern: $0, caseInsensitive: true) }
+        let fromFragment = try rule.fragment.flatMap { pattern -> String? in
+            guard let fragment = printed.fragment else { throw BrokenEscape() }
+            return Self.capture(fragment, pattern: pattern, caseInsensitive: true)
+        }
+        let candidate = cleanLinkTrackingNumber(fromQuery ?? fromBareQuery ?? fromPath ?? fromFragment ?? "", carrier: carrier)
+        return valid(candidate) ? candidate : nil
+    }
+
+    /// The first number a link's value holds (`cleanLinkTrackingNumber`). A list joins its codes with commas, bars or
+    /// spaces (`formattedParcelCodes=<code>%20<code>` on Swiss Post's links). Groups a number prints apart stay one number:
+    /// a space parts only codes that are each a whole number of eight characters or more.
+    private func cleanLinkTrackingNumber(_ raw: String, carrier: CarrierID) -> String {
+        let first = (raw.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "," || $0 == "|" }).first.map(String.init) ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = first.split(whereSeparator: \.isWhitespace).map(String.init)
+        if carrier == .swissPost, parts.count > 1 {
+            let joined = Self.removing("[\\s.]", from: first).uppercased()
+            let fits = definitions[carrier]?.detectionRules.contains { rule in
+                Self.matches(joined, pattern: rule.pattern) && (rule.rawPattern.map { Self.matches(first, pattern: $0) } ?? true)
+            } ?? false
+            if fits { return first }
+        }
+        return parts.count > 1 && parts.allSatisfy({ Self.normalize($0).count >= 8 && valid($0) }) ? parts[0] : first
+    }
+
+    /// A number a label introduces, and the carriers the label names: none, a carrier, or a brand's networks.
+    private struct LabelledNumber {
+        let number: String
+        let carriers: [CarrierID]
+    }
+
+    /// The number a label introduces, as the shared engine reads it (`labelledTrackingNumber`). A text with no tracking
+    /// label can still use a carrier's name as one, for a number in that carrier's shape: "DPD: 01234567890128", or a
+    /// line that starts with the name and ends with the number: "FedEx Fulfilled by Example Shop - Standard Shipping:
+    /// 123456789012".
+    private func labelledTrackingNumber(_ raw: String) -> LabelledNumber? {
+        guard let labelled = labelledNumberInText(raw) else { return namedNumberInText(raw) ?? namedLineNumberInText(raw) }
+        return labelled.number.isEmpty ? nil : labelled
+    }
+
+    /// Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
+    /// narrow to them, and the one the number fits, or the one its shape prefers, is named. A number whose shape is
+    /// surely another carrier's keeps that carrier.
+    private func namedDetection(_ number: String, carriers: [CarrierID]) -> TrackingInputMatch {
+        let detected = detect(number, inText: true)
+        func match(_ carrier: CarrierID, _ confidence: CarrierMatch.Confidence, _ candidates: [CarrierID]) -> TrackingInputMatch {
+            TrackingInputMatch(trackingNumber: number, carrier: carrier, confidence: confidence, candidates: candidates, trackingURL: nil, source: .text)
+        }
+        let fits = detected.candidates.filter { carriers.contains($0) }
+        guard detected.confidence == .low, !fits.isEmpty else { return match(detected.carrier, detected.confidence, detected.candidates) }
+        let preferred = detected.preferred.filter { fits.contains($0) }
+        guard let named = fits.count == 1 ? fits[0] : preferred.count == 1 ? preferred[0] : nil else {
+            return match(detected.carrier, detected.confidence, fits)
+        }
+        return match(named, .high, [named] + fits.filter { $0 != named })
+    }
+
+    /// Each catalog name's key and the carriers it names, as the shared engine builds them (`CARRIERS_BY_NAME`).
+    private func carriersByName() -> [String: Set<CarrierID>] {
+        if let memo = carriersByNameMemo.object(forKey: "names") { return memo.value }
+        var named: [String: Set<CarrierID>] = [:]
+        for (carrier, definition) in definitions where carrier != .unknown {
+            for name in [definition.displayName] + (definition.aliases ?? []) { named[Self.nameKey(name), default: []].insert(carrier) }
+        }
+        carriersByNameMemo.setObject(Memo(named), forKey: "names")
+        return named
+    }
+
+    /// The one carrier a name stands for (the shared engine's `carrierIdFromName`), but for a name with a country after it.
+    private func carrierID(named name: String) -> CarrierID? {
+        let key = Self.nameKey(name)
+        guard let names = Self.carrierNames, !names.ambiguous.contains(key) else { return nil }
+        if let alias = names.aliases[key] { return CarrierID(rawValue: alias) }
+        guard let carriers = carriersByName()[key], carriers.count == 1 else { return nil }
+        return carriers.first
+    }
+
+    /// The networks of a brand named bare or as a group, "DPD", "GLS Group" (the shared engine's `brandCarrierIds`).
+    private static func brandCarrierIDs(_ name: String) -> [CarrierID] {
+        let key = nameKey(name)
+        guard let brand = carrierNames?.brands.first(where: { key == $0.key || key == $0.key + "group" }) else { return [] }
+        return brand.value.map(CarrierID.init(rawValue:))
+    }
+
+    /// Whether the catalog knows a name: a carrier's, a brand's or one of its networks' (the shared engine's `isKnownCarrierName`).
+    private func isKnownCarrierName(_ name: String) -> Bool {
+        let key = Self.nameKey(name)
+        guard let names = Self.carrierNames else { return false }
+        return carriersByName()[key] != nil || names.aliases[key] != nil || names.ambiguous.contains(key)
+            || names.brands.keys.contains { key.hasPrefix($0) }
+    }
+
+    /// The carriers a name stands for: its own carrier, and every network of a brand named bare ("DPD", "GLS").
+    private func namedCarriers(_ name: String) -> [CarrierID] {
+        var carriers: [CarrierID] = []
+        for carrier in [carrierID(named: name)].compactMap({ $0 }) + Self.brandCarrierIDs(name) where !carriers.contains(carrier) {
+            carriers.append(carrier)
+        }
+        return carriers
+    }
+
+    /// The carriers the words that end a text name, the most words that name any first: "DHL Express" before "DHL".
+    private func carriersNamedLast(_ text: String) -> [CarrierID] {
+        guard let words = Self.capture(text, pattern: Self.wordsBeforePattern)?
+            .split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init) else { return [] }
+        for count in stride(from: words.count, to: 0, by: -1) {
+            let carriers = namedCarriers(words.suffix(count).joined(separator: " "))
+            if !carriers.isEmpty { return carriers }
+        }
+        return []
+    }
+
+    /// The carriers the words that start a text name, the most words that name any first: "Royal Mail" before "Royal".
+    private func carriersNamedFirst(_ words: [String]) -> [CarrierID] {
+        for count in stride(from: words.count, to: 0, by: -1) {
+            let carriers = namedCarriers(words.prefix(count).joined(separator: " "))
+            if !carriers.isEmpty { return carriers }
+        }
+        return []
+    }
+
+    /// A number after a carrier's name used as its label, before a colon or alone on the line above it, read only when
+    /// the number's shape fits a carrier the name stands for, as the shared engine reads it (`namedNumberInText`).
+    private func namedNumberInText(_ raw: String) -> LabelledNumber? {
+        var from = 0
+        while let match = Self.namedMatch(in: raw, pattern: Self.namedNumberPattern, from: from, names: ["name", "alone", "number"], caseInsensitive: true) {
+            from = match.range.location + 1
+            guard let number = match.groups["number"], let name = match.groups["name"] ?? match.groups["alone"] else { return nil }
+            let carriers = namedCarriers(name)
+            if carriers.isEmpty || Self.matches(number, pattern: Self.wholePhonePattern) { continue }
+            let detected = detect(number, inText: true)
+            if !([detected.carrier] + detected.candidates).contains(where: { carriers.contains($0) }) { continue }
+            let rest = (raw as NSString).substring(from: NSMaxRange(match.range))
+            if Self.matches(rest, pattern: Self.alternativeNumberPattern, caseInsensitive: true) { return nil }
+            return Self.validInText(number) ? LabelledNumber(number: number, carriers: carriers) : nil
+        }
+        return nil
+    }
+
+    /// A number ending a line that starts with a carrier's name, whatever words stand between, read only when the number's
+    /// shape fits a carrier the name stands for, as the shared engine reads it (`namedLineNumberInText`).
+    private func namedLineNumberInText(_ raw: String) -> LabelledNumber? {
+        var from = 0
+        while let match = Self.namedMatch(in: raw, pattern: Self.namedLinePattern, from: from, names: ["head", "between", "number"], caseInsensitive: true) {
+            from = match.range.location + 1
+            guard let head = match.groups["head"], let number = match.groups["number"] else { return nil }
+            let carriers = carriersNamedFirst(head.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init))
+            if carriers.isEmpty || Self.matches(number, pattern: Self.wholePhonePattern)
+                || Self.matches("\(head) \(match.groups["between"] ?? "")", pattern: Self.notTrackingWordsPattern, caseInsensitive: true) { continue }
+            let detected = detect(number, inText: true)
+            if !([detected.carrier] + detected.candidates).contains(where: { carriers.contains($0) }) { continue }
+            return Self.validInText(number) ? LabelledNumber(number: number, carriers: carriers) : nil
+        }
+        return nil
+    }
+
+    /// The number a tracking label introduces, as the shared engine reads it (`labelledNumberInText`), or nil when
+    /// none does or the first label that introduces a token decides the text holds none. A label that offers two
+    /// numbers names neither, and a date, a phone number or a host name is no number, though a later label may still
+    /// introduce one. A number printed in groups is read whole when a carrier claims it, or when its groups are short
+    /// and make eight characters or more: "0034 0434 1234 5678".
+    private func labelledNumberInText(_ raw: String) -> LabelledNumber? {
+        let none = LabelledNumber(number: "", carriers: [])
+        var from = 0
+        while let match = Self.namedMatch(in: raw, pattern: Self.labelledNumberPattern, from: from, names: ["carrier", "number"], caseInsensitive: true) {
+            from = max(NSMaxRange(match.range), match.range.location + 1)
+            guard let number = match.groups["number"] else { return nil }
+            // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
+            // search goes on from the label's next character.
+            let carrier = match.groups["carrier"]
+            if let carrier, !isKnownCarrierName(carrier) {
+                from = match.range.location + 1
+                continue
+            }
+            // Each later group holds a digit, but for the two capitals that close an S10 code: "RR 123 456 789 FR".
+            let printed = number.split(whereSeparator: \.isWhitespace).map(String.init)
+            var groups = [printed[0]]
+            for group in printed.dropFirst() {
+                let digits = Self.matches(group, pattern: "[0-9]")
+                if !digits && !Self.matches(group, pattern: "^[A-Z]{2}$") { break }
+                groups.append(group)
+                if !digits { break }
+            }
+            let units = raw as NSString
+            let start = NSMaxRange(match.range) - (number as NSString).length
+            let end = start + (groups.joined(separator: " ") as NSString).length
+            if Self.matches(units.substring(from: end), pattern: Self.alternativeNumberPattern, caseInsensitive: true) { return none }
+            // A sentence can end right after its number.
+            let joins = groups.indices.map { count in
+                groups[...count].joined().replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
+            }
+            let claimed = joins.dropFirst().reversed().first { detect($0).confidence == .high }
+            // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
+            // may still introduce one.
+            if claimed == nil && Self.readsAsHostName(joins[0]) { continue }
+            // A date printed in groups or with slashes, which end the token, or a year a month and day follow is no
+            // number either: "2026/11/12发货", "2026年11月".
+            let after = units.substring(from: start)
+            let datePrefix = Self.capture(after, pattern: "^([0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})(?![0-9])") ?? ""
+            if claimed == nil && (Self.isDateToken(groups.joined(separator: ".")) || Self.isDateToken(Self.capture(after, pattern: "^(\\S*)") ?? "")
+                || Self.isDateToken(datePrefix) || Self.matches(after, pattern: "^[0-9]{4}\\s*年")) { continue }
+            // A phone number in the French and Belgian layout, a 0 and two-digit groups printed apart, is no tracking
+            // number either.
+            let printedGroups = groups.joined(separator: " ").replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
+            if claimed == nil && Self.matches(printedGroups, pattern: "^0[0-9](?:[ .-][0-9]{2}){4}$") { continue }
+            let last = joins[joins.count - 1]
+            let grouped = groups.count > 1 && groups.allSatisfy({ $0.utf16.count <= 6 }) && last.utf16.count >= 8 ? last : nil
+            let candidate = claimed ?? grouped ?? joins[0]
+            guard candidate.utf16.count >= 4, !Self.isDateToken(candidate), Self.validInText(candidate) else { return none }
+            // The label's carrier, between it and the number, or else the words on its line before it: "DPD tracking number:".
+            let newline = units.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: match.range.location))
+            let lineStart = newline.location == NSNotFound ? 0 : newline.location + 1
+            let before = units.substring(with: NSRange(location: lineStart, length: match.range.location - lineStart))
+            return LabelledNumber(number: candidate, carriers: carrier.map { namedCarriers($0) } ?? carriersNamedLast(before))
+        }
+        return nil
     }
 
     /// Words that offer a second number: "1234567899 or 9987654321" holds two.
@@ -1382,10 +1737,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// "número de seguimiento", "numero di tracciamento"), Polish after the word ("numer przesyłki"),
     /// and the tracking word can stand alone ("Suivi"), as can a courier's word for its waybill ("AWB",
     /// "Guía"). An abbreviated "No." can follow the label ("AWB No."). "N°", "Waybill" and "Tracking"
-    /// can touch their digits; no carrier's number starts with those words.
+    /// can touch their digits; no carrier's number starts with those words. The first word can join it with a
+    /// hyphen: "Tracking-Code".
     private static let entryLabelPattern: String = {
-        let tracked = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
-        return "^(?:\\p{L}+\\s+)?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)"
+        let tracked = trackedWords
+        return "^(?:\\p{L}+(?:\\s+|-))?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)"
             + "(?:\\s+(?:(?:de|du|del|di|do|da)\\s+(?:\(tracked)|colis|envío|envio|spedizione)|przesyłki|paczki))?|\(tracked))"
             + "(?:\\s+(?:no|nr)\\.)?(?:[.:#\\s]+|(?<=[°º]|waybill|tracking))(?=[0-9])([\\s\\S]*)"
     }()
@@ -1395,7 +1751,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// a second number leaves it unread, and a label word before the digits is no part of it, unless a
     /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole.
     private func numberEnteredWhole(_ input: String) -> (number: String, labelled: Bool)? {
-        guard !input.contains("://") else { return nil }
+        guard !input.contains("://"), !Self.readsAsHostName(input) else { return nil }
         var alternatives = [""]
         for word in input.split(whereSeparator: \.isWhitespace) {
             if Self.alternativeWords.contains(word.lowercased()) {
@@ -1406,12 +1762,53 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         guard alternatives.filter({ Self.matches($0, pattern: "[0-9]") }).count <= 1 else { return nil }
         let claimed = detect(input).confidence == .high
-        if let number = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true),
-           !claimed, valid(number), !Self.holdsWord(number) {
-            return (number, true)
+        // A label of an order's or a phone's number names no tracking number, and a date after a label is no number.
+        if let number = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true), !claimed,
+           !Self.matches(String(input.utf16.dropLast(number.utf16.count)) ?? "", pattern: Self.otherNumberPattern, caseInsensitive: true) {
+            if Self.isDateToken(number.replacingOccurrences(of: "\\s+", with: ".", options: .regularExpression)) { return nil }
+            if valid(number), !Self.holdsWord(number), !Self.readsAsHostName(number) { return (number, true) }
+        }
+        // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
+        if !claimed, let glued = Self.capture(input, pattern: Self.gluedTrackingWordPattern, caseInsensitive: true),
+           valid(glued), detect(glued).confidence == .high {
+            return (glued, true)
         }
         return valid(input) && (claimed || !Self.holdsWord(input)) ? (input, false) : nil
     }
+
+    /// A label of another number: an order's, a customer's, an invoice's, a phone's or a voucher's.
+    private static let otherNumberPattern = "order|bestell|auftrag|commande|pedido|ordine|zam[oó]wieni|kunden|customer|client"
+        + "|rechnung|invoice|factur|telefon|phone|gutschein|voucher|coupon|rabatt|promo"
+
+    /// A word that offers a second number after a label's: "tracking 1234567899 or 9987654321".
+    private static let alternativeNumberPattern = "^\\s+(?:or|oder|ou|o|of|lub)\\s+[A-Z0-9.-]*[0-9]"
+
+    /// Whether a labelled token is a date, day or year first, written whole or ending a sentence (`isDateToken`):
+    /// "12.11.2026", "2026-11-12". A day and month that make no date may be a month and day.
+    private static func isDateToken(_ token: String) -> Bool {
+        let value = token.replacingOccurrences(of: "[.,;:]+$", with: "", options: .regularExpression)
+        guard matches(value, pattern: "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$") else {
+            return false
+        }
+        let parts = value.split(whereSeparator: { ".-/".contains($0) }).map(String.init)
+        let yearFirst = parts[0].count == 4
+        guard let year = Int(yearFirst ? parts[0] : parts[2]), let month = Int(parts[1]),
+              let day = Int(yearFirst ? parts[2] : parts[0]) else { return false }
+        return isCalendarDay(year: year, month: month, day: day) || (!yearFirst && isCalendarDay(year: year, month: day, day: month))
+    }
+
+    /// Whether a year, month and day make a day of the Gregorian calendar.
+    private static func isCalendarDay(year: Int, month: Int, day: Int) -> Bool {
+        guard (1...12).contains(month), day >= 1 else { return false }
+        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+        return day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+    }
+
+    /// The words that name what a number tracks, or a courier's waybill.
+    private static let trackedWords = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
+
+    /// A tracking word an entry glues to its number, and the rest of the entry: "SuiviJRT…MM", "tracking:RR…FR".
+    private static let gluedTrackingWordPattern = "^(?:\(trackedWords))[.:#_-]*(?=\\p{L})([\\s\\S]*)"
 
     /// A word among the groups of an entry. The letters a number prints apart are fewer,
     /// "RR 123 456 789 FR", and GLS's lettered Track IDs stand alone.
@@ -1423,16 +1820,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The parser leaves these alone, since a phone number can look the same; Add takes one when the
     /// text holds no other candidate, or when only one stands on a line that speaks of tracking, and the
     /// carriers are then asked. A candidate holds a digit: some shapes also fit a word, and a word in a
-    /// message is not a number.
+    /// message is not a number. Nor is one after a tax, an order's or a phone's label, or inside a bank account's IBAN,
+    /// as `numbers(in:)` reads them.
     private func uncertainNumber(in text: String) -> TrackingInputMatch? {
         var candidates: [String: (number: String, introduced: Bool)] = [:]
         for line in text.components(separatedBy: "\n") {
-            let prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: line, caseInsensitive: true))
+            let prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true))
             let introduced = Self.numberWords.map { Self.matches(prose, pattern: $0, caseInsensitive: true) } ?? false
             for shape in Self.candidatePatterns {
-                for hit in Self.matches(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
-                    let number = hit.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard Self.matches(number, pattern: "[0-9]"), detect(number, inText: true).confidence == .low else { continue }
+                for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
+                    let number = hit.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard Self.matches(number, pattern: "[0-9]"), !Self.followsOtherLabel(prose, at: hit.range.location) else { continue }
+                    guard detect(number, inText: true).confidence == .low else { continue }
                     let normalized = Self.normalize(number)
                     candidates[normalized] = (number, introduced || candidates[normalized]?.introduced == true)
                 }
@@ -1611,13 +2010,35 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }.sorted { left, _ in left.role == .active }
     }
 
-    /// The first candidate in the text that one carrier claims with certainty. A candidate holds a digit:
-    /// some shapes also fit a word, and a word of a message or a link is no number.
-    private func recognizedNumber(in text: String) -> String? {
+    /// The first candidate in the text that one carrier claims with certainty, as the scraper's parser reads it
+    /// (`recognizedNumberInScan`). A candidate holds a digit: some shapes also fit a word, and a word of a message or a
+    /// link is no number. A tax number is skipped where its label stands (`followsTaxLabel`), and so is Amazon's shape
+    /// that a hyphen and a digit continue, as a firm's own number in an email's footer: "DE0123456789-1". Read out of a
+    /// link, a run mixing letter cases is a piece of a longer token, as a shop's click-tracking links hold: it is set
+    /// aside, and a later reading of the same text skips it too.
+    private func recognizedNumber(in text: String, link: Bool = false, setAside: inout Set<String>, aside: Bool = false) -> String? {
+        let units = text as NSString
+        let whole = text.trimmingCharacters(in: .whitespacesAndNewlines)
         for shape in Self.candidatePatterns {
-            for candidate in Self.matches(in: text, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
-                guard Self.matches(candidate, pattern: "[0-9]") else { continue }
-                if detect(candidate).confidence == .high { return candidate.trimmingCharacters(in: .whitespaces) }
+            for hit in Self.hits(in: text, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
+                let candidate = hit.text
+                // A number typed alone is read whole, digits or not.
+                guard Self.matches(candidate, pattern: "[0-9]")
+                    || candidate.trimmingCharacters(in: .whitespacesAndNewlines) == whole else { continue }
+                let number = candidate.trimmingCharacters(in: .whitespaces)
+                let offset = (candidate as NSString).range(of: number).location
+                let start = hit.range.location + (offset == NSNotFound ? 0 : offset)
+                if Self.followsTaxLabel(text, at: start) { continue }
+                let end = start + (number as NSString).length
+                if end + 1 < units.length, units.character(at: end) == 45, (48...57).contains(units.character(at: end + 1)),
+                   isAmazonTrackingNumber(number) { continue }
+                let key = number.uppercased()
+                if setAside.contains(key) { continue }
+                if aside || (link && number.contains(where: { ("a"..."z").contains($0) }) && number.contains(where: { ("A"..."Z").contains($0) })) {
+                    setAside.insert(key)
+                    continue
+                }
+                if detect(candidate).confidence == .high { return number }
             }
         }
         return nil
@@ -1675,7 +2096,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some
     /// typing slips read as the shared engine reads them: five letters, ten digits and QY is a waybill of five
     /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped; JD000030 and
-    /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a letter O among a
+    /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a zero after OMG
+    /// before thirteen digits is the letter O of an OMGO waybill; a letter O among a
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS gets it back;
     /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE
     /// waybill's fourteen digits is a zero, and a letter J a one; a
@@ -1684,8 +2106,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// line, JXC, two letters, ten digits and YQ, is the letter I or O; a 0 typed for the second letter
     /// of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O; and JTDE and thirteen
     /// digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that run typed
-    /// twice, read with one zero fewer when that holds its check digit.
+    /// twice, read with one zero fewer when that holds its check digit. A number of ten characters or more
+    /// pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
+    /// (`hasCheckedShape`). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1
+    /// and sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One
+    /// AD0 number, a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX
+    /// Brazil BR number; a zero typed for a JS Express waybill's second letter reads as the letter O. In the
+    /// S10 shape, a letter O among the nine digits is a zero, and a zero typed for the second letter, any first
+    /// letter but P, is the letter O, each when the nine digits then hold their check digit.
     static func normalize(_ raw: String) -> String {
+        // A check that normalizes the number it is given reads it whole while a checked shape is sought.
+        if isCheckingShape { return normalized(raw) }
         let key = raw as NSString
         if let known = normalizedNumbers.object(forKey: key) { return known as String }
         let value = normalized(raw)
@@ -1708,11 +2139,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             range: NSRange(value.startIndex..., in: value),
             withTemplate: ""
         )
-        let compact = matches(typed, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(typed.dropLast(2)) + "YQ" : typed
+        let read = pastedTwice(typed) ?? typed
+        let compact = matches(read, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(read.dropLast(2)) + "YQ" : read
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
+        // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
+        if matches(compact, pattern: "^\\d{12,}\\(\\d\\)$") { return compact.filter { $0 != "(" && $0 != ")" } }
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
+        // MRW's receipts print a slash after the office's five digits, "01234/A567890".
+        if matches(compact, pattern: "^\\d{5}/(?:\\d{7}|[A-Z]\\d{6})$") { return compact.replacingOccurrences(of: "/", with: "") }
+        if matches(compact, pattern: "^J?JDO1[0-9]{16}J?$"), let piece = compact.range(of: "JDO") {
+            let letter = compact.index(piece.lowerBound, offsetBy: 2)
+            return String(compact[..<letter]) + "0" + String(compact[compact.index(after: letter)...])
+        }
         if matches(compact, pattern: "^JD000030[0-9]{18}$") { return "J" + compact }
+        if matches(compact, pattern: "^JRTO[0-9]{10}MM$") { return "JRT" + compact.dropFirst(4) }
+        if matches(compact, pattern: "^JRT[0-9O]{10}MM$") {
+            let digits = compact.dropFirst(3).prefix(10)
+            if digits.contains("O") { return "JRT" + digits.replacingOccurrences(of: "O", with: "0") + "MM" }
+        }
+        if matches(compact, pattern: "^GF(?:US|CA)O[0-9]{13}$") { return String(compact.prefix(4)) + "0" + compact.dropFirst(5) }
+        if matches(compact, pattern: "^OMG0[0-9]{13}$") { return "OMGO" + compact.dropFirst(4) }
         if matches(compact, pattern: "^AMTS[0-9O]{9}(FS)?$") {
             let digits = compact.dropFirst(4).prefix(9)
             if compact.count == 13 || digits.contains("O") { return "AMTS" + digits.replacingOccurrences(of: "O", with: "0") + "FS" }
@@ -1728,6 +2175,25 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let waybill = String(compact.dropLast())
             if hasLuhnCheckDigitInDigits(waybill) { return waybill }
         }
+        if matches(compact, pattern: "^AD[0O][0-9B-DF-HJ-NP-TV-XZO]{14}$"), compact.dropFirst(2).contains("O") {
+            return "AD" + compact.dropFirst(2).replacingOccurrences(of: "O", with: "0")
+        }
+        if matches(compact, pattern: "^JSE[A-Z][A-Z0][0-9O]{10}YQ$") {
+            let line = compact[compact.index(compact.startIndex, offsetBy: 4)]
+            let digits = compact.dropFirst(5).prefix(10)
+            if line == "0" || digits.contains("O") {
+                let letter = line == "0" ? "O" : String(line)
+                return String(compact.prefix(4)) + letter + digits.replacingOccurrences(of: "O", with: "0") + "YQ"
+            }
+        }
+        if matches(compact, pattern: "^WNB[A-Z]{2}[0-9O]{10}YQ$") {
+            let digits = compact.dropFirst(5).prefix(10)
+            if digits.contains("O") { return String(compact.prefix(5)) + digits.replacingOccurrences(of: "O", with: "0") + "YQ" }
+        }
+        if matches(compact, pattern: "^BR[0-9O]{12}[0-9A-Z]$") {
+            let digits = compact.dropFirst(2).prefix(12)
+            if digits.contains("O") { return "BR" + digits.replacingOccurrences(of: "O", with: "0") + String(compact.suffix(1)) }
+        }
         if matches(compact, pattern: "^JXC[A-Z][01][0-9]{10}YQ$") {
             let line = compact[compact.index(compact.startIndex, offsetBy: 4)] == "1" ? "I" : "O"
             return String(compact.prefix(4)) + line + String(compact.dropFirst(5))
@@ -1739,7 +2205,53 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let waybill = String(compact.prefix(6)) + String(compact.dropFirst(7))
             if isValidJAndTGermanyNumber(waybill) { return waybill }
         }
-        return compact
+        if matches(compact, pattern: "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$"), hasS10CheckDigit(compact.dropFirst(2).prefix(9)) {
+            return String(compact.prefix(1)) + "O" + String(compact.dropFirst(2))
+        }
+        guard matches(compact, pattern: "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") else { return compact }
+        let serial = compact.dropFirst(2).prefix(9)
+        guard serial.contains("O") else { return compact }
+        let digits = serial.replacingOccurrences(of: "O", with: "0")
+        guard hasS10CheckDigit(digits[...]) else { return compact }
+        return String(compact.prefix(2)) + digits + String(compact.suffix(2))
+    }
+
+    /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice in a row,
+    /// not one character repeated, and no checked shape takes it whole.
+    private static func pastedTwice(_ typed: String) -> String? {
+        let characters = Array(typed)
+        guard characters.count % 2 == 0, (20...80).contains(characters.count),
+              matches(typed, pattern: "^[A-Z0-9]+$") else { return nil }
+        let once = characters[..<(characters.count / 2)]
+        guard characters[(characters.count / 2)...].elementsEqual(once),
+              once.contains(where: { $0 != once.first }) else { return nil }
+        return hasCheckedShape(typed) ? nil : String(once)
+    }
+
+    /// The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only
+    /// its check digit backs: the bundled catalog's, as the shared engine reads its own.
+    private static let checkedShapeRules: [CarrierDefinition.DetectionRule] = bundledDefinitions(in: .main).values
+        .flatMap { definition in
+            definition.detectionRules.filter { $0.checksum != nil && !matches($0.pattern, pattern: bareDigitsRule) }
+        }
+
+    private static let checkingShapeKey = "CarrierCatalog.checkingShape"
+
+    private static var isCheckingShape: Bool { Thread.current.threadDictionary[checkingShapeKey] != nil }
+
+    /// A rule with its own shape and a check digit that holds takes `number` whole, as a USPS barcode whose
+    /// halves repeat. A check that normalizes the number it is given (USPS's, the S10's) reads it whole
+    /// meanwhile (`hasCheckedShape` in the shared engine).
+    private static func hasCheckedShape(_ number: String) -> Bool {
+        if isCheckingShape { return true }
+        let thread = Thread.current.threadDictionary
+        thread[checkingShapeKey] = true
+        defer { thread[checkingShapeKey] = nil }
+        return checkedShapeRules.contains { rule in
+            guard let checksum = rule.checksum, matches(number, pattern: rule.pattern) else { return false }
+            if let rawPattern = rule.rawPattern, !matches(number, pattern: rawPattern) { return false }
+            return checksumPasses(checksum, number) == true
+        }
     }
 
     /// The forwarders tracked on the NextSLS platform, whose trackers match a client's reference whole, hyphens
@@ -1888,6 +2400,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let numberWords: String
         let lookalikes: Lookalikes
         let candidates: [Shape]
+        let carrierNames: CarrierNames?
+        let linkCarriers: [String]?
+    }
+
+    /// Each brand's networks, the names that stand for no one carrier, and the names whose carrier the catalog's names
+    /// alone don't give, as the shared engine reads them.
+    private struct CarrierNames: Decodable {
+        let brands: [String: [String]]
+        let ambiguous: Set<String>
+        let aliases: [String: String]
     }
 
     private static let readingRules: ReadingRules? = {
@@ -1913,14 +2435,197 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Words that introduce a tracking number in the app's languages.
     private static let numberWords = readingRules?.numberWords
 
+    /// The names a label can give a carrier by (`carrierNames` in Reading.json).
+    private static let carrierNames = readingRules?.carrierNames
+
+    /// Each carrier with link rules and its place in the shared engine's order (`linkCarriers` in Reading.json).
+    private static let linkCarrierOrder: [String: Int] = Dictionary(
+        (readingRules?.linkCarriers ?? []).enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first }
+    )
+
+    /// A carrier's name as the shared engine looks it up (`key`): accents fold to their letter, and letters of every
+    /// script and digits stay, but for Latin letters outside a–z.
+    private static func nameKey(_ name: String) -> String {
+        let unmarked = removing("\\p{M}", from: name.decomposedStringWithCompatibilityMapping).lowercased()
+        return removing("(?![a-z])\\p{Script=Latin}", from: removing("[^\\p{L}0-9]", from: unmarked))
+    }
+
+    private static func removing(_ pattern: String, from text: String) -> String {
+        expression(pattern)?.stringByReplacingMatches(in: text, range: NSRange(text.startIndex..., in: text), withTemplate: "") ?? text
+    }
+
+    /// A word of a carrier's name in a label: "DPD", "Royal", "Colis-Privé".
+    private static let nameWordPattern = "\\p{L}[\\p{L}'’&-]{0,19}"
+
+    /// Up to three words of letters that end a text, as they stand before a label: "Your DPD", "DHL Express".
+    private static let wordsBeforePattern =
+        "(?:^|[^\\p{L}'’&-])(\\p{L}[\\p{L}'’&-]{0,19}(?:[ \\t]+\\p{L}[\\p{L}'’&-]{0,19}){0,2})[ \\t]*$"
+
+    /// A carrier's name standing as its number's label, before a colon or alone on the line above it: "DPD:
+    /// 01234567890128", as a shop's order table prints its carrier's column. The number is one unbroken token, so a phone
+    /// line printed in groups, "DPD : 0800 …", introduces none.
+    private static let namedNumberPattern =
+        "(?:(?<![\\p{L}0-9'’&-])(?<name>\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2}?)[ \\t]*[:：]"
+        + "|(?:^|\\n)[ \\t]*(?<alone>\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2})[ \\t]*\\r?\\n(?:[ \\t]*\\r?\\n)?)[ \\t]*"
+        + "(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})(?![\\p{L}0-9_-]|[./][\\p{L}0-9])"
+
+    /// A line that starts with a carrier's name and ends with a number after a colon, whatever words stand between, as a
+    /// marketplace's shipping email prints its delivery option: "FedEx Fulfilled by Example Shop - Standard Shipping:
+    /// 123456789012".
+    private static let namedLinePattern =
+        "(?:^|\\n)[ \\t]*(?<head>\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2})(?![\\p{L}'’&-])(?<between>[^\\n:：]{0,80}?)"
+        + "[ \\t]*[:：][ \\t]*(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})[ \\t.]*(?=\\r?\\n|$)"
+
+    /// A national phone number written whole: a 0 and eight to ten more digits.
+    private static let wholePhonePattern = "^0[0-9]{8,10}$"
+
+    /// Words that say the number after them is no tracking number: an order's, an invoice's, a customer's or an account's
+    /// number, a phone number, or a price.
+    private static let notTrackingWordsPattern = "(?<!\\p{L})(?:order|commande|bestell|pedido|ordine|zam[oó]wieni|invoice|"
+        + "rechnung|factur|fattura|phone|tel|t[eé]l[eé]phone|telefon|hotline|fax|customer|kunde|client|account|konto|compte|"
+        + "iban|vat|tva|tax|steuer|amount|total|price|preis|prix)"
+
     private static let linkPattern = "https?://[^\\s<>\\\"']+"
+
+    /// A link printed without its scheme: a dotted host, then a slash (`bareTrackingLinks`).
+    private static let bareLinkPattern = "(?<![A-Za-z0-9_@./:%-])(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}/[^\\s<>\"']*"
     /// A percent escape, as a link encoded inside another prints its "=" ("%3D") or "/" ("%2F"). The two characters after
     /// the "%" are no part of the number that follows: "%3D" before nine digits reads as WeDo's digit, letter and nine digits.
     private static let percentEscapePattern = "%[0-9A-F]{2}"
 
-    /// Whether a number read out of a link's own text stands in it once its percent escapes are set apart.
+    /// Whether a number read out of a link's own text stands in it once its percent escapes are set apart: whole, with no
+    /// letter or digit either side, and written in one case (`standsInLink` in src/peek/lookup/reading.ts). A run cut out
+    /// of a mailing tool's encoded value, after a tracking word the encoding happened to spell, mixes cases and runs on
+    /// from its letters.
     private static func standsInLink(_ link: String, _ number: String) -> Bool {
-        blanking(percentEscapePattern, in: link, caseInsensitive: true).uppercased().contains(number.uppercased())
+        guard !number.isEmpty else { return false }
+        let plain = blanking(percentEscapePattern, in: link, caseInsensitive: true) as NSString
+        var from = 0
+        while from < plain.length {
+            let found = plain.range(of: number, options: .caseInsensitive, range: NSRange(location: from, length: plain.length - from))
+            guard found.location != NSNotFound else { return false }
+            let end = NSMaxRange(found)
+            let categories = plain.substring(with: found).unicodeScalars.map(\.properties.generalCategory)
+            let mixed = categories.contains(.lowercaseLetter) && categories.contains(.uppercaseLetter)
+            let whole = !isLetterOrNumber(plain, at: found.location - 1) && !isLetterOrNumber(plain, at: end)
+            if whole && !mixed { return true }
+            from = found.location + 1
+        }
+        return false
+    }
+
+    /// Whether the UTF-16 unit at `index` is a letter or a number of any script, as `[\p{L}\p{N}]` reads it.
+    private static func isLetterOrNumber(_ text: NSString, at index: Int) -> Bool {
+        guard index >= 0, index < text.length, let scalar = Unicode.Scalar(text.character(at: index)) else { return false }
+        switch scalar.properties.generalCategory {
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+             .decimalNumber, .letterNumber, .otherNumber: return true
+        default: return false
+        }
+    }
+
+    /// A tax or company number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
+    /// Belgium's, Poland's and Slovakia's VAT numbers and some of Czechia's and Romania's are a country's code and ten
+    /// digits, the shape of Amazon's tracking numbers, and a business prints its own in the signature of every email it
+    /// sends (the scraper's `TAX_LABEL`).
+    private static let taxLabelPattern: String = {
+        let words = "vat|btw|tva|ust|mwst|uid|nip|di[cč]|i[cč]\\s*dph|cui|cif|nif|iva|moms|mva|alv|[aá]fa|pvm|pvn|ddv|oib|kmkr|tax|tin"
+        let qualifiers = "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
+        return "(?<![\\p{L}0-9])(?:\(words))(?:[\\s.\\-/]*(?:\(qualifiers))(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+    }()
+
+    /// A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
+    /// commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
+    /// shape fits, as DTDC's "N" and eight digits. "Encomenda" is left out: it names a parcel in Brazil (`ORDER_LABEL` in
+    /// src/peek/lookup/reading.ts).
+    private static let orderLabelPattern: String = {
+        let words = "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
+            "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
+        let numberWords = "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
+        return "(?<![\\p{L}0-9])(?:(?:\(numberWords))[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:\(words))" +
+            "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:\(numberWords))(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+    }()
+
+    /// Whether the number starting at UTF-16 offset `index` of a text follows a tax or company number's label on its line.
+    private static func followsTaxLabel(_ text: String, at index: Int) -> Bool {
+        let text = text as NSString
+        let newline = text.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: index))
+        let start = max(newline.location == NSNotFound ? 0 : newline.location + 1, index - 48)
+        return matches(text.substring(with: NSRange(location: start, length: index - start)), pattern: taxLabelPattern, caseInsensitive: true)
+    }
+
+    /// A phone's label: "Tel.:", "Telefon", "Fon", "Fax", "Mobil", or an address footer's one letter, "T:", "F." or "M:",
+    /// with a country's code after it if any ("+49 (0)"). A number right after one is the phone's, whatever courier's shape
+    /// its digits fit, as NACEX's four digits, a slash and eight, which is how Germany writes an area code and a number
+    /// (`PHONE_LABEL` in src/peek/lookup/reading.ts).
+    private static let phoneLabelPattern =
+        "(?<![\\p{L}0-9])(?:(?:t[eé]l(?:[eé]fono|[eé]phone|efon[eo]?|efoon)?|phone|fon|fax|hotline|mobile?|handy|whatsapp)\\s*[.:]{0,2}|" +
+        "[tfm]\\s*[.:]{1,2})\\s*(?:\\+[0-9\\s()]*)?$"
+
+    /// Whether the number starting at UTF-16 offset `index` of a line is another number's, by the label before it: a tax
+    /// number's, an order's or a phone's.
+    private static func followsOtherLabel(_ line: String, at index: Int) -> Bool {
+        let text = line as NSString
+        let before = { (length: Int) in text.substring(with: NSRange(location: max(0, index - length), length: index - max(0, index - length))) }
+        return followsTaxLabel(line, at: index) || matches(before(48), pattern: orderLabelPattern, caseInsensitive: true) ||
+            matches(before(32), pattern: phoneLabelPattern, caseInsensitive: true)
+    }
+
+    /// Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one.
+    private static let ibanLengths: [String: Int] = [
+        "AD": 24, "AT": 20, "BE": 16, "BG": 22, "CH": 21, "CY": 28, "CZ": 24, "DE": 22, "DK": 18, "EE": 20,
+        "ES": 24, "FI": 18, "FO": 18, "FR": 27, "GB": 22, "GI": 23, "GL": 18, "GR": 27, "HR": 21, "HU": 28,
+        "IE": 22, "IS": 26, "IT": 27, "LI": 21, "LT": 20, "LU": 20, "LV": 21, "MC": 27, "MT": 31, "NL": 18,
+        "NO": 15, "PL": 28, "PT": 25, "RO": 24, "SE": 24, "SI": 19, "SK": 24, "SM": 27,
+    ]
+
+    /// An IBAN's check digits hold when, its first four characters moved to its end and its letters read as 10 to 35, 97
+    /// leaves 1. `iban` holds the UTF-16 units of capitals and digits.
+    private static func ibanChecks(_ iban: [UInt16]) -> Bool {
+        var rest = 0
+        for unit in iban.dropFirst(4) + iban.prefix(4) {
+            let value = unit >= 65 ? Int(unit) - 55 : Int(unit) - 48
+            rest = (value > 9 ? rest * 100 + value : rest * 10 + value) % 97
+        }
+        return rest == 1
+    }
+
+    /// A line without its bank account numbers, each set apart by as many spaces (`withoutBankAccounts` in
+    /// src/peek/lookup/reading.ts). An IBAN printed in groups of four ("BE68 5390 0754 7034") starts with a country, two
+    /// digits and ten more, which is the shape of Amazon's numbers, and a shop's footer prints one after its bank's name,
+    /// which is no label the readers know. Only an IBAN as long as its country's, whose check digits hold, is set apart.
+    private static func withoutBankAccounts(_ line: String) -> String {
+        let units = Array(line.utf16)
+        func ibanUnit(_ unit: UInt16) -> Bool { (65...90).contains(unit) || (48...57).contains(unit) }
+        var out = units
+        // Where an IBAN may start: a country's two letters and two digits, after no letter, digit or underscore.
+        for start in hits(in: line, pattern: "(?<![A-Za-z0-9_])[A-Z]{2}[0-9]{2}") {
+            guard let length = ibanLengths[String(start.text.prefix(2))] else { continue }
+            var index = start.range.location
+            var taken: [UInt16] = []
+            while index < units.count, taken.count < length {
+                let unit = units[index]
+                if ibanUnit(unit) {
+                    taken.append(unit)
+                } else if unit != 32 || taken.count % 4 != 0 || !(index + 1 < units.count && ibanUnit(units[index + 1])) {
+                    // Only one space between groups of four.
+                    break
+                }
+                index += 1
+            }
+            let ends = index >= units.count || !(ibanUnit(units[index]) || (97...122).contains(units[index]))
+            if taken.count == length, ends, ibanChecks(taken) {
+                for position in start.range.location..<index { out[position] = 32 }
+            }
+        }
+        return String(decoding: out, as: UTF16.self)
+    }
+
+    /// A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing
+    /// tool's click domain): names joined by dots, the last of letters alone. A carrier's number written with dots ends in
+    /// digits or in a country after them (`HOST_NAME` in src/peek/lookup/reading.ts).
+    private static func isHostName(_ number: String) -> Bool {
+        matches(number, pattern: "^(?:[a-z0-9-]+\\.)+[a-z]{2,}$", caseInsensitive: true)
     }
 
     /// Letters a scanner or a tired eye reads where a label prints a digit, and the other way around.
@@ -1985,8 +2690,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// lookahead that sets the length or with alternatives doesn't say how long its carrier's numbers are.
     private static let oneLengthRule = #"^\^(?:"# + rulePart + #"|\(\?!(?:"# + rulePart + #")+\))+\$$"#
 
-    /// A detection pattern that is a bare run of digits: only its check digit points to its carrier.
-    private static let bareDigitsRule = #"^\^(?:\\d|\[0-9\])\{\d+\}\$$"#
+    /// A detection pattern that is a bare run of digits, perhaps behind lookaheads that only rule out some
+    /// prefixes, as FedEx's fifteen digits rule out 8880: only its check digit points to its carrier.
+    private static let bareDigitsRule = #"^\^(?:\(\?![^()]*\))*(?:\\d|\[0-9\])\{\d+\}\$$"#
 
     /// The characters a rule of one length spells out at its start, at least two and one of them a letter, so that
     /// a number starting with them is most likely that carrier's; nil for any other rule.
@@ -2629,21 +3335,54 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return readings.filter { matches($0, pattern: "^(?:91[0-9]{2}9|92[0-9]{3}9|93[0-9]{3}[0-8]|9[45])") }.count == 1
     }
 
-    /// A number introduced by a "tracking number:" or "Waybill No." style label, as the web engine reads it.
-    /// "No" and "ID" also start numbers, so they belong to the label only when they stand
-    /// apart from what follows. The token holds a digit, so a label followed by a plain
-    /// word does not end the search.
+    /// A number a label introduces, as the shared engine reads it (`LABELLED_NUMBER`). "No" and "ID" also start
+    /// numbers, so they belong to the label only when they stand apart from what follows. A tracking label can name
+    /// its number a code, "Tracking-Code:"; a parcel's code can be a locker's pickup code, so "code" names it only
+    /// after "tracking". Other languages name the parcel or its tracking, with a word for its number before or after,
+    /// "numéro de suivi", "Sendung Nr.", "numer przesyłki", or join the two, "Sendungsnummer"; a customer service line
+    /// is no label: "Service colis : 01 23 45 67 89". Russian: "трек-номер", "номер отправления", "почтовый
+    /// идентификатор", "ШПИ". Chinese has no space between words, so its label needs none, and never a bare "单号",
+    /// which ends "订单号", an order number. An email's template can print its separator twice, and Chinese and
+    /// Japanese text a full-width colon. The token holds a digit, so a label followed by a plain word does not end
+    /// the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784".
     private static let labelledNumberPattern: String = {
-        let suffix = "(?:numbers?(?![A-Z])|no\\.|(?:no|id)(?![A-Z0-9.]))"
-        return "(?:track(?:ing)?(?:\\s*\(suffix)|(?![A-Z]))"
-            + "|(?:parcel|shipment|waybill|awb)(?:\\s+(?:tracking(?![A-Z])|\(suffix))|(?![A-Z])))"
-            + "(?:\\s+is(?![A-Z0-9]))?\\s*[:#-]?\\s*"
-            + "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
+        let suffix = "(?:numbers?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
+        let trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
+        let parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete"
+            + "|gu[ií]a|tracciamento|spedizione|pacco|rastreio|rastreamento|encomenda|przesy[lł]k[ai]|paczk[ai]"
+        let numberWords = "num[eé]ro|n[uú]mero|numer|nummer|nr\\.?|n\\.?\\s?[°º]"
+        let russian = "(?<!\\p{L})(?:трек(?:инг)?[-\\s]?(?:номер|код)[а-яё]{0,3}"
+            + "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)"
+            + "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
+        let chinese = "(?:(?:运|運|快递|快遞|物流|包裹)(?:单|單)(?:号|號|编号|編號)|(?:运|運)(?:单|單)"
+            + "|(?:追踪|追蹤|跟踪|跟蹤)(?:单号|單號|号码|號碼|编号|編號|号|號|码|碼))(?:\\s*(?:是|为|為))?"
+        return "(?:track(?:ing)?(?:\\s*\(suffix)|\(trackingCode)|(?!\\p{L}))"
+            + "|(?:parcel|package|shipment|waybill|awb)(?:\\s+(?:tracking(?!\\p{L})|\(suffix))|(?!\\p{L}))"
+            + "|(?<!service\\s{1,3})(?:(?:\(numberWords))\\s*(?:(?:de|du|di|del|do|da)\\s+|d')?)?(?:\(parcelWords))(?!\\p{L})"
+            + "(?:\\s*(?:\(numberWords)))?"
+            + "|\(russian)|\(chinese)"
+            // A joined word is read from its start: a later start in the same word reads no more.
+            + "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)"
+            // A carrier's name can stand between a label and its number, before the word for the number or the
+            // separator: "N° de suivi DPD :", "Sendungsnummer DHL:", read as few words as the label needs.
+            + "(?:\\s+(?<carrier>\(nameWordPattern)(?:\\s+\(nameWordPattern)){0,2}?)(?:\\s*(?:\(numberWords)))?)??"
+            + "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}"
+            + "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))"
+            + "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
     }()
 
+    /// Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is never
+    /// a tracking number, though a mailing tool's click domain can put one after a tracking word:
+    /// "clicktracking-ab1.email-example.com" (the scraper's `isHostName`).
+    private static func readsAsHostName(_ token: String) -> Bool {
+        matches(token, pattern: "^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$")
+    }
+
+    /// Letters and digits, with one underscore inside as Better Trucks writes its BTS_ numbers, or NACEX's agency and
+    /// shipment joined by a slash.
     private static func shaped(_ value: String) -> Bool {
         (4...40).contains(value.count)
-            && (matches(value, pattern: "^[A-Z0-9]+$") || matches(value, pattern: "^\\d{4}/\\d{8}$"))
+            && (matches(value, pattern: "^[A-Z0-9]+(?:_[A-Z0-9]+)?$") || matches(value, pattern: "^\\d{4}/\\d{8}$"))
     }
 
     /// A number entered whole or carried by a carrier's link. Without a digit it must be
@@ -2724,6 +3463,30 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return expression.matches(in: value, range: NSRange(value.startIndex..., in: value)).compactMap { match in
             Range(match.range, in: value).map { (match.range, String(value[$0])) }
         }
+    }
+
+    /// The first match at `from` or after it, in UTF-16 offsets, as JavaScript's `exec` finds it from `lastIndex`: a
+    /// lookbehind still sees the text before `from`, and `^` stays the start of the value. Each named group that took
+    /// part in it comes with its text.
+    private static func namedMatch(
+        in value: String,
+        pattern: String,
+        from: Int,
+        names: [String],
+        caseInsensitive: Bool = false
+    ) -> (range: NSRange, groups: [String: String])? {
+        let length = (value as NSString).length
+        guard from <= length, let expression = expression(pattern, caseInsensitive: caseInsensitive),
+              let match = expression.firstMatch(
+                in: value,
+                options: [.withTransparentBounds, .withoutAnchoringBounds],
+                range: NSRange(location: from, length: length - from)
+              ) else { return nil }
+        var groups: [String: String] = [:]
+        for name in names {
+            if let range = Range(match.range(withName: name), in: value) { groups[name] = String(value[range]) }
+        }
+        return (match.range, groups)
     }
 
     private static func capture(

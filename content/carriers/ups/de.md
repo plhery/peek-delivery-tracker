@@ -77,7 +77,7 @@ Die meisten Scans erscheinen in UPS' englischer Fassung, gängige aber auf Deuts
 
 ### Warum funktioniert meine UPS Sendungsverfolgung nicht?
 
-Prüf zuerst die Nummer: Das letzte Zeichen einer `1Z`-Nummer ist eine Prüfziffer, ein falsches Zeichen macht sie meist ungültig, und UPS lehnt sie ab. Steht nur `Shipper created a label, UPS has not received the package yet.`, hat UPS das Paket noch nicht: Weiter geht es erst, wenn der Versender es abgibt oder UPS es abholt (`Drop-Off`, `Pickup Scan`). Oder die Nummer gehört zu einem anderen Paketdienst: Schau, welchen die Versand-E-Mail nennt.
+Prüf zuerst die Nummer: Das letzte Zeichen einer `1Z`-Nummer ist eine Prüfziffer, ein falsches Zeichen macht sie meist ungültig, und UPS lehnt sie ab. Steht nur `Shipper created a label, UPS has not received the package yet.`, hat UPS das Paket noch nicht: Weiter geht es erst, wenn der Versender es abgibt oder UPS es abholt (`Drop-Off`, `Pickup Scan`). Oder die Nummer gehört zu einem anderen Paketdienst: Schau, welchen die Versandmail nennt.
 
 ### Was bedeutet „Exception“ bei der UPS Sendungsverfolgung?
 

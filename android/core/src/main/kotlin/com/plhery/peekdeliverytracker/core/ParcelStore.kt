@@ -891,6 +891,8 @@ class ParcelStore(
      * `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's.
      * `order`: the account's order the number is for, which the parcel takes the place of ([ParcelOrdersStore]).
      * `carrierFrom`: who named the carrier, for a new add only, kept to count how often Peek does.
+     * `asTyped`: an ID no carrier's rule recognises ([CarrierCatalog.readTrackingInput]) goes as typed, trimmed, its case
+     * kept, as the web sends every number: the server reads its case.
      */
     suspend fun add(
         trackingNumber: String,
@@ -903,10 +905,11 @@ class ParcelStore(
         lookupCountry: String? = null,
         order: UUID? = null,
         carrierFrom: CreatePackageRequestCarrierFrom? = null,
+        asTyped: Boolean = false,
     ): Parcel {
         val generation = session.generation
         val request = CreatePackageRequest(
-            trackingNumber = CarrierCatalog.carrierTrackingNumber(trackingNumber, carrier),
+            trackingNumber = if (asTyped) trackingNumber.trimmingWhitespacesAndNewlines() else CarrierCatalog.carrierTrackingNumber(trackingNumber, carrier),
             label = label.trimmingWhitespacesAndNewlines(),
             carrier = carrier,
             trackingUrl = trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty,

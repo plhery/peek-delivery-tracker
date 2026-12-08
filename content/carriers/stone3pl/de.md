@@ -19,7 +19,7 @@ Stone3PL veröffentlicht kein offizielles Nummernformat. Peek ordnet Stone3PL ei
 
 In Peek spielen Kleinbuchstaben, Leerzeichen und Bindestriche keine Rolle. Der Tracker von Stone3PL nimmt bis zu 40 Nummern auf einmal an, eine pro Zeile; er behält nur Buchstaben, Ziffern und Bindestriche und wandelt Kleinbuchstaben in Großbuchstaben um.
 
-**Wo sie steht.** In der Versand-E-Mail des Verkäufers oder auf deiner Bestellseite. Fehlt sie dort, siehe [Sendungsnummer finden](guide:find-tracking-number).
+**Wo sie steht.** In der Versandmail des Verkäufers oder auf deiner Bestellseite. Fehlt sie dort, siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 **Weitere Nummern.** Die Tracking-Seite von Stone3PL nennt die Unternehmen, deren Sendungen sie mitverfolgt, darunter DHL Express, UPS, USPS, China Post und China EMS (ePacket). Das Ergebnis kann außerdem den Zustelldienst in deinem Land samt dessen eigener Nummer nennen, die du auch direkt auf dessen Website verfolgen kannst.
 

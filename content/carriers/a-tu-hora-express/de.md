@@ -10,7 +10,7 @@ A Tu Hora Express (*A TU HORA EXPRESS, S.L.*) ist ein spanischer Zustelldienst f
 
 ## Sendungsnummern von A Tu Hora Express und Postleitzahl der Lieferadresse
 
-Suche deine Service- oder Sendungsnummer in der Versand-E-Mail des Händlers oder auf der Bestellseite. Sendungen von A Tu Hora Express erscheinen in drei rein numerischen Längen:
+Suche deine Service- oder Sendungsnummer in der Versandmail des Händlers oder auf der Bestellseite. Sendungen von A Tu Hora Express erscheinen in drei rein numerischen Längen:
 
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |

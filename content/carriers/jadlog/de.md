@@ -10,7 +10,7 @@ Jadlog zählt zu Brasiliens größten Expresspaket- und E-Commerce-Logistikern u
 
 ## Jadlog-Sendungsnummer: 14-stelliges Format und Fundort
 
-Deinen Versandcode (*código de rastreio* oder *remessa*) findest du in der Versand-E-Mail des Onlineshops, in deiner Marktplatz-Bestellübersicht oder auf dem Versandetikett. Jadlog-Sendungsnummern bestehen aus 14 aufeinanderfolgenden Ziffern:
+Deinen Versandcode (*código de rastreio* oder *remessa*) findest du in der Versandmail des Onlineshops, in deiner Marktplatz-Bestellübersicht oder auf dem Versandetikett. Jadlog-Sendungsnummern bestehen aus 14 aufeinanderfolgenden Ziffern:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

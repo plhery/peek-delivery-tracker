@@ -46,7 +46,7 @@ Leg in deinem Mailprogramm eine Regel an, die eine E-Mail an deine Peek-Adresse 
 
 Auf Deutsch gehören zu den Wörtern Sendung, Paket, Versand, Lieferung und versandt. Die Gmail-Suche lässt „zugestellt“ absichtlich weg: Wird ein Paket erst hinzugefügt, wenn es schon angekommen ist, hilft das nicht mehr. Zu Peeks Gmail-Schritten gehört, die Weiterleitung zu bestätigen: Der Link, den Gmail dafür schickt, erscheint auf Peeks Seite als „Bestätigungslink von Gmail öffnen“, meist innerhalb einer Minute.
 
-Bei Yahoo Mail erklärt Peek, dass Yahoos Filter E-Mails nur in Ordner verschieben können: „Leite deine Versand-E-Mails stattdessen von Hand weiter.“ Unter „Anderer“ warnt Peek, dass Dienste, die der Adresse zuerst eine Einladung zum Annehmen schicken, etwa Proton, nicht funktionieren.
+Bei Yahoo Mail erklärt Peek, dass Yahoos Filter E-Mails nur in Ordner verschieben können: „Leite deine Versandmails stattdessen von Hand weiter.“ Unter „Anderer“ warnt Peek, dass Dienste, die der Adresse zuerst eine Einladung zum Annehmen schicken, etwa Proton, nicht funktionieren.
 
 Hast du schon eine Versandmail im Posteingang? Leite diese von Hand weiter.
 
@@ -76,7 +76,7 @@ Sieh unter „Letzte E-Mails“ nach: Bei jeder E-Mail steht, was sie bewirkt ha
 | „Schon in deinen Sendungen: Shopname ergänzt“ | Dasselbe, und das Paket ohne Namen hat den Namen des Shops bekommen. Einen Namen, den du vergeben hast, behält es |
 | „Schon zugestellt: nicht hinzugefügt“ | Laut Betreff wurde es schon zugestellt. Eine gescheiterte Zustellung oder eine Zustellung an eine Abholstelle oder einen Paketautomaten gilt als unterwegs |
 | „Warten, bis der Shop verschickt“ | Ihr Link zur Tracking-Seite des Shops nennt noch kein Paket. Peek fügt das Paket hinzu, sobald der Shop verschickt |
-| „Keine Versand-E-Mail: nicht gelesen“ | Der Betreff hat in keiner Sprache ein Versandwort, sie kommt nicht von einem Paketdienst, und kein Link darin nennt ein Paket: ein Newsletter, eine Rechnung. Peek liest nur ihre Links und speichert nichts davon. Mehrere hintereinander stehen in einer Zeile |
+| „Keine Versandmail: nicht gelesen“ | Der Betreff hat in keiner Sprache ein Versandwort, sie kommt nicht von einem Paketdienst, und kein Link darin nennt ein Paket: ein Newsletter, eine Rechnung. Peek liest nur ihre Links und speichert nichts davon. Mehrere hintereinander stehen in einer Zeile |
 | „Nicht gelesen: Tageslimit erreicht“ | Ein Tageslimit ist erreicht: bei den E-Mails an deine Adresse (pro Tag nach UTC) oder bei den Paketen, die dein Konto hinzufügt, per E-Mail oder von Hand. Ab der Hälfte des E-Mail-Limits zeigt die Seite, wie viele du verbraucht hast |
 | „Nicht hinzugefügt: Deine Sendungen sind voll“ | Dein Konto hat 50 aktive Pakete, 500 mit den archivierten |
 

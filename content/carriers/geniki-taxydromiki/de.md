@@ -17,7 +17,7 @@ Geniki spricht von der Sendungsnummer des Kurierfrachtbriefs (ΣΥ.ΔΕ.ΤΑ., a
 | `4829173650` | Ein Geniki-Taxydromiki-Voucher: 10 Ziffern, keine Buchstaben. |
 | `RR482917367GR` | Nicht Geniki: Eine Postnummer mit Endung `GR` gehört zu [ELTA Hellenic Post](carrier:elta). |
 
-Du findest den Code in der Versand-E-Mail oder auf der Bestellseite des Shops, sonst frag beim Händler nach. Siehe [Sendungsnummer finden](guide:find-tracking-number).
+Du findest den Code in der Versandmail oder auf der Bestellseite des Shops, sonst frag beim Händler nach. Siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 Zehn Ziffern sind nicht eindeutig: ACS Courier nutzt identische Voucher, und auch [DHL Express](carrier:dhl-express), [Mondial Relay](carrier:mondial-relay), Relais Colis und weitere Dienste arbeiten mit [10-stelligen Nummern](guide:tracking-number-formats). Nennt der Shop einen anderen Dienst, prüfe dort. Im Geniki-Tracker lassen sich bis zu 10 Voucher gleichzeitig abfragen, getrennt durch Kommas.
 

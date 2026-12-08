@@ -57,6 +57,29 @@ from (values
   ('scheduled', 'la-poste', '2025-12-31T10:20:00Z', 'in_transit', '{"la-poste": "success"}')
 ) as checks (trigger, carrier, started_at, previous_stage, lookups);
 
+-- The same parcel added a second time, whose first check found it pending, then merged into the first (package_merges):
+-- the merge moved that check to the kept parcel. Each parcel's checks are read apart, the moved one's last ending at
+-- the stage its parcel had at the merge, and neither stepped back.
+insert into public.packages (id, user_id, tracking_number, carrier, current_stage)
+values ('39000000-0000-0000-0000-000000000208', '19000000-0000-0000-0000-000000000002', 'EXAMPLESTEP0208', 'la-poste',
+  'in_transit');
+
+insert into public.tracking_sync_attempts (id, package_id, trigger, configured_carrier, started_at, previous_stage, outcome,
+  completed_at)
+select id::uuid, '39000000-0000-0000-0000-000000000208', trigger, 'la-poste', started_at::timestamptz, previous_stage, outcome,
+  started_at::timestamptz + interval '1 minute'
+from (values
+  ('39000000-0000-0000-0000-000000000281', 'scheduled', '2025-12-31T10:00:00Z', 'accepted', 'updated'),
+  ('39000000-0000-0000-0000-000000000282', 'refresh', '2025-12-31T10:10:00Z', 'in_transit', 'unchanged'),
+  ('39000000-0000-0000-0000-000000000283', 'added', '2025-12-31T10:11:00Z', 'pending', 'updated'),
+  ('39000000-0000-0000-0000-000000000284', 'refresh', '2025-12-31T10:12:00Z', 'in_transit', 'unchanged')
+) as checks (id, trigger, started_at, previous_stage, outcome);
+
+insert into private.package_merges (kept_id, absorbed_id, user_id, reason, merged_at, snapshot)
+values ('39000000-0000-0000-0000-000000000208', '39000000-0000-0000-0000-000000000298', '19000000-0000-0000-0000-000000000002',
+  'scans', '2025-12-31T10:11:30Z',
+  '{"parcel": {"current_stage": "in_transit"}, "attempts": ["39000000-0000-0000-0000-000000000283"]}');
+
 -- A parcel handed over in place records its own carrier as the original: one leg, whose step back is listed.
 insert into public.packages (id, user_id, tracking_number, carrier, current_stage, carrier_data)
 values ('49000000-0000-0000-0000-000000000204', '19000000-0000-0000-0000-000000000002', 'EXAMPLESTEP0204', 'dhl',

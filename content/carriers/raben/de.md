@@ -10,7 +10,7 @@ Die Raben Group ist ein familiengeführter europäischer Logistikkonzern, der 19
 
 ## Raben-Sendungsnummer: Aussehen und Fundort
 
-Raben vergibt für jede Sendung eine eigene Nummer. Sie liegt dem Unternehmen vor, das den Transport gebucht hat, also meist dem Shop oder Hersteller: schau in die Versand-E-Mail oder auf deine Bestellseite. Die polnischen Gesellschaften von Raben erklären, dass sie die Empfängerdaten vom Auftraggeber erhalten; frage also den Absender, wenn dir keine Nummer vorliegt. Mehr unter [Sendungsnummer finden](guide:find-tracking-number).
+Raben vergibt für jede Sendung eine eigene Nummer. Sie liegt dem Unternehmen vor, das den Transport gebucht hat, also meist dem Shop oder Hersteller: schau in die Versandmail oder auf deine Bestellseite. Die polnischen Gesellschaften von Raben erklären, dass sie die Empfängerdaten vom Auftraggeber erhalten; frage also den Absender, wenn dir keine Nummer vorliegt. Mehr unter [Sendungsnummer finden](guide:find-tracking-number).
 
 | Nummer (erfunden) | Bedeutung |
 | --- | --- |

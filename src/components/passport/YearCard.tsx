@@ -13,9 +13,13 @@ export function cardYear(now: number): number | null {
   return date.getMonth() === 11 ? date.getFullYear() : null;
 }
 
-/** A country stamp's day, as its ink carries it: "12 AUG 2026". */
+/**
+ * A country stamp's day, as its ink carries it: "12 AUG 2026". Ink holds the day, the month and the year alone: what a
+ * language writes between them with a space (", ", " de ", the " г." after a year) is one space, "年" and "/" stay.
+ */
 export function inkDay(at: number, languageTag: string): string {
-  return new Intl.DateTimeFormat(languageTag, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(at)).replaceAll('.', '').toLocaleUpperCase(languageTag);
+  const parts = new Intl.DateTimeFormat(languageTag, { day: 'numeric', month: 'short', year: 'numeric' }).formatToParts(new Date(at));
+  return parts.map((part) => (part.type === 'literal' && /\s/.test(part.value) ? ' ' : part.value)).join('').trim().replaceAll('.', '').toLocaleUpperCase(languageTag);
 }
 
 export function cardWords(year: YearInParcels, t: Translate, languageTag: string): CardWords & { description: string } {

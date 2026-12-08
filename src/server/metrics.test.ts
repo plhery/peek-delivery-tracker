@@ -449,6 +449,15 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('inbound_email_next_link_total{outcome="none"} 1');
   });
 
+  it('counts mailing-tool links followed, and those an order confirmation held back', async () => {
+    metrics.recordInboundEmailRedirectLinks('followed', 2);
+    metrics.recordInboundEmailRedirectLinks('skipped_order_confirmation', 1);
+    metrics.recordInboundEmailRedirectLinks('followed', 1);
+    const text = await scraped();
+    expect(text).toContain('inbound_email_redirect_link_total{outcome="followed"} 3');
+    expect(text).toContain('inbound_email_redirect_link_total{outcome="skipped_order_confirmation"} 1');
+  });
+
   it('counts provider postcode requests by provider and step', async () => {
     metrics.recordProviderInput('ParcelsApp', 'asked');
     metrics.recordProviderInput('ParcelsApp', 'supplied');

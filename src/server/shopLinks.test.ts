@@ -39,8 +39,9 @@ describe('shop tracking-page links in a text', () => {
     }, [redirect('a'), redirect('a'), redirect('b'), redirect('c')]);
     // Each followed once, the shop's own link and two redirects.
     expect(asked).toEqual([ORDER, redirect('a').url, redirect('b').url]);
-    // None was followed after the one that named the parcel.
+    // None was followed after the one that named the parcel; each followed is one click at the shop's mailing tool.
     expect(reading.nextLinks).toBeUndefined();
+    expect(reading.clicks).toBe(2);
     expect(reading.numbers.map(({ normalized, match }) => `${normalized} ${match.carrier}`)).toEqual([`${UPS} ups`]);
     expect(reading.unresolved.map(({ reason }) => reason)).toEqual(['not_found', 'unsupported']);
   });

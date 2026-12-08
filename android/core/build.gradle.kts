@@ -55,7 +55,7 @@ artifacts {
 
 val syncSharedTestResources by tasks.registering(Sync::class) {
     from(iosResources) {
-        include("ChecksumVectors.json", "DetectionGolden.json", "PassportCases.json")
+        include("ChecksumVectors.json", "DetectionGolden.json", "ParseGolden.json", "PassportCases.json")
     }
     // The widget gallery's sample, which the iPhone's tests draw: the words in it are the demo's as this app writes them.
     from(rootDir.resolve("../ios/DeliveryWidgetExtension/WidgetSample")) {

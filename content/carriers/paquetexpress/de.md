@@ -10,7 +10,7 @@ Paquetexpress (*Operadora de Servicios Paquetexpress, S.A.P.I. de C.V.* mit Sitz
 
 ## Paquetexpress-Sendungsnummern: Tracking-Codes und Guías
 
-Die [FAQ von Paquetexpress](https://www.paquetexpress.com.mx/preguntas-frecuentes/) nennen drei mögliche Suchnummern: Tracking-Code (*código de rastreo*), Frachtbrief (*número de guía*) oder Absenderreferenz (Peek liest nur Tracking-Codes und *Guías*). Den Code findest du in der Versand-E-Mail des Shops, im SMS-Link von Paquetexpress oder auf dem Etikett:
+Die [FAQ von Paquetexpress](https://www.paquetexpress.com.mx/preguntas-frecuentes/) nennen drei mögliche Suchnummern: Tracking-Code (*código de rastreo*), Frachtbrief (*número de guía*) oder Absenderreferenz (Peek liest nur Tracking-Codes und *Guías*). Den Code findest du in der Versandmail des Shops, im SMS-Link von Paquetexpress oder auf dem Etikett:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

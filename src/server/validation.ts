@@ -7,7 +7,7 @@ import {
   type ApiParcelFeedbackPageSaid,
   type ApiParcelFeedbackReason,
 } from '../generated/apiContract';
-import { carrierInfo, carrierTrackingNumber, KEPT_NUMBER_SHAPE, normalizeTrackingNumber, notTrackingNumber, validTrackingNumber } from '../lib/carriers';
+import { addableTrackingNumber, carrierInfo, carrierTrackingNumber, normalizeTrackingNumber, notTrackingNumber } from '../lib/carriers';
 import { readsPostcodeCountry, sentPostcodeCountry, takesAnyPostcode } from '../lib/postcodeCountry';
 import type { CarrierId } from '../types';
 import { amazonAccountMessage } from './amazonGuide';
@@ -100,9 +100,10 @@ export function newPackageValues(payload: JsonObject, country: string | null = n
   if (trackingNumber.length < 4 || trackingNumber.length > 40) {
     throw new HttpError(400, 'Enter a tracking number between 4 and 40 characters');
   }
-  // The scraper decides what a number may be: a digit, or letters alone in a shape a carrier issues.
-  if (!KEPT_NUMBER_SHAPE.test(trackingNumber) || !validTrackingNumber(rawTracking)) {
-    throw new HttpError(400, 'Tracking numbers use letters and numbers and include a digit, unless a carrier issues them as letters alone');
+  // The scraper decides what a number may be: a digit, or letters alone in a shape a carrier issues. An ID of letters
+  // alone that no carrier's rule recognises is added too, typed alone (`unrecognizedTrackingNumber`).
+  if (!addableTrackingNumber(rawTracking)) {
+    throw new HttpError(400, 'Tracking numbers use letters and numbers, with a digit unless they are 6 to 40 letters alone');
   }
   // Every carrier's lookup refuses a placeholder, such as the app's demo number, and no carrier issues a phone number,
   // so neither is added.

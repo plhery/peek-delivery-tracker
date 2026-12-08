@@ -10,7 +10,7 @@ GOFO Spain ist der spanische Ableger von GOFO, einem im August 2023 in den USA g
 
 ## GOFO-Spain-Sendungsnummern: GFES- und CIES-Formate
 
-Deine Sendungsnummer steht in der Versand-E-Mail des Onlineshops oder auf deiner Marktplatz-Bestellseite. Nummern von GOFO Spain beginnen mit `GFES` oder `CIES`, gefolgt von 13 oder 14 Ziffern:
+Deine Sendungsnummer steht in der Versandmail des Onlineshops oder auf deiner Marktplatz-Bestellseite. Nummern von GOFO Spain beginnen mit `GFES` oder `CIES`, gefolgt von 13 oder 14 Ziffern:
 
 | Format (erfunden) | Was es ist |
 | --- | --- |

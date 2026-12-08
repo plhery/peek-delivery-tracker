@@ -1,0 +1,111 @@
+import { expect, test, type Page } from '@playwright/test';
+import { once } from 'node:events';
+import { createServer, request as forward } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { dedicatedOrigin } from './dedicatedServer';
+
+// While a deployment starts, the server of the build before answers some requests (docs/DEPLOYMENT.md). A worker
+// installing then may be handed that build's page, which names scripts of its own: kept as the app's shell, it would
+// open the error screen on every visit until the next deployment, and only a reload past the worker would mend it.
+
+/** A script only the build before has. The page is this build's otherwise, so it still runs. */
+const OTHER_BUILD = '/_next/static/chunks/0the0build0before.js';
+
+/** A front for `target` that answers its page as the server of the build before would, while `before`. */
+async function rollout(target: string) {
+  const upstream = new URL(target);
+  const state = { before: true };
+  const front = createServer((incoming, answer) => {
+    const page = state.before && new URL(incoming.url ?? '/', target).pathname === '/';
+    const outgoing = forward({
+      host: upstream.hostname,
+      port: upstream.port,
+      path: incoming.url,
+      method: incoming.method,
+      headers: { ...incoming.headers, ...(page ? { 'accept-encoding': 'identity' } : {}) },
+    }, (response) => {
+      if (!page || !String(response.headers['content-type']).includes('text/html')) {
+        answer.writeHead(response.statusCode ?? 502, response.headers);
+        response.pipe(answer);
+        return;
+      }
+      const parts: Buffer[] = [];
+      response.on('data', (part: Buffer) => parts.push(part));
+      response.on('end', () => {
+        const html = Buffer.concat(parts).toString('utf8').replace('</head>', `<script src="${OTHER_BUILD}" async=""></script></head>`);
+        const headers = { ...response.headers };
+        delete headers['content-length'];
+        delete headers['transfer-encoding'];
+        answer.writeHead(response.statusCode ?? 502, headers);
+        answer.end(html);
+      });
+    });
+    outgoing.on('error', () => { answer.writeHead(502); answer.end(); });
+    incoming.pipe(outgoing);
+  });
+  front.listen(0, '127.0.0.1');
+  await once(front, 'listening');
+  return {
+    url: `http://127.0.0.1:${(front.address() as AddressInfo).port}`,
+    state,
+    close: () => new Promise<void>((resolve) => front.close(() => resolve())),
+  };
+}
+
+/** How the first installation of the worker ended. */
+const installation = (page: Page) => page.evaluate(() => new Promise<'kept' | 'refused'>((resolve) => {
+  const watch = async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (registration?.active || registration?.waiting) return resolve('kept');
+    const worker = registration?.installing;
+    if (!worker) return void setTimeout(watch, 100);
+    const settle = () => {
+      if (worker.state === 'redundant') resolve('refused');
+      else if (worker.state !== 'installing') resolve('kept');
+    };
+    worker.addEventListener('statechange', settle);
+    settle();
+  };
+  void watch();
+}));
+
+/** Whether the worker keeps the app's page, and whether that names the build before's script. */
+const keptPage = (page: Page) => page.evaluate(async (script) => {
+  for (const name of await caches.keys()) {
+    if (!name.includes('precache')) continue;
+    const cache = await caches.open(name);
+    for (const request of await cache.keys()) {
+      const kept = new URL(request.url).pathname === '/' && await cache.match(request);
+      if (kept) return (await kept.text()).includes(script) ? 'the build before' : 'this build';
+    }
+  }
+  return 'none';
+}, OTHER_BUILD);
+
+test('a worker installed while the build before still answers keeps no page of that build', async ({ page }) => {
+  test.skip(!process.env.CI && !process.env.PLAYWRIGHT_PRODUCTION, 'Requires the production service worker.');
+  // Starting a second server comes on top of the journey.
+  test.setTimeout(90_000);
+  const origin = await dedicatedOrigin();
+  const front = await rollout(origin.url);
+  try {
+    await page.goto(front.url);
+    // Handed the page of the build before, the installation fails rather than keep it.
+    expect(await installation(page)).toBe('refused');
+    expect(await keptPage(page)).not.toBe('the build before');
+    // The browser tries again at its next visit, and this build's page comes.
+    front.state.before = false;
+    await page.reload();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await expect.poll(() => keptPage(page)).toBe('this build');
+    // The app opens from that page, whichever server answers.
+    front.state.before = true;
+    await page.reload();
+    expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+    expect(await page.content()).not.toContain(OTHER_BUILD);
+    await expect(page.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeVisible();
+  } finally {
+    await front.close();
+    await origin.stop();
+  }
+});

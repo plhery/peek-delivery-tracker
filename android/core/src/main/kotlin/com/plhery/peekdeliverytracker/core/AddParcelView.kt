@@ -229,9 +229,12 @@ data class ParcelAddition(
      */
     val order: OrderShop? get() = if (picked == null) catalog.order(trackingInput) else null
 
-    /** The number in play: the one chosen among several, or none for an order number. */
+    /**
+     * The number in play: the one chosen among several, or none for an order number; an ID of letters alone that no
+     * carrier's rule claims is taken as typed ([CarrierCatalog.readTrackingInput]).
+     */
     val parsed: TrackingInputMatch
-        get() = picked?.match ?: if (order == null) catalog.read(trackingInput) else CarrierCatalog.emptyMatch
+        get() = picked?.match ?: if (order == null) catalog.readTrackingInput(trackingInput) else CarrierCatalog.emptyMatch
 
     val normalizedNumber: String get() = CarrierCatalog.normalize(parsed.trackingNumber)
 
@@ -240,6 +243,12 @@ data class ParcelAddition(
 
     /** The number as it stands once settled: what leaving the field settles. */
     val settled: Boolean get() = recognition.settledNumber == normalizedNumber
+
+    /**
+     * An ID no carrier's rule recognises, while the carrier is left to automatic detection, once settled (the web's
+     * `unrecognizedNotice`): it is added all the same, as typed, and the picker stays one tap away (`add.unrecognized`).
+     */
+    val unrecognizedNotice: Boolean get() = carrierOverride == null && parsed.unrecognized && settled
 
     val amazonNumber: Boolean get() = catalog.isAmazonTrackingNumber(parsed.trackingNumber)
 
@@ -794,7 +803,7 @@ data class ParcelAddition(
         /** The number a text settles on: the first of several, else the one it names, none for an order number. */
         fun trackingNumber(input: String, catalog: CarrierCatalog = CarrierCatalog.shared): String {
             catalog.numbers(input).firstOrNull()?.let { return it.normalized }
-            return if (catalog.order(input) == null) CarrierCatalog.normalize(catalog.read(input).trackingNumber) else ""
+            return if (catalog.order(input) == null) CarrierCatalog.normalize(catalog.readTrackingInput(input).trackingNumber) else ""
         }
 
         /** The longest name a parcel takes (`label.prefix(80)`). */

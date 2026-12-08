@@ -101,7 +101,7 @@ export async function rereadKeptMail(
   return report({
     read,
     held,
-    redirects: reading.linksOnly || numbers.some(({ match }) => match.confidence === 'high') ? 0 : mail.redirectLinks.length,
+    redirects: reading.linksOnly || reading.orderConfirmation || numbers.some(({ match }) => match.confidence === 'high') ? 0 : mail.redirectLinks.length,
     numbers: numbers.map(({ normalized, match }) => {
       const known = followed.has(normalized);
       return {

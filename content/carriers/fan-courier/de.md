@@ -14,7 +14,7 @@ AWB (Air Waybill) nennt FAN den Frachtbrief zu jedem Paket, dessen Nummer deine 
 
 Wo du sie findest:
 
-- **In der Versand-E-Mail des Shops** oder auf der Bestellseite. FAN rät, beim Absender oder Shop nachzufragen.
+- **In der Versandmail des Shops** oder auf der Bestellseite. FAN rät, beim Absender oder Shop nachzufragen.
 - **In FANs SMS.** Sobald der Kurier das Paket abholt, schickt FAN dir per SMS einen sicheren Link zur Sendungsverfolgung samt PIN. Am Liefertag nennt eine weitere SMS ein ungefähres Zeitfenster und die Nummer des Kuriers.
 - **In der FAN-Courier-App.** Sie verfolgt jede AWB ohne Konto. Eingeloggt (mit einem selfAWB-Konto oder einem neuen Konto mit E-Mail und Telefonnummer) listet sie alle an deine Nummer gesendeten Pakete, sogar bevor der Absender sie übergeben hat.
 

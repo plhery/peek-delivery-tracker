@@ -6,11 +6,11 @@ published: 2026-11-23
 updated: 2026-11-23
 ---
 
-Aramex Australien (Aramex Australia, früher Fastway Couriers) ist ein Franchise-Kuriernetz, das Pakete für australische Shops zustellt. Du verfolgst eine Sendung mit ihrer Etikettennummer auf [aramex.com.au](https://www.aramex.com.au/tools/track/) oder indem du sie oben einfügst. Die Nummer bekommst du vom absendenden Shop: schau in die Versand-E-Mail oder auf deine Bestellseite.
+Aramex Australien (Aramex Australia, früher Fastway Couriers) ist ein Franchise-Kuriernetz, das Pakete für australische Shops zustellt. Du verfolgst eine Sendung mit ihrer Etikettennummer auf [aramex.com.au](https://www.aramex.com.au/tools/track/) oder indem du sie oben einfügst. Die Nummer bekommst du vom absendenden Shop: schau in die Versandmail oder auf deine Bestellseite.
 
 ## Aramex Australien Sendungsnummer: Format und wo du sie findest
 
-Aramex nennt sie *tracking number* oder *label number*. Da der Absender das Etikett erstellt, gibt dir der Shop die Nummer, meist in der Versand-E-Mail oder auf der Bestellseite. Hast du eine Zustellung verpasst, steht sie auch auf der Benachrichtigungskarte (*calling card*) des Kuriers. Laut Aramex lässt sich ein Paket ohne Nummer nicht verfolgen: Kennst du sie nicht oder weißt du nicht einmal, welchen Paketdienst der Shop genutzt hat, frag beim Shop nach. Kommst du nicht weiter? Siehe [wie du eine Sendungsnummer findest](guide:find-tracking-number).
+Aramex nennt sie *tracking number* oder *label number*. Da der Absender das Etikett erstellt, gibt dir der Shop die Nummer, meist in der Versandmail oder auf der Bestellseite. Hast du eine Zustellung verpasst, steht sie auch auf der Benachrichtigungskarte (*calling card*) des Kuriers. Laut Aramex lässt sich ein Paket ohne Nummer nicht verfolgen: Kennst du sie nicht oder weißt du nicht einmal, welchen Paketdienst der Shop genutzt hat, frag beim Shop nach. Kommst du nicht weiter? Siehe [wie du eine Sendungsnummer findest](guide:find-tracking-number).
 
 Aramex veröffentlicht kein offizielles Format. Die in der Sendungsverfolgung beobachteten Etiketten haben 12 Zeichen: zwei Zeichen, gefolgt von 10 Ziffern.
 

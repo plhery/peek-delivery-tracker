@@ -1,5 +1,6 @@
 import { lazy, useEffect, useState, useSyncExternalStore, type ComponentType, type LazyExoticComponent, type RefObject } from 'react';
 import { useInView } from '../../lib/inView';
+import { afterDoor } from '../lookup/doorCode';
 
 export { useNear } from '../../lib/inView';
 
@@ -36,13 +37,13 @@ export function useLive(target: RefObject<Element | null>, share = 0): boolean {
 }
 
 /**
- * A picture whose code is fetched when `useNear` says so. If the code cannot
- * be fetched, as on a connection that drops or a page being left, its place
- * stays empty and the page around it stands.
+ * A picture whose code is fetched when `useNear` says so, after the door's own
+ * code. If the code cannot be fetched, as on a connection that drops or a page
+ * being left, its place stays empty and the page around it stands.
  */
 export function lazyPicture<Props>(load: () => Promise<{ default: ComponentType<Props> }>): LazyExoticComponent<ComponentType<Props>> {
   const Nothing: ComponentType<Props> = () => null;
-  return lazy(() => load().catch(() => ({ default: Nothing })));
+  return lazy(() => afterDoor(load).catch(() => ({ default: Nothing })));
 }
 
 /**

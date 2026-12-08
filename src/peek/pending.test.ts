@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiAuthenticationError } from '../lib/apiClient';
 import { createDemoRepo } from '../store/demoRepo';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
-import { createDemoLinks, ParcelLinkError, type ParcelLinksClient } from './links';
+import { createDemoLinks } from './demoLinks';
+import { ParcelLinkError, type ParcelLinksClient } from './links';
 import {
   announceKeepOutcome,
   clearPendingKeep,

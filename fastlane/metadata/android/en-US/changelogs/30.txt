@@ -1,0 +1,4 @@
+“Last checked” now dates a parcel by when its carrier last answered.
+A parcel link opened long after its last check waits for the fresh check before asking whether the page is right.
+Peek no longer takes a shop’s phone number, a firm’s own number or a piece of an email’s link for a tracking number.
+20 more carriers, mostly couriers in the United States.

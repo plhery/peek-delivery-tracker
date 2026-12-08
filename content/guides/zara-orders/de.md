@@ -49,7 +49,7 @@ Die Status sind in allen drei Ländern gleich:
 | `Vom Transportunternehmen abgeholt` | Sie ist unterwegs und kommt bald. |
 | `Dem Kunden zugestellt` | Zara zählt sie als zugestellt. |
 
-Zaras Seiten für diese Länder sagen nicht, wo die Sendungsnummer des Paketdienstes steht. Schau in die Bestelldetails und in die Versand-E-Mail. Bei anderen Shops hilft [Sendungsnummer finden](guide:find-tracking-number). Du weißt nicht, zu wem eine Nummer gehört? Gib sie hier ein:
+Zaras Seiten für diese Länder sagen nicht, wo die Sendungsnummer des Paketdienstes steht. Schau in die Bestelldetails und in die Versandmail. Bei anderen Shops hilft [Sendungsnummer finden](guide:find-tracking-number). Du weißt nicht, zu wem eine Nummer gehört? Gib sie hier ein:
 
 :::checker
 :::

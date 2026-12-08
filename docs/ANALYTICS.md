@@ -60,7 +60,9 @@ are virtual names, never real URLs.
   it is a shop's order number (`parcel-order-hint-<shop>`, the shop as `shared/reading.json` names
   it) or a Shein package number (`parcel-shein-package-hint`), once as it shows for a parcel, on
   the web and in both apps. The usage dashboard's "Order-number notes" table counts them by shop,
-  with what the session did next.
+  with what the session did next. Add's note that it doesn't recognize an ID of letters alone counts
+  `add-unrecognized-shown` once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added,
+  on the web and in both apps.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.
@@ -152,6 +154,12 @@ are virtual names, never real URLs.
   inbox) count it where every tap arrives, the one that starts the app included. The test notification has no kind
   and counts nothing. The usage dashboard's "Notifications opened" row sets the taps beside the
   notifications sent ([OBSERVABILITY.md](OBSERVABILITY.md)).
+- **Reloads for new code** (web): a page whose own script was gone, as when a deploy replaced its
+  build, reloads by itself at most once a minute. The page the reload brings counts it once
+  (`code-reload`), with what made it reload as `reason`: the error screen (`error-screen`), a
+  language's texts (`language`), a screen's code that comes later (`screens`), or the error screen's
+  button (`error-button`). The error screen that comes all the same for such a script counts
+  `code-error-shown`. The usage dashboard's "Pages after a deploy" row counts both by day.
 
 API actions report one final `outcome`: `success`, `error`, or `accepted` for a queued
 (HTTP 202) request. `accepted` means the work was queued, not that carriers answered.
@@ -214,8 +222,8 @@ terms, or any query string but the campaign below. A parcel page is the `parcel-
 sees the IP, user agent, basic device data and language.
 
 On the web, every event carries the app's language (`locale`) when the page declares one, the
-Android test's events the place they come from and the landing's the part they are about (`spot`), and a failed `parcel-link-alerts` or
-`door-verification` or `door-verification-shown` its `reason`.
+Android test's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
+`door-verification` or `door-verification-shown` its `reason`, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts
 sources from page views only: the `referrer`, as origin and path without query or fragment,
 when it is another site (or an Android app), and the landing address's `utm_source`,

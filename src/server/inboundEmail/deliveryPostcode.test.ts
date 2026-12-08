@@ -20,6 +20,19 @@ describe('deliveryPostcode', () => {
       .toEqual({ postcode: '1000-001', country: 'PT' });
   });
 
+  it('reads the recipient\'s address under the heading a carrier\'s notice prints beside the sender\'s', () => {
+    expect(deliveryPostcode(email('Ihr Paket kommt', 'Paketnummer', '12345678901', 'Versender', 'Beispiel Shop GmbH',
+      'Musterstraße 1, 54321 Senderstadt', 'Empfänger', 'Erika Beispiel', 'Beispielweg 12 , 10115 Berlin', 'Ablageort')))
+      .toEqual({ postcode: '10115', country: '' });
+    expect(deliveryPostcode(email('Your parcel', 'Recipient:', 'Alex Example', 'Examplestraat 12', '1000 Brussel', 'Belgium')))
+      .toEqual({ postcode: '1000', country: 'BE' });
+    // The word opening a sentence heads no address, and the sender's address is never read.
+    expect(deliveryPostcode(email('Ihr Paket', 'Empfänger nicht angetroffen. Ihr Paket liegt im PaketShop:',
+      'Kiosk Beispiel, Hauptstraße 3, 12345 Stadt'))).toBeNull();
+    expect(deliveryPostcode(email('Ihr Paket kommt', 'Empfänger', 'Erika Beispiel', 'Versender', 'Beispiel Shop GmbH',
+      'Musterstraße 1, 54321 Senderstadt'))).toBeNull();
+  });
+
   it('stops at another address\'s label and reads no billing address as the delivery one', () => {
     expect(deliveryPostcode(email('Your order', 'Shipping address:', 'Same as billing', 'Billing address:', 'Examplestraat 1',
       '9000 Gent'))).toBeNull();

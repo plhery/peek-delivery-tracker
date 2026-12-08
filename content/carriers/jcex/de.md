@@ -19,7 +19,7 @@ JCEX veröffentlicht kein eigenes Nummernformat. Seine Frachtbriefnummern beginn
 
 Groß- und Kleinschreibung sowie Leerzeichen spielen in Peek keine Rolle. Der JCEX-Tracker nimmt bis zu 100 Nummern auf einmal an, getrennt durch Kommas.
 
-**Wo du sie findest.** Keine JCEX-Seite erklärt, wie die Nummer zu dir gelangt. Der Verkäufer bucht die Sendung und gibt die Nummer in der Versand-E-Mail oder auf der Bestellseite an. Findest du sie nicht, lies [Sendungsnummer finden](guide:find-tracking-number).
+**Wo du sie findest.** Keine JCEX-Seite erklärt, wie die Nummer zu dir gelangt. Der Verkäufer bucht die Sendung und gibt die Nummer in der Versandmail oder auf der Bestellseite an. Findest du sie nicht, lies [Sendungsnummer finden](guide:find-tracking-number).
 
 **Eine zweite Nummer.** Der JCEX-Tracker kann neben dem Frachtbrief eine zweite Nummer namens `跟踪单号` (Sendungsnummer) anzeigen, wenn JCEX dieses Feld ausfüllt. Peek liest sie nicht aus: Wenn USPS oder Colissimo zustellen, erscheinen deren Scans stattdessen direkt im Verlauf von JCEX.
 

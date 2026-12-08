@@ -457,6 +457,9 @@ third carrier's scan a provider relays stays under `unknown`.
 A registration the carrier tells again word for word after the parcel moved, which the scraper
 serves on the parcel's stage with no source of its own, counts as mapped when the map reads its
 wording as registered.
+So does a carrier's scan the scraper serves with no source of its own as the scan before told
+again, such as iMile's attempt end after the failed attempt it ends, when the carrier's map gives
+its wording the stage it was served with.
 There is one row per carrier, provider code and normalized
 description. A code longer than the row's 100 characters keys the row whole and is stored as
 its start and a short hash of the whole code, so codes that start alike keep their own rows.

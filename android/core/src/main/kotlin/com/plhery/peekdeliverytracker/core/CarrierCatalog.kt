@@ -701,7 +701,8 @@ class CarrierCatalog private constructor(
         for (line in raw.split("\n")) {
             for (link in matchesIn(line, linkPattern, caseInsensitive = true)) {
                 val match = parse(link)
-                val stands = match.source == TrackingInputMatch.Source.Link || standsInLink(link, match.trackingNumber)
+                val stands = match.source == TrackingInputMatch.Source.Link ||
+                    (standsInLink(link, match.trackingNumber) && !hostName.matches(match.trackingNumber))
                 if (match.trackingNumber.isNotEmpty() && stands) keep(match)
             }
             val prose = blanking(percentEscape, blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true), caseInsensitive = true)
@@ -1557,6 +1558,13 @@ class CarrierCatalog private constructor(
             }
             return false
         }
+
+        /**
+         * A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a
+         * mailing tool's click domain): names joined by dots, the last of letters alone. A carrier's number written with
+         * dots ends in digits or in a country after them (`HOST_NAME` in src/peek/lookup/reading.ts).
+         */
+        private val hostName = Regex("^(?:[a-z0-9-]+\\.)+[a-z]{2,}$", RegexOption.IGNORE_CASE)
 
         /** A letter or a number of any script, as `[\p{L}\p{N}]` reads it. */
         private fun Char.isLetterOrNumber(): Boolean = isLetter() || Character.getType(this).let {

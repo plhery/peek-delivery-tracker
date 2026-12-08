@@ -2771,6 +2771,21 @@ class CarrierCatalogTests {
         }
     }
 
+    /** No number is read out of a host name that follows a tracking word in a link, as the front door reads it (`HOST_NAME`). */
+    @Test
+    fun noNumberIsReadOutOfAHostNameAfterATrackingWordInALink() {
+        // A mailing tool's click domain, and the same name in a link's path: only the message's own numbers.
+        val two = "1ZDEMO202600000001 RR123456785CH"
+        assertEquals(listedTwo, listed("$two\nYour order is on its way\nhttps://clicktracking-ab1.email-examplebrand.com/qx/3x9QwErTy7uIoP"))
+        assertEquals(listedTwo, listed("$two\nhttps://tracking-ab1.example.com/c/x"))
+        assertEquals(listedTwo, listed("$two\nhttps://shop.example/r/tracking-ab1.email-examplebrand.com"))
+        // A number a link names after its tracking word is still read.
+        assertEquals(
+            listOf("RR123456785CH" to CarrierId.SwissPost, "1ZDEMO202600000001" to CarrierId.Ups),
+            listed("RR123456785CH\nhttps://shop.example/tracking-1ZDEMO202600000001"),
+        )
+    }
+
     /** No number is read after a tax or company number's label: made-up VAT numbers in Amazon's country-and-ten-digits shape. */
     @Test
     fun noNumberIsReadAfterATaxLabel() {

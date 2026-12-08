@@ -900,6 +900,18 @@ class ParcelRouteTests {
     }
 
     @Test
+    fun closeUpPointsNoChipAtTheParcelsOwnPlaceWhenTheJourneyBeganThere() {
+        val route = ParcelRoute(listOf(zurich), destination = kyoto)
+        // Panned toward Kyoto until Zürich, the first and only stop, is off the map.
+        val camera = GlobeCamera(center = GeoPoint(longitude = 15.0, latitude = 47.38), scale = 6371.0, offset = Point(200.0, 150.0))
+        val overlay = MapOverlay(
+            route = route, camera = camera, size = Size(400.0, 300.0), insets = EdgeInsets(), labels = MapLabels.All, mode = ParcelRoute.Mode.Now,
+            context = true, atlas = atlas, locale = Locale.forLanguageTag("en"), countryName = { it }, measurer = { text, _ -> text.length * 6.5 },
+        )
+        assertEquals(listOf("Kyoto"), overlay.pointers.map { it.name })
+    }
+
+    @Test
     fun aFacilityIsNamedByItsTownOnACardAndInFullOnTheOpenedMap() {
         val centre = RoutePlace(
             EventPlace(latitude = 47.3959, longitude = 8.4695, precision = EventPlacePrecision.City, country = "CH", name = "Zürich", site = "Zürich-Mülligen"),

@@ -16,11 +16,11 @@ Yusuda's own waybills are 15 characters long: `SYD`, ten digits, and `YQ`.
 | --- | --- | --- |
 | `SYD` + 10 digits + `YQ` | `SYD4829173605YQ` | Yusuda cross-border waybill, recognised as Yusuda straight away |
 
-Sellers using Yusuda's postal channels — China Post EUB, EMS or E-Express — may send a 13-character postal code ending in `CN` instead, which belongs to [China Post](carrier:china-post) or [EMS](carrier:ems). Once a `SYD…YQ` parcel clears destination customs, Yusuda hands it over to a local carrier under a separate domestic number. More on formats: [tracking number formats](guide:tracking-number-formats).
+Sellers using Yusuda's postal channels — China Post EUB, EMS or E-Express — may send a 13-character postal number ending in `CN` instead, which belongs to [China Post](carrier:china-post) or [EMS](carrier:ems). Once a `SYD…YQ` parcel clears destination customs, Yusuda hands it over to a local carrier under a separate domestic number. More on formats: [tracking number formats](guide:tracking-number-formats).
 
 ## How a Yusuda parcel moves and what the stages mean
 
-Yusuda handles collection in Guangzhou, warehouse weighing and sorting, export declaration, air linehaul, import clearance and handover to a local delivery partner. Because Yusuda's site publishes no fixed scan phrases, wording varies by route, while Peek maps each scan to a standard stage:
+Yusuda handles collection in Guangzhou, warehouse weighing and sorting, export declaration, air linehaul, import clearance and handover to a local delivery partner. Yusuda publishes no list of its scan wordings, so here are the stages Peek sorts its scans into:
 
 | Stage in Peek | What is happening |
 | --- | --- |
@@ -42,17 +42,17 @@ On its services page (`www.ysdhy.cn/services.html`), Yusuda lists six core chann
 | Channel | Weight limit | Reference transit time | Delivery notes |
 | --- | --- | --- | --- |
 | US Dedicated Line (`美国专线小包`) | 0.05–2 kg | 7–12 working days | Direct flight from Guangzhou to US ports; local last-mile delivery |
-| Canada Dedicated Line (`加拿大专线小包`) | 0.05–2 kg | 9–15 working days | CBSA-prepared clearance; local last-mile delivery |
+| Canada Dedicated Line (`加拿大专线小包`) | 0.05–2 kg | 9–15 working days | Declarations prepared for the CBSA (Canada Border Services Agency); local last-mile delivery |
 | Europe Dedicated Line (`欧洲专线小包`) | 0.05–2 kg | 8–14 working days (Western Europe) | 20+ European countries (incl. UK, DE, FR, IT, ES, NL); VAT/IOSS support; local delivery |
 | China Post EUB (`中邮EUB`) | Up to 2 kg (max side 60 cm) | 10–20 working days | Economy registered small packet to 200+ destinations |
-| China Post EMS (`中邮EMS`) | Up to 30 kg | 5–10 working days (major markets) | Priority clearance across 200+ destinations |
+| China Post EMS (`中邮EMS`) | Up to 30 kg | 5–10 working days (major developed countries) | Priority clearance across 200+ destinations |
 | China Post E-Express (`中邮E特快`) | Up to 2 kg | 6–12 working days | Time-definite postal service to US, Canada, Europe and Asia-Pacific |
 
 ## Local delivery handoffs and customs
 
-Yusuda operates no delivery vans outside China: after destination clearance, parcels pass to local networks (in those markets, final delivery typically falls to national posts such as [USPS](carrier:usps), [Canada Post](carrier:canada-post), [Royal Mail](carrier:royal-mail), [DHL Paket](carrier:dhl), [La Poste / Colissimo](carrier:la-poste) or [PostNL](carrier:postnl), or a local courier). Yusuda's site does not name fixed last-mile partners; once Yusuda publishes the delivering carrier and its domestic number, Peek shows both automatically.
+After destination clearance, Yusuda hands the parcel to a local delivery company, and its site doesn't say which. Once Yusuda's tracking names it, Peek shows that carrier and its domestic number: it may be a national post such as [USPS](carrier:usps), [Canada Post](carrier:canada-post), [Royal Mail](carrier:royal-mail), [DHL Paket](carrier:dhl), [La Poste / Colissimo](carrier:la-poste) or [PostNL](carrier:postnl), or a local courier.
 
-**EU customs and fees.** Non-EU orders entering the European Union carry import VAT, the temporary €3 EU customs duty per item type on parcels up to €150 (in force since 1 July 2026) and the €2 EU handling fee per item type (in force since 1 November 2026), unless collected upfront via VAT/IOSS. See [parcels held at customs](guide:customs) and [tracking parcels from China](guide:tracking-from-china).
+**EU customs and fees.** Online orders from outside the EU pay a temporary €3 customs duty per item type on parcels worth up to €150 (since 1 July 2026) and the EU's €2 handling fee per item type, whatever the value (since 1 November 2026), on top of import VAT. The seller or the carrier collects them, and the seller decides whether they were in what you paid at checkout; Yusuda's Europe line offers sellers VAT/IOSS declarations. See [parcels held at customs](guide:customs) and [tracking parcels from China](guide:tracking-from-china).
 
 ## Yusuda parcel delayed, not updating, lost or marked delivered
 
@@ -62,14 +62,14 @@ Yusuda operates no delivery vans outside China: after destination clearance, par
 
 **Late, lost, damaged or marked delivered but missing.** Because Yusuda serves merchants rather than retail buyers, **contact the seller first**.
 
-- **EU buyers:** Under EU consumer rules, the seller must deliver within 30 days (unless another timeframe was agreed), bears transit damage risk until receipt, and must prove delivery if a parcel marked delivered never arrived.
+- **EU buyers:** Under EU consumer rules, the seller must deliver within 30 days (unless another timeframe was agreed) and is responsible for damage in transit until you receive the parcel.
 - **US buyers:** Under the FTC Mail, Internet, or Telephone Order Rule, a seller must ship within its stated window (or 30 days if none was stated) and refund you if you cancel over a delay; for an undelivered order the seller won't refund, dispute the charge with your card issuer (in writing within 60 days of the statement for credit cards).
 
 See [delivered but not received](guide:delivered-not-received), [missed deliveries](guide:missed-delivery), [damaged parcels](guide:damaged-parcel) and [lost parcels](guide:lost-parcel).
 
 ## Yusuda customer service
 
-Start with the seller, who has a direct advisor at Yusuda. On 8 December 2026, Yusuda's contact page (`www.ysdhy.cn/contact.html`) listed (Chinese, China Standard Time):
+Start with the seller, who has a dedicated advisor at Yusuda. On 8 December 2026, Yusuda's contact page (`www.ysdhy.cn/contact.html`) listed (Chinese, China Standard Time):
 
 - **Phone:** +86 199 1908 1024 (`19919081024`)
 - **Email:** `3971994207@qq.com`
@@ -80,23 +80,23 @@ Skip the enquiry form on Yusuda's contact page: the page explicitly labels it a 
 
 ## Tracking a Yusuda parcel with Peek
 
-[Peek](/) recognises `SYD` + 10 digits + `YQ` (`SYD4829173605YQ`, invented) as Yusuda with high confidence. You can also choose Yusuda via `"Change"` while adding or `"Change carrier"` on the parcel page (searching `Yusuda`, `YUSUDA Global Logistics` or `裕速达`).
+[Peek](/) recognises `SYD` + 10 digits + `YQ` (`SYD4829173605YQ`, invented) as Yusuda with high confidence. You can also choose Yusuda via "Change" while adding or "Change carrier" on the parcel page (searching `Yusuda`, `YUSUDA Global Logistics` or `裕速达`).
 
 Peek reads Yusuda directly and keeps the status, history, scan locations, service name, destination country, canonical number, and — on handoff — the **delivering carrier and its local tracking number**. It leaves out parcel count, weight, customer references, names, addresses, postcodes, signatory, signatures, proof of delivery and payment details.
 
-**Handoff in Peek.** When Yusuda names a local carrier that has not scanned the parcel yet, Peek keeps the parcel under Yusuda and shows `"Announced to <Carrier>, not received yet"` (`"Announced to the local courier"` for a label scan). Once the local carrier scans the parcel itself, Peek switches to `"Delivery with <Carrier>"`, follows that carrier directly, and merges both legs into one timeline (or offers to merge if you added the second number yourself).
+**Handoff in Peek.** When Yusuda names the local carrier and its number, Peek shows "Delivery with" that carrier, or "Announced to …, not received yet" while that carrier lists the parcel without a scan of its own. Peek keeps following Yusuda until the local carrier scans the parcel itself; then, where Peek can read that carrier's tracking, it follows the parcel there and keeps Yusuda's scans in the same timeline. If your account also follows the local number as a parcel of its own, Peek merges the two once a carrier confirms they match.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes — and up to every 2 minutes from 6 a.m. local time once a delivering carrier scans it out for delivery directly; otherwise hourly (hourly after 12 hours at "Label created" or "Received by carrier" or 48 hours without news, and every 6 hours after seven days at "Label created", or whenever notifications are off and nobody has opened Peek for an hour). Until Yusuda lists a first scan, Peek shows `"Waiting for Yusuda"`; after two days unknown, `"After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."` (then daily, and weekly after a week). Four quiet days at "Label created", "Received by carrier" or "In transit" show `"Parcels often go quiet on long flights, at customs or over a weekend."` and `"Get help from Yusuda"` (linking to Yusuda's contact page); three quiet weeks show `"Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."` Times show in your time zone (`"Times are in your time zone: …"`), with `"Every scan"`, `"Important steps"` or `"Delivery only"` alerts. Peek monitors tracking only and cannot contact Yusuda or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes — and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while Yusuda's or the delivering carrier's own tracker answers. Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Until Yusuda lists a first scan, Peek shows "Waiting for Yusuda"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." (Peek then checks it daily, and weekly after a week). A parcel still at "Label created" after a day shows "The sender hasn’t handed it to Yusuda yet."; four quiet days at "Received by carrier" or "In transit" show "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from Yusuda" (linking to Yusuda's contact page); three quiet weeks show "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Times show in your time zone ("Times are in your time zone: …"), with "Every scan", "Important steps" or "Delivery only" alerts. Peek monitors tracking only and cannot contact Yusuda or the seller for you.
 
 ## Questions about Yusuda tracking
 
 ### Is Yusuda a legitimate carrier?
 
-Yes. Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`) operates under ICP record `粤ICP备2026171493号`. Its About page (`www.ysdhy.cn/about.html`) states it was founded in 2016 with China Post channels, launched its US line in 2019, and added Europe and Canada lines in 2022.
+Yusuda is the trading name of Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), a Guangzhou forwarder whose website shows the ICP filing number `粤ICP备2026171493号` in its footer. Its About page (`www.ysdhy.cn/about.html`) states it was founded in 2016 with China Post channels, launched its US line in 2019, and added Europe and Canada lines in 2022.
 
 ### Who delivers Yusuda parcels in the US, Canada or Europe?
 
-Yusuda handles export and international linehaul from Guangzhou and transfers parcels to a local carrier after destination customs clearance. Once Yusuda publishes that partner and its domestic number, Peek shows `"Delivery with <Carrier>"` and tracks the local leg directly.
+A local delivery company that Yusuda's site doesn't name: Yusuda hands the parcel over after destination customs clearance. Once Yusuda's tracking names that carrier and its domestic number, Peek shows "Delivery with" that carrier and its number, or "Announced to …, not received yet" while that carrier lists the parcel without a scan of its own, and follows the parcel on to it once it scans the parcel, where Peek can read its tracking.
 
 ### Why is my `SYD…YQ` number not showing any updates?
 
@@ -112,7 +112,8 @@ Multi-day gaps are normal during flight consolidation, international transit, cu
 - [Yusuda: Products & Services](http://www.ysdhy.cn/services.html) – dedicated-line and China Post transit times, weight limits, local delivery handover, 24–48 h first-scan window and 72 h advice
 - [Yusuda: Contact Us](http://www.ysdhy.cn/contact.html) – phone, email, Mon–Sat 09:00–18:00 hours, Guangzhou location, demo contact form notice
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item (≤ €150, since 1 July 2026) and €2 EU handling fee (since 1 November 2026)
-- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – EU 30-day delivery deadline and seller transit-damage liability
+- [European Commission: Guidance on the €3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 fee per item like the €3, whatever the value; the €3 whatever the VAT scheme, IOSS included
+- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – EU 30-day delivery deadline, seller transit-damage liability, €3 duty per item collected by the seller or carrier on top of VAT
 - [FTC: What To Do if You're Billed for Things You Never Got, or You Get Unordered Products](https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products) – US 30-day rule, delay refund and credit-card dispute deadline
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `SYD` + 10 digits + `YQ` rule, aliases, Asia/Shanghai clock, direct/retry adapter, handoff fields and kept/omitted fields
 :::

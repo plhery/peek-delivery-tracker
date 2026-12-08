@@ -6,7 +6,7 @@ published: 2026-12-08
 updated: 2026-12-08
 ---
 
-Passport (`Passport Global Inc.`, also known as Passport Shipping or Passport Global) is a U.S.-based international e-commerce carrier founded in 2017 delivering to more than 200 countries and territories. Passport manages international linehaul, customs clearance and duties, then hands each parcel to an in-country delivery partner. Paste your `PG` tracking ID above to follow both legs in one timeline, or track it on [passportglobal.com/track](https://passportglobal.com/track/). Most merchants email the ID within 1 to 3 business days of shipping; nothing yet? See [how to find a tracking number](guide:find-tracking-number).
+Passport (`Passport Global Inc.`, also known as Passport Shipping or Passport Global) is a U.S.-based international e-commerce carrier shipping for brands since 2017 to more than 200 countries and territories. Passport manages international linehaul, customs clearance and duties, then hands each parcel to an in-country delivery partner. Paste your `PG` tracking ID above to follow both legs in one timeline, or track it on [passportglobal.com/track](https://passportglobal.com/track/). Most merchants email the ID within 1 to 3 business days of shipping; nothing yet? See [how to find a tracking number](guide:find-tracking-number).
 
 ## Passport tracking numbers: what they look like
 
@@ -17,7 +17,7 @@ Passport tracking IDs begin with `PG`, followed by ten or eleven digits and two 
 | `PG` + 10 digits + 2 letters | `PG4829173605US` | 14-character Passport tracking ID, recognised as Passport straight away |
 | `PG` + 11 digits + 2 letters | `PG48291736051CA` | 15-character Passport tracking ID, recognised as Passport straight away |
 
-Once handed over abroad, the local carrier assigns a domestic number listed under **"Your Local Delivery"** on Passport's tracking page (and picked up automatically by Peek). If Passport cannot find an ID, its FAQ cites a typo, a duplicate label, or a voided label from a cancelled order. More on formats: [tracking number formats](guide:tracking-number-formats).
+Once Passport hands the parcel over abroad, the local carrier's own number is listed under **"Your Local Delivery"** on Passport's tracking page (and picked up automatically by Peek). If Passport cannot find an ID, its FAQ cites a typo, a duplicate label, or a voided label from a cancelled order. More on formats: [tracking number formats](guide:tracking-number-formats).
 
 ## Passport tracking statuses explained
 
@@ -44,7 +44,7 @@ Passport's Help Center also explains tracking-page updates such as `Arrived in d
 
 ## Local delivery, DDP vs DDU customs and transit times
 
-**Transit time and scan cadence.** On [passportglobal.com/track](https://passportglobal.com/track/), Passport says most international parcels arrive **6 to 12 business days** after reaching a Passport facility, with scans roughly every **2 to 3 business days** (longer gaps are normal on flights, weekends, holidays, customs or carrier handoffs).
+**Transit time and scan cadence.** On [passportglobal.com/track](https://passportglobal.com/track/), Passport says most international parcels arrive **6 to 12 business days** after reaching a Passport facility, with scans roughly every **2 to 3 business days** (gaps can be longer on long-haul flights, over weekends and holidays, or at the handoff to your local carrier).
 
 **In-country carriers.** Passport hands off locally to partners such as [Canada Post](carrier:canada-post), [Australia Post](carrier:australia-post), [Evri](carrier:evri), [UniUni](carrier:uniuni), [Intelcom / Dragonfly](carrier:intelcom), FleetOptics and Parcel Right. Use **"Your Local Delivery"** on Passport's page (or Peek's handoff card) to reach the local carrier for redelivery, pickup deadlines or delivery instructions.
 
@@ -53,7 +53,7 @@ Passport's Help Center also explains tracking-page updates such as `Arrived in d
 - **Delivered Duty Paid (DDP):** Duties and taxes were paid at checkout — nothing is due on delivery. If customs pauses a DDP parcel, Passport can contact its customs broker, though you may still need to supply a tax ID or invoice.
 - **Delivered Duty Unpaid (DDU):** Destination customs bills duties, VAT/GST and fees on arrival; pay the local post or customs authority directly before the holding deadline or the parcel may be returned or abandoned. Passport cannot process customs payments on customs' behalf.
 
-Orders entering the EU from outside the EU carry import VAT, the temporary €3 EU customs duty per line item (orders up to €150, since 1 July 2026) and the €2 EU handling fee per line item (since 1 November 2026), unless paid upfront via DDP. See [parcels held at customs](guide:customs).
+Orders entering the EU from outside the EU carry import VAT, the temporary €3 EU customs duty per line item (orders up to €150, since 1 July 2026) and the €2 EU handling fee per line item (since 1 November 2026); with DDP they were included in what you paid at checkout. See [parcels held at customs](guide:customs).
 
 **Address changes.** Passport cannot edit addresses once a parcel enters its network (customs filings and routing are locked). Before any scan, ask the merchant; once with the local carrier, only the recipient can request a redirect directly with that carrier (fees may apply).
 
@@ -62,7 +62,7 @@ Orders entering the EU from outside the EU carry import VAT, the temporary €3 
 - **Quiet 5+ business days or likely lost:** Check your email and [Passport's service alerts](https://passportglobal.com/service-alerts/). Passport's [lost-package guide](https://help.passportglobal.com/hc/en-us/articles/54795209149459-What-happens-if-my-package-is-lost) says to contact Passport if your estimate has passed or **5+ business days** pass without a scan. After **2 weeks or more** with no activity, Passport may deem it likely lost and direct you to the merchant for a refund or replacement. See [why tracking stops updating](guide:tracking-not-updating) and [lost parcels](guide:lost-parcel).
 - **Attempted delivery or pickup:** Open the local carrier link in **"Your Local Delivery"** for pickup location, hours, deadlines or redelivery; bring your tracking number and valid photo ID. See [missed deliveries](guide:missed-delivery).
 - **Marked `Delivered` but missing:** Check around entrances, mailrooms and neighbors, check any proof-of-delivery link on Passport's page, and contact the local carrier. Passport's [missing-delivery guide](https://help.passportglobal.com/hc/en-us/articles/46484769676307-Why-does-my-tracking-page-say-delivered-but-I-haven-t-received-my-package) advises asking the merchant for a reshipment, refund or credit once **2+ business days** have passed (Passport cannot issue refunds). See [delivered but not received](guide:delivered-not-received).
-- **Returned to Sender (RTS):** Per Passport's [RTS guide](https://help.passportglobal.com/hc/en-us/articles/18283074045075-What-do-I-do-if-my-package-has-been-marked-Returned-to-Sender), **DDP** parcels marked RTS are rarely returned physically to the merchant and usually go to an abandonment facility; **DDU** postal returns travel outside Passport's tracking and can take **3 to 6 months**. Contact the merchant about order resolution. See [returned to sender](guide:returned-to-sender) and [damaged parcels](guide:damaged-parcel).
+- **Returned to Sender (RTS):** Per Passport's [RTS guide](https://help.passportglobal.com/hc/en-us/articles/18283074045075-What-do-I-do-if-my-package-has-been-marked-Returned-to-Sender), **DDP** parcels marked RTS are rarely returned physically to the merchant and may go to a carrier partner or an abandonment facility instead; **DDU** postal returns travel outside Passport's tracking and can take **3 to 6 months**. Contact the merchant about order resolution. See [returned to sender](guide:returned-to-sender) and [damaged parcels](guide:damaged-parcel).
 
 ## Passport customer service
 
@@ -77,21 +77,21 @@ Keep your `PG` tracking ID and order number ready.
 
 ## Tracking a Passport parcel with Peek
 
-[Peek](/) recognises `PG` + 10/11 digits + 2 letters (`PG4829173605US`, `PG48291736051CA`, invented) and `track.passportglobal.com` / `track.passportshipping.com` / `passportglobal.com/PG…` links straight away (or pick Passport via `"Change"` / `"Change carrier"`, searching `Passport Shipping` or `Passport Global`).
+[Peek](/) recognises `PG` + 10/11 digits + 2 letters (`PG4829173605US`, `PG48291736051CA`, invented) and `track.passportglobal.com` / `track.passportshipping.com` / `passportglobal.com/PG…` links straight away (or pick Passport via "Change" / "Change carrier", searching `Passport Shipping` or `Passport Global`).
 
-Peek keeps the status, history, scan locations, delivery window, delivery time, destination country, and the **delivering local carrier and its number**. It skips estimated milestone rows and leaves out contact details, proof-of-delivery links and recipient addresses. While the local carrier has not scanned the parcel yet, Peek shows `"Announced to <Carrier>, not received yet"` (`"Announced to the local courier"` for a label scan); once the local carrier scans it, Peek switches to `"Delivery with <Carrier>"`, follows it directly and merges both legs (or offers to merge if you added both numbers).
+Peek keeps the status, history, scan locations, delivery window, delivery time, destination country, and the **delivering local carrier and its number**. It skips estimated milestone rows and leaves out contact details and proof-of-delivery links. Passport's page also gives your address: Peek keeps it for you alone, to show on your map how far the parcel still has to go to your town, and never shows it on a shared link. When Passport names a local carrier Peek knows, the parcel card says "Delivery with <Carrier>", lists that carrier's number after the `PG` ID, and Peek asks that carrier too. While that carrier has only the parcel's announcement, with no scan of its own, the card says "Announced to <Carrier>, not received yet" instead. Once the local carrier has a scan at least as recent as Passport's newest, Peek follows the parcel there and keeps Passport's history. If your account also follows the local number as a parcel of its own, Peek merges the two once that carrier has scanned it.
 
-While open in Peek, or on delivery day with notifications on, Peek checks up to every 10 minutes — and up to every 2 minutes from 6 a.m. local time once out for delivery directly; otherwise hourly (hourly after 12 hours at "Label created" or "Received by carrier" or 48 hours quiet; every 6 hours after seven days at "Label created", or whenever notifications are off and nobody has opened Peek for an hour). Pre-shipment labels show `"The sender hasn’t handed it to Passport yet."` from the next day; before any scan, `"Waiting for Passport"`; after two days unknown, `"After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."` (then daily, and weekly after a week). Four quiet days before delivery show `"Parcels often go quiet on long flights, at customs or over a weekend."` and `"Get help from Passport"`; three quiet weeks show `"Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."` Times convert to your time zone (`"Times are in your time zone: …"`), with `"Every scan"`, `"Important steps"` or `"Delivery only"` alerts. Peek monitors tracking only and cannot contact Passport, customs or the merchant for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery. Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". Once Peek follows the parcel with the local carrier, it keeps that carrier's pace. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Pre-shipment labels show "The sender hasn’t handed it to Passport yet." a day after the label; until Passport lists the number, "Waiting for Passport"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." (Peek then checks it daily, and weekly after a week). Four days without a new scan at "Received by carrier" or "In transit" show "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from Passport" (or from the local carrier once Peek follows the parcel there); three quiet weeks show "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Times convert to your time zone ("Times are in your time zone: …"), with "Every scan", "Important steps" or "Delivery only" alerts. Peek monitors tracking only and cannot contact Passport, customs or the merchant for you.
 
 ## Questions about Passport tracking
 
 ### Is Passport Shipping legit?
 
-Yes. Passport Global Inc. was founded in 2017 and serves more than 1,200 brands across 200+ markets. Its [home page](https://passportglobal.com/) notes it was acquired by Global-e in July 2026 while continuing to operate independently with its own platform, carrier network and support team.
+Yes. Passport Global Inc. has shipped for brands since 2017 and lists more than 1,200 brands and 220 markets on its About page. Its [home page](https://passportglobal.com/) notes it was acquired by Global-e in July 2026 while continuing to operate independently with its own platform, carrier network and support team.
 
 ### How long does Passport Shipping take?
 
-Most international parcels arrive **6 to 12 business days** after reaching a Passport origin facility, depending on destination, service level and customs.
+Most international parcels arrive **6 to 12 business days** after reaching a Passport origin facility, depending on the destination and shipping service.
 
 ### Why does Passport say `Passport does not have the package yet`?
 
@@ -99,11 +99,11 @@ The merchant created the label, but the parcel has not been scanned at Passport'
 
 ### Who delivers Passport packages in Canada, the UK or Australia?
 
-Depending on route, Passport hands off locally to carriers such as [Canada Post](carrier:canada-post), [Intelcom / Dragonfly](carrier:intelcom), [UniUni](carrier:uniuni) or FleetOptics in Canada, [Evri](carrier:evri) in the UK, or [Australia Post](carrier:australia-post) in Australia. Check `"Delivery with <Carrier>"` in Peek or **"Your Local Delivery"** on Passport's tracking page for your exact carrier and domestic number.
+Depending on route, Passport hands off locally to carriers such as [Canada Post](carrier:canada-post), [Intelcom / Dragonfly](carrier:intelcom), [UniUni](carrier:uniuni) or FleetOptics in Canada, [Evri](carrier:evri) in the UK, or [Australia Post](carrier:australia-post) in Australia. Check "Delivery with <Carrier>" in Peek or **"Your Local Delivery"** on Passport's tracking page for your exact carrier and domestic number.
 
 :::sources
 - [Passport: Home](https://passportglobal.com/) – Passport Global Inc., 200+ countries, July 2026 Global-e acquisition, EU €3 duty and €2 handling fee notes
-- [Passport: About](https://passportglobal.com/company/) – founded 2017, 1,200+ brands, 220 markets
+- [Passport: About](https://passportglobal.com/company/) – since 2017, 1,200+ brands, 220 markets
 - [Passport: Shipment Tracking](https://passportglobal.com/track/) – 1–3 business days for ID, not-found causes, 6–12 business day transit, 2–3 day scan cadence, DDP vs DDU, `help@passportglobal.com`
 - [Passport: Service Alerts](https://passportglobal.com/service-alerts/) – regional shipping advisories
 - [Passport Help Center: Understanding your Passport tracking statuses](https://help.passportglobal.com/hc/en-us/articles/57142166005779-Understanding-your-Passport-tracking-statuses) – tracking stages, customs updates, proof-of-delivery links

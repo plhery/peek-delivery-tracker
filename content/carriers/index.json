@@ -360,7 +360,7 @@
   { "id": "aramex", "catalog": "aramex", "name": "Aramex", "languages": ["en"] },
   { "id": "veho", "catalog": "veho", "name": "Veho", "languages": ["en"] },
   { "id": "yusuda", "catalog": "yusuda", "name": "Yusuda", "languages": ["en"] },
-  { "id": "interrapidisimo", "catalog": "interrapidisimo", "name": "Inter Rapidísimo", "languages": ["en"] },
+  { "id": "interrapidisimo", "catalog": "interrapidisimo", "name": "Inter Rapidísimo", "languages": ["en"], "claim": "https://interrapidisimo.com/centro-de-ayuda/pqrs" },
   { "id": "boxtal", "catalog": "boxtal", "name": "Boxtal", "languages": ["en"] },
   { "id": "passport", "catalog": "passport", "name": "Passport", "languages": ["en"] },
   { "id": "feima", "catalog": "feima", "name": "Feima", "languages": ["en"] },

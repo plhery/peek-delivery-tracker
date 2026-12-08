@@ -318,6 +318,7 @@ struct CarrierPickerView: View {
                         } else {
                             Image(systemName: "wand.and.sparkles")
                                 .foregroundStyle(ExperimentalPalette.ochre)
+                                .accessibilityHidden(true)
                         }
                     }
                     .frame(width: 27)

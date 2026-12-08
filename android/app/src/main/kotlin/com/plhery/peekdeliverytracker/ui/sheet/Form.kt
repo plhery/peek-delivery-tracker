@@ -583,6 +583,7 @@ internal fun SheetMenu(
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val reduceMotion = PeekTheme.reduceMotion
+    val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
     val bars = WindowInsets.systemBars
     val scope = rememberCoroutineScope()
     val shown = remember { Animatable(0f) }
@@ -665,7 +666,11 @@ internal fun SheetMenu(
                         Box(Modifier.width(MENU_CHECK_WIDTH)) {
                             if (chosen) PeekSymbol("checkmark", font = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold), tint = colors.label)
                         }
-                        Text(option.title, Modifier.weight(1f), color = colors.label, style = type.body.sfLines(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        // At the largest text sizes an option wraps rather than losing its end, as a `UIMenu`'s does.
+                        Text(
+                            option.title, Modifier.weight(1f), color = colors.label, style = type.body.sfLines(),
+                            maxLines = if (large) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }

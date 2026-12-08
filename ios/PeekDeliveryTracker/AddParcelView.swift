@@ -193,10 +193,15 @@ struct AddParcelView: View {
             .task {
                 guard !didFocusTracking else { return }
                 didFocusTracking = true
+                let opening = (notice: spokenNotice, line: spokenCarrierLine)
                 // Wait for the full-screen presentation before opening the keyboard, or the camera.
                 do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
                 if scanning && scannerAvailable { showingScanner = true }
                 else { focusedField = .tracking }
+                // What a number that opened Add brought is read out once Add is in place, unless it has changed since and
+                // was read out then.
+                if let notice = opening.notice, notice == spokenNotice { AccessibilityNotification.Announcement.queued(notice).post() }
+                if let line = opening.line, line == spokenCarrierLine { AccessibilityNotification.Announcement.queued(line).post() }
             }
             .onChange(of: inputCarrier, initial: true) { _, carrier in
                 prepareRequiredDetails(for: carrier)
@@ -221,6 +226,10 @@ struct AddParcelView: View {
             }
             .onChange(of: spokenNotice) { _, notice in
                 if let notice { AccessibilityNotification.Announcement(notice).post() }
+            }
+            // Then what the carrier line says once the check has answered.
+            .onChange(of: spokenCarrierLine) { _, line in
+                if let line { AccessibilityNotification.Announcement.queued(line).post() }
             }
             // VoiceOver's escape closes Add as its close button does, which a full-screen cover doesn't do by itself.
             .accessibilityAction(.escape) { if !saving { dismiss() } }
@@ -294,8 +303,9 @@ struct AddParcelView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(localizer.text("common.close"))
             .accessibilityIdentifier("addParcel.close")
-            // Escape closes Add, but not from under the carrier picker or the scanner, which it would close too.
-            .keyboardShortcut(showingCarrierPicker || showingScanner ? nil : KeyboardShortcut(.escape, modifiers: []))
+            // Escape closes Add, but not from under the carrier picker, the scanner or the sign-in sheet, which it would
+            // close too.
+            .keyboardShortcut(showingCarrierPicker || showingScanner || unlock != nil ? nil : KeyboardShortcut(.escape, modifiers: []))
             .disabled(saving)
         }
         .foregroundStyle(Brand.ink)
@@ -449,11 +459,26 @@ struct AddParcelView: View {
         .foregroundStyle(Brand.ink)
     }
 
-    /// The note under the field once the number has settled, as VoiceOver reads it out: none found, held back, or
-    /// questioned.
+    /// What Add read once the number has settled, then the note under the field, as VoiceOver reads them out.
     private var spokenNotice: String? {
         if let shopLinkNotice { return shopLinkNotice.spoken }
         guard recognition.settledNumber == normalizedNumber else { return nil }
+        let words = [spokenReading, settledNote].compactMap { $0 }
+        return words.isEmpty ? nil : words.joined(separator: "\n")
+    }
+
+    /// Several numbers in the text, or the one found in a link or among other words, as the field shows them. The number
+    /// is spaced by its own rule, so the words stay the same when the check names its carrier.
+    private var spokenReading: String? {
+        if !several.isEmpty { return localizer.text("door.several.title.many", ["count": several.count]) }
+        guard parsed.source == .link || parsed.source == .text else { return nil }
+        return localizer.text(parsed.source == .link ? "add.foundLink" : "add.foundText", [
+            "number": CarrierCatalog.format(parsed.trackingNumber, carrier: parsed.carrier),
+        ])
+    }
+
+    /// The note under the settled number: none found, held back, or questioned.
+    private var settledNote: String? {
         // A note's title and its words are read one after the other, as two lines.
         let note = { (title: String, body: String) in "\(localizer.text(title))\n\(localizer.text(body))" }
         if parsed.trackingNumber.isEmpty && !cleanedInput.isEmpty && order == nil && shopLinkReading == .none { return localizer.text("add.notFound") }
@@ -463,6 +488,15 @@ struct AddParcelView: View {
         if let typo { return note("door.typo.check", typo.suggestion == nil ? "door.typo.compare" : "door.typo.letter") }
         if unrecognizedNotice { return localizer.text("add.unrecognized") }
         return nil
+    }
+
+    /// The carrier line once the number has settled and the check has answered: what was found, or what was not. A carrier
+    /// picked by hand is read out only when it issues no number like this one.
+    private var spokenCarrierLine: String? {
+        guard several.isEmpty, !normalizedNumber.isEmpty, recognition.settledNumber == normalizedNumber, !checking,
+              carrierOverride == nil || refused, let detail = lineDetail else { return nil }
+        let name = lineCarrier.map { catalog.info(for: $0, language: localizer.language).displayName } ?? localizer.text("add.detect")
+        return "\(name), \(detail)"
     }
 
     /// Why the field holds no number to add, and what to paste instead.
@@ -744,7 +778,8 @@ struct AddParcelView: View {
         }
         .buttonStyle(TactileButtonStyle())
         .accessibilityLabel([name, detail].compactMap { $0 }.joined(separator: ", "))
-        .accessibilityHint(localizer.text(choosingCarrier ? "add.line.choose" : "add.line.change"))
+        // An Amazon number's carrier can't be changed.
+        .accessibilityHint(amazonNumber ? "" : localizer.text(choosingCarrier ? "add.line.choose" : "add.line.change"))
         // Voice Control answers to the word that says the line opens the picker, and to the carrier's name.
         .accessibilityInputLabels([
             amazonNumber ? nil : localizer.text(choosingCarrier ? "add.line.choose" : "add.line.change"),
@@ -1426,7 +1461,10 @@ struct AddParcelView: View {
         guard let value = Clipboard.string?.trimmingCharacters(
             in: .whitespacesAndNewlines
         ), !value.isEmpty else {
-            errorMessage = localizer.text("add.pasteFailed")
+            let failed = localizer.text("add.pasteFailed")
+            // A second failure in a row is read out again, though the message stays the same.
+            if errorMessage == failed { AccessibilityNotification.Announcement(failed).post() }
+            errorMessage = failed
             lookupsSpent = false
             return
         }
@@ -2261,5 +2299,14 @@ struct ParcelFilterView: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+    }
+}
+
+extension AccessibilityNotification.Announcement {
+    /// Words VoiceOver reads once it has finished what it is saying, rather than over it.
+    static func queued(_ text: String) -> Self {
+        var words = AttributedString(text)
+        words.accessibilitySpeechAnnouncementPriority = .low
+        return Self(words)
     }
 }

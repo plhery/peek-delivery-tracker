@@ -81,6 +81,7 @@ import com.plhery.peekdeliverytracker.core.FirstParcelRequest
 import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
+import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.TrackingLocation
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggestedField
@@ -1259,6 +1260,117 @@ class AddParcelTest {
         compose.assertAnnounced("No connection", ADD_ANNOUNCEMENT) { node(ADD_SAVE).performClick() }
         clipboard(null)
         compose.assertAnnounced(text("add.pasteFailed"), ADD_ANNOUNCEMENT) { node(ADD_PASTE).performClick() }
+        settle()
+        // Again: the same words, read out again.
+        compose.assertAnnounced(text("add.pasteFailed"), ADD_ANNOUNCEMENT) { node(ADD_PASTE).performClick() }
+    }
+
+    /** As `onChange(of: spokenCarrierLine)`: once the check has answered, the carrier line is read out, without its action. */
+    @Test
+    fun theCarrierLineIsReadOutOnceTheCheckHasAnswered() {
+        val number = "12345478901"
+        show {
+            detections[number] = CarrierDetectionResponse(number, carrier = CarrierId.Unknown, asked = listOf(CarrierId.GlsCh), lookupCountry = "CH")
+        }
+        open()
+        type(number)
+        compose.assertAnnounced("${text("add.detect")}, ${asked(text("add.line.none"), "CH")}", ADD_ANNOUNCEMENT) {
+            node(ADD_NAME).performClick()
+        }
+    }
+
+    /** What Add read is read out as the number settles, before its carrier: the number found in a text, or how many. */
+    @Test
+    fun whatAddReadIsReadOutBeforeTheCarrierLine() {
+        show()
+        open()
+        type("Your parcel 1Z999AA10123456784 is on its way")
+        val found = text("add.foundText", mapOf("number" to CarrierCatalog.format("1Z999AA10123456784", CarrierId.Ups)))
+        compose.assertAnnounced("$found\nUPS, ${text("add.detectedCarrier")}", ADD_ANNOUNCEMENT) { node(ADD_NAME).performClick() }
+        type("UPS 1Z999AA10123456784\nUPS 1Z999AA10123456793")
+        compose.assertAnnounced(text("door.several.title.many", mapOf("count" to 2)), ADD_ANNOUNCEMENT) { node(ADD_NAME).performClick() }
+    }
+
+    /** What a shared text that opens Add brings is read out once Add is up, as VoiceOver reads it after the cover. */
+    @Test
+    fun whatASharedTextBringsIsReadOutOnceAddIsUp() {
+        show()
+        val found = text("add.foundText", mapOf("number" to CarrierCatalog.format("1Z999AA10123456784", CarrierId.Ups)))
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { deliveries.addSharedDraft(SharedParcelDraft(trackingInput = "Your parcel 1Z999AA10123456784 is on its way")) }
+        // Add up, it says nothing yet.
+        repeat(30) { if (!exists(ADD_ANNOUNCEMENT)) compose.mainClock.advanceTimeByFrame() }
+        compose.assertNothingAnnounced(ADD_ANNOUNCEMENT)
+        compose.assertAnnounced("$found\nUPS, ${text("add.detectedCarrier")}", ADD_ANNOUNCEMENT)
+        compose.mainClock.autoAdvance = true
+    }
+
+    /** Once Add has gone, TalkBack hears that the parcel was added, as the card comes into view without a word. */
+    @Test
+    fun talkBackHearsThatTheParcelWasAddedOnceAddHasGone() {
+        show()
+        open()
+        type("1Z999AA10123456784")
+        leave()
+        compose.assertAnnounced(text("link.added")) { node(ADD_SAVE).performClick() }
+        assertClosed()
+    }
+
+    /** Once the picker or the scanner has gone, TalkBack is back on what opened it: the carrier line, the scan button. */
+    @Test
+    fun talkBackGoesBackToWhatOpenedThePickerOrTheScanner() {
+        val scanner = FakeLabelScanner()
+        show(scanner = scanner)
+        val view = talkBack()
+        open()
+        type("1Z999AA10123456784")
+        node(ADD_CARRIER).performClick()
+        settle()
+        assertTrue(exists(ADD_PICKER))
+        node(ADD_PICKER_CANCEL).performClick()
+        settle()
+        assertTrue(node(ADD_CARRIER).hasTalkBackFocus(view))
+        scan()
+        node(SCANNER_CANCEL).performClick()
+        settle()
+        assertFalse(exists(SCANNER))
+        assertTrue(node(ADD_SCAN).hasTalkBackFocus(view))
+    }
+
+    /** Escape with the country's menu open closes the menu, as the back does, and leaves Add up. */
+    @Test
+    fun escapeWithAMenuOpenClosesTheMenuAndLeavesAddUp() {
+        val number = "12345478901"
+        show {
+            detections[number] = CarrierDetectionResponse(number, carrier = CarrierId.Unknown, asked = listOf(CarrierId.GlsCh), lookupCountry = "CH")
+        }
+        open()
+        type(number)
+        leave()
+        val action = node(ADD_CARRIER).fetchSemanticsNode().config[SemanticsActions.CustomActions].single()
+        compose.runOnUiThread { action.action() }
+        settle()
+        assertTrue(exists(lookupCountryTag("CH")))
+        press(KeyEvent.KEYCODE_ESCAPE)
+        assertFalse(exists(lookupCountryTag("CH")))
+        assertNotNull(deliveries.addition)
+        assertTrue(exists(ADD_PARCEL))
+        assertEquals(listOf(deviceCountry), source.detectedCountries)
+    }
+
+    /** Tab leaves the number's field of several lines for what follows, and Shift+Tab comes back to it, typing no tab. */
+    @Test
+    fun tabAndShiftTabLeaveTheNumbersFieldWithoutTypingATab() {
+        show()
+        open()
+        type("1Z999AA10123456784")
+        node(ADD_TRACKING).assertIsFocused()
+        press(KeyEvent.KEYCODE_TAB)
+        node(ADD_TRACKING).assertIsNotFocused()
+        assertEquals("1Z999AA10123456784", fieldText(ADD_TRACKING))
+        press(KeyEvent.KEYCODE_TAB, KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON)
+        node(ADD_TRACKING).assertIsFocused()
+        assertEquals("1Z999AA10123456784", fieldText(ADD_TRACKING))
     }
 
     @Test

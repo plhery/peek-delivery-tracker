@@ -931,6 +931,8 @@ private struct DeliveryListView: View {
         scanning = false
         numberFor = nil
         if let id = addedParcelID, scenePhase == .active {
+            // The card comes into view without a word, so VoiceOver says it was added once it has read where it is back to.
+            AccessibilityNotification.Announcement.queued(localizer.text("link.added")).post()
             if !visibleParcels.contains(where: { $0.id == id }) { clearFilters() }
             revealParcelID = id
         }

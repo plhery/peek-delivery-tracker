@@ -1324,6 +1324,8 @@ internal class DeliveriesState(
         val parcelId = addedParcel ?: return
         addedParcel = null
         if (!inFront) return
+        // The card comes into view without a word, so TalkBack hears that it was added.
+        announce(text("link.added"))
         if (layout.visible.none { it.id == parcelId }) clearFilters()
         revealWaits = false
         revealParcel = parcelId

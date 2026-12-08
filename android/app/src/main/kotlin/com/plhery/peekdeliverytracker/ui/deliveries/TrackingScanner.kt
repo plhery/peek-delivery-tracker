@@ -75,16 +75,17 @@ val LocalLabelScanner = staticCompositionLocalOf<LabelScanner> { NoLabelScanner 
  * on UIKit's cover spring ([FullScreenCover]). The first barcode read with a payload goes to [onScan], once for each
  * time it comes up, as `makeCoordinator` makes a reader for each presentation ([AddParcelLogic.FirstScan]), and only
  * while it is [visible]: what the camera reads on the cover's way down fills nothing. Cancel and the back go to
- * [onCancel]. The camera runs until the cover has gone, as `dismantleUIViewController` stops it.
+ * [onCancel]. The camera runs until the cover has gone, as `dismantleUIViewController` stops it, and then [onClosed] runs,
+ * where TalkBack's focus goes back to what opened it.
  */
 @Composable
-internal fun TrackingScannerCover(visible: Boolean, onScan: (String) -> Unit, onCancel: () -> Unit) {
+internal fun TrackingScannerCover(visible: Boolean, onScan: (String) -> Unit, onCancel: () -> Unit, onClosed: () -> Unit = {}) {
     val title = localized("add.scanTitle")
     val first = remember(visible) { AddParcelLogic.FirstScan() }
     // The camera's callback reads the reader of the moment: none on the way down, a new one as the cover comes up again.
     val reader by rememberUpdatedState(first.takeIf { visible })
     val scanned by rememberUpdatedState(onScan)
-    FullScreenCover(visible = visible, onDismiss = onCancel, paneTitle = title, id = "scanner") {
+    FullScreenCover(visible = visible, onDismiss = onCancel, paneTitle = title, id = "scanner", onClosed = onClosed) {
         TrackingScannerView(title, onRead = { read -> reader?.read(read)?.let { scanned(it) } }, onCancel)
     }
 }

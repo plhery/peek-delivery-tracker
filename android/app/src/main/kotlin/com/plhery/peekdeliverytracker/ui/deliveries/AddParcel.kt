@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipDescription
 import android.view.KeyEvent
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.EnterExitState
@@ -87,6 +88,7 @@ import androidx.compose.ui.draganddrop.DragAndDropEvent
 import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.mimeTypes
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -218,7 +220,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.launch
 
 /**
  * Add (`showingAdd`, ParcelListView's `addShown(asForm:)`): wherever the list isn't side by side, a full-screen cover
@@ -330,6 +334,9 @@ internal class AddForm(
     var showingScanner by mutableStateOf(showingScanner)
     var didFocus = didFocus
     var pasteFailed by mutableStateOf(pasteFailed)
+
+    /** How many pastes in a row found nothing to paste, so that each is read out, though the message stays the same. */
+    var pasteFailures by mutableIntStateOf(0)
 
     /** What the shop links the field holds named, once read: kept for those links alone. */
     var shopLink by mutableStateOf(shopLink)
@@ -571,10 +578,13 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         ensureActive()
         form.refusedQuestion = if (refuses) asked else null
     }
-    // Escape closes Add, or the picker or the scanner over it (their Cancel, `.cancellationAction`), which then leaves
-    // Add up.
+    // Escape closes Add, or the picker or the scanner over it (their Cancel, `.cancellationAction`), or a menu open on it
+    // (as the back closes it), which then leaves Add up.
+    val menus = LocalSheetMenus.current
+    val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val escape = rememberAddEscape(enabled = !saving, composing = { focus.focused != null && focus.focused == focus.composing }) {
         when {
+            menus?.content != null && back != null -> back.onBackPressed()
             form.showingScanner -> form.showingScanner = false
             form.showingPicker -> form.showingPicker = false
             else -> state.closeAdd()
@@ -641,7 +651,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val shopNotice = shopLink?.notice(localizer, signedIn)
     val waitWords = shopLink.waitWords(localizer, signedIn)
     actions.shopWait = shopLinkQuery?.takeIf { waitWords != null }
-    AddAnnouncements(error, spokenNotice(addition, localizer, shopNotice))
+    AddAnnouncements(error, form.pasteFailures, spokenNotice(addition, localizer, shopNotice), spokenCarrierLine(addition, localizer))
 
     // What the title and Add leave the form, which the number's field needs.
     var viewHeight by remember { mutableIntStateOf(0) }
@@ -727,7 +737,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     AddPicker(state, addition, form, actions, escape)
     // The scanner goes down with Add, closed under it (a notification, a link), as the iPhone's goes with its presenter.
     val open = state.addition?.id == request.id
-    TrackingScannerCover(form.showingScanner && open, onScan = actions::scanned, onCancel = { form.showingScanner = false })
+    TrackingScannerCover(form.showingScanner && open, onScan = actions::scanned, onCancel = { form.showingScanner = false }, onClosed = actions.scanFocus::request)
 }
 
 /** Whether Add with `id` saves, or has saved and says so until it has gone, as `save()` leaves `saving` on. */
@@ -760,6 +770,12 @@ private class AddActions(
     var current: () -> ParcelAddition = { error("Unset") }
     var reduceMotion = false
     var saving = false
+
+    /** Where TalkBack goes back to once the picker has gone: the carrier line that opened it. */
+    val lineFocus = AccessibilityFocus()
+
+    /** Where TalkBack goes back to once the scanner has gone: the scan button. */
+    val scanFocus = AccessibilityFocus()
 
     /** The shop links Add waits for where it offers to ([waitForShop]); null where it adds a parcel. */
     var shopWait: String? = null
@@ -796,6 +812,7 @@ private class AddActions(
         if (value == null) {
             state.source.pageWork.dismiss(request.id)
             form.pasteFailed = true
+            form.pasteFailures++
             return
         }
         motion.duration = if (reduceMotion) null else FILL_MOTION
@@ -1091,7 +1108,7 @@ private fun TrackingSection(
             // `captureActions`, 12 apart.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 PasteButton(actions::paste)
-                if (scanner) ScanButton(actions::scan)
+                if (scanner) ScanButton(actions::scan, actions.scanFocus)
             }
         }
         AddTextField(
@@ -1179,13 +1196,14 @@ private fun PasteButton(paste: () -> Unit) {
  * read "Scan barcode"; a plain button, at half strength while off.
  */
 @Composable
-private fun ScanButton(scan: () -> Unit) {
+private fun ScanButton(scan: () -> Unit, returnFocus: AccessibilityFocus) {
     val enabled = LocalFormEnabled.current
     val label = localized("add.scan")
     Box(
         Modifier
             .size(44.dp)
             .testTag(ADD_SCAN)
+            .accessibilityFocus(returnFocus)
             .button(interactionSource = null, indication = PlainPress, enabled = enabled, role = Role.Button, onClick = scan)
             .plainDisabled(enabled)
             .semantics { contentDescription = label },
@@ -1196,30 +1214,73 @@ private fun ScanButton(scan: () -> Unit) {
 }
 
 /**
- * What went wrong, and the note under the field, read out as they appear (`onChange(of: errorMessage)`,
- * `onChange(of: spokenNotice)`): not as Add opens, nor as the window is made again with them.
+ * What went wrong, each failed paste again, what Add read with the note under the field, and then the carrier line, read
+ * out as they appear (`onChange(of: errorMessage)`, `onChange(of: spokenNotice)`, `onChange(of: spokenCarrierLine)`): of
+ * the notice and the line, only what changed, the notice first. Those Add opens with are read once it is up, unless they
+ * have changed by then and were read then; never again as the window is made again with them.
  */
 @Composable
-private fun AddAnnouncements(error: String?, notice: String?) {
+private fun AddAnnouncements(error: String?, pasteFailures: Int, notice: String?, line: String?) {
     var announcement by remember { mutableStateOf<Announcement?>(null) }
+    var openingSaid by rememberSaveable { mutableStateOf(false) }
     val shownError by rememberUpdatedState(error)
+    val failures by rememberUpdatedState(pasteFailures)
     val shownNotice by rememberUpdatedState(notice)
+    val shownLine by rememberUpdatedState(line)
     LaunchedEffect(Unit) {
-        merge(snapshotFlow { shownError }.drop(1), snapshotFlow { shownNotice }.drop(1)).collect { text ->
-            if (text != null) announcement = Announcement(text, (announcement?.count ?: 0) + 1)
+        fun say(words: List<String>) {
+            if (words.isNotEmpty()) announcement = Announcement(words.joinToString("\n"), (announcement?.count ?: 0) + 1)
         }
+        if (!openingSaid) {
+            openingSaid = true
+            val opening = shownNotice to shownLine
+            launch {
+                delay(OPENING_ANNOUNCEMENT_DELAY)
+                say(listOfNotNull(opening.first?.takeIf { it == shownNotice }, opening.second?.takeIf { it == shownLine }))
+            }
+        }
+        var before: Pair<String?, String?>? = null
+        val read = snapshotFlow { shownNotice to shownLine }.mapNotNull { now ->
+            val was = before
+            before = now
+            if (was == null) null else listOfNotNull(now.first.takeIf { it != was.first }, now.second.takeIf { it != was.second })
+        }
+        // A paste that again finds nothing says so again.
+        merge(snapshotFlow { shownError to failures }.drop(1).mapNotNull { it.first?.let(::listOf) }, read).collect(::say)
     }
     Announcements(announcement, ADD_ANNOUNCEMENT) { if (announcement == it) announcement = it.copy(text = "") }
 }
 
+/** How long Add waits, once up, to read what it opened with: as long as the iPhone's cover takes to come up. */
+private const val OPENING_ANNOUNCEMENT_DELAY = 300L
+
 /**
- * The note under the field once the number has settled, as TalkBack reads it out (`spokenNotice`): none found, held
- * back, or questioned, a note's title and its words one after the other, as two lines. A shop's link's notice
- * ([shopLink]) is read as it changes, settled or not.
+ * What Add read once the number has settled, then the note under the field, as TalkBack reads them out (`spokenNotice`):
+ * several numbers, or the one found in a link or among other words; then none found, held back, or questioned, a note's
+ * title and its words one after the other, as two lines. A shop's link's notice ([shopLink]) is read as it changes,
+ * settled or not.
  */
 internal fun spokenNotice(addition: ParcelAddition, localizer: Localizer, shopLink: ShopLinkNotice? = null): String? {
     if (shopLink != null) return shopLink.spoken
     if (!addition.settled) return null
+    return listOfNotNull(spokenReading(addition, localizer), settledNote(addition, localizer)).joinToString("\n").ifEmpty { null }
+}
+
+/**
+ * Several numbers in the text, or the one found in a link or among other words, as the field shows them (`spokenReading`).
+ * The number is spaced by its own rule, so the words stay the same when the check names its carrier.
+ */
+private fun spokenReading(addition: ParcelAddition, localizer: Localizer): String? {
+    val several = addition.several
+    if (several.isNotEmpty()) return localizer.text("door.several.title.many", mapOf("count" to several.size))
+    val parsed = addition.parsed
+    val link = parsed.source == TrackingInputMatch.Source.Link
+    if (!link && parsed.source != TrackingInputMatch.Source.Text) return null
+    return localizer.text(if (link) "add.foundLink" else "add.foundText", mapOf("number" to CarrierCatalog.format(parsed.trackingNumber, parsed.carrier)))
+}
+
+/** The note under the settled number (`settledNote`): none found, held back, or questioned. */
+private fun settledNote(addition: ParcelAddition, localizer: Localizer): String? {
     fun note(title: String, body: String) = "${localizer.text(title)}\n${localizer.text(body)}"
     val order = addition.order
     val typo = addition.typo
@@ -1232,6 +1293,18 @@ internal fun spokenNotice(addition: ParcelAddition, localizer: Localizer, shopLi
         addition.unrecognizedNotice -> localizer.text("add.unrecognized")
         else -> null
     }
+}
+
+/**
+ * The carrier line once the number has settled and the check has answered, as TalkBack reads it out after any note
+ * (`spokenCarrierLine`): what was found, or what was not. A carrier picked by hand is read out only when it issues no
+ * number like this one.
+ */
+internal fun spokenCarrierLine(addition: ParcelAddition, localizer: Localizer): String? {
+    if (addition.several.isNotEmpty() || addition.normalizedNumber.isEmpty() || !addition.settled || addition.checking) return null
+    if (addition.carrierOverride != null && !addition.refused) return null
+    val detail = addition.lineDetail(localizer) ?: return null
+    return "${addition.lineName(localizer)}, $detail"
 }
 
 /** A line under the field in caption, in the warning colour. */
@@ -1339,7 +1412,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (addition.several.isEmpty()) {
-            CarrierLine(addition, actions::openPicker, actions::pickCountry)
+            CarrierLine(addition, actions::openPicker, actions::pickCountry, actions.lineFocus)
             val parsed = addition.parsed
             if (parsed.source == TrackingInputMatch.Source.Link || parsed.source == TrackingInputMatch.Source.Text) {
                 val number = CarrierCatalog.format(parsed.trackingNumber, addition.resolvedCarrier)
@@ -1404,7 +1477,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
  * the one picked, for this number alone ([LookupCountryMenu]); TalkBack offers the same as an action of the line.
  */
 @Composable
-private fun CarrierLine(addition: ParcelAddition, open: () -> Unit, pickCountry: (String) -> Unit) {
+private fun CarrierLine(addition: ParcelAddition, open: () -> Unit, pickCountry: (String) -> Unit, returnFocus: AccessibilityFocus) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -1423,7 +1496,7 @@ private fun CarrierLine(addition: ParcelAddition, open: () -> Unit, pickCountry:
     val description = listOfNotNull(name, detail, action.takeUnless { addition.amazonNumber }).joinToString(", ")
     val nameStyle = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines()
     val detailColor = if (addition.choosingCarrier || addition.refused) ochre else colors.secondaryText
-    val countries = remember { LookupCountryMenu() }
+    val countries = remember(returnFocus) { LookupCountryMenu(returnFocus) }
     val countryLabel = localized("add.lookupCountry")
     val countryEnabled = sentence != null && formEnabled
     val menus = LocalSheetMenus.current
@@ -1542,12 +1615,12 @@ private fun CarrierLine(addition: ParcelAddition, open: () -> Unit, pickCountry:
 
 /**
  * Where the carrier line's country stands, for the menu of countries to open on it, as a `Menu`'s label: the detail's
- * text as last laid out and placed, and the line TalkBack goes back to once the menu has closed.
+ * text as last laid out and placed, and the line TalkBack goes back to once the menu has closed ([returnFocus], where
+ * it goes back once the picker has gone too).
  */
-private class LookupCountryMenu {
+private class LookupCountryMenu(val returnFocus: AccessibilityFocus) {
     var layout: TextLayoutResult? = null
     var coordinates: LayoutCoordinates? = null
-    val returnFocus = AccessibilityFocus()
 
     /** The window's rectangle around the characters of `range` in the detail; the whole detail where none is laid out. */
     fun bounds(range: IntRange?): Rect {
@@ -1930,6 +2003,7 @@ private fun AddTextField(
     val extra = if (maxLines == 1) FIELD_LEADING else 0.dp
     val leading = with(LocalDensity.current) { extra.roundToPx().let { (it / 2).toDp() to (it - it / 2).toDp() } }
     val submit by rememberUpdatedState(onSubmit)
+    val focusManager = LocalFocusManager.current
     val placeholderLines = if (maxLines > 1 && PeekTheme.dynamicTypeSize.isAccessibilitySize) 2 else 1
     // What is typed goes to [onValueChange] as it is typed, kept as it will keep it, so what follows from it (rows,
     // their motion) comes with the keystroke; an undo, which no transformation sees, a frame later. What [value]
@@ -1979,6 +2053,12 @@ private fun AddTextField(
                 }
                 .keptFocus(tag)
                 .onPreviewKeyEvent { event ->
+                    // Tab and Shift+Tab leave a field of several lines as they leave one of a single line, rather than
+                    // typing a tab in it.
+                    if (maxLines != 1 && event.key == Key.Tab && !event.isAltPressed && !event.isCtrlPressed && !event.isMetaPressed) {
+                        if (event.type == KeyEventType.KeyDown) focusManager.moveFocus(if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next)
+                        return@onPreviewKeyEvent true
+                    }
                     val action = submit ?: return@onPreviewKeyEvent false
                     val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
                     if (!enter || event.isShiftPressed || event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onPreviewKeyEvent false
@@ -2199,6 +2279,7 @@ private fun AddPicker(state: DeliveriesState, addition: ParcelAddition, form: Ad
         onDismiss = close,
         paneTitle = localized("add.carrier"), id = "addCarrier",
         detents = listOf(SheetDetent.Large),
+        onClosed = actions.lineFocus::request,
         // A plain `.sheet` with `.formOnPad()`: one detent, so no drag indicator, on the iPhone as on the iPad.
         grabber = false,
     ) {

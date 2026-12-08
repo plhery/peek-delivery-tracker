@@ -75,6 +75,17 @@ const HYPHENATED_INPUTS = [
   'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP', '１２３４-ab12',
   `1-${'2'.repeat(63)}`,
 ];
+// Synthetic typing slips that the scraper's normalizeTrackingNumber repairs: a number pasted twice (but not one character
+// repeated, nor a checked barcode whose halves repeat), a letter O typed for a zero and a zero for a letter O in the
+// shapes it names, and the near misses it leaves as typed.
+const TYPED_SLIPS = [
+  'AB1234567890AB1234567890', 'ab12 3456 7890 ab12-3456-7890', 'AAAAAAAAAAAAAAAAAAAA', '00728838220072883822',
+  'JDO10123456789012345', 'JJDO10123456789012345J', 'JRTO1234567890MM', 'JRT12345O7890MM', 'GFUSO1234567890123',
+  'GFCAO1234567890123', 'ADOBC123456789012', 'AD0BC12345678901O', 'JSEA01234567890YQ', 'JSEAB12345O7890YQ',
+  'WNBAA12345O7890YQ', 'BR1234567890O2A', 'R0123456785AT', 'P0123456785AT', 'RAO23456782IR', 'RAO23456789IR',
+  'RAO23456782IRRAO23456782IR',
+];
+const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS];
 // A carrier's name as the scraper looks it up: accents fold to their letter, and letters of every script and digits
 // stay, but for Latin letters outside a–z.
 const nameKey = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
@@ -120,7 +131,7 @@ function carrierNames() {
   };
 }
 
-// What the scraper's carrierTrackingNumber gives for them under every carrier of the catalog: the number each input
+// What the scraper's carrierTrackingNumber gives for these inputs under every carrier of the catalog: the number each input
 // normalizes to, and the carriers that keep another, which the iPhone's and Android's ports replay. Also the NextSLS
 // forwarders, which the ports read here: the carriers that keep a reference with an underscore, as only a NextSLS
 // tracker's does, so the list follows the scraper's at each adoption.
@@ -128,7 +139,7 @@ function carrierNumberVectors() {
   const carriers = Object.keys(contract['x-carriers']).sort();
   const kept = {};
   for (const carrier of carriers) {
-    const own = Object.fromEntries(HYPHENATED_INPUTS.flatMap((input) => {
+    const own = Object.fromEntries(NUMBER_INPUTS.flatMap((input) => {
       const number = carrierTrackingNumber(input, carrier);
       return number === normalizeTrackingNumber(input) ? [] : [[input, number]];
     }));
@@ -136,7 +147,7 @@ function carrierNumberVectors() {
   }
   return {
     nextSls: carriers.filter((carrier) => carrierTrackingNumber('ab_12-3', carrier) === 'AB_12-3'),
-    normalized: Object.fromEntries(HYPHENATED_INPUTS.map((input) => [input, normalizeTrackingNumber(input)])),
+    normalized: Object.fromEntries(NUMBER_INPUTS.map((input) => [input, normalizeTrackingNumber(input)])),
     kept,
   };
 }

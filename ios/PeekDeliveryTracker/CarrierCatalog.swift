@@ -2046,8 +2046,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// line, JXC, two letters, ten digits and YQ, is the letter I or O; a 0 typed for the second letter
     /// of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O; and JTDE and thirteen
     /// digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that run typed
-    /// twice, read with one zero fewer when that holds its check digit.
+    /// twice, read with one zero fewer when that holds its check digit. A number of ten characters or more
+    /// pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
+    /// (`hasCheckedShape`). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1
+    /// and sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One
+    /// AD0 number, a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX
+    /// Brazil BR number; a zero typed for a JS Express waybill's second letter reads as the letter O. In the
+    /// S10 shape, a letter O among the nine digits is a zero, and a zero typed for the second letter, any first
+    /// letter but P, is the letter O, each when the nine digits then hold their check digit.
     static func normalize(_ raw: String) -> String {
+        // A check that normalizes the number it is given reads it whole while a checked shape is sought.
+        if isCheckingShape { return normalized(raw) }
         let key = raw as NSString
         if let known = normalizedNumbers.object(forKey: key) { return known as String }
         let value = normalized(raw)
@@ -2070,7 +2079,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             range: NSRange(value.startIndex..., in: value),
             withTemplate: ""
         )
-        let compact = matches(typed, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(typed.dropLast(2)) + "YQ" : typed
+        let read = pastedTwice(typed) ?? typed
+        let compact = matches(read, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(read.dropLast(2)) + "YQ" : read
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
         // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
@@ -2078,7 +2088,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
         // MRW's receipts print a slash after the office's five digits, "01234/A567890".
         if matches(compact, pattern: "^\\d{5}/(?:\\d{7}|[A-Z]\\d{6})$") { return compact.replacingOccurrences(of: "/", with: "") }
+        if matches(compact, pattern: "^J?JDO1[0-9]{16}J?$"), let piece = compact.range(of: "JDO") {
+            let letter = compact.index(piece.lowerBound, offsetBy: 2)
+            return String(compact[..<letter]) + "0" + String(compact[compact.index(after: letter)...])
+        }
         if matches(compact, pattern: "^JD000030[0-9]{18}$") { return "J" + compact }
+        if matches(compact, pattern: "^JRTO[0-9]{10}MM$") { return "JRT" + compact.dropFirst(4) }
+        if matches(compact, pattern: "^JRT[0-9O]{10}MM$") {
+            let digits = compact.dropFirst(3).prefix(10)
+            if digits.contains("O") { return "JRT" + digits.replacingOccurrences(of: "O", with: "0") + "MM" }
+        }
+        if matches(compact, pattern: "^GF(?:US|CA)O[0-9]{13}$") { return String(compact.prefix(4)) + "0" + compact.dropFirst(5) }
         if matches(compact, pattern: "^OMG0[0-9]{13}$") { return "OMGO" + compact.dropFirst(4) }
         if matches(compact, pattern: "^AMTS[0-9O]{9}(FS)?$") {
             let digits = compact.dropFirst(4).prefix(9)
@@ -2095,6 +2115,25 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let waybill = String(compact.dropLast())
             if hasLuhnCheckDigitInDigits(waybill) { return waybill }
         }
+        if matches(compact, pattern: "^AD[0O][0-9B-DF-HJ-NP-TV-XZO]{14}$"), compact.dropFirst(2).contains("O") {
+            return "AD" + compact.dropFirst(2).replacingOccurrences(of: "O", with: "0")
+        }
+        if matches(compact, pattern: "^JSE[A-Z][A-Z0][0-9O]{10}YQ$") {
+            let line = compact[compact.index(compact.startIndex, offsetBy: 4)]
+            let digits = compact.dropFirst(5).prefix(10)
+            if line == "0" || digits.contains("O") {
+                let letter = line == "0" ? "O" : String(line)
+                return String(compact.prefix(4)) + letter + digits.replacingOccurrences(of: "O", with: "0") + "YQ"
+            }
+        }
+        if matches(compact, pattern: "^WNB[A-Z]{2}[0-9O]{10}YQ$") {
+            let digits = compact.dropFirst(5).prefix(10)
+            if digits.contains("O") { return String(compact.prefix(5)) + digits.replacingOccurrences(of: "O", with: "0") + "YQ" }
+        }
+        if matches(compact, pattern: "^BR[0-9O]{12}[0-9A-Z]$") {
+            let digits = compact.dropFirst(2).prefix(12)
+            if digits.contains("O") { return "BR" + digits.replacingOccurrences(of: "O", with: "0") + String(compact.suffix(1)) }
+        }
         if matches(compact, pattern: "^JXC[A-Z][01][0-9]{10}YQ$") {
             let line = compact[compact.index(compact.startIndex, offsetBy: 4)] == "1" ? "I" : "O"
             return String(compact.prefix(4)) + line + String(compact.dropFirst(5))
@@ -2106,7 +2145,53 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let waybill = String(compact.prefix(6)) + String(compact.dropFirst(7))
             if isValidJAndTGermanyNumber(waybill) { return waybill }
         }
-        return compact
+        if matches(compact, pattern: "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$"), hasS10CheckDigit(compact.dropFirst(2).prefix(9)) {
+            return String(compact.prefix(1)) + "O" + String(compact.dropFirst(2))
+        }
+        guard matches(compact, pattern: "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") else { return compact }
+        let serial = compact.dropFirst(2).prefix(9)
+        guard serial.contains("O") else { return compact }
+        let digits = serial.replacingOccurrences(of: "O", with: "0")
+        guard hasS10CheckDigit(digits[...]) else { return compact }
+        return String(compact.prefix(2)) + digits + String(compact.suffix(2))
+    }
+
+    /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice in a row,
+    /// not one character repeated, and no checked shape takes it whole.
+    private static func pastedTwice(_ typed: String) -> String? {
+        let characters = Array(typed)
+        guard characters.count % 2 == 0, (20...80).contains(characters.count),
+              matches(typed, pattern: "^[A-Z0-9]+$") else { return nil }
+        let once = characters[..<(characters.count / 2)]
+        guard characters[(characters.count / 2)...].elementsEqual(once),
+              once.contains(where: { $0 != once.first }) else { return nil }
+        return hasCheckedShape(typed) ? nil : String(once)
+    }
+
+    /// The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only
+    /// its check digit backs: the bundled catalog's, as the shared engine reads its own.
+    private static let checkedShapeRules: [CarrierDefinition.DetectionRule] = bundledDefinitions(in: .main).values
+        .flatMap { definition in
+            definition.detectionRules.filter { $0.checksum != nil && !matches($0.pattern, pattern: bareDigitsRule) }
+        }
+
+    private static let checkingShapeKey = "CarrierCatalog.checkingShape"
+
+    private static var isCheckingShape: Bool { Thread.current.threadDictionary[checkingShapeKey] != nil }
+
+    /// A rule with its own shape and a check digit that holds takes `number` whole, as a USPS barcode whose
+    /// halves repeat. A check that normalizes the number it is given (USPS's, the S10's) reads it whole
+    /// meanwhile (`hasCheckedShape` in the shared engine).
+    private static func hasCheckedShape(_ number: String) -> Bool {
+        if isCheckingShape { return true }
+        let thread = Thread.current.threadDictionary
+        thread[checkingShapeKey] = true
+        defer { thread[checkingShapeKey] = nil }
+        return checkedShapeRules.contains { rule in
+            guard let checksum = rule.checksum, matches(number, pattern: rule.pattern) else { return false }
+            if let rawPattern = rule.rawPattern, !matches(number, pattern: rawPattern) { return false }
+            return checksumPasses(checksum, number) == true
+        }
     }
 
     /// The forwarders tracked on the NextSLS platform, whose trackers match a client's reference whole, hyphens

@@ -1715,11 +1715,19 @@ class CarrierCatalog private constructor(
          * letter of a Juxi Express waybill's line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0
          * typed for the second letter of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O;
          * and JTDE and thirteen digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that
-         * run typed twice, read with one zero fewer when that holds its check digit. */
+         * run typed twice, read with one zero fewer when that holds its check digit. A number of ten characters or
+         * more pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
+         * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
+         * sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One AD0 number,
+         * a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX Brazil BR number;
+         * a zero typed for a JS Express waybill's second letter reads as the letter O. In the S10 shape, a letter O
+         * among the nine digits is a zero, and a zero typed for the second letter, any first letter but P, is the
+         * letter O, each when the nine digits then hold their check digit. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
-            val compact = if (matches(typed, "^[A-Z]{5}[0-9O]{10}QY$")) typed.dropLast(2) + "YQ" else typed
+            val read = pastedTwice(typed) ?: typed
+            val compact = if (matches(read, "^[A-Z]{5}[0-9O]{10}QY$")) read.dropLast(2) + "YQ" else read
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
             // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
@@ -1727,7 +1735,16 @@ class CarrierCatalog private constructor(
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
             // MRW's receipts print a slash after the office's five digits, "01234/A567890".
             if (matches(compact, "^\\d{5}/(?:\\d{7}|[A-Z]\\d{6})$")) return compact.replace("/", "")
+            if (matches(compact, "^J?JDO1[0-9]{16}J?$")) {
+                val letter = compact.indexOf("JDO") + 2
+                return compact.substring(0, letter) + "0" + compact.substring(letter + 1)
+            }
             if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
+            if (matches(compact, "^JRTO[0-9]{10}MM$")) return "JRT" + compact.substring(4)
+            if (matches(compact, "^JRT[0-9O]{10}MM$") && 'O' in compact.substring(3, 13)) {
+                return "JRT" + compact.substring(3, 13).replace('O', '0') + "MM"
+            }
+            if (matches(compact, "^GF(?:US|CA)O[0-9]{13}$")) return compact.substring(0, 4) + "0" + compact.substring(5)
             if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)
             if (matches(compact, "^AMTS[0-9O]{9}(FS)?$") && (compact.length == 13 || 'O' in compact.substring(4, 13))) {
                 return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"
@@ -1739,6 +1756,22 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^STRCA[0-9]{13}S$") && hasLuhnCheckDigitInDigits(compact.dropLast(1))) {
                 return compact.dropLast(1)
             }
+            if (matches(compact, "^AD[0O][0-9B-DF-HJ-NP-TV-XZO]{14}$") && 'O' in compact.substring(2)) {
+                return "AD" + compact.substring(2).replace('O', '0')
+            }
+            if (matches(compact, "^JSE[A-Z][A-Z0][0-9O]{10}YQ$")) {
+                val line = compact[4]
+                val digits = compact.substring(5, 15)
+                if (line == '0' || 'O' in digits) {
+                    return compact.substring(0, 4) + (if (line == '0') 'O' else line) + digits.replace('O', '0') + "YQ"
+                }
+            }
+            if (matches(compact, "^WNB[A-Z]{2}[0-9O]{10}YQ$") && 'O' in compact.substring(5, 15)) {
+                return compact.substring(0, 5) + compact.substring(5, 15).replace('O', '0') + "YQ"
+            }
+            if (matches(compact, "^BR[0-9O]{12}[0-9A-Z]$") && 'O' in compact.substring(2, 14)) {
+                return "BR" + compact.substring(2, 14).replace('O', '0') + compact.last()
+            }
             if (matches(compact, "^JXC[A-Z][01][0-9]{10}YQ$")) {
                 return compact.substring(0, 4) + (if (compact[4] == '1') "I" else "O") + compact.substring(5)
             }
@@ -1747,7 +1780,47 @@ class CarrierCatalog private constructor(
                 val waybill = compact.substring(0, 6) + compact.substring(7)
                 if (isValidJAndTGermanyNumber(waybill)) return waybill
             }
-            return compact
+            if (matches(compact, "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$") && hasS10CheckDigit(compact.substring(2, 11))) {
+                return compact.substring(0, 1) + "O" + compact.substring(2)
+            }
+            if (!matches(compact, "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") || 'O' !in compact.substring(2, 11)) return compact
+            val digits = compact.substring(2, 11).replace('O', '0')
+            return if (hasS10CheckDigit(digits)) compact.substring(0, 2) + digits + compact.substring(11) else compact
+        }
+
+        /** The number once, when [typed] is a number of ten to forty capitals and digits pasted twice in a row, not
+         * one character repeated, and no checked shape takes it whole. */
+        private fun pastedTwice(typed: String): String? {
+            if (typed.length % 2 != 0 || typed.length !in 20..80 || !matches(typed, "^[A-Z0-9]+$")) return null
+            val once = typed.substring(0, typed.length / 2)
+            if (typed.substring(typed.length / 2) != once || once.all { it == once[0] }) return null
+            return if (hasCheckedShape(typed)) null else once
+        }
+
+        /** The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only its
+         * check digit backs: the bundled catalog's, as the shared engine reads its own. */
+        private val checkedShapeRules: List<CarrierDefinition.DetectionRule> by lazy {
+            bundledDefinitions().values.flatMap { definition ->
+                definition.detectionRules.filter { it.checksum != null && !matches(it.pattern, BARE_DIGITS_RULE) }
+            }
+        }
+
+        private val checkingShape = ThreadLocal.withInitial { false }
+
+        /** A rule with its own shape and a check digit that holds takes [number] whole, as a USPS barcode whose halves
+         * repeat. A check that normalizes the number it is given (USPS's, the S10's) reads it whole meanwhile
+         * (`hasCheckedShape` in the shared engine). */
+        private fun hasCheckedShape(number: String): Boolean {
+            if (checkingShape.get()) return true
+            checkingShape.set(true)
+            try {
+                return checkedShapeRules.any { rule ->
+                    matches(number, rule.pattern) && rule.rawPattern.let { it == null || matches(number, it) } &&
+                        checksumPasses(rule.checksum ?: return@any false, number) == true
+                }
+            } finally {
+                checkingShape.set(false)
+            }
         }
 
         /** CarrierNumbers.json's forwarders: the rest of the file is the tests'. */

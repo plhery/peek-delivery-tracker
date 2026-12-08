@@ -152,11 +152,25 @@ function carrierNumberVectors() {
   };
 }
 
+// Synthetic inputs the scraper's tests lack, replayed with theirs: links whose query or fragment has an escape that
+// does not decode (a lone %, %ZZ, a byte that is not UTF-8), which name nothing when a rule reads that part.
+const APP_PARSE_INPUTS = [
+  'https://www.tnt.com/track?cons=12345678&searchType=CON&source=50%',
+  'https://www.tnt.com/track?cons=12345678&searchType=CON&source=%ZZ',
+  'https://www.tnt.com/track?cons=12345678&searchType=CON&source=%E9',
+  'https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation?TrackID=H1234567890123456#%E9',
+  'https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation#H1234567890123456&x=%',
+  'https://www.royalmail.com/track-your-item?x=%ZZ#/tracking-results/ZZ123456785GB',
+  'https://www.royalmail.com/track-your-item?trackNumber=ZZ123456785GB#%',
+  'https://auspost.com.au/mypost/track#/search?lang=en&id=33ZZZ0000001&q=100%',
+];
+
 // What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by
-// scripts/parse-golden.mjs), which the iPhone's and Android's readers replay. An input listed in shared/parse-gaps.json
-// carries its group: the apps do not read it as the web does yet.
+// scripts/parse-golden.mjs) and of the app's own above, which the iPhone's and Android's readers replay. An input listed
+// in shared/parse-gaps.json carries its group: the apps do not read it as the web does yet.
 function parseGolden() {
-  const inputs = JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-inputs.json'), 'utf8'));
+  const recorded = JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-inputs.json'), 'utf8'));
+  const inputs = [...recorded, ...APP_PARSE_INPUTS.filter((input) => !recorded.includes(input))];
   const gaps = new Map(Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-gaps.json'), 'utf8')))
     .flatMap(([group, listed]) => listed.map((input) => [input, group])));
   const unknown = [...gaps.keys()].filter((input) => !inputs.includes(input));

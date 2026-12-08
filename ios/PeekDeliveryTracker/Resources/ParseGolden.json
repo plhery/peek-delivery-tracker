@@ -2288,5 +2288,13 @@
 {"input":"tracking: ab1.email-examplebrand.com","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
 {"input":"trackingJRT0000000001MM","trackingNumber":"JRT0000000001MM","carrier":"jrt","confidence":"high","candidates":["jrt"],"source":"text"},
 {"input":"zz 1234567","trackingNumber":"zz 1234567","carrier":"unknown","confidence":"low","candidates":["rl-carriers"],"source":"number"},
-{"input":"运单2026年11月12日发出 运单号：781234567890123","trackingNumber":"781234567890123","carrier":"unknown","confidence":"low","candidates":["brt","yunda","ozon-logistics"],"source":"text"}
+{"input":"运单2026年11月12日发出 运单号：781234567890123","trackingNumber":"781234567890123","carrier":"unknown","confidence":"low","candidates":["brt","yunda","ozon-logistics"],"source":"text"},
+{"input":"https://www.tnt.com/track?cons=12345678&searchType=CON&source=50%","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
+{"input":"https://www.tnt.com/track?cons=12345678&searchType=CON&source=%ZZ","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
+{"input":"https://www.tnt.com/track?cons=12345678&searchType=CON&source=%E9","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
+{"input":"https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation?TrackID=H1234567890123456#%E9","trackingNumber":"H1234567890123456","carrier":"hermes-de","confidence":"high","candidates":["hermes-de"],"source":"text"},
+{"input":"https://www.myhermes.de/empfangen/sendungsverfolgung/sendungsinformation#H1234567890123456&x=%","trackingNumber":"H1234567890123456","carrier":"hermes-de","confidence":"high","candidates":["hermes-de"],"source":"text"},
+{"input":"https://www.royalmail.com/track-your-item?x=%ZZ#/tracking-results/ZZ123456785GB","trackingNumber":"ZZ123456785GB","carrier":"royal-mail","confidence":"high","candidates":["royal-mail"],"source":"link"},
+{"input":"https://www.royalmail.com/track-your-item?trackNumber=ZZ123456785GB#%","trackingNumber":"ZZ123456785GB","carrier":"royal-mail","confidence":"high","candidates":["royal-mail"],"source":"text"},
+{"input":"https://auspost.com.au/mypost/track#/search?lang=en&id=33ZZZ0000001&q=100%","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"}
 ]

@@ -1355,10 +1355,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The number one link names, by its host's link rules or else by the candidates it holds, as the shared engine reads
     /// it (`linkMatch`). A link that carries the address it leads to in a query value, as a click redirect does
     /// (`/gp/r.html?…&U=<address>&H=<hash>`), is read through that address: its other values are the redirect's own
-    /// hashes and ids, which no carrier issued, and the text read after the links skips them too.
+    /// hashes and ids, which no carrier issued, and the text read after the links skips them too. A link whose query or
+    /// fragment doesn't decode names nothing once a rule reads that part, as the shared engine's `decodeURIComponent` throws.
     private func linkMatch(_ cleaned: String, setAside: inout Set<String>, hops: Int = 0) -> TrackingInputMatch? {
+        try? readLink(cleaned, setAside: &setAside, hops: hops)
+    }
+
+    private func readLink(_ cleaned: String, setAside: inout Set<String>, hops: Int) throws -> TrackingInputMatch? {
         guard let components = URLComponents(string: cleaned),
               let host = components.host?.lowercased() else { return nil }
+        let printed = PrintedParts(cleaned)
         let hostRules = linkRules(forHost: host)
         // The paths are matched as the link prints them, percent escapes and all.
         let path = components.percentEncodedPath
@@ -1376,15 +1382,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             return left.offset < right.offset
         }.map(\.element)
         for firstMatch in rules {
-            guard let number = numberFromRule(components, carrier: firstMatch.carrier, rule: firstMatch.rule) else { continue }
+            guard let number = try numberFromRule(components, printed: printed, carrier: firstMatch.carrier, rule: firstMatch.rule)
+            else { continue }
             // A link no carrier owns, an aggregator's or the DPD group site's for a country no network here serves, leaves
             // its number to the number's own detection.
             if firstMatch.carrier == .unknown { return makeMatch(number, source: .link) }
             let detected = detect(number)
             // Only a rule that reads this link can name its carrier: GETOnline's page is SkyNet's under one member id and
             // DPEX's under another.
-            let suggested = rules.filter {
-                detected.candidates.contains($0.carrier) && numberFromRule(components, carrier: $0.carrier, rule: $0.rule) != nil
+            let suggested = try rules.filter {
+                try detected.candidates.contains($0.carrier)
+                    && numberFromRule(components, printed: printed, carrier: $0.carrier, rule: $0.rule) != nil
             }
             let suggestedCarriers = Set(suggested.map(\.carrier))
             // A group-wide link leaves a shared number to detection, as when its number prefers another network with links
@@ -1428,12 +1436,34 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if let match = linkMatch(Self.trimmedLink(address), setAside: &setAside, hops: hops + 1) { return match }
         }
         for value in values where !isAddress(value) { _ = recognizedNumber(in: value, link: true, setAside: &setAside, aside: true) }
-        // The redirect's path is still read.
+        // The redirect's path is still read, and its fragment as printed.
         let origin = "\(components.scheme ?? "https")://\(host)\(components.port.map { ":\($0)" } ?? "")"
-        let address = origin + components.percentEncodedPath + (components.percentEncodedFragment.map { "#" + $0 } ?? "")
-        guard let decoded = address.removingPercentEncoding else { return nil }
+        guard let address = (origin + components.percentEncodedPath).removingPercentEncoding,
+              let fragment = printed.fragment else { return nil }
+        let decoded = address + (fragment.isEmpty ? "" : "#" + fragment)
         return recognizedNumber(in: decoded, link: true, setAside: &setAside).map { makeMatch($0, source: .link) }
     }
+
+    /// A link's query and fragment as it prints them, as `url.search` and `url.hash` give them to the shared engine, each
+    /// decoded as `decodeURIComponent` decodes it: nil when an escape doesn't decode (a lone `%`, `%ZZ`, bytes that are
+    /// not UTF-8). URLComponents encodes a component with a stray `%` again, so its getters decode what the web can't.
+    private struct PrintedParts {
+        let query: String?
+        let fragment: String?
+
+        init(_ link: String) {
+            // The URL parser drops tabs and line breaks.
+            let printed = String(link.unicodeScalars.filter { !["\t", "\n", "\r"].contains($0) })
+            let hash = printed.firstIndex(of: "#")
+            let beforeHash = hash.map { printed[..<$0] } ?? printed[...]
+            let question = beforeHash.firstIndex(of: "?")
+            query = String(question.map { beforeHash[beforeHash.index(after: $0)...] } ?? "").removingPercentEncoding
+            fragment = String(hash.map { printed[printed.index(after: $0)...] } ?? "").removingPercentEncoding
+        }
+    }
+
+    /// A query or fragment a rule reads that doesn't decode: the link names nothing, as when `decodeURIComponent` throws.
+    private struct BrokenEscape: Error {}
 
     /// The link rules naming the host or a domain it belongs to, in the shared engine's order (`linkRulesForHost`): the
     /// carriers in the order of `linkCarriers` in Reading.json, each with its rules in its own order.
@@ -1464,17 +1494,26 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     /// The number a link rule reads in a link, as the shared engine reads it (`numberFromRule`): a named query value, or
-    /// what its patterns capture in the query, the path as printed or the fragment.
-    private func numberFromRule(_ url: URLComponents, carrier: CarrierID, rule: CarrierDefinition.LinkRule) -> String? {
+    /// what its patterns capture in the query, the path as printed or the fragment. A query or fragment that doesn't decode
+    /// throws `BrokenEscape` once a pattern reads it, whatever the other parts hold.
+    private func numberFromRule(
+        _ url: URLComponents, printed: PrintedParts, carrier: CarrierID, rule: CarrierDefinition.LinkRule
+    ) throws -> String? {
         let fromQuery = rule.params.flatMap { names in
             url.queryItems?.first { item in
                 names.contains { $0.caseInsensitiveCompare(item.name) == .orderedSame }
                     && item.value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
             }?.value
         }
-        let fromBareQuery = rule.query.flatMap { Self.capture(url.query ?? "", pattern: $0, caseInsensitive: true) }
+        let fromBareQuery = try rule.query.flatMap { pattern -> String? in
+            guard let query = printed.query else { throw BrokenEscape() }
+            return Self.capture(query, pattern: pattern, caseInsensitive: true)
+        }
         let fromPath = rule.path.flatMap { Self.capture(url.percentEncodedPath, pattern: $0, caseInsensitive: true) }
-        let fromFragment = rule.fragment.flatMap { Self.capture(url.fragment ?? "", pattern: $0, caseInsensitive: true) }
+        let fromFragment = try rule.fragment.flatMap { pattern -> String? in
+            guard let fragment = printed.fragment else { throw BrokenEscape() }
+            return Self.capture(fragment, pattern: pattern, caseInsensitive: true)
+        }
         let candidate = cleanLinkTrackingNumber(fromQuery ?? fromBareQuery ?? fromPath ?? fromFragment ?? "", carrier: carrier)
         return valid(candidate) ? candidate : nil
     }

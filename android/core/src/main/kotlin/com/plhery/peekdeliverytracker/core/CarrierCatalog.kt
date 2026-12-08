@@ -794,11 +794,19 @@ class CarrierCatalog private constructor(
      * it (`linkMatch`). A link that carries the address it leads to in a query value, as a click redirect does
      * (`/gp/r.html?…&U=<address>&H=<hash>`), is read through that address, a redirect's own and one that address carries
      * in turn: its other values are the redirect's own hashes and ids, which no carrier issued, and the text read after
-     * the links skips them too.
+     * the links skips them too. A link whose query or fragment doesn't decode names nothing once a rule reads that part,
+     * as the shared engine's `decodeURIComponent` throws.
      */
-    private fun linkMatch(cleaned: String, setAside: MutableSet<String>, hops: Int = 0): TrackingInputMatch? {
+    private fun linkMatch(cleaned: String, setAside: MutableSet<String>, hops: Int = 0): TrackingInputMatch? = try {
+        readLink(cleaned, setAside, hops)
+    } catch (_: BrokenEscape) {
+        null
+    }
+
+    private fun readLink(cleaned: String, setAside: MutableSet<String>, hops: Int): TrackingInputMatch? {
         val components = UrlComponents.parse(cleaned) ?: return null
         val host = components.host?.lowercase() ?: return null
+        val printed = PrintedParts(cleaned)
         val hostRules = linkRulesForHost(host)
         // The paths are matched as the link prints them, percent escapes and all.
         val path = components.percentEncodedPath
@@ -810,14 +818,16 @@ class CarrierCatalog private constructor(
                 .thenByDescending { it.second.pathPattern != null })
         for (firstMatch in rules) {
             val (firstCarrier, firstRule) = firstMatch
-            val number = numberFromRule(components, firstCarrier, firstRule) ?: continue
+            val number = numberFromRule(components, printed, firstCarrier, firstRule) ?: continue
             // A link no carrier owns, an aggregator's or the DPD group site's for a country no network here serves,
             // leaves its number to the number's own detection.
             if (firstCarrier == CarrierId.Unknown) return makeMatch(number, TrackingInputMatch.Source.Link)
             val detected = detect(number)
             // Only a rule that reads this link can name its carrier: GETOnline's page is SkyNet's under one member id
             // and DPEX's under another.
-            val suggested = rules.filter { it.first in detected.candidates && numberFromRule(components, it.first, it.second) != null }
+            val suggested = rules.filter {
+                it.first in detected.candidates && numberFromRule(components, printed, it.first, it.second) != null
+            }
             val suggestedCarriers = suggested.map { it.first }.toSet()
             // A group-wide link leaves a shared number to detection, as when its number prefers another network with
             // links of its own on this host. When that network is the only one of the number's carriers with links here,
@@ -863,12 +873,36 @@ class CarrierCatalog private constructor(
             for (address in carried) linkMatch(trimmedLink(address), setAside, hops + 1)?.let { return it }
         }
         for (value in values) if (!isAddress(value)) recognizedNumber(value, link = true, setAside = setAside, aside = true)
-        // The redirect's path is still read.
+        // The redirect's path is still read, and its fragment as printed.
         val address = "${components.scheme ?: "https"}://$host${components.portString?.let { ":$it" } ?: ""}" +
-            components.percentEncodedPath + (components.percentEncodedFragment?.let { "#$it" } ?: "")
-        return recognizedNumber(address.removingPercentEncoding() ?: return null, link = true, setAside = setAside)
-            ?.let { makeMatch(it, TrackingInputMatch.Source.Link) }
+            components.percentEncodedPath
+        val fragment = printed.fragment ?: return null
+        val decoded = (address.removingPercentEncoding() ?: return null) + (if (fragment.isEmpty()) "" else "#$fragment")
+        return recognizedNumber(decoded, link = true, setAside = setAside)?.let { makeMatch(it, TrackingInputMatch.Source.Link) }
     }
+
+    /**
+     * A link's query and fragment as it prints them, as `url.search` and `url.hash` give them to the shared engine, each
+     * decoded as `decodeURIComponent` decodes it: null when an escape doesn't decode (a lone `%`, `%ZZ`, bytes that are
+     * not UTF-8). UrlComponents encodes a component with a stray `%` again, so its getters decode what the web can't.
+     */
+    private class PrintedParts(link: String) {
+        val query: String?
+        val fragment: String?
+
+        init {
+            // The URL parser drops tabs and line breaks.
+            val printed = link.filterNot { it == '\t' || it == '\n' || it == '\r' }
+            val hash = printed.indexOf('#')
+            val beforeHash = if (hash < 0) printed else printed.substring(0, hash)
+            val question = beforeHash.indexOf('?')
+            query = (if (question < 0) "" else beforeHash.substring(question + 1)).removingPercentEncoding()
+            fragment = (if (hash < 0) "" else printed.substring(hash + 1)).removingPercentEncoding()
+        }
+    }
+
+    /** A query or fragment a rule reads that doesn't decode: the link names nothing, as when `decodeURIComponent` throws. */
+    private class BrokenEscape : RuntimeException()
 
     /**
      * The link rules naming the host or a domain it belongs to, in the shared engine's order (`linkRulesForHost`): the
@@ -893,17 +927,18 @@ class CarrierCatalog private constructor(
 
     /**
      * The number a link rule reads in a link, as the shared engine reads it (`numberFromRule`): a named query value, or
-     * what its patterns capture in the query, the path as printed or the fragment.
+     * what its patterns capture in the query, the path as printed or the fragment. A query or fragment that doesn't
+     * decode throws [BrokenEscape] once a pattern reads it, whatever the other parts hold.
      */
-    private fun numberFromRule(url: UrlComponents, carrier: CarrierId, rule: CarrierDefinition.LinkRule): String? {
+    private fun numberFromRule(url: UrlComponents, printed: PrintedParts, carrier: CarrierId, rule: CarrierDefinition.LinkRule): String? {
         val fromQuery = rule.params?.let { names ->
             url.queryItems?.firstOrNull { item ->
                 names.any { it.equalsFoldingCase(item.name) } && !item.value?.trimmingWhitespacesAndNewlines().isNullOrEmpty()
             }?.value
         }
-        val fromBareQuery = rule.query?.let { capture(url.query ?: "", it, caseInsensitive = true) }
+        val fromBareQuery = rule.query?.let { capture(printed.query ?: throw BrokenEscape(), it, caseInsensitive = true) }
         val fromPath = rule.path?.let { capture(url.percentEncodedPath, it, caseInsensitive = true) }
-        val fromFragment = rule.fragment?.let { capture(url.fragment ?: "", it, caseInsensitive = true) }
+        val fromFragment = rule.fragment?.let { capture(printed.fragment ?: throw BrokenEscape(), it, caseInsensitive = true) }
         val candidate = cleanLinkTrackingNumber(fromQuery ?: fromBareQuery ?: fromPath ?: fromFragment ?: "", carrier)
         return candidate.takeIf { valid(it) }
     }

@@ -1,7 +1,7 @@
 import { useRef, useSyncExternalStore, type CSSProperties } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
 import { ParcelIllustration } from '../../components/Icon';
-import { PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from '../../components/PeekAi';
+import { PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from '../../components/PeekAiParts';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';
 import { useI18n } from '../../i18n';

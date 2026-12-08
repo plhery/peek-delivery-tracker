@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { assistantsPath } from '../../assistants/paths';
 import { Icon } from '../../components/Icon';
-import { PeekAiSparkle } from '../../components/PeekAi';
+import { PeekAiSparkle } from '../../components/PeekAiParts';
 import { PeekMark } from '../../components/PeekMark';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';

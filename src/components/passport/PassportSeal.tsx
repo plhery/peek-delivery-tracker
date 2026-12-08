@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { STAMP_GLYPHS, type StampDefinition } from '../../lib/passport';
+import type { StampDefinition } from '../../lib/passport';
+import { STAMP_GLYPHS } from '../../lib/passportGlyphs';
 
 /**
  * A paper seal: the stamp's glyph, or its numeral, in a die-cut frame of its tone. An earned one carries a postmark,

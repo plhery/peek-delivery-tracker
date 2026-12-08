@@ -1,6 +1,4 @@
-import { carrierTrackingNumber, detectCarrier, normalizeTrackingNumber } from '../lib/carriers';
-import { storedPostcodeCountry } from '../lib/postcodeCountry';
-import { timeZoneRegion } from '../lib/postcodeExample';
+import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';
@@ -573,6 +571,10 @@ export function createApiRepo(
     },
 
     async add(input: NewParcelInput): Promise<ParcelWithEvents> {
+      // The carrier catalog comes with the field, which has loaded it by the time a parcel is added: the page starts without it.
+      const [{ carrierTrackingNumber, detectCarrier, normalizeTrackingNumber }, { timeZoneRegion }] = await Promise.all([
+        import('../lib/carriers'), import('../lib/postcodeExample'),
+      ]);
       const carrier = input.carrier ?? detectCarrier(normalizeTrackingNumber(input.trackingNumber));
       const body: ApiCreatePackageRequest = {
         // A Tiui folio and a JRS Express reference keep their hyphens, which their trackers need.

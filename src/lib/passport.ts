@@ -21,7 +21,7 @@ export type StampKey = typeof passportData.stamps[number]['key'];
 export interface StampDefinition { key: StampKey; tone: StampTone; glyph?: string; numeral?: string; total: number }
 /** Every stamp in page order: the reachable ones first, so a new passport's next three are within reach. */
 export const STAMPS = passportData.stamps as StampDefinition[];
-export const STAMP_GLYPHS: Record<string, string> = passportData.glyphs;
+export { STAMP_GLYPHS } from './passportGlyphs';
 const countryTable = passportData.countries as unknown as Record<string, [Continent, StampTone, number]>;
 /** A country's continent, which gives its stamp's outline, and its ink and tilt: fixed per code, so a stamp never changes colour or jumps. */
 export function countryInk(code: string): { continent: Continent; tone: StampTone; tilt: number } {

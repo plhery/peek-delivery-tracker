@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { FriendsError } from './friends';
+import { FriendsError } from './friendsError';
 import { isInvitationCode, isInvitationPreviewId, shortInvitationPreviewId } from './invitationLinkFormat';
 
 const tokenPattern = /^[a-f0-9]{32}$/;

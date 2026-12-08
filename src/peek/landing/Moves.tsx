@@ -1,7 +1,7 @@
 import { Suspense, useRef, type CSSProperties, type RefObject } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
-import { PeekAiPhrase, PeekAiSparkle } from '../../components/PeekAi';
+import { PeekAiPhrase, PeekAiSparkle } from '../../components/PeekAiParts';
 import { PeekMark } from '../../components/PeekMark';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { useI18n } from '../../i18n';

@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "trovato nel testo.",
   "add.linkSync": "Gli aggiornamenti automatici per {{carrier}} non sono ancora disponibili. Apri il link di tracciamento per le ultime informazioni.",
   "add.notFound": "Nessun numero di tracciamento trovato. Incolla il numero o un link di tracciamento.",
+  "add.unrecognized": "Peek non riconosce questo numero. Puoi aggiungerlo comunque o scegliere il suo corriere.",
   "add.openExisting": "Apri il pacco esistente",
   "add.optional": "Facoltativo",
   "add.paste": "Incolla",

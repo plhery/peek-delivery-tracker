@@ -15,8 +15,8 @@ import {
   isPickupCode,
   normalizeTrackingNumber,
   notTrackingNumber,
-  parseTrackingInput,
   phoneDigitsCandidate,
+  readTrackingInput,
   requirementHelpKey,
   requirementSatisfied,
   tracksAutomatically,
@@ -120,7 +120,7 @@ export function AddParcelSheet({
   // number), never on each keystroke. It never holds the Add button: after
   // saving, the first sync asks the same carriers again.
   const [recognitionNumber, setRecognitionNumber] = useState(() =>
-    normalizeTrackingNumber(parseTrackingInput(initialTrackingInput).trackingNumber));
+    normalizeTrackingNumber(readTrackingInput(initialTrackingInput).trackingNumber));
   // Each answer and failure is for a number as asked from a country.
   const [recognition, setRecognition] = useState<{ country: string | null; answer: ApiCarrierDetectionResponse }>();
   const [recognitionFailure, setRecognitionFailure] = useState<{ number: string; country: string | null }>();
@@ -184,11 +184,11 @@ export function AddParcelSheet({
 
   useTypingPause(trackingInputValue, setSettledTrackingInput);
 
-  const parsedTracking = parseTrackingInput(trackingInputValue);
+  const parsedTracking = readTrackingInput(trackingInputValue);
   const trackingNumber = parsedTracking.trackingNumber;
   // Half-typed input is not a mistake: the notice and the carrier picker wait
   // for a pause or a paste, then stay put while editing continues.
-  const settledTrackingNumber = parseTrackingInput(settledTrackingInput).trackingNumber;
+  const settledTrackingNumber = readTrackingInput(settledTrackingInput).trackingNumber;
   // A shop's tracking-page link names its parcel through the shop's platform, or says it hasn't shipped yet.
   const shopLink = useShopLinkReading(settledTrackingInput, Boolean(settledTrackingNumber), apiAuth, (number, carrier) => {
     setTrackingInputValue(number);
@@ -240,6 +240,16 @@ export function AddParcelSheet({
   // carrier: no carrier issues either. A demo build looks nothing up.
   const placeholder = !isDemoBuild && !pickupCode && notTrackingNumber(normalizedNumber, dialling);
   const placeholderNotice = placeholder && normalizeTrackingNumber(settledTrackingNumber) === normalizedNumber;
+  // An ID no carrier's rule recognises is added all the same: with automatic detection, the line says so once typing
+  // pauses, and the picker stays one tap away.
+  const unrecognizedNotice = selectedCarrier === 'auto' && parsedTracking.unrecognized === true
+    && normalizeTrackingNumber(settledTrackingNumber) === normalizedNumber;
+  const unrecognizedCounted = useRef<string | null>(null);
+  useEffect(() => {
+    if (!unrecognizedNotice || unrecognizedCounted.current === normalizedNumber) return;
+    unrecognizedCounted.current = normalizedNumber;
+    trackAction('add-unrecognized-shown');
+  }, [unrecognizedNotice, normalizedNumber]);
   useEffect(() => {
     if (!shouldLookup || !apiAuth) return;
     const controller = new AbortController();
@@ -398,7 +408,7 @@ export function AddParcelSheet({
       trackAction('parcel-paste', 'success');
       setTrackingInputValue(text);
       setSettledTrackingInput(text);
-      setRecognitionNumber(normalizeTrackingNumber(parseTrackingInput(text).trackingNumber));
+      setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
     } catch {
       setPasteError(t('add.pasteFailed'));
     }
@@ -470,6 +480,7 @@ export function AddParcelSheet({
         carrierFrom,
         ...(order ? { orderId: order.id } : {}),
       });
+      if (parsedTracking.unrecognized) trackAction('parcel-add-unrecognized');
       if (!mounted.current) return;
       saved.current = parcel?.id ?? null;
       onClose();
@@ -544,7 +555,7 @@ export function AddParcelSheet({
                     if (keepingOrder) setError(null);
                     if (pastingTrackingInput.current) {
                       setSettledTrackingInput(e.target.value);
-                      setRecognitionNumber(normalizeTrackingNumber(parseTrackingInput(e.target.value).trackingNumber));
+                      setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(e.target.value).trackingNumber));
                     }
                     pastingTrackingInput.current = false;
                     if (existingParcelId) {
@@ -617,6 +628,7 @@ export function AddParcelSheet({
                   {(shippingConfirmed || requiresCarrierConfirmation || !tracksAutomatically(carrier.id)) && (
                     <p className="add-parcel-carrier__hint">{carrierHint}</p>
                   )}
+                  {unrecognizedNotice && <p className="add-parcel-carrier__hint" role="status">{t('add.unrecognized')}</p>}
                   {knownElsewhere && (
                     <div>
                       <p className="add-parcel-carrier__hint">{t('add.carrierKnownElsewhere', { carrier: knownElsewhere.name })}</p>

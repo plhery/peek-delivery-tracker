@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "trouvé dans le texte.",
   "add.linkSync": "Le suivi automatique n’est pas encore disponible pour {{carrier}}. Ouvre le lien de suivi pour les dernières informations.",
   "add.notFound": "Aucun numéro de suivi trouvé. Colle le numéro ou un lien de suivi.",
+  "add.unrecognized": "Peek ne reconnaît pas ce numéro. Tu peux l’ajouter quand même ou choisir son transporteur.",
   "add.openExisting": "Ouvrir le colis existant",
   "add.optional": "Facultatif",
   "add.paste": "Coller",

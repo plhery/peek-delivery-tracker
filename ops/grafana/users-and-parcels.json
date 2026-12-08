@@ -4659,6 +4659,167 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 67,
+      "title": "IDs Peek doesn't recognize",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 191,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 68,
+      "title": "Unrecognized IDs on Add: shown and added per week",
+      "description": "Add's note that Peek doesn't recognize an ID of 6 to 40 letters alone, which it adds all the same: how many sessions it showed in, how many added such an ID (under \"Detect automatically\" or a carrier picked by hand, so a session can add one without the note), the share of the sessions shown that added one, and the IDs added, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. The apps count from their release that takes these IDs. From Umami's add-unrecognized-shown and parcel-add-unrecognized events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 192,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Added of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id,\n    bool_or(e.event_name = 'add-unrecognized-shown') as shown,\n    count(*) filter (where e.event_name = 'parcel-add-unrecognized') as added\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('add-unrecognized-shown', 'parcel-add-unrecognized')\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where added > 0) as \"Sessions that added one\",\n  round(100.0 * count(*) filter (where shown and added > 0) / nullif(count(*) filter (where shown), 0), 1) as \"Added of shown\",\n  sum(added) as \"Added\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": 69,
+      "title": "Unrecognized IDs: parcels with a scan within 7 days, per week",
+      "description": "Parcels added with an ID of letters alone that no carrier's rule recognizes (packages.unrecognized_number), from metrics.unrecognized_number_weeks, by the week (from Monday, UTC) they were added and how they were filed: under no carrier for Peek to find one (\"Detect automatically\") or under a carrier the reader picked. Of those added at least 7 days ago, how many had a carrier's or a provider's scan stored within 7 days of their addition: the share is how many such IDs turn out to be parcels rather than noise. From every platform that adds them; parcels deleted since are not counted.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 192,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Scanned of 7 days old"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select week as \"Week\", case filed when 'automatic' then 'Detect automatically' else 'Carrier picked' end as \"Filed\",\n  parcels as \"Added\", week_old as \"7 days old\", scanned_in_7_days as \"Scan within 7 days\",\n  scanned_in_7_days::numeric / nullif(week_old, 0) as \"Scanned of 7 days old\"\nfrom metrics.unrecognized_number_weeks\nwhere $__timeFilter(week)\norder by week desc, filed"
+        }
+      ]
     }
   ]
 }

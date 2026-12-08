@@ -768,10 +768,10 @@ describe('input validation', () => {
       carrier: 'unknown',
       trackingUrl: '',
       dpdPostcode: '',
-    })).toThrow('include a digit');
+    })).toThrow('6 to 40 letters alone');
   });
 
-  it('takes letters alone for a number only in a shape a carrier issues', () => {
+  it('takes letters alone for a number from 6 letters, as one ID typed alone', () => {
     const lettersOnly = (trackingNumber: string) => newPackageValues({
       trackingNumber, label: 'Parcel', carrier: 'unknown', trackingUrl: '', dpdPostcode: '',
     });
@@ -779,8 +779,10 @@ describe('input validation', () => {
     expect(lettersOnly(' abcdef ').trackingNumber).toBe('ABCDEF');
     // Eight letters are also a Loggi tracking code.
     expect(lettersOnly(' abcdefgh ').trackingNumber).toBe('ABCDEFGH');
-    for (const word of ['bonjour', 'confirmation', 'abc def']) {
-      expect(() => lettersOnly(word)).toThrow('include a digit');
+    // No carrier claims these, but an ID typed alone is the reader's.
+    expect(lettersOnly('confirmation').trackingNumber).toBe('CONFIRMATION');
+    for (const word of ['lette', 'abc def', 'abc-def']) {
+      expect(() => lettersOnly(word)).toThrow('6 to 40 letters alone');
     }
   });
 

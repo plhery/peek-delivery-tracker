@@ -17,6 +17,9 @@ import {
   parcelTrackingLinks,
   parcelTrackingNumbers,
   parseTrackingInput,
+  addableTrackingNumber,
+  readTrackingInput,
+  unrecognizedTrackingNumber,
   requirementHelpKey,
   requirementSatisfied,
   scheduledDelivery,
@@ -2281,5 +2284,24 @@ describe('carrierClaimingNumber', () => {
     // A failed check digit leaves the number to no carrier.
     expect(carrierClaimingNumber('1Z999AA10123456785', 'dhl')).toBeNull();
     expect(carrierClaimingNumber('1Z999AA10123456784', 'dhl')).toBe('ups');
+  });
+});
+
+describe('IDs no carrier recognises', () => {
+  it('takes one token of 6 to 40 letters alone that the scraper refuses, and nothing else', () => {
+    expect(unrecognizedTrackingNumber('QvRmTzLpKw')).toBe(true);
+    expect(unrecognizedTrackingNumber('  qvrmtzlpkwhx\n')).toBe(true);
+    expect(unrecognizedTrackingNumber('Q'.repeat(40))).toBe(true);
+    for (const raw of ['', 'QvRmT', 'Q'.repeat(41), 'QvRmT zLpKw', 'QvRm-TzLpKw', 'QvRmTzLpK7', 'https://example.com/QvRmTzLpKw', 'Lieferung!']) {
+      expect(unrecognizedTrackingNumber(raw)).toBe(false);
+    }
+    expect(addableTrackingNumber('QvRmTzLpKw')).toBe(true);
+    expect(addableTrackingNumber('QvRmT')).toBe(false);
+  });
+
+  it('reads such an ID as the number, typed as it was, only where the scraper finds none', () => {
+    expect(readTrackingInput(' QvRmTzLpKw ')).toMatchObject({ trackingNumber: 'QvRmTzLpKw', source: 'number', carrier: 'unknown', confidence: 'none', unrecognized: true });
+    expect(readTrackingInput('QvRmTzLpK7')).not.toHaveProperty('unrecognized');
+    expect(readTrackingInput('Thanks for your order').trackingNumber).toBe('');
   });
 });

@@ -78,6 +78,11 @@ carrier taking a postcode, is the provider misreading the number: it counts as
 `no_history` and asks the owner nothing.
 Clients show the earliest next-check eligibility; polling windows can delay the actual run.
 
+An ID of 6 to 40 letters alone that no carrier's rule claims, typed alone, is added as it is
+(`unrecognizedTrackingNumber`): no preflight asks anyone, Add says Peek doesn't recognize it, and the
+parcel is filed under no carrier or under the one the reader picks. The universal providers refuse a
+number without a digit, so its checks reach only a picked carrier whose adapter takes it.
+
 ## Source order
 
 The server can route each tracking hostname through its country's egress using

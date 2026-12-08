@@ -1530,6 +1530,11 @@ the Supabase stack's network to reach the database.
   server keeps it on a new parcel only, and an unknown carrier as nobody's. Parcels from emails,
   assistants and shared links say nothing. The "Who names the carrier" row shows the days and
   the share Peek named.
+- `metrics.unrecognized_number_weeks`: parcels added with an ID of letters alone that no carrier's
+  rule recognizes, which Add takes all the same (`packages.unrecognized_number`: under no carrier
+  or a carrier picked by hand), by week of addition, with how many of those 7 days old had a scan
+  within 7 days. The "IDs Peek doesn't recognize" row shows them beside Add's note about them,
+  shown and followed by an add on each platform.
 - `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
   emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily

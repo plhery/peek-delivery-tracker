@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "in the pasted text.",
   "add.linkSync": "Automatic updates aren’t available for {{carrier}} yet. Open the tracking link for the latest updates.",
   "add.notFound": "Peek couldn’t find a tracking number. Paste the number or a tracking link.",
+  "add.unrecognized": "Peek doesn’t recognize this number. You can add it anyway, or choose its carrier.",
   "add.openExisting": "Open the existing parcel",
   "add.optional": "Optional",
   "add.paste": "Paste",

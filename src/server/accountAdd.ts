@@ -1,4 +1,5 @@
 import 'server-only';
+import { unrecognizedTrackingNumber } from '../lib/carriers';
 import { noteAddedBy } from './addedBy';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
 import { carrierNamedBy } from './carrierNamedBy';
@@ -66,9 +67,11 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     }
     throw error;
   }
-  // An app says when its camera read the number; anything else was typed or pasted. Add says who named the carrier.
+  // An app says when its camera read the number; anything else was typed or pasted. Add says who named the carrier. A
+  // number no carrier's rule recognises is counted by how it was filed.
   await noteAddedBy(service, userId, packageId, { by: body.addedBy === 'scan' ? 'scan' : 'hand' },
-    demo ? null : carrierNamedBy(body.carrierFrom, values.carrier));
+    demo ? null : carrierNamedBy(body.carrierFrom, values.carrier),
+    !demo && unrecognizedTrackingNumber(String(body.trackingNumber)) ? values.carrier === 'unknown' ? 'automatic' : 'picked' : null);
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new SupabaseError('The new package could not be reloaded');
 

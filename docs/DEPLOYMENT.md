@@ -831,4 +831,4 @@ The public feature endpoint exposes only presentation booleans. The administrati
 
 Sign in with an authorised account and open Settings → Administration. Last known scan location and Scan date and time default off and apply to all web/PWA delivery cards. The timestamp belongs to the scan with the last known location, not a newer scan lacking a location. The administrator's open page updates after a successful save; other open pages read the flags on focus or within a minute while visible. The container does not need to restart to change flags. Native apps are unchanged.
 
-Optional analytics count displays and feature-setting changes without scan contents.
+Optional analytics count displays and feature-setting changes without scan contents; see the Last scan location and administration panel in [the usage dashboard](../ops/grafana/users-and-parcels.json).

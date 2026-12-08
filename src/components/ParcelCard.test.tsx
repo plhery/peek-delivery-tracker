@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ParcelWithEvents } from '../types';
 import { ParcelCard } from './ParcelCard';
+import { InstanceFeaturesProvider } from './InstanceFeaturesContext';
 
 // Friday 27 November 2026, 18:00 on this device's clock. Synthetic parcels only.
 const NOW = new Date(2026, 10, 27, 18, 0);
@@ -48,5 +49,27 @@ describe('a card’s day', () => {
     const card = screen.getByRole('button', { name: /Winter coat/ });
     expect(card.querySelector('.parcel-card__eta')).toBeNull();
     expect(card).not.toHaveTextContent(/today|expected/);
+  });
+});
+
+describe('last scan feature', () => {
+  const moving: ParcelWithEvents = { ...labelOnly, events: [...labelOnly.events,
+    { id: 'located', parcelId: 'parcel', stage: 'in_transit', description: 'Scan', location: 'Melbourne, AU', occurredAt: new Date(2026, 10, 27, 9, 0).toISOString() },
+    { id: 'unlocated', parcelId: 'parcel', stage: 'in_transit', description: 'Scan', occurredAt: new Date(2026, 10, 27, 10, 0).toISOString() },
+  ] };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('is hidden by default', () => {
+    render(<ParcelCard parcel={moving} onOpen={vi.fn()} />);
+    expect(screen.queryByText(/Last scan:/)).toBeNull();
+  });
+
+  it.each(['regular', 'hero'] as const)('shows the last known location on a %s card', async variant => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: false }))));
+    render(<InstanceFeaturesProvider enabled><ParcelCard parcel={moving} variant={variant} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
+    const card = screen.getByRole('button', { name: /Winter coat/ });
+    await waitFor(() => expect(card).toHaveAccessibleName(/Last scan: Melbourne/));
+    expect(card.querySelector('.parcel-card__last-scan')).toHaveTextContent(/Melbourne/);
   });
 });

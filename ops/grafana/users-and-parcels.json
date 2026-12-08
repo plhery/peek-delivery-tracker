@@ -4659,6 +4659,64 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 67,
+      "title": "Last scan location and administration",
+      "description": "The link under a parcel's tracking number to what its carrier's statuses mean, the status section of the carrier's page on the site in the reader's language where it has one: how many sessions it showed in and how many followed it, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. Sessions shown counts each session once a week; followed of shown is the share of those that tapped it. The apps count it shown from their release after this panel: until then an app's taps have no shown beside them. From Umami's parcel-carrier-statuses-shown and parcel-carrier-statuses events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 191,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select date_trunc('week', e.created_at)::date as \"Week\",\n  coalesce(d.string_value, 'web') as \"Platform\",\n  count(*) filter (where e.event_name = 'parcel-last-scan-shown') as \"Scan cards shown\",\n  count(*) filter (where e.event_name = 'admin-features-shown') as \"Admin pages shown\",\n  count(*) filter (where e.event_name = 'admin-features-change') as \"Change attempts\"\nfrom website_event e\nleft join event_data d on d.website_event_id = e.event_id and d.data_key = 'platform'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('parcel-last-scan-shown', 'admin-features-shown', 'admin-features-change')\ngroup by 1, 2 order by 1 desc, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

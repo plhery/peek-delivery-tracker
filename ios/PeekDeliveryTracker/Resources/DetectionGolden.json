@@ -32246,6 +32246,21 @@
     ]
   },
   {
+    "input": "2026-170-06012956",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "brt",
+      "yunda",
+      "j-and-t-cargo",
+      "ozon-logistics"
+    ],
+    "asked": [
+      "j-and-t-cargo",
+      "brt"
+    ]
+  },
+  {
     "input": "2026090302014380017949",
     "carrier": "unknown",
     "confidence": "low",
@@ -122481,6 +122496,12 @@
     "candidates": [
       "royal-mail"
     ]
+  },
+  {
+    "input": "SGNS983262NT.595050186",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "SGO0063108322",

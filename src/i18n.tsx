@@ -262,7 +262,7 @@ export function I18nProvider({ children, initialLocale, initialMessages, address
     }, () => {
       // A newer build replaced this language file. The cookie already names the
       // language, so the current build renders it after a reload, at most once a minute.
-      if (requested.current === next) reloadForNewCode();
+      if (requested.current === next) reloadForNewCode('language');
     });
   }, []);
 

@@ -4915,6 +4915,77 @@
           "rawSql": "select week as \"Week\", case filed when 'automatic' then 'Detect automatically' else 'Carrier picked' end as \"Filed\",\n  parcels as \"Added\", week_old as \"7 days old\", scanned_in_7_days as \"Scan within 7 days\",\n  scanned_in_7_days::numeric / nullif(week_old, 0) as \"Scanned of 7 days old\"\nfrom metrics.unrecognized_number_weeks\nwhere $__timeFilter(week)\norder by week desc, filed"
         }
       ]
+    },
+    {
+      "type": "row",
+      "id": 70,
+      "title": "Pages after a deploy",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 201,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 71,
+      "title": "Reloads for code a deploy replaced, per day",
+      "description": "Web pages that reloaded by themselves because a script of theirs was gone, as when a deploy replaced the page's build, counted on the page the reload brought: from the error screen, for a language's texts, or for a screen's code that comes later. Error screen shown: the screen came all the same, the page having reloaded within the minute; reloaded by its button: its Try again pressed. Each day (UTC) and platform, web or the installed web app (pwa). From Umami's code-reload and code-error-shown events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 202,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select date_trunc('day', e.created_at)::date as \"Day\", coalesce(p.string_value, 'web') as \"Platform\",\n  count(*) filter (where e.event_name = 'code-reload' and r.string_value = 'error-screen') as \"Error screen reloaded\",\n  count(*) filter (where e.event_name = 'code-reload' and r.string_value = 'language') as \"Language reloaded\",\n  count(*) filter (where e.event_name = 'code-reload' and r.string_value = 'screens') as \"Screens reloaded\",\n  count(*) filter (where e.event_name = 'code-error-shown') as \"Error screen shown\",\n  count(*) filter (where e.event_name = 'code-reload' and r.string_value = 'error-button') as \"Reloaded by its button\",\n  count(distinct e.session_id) as \"Sessions\"\nfrom website_event e\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nleft join event_data p on p.website_event_id = e.event_id and p.data_key = 'platform'\nwhere e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_name in ('code-reload', 'code-error-shown')\n  and $__timeFilter(e.created_at)\ngroup by 1, 2 order by 1 desc, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Day"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

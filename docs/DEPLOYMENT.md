@@ -569,7 +569,8 @@ server does not have reloads by itself, at most once a minute: for the code of a
 opens (`src/lib/laterCode.ts`), for a language file, and for a script the page itself
 names, which React would otherwise answer with the error screen
 (`src/components/ErrorScreen.tsx`). Where it may not reload again, the error screen's
-button reloads the page.
+button reloads the page. Umami counts these reloads and screens (`code-reload`,
+`code-error-shown`, [ANALYTICS.md](ANALYTICS.md)).
 
 `npm run test:deployment` (run in CI after the build) stops the built server during a job
 that never ends, checks the handoff, restarts and finishes the job.

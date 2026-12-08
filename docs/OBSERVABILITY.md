@@ -1493,7 +1493,7 @@ connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, ne
 assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
 statuses mean and to its claim page, shown and followed on each platform, the landing's parts, by how
-many sessions each was shown to and how many followed its link, and notifications opened, by kind, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+many sessions each was shown to and how many followed its link, notifications opened, by kind, and the pages that reloaded for code a deploy replaced, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins

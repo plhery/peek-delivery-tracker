@@ -1,4 +1,5 @@
 import { use, useEffect, useSyncExternalStore } from 'react';
+import { type CodeReloadCause, noteCodeReload } from './codeReloads';
 import { claimReload } from './pageReload';
 
 /** How long to wait before asking again for code that could not be fetched. */
@@ -9,14 +10,17 @@ const RELOAD_EVERY_MS = 60_000;
 const reloadPage = () => window.location.reload();
 
 /**
- * After a deployment the page's own files may be gone: a reload brings the new page, at most once a minute.
- * Whether the page is reloading.
+ * After a deployment the page's own files may be gone: a reload brings the new page, at most once a minute. The page
+ * it brings counts it, with its `cause`. Whether the page is reloading.
  */
-export function reloadForNewCode(reload: () => void = reloadPage): boolean {
+export function reloadForNewCode(cause: CodeReloadCause, reload: () => void = reloadPage): boolean {
   if (!claimReload(RELOAD_KEY, RELOAD_EVERY_MS)) return false;
+  noteCodeReload(cause);
   reload();
   return true;
 }
+
+const reloadForScreens = () => { reloadForNewCode('screens'); };
 
 const never = () => () => undefined;
 const alive = () => false;
@@ -80,7 +84,7 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
     provide,
     load,
     read,
-    useCode(wanted, giveUp = reloadForNewCode) {
+    useCode(wanted, giveUp = reloadForScreens) {
       const loaded = useSyncExternalStore(subscribe, read, read);
       useEffect(() => {
         if (!wanted || loaded) return;

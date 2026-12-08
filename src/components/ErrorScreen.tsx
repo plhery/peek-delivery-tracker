@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { trackAction } from '../lib/analytics';
+import { noteCodeReload } from '../lib/codeReloads';
 import { reportCaughtError } from '../lib/errorReports';
 import { reloadForNewCode } from '../lib/laterCode';
 import { codeDidNotArrive } from '../lib/missingCode';
@@ -18,7 +20,8 @@ const reloadPage = () => window.location.reload();
  * the new one answer in turn for some seconds, and neither has the other's scripts; afterwards the old build's are
  * gone. Rendering again cannot bring such a script: the bundler asks for it once. So the page reloads by itself, at
  * most once a minute (`reloadForNewCode`), and shows nothing meanwhile. Where it may not reload again, or the device
- * is offline, the screen comes and its button reloads the page.
+ * is offline, the screen comes and its button reloads the page. Both reloads are counted on the page they bring
+ * (`code-reload`), and the screen as it comes for such a script (`code-error-shown`).
  */
 export function ErrorScreen({ error, reset, reload = reloadPage }: {
   error: Error & { digest?: string };
@@ -36,7 +39,8 @@ export function ErrorScreen({ error, reset, reload = reloadPage }: {
       return;
     }
     if (decided.current?.error !== error) {
-      decided.current = { error, reloads: navigator.onLine !== false && reloadForNewCode(reload) };
+      decided.current = { error, reloads: navigator.onLine !== false && reloadForNewCode('error-screen', reload) };
+      if (!decided.current.reloads) trackAction('code-error-shown');
     }
     if (!decided.current.reloads) {
       setReloading(false);
@@ -48,5 +52,9 @@ export function ErrorScreen({ error, reset, reload = reloadPage }: {
   }, [error, missingCode, reload]);
 
   if (missingCode && reloading) return null;
-  return <FeedbackScreen title="web.errorTitle" description="web.errorDescription" retry={missingCode ? reload : reset} />;
+  const reloadByHand = () => {
+    noteCodeReload('error-button');
+    reload();
+  };
+  return <FeedbackScreen title="web.errorTitle" description="web.errorDescription" retry={missingCode ? reloadByHand : reset} />;
 }

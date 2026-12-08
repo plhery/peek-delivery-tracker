@@ -1,12 +1,4 @@
 {
-  "Redirect handling": [
-    "Your order has been placed.\nhttps://click.example.test/r?u=https%3A%2F%2Fshop.example%2Forders&h=1Z999AA10123456784\nThank you.",
-    "Your order has been placed.\nhttps://www.amazon.co.uk/gp/r.html?C=2KQ7W3M9XB4TE&M=urn:rtn:msg:20261207000000&U=https%3A%2F%2Fshop.example%2Forders&H=1Z999AA10123456784&ref_=pe_12345_67890\nThank you.",
-    "https://click.example.test/r?u=https%3A%2F%2Fshop.example%2Forders&h=1Z999AA10123456784",
-    "https://click.example.test/r?u=https%3A%2F%2Fwww.dhl.de%2Fde%2Fprivatkunden%2Fpakete-empfangen%2Fverfolgen.html%3Fpiececode%3D00340434161094042557&h=1Z999AA10123456784",
-    "https://www.amazon.co.uk/gp/r.html?C=2KQ7W3M9XB4TE&M=urn:rtn:msg:20261207000000&U=https%3A%2F%2Fshop.example%2Forders&H=1Z999AA10123456784&ref_=pe_12345_67890",
-    "Your parcel https://shop.example/help?tracking%3D201234567 is on its way"
-  ],
   "Link rules": [
     "(spx.ph/track?PH407182635901)",
     "Seu pedido: www.spx.com.br/detail/BR250471826359A.",

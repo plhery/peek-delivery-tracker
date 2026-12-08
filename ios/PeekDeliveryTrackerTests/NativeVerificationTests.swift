@@ -311,6 +311,98 @@ extension NativeVerificationTests {
     }
 }
 
+extension NativeVerificationTests {
+    private var registers: NativeAttestProvider {
+        NativeAttestProvider(supported: { true }, generateKey: { "synthetic-key" }, attest: { _, _ in Data("synthetic-attestation".utf8) },
+            assert: { _, _ in Data("synthetic-assertion".utf8) })
+    }
+    private func registrations(_ server: NativeTestServer) async -> Int {
+        await server.requests.filter { $0.url?.path == "/api/public/native/verification" && $0.httpMethod == "POST" }.count
+    }
+
+    /// Each verifier is a launch: what it keeps across launches is what it saved.
+    func testARefusedRegistrationWaitsAcrossLaunchesAndStopsAfterThreeOnOneBuild() async throws {
+        let server = NativeTestServer(paid: true, registrationStatus: 403)
+        let kept = NativeTestBackoffs()
+        func launch(_ build: String = "26.2 1.1.30 (31)") async throws {
+            let verifier = NativeVerification(provider: registers, present: { _ in "token" }, records: [:], save: { _ in },
+                backoffs: kept.value, saveBackoffs: { kept.save($0) }, build: build)
+            let result = try await verifier.send(lookup(), baseURL: base, using: { try await server.send($0) })
+            XCTAssertEqual(result.1.statusCode, 201)
+        }
+        try await launch()
+        let pausedUntil = try XCTUnwrap(kept.value[base.absoluteString]?.pausedUntil)
+        XCTAssertGreaterThan(pausedUntil, Date().addingTimeInterval(590))
+        // Launched again within the pause: the browser check, and no registration.
+        try await launch()
+        var counts = [await registrations(server)]
+        for _ in 0..<3 {
+            kept.endPauses()
+            try await launch()
+            counts.append(await registrations(server))
+        }
+        // The third refusal in a row stops asking on this build, pause or no pause; another build asks again.
+        XCTAssertEqual(counts, [1, 2, 3, 3])
+        kept.endPauses()
+        try await launch("26.2 1.1.31 (32)")
+        let afterUpdate = await registrations(server)
+        XCTAssertEqual(afterUpdate, 4)
+    }
+
+    func testTooManyRegistrationsWaitAsLongAsTheServerSaysAndKeepTheKey() async throws {
+        let server = NativeTestServer(paid: true, registrationStatus: 429, registrationRetryAfter: "3600")
+        let kept = NativeTestBackoffs()
+        let saved = NativeTestRecords()
+        let verifier = NativeVerification(provider: registers, present: { _ in "token" }, records: [:], save: { saved.set($0) },
+            backoffs: kept.value, saveBackoffs: { kept.save($0) })
+        for _ in 0..<2 {
+            let result = try await verifier.send(lookup(), baseURL: base, using: { try await server.send($0) })
+            XCTAssertEqual(result.1.statusCode, 201)
+        }
+        let count = await registrations(server)
+        XCTAssertEqual(count, 1)
+        let backoff = try XCTUnwrap(kept.value[base.absoluteString])
+        XCTAssertGreaterThan(try XCTUnwrap(backoff.pausedUntil), Date().addingTimeInterval(3_500))
+        XCTAssertEqual(backoff.refusals, 0)
+        XCTAssertEqual(saved.value[base.absoluteString]?.keyID, "synthetic-key")
+    }
+
+    /// A release build attests whatever the server says, production's `false` included.
+    func testADebugBuildAttestsOnlyWhereTheServerTakesDevelopmentAttestations() async throws {
+        for debugBuild in [true, false] {
+            for development in [nil, false, true] as [Bool?] {
+                let server = NativeTestServer(paid: true, development: development)
+                let verifier = NativeVerification(provider: registers, present: { url in await server.present(url); return "token" },
+                    records: [:], save: { _ in }, debugBuild: debugBuild)
+                let result = try await verifier.send(lookup(), baseURL: base, using: { try await server.send($0) })
+                let attests = !debugBuild || development == true
+                let label = "debug \(debugBuild), development \(String(describing: development))"
+                XCTAssertEqual(result.1.statusCode, 201, label)
+                let count = await registrations(server)
+                let presented = await server.presented
+                XCTAssertEqual(count, attests ? 1 : 0, label)
+                XCTAssertEqual(presented.count, attests ? 0 : 1, label)
+            }
+        }
+    }
+}
+
+private final class NativeTestBackoffs: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stored: [String: NativeAttestBackoff] = [:]
+    var value: [String: NativeAttestBackoff] { lock.withLock { stored } }
+    func save(_ backoffs: [String: NativeAttestBackoff]) { lock.withLock { stored = backoffs } }
+    /// As if each pause had run out.
+    func endPauses() { lock.withLock { for key in stored.keys { stored[key]?.pausedUntil = .distantPast } } }
+}
+
+private final class NativeTestRecords: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stored: [String: NativeAttestRecord] = [:]
+    var value: [String: NativeAttestRecord] { lock.withLock { stored } }
+    func set(_ records: [String: NativeAttestRecord]) { lock.withLock { stored = records } }
+}
+
 private actor NativeTestSwitch {
     private var on = false
     func set(_ value: Bool) { on = value }
@@ -341,10 +433,15 @@ private actor NativeTestServer {
     private let refuseAssertions: Bool
     private let challengeStatus: Int
     private let challengeDelay: Duration
+    private let registrationStatus: Int
+    private let registrationRetryAfter: String?
+    private let development: Bool?
     init(paid: Bool = false, initialStatus: Int = 403, rejectProof: Bool = false, refuseAssertions: Bool = false,
-         challengeStatus: Int = 200, challengeDelay: Duration = .zero) {
+         challengeStatus: Int = 200, challengeDelay: Duration = .zero, registrationStatus: Int = 204,
+         registrationRetryAfter: String? = nil, development: Bool? = nil) {
         self.paid = paid; self.initialStatus = initialStatus; self.rejectProof = rejectProof
         self.refuseAssertions = refuseAssertions; self.challengeStatus = challengeStatus; self.challengeDelay = challengeDelay
+        self.registrationStatus = registrationStatus; self.registrationRetryAfter = registrationRetryAfter; self.development = development
     }
     func present(_ url: URL) { presented.append(url) }
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
@@ -357,8 +454,14 @@ private actor NativeTestServer {
         var headers: [String: String] = [:]
         switch request.url!.path {
         case "/api/public/native/verification":
-            if request.httpMethod == "POST" { status = 204 }
-            else { body = ["appAttestAppId": paid ? "TESTTEAM01.com.example.Peek" as Any : NSNull(), "turnstile": true] }
+            if request.httpMethod == "POST" {
+                status = registrationStatus
+                if status == 403 { headers["X-Lookup-Verification"] = "required" }
+                if let registrationRetryAfter { headers["Retry-After"] = registrationRetryAfter }
+            } else {
+                body = ["appAttestAppId": paid ? "TESTTEAM01.com.example.Peek" as Any : NSNull(), "turnstile": true]
+                if let development { body["appAttestDevelopment"] = development }
+            }
         case "/api/public/native/challenge":
             try await Task.sleep(for: challengeDelay)
             status = challengeStatus

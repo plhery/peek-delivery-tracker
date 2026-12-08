@@ -40,8 +40,8 @@ class NativeVerificationFailed : Exception()
 /**
  * The device's attestation service, which keeps the private key on the device: DCAppAttestService on the iPhone, the
  * Android Keystore here. A key the device no longer has (a reinstall) or refuses fails with `InvalidKey`, and is
- * dropped. Any other failure, and a refusal by the server, pauses attestation for 10 minutes, the browser check
- * standing in.
+ * dropped. Any other failure, and a refusal by the server, pauses attestation for 10 minutes, or as long as a 429's
+ * `Retry-After` says where that is longer, the browser check standing in; the pause outlasts a relaunch.
  */
 interface DeviceAttestation {
     /** Whether this installation attests: the build enables it and the device supports it. */
@@ -123,19 +123,33 @@ class NativeVerification(
     private val save: (Map<String, NativeAttestRecord>) -> Unit,
     private val language: () -> AppLanguage,
     private val now: () -> Instant = AppClock::now,
+    /** Until when each server is asked for no attestation, by base URL, as `savePauses` last kept it. */
+    pauses: Map<String, Instant> = emptyMap(),
+    private val savePauses: (Map<String, Instant>) -> Unit = {},
 ) {
-    /** Keeps the records where the iPhone keeps them in its Keychain, as JSON. */
+    /**
+     * Keeps the records where the iPhone keeps them in its Keychain, as JSON, and the pauses in [defaults] under
+     * [PAUSES] and the server's storage suffix ([server]), as the iPhone keeps its backoff in UserDefaults.
+     */
     constructor(
         provider: DeviceAttestation,
         present: TurnstilePresenter,
         persistence: SessionPersistence,
         language: () -> AppLanguage,
         now: () -> Instant = AppClock::now,
+        defaults: UserDefaults? = null,
+        server: String = "",
     ) : this(
         provider, present,
         savedRecords(persistence),
         { persistence.save(JsonEncoder.deliveryTracker.encode(recordsFormat, it)) },
         language, now,
+        defaults?.data(PAUSES + server)?.let { saved -> runCatching { decodeJson(pausesFormat, saved) }.getOrNull() }
+            ?.mapValues { Instant.ofEpochSecond(it.value) }.orEmpty(),
+        { pauses ->
+            if (pauses.isEmpty()) defaults?.removeObject(PAUSES + server)
+            else defaults?.set(JsonEncoder.deliveryTracker.encode(pausesFormat, pauses.mapValues { it.value.epochSecond }), PAUSES + server)
+        },
     )
 
     /**
@@ -167,7 +181,7 @@ class NativeVerification(
     private val records = HashMap(records)
     private val configurations = ConcurrentHashMap<String, Pair<Configuration, Instant>>()
     private val proofs = ConcurrentHashMap<String, Proof>()
-    private val pauseAttestUntil = ConcurrentHashMap<String, Instant>()
+    private val pauseAttestUntil = ConcurrentHashMap<String, Instant>(pauses)
 
     /** Until when each kind of request (`base lookup`, `base detection`) goes unsigned: its daily allowance is used. */
     private val limitedUntil = ConcurrentHashMap<String, Instant>()
@@ -197,7 +211,7 @@ class NativeVerification(
         } catch (error: Exception) {
             throwIfCancelled(error)
             forgetInvalidKey(error, baseUrl)
-            pauseAttestUntil[baseUrl] = now().plusSeconds(600)
+            pause(baseUrl)
         }
     }
 
@@ -221,7 +235,7 @@ class NativeVerification(
                 } catch (error: Exception) {
                     throwIfCancelled(error)
                     forgetInvalidKey(error, base)
-                    pauseAttestUntil[base] = now().plusSeconds(600)
+                    pause(base)
                 }
             }
             // The initial probe also lets installations work when protection is disabled.
@@ -246,7 +260,7 @@ class NativeVerification(
                     forgetInvalidKey(error, base)
                     // Apple or the network can be unavailable; the browser check remains usable.
                 }
-                if (drop) pauseAttestUntil[base] = now().plusSeconds(600)
+                if (drop) pause(base)
             }
             // Detection runs while typing; only an explicit lookup may interrupt with a sheet.
             if (!config.turnstile || !allowPresentation) throw NativeVerificationFailed()
@@ -354,7 +368,7 @@ class NativeVerification(
             signed(request, baseUrl, appId, config.playIntegrityProject, transport)
         } catch (error: Exception) {
             forgetInvalidKey(error, base)
-            pauseAttestUntil[base] = now().plusSeconds(600)
+            pause(base)
             null
         }
     }
@@ -382,7 +396,20 @@ class NativeVerification(
         }
     }
 
-    private fun mayAttest(base: String): Boolean = (pauseAttestUntil[base] ?: Instant.MIN) <= now()
+    /** Whether the server may be asked to attest: not during a pause. One that ends more than a day ahead is the clock's change, and over. */
+    private fun mayAttest(base: String): Boolean {
+        val until = pauseAttestUntil[base] ?: return true
+        return until <= now() || until > now().plusSeconds(MAXIMUM_PAUSE)
+    }
+
+    /** Asks the server for no attestation for 10 minutes, or for [seconds] where that is longer, and keeps the pause. */
+    private fun pause(base: String, seconds: Long = PAUSE) {
+        val until = now().plusSeconds(seconds.coerceIn(PAUSE, MAXIMUM_PAUSE))
+        val current = pauseAttestUntil[base]
+        if (current != null && current >= until && current <= now().plusSeconds(MAXIMUM_PAUSE)) return
+        pauseAttestUntil[base] = until
+        savePauses(pauseAttestUntil.toMap())
+    }
 
     /** Whether today's allowance for this kind of request is used: it goes unsigned until then. */
     private fun limited(base: String, kind: String?): Boolean = kind != null && (limitedUntil["$base $kind"] ?: Instant.MIN) > now()
@@ -448,11 +475,14 @@ class NativeVerification(
                 if (response.statusCode !in 200 until 300) {
                     if (response.statusCode in setOf(400, 403, 413)) changeRecords { it.remove(base) }
                     if (response.statusCode == 403) provider.registered(false)
+                    // Too many registrations from this network: none until the server says, 10 minutes at least.
+                    if (response.statusCode == 429) pause(base, response.header("Retry-After")?.trim()?.toLongOrNull() ?: 0)
                     throw NativeVerificationFailed()
                 }
                 record = record.copy(registered = true)
                 changeRecords { it[base] = record }
                 provider.registered(true)
+                if (pauseAttestUntil.remove(base) != null) savePauses(pauseAttestUntil.toMap())
             }
             record.keyId
         }
@@ -487,6 +517,12 @@ class NativeVerification(
 
     companion object {
         private val recordsFormat = MapSerializer(String.serializer(), NativeAttestRecord.serializer())
+        private val pausesFormat = MapSerializer(String.serializer(), Long.serializer())
+
+        /** Where the pauses are kept, by epoch second, the server's storage suffix after it. */
+        const val PAUSES = "sdt.appAttest.pausedUntil"
+        private const val PAUSE = 600L
+        private const val MAXIMUM_PAUSE = 86_400L
 
         /** The records as the iPhone's Keychain store reads them, with `JSONDecoder.deliveryTracker`; none if unreadable. */
         internal fun savedRecords(persistence: SessionPersistence): Map<String, NativeAttestRecord> =

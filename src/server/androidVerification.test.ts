@@ -141,7 +141,7 @@ describe('Android attestation', () => {
 
   it('is offered in log mode by default, with the app ID keys register under, and signs lookups only when enforced', async () => {
     expect(await read()).toEqual({
-      appAttestAppId: appleAppID, androidAttestAppId: null, turnstile: true,
+      appAttestAppId: appleAppID, appAttestDevelopment: false, androidAttestAppId: null, turnstile: true,
       androidAttestation: { mode: 'log', appId: androidAppID, playIntegrityCloudProjectNumber: null },
     });
     vi.stubEnv('ANDROID_ATTESTATION_MODE', 'enforce');
@@ -149,11 +149,11 @@ describe('Android attestation', () => {
     vi.stubEnv('PLAY_INTEGRITY_CLIENT_EMAIL', 'integrity@example.iam.gserviceaccount.com');
     vi.stubEnv('PLAY_INTEGRITY_PRIVATE_KEY', serviceKey);
     expect(await read()).toEqual({
-      appAttestAppId: appleAppID, androidAttestAppId: androidAppID, turnstile: true,
+      appAttestAppId: appleAppID, appAttestDevelopment: false, androidAttestAppId: androidAppID, turnstile: true,
       androidAttestation: { mode: 'enforce', appId: androidAppID, playIntegrityCloudProjectNumber: '123456789012' },
     });
     vi.stubEnv('ANDROID_ATTESTATION_MODE', 'off');
-    expect(await read()).toEqual({ appAttestAppId: appleAppID, androidAttestAppId: null, androidAttestation: null, turnstile: true });
+    expect(await read()).toEqual({ appAttestAppId: appleAppID, appAttestDevelopment: false, androidAttestAppId: null, androidAttestation: null, turnstile: true });
   });
 
   it('reads its settings: added signers, allowances per verdict, and nothing without Turnstile', () => {

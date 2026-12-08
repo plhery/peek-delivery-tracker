@@ -268,6 +268,8 @@ class AppContainer(
         present = turnstile,
         persistence = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.appAttest" + suffix),
         language = { localizer.language },
+        defaults = defaults,
+        server = suffix,
     )
 
     /** `DeliveryLiveActivities`: none on Android. */

@@ -408,6 +408,31 @@ class NativeVerificationTests {
         }
     }
 
+    /** Each instance is a launch: the pauses it keeps are what the last one saved. */
+    @Test
+    fun aLimitedRegistrationWaitsAsLongAsTheServerSaysEvenAcrossLaunches() = runTest {
+        val server = NativeTestServer(mode = "log", registrationStatus = 429, registrationRetryAfter = "3600")
+        var clock = Instant.parse("2026-01-01T12:00:00Z")
+        var records = emptyMap<String, NativeAttestRecord>()
+        var pauses = emptyMap<String, Instant>()
+        fun launch() = NativeVerification(
+            Attestation(), unexpectedCheck(), records, { records = it }, language = { AppLanguage.En }, now = { clock },
+            pauses = pauses, savePauses = { pauses = it },
+        )
+        launch().prepare(base, server.transport)
+        assertEquals(mapOf(base to clock.plusSeconds(3600)), pauses)
+        // Past the 10 minutes, within the hour the server asked for: nothing is asked.
+        clock = clock.plusSeconds(601)
+        launch().prepare(base, server.transport)
+        assertEquals(1, server.registrations.size)
+        clock = clock.plusSeconds(3000)
+        server.registrationStatus = 204
+        launch().prepare(base, server.transport)
+        assertEquals(2, server.registrations.size)
+        assertEquals(true, records[base]?.registered)
+        assertEquals(emptyMap<String, Instant>(), pauses)
+    }
+
     @Test
     fun aKeyPastItsAllowanceIsKeptAndThatKindGoesUnsignedUntilRetryAfter() = runTest {
         val server = NativeTestServer(paid = true, refuseAssertions = true, refusal = "limited", retryAfter = "3600")
@@ -821,6 +846,8 @@ private class NativeTestServer(
     /** The `X-Native-Assertion` a refused signed request gets, and its `Retry-After`. */
     private val refusal: String = "refused",
     private val retryAfter: String? = null,
+    /** The `Retry-After` a registration that isn't accepted gets. */
+    private val registrationRetryAfter: String? = null,
 ) {
     val requests = mutableListOf<HttpRequest>()
     val presented = mutableListOf<String>()
@@ -847,6 +874,7 @@ private class NativeTestServer(
                     if (request.method == "POST") {
                         status = registrationStatus
                         if (status == 403) headers["X-Lookup-Verification"] = "required"
+                        if (status !in 200 until 300) registrationRetryAfter?.let { headers["Retry-After"] = it }
                     } else {
                         val appId = "\"android:com.plhery.peekdeliverytracker\""
                         val project = playIntegrityProject?.let { "\"$it\"" } ?: "null"

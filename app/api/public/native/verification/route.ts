@@ -8,8 +8,11 @@ export const runtime = 'nodejs';
 /** Android's: the mode, the app ID keys register under, and the Cloud project the Play build asks Play Integrity tokens for. */
 export const GET = apiRoute(async () => {
   const android = androidAttestSettings();
+  const apple = nativeAttestSettings();
   return json({
-    appAttestAppId: nativeAttestSettings()?.appId ?? null,
+    appAttestAppId: apple?.appId ?? null,
+    // Whether development attestations count too: debug builds attest only where they do.
+    appAttestDevelopment: apple?.development ?? false,
     // As appAttestAppId for the iPhone: set where signed lookups skip the browser check.
     androidAttestAppId: android?.mode === 'enforce' ? android.appId : null,
     androidAttestation: android && {

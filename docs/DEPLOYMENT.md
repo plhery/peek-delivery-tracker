@@ -648,14 +648,20 @@ For paid builds, enable App Attest on the app identifier and set
 `APP_ATTEST_APP_ID` to the App ID prefix and bundle identifier separated by a
 period. Leave it unset for the free fallback. Production accepts production
 attestations only. A separate development server can set
-`APP_ATTEST_ALLOW_DEVELOPMENT=true`; production refuses that setting.
+`APP_ATTEST_ALLOW_DEVELOPMENT=true`; production refuses that setting. The
+verification settings say which (`appAttestDevelopment`): debug builds attest
+only where development attestations count, and use Turnstile elsewhere. Test
+runs never attest.
 
 App Attest registers the installation's public key, then signs each anonymous
 lookup or provider detection with a fresh challenge and the exact request body.
 The server rejects replayed challenges and counters. Set `NATIVE_LOOKUPS_PER_DAY`
 and `NATIVE_DETECTIONS_PER_DAY` for installation budgets; `0` disables that work.
 Network and global budgets still apply. Apple outages and unsupported devices
-use Turnstile. Signed-in requests use account budgets.
+use Turnstile. Signed-in requests use account budgets. After a failure an
+installation asks again 10 minutes later, or once a 429's `Retry-After` has
+passed if that is longer, and after three refused registrations in a row it
+stops asking until the system or the app changes; both outlast a relaunch.
 
 `PUBLIC_LOOKUPS_BY_INSTALL=on` gives each installation that proves itself (App
 Attest, or an Android key in `enforce` mode) its own allowance, which other

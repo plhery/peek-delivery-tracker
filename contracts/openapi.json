@@ -127496,6 +127496,10 @@
                         "null"
                       ]
                     },
+                    "appAttestDevelopment": {
+                      "type": "boolean",
+                      "description": "Whether development App Attest attestations count too. Debug builds attest only where they do; production servers never take them. Absent on servers from before it."
+                    },
                     "androidAttestAppId": {
                       "type": [
                         "string",

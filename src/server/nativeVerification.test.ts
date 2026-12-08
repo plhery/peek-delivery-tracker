@@ -236,7 +236,7 @@ describe('native verification', () => {
     vi.stubEnv('APP_ATTEST_APP_ID', '');
     const config = await configuration(new NextRequest('https://peek.example/api/public/native/verification'), { params: Promise.resolve({}) });
     expect(await config.json()).toEqual({
-      appAttestAppId: null, androidAttestAppId: null, turnstile: true,
+      appAttestAppId: null, appAttestDevelopment: false, androidAttestAppId: null, turnstile: true,
       androidAttestation: { mode: 'log', appId: 'android:com.plhery.peekdeliverytracker', playIntegrityCloudProjectNumber: null },
     });
     const unavailable = await register(request('/api/public/native/verification', '{}'), { params: Promise.resolve({}) });

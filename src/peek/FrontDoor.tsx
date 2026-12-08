@@ -10,8 +10,10 @@ import { trackAction, trackScreen } from '../lib/analytics';
 import { takeCarrierHandoff } from '../lib/carrierHandoff';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
+import { catalogCode } from '../lib/catalogCode';
 import { carrierChoiceSections, carrierChoiceTags, shapeCarrier, usedCarrierIds } from '../lib/carrierPicker';
 import { CARRIERS, carrierInfo, formatTrackingNumber, normalizeTrackingNumber } from '../lib/carriers';
+import { whenIdle } from '../lib/idle';
 import { focusClickedButton } from '../lib/modal';
 import { useTabTitle } from '../lib/tabTitle';
 import { useSite } from '../SiteContext';
@@ -26,7 +28,7 @@ import { followInPlace } from './landing/links';
 import { SAMPLE_COUNT, SampleLine, SampleText } from './landing/Sample';
 import { useLive, useReducedMotion } from './landing/useLive';
 import { useSampleLoop } from './landing/useSampleLoop';
-import { isParcelLinkId, startSample, type ParcelLinkView, type ParcelLookup } from './links';
+import { isParcelLinkId, sampleStory, startSample, type ParcelLinkView, type ParcelLookup } from './links';
 import { DoorIcon } from './lookup/DoorNote';
 import { DoorShopLink } from './lookup/DoorShopLink';
 import { LookupFeedback } from './lookup/LookupFeedback';
@@ -167,6 +169,12 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     field.current?.focus();
   } : undefined;
   const beat = useSampleLoop(SAMPLE_COUNT, ready && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
+  // What reads numbers is fetched once the landing is idle, so a lookup does not wait for it; on a first visit, the
+  // sample's story too, so Pip's box opens on it.
+  useEffect(() => whenIdle(() => {
+    void catalogCode.load().catch(() => undefined);
+    if (firstVisit) void sampleStory().catch(() => undefined);
+  }), [firstVisit]);
 
   // While a saved sign-in is still being looked for, or a parcel's page lies over the door, nobody is looking at it.
   useEffect(() => {

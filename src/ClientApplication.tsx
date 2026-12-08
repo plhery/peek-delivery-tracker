@@ -4,7 +4,7 @@ import './cascade';
 import { startAnalytics } from './lib/analytics';
 import { countEmailFollow } from './lib/emailFollow';
 import { countNotificationOpen } from './lib/notificationOpen';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { accountCode } from './accountCode';
 import { ApiApplication } from './ApiApplication';
 import { AuthProvider } from './auth/AuthContext';
@@ -14,7 +14,6 @@ import { isDemoBuild } from './lib/buildMode';
 import { useFollowLanguage } from './lib/followLanguage';
 import { enableAppBadgeClearing } from './lib/pushNotifications';
 import { checkForUpdatesOnResume, enablePwaLiveReload, registerPwaServiceWorker } from './lib/pwaUpdates';
-import { createDemoRepo } from './store/demoRepo';
 import { AppearanceProvider } from './lib/appearance';
 import { useEntryHint } from './lib/entryHint';
 import { useDemoAddress, useEntryExperience } from './lib/experience';
@@ -57,10 +56,6 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand.
   accountCode.useEarly();
   parcelCode.useEarly();
-  const demoRepo = useMemo(
-    () => isDemoBuild ? createDemoRepo() : null,
-    [],
-  );
   const { legalPages } = useSite();
 
   useEffect(() => {
@@ -88,7 +83,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
     <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
       <AlertLanguage />
       <AppearanceProvider>
-      {demoRepo ? <DemoApplication repo={demoRepo} invitationRoute={invitationRoute} parcelLinkId={parcelLinkId} demoRoute={demoRoute} landingRoute={landingRoute} /> : (
+      {isDemoBuild ? <DemoApplication invitationRoute={invitationRoute} parcelLinkId={parcelLinkId} demoRoute={demoRoute} landingRoute={landingRoute} /> : (
         <AuthProvider config={authConfig}>
           <ApiApplication invitationRoute={invitationRoute} parcelLinkId={parcelLinkId} demoRoute={demoRoute} landingRoute={landingRoute} deliveryEmails={deliveryEmails} />
         </AuthProvider>
@@ -104,9 +99,12 @@ function AlertLanguage() {
   return null;
 }
 
-/** A build without an API: everyone is a visitor, and the demo stands in for an account. */
+/**
+ * A build without an API: everyone is a visitor, and the demo stands in for an account. Its deliveries (`repo`, made
+ * with the account's code when none is given) read numbers with the carrier catalog, which the page starts without.
+ */
 export function DemoApplication({ repo, invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false }: {
-  repo: ParcelRepo;
+  repo?: ParcelRepo;
   invitationRoute?: boolean;
   parcelLinkId?: string | null;
   demoRoute?: boolean;

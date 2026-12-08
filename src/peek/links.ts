@@ -23,7 +23,6 @@ import { catalogCode, catalogReaders } from '../lib/catalogCode';
 import { pageLocale } from '../lib/locale';
 import { userErrorKey } from '../lib/userMessages';
 import type { CarrierId } from '../types';
-import { createDemoLinks } from './demoLinks';
 import {
   isParcelLinkId,
   ParcelLinkError,
@@ -43,11 +42,9 @@ import {
   type ParcelShareClient,
 } from './linkModel';
 import { SAMPLE_LINK_ID } from './sample';
-import { readSampleLink, restartSample } from './sampleLink';
 import { canVerifyLookup, forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError } from './lookup/verification';
 
 export * from './linkModel';
-export { createDemoLinks, DEMO_LINKS_STORAGE_KEY } from './demoLinks';
 
 const OWNER_KEY = /^[A-Za-z0-9_-]{43}$/;
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -350,15 +347,57 @@ export function createAccountShare(auth: ApiAuth): ParcelShareClient {
   };
 }
 
+type DemoLinks = ReturnType<typeof import('./demoLinks').createDemoLinks>;
+let demoLinks: Promise<DemoLinks> | undefined;
+/** The demo's links, made once. Their code, which reads numbers with the catalog, comes with their first use. */
+function demo(): Promise<DemoLinks> {
+  return demoLinks ??= Promise.all([import('./demoLinks'), catalogCode.load()]).then(([{ createDemoLinks }]) => createDemoLinks(), (error: unknown) => {
+    demoLinks = undefined;
+    throw error;
+  });
+}
+
+/** This browser's demo, in a build without an API. */
+function laterDemoLinks(): ParcelLinksClient {
+  return {
+    mode: 'demo',
+    detectCarrierPublic: async (...args) => (await demo()).detectCarrierPublic(...args),
+    lookupParcel: async (...args) => (await demo()).lookupParcel(...args),
+    readParcelLink: async (...args) => (await demo()).readParcelLink(...args),
+    forgetParcelLink: async (...args) => (await demo()).forgetParcelLink(...args),
+    updateParcelLink: async (...args) => (await demo()).updateParcelLink(...args),
+    addParcelPostcode: async (...args) => (await demo()).addParcelPostcode(...args),
+    changeParcelCarrier: async (...args) => (await demo()).changeParcelCarrier(...args),
+    setParcelAlert: async (...args) => (await demo()).setParcelAlert(...args),
+    removeParcelAlert: async (...args) => (await demo()).removeParcelAlert(...args),
+    sendFeedback: async (...args) => (await demo()).sendFeedback(...args),
+  };
+}
+
 /** Chosen once: the API where the build has one, this browser's demo where it has none. */
-const demo = isDemoBuild ? createDemoLinks() : null;
-const client: ParcelLinksClient = demo ?? createApiLinks();
+const client: ParcelLinksClient = isDemoBuild ? laterDemoLinks() : createApiLinks();
 
 /** Whether lookups stay in this browser (`demo`) or go to the server (`api`). */
 export const parcelLinksMode = client.mode;
 
 /** Sharing the demo deliveries' parcels, in a build without an API: their links live in this browser. */
-export const demoAccountShare: ParcelShareClient | null = demo?.accountShare ?? null;
+export const demoAccountShare: ParcelShareClient | null = isDemoBuild ? {
+  current: async (...args) => (await demo()).accountShare.current(...args),
+  share: async (...args) => (await demo()).accountShare.share(...args),
+  stop: async (...args) => (await demo()).accountShare.stop(...args),
+} : null;
+
+let sample: Promise<typeof import('./sampleLink')> | undefined;
+/**
+ * The sample parcel's story, told by the browser in every build. Its code, which tells it with the catalog, is
+ * fetched once: ahead, while a first visit's landing is idle (`FrontDoor`), or when the sample opens.
+ */
+export function sampleStory(): Promise<typeof import('./sampleLink')> {
+  return sample ??= import('./sampleLink').catch((error: unknown) => {
+    sample = undefined;
+    throw error;
+  });
+}
 
 /** Which carrier a number belongs to, asked before anyone signs in. */
 export function detectCarrierPublic(trackingNumber: string, signal?: AbortSignal, prefixOfSaved?: boolean, carrierHint?: CarrierId): Promise<CarrierAnswer> {
@@ -385,11 +424,12 @@ export async function changeParcelCarrier(id: string, key: string, input: Parcel
  */
 export function readParcelLink(id: string, options?: ParcelLinkReadOptions): Promise<ParcelLinkRead> {
   // The sample is told by the browser, in every build.
-  return id === SAMPLE_LINK_ID ? readSampleLink(options) : client.readParcelLink(id, options);
+  return id === SAMPLE_LINK_ID ? sampleStory().then(({ readSampleLink }) => readSampleLink(options)) : client.readParcelLink(id, options);
 }
 
 /** Opens the sample parcel at the beginning of its story, told in the reader's language. */
-export function startSample(locale: Locale): Promise<ParcelLinkView> {
+export async function startSample(locale: Locale): Promise<ParcelLinkView> {
+  const { readSampleLink, restartSample } = await sampleStory();
   restartSample();
   return readSampleLink({ locale });
 }

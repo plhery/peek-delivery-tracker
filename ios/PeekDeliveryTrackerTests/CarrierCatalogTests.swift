@@ -2872,6 +2872,39 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// The web's Add examples (shared/reading.json): an ID of 6 to 40 letters alone that no carrier's rule claims
+    /// is read as typed, under no carrier, and nothing else is.
+    func testAnIDNoCarrierRecognizesReadsAsTheWebReadsIt() throws {
+        struct Example: Decodable {
+            let text: String
+            let number: String
+            let unrecognized: Bool?
+        }
+        struct File: Decodable {
+            let unrecognized: [Example]
+        }
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "Reading", withExtension: "json"))
+        let file = try JSONDecoder().decode(File.self, from: Data(contentsOf: url))
+        XCTAssertGreaterThan(file.unrecognized.count, 10)
+        var mismatches: [String] = []
+        for example in file.unrecognized {
+            let match = catalog.readTrackingInput(example.text)
+            let text = String(reflecting: example.text)
+            let unrecognized = example.unrecognized ?? false
+            if match.trackingNumber != example.number {
+                mismatches.append("\(text): expected to read \(String(reflecting: example.number)), got \(String(reflecting: match.trackingNumber))")
+            }
+            if match.unrecognized != unrecognized { mismatches.append("\(text): expected unrecognized=\(unrecognized)") }
+            if unrecognized && (match.carrier != .unknown || match.confidence != .none || match.source != .number) {
+                mismatches.append("\(text): expected no carrier from the number, got \(match.carrier.rawValue)/\(match.confidence)/\(match.source)")
+            }
+            if catalog.unrecognizedTrackingNumber(example.text) != unrecognized {
+                mismatches.append("\(text): expected unrecognizedTrackingNumber=\(unrecognized)")
+            }
+        }
+        XCTAssertEqual(mismatches, [], mismatches.joined(separator: "\n"))
+    }
+
     /// The front door's check-digit examples (shared/reading.json): Add asks about the same numbers.
     func testCheckDigitsAreQuestionedAsTheFrontDoorQuestionsThem() throws {
         struct Example: Decodable {

@@ -101,7 +101,10 @@ and says where the tracking number is instead. So is a placeholder such as the d
 outside the demo. A postal number whose check digit doesn't add up is
 questioned, never refused: Add offers the number a lookalike letter suggests, with the characters it
 changes marked, and adding the parcel takes it as typed. A text that names several numbers lists
-them in the order written, and Add adds the first unless another is chosen.
+them in the order written, and Add adds the first unless another is chosen. An ID of 6 to 40
+letters alone that no carrier's rule claims is taken as the web's Add takes it (`unrecognized` in
+`shared/reading.json`): asked about by nobody, sent as typed under "Detect automatically" or the
+carrier picked, with a note once the number settles.
 
 Peek AI, the server's `peekAi` on a parcel ([ARCHITECTURE.md](../docs/ARCHITECTURE.md)), is worded
 as the web words it (`PeekAi.swift`): a line on the card, beside the status on Next up, and on the

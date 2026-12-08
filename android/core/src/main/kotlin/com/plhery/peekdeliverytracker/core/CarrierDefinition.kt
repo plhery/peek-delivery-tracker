@@ -236,6 +236,8 @@ data class TrackingInputMatch(
     val candidates: List<CarrierId>,
     val trackingUrl: String?,
     val source: Source,
+    /** An ID of letters alone that no carrier's rule claims, which Add takes as typed (`readTrackingInput`). */
+    val unrecognized: Boolean = false,
 ) {
     enum class Source(val rawValue: String) {
         Number("number"), Link("link"), Text("text"), None("none");

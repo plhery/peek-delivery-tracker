@@ -263,6 +263,8 @@ struct TrackingInputMatch: Equatable, Sendable {
     let candidates: [CarrierID]
     let trackingURL: String?
     let source: Source
+    /// An ID of letters alone that no carrier's rule claims, which Add takes as typed (`readTrackingInput`).
+    var unrecognized = false
 }
 
 /// A shop whose order numbers Add tells from tracking numbers, as the front door does (`shared/reading.json`).
@@ -1226,6 +1228,25 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let match = parsed.trackingNumber.isEmpty ? uncertainNumber(in: raw) ?? parsed : parsed
         readings.setObject(Memo(match), forKey: raw as NSString)
         return match
+    }
+
+    /// Whether Add takes the input as an ID no carrier's rule recognises (`unrecognizedTrackingNumber` in
+    /// src/lib/carriers.ts): one token of 6 to 40 letters alone, which the scraper's gate refuses.
+    func unrecognizedTrackingNumber(_ raw: String) -> Bool {
+        let token = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Self.matches(token, pattern: "^[A-Za-z]{6,40}$") && !valid(token)
+    }
+
+    /// The number Add reads out of what is typed or pasted in its field (`readTrackingInput` in src/lib/carriers.ts):
+    /// `read`'s, or else an ID no carrier's rule recognises, typed alone, which goes as typed, its case kept, under no
+    /// carrier, and nobody is asked about it. A text with several numbers still needs a digit in each.
+    func readTrackingInput(_ raw: String) -> TrackingInputMatch {
+        let read = read(raw)
+        guard read.trackingNumber.isEmpty, unrecognizedTrackingNumber(raw) else { return read }
+        return TrackingInputMatch(
+            trackingNumber: raw.trimmingCharacters(in: .whitespacesAndNewlines), carrier: read.carrier, confidence: read.confidence,
+            candidates: read.candidates, trackingURL: read.trackingURL, source: .number, unrecognized: true
+        )
     }
 
     /// The number the parser reads out of a text, as the front door has it (`parse` in src/peek/lookup/reading.ts). The

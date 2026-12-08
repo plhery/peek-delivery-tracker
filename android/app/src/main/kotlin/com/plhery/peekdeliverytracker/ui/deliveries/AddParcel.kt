@@ -296,6 +296,7 @@ internal class AddForm(
     digitsNumber: String?,
     pickedCountry: ParcelAddition.PickedCountry? = null,
     shopLink: ShopLinkRead? = null,
+    unrecognizedShown: String? = null,
 ) {
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
@@ -332,6 +333,9 @@ internal class AddForm(
 
     /** What the shop links the field holds named, once read: kept for those links alone. */
     var shopLink by mutableStateOf(shopLink)
+
+    /** The ID no carrier recognises whose note was last counted as it showed (`add-unrecognized-shown`). */
+    var unrecognizedShown = unrecognizedShown
 
     /**
      * The field's text as a paste, a scan, a share or a fill put it there, whose shop links are read at once; typed,
@@ -385,6 +389,7 @@ internal class AddForm(
                     recognition.askedSpelling ?: NONE, recognition.askedCountry ?: NONE, it.pickedCountry?.number ?: NONE,
                     it.pickedCountry?.country ?: NONE,
                     it.shopLink?.takeIf { read -> read.query == ShopTrackingLinks.query(it.trackingInput) }?.let { read -> ShopLinkReading.kept(read.reading) } ?: NONE,
+                    it.unrecognizedShown ?: NONE,
                 )
             },
             restore = {
@@ -408,6 +413,7 @@ internal class AddForm(
                     } else {
                         null
                     },
+                    if (it.size > 29) kept(29) else null,
                 )
             },
         )
@@ -504,6 +510,13 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         form.phoneDigits = ""
     }
     SensoryFeedbackEffect(SensoryFeedback.Selection, resolved) { old, new -> old != new && new != CarrierId.Unknown }
+    // The note that Peek doesn't recognize an ID counts once for each ID as it shows, as the web's does.
+    val unrecognizedNotice = addition.unrecognizedNotice
+    LaunchedEffect(unrecognizedNotice, number) {
+        if (!unrecognizedNotice || form.unrecognizedShown == number) return@LaunchedEffect
+        form.unrecognizedShown = number
+        source.action("add-unrecognized-shown")
+    }
     // Amazon numbers are verified before they can be added, a moment after the number stops changing, given as typed
     // when it is asked, as the carriers' question is; once, through a window made again.
     val lookup = addition.lookupTrackingNumber
@@ -1216,6 +1229,7 @@ internal fun spokenNotice(addition: ParcelAddition, localizer: Localizer, shopLi
         addition.placeholderNumber -> localizer.text("tracking.failure.placeholderNumber")
         order != null -> note("door.order.${order.rawValue}.title", "door.order.${order.rawValue}.body")
         typo != null -> note("door.typo.check", if (typo.suggestion == null) "door.typo.compare" else "door.typo.letter")
+        addition.unrecognizedNotice -> localizer.text("add.unrecognized")
         else -> null
     }
 }
@@ -1346,6 +1360,11 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
             NumberChoice(state, addition, actions)
         }
         addition.hint(localizer)?.let { Text(it, Modifier.testTag(ADD_HINT), color = colors.secondaryText, style = type.caption.sfLines()) }
+        // An ID no carrier's rule recognises is added all the same: under automatic detection the line says so once the
+        // number settles, and the picker stays one tap away. TalkBack reads it with the notes under the field.
+        if (addition.unrecognizedNotice) {
+            Text(localized("add.unrecognized"), Modifier.testTag(ADD_UNRECOGNIZED), color = colors.secondaryText, style = type.caption.sfLines())
+        }
         addition.knownElsewhere?.let { known ->
             val name = catalog.info(known, language).displayName
             Text(localizer.text("add.carrierKnownElsewhere", mapOf("carrier" to name)), color = colors.secondaryText, style = type.caption.sfLines())
@@ -2296,6 +2315,7 @@ internal const val ADD_FOUND = "addParcel.found"
 internal const val ADD_FEEDBACK = "addParcel.feedback"
 internal const val ADD_DETAILS = "addParcel.details"
 internal const val ADD_HINT = "addParcel.hint"
+internal const val ADD_UNRECOGNIZED = "addParcel.unrecognized"
 internal const val ADD_TRACKING_OPTIONAL = "addParcel.trackingOptional"
 internal const val ADD_NOT_FOUND = "addParcel.notFound"
 internal const val ADD_SHOP_LINK = "addParcel.shopLink"

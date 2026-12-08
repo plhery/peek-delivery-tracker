@@ -586,6 +586,88 @@
       "number": "WG123456-7"
     }
   ],
+  "unrecognized": [
+    {
+      "text": "QvRmTzLpKw",
+      "number": "QvRmTzLpKw",
+      "unrecognized": true,
+      "why": "An ID of 6 to 40 letters alone that no carrier's rule claims is added as typed, its case kept, and Add says Peek doesn't recognize it."
+    },
+    {
+      "text": "  qvrmtzlpkwhx\n",
+      "number": "qvrmtzlpkwhx",
+      "unrecognized": true
+    },
+    {
+      "text": " QvRmTzLpKw ",
+      "number": "QvRmTzLpKw",
+      "unrecognized": true
+    },
+    {
+      "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "number": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "unrecognized": true
+    },
+    {
+      "text": "QvRmTz",
+      "number": "QvRmTz",
+      "why": "Six letters are a GLS Track ID, which a carrier's rule claims."
+    },
+    {
+      "text": "QvRmTzLpK7",
+      "number": "QvRmTzLpK7",
+      "why": "A digit makes it a number, which the scraper reads."
+    },
+    {
+      "text": "",
+      "number": ""
+    },
+    {
+      "text": "QvRmT",
+      "number": "",
+      "why": "Fewer than 6 letters, several words, other characters, a link and a message name no number."
+    },
+    {
+      "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "number": ""
+    },
+    {
+      "text": "QvRmT zLpKw",
+      "number": ""
+    },
+    {
+      "text": "QvRm-TzLpKw",
+      "number": ""
+    },
+    {
+      "text": "QvRm_TzLpKw",
+      "number": ""
+    },
+    {
+      "text": "QvRmTzLpKwé",
+      "number": ""
+    },
+    {
+      "text": "Lieferung!",
+      "number": ""
+    },
+    {
+      "text": "https://example.com/QvRmTzLpKw",
+      "number": ""
+    },
+    {
+      "text": "example.com/QvRmTzLpKw",
+      "number": ""
+    },
+    {
+      "text": "Tracking: QvRmTzLpKw",
+      "number": ""
+    },
+    {
+      "text": "Thanks for your order",
+      "number": ""
+    }
+  ],
   "candidates": [
     {
       "source": "\\b(?![A-Z]{2}[\\s.-])(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|DK|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)(?:[\\s.-]*[0-9]){10}|TB[ACM](?:[\\s.-]*[0-9]){12}|TBAU(?:[\\s.-]*[0-9]){9}|TBR(?:[\\s.-]*[0-9]){9})\\b",

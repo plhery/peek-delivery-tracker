@@ -2699,6 +2699,40 @@ class CarrierCatalogTests {
     }
 
     @Serializable
+    private data class UnrecognizedExample(val text: String, val number: String, val unrecognized: Boolean = false)
+
+    @Serializable
+    private data class UnrecognizedExamples(val unrecognized: List<UnrecognizedExample>)
+
+    /**
+     * The web's Add examples (shared/reading.json): an ID of 6 to 40 letters alone that no carrier's rule claims is
+     * read as typed, under no carrier, and nothing else is.
+     */
+    @Test
+    fun anIdNoCarrierRecognizesReadsAsTheWebReadsIt() {
+        val file = ApiJson.decodeFromString(UnrecognizedExamples.serializer(), SharedResources.text("Reading.json"))
+        assertTrue(file.unrecognized.size > 10)
+        val mismatches = mutableListOf<String>()
+        fun quoted(value: String) = Json.encodeToString(String.serializer(), value)
+        for (example in file.unrecognized) {
+            val match = catalog.readTrackingInput(example.text)
+            val text = quoted(example.text)
+            if (match.trackingNumber != example.number) {
+                mismatches += "$text: expected to read ${quoted(example.number)}, got ${quoted(match.trackingNumber)}"
+            }
+            if (match.unrecognized != example.unrecognized) mismatches += "$text: expected unrecognized=${example.unrecognized}"
+            if (example.unrecognized && (match.carrier != CarrierId.Unknown || match.confidence != CarrierMatch.Confidence.None ||
+                    match.source != TrackingInputMatch.Source.Number)) {
+                mismatches += "$text: expected no carrier from the number, got ${match.carrier.rawValue}/${match.confidence}/${match.source}"
+            }
+            if (catalog.unrecognizedTrackingNumber(example.text) != example.unrecognized) {
+                mismatches += "$text: expected unrecognizedTrackingNumber=${example.unrecognized}"
+            }
+        }
+        assertEquals(mismatches.joinToString("\n"), emptyList<String>(), mismatches)
+    }
+
+    @Serializable
     private data class CheckDigitExample(val number: String, val trouble: Boolean, val suggestion: String? = null)
 
     @Serializable

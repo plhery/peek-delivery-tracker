@@ -30,6 +30,7 @@ import {
   writtenDelivery,
 } from './carriers';
 import { DEFAULT_CARRIER_COLOR } from './carrierBrand';
+import rules from '../../shared/reading.json';
 
 /**
  * Organization: number detection has exactly one `it` per carrier ID below
@@ -2303,5 +2304,13 @@ describe('IDs no carrier recognises', () => {
     expect(readTrackingInput(' QvRmTzLpKw ')).toMatchObject({ trackingNumber: 'QvRmTzLpKw', source: 'number', carrier: 'unknown', confidence: 'none', unrecognized: true });
     expect(readTrackingInput('QvRmTzLpK7')).not.toHaveProperty('unrecognized');
     expect(readTrackingInput('Thanks for your order').trackingNumber).toBe('');
+  });
+
+  // The iPhone's and Android's Add sheets replay the same examples.
+  it.each(rules.unrecognized)('reads an ID no carrier recognises only alone and as typed: $text', (example) => {
+    const reading = readTrackingInput(example.text);
+    expect(reading.trackingNumber).toBe(example.number);
+    expect(reading.unrecognized ?? false).toBe(example.unrecognized ?? false);
+    if (example.unrecognized) expect(reading).toMatchObject({ carrier: 'unknown', confidence: 'none', source: 'number' });
   });
 });

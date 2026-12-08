@@ -674,6 +674,26 @@ class CarrierCatalog private constructor(
     }
 
     /**
+     * Whether Add takes the input as an ID no carrier's rule recognises (`unrecognizedTrackingNumber` in
+     * src/lib/carriers.ts): one token of 6 to 40 letters alone, which the scraper's gate refuses.
+     */
+    fun unrecognizedTrackingNumber(raw: String): Boolean {
+        val token = raw.trimmingWhitespacesAndNewlines()
+        return matches(token, "^[A-Za-z]{6,40}$") && !valid(token)
+    }
+
+    /**
+     * The number Add reads out of what is typed or pasted in its field (`readTrackingInput` in src/lib/carriers.ts):
+     * [read]'s, or else an ID no carrier's rule recognises, typed alone, which goes as typed, its case kept, under no
+     * carrier, and nobody is asked about it. A text with several numbers still needs a digit in each.
+     */
+    fun readTrackingInput(raw: String): TrackingInputMatch {
+        val read = read(raw)
+        if (read.trackingNumber.isNotEmpty() || !unrecognizedTrackingNumber(raw)) return read
+        return read.copy(trackingNumber = raw.trimmingWhitespacesAndNewlines(), source = TrackingInputMatch.Source.Number, unrecognized = true)
+    }
+
+    /**
      * The number the parser reads out of a text, as the front door has it (`parse` in src/peek/lookup/reading.ts). The
      * parser knows no shop's order number, and its labels would take "PO-000" from "Parcel PO-000 12345678901234567", so
      * its rules for prose run again on the text without its order numbers, and the whole text stays its last resort.

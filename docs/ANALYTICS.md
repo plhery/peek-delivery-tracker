@@ -61,7 +61,8 @@ are virtual names, never real URLs.
   it) or a Shein package number (`parcel-shein-package-hint`), once as it shows for a parcel, on
   the web and in both apps. The usage dashboard's "Order-number notes" table counts them by shop,
   with what the session did next. Add's note that it doesn't recognize an ID of letters alone counts
-  `add-unrecognized-shown` once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added.
+  `add-unrecognized-shown` once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added,
+  on the web and in both apps.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.

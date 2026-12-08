@@ -873,7 +873,9 @@ final class ParcelStore: ObservableObject {
     }
 
     /// `lookupCountry`: a country picked for this number in the Add sheet, in place of the device's. `carrierFrom`: who
-    /// named the carrier, for a new add only, kept to count how often Peek does.
+    /// named the carrier, for a new add only, kept to count how often Peek does. `asTyped`: an ID no carrier's rule
+    /// recognises (`CarrierCatalog.readTrackingInput`) goes as typed, trimmed, its case kept, as the web sends every
+    /// number: the server reads its case.
     @discardableResult
     func add(
         trackingNumber: String,
@@ -885,11 +887,14 @@ final class ParcelStore: ObservableObject {
         phoneDigits: String? = nil,
         lookupCountry: String? = nil,
         orderID: UUID? = nil,
-        carrierFrom: CreatePackageRequestCarrierFrom? = nil
+        carrierFrom: CreatePackageRequestCarrierFrom? = nil,
+        asTyped: Bool = false
     ) async throws -> Parcel {
         let generation = session.generation
         let request = CreatePackageRequest(
-            trackingNumber: CarrierCatalog.carrierTrackingNumber(trackingNumber, carrier: carrier),
+            trackingNumber: asTyped
+                ? trackingNumber.trimmingCharacters(in: .whitespacesAndNewlines)
+                : CarrierCatalog.carrierTrackingNumber(trackingNumber, carrier: carrier),
             label: label.trimmingCharacters(in: .whitespacesAndNewlines),
             carrier: carrier,
             trackingURL: trackingURL?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,

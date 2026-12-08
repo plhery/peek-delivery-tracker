@@ -656,6 +656,50 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all, ["lookup TESTPARCEL123789 dhl", "detect TESTPARCEL12 prefix", "detect TESTPARCEL123789", "detect OTHERPARCEL1"])
     }
 
+    /// An ID no carrier's rule recognises goes as typed, its case kept, a guest's lookup and an account's alike; any other
+    /// number goes as the carrier keeps it.
+    func testAnIDNoCarrierRecognizesIsSentAsTyped() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        nonisolated(unsafe) var sent: [String] = []
+        PostcodeTestURLProtocol.handler = { request in
+            let body = (try? JSONSerialization.jsonObject(with: PostcodeTestURLProtocol.body(of: request))) as? [String: Any]
+            let number = body?["trackingNumber"] as? String ?? "-"
+            switch (request.httpMethod, request.url?.path) {
+            case ("POST", "/auth/v1/verify"): return (200, signedIn)
+            case ("POST", "/api/packages"):
+                sent.append(number)
+                let parcel = Parcel(id: UUID(), trackingNumber: number, label: "", carrier: .unknown, createdAt: "2026-10-02T08:00:00Z",
+                                    syncStatus: .pending, notificationsMuted: false)
+                return (201, (try? JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: parcel, jobIDs: []))) ?? Data())
+            default: return (404, Data())
+            }
+        }
+        let calls = Calls()
+        let found = PublicLookupResponse(link: link("22222222222A"), key: key, package: package(UUID()))
+        let device = DeviceParcels(client: client(calls, lookup: found), storage: Memory())
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        try await store.add(trackingNumber: " QvRmTzLpKw ", label: "", carrier: .unknown, trackingURL: nil, dpdPostcode: nil, asTyped: true)
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("lookup") }, ["lookup QvRmTzLpKw unknown"])
+
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        try await store.add(trackingNumber: "QvRmTzLpKwHx", label: "", carrier: .unknown, trackingURL: nil, dpdPostcode: nil, asTyped: true)
+        try await store.add(trackingNumber: "testparcel456", label: "", carrier: .dhl, trackingURL: nil, dpdPostcode: nil)
+        XCTAssertEqual(sent, ["QvRmTzLpKwHx", "TESTPARCEL456"])
+    }
+
     /// A country picked in the Add sheet for one number goes with its carrier check and with the parcel added from there,
     /// without an account and with one; otherwise the device's region goes, as it always did.
     func testACountryPickedForANumberGoesWithItsCheckAndItsParcel() async throws {

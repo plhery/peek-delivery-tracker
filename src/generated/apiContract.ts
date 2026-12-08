@@ -1568,7 +1568,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^X[RUW]\\d{12}[0-9A-Z]$",
+        "pattern": "^X[MRUW]\\d{12}[0-9A-Z]$",
         "confidence": "low"
       },
       {

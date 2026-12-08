@@ -2117,6 +2117,22 @@
     ]
   },
   {
+    "input": "00342600103223004673",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "swiss-post-cargo",
+      "usps",
+      "nz-post",
+      "dsv"
+    ],
+    "asked": [
+      "swiss-post-cargo",
+      "dsv",
+      "nz-post"
+    ]
+  },
+  {
     "input": "00343177845170952648",
     "carrier": "unknown",
     "confidence": "low",
@@ -48610,6 +48626,28 @@
     ],
     "asked": [
       "packeta"
+    ]
+  },
+  {
+    "input": "369-90364621",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {

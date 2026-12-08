@@ -37372,6 +37372,28 @@
     ]
   },
   {
+    "input": "24112000002",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "2413654762",
     "carrier": "unknown",
     "confidence": "low",
@@ -72494,6 +72516,25 @@
     ]
   },
   {
+    "input": "7179286690",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "718884641276",
     "carrier": "unknown",
     "confidence": "low",
@@ -95429,6 +95470,12 @@
     "candidates": []
   },
   {
+    "input": "CNB25487051",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "CNB5031548",
     "carrier": "unknown",
     "confidence": "low",
@@ -99956,10 +100003,32 @@
     ]
   },
   {
+    "input": "EID102663025Z",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "EIMUL26051590",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "EIT3000207",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
+  },
+  {
+    "input": "EIT4000012",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
   },
   {
     "input": "EJ023555935SA",
@@ -105971,6 +106040,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "IND1021633",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
   },
   {
     "input": "IND9640000624161",

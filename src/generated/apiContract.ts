@@ -42605,7 +42605,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "vnlin"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -43591,7 +43591,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "viet-an-express"
     },
     "trackingUrlTemplate": "https://vietanexpress.com/tracking-2?tracking_num={trackingNumber}",
     "linkRules": [
@@ -45633,7 +45633,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Taipei",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "global-business-tw"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -48547,7 +48547,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "zajel"
     },
     "trackingUrlTemplate": "https://zajel.com/trackresults?q={trackingNumber}&type=awb",
     "linkRules": [
@@ -60368,9 +60368,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Argentina/Mendoza",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "andesmar-cargas"
     },
-    "trackingUrlTemplate": "https://andesmarcargas.com/seguimiento?numero={trackingNumber}&tipo=seguimiento",
+    "trackingUrlTemplate": "https://andesmarcargas.com/seguimiento?numero={trackingNumber}&tipo=guia",
     "linkRules": [
       {
         "domains": [
@@ -60378,6 +60378,13 @@ export const CARRIER_CAPABILITIES = {
         ],
         "pathPattern": "^/seguimiento/?$",
         "query": "^(?=(?:.*&)?tipo=seguimiento(?:&|$))(?:.*&)?numero=([^&]+)(?=&|$)"
+      },
+      {
+        "domains": [
+          "andesmarcargas.com"
+        ],
+        "pathPattern": "^/seguimiento/?$",
+        "query": "^(?=(?:.*&)?tipo=guia(?:&|$))(?:.*&)?numero=([^&]+)(?=&|$)"
       }
     ],
     "detectionRules": [],
@@ -62090,7 +62097,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Colombo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "fardar-express-lk"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -76554,9 +76561,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Rome",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "spedirecomodo"
     },
-    "trackingUrlTemplate": "https://www.spedirecomodo.it/Tracking/Track?trackingNumber={trackingNumber}",
+    "trackingUrlTemplate": "https://www.spedirecomodo.it/Tracking/GetTracking#TrackingNumber={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -76566,6 +76573,13 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "trackingNumber"
         ]
+      },
+      {
+        "domains": [
+          "spedirecomodo.it"
+        ],
+        "pathPattern": "^/Tracking/GetTracking/?$",
+        "fragment": "^(?:.*&)?[Tt]rackingNumber=([^&]+)(?=&|$)"
       }
     ],
     "detectionRules": [],

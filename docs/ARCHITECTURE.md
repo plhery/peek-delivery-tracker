@@ -554,7 +554,8 @@ Key server modules:
     `src/server/parcelsFromText.ts` is that step.
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
-    address's, under a label such as "Delivery address" or "Leveradres", or, in an email forwarded by hand, the one in
+    address's, under a label such as "Delivery address" or "Leveradres" or the recipient's heading beside the sender's
+    ("Empfänger", as GLS prints it), or, in an email forwarded by hand, the one in
     the forwarder's signature above the forwarded part when it names its country ("(BE)", "Belgium", "B-1000"): a
     business forwarding its supplier's notice has its goods delivered there. The sender's own address, in its footer,
     is never read, and two delivery addresses that differ give none. Without one, the number is filed under no

@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
+import {
+  carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS, TRACKING_LINK_RULES,
+} from 'universal-parcel-scraper';
 import { carrierBrand, carrierIdFromName, isAmbiguousBrandName } from 'universal-parcel-scraper/app';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
@@ -188,6 +190,9 @@ const outputs = new Map([
     ...JSON.parse(fs.readFileSync(path.join(root, 'shared', 'reading.json'), 'utf8')),
     candidates: TRACKING_CANDIDATE_PATTERNS.map(({ source, flags }) => ({ source, flags })),
     carrierNames: carrierNames(),
+    // The carriers with link rules in the order the shared engine tries them (`TRACKING_LINK_RULES`), which breaks a tie
+    // between two rules that read a link equally well.
+    linkCarriers: [...new Set(TRACKING_LINK_RULES.map(({ carrier }) => carrier))],
   }, null, 2)}\n`],
   // How to add Peek to each assistant, which Settings › Assistants shows as the web does.
   ['AssistantSetups.json', `${JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'assistant-setups.json'), 'utf8')), null, 2)}\n`],

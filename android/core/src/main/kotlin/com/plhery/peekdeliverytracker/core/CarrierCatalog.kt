@@ -745,7 +745,7 @@ class CarrierCatalog private constructor(
     private fun parseTrimmed(input: String): TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         val setAside = mutableSetOf<String>()
-        for (pasted in matchesIn(input, linkPattern, caseInsensitive = true)) {
+        for (pasted in matchesIn(input, linkPattern, caseInsensitive = true) + bareTrackingLinks(input)) {
             linkMatch(trimmedLink(pasted), setAside)?.let { return it }
         }
 
@@ -779,71 +779,64 @@ class CarrierCatalog private constructor(
     private fun linkMatch(cleaned: String, setAside: MutableSet<String>, hops: Int = 0): TrackingInputMatch? {
         val components = UrlComponents.parse(cleaned) ?: return null
         val host = components.host?.lowercase() ?: return null
-        val matchingRules = mutableListOf<Pair<CarrierId, CarrierDefinition.LinkRule>>()
-        for ((carrier, definition) in definitions) {
-            for (rule in definition.linkRules) {
-                if (rule.domains.none { host == it || host.endsWith(".$it") }) continue
-                val pathPattern = rule.pathPattern
-                if (pathPattern != null && matchesIn(components.path, pathPattern, caseInsensitive = true).isEmpty()) continue
-                matchingRules += carrier to rule
-            }
-        }
+        val hostRules = linkRulesForHost(host)
+        // The paths are matched as the link prints them, percent escapes and all.
+        val path = components.percentEncodedPath
         fun specificity(rule: CarrierDefinition.LinkRule): Int =
-            rule.domains.filter { host == it || host.endsWith(".$it") }.maxOfOrNull { it.characterCount } ?: 0
-        matchingRules.sortWith { left, right ->
-            val leftSpecificity = specificity(left.second)
-            val rightSpecificity = specificity(right.second)
-            if (leftSpecificity == rightSpecificity) left.first.rawValue.compareTo(right.first.rawValue)
-            else rightSpecificity.compareTo(leftSpecificity)
-        }
-        for (firstMatch in matchingRules) {
-            val rule = firstMatch.second
-            val queryValue = components.queryItems?.firstOrNull { item ->
-                rule.params?.any { it.equalsFoldingCase(item.name) } == true
-            }?.value
-            val bareQueryValue = rule.query?.let { capture(components.query ?: "", it, caseInsensitive = true) }
-            val pathValue = rule.path?.let { capture(components.path, it, caseInsensitive = true) }
-            val fragmentValue = rule.fragment?.let { capture(components.fragment ?: "", it, caseInsensitive = true) }
-            val candidate = (queryValue ?: bareQueryValue ?: pathValue ?: fragmentValue ?: "")
-                .split(',', '|').firstOrNull { it.isNotEmpty() } ?: ""
-            if (valid(candidate)) {
-                val detected = detect(candidate)
-                val suggested = matchingRules.filter { it.first in detected.candidates }
-                val uniqueSuggestions = suggested.map { it.first }.toSet()
-                if (rule.detectFromNumber == true &&
-                    (detected.confidence == CarrierMatch.Confidence.High ||
-                        (detected.confidence == CarrierMatch.Confidence.Low && uniqueSuggestions.size > 1))
-                ) {
-                    return makeMatch(candidate, TrackingInputMatch.Source.Link)
-                }
-                val selected = if (detected.confidence == CarrierMatch.Confidence.High) {
-                    matchingRules.firstOrNull { it.first == detected.carrier } ?: firstMatch
-                } else {
-                    if (uniqueSuggestions.size == 1) suggested[0] else firstMatch
-                }
-                if (selected.second.ownNumbersOnly == true && selected.first !in detected.candidates) {
-                    return makeMatch(candidate, TrackingInputMatch.Source.Link)
-                }
-                // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's,
-                // names that carrier.
-                val carrier = if (detected.confidence == CarrierMatch.Confidence.High &&
-                    coversTrackingPage(selected.second, detected.carrier)
-                ) detected.carrier else selected.first
-                return TrackingInputMatch(
-                    trackingNumber = candidate,
-                    carrier = carrier,
-                    confidence = CarrierMatch.Confidence.High,
-                    candidates = listOf(carrier),
-                    trackingUrl = if (selected.second.keepsCapabilityUrl == true) cleaned else null,
-                    source = TrackingInputMatch.Source.Link,
-                )
+            rule.domains.filter { host == it || host.endsWith(".$it") }.maxOfOrNull { it.length } ?: 0
+        // The longer matching domain comes first, then a rule bound to a path on it.
+        val rules = hostRules.filter { (_, rule) -> rule.pathPattern?.let { matches(path, it, caseInsensitive = true) } ?: true }
+            .sortedWith(compareByDescending<Pair<CarrierId, CarrierDefinition.LinkRule>> { specificity(it.second) }
+                .thenByDescending { it.second.pathPattern != null })
+        for (firstMatch in rules) {
+            val (firstCarrier, firstRule) = firstMatch
+            val number = numberFromRule(components, firstCarrier, firstRule) ?: continue
+            // A link no carrier owns, an aggregator's or the DPD group site's for a country no network here serves,
+            // leaves its number to the number's own detection.
+            if (firstCarrier == CarrierId.Unknown) return makeMatch(number, TrackingInputMatch.Source.Link)
+            val detected = detect(number)
+            // Only a rule that reads this link can name its carrier: GETOnline's page is SkyNet's under one member id
+            // and DPEX's under another.
+            val suggested = rules.filter { it.first in detected.candidates && numberFromRule(components, it.first, it.second) != null }
+            val suggestedCarriers = suggested.map { it.first }.toSet()
+            // A group-wide link leaves a shared number to detection, as when its number prefers another network with
+            // links of its own on this host. When that network is the only one of the number's carriers with links here,
+            // and has one for this page, the link names it.
+            val hostCarriers = hostRules.map { it.first }.filter { it in detected.candidates }.toSet()
+            val named = suggestedCarriers.size == 1 && hostCarriers.size == 1
+            if (firstRule.detectFromNumber == true && (detected.confidence == CarrierMatch.Confidence.High ||
+                    (detected.confidence == CarrierMatch.Confidence.Low && (suggestedCarriers.size > 1 ||
+                        (!named && detected.preferred.any { carrier -> carrier != firstCarrier && hostRules.any { it.first == carrier } }))))
+            ) {
+                return makeMatch(number, TrackingInputMatch.Source.Link)
             }
+            val selected = if (detected.confidence == CarrierMatch.Confidence.High) {
+                rules.firstOrNull { it.first == detected.carrier } ?: firstMatch
+            } else {
+                if (suggestedCarriers.size == 1) suggested[0] else firstMatch
+            }
+            if (selected.second.ownNumbersOnly == true && selected.first !in detected.candidates) {
+                return makeMatch(number, TrackingInputMatch.Source.Link)
+            }
+            // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's, names that carrier.
+            val carrier = if (detected.confidence == CarrierMatch.Confidence.High &&
+                coversTrackingPage(selected.second, detected.carrier)
+            ) detected.carrier else selected.first
+            return TrackingInputMatch(
+                trackingNumber = number,
+                carrier = carrier,
+                confidence = CarrierMatch.Confidence.High,
+                candidates = listOf(carrier),
+                trackingUrl = if (selected.second.keepsCapabilityUrl == true) cleaned else null,
+                source = TrackingInputMatch.Source.Link,
+            )
         }
         val values = components.queryItems.orEmpty().mapNotNull { it.value }
         fun isAddress(value: String) = matches(value, "^https?://\\S+$", caseInsensitive = true)
         val carried = values.filter(::isAddress)
         if (carried.isEmpty()) {
-            val decoded = cleaned.removingPercentEncoding() ?: cleaned
+            // A link whose escapes don't decode names nothing, and the text read after the links reads it.
+            val decoded = cleaned.removingPercentEncoding() ?: return null
             return recognizedNumber(decoded, link = true, setAside = setAside)?.let { makeMatch(it, TrackingInputMatch.Source.Link) }
         }
         if (hops < MOST_CARRIED_HOPS) {
@@ -853,8 +846,64 @@ class CarrierCatalog private constructor(
         // The redirect's path is still read.
         val address = "${components.scheme ?: "https"}://$host${components.portString?.let { ":$it" } ?: ""}" +
             components.percentEncodedPath + (components.percentEncodedFragment?.let { "#$it" } ?: "")
-        return recognizedNumber(address.removingPercentEncoding() ?: address, link = true, setAside = setAside)
+        return recognizedNumber(address.removingPercentEncoding() ?: return null, link = true, setAside = setAside)
             ?.let { makeMatch(it, TrackingInputMatch.Source.Link) }
+    }
+
+    /**
+     * The link rules naming the host or a domain it belongs to, in the shared engine's order (`linkRulesForHost`): the
+     * carriers in the order of `linkCarriers` in Reading.json, each with its rules in its own order.
+     */
+    private fun linkRulesForHost(host: String): List<Pair<CarrierId, CarrierDefinition.LinkRule>> {
+        val found = mutableListOf<Pair<CarrierId, CarrierDefinition.LinkRule>>()
+        for ((carrier, definition) in definitions) {
+            for (rule in definition.linkRules) if (rule.domains.any { host == it || host.endsWith(".$it") }) found += carrier to rule
+        }
+        return found.sortedBy { linkCarrierOrder[it.first.rawValue] ?: Int.MAX_VALUE }
+    }
+
+    /**
+     * Links printed without their scheme, as text messages and labels give them ("spx.com.br/track?…"), read as https
+     * links, but only on a host a link rule names: any other dotted word with a slash stays text (`bareTrackingLinks`).
+     */
+    private fun bareTrackingLinks(input: String): List<String> = matchesIn(input, bareLinkPattern).map { "https://$it" }.filter { link ->
+        val host = UrlComponents.parse(trimmedLink(link))?.host?.lowercase()
+        host != null && linkRulesForHost(host).isNotEmpty()
+    }
+
+    /**
+     * The number a link rule reads in a link, as the shared engine reads it (`numberFromRule`): a named query value, or
+     * what its patterns capture in the query, the path as printed or the fragment.
+     */
+    private fun numberFromRule(url: UrlComponents, carrier: CarrierId, rule: CarrierDefinition.LinkRule): String? {
+        val fromQuery = rule.params?.let { names ->
+            url.queryItems?.firstOrNull { item ->
+                names.any { it.equalsFoldingCase(item.name) } && !item.value?.trimmingWhitespacesAndNewlines().isNullOrEmpty()
+            }?.value
+        }
+        val fromBareQuery = rule.query?.let { capture(url.query ?: "", it, caseInsensitive = true) }
+        val fromPath = rule.path?.let { capture(url.percentEncodedPath, it, caseInsensitive = true) }
+        val fromFragment = rule.fragment?.let { capture(url.fragment ?: "", it, caseInsensitive = true) }
+        val candidate = cleanLinkTrackingNumber(fromQuery ?: fromBareQuery ?: fromPath ?: fromFragment ?: "", carrier)
+        return candidate.takeIf { valid(it) }
+    }
+
+    /**
+     * The first number a link's value holds (`cleanLinkTrackingNumber`). A list joins its codes with commas, bars or
+     * spaces (`formattedParcelCodes=<code>%20<code>` on Swiss Post's links). Groups a number prints apart stay one
+     * number: a space parts only codes that are each a whole number of eight characters or more.
+     */
+    private fun cleanLinkTrackingNumber(raw: String, carrier: CarrierId): String {
+        val first = raw.split(',', '|').first().trimmingWhitespacesAndNewlines()
+        val parts = matchesIn(first, "\\S+")
+        if (carrier == CarrierId.SwissPost && parts.size > 1) {
+            val joined = matchesIn(first, "[^\\s.]+").joinToString("").uppercase(Locale.ROOT)
+            val fits = definitions[carrier]?.detectionRules.orEmpty().any { rule ->
+                matches(joined, rule.pattern) && (rule.rawPattern?.let { matches(first, it) } ?: true)
+            }
+            if (fits) return first
+        }
+        return if (parts.size > 1 && parts.all { normalize(it).length >= 8 && valid(it) }) parts[0] else first
     }
 
     /** A number a label introduces, and the carriers the label names: none, a carrier, or a brand's networks. */
@@ -1402,6 +1451,7 @@ class CarrierCatalog private constructor(
         val lookalikes: Lookalikes,
         val candidates: List<Shape>,
         val carrierNames: CarrierNames? = null,
+        val linkCarriers: List<String> = emptyList(),
     ) {
         @Serializable
         class Shop(val shop: OrderShop, val pattern: String)
@@ -1834,6 +1884,11 @@ class CarrierCatalog private constructor(
         /** The names a label can give a carrier by (`carrierNames` in Reading.json). */
         private val carrierNames: ReadingRules.CarrierNames? by lazy { readingRules?.carrierNames }
 
+        /** Each carrier with link rules and its place in the shared engine's order (`linkCarriers` in Reading.json). */
+        private val linkCarrierOrder: Map<String, Int> by lazy {
+            readingRules?.linkCarriers.orEmpty().withIndex().associate { (index, carrier) -> carrier to index }
+        }
+
         /** A carrier's name as the shared engine looks it up (`key`): accents fold to their letter, and letters of every
          * script and digits stay, but for Latin letters outside a–z. */
         private fun nameKey(name: String): String = Normalizer.normalize(name, Normalizer.Form.NFKD).replace(marks, "")
@@ -1875,6 +1930,9 @@ class CarrierCatalog private constructor(
             "iban|vat|tva|tax|steuer|amount|total|price|preis|prix)"
 
         private const val linkPattern = "https?://[^\\s<>\\\"']+"
+
+        /** A link printed without its scheme: a dotted host, then a slash (`bareTrackingLinks`). */
+        private const val bareLinkPattern = "(?<![A-Za-z0-9_@./:%-])(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}/[^\\s<>\"']*"
 
         /**
          * A percent escape, as a link encoded inside another prints its "=" ("%3D") or "/" ("%2F"). The two characters

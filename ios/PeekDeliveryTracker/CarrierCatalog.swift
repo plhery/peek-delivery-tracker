@@ -1305,7 +1305,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func parseTrimmed(_ input: String) -> TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         var setAside = Set<String>()
-        for pasted in Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) {
+        for pasted in Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) + bareTrackingLinks(input) {
             if let match = linkMatch(Self.trimmedLink(pasted), setAside: &setAside) { return match }
         }
 
@@ -1338,73 +1338,69 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func linkMatch(_ cleaned: String, setAside: inout Set<String>, hops: Int = 0) -> TrackingInputMatch? {
         guard let components = URLComponents(string: cleaned),
               let host = components.host?.lowercased() else { return nil }
-        var matchingRules: [(carrier: CarrierID, rule: CarrierDefinition.LinkRule)] = []
-        for (carrier, definition) in definitions {
-            for rule in definition.linkRules where rule.domains.contains(where: {
-                host == $0 || host.hasSuffix(".\($0)")
-            }) {
-                if let pattern = rule.pathPattern,
-                   Self.matches(in: components.path, pattern: pattern, caseInsensitive: true).isEmpty { continue }
-                matchingRules.append((carrier, rule))
-            }
-        }
+        let hostRules = linkRules(forHost: host)
+        // The paths are matched as the link prints them, percent escapes and all.
+        let path = components.percentEncodedPath
         func specificity(_ rule: CarrierDefinition.LinkRule) -> Int {
-            rule.domains.filter { host == $0 || host.hasSuffix("." + $0) }.map(\.count).max() ?? 0
+            rule.domains.filter { host == $0 || host.hasSuffix("." + $0) }.map(\.utf16.count).max() ?? 0
         }
-        matchingRules.sort {
-            let left = specificity($0.rule), right = specificity($1.rule)
-            return left == right ? $0.carrier.rawValue < $1.carrier.rawValue : left > right
-        }
-        for firstMatch in matchingRules {
-            let queryValue = components.queryItems?.first { item in
-                firstMatch.rule.params?.contains {
-                    $0.caseInsensitiveCompare(item.name) == .orderedSame
-                } == true
-            }?.value
-            let bareQueryValue = firstMatch.rule.query.flatMap {
-                Self.capture(components.query ?? "", pattern: $0, caseInsensitive: true)
+        // The longer matching domain comes first, then a rule bound to a path on it, then the shared engine's order.
+        let rules = hostRules.filter { entry in
+            entry.rule.pathPattern.map { Self.matches(path, pattern: $0, caseInsensitive: true) } ?? true
+        }.enumerated().sorted { left, right in
+            let leftSpecificity = specificity(left.element.rule), rightSpecificity = specificity(right.element.rule)
+            if leftSpecificity != rightSpecificity { return leftSpecificity > rightSpecificity }
+            let leftBound = left.element.rule.pathPattern != nil, rightBound = right.element.rule.pathPattern != nil
+            if leftBound != rightBound { return leftBound }
+            return left.offset < right.offset
+        }.map(\.element)
+        for firstMatch in rules {
+            guard let number = numberFromRule(components, carrier: firstMatch.carrier, rule: firstMatch.rule) else { continue }
+            // A link no carrier owns, an aggregator's or the DPD group site's for a country no network here serves, leaves
+            // its number to the number's own detection.
+            if firstMatch.carrier == .unknown { return makeMatch(number, source: .link) }
+            let detected = detect(number)
+            // Only a rule that reads this link can name its carrier: GETOnline's page is SkyNet's under one member id and
+            // DPEX's under another.
+            let suggested = rules.filter {
+                detected.candidates.contains($0.carrier) && numberFromRule(components, carrier: $0.carrier, rule: $0.rule) != nil
             }
-            var pathValue: String?
-            if let path = firstMatch.rule.path {
-                pathValue = Self.capture(components.path, pattern: path, caseInsensitive: true)
+            let suggestedCarriers = Set(suggested.map(\.carrier))
+            // A group-wide link leaves a shared number to detection, as when its number prefers another network with links
+            // of its own on this host. When that network is the only one of the number's carriers with links here, and has
+            // one for this page, the link names it.
+            let hostCarriers = Set(hostRules.map(\.carrier).filter { detected.candidates.contains($0) })
+            let named = suggestedCarriers.count == 1 && hostCarriers.count == 1
+            if firstMatch.rule.detectFromNumber == true, detected.confidence == .high || (detected.confidence == .low
+                && (suggestedCarriers.count > 1 || (!named && detected.preferred.contains { carrier in
+                    carrier != firstMatch.carrier && hostRules.contains { $0.carrier == carrier }
+                }))) {
+                return makeMatch(number, source: .link)
             }
-            let fragmentValue = firstMatch.rule.fragment.flatMap {
-                Self.capture(components.fragment ?? "", pattern: $0, caseInsensitive: true)
+            let selected = detected.confidence == .high
+                ? rules.first(where: { $0.carrier == detected.carrier }) ?? firstMatch
+                : (suggestedCarriers.count == 1 ? suggested[0] : firstMatch)
+            if selected.rule.ownNumbersOnly == true, !detected.candidates.contains(selected.carrier) {
+                return makeMatch(number, source: .link)
             }
-            let candidate = (queryValue ?? bareQueryValue ?? pathValue ?? fragmentValue ?? "")
-                .split(whereSeparator: { $0 == "," || $0 == "|" }).first.map(String.init) ?? ""
-            if valid(candidate) {
-                let detected = detect(candidate)
-                let suggested = matchingRules.filter { detected.candidates.contains($0.carrier) }
-                let uniqueSuggestions = Set(suggested.map { $0.carrier })
-                if firstMatch.rule.detectFromNumber == true,
-                   detected.confidence == .high || (detected.confidence == .low && uniqueSuggestions.count > 1) {
-                    return makeMatch(candidate, source: .link)
-                }
-                let selected = detected.confidence == .high
-                    ? matchingRules.first(where: { $0.carrier == detected.carrier }) ?? firstMatch
-                    : (uniqueSuggestions.count == 1 ? suggested[0] : firstMatch)
-                if selected.rule.ownNumbersOnly == true, !detected.candidates.contains(selected.carrier) {
-                    return makeMatch(candidate, source: .link)
-                }
-                // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's, names that carrier.
-                let carrier = detected.confidence == .high && coversTrackingPage(selected.rule, of: detected.carrier)
-                    ? detected.carrier : selected.carrier
-                return TrackingInputMatch(
-                    trackingNumber: candidate,
-                    carrier: carrier,
-                    confidence: .high,
-                    candidates: [carrier],
-                    trackingURL: selected.rule.keepsCapabilityURL == true ? cleaned : nil,
-                    source: .link
-                )
-            }
+            // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's, names that carrier.
+            let carrier = detected.confidence == .high && coversTrackingPage(selected.rule, of: detected.carrier)
+                ? detected.carrier : selected.carrier
+            return TrackingInputMatch(
+                trackingNumber: number,
+                carrier: carrier,
+                confidence: .high,
+                candidates: [carrier],
+                trackingURL: selected.rule.keepsCapabilityURL == true ? cleaned : nil,
+                source: .link
+            )
         }
         let values = (components.queryItems ?? []).compactMap(\.value)
         let isAddress = { (value: String) in Self.matches(value, pattern: "^https?://\\S+$", caseInsensitive: true) }
         let carried = values.filter(isAddress)
         guard !carried.isEmpty else {
-            let decoded = cleaned.removingPercentEncoding ?? cleaned
+            // A link whose escapes don't decode names nothing, and the text read after the links reads it.
+            guard let decoded = cleaned.removingPercentEncoding else { return nil }
             return recognizedNumber(in: decoded, link: true, setAside: &setAside).map { makeMatch($0, source: .link) }
         }
         for address in hops < Self.mostCarriedHops ? carried : [] {
@@ -1414,8 +1410,69 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         // The redirect's path is still read.
         let origin = "\(components.scheme ?? "https")://\(host)\(components.port.map { ":\($0)" } ?? "")"
         let address = origin + components.percentEncodedPath + (components.percentEncodedFragment.map { "#" + $0 } ?? "")
-        return recognizedNumber(in: address.removingPercentEncoding ?? address, link: true, setAside: &setAside)
-            .map { makeMatch($0, source: .link) }
+        guard let decoded = address.removingPercentEncoding else { return nil }
+        return recognizedNumber(in: decoded, link: true, setAside: &setAside).map { makeMatch($0, source: .link) }
+    }
+
+    /// The link rules naming the host or a domain it belongs to, in the shared engine's order (`linkRulesForHost`): the
+    /// carriers in the order of `linkCarriers` in Reading.json, each with its rules in its own order.
+    private func linkRules(forHost host: String) -> [(carrier: CarrierID, rule: CarrierDefinition.LinkRule)] {
+        var found: [(carrier: CarrierID, rule: CarrierDefinition.LinkRule, index: Int)] = []
+        for (carrier, definition) in definitions {
+            for (index, rule) in definition.linkRules.enumerated()
+            where rule.domains.contains(where: { host == $0 || host.hasSuffix(".\($0)") }) {
+                found.append((carrier, rule, index))
+            }
+        }
+        return found.sorted { left, right in
+            let leftOrder = Self.linkCarrierOrder[left.carrier.rawValue] ?? .max
+            let rightOrder = Self.linkCarrierOrder[right.carrier.rawValue] ?? .max
+            if leftOrder != rightOrder { return leftOrder < rightOrder }
+            if left.carrier != right.carrier { return left.carrier.rawValue < right.carrier.rawValue }
+            return left.index < right.index
+        }.map { ($0.carrier, $0.rule) }
+    }
+
+    /// Links printed without their scheme, as text messages and labels give them ("spx.com.br/track?…"), read as https
+    /// links, but only on a host a link rule names: any other dotted word with a slash stays text (`bareTrackingLinks`).
+    private func bareTrackingLinks(_ input: String) -> [String] {
+        Self.matches(in: input, pattern: Self.bareLinkPattern).map { "https://" + $0 }.filter { link in
+            guard let host = URLComponents(string: Self.trimmedLink(link))?.host?.lowercased() else { return false }
+            return !linkRules(forHost: host).isEmpty
+        }
+    }
+
+    /// The number a link rule reads in a link, as the shared engine reads it (`numberFromRule`): a named query value, or
+    /// what its patterns capture in the query, the path as printed or the fragment.
+    private func numberFromRule(_ url: URLComponents, carrier: CarrierID, rule: CarrierDefinition.LinkRule) -> String? {
+        let fromQuery = rule.params.flatMap { names in
+            url.queryItems?.first { item in
+                names.contains { $0.caseInsensitiveCompare(item.name) == .orderedSame }
+                    && item.value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+            }?.value
+        }
+        let fromBareQuery = rule.query.flatMap { Self.capture(url.query ?? "", pattern: $0, caseInsensitive: true) }
+        let fromPath = rule.path.flatMap { Self.capture(url.percentEncodedPath, pattern: $0, caseInsensitive: true) }
+        let fromFragment = rule.fragment.flatMap { Self.capture(url.fragment ?? "", pattern: $0, caseInsensitive: true) }
+        let candidate = cleanLinkTrackingNumber(fromQuery ?? fromBareQuery ?? fromPath ?? fromFragment ?? "", carrier: carrier)
+        return valid(candidate) ? candidate : nil
+    }
+
+    /// The first number a link's value holds (`cleanLinkTrackingNumber`). A list joins its codes with commas, bars or
+    /// spaces (`formattedParcelCodes=<code>%20<code>` on Swiss Post's links). Groups a number prints apart stay one number:
+    /// a space parts only codes that are each a whole number of eight characters or more.
+    private func cleanLinkTrackingNumber(_ raw: String, carrier: CarrierID) -> String {
+        let first = (raw.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "," || $0 == "|" }).first.map(String.init) ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = first.split(whereSeparator: \.isWhitespace).map(String.init)
+        if carrier == .swissPost, parts.count > 1 {
+            let joined = Self.removing("[\\s.]", from: first).uppercased()
+            let fits = definitions[carrier]?.detectionRules.contains { rule in
+                Self.matches(joined, pattern: rule.pattern) && (rule.rawPattern.map { Self.matches(first, pattern: $0) } ?? true)
+            } ?? false
+            if fits { return first }
+        }
+        return parts.count > 1 && parts.allSatisfy({ Self.normalize($0).count >= 8 && valid($0) }) ? parts[0] : first
     }
 
     /// A number a label introduces, and the carriers the label names: none, a carrier, or a brand's networks.
@@ -2199,6 +2256,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let lookalikes: Lookalikes
         let candidates: [Shape]
         let carrierNames: CarrierNames?
+        let linkCarriers: [String]?
     }
 
     /// Each brand's networks, the names that stand for no one carrier, and the names whose carrier the catalog's names
@@ -2234,6 +2292,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// The names a label can give a carrier by (`carrierNames` in Reading.json).
     private static let carrierNames = readingRules?.carrierNames
+
+    /// Each carrier with link rules and its place in the shared engine's order (`linkCarriers` in Reading.json).
+    private static let linkCarrierOrder: [String: Int] = Dictionary(
+        (readingRules?.linkCarriers ?? []).enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first }
+    )
 
     /// A carrier's name as the shared engine looks it up (`key`): accents fold to their letter, and letters of every
     /// script and digits stay, but for Latin letters outside a–z.
@@ -2278,6 +2341,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         + "iban|vat|tva|tax|steuer|amount|total|price|preis|prix)"
 
     private static let linkPattern = "https?://[^\\s<>\\\"']+"
+
+    /// A link printed without its scheme: a dotted host, then a slash (`bareTrackingLinks`).
+    private static let bareLinkPattern = "(?<![A-Za-z0-9_@./:%-])(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}/[^\\s<>\"']*"
     /// A percent escape, as a link encoded inside another prints its "=" ("%3D") or "/" ("%2F"). The two characters after
     /// the "%" are no part of the number that follows: "%3D" before nine digits reads as WeDo's digit, letter and nine digits.
     private static let percentEscapePattern = "%[0-9A-F]{2}"

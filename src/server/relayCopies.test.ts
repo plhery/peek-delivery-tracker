@@ -467,17 +467,23 @@ describe('relayCopies', () => {
     ] })).toEqual(new Map([['departed-copy', 'departed'], ['picked-up-copy', 'picked-up']]));
   });
 
-  it('pairs the earlier carrier\'s copy of a scan in the same second when its place adds the postcode', () => {
-    const told = (id: string, source: string, location: string) => ({
-      ...scan(id, source, 'in_transit', '2026-11-14T15:09:03Z'), description: 'Processing at Designated Facility', location,
+  it('pairs the earlier carrier\'s copy of a scan in the same second when its place adds the postcode or leaves out the state', () => {
+    const told = (id: string, source: string, location: string, stage = 'in_transit') => ({
+      ...scan(id, source, stage, '2026-11-14T15:09:03Z'), description: 'Processing at Designated Facility', location,
+    });
+    const speedX = (earlier: string, location: string, stage?: string) => relayCopies({
+      carrier: earlier, carrier_data: { original_carrier: earlier, active_tracking_carrier: 'speedx' },
+      tracking_events: [told('facility', 'speedx', 'Testville, NJ'), told('facility-copy', earlier, location, stage)],
     });
     // JS Express and WanB Express tell SpeedX's US scans in its words and second, with the facility's postcode.
     for (const earlier of ['js-express', 'wanbexpress']) {
-      expect(relayCopies({ carrier: earlier, carrier_data: { original_carrier: earlier, active_tracking_carrier: 'speedx' }, tracking_events: [
-        told('facility', 'speedx', 'Testville, NJ'),
-        told('facility-copy', earlier, 'Testville, NJ 00001'),
-      ] }), earlier).toEqual(new Map([['facility-copy', 'facility']]));
+      expect(speedX(earlier, 'Testville, NJ 00001'), earlier).toEqual(new Map([['facility-copy', 'facility']]));
     }
+    // JD Logistics tells them with the town alone, in SpeedX's stage or another; another town's row is another scan.
+    for (const stage of ['in_transit', 'accepted']) {
+      expect(speedX('jd-logistics', 'Testville', stage), stage).toEqual(new Map([['facility-copy', 'facility']]));
+    }
+    expect(speedX('jd-logistics', 'Otherville', 'accepted')).toEqual(new Map());
   });
 
   it('pairs the earlier carrier\'s copy of a scan in the same second when it tells it in another language', () => {

@@ -40,17 +40,22 @@ ENV NODE_ENV=production \
 RUN apt-get update && apt-get install -y --no-install-recommends curl chromium ca-certificates tini \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 delivery \
-    && useradd --system --uid 10001 --gid delivery --create-home delivery
+    && useradd --system --uid 10001 --gid delivery --create-home delivery \
+    && install -d -o delivery -g delivery /app/static-archive
 COPY --from=build --chown=delivery:delivery /app/.next/standalone ./
 # The commit the image was built from. It names the release in error reports; a platform
 # that sets IMAGE_COMMIT at runtime overrides it.
 ARG IMAGE_COMMIT
 ENV IMAGE_COMMIT=$IMAGE_COMMIT
+# Mount a volume here that every container of the site shares: while a deployment starts, the old and the new
+# container then serve each other's scripts (docs/DEPLOYMENT.md). An empty volume takes the folder's owner.
+ENV STATIC_ARCHIVE_DIR=/app/static-archive
 USER delivery
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
   CMD ["curl", "--fail", "--silent", "--show-error", "--max-time", "5", "http://127.0.0.1:3000/health"]
 # Reap the helper processes left by browser lookups.
 ENTRYPOINT ["/usr/bin/tini", "--"]
-# The preload serves the scripts and stylesheets compressed with Brotli at build time (docs/DEPLOYMENT.md).
+# The preload serves the scripts and stylesheets compressed with Brotli at build time, and the static files of
+# earlier builds (docs/DEPLOYMENT.md).
 CMD ["node", "--import", "./precompressed-static.mjs", "server.js"]

@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { trackAction } from '../lib/analytics';
+import { catalogCode } from '../lib/catalogCode';
 import { whenIdle } from '../lib/idle';
 import { AlertEveryParcel } from './alertsForAll';
 import { deviceOrderFor, forgetDeviceOrder } from './deviceOrders';
 import { FrontDoor, type TrackedParcel } from './FrontDoor';
 import { forgetParcelLink, type ParcelLinkView } from './links';
+import { afterDoor } from './lookup/doorCode';
 import { parcelCode } from './parcelCode';
 import { NoticeToast } from './parcel/Toast';
 import { forgetRecent, halfTypedLookups, noteParcel, recentFor, rememberParcel } from './recents';
@@ -29,10 +31,10 @@ export function PeekRoot({ session, serverLinkId = null }: {
   serverLinkId?: string | null;
 }) {
   const linkId = useParcelLinkRoute(serverLinkId);
-  // The parcel page's code comes with a parcel's address. The door comes without it, and fetches it once it is live:
-  // by the time a lookup answers, its page is ready.
+  // The parcel page's code comes with a parcel's address. The door comes without it, and fetches it once it is live,
+  // after its own code: by the time a lookup answers, its page is ready.
   const screens = parcelCode.useCode(linkId !== null);
-  useEffect(() => whenIdle(() => { void parcelCode.load().catch(() => undefined); }), []);
+  useEffect(() => whenIdle(() => { void afterDoor(parcelCode.load).catch(() => undefined); }), []);
   const [revealed, setRevealed] = useState<{ id: string; view: ParcelLinkView } | null>(null);
   // The reveal belongs to one arrival: coming back to the page later opens it like any link.
   if (revealed && revealed.id !== linkId) setRevealed(null);
@@ -68,7 +70,9 @@ export function PeekRoot({ session, serverLinkId = null }: {
   const onTracked = useCallback(({ id, key, response, order }: TrackedParcel) => {
     // The start of this number, looked up here minutes ago and with no scan yet, was the number half typed: this
     // lookup takes its place, here and on the service.
-    const halfTyped = halfTypedLookups(response.parcel.trackingNumber).filter((recent) => recent.id !== id);
+    // A lookup fetches the catalog before it asks the service, so it is here to read the numbers with.
+    const catalog = catalogCode.read();
+    const halfTyped = catalog ? halfTypedLookups(response.parcel.trackingNumber, catalog.normalizeTrackingNumber).filter((recent) => recent.id !== id) : [];
     // An order's number: the parcel takes the order's name and its note, and the order makes room for it.
     const ordered = order ? deviceOrderFor(order) : null;
     if (ordered) forgetDeviceOrder(ordered.id);

@@ -68,6 +68,8 @@ struct AddParcelView: View {
     @State private var refusedQuestion: NumberRefusalRequest?
     /// The number whose check digit was questioned and then added as typed.
     @State private var asTyped: String?
+    /// The ID no carrier recognises whose note was last counted as it showed (`add-unrecognized-shown`).
+    @State private var unrecognizedShown: String?
     /// The number chosen among several in one text.
     @State private var pick: String?
     /// What the shop's tracking-page links in the field name (`ShopLinks.swift`).
@@ -459,6 +461,7 @@ struct AddParcelView: View {
         if placeholderNumber { return localizer.text("tracking.failure.placeholderNumber") }
         if let order { return note("door.order.\(order.rawValue).title", "door.order.\(order.rawValue).body") }
         if let typo { return note("door.typo.check", typo.suggestion == nil ? "door.typo.compare" : "door.typo.letter") }
+        if unrecognizedNotice { return localizer.text("add.unrecognized") }
         return nil
     }
 
@@ -555,6 +558,20 @@ struct AddParcelView: View {
                     .font(.caption)
                     .foregroundStyle(Brand.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            // An ID no carrier's rule recognises is added all the same: under automatic detection the line says so once
+            // the number settles, and the picker stays one tap away. VoiceOver reads it with the notes under the field.
+            if unrecognizedNotice {
+                Text(localizer.text("add.unrecognized"))
+                    .font(.caption)
+                    .foregroundStyle(Brand.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    // Counted once for each ID as it shows, as the web counts it.
+                    .task(id: normalizedNumber) {
+                        guard unrecognizedShown != normalizedNumber else { return }
+                        unrecognizedShown = normalizedNumber
+                        DeliveryAnalytics.shared.action("add-unrecognized-shown")
+                    }
             }
             if let known = knownElsewhere {
                 let name = catalog.info(for: known, language: localizer.language).displayName
@@ -1038,9 +1055,16 @@ struct AddParcelView: View {
     /// A text that names several numbers is about them.
     private var order: OrderShop? { picked == nil ? catalog.order(in: trackingInput) : nil }
 
-    /// The number in play: the one chosen among several, or none for an order number.
+    /// The number in play: the one chosen among several, or none for an order number; an ID of letters alone that no
+    /// carrier's rule claims is taken as typed (`CarrierCatalog.readTrackingInput`).
     private var parsed: TrackingInputMatch {
-        picked?.match ?? (order == nil ? catalog.read(trackingInput) : CarrierCatalog.emptyMatch)
+        picked?.match ?? (order == nil ? catalog.readTrackingInput(trackingInput) : CarrierCatalog.emptyMatch)
+    }
+
+    /// An ID no carrier's rule recognises, while the carrier is left to automatic detection, once settled (the web's
+    /// `unrecognizedNotice`): it is added all the same, as typed, and the picker stays one tap away (`add.unrecognized`).
+    private var unrecognizedNotice: Bool {
+        carrierOverride == nil && parsed.unrecognized && recognition.settledNumber == normalizedNumber
     }
 
     private var normalizedNumber: String { CarrierCatalog.normalize(parsed.trackingNumber) }
@@ -1049,7 +1073,7 @@ struct AddParcelView: View {
     static func trackingNumber(in input: String) -> String {
         let catalog = CarrierCatalog.shared
         if let first = catalog.numbers(in: input).first { return first.normalized }
-        return catalog.order(in: input) == nil ? CarrierCatalog.normalize(catalog.read(input).trackingNumber) : ""
+        return catalog.order(in: input) == nil ? CarrierCatalog.normalize(catalog.readTrackingInput(input).trackingNumber) : ""
     }
 
     private var amazonNumber: Bool { catalog.isAmazonTrackingNumber(parsed.trackingNumber) }
@@ -1570,8 +1594,10 @@ struct AddParcelView: View {
                     lookupCountry: pickedLookupCountry,
                     orderID: orderForNumber?.id,
                     carrierFrom: .naming(added.carrier, picked: carrierOverride, suggestion: suggestion, status: recognitionStatus,
-                                         amazon: amazonNumber, shippingConfirmed: shippingConfirmed)
+                                         amazon: amazonNumber, shippingConfirmed: shippingConfirmed),
+                    asTyped: parsed.unrecognized
                 )
+                if parsed.unrecognized { DeliveryAnalytics.shared.action("parcel-add-unrecognized") }
                 onAdded(parcel.id)
                 dismiss()
             } catch where error.isCancellation {

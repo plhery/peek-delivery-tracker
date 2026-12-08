@@ -19,13 +19,12 @@ import type { Locale } from '../i18n';
 import { authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { isDemoBuild } from '../lib/buildMode';
 import { announcedMaintenance, deviceOnline, serverDown, unanswered, type MaintenanceNotice } from '../lib/maintenance';
-import { typedNumber } from '../lib/carrierDetection';
-import { CARRIERS, carrierTrackingNumber, detectCarrier, normalizeTrackingNumber } from '../lib/carriers';
+import { catalogCode, catalogReaders } from '../lib/catalogCode';
+import { ENTRY_HINT_ATTRIBUTE } from '../lib/entryHintConfig';
+import { laterCode } from '../lib/laterCode';
 import { pageLocale } from '../lib/locale';
-import { timeZoneRegion } from '../lib/postcodeExample';
 import { userErrorKey } from '../lib/userMessages';
 import type { CarrierId } from '../types';
-import { createDemoLinks } from './demoLinks';
 import {
   isParcelLinkId,
   ParcelLinkError,
@@ -45,11 +44,9 @@ import {
   type ParcelShareClient,
 } from './linkModel';
 import { SAMPLE_LINK_ID } from './sample';
-import { readSampleLink, restartSample } from './sampleLink';
 import { canVerifyLookup, forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError } from './lookup/verification';
 
 export * from './linkModel';
-export { createDemoLinks, DEMO_LINKS_STORAGE_KEY } from './demoLinks';
 
 const OWNER_KEY = /^[A-Za-z0-9_-]{43}$/;
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -104,7 +101,8 @@ async function answer<T>(response: Response): Promise<T> {
 }
 
 /** What a lookup tells about its number besides the number itself: named fields only, so a name stays on the device. */
-function lookupDetails(input: ParcelLookupInput): ApiParcelLinkCarrierRequest {
+async function lookupDetails(input: ParcelLookupInput): Promise<ApiParcelLinkCarrierRequest> {
+  const { detectCarrier, normalizeTrackingNumber, timeZoneRegion } = await catalogReaders();
   const trackingNumber = normalizeTrackingNumber(input.trackingNumber);
   const language = pageLocale();
   return {
@@ -116,13 +114,12 @@ function lookupDetails(input: ParcelLookupInput): ApiParcelLinkCarrierRequest {
     ...(input.phoneDigits?.trim() ? { phoneDigits: input.phoneDigits.trim() } : {}),
     // A carrier that words its scans in several languages answers the parcel in the page's.
     ...(language ? { language } : {}),
-    ...lookupCountryHint(),
+    ...lookupCountryHint(timeZoneRegion()),
   };
 }
 
 /** The browser clock's country, sent as the apps send their region (`timeZoneRegion`). */
-function lookupCountryHint(): { lookupCountryHint?: string } {
-  const country = timeZoneRegion();
+function lookupCountryHint(country: string | null): { lookupCountryHint?: string } {
   return country ? { lookupCountryHint: country } : {};
 }
 
@@ -192,9 +189,10 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
     mode: 'api',
 
     async detectCarrierPublic(number, signal, prefixOfSaved, carrierHint) {
+      const { CARRIERS, normalizeTrackingNumber, timeZoneRegion, typedNumber } = await catalogReaders();
       const trackingNumber = normalizeTrackingNumber(number);
       const body: ApiCarrierDetectionRequest = { trackingNumber, ...typedNumber(number, trackingNumber), ...(prefixOfSaved ? { prefixOfSaved } : {}),
-        ...(carrierHint ? { carrierHint } : {}), ...lookupCountryHint() };
+        ...(carrierHint ? { carrierHint } : {}), ...lookupCountryHint(timeZoneRegion()) };
       const response = await protectedPost('/api/public/detect', body, signal);
       if (!response.ok) throw await failure(response);
       const result = await answer<ApiCarrierDetectionResponse>(response);
@@ -206,7 +204,8 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
     },
 
     async lookupParcel(input, signal) {
-      const details = lookupDetails(input);
+      const details = await lookupDetails(input);
+      const { carrierTrackingNumber } = await catalogReaders();
       const carrierFrom = details.carrier === 'unknown' ? 'none' : input.carrier ? input.carrierFrom : 'format';
       // A Tiui folio and a JRS Express reference keep their hyphens, which their trackers need.
       const body: ApiPublicLookupRequest = {
@@ -274,7 +273,7 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
 
     async changeParcelCarrier(id, key, input, signal) {
       if (!isParcelLinkId(id) || !OWNER_KEY.test(key)) throw new ParcelLinkError('unavailable');
-      const body: ApiParcelLinkCarrierRequest = lookupDetails(input);
+      const body: ApiParcelLinkCarrierRequest = await lookupDetails(input);
       const response = await protectedPost(`/api/public/parcels/${id}/carrier`, body, signal, { method: 'PATCH', key });
       if (!response.ok) throw await failure(response);
       return { id, key, view: parcelLinkView(await answer<ApiPublicParcelResponse>(response)) };
@@ -350,15 +349,61 @@ export function createAccountShare(auth: ApiAuth): ParcelShareClient {
   };
 }
 
+type DemoLinks = ReturnType<typeof import('./demoLinks').createDemoLinks>;
+/**
+ * The demo's links, made once. Their code, which reads numbers with the catalog, comes with their first use; a browser
+ * with parcels on the device asks for it at once and comes alive with it, so its parcels are read as the page appears.
+ */
+export const demoLinksCode = laterCode<DemoLinks>(
+  () => Promise.all([import('./demoLinks'), catalogCode.load()]).then(([{ createDemoLinks }]) => createDemoLinks()),
+  () => isDemoBuild && document.documentElement.dataset[ENTRY_HINT_ATTRIBUTE] === 'device',
+);
+async function demo(): Promise<DemoLinks> {
+  await demoLinksCode.load();
+  return demoLinksCode.read()!;
+}
+
+/** This browser's demo, in a build without an API. */
+function laterDemoLinks(): ParcelLinksClient {
+  return {
+    mode: 'demo',
+    detectCarrierPublic: async (...args) => (await demo()).detectCarrierPublic(...args),
+    lookupParcel: async (...args) => (await demo()).lookupParcel(...args),
+    readParcelLink: async (...args) => (await demo()).readParcelLink(...args),
+    forgetParcelLink: async (...args) => (await demo()).forgetParcelLink(...args),
+    updateParcelLink: async (...args) => (await demo()).updateParcelLink(...args),
+    addParcelPostcode: async (...args) => (await demo()).addParcelPostcode(...args),
+    changeParcelCarrier: async (...args) => (await demo()).changeParcelCarrier(...args),
+    setParcelAlert: async (...args) => (await demo()).setParcelAlert(...args),
+    removeParcelAlert: async (...args) => (await demo()).removeParcelAlert(...args),
+    sendFeedback: async (...args) => (await demo()).sendFeedback(...args),
+  };
+}
+
 /** Chosen once: the API where the build has one, this browser's demo where it has none. */
-const demo = isDemoBuild ? createDemoLinks() : null;
-const client: ParcelLinksClient = demo ?? createApiLinks();
+const client: ParcelLinksClient = isDemoBuild ? laterDemoLinks() : createApiLinks();
 
 /** Whether lookups stay in this browser (`demo`) or go to the server (`api`). */
 export const parcelLinksMode = client.mode;
 
 /** Sharing the demo deliveries' parcels, in a build without an API: their links live in this browser. */
-export const demoAccountShare: ParcelShareClient | null = demo?.accountShare ?? null;
+export const demoAccountShare: ParcelShareClient | null = isDemoBuild ? {
+  current: async (...args) => (await demo()).accountShare.current(...args),
+  share: async (...args) => (await demo()).accountShare.share(...args),
+  stop: async (...args) => (await demo()).accountShare.stop(...args),
+} : null;
+
+let sample: Promise<typeof import('./sampleLink')> | undefined;
+/**
+ * The sample parcel's story, told by the browser in every build. Its code, which tells it with the catalog, is
+ * fetched once: ahead, while a first visit's landing is idle (`FrontDoor`), or when the sample opens.
+ */
+export function sampleStory(): Promise<typeof import('./sampleLink')> {
+  return sample ??= import('./sampleLink').catch((error: unknown) => {
+    sample = undefined;
+    throw error;
+  });
+}
 
 /** Which carrier a number belongs to, asked before anyone signs in. */
 export function detectCarrierPublic(trackingNumber: string, signal?: AbortSignal, prefixOfSaved?: boolean, carrierHint?: CarrierId): Promise<CarrierAnswer> {
@@ -366,12 +411,15 @@ export function detectCarrierPublic(trackingNumber: string, signal?: AbortSignal
 }
 
 /** Follows one parcel without an account. The owner key in the answer is given this once. */
-export function lookupParcel(input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+export async function lookupParcel(input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+  // The catalog reads the number, here and where the answer is handed over (`halfTypedLookups`).
+  await catalogCode.load();
   return client.lookupParcel(input, signal);
 }
 
 /** Changes a lookup's carrier on the same link, with its owner key. It counts as a lookup. */
-export function changeParcelCarrier(id: string, key: string, input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+export async function changeParcelCarrier(id: string, key: string, input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+  await catalogCode.load();
   return client.changeParcelCarrier(id, key, input, signal);
 }
 
@@ -382,11 +430,12 @@ export function changeParcelCarrier(id: string, key: string, input: ParcelLookup
  */
 export function readParcelLink(id: string, options?: ParcelLinkReadOptions): Promise<ParcelLinkRead> {
   // The sample is told by the browser, in every build.
-  return id === SAMPLE_LINK_ID ? readSampleLink(options) : client.readParcelLink(id, options);
+  return id === SAMPLE_LINK_ID ? sampleStory().then(({ readSampleLink }) => readSampleLink(options)) : client.readParcelLink(id, options);
 }
 
 /** Opens the sample parcel at the beginning of its story, told in the reader's language. */
-export function startSample(locale: Locale): Promise<ParcelLinkView> {
+export async function startSample(locale: Locale): Promise<ParcelLinkView> {
+  const { readSampleLink, restartSample } = await sampleStory();
   restartSample();
   return readSampleLink({ locale });
 }

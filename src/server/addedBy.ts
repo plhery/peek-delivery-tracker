@@ -30,8 +30,15 @@ export function waitAddedBy(row: { added_by?: unknown; added_by_assistant?: unkn
 }
 
 /**
- * Says how a parcel the account has just added came in, and who named its carrier when Add said so. Only counted: any
- * failure leaves the parcel unlabelled and is reported, and the parcel is added all the same.
+ * How a parcel added with a number no carrier's rule recognises (`unrecognizedTrackingNumber`) was filed
+ * (`packages.unrecognized_number`): under no carrier, for the checks to find one, or under the carrier the reader picked.
+ */
+export type UnrecognizedNumber = 'automatic' | 'picked';
+
+/**
+ * Says how a parcel the account has just added came in, who named its carrier when Add said so, and how one with an
+ * unrecognised number was filed. Only counted: any failure leaves the parcel unlabelled and is reported, and the
+ * parcel is added all the same.
  */
 export async function noteAddedBy(
   service: SupabaseServiceClient,
@@ -39,9 +46,11 @@ export async function noteAddedBy(
   packageId: string,
   added: AddedBy,
   namedBy?: CarrierNamedBy | null,
+  unrecognized?: UnrecognizedNumber | null,
 ): Promise<void> {
   try {
-    await service.markAddedBy(userId, packageId, { ...addedByColumns(added), ...(namedBy ? { carrier_named_by: namedBy } : {}) });
+    await service.markAddedBy(userId, packageId, { ...addedByColumns(added), ...(namedBy ? { carrier_named_by: namedBy } : {}),
+      ...(unrecognized ? { unrecognized_number: unrecognized } : {}) });
   } catch (error) {
     captureOperationalError(error, { component: 'packages', operation: 'added_by' });
   }

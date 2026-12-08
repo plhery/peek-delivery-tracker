@@ -296,5 +296,9 @@ export const CARRIER_CLAIM_PAGES: Record<string, { page: string; url: string }> 
   "jetpak": {
     "page": "jetpak",
     "url": "https://jetpak.com/help/claim/"
+  },
+  "interrapidisimo": {
+    "page": "interrapidisimo",
+    "url": "https://interrapidisimo.com/centro-de-ayuda/pqrs"
   }
 };

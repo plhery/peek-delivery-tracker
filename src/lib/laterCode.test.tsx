@@ -56,6 +56,31 @@ describe('laterCode', () => {
     expect(fetchCode).not.toHaveBeenCalled();
   });
 
+  it('tells when the fetch asked for so far is over, whether it brought the code or not, without asking itself', async () => {
+    const { fetchCode, calls } = deferred();
+    const code = laterCode(fetchCode, () => false);
+    await code.settled();
+    expect(fetchCode).not.toHaveBeenCalled();
+
+    const over = vi.fn();
+    void code.load().catch(() => undefined);
+    const failed = code.settled().then(over);
+    await Promise.resolve();
+    expect(over).not.toHaveBeenCalled();
+    calls[0].reject(new Error('offline'));
+    await failed;
+    expect(over).toHaveBeenCalledOnce();
+    expect(code.read()).toBeUndefined();
+
+    void code.load();
+    const brought = code.settled();
+    calls[1].resolve({ name: 'deliveries' });
+    await brought;
+    expect(code.read()).toEqual({ name: 'deliveries' });
+    await code.settled();
+    expect(fetchCode).toHaveBeenCalledTimes(2);
+  });
+
   it('asks again after a failed fetch, and gives up when it keeps failing', async () => {
     vi.useFakeTimers();
     const { fetchCode, calls } = deferred();

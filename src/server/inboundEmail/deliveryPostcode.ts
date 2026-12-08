@@ -3,7 +3,7 @@ import 'server-only';
 /**
  * The delivery postcode an email gives, for a carrier that finds a parcel only with it (GLS Germany, which also tracks
  * Belgium's GLS parcels): its delivery address, under a label such as "Delivery address", "Leveradres" or "Adresse de
- * livraison"; or, in an email forwarded by hand, the address in the signature of the reader who forwarded it, when it
+ * livraison", or under the recipient's heading a carrier's notice prints beside the sender's ("Empfänger"); or, in an email forwarded by hand, the address in the signature of the reader who forwarded it, when it
  * names its country ("(BE)", "Belgium", "B-1000"). A business forwarding its supplier's notice has its goods delivered
  * there. The sender's own address, in its footer, is never read: a shop's email names it under no delivery label, and
  * a forwarder's signature stands above the forwarded part. Null when the email gives none, or two that differ.
@@ -36,8 +36,18 @@ const DELIVERY_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${[
 const OTHER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${[
   'billing', 'invoice', 'bill to', 'factuur', 'facturatie', 'factuuradres', 'facturation', 'adresse de facturation',
   'rechnung', 'rechnungsadresse', 'facturacion', 'fatturazione', 'faktur', 'faturacao', 'sender', 'afzender',
-  'expediteur', 'absender', 'remitente', 'mittente', 'nadawca', 'remetente', 'return address', 'retouradres',
+  'expediteur', 'absender', 'versender', 'shipper', 'remitente', 'mittente', 'nadawca', 'remetente', 'return address',
+  'retouradres',
 ].map((label) => label.replace(/ /g, String.raw`\s+`)).join('|')})(?![\p{L}])`, 'u');
+
+/**
+ * The recipient's heading, as a carrier's notice prints it beside the sender's ("Empfänger" under "Versender" in GLS
+ * Germany's), folded: a delivery address's label only when it is its line's whole or stands before a colon, since the
+ * word opening a sentence ("Empfänger nicht angetroffen") heads no address.
+ */
+const RECIPIENT_LABEL = new RegExp(String.raw`^[\s>*|-]*(?:${[
+  'empfanger', 'empfaenger', 'recipient', 'destinataire', 'ontvanger', 'destinatario', 'odbiorca',
+].join('|')})\s*(?::|$)`, 'u');
 
 /**
  * Country names in the address languages Peek meets most, folded, by ISO code. A country's name in its own language
@@ -111,12 +121,13 @@ function labelledPostcodes(lines: readonly string[]): DeliveryPostcode[] {
   const found: DeliveryPostcode[] = [];
   lines.forEach((line, index) => {
     const folded = fold(line);
-    const label = DELIVERY_LABEL.exec(folded);
+    const label = DELIVERY_LABEL.exec(folded) ?? RECIPIENT_LABEL.exec(folded);
     if (!label) return;
     // The label's line after it, then the lines below, until another address's label.
     const block = [line.slice(label.index + label[0].length), ...lines.slice(index + 1, index + ADDRESS_LINES)];
     for (const [offset, candidate] of block.entries()) {
-      if (offset > 0 && (OTHER_LABEL.test(fold(candidate)) || DELIVERY_LABEL.test(fold(candidate)))) break;
+      const next = fold(candidate);
+      if (offset > 0 && (OTHER_LABEL.test(next) || DELIVERY_LABEL.test(next) || RECIPIENT_LABEL.test(next))) break;
       const postcode = postcodeOn(candidate, block[offset + 1] ?? '');
       if (postcode) {
         found.push(postcode);

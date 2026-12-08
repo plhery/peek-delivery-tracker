@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "en el texto pegado.",
   "add.linkSync": "Aún no hay actualizaciones automáticas de {{carrier}}. Abre el enlace de seguimiento para ver las novedades.",
   "add.notFound": "No se ha encontrado un número de seguimiento. Pega el número o un enlace de seguimiento.",
+  "add.unrecognized": "Peek no reconoce este número. Puedes añadirlo igualmente o elegir su transportista.",
   "add.openExisting": "Abrir el paquete existente",
   "add.optional": "Opcional",
   "add.paste": "Pegar",

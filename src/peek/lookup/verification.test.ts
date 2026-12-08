@@ -1,9 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { catalogCode } from '../../lib/catalogCode';
 import { createApiLinks } from '../links';
 import { forgetLookupProof, getLookupProof, lookupProof, LookupVerificationError, mountLookupVerification } from './verification';
 
 let options: Record<string, unknown>;
 let mounted: ReturnType<typeof mountLookupVerification>;
+// A lookup reads its number with the carrier catalog, fetched before the lookup asks for a proof: it is in hand here.
+beforeAll(() => catalogCode.load());
 beforeEach(() => {
   forgetLookupProof(lookupProof());
   window.turnstile = {
@@ -26,7 +29,9 @@ const saved = () => JSON.parse(sessionStorage.getItem(PROOF_KEY) ?? 'null') as u
 /** This module as a reloaded page has it: nothing in memory, the tab's session storage kept. */
 async function reloaded() {
   vi.resetModules();
-  return { ...await import('./verification'), ...await import('../links') };
+  const page = { ...await import('./verification'), ...await import('../links') };
+  await (await import('../../lib/catalogCode')).catalogCode.load();
+  return page;
 }
 const required = () => new Response(null, { status: 403, headers: { 'X-Lookup-Verification': 'required' } });
 

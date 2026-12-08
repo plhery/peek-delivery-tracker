@@ -1151,6 +1151,25 @@ describe('status observation collection', () => {
     ], 'usps').map((observation) => observation.chosen_stage)).toEqual(['in_transit', 'pending']);
   });
 
+  it('counts a carrier’s scan served without a source as the scan before told again as mapped, when its map gives that stage', () => {
+    const scan = (description: string, stage: string) => ({
+      package_id: 'package-1', stage, description,
+      provider_event_id: `imile:${description}:${stage}`, raw_data: { stage_source: 'none', provider_code: '1003' },
+    });
+    // iMile's attempt end after the failed attempt it ends (`readAttemptEnds`): its map reads it as failed_attempt.
+    const attemptEnd = scan('Delivery attempt finished,return to Local logistics company warehouse.', 'failed_attempt');
+    expect(collectStatusObservations([attemptEnd], 'imile')).toEqual([]);
+    expect(collectMappedStatusKeys([attemptEnd], 'imile')).toHaveLength(1);
+    // Served in another stage than its map's, or wording no map reads: still unmapped.
+    expect(collectStatusObservations([
+      scan('Delivery attempt finished,return to Local logistics company warehouse.', 'in_transit'),
+      scan('Fixture notice 12', 'failed_attempt'),
+    ], 'imile').map((observation) => [observation.description_normalized, observation.chosen_stage])).toEqual([
+      ['delivery attempt finished,return to local logistics company warehouse.', 'in_transit'],
+      ['fixture notice 12', 'failed_attempt'],
+    ]);
+  });
+
   it('keys the wording a carrier map resolved in every scan that carried it', () => {
     const scan = (description: string, stage_source: string, provider_code = '5') => ({
       package_id: 'package-1', stage: 'in_transit', description,

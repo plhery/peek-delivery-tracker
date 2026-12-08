@@ -521,7 +521,9 @@ Key server modules:
     fewer also names one of the couriers it fits, in words or a link, or the number stays unread: a shop's own shipment
     or order number is that short. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one, and a host name after a tracking
-    word (a mailing tool's click domain) is none. A line that opens with a long run of
+    word (a mailing tool's click domain) is none. A link whose number is part of a number the text prints, or holds
+    it, names that parcel and adds none (Planzer prints `reference.shipment` and links the shipment): the printed
+    number is read, with the link's carrier when the text named none. A line that opens with a long run of
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding is dropped before the
     reading. It reads at most 16,000 characters, with patterns that stay linear on any
@@ -549,12 +551,16 @@ Key server modules:
     parcel does not stop the next, as an email with two parcels links each. A redirect stops
     unasked at an address that reads like unsubscribing or managing mail. Following one counts
     as the reader's click, so a newsletter's, read for its links alone, are never followed, and
-    none is kept as a wait. `inbound_email_next_link_total` counts the emails whose links were
-    followed on after one named a parcel, and whether that added another.
+    none is kept as a wait. Nor are an order confirmation's ("Order #1001 confirmed", "Thank you
+    for your order", by its subject in the mail filter's languages, `inboundEmail/orderConfirmation.ts`):
+    it comes before the parcel ships, and its links lead to the order. `inbound_email_redirect_link_total`
+    counts the links followed and those an order confirmation held back; `inbound_email_next_link_total`
+    the emails whose links were followed on after one named a parcel, and whether that added another.
     `src/server/parcelsFromText.ts` is that step.
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
-    address's, under a label such as "Delivery address" or "Leveradres", or, in an email forwarded by hand, the one in
+    address's, under a label such as "Delivery address" or "Leveradres" or the recipient's heading beside the sender's
+    ("Empfänger", as GLS prints it), or, in an email forwarded by hand, the one in
     the forwarder's signature above the forwarded part when it names its country ("(BE)", "Belgium", "B-1000"): a
     business forwarding its supplier's notice has its goods delivered there. The sender's own address, in its footer,
     is never read, and two delivery addresses that differ give none. Without one, the number is filed under no
@@ -926,10 +932,19 @@ The landing comes without the code of the screens behind it. The account's scree
 deliveries, signing in, an invitation, the demo) are fetched when one of them is about to
 show ([`accountCode.ts`](../src/accountCode.ts)); the parcel page and the list of the
 device's parcels once the landing is live ([`parcelCode.ts`](../src/peek/parcelCode.ts)).
+Nor does the landing come with the carrier catalog. Its sections name their carriers from a
+short list of their own ([`generate-landing-carriers.mjs`](../scripts/generate-landing-carriers.mjs)).
+What reads the field is fetched as soon as the page's own code runs, without holding the
+page back ([`doorCode.ts`](../src/peek/lookup/doorCode.ts)); what the landing fetches as it
+comes alive (the parcel page's code, the sample, its pictures) waits for it, so the two never
+share a slow connection. Until it is here, Paste and Track wait, and what is typed stays in
+the field, to be read when it comes, and tracked then if Enter was pressed. A test keeps the catalog out of the
+landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.ts)).
 The sign-in SDK comes with the page to a browser that holds a sign-in or returns from one,
 and to anyone else once the page is idle or a sign-in starts
 ([`AuthContext.tsx`](../src/auth/AuthContext.tsx)). A browser the script marked asks for
-what it will open on as its page loads, and comes alive with it. An address that opens on
+what it will open on as its page loads, and comes alive with it: for the device's own parcels, their
+screens, what reads their numbers, the catalog and, in a build without an API, the demo's answers. An address that opens on
 such a screen (`/demo`, `/invite`, `/p/<id>`, `/sample`) brings the code along. Every page
 of the app loads all the stylesheets, in one order ([`cascade.ts`](../src/cascade.ts)). A
 guide is drawn by the server alone, with the site's base styles and its own

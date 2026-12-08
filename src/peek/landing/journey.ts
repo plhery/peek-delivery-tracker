@@ -1,11 +1,12 @@
 import type { Translate } from '../../i18n';
-import type { CarrierId, Stage } from '../../types';
+import type { Stage } from '../../types';
+import type { LandingCarrierId } from './carriers';
 
 /**
  * The journey the landing tells: one fictional parcel, four scans, from the
  * shop in Hamburg to a letterbox in Zürich.
  */
-export const JOURNEY_CARRIER: CarrierId = 'dhl';
+export const JOURNEY_CARRIER: LandingCarrierId = 'dhl';
 
 export interface JourneyScan {
   stage: Stage;

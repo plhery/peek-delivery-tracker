@@ -1,34 +1,42 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync } from 'node:zlib';
 import test from 'node:test';
 import { precompress } from './prepare-standalone.mjs';
+import { openArchive } from './static-archive.mjs';
 
 const preload = fileURLToPath(new URL('./precompressed-static.mjs', import.meta.url));
+const archiveModule = fileURLToPath(new URL('./static-archive.mjs', import.meta.url));
 const script = 'console.log("A script that compresses well.");\n'.repeat(400);
 const style = 'body { color: black; }\n'.repeat(200);
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Permissions-Policy', value: 'camera=(), usb=()' },
+  { key: 'Content-Security-Policy', value: "default-src 'self'; connect-src 'self' https://u.example.com" },
 ];
 
-/** A self-contained server's folder: manifests like Next.js's, static files with their `.br`, and a stand-in server.js. */
-async function standalone(t, { manifests = true } = {}) {
+/**
+ * A self-contained server's folder: manifests like Next.js's, static files with their `.br`, and a stand-in server.js.
+ * With `archive`, the server keeps the static files of earlier builds in that folder.
+ */
+async function standalone(t, { manifests = true, archive } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'precompressed-static-'));
   t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, '.next'), { recursive: true });
+  await writeFile(join(root, '.next/BUILD_ID'), 'current\n');
   const chunks = join(root, '.next/static/chunks');
   await mkdir(chunks, { recursive: true });
   await mkdir(join(root, '.next/server'), { recursive: true });
-  for (const name of ['app.js', 'conditional.js', 'proxied.js', 'moved.js']) await writeFile(join(chunks, name), script);
+  for (const name of ['app.js', 'conditional.js', 'proxied.js', 'moved.js', 'named.js']) await writeFile(join(chunks, name), script);
   await writeFile(join(chunks, 'app.css'), style);
   await writeFile(join(chunks, 'font.woff2'), 'font');
-  assert.equal(await precompress(join(root, '.next/static')), 5);
+  assert.equal(await precompress(join(root, '.next/static')), 6);
   await writeFile(join(chunks, 'late.js'), script);
   if (manifests) {
     await writeFile(join(root, '.next/routes-manifest.json'), JSON.stringify({
@@ -47,6 +55,11 @@ async function standalone(t, { manifests = true } = {}) {
           regex: '^/_next/static/chunks/conditional\\.js(?:/)?$',
           has: [{ type: 'header', key: 'x-variant' }],
           headers: [{ key: 'X-Variant', value: 'yes' }],
+        },
+        {
+          source: '/_next/static/chunks/:file(named\\.js)',
+          regex: '^/_next/static/chunks/(named\\.js)(?:/)?$',
+          headers: [{ key: 'Link', value: '</_next/static/chunks/:file>; rel=preload' }],
         },
       ],
       onMatchHeaders: [],
@@ -71,12 +84,20 @@ async function standalone(t, { manifests = true } = {}) {
     });
   `);
   await copyFile(preload, join(root, 'precompressed-static.mjs'));
-  const child = spawn(process.execPath, ['--import', './precompressed-static.mjs', 'server.js'], { cwd: root });
+  await copyFile(archiveModule, join(root, 'static-archive.mjs'));
+  const env = { ...process.env, STATIC_ARCHIVE_DIR: archive ?? '' };
+  const child = spawn(process.execPath, ['--import', './precompressed-static.mjs', 'server.js'], { cwd: root, env });
   t.after(() => child.kill());
   let errors = '';
+  let output = '';
   child.stderr.on('data', (chunk) => { errors += chunk; });
-  const [line] = await once(child.stdout, 'data');
-  const [port, otherPort] = JSON.parse(String(line));
+  // The stand-in prints its ports once both servers listen, after whatever the preload logs.
+  let ports;
+  while (!ports) {
+    output += (await once(child.stdout, 'data'))[0];
+    ports = output.split('\n').find((line) => line.startsWith('['));
+  }
+  const [port, otherPort] = JSON.parse(ports);
   const ask = (path, { method = 'GET', headers = { 'accept-encoding': 'gzip, deflate, br' }, on = port } = {}) => new Promise((done, fail) => {
     const sent = request({ host: '127.0.0.1', port: on, path, method, headers }, (response) => {
       const parts = [];
@@ -86,7 +107,7 @@ async function standalone(t, { manifests = true } = {}) {
     sent.on('error', fail);
     sent.end();
   });
-  return { ask, otherPort, errors: () => errors, stderr: child.stderr };
+  return { ask, otherPort, errors: () => errors, output: () => output, stderr: child.stderr };
 }
 
 test('scripts and stylesheets go out compressed with Brotli, with the headers Next.js gives them', async (t) => {
@@ -100,6 +121,7 @@ test('scripts and stylesheets go out compressed with Brotli, with the headers Ne
   assert.equal(scriptAnswer.headers.vary, 'Accept-Encoding');
   assert.equal(scriptAnswer.headers['x-content-type-options'], 'nosniff');
   assert.equal(scriptAnswer.headers['permissions-policy'], 'camera=(), usb=()');
+  assert.equal(scriptAnswer.headers['content-security-policy'], "default-src 'self'; connect-src 'self' https://u.example.com");
   assert.match(scriptAnswer.headers.etag, /^W\/"br-[0-9a-f]+-[0-9a-f]+"$/);
   assert.ok(scriptAnswer.headers['last-modified']);
   assert.equal(Number(scriptAnswer.headers['content-length']), scriptAnswer.body.length);
@@ -150,6 +172,7 @@ test('everything else is left to Next.js', async (t) => {
     ['/_next/static/chunks/conditional.js', {}],
     ['/_next/static/chunks/proxied.js', {}],
     ['/_next/static/chunks/moved.js', {}],
+    ['/_next/static/chunks/named.js', {}],
     ['/', {}],
   ];
   for (const [path, options] of toNext) {
@@ -164,4 +187,96 @@ test('without the manifests the server still starts, with gzip only', async (t) 
   const { ask, errors, stderr } = await standalone(t, { manifests: false });
   assert.equal((await ask('/_next/static/chunks/app.js')).headers['x-served-by'], 'next');
   assert.match(errors() || String((await once(stderr, 'data'))[0]), /Serving the scripts with gzip only/);
+});
+
+/** Static files of another build, each with its `.br` copy where it compresses, put in `archive` as its server would. */
+async function otherBuild(t, archive, build, files) {
+  const root = await mkdtemp(join(tmpdir(), 'other-build-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  for (const [name, content] of Object.entries(files)) {
+    await mkdir(dirname(join(root, name)), { recursive: true });
+    await writeFile(join(root, name), content);
+  }
+  await precompress(root);
+  return openArchive(archive, root, build);
+}
+
+test('a file of another build comes from the folder every server shares, as Next.js would send it', async (t) => {
+  const archive = await mkdtemp(join(tmpdir(), 'static-archive-'));
+  t.after(() => rm(archive, { recursive: true, force: true }));
+  await otherBuild(t, archive, 'earlier', {
+    'chunks/earlier.js': script,
+    'chunks/earlier.js.map': '{}',
+    'chunks/page.html': '<p>',
+    'media/earlier.woff2': 'font',
+    'service-worker/earlier.js': script,
+  });
+  const { ask, output, errors } = await standalone(t, { archive });
+  assert.match(output(), /Static files of earlier builds: 2 builds kept in .+, 14 files added, 0 removed\./);
+  assert.deepEqual(JSON.parse(await readFile(join(archive, 'builds.json'), 'utf8')).map((entry) => entry.build), ['earlier', 'current']);
+
+  const compressed = await ask('/_next/static/chunks/earlier.js');
+  assert.equal(compressed.status, 200);
+  assert.equal(compressed.headers['x-served-by'], undefined);
+  assert.equal(compressed.headers['content-encoding'], 'br');
+  assert.equal(compressed.headers['content-type'], 'application/javascript; charset=UTF-8');
+  assert.equal(compressed.headers['cache-control'], 'public, max-age=31536000, immutable');
+  assert.equal(compressed.headers.vary, 'Accept-Encoding');
+  assert.equal(compressed.headers['x-content-type-options'], 'nosniff');
+  assert.match(compressed.headers.etag, /^W\/"br-[0-9a-f]+-[0-9a-f]+"$/);
+  assert.equal(brotliDecompressSync(compressed.body).toString(), script);
+
+  const plain = await ask('/_next/static/chunks/earlier.js?dpl=earlier', { headers: { 'accept-encoding': 'gzip' } });
+  assert.equal(plain.headers['content-encoding'], undefined);
+  assert.equal(plain.headers.vary, 'Accept-Encoding');
+  assert.equal(plain.body.toString(), script);
+  assert.notEqual(plain.headers.etag, compressed.headers.etag);
+
+  const font = await ask('/_next/static/media/earlier.woff2');
+  assert.equal(font.headers['content-type'], 'font/woff2');
+  assert.equal(font.headers['content-encoding'], undefined);
+  assert.equal(font.headers.vary, undefined);
+  assert.equal(font.body.toString(), 'font');
+
+  const same = await ask('/_next/static/chunks/earlier.js', { headers: { 'accept-encoding': 'br', 'if-none-match': compressed.headers.etag } });
+  assert.equal(same.status, 304);
+  assert.equal(same.body.length, 0);
+  const head = await ask('/_next/static/chunks/earlier.js', { method: 'HEAD' });
+  assert.equal(head.headers['content-length'], compressed.headers['content-length']);
+  assert.equal(head.body.length, 0);
+
+  // A server started later adds its build's files, and this one has them at once.
+  await otherBuild(t, archive, 'later', { 'chunks/later.js': script, 'later-id/_buildManifest.js': 'self.__BUILD_MANIFEST={}' });
+  assert.equal(brotliDecompressSync((await ask('/_next/static/chunks/later.js')).body).toString(), script);
+  const manifest = await ask('/_next/static/later-id/_buildManifest.js', { headers: {} });
+  assert.equal(manifest.body.toString(), 'self.__BUILD_MANIFEST={}');
+
+  const toNext = [
+    ['/_next/static/chunks/earlier.js', { method: 'POST' }],
+    ['/_next/static/chunks/earlier.js.map', {}],
+    ['/_next/static/chunks/earlier.js.br', {}],
+    ['/_next/static/chunks/page.html', {}],
+    ['/_next/static/chunks/missing.js', {}],
+    ['/_next/static/chunks/../chunks/earlier.js', {}],
+    ['/_next/static/chunks/%65arlier.js', {}],
+    ['/_next/static/service-worker/earlier.js', {}],
+    ['/_next/static/chunks/earlier.js/', {}],
+    // The build's own files stay Next.js's to send, though the folder has them too.
+    ['/_next/static/chunks/late.js', {}],
+    ['/_next/static/chunks/font.woff2', {}],
+  ];
+  for (const [path, options] of toNext) {
+    assert.equal((await ask(path, options)).headers['x-served-by'], 'next', `${options.method ?? 'GET'} ${path}`);
+  }
+  assert.equal(errors(), '');
+});
+
+test('a folder it cannot use leaves the server with its own files', async (t) => {
+  const blocked = await mkdtemp(join(tmpdir(), 'static-archive-'));
+  t.after(() => rm(blocked, { recursive: true, force: true }));
+  await writeFile(join(blocked, 'file'), '');
+  const { ask, errors, stderr } = await standalone(t, { archive: join(blocked, 'file/archive') });
+  assert.equal((await ask('/_next/static/chunks/app.js')).headers['content-encoding'], 'br');
+  assert.equal((await ask('/_next/static/chunks/late.js')).headers['x-served-by'], 'next');
+  assert.match(errors() || String((await once(stderr, 'data'))[0]), /Serving this build's static files only/);
 });

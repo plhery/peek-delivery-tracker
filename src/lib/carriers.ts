@@ -10,6 +10,9 @@ import {
   isPlaceholderNumber,
   localizedCarrierUrl as scraperCarrierUrl,
   normalizeTrackingNumber,
+  parseTrackingInput,
+  type TrackingInputMatch,
+  validTrackingNumber,
 } from 'universal-parcel-scraper';
 import { catalogLanguage, tagLocale } from './locale';
 import type { MessageKey } from './messages';
@@ -174,9 +177,34 @@ export {
  * The shapes a number is kept in, normalized, as the packages table allows them: four to forty letters and digits,
  * with one underscore inside as the scraper's gate allows (Obibox writes its parcel counter after one), or NACEX's
  * agency/shipment composite with its slash. The scraper's gate (`validTrackingNumber`) decides the rest. Every gate a
- * number passes, detection's and the add's alike, reads this one, so none refuses a number another takes.
+ * number passes, detection's and the add's alike, reads this one, so none refuses a number another takes, but for the
+ * unrecognised IDs Add takes unasked (`unrecognizedTrackingNumber`).
  */
 export const KEPT_NUMBER_SHAPE = /^(?=.{4,40}$)(?:[A-Z0-9]+(?:_[A-Z0-9]+)?|\d{4}\/\d{8})$/;
+
+/**
+ * An ID typed alone that no carrier's rule recognises and the scraper's gate refuses for holding no digit: 6 to 40
+ * Latin letters and nothing else, in either case. Add takes it all the same, under no carrier or the one the reader
+ * picks, and counts it (`packages.unrecognized_number`); nobody is asked about it before it is added. Fewer letters
+ * make words and abbreviations rather than IDs, and the scraper takes letters alone from six when a carrier issues
+ * them so (GLS's Track IDs). A space, a link or any other character still makes no number.
+ */
+export function unrecognizedTrackingNumber(raw: string): boolean {
+  const token = raw.trim();
+  return /^[A-Za-z]{6,40}$/.test(token) && !validTrackingNumber(token);
+}
+
+/** Whether a number may be added: one the scraper's gate takes in a kept shape, or one Add takes unrecognised. */
+export function addableTrackingNumber(raw: string): boolean {
+  return (KEPT_NUMBER_SHAPE.test(normalizeTrackingNumber(raw)) && validTrackingNumber(raw)) || unrecognizedTrackingNumber(raw);
+}
+
+/** What Add reads in its field: the scraper's reading, or, when that finds no number, an unrecognised ID typed alone. */
+export function readTrackingInput(input: string): TrackingInputMatch & { unrecognized?: true } {
+  const parsed = parseTrackingInput(input);
+  return parsed.trackingNumber || !unrecognizedTrackingNumber(input) ? parsed
+    : { ...parsed, trackingNumber: input.trim(), source: 'number', unrecognized: true };
+}
 
 /**
  * A number no carrier issues, which nobody is asked about and Add holds back: a placeholder, such as the app's demo

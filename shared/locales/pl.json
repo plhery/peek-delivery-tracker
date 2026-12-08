@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "we wklejonym tekście.",
   "add.linkSync": "Automatyczne aktualizacje dla przewoźnika {{carrier}} nie są jeszcze dostępne. Otwórz link śledzenia, aby sprawdzić status.",
   "add.notFound": "Nie znaleziono numeru śledzenia. Wklej numer lub link śledzenia.",
+  "add.unrecognized": "Peek nie rozpoznaje tego numeru. Możesz go mimo to dodać albo wybrać jego przewoźnika.",
   "add.openExisting": "Otwórz zapisaną przesyłkę",
   "add.optional": "Opcjonalnie",
   "add.paste": "Wklej",

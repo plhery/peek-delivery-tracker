@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "im eingefügten Text gefunden.",
   "add.linkSync": "Automatische Updates für {{carrier}} sind noch nicht verfügbar. Öffne den Tracking-Link für den aktuellen Stand.",
   "add.notFound": "Keine Sendungsnummer gefunden. Füge die Nummer oder einen Tracking-Link ein.",
+  "add.unrecognized": "Peek erkennt diese Nummer nicht. Du kannst sie trotzdem hinzufügen oder ihren Paketdienst wählen.",
   "add.openExisting": "Vorhandenes Paket öffnen",
   "add.optional": "Optional",
   "add.paste": "Einfügen",

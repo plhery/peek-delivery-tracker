@@ -43,6 +43,43 @@ class ParcelAdditionTests {
         assertNull(ups.sentPostcode)
     }
 
+    /**
+     * An ID of letters alone that no carrier's rule claims (the web's `readTrackingInput`): taken as typed under
+     * "Detect automatically", with its note once settled, asked about by nobody, and added without a carrier.
+     */
+    @Test
+    fun anIdNoCarrierRecognizesIsTakenAsTypedAndAskedAboutByNobody() {
+        val typed = addition("QvRmTzLpKw")
+        assertTrue(typed.parsed.unrecognized)
+        assertEquals("QvRmTzLpKw", typed.parsed.trackingNumber)
+        assertEquals(CarrierId.Unknown, typed.resolvedCarrier)
+        assertEquals(localizer.text("add.detect"), typed.lineName(localizer))
+        assertNull(typed.lineDetail(localizer))
+        assertFalse(typed.recognizable)
+        assertFalse(typed.notFound)
+        assertNull(typed.typo)
+        assertTrue(typed.canSave)
+        assertEquals(CreatePackageRequestCarrierFrom.None, typed.carrierFrom)
+        // The note waits for the number to settle, as the notes under the field do.
+        assertFalse(typed.unrecognizedNotice)
+        val settled = typed.settling("QvRmTzLpKw")
+        assertTrue(settled.unrecognizedNotice)
+        assertNull(settled.recognitionQuestion)
+        assertNull(settled.refusalQuestion)
+        assertNull(settled.lookupTrackingNumber)
+        // A carrier picked by hand takes it, without the note.
+        val picked = settled.copy(carrierOverride = CarrierId.Dhl)
+        assertFalse(picked.unrecognizedNotice)
+        assertEquals(CreatePackageRequestCarrierFrom.Reader, picked.carrierFrom)
+        // Fewer letters, several words, a link that names no number and a sentence name nothing.
+        for (input in listOf("QvRmT", "QvRmT zLpKw", "example.com/QvRmTzLpKw", "Thanks for your order")) {
+            val refused = addition(input).settling(input)
+            assertTrue(input, refused.notFound)
+            assertFalse(input, refused.canSave)
+            assertFalse(input, refused.unrecognizedNotice)
+        }
+    }
+
     @Test
     fun jAndTsNumberShowsAnOptionalPhoneDigitsFieldSentOnlyWhenFilled() {
         val form = addition("JMX000000000001", region = "MX")

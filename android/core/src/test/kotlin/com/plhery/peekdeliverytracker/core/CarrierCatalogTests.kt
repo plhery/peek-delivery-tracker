@@ -1584,6 +1584,11 @@ class CarrierCatalogTests {
         assertEquals(listOf(CarrierId.DhlExpress), express.preferred)
         assertEquals(CarrierId.DhlExpress, catalog.recognitionCandidates("1234567891").firstOrNull())
         assertFalse(catalog.detect("1234567890").candidates.contains(CarrierId.DhlExpress))
+        // FedEx's fifteen digits rest on their check digit alone, behind a lookahead, so STO's 77 shape outranks them.
+        val sto = catalog.detect("779999999999996")
+        assertEquals(listOf(CarrierId.Sto), sto.preferred)
+        assertEquals(CarrierId.Sto, sto.candidates.first())
+        assertTrue(sto.candidates.contains(CarrierId.Fedex))
         assertEquals(listOf(CarrierId.Tnt), catalog.detect("123456785").preferred)
         assertFalse(catalog.detect("123456789").candidates.contains(CarrierId.Tnt))
         assertTrue(catalog.detect("1234567890123456").candidates.contains(CarrierId.Tnt))
@@ -2560,6 +2565,43 @@ class CarrierCatalogTests {
         assertEquals(mismatches.take(10).joinToString("\n"), emptyList<String>(), mismatches)
     }
 
+    @Serializable
+    private data class ParseGoldenEntry(
+        val input: String,
+        val trackingNumber: String,
+        val carrier: String,
+        val confidence: String,
+        val candidates: List<String>,
+        val source: String,
+        val trackingUrl: String? = null,
+        val gap: String? = null,
+    )
+
+    /**
+     * What the scraper's parser makes of every input its own tests hand it (`npm run ios:resources` answers
+     * shared/parse-inputs.json); the port must read each the same, but for those shared/parse-gaps.json lists. The
+     * candidates compare as a set, as in the detection golden.
+     */
+    @Test
+    fun parsingMatchesTheSharedGoldenFile() {
+        val entries = ApiJson.decodeFromString(ListSerializer(ParseGoldenEntry.serializer()), SharedResources.text("ParseGolden.json"))
+        assertTrue(entries.size > 1000)
+        val mismatches = entries.filter { it.gap == null }.mapNotNull { entry ->
+            val match = catalog.parse(entry.input)
+            val confidence = when (match.confidence) {
+                CarrierMatch.Confidence.High -> "high"
+                CarrierMatch.Confidence.Low -> "low"
+                CarrierMatch.Confidence.None -> "none"
+            }
+            val read = listOf(match.trackingNumber, match.carrier.rawValue, confidence, match.source.rawValue,
+                match.candidates.map { it.rawValue }.sorted().toString(), match.trackingUrl.toString())
+            val expected = listOf(entry.trackingNumber, entry.carrier, entry.confidence, entry.source,
+                entry.candidates.sorted().toString(), entry.trackingUrl.toString())
+            if (read == expected) null else "${entry.input}: expected $expected, got $read"
+        }
+        assertEquals(mismatches.take(10).joinToString("\n"), emptyList<String>(), mismatches)
+    }
+
     /**
      * The scraper's published checksum vectors record what each TypeScript validator answers for synthetic inputs;
      * the checksum of the same id must agree.
@@ -2654,6 +2696,40 @@ class CarrierCatalogTests {
                 assertNotNull("$language $shop", messages["door.order.${shop.rawValue}.body"])
             }
         }
+    }
+
+    @Serializable
+    private data class UnrecognizedExample(val text: String, val number: String, val unrecognized: Boolean = false)
+
+    @Serializable
+    private data class UnrecognizedExamples(val unrecognized: List<UnrecognizedExample>)
+
+    /**
+     * The web's Add examples (shared/reading.json): an ID of 6 to 40 letters alone that no carrier's rule claims is
+     * read as typed, under no carrier, and nothing else is.
+     */
+    @Test
+    fun anIdNoCarrierRecognizesReadsAsTheWebReadsIt() {
+        val file = ApiJson.decodeFromString(UnrecognizedExamples.serializer(), SharedResources.text("Reading.json"))
+        assertTrue(file.unrecognized.size > 10)
+        val mismatches = mutableListOf<String>()
+        fun quoted(value: String) = Json.encodeToString(String.serializer(), value)
+        for (example in file.unrecognized) {
+            val match = catalog.readTrackingInput(example.text)
+            val text = quoted(example.text)
+            if (match.trackingNumber != example.number) {
+                mismatches += "$text: expected to read ${quoted(example.number)}, got ${quoted(match.trackingNumber)}"
+            }
+            if (match.unrecognized != example.unrecognized) mismatches += "$text: expected unrecognized=${example.unrecognized}"
+            if (example.unrecognized && (match.carrier != CarrierId.Unknown || match.confidence != CarrierMatch.Confidence.None ||
+                    match.source != TrackingInputMatch.Source.Number)) {
+                mismatches += "$text: expected no carrier from the number, got ${match.carrier.rawValue}/${match.confidence}/${match.source}"
+            }
+            if (catalog.unrecognizedTrackingNumber(example.text) != example.unrecognized) {
+                mismatches += "$text: expected unrecognizedTrackingNumber=${example.unrecognized}"
+            }
+        }
+        assertEquals(mismatches.joinToString("\n"), emptyList<String>(), mismatches)
     }
 
     @Serializable
@@ -2903,6 +2979,9 @@ class CarrierCatalogTests {
         assertEquals("JSEAA9999999999YQ", CarrierCatalog.normalize("jseaa 9999999999 qy"))
         assertEquals("JSEAA999999999QY", CarrierCatalog.normalize("JSEAA999999999QY"))
         assertEquals("JJD000030999999999999999999", CarrierCatalog.normalize("JD000030999999999999999999"))
+        assertEquals("OMGO0000000999999", CarrierCatalog.normalize("omg0 0000 0009 99999"))
+        assertEquals("OMG0000000099999", CarrierCatalog.normalize("OMG0000000099999"))
+        assertEquals("OMG10000000999999", CarrierCatalog.normalize("OMG10000000999999"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amtsO99999999fs"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("AMTS099999999FS"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amts 0999 9999 9"))

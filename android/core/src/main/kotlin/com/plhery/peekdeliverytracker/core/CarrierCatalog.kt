@@ -8,9 +8,11 @@ import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationMatches
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationReplacing
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.hits
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matches
+import com.plhery.peekdeliverytracker.core.CatalogExpressions.namedMatch
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matchesIn
 import java.io.File
 import java.net.URI
+import java.text.Normalizer
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.file.Files
@@ -140,6 +142,7 @@ class CarrierCatalog private constructor(
         val readings = Memo<TrackingInputMatch>()
         val orders = Memo<OrderShop?>()
         val numbersRead = Memo<List<NumberInText>>()
+        @Volatile var carriersByName: Map<String, Set<CarrierId>>? = null
     }
 
     @Volatile private var memos = Memos()
@@ -665,10 +668,44 @@ class CarrierCatalog private constructor(
      * The number Add reads out of a text, as the front door reads it (`readText` in src/peek/lookup/reading.ts):
      * the parser's, or else the one number a message introduces though its shape proves no carrier.
      */
-    fun read(raw: String): TrackingInputMatch {
+    fun read(raw: String): TrackingInputMatch = memos.readings.getOrPut(raw) {
+        val parsed = parsedBesideOrders(raw)
+        if (parsed.trackingNumber.isNotEmpty()) parsed else uncertainNumber(raw) ?: parsed
+    }
+
+    /**
+     * Whether Add takes the input as an ID no carrier's rule recognises (`unrecognizedTrackingNumber` in
+     * src/lib/carriers.ts): one token of 6 to 40 letters alone, which the scraper's gate refuses.
+     */
+    fun unrecognizedTrackingNumber(raw: String): Boolean {
+        val token = raw.trimmingWhitespacesAndNewlines()
+        return matches(token, "^[A-Za-z]{6,40}$") && !valid(token)
+    }
+
+    /**
+     * The number Add reads out of what is typed or pasted in its field (`readTrackingInput` in src/lib/carriers.ts):
+     * [read]'s, or else an ID no carrier's rule recognises, typed alone, which goes as typed, its case kept, under no
+     * carrier, and nobody is asked about it. A text with several numbers still needs a digit in each.
+     */
+    fun readTrackingInput(raw: String): TrackingInputMatch {
+        val read = read(raw)
+        if (read.trackingNumber.isNotEmpty() || !unrecognizedTrackingNumber(raw)) return read
+        return read.copy(trackingNumber = raw.trimmingWhitespacesAndNewlines(), source = TrackingInputMatch.Source.Number, unrecognized = true)
+    }
+
+    /**
+     * The number the parser reads out of a text, as the front door has it (`parse` in src/peek/lookup/reading.ts). The
+     * parser knows no shop's order number, and its labels would take "PO-000" from "Parcel PO-000 12345678901234567", so
+     * its rules for prose run again on the text without its order numbers, and the whole text stays its last resort.
+     */
+    private fun parsedBesideOrders(raw: String): TrackingInputMatch {
         val parsed = parse(raw)
-        if (parsed.trackingNumber.isNotEmpty()) return parsed
-        return memos.readings.getOrPut(raw) { uncertainNumber(raw) ?: parsed }
+        if (parsed.source != TrackingInputMatch.Source.Text || orderShop(raw) == null) return parsed
+        val prose = withoutOrders(raw)
+        recognizedNumber(prose, setAside = mutableSetOf())?.let { return makeMatch(it, TrackingInputMatch.Source.Text) }
+        labelledTrackingNumber(prose)?.let { return namedDetection(it.number, it.carriers) }
+        val whole = raw.trimmingWhitespacesAndNewlines()
+        return if (!whole.contains("://") && valid(whole)) makeMatch(whole, TrackingInputMatch.Source.Number) else emptyMatch
     }
 
     /**
@@ -726,74 +763,10 @@ class CarrierCatalog private constructor(
     }
 
     private fun parseTrimmed(input: String): TrackingInputMatch {
-        // Runs a link held in mixed letter cases, which the text read after the links skips too.
+        // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         val setAside = mutableSetOf<String>()
-        for (pasted in matchesIn(input, linkPattern, caseInsensitive = true)) {
-            val cleaned = pasted.trimmingScalars { isWhitespaceOrNewline(it) || it in linkPunctuation }
-            val components = UrlComponents.parse(cleaned) ?: continue
-            val host = components.host?.lowercase() ?: continue
-            val matchingRules = mutableListOf<Pair<CarrierId, CarrierDefinition.LinkRule>>()
-            for ((carrier, definition) in definitions) {
-                for (rule in definition.linkRules) {
-                    if (rule.domains.none { host == it || host.endsWith(".$it") }) continue
-                    val pathPattern = rule.pathPattern
-                    if (pathPattern != null && matchesIn(components.path, pathPattern, caseInsensitive = true).isEmpty()) continue
-                    matchingRules += carrier to rule
-                }
-            }
-            fun specificity(rule: CarrierDefinition.LinkRule): Int =
-                rule.domains.filter { host == it || host.endsWith(".$it") }.maxOfOrNull { it.characterCount } ?: 0
-            matchingRules.sortWith { left, right ->
-                val leftSpecificity = specificity(left.second)
-                val rightSpecificity = specificity(right.second)
-                if (leftSpecificity == rightSpecificity) left.first.rawValue.compareTo(right.first.rawValue)
-                else rightSpecificity.compareTo(leftSpecificity)
-            }
-            for (firstMatch in matchingRules) {
-                val rule = firstMatch.second
-                val queryValue = components.queryItems?.firstOrNull { item ->
-                    rule.params?.any { it.equalsFoldingCase(item.name) } == true
-                }?.value
-                val bareQueryValue = rule.query?.let { capture(components.query ?: "", it, caseInsensitive = true) }
-                val pathValue = rule.path?.let { capture(components.path, it, caseInsensitive = true) }
-                val fragmentValue = rule.fragment?.let { capture(components.fragment ?: "", it, caseInsensitive = true) }
-                val candidate = (queryValue ?: bareQueryValue ?: pathValue ?: fragmentValue ?: "")
-                    .split(',', '|').firstOrNull { it.isNotEmpty() } ?: ""
-                if (valid(candidate)) {
-                    val detected = detect(candidate)
-                    val suggested = matchingRules.filter { it.first in detected.candidates }
-                    val uniqueSuggestions = suggested.map { it.first }.toSet()
-                    if (rule.detectFromNumber == true &&
-                        (detected.confidence == CarrierMatch.Confidence.High ||
-                            (detected.confidence == CarrierMatch.Confidence.Low && uniqueSuggestions.size > 1))
-                    ) {
-                        return makeMatch(candidate, TrackingInputMatch.Source.Link)
-                    }
-                    val selected = if (detected.confidence == CarrierMatch.Confidence.High) {
-                        matchingRules.firstOrNull { it.first == detected.carrier } ?: firstMatch
-                    } else {
-                        if (uniqueSuggestions.size == 1) suggested[0] else firstMatch
-                    }
-                    if (selected.second.ownNumbersOnly == true && selected.first !in detected.candidates) {
-                        return makeMatch(candidate, TrackingInputMatch.Source.Link)
-                    }
-                    // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's,
-                    // names that carrier.
-                    val carrier = if (detected.confidence == CarrierMatch.Confidence.High &&
-                        coversTrackingPage(selected.second, detected.carrier)
-                    ) detected.carrier else selected.first
-                    return TrackingInputMatch(
-                        trackingNumber = candidate,
-                        carrier = carrier,
-                        confidence = CarrierMatch.Confidence.High,
-                        candidates = listOf(carrier),
-                        trackingUrl = if (selected.second.keepsCapabilityUrl == true) cleaned else null,
-                        source = TrackingInputMatch.Source.Link,
-                    )
-                }
-            }
-            val decoded = cleaned.removingPercentEncoding() ?: cleaned
-            recognizedNumber(decoded, link = true, setAside = setAside)?.let { return makeMatch(it, TrackingInputMatch.Source.Link) }
+        for (pasted in matchesIn(input, linkPattern, caseInsensitive = true) + bareTrackingLinks(input)) {
+            linkMatch(trimmedLink(pasted), setAside)?.let { return it }
         }
 
         // No part of a shop's order number is read as a tracking number, nor a link's percent escape: a link whose
@@ -808,12 +781,373 @@ class CarrierCatalog private constructor(
         numberEnteredWhole(input)?.let { whole ->
             return makeMatch(whole.number, if (whole.labelled) TrackingInputMatch.Source.Text else TrackingInputMatch.Source.Number)
         }
-        capture(prose, labelledNumberPattern, caseInsensitive = true)?.let { labelled ->
-            // A sentence can end right after its number.
-            val keyword = foundationReplacing(labelled, "[.-]+$", "")
-            if (validInText(keyword)) return makeMatch(keyword, TrackingInputMatch.Source.Text)
-        }
+        // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
+        labelledTrackingNumber(input)?.let { return namedDetection(it.number, it.carriers) }
         return emptyMatch
+    }
+
+    /** A pasted link without the spaces, brackets and punctuation around it. */
+    private fun trimmedLink(pasted: String): String = pasted.trimmingScalars { isWhitespaceOrNewline(it) || it in linkPunctuation }
+
+    /**
+     * The number one link names, by its host's link rules or else by the candidates it holds, as the shared engine reads
+     * it (`linkMatch`). A link that carries the address it leads to in a query value, as a click redirect does
+     * (`/gp/r.html?…&U=<address>&H=<hash>`), is read through that address, a redirect's own and one that address carries
+     * in turn: its other values are the redirect's own hashes and ids, which no carrier issued, and the text read after
+     * the links skips them too. A link whose query or fragment doesn't decode names nothing once a rule reads that part,
+     * as the shared engine's `decodeURIComponent` throws.
+     */
+    private fun linkMatch(cleaned: String, setAside: MutableSet<String>, hops: Int = 0): TrackingInputMatch? = try {
+        readLink(cleaned, setAside, hops)
+    } catch (_: BrokenEscape) {
+        null
+    }
+
+    private fun readLink(cleaned: String, setAside: MutableSet<String>, hops: Int): TrackingInputMatch? {
+        val components = UrlComponents.parse(cleaned) ?: return null
+        val host = components.host?.lowercase() ?: return null
+        val printed = PrintedParts(cleaned)
+        val hostRules = linkRulesForHost(host)
+        // The paths are matched as the link prints them, percent escapes and all.
+        val path = components.percentEncodedPath
+        fun specificity(rule: CarrierDefinition.LinkRule): Int =
+            rule.domains.filter { host == it || host.endsWith(".$it") }.maxOfOrNull { it.length } ?: 0
+        // The longer matching domain comes first, then a rule bound to a path on it.
+        val rules = hostRules.filter { (_, rule) -> rule.pathPattern?.let { matches(path, it, caseInsensitive = true) } ?: true }
+            .sortedWith(compareByDescending<Pair<CarrierId, CarrierDefinition.LinkRule>> { specificity(it.second) }
+                .thenByDescending { it.second.pathPattern != null })
+        for (firstMatch in rules) {
+            val (firstCarrier, firstRule) = firstMatch
+            val number = numberFromRule(components, printed, firstCarrier, firstRule) ?: continue
+            // A link no carrier owns, an aggregator's or the DPD group site's for a country no network here serves,
+            // leaves its number to the number's own detection.
+            if (firstCarrier == CarrierId.Unknown) return makeMatch(number, TrackingInputMatch.Source.Link)
+            val detected = detect(number)
+            // Only a rule that reads this link can name its carrier: GETOnline's page is SkyNet's under one member id
+            // and DPEX's under another.
+            val suggested = rules.filter {
+                it.first in detected.candidates && numberFromRule(components, printed, it.first, it.second) != null
+            }
+            val suggestedCarriers = suggested.map { it.first }.toSet()
+            // A group-wide link leaves a shared number to detection, as when its number prefers another network with
+            // links of its own on this host. When that network is the only one of the number's carriers with links here,
+            // and has one for this page, the link names it.
+            val hostCarriers = hostRules.map { it.first }.filter { it in detected.candidates }.toSet()
+            val named = suggestedCarriers.size == 1 && hostCarriers.size == 1
+            if (firstRule.detectFromNumber == true && (detected.confidence == CarrierMatch.Confidence.High ||
+                    (detected.confidence == CarrierMatch.Confidence.Low && (suggestedCarriers.size > 1 ||
+                        (!named && detected.preferred.any { carrier -> carrier != firstCarrier && hostRules.any { it.first == carrier } }))))
+            ) {
+                return makeMatch(number, TrackingInputMatch.Source.Link)
+            }
+            val selected = if (detected.confidence == CarrierMatch.Confidence.High) {
+                rules.firstOrNull { it.first == detected.carrier } ?: firstMatch
+            } else {
+                if (suggestedCarriers.size == 1) suggested[0] else firstMatch
+            }
+            if (selected.second.ownNumbersOnly == true && selected.first !in detected.candidates) {
+                return makeMatch(number, TrackingInputMatch.Source.Link)
+            }
+            // A host that is also the number's carrier's own page, as Royal Mail's is Parcelforce's, names that carrier.
+            val carrier = if (detected.confidence == CarrierMatch.Confidence.High &&
+                coversTrackingPage(selected.second, detected.carrier)
+            ) detected.carrier else selected.first
+            return TrackingInputMatch(
+                trackingNumber = number,
+                carrier = carrier,
+                confidence = CarrierMatch.Confidence.High,
+                candidates = listOf(carrier),
+                trackingUrl = if (selected.second.keepsCapabilityUrl == true) cleaned else null,
+                source = TrackingInputMatch.Source.Link,
+            )
+        }
+        val values = components.queryItems.orEmpty().mapNotNull { it.value }
+        fun isAddress(value: String) = matches(value, "^https?://\\S+$", caseInsensitive = true)
+        val carried = values.filter(::isAddress)
+        if (carried.isEmpty()) {
+            // A link whose escapes don't decode names nothing, and the text read after the links reads it.
+            val decoded = cleaned.removingPercentEncoding() ?: return null
+            return recognizedNumber(decoded, link = true, setAside = setAside)?.let { makeMatch(it, TrackingInputMatch.Source.Link) }
+        }
+        if (hops < MOST_CARRIED_HOPS) {
+            for (address in carried) linkMatch(trimmedLink(address), setAside, hops + 1)?.let { return it }
+        }
+        for (value in values) if (!isAddress(value)) recognizedNumber(value, link = true, setAside = setAside, aside = true)
+        // The redirect's path is still read, and its fragment as printed.
+        val address = "${components.scheme ?: "https"}://$host${components.portString?.let { ":$it" } ?: ""}" +
+            components.percentEncodedPath
+        val fragment = printed.fragment ?: return null
+        val decoded = (address.removingPercentEncoding() ?: return null) + (if (fragment.isEmpty()) "" else "#$fragment")
+        return recognizedNumber(decoded, link = true, setAside = setAside)?.let { makeMatch(it, TrackingInputMatch.Source.Link) }
+    }
+
+    /**
+     * A link's query and fragment as it prints them, as `url.search` and `url.hash` give them to the shared engine, each
+     * decoded as `decodeURIComponent` decodes it: null when an escape doesn't decode (a lone `%`, `%ZZ`, bytes that are
+     * not UTF-8). UrlComponents encodes a component with a stray `%` again, so its getters decode what the web can't.
+     */
+    private class PrintedParts(link: String) {
+        val query: String?
+        val fragment: String?
+
+        init {
+            // The URL parser drops tabs and line breaks.
+            val printed = link.filterNot { it == '\t' || it == '\n' || it == '\r' }
+            val hash = printed.indexOf('#')
+            val beforeHash = if (hash < 0) printed else printed.substring(0, hash)
+            val question = beforeHash.indexOf('?')
+            query = (if (question < 0) "" else beforeHash.substring(question + 1)).removingPercentEncoding()
+            fragment = (if (hash < 0) "" else printed.substring(hash + 1)).removingPercentEncoding()
+        }
+    }
+
+    /** A query or fragment a rule reads that doesn't decode: the link names nothing, as when `decodeURIComponent` throws. */
+    private class BrokenEscape : RuntimeException()
+
+    /**
+     * The link rules naming the host or a domain it belongs to, in the shared engine's order (`linkRulesForHost`): the
+     * carriers in the order of `linkCarriers` in Reading.json, each with its rules in its own order.
+     */
+    private fun linkRulesForHost(host: String): List<Pair<CarrierId, CarrierDefinition.LinkRule>> {
+        val found = mutableListOf<Pair<CarrierId, CarrierDefinition.LinkRule>>()
+        for ((carrier, definition) in definitions) {
+            for (rule in definition.linkRules) if (rule.domains.any { host == it || host.endsWith(".$it") }) found += carrier to rule
+        }
+        return found.sortedBy { linkCarrierOrder[it.first.rawValue] ?: Int.MAX_VALUE }
+    }
+
+    /**
+     * Links printed without their scheme, as text messages and labels give them ("spx.com.br/track?…"), read as https
+     * links, but only on a host a link rule names: any other dotted word with a slash stays text (`bareTrackingLinks`).
+     */
+    private fun bareTrackingLinks(input: String): List<String> = matchesIn(input, bareLinkPattern).map { "https://$it" }.filter { link ->
+        val host = UrlComponents.parse(trimmedLink(link))?.host?.lowercase()
+        host != null && linkRulesForHost(host).isNotEmpty()
+    }
+
+    /**
+     * The number a link rule reads in a link, as the shared engine reads it (`numberFromRule`): a named query value, or
+     * what its patterns capture in the query, the path as printed or the fragment. A query or fragment that doesn't
+     * decode throws [BrokenEscape] once a pattern reads it, whatever the other parts hold.
+     */
+    private fun numberFromRule(url: UrlComponents, printed: PrintedParts, carrier: CarrierId, rule: CarrierDefinition.LinkRule): String? {
+        val fromQuery = rule.params?.let { names ->
+            url.queryItems?.firstOrNull { item ->
+                names.any { it.equalsFoldingCase(item.name) } && !item.value?.trimmingWhitespacesAndNewlines().isNullOrEmpty()
+            }?.value
+        }
+        val fromBareQuery = rule.query?.let { capture(printed.query ?: throw BrokenEscape(), it, caseInsensitive = true) }
+        val fromPath = rule.path?.let { capture(url.percentEncodedPath, it, caseInsensitive = true) }
+        val fromFragment = rule.fragment?.let { capture(printed.fragment ?: throw BrokenEscape(), it, caseInsensitive = true) }
+        val candidate = cleanLinkTrackingNumber(fromQuery ?: fromBareQuery ?: fromPath ?: fromFragment ?: "", carrier)
+        return candidate.takeIf { valid(it) }
+    }
+
+    /**
+     * The first number a link's value holds (`cleanLinkTrackingNumber`). A list joins its codes with commas, bars or
+     * spaces (`formattedParcelCodes=<code>%20<code>` on Swiss Post's links). Groups a number prints apart stay one
+     * number: a space parts only codes that are each a whole number of eight characters or more.
+     */
+    private fun cleanLinkTrackingNumber(raw: String, carrier: CarrierId): String {
+        val first = raw.split(',', '|').first().trimmingWhitespacesAndNewlines()
+        val parts = matchesIn(first, "\\S+")
+        if (carrier == CarrierId.SwissPost && parts.size > 1) {
+            val joined = matchesIn(first, "[^\\s.]+").joinToString("").uppercase(Locale.ROOT)
+            val fits = definitions[carrier]?.detectionRules.orEmpty().any { rule ->
+                matches(joined, rule.pattern) && (rule.rawPattern?.let { matches(first, it) } ?: true)
+            }
+            if (fits) return first
+        }
+        return if (parts.size > 1 && parts.all { normalize(it).length >= 8 && valid(it) }) parts[0] else first
+    }
+
+    /** A number a label introduces, and the carriers the label names: none, a carrier, or a brand's networks. */
+    private class LabelledNumber(val number: String, val carriers: List<CarrierId>)
+
+    /**
+     * The number a label introduces, as the shared engine reads it (`labelledTrackingNumber`). A text with no tracking
+     * label can still use a carrier's name as one, for a number in that carrier's shape: "DPD: 01234567890128", or a
+     * line that starts with the name and ends with the number: "FedEx Fulfilled by Example Shop - Standard Shipping:
+     * 123456789012".
+     */
+    private fun labelledTrackingNumber(raw: String): LabelledNumber? {
+        val labelled = labelledNumberInText(raw) ?: return namedNumberInText(raw) ?: namedLineNumberInText(raw)
+        return labelled.takeIf { it.number.isNotEmpty() }
+    }
+
+    /**
+     * Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
+     * narrow to them, and the one the number fits, or the one its shape prefers, is named. A number whose shape is
+     * surely another carrier's keeps that carrier.
+     */
+    private fun namedDetection(number: String, carriers: List<CarrierId>): TrackingInputMatch {
+        val detected = detect(number, inText = true)
+        fun match(carrier: CarrierId, confidence: CarrierMatch.Confidence, candidates: List<CarrierId>) =
+            TrackingInputMatch(number, carrier, confidence, candidates, trackingUrl = null, source = TrackingInputMatch.Source.Text)
+        val fits = detected.candidates.filter { it in carriers }
+        if (detected.confidence != CarrierMatch.Confidence.Low || fits.isEmpty()) {
+            return match(detected.carrier, detected.confidence, detected.candidates)
+        }
+        val named = fits.singleOrNull() ?: detected.preferred.filter { it in fits }.singleOrNull()
+            ?: return match(detected.carrier, detected.confidence, fits)
+        return match(named, CarrierMatch.Confidence.High, listOf(named) + fits.filter { it != named })
+    }
+
+    /** Each catalog name's key and the carriers it names, as the shared engine builds them (`CARRIERS_BY_NAME`). */
+    private fun carriersByName(): Map<String, Set<CarrierId>> {
+        val memo = memos
+        memo.carriersByName?.let { return it }
+        val named = HashMap<String, MutableSet<CarrierId>>()
+        for ((carrier, definition) in definitions) {
+            if (carrier == CarrierId.Unknown) continue
+            for (name in listOf(definition.displayName) + definition.aliases.orEmpty()) named.getOrPut(nameKey(name)) { mutableSetOf() } += carrier
+        }
+        memo.carriersByName = named
+        return named
+    }
+
+    /** The one carrier a name stands for (the shared engine's `carrierIdFromName`), but for a name with a country after it. */
+    private fun carrierIdFromName(name: String): CarrierId? {
+        val key = nameKey(name)
+        val names = carrierNames ?: return null
+        if (key in names.ambiguous) return null
+        names.aliases[key]?.let { return CarrierId(it) }
+        return carriersByName()[key]?.singleOrNull()
+    }
+
+    /** The networks of a brand named bare or as a group, "DPD", "GLS Group" (the shared engine's `brandCarrierIds`). */
+    private fun brandCarrierIds(name: String): List<CarrierId> {
+        val key = nameKey(name)
+        val brands = carrierNames?.brands ?: return emptyList()
+        return brands.entries.firstOrNull { key == it.key || key == "${it.key}group" }?.value?.map(::CarrierId) ?: emptyList()
+    }
+
+    /** Whether the catalog knows a name: a carrier's, a brand's or one of its networks' (the shared engine's `isKnownCarrierName`). */
+    private fun isKnownCarrierName(name: String): Boolean {
+        val key = nameKey(name)
+        val names = carrierNames ?: return false
+        return key in carriersByName() || key in names.aliases || key in names.ambiguous || names.brands.keys.any { key.startsWith(it) }
+    }
+
+    /** The carriers a name stands for: its own carrier, and every network of a brand named bare ("DPD", "GLS"). */
+    private fun namedCarriers(name: String): List<CarrierId> = (listOfNotNull(carrierIdFromName(name)) + brandCarrierIds(name)).distinct()
+
+    /** The carriers the words that end a text name, the most words that name any first: "DHL Express" before "DHL". */
+    private fun carriersNamedLast(text: String): List<CarrierId> {
+        val words = capture(text, wordsBeforePattern)?.split(' ', '\t')?.filter { it.isNotEmpty() } ?: return emptyList()
+        for (count in words.size downTo 1) {
+            val carriers = namedCarriers(words.takeLast(count).joinToString(" "))
+            if (carriers.isNotEmpty()) return carriers
+        }
+        return emptyList()
+    }
+
+    /** The carriers the words that start a text name, the most words that name any first: "Royal Mail" before "Royal". */
+    private fun carriersNamedFirst(words: List<String>): List<CarrierId> {
+        for (count in words.size downTo 1) {
+            val carriers = namedCarriers(words.take(count).joinToString(" "))
+            if (carriers.isNotEmpty()) return carriers
+        }
+        return emptyList()
+    }
+
+    /**
+     * A number after a carrier's name used as its label, before a colon or alone on the line above it, read only when the
+     * number's shape fits a carrier the name stands for, as the shared engine reads it (`namedNumberInText`).
+     */
+    private fun namedNumberInText(raw: String): LabelledNumber? {
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, namedNumberPattern, from, listOf("name", "alone", "number"), caseInsensitive = true) ?: return null
+            from = match.start + 1
+            val number = match["number"] ?: return null
+            val carriers = namedCarriers(match["name"] ?: match["alone"] ?: return null)
+            if (carriers.isEmpty() || matches(number, wholePhonePattern)) continue
+            val detected = detect(number, inText = true)
+            if ((listOf(detected.carrier) + detected.candidates).none { it in carriers }) continue
+            if (matches(raw.substring(match.end), alternativeNumberPattern, caseInsensitive = true)) return null
+            return if (validInText(number)) LabelledNumber(number, carriers) else null
+        }
+    }
+
+    /**
+     * A number ending a line that starts with a carrier's name, whatever words stand between, read only when the number's
+     * shape fits a carrier the name stands for, as the shared engine reads it (`namedLineNumberInText`).
+     */
+    private fun namedLineNumberInText(raw: String): LabelledNumber? {
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, namedLinePattern, from, listOf("head", "between", "number"), caseInsensitive = true) ?: return null
+            from = match.start + 1
+            val head = match["head"] ?: return null
+            val number = match["number"] ?: return null
+            val carriers = carriersNamedFirst(head.split(' ', '\t').filter { it.isNotEmpty() })
+            if (carriers.isEmpty() || matches(number, wholePhonePattern) ||
+                matches("$head ${match["between"] ?: ""}", notTrackingWordsPattern, caseInsensitive = true)
+            ) continue
+            val detected = detect(number, inText = true)
+            if ((listOf(detected.carrier) + detected.candidates).none { it in carriers }) continue
+            return if (validInText(number)) LabelledNumber(number, carriers) else null
+        }
+    }
+
+    /**
+     * The number a tracking label introduces, as the shared engine reads it (`labelledNumberInText`), or null when
+     * none does or the first label that introduces a token decides the text holds none. A label that offers two
+     * numbers names neither, and a date, a phone number or a host name is no number, though a later label may still
+     * introduce one. A number printed in groups is read whole when a carrier claims it, or when its groups are short
+     * and make eight characters or more: "0034 0434 1234 5678".
+     */
+    private fun labelledNumberInText(raw: String): LabelledNumber? {
+        val none = LabelledNumber("", emptyList())
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, labelledNumberPattern, from, listOf("carrier", "number"), caseInsensitive = true) ?: return null
+            from = maxOf(match.end, match.start + 1)
+            val number = match["number"] ?: return null
+            // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
+            // search goes on from the label's next character.
+            val carrier = match["carrier"]
+            if (carrier != null && !isKnownCarrierName(carrier)) {
+                from = match.start + 1
+                continue
+            }
+            // Each later group holds a digit, but for the two capitals that close an S10 code: "RR 123 456 789 FR".
+            val printed = number.splitOnWhitespace()
+            val groups = mutableListOf(printed[0])
+            for (group in printed.drop(1)) {
+                val digits = matches(group, "[0-9]")
+                if (!digits && !matches(group, "^[A-Z]{2}$")) break
+                groups += group
+                if (!digits) break
+            }
+            val start = match.end - number.length
+            if (matches(raw.substring(start + groups.joinToString(" ").length), alternativeNumberPattern, caseInsensitive = true)) {
+                return none
+            }
+            // A sentence can end right after its number.
+            val joins = groups.indices.map { count -> foundationReplacing(groups.take(count + 1).joinToString(""), "[.-]+$", "") }
+            val claimed = joins.drop(1).asReversed().firstOrNull { detect(it).confidence == CarrierMatch.Confidence.High }
+            // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
+            // may still introduce one.
+            if (claimed == null && readsAsHostName(joins[0])) continue
+            // A date printed in groups or with slashes, which end the token, or a year a month and day follow is no
+            // number either: "2026/11/12发货", "2026年11月".
+            val after = raw.substring(start)
+            val datePrefix = capture(after, "^([0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})(?![0-9])") ?: ""
+            if (claimed == null && (isDateToken(groups.joinToString(".")) || isDateToken(capture(after, "^(\\S*)") ?: "") ||
+                    isDateToken(datePrefix) || matches(after, "^[0-9]{4}\\s*年"))
+            ) continue
+            // A phone number in the French and Belgian layout, a 0 and two-digit groups printed apart, is no
+            // tracking number either.
+            if (claimed == null && matches(foundationReplacing(groups.joinToString(" "), "[.-]+$", ""), "^0[0-9](?:[ .-][0-9]{2}){4}$")) continue
+            val grouped = joins.last().takeIf { groups.size > 1 && groups.all { group -> group.length <= 6 } && it.length >= 8 }
+            val candidate = claimed ?: grouped ?: joins[0]
+            if (candidate.length < 4 || isDateToken(candidate) || !validInText(candidate)) return none
+            // The label's carrier, between it and the number, or else the words on its line before it: "DPD tracking number:".
+            val lineStart = raw.lastIndexOf('\n', match.start - 1) + 1
+            return LabelledNumber(candidate, if (carrier != null) namedCarriers(carrier) else carriersNamedLast(raw.substring(lineStart, match.start)))
+        }
     }
 
     private class WholeNumber(val number: String, val labelled: Boolean)
@@ -825,7 +1159,7 @@ class CarrierCatalog private constructor(
      * confidently claims the two together. Nor is any other word: a sentence holds no number whole.
      */
     private fun numberEnteredWhole(input: String): WholeNumber? {
-        if (input.contains("://")) return null
+        if (input.contains("://") || readsAsHostName(input)) return null
         val alternatives = mutableListOf("")
         for (word in input.splitOnWhitespace()) {
             if (word.lowercase() in alternativeWords) {
@@ -837,8 +1171,16 @@ class CarrierCatalog private constructor(
         if (alternatives.count { matches(it, "[0-9]") } > 1) return null
         val claimed = detect(input).confidence == CarrierMatch.Confidence.High
         val number = capture(input, entryLabelPattern, caseInsensitive = true)
-        if (number != null && !claimed && valid(number) && !holdsWord(number)) {
-            return WholeNumber(number, true)
+        // A label of an order's or a phone's number names no tracking number, and a date after a label is no number.
+        if (number != null && !claimed && !matches(input.dropLast(number.length), otherNumberPattern, caseInsensitive = true)) {
+            if (isDateToken(foundationReplacing(number, "\\s+", "."))) return null
+            if (valid(number) && !holdsWord(number) && !readsAsHostName(number)) return WholeNumber(number, true)
+        }
+        // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
+        if (!claimed) {
+            capture(input, gluedTrackingWordPattern, caseInsensitive = true)?.let { glued ->
+                if (valid(glued) && detect(glued).confidence == CarrierMatch.Confidence.High) return WholeNumber(glued, true)
+            }
         }
         return if (valid(input) && (claimed || !holdsWord(input))) WholeNumber(input, false) else null
     }
@@ -1030,11 +1372,13 @@ class CarrierCatalog private constructor(
      * link, a run mixing letter cases is a piece of a longer token, as a shop's click-tracking links hold: it is set
      * aside, and a later reading of the same text skips it too.
      */
-    private fun recognizedNumber(text: String, link: Boolean = false, setAside: MutableSet<String>): String? {
+    private fun recognizedNumber(text: String, link: Boolean = false, setAside: MutableSet<String>, aside: Boolean = false): String? {
+        val whole = text.trimmingWhitespacesAndNewlines()
         for (shape in candidatePatterns) {
             for (hit in hits(text, shape.pattern, shape.caseInsensitive)) {
                 val candidate = hit.text
-                if (!matches(candidate, "[0-9]")) continue
+                // A number typed alone is read whole, digits or not.
+                if (!matches(candidate, "[0-9]") && candidate.trimmingWhitespacesAndNewlines() != whole) continue
                 val number = candidate.trimmingWhitespaces()
                 val start = hit.start + candidate.indexOf(number)
                 if (followsTaxLabel(text, start)) continue
@@ -1042,7 +1386,7 @@ class CarrierCatalog private constructor(
                 if (text.getOrNull(end) == '-' && text.getOrNull(end + 1) in '0'..'9' && isAmazonTrackingNumber(number)) continue
                 val key = number.uppercase()
                 if (key in setAside) continue
-                if (link && number.any { it in 'a'..'z' } && number.any { it in 'A'..'Z' }) {
+                if (aside || (link && number.any { it in 'a'..'z' } && number.any { it in 'A'..'Z' })) {
                     setAside += key
                     continue
                 }
@@ -1161,6 +1505,8 @@ class CarrierCatalog private constructor(
         val numberWords: String,
         val lookalikes: Lookalikes,
         val candidates: List<Shape>,
+        val carrierNames: CarrierNames? = null,
+        val linkCarriers: List<String> = emptyList(),
     ) {
         @Serializable
         class Shop(val shop: OrderShop, val pattern: String)
@@ -1176,13 +1522,22 @@ class CarrierCatalog private constructor(
 
         @Serializable
         class Lookalikes(val digitForLetter: Map<String, String>, val letterForDigit: Map<String, String>)
+
+        /** Each brand's networks, the names that stand for no one carrier, and the names whose carrier the catalog's
+         * names alone don't give, as the shared engine reads them. */
+        @Serializable
+        class CarrierNames(val brands: Map<String, List<String>>, val ambiguous: Set<String>, val aliases: Map<String, String>)
     }
 
     companion object {
         private const val MEMO_LIMIT = 4_096
 
-        /** A detection pattern that is a bare run of digits: only its check digit points to its carrier. */
-        private const val BARE_DIGITS_RULE = """^\^(?:\\d|\[0-9\])\{\d+\}\$$"""
+        /** How deep carried addresses are read: a redirect's own, and one that address carries in turn. */
+        private const val MOST_CARRIED_HOPS = 2
+
+        /** A detection pattern that is a bare run of digits, perhaps behind lookaheads that only rule out some
+         * prefixes, as FedEx's fifteen digits rule out 8880: only its check digit points to its carrier. */
+        private const val BARE_DIGITS_RULE = """^\^(?:\(\?![^()]*\))*(?:\\d|\[0-9\])\{\d+\}\$$"""
 
         /**
          * What an optional postcode gives, by the adapter that asks for it; DPD's line when it only shows more.
@@ -1345,13 +1700,46 @@ class CarrierCatalog private constructor(
          * seguimiento", "numero di tracciamento"), Polish after the word ("numer przesyłki"), and the tracking
          * word can stand alone ("Suivi"), as can a courier's word for its waybill ("AWB", "Guía"). An abbreviated
          * "No." can follow the label ("AWB No."). "N°", "Waybill" and "Tracking" can touch their digits; no
-         * carrier's number starts with those words. */
+         * carrier's number starts with those words. The first word can join it with a hyphen: "Tracking-Code". */
         private val entryLabelPattern: String = run {
-            val tracked = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
-            "^(?:\\p{L}+\\s+)?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)" +
+            val tracked = trackedWords
+            "^(?:\\p{L}+(?:\\s+|-))?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)" +
                 "(?:\\s+(?:(?:de|du|del|di|do|da)\\s+(?:$tracked|colis|envío|envio|spedizione)|przesyłki|paczki))?|$tracked)" +
                 "(?:\\s+(?:no|nr)\\.)?(?:[.:#\\s]+|(?<=[°º]|waybill|tracking))(?=[0-9])([\\s\\S]*)"
         }
+
+        /** A label of another number: an order's, a customer's, an invoice's, a phone's or a voucher's. */
+        private const val otherNumberPattern = "order|bestell|auftrag|commande|pedido|ordine|zam[oó]wieni|kunden|customer|client" +
+            "|rechnung|invoice|factur|telefon|phone|gutschein|voucher|coupon|rabatt|promo"
+
+        /** A word that offers a second number after a label's: "tracking 1234567899 or 9987654321". */
+        private const val alternativeNumberPattern = "^\\s+(?:or|oder|ou|o|of|lub)\\s+[A-Z0-9.-]*[0-9]"
+
+        /** Whether a labelled token is a date, day or year first, written whole or ending a sentence (`isDateToken`):
+         * "12.11.2026", "2026-11-12". A day and month that make no date may be a month and day. */
+        private fun isDateToken(token: String): Boolean {
+            val value = foundationReplacing(token, "[.,;:]+$", "")
+            if (!matches(value, "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$")) return false
+            val parts = value.split('.', '/', '-')
+            val yearFirst = parts[0].length == 4
+            val year = (if (yearFirst) parts[0] else parts[2]).toInt()
+            val month = parts[1].toInt()
+            val day = (if (yearFirst) parts[2] else parts[0]).toInt()
+            return isCalendarDay(year, month, day) || (!yearFirst && isCalendarDay(year, day, month))
+        }
+
+        /** Whether a year, month and day make a day of the Gregorian calendar. */
+        private fun isCalendarDay(year: Int, month: Int, day: Int): Boolean {
+            if (month !in 1..12 || day < 1) return false
+            val leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+            return day <= intArrayOf(31, if (leap) 29 else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)[month - 1]
+        }
+
+        /** The words that name what a number tracks, or a courier's waybill. */
+        private const val trackedWords = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
+
+        /** A tracking word an entry glues to its number, and the rest of the entry: "SuiviJRT…MM", "tracking:RR…FR". */
+        private const val gluedTrackingWordPattern = "^(?:$trackedWords)[.:#_-]*(?=\\p{L})([\\s\\S]*)"
 
         /** A word among the groups of an entry. The letters a number prints apart are fewer, "RR 123 456 789 FR",
          * and GLS's lettered Track IDs stand alone. */
@@ -1374,22 +1762,45 @@ class CarrierCatalog private constructor(
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
          * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
-         * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
+         * without the J its label prints before JD; a zero after OMG before thirteen digits is the letter O of an OMGO
+         * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS gets it back; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE waybill's
          * fourteen digits is a zero, and a letter J a one; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
          * letter of a Juxi Express waybill's line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0
          * typed for the second letter of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O;
          * and JTDE and thirteen digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that
-         * run typed twice, read with one zero fewer when that holds its check digit. */
+         * run typed twice, read with one zero fewer when that holds its check digit. A number of ten characters or
+         * more pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
+         * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
+         * sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One AD0 number,
+         * a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX Brazil BR number;
+         * a zero typed for a JS Express waybill's second letter reads as the letter O. In the S10 shape, a letter O
+         * among the nine digits is a zero, and a zero typed for the second letter, any first letter but P, is the
+         * letter O, each when the nine digits then hold their check digit. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
-            val compact = if (matches(typed, "^[A-Z]{5}[0-9O]{10}QY$")) typed.dropLast(2) + "YQ" else typed
+            val read = pastedTwice(typed) ?: typed
+            val compact = if (matches(read, "^[A-Z]{5}[0-9O]{10}QY$")) read.dropLast(2) + "YQ" else read
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
+            // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
+            if (matches(compact, "^\\d{12,}\\(\\d\\)$")) return compact.filter { it != '(' && it != ')' }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
+            // MRW's receipts print a slash after the office's five digits, "01234/A567890".
+            if (matches(compact, "^\\d{5}/(?:\\d{7}|[A-Z]\\d{6})$")) return compact.replace("/", "")
+            if (matches(compact, "^J?JDO1[0-9]{16}J?$")) {
+                val letter = compact.indexOf("JDO") + 2
+                return compact.substring(0, letter) + "0" + compact.substring(letter + 1)
+            }
             if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
+            if (matches(compact, "^JRTO[0-9]{10}MM$")) return "JRT" + compact.substring(4)
+            if (matches(compact, "^JRT[0-9O]{10}MM$") && 'O' in compact.substring(3, 13)) {
+                return "JRT" + compact.substring(3, 13).replace('O', '0') + "MM"
+            }
+            if (matches(compact, "^GF(?:US|CA)O[0-9]{13}$")) return compact.substring(0, 4) + "0" + compact.substring(5)
+            if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)
             if (matches(compact, "^AMTS[0-9O]{9}(FS)?$") && (compact.length == 13 || 'O' in compact.substring(4, 13))) {
                 return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"
             }
@@ -1400,6 +1811,22 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^STRCA[0-9]{13}S$") && hasLuhnCheckDigitInDigits(compact.dropLast(1))) {
                 return compact.dropLast(1)
             }
+            if (matches(compact, "^AD[0O][0-9B-DF-HJ-NP-TV-XZO]{14}$") && 'O' in compact.substring(2)) {
+                return "AD" + compact.substring(2).replace('O', '0')
+            }
+            if (matches(compact, "^JSE[A-Z][A-Z0][0-9O]{10}YQ$")) {
+                val line = compact[4]
+                val digits = compact.substring(5, 15)
+                if (line == '0' || 'O' in digits) {
+                    return compact.substring(0, 4) + (if (line == '0') 'O' else line) + digits.replace('O', '0') + "YQ"
+                }
+            }
+            if (matches(compact, "^WNB[A-Z]{2}[0-9O]{10}YQ$") && 'O' in compact.substring(5, 15)) {
+                return compact.substring(0, 5) + compact.substring(5, 15).replace('O', '0') + "YQ"
+            }
+            if (matches(compact, "^BR[0-9O]{12}[0-9A-Z]$") && 'O' in compact.substring(2, 14)) {
+                return "BR" + compact.substring(2, 14).replace('O', '0') + compact.last()
+            }
             if (matches(compact, "^JXC[A-Z][01][0-9]{10}YQ$")) {
                 return compact.substring(0, 4) + (if (compact[4] == '1') "I" else "O") + compact.substring(5)
             }
@@ -1408,7 +1835,47 @@ class CarrierCatalog private constructor(
                 val waybill = compact.substring(0, 6) + compact.substring(7)
                 if (isValidJAndTGermanyNumber(waybill)) return waybill
             }
-            return compact
+            if (matches(compact, "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$") && hasS10CheckDigit(compact.substring(2, 11))) {
+                return compact.substring(0, 1) + "O" + compact.substring(2)
+            }
+            if (!matches(compact, "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") || 'O' !in compact.substring(2, 11)) return compact
+            val digits = compact.substring(2, 11).replace('O', '0')
+            return if (hasS10CheckDigit(digits)) compact.substring(0, 2) + digits + compact.substring(11) else compact
+        }
+
+        /** The number once, when [typed] is a number of ten to forty capitals and digits pasted twice in a row, not
+         * one character repeated, and no checked shape takes it whole. */
+        private fun pastedTwice(typed: String): String? {
+            if (typed.length % 2 != 0 || typed.length !in 20..80 || !matches(typed, "^[A-Z0-9]+$")) return null
+            val once = typed.substring(0, typed.length / 2)
+            if (typed.substring(typed.length / 2) != once || once.all { it == once[0] }) return null
+            return if (hasCheckedShape(typed)) null else once
+        }
+
+        /** The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only its
+         * check digit backs: the bundled catalog's, as the shared engine reads its own. */
+        private val checkedShapeRules: List<CarrierDefinition.DetectionRule> by lazy {
+            bundledDefinitions().values.flatMap { definition ->
+                definition.detectionRules.filter { it.checksum != null && !matches(it.pattern, BARE_DIGITS_RULE) }
+            }
+        }
+
+        private val checkingShape = ThreadLocal.withInitial { false }
+
+        /** A rule with its own shape and a check digit that holds takes [number] whole, as a USPS barcode whose halves
+         * repeat. A check that normalizes the number it is given (USPS's, the S10's) reads it whole meanwhile
+         * (`hasCheckedShape` in the shared engine). */
+        private fun hasCheckedShape(number: String): Boolean {
+            if (checkingShape.get()) return true
+            checkingShape.set(true)
+            try {
+                return checkedShapeRules.any { rule ->
+                    matches(number, rule.pattern) && rule.rawPattern.let { it == null || matches(number, it) } &&
+                        checksumPasses(rule.checksum ?: return@any false, number) == true
+                }
+            } finally {
+                checkingShape.set(false)
+            }
         }
 
         /** CarrierNumbers.json's forwarders: the rest of the file is the tests'. */
@@ -1542,7 +2009,58 @@ class CarrierCatalog private constructor(
         /** Words that introduce a tracking number in the app's languages. */
         private val numberWords: String? by lazy { readingRules?.numberWords }
 
+        /** The names a label can give a carrier by (`carrierNames` in Reading.json). */
+        private val carrierNames: ReadingRules.CarrierNames? by lazy { readingRules?.carrierNames }
+
+        /** Each carrier with link rules and its place in the shared engine's order (`linkCarriers` in Reading.json). */
+        private val linkCarrierOrder: Map<String, Int> by lazy {
+            readingRules?.linkCarriers.orEmpty().withIndex().associate { (index, carrier) -> carrier to index }
+        }
+
+        /** A carrier's name as the shared engine looks it up (`key`): accents fold to their letter, and letters of every
+         * script and digits stay, but for Latin letters outside a–z. */
+        private fun nameKey(name: String): String = Normalizer.normalize(name, Normalizer.Form.NFKD).replace(marks, "")
+            .lowercase(Locale.ROOT).replace(notNameCharacters, "").replace(otherLatinLetters, "")
+
+        private val marks = Regex("\\p{M}")
+        private val notNameCharacters = Regex("[^\\p{L}0-9]")
+        private val otherLatinLetters = Regex("(?![a-z])\\p{sc=Latin}")
+
+        /** A word of a carrier's name in a label: "DPD", "Royal", "Colis-Privé". */
+        private const val nameWordPattern = "\\p{L}[\\p{L}'’&-]{0,19}"
+
+        /** Up to three words of letters that end a text, as they stand before a label: "Your DPD", "DHL Express". */
+        private const val wordsBeforePattern =
+            "(?:^|[^\\p{L}'’&-])(\\p{L}[\\p{L}'’&-]{0,19}(?:[ \\t]+\\p{L}[\\p{L}'’&-]{0,19}){0,2})[ \\t]*$"
+
+        /** A carrier's name standing as its number's label, before a colon or alone on the line above it: "DPD:
+         * 01234567890128", as a shop's order table prints its carrier's column. The number is one unbroken token, so a
+         * phone line printed in groups, "DPD : 0800 …", introduces none. */
+        private const val namedNumberPattern =
+            "(?:(?<![\\p{L}0-9'’&-])(?<name>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2}?)[ \\t]*[:：]" +
+                "|(?:^|\\n)[ \\t]*(?<alone>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})[ \\t]*\\r?\\n(?:[ \\t]*\\r?\\n)?)[ \\t]*" +
+                "(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})(?![\\p{L}0-9_-]|[./][\\p{L}0-9])"
+
+        /** A line that starts with a carrier's name and ends with a number after a colon, whatever words stand between, as
+         * a marketplace's shipping email prints its delivery option: "FedEx Fulfilled by Example Shop - Standard
+         * Shipping: 123456789012". */
+        private const val namedLinePattern =
+            "(?:^|\\n)[ \\t]*(?<head>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})(?![\\p{L}'’&-])(?<between>[^\\n:：]{0,80}?)" +
+                "[ \\t]*[:：][ \\t]*(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})[ \\t.]*(?=\\r?\\n|$)"
+
+        /** A national phone number written whole: a 0 and eight to ten more digits. */
+        private const val wholePhonePattern = "^0[0-9]{8,10}$"
+
+        /** Words that say the number after them is no tracking number: an order's, an invoice's, a customer's or an
+         * account's number, a phone number, or a price. */
+        private const val notTrackingWordsPattern = "(?<!\\p{L})(?:order|commande|bestell|pedido|ordine|zam[oó]wieni|invoice|" +
+            "rechnung|factur|fattura|phone|tel|t[eé]l[eé]phone|telefon|hotline|fax|customer|kunde|client|account|konto|compte|" +
+            "iban|vat|tva|tax|steuer|amount|total|price|preis|prix)"
+
         private const val linkPattern = "https?://[^\\s<>\\\"']+"
+
+        /** A link printed without its scheme: a dotted host, then a slash (`bareTrackingLinks`). */
+        private const val bareLinkPattern = "(?<![A-Za-z0-9_@./:%-])(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}/[^\\s<>\"']*"
 
         /**
          * A percent escape, as a link encoded inside another prints its "=" ("%3D") or "/" ("%2F"). The two characters
@@ -1803,19 +2321,53 @@ class CarrierCatalog private constructor(
             return value
         }
 
-        /** A number introduced by a "tracking number:" or "Waybill No." style label, as the web engine reads it.
-         * "No" and "ID" also start numbers, so they belong to the label only when they stand apart from what
-         * follows. The token holds a digit, so a label followed by a plain word does not end the search. */
+        /** A number a label introduces, as the shared engine reads it (`LABELLED_NUMBER`). "No" and "ID" also start
+         * numbers, so they belong to the label only when they stand apart from what follows. A tracking label can
+         * name its number a code, "Tracking-Code:"; a parcel's code can be a locker's pickup code, so "code" names it
+         * only after "tracking". Other languages name the parcel or its tracking, with a word for its number before
+         * or after, "numéro de suivi", "Sendung Nr.", "numer przesyłki", or join the two, "Sendungsnummer"; a
+         * customer service line is no label: "Service colis : 01 23 45 67 89". Russian: "трек-номер", "номер
+         * отправления", "почтовый идентификатор", "ШПИ". Chinese has no space between words, so its label needs none,
+         * and never a bare "单号", which ends "订单号", an order number. An email's template can print its separator
+         * twice, and Chinese and Japanese text a full-width colon. The token holds a digit, so a label followed by a
+         * plain word does not end the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784". */
         private val labelledNumberPattern: String = run {
-            val suffix = "(?:numbers?(?![A-Z])|no\\.|(?:no|id)(?![A-Z0-9.]))"
-            "(?:track(?:ing)?(?:\\s*$suffix|(?![A-Z]))" +
-                "|(?:parcel|shipment|waybill|awb)(?:\\s+(?:tracking(?![A-Z])|$suffix)|(?![A-Z])))" +
-                "(?:\\s+is(?![A-Z0-9]))?\\s*[:#-]?\\s*" +
-                "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
+            val suffix = "(?:numbers?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
+            val trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
+            val parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete" +
+                "|gu[ií]a|tracciamento|spedizione|pacco|rastreio|rastreamento|encomenda|przesy[lł]k[ai]|paczk[ai]"
+            val numberWords = "num[eé]ro|n[uú]mero|numer|nummer|nr\\.?|n\\.?\\s?[°º]"
+            val nameWord = nameWordPattern
+            val russian = "(?<!\\p{L})(?:трек(?:инг)?[-\\s]?(?:номер|код)[а-яё]{0,3}" +
+                "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)" +
+                "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
+            val chinese = "(?:(?:运|運|快递|快遞|物流|包裹)(?:单|單)(?:号|號|编号|編號)|(?:运|運)(?:单|單)" +
+                "|(?:追踪|追蹤|跟踪|跟蹤)(?:单号|單號|号码|號碼|编号|編號|号|號|码|碼))(?:\\s*(?:是|为|為))?"
+            "(?:track(?:ing)?(?:\\s*$suffix|$trackingCode|(?!\\p{L}))" +
+                "|(?:parcel|package|shipment|waybill|awb)(?:\\s+(?:tracking(?!\\p{L})|$suffix)|(?!\\p{L}))" +
+                "|(?<!service\\s{1,3})(?:(?:$numberWords)\\s*(?:(?:de|du|di|del|do|da)\\s+|d')?)?(?:$parcelWords)(?!\\p{L})" +
+                "(?:\\s*(?:$numberWords))?" +
+                "|$russian|$chinese" +
+                // A joined word is read from its start: a later start in the same word reads no more.
+                "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)" +
+                // A carrier's name can stand between a label and its number, before the word for the number or the
+                // separator: "N° de suivi DPD :", "Sendungsnummer DHL:", read as few words as the label needs.
+                "(?:\\s+(?<carrier>$nameWord(?:\\s+$nameWord){0,2}?)(?:\\s*(?:$numberWords))?)??" +
+                "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}" +
+                "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))" +
+                "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
         }
 
+        /** Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is
+         * never a tracking number, though a mailing tool's click domain can put one after a tracking word:
+         * "clicktracking-ab1.email-example.com" (the scraper's `isHostName`). */
+        private fun readsAsHostName(token: String): Boolean =
+            matches(token, "^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$")
+
+        /** Letters and digits, with one underscore inside as Better Trucks writes its BTS_ numbers, or NACEX's agency and
+         * shipment joined by a slash. */
         private fun shaped(value: String): Boolean =
-            value.characterCount in 4..40 && (matches(value, "^[A-Z0-9]+$") || matches(value, "^\\d{4}/\\d{8}$"))
+            value.characterCount in 4..40 && (matches(value, "^[A-Z0-9]+(?:_[A-Z0-9]+)?$") || matches(value, "^\\d{4}/\\d{8}$"))
 
         /** A number pulled out of prose always holds a digit: a word there is not a number. */
         private fun validInText(raw: String): Boolean {

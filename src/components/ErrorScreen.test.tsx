@@ -1,12 +1,16 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { trackAction } from '../lib/analytics';
 import { reportCaughtError } from '../lib/errorReports';
 import { ErrorScreen } from './ErrorScreen';
 
 vi.mock('../lib/errorReports', () => ({ reportCaughtError: vi.fn() }));
+vi.mock('../lib/analytics', () => ({ trackAction: vi.fn() }));
 
 const RELOADED_AT = 'sdt.code-reload.v1';
+/** Why the page reloaded, for the page the reload brings to count. */
+const cause = () => sessionStorage.getItem('sdt.code-reload.cause')?.split(' ')[1];
 const gone = Object.assign(new Error('Failed to load chunk /_next/static/chunks/1k9lti2t11_nt.js from module 964893'), { name: 'ChunkLoadError' });
 const title = () => screen.queryByRole('heading', { name: 'Something went wrong.' });
 
@@ -15,6 +19,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.mocked(reportCaughtError).mockClear();
+  vi.mocked(trackAction).mockClear();
   sessionStorage.clear();
 });
 
@@ -26,6 +31,8 @@ describe('the error screen', () => {
     expect(reload).toHaveBeenCalledOnce();
     expect(view.container).toBeEmptyDOMElement();
     expect(reportCaughtError).not.toHaveBeenCalled();
+    expect(cause()).toBe('error-screen');
+    expect(trackAction).not.toHaveBeenCalled();
     // Drawn again, it asks for no second reload.
     view.rerender(<ErrorScreen error={gone} reset={reset} reload={reload} />);
     expect(reload).toHaveBeenCalledOnce();
@@ -39,9 +46,12 @@ describe('the error screen', () => {
     render(<ErrorScreen error={gone} reset={reset} reload={reload} />);
     expect(title()).toBeInTheDocument();
     expect(reload).not.toHaveBeenCalled();
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('code-error-shown');
+    expect(cause()).toBeUndefined();
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(reload).toHaveBeenCalledOnce();
     expect(reset).not.toHaveBeenCalled();
+    expect(cause()).toBe('error-button');
   });
 
   it('comes, without a reload, on a device that is offline', () => {
@@ -51,6 +61,7 @@ describe('the error screen', () => {
     expect(title()).toBeInTheDocument();
     expect(reload).not.toHaveBeenCalled();
     expect(sessionStorage.getItem(RELOADED_AT)).toBeNull();
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('code-error-shown');
   });
 
   it('comes when the reload does not', () => {
@@ -73,5 +84,7 @@ describe('the error screen', () => {
     expect(reset).toHaveBeenCalledOnce();
     expect(reload).not.toHaveBeenCalled();
     expect(sessionStorage.getItem(RELOADED_AT)).toBeNull();
+    expect(cause()).toBeUndefined();
+    expect(trackAction).not.toHaveBeenCalled();
   });
 });

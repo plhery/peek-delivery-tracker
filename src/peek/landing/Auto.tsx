@@ -1,15 +1,14 @@
 import { useRef, type ReactNode } from 'react';
 import { assistantsPath } from '../../assistants/paths';
 import { Icon } from '../../components/Icon';
-import { PeekAiSparkle } from '../../components/PeekAi';
+import { PeekAiSparkle } from '../../components/PeekAiParts';
 import { PeekMark } from '../../components/PeekMark';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';
 import { useI18n, type MessageKey } from '../../i18n';
 import type { LandingPart } from '../../lib/analytics';
-import { carrierInfo } from '../../lib/carriers';
-import type { CarrierId } from '../../types';
 import { useSite } from '../../SiteContext';
+import { landingCarrier, type LandingCarrierId } from './carriers';
 import { followed, useShown } from './counts';
 import { JOURNEY_CARRIER } from './journey';
 import { useRise } from './useLive';
@@ -21,7 +20,7 @@ export const AUTO_ID = 'landing-auto';
 /** The fictional number the field above shows itself with. */
 const NUMBER = '1234567899';
 /** The parcels of the list below, as an assistant would tell of them: the soonest first. */
-const ARRIVING: readonly { name: MessageKey; status: MessageKey; carrier: CarrierId }[] = [
+const ARRIVING: readonly { name: MessageKey; status: MessageKey; carrier: LandingCarrierId }[] = [
   { name: 'landing.parcel.lamp', status: 'landing.journey.tomorrow', carrier: 'gls-de' },
   { name: 'landing.parcel.vinyl', status: 'landing.journey.inTwoDays', carrier: 'ups' },
   { name: 'landing.parcel.gift', status: 'stage.customs', carrier: 'swiss-post' },
@@ -49,7 +48,7 @@ function Window({ tabs, children }: { tabs: readonly { name: string; icon?: Reac
  */
 function MailPicture() {
   const { t, locale } = useI18n();
-  const carrier = carrierInfo(JOURNEY_CARRIER, locale).name;
+  const carrier = landingCarrier(JOURNEY_CARRIER, locale).name;
   const shop = t('landing.auto.mail.shop');
   const subject = t('landing.auto.mail.subject');
   const [before, after] = t('landing.auto.mail.text', { carrier }).split('{{number}}');
@@ -87,7 +86,7 @@ function ChatPicture() {
         <span className="landing-chat__tool"><PeekMark size={16} />{t('app.title')}</span>
         <p>{t('landing.auto.chat.answer')}</p>
         <ul>
-          {ARRIVING.map(({ name, status, carrier }) => <li key={name}><b>{t(name)}</b><span>{t(status)} · {carrierInfo(carrier, locale).name}</span></li>)}
+          {ARRIVING.map(({ name, status, carrier }) => <li key={name}><b>{t(name)}</b><span>{t(status)} · {landingCarrier(carrier, locale).name}</span></li>)}
         </ul>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { normalizeTrackingNumber } from '../lib/carriers';
 import type { PreparedFile } from '../lib/parcelNote';
 import { MemoryIndexedDB } from '../test/memoryIndexedDB';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
@@ -112,13 +113,13 @@ describe("a guest's note", () => {
     const view = testView({ id: OTHER_LINK_ID, parcel: { trackingNumber: '1234567', syncStatus: 'pending' }, stages: ['pending'] });
     const halfTyped = { ...view, link: { ...view.link, createdAt: new Date(NOW - 60_000).toISOString() } };
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: halfTyped, now: NOW });
-    expect(halfTypedLookups('1234567899', NOW)).toHaveLength(1);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toHaveLength(1);
     noteParcel(OTHER_LINK_ID, 'Door code');
-    expect(halfTypedLookups('1234567899', NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
     noteParcel(OTHER_LINK_ID, null);
     await addDeviceNoteFile(OTHER_LINK_ID, picked('Box.jpg'));
-    expect(halfTypedLookups('1234567899', NOW)).toEqual([]);
-    expect(halfTypedLookups('1234567899', NOW + HALF_TYPED_MS + 1)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW + HALF_TYPED_MS + 1)).toEqual([]);
   });
 
   it('never travels in a move to another device', () => {

@@ -20,7 +20,6 @@ Server runtime values:
 
 ```dotenv
 SUPABASE_URL=https://supabase.example.com
-SUPABASE_PUBLIC_URL=https://supabase.example.com
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_example
 SUPABASE_SERVICE_ROLE_KEY=server-only-service-role-key
 ```
@@ -259,8 +258,7 @@ anyone out:
    can keep the old callback, which works as long as the old host answers.
 3. Build the web and the apps with the new URL. A page's CSP comes with the page, and the
    home-screen app keeps its page and scripts from one build, so pages still on the previous
-   build keep reaching the old host. Pages accept both the URL built into them and
-   `SUPABASE_PUBLIC_URL`, so the build and the environment can change at different moments.
+   build keep reaching the old host.
 
 ## Review account
 

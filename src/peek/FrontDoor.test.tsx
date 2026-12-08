@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { scroll, stubIntersections } from '../test/intersections';
 import { PEEK_SITE } from '../test/site';
 import { MemoryIndexedDB } from '../test/memoryIndexedDB';
+import '../test/doorCode';
 import '../test/parcelCode';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import type { EventPlace, Stage } from '../types';

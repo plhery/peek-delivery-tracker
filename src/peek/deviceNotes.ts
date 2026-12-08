@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { isLocale, type Locale } from '../lib/locale';
 import { cleanLinkText, isParcelLinkId, MAX_GIFT_FROM_LENGTH, MAX_GIFT_NOTE_LENGTH, PARCEL_ALERT_PRESETS, type ParcelAlertPreset } from './linkModel';
-import { feedbackMemory, type FeedbackMemory } from './parcel/feedbackModel';
+import { feedbackMemory, type FeedbackMemory } from './parcel/feedbackMemory';
 import { SAMPLE_LINK_ID } from './sample';
 
 /**

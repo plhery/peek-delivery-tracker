@@ -76,9 +76,10 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Les commandes sans numéro de suivi et les boutiques dont tu attends un envoi s’affichent désormais sous forme de cartes dans ta liste, chacune avec sa propre page.
-• La page d’un colis propose désormais un lien vers ce que veulent dire les statuts de son transporteur.
-• Quand un colis est indiqué comme livré et que tu réponds « Je ne l’ai pas reçu », Peek renvoie vers la page de réclamations du transporteur, s’il en a une.
-• Pour un numéro de commande TikTok Shop, qu’aucun transporteur ne suit, Peek t’indique désormais où l’app TikTok affiche le numéro de suivi.
-• Peek suit désormais les colis de Purolator International et d’autres transporteurs, et reconnaît un numéro J&T Express Germany avec un zéro tapé deux fois.
+• Quand tu ouvres le lien d’un colis, Peek attend désormais une réponse à jour de son transporteur avant de te demander si le statut du colis est bon.
+• Peek fait plus attention à ce qu’il prend pour un numéro de suivi dans les liens et le texte collé : fini les numéros de téléphone ou de fax, de compte bancaire, de commande ou fiscaux, et les morceaux de liens des e-mails promotionnels.
+• « Dernière vérification » indique désormais, pour un colis, quand son transporteur a répondu pour la dernière fois.
+• La page d’un colis et sa carte consomment moins de batterie quand Pip et le point en direct bougent.
+• Dans le Passeport, la date des tampons tient désormais dans le tampon en portugais du Brésil, en russe et en ukrainien.
+• Peek connaît désormais 20 transporteurs de plus, pour la plupart des sociétés de livraison locales aux États-Unis.
 ```

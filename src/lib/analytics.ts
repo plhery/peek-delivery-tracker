@@ -1,4 +1,5 @@
 import catalog from '../../shared/analytics.json';
+import { type CodeReloadCause, takeCodeReload } from './codeReloads';
 import { countBrowser, forgetCountingId } from './counting';
 import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
 import type { PushKind } from './pushKinds';
@@ -26,7 +27,7 @@ type WidgetFamily = '100' | '102' | '103' | '104' | '105' | '106' | '110' | '120
 export type VerificationReason = 'setup' | 'script' | `widget-${WidgetFamily}${string}` | 'widget' | 'timeout' | 'refused' | 'unanswered' | 'proof' | 'other';
 /** Why a photo or PDF did not join a parcel's note, sent with `parcel-file-add` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type FileReason = 'too-big' | 'type' | 'parcel-full' | 'account-full' | 'device-full' | 'unreadable' | 'offline' | 'failed';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason;
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;
@@ -141,6 +142,8 @@ export function startAnalytics({ open = true }: { open?: boolean } = {}): Promis
         || endpoint.search || endpoint.hash || !/^[0-9a-f-]{36}$/i.test(value.webWebsite)) return;
       config = value;
       if (open && queue.length < 30) queue.push({ screen, mode, name: 'app-open' });
+      const reloaded = takeCodeReload();
+      if (reloaded && queue.length < 30) queue.push({ screen, mode, name: 'code-reload', reason: reloaded });
     } catch { /* Analytics must never affect the app. */ }
     finally { if (!config) { disabled = true; queue = []; } else void flush(); }
   })();

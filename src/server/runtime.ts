@@ -29,18 +29,13 @@ function validHttpOrigin(value: string): string | null {
   }
 }
 
-export function publicSupabaseOrigin(): string | null {
-  const value = process.env.SUPABASE_PUBLIC_URL?.trim()
-    || process.env.SUPABASE_URL?.trim()
-    || '';
-  return validHttpOrigin(value);
-}
-
-/** The Supabase origins a page may connect to: the one built into its scripts, and the configured public one. */
+/**
+ * The Supabase origin a page may connect to: the one built into its scripts. A page served by an earlier build
+ * brings that build's policy with it, so a move to another Supabase host needs no second origin here.
+ */
 export function pageSupabaseOrigins(): string[] {
   const built = validHttpOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? '');
-  const configured = publicSupabaseOrigin();
-  return [...new Set([built, configured].filter((origin): origin is string => origin !== null))];
+  return built ? [built] : [];
 }
 
 export function authConfiguration(): { url: string; publishableKey: string } | null {

@@ -81,7 +81,7 @@ import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resu
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
 import { confirmationLookup } from './trackingHealth';
-import { carrierMapAgrees, deployedVersion, registrationEcho, statusMapClosings, universalMapAgrees } from './reviewQueues';
+import { carrierMapAgrees, deployedVersion, registrationEcho, sourceLeftToScanBefore, statusMapClosings, universalMapAgrees } from './reviewQueues';
 import { isReviewDemoParcel } from './reviewDemo';
 import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, type ParcelLookups } from './sharedLookups';
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
@@ -1736,6 +1736,7 @@ function observedWording(event: JsonObject, fallbackCarrierId: string, copies: R
   const scope = copy ? {} : { carrier: named, provider };
   const mapped = source === 'carrier_map'
     || (copy ? carrierMapAgrees(observation) : universalMapAgrees(observation, scope))
+    || (!copy && sourceLeftToScanBefore({ ...observation, stage_source: source }))
     || registrationEcho({ ...observation, stage_source: source }, scope);
   const providerCode = wholeCode === null ? null : storedProviderCode(wholeCode);
   return { key, carrier, providerCode, description: wording, source, chosenStage, eventId, mapped };

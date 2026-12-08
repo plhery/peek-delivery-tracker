@@ -192,6 +192,27 @@ internal object CatalogExpressions {
         return value.substring(matcher.start(1), matcher.end(1))
     }
 
+    /** A match with the text of each named group that took part in it. */
+    class NamedMatch(val start: Int, val end: Int, private val groups: Map<String, String>) {
+        operator fun get(name: String): String? = groups[name]
+    }
+
+    /**
+     * The first match at `from` or after it, as JavaScript's `exec` finds it from `lastIndex`: a lookbehind still sees
+     * the text before `from`, and `^` stays the start of the value.
+     */
+    fun namedMatch(value: String, pattern: String, from: Int, names: List<String>, caseInsensitive: Boolean = false): NamedMatch? {
+        if (from > value.length) return null
+        val matcher = expression(pattern, caseInsensitive)?.matcher(subject(value, caseInsensitive)) ?: return null
+        if (!matcher.find(from)) return null
+        val groups = HashMap<String, String>()
+        for (name in names) {
+            val start = matcher.start(name)
+            if (start >= 0) groups[name] = value.substring(start, matcher.end(name))
+        }
+        return NamedMatch(matcher.start(), matcher.end(), groups)
+    }
+
     /** `stringByReplacingMatches` with a template free of `$` and `\`. */
     fun replacing(pattern: String, value: String, template: String, caseInsensitive: Boolean = false): String? {
         val matcher = expression(pattern, caseInsensitive)?.matcher(subject(value, caseInsensitive)) ?: return null

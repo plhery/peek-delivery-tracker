@@ -10,6 +10,7 @@ import {
 import type { Locale } from '../../lib/locale';
 import { currentEvent } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
+import type { FeedbackMemory } from './feedbackMemory';
 
 /**
  * What a reader says of a parcel: that what is shown is right, what is off,
@@ -74,24 +75,6 @@ export function missingStep(parcel: ParcelWithEvents, stage: Stage | null | unde
   };
 }
 
-/** What this browser remembers of the question, for one parcel. Nothing of it leaves the browser. */
-export interface FeedbackMemory {
-  /** When the reader last answered. */
-  at?: string;
-  /** The scan the page ended on then. */
-  scan?: string;
-  /** The scan its reader last said was right; any other answer since forgets it. */
-  right?: string;
-  /** The scan the question was asked about on the way back from the carrier's site. */
-  back?: string;
-}
-
-/** Where the memory of one parcel's question is kept. */
-export interface FeedbackNotes {
-  read(): FeedbackMemory;
-  write(memory: FeedbackMemory): void;
-}
-
 const QUIET_MS = 24 * 60 * 60 * 1_000;
 /** No scan to ask about: a parcel no carrier was found for, or one not scanned yet. */
 const NO_SCAN = 'none';
@@ -111,18 +94,4 @@ export function asksOnReturn(memory: FeedbackMemory, scan: string, now = Date.no
   return !memory.at || (memory.scan !== scan && !(now - Date.parse(memory.at) < QUIET_MS));
 }
 
-function text(value: unknown, limit: number): string | undefined {
-  return typeof value === 'string' && value.length <= limit ? value : undefined;
-}
-
-/** A stored memory, read back: anything else is no memory. */
-export function feedbackMemory(value: unknown): FeedbackMemory | null {
-  if (!value || typeof value !== 'object') return null;
-  const { at, scan, right, back } = value as Record<string, unknown>;
-  const answered = text(at, 40);
-  const kept: FeedbackMemory = {
-    ...(answered && Number.isFinite(Date.parse(answered)) ? { at: answered, scan: text(scan, 80) ?? '', ...(text(right, 80) ? { right: text(right, 80) } : {}) } : {}),
-    ...(text(back, 80) ? { back: text(back, 80) } : {}),
-  };
-  return kept.at || kept.back ? kept : null;
-}
+export { feedbackMemory, type FeedbackMemory, type FeedbackNotes } from './feedbackMemory';

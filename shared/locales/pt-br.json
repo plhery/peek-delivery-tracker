@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "no texto colado.",
   "add.linkSync": "As atualizações automáticas de {{carrier}} ainda não estão disponíveis. Abra o link de rastreamento para ver as novidades.",
   "add.notFound": "O Peek não encontrou nenhum código de rastreamento. Cole o código ou um link de rastreamento.",
+  "add.unrecognized": "O Peek não reconhece este código. Você pode adicioná-lo mesmo assim ou escolher a transportadora.",
   "add.openExisting": "Abrir a encomenda existente",
   "add.optional": "Opcional",
   "add.paste": "Colar",

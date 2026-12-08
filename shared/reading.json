@@ -151,5 +151,25 @@
     { "text": "AB1234567", "shop": null, "number": "AB1234567" },
     { "text": "Invoice AB1234567 is attached to this email.", "shop": null, "number": "", "why": "R+L's two letters and seven digits name it only for a number given on its own: in a text they are as often an invoice or a reference." },
     { "text": "Track your R+L shipment WG123456-7", "shop": null, "number": "WG123456-7" }
+  ],
+  "unrecognized": [
+    { "text": "QvRmTzLpKw", "number": "QvRmTzLpKw", "unrecognized": true, "why": "An ID of 6 to 40 letters alone that no carrier's rule claims is added as typed, its case kept, and Add says Peek doesn't recognize it." },
+    { "text": "  qvrmtzlpkwhx\n", "number": "qvrmtzlpkwhx", "unrecognized": true },
+    { "text": "\u00a0QvRmTzLpKw\u00a0", "number": "QvRmTzLpKw", "unrecognized": true },
+    { "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "number": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "unrecognized": true },
+    { "text": "QvRmTz", "number": "QvRmTz", "why": "Six letters are a GLS Track ID, which a carrier's rule claims." },
+    { "text": "QvRmTzLpK7", "number": "QvRmTzLpK7", "why": "A digit makes it a number, which the scraper reads." },
+    { "text": "", "number": "" },
+    { "text": "QvRmT", "number": "", "why": "Fewer than 6 letters, several words, other characters, a link and a message name no number." },
+    { "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ", "number": "" },
+    { "text": "QvRmT zLpKw", "number": "" },
+    { "text": "QvRm-TzLpKw", "number": "" },
+    { "text": "QvRm_TzLpKw", "number": "" },
+    { "text": "QvRmTzLpKwé", "number": "" },
+    { "text": "Lieferung!", "number": "" },
+    { "text": "https://example.com/QvRmTzLpKw", "number": "" },
+    { "text": "example.com/QvRmTzLpKw", "number": "" },
+    { "text": "Tracking: QvRmTzLpKw", "number": "" },
+    { "text": "Thanks for your order", "number": "" }
   ]
 }

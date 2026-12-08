@@ -440,6 +440,40 @@ class AddParcelTest {
         assertNull(deliveries.revealParcel)
     }
 
+    /**
+     * An ID of letters alone that no carrier's rule claims: Add takes it under "Detect automatically", says once it
+     * settles that Peek doesn't recognize it, counting that once for the ID, asks nobody about it, and adds it as typed
+     * without a carrier, counted.
+     */
+    @Test
+    fun anIdNoCarrierRecognizesIsAddedAsTypedWithItsNote() {
+        show()
+        open()
+        type("QvRmTzLpKw")
+        assertFalse(exists(ADD_NOT_FOUND))
+        // Still being typed: no note yet, and Add takes it.
+        assertFalse(exists(ADD_UNRECOGNIZED))
+        node(ADD_SAVE).assertIsEnabled()
+        assertEquals("${text("add.detect")}, ${text("add.line.change")}", description(ADD_CARRIER))
+        leave()
+        assertTrue(exists(ADD_UNRECOGNIZED))
+        node(ADD_TRACKING).performClick()
+        type("QvRmTzLpKw ")
+        leave()
+        assertEquals(listOf("add-unrecognized-shown"), source.actions.filter { it == "add-unrecognized-shown" })
+        assertEquals(emptyList<String>(), source.detected)
+        node(ADD_NAME).performTextInput("Gift")
+        node(ADD_SAVE).performClick()
+        settle()
+        assertClosed()
+        assertEquals(
+            listOf(FakeDeliveries.AdditionRequest("QvRmTzLpKw", "Gift", CarrierId.Unknown, null, null, null, asTyped = true)),
+            source.additions,
+        )
+        assertEquals(listOf(CreatePackageRequestCarrierFrom.None), source.carriersFrom)
+        assertEquals(listOf("parcel-add-unrecognized"), source.actions.filter { it == "parcel-add-unrecognized" })
+    }
+
     @Test
     fun theCardAddedIsShownEvenWhereTheSearchWouldHideIt() {
         show()

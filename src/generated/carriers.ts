@@ -2888,6 +2888,54 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Veho tracking: VH numbers, delivery PIN, SMS & help",
       "name": "Veho",
       "color": "#e84931"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-tracking",
+      "title": "Yusuda tracking: SYD numbers, transit times and handoff",
+      "name": "Yusuda",
+      "color": "#0b2338"
+    },
+    {
+      "id": "interrapidisimo",
+      "catalog": "interrapidisimo",
+      "slug": "inter-rapidisimo-tracking",
+      "title": "Inter Rapidísimo tracking: statuses, pickup and PQRS",
+      "name": "Inter Rapidísimo",
+      "color": "#18191a"
+    },
+    {
+      "id": "boxtal",
+      "catalog": "boxtal",
+      "slug": "boxtal-tracking",
+      "title": "Boxtal tracking: references, statuses, carriers and claims",
+      "name": "Boxtal",
+      "color": "#1e5fa6"
+    },
+    {
+      "id": "passport",
+      "catalog": "passport",
+      "slug": "passport-tracking",
+      "title": "Passport tracking: PG numbers, statuses, customs and help",
+      "name": "Passport",
+      "color": "#00e796"
+    },
+    {
+      "id": "feima",
+      "catalog": "feima",
+      "slug": "feima-tracking",
+      "title": "Feima tracking: FM numbers, statuses and customer support",
+      "name": "Feima",
+      "color": "#fe5624"
+    },
+    {
+      "id": "gofo-nl",
+      "catalog": "gofo-nl",
+      "slug": "gofo-netherlands-tracking",
+      "title": "GOFO Netherlands tracking: GFNL numbers, statuses and help",
+      "name": "GOFO Netherlands",
+      "color": "#fc4c02"
     }
   ],
   "de": [

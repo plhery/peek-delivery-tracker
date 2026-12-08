@@ -76,7 +76,8 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  * message (`numbersInText`) with its guard that a shop's order number is never one, and after them those the
  * text's own label calls a tracking number though their shape proves no carrier (`labelledNumbersInText`). Each
  * once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the text. A label alone on its line
- * names the number on the next, and a number glued to the next cell's words stands on its own (GLUED_CELL).
+ * names the number on the next, and a number glued to the next cell's words stands on its own (GLUED_CELL). A link
+ * that names a printed number's parcel by another value adds nothing (`linkedNumbersOnce`).
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
@@ -97,7 +98,34 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
     const bare = carrierNumberInText(read, carriers) ?? (trust ? numberAlone(read, trust === 'named') : null);
     if (bare) numbers.push(bare);
   }
-  return numbers.slice(0, MOST_NUMBERS_PER_TEXT).map((number) => fromCarrier(number, carriers));
+  return linkedNumbersOnce(numbers.map((number) => fromCarrier(number, carriers))).slice(0, MOST_NUMBERS_PER_TEXT);
+}
+
+/** The shortest part of a text's number that a link may name its parcel by: Planzer's shipment half. */
+const SHORTEST_LINKED_PART = 8;
+
+/**
+ * A text's numbers with a link's read once when it names a parcel the text prints, by part of the printed number or
+ * by a value that holds it: Planzer's emails print `reference.shipment` and link the shipment alone, and a DPD link
+ * adds the check digit. The printed number stays, with the link's carrier when the text named none.
+ */
+function linkedNumbersOnce(numbers: readonly NumberInText[]): NumberInText[] {
+  const printed = numbers.filter(({ match }) => match.source !== 'link');
+  const surer = new Map<NumberInText, NumberInText>();
+  const read = numbers.filter((link) => {
+    if (link.match.source !== 'link') return true;
+    const number = printed.find(({ normalized }) => {
+      const [shorter, longer] = normalized.length < link.normalized.length ? [normalized, link.normalized] : [link.normalized, normalized];
+      return shorter.length >= SHORTEST_LINKED_PART && shorter.length < longer.length && longer.includes(shorter);
+    });
+    if (!number) return true;
+    if (number.match.carrier === 'unknown' && link.match.confidence === 'high') surer.set(number, link);
+    return false;
+  });
+  return read.map((number) => {
+    const link = surer.get(number);
+    return link ? { ...number, match: { ...link.match, trackingNumber: number.match.trackingNumber } } : number;
+  });
 }
 
 /** The longest labelled number that a shop's email must back with a courier's name: an order's or a shop's own shipment's length. */
@@ -272,6 +300,16 @@ export interface AddingOptions {
    * the shop platform's link when the text names no parcel with a sure carrier.
    */
   redirectLinks?: readonly ShopTrackingLink[];
+  /**
+   * Why `redirectLinks` are held back, unfollowed: an order confirmation's lead to the order, before it ships
+   * (inboundEmail/orderConfirmation.ts).
+   */
+  holdRedirects?: 'order_confirmation';
+  /**
+   * Called with how many of `redirectLinks` were followed, one click each at the shop's mailing tool, or held back
+   * (`holdRedirects`), when the text named no parcel with a sure carrier and some were there to follow.
+   */
+  onRedirects?: (outcome: RedirectOutcome, links: number) => void;
   /**
    * Called when a redirect was followed after an earlier one named a parcel (ShopLinkReading.nextLinks), with the
    * numbers only those later redirects named, before any is added.
@@ -490,27 +528,44 @@ export async function addNumbersToAccount(
   return additions;
 }
 
+/** What became of an email's mailing-tool redirects: followed, or held back unfollowed and why. */
+export type RedirectOutcome = 'followed' | 'skipped_order_confirmation';
+
 /**
  * The numbers `addParcelsFromText` adds from a text, in its order, and the shop links that named none yet. Following a
  * redirect counts as the reader's click: one is followed only for a parcel the text leaves unnamed, or its carrier
- * unsure, and only among `redirectLinks`.
+ * unsure, only among `redirectLinks`, and none when `holdRedirects` says why not. `redirects` says how many were
+ * followed or held back.
  */
 export async function parcelNumbersInText(
   userId: string,
   text: string,
   carriers: readonly CarrierId[] = [],
-  { trust, redirectLinks = [] }: Pick<AddingOptions, 'trust' | 'redirectLinks'> = {},
-): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved']; pairs: NumberPair[]; nextLinks?: string[] }> {
+  { trust, redirectLinks = [], holdRedirects }: Pick<AddingOptions, 'trust' | 'redirectLinks' | 'holdRedirects'> = {},
+): Promise<{
+  numbers: NumberInText[];
+  unresolved: ShopLinkReading['unresolved'];
+  pairs: NumberPair[];
+  nextLinks?: string[];
+  redirects?: { outcome: RedirectOutcome; links: number };
+}> {
   const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
   const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
-  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects);
+  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, holdRedirects ? [] : redirects);
+  const followed = holdRedirects
+    ? { outcome: `skipped_${holdRedirects}` as const, links: redirects.length }
+    : { outcome: 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
   // A carrier's own email's values joined by " / " name one parcel.
   const pairs = carriers.length ? slashPairs(text, numbers) : [];
-  return { numbers, unresolved: links.unresolved, pairs, ...links.nextLinks ? { nextLinks: links.nextLinks } : {} };
+  return {
+    numbers, unresolved: links.unresolved, pairs,
+    ...links.nextLinks ? { nextLinks: links.nextLinks } : {},
+    ...followed.links ? { redirects: followed } : {},
+  };
 }
 
 /**
@@ -528,7 +583,8 @@ export async function addParcelsFromText(
   carriers: readonly CarrierId[] = [],
   options: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const { numbers, unresolved, pairs, nextLinks } = await parcelNumbersInText(userId, text, carriers, options);
+  const { numbers, unresolved, pairs, nextLinks, redirects } = await parcelNumbersInText(userId, text, carriers, options);
+  if (redirects) options.onRedirects?.(redirects.outcome, redirects.links);
   if (nextLinks) options.onNextLinks?.(nextLinks);
   // A link that names no parcel yet waits, unless the text names the parcel itself.
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];

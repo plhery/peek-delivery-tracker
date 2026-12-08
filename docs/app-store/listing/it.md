@@ -74,9 +74,10 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Gli ordini senza numero di tracciamento e i negozi da cui aspetti una spedizione ora appaiono come schede nella tua lista, ognuna con la sua pagina.
-• La pagina di un pacco ora ha un link che spiega cosa vogliono dire gli stati del suo corriere.
-• Quando un pacco risulta consegnato e rispondi «Non l’ho ricevuto», Peek rimanda alla pagina dei reclami del corriere, se ne ha una.
-• Con un numero d’ordine TikTok Shop, che nessun corriere traccia, Peek ora ti dice dove l’app TikTok mostra il numero di tracciamento.
-• Peek ora traccia i pacchi di Purolator International e di altri corrieri, e riconosce un numero J&T Express Germany con uno zero digitato due volte.
+• Quando apri il link di un pacco, Peek ora aspetta una risposta aggiornata del corriere prima di chiederti se ha azzeccato lo stato del pacco.
+• Peek fa più attenzione a ciò che considera un numero di tracciamento nei link e nel testo incollato: niente più numeri di telefono o di fax, di conto bancario, d’ordine o fiscali, né pezzi dei link delle e-mail promozionali.
+• Su un pacco, «Ultimo controllo» ora indica quando il suo corriere ha risposto l’ultima volta.
+• La pagina di un pacco e la sua mappa consumano meno batteria mentre Pip e il puntino in tempo reale si muovono.
+• Nel Passaporto, la data dei timbri ora sta dentro il timbro in portoghese brasiliano, russo e ucraino.
+• Peek ora conosce 20 corrieri in più, per lo più corrieri locali degli Stati Uniti.
 ```

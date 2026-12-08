@@ -234,6 +234,17 @@ export function carrierMapAgrees(observation: JsonObject): boolean {
 }
 
 /**
+ * Whether a carrier's own scan the scraper serves without a source of its own on purpose counts as mapped: one it
+ * reads as the scan before told again, such as iMile's "Delivery attempt finished" after the failed attempt it ends
+ * (`readAttemptEnds`), keeps the stage its carrier's map gives its wording and leaves the source to that scan, so
+ * that it brings no news. The carrier's map giving that very stage stands behind it. A universal provider's scan is
+ * the universal map's (`universalMapAgrees`).
+ */
+export function sourceLeftToScanBefore(observation: JsonObject): boolean {
+  return observation.stage_source === 'none' && observation.carrier !== UNIVERSAL_CARRIER && carrierMapAgrees(observation);
+}
+
+/**
  * Whether a scan is a registration told again after the parcel moved: the scraper serves a late
  * registration that repeats one from before the movement word for word as a notice on the stage the
  * parcel had, with no source of its own (`readLateRegistrations`). The map that reads its wording as

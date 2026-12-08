@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "no texto colado.",
   "add.linkSync": "As atualizações automáticas de {{carrier}} ainda não estão disponíveis. Abre a ligação de seguimento para ver as novidades.",
   "add.notFound": "O Peek não encontrou nenhum número de seguimento. Cola o número ou uma ligação de seguimento.",
+  "add.unrecognized": "O Peek não reconhece este número. Podes adicioná-lo na mesma ou escolher a transportadora.",
   "add.openExisting": "Abrir a encomenda existente",
   "add.optional": "Opcional",
   "add.paste": "Colar",

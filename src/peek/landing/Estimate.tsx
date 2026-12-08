@@ -1,14 +1,14 @@
 import { useRef, useSyncExternalStore, type CSSProperties } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
 import { ParcelIllustration } from '../../components/Icon';
-import { PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from '../../components/PeekAi';
+import { PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from '../../components/PeekAiParts';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
-import { carrierInfo } from '../../lib/carriers';
 import { peekAiCarrierWord, peekAiHeading, peekAiReason, peekAiRecord, type PeekAiWording } from '../../lib/peekAi';
-import type { CarrierId, PeekAi } from '../../types';
+import type { PeekAi } from '../../types';
+import { landingCarrier, type LandingCarrierId } from './carriers';
 import { followed, useShown } from './counts';
 import { useRise } from './useLive';
 import '../parcel/Sheets.css';
@@ -17,7 +17,7 @@ import './Estimate.css';
 /** Three of the things Peek AI says: an hour on delivery day, a day sooner than the carrier's, and that today will not happen. */
 type Case = 'hour' | 'sooner' | 'unlikely';
 const CASES: readonly Case[] = ['hour', 'sooner', 'unlikely'];
-const CARRIER: CarrierId = 'royal-mail';
+const CARRIER: LandingCarrierId = 'royal-mail';
 /** The share of the carrier's deliveries in each hour from 08:00, as the server gives them. */
 const HOURS = [0.03, 0.07, 0.12, 0.16, 0.17, 0.14, 0.11, 0.09, 0.05, 0.03, 0.02, 0.01];
 /** The day the server draws the picture on. A browser draws it on its own today. */
@@ -64,7 +64,7 @@ function EstimateSheet({ kind, today }: { kind: Case; today: string }) {
   const sheet = useRef<HTMLDivElement>(null);
   const rise = useRise(sheet);
   const { ai, now } = sample(kind, today);
-  const carrier = carrierInfo(CARRIER, locale);
+  const carrier = landingCarrier(CARRIER, locale);
   const wording: PeekAiWording = { t, languageTag, use24HourTime, now };
   return <div ref={sheet} className="sheet peeks peek-ai-sheet landing-ai__sheet landing-rise" data-rise={rise}>
     <div className="landing-ai__name"><PeekAiSparkle />{t('peekAi.name')}</div>

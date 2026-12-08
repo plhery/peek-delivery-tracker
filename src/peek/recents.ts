@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from 'react';
-import { normalizeTrackingNumber } from '../lib/carriers';
 import { clipNote } from '../lib/parcelNote';
 import { currentEvent, isFinal } from '../lib/stages';
 import type { CarrierId, Stage, SyncStatus } from '../types';
@@ -324,7 +323,7 @@ export const HALF_TYPED_MS = 10 * 60_000;
  * the last minutes and with no scan yet, which was the number half typed. An older lookup, one with a scan, one named
  * or archived here, one with a note, and a link opened from someone else all stay.
  */
-export function halfTypedLookups(number: string, now = Date.now()): (RecentParcel & { key: string })[] {
+export function halfTypedLookups(number: string, normalizeTrackingNumber: (number: string) => string, now = Date.now()): (RecentParcel & { key: string })[] {
   const typed = normalizeTrackingNumber(number);
   return load().list.filter((recent): recent is RecentParcel & { key: string } => {
     const { link, parcel } = recent.snapshot;

@@ -1,27 +1,14 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackAction } from '../../lib/analytics';
-import { normalizeTrackingNumber } from '../../lib/carriers';
-import { deviceCountry, deviceRegion } from '../../lib/postcodeExample';
-import { rememberPostcode, usePostcodeMemory } from '../../lib/postcodeMemory';
+import type { GivenPostcode } from '../../lib/postcodeMemory';
 import { useTypingPause } from '../../lib/typingPause';
 import { changeParcelCarrier, detectCarrierPublic, lookupParcel, ParcelLinkError, parcelLinkErrorKey, type ParcelLookup } from '../links';
 import { recentFor, useRecents } from '../recents';
 import { openParcelLink } from '../route';
+import type { DoorWorks } from './doorCode';
+import type { DeviceParcel, LookupEvent, LookupJob, LookupState, LookupTrouble, Survey } from './machine';
+import { initialLookup, RESTING_SURVEY, secondsLeft } from './resting';
 import { LookupVerificationError } from './verification';
-import {
-  initialLookup,
-  lookupStep,
-  secondsLeft,
-  startsDeviceParcel,
-  survey,
-  unanswered,
-  type DeviceParcel,
-  type LookupEvent,
-  type LookupJob,
-  type LookupState,
-  type LookupTrouble,
-  type Survey,
-} from './machine';
 
 /** How long the carriers get to answer before the door stops waiting for them. The first check asks them again. */
 export const ASK_PATIENCE_MS = 25_000;
@@ -42,6 +29,10 @@ function troubleOf(error: unknown, now: number): LookupTrouble {
 }
 
 const still = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+const NO_PARCELS: DeviceParcel[] = [];
+const NO_POSTCODES: readonly GivenPostcode[] = [];
+const noPostcodes = () => NO_POSTCODES;
+const noChanges = () => () => undefined;
 const rest = (milliseconds: number) => new Promise<void>((resolve) => { setTimeout(resolve, milliseconds); });
 
 /** A lookup of this device's whose carrier is being chosen at the door: its number goes to that link, not to a new one. */
@@ -64,21 +55,24 @@ export interface Lookup {
  * countdown of a refusal. Each request is started by the event that calls for
  * it and happens once. A number the device already follows opens its link,
  * which `onOpened` hears of.
+ *
+ * What reads the field (`works`) is fetched after the page: until it is here,
+ * the lookup stands as an empty field's, and takes no event.
  */
 export function useLookup(
-  onTracked: (lookup: ParcelLookup) => void, relinking?: { readonly current: Relinking | null }, onOpened?: (id: string) => void,
+  works: DoorWorks | undefined, onTracked: (lookup: ParcelLookup) => void, relinking?: { readonly current: Relinking | null }, onOpened?: (id: string) => void,
 ): Lookup {
   const recents = useRecents();
-  const device = useMemo<DeviceParcel[]>(() => recents.flatMap(({ id, snapshot: { parcel } }) =>
-    parcel.trackingNumber ? [{ id, number: normalizeTrackingNumber(parcel.trackingNumber), carrier: parcel.carrier }] : []), [recents]);
-  const postcodes = usePostcodeMemory();
-  const [state, setState] = useState(() => initialLookup('', deviceCountry(), deviceRegion()));
+  const device = useMemo<DeviceParcel[]>(() => works ? recents.flatMap(({ id, snapshot: { parcel } }) =>
+    parcel.trackingNumber ? [{ id, number: works.normalizeTrackingNumber(parcel.trackingNumber), carrier: parcel.carrier }] : []) : NO_PARCELS, [recents, works]);
+  const postcodes = useSyncExternalStore(works?.postcodeStore.subscribe ?? noChanges, works?.postcodeStore.read ?? noPostcodes, noPostcodes);
+  const [state, setState] = useState(() => works ? initialLookup('', works.deviceCountry(), works.deviceRegion()) : initialLookup());
   const [retryIn, setRetryIn] = useState(0);
   // The requests outlive a render: they read and move the latest state, not the one they started from.
-  const live = useRef({ state, device, postcodes, onTracked, relinking, onOpened });
+  const live = useRef({ state, works, placed: Boolean(works), device, postcodes, onTracked, relinking, onOpened });
   useEffect(() => {
-    live.current.device = device; live.current.postcodes = postcodes; live.current.onTracked = onTracked; live.current.relinking = relinking;
-    live.current.onOpened = onOpened;
+    live.current.works = works; live.current.device = device; live.current.postcodes = postcodes; live.current.onTracked = onTracked;
+    live.current.relinking = relinking; live.current.onOpened = onOpened;
   });
   const asking = useRef<{ number: string; stop: () => void } | null>(null);
   const working = useRef<{ job: LookupJob; stop: () => void } | null>(null);
@@ -86,25 +80,32 @@ export function useLookup(
   const sendRef = useRef<(event: LookupEvent) => void>(() => undefined);
 
   const send = useCallback((event: LookupEvent) => {
+    const { works } = live.current;
+    if (!works) return;
+    // A lookup that stood before what reads the field was here did not know the device's country: it starts from it.
+    if (!live.current.placed) {
+      live.current.placed = true;
+      live.current.state = { ...live.current.state, region: works.deviceCountry(), dialling: works.deviceRegion() };
+    }
     const previous = live.current.state;
-    const next = lookupStep(previous, event, live.current.device, live.current.postcodes);
+    const next = works.lookupStep(previous, event, live.current.device, live.current.postcodes);
     if (next === previous) return;
     live.current.state = next;
     setState(next);
     const dispatch = sendRef.current;
 
     // Ask the carriers about the number the state now wants asked, and nobody about any other.
-    const { ask, askTyped } = survey(next, live.current.device, live.current.postcodes);
+    const { ask, askTyped } = works.survey(next, live.current.device, live.current.postcodes);
     if (asking.current?.number !== ask) {
       asking.current?.stop();
       asking.current = null;
       if (ask) {
         const controller = new AbortController();
-        const answer = (value = unanswered(ask)) => { if (!controller.signal.aborted) dispatch({ type: 'answer', answer: value }); };
+        const answer = (value = works.unanswered(ask)) => { if (!controller.signal.aborted) dispatch({ type: 'answer', answer: value }); };
         const patience = setTimeout(() => { answer(); controller.abort(); }, ASK_PATIENCE_MS);
         asking.current = { number: ask, stop: () => { clearTimeout(patience); controller.abort(); } };
         // A refusal or a failure degrades quietly: the lookup works without the answer.
-        detectCarrierPublic(askTyped ?? ask, controller.signal, startsDeviceParcel(ask, live.current.device), next.hint ?? undefined)
+        detectCarrierPublic(askTyped ?? ask, controller.signal, works.startsDeviceParcel(ask, live.current.device), next.hint ?? undefined)
           .then(answer, () => answer()).finally(() => clearTimeout(patience));
       }
     }
@@ -124,7 +125,7 @@ export function useLookup(
         const beat = still() ? Promise.resolve() : rest(RECOGNISE_BEAT_MS);
         // The number of a lookup whose carrier is being chosen moves that link, with the key this device holds for it.
         const relinked = live.current.relinking?.current;
-        const key = relinked?.number === normalizeTrackingNumber(job.input.trackingNumber) ? recentFor(relinked.id)?.key : null;
+        const key = relinked?.number === works.normalizeTrackingNumber(job.input.trackingNumber) ? recentFor(relinked.id)?.key : null;
         const action = key ? 'parcel-link-choose-carrier' : 'parcel-lookup';
         (relinked && key ? changeParcelCarrier(relinked.id, key, job.input, controller.signal) : lookupParcel(job.input, controller.signal)).then(async (lookup) => {
           await beat;
@@ -132,7 +133,7 @@ export function useLookup(
           trackAction(action, 'success');
           // The postcode it was given is kept apart from the parcel, with its country, for the next one.
           if (job.input.carrier && job.input.dpdPostcode) {
-            rememberPostcode(job.input.carrier, job.input.dpdPostcode, job.input.dpdPostcodeCountry);
+            works.rememberPostcode(job.input.carrier, job.input.dpdPostcode, job.input.dpdPostcodeCountry);
           }
           live.current.onTracked(lookup);
           // The hand-over can close the door at once, which stops the job: nothing is left to take the field back.
@@ -176,6 +177,6 @@ export function useLookup(
     };
   }, [send]);
 
-  const found = useMemo(() => survey(state, device, postcodes), [state, device, postcodes]);
+  const found = useMemo(() => works ? works.survey(state, device, postcodes) : RESTING_SURVEY, [works, state, device, postcodes]);
   return { state, found, retryIn, send };
 }

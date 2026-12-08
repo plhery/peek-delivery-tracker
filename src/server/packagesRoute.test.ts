@@ -195,6 +195,34 @@ it('keeps whether the number was typed or read by an app\'s camera, and adds the
   expect(marked.mock.calls.map(([, , columns]) => columns.carrier_named_by)).toEqual(['recognized', 'none', undefined]);
 });
 
+it('adds an ID of letters alone that no carrier recognises, under no carrier or a picked one, and counts how it was filed', async () => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+  const create = vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage').mockResolvedValue(parcel.id);
+  vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackage').mockResolvedValue(parcel);
+  const marked = vi.mocked(SupabaseServiceClient.prototype.markAddedBy);
+  marked.mockClear();
+  const added = (body: Record<string, unknown>) => POST(new NextRequest('https://delivery.example/api/packages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer add-test' },
+    body: JSON.stringify(body),
+  }), { params: Promise.resolve({}) });
+  expect((await added({ trackingNumber: 'QvRmTzLpKw', carrier: 'unknown', carrierFrom: 'none' })).status).toBe(201);
+  expect((await added({ trackingNumber: 'QvRmTzLpKw', carrier: 'dhl', carrierFrom: 'reader' })).status).toBe(201);
+  // A number with a digit is no unrecognised ID, whatever detection makes of it.
+  expect((await added({ trackingNumber: parcel.tracking_number, carrier: 'unknown', carrierFrom: 'none' })).status).toBe(201);
+  expect(create.mock.calls.map((call) => call.slice(1, 4))).toEqual([
+    ['QVRMTZLPKW', '', 'unknown'], ['QVRMTZLPKW', '', 'dhl'], [parcel.tracking_number, '', 'unknown'],
+  ]);
+  expect(marked.mock.calls.map(([, , columns]) => columns.unrecognized_number)).toEqual(['automatic', 'picked', undefined]);
+  // Too few letters, two words or a link still make no number.
+  for (const trackingNumber of ['QvRmT', 'QvRmT zLpKw', 'https://example.com/QvRmTzLpKw']) {
+    expect((await added({ trackingNumber, carrier: 'unknown' })).status).toBe(400);
+  }
+  expect(create).toHaveBeenCalledTimes(3);
+});
+
 it('adds and lists a review demo number in a listed account, with no allowance, check or carrier asked', async () => {
   vi.stubEnv('REVIEW_DEMO_ACCOUNTS', userId);
   const demo = { ...parcel, tracking_number: 'TESTOUT01', carrier: 'swiss-post', label: 'IKEA', carrier_data: {}, tracking_events: [] };

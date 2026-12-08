@@ -21,6 +21,8 @@ import type { CarrierFrom, CarrierId } from '../../types';
 import type { CarrierAnswer, ParcelLookupInput } from '../linkModel';
 import { checkDigitTrouble, readText, type CheckDigitTrouble, type NumberInText, type OrderShop, type Reading } from './reading';
 
+export { countdown, initialLookup, RESTING_SURVEY, secondsLeft } from './resting';
+
 /**
  * The front door's lookup, as a state and the events that move it. Nothing
  * here touches the network or a clock: the hook around it asks the carriers,
@@ -128,13 +130,6 @@ export type LookupEvent =
  * (`share-too-large`) or nothing (`share-failed`).
  */
 export type PasteFailure = 'blocked' | 'empty' | 'share-too-large' | 'share-failed';
-
-export function initialLookup(text = '', region: string | null = null, dialling = region): LookupState {
-  return {
-    text, settled: text, intent: 'none', pick: null, carrier: 'auto', hint: null, inputs: {}, countries: {}, region, dialling, asked: null, answer: null,
-    asTyped: null, raised: false, offered: null, job: null, trouble: null, paste: null, halted: 0,
-  };
-}
 
 /** Everything the screen and the next step need to know about the state. */
 export interface Survey {
@@ -455,14 +450,4 @@ export function lookupStep(
 export function unanswered(number: string): CarrierAnswer {
   if (isAmazonTrackingNumber(number)) return { trackingNumber: number, carrier: 'amazon-logistics', amazonShippingStatus: 'unavailable' };
   return { trackingNumber: number, carrier: 'unknown', checkFailed: true };
-}
-
-/** Seconds left on the countdown, never less than one while it runs. */
-export function secondsLeft(trouble: LookupTrouble | null, now: number): number {
-  return trouble?.kind === 'burst' ? Math.max(0, Math.ceil((trouble.until - now) / 1_000)) : 0;
-}
-
-/** "0:42", the way a countdown is read. */
-export function countdown(seconds: number): string {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }

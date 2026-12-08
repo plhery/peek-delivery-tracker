@@ -39,6 +39,7 @@
   "add.foundTextSuffix": "来自粘贴的文本。",
   "add.linkSync": "{{carrier}} 暂不支持自动更新。打开物流链接查看最新动态。",
   "add.notFound": "Peek 没有找到运单号。请粘贴单号或物流链接。",
+  "add.unrecognized": "Peek 无法识别这个单号。你仍然可以添加，或选择它的快递公司。",
   "add.openExisting": "打开已有的包裹",
   "add.optional": "可选",
   "add.paste": "粘贴",

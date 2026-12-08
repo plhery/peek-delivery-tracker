@@ -1,11 +1,10 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n';
 import type { Locale } from '../lib/locale';
-import { isFinal } from '../lib/stages';
+import { isFinal, parcelStage } from '../lib/stages';
 import { alertSupport, turnOnAlert } from './alerts';
 import { linkNote } from './deviceNotes';
 import { PARCEL_ALERT_PRESETS, type ParcelAlertPreset } from './linkModel';
-import { parcelStage } from './parcel/summary';
 import { useRecents, type RecentParcel } from './recents';
 
 /**

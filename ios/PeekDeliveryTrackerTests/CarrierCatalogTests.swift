@@ -1629,6 +1629,11 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(express.preferred, [.dhlExpress])
         XCTAssertEqual(catalog.recognitionCandidates(for: "1234567891").first, .dhlExpress)
         XCTAssertFalse(catalog.detect("1234567890").candidates.contains(.dhlExpress))
+        // FedEx's fifteen digits rest on their check digit alone, behind a lookahead, so STO's 77 shape outranks them.
+        let sto = catalog.detect("779999999999996")
+        XCTAssertEqual(sto.preferred, [.sto])
+        XCTAssertEqual(sto.candidates.first, .sto)
+        XCTAssertTrue(sto.candidates.contains(.fedex))
         XCTAssertEqual(catalog.detect("123456785").preferred, [.tnt])
         XCTAssertFalse(catalog.detect("123456789").candidates.contains(.tnt))
         XCTAssertTrue(catalog.detect("1234567890123456").candidates.contains(.tnt))
@@ -2738,6 +2743,43 @@ extension CarrierCatalogTests {
         XCTAssertEqual(mismatches, [], mismatches.prefix(10).joined(separator: "\n"))
     }
 
+    /// What the scraper's parser makes of every input its own tests hand it (`npm run ios:resources`
+    /// answers shared/parse-inputs.json); the port must read each the same, but for those
+    /// shared/parse-gaps.json lists. The candidates compare as a set, as in the detection golden.
+    func testParsingMatchesTheSharedGoldenFile() throws {
+        struct Entry: Decodable {
+            let input: String
+            let trackingNumber: String
+            let carrier: String
+            let confidence: String
+            let candidates: [String]
+            let source: String
+            let trackingUrl: String?
+            let gap: String?
+        }
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "ParseGolden", withExtension: "json"))
+        let entries = try JSONDecoder().decode([Entry].self, from: Data(contentsOf: url))
+        XCTAssertGreaterThan(entries.count, 1000)
+        var mismatches: [String] = []
+        for entry in entries where entry.gap == nil {
+            let match = catalog.parse(entry.input)
+            let confidence: String
+            switch match.confidence {
+            case .high: confidence = "high"
+            case .low: confidence = "low"
+            case .none: confidence = "none"
+            }
+            let read = [match.trackingNumber, match.carrier.rawValue, confidence, match.source.rawValue,
+                        "\(match.candidates.map(\.rawValue).sorted())", match.trackingURL ?? "nil"]
+            let expected = [entry.trackingNumber, entry.carrier, entry.confidence, entry.source,
+                            "\(entry.candidates.sorted())", entry.trackingUrl ?? "nil"]
+            if read != expected {
+                mismatches.append("\(entry.input): expected \(expected), got \(read)")
+            }
+        }
+        XCTAssertEqual(mismatches, [], mismatches.prefix(10).joined(separator: "\n"))
+    }
+
     /// The scraper's published checksum vectors record what each TypeScript validator
     /// answers for synthetic inputs; the Swift checksum of the same id must agree.
     func testChecksumsMatchTheSharedVectors() throws {
@@ -2828,6 +2870,39 @@ extension CarrierCatalogTests {
                 XCTAssertNotNil(messages["door.order.\(shop.rawValue).body"], "\(language) \(shop)")
             }
         }
+    }
+
+    /// The web's Add examples (shared/reading.json): an ID of 6 to 40 letters alone that no carrier's rule claims
+    /// is read as typed, under no carrier, and nothing else is.
+    func testAnIDNoCarrierRecognizesReadsAsTheWebReadsIt() throws {
+        struct Example: Decodable {
+            let text: String
+            let number: String
+            let unrecognized: Bool?
+        }
+        struct File: Decodable {
+            let unrecognized: [Example]
+        }
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "Reading", withExtension: "json"))
+        let file = try JSONDecoder().decode(File.self, from: Data(contentsOf: url))
+        XCTAssertGreaterThan(file.unrecognized.count, 10)
+        var mismatches: [String] = []
+        for example in file.unrecognized {
+            let match = catalog.readTrackingInput(example.text)
+            let text = String(reflecting: example.text)
+            let unrecognized = example.unrecognized ?? false
+            if match.trackingNumber != example.number {
+                mismatches.append("\(text): expected to read \(String(reflecting: example.number)), got \(String(reflecting: match.trackingNumber))")
+            }
+            if match.unrecognized != unrecognized { mismatches.append("\(text): expected unrecognized=\(unrecognized)") }
+            if unrecognized && (match.carrier != .unknown || match.confidence != .none || match.source != .number) {
+                mismatches.append("\(text): expected no carrier from the number, got \(match.carrier.rawValue)/\(match.confidence)/\(match.source)")
+            }
+            if catalog.unrecognizedTrackingNumber(example.text) != unrecognized {
+                mismatches.append("\(text): expected unrecognizedTrackingNumber=\(unrecognized)")
+            }
+        }
+        XCTAssertEqual(mismatches, [], mismatches.joined(separator: "\n"))
     }
 
     /// The front door's check-digit examples (shared/reading.json): Add asks about the same numbers.
@@ -3072,6 +3147,9 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("jseaa 9999999999 qy"), "JSEAA9999999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("JSEAA999999999QY"), "JSEAA999999999QY")
         XCTAssertEqual(CarrierCatalog.normalize("JD000030999999999999999999"), "JJD000030999999999999999999")
+        XCTAssertEqual(CarrierCatalog.normalize("omg0 0000 0009 99999"), "OMGO0000000999999")
+        XCTAssertEqual(CarrierCatalog.normalize("OMG0000000099999"), "OMG0000000099999")
+        XCTAssertEqual(CarrierCatalog.normalize("OMG10000000999999"), "OMG10000000999999")
         XCTAssertEqual(CarrierCatalog.normalize("amtsO99999999fs"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("AMTS099999999FS"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("amts 0999 9999 9"), "AMTS099999999FS")

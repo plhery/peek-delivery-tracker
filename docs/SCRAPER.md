@@ -142,8 +142,8 @@ gh workflow run adopt-scraper.yml -f version=1.2.3   # one exact release
 It never downgrades. npm lists a release before it serves its tarball, so the run waits up
 to half an hour until the tarball answers, and tries the install again for a few minutes
 while it still answers 404. It then pins the release, checks the database gate and optional
-peers, regenerates the contract, the iPhone resources and the carrier pages' links (which carry
-each carrier's brand colour), and runs the app's typecheck and unit
+peers, regenerates the contract, the iPhone resources, the carrier pages' links (which carry
+each carrier's brand colour) and the landing's own few carriers (`npm run guides`), and runs the app's typecheck and unit
 tests and the Android core's tests with them: the Android core builds with the same catalog,
 and a carrier it cannot read would leave the Android app. A second job, which runs nothing
 of the release, pushes the result to `main` as one commit. CI validates that final commit
@@ -245,10 +245,18 @@ holds the iPhone's copy of how a number is normalized, of the numbers a carrier 
 order recognition asks carriers in and of the labels that introduce one in a message; change them
 with the scraper's. Both apps' tests also replay the scraper's checksum vectors, so a Swift or Kotlin
 checksum that answers differently from the scraper's fails, and they replay its answers for
-hyphenated numbers under every carrier (`CarrierNumbers.json`), so a carrier that keeps other hyphens
-than the scraper's fails. Both read the NextSLS forwarders from that file (`nextSls`), so they
+hyphenated numbers and typing slips under every carrier (`CarrierNumbers.json`), so a carrier that
+keeps other hyphens than the scraper's, or a slip repaired differently, fails. Both read the NextSLS forwarders from that file (`nextSls`), so they
 follow the scraper's list at each adoption; the migration that registers a NextSLS forwarder adds it
 to the database's list.
+
+Both apps' readers also replay what the scraper's parser makes of the inputs its own tests hand it:
+`npm run ios:resources` answers `shared/parse-inputs.json`, and the links the generator adds
+because those tests lack them (broken escapes), with the installed release into
+`ParseGolden.json`, and the apps must read each input the same way, except those
+`shared/parse-gaps.json` lists by group. A release that reads an input differently fails the
+adoption until both apps follow it or the input is listed there. `npm run parse:golden -- <scraper
+worktree>` records the inputs again from that checkout's tests.
 
 ### Stored scans after a release
 

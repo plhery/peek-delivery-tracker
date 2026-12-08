@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { normalizeTrackingNumber } from '../lib/carriers';
 import {
   archiveRecent,
   cleanParcelName,
@@ -323,27 +324,27 @@ describe('a number half typed', () => {
 
   it('is the start of the number looked up next, minutes later', () => {
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: halfTyped(), now: NOW - 60_000 });
-    expect(halfTypedLookups('1234567899', NOW).map(({ id }) => id)).toEqual([OTHER_LINK_ID]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW).map(({ id }) => id)).toEqual([OTHER_LINK_ID]);
     // Spaces and case are the number's spelling, not another number.
-    expect(halfTypedLookups('12345 67899', NOW).map(({ id }) => id)).toEqual([OTHER_LINK_ID]);
+    expect(halfTypedLookups('12345 67899', normalizeTrackingNumber, NOW).map(({ id }) => id)).toEqual([OTHER_LINK_ID]);
     // The same number, a number it doesn't start, or one shorter is another lookup.
-    expect(halfTypedLookups('1234567', NOW)).toEqual([]);
-    expect(halfTypedLookups('2234567899', NOW)).toEqual([]);
-    expect(halfTypedLookups('123456', NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567', normalizeTrackingNumber, NOW)).toEqual([]);
+    expect(halfTypedLookups('2234567899', normalizeTrackingNumber, NOW)).toEqual([]);
+    expect(halfTypedLookups('123456', normalizeTrackingNumber, NOW)).toEqual([]);
   });
 
   it('stays once it is older, has a scan, is named or archived here, or isn’t this device’s lookup', () => {
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: halfTyped(), now: NOW });
-    expect(halfTypedLookups('1234567899', NOW + HALF_TYPED_MS + 1)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW + HALF_TYPED_MS + 1)).toEqual([]);
     rememberParcel({ id: OTHER_LINK_ID, view: halfTyped('1234567', { stages: ['pending', 'in_transit'] }), now: NOW });
-    expect(halfTypedLookups('1234567899', NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
     rememberParcel({ id: OTHER_LINK_ID, view: halfTyped(), name: 'Shoes', now: NOW });
-    expect(halfTypedLookups('1234567899', NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
     rememberParcel({ id: OTHER_LINK_ID, view: halfTyped(), name: null, now: NOW });
     archiveRecent(OTHER_LINK_ID, true, NOW);
-    expect(halfTypedLookups('1234567899', NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
     forgetAllRecents();
     rememberParcel({ id: OTHER_LINK_ID, view: halfTyped(), now: NOW });
-    expect(halfTypedLookups('1234567899', NOW)).toEqual([]);
+    expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
   });
 });

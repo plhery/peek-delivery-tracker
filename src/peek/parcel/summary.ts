@@ -10,8 +10,10 @@ import {
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
 import { parcelArrivesToday, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
-import { currentEvent, isFinal } from '../../lib/stages';
-import type { ParcelWithEvents, Stage, TrackingEvent } from '../../types';
+import { currentEvent, isFinal, parcelStage } from '../../lib/stages';
+import type { ParcelWithEvents, TrackingEvent } from '../../types';
+
+export { parcelStage };
 
 /**
  * What a parcel's card, its tab and its link preview say. Nothing here needs
@@ -61,11 +63,6 @@ function estimateLine(parcel: ParcelWithEvents, estimate: string, wording: Wordi
   const text = (whole ? localizedDeliveryWindow : localizedDeliveryEstimate)(from, estimate, t, languageTag, now, use24HourTime);
   const nearby = (['time.today', 'time.tomorrow', 'time.yesterday'] as const).some((key) => text.startsWith(t(key)));
   return open || nearby ? capitalized(text, languageTag) : t('detail.expected', { date: text });
-}
-
-export function parcelStage(parcel: ParcelWithEvents): Stage | null {
-  const current = currentEvent(parcel.events, parcel.returnHeld);
-  return current && current.stage !== 'pending' ? current.stage : null;
 }
 
 /** The headline: the parcel's status. */

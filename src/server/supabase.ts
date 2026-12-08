@@ -1582,7 +1582,7 @@ export class SupabaseServiceClient extends SupabaseClient {
   async markAddedBy(
     userId: string,
     packageId: string,
-    columns: { added_by: string; added_by_assistant: string | null; carrier_named_by?: string },
+    columns: { added_by: string; added_by_assistant: string | null; carrier_named_by?: string; unrecognized_number?: string },
   ): Promise<void> {
     await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}`, added_by: 'is.null' })}`, {
       method: 'PATCH',

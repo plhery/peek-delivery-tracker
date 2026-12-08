@@ -225,13 +225,17 @@ function SignedInPeek({ auth, email, serverLinkId }: { auth: ApiAuth; email?: st
 
 const NO_SIGN_IN = { configured: false, googleEnabled: false, emailOtpEnabled: false, sendCode: async () => undefined, verifyCode: async () => undefined };
 
+let demoDeliveries: ParcelRepo | undefined;
+/** The demo's deliveries, made once for the page's life. */
+const sharedDemoDeliveries = () => demoDeliveries ??= createDemoRepo();
+
 /**
  * The same in a build without an API, where the demo stands in for an
  * account: an invitation, the demo deliveries, and the sign-in step that
  * leads to them. `DemoApplication` says which.
  */
-export function DemoAccount({ repo, experience, invitation, demoAddress, leaveSignIn }: {
-  repo: ParcelRepo;
+export function DemoAccount({ repo = sharedDemoDeliveries(), experience, invitation, demoAddress, leaveSignIn }: {
+  repo?: ParcelRepo;
   experience: ReturnType<typeof useEntryExperience>;
   invitation: PendingInvitationState;
   /** The page is at the demo's address. */

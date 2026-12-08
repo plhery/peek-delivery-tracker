@@ -457,6 +457,9 @@ third carrier's scan a provider relays stays under `unknown`.
 A registration the carrier tells again word for word after the parcel moved, which the scraper
 serves on the parcel's stage with no source of its own, counts as mapped when the map reads its
 wording as registered.
+So does a carrier's scan the scraper serves with no source of its own as the scan before told
+again, such as iMile's attempt end after the failed attempt it ends, when the carrier's map gives
+its wording the stage it was served with.
 There is one row per carrier, provider code and normalized
 description. A code longer than the row's 100 characters keys the row whole and is stored as
 its start and a short hash of the whole code, so codes that start alike keep their own rows.
@@ -1371,6 +1374,7 @@ dashboard's failure panels leave out.
 | `dpd_app_session_total` (outcome, trigger) | DPD app sessions `taken_up` at start, and openings that ended `opened` or `failed`, by what began them: `start`, `retry`, `refused` or `lookup`. `refused` counts the sessions DPD stopped accepting, and openings by `lookup` mean lookups waited for one |
 | `delivery_email_total` (outcome, reason) | Delivery emails: `sent`; `failed` and tried again later (`smtp`, `content`, `account`, `parcel`, `interrupted`); `skipped` for good (`no_address`, `relay_address`, `parcel_gone`, `account_cap`, `service_cap`) |
 | `inbound_email_total` (ending, reason) | Emails received at accounts' forwarding addresses, by how each ended, as its `inbound_email` line's `outcome`: `added`, `full`, `limited`, `named`, `known`, `waiting`, `delivered`, `none`, `ignored`, `confirmation` or `dropped`, and that line's `reason` (`none` without one), such as `subject` or `sender` for one ignored and `address` or `closed` for one dropped |
+| `inbound_email_redirect_link_total` (outcome) | Shipping emails' mailing-tool click redirects worded like tracking, when the email names no parcel with a sure carrier: `followed`, one click each at the shop's mailing tool, or `skipped_order_confirmation`, held back unfollowed because the email confirms an order before it ships |
 | `inbound_email_next_link_total` (outcome) | Emails whose mailing-tool click redirects were followed on after one named a parcel, as an email with two parcels links each, one more click each at the shop's mailing tool: `added` when a parcel only a later link named was added, `none` when they added none |
 | `public_lookup_clients` | Clients that made a lookup yesterday (UTC) |
 | `public_lookups_per_client` (stat) | Yesterday's lookups per client: `p50`, `p90`, `max` |
@@ -1489,7 +1493,7 @@ connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, ne
 assistants' tool calls and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
 statuses mean and to its claim page, shown and followed on each platform, the landing's parts, by how
-many sessions each was shown to and how many followed its link, and notifications opened, by kind, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+many sessions each was shown to and how many followed its link, notifications opened, by kind, and the pages that reloaded for code a deploy replaced, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins
@@ -1520,13 +1524,19 @@ the Supabase stack's network to reach the database.
   leads to. Counted from the first parcel that says so: older parcels say nothing.
   `metrics.parcels_added_days` counts them by UTC day: the "Emails to forwarding addresses" row sets those emails
   added beside the emails received each day by how they ended (`inbound_email_total`), and shows the emails whose
-  links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`).
+  links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`),
+  beside the mailing-tool links followed and those order confirmations held back (`inbound_email_redirect_link_total`).
 - `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
   they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
   format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the
   server keeps it on a new parcel only, and an unknown carrier as nobody's. Parcels from emails,
   assistants and shared links say nothing. The "Who names the carrier" row shows the days and
   the share Peek named.
+- `metrics.unrecognized_number_weeks`: parcels added with an ID of letters alone that no carrier's
+  rule recognizes, which Add takes all the same (`packages.unrecognized_number`: under no carrier
+  or a carrier picked by hand), by week of addition, with how many of those 7 days old had a scan
+  within 7 days. The "IDs Peek doesn't recognize" row shows them beside Add's note about them,
+  shown and followed by an add on each platform.
 - `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
   emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
   allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily

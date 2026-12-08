@@ -123905,6 +123905,38 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://www.jiayouexp.com/inquire"
+  },
+  "sungwon-global-cargo": {
+    "displayName": "Sungwon Global Cargo",
+    "aliases": [
+      "성원글로벌카고",
+      "성원글로벌",
+      "Sung Won Global Cargo",
+      "SWGEXP"
+    ],
+    "countries": [
+      "KR"
+    ],
+    "color": "#0161c9",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [
+      {
+        "domains": [
+          "system.swgexp.com"
+        ],
+        "pathPattern": "^/common/tracking\\.asp$",
+        "params": [
+          "shipping_no"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://swgexp.com/"
   }
 } as const;
 
@@ -127876,7 +127908,8 @@ export const CARRIER_IDS = [
   "rush-expediting",
   "vital-delivery-solutions",
   "dpd-group",
-  "jiayou"
+  "jiayou",
+  "sungwon-global-cargo"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

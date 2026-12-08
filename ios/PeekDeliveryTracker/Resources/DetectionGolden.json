@@ -33670,6 +33670,12 @@
     ]
   },
   {
+    "input": "210-C0-2287520280105-0001",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "210-S0-JA9R1K0011126-0001",
     "carrier": "unknown",
     "confidence": "none",
@@ -106236,6 +106242,17 @@
     "candidates": []
   },
   {
+    "input": "HC-3012923",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "rl-carriers"
+    ],
+    "asked": [
+      "rl-carriers"
+    ]
+  },
+  {
     "input": "HC000002746LT",
     "carrier": "unknown",
     "confidence": "low",
@@ -110441,6 +110458,17 @@
       "gls-fr",
       "gls-de",
       "gls-ch"
+    ]
+  },
+  {
+    "input": "L903279099262",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
     ]
   },
   {
@@ -117113,7 +117141,19 @@
     ]
   },
   {
+    "input": "PEDE50012365",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "PETG20352276",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "PEUS50000001",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []

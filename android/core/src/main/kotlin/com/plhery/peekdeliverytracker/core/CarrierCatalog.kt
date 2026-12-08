@@ -1830,9 +1830,10 @@ class CarrierCatalog private constructor(
          * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
          * sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One AD0 number,
          * a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX Brazil BR number;
-         * a zero typed for a JS Express waybill's second letter reads as the letter O. In the S10 shape, a letter O
-         * among the nine digits is a zero, and a zero typed for the second letter, any first letter but P, is the
-         * letter O, each when the nine digits then hold their check digit. */
+         * a zero typed for a JS Express waybill's second letter reads as the letter O. A letter O in a UPS 1Z number
+         * reads as a zero when the number fails its check digit as typed and holds it with the zero. In the S10 shape,
+         * a letter O among the nine digits is a zero, and a zero typed for the second letter, any first letter but P,
+         * is the letter O, each when the nine digits then hold their check digit. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
@@ -1889,6 +1890,10 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^JTDE[0-9]{2}000[0-9]{8}$")) {
                 val waybill = compact.substring(0, 6) + compact.substring(7)
                 if (isValidJAndTGermanyNumber(waybill)) return waybill
+            }
+            if (matches(compact, "^1Z[0-9A-Z]{16}$") && 'O' in compact && !isValidUpsTrackingNumber(compact)) {
+                val zeros = compact.replace('O', '0')
+                if (isValidUpsTrackingNumber(zeros)) return zeros
             }
             if (matches(compact, "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$") && hasS10CheckDigit(compact.substring(2, 11))) {
                 return compact.substring(0, 1) + "O" + compact.substring(2)

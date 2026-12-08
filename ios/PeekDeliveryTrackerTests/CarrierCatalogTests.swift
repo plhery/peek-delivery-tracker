@@ -3178,6 +3178,15 @@ extension CarrierCatalogTests {
         for typed in ["JTDE1000007312984", "JTDE1200107312985", "JTDE0123456789012", "JTDE1000073129855"] {
             XCTAssertEqual(CarrierCatalog.normalize(typed), typed)
         }
+        // A letter O in a UPS 1Z number reads as a zero when only the zero holds the check digit; no other letter does.
+        XCTAssertEqual(CarrierCatalog.normalize("1z 9o9 999 01 2345 678 5"), "1Z9099990123456785")
+        XCTAssertEqual(CarrierCatalog.normalize("1Z999AA1O123456784"), "1Z999AA10123456784")
+        let asTyped = ["1Z999AA10123456784", "1Z9O99990199999993", "1Z9O99990123456786", "1Z9I99990123456785", "1Z9O9999012345678"]
+        for typed in asTyped { XCTAssertEqual(CarrierCatalog.normalize(typed), typed) }
+        let typedWithO = catalog.detect("1Z9O99990123456785")
+        XCTAssertEqual(typedWithO, catalog.detect("1Z9099990123456785"))
+        XCTAssertEqual(typedWithO.carrier, .ups)
+        XCTAssertEqual(typedWithO.confidence, .high)
         XCTAssertEqual(CarrierCatalog.normalize("JD00003099999999999999999"), "JD00003099999999999999999")
     }
 

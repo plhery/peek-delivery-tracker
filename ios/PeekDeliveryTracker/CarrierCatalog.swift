@@ -2156,9 +2156,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// (`hasCheckedShape`). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1
     /// and sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One
     /// AD0 number, a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX
-    /// Brazil BR number; a zero typed for a JS Express waybill's second letter reads as the letter O. In the
-    /// S10 shape, a letter O among the nine digits is a zero, and a zero typed for the second letter, any first
-    /// letter but P, is the letter O, each when the nine digits then hold their check digit.
+    /// Brazil BR number; a zero typed for a JS Express waybill's second letter reads as the letter O. A letter O
+    /// in a UPS 1Z number reads as a zero when the number fails its check digit as typed and holds it with the
+    /// zero. In the S10 shape, a letter O among the nine digits is a zero, and a zero typed for the second
+    /// letter, any first letter but P, is the letter O, each when the nine digits then hold their check digit.
     static func normalize(_ raw: String) -> String {
         // A check that normalizes the number it is given reads it whole while a checked shape is sought.
         if isCheckingShape { return normalized(raw) }
@@ -2249,6 +2250,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if matches(compact, pattern: "^JTDE[0-9]{2}000[0-9]{8}$") {
             let waybill = String(compact.prefix(6)) + String(compact.dropFirst(7))
             if isValidJAndTGermanyNumber(waybill) { return waybill }
+        }
+        if matches(compact, pattern: "^1Z[0-9A-Z]{16}$"), compact.contains("O"), !isValidUpsTrackingNumber(compact) {
+            let zeros = compact.replacingOccurrences(of: "O", with: "0")
+            if isValidUpsTrackingNumber(zeros) { return zeros }
         }
         if matches(compact, pattern: "^[A-OQ-Z]0[0-9]{9}[A-Z]{2}$"), hasS10CheckDigit(compact.dropFirst(2).prefix(9)) {
             return String(compact.prefix(1)) + "O" + String(compact.dropFirst(2))

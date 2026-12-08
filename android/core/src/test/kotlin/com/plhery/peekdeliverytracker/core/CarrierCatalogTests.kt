@@ -3009,6 +3009,17 @@ class CarrierCatalogTests {
         for (typed in listOf("JTDE1000007312984", "JTDE1200107312985", "JTDE0123456789012", "JTDE1000073129855")) {
             assertEquals(typed, CarrierCatalog.normalize(typed))
         }
+        // A letter O in a UPS 1Z number reads as a zero when only the zero holds the check digit; no other letter does.
+        assertEquals("1Z9099990123456785", CarrierCatalog.normalize("1z 9o9 999 01 2345 678 5"))
+        assertEquals("1Z999AA10123456784", CarrierCatalog.normalize("1Z999AA1O123456784"))
+        val asTyped = listOf(
+            "1Z999AA10123456784", "1Z9O99990199999993", "1Z9O99990123456786", "1Z9I99990123456785", "1Z9O9999012345678",
+        )
+        for (typed in asTyped) assertEquals(typed, CarrierCatalog.normalize(typed))
+        val typedWithO = catalog.detect("1Z9O99990123456785")
+        assertEquals(catalog.detect("1Z9099990123456785"), typedWithO)
+        assertEquals(CarrierId.Ups, typedWithO.carrier)
+        assertEquals(CarrierMatch.Confidence.High, typedWithO.confidence)
         assertEquals("JD00003099999999999999999", CarrierCatalog.normalize("JD00003099999999999999999"))
     }
 

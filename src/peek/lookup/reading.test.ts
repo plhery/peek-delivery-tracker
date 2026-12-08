@@ -102,6 +102,18 @@ describe('reading the field', () => {
     expect(read('In order to follow it: N12345678')).toEqual([['N12345678', 'dtdc']]);
   });
 
+  it('reads no number after a phone label', () => {
+    const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
+    // Made-up German phone numbers, area code, slash and number, in NACEX's four digits, a slash and eight.
+    expect(read('Beispiel GmbH, Musterweg 12, 12345 Musterstadt, T: 0421/38475926')).toEqual([]);
+    expect(read('F. 0421/38475927 · M: 0171/52839460')).toEqual([]);
+    expect(read('Telefon: 0421/38475926 | Fax 0421/38475927 | Tel.: +49 0421/38475926')).toEqual([]);
+    // The same shape with no such label is still read, even on a line that gives a phone number.
+    expect(read('Envío 0421/38475926 en camino')).toEqual([['0421/38475926', 'nacex']]);
+    expect(read('Tel. 0800 123 456, expedición 0421/38475926')).toEqual([['0421/38475926', 'nacex']]);
+    expect(read('Paket T1234567890, at: 0421/38475926')).toEqual([['0421/38475926', 'nacex']]);
+  });
+
   it('reads no number out of a bank account', () => {
     const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
     // The registry's example IBANs, after a bank's made-up name: their first twelve characters fit Amazon's shape.

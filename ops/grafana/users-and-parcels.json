@@ -4918,7 +4918,7 @@
     },
     {
       "type": "row",
-      "id": 70,
+      "id": 71,
       "title": "Pages after a deploy",
       "collapsed": false,
       "gridPos": {
@@ -4931,7 +4931,7 @@
     },
     {
       "type": "table",
-      "id": 71,
+      "id": 72,
       "title": "Reloads for code a deploy replaced, per day",
       "description": "Web pages that reloaded by themselves because a script of theirs was gone, as when a deploy replaced the page's build, counted on the page the reload brought: from the error screen, for a language's texts, or for a screen's code that comes later. Error screen shown: the screen came all the same, the page having reloaded within the minute; reloaded by its button: its Try again pressed. Each day (UTC) and platform, web or the installed web app (pwa). From Umami's code-reload and code-error-shown events.",
       "datasource": {

@@ -184,6 +184,17 @@ describe('map summary', () => {
     expect(within(views).getByRole('button', { name: 'Journey' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('says no distance left once newer scans have no place, since the parcel has moved on from its last stop', () => {
+    const switzerland = countryPlace('CH', 'Switzerland', [7.46, 46.72]);
+    // Departed and arrived at a linehaul office after Tokyo, neither scan placed.
+    const route = buildRoute([scan(tokyo), scan(city('Osaka', 'JP', 135.5, 34.69)), scan(), scan()], switzerland);
+    expect(route.remainingKm).toBeGreaterThan(9000);
+    sheet(route, 'in_transit');
+    expect(screen.getByText('To').nextElementSibling).toHaveTextContent('Switzerland');
+    expect(screen.getByText(/ so far$/)).toBeInTheDocument();
+    expect(screen.queryByText(/to go/)).not.toBeInTheDocument();
+  });
+
   it('names a facility in full, where the card names its town', () => {
     const centre: Place = { ...city('Zürich', 'CH', 8.4695, 47.3959), site: 'Zürich-Mülligen' };
     sheet(buildRoute([scan(centre), scan(bern)]), 'in_transit');

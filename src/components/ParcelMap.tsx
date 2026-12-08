@@ -160,6 +160,9 @@ function RouteSummary({ route, stage }: { route: Route; stage?: Stage }) {
   // A delivery no scan places was in the destination country, which the route keeps; with none, the last stop is only where the parcel was last seen.
   // A town the map only estimates says so: "Usually delivered near Lyon, about 120 km to go".
   const estimate = Boolean(route.destination?.estimate);
+  // The way left is measured from the last stop, so it is said only while the newest scan is there too: a newer scan
+  // with no place may have taken the parcel far from it.
+  const left = !finished && route.latestLocated ? route.remainingKm : undefined;
   const endLabel = delivered && (route.latestLocated || route.destination) ? t('map.delivered')
     : estimate ? t('map.usually') : route.destination ? t('map.to') : route.latestLocated ? t('map.now') : t('map.lastSeen');
   const single = route.stops.length === 1 && !route.destination;
@@ -176,7 +179,7 @@ function RouteSummary({ route, stage }: { route: Route; stage?: Stage }) {
     </div>
     {!single && <p className="parcel-map__facts">
       {route.km >= 1 && <span>{finished ? formatKm(route.km, languageTag, distanceUnit) : t('map.soFar', { distance: formatKm(route.km, languageTag, distanceUnit) })}</span>}
-      {!finished && route.remainingKm !== undefined && <span>{t(estimate ? 'map.toGoAbout' : 'map.toGo', { distance: formatKm(route.remainingKm, languageTag, distanceUnit) })}</span>}
+      {left !== undefined && <span>{t(estimate ? 'map.toGoAbout' : 'map.toGo', { distance: formatKm(left, languageTag, distanceUnit) })}</span>}
       {route.countries.length > 1 && <span>{t('map.countries.many', { count: route.countries.length })}</span>}
     </p>}
   </div>;

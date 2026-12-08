@@ -107,6 +107,8 @@ Key server modules:
   parcel could take it. Only the account's own parcel routes serve it. The apps draw the way
   to it dotted and fainter than the way to an addressed town, to a dashed ring named "Near
   Lyon", and the summary says "Usually delivered near Lyon, about 120 km to go".
+  The web's summary gives the distance left only while the newest scan is at the last stop:
+  after a newer scan with no place, it names where the parcel is going without one.
   A card frames places a town or two apart as it frames a single place, and the opened
   map comes no closer than about 70 km across. Places too close to tell apart in a frame
   share one dot, the parcel's or else the first place's, and the route runs to it.

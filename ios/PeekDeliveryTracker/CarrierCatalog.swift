@@ -1253,7 +1253,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         for line in raw.components(separatedBy: "\n") {
             for link in Self.matches(in: line, pattern: Self.linkPattern, caseInsensitive: true) {
                 let match = parse(link)
-                if !match.trackingNumber.isEmpty, match.source == .link || Self.standsInLink(link, match.trackingNumber) { keep(match) }
+                guard !match.trackingNumber.isEmpty else { continue }
+                if match.source == .link || (Self.standsInLink(link, match.trackingNumber) && !Self.isHostName(match.trackingNumber)) {
+                    keep(match)
+                }
             }
             let prose = Self.blanking(Self.percentEscapePattern,
                                       in: Self.blanking(Self.linkPattern, in: line, caseInsensitive: true), caseInsensitive: true)
@@ -1921,6 +1924,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Whether a number read out of a link's own text stands in it once its percent escapes are set apart.
     private static func standsInLink(_ link: String, _ number: String) -> Bool {
         blanking(percentEscapePattern, in: link, caseInsensitive: true).uppercased().contains(number.uppercased())
+    }
+
+    /// A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing
+    /// tool's click domain): names joined by dots, the last of letters alone. A carrier's number written with dots ends in
+    /// digits or in a country after them (`HOST_NAME` in src/peek/lookup/reading.ts).
+    private static func isHostName(_ number: String) -> Bool {
+        matches(number, pattern: "^(?:[a-z0-9-]+\\.)+[a-z]{2,}$", caseInsensitive: true)
     }
 
     /// Letters a scanner or a tired eye reads where a label prints a digit, and the other way around.

@@ -2924,6 +2924,20 @@ extension CarrierCatalogTests {
         XCTAssertEqual(catalog.parse("Your parcel 1ZDEMO202600000001, 100% on time").trackingNumber, "1ZDEMO202600000001")
     }
 
+    /// No number is read out of a host name that follows a tracking word in a link (a mailing tool's click domain), while a
+    /// number a link names after its tracking word still is, as on the web (`HOST_NAME`).
+    func testNoNumberIsReadOutOfAHostNameAfterATrackingWordInALink() {
+        let listed = { (text: String) in self.catalog.numbers(in: text).map(\.normalized) }
+        let two = "1ZDEMO202600000001 RR123456785CH"
+        // A mailing tool's click domain, and the same name in a link's path: only the message's own numbers.
+        XCTAssertEqual(listed("\(two)\nYour order is on its way\nhttps://clicktracking-ab1.email-examplebrand.com/qx/3x9QwErTy7uIoP"),
+                       ["1ZDEMO202600000001", "RR123456785CH"])
+        XCTAssertEqual(listed("\(two)\nhttps://tracking-ab1.example.com/c/x"), ["1ZDEMO202600000001", "RR123456785CH"])
+        XCTAssertEqual(listed("\(two)\nhttps://shop.example/r/tracking-ab1.email-examplebrand.com"), ["1ZDEMO202600000001", "RR123456785CH"])
+        // A number a link names after its tracking word is still read.
+        XCTAssertEqual(listed("RR123456785CH\nhttps://shop.example/tracking-1ZDEMO202600000001"), ["RR123456785CH", "1ZDEMO202600000001"])
+    }
+
     /// The shared engine's patterns and separators are JavaScript's.
     func testPatternsAndSeparatorsReadAsInTheSharedEngine() {
         XCTAssertEqual(CarrierCatalog.normalize("\u{FEFF}ab 12.3-4\u{3000}5\u{0B}"), "AB12345")

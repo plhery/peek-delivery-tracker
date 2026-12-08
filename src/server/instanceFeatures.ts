@@ -6,14 +6,14 @@ import { DEFAULT_INSTANCE_FEATURES, isInstanceFeatures, type InstanceFeatures } 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Explicit account IDs only. A malformed list or absent absolute storage path disables administration. */
-export function featureConfiguration(env: NodeJS.ProcessEnv = process.env) {
+export function featureConfiguration(env: Record<string, string | undefined> = process.env) {
   const file = env.INSTANCE_FEATURES_FILE?.trim();
   const admins = (env.INSTANCE_ADMIN_IDS ?? '').split(',').map(id => id.trim().toLowerCase()).filter(Boolean);
   if (!file || !isAbsolute(file) || !admins.length || admins.some(id => !UUID.test(id))) return null;
   return { file, admins };
 }
 
-export function isInstanceAdmin(id: string, env: NodeJS.ProcessEnv = process.env): boolean {
+export function isInstanceAdmin(id: string, env: Record<string, string | undefined> = process.env): boolean {
   return featureConfiguration(env)?.admins.includes(id.toLowerCase()) ?? false;
 }
 

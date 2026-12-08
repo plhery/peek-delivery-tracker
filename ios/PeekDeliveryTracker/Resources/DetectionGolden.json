@@ -55658,6 +55658,22 @@
     "candidates": []
   },
   {
+    "input": "473999999999999983",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "bpost",
+      "ecoscooting",
+      "bring-posten",
+      "gls-es",
+      "matkahuolto"
+    ],
+    "asked": [
+      "matkahuolto",
+      "bring-posten"
+    ]
+  },
+  {
     "input": "474-60-00017-0",
     "carrier": "unknown",
     "confidence": "low",
@@ -90257,6 +90273,14 @@
     ]
   },
   {
+    "input": "9ZZZ99999980FPP00001",
+    "carrier": "australia-post",
+    "confidence": "high",
+    "candidates": [
+      "australia-post"
+    ]
+  },
+  {
     "input": "9d174d196643",
     "carrier": "unknown",
     "confidence": "none",
@@ -92798,6 +92822,17 @@
     ]
   },
   {
+    "input": "B2C0999999999998020261208",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-de"
+    ],
+    "asked": [
+      "dpd-de"
+    ]
+  },
+  {
     "input": "B4V92N472B",
     "carrier": "unknown",
     "confidence": "low",
@@ -94394,6 +94429,12 @@
     "candidates": [
       "byt"
     ]
+  },
+  {
+    "input": "BZ620873098010M5",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "C00HHA0294471274",
@@ -111627,6 +111668,14 @@
     "confidence": "high",
     "candidates": [
       "china-post"
+    ]
+  },
+  {
+    "input": "LKIZ50000387EXP00001",
+    "carrier": "australia-post",
+    "confidence": "high",
+    "candidates": [
+      "australia-post"
     ]
   },
   {
@@ -133160,6 +133209,12 @@
       "aramex-au",
       "aramex-nz"
     ]
+  },
+  {
+    "input": "ZZ999999998010ZZ",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "ZZZ0000GB99999999980",

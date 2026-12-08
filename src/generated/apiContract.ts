@@ -2077,7 +2077,9 @@ export const CARRIER_CAPABILITIES = {
       "asendia.com",
       "Asendia USA",
       "Globegistics",
-      "Globegistics Inc."
+      "Globegistics Inc.",
+      "Broad Reach",
+      "BroadReach"
     ],
     "countries": [
       "FR",
@@ -2788,7 +2790,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://www.post.at/v2/tnt/en/track-and-trace",
     "helpUrl": "https://www.post.at/k/c/kontakt",
     "aliases": [
-      "Österreichische Post"
+      "Österreichische Post",
+      "Austrian Post (Express)"
     ]
   },
   "postnord": {
@@ -5009,6 +5012,10 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
+        "pattern": "^(?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3}Z\\d{8}[A-Z]{3}\\d{5}$",
+        "confidence": "high"
+      },
+      {
         "pattern": "^0[0-3]\\d{20}$",
         "confidence": "low",
         "checksum": "gs1"
@@ -5402,6 +5409,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "sscc",
         "preferred": true
+      },
+      {
+        "pattern": "^(?!3|\\d73402216)\\d7[03]\\d{15}$",
+        "confidence": "low",
+        "checksum": "gs1"
       },
       {
         "pattern": "^7[03]\\d{15}$",
@@ -5953,6 +5965,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "dpd",
         "preferred": true
+      },
+      {
+        "pattern": "^(?:MPS|EXP|B2C)\\d{14}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])$",
+        "confidence": "low"
       },
       {
         "pattern": "^\\d{14}$",

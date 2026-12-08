@@ -5387,7 +5387,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-29</lastmod>
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/de/carriers</loc>
@@ -107310,6 +107310,42 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/veho-tracking" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/veho-tracking" />
 <lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/yusuda-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
+<lastmod>2026-12-08</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/inter-rapidisimo-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/inter-rapidisimo-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/inter-rapidisimo-tracking" />
+<lastmod>2026-12-08</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/boxtal-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/boxtal-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/boxtal-tracking" />
+<lastmod>2026-12-08</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/passport-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/passport-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/passport-tracking" />
+<lastmod>2026-12-08</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/feima-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/feima-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/feima-tracking" />
+<lastmod>2026-12-08</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/gofo-netherlands-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/gofo-netherlands-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/gofo-netherlands-tracking" />
+<lastmod>2026-12-08</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/assistants</loc>

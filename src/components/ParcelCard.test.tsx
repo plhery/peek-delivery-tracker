@@ -66,10 +66,27 @@ describe('last scan feature', () => {
   });
 
   it.each(['regular', 'hero'] as const)('shows the last known location on a %s card', async variant => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: false }))));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: false }))));
     render(<InstanceFeaturesProvider enabled><ParcelCard parcel={moving} variant={variant} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
     const card = screen.getByRole('button', { name: /Winter coat/ });
     await waitFor(() => expect(card).toHaveAccessibleName(/Last scan: Melbourne/));
     expect(card.querySelector('.parcel-card__last-scan')).toHaveTextContent(/Melbourne/);
+    expect(card.querySelector('.parcel-card__last-scan')).not.toHaveTextContent(/09:00/);
+  });
+
+  it('shows the time of the located scan rather than the newer unlocated scan', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: true }))));
+    render(<InstanceFeaturesProvider enabled><ParcelCard parcel={moving} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
+    const card = screen.getByRole('button', { name: /Winter coat/ });
+    await waitFor(() => expect(card.querySelector('.parcel-card__last-scan')).toHaveTextContent(/Melbourne.*(?:09:00|9:00)/));
+    expect(card.querySelector('.parcel-card__last-scan')).not.toHaveTextContent(/10:00/);
+  });
+
+  it('does not display a location when the carrier has not reported one', async () => {
+    const fetcher = vi.fn(async () => new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: true })));
+    vi.stubGlobal('fetch', fetcher);
+    render(<InstanceFeaturesProvider enabled><ParcelCard parcel={labelOnly} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
+    await waitFor(() => expect(fetcher).toHaveBeenCalledWith('/api/instance/features', expect.anything()));
+    expect(screen.queryByText(/Last scan:/)).toBeNull();
   });
 });

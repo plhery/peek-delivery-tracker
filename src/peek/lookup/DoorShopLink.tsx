@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n';
-import type { ShopLinkReading } from '../../components/shopLink/useShopLinkReading';
+import type { ShopLinkReading } from '../../components/shopLink/shopLinkReading';
 import { DoorNote } from './DoorNote';
 
 /**

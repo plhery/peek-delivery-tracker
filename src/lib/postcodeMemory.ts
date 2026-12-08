@@ -157,6 +157,9 @@ export function usePostcodeMemory(): readonly GivenPostcode[] {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
 
+/** The store `usePostcodeMemory` reads, for a page that comes without this file's code and reads it once fetched. */
+export const postcodeStore: { subscribe: (notify: () => void) => () => void; read: () => readonly GivenPostcode[] } = { subscribe, read };
+
 /**
  * Keeps a postcode a lookup without an account was given, with the country sent with it (none for the carrier's
  * home), or the one `givenPostcodeCountry` knows it from; giving it again moves it to the front.

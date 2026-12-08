@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
 import { AndroidTestBanner } from '../components/AndroidTest';
-import { CarrierPickerSheet } from '../components/CarrierPickerSheet';
-import { useShopLinkReading } from '../components/shopLink/useShopLinkReading';
+import { useShopLinkReadingWith } from '../components/shopLink/shopLinkReading';
 import { Icon } from '../components/Icon';
 import { GuestSettings } from '../components/GuestSettings';
 import { PeekLockup } from '../components/PeekMark';
@@ -11,8 +10,6 @@ import { takeCarrierHandoff } from '../lib/carrierHandoff';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
 import { catalogCode } from '../lib/catalogCode';
-import { carrierChoiceSections, carrierChoiceTags, shapeCarrier, usedCarrierIds } from '../lib/carrierPicker';
-import { CARRIERS, carrierInfo, formatTrackingNumber, normalizeTrackingNumber } from '../lib/carriers';
 import { whenIdle } from '../lib/idle';
 import { focusClickedButton } from '../lib/modal';
 import { useTabTitle } from '../lib/tabTitle';
@@ -29,11 +26,10 @@ import { SAMPLE_COUNT, SampleLine, SampleText } from './landing/Sample';
 import { useLive, useReducedMotion } from './landing/useLive';
 import { useSampleLoop } from './landing/useSampleLoop';
 import { isParcelLinkId, sampleStory, startSample, type ParcelLinkView, type ParcelLookup } from './links';
+import { doorCode } from './lookup/doorCode';
 import { DoorIcon } from './lookup/DoorNote';
 import { DoorShopLink } from './lookup/DoorShopLink';
-import { LookupFeedback } from './lookup/LookupFeedback';
-import { countdown } from './lookup/machine';
-import { looksLikeNumber } from './lookup/reading';
+import { countdown } from './lookup/resting';
 import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
@@ -108,6 +104,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const screens = parcelCode.useCode(!firstVisit);
   // The buttons wait for the page to be live; what was typed into the field before that stays.
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
+  // What reads the field, the carrier catalog with it, is fetched once the page is live: until it is here the door
+  // stands as the server drew it, and Paste and Track wait.
+  const fetched = doorCode.useCode(true);
+  const works = ready ? fetched : undefined;
   // A parcel's page that hands its number back for its carrier to be chosen names its link, which the choice moves.
   const relinking = useRef<Relinking | null>(null);
   // The order whose number the field is for, from its card's Add tracking number, until the lookup answers.
@@ -115,7 +115,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const filling = orderId ? orders.find((order) => order.id === orderId) ?? null : null;
   const filled = useRef<string | null>(null);
   useEffect(() => { filled.current = filling?.id ?? null; });
-  const lookup = useLookup(useCallback(({ id, key, view }: ParcelLookup) =>
+  const lookup = useLookup(works, useCallback(({ id, key, view }: ParcelLookup) =>
     onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) }), [onTracked]), relinking,
   useCallback((id: string) => { if (filled.current) foldOrder(filled.current, id); }, []));
   const { state, found: surveyed, retryIn, send } = lookup;
@@ -129,6 +129,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const form = useRef<HTMLFormElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const pasting = useRef(false);
+  // How the field's text last came, for the lookup to read it so once what reads the field is here.
+  const came = useRef<'typing' | 'paste'>('typing');
+  // Enter pressed before then: the text is tracked once it is read.
+  const submitted = useRef(false);
   const [picking, setPicking] = useState(false);
   // Each carrier chosen, in the picker or by a parcel's page, leads to the field it asks for (below).
   const [led, setLed] = useState(0);
@@ -143,13 +147,13 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const touch = useCallback(() => setTouched(true), []);
   // A shop's tracking-page link names its parcel through the shop's platform, as in Add: the number it names goes in
   // the field as if pasted, with its carrier. One that names none yet says so, in place of "no tracking number".
-  const shopLink = useShopLinkReading(state.settled, Boolean(surveyed.match || surveyed.order) || surveyed.several.length > 0, undefined,
+  const shopLink = useShopLinkReadingWith(state.settled, Boolean(surveyed.match || surveyed.order) || surveyed.several.length > 0, undefined,
     (number, carrier) => {
       if (carrier) send({ type: 'hint', carrier });
       if (field.current) field.current.value = number;
       touch();
       send({ type: 'edit', text: number, via: 'paste' });
-    });
+    }, works?.shopLinkReader ?? null);
   const found = shopLink.applies && surveyed.nothing ? { ...surveyed, nothing: false } : surveyed;
   // Waiting for the shop is the account's: the link goes to the deliveries' Add, after signing in for a visitor.
   const waitForShop = () => {
@@ -168,7 +172,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     send({ type: 'edit', text: '', via: 'typing' });
     field.current?.focus();
   } : undefined;
-  const beat = useSampleLoop(SAMPLE_COUNT, ready && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
+  const beat = useSampleLoop(SAMPLE_COUNT, Boolean(works) && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
   // What reads numbers is fetched once the landing is idle, so a lookup does not wait for it; on a first visit, the
   // sample's story too, so Pip's box opens on it.
   useEffect(() => whenIdle(() => {
@@ -200,13 +204,16 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // a page over the door names the tab itself.
   useTabTitle(covered ? null : `${t('app.title')} — ${t('peek.title')} ${t('preview.landing.tagline')}`, `${t('app.title')} — ${t('app.tagline')}`);
 
-  // The field is the browser's own until the page is live: what was typed meanwhile is read once.
+  // The field is the browser's own until what reads it is here: what was typed meanwhile is read once, and tracked if
+  // Enter was pressed.
   useEffect(() => {
     const typed = field.current?.value;
-    if (!typed) return;
+    if (!works || !typed) return;
     touch();
-    send({ type: 'edit', text: typed, via: 'typing' });
-  }, [send, touch]);
+    send({ type: 'edit', text: typed, via: came.current });
+    if (submitted.current) send({ type: 'submit' });
+    submitted.current = false;
+  }, [works, send, touch]);
 
   // One line fits a number; the field grows for a pasted link or message.
   useLayoutEffect(() => {
@@ -219,6 +226,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   /** Puts a text in the field as if it had been pasted there. */
   const put = useCallback((text: string) => {
     if (field.current) field.current.value = text;
+    came.current = 'paste';
     touch();
     send({ type: 'edit', text, via: 'paste' });
   }, [send, touch]);
@@ -239,32 +247,32 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // carrier to be chosen: once the page has left the door, the number waits in the field with the picker open, or
   // with the carrier the page named chosen and its field ready.
   useEffect(() => {
-    if (account === 'checking' || covered) return;
+    if (account === 'checking' || covered || !works) return;
     const handed = takeCarrierHandoff();
     if (!handed) return;
     if (!handed.pick) {
       // The page's carrier is asked first about the number, and alone about one no carrier's shape takes.
-      if (handed.carrier && Object.hasOwn(CARRIERS, handed.carrier)) send({ type: 'hint', carrier: handed.carrier as CarrierId });
+      if (handed.carrier && Object.hasOwn(works.CARRIERS, handed.carrier)) send({ type: 'hint', carrier: handed.carrier as CarrierId });
       // eslint-disable-next-line react-hooks/set-state-in-effect -- session storage, which only the live page can read
       return put(handed.text);
     }
-    relinking.current = handed.link && isParcelLinkId(handed.link) ? { id: handed.link, number: normalizeTrackingNumber(handed.text) } : null;
+    relinking.current = handed.link && isParcelLinkId(handed.link) ? { id: handed.link, number: works.normalizeTrackingNumber(handed.text) } : null;
     if (field.current) field.current.value = handed.text;
     touch();
     send({ type: 'edit', text: handed.text, via: 'typing' });
     send({ type: 'pause', text: handed.text });
     send({ type: 'blur' });
-    if (handed.carrier && Object.hasOwn(CARRIERS, handed.carrier)) {
+    if (handed.carrier && Object.hasOwn(works.CARRIERS, handed.carrier)) {
       send({ type: 'choose', carrier: handed.carrier as CarrierId });
       setLed((count) => count + 1);
     } else setPicking(true);
-  }, [account, covered, put, send, touch]);
+  }, [account, covered, works, put, send, touch]);
 
   // Something shared to the installed app opens it here for a visitor: what came is put in the field as if pasted,
   // and a share that brought nothing says so where a failed paste does. Not while a saved sign-in is still being
   // restored: the account's deliveries, which take the share in their add sheet, may be the ones to open.
   useEffect(() => {
-    if (account === 'checking' || covered) return;
+    if (account === 'checking' || covered || !works) return;
     let active = true;
     void readSharedParcel().then((received) => {
       if (!active || !received) return;
@@ -278,7 +286,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
       }
     }).finally(() => { if (active) clearSharedParcelInput(); });
     return () => { active = false; };
-  }, [account, covered, put, send, touch]);
+  }, [account, covered, works, put, send, touch]);
 
   // Where going on stopped is where the visitor continues: the choice to make or the input to give.
   // Without either, the focus stays where it is; only a focus left nowhere is brought back.
@@ -322,6 +330,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   function track(event: FormEvent) {
     event.preventDefault();
     if (!ready) return;
+    if (!works) {
+      submitted.current = true;
+      return;
+    }
     const typed = field.current?.value ?? '';
     if (typed !== state.text) send({ type: 'edit', text: typed, via: 'typing' });
     send({ type: 'submit' });
@@ -337,9 +349,9 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
 
   const opening = state.job?.type === 'lookup';
   const busy = Boolean(state.job);
-  const carrier = carrierInfo(found.carrier, locale);
-  const named = Boolean(found.match) && found.source !== 'none' && found.carrier !== 'unknown' && found.carrier !== 'intl-post';
-  const number = found.match ? formatTrackingNumber(found.match.trackingNumber, found.carrier) : '';
+  const carrier = works?.carrierInfo(found.carrier, locale);
+  const named = Boolean(carrier && found.match) && found.source !== 'none' && found.carrier !== 'unknown' && found.carrier !== 'intl-post';
+  const number = found.match && works ? works.formatTrackingNumber(found.match.trackingNumber, found.carrier) : '';
   const choosingCarrier = Boolean(found.match) && !found.typo && !found.several.length && found.check.status === 'several';
   const note = Boolean(state.paste) || (state.trouble !== null && state.trouble.kind !== 'validation');
   // Pip keeps the plain moments company; a question or a note takes its place.
@@ -350,7 +362,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const label = waiting ? t('door.burst.retry', { time: countdown(retryIn) })
     : found.several.length ? t('door.several.track')
       : found.onDevice ? t('link.open')
-        : choosingCarrier && state.carrier !== 'auto' ? t('door.ambiguous.track', { carrier: carrier.name })
+        : choosingCarrier && carrier && state.carrier !== 'auto' ? t('door.ambiguous.track', { carrier: carrier.name })
           : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' ? t('app.tryAgain') : t(filling ? 'order.addNumber' : 'peek.track');
   // On a phone the button stands at the foot of the screen once there is something to track.
   const idle = !written || busy || found.need === 'number' || found.need === 'order' || found.need === 'code' || found.need === 'account';
@@ -360,7 +372,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // Pip hops when a carrier answers: the sample's, or the one that knows the number in the field.
   const answered = named ? `${found.carrier}:${found.normalized}` : beat.phase === 'found' ? `sample:${beat.index}` : '';
   const pointer = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches ? 'touch' : 'keys';
-  const tone = named ? {
+  const tone = named && carrier ? {
     ...carrierBrand(carrier).style,
     '--tone': 'light-dark(var(--carrier-ink-light), var(--carrier-ink-dark))',
     '--tone-surface': 'light-dark(var(--carrier-surface-light), var(--carrier-surface-dark))',
@@ -398,7 +410,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
               <div className="door-field" data-invalid={invalid || undefined}>
                 <label htmlFor="door-tracking" className="sr-only">{t('add.tracking')}</label>
                 <span className="door-field__input" hidden={opening}><textarea ref={field} id="door-tracking" rows={1} placeholder={t('add.trackingPlaceholder')}
-                  data-number={looksLikeNumber(state.text) || undefined} readOnly={busy}
+                  data-number={works?.looksLikeNumber(state.text) || undefined} readOnly={busy}
                   autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
                   aria-describedby={[filling && 'door-for-order', invalid && 'door-message'].filter(Boolean).join(' ') || undefined} aria-invalid={invalid ? true : undefined}
                   onFocus={touch}
@@ -409,7 +421,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                   }}
                   onInput={(event) => {
                     touch();
-                    send({ type: 'edit', text: event.currentTarget.value, via: pasting.current ? 'paste' : 'typing' });
+                    came.current = pasting.current ? 'paste' : 'typing';
+                    send({ type: 'edit', text: event.currentTarget.value, via: came.current });
                     pasting.current = false;
                   }}
                   onBlur={() => send({ type: 'blur' })}
@@ -420,13 +433,13 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                 </span>
                 {opening && <span className="door-field__number">{number}</span>}
                 {opening && <span className="door-field__check"><Icon name="check" /></span>}
-                {!written && canPaste && <button type="button" className="door-paste" disabled={!ready} data-press={beat.phase === 'paste' || undefined}
+                {!written && canPaste && <button type="button" className="door-paste" disabled={!works} data-press={beat.phase === 'paste' || undefined}
                   onClick={() => void paste()}><DoorIcon name="clipboard" />{t('add.paste')}</button>}
               </div>
               <div className="door-action" data-idle={idle || undefined} data-paste={pasteFirst || undefined}>
-                <button type="submit" className={`button ${waiting ? 'button--secondary' : 'button--primary'}`} disabled={!ready || busy || waiting}>{label}</button>
+                <button type="submit" className={`button ${waiting ? 'button--secondary' : 'button--primary'}`} disabled={!works || busy || waiting}>{label}</button>
                 {/* A phone's first visit has one button for both: it pastes, and what was pasted is tracked. It stands where Track will. */}
-                {pasteFirst && <button type="button" className="button button--primary door-action__paste" disabled={!ready} onClick={() => void paste()}>
+                {pasteFirst && <button type="button" className="button button--primary door-action__paste" disabled={!works} onClick={() => void paste()}>
                   <DoorIcon name="clipboard" />{t('landing.pasteAndTrack')}
                 </button>}
               </div>
@@ -434,13 +447,15 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             {/* The carrier's line has its place from the start, so neither a sample nor an answer moves what is below. */}
             <div className="door-says">
               {firstVisit && !written && <SampleLine beat={beat} />}
-              <LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor} onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} />
+              {/* An empty field's feedback is this empty box, which the server draws too. */}
+              {works ? <works.LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor}
+                onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} /> : <div className="door-feedback" />}
               {shopLink.applies && <DoorShopLink reading={shopLink.reading} signedIn={Boolean(mine)} onWait={waitForShop} />}
               <LookupVerification active={touched} />
             </div>
           </form>
           <p className="sr-only" role="status">{opening ? t('door.opening') : ''}</p>
-          {pip && <HeroPip label={named ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
+          {pip && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}
           {opening && <div className="door-skeleton" aria-hidden="true"><span /><span /><span /></div>}
@@ -453,24 +468,24 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     <LandingFooter />
     {unlock && signInWith && <UnlockSheet reason={unlock} methods={signInWith} before={() => rememberPendingAdd(state.text)}
       onClose={() => { clearPendingAdd(); setUnlock(null); }} />}
-    {picking && found.match && <CarrierPickerSheet
+    {picking && found.match && works && <works.CarrierPickerSheet
       selected={state.carrier}
       auto={{
         description: found.check.status === 'asking' ? t('add.checkingServices')
-          : found.check.status === 'found' ? t('add.recognized', { carrier: carrierInfo(found.check.carrier, locale).name })
-            : shapeCarrier(found.match) ? t('picker.auto.detected', { carrier: carrierInfo(found.match.carrier, locale).name })
+          : found.check.status === 'found' ? t('add.recognized', { carrier: works.carrierInfo(found.check.carrier, locale).name })
+            : works.shapeCarrier(found.match) ? t('picker.auto.detected', { carrier: works.carrierInfo(found.match.carrier, locale).name })
               : t('door.picker.auto'),
         recommended: true,
         busy: found.check.status === 'asking',
       }}
-      sections={carrierChoiceSections({
+      sections={works.carrierChoiceSections({
         detection: found.match,
         check: found.check,
         // The carriers of the parcels on this device stand in for "used before".
-        used: usedCarrierIds(recents.map((recent) => ({ carrier: recent.carrier, createdAt: recent.lastSeenAt })), (id) => carrierInfo(id).capabilities.selectable),
+        used: works.usedCarrierIds(recents.map((recent) => ({ carrier: recent.carrier, createdAt: recent.lastSeenAt })), (id) => works.carrierInfo(id).capabilities.selectable),
         t,
       })}
-      tags={carrierChoiceTags(found.check, t)}
+      tags={works.carrierChoiceTags(found.check, t)}
       onSelect={(choice) => {
         send({ type: 'choose', carrier: choice });
         setPicking(false);

@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, OWNER_KEY, pendingView } from '../../test/parcelLinks';
 import { forgetAllRecents } from '../recents';
+import * as works from './doorWorks';
 import { unanswered } from './machine';
 import { RECOGNISE_BEAT_MS, useLookup } from './useLookup';
 
@@ -26,7 +27,7 @@ describe('useLookup', () => {
   it('leaves no hand-over behind when taking the parcel closes the door', async () => {
     // The front door starts over under the parcel's page at once, in the hand-over itself.
     const onTracked = vi.fn(() => view.unmount());
-    const view = renderHook(() => useLookup(onTracked));
+    const view = renderHook(() => useLookup(works, onTracked));
     act(() => {
       view.result.current.send({ type: 'edit', text: '1234577899', via: 'typing' });
       view.result.current.send({ type: 'submit' });

@@ -20,6 +20,8 @@ import { authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClien
 import { isDemoBuild } from '../lib/buildMode';
 import { announcedMaintenance, deviceOnline, serverDown, unanswered, type MaintenanceNotice } from '../lib/maintenance';
 import { catalogCode, catalogReaders } from '../lib/catalogCode';
+import { ENTRY_HINT_ATTRIBUTE } from '../lib/entryHintConfig';
+import { laterCode } from '../lib/laterCode';
 import { pageLocale } from '../lib/locale';
 import { userErrorKey } from '../lib/userMessages';
 import type { CarrierId } from '../types';
@@ -348,13 +350,17 @@ export function createAccountShare(auth: ApiAuth): ParcelShareClient {
 }
 
 type DemoLinks = ReturnType<typeof import('./demoLinks').createDemoLinks>;
-let demoLinks: Promise<DemoLinks> | undefined;
-/** The demo's links, made once. Their code, which reads numbers with the catalog, comes with their first use. */
-function demo(): Promise<DemoLinks> {
-  return demoLinks ??= Promise.all([import('./demoLinks'), catalogCode.load()]).then(([{ createDemoLinks }]) => createDemoLinks(), (error: unknown) => {
-    demoLinks = undefined;
-    throw error;
-  });
+/**
+ * The demo's links, made once. Their code, which reads numbers with the catalog, comes with their first use; a browser
+ * with parcels on the device asks for it at once and comes alive with it, so its parcels are read as the page appears.
+ */
+export const demoLinksCode = laterCode<DemoLinks>(
+  () => Promise.all([import('./demoLinks'), catalogCode.load()]).then(([{ createDemoLinks }]) => createDemoLinks()),
+  () => isDemoBuild && document.documentElement.dataset[ENTRY_HINT_ATTRIBUTE] === 'device',
+);
+async function demo(): Promise<DemoLinks> {
+  await demoLinksCode.load();
+  return demoLinksCode.read()!;
 }
 
 /** This browser's demo, in a build without an API. */

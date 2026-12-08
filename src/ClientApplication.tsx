@@ -2,6 +2,7 @@
 
 import './cascade';
 import { startAnalytics } from './lib/analytics';
+import { catalogCode } from './lib/catalogCode';
 import { countEmailFollow } from './lib/emailFollow';
 import { countNotificationOpen } from './lib/notificationOpen';
 import { useEffect } from 'react';
@@ -22,6 +23,8 @@ import { ParcelIllustration } from './components/Icon';
 import { followAlertLanguage } from './peek/alerts';
 import { usePendingInvitation } from './lib/friendInvites';
 import { parcelCode } from './peek/parcelCode';
+import { doorCode } from './peek/lookup/doorCode';
+import { demoLinksCode } from './peek/links';
 import { PeekRoot } from './peek/PeekRoot';
 import { useSite } from './SiteContext';
 import { useLandingRoute, useParcelLinkRoute } from './peek/route';
@@ -53,9 +56,14 @@ export function ClientApplication({ movedTo, ...props }: ApplicationProps & {
 }
 
 function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialMessages }: ApplicationProps) {
-  // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand.
+  // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand:
+  // the parcels' screens, the door that reads their numbers, the carrier catalog they are read with and, in a build
+  // without an API, the demo's links that answer for them.
   accountCode.useEarly();
   parcelCode.useEarly();
+  doorCode.useEarly();
+  catalogCode.useEarly();
+  demoLinksCode.useEarly();
   const { legalPages } = useSite();
 
   useEffect(() => {

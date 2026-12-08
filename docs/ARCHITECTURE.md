@@ -943,7 +943,8 @@ landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.t
 The sign-in SDK comes with the page to a browser that holds a sign-in or returns from one,
 and to anyone else once the page is idle or a sign-in starts
 ([`AuthContext.tsx`](../src/auth/AuthContext.tsx)). A browser the script marked asks for
-what it will open on as its page loads, and comes alive with it. An address that opens on
+what it will open on as its page loads, and comes alive with it: for the device's own parcels, their
+screens, what reads their numbers, the catalog and, in a build without an API, the demo's answers. An address that opens on
 such a screen (`/demo`, `/invite`, `/p/<id>`, `/sample`) brings the code along. Every page
 of the app loads all the stylesheets, in one order ([`cascade.ts`](../src/cascade.ts)). A
 guide is drawn by the server alone, with the site's base styles and its own

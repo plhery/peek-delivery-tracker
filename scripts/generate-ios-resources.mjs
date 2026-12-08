@@ -92,6 +92,21 @@ const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS];
 const nameKey = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[^\p{L}0-9]/gu, '').replace(/(?![a-z])\p{Script=Latin}/gu, '');
 
+// The region names, their clocks and the brands' networks read with them, as Reading.json has them, when this Node
+// reads regions from the system's ICU (Homebrew's does). The scraper reads region names from Node's ICU at run time, and
+// the system's ICU names some otherwise than the one in Node's own builds, which CI and the server run, so only those
+// write them.
+function writtenRegionNames() {
+  if (!process.config.variables.icu_system) return undefined;
+  const written = fs.existsSync(path.join(resources, 'Reading.json'))
+    ? JSON.parse(fs.readFileSync(path.join(resources, 'Reading.json'), 'utf8')).carrierNames
+    : undefined;
+  if (!written?.countries) return undefined;
+  console.warn(`Kept Reading.json's region names: this Node reads them from the system's ICU ${process.versions.icu}.`);
+  const { brandNetworks, countries, regions, countryZones } = written;
+  return { brandNetworks, countries, regions, countryZones };
+}
+
 // The countries a carrier name can end with, as the scraper reads them (`countryQualified`): every region's English
 // name, and the short forms, by name key; the two-capital codes; and the clock of each country that keeps one.
 function carrierNameCountries() {
@@ -153,6 +168,15 @@ function carrierNames() {
     const carrier = carrierIdFromName(name);
     const own = ambiguous.includes(key) || named.get(key)?.size !== 1 ? undefined : [...named.get(key)][0];
     if (carrier && carrier !== own) aliases[key] = carrier;
+  }
+  const kept = writtenRegionNames();
+  if (kept) {
+    return {
+      brands: Object.fromEntries(Object.entries(brands).sort(([left], [right]) => left.localeCompare(right))),
+      ambiguous,
+      aliases: Object.fromEntries(Object.entries(aliases).sort(([left], [right]) => left.localeCompare(right))),
+      ...kept,
+    };
   }
   const { countries, regions, countryZones } = carrierNameCountries();
   // A brand named bare or as a group with a country after it stands for the brand's one network there that keeps the

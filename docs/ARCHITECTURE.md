@@ -529,7 +529,7 @@ Key server modules:
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding is dropped before the
     reading. It reads at most 16,000 characters, with patterns that stay linear on any
-    input, so no email holds the server up. Each is added as the Add sheet adds it, with the same daily allowance and
+    input, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name, without trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop"), and without the team word a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"). A sender without a name, or with its

@@ -56,6 +56,13 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
       expect(read(text), text).toEqual([]);
   });
 
+  it('reads every row of a business\'s pasted status table, a dozen parcels', () => {
+    const numbers = ['508217394619', '508263917428', '508291746359', '508235061975', '508274190834', '508219683049',
+      '508248372914', '508230594782', '508261847208', '508287320655', '508252016491', '508296475308'];
+    const row = (number: string) => `1234567\nIN12345678 / LE12345678\nGLS\n${number}\nExample Shop BV\nAlex Example\n*\n1000 Sampletown\n10.49\n`;
+    expect(read(`Referentie\nVolgnummer\nPakketdienst\n${numbers.map(row).join('')}`).map((line) => line.split(' ')[0])).toEqual(numbers);
+  });
+
   it('reads a label and its number set in bold or italics, as a forwarded email\'s plain text marks them', () => {
     for (const text of ['*Sendungsnummer*: 1234567899', '*Sendungsnummer:* 1234567899', '**Tracking number:** 1234567899',
       '_Numéro de suivi_ : 1234567899', 'Sendungsnummer: *1234567899*', '*Sendungsnummer*\n\n1234567899', '*Sendungsnummer:*\n*1234567899*']) {

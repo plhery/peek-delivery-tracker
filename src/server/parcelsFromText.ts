@@ -26,8 +26,11 @@ import { routingState } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
 import { newPackageValues } from './validation';
 
-/** The most numbers one text adds: an email or a message names a few parcels, never a list of them. */
-export const MOST_NUMBERS_PER_TEXT = 10;
+/**
+ * The most numbers one text adds: an email names a few parcels, and a business's pasted status table a day's dozen
+ * or so. The account's daily allowance and parcel limit still bound what is added.
+ */
+export const MOST_NUMBERS_PER_TEXT = 20;
 /**
  * The most of a text that is read, in UTF-16 units: far more than a shipping email's words, and a bound on the
  * reading's time, which grows faster than the text.

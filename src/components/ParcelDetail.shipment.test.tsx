@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ParcelDetail } from './ParcelDetail';
@@ -638,7 +638,8 @@ describe('shipment details', () => {
     const view = render(page({}));
     const link = await screen.findByRole('link', { name: 'What DHL’s statuses mean' });
     expect(link).toHaveAttribute('href', '/carriers/dhl#statuses');
-    expect(shown()).toBe(1);
+    // The link comes with the carriers' pages, fetched, and is counted by the effect after it shows: wait for that, once.
+    await waitFor(() => expect(shown()).toBe(1));
     view.rerender(page({ label: 'Books again' }));
     expect(shown()).toBe(1);
     view.rerender(page({ id: 'other' }));

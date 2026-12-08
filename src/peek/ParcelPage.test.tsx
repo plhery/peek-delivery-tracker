@@ -91,8 +91,8 @@ describe('ParcelPage', () => {
     expect(screen.getByRole('link', { name: 'Open the DHL website' })).toHaveAttribute('href', expect.stringContaining('1234567899'));
     // Beside it, what its statuses mean: the status section of the carrier's page.
     expect(await screen.findByRole('link', { name: 'What DHL’s statuses mean' })).toHaveAttribute('href', '/carriers/dhl#statuses');
-    // Counted once as it shows for the parcel.
-    expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-statuses-shown')).toHaveLength(1);
+    // Counted once as it shows for the parcel, by the effect after it shows.
+    await waitFor(() => expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-statuses-shown')).toHaveLength(1));
     counted.mockRestore();
     expect(screen.getByText('Scan 2')).toBeVisible();
     // Pip wears the carrier's label, is hidden from assistive tech, and keeps the name the browser moves it by.

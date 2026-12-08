@@ -67384,6 +67384,32 @@
     ]
   },
   {
+    "input": "62479917583",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "dhl-ecommerce-pl",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl",
+      "speedy"
+    ],
+    "asked": [
+      "dhl-ecommerce-pl",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "62581495666",
     "carrier": "unknown",
     "confidence": "low",
@@ -67868,6 +67894,37 @@
     ]
   },
   {
+    "input": "63531017675",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "speedy",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "blue-dart",
+      "japan-post",
+      "aramex",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "preferred": [
+      "speedy"
+    ],
+    "asked": [
+      "speedy",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "6356523471",
     "carrier": "unknown",
     "confidence": "low",
@@ -67894,6 +67951,34 @@
       "acs-courier",
       "geniki-taxydromiki",
       "packeta"
+    ]
+  },
+  {
+    "input": "63593940724",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "speedy",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "preferred": [
+      "speedy"
+    ],
+    "asked": [
+      "speedy",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -108335,6 +108420,21 @@
     ]
   },
   {
+    "input": "JJD0002219970212234",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "dhl"
+    ],
+    "preferred": [
+      "inpost"
+    ],
+    "asked": [
+      "inpost"
+    ]
+  },
+  {
     "input": "JJD0002233564270287",
     "carrier": "unknown",
     "confidence": "low",
@@ -108351,6 +108451,21 @@
   },
   {
     "input": "JJD0002234751512367",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "dhl"
+    ],
+    "preferred": [
+      "inpost"
+    ],
+    "asked": [
+      "inpost"
+    ]
+  },
+  {
+    "input": "JJD0002235165767540",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

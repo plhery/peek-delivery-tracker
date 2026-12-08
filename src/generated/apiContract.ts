@@ -50620,7 +50620,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Athens",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "dpd-gr"
     },
     "trackingUrlTemplate": "https://services.dpd.gr/tracking/?shipmentNumber={trackingNumber}&language=en",
     "linkRules": [

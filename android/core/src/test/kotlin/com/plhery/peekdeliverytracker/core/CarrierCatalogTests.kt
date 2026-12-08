@@ -2849,6 +2849,40 @@ class CarrierCatalogTests {
         }
     }
 
+    /** A firm's own number in Amazon's shape, printed with one more digit after a hyphen, as the scraper's parser reads it. */
+    @Test
+    fun noCountryCodeAndTenDigitsThatAHyphenAndADigitContinueAreRead() {
+        for (text in listOf("Acme GmbH · DE0123456789-1", "Acme GmbH\nDE0123456789-1\nwww.example.com", "ID DE 01234 56789-1")) {
+            assertNotEquals(text, CarrierId.AmazonLogistics, catalog.parse(text).carrier)
+        }
+        // The same number printed whole elsewhere is read, and so is one a spaced dash or a word follows.
+        assertEquals("DE0123456789", catalog.parse("Acme GmbH DE0123456789-1\nTracking: DE0123456789").trackingNumber)
+        assertEquals("DE0123456789", catalog.parse("Your parcel DE0123456789 - 1 item").trackingNumber)
+        assertEquals("DE0123456789", catalog.parse("Your parcel DE0123456789-Amazon").trackingNumber)
+    }
+
+    /** A shop's click-tracking token holds runs in mixed letter cases: none is a number, as the scraper's parser reads a link. */
+    @Test
+    fun noRunMixingLetterCasesIsTakenOutOfALink() {
+        // Synthetic: SpeedPAK's shape, E, then E, S or X, 13 digits and 13 letters or digits, its letters' case mixed.
+        val run = "Es1012345678901Ab1234567890c"
+        val number = run.uppercase()
+        assertEquals(CarrierId.Speedpak, catalog.detect(run).carrier)
+        for (link in listOf(
+            "https://click.example.test/x/ab1-cd2-ef3/Kq3_zRt8Lm2Vx9Wb4Np7Ys1~~/AbCdEfG~/Hx7Qa9Rt-$run-a12Bc",
+            "https://click.example.test/x/ab1-cd2-ef3/Kq3_zRt8Lm2Vx9Wb4Np7Ys1~~/AbCdEfG~/$run/x",
+        )) {
+            assertEquals(link, "", catalog.parse(link).trackingNumber)
+            assertEquals(link, "", catalog.parse("Your order is ready for pickup. $link Thank you.").trackingNumber)
+        }
+        // Typed alone it is still the visitor's number, and a link printing a number in one case still gives it.
+        assertEquals(CarrierId.Speedpak, catalog.parse(run).carrier)
+        val shop = catalog.parse("https://shop.example/track/$number")
+        assertEquals(listOf(number, CarrierId.Speedpak, TrackingInputMatch.Source.Link), listOf(shop.trackingNumber, shop.carrier, shop.source))
+        val ups = catalog.parse("https://shop.example/orders/1z999aa10123456784")
+        assertEquals(listOf(CarrierId.Ups, TrackingInputMatch.Source.Link), listOf(ups.carrier, ups.source))
+    }
+
     /** The shared engine's patterns and separators are JavaScript's. */
     @Test
     fun patternsAndSeparatorsReadAsInTheSharedEngine() {

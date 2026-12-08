@@ -726,6 +726,8 @@ class CarrierCatalog private constructor(
     }
 
     private fun parseTrimmed(input: String): TrackingInputMatch {
+        // Runs a link held in mixed letter cases, which the text read after the links skips too.
+        val setAside = mutableSetOf<String>()
         for (pasted in matchesIn(input, linkPattern, caseInsensitive = true)) {
             val cleaned = pasted.trimmingScalars { isWhitespaceOrNewline(it) || it in linkPunctuation }
             val components = UrlComponents.parse(cleaned) ?: continue
@@ -791,13 +793,13 @@ class CarrierCatalog private constructor(
                 }
             }
             val decoded = cleaned.removingPercentEncoding() ?: cleaned
-            recognizedNumber(decoded)?.let { return makeMatch(it, TrackingInputMatch.Source.Link) }
+            recognizedNumber(decoded, link = true, setAside = setAside)?.let { return makeMatch(it, TrackingInputMatch.Source.Link) }
         }
 
         // No part of a shop's order number is read as a tracking number, nor a link's percent escape: a link whose
         // decoded text named nothing is read here as it was pasted, where "%3D" before nine digits fits WeDo's shape.
         val prose = withoutOrders(blanking(percentEscape, input, caseInsensitive = true))
-        recognizedNumber(prose)?.let { recognized ->
+        recognizedNumber(prose, setAside = setAside)?.let { recognized ->
             return makeMatch(recognized, if (input == recognized) TrackingInputMatch.Source.Number else TrackingInputMatch.Source.Text)
         }
 
@@ -1021,17 +1023,29 @@ class CarrierCatalog private constructor(
     }
 
     /**
-     * The first candidate in the text that one carrier claims with certainty. A candidate holds a digit: some
-     * shapes also fit a word, and a word of a message or a link is no number. A tax number is skipped where its
-     * label stands, as the scraper's parser skips it (`followsTaxLabel`).
+     * The first candidate in the text that one carrier claims with certainty, as the scraper's parser reads it
+     * (`recognizedNumberInScan`). A candidate holds a digit: some shapes also fit a word, and a word of a message or a
+     * link is no number. A tax number is skipped where its label stands (`followsTaxLabel`), and so is Amazon's shape
+     * that a hyphen and a digit continue, as a firm's own number in an email's footer: "DE0123456789-1". Read out of a
+     * link, a run mixing letter cases is a piece of a longer token, as a shop's click-tracking links hold: it is set
+     * aside, and a later reading of the same text skips it too.
      */
-    private fun recognizedNumber(text: String): String? {
+    private fun recognizedNumber(text: String, link: Boolean = false, setAside: MutableSet<String>): String? {
         for (shape in candidatePatterns) {
             for (hit in hits(text, shape.pattern, shape.caseInsensitive)) {
                 val candidate = hit.text
                 if (!matches(candidate, "[0-9]")) continue
                 val number = candidate.trimmingWhitespaces()
-                if (followsTaxLabel(text, hit.start + candidate.indexOf(number))) continue
+                val start = hit.start + candidate.indexOf(number)
+                if (followsTaxLabel(text, start)) continue
+                val end = start + number.length
+                if (text.getOrNull(end) == '-' && text.getOrNull(end + 1) in '0'..'9' && isAmazonTrackingNumber(number)) continue
+                val key = number.uppercase()
+                if (key in setAside) continue
+                if (link && number.any { it in 'a'..'z' } && number.any { it in 'A'..'Z' }) {
+                    setAside += key
+                    continue
+                }
                 if (detect(candidate).confidence == CarrierMatch.Confidence.High) return number
             }
         }

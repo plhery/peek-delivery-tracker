@@ -1288,6 +1288,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     private func parseTrimmed(_ input: String) -> TrackingInputMatch {
+        // Runs a link held in mixed letter cases, which the text read after the links skips too.
+        var setAside = Set<String>()
         for pasted in Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) {
             let cleaned = pasted
                 .trimmingCharacters(
@@ -1359,7 +1361,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 }
             }
             let decoded = cleaned.removingPercentEncoding ?? cleaned
-            if let recognized = recognizedNumber(in: decoded) {
+            if let recognized = recognizedNumber(in: decoded, link: true, setAside: &setAside) {
                 return makeMatch(recognized, source: .link)
             }
         }
@@ -1367,7 +1369,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         // No part of a shop's order number is read as a tracking number, nor a link's percent escape: a link whose
         // decoded text named nothing is read here as it was pasted, where "%3D" before nine digits fits WeDo's shape.
         let prose = Self.withoutOrders(Self.blanking(Self.percentEscapePattern, in: input, caseInsensitive: true))
-        if let recognized = recognizedNumber(in: prose) {
+        if let recognized = recognizedNumber(in: prose, setAside: &setAside) {
             return makeMatch(recognized, source: input == recognized ? .number : .text)
         }
 
@@ -1621,17 +1623,31 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }.sorted { left, _ in left.role == .active }
     }
 
-    /// The first candidate in the text that one carrier claims with certainty. A candidate holds a digit:
-    /// some shapes also fit a word, and a word of a message or a link is no number. A tax number is skipped where
-    /// its label stands, as the scraper's parser skips it (`followsTaxLabel`).
-    private func recognizedNumber(in text: String) -> String? {
+    /// The first candidate in the text that one carrier claims with certainty, as the scraper's parser reads it
+    /// (`recognizedNumberInScan`). A candidate holds a digit: some shapes also fit a word, and a word of a message or a
+    /// link is no number. A tax number is skipped where its label stands (`followsTaxLabel`), and so is Amazon's shape
+    /// that a hyphen and a digit continue, as a firm's own number in an email's footer: "DE0123456789-1". Read out of a
+    /// link, a run mixing letter cases is a piece of a longer token, as a shop's click-tracking links hold: it is set
+    /// aside, and a later reading of the same text skips it too.
+    private func recognizedNumber(in text: String, link: Bool = false, setAside: inout Set<String>) -> String? {
+        let units = text as NSString
         for shape in Self.candidatePatterns {
             for hit in Self.hits(in: text, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
                 let candidate = hit.text
                 guard Self.matches(candidate, pattern: "[0-9]") else { continue }
                 let number = candidate.trimmingCharacters(in: .whitespaces)
                 let offset = (candidate as NSString).range(of: number).location
-                if Self.followsTaxLabel(text, at: hit.range.location + (offset == NSNotFound ? 0 : offset)) { continue }
+                let start = hit.range.location + (offset == NSNotFound ? 0 : offset)
+                if Self.followsTaxLabel(text, at: start) { continue }
+                let end = start + (number as NSString).length
+                if end + 1 < units.length, units.character(at: end) == 45, (48...57).contains(units.character(at: end + 1)),
+                   isAmazonTrackingNumber(number) { continue }
+                let key = number.uppercased()
+                if setAside.contains(key) { continue }
+                if link, number.contains(where: { ("a"..."z").contains($0) }), number.contains(where: { ("A"..."Z").contains($0) }) {
+                    setAside.insert(key)
+                    continue
+                }
                 if detect(candidate).confidence == .high { return number }
             }
         }

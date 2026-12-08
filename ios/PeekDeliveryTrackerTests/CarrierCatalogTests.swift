@@ -3020,6 +3020,39 @@ extension CarrierCatalogTests {
         XCTAssertEqual(listed("Example Bank: BE68 5390 0754 70341\nRR123456785CH"), ["BE6853900754", "RR123456785CH"])
     }
 
+    /// A firm's own number in Amazon's shape, printed with one more digit after a hyphen, as the scraper's parser reads it.
+    func testNoCountryCodeAndTenDigitsThatAHyphenAndADigitContinueAreRead() {
+        for text in ["Acme GmbH · DE0123456789-1", "Acme GmbH\nDE0123456789-1\nwww.example.com", "ID DE 01234 56789-1"] {
+            XCTAssertNotEqual(catalog.parse(text).carrier, .amazonLogistics, text)
+        }
+        // The same number printed whole elsewhere is read, and so is one a spaced dash or a word follows.
+        XCTAssertEqual(catalog.parse("Acme GmbH DE0123456789-1\nTracking: DE0123456789").trackingNumber, "DE0123456789")
+        XCTAssertEqual(catalog.parse("Your parcel DE0123456789 - 1 item").trackingNumber, "DE0123456789")
+        XCTAssertEqual(catalog.parse("Your parcel DE0123456789-Amazon").trackingNumber, "DE0123456789")
+    }
+
+    /// A shop's click-tracking token holds runs in mixed letter cases: none is a number, as the scraper's parser reads a link.
+    func testNoRunMixingLetterCasesIsTakenOutOfALink() {
+        // Synthetic: SpeedPAK's shape, E, then E, S or X, 13 digits and 13 letters or digits, its letters' case mixed.
+        let run = "Es1012345678901Ab1234567890c"
+        let number = run.uppercased()
+        XCTAssertEqual(catalog.detect(run).carrier, .speedpak)
+        for link in ["https://click.example.test/x/ab1-cd2-ef3/Kq3_zRt8Lm2Vx9Wb4Np7Ys1~~/AbCdEfG~/Hx7Qa9Rt-\(run)-a12Bc",
+                     "https://click.example.test/x/ab1-cd2-ef3/Kq3_zRt8Lm2Vx9Wb4Np7Ys1~~/AbCdEfG~/\(run)/x"] {
+            XCTAssertEqual(catalog.parse(link).trackingNumber, "", link)
+            XCTAssertEqual(catalog.parse("Your order is ready for pickup. \(link) Thank you.").trackingNumber, "", link)
+        }
+        // Typed alone it is still the visitor's number, and a link printing a number in one case still gives it.
+        XCTAssertEqual(catalog.parse(run).carrier, .speedpak)
+        let shop = catalog.parse("https://shop.example/track/\(number)")
+        XCTAssertEqual(shop.trackingNumber, number)
+        XCTAssertEqual(shop.carrier, .speedpak)
+        XCTAssertEqual(shop.source, .link)
+        let ups = catalog.parse("https://shop.example/orders/1z999aa10123456784")
+        XCTAssertEqual(ups.carrier, .ups)
+        XCTAssertEqual(ups.source, .link)
+    }
+
     /// The shared engine's patterns and separators are JavaScript's.
     func testPatternsAndSeparatorsReadAsInTheSharedEngine() {
         XCTAssertEqual(CarrierCatalog.normalize("\u{FEFF}ab 12.3-4\u{3000}5\u{0B}"), "AB12345")

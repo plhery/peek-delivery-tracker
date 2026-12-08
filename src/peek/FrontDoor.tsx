@@ -26,7 +26,7 @@ import { SAMPLE_COUNT, SampleLine, SampleText } from './landing/Sample';
 import { useLive, useReducedMotion } from './landing/useLive';
 import { useSampleLoop } from './landing/useSampleLoop';
 import { isParcelLinkId, sampleStory, startSample, type ParcelLinkView, type ParcelLookup } from './links';
-import { doorCode } from './lookup/doorCode';
+import { afterDoor, DOOR_FIELD_ID, doorCode } from './lookup/doorCode';
 import { DoorIcon } from './lookup/DoorNote';
 import { DoorShopLink } from './lookup/DoorShopLink';
 import { countdown } from './lookup/resting';
@@ -174,10 +174,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   } : undefined;
   const beat = useSampleLoop(SAMPLE_COUNT, Boolean(works) && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
   // What reads numbers is fetched once the landing is idle, so a lookup does not wait for it; on a first visit, the
-  // sample's story too, so Pip's box opens on it.
+  // sample's story too, so Pip's box opens on it. Both after the door's own code.
   useEffect(() => whenIdle(() => {
-    void catalogCode.load().catch(() => undefined);
-    if (firstVisit) void sampleStory().catch(() => undefined);
+    void afterDoor(catalogCode.load).catch(() => undefined);
+    if (firstVisit) void afterDoor(sampleStory).catch(() => undefined);
   }), [firstVisit]);
 
   // While a saved sign-in is still being looked for, or a parcel's page lies over the door, nobody is looking at it.
@@ -408,8 +408,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             </p>}
             <div className="door-entry">
               <div className="door-field" data-invalid={invalid || undefined}>
-                <label htmlFor="door-tracking" className="sr-only">{t('add.tracking')}</label>
-                <span className="door-field__input" hidden={opening}><textarea ref={field} id="door-tracking" rows={1} placeholder={t('add.trackingPlaceholder')}
+                <label htmlFor={DOOR_FIELD_ID} className="sr-only">{t('add.tracking')}</label>
+                <span className="door-field__input" hidden={opening}><textarea ref={field} id={DOOR_FIELD_ID} rows={1} placeholder={t('add.trackingPlaceholder')}
                   data-number={works?.looksLikeNumber(state.text) || undefined} readOnly={busy}
                   autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
                   aria-describedby={[filling && 'door-for-order', invalid && 'door-message'].filter(Boolean).join(' ') || undefined} aria-invalid={invalid ? true : undefined}

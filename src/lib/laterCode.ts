@@ -33,6 +33,8 @@ export interface LaterCode<Code> {
   load(): Promise<void>;
   /** The code, once it is here. */
   read(): Code | undefined;
+  /** Settles once a fetch asked for so far is over, whether it brought the code or not; at once when none was asked for. */
+  settled(): Promise<void>;
   /**
    * The code, once it is here; fetched when `wanted`. A fetch that fails is
    * tried again, and when the browser comes back online; when it keeps
@@ -84,6 +86,7 @@ export function laterCode<Code>(fetchCode: () => Promise<Code>, expected: () => 
     provide,
     load,
     read,
+    settled: () => (loading ?? Promise.resolve()).then(() => undefined, () => undefined),
     useCode(wanted, giveUp = reloadForScreens) {
       const loaded = useSyncExternalStore(subscribe, read, read);
       useEffect(() => {

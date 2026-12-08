@@ -934,9 +934,11 @@ show ([`accountCode.ts`](../src/accountCode.ts)); the parcel page and the list o
 device's parcels once the landing is live ([`parcelCode.ts`](../src/peek/parcelCode.ts)).
 Nor does the landing come with the carrier catalog. Its sections name their carriers from a
 short list of their own ([`generate-landing-carriers.mjs`](../scripts/generate-landing-carriers.mjs)).
-What reads the field is fetched once the page is live ([`doorCode.ts`](../src/peek/lookup/doorCode.ts)):
-until it is here, Paste and Track wait, and what is typed stays in the field, to be read
-when it comes, and tracked then if Enter was pressed. A test keeps the catalog out of the
+What reads the field is fetched as soon as the page's own code runs, without holding the
+page back ([`doorCode.ts`](../src/peek/lookup/doorCode.ts)); what the landing fetches as it
+comes alive (the parcel page's code, the sample, its pictures) waits for it, so the two never
+share a slow connection. Until it is here, Paste and Track wait, and what is typed stays in
+the field, to be read when it comes, and tracked then if Enter was pressed. A test keeps the catalog out of the
 landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.ts)).
 The sign-in SDK comes with the page to a browser that holds a sign-in or returns from one,
 and to anyone else once the page is idle or a sign-in starts

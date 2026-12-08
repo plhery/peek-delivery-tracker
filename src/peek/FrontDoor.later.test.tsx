@@ -14,14 +14,17 @@ const fetching = vi.hoisted(() => {
   const arrived = new Promise<void>((resolve) => { arrive = resolve; });
   return { arrive: () => arrive(), arrived, asked: 0 };
 });
-vi.mock('./lookup/doorCode', async () => {
+vi.mock('./lookup/doorCode', async (original) => {
   const { laterCode } = await import('../lib/laterCode');
+  const doorCode = laterCode(async () => {
+    fetching.asked += 1;
+    await fetching.arrived;
+    return import('./lookup/doorWorks');
+  }, () => false);
   return {
-    doorCode: laterCode(async () => {
-      fetching.asked += 1;
-      await fetching.arrived;
-      return import('./lookup/doorWorks');
-    }, () => false),
+    ...await original<typeof import('./lookup/doorCode')>(),
+    doorCode,
+    afterDoor: <T,>(load: () => Promise<T>) => doorCode.settled().then(load),
   };
 });
 const mocks = vi.hoisted(() => ({ lookup: vi.fn(), detect: vi.fn() }));

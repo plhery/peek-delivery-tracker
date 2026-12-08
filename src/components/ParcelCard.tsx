@@ -23,6 +23,8 @@ import { searchRanges } from '../lib/searchMatch';
 import { NoteMatch, SearchMarked, useListSearch, useNoteMatch } from './SearchMark';
 import { peekAiCardWords } from '../lib/peekAi';
 import { PeekAiPhrase, useParcelPeekAi } from './PeekAi';
+import { useLastScanLocation } from './LastScanLocation';
+import { trackAction } from '../lib/analytics';
 
 export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regular', arrived = false, footer }: {
   parcel: ParcelWithEvents;
@@ -48,6 +50,9 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const expectedDay = expectedDelivery && (labelCarrier ? t('parcel.carrierSaysDay', { carrier: labelCarrier, date: expectedDelivery })
     : t('parcel.expectedDay', { date: expectedDelivery }));
   const statusLabel = parcelStatusLabel(parcel, t, locale);
+  const lastScan = useLastScanLocation(parcel.events);
+  const scanShown = Boolean(lastScan);
+  useEffect(() => { if (scanShown) trackAction('parcel-last-scan-shown'); }, [scanShown]);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   // The date in full on hovering it, on a desktop.
   const dateTitle = useDateTitle();
@@ -127,7 +132,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
 
   // New since the parcel was last opened: a dot before the status line, which a screen reader hears first.
   const marked = useMarkNewUpdates() && hasNewUpdate(parcel);
-  const described = [statusAria, peekAiWords && t('peekAi.says', { words: peekAiWords }), flag, deliveryLabel].filter(Boolean).join('. ');
+  const described = [statusAria, peekAiWords && t('peekAi.says', { words: peekAiWords }), flag, deliveryLabel, lastScan].filter(Boolean).join('. ');
   const placedLabel = hero && !arrived ? `${t('app.nextUp')}: ${described}` : described;
   const label = marked ? `${t('parcel.newUpdate')}. ${placedLabel}` : placedLabel;
   // Always there, so it fades and the words slide back as it clears.
@@ -168,6 +173,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
           {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{statusLabel}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}</span>}
           {flagChip}
         </>}
+        {lastScan && <span className="parcel-card__sender parcel-card__last-scan"><Icon name="location" />{lastScan}</span>}
       </button>
     </div>
     {footer}

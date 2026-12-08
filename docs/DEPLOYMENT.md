@@ -828,3 +828,7 @@ Set `INSTANCE_ADMIN_IDS` to the comma-separated UUIDs of administrator accounts 
 Mount a private persistent directory at `/config` (e.g. `-v /path/to/peek-config:/config`), writable by the app's UID/GID 10001. Keep this directory outside the web root. The file is created on the first save; back it up with the instance. This file-backed implementation is for a single app container, not multiple concurrent writers.
 
 The public feature endpoint exposes only presentation booleans. The administration endpoint validates the signed-in account against the server allowlist before reading or saving state.
+
+Sign in with an authorised account and open Settings → Administration. Last known scan location and Scan date and time default off and apply to all web/PWA delivery cards. The timestamp belongs to the scan with the last known location, not a newer scan lacking a location. The administrator's open page updates after a successful save; other open pages read the flags on focus or within a minute while visible. The container does not need to restart to change flags. Native apps are unchanged.
+
+Optional analytics count displays and feature-setting changes without scan contents.

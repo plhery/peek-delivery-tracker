@@ -6037,13 +6037,13 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{14}$",
         "confidence": "low",
-        "servedCountriesOnly": true
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^\\d{14}[0-9A-Z]$",
         "confidence": "low",
         "checksum": "dpd",
-        "servedCountriesOnly": true
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://track.dpd.co.uk/",
@@ -7828,7 +7828,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^\\d{10}$",
         "confidence": "low",
         "rawPattern": "^\\d{10}$",
-        "checksum": "mod7"
+        "checksum": "mod7",
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://taxydromiki.com/track/",
@@ -25374,12 +25375,14 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{14}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^\\d{14}[0-9A-Z]$",
         "confidence": "low",
-        "checksum": "dpd"
+        "checksum": "dpd",
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://tracking.dpd.pt/pt",

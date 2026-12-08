@@ -12835,7 +12835,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^S\\d{5,9}[A-Z][A-Z0-9]{1,14}\\d{9,10}$",
+        "pattern": "^S\\d{5,9}[A-Z](?:[A-Z0-9]{0,13}[A-Z])?\\d{9,13}$",
         "confidence": "high"
       }
     ],
@@ -17603,7 +17603,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^BUFZA(?:\\d{10}|\\d[A-Z]{2}\\d{5}[A-Z]{2})YQ$",
+        "pattern": "^BUFZA(?:\\d{10}|\\d[A-Z]{2}\\d{5}[A-Z][A-Z\\d])YQ$",
         "confidence": "high"
       }
     ],
@@ -22366,7 +22366,8 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/(?:trajectoryQuery|mobile/expressTracking)/?$",
         "params": [
           "waybillNo"
-        ]
+        ],
+        "ownNumbersOnly": true
       }
     ],
     "detectionRules": [
@@ -84946,7 +84947,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://karibuparcels.com/#tracking"
+    "trackingSearchUrl": "https://pudo.express/#tracking",
+    "aliases": [
+      "PUDO Express"
+    ]
   },
   "kco-logistics": {
     "displayName": "KCO Logistics",
@@ -120075,7 +120079,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "cxc-express"
     },
-    "trackingUrlTemplate": "https://cxc.hk/track?code={trackingNumber}",
+    "trackingUrlTemplate": "https://cxc.com.hk/track?code={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -120089,8 +120093,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://cxc.hk/track",
-    "helpUrl": "https://cxc.hk/"
+    "trackingSearchUrl": "https://cxc.com.hk/track",
+    "helpUrl": "https://cxc.com.hk/"
   },
   "dezhengtong": {
     "displayName": "Dezhengtong Supply Chain",

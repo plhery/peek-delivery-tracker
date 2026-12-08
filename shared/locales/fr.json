@@ -1825,5 +1825,5 @@
   "admin.lastScanLocation": "Dernier lieu de scan connu",
   "admin.lastScanTime": "Date et heure du scan",
   "admin.saveFailed": "Impossible d’enregistrer les réglages. Réessaie.",
-  "parcel.lastScanLocation": "Dernier scan : {{location}}"
+  "parcel.lastScanLocation": "Dernier scan : {{location}}"
 }

@@ -18,6 +18,7 @@ const style = 'body { color: black; }\n'.repeat(200);
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Permissions-Policy', value: 'camera=(), usb=()' },
+  { key: 'Content-Security-Policy', value: "default-src 'self'; connect-src 'self' https://u.example.com" },
 ];
 
 /**
@@ -32,10 +33,10 @@ async function standalone(t, { manifests = true, archive } = {}) {
   const chunks = join(root, '.next/static/chunks');
   await mkdir(chunks, { recursive: true });
   await mkdir(join(root, '.next/server'), { recursive: true });
-  for (const name of ['app.js', 'conditional.js', 'proxied.js', 'moved.js']) await writeFile(join(chunks, name), script);
+  for (const name of ['app.js', 'conditional.js', 'proxied.js', 'moved.js', 'named.js']) await writeFile(join(chunks, name), script);
   await writeFile(join(chunks, 'app.css'), style);
   await writeFile(join(chunks, 'font.woff2'), 'font');
-  assert.equal(await precompress(join(root, '.next/static')), 5);
+  assert.equal(await precompress(join(root, '.next/static')), 6);
   await writeFile(join(chunks, 'late.js'), script);
   if (manifests) {
     await writeFile(join(root, '.next/routes-manifest.json'), JSON.stringify({
@@ -54,6 +55,11 @@ async function standalone(t, { manifests = true, archive } = {}) {
           regex: '^/_next/static/chunks/conditional\\.js(?:/)?$',
           has: [{ type: 'header', key: 'x-variant' }],
           headers: [{ key: 'X-Variant', value: 'yes' }],
+        },
+        {
+          source: '/_next/static/chunks/:file(named\\.js)',
+          regex: '^/_next/static/chunks/(named\\.js)(?:/)?$',
+          headers: [{ key: 'Link', value: '</_next/static/chunks/:file>; rel=preload' }],
         },
       ],
       onMatchHeaders: [],
@@ -115,6 +121,7 @@ test('scripts and stylesheets go out compressed with Brotli, with the headers Ne
   assert.equal(scriptAnswer.headers.vary, 'Accept-Encoding');
   assert.equal(scriptAnswer.headers['x-content-type-options'], 'nosniff');
   assert.equal(scriptAnswer.headers['permissions-policy'], 'camera=(), usb=()');
+  assert.equal(scriptAnswer.headers['content-security-policy'], "default-src 'self'; connect-src 'self' https://u.example.com");
   assert.match(scriptAnswer.headers.etag, /^W\/"br-[0-9a-f]+-[0-9a-f]+"$/);
   assert.ok(scriptAnswer.headers['last-modified']);
   assert.equal(Number(scriptAnswer.headers['content-length']), scriptAnswer.body.length);
@@ -165,6 +172,7 @@ test('everything else is left to Next.js', async (t) => {
     ['/_next/static/chunks/conditional.js', {}],
     ['/_next/static/chunks/proxied.js', {}],
     ['/_next/static/chunks/moved.js', {}],
+    ['/_next/static/chunks/named.js', {}],
     ['/', {}],
   ];
   for (const [path, options] of toNext) {
@@ -204,7 +212,7 @@ test('a file of another build comes from the folder every server shares, as Next
     'service-worker/earlier.js': script,
   });
   const { ask, output, errors } = await standalone(t, { archive });
-  assert.match(output(), /Static files of earlier builds: 2 builds kept in .+, 12 files added, 0 removed\./);
+  assert.match(output(), /Static files of earlier builds: 2 builds kept in .+, 14 files added, 0 removed\./);
   assert.deepEqual(JSON.parse(await readFile(join(archive, 'builds.json'), 'utf8')).map((entry) => entry.build), ['earlier', 'current']);
 
   const compressed = await ask('/_next/static/chunks/earlier.js');

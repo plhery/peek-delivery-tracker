@@ -68,11 +68,13 @@ function readFiles(root) {
     ...Object.values(middleware.middleware ?? {}).flatMap((entry) => entry.matchers ?? []),
     ...Object.values(functions.functions ?? {}).flatMap((entry) => entry.matchers ?? []),
   ].map((matcher) => new RegExp(matcher.regexp));
+  // Next.js puts in a key or value what a `:name` of the rule matched: such a rule is left to it.
+  const parameter = /:\w/;
   const rules = (routes.headers ?? []).map((rule) => ({
     regex: regex(rule.regex),
     headers: rule.headers,
     plain: !rule.has && !rule.missing && rule.headers.every(({ key, value }) => (
-      key.toLowerCase() !== 'set-cookie' && !key.includes(':') && !value.includes(':')
+      key.toLowerCase() !== 'set-cookie' && !parameter.test(key) && !parameter.test(value)
     )),
   }));
 

@@ -364,6 +364,18 @@ final class ParcelRouteTests: XCTestCase {
         XCTAssertTrue(overlay.dots.contains { $0.kind == .current })
     }
 
+    func testCloseUpPointsNoChipAtTheParcelsOwnPlaceWhenTheJourneyBeganThere() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "World", withExtension: "json"))
+        let atlas = try WorldAtlas(data: Data(contentsOf: url))
+        let route = ParcelRoute(places: [zurich], destination: kyoto)
+        let size = CGSize(width: 400, height: 300)
+        // Panned toward Kyoto until Zürich, the first and only stop, is off the map.
+        let camera = GlobeCamera(center: GeoPoint(longitude: 15, latitude: 47.38), scale: 6371, offset: CGPoint(x: 200, y: 150))
+        let overlay = MapOverlay(route: route, camera: camera, size: size, insets: EdgeInsets(), labels: .all, mode: .now,
+                                 context: true, atlas: atlas, locale: Locale(identifier: "en"), countryName: { $0 })
+        XCTAssertEqual(overlay.pointers.map(\.name), ["Kyoto"])
+    }
+
     func testAFacilityIsNamedByItsTownOnACardAndInFullOnTheOpenedMap() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "World", withExtension: "json"))
         let atlas = try WorldAtlas(data: Data(contentsOf: url))

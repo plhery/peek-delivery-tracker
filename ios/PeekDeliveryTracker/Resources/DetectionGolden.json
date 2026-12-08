@@ -30585,6 +30585,14 @@
     ]
   },
   {
+    "input": "1Z6R189Y0365017507",
+    "carrier": "ups",
+    "confidence": "high",
+    "candidates": [
+      "ups"
+    ]
+  },
+  {
     "input": "1Z745Y070492136215",
     "carrier": "ups",
     "confidence": "high",
@@ -30682,6 +30690,14 @@
   },
   {
     "input": "1ZE92E756882024549",
+    "carrier": "ups",
+    "confidence": "high",
+    "candidates": [
+      "ups"
+    ]
+  },
+  {
+    "input": "1ZF0884VDK90578166",
     "carrier": "ups",
     "confidence": "high",
     "candidates": [
@@ -30865,6 +30881,25 @@
     "confidence": "low",
     "candidates": [
       "seur"
+    ]
+  },
+  {
+    "input": "2000000047294",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "correos-chile",
+      "delhivery",
+      "yunda",
+      "korea-post",
+      "direct-freight-express",
+      "econt",
+      "fan-courier",
+      "ozon-logistics",
+      "paquetexpress"
+    ],
+    "asked": [
+      "fan-courier"
     ]
   },
   {
@@ -47647,6 +47682,14 @@
     ],
     "asked": [
       "packeta"
+    ]
+  },
+  {
+    "input": "3416482",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
     ]
   },
   {
@@ -85387,6 +85430,19 @@
     ],
     "asked": [
       "correos-express"
+    ]
+  },
+  {
+    "input": "930600000060791",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "brt",
+      "yunda",
+      "ozon-logistics"
+    ],
+    "asked": [
+      "brt"
     ]
   },
   {
@@ -129889,6 +129945,17 @@
   },
   {
     "input": "WP1000000000009",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "wooliiporter"
+    ],
+    "asked": [
+      "wooliiporter"
+    ]
+  },
+  {
+    "input": "WP2600000000112",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

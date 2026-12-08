@@ -36566,7 +36566,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bratislava",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "depo"
     },
     "trackingUrlTemplate": "https://depo.sk/sledovanie-zasielky/?number={trackingNumber}",
     "linkRules": [
@@ -74283,11 +74283,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hop-nhat"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "hopnhat.com"
+        ],
+        "path": "^/track-and-trace/([A-Za-z0-9]{6,30})/?$"
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://hopnhat.com/track-and-trace"
+    "trackingSearchUrl": "https://hopnhat.com/track-and-trace",
+    "trackingUrlTemplate": "https://hopnhat.com/track-and-trace/{trackingNumber}"
   },
   "hpexpress": {
     "displayName": "HP Express",

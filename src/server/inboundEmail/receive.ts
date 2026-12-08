@@ -18,7 +18,7 @@ import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './noParcelSender';
 import { sentByReader, sentName } from './sentByReader';
-import { relayedShopName, shopNameOf, shopNamedIn } from './shopName';
+import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 import { shippingSubject } from './shippingSubject';
 import { inboundEmailOpenTo, tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -97,9 +97,10 @@ async function announce(service: SupabaseServiceClient, userId: string, addition
 }
 
 /**
- * A carrier's email saying the parcels it names were delivered: each the account follows is checked at once, as a refresh
- * is, so its page shows the delivery without waiting for the schedule. The carrier's own interval between checks still
- * holds. Returns how many it queued. A failure leaves the parcels to the schedule, and is reported.
+ * A carrier's email, or its notice a marketplace's relay passes on (`relaysCarrier`), saying the parcels it names were
+ * delivered: each the account follows is checked at once, as a refresh is, so its page shows the delivery without
+ * waiting for the schedule. The carrier's own interval between checks still holds. Returns how many it queued. A failure
+ * leaves the parcels to the schedule, and is reported.
  */
 async function checkDelivered(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[]): Promise<number> {
   const parcels = new Set(additions.flatMap((addition) => (addition.outcome === 'known' && addition.packageId ? [addition.packageId] : [])));
@@ -113,6 +114,18 @@ async function checkDelivered(service: SupabaseServiceClient, userId: string, ad
     captureOperationalError(error, { component: 'inbound-email', operation: 'check_delivered' });
     return 0;
   }
+}
+
+/**
+ * Whether a marketplace's relay passes on a carrier's notice (`fromMemberRelay`): every number the email gives is surely
+ * one carrier's. Its parcels keep the seller's name and the email reads as the shop's, but its word of a delivery is the
+ * carrier's, and checks them at once (`checkDelivered`).
+ */
+function relaysCarrier(mail: InboundMail, reading: MailReading): boolean {
+  if (!fromMemberRelay(mail.origin)) return false;
+  const numbers = trackingNumbersInText(readText(mail, reading));
+  const carrier = numbers[0]?.match.carrier;
+  return Boolean(carrier) && numbers.every(({ match }) => match.confidence === 'high' && match.carrier === carrier);
 }
 
 /** The one parcel the email names, or null: each number it read is that parcel, which the account follows. */
@@ -265,7 +278,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
   await announce(service, userId, additions);
-  const checked = delivered && carriers.length ? await checkDelivered(service, userId, additions) : 0;
+  const checked = delivered && (carriers.length || relaysCarrier(mail, reading)) ? await checkDelivered(service, userId, additions) : 0;
   return { additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }) };
 }
 

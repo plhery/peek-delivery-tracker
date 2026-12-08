@@ -195,4 +195,34 @@ begin
 end;
 $$;
 
+-- An answer asked before the page caught up with a check on its way judged an old state: no week counts it.
+do $$
+declare
+  this_week constant date := date_trunc('week', now() at time zone 'UTC')::date;
+  was metrics.reader_answer_weeks;
+  now_counted metrics.reader_answer_weeks;
+begin
+  select * into was from metrics.reader_answer_weeks as counted where counted.week = this_week;
+  perform pg_temp.answer('f4000000-0000-4000-8000-000000000501', 'FEEDBACKTEST0007', 'wrong', '{"reasons": ["arrived"]}');
+  update public.parcel_feedback set outcome = 'stale', reviewed_at = now(), review_note = 'Asked before the check landed'
+  where id = 'f4000000-0000-4000-8000-000000000501';
+  select * into now_counted from metrics.reader_answer_weeks as counted where counted.week = this_week;
+  if (coalesce(now_counted.judged, 0), coalesce(now_counted.not_good, 0), coalesce(now_counted.labelled, 0))
+      is distinct from (coalesce(was.judged, 0), coalesce(was.not_good, 0), coalesce(was.labelled, 0)) then
+    raise exception 'An answer asked before the page caught up must count in no week';
+  end if;
+  update public.parcel_feedback set outcome = 'ours' where id = 'f4000000-0000-4000-8000-000000000501';
+  select * into now_counted from metrics.reader_answer_weeks as counted where counted.week = this_week;
+  if (now_counted.judged, now_counted.not_good, now_counted.ours)
+      is distinct from (coalesce(was.judged, 0) + 1, coalesce(was.not_good, 0) + 1, coalesce(was.ours, 0) + 1) then
+    raise exception 'A wrong answer that was Peek''s must count as judged, not good and ours';
+  end if;
+  begin
+    update public.parcel_feedback set outcome = 'maybe' where id = 'f4000000-0000-4000-8000-000000000501';
+    raise exception 'An unknown outcome must be refused';
+  exception when check_violation then null;
+  end;
+end;
+$$;
+
 rollback;

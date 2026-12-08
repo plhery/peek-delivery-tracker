@@ -353,7 +353,9 @@ needs no change; future sightings still accumulate.
 ## Reader feedback
 
 A parcel's page asks its reader whether it is right, or who carries a parcel no carrier
-was found for. `parcel_feedback` keeps one row per answer, service-role only: the
+was found for. A link's page on the web asks once its first answer has come and the check
+that opening the link queued has landed, or after two minutes, so no reader judges how the
+parcel stood when it was last checked weeks ago. `parcel_feedback` keeps one row per answer, service-role only: the
 tracking number, the carrier, the answer (`right`, `wrong` with its reasons and note,
 `found_elsewhere` with a carrier name or tracking page, or `not_received` with what the
 page said of the parcel in `page_said` and maybe a note), where it was asked, the app's
@@ -386,7 +388,9 @@ routed or handled, with what became of it as its review note. A reader's note ca
 personal details, so a review note says what was off in other words. Once known, an answer
 also takes an outcome: `ours` (Peek showed it wrong: fixed or to fix), `carrier` (the
 carrier's own tracking said so), `late` (the parcel was simply late), `reader` (the reader's
-mistake) or `unclear`. The same command sets it on an answer closed before, appending the note:
+mistake), `unclear`, or `stale` (asked before the page caught up with a check on its way, so it
+judged how the parcel stood weeks ago). The same command sets it on an answer closed before,
+appending the note:
 
 ```sh
 psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v outcome=ours] -f ops/review/close-feedback.sql
@@ -394,8 +398,9 @@ psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v out
 
 `metrics.reader_answer_weeks` counts, each UTC week and by parcel, those whose answers judged
 the page (right, wrong or found elsewhere), those with one that was not good (wrong or found
-elsewhere), those of these with an outcome and those whose outcome is `ours`; the carrier
-dashboard draws the shares weekly. Answers closed before outcomes were kept have none.
+elsewhere), those of these with an outcome and those whose outcome is `ours`, leaving out
+answers whose outcome is `stale`; the carrier dashboard draws the shares weekly. Answers closed
+before outcomes were kept have none.
 
 Each Peek AI estimate served is kept once a day for each parcel and call (`peek_ai_estimates`),
 with what it stood on, how sure it was, the carrier's date then and, later, the parcel's

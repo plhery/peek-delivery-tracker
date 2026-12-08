@@ -231,7 +231,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const session = usePeekSession();
   const site = useSite();
   const leave = useContext(Leave);
-  const { trouble, checking, live, refreshing, seenAt, news, unseen, previousEstimate, refresh, dismissNews, adopt, frozen } = state;
+  const { trouble, checking, catchingUp, live, refreshing, seenAt, news, unseen, previousEstimate, refresh, dismissNews, adopt, frozen } = state;
   const { parcel, numberHint, link } = view;
   // A lookup the service forgot is this device's copy alone: nothing on it can be shared, alerted or kept any more.
   const canKeep = link.canKeep && !frozen;
@@ -549,11 +549,12 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const summary = [headline, detail].filter(Boolean).join(' · ');
 
   // The reader is asked whether the page is right, or who carries a parcel no carrier was found for. Not the one a
-  // gift is for, who is shown little of it; not about the sample; and not before a first answer is on the page.
+  // gift is for, who is shown little of it; not about the sample; not before a first answer is on the page; and not
+  // while the check opening the link queued is on its way, as the page may still show the parcel as it stood weeks ago.
   const feedbackNotes = useMemo(() => linkFeedbackNotes(linkId), [linkId]);
   const showPeekAi = useShowPeekAi();
   const feedback = useParcelFeedback({
-    kind: sample || present || checking || offline || afterwards || placeholder || frozen ? null
+    kind: sample || present || checking || catchingUp || offline || afterwards || placeholder || frozen ? null
       : !carrierKnown ? 'unknown' : automatic || moving ? 'found' : null,
     scan: scanIdentity(parcel),
     scanned: moving,

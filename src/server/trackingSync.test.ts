@@ -5771,6 +5771,37 @@ describe('TrackingSyncService', () => {
     await expect(service.sync()).resolves.toMatchObject({ checked: 1 });
   });
 
+  it('slows the last mile once Peek has stored nothing new of the round for 4 hours, leaves it after 8, and keeps it through a window', async () => {
+    // Swiss Post scanned the parcel out for delivery at 07:10 in Zurich; Peek stored the scan at `stored`.
+    const checked = async (stored: string, last: string, time: string, fields: JsonObject = {}) => {
+      const parcel = {
+        id: 'quiet', carrier: 'swiss-post', current_stage: 'out_for_delivery', tracking_number: 'TEST1234',
+        last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok',
+        carrier_data: { routing: { version: 1, configured_carrier: 'swiss-post', last_event_at: '2026-09-09T05:10:00Z' } },
+        [STORED_EVENT_IDENTITIES]: [
+          { provider_event_id: 'swiss-post:in-transit', occurred_at: '2026-09-08T18:00:00Z', stage: 'in_transit', created_at: '2026-09-08T18:04:00Z' },
+          { provider_event_id: 'swiss-post:out', occurred_at: '2026-09-09T05:10:00Z', stage: 'out_for_delivery', created_at: `2026-09-09T${stored}Z` },
+        ],
+        ...fields,
+      };
+      const service = new TrackingSyncService(fakeClient([parcel]) as unknown as SupabaseServiceClient,
+        { fetch: vi.fn().mockResolvedValue({ status: 'out_for_delivery' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+      return (await service.sync()).checked;
+    };
+    // Under 4 hours after the scan was stored: every 2 minutes.
+    expect(await checked('07:10:00', '11:00:15', '11:02:00')).toBe(1);
+    // From 4 hours, every 5 minutes.
+    expect(await checked('07:00:00', '11:00:15', '11:02:00')).toBe(0);
+    expect(await checked('07:00:00', '11:00:15', '11:05:00')).toBe(1);
+    // From 8 hours, the regular 10 minutes.
+    expect(await checked('03:00:00', '11:00:15', '11:05:00')).toBe(0);
+    expect(await checked('03:00:00', '11:00:15', '11:10:00')).toBe(1);
+    // A window the carrier announced keeps the 2 minutes through it, however quiet the round.
+    expect(await checked('03:00:00', '13:30:15', '13:32:00', { expected_delivery: '2026-09-09 15:00–17:00' })).toBe(1);
+    // A parcel loaded without its rows keeps the 2 minutes.
+    expect(await checked('03:00:00', '11:00:15', '11:02:00', { [STORED_EVENT_IDENTITIES]: undefined })).toBe(1);
+  });
+
   it.each([
     // Swiss Post's window is on Zurich's clock: 15:00–17:00 opens at 13:00 UTC. Until 30 minutes
     // before, the regular cadence still catches a changed slot.

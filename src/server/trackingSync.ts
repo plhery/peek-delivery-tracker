@@ -158,6 +158,14 @@ const LAST_MILE_MINUTES = 2;
  */
 const BROWSER_LAST_MILE_MINUTES = 5;
 /**
+ * The last mile slows as its round goes quiet: from this long after Peek stored the parcel's newest
+ * scan it is asked every QUIET_LAST_MILE_MINUTES, and from twice as long at the regular cadence.
+ * Deliveries come mostly in a round's first hours, and one the carrier has not scanned for most of
+ * a day often comes the next.
+ */
+const LAST_MILE_QUIET_MS = 4 * 60 * 60_000;
+const QUIET_LAST_MILE_MINUTES = 5;
+/**
  * After a check on the last mile fails, the next waits this long: a carrier that refused a
  * lookup with a bot check, was down or answered without the parcel's progress rarely answers
  * 2 minutes later, and asking that often draws more bot checks. Routing waits as long after
@@ -598,6 +606,15 @@ function newestEvent(parcel: JsonObject): number | null {
   return times.length ? Math.max(...times) : null;
 }
 
+/**
+ * How long ago Peek stored the parcel's newest row (`created_at`), whatever the time the scan bears: a carrier that
+ * publishes its scans hours late tells its round when Peek reads it. 0 for a parcel loaded without its rows.
+ */
+function quietFor(parcel: JsonObject, now: Date): number {
+  const stored = storedEventIdentities(parcel).map((row) => Date.parse(String(row.created_at ?? ''))).filter(Number.isFinite);
+  return stored.length ? Math.max(0, now.getTime() - Math.max(...stored)) : 0;
+}
+
 /** The newest carrier event or the parcel's creation, whichever is later; null when neither is known. */
 function lastActivity(parcel: JsonObject): number | null {
   const times = [newestEvent(parcel) ?? Number.NaN, Date.parse(String(parcel.created_at ?? ''))].filter(Number.isFinite);
@@ -998,12 +1015,16 @@ function scheduledSyncDue(
     const quiet = newest !== null && now.getTime() - newest >= PROVIDED_QUIET_AFTER_MS;
     return lastChecked < hourStart.minus({ hours: (quiet ? PROVIDED_QUIET_HOURS : 1) - 1 }).toMillis();
   }
+  // A round without a delivery window slows once Peek has stored nothing new of it for LAST_MILE_QUIET_MS, and
+  // leaves the last mile after twice as long; one with a window is asked through it.
   const opens = delivering ? deliveryWindowOpens(parcel) : null;
+  const quiet = opens === null ? quietFor(parcel, now) : 0;
   const lastMile = delivering && !minimum && answeredByCarrier(parcel)
     && (opens === null || now.getTime() >= opens - BEFORE_WINDOW_MS)
-    && DateTime.fromJSDate(now, { zone: carrierClock(parcel) }).hour >= LAST_MILE_FROM_HOUR;
+    && DateTime.fromJSDate(now, { zone: carrierClock(parcel) }).hour >= LAST_MILE_FROM_HOUR
+    && quiet < 2 * LAST_MILE_QUIET_MS;
   const intervalMinutes = !lastMile ? Math.max(10, minimum ?? 0)
-    : checkedInBrowser(parcel) ? BROWSER_LAST_MILE_MINUTES : LAST_MILE_MINUTES;
+    : Math.max(checkedInBrowser(parcel) ? BROWSER_LAST_MILE_MINUTES : LAST_MILE_MINUTES, quiet >= LAST_MILE_QUIET_MS ? QUIET_LAST_MILE_MINUTES : 0);
   const activity = lastActivity(parcel);
   const idleAfter = NOT_YET_MOVING.has(String(parcel.current_stage)) ? EARLY_IDLE_AFTER_MS : IDLE_AFTER_MS;
   const idle = activity !== null && now.getTime() - activity >= idleAfter;

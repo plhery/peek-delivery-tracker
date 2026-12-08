@@ -670,6 +670,13 @@ parcels keep the regular cadence, and the 15 minutes routing waits after each of
 answers, even while someone is looking. A parcel counts as served by a universal provider
 while the summary it shows came from one (`tracking_provider` in `carrier_data`).
 
+**A quiet round** slows down: once Peek stored the parcel's newest scan 4 hours ago (its
+row's `created_at`, whatever time the scan bears, as some carriers publish theirs hours late),
+the last mile asks every 5 minutes, and from 8 hours at the regular cadence. Deliveries come
+mostly in a round's first hours, and one the carrier has not scanned for most of a day often
+comes the next. A round with a delivery window (below) keeps the 2 minutes
+through it, and a parcel loaded without its rows keeps them too.
+
 **A round from an earlier day** is over: when the carrier's newest scan, timed or dated
 alone (`last_update_local`), is from an earlier day on its clock, the parcel is checked
 hourly, on screen too, until the carrier scans it again, unless the carrier expects it today. Its clock is the offset the newest scan

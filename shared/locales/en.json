@@ -1819,11 +1819,9 @@
   "server.olderBadge": "Needs an update",
   "server.crashReports": "Send crash reports to Peek",
   "server.crashReportsHint": "They go to Peek’s developer to fix the app, not to whoever runs this server.",
-  "admin.title": "Administration",
-  "admin.features": "Features",
-  "admin.description": "These settings apply to delivery cards for everyone using this instance.",
-  "admin.lastScanLocation": "Last known scan location",
-  "admin.lastScanTime": "Scan date and time",
-  "admin.saveFailed": "Could not save the feature settings. Try again.",
-  "parcel.lastScanLocation": "Last scan: {{location}}"
+  "parcel.lastScanLocation": "Last scan: {{location}}",
+  "settings.deliveryCards": "Delivery cards",
+  "settings.lastScanLocation": "Last known scan location",
+  "settings.lastScanTime": "Scan date and time",
+  "settings.scanSaveFailed": "Could not save the feature settings. Try again."
 }

@@ -1819,11 +1819,9 @@
   "server.olderBadge": "Necesita una actualización",
   "server.crashReports": "Enviar informes de fallos a Peek",
   "server.crashReportsHint": "Van al desarrollador de Peek para arreglar la app, no a quien gestiona este servidor.",
-  "admin.title": "Administración",
-  "admin.features": "Funciones",
-  "admin.description": "Estos ajustes se aplican a las tarjetas de los paquetes de todos los usuarios de esta instancia.",
-  "admin.lastScanLocation": "Última ubicación de escaneo conocida",
-  "admin.lastScanTime": "Fecha y hora del escaneo",
-  "admin.saveFailed": "No se pudieron guardar los ajustes. Inténtalo de nuevo.",
-  "parcel.lastScanLocation": "Último escaneo: {{location}}"
+  "parcel.lastScanLocation": "Último escaneo: {{location}}",
+  "settings.deliveryCards": "Tarjetas de envíos",
+  "settings.lastScanLocation": "Última ubicación de escaneo conocida",
+  "settings.lastScanTime": "Fecha y hora del escaneo",
+  "settings.scanSaveFailed": "No se pudieron guardar los ajustes. Inténtalo de nuevo."
 }

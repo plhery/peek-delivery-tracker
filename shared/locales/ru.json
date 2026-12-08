@@ -1819,11 +1819,9 @@
   "server.olderBadge": "Нужно обновление",
   "server.crashReports": "Отправлять отчёты о сбоях в Peek",
   "server.crashReportsHint": "Они уходят разработчику Peek, чтобы исправлять приложение, а не тому, кто ведёт этот сервер.",
-  "admin.title": "Администрирование",
-  "admin.features": "Функции",
-  "admin.description": "Эти настройки применяются к карточкам посылок всех пользователей этого экземпляра.",
-  "admin.lastScanLocation": "Последнее известное место сканирования",
-  "admin.lastScanTime": "Дата и время сканирования",
-  "admin.saveFailed": "Не удалось сохранить настройки. Попробуйте ещё раз.",
-  "parcel.lastScanLocation": "Последнее сканирование: {{location}}"
+  "parcel.lastScanLocation": "Последнее сканирование: {{location}}",
+  "settings.deliveryCards": "Карточки посылок",
+  "settings.lastScanLocation": "Последнее известное место сканирования",
+  "settings.lastScanTime": "Дата и время сканирования",
+  "settings.scanSaveFailed": "Не удалось сохранить настройки. Попробуйте ещё раз."
 }

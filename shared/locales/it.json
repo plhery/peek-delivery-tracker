@@ -1819,11 +1819,9 @@
   "server.olderBadge": "Va aggiornato",
   "server.crashReports": "Invia i rapporti sugli arresti a Peek",
   "server.crashReportsHint": "Vanno allo sviluppatore di Peek per correggere l’app, non a chi gestisce questo server.",
-  "admin.title": "Amministrazione",
-  "admin.features": "Funzionalità",
-  "admin.description": "Queste impostazioni si applicano alle schede dei pacchi di tutti gli utenti di questa istanza.",
-  "admin.lastScanLocation": "Ultimo luogo di scansione noto",
-  "admin.lastScanTime": "Data e ora della scansione",
-  "admin.saveFailed": "Impossibile salvare le impostazioni. Riprova.",
-  "parcel.lastScanLocation": "Ultima scansione: {{location}}"
+  "parcel.lastScanLocation": "Ultima scansione: {{location}}",
+  "settings.deliveryCards": "Schede delle spedizioni",
+  "settings.lastScanLocation": "Ultimo luogo di scansione noto",
+  "settings.lastScanTime": "Data e ora della scansione",
+  "settings.scanSaveFailed": "Impossibile salvare le impostazioni. Riprova."
 }

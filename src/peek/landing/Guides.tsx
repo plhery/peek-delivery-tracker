@@ -1,11 +1,11 @@
 import { useId, useRef, useState, type MouseEvent } from 'react';
 import { carrierListPath } from '../../carriers/paths';
-import { GUIDE_LINKS } from '../../generated/guides';
+import { useGuideLinks } from '../../guides/GuideLinks';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guidePath } from '../../guides/paths';
 import { useI18n } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
-import { documentLanguage, guideLanguage } from '../../lib/locale';
+import { documentLanguage } from '../../lib/locale';
 
 /**
  * The foot's way to the guides. It is a link to their page; a plain click
@@ -24,8 +24,9 @@ export function GuidesLink() {
   const [expanded, setExpanded] = useState(false);
   const id = useId();
   // A language the guides are not written in reads them in the nearest one.
-  const language = guideLanguage(locale);
-  const links = useGuidePages() ? GUIDE_LINKS[language] : [];
+  const guides = useGuideLinks();
+  const { language } = guides;
+  const links = useGuidePages() ? guides.links : [];
   if (!links.length) return null;
   const showing = () => list.current?.matches(':popover-open') === true;
 

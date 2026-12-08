@@ -4,8 +4,8 @@ import { PostcodeCountry } from '../../components/PostcodeCountry';
 import { AppOffer } from '../../components/AppOffer';
 import { Icon } from '../../components/Icon';
 import { useI18n, type MessageKey } from '../../i18n';
+import { useGuideHref } from '../../guides/GuideLinks';
 import { useGuidePages } from '../../guides/GuidePagesContext';
-import { guideHref } from '../../guides/paths';
 import { assistantsPath } from '../../assistants/paths';
 import { amazonOrdersUrl } from '../../lib/amazon';
 import { trackAction, type VerificationReason } from '../../lib/analytics';
@@ -311,7 +311,8 @@ function CheckFreeApp() {
  * order's carrier and its tracking number are in the reader's Amazon account, and the guide shows where.
  */
 function AmazonGuideLink() {
-  const { t, locale } = useI18n();
-  const href = useGuidePages() ? guideHref(locale, 'amazon-orders') : null;
+  const { t } = useI18n();
+  const guide = useGuideHref('amazon-orders');
+  const href = useGuidePages() ? guide : null;
   return href && <a className="door-note__action" href={href} target="_blank" rel="noopener">{t('add.amazonGuide')}<Icon name="arrow" /></a>;
 }

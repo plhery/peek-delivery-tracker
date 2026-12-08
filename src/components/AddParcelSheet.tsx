@@ -1,6 +1,6 @@
 import { amazonOrdersUrl, isAmazonTrackingNumber, requiresAmazonAccount } from '../lib/amazon';
 import { useGuidePages } from '../guides/GuidePagesContext';
-import { guideHref } from '../guides/paths';
+import { guideHref } from '../guides/guideLookup';
 import { trackAction } from '../lib/analytics';
 import { isDemoBuild } from '../lib/buildMode';
 import { userErrorMessage } from '../lib/userMessages';

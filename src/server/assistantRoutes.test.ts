@@ -16,7 +16,7 @@ import { GET as homeAssistant } from '../../app/oauth/clients/home-assistant.jso
 import { POST as register } from '../../app/oauth/register/route';
 import { POST as revoke } from '../../app/oauth/revoke/route';
 import { POST as token } from '../../app/oauth/token/route';
-import { guideHref } from '../guides/paths';
+import { guideHref } from '../guides/guideLookup';
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
 import { amazonAccountMessage } from './amazonGuide';
 import { forgetAssistantEmails } from './assistants/access';

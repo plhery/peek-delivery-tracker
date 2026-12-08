@@ -1,5 +1,5 @@
 import 'server-only';
-import { guideHref } from '../guides/paths';
+import { guideHref } from '../guides/guideLookup';
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
 import type { Locale } from '../lib/locale';
 import { guidePagesOn } from './guideSettings';

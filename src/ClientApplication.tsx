@@ -5,11 +5,12 @@ import { startAnalytics } from './lib/analytics';
 import { catalogCode } from './lib/catalogCode';
 import { countEmailFollow } from './lib/emailFollow';
 import { countNotificationOpen } from './lib/notificationOpen';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { accountCode } from './accountCode';
 import { ApiApplication } from './ApiApplication';
 import { AuthProvider } from './auth/AuthContext';
 import { siteAuthConfig as authConfig } from './auth/siteAuth';
+import { GuideLinksProvider, guideLinksFor, type GuideLinkSets } from './guides/GuideLinks';
 import { I18nProvider, useI18n, type Locale, type Messages } from './i18n';
 import { isDemoBuild } from './lib/buildMode';
 import { useFollowLanguage } from './lib/followLanguage';
@@ -45,6 +46,11 @@ interface ApplicationProps {
   deliveryEmails?: boolean;
   initialLocale?: Locale;
   initialMessages?: Messages;
+  /**
+   * The guides' links in the page's language and English (`appGuideLinks`), none on a site that serves no guides: the
+   * page fetches every language's only when the reader switches to another.
+   */
+  initialGuides: GuideLinkSets | undefined;
 }
 
 export function ClientApplication({ movedTo, ...props }: ApplicationProps & {
@@ -55,7 +61,7 @@ export function ClientApplication({ movedTo, ...props }: ApplicationProps & {
   return movedTo ? <MovedHost to={movedTo}><Application {...props} /></MovedHost> : <Application {...props} />;
 }
 
-function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialMessages }: ApplicationProps) {
+function Application({ invitationRoute = false, parcelLinkId = null, demoRoute = false, landingRoute = false, deliveryEmails = false, initialLocale, initialMessages, initialGuides }: ApplicationProps) {
   // A browser that will open on the account's screens, or on its own parcels, comes alive with their code in hand:
   // the parcels' screens, the door that reads their numbers, the carrier catalog they are read with and, in a build
   // without an API, the demo's links that answer for them.
@@ -65,6 +71,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   catalogCode.useEarly();
   demoLinksCode.useEarly();
   const { legalPages } = useSite();
+  const guidesAlong = useCallback((locale: Locale) => guideLinksFor(initialGuides, locale), [initialGuides]);
 
   useEffect(() => {
     void startAnalytics();
@@ -88,7 +95,8 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   }, [legalPages]);
 
   return (
-    <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
+    <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages} along={guidesAlong}>
+      <GuideLinksProvider links={initialGuides}>
       <AlertLanguage />
       <AppearanceProvider>
       {isDemoBuild ? <DemoApplication invitationRoute={invitationRoute} parcelLinkId={parcelLinkId} demoRoute={demoRoute} landingRoute={landingRoute} /> : (
@@ -97,6 +105,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
         </AuthProvider>
       )}
       </AppearanceProvider>
+      </GuideLinksProvider>
     </I18nProvider>
   );
 }

@@ -20,10 +20,10 @@ function resolve(from: string, specifier: string): string | null {
 }
 
 /**
- * Every way the landing's first scripts reach the scraper: the modules the browser runs at the start, from the first
- * one marked for the client, followed through their static imports. A fetched one (`import()`) comes later.
+ * Every way the landing's first scripts reach what `reaches` picks out: the modules the browser runs at the start, from
+ * the first one marked for the client, followed through their static imports. A fetched one (`import()`) comes later.
  */
-function catalogPaths(): string[] {
+function startupPaths(reaches: (specifier: string, file: string | null) => boolean): string[] {
   const reached: string[] = [];
   const seen = new Set<string>();
   const queue = ENTRIES.map((entry) => ({ file: join(ROOT, entry), client: false, path: [entry] }));
@@ -34,8 +34,8 @@ function catalogPaths(): string[] {
     if (seen.has(`${client}:${file}`)) continue;
     seen.add(`${client}:${file}`);
     for (const [, specifier] of text.matchAll(STATIC_IMPORT)) {
-      if (client && specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG) reached.push([...path, specifier].join(' → '));
       const imported = resolve(file, specifier);
+      if (client && reaches(specifier, imported)) reached.push([...path, specifier].join(' → '));
       if (imported && /\.(tsx?|m?js)$/.test(imported)) queue.push({ file: imported, client, path: [...path, relative(ROOT, imported)] });
     }
   }
@@ -43,5 +43,9 @@ function catalogPaths(): string[] {
 }
 
 it('starts the landing without the carrier catalog, which its field and screens fetch once the page is live', () => {
-  expect(catalogPaths()).toEqual([]);
+  expect(startupPaths((specifier) => specifier.startsWith('universal-parcel-scraper') && specifier !== NOT_THE_CATALOG)).toEqual([]);
+});
+
+it('starts the landing without every language\'s guide links: its page hands it those of its language', () => {
+  expect(startupPaths((_, file) => file === join(ROOT, 'src/generated/guides.ts'))).toEqual([]);
 });

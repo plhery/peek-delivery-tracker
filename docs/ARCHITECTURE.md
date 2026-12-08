@@ -938,8 +938,11 @@ What reads the field is fetched as soon as the page's own code runs, without hol
 page back ([`doorCode.ts`](../src/peek/lookup/doorCode.ts)); what the landing fetches as it
 comes alive (the parcel page's code, the sample, its pictures) waits for it, so the two never
 share a slow connection. Until it is here, Paste and Track wait, and what is typed stays in
-the field, to be read when it comes, and tracked then if Enter was pressed. A test keeps the catalog out of the
-landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.ts)).
+the field, to be read when it comes, and tracked then if Enter was pressed. Nor does a page
+of the app come with every language's guide links: its server hands it those of the page's language and English's
+([`guideLinks.ts`](../src/server/guideLinks.ts)), and a switch to another language waits for the rest as it waits
+for that language's words ([`GuideLinks.tsx`](../src/guides/GuideLinks.tsx)). A test keeps the catalog and every
+language's guide links out of the landing's first scripts ([`landingScripts.test.ts`](../src/landingScripts.test.ts)).
 The sign-in SDK comes with the page to a browser that holds a sign-in or returns from one,
 and to anyone else once the page is idle or a sign-in starts
 ([`AuthContext.tsx`](../src/auth/AuthContext.tsx)). A browser the script marked asks for

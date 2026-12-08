@@ -3,6 +3,7 @@ import { connection } from 'next/server';
 import { AccountClientApplication } from '../../src/AccountClientApplication';
 import { translateMessage } from '../../src/lib/messages';
 import { emailConfigured } from '../../src/server/email/config';
+import { appGuideLinks } from '../../src/server/guideLinks';
 import { messagesFor, requestLanguage, requestLocale } from '../../src/server/requestLocale';
 
 /**
@@ -22,5 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
 /** The demo deliveries, for anyone: nothing here needs an account or leaves the device. */
 export default async function DemoPage() {
   await connection();
-  return <AccountClientApplication demoRoute deliveryEmails={emailConfigured()} {...await requestLanguage()} />;
+  const words = await requestLanguage();
+  return <AccountClientApplication demoRoute deliveryEmails={emailConfigured()} {...words} initialGuides={appGuideLinks(words.initialLocale)} />;
 }

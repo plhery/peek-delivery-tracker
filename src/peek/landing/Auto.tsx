@@ -4,7 +4,7 @@ import { Icon } from '../../components/Icon';
 import { PeekAiSparkle } from '../../components/PeekAiParts';
 import { PeekMark } from '../../components/PeekMark';
 import { useGuidePages } from '../../guides/GuidePagesContext';
-import { guideHref } from '../../guides/paths';
+import { useGuideHref } from '../../guides/GuideLinks';
 import { useI18n, type MessageKey } from '../../i18n';
 import type { LandingPart } from '../../lib/analytics';
 import { useSite } from '../../SiteContext';
@@ -122,8 +122,9 @@ export function Auto() {
   const { t, locale } = useI18n();
   const { emailImportForAll: email = false, assistantsForAll: assistants = false } = useSite();
   const guides = useGuidePages();
+  const href = useGuideHref('add-parcels-by-email');
   if (!email && !assistants) return null;
-  const guide = guides ? guideHref(locale, 'add-parcels-by-email') : null;
+  const guide = guides ? href : null;
   return <section id={AUTO_ID} tabIndex={-1} className="landing-section landing-auto" aria-labelledby="landing-auto-title">
     <div className="landing-auto__intro">
       <h2 id="landing-auto-title">{t('landing.auto.title')}</h2>

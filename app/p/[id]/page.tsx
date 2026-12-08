@@ -4,6 +4,7 @@ import { ParcelClientApplication } from '../../../src/ParcelClientApplication';
 import { emailConfigured } from '../../../src/server/email/config';
 import { parcelLinkMetadata } from '../../../src/server/parcelLinkMetadata';
 import { isParcelLinkId } from '../../../src/server/publicParcels';
+import { appGuideLinks } from '../../../src/server/guideLinks';
 import { requestLanguage } from '../../../src/server/requestLocale';
 
 /** The link's preview: its status and carrier, read as a viewer and without opening the link. */
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function ParcelLinkPage({ params }: { params: Promise<{ id: string }> }) {
   await connection();
   const { id } = await params;
+  const words = await requestLanguage();
   // A malformed id is not echoed into the page; the browser reads its own address and shows the link as unavailable.
-  return <ParcelClientApplication parcelLinkId={isParcelLinkId(id) ? id : 'unavailable'} deliveryEmails={emailConfigured()} {...await requestLanguage()} />;
+  return <ParcelClientApplication parcelLinkId={isParcelLinkId(id) ? id : 'unavailable'} deliveryEmails={emailConfigured()} {...words} initialGuides={appGuideLinks(words.initialLocale)} />;
 }

@@ -1,7 +1,7 @@
 import { AMAZON_HISTORY_EXPIRED } from '../lib/amazon';
 import { useCarrierStatusesPath } from '../carriers/useCarrierStatusesPath';
 import { useGuidePages } from '../guides/GuidePagesContext';
-import { guideHref } from '../guides/paths';
+import { guideHref } from '../guides/guideLookup';
 import { EstimatesNote } from './EstimatesNote';
 import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { SameParcelNotice } from './SameParcelNotice';

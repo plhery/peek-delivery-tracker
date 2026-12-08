@@ -4,7 +4,7 @@ import { trackingFailureMessage, useI18n, type MessageKey } from '../../i18n';
 import { AMAZON_HISTORY_EXPIRED } from '../../lib/amazon';
 import { useCarrierStatusesPath } from '../../carriers/useCarrierStatusesPath';
 import { useGuidePages } from '../../guides/GuidePagesContext';
-import { guideHref } from '../../guides/paths';
+import { guideHref } from '../../guides/guideLookup';
 import type { Locale } from '../../lib/locale';
 import { numberToCheck, type Translate } from '../../lib/messages';
 import { trackAction } from '../../lib/analytics';

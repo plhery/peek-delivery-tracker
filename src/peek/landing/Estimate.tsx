@@ -3,7 +3,7 @@ import { CarrierMark } from '../../components/CarrierMark';
 import { ParcelIllustration } from '../../components/Icon';
 import { PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from '../../components/PeekAiParts';
 import { useGuidePages } from '../../guides/GuidePagesContext';
-import { guideHref } from '../../guides/paths';
+import { useGuideHref } from '../../guides/GuideLinks';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { peekAiCarrierWord, peekAiHeading, peekAiReason, peekAiRecord, type PeekAiWording } from '../../lib/peekAi';
@@ -97,9 +97,10 @@ function EstimateSheet({ kind, today }: { kind: Case; today: string }) {
  * sheets are a picture: the words beside them say what they show.
  */
 export function Estimate() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const guides = useGuidePages();
-  const about = guides ? guideHref(locale, 'peek-ai') : null;
+  const href = useGuideHref('peek-ai');
+  const about = guides ? href : null;
   const today = useSyncExternalStore(stays, thisDay, () => SERVER_DAY);
   const title = useRef<HTMLHeadingElement>(null);
   useShown(title, 'estimate');

@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 import { GUIDE_LINKS } from '../generated/guides';
 import { GUIDE_LANGUAGES } from '../lib/locale';
-import { guideHref, guideIdDestination, guidePath, guidePathLanguage, namesNoGuide } from './paths';
+import { guideHref, guideIdDestination, namesNoGuide } from './guideLookup';
+import { guidePath, guidePathLanguage } from './paths';
 
 it('puts English guides at /guides and every other language under its prefix', () => {
   expect(guidePath('en')).toBe('/guides');

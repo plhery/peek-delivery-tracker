@@ -13,7 +13,7 @@ import { priorityUniversalSource, stillReadingMs, universalPlan, universalSource
 import type { ObservedCoverage, UniversalSource } from 'universal-parcel-scraper';
 import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universal-parcel-scraper/app';
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
-import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition } from './observability';
+import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
 import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
@@ -616,6 +616,18 @@ function carrierZone(carrier: string): string | null {
 }
 // A field path as the scraper names it in `unread_estimates`, short enough for a signal's subject.
 const UNREAD_ESTIMATE_FIELD = /^[A-Za-z][\w.[\]-]{0,79}$/;
+
+/**
+ * A reply field's value the scraper gives beside the name (`unread_estimate_values`), when it is a scalar: a finite
+ * number, a boolean, or a string of 1 to 64 characters (Australia Post's minutes and stops away on the run).
+ */
+function unreadEstimateValue(result: CarrierResult, field: string): { value?: UnreadEstimateValue } {
+  const values = (result as { unread_estimate_values?: unknown }).unread_estimate_values;
+  const value = isRecord(values) && Object.hasOwn(values, field) ? values[field] : undefined;
+  const scalar = typeof value === 'number' ? Number.isFinite(value) : typeof value === 'boolean'
+    || (typeof value === 'string' && value.trim().length >= 1 && value.trim().length <= 64);
+  return scalar ? { value: typeof value === 'string' ? value.trim() : value as number | boolean } : {};
+}
 
 /** The reply fields an adapter's answer names as holding an estimate it does not read yet. */
 function unreadEstimates(result: CarrierResult): string[] {
@@ -1558,8 +1570,12 @@ export class TrackingRouter {
         }
         keepAnswer(value.sourceCarrierId, value.result);
         // Estimate fields the adapter does not read yet that this answer fills: the review keeps
-        // the number, so a capture of the reply can teach the adapter their shape.
-        for (const field of unreadEstimates(value.result)) report('unread_delivery_estimate', `${carrier}: ${field}`);
+        // the number, so a capture of the reply can teach the adapter their shape, and each scalar
+        // value, so a countdown filled only in the last minutes before delivery can be learnt.
+        for (const field of unreadEstimates(value.result)) {
+          reportRoutingEvent('unread_delivery_estimate', { carrier: declared, provider: `${carrier}: ${field}`, trackingNumber: number,
+            ...unreadEstimateValue(value.result, field) });
+        }
         // An empty summary archive binds the fallback to this parcel without
         // creating a scan; earlier real scans survive when it is merged.
         const capturedHistory = hasUnresolvedDirectHistory(value.sourceCarrierId, value.result)

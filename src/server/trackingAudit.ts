@@ -248,7 +248,8 @@ export class TrackingSyncAudit {
   readonly #signal = (signal: RoutingSignal): void => {
     const key = `${signal.signal}\n${signal.carrier}\n${signal.subject}`;
     if (this.#signals.has(key) || this.#signals.size >= 32) return;
-    this.#signals.set(key, { signal: signal.signal, carrier: signal.carrier.slice(0, 100), subject: signal.subject.slice(0, 100) });
+    this.#signals.set(key, { signal: signal.signal, carrier: signal.carrier.slice(0, 100), subject: signal.subject.slice(0, 100),
+      ...(signal.value !== undefined ? { value: signal.value } : {}) });
     try { recordRoutingSignal(signal.signal, signal.carrier, signal.subject); } catch { /* metrics only */ }
   };
   /** Whether the check's lookups went through a browser; null while no lookup tier ran. */

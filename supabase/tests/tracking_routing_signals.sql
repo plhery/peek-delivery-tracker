@@ -9,7 +9,8 @@ do $$
 declare
   attempt uuid := 'a7200000-0000-4000-8000-000000000003';
   parcel uuid := 'a7200000-0000-4000-8000-000000000002';
-  signals jsonb := '[{"signal":"carrier_coverage_discovered","carrier":"unknown","subject":"Example Parcel Co"},
+  value text;
+  signals jsonb :='[{"signal":"carrier_coverage_discovered","carrier":"unknown","subject":"Example Parcel Co"},
     {"signal":"direct_support_opportunity","carrier":"unknown","subject":"example-post"}]';
 begin
   assert not has_table_privilege('anon', 'public.tracking_routing_signals', 'select');
@@ -34,6 +35,41 @@ begin
       '[{"signal":"provider_failed","carrier":"dhl","subject":"17TRACK"}]');
     raise exception 'Accepted a signal that is not one' using errcode = 'P0002';
   exception when invalid_parameter_value then null; end;
+  -- An unread estimate keeps its values as checks meet them: a value its newest sample holds adds nothing, nor does a
+  -- check without one, and the newest 64 stay. Other signals keep none.
+  for value in select unnest(array['12', '12', '9', null]) loop
+    perform public.record_tracking_routing_signals(attempt, parcel, 'SIGNALTEST1234', jsonb_build_array(
+      jsonb_build_object('signal', 'unread_delivery_estimate', 'carrier', 'australia-post', 'subject', 'australia-post: timeWindow.minutesAway')
+        || case when value is null then '{}'::jsonb else jsonb_build_object('value', value::jsonb) end));
+  end loop;
+  assert (select count = 4 and jsonb_path_query_array(samples, '$[*].value') = '[12, 9]'
+    and (samples->0->>'at')::timestamptz <= now() from public.tracking_routing_signals where signal = 'unread_delivery_estimate');
+  for value in select generate_series(1, 70)::text loop
+    perform public.record_tracking_routing_signals(attempt, parcel, 'SIGNALTEST1234', jsonb_build_array(
+      jsonb_build_object('signal', 'unread_delivery_estimate', 'carrier', 'australia-post', 'subject', 'australia-post: timeWindow.minutesAway',
+        'value', value::jsonb)));
+  end loop;
+  assert (select jsonb_array_length(samples) = 64 and samples->0->'value' = '7' and samples->-1->'value' = '70'
+    from public.tracking_routing_signals where signal = 'unread_delivery_estimate');
+  assert public.record_tracking_routing_signals(attempt, parcel, 'SIGNALTEST1234',
+    '[{"signal":"unread_delivery_estimate","carrier":"australia-post","subject":"australia-post: timeWindow.onTimeStatus","value":"ON_TIME"},
+      {"signal":"unread_delivery_estimate","carrier":"australia-post","subject":"australia-post: timeWindow.late","value":false}]') = 2;
+  assert (select array_agg(samples->0->'value' order by subject) = array['false', '"ON_TIME"']::jsonb[]
+    from public.tracking_routing_signals where subject in ('australia-post: timeWindow.onTimeStatus', 'australia-post: timeWindow.late'));
+  assert not exists (select from public.tracking_routing_signals where signal <> 'unread_delivery_estimate' and samples is not null);
+  -- A value goes with an unread estimate alone, and only as a number, a boolean or a string of 1 to 64 characters.
+  for value in select unnest(array[
+    '{"signal":"carrier_auto_swapped","carrier":"dhl","subject":"ups","value":1}',
+    '{"signal":"unread_delivery_estimate","carrier":"australia-post","subject":"australia-post: timeWindow","value":{"from":"10:00"}}',
+    '{"signal":"unread_delivery_estimate","carrier":"australia-post","subject":"australia-post: timeWindow","value":null}',
+    '{"signal":"unread_delivery_estimate","carrier":"australia-post","subject":"australia-post: timeWindow","value":""}',
+    jsonb_build_object('signal', 'unread_delivery_estimate', 'carrier', 'australia-post', 'subject', 'australia-post: timeWindow',
+      'value', repeat('x', 65))::text]) loop
+    begin
+      perform public.record_tracking_routing_signals(attempt, parcel, 'SIGNALTEST1234', jsonb_build_array(value::jsonb));
+      raise exception 'Accepted a value it keeps none of: %', value using errcode = 'P0002';
+    exception when invalid_parameter_value then null; end;
+  end loop;
   -- Rows unseen for 90 days go with the next write.
   update public.tracking_routing_signals set first_seen = now() - interval '100 days', last_seen = now() - interval '91 days'
     where tracking_number = 'OTHER5678';

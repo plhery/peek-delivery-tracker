@@ -2545,10 +2545,10 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
-  /** A check's routing signals (observability.ts), kept for the review queues. */
+  /** A check's routing signals (observability.ts), kept for the review queues, an unread estimate's value with its signal. */
   async recordTrackingRoutingSignals(
     attemptId: string, packageId: string, trackingNumber: string,
-    signals: ReadonlyArray<{ signal: string; carrier: string; subject: string }>,
+    signals: ReadonlyArray<{ signal: string; carrier: string; subject: string; value?: string | number | boolean }>,
   ): Promise<void> {
     await this.request('/rest/v1/rpc/record_tracking_routing_signals', {
       method: 'POST', timeoutMs: 3_000,

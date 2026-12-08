@@ -505,6 +505,20 @@ describe('persistent tracking routing', () => {
       expect.objectContaining({ carrier: 'ups', provider: 'ups: timeWindow', trackingNumber: '1Z999AA10123456784' }),
       expect.objectContaining({ carrier: 'ups', provider: 'ups: orderDates.max' }),
     ]);
+    expect(unread.some(([, context]) => 'value' in context)).toBe(false);
+  });
+  it('keeps with the signal the value of an unread estimate field the scraper gives, when it is a scalar', async () => {
+    const fields = ['timeWindow.minutesAway', 'timeWindow.onTimeStatus', 'timeWindow.late', 'timeWindow', 'timeWindow.note', 'timeWindow.stopsAway'];
+    const { router, direct } = setup();
+    direct.mockResolvedValue({ ...directValue('ups'), result: { ...history(), unread_estimates: fields, unread_estimate_values: {
+      'timeWindow.minutesAway': 12, 'timeWindow.onTimeStatus': ' ON_TIME ', 'timeWindow.late': false,
+      timeWindow: { from: '10:00' }, 'timeWindow.note': 'x'.repeat(65), 'timeWindow.stopsAway': Number.NaN } } });
+    await router.fetch(parcel({ carrier: 'ups', tracking_number: '1Z999AA10123456784' }), false);
+    const unread = vi.mocked(monitoring.reportRoutingEvent).mock.calls.filter(([code]) => code === 'unread_delivery_estimate');
+    expect(unread.map(([, context]) => [context.provider, context.value])).toEqual([
+      ['ups: timeWindow.minutesAway', 12], ['ups: timeWindow.onTimeStatus', 'ON_TIME'], ['ups: timeWindow.late', false],
+      ['ups: timeWindow', undefined], ['ups: timeWindow.note', undefined], ['ups: timeWindow.stopsAway', undefined],
+    ]);
   });
   it("takes no health sample from a candidate's inconclusive answer, and keeps the filed carrier's", async () => {
     const { router, direct } = setup();

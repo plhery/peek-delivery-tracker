@@ -23,13 +23,18 @@ export type RoutingSignalCode = typeof ROUTING_SIGNALS[number];
 
 /**
  * `subject` is what the signal is about: a carrier a provider named, a carrier id, or, for an
- * unread estimate, the adapter's carrier and the reply field (`australia-post: timeWindow`).
+ * unread estimate, the adapter's carrier and the reply field (`australia-post: timeWindow`), with
+ * the field's `value` in this reply when the scraper gives it and it is a scalar.
  */
 export interface RoutingSignal {
   signal: RoutingSignalCode;
   carrier: string;
   subject: string;
+  value?: UnreadEstimateValue;
 }
+
+/** An unread estimate field's value in a reply: a scalar, a string of at most 64 characters (`unreadEstimateValue`). */
+export type UnreadEstimateValue = string | number | boolean;
 
 interface TrackingAttempt {
   id: string;
@@ -569,6 +574,8 @@ function routingSignal(code: string, category: string | undefined): code is Rout
 interface RoutingEventContext {
   carrier: string; provider: string; category?: string; trackingNumber?: string; errorClass?: string; error?: unknown;
   attemptId?: string;
+  /** A signal's value, kept with the signal and never logged (`RoutingSignal`). */
+  value?: UnreadEstimateValue;
 }
 
 /** A routing event's Sentry tags, context and grouping: by decision, provider and category. */
@@ -595,7 +602,8 @@ function applyRoutingScope(scope: Sentry.Scope, code: string, context: RoutingEv
 export function reportRoutingEvent(code: string, context: RoutingEventContext): void {
   try {
     if (routingSignal(code, context.category)) {
-      trackingAttempts.getStore()?.signal?.({ signal: code, carrier: context.carrier, subject: context.provider });
+      trackingAttempts.getStore()?.signal?.({ signal: code, carrier: context.carrier, subject: context.provider,
+        ...(context.value !== undefined ? { value: context.value } : {}) });
     }
     const metadata = operationalErrorMetadata(context.error);
     logOperationalEvent('tracking_routing', {

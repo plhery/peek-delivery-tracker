@@ -616,7 +616,7 @@ for correction in 'dhl|delivered|returned|' 'dhl|returned|delivered|'; do
     exit 1
   fi
 done
-# A linked parcel's two legs are read apart: neither stepped back.
+# A linked parcel's two legs, and a parcel and the same one merged into it, are read apart: neither stepped back.
 if grep -q '39000000' <<< "$step_section"; then
   echo "stage step-backs read across a linked parcel's legs: $(grep '39000000' <<< "$step_section")" >&2
   exit 1

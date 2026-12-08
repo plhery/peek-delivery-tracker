@@ -3,9 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   CARRIER_CATALOG, CARRIER_IDS, carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS,
-  TRACKING_LINK_RULES,
+  TRACKING_LINK_RULES, countryTimeZone,
 } from 'universal-parcel-scraper';
-import { carrierBrand, carrierIdFromName, isAmbiguousBrandName } from 'universal-parcel-scraper/app';
+import { brandNameCountry, carrierBrand, carrierIdFromName, isAmbiguousBrandName } from 'universal-parcel-scraper/app';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
   infoPlistStrings, intentStrings, keysNamingOnlyTheIPhone, keysWithoutAMacVariant, nativeLocalizationReferences, nativeSwiftSources,
@@ -92,10 +92,39 @@ const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS];
 const nameKey = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[^\p{L}0-9]/gu, '').replace(/(?![a-z])\p{Script=Latin}/gu, '');
 
+// The countries a carrier name can end with, as the scraper reads them (`countryQualified`): every region's English
+// name, and the short forms, by name key; the two-capital codes; and the clock of each country that keeps one.
+function carrierNameCountries() {
+  const english = new Intl.DisplayNames(['en'], { type: 'region' });
+  const current = (code) => new Intl.Locale(`und-${code}`).region ?? code;
+  const codes = Array.from({ length: 26 * 26 }, (_, index) => String.fromCharCode(65 + Math.floor(index / 26), 65 + (index % 26)));
+  const countries = new Map([
+    ...codes.map((code) => [nameKey(english.of(code) ?? ''), current(code)]).filter(([name, code]) => name !== '' && name !== code.toLowerCase()),
+    ['uk', 'GB'], ['usa', 'US'],
+  ]);
+  const regions = Object.fromEntries(codes.filter((code) => english.of(code) !== code).map((code) => [code, current(code)]));
+  // The scraper reads the same names: a brand followed by each reads as that country, but for names longer than the
+  // three words it tries.
+  for (const code of codes) {
+    for (const name of [english.of(code) ?? '', code]) {
+      const country = countries.get(nameKey(name)) ?? regions[name];
+      if (!country || name.replace(/[()]/g, ' ').trim().split(/\s+/).length > 3) continue;
+      if (brandNameCountry(`GLS ${name}`)?.country !== country) throw new Error(`The scraper reads "GLS ${name}" otherwise than as ${country}`);
+    }
+  }
+  const zones = Object.fromEntries([...new Set([...countries.values(), ...Object.values(regions)])].sort()
+    .map((code) => [code, countryTimeZone(code)]).filter(([, zone]) => zone));
+  return {
+    countries: Object.fromEntries([...countries].sort(([left], [right]) => left.localeCompare(right))),
+    regions,
+    countryZones: zones,
+  };
+}
+
 // The names a label can give a carrier by, as the scraper's parser reads them: each brand's networks, which the brand
-// named bare stands for; the names that stand for no one carrier; and the names whose carrier is not the one the
-// catalog's names give it alone, found among the words of the catalog's names. Both apps look the rest up in the
-// catalog's names and other names.
+// named bare stands for, and its one network in each country; the names that stand for no one carrier; the names
+// whose carrier is not the one the catalog's names give it alone, found among the words of the catalog's names; and
+// the countries a name can end with. Both apps look the rest up in the catalog's names and other names.
 function carrierNames() {
   const carriers = contract['x-carriers'];
   const brands = {};
@@ -125,10 +154,35 @@ function carrierNames() {
     const own = ambiguous.includes(key) || named.get(key)?.size !== 1 ? undefined : [...named.get(key)][0];
     if (carrier && carrier !== own) aliases[key] = carrier;
   }
+  const { countries, regions, countryZones } = carrierNameCountries();
+  // A brand named bare or as a group with a country after it stands for the brand's one network there that keeps the
+  // country's clock or is based there (`brandNetwork`), when the brand itself names no carrier. Asked of a name the
+  // catalog doesn't give a carrier whole ("DPD AT" is DPD Austria's other name); when the catalog has every such name,
+  // no name asks.
+  const taken = (name) => {
+    const key = nameKey(name);
+    return !ambiguous.includes(key) && (Object.hasOwn(aliases, key) || named.get(key)?.size === 1);
+  };
+  const tails = new Map();
+  for (const [tail, code] of [...Object.entries(countries), ...Object.entries(regions)]) tails.set(code, [...(tails.get(code) ?? []), tail]);
+  const brandNetworks = {};
+  for (const brand of Object.keys(brands).sort()) {
+    if (carrierIdFromName(brand)) continue;
+    const bases = [brand, `${brand} group`].filter((base) => base === brand || !taken(base));
+    for (const code of Object.keys(countryZones)) {
+      const name = bases.flatMap((base) => (tails.get(code) ?? []).map((tail) => `${base} ${tail}`)).find((candidate) => !taken(candidate));
+      const carrier = name && carrierIdFromName(name);
+      if (carrier) (brandNetworks[brand] ??= {})[code] = carrier;
+    }
+  }
   return {
     brands: Object.fromEntries(Object.entries(brands).sort(([left], [right]) => left.localeCompare(right))),
     ambiguous,
     aliases: Object.fromEntries(Object.entries(aliases).sort(([left], [right]) => left.localeCompare(right))),
+    brandNetworks,
+    countries,
+    regions,
+    countryZones,
   };
 }
 
@@ -176,6 +230,19 @@ const APP_PARSE_INPUTS = [
   [...NOTHING_LINKS.slice(0, 199), TNT_LINK].join('\n'),
   [...Array(250).fill(NOTHING_LINKS[0]), TNT_LINK].join('\n'),
   [TNT_LINK.replace('https://', ''), ...NOTHING_LINKS].join('\n'),
+  // Carrier names followed by a country, the country's name or code: a carrier the catalog names, or a brand's one
+  // network there, when its clock or home is that country's; a known name that names no carrier still introduces the
+  // number.
+  'GLS Group NL tracking number: 001023900321',
+  'Your GLS Group FR tracking number 12345678901',
+  'GLS (NL) tracking number: 001023900321',
+  'Bpost Belgium tracking number: 000000000001628500108042',
+  'Austrian Post Austria tracking number: 000000000001628500108042',
+  'Royal Mail UK tracking number: 999092022A123456',
+  'Chronopost France tracking number: 00161403845251',
+  'Poste Italiane Italy tracking number: 000300341374',
+  'GLS Belgium: 12345678901',
+  'CTT Spain: 12345678901',
 ];
 
 // What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by

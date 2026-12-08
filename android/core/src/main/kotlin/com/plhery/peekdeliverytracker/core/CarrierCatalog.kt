@@ -1009,13 +1009,45 @@ class CarrierCatalog private constructor(
         return named
     }
 
-    /** The one carrier a name stands for (the shared engine's `carrierIdFromName`), but for a name with a country after it. */
+    /**
+     * The one carrier a name stands for (the shared engine's `carrierIdFromName`). Followed by a country, "Chronopost
+     * France", "GLS (FR)", it is the carrier the rest names, or the brand's one network there, when that keeps the
+     * country's clock or is based there.
+     */
     private fun carrierIdFromName(name: String): CarrierId? {
-        val key = nameKey(name)
+        catalogCarrier(nameKey(name))?.let { return it }
+        val names = carrierNames ?: return null
+        val (rest, country) = countryQualified(name) ?: return null
+        val base = nameKey(rest)
+        val network = names.brands.keys.firstOrNull { base == it || base == "${it}group" }
+            ?.let { names.brandNetworks[it]?.get(country) }?.let(::CarrierId)
+        val carrier = catalogCarrier(base) ?: network ?: return null
+        val zone = names.countryZones[country] ?: return null
+        val definition = definitions[carrier] ?: return null
+        return carrier.takeIf { definition.timezone == zone || definition.countries?.firstOrNull() == country }
+    }
+
+    /** The carrier a name's key stands for on its own: none for a brand of several networks, else its other name's or the one catalog name's. */
+    private fun catalogCarrier(key: String): CarrierId? {
         val names = carrierNames ?: return null
         if (key in names.ambiguous) return null
         names.aliases[key]?.let { return CarrierId(it) }
         return carriersByName()[key]?.singleOrNull()
+    }
+
+    /**
+     * "Chronopost France", "Royal Mail (UK)": the name before its last one to three words when those name a country, by
+     * its English name or its code, and that country (the shared engine's `countryQualified`).
+     */
+    private fun countryQualified(name: String): Pair<String, String>? {
+        val names = carrierNames ?: return null
+        val words = name.replace(nameSeparators, " ").split(' ').filter { it.isNotEmpty() }
+        for (size in minOf(3, words.size - 1) downTo 1) {
+            val tail = words.takeLast(size).joinToString(" ")
+            val country = names.countries[nameKey(tail)] ?: names.regions[tail]?.takeIf { tail.length == 2 && tail.all { it in 'A'..'Z' } }
+            if (country != null) return words.dropLast(size).joinToString(" ") to country
+        }
+        return null
     }
 
     /** The networks of a brand named bare or as a group, "DPD", "GLS Group" (the shared engine's `brandCarrierIds`). */
@@ -1025,11 +1057,15 @@ class CarrierCatalog private constructor(
         return brands.entries.firstOrNull { key == it.key || key == "${it.key}group" }?.value?.map(::CarrierId) ?: emptyList()
     }
 
-    /** Whether the catalog knows a name: a carrier's, a brand's or one of its networks' (the shared engine's `isKnownCarrierName`). */
+    /**
+     * Whether the catalog knows a name: a carrier's, a brand's or one of its networks', or one of those followed by a
+     * country (the shared engine's `isKnownCarrierName`).
+     */
     private fun isKnownCarrierName(name: String): Boolean {
-        val key = nameKey(name)
         val names = carrierNames ?: return false
-        return key in carriersByName() || key in names.aliases || key in names.ambiguous || names.brands.keys.any { key.startsWith(it) }
+        return listOfNotNull(nameKey(name), countryQualified(name)?.let { nameKey(it.first) }).any { key ->
+            key in carriersByName() || key in names.aliases || key in names.ambiguous || names.brands.keys.any { key.startsWith(it) }
+        }
     }
 
     /** The carriers a name stands for: its own carrier, and every network of a brand named bare ("DPD", "GLS"). */
@@ -1528,9 +1564,18 @@ class CarrierCatalog private constructor(
         class Lookalikes(val digitForLetter: Map<String, String>, val letterForDigit: Map<String, String>)
 
         /** Each brand's networks, the names that stand for no one carrier, and the names whose carrier the catalog's
-         * names alone don't give, as the shared engine reads them. */
+         * names alone don't give, as the shared engine reads them; each brand's one network in a country; the country
+         * each English name, short form and two-capital code stands for; and the clock of each country that keeps one. */
         @Serializable
-        class CarrierNames(val brands: Map<String, List<String>>, val ambiguous: Set<String>, val aliases: Map<String, String>)
+        class CarrierNames(
+            val brands: Map<String, List<String>>,
+            val ambiguous: Set<String>,
+            val aliases: Map<String, String>,
+            val brandNetworks: Map<String, Map<String, String>> = emptyMap(),
+            val countries: Map<String, String> = emptyMap(),
+            val regions: Map<String, String> = emptyMap(),
+            val countryZones: Map<String, String> = emptyMap(),
+        )
     }
 
     companion object {
@@ -2047,6 +2092,9 @@ class CarrierCatalog private constructor(
         private val marks = Regex("\\p{M}")
         private val notNameCharacters = Regex("[^\\p{L}0-9]")
         private val otherLatinLetters = Regex("(?![a-z])\\p{sc=Latin}")
+
+        /** What splits a carrier's name into words: spaces and brackets, "Royal Mail (UK)". */
+        private val nameSeparators = Regex("[$whitespace()]+")
 
         /** A word of a carrier's name in a label: "DPD", "Royal", "Colis-Privé". */
         private const val nameWordPattern = "\\p{L}[\\p{L}'’&-]{0,19}"

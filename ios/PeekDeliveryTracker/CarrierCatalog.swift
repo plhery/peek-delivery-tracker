@@ -1588,13 +1588,45 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return named
     }
 
-    /// The one carrier a name stands for (the shared engine's `carrierIdFromName`), but for a name with a country after it.
+    /// The one carrier a name stands for (the shared engine's `carrierIdFromName`). Followed by a country, "Chronopost
+    /// France", "GLS (FR)", it is the carrier the rest names, or the brand's one network there, when that keeps the
+    /// country's clock or is based there.
     private func carrierID(named name: String) -> CarrierID? {
-        let key = Self.nameKey(name)
+        if let carrier = catalogCarrier(Self.nameKey(name)) { return carrier }
+        guard let names = Self.carrierNames, let qualified = Self.countryQualified(name) else { return nil }
+        let base = Self.nameKey(qualified.base)
+        let network = names.brands.keys.first { base == $0 || base == $0 + "group" }
+            .flatMap { names.brandNetworks[$0]?[qualified.country] }.map(CarrierID.init(rawValue:))
+        guard let carrier = catalogCarrier(base) ?? network, let zone = names.countryZones[qualified.country],
+              let definition = definitions[carrier] else { return nil }
+        return definition.timezone == zone || definition.countries?.first == qualified.country ? carrier : nil
+    }
+
+    /// The carrier a name's key stands for on its own: none for a brand of several networks, else its other name's or
+    /// the one catalog name's.
+    private func catalogCarrier(_ key: String) -> CarrierID? {
         guard let names = Self.carrierNames, !names.ambiguous.contains(key) else { return nil }
         if let alias = names.aliases[key] { return CarrierID(rawValue: alias) }
         guard let carriers = carriersByName()[key], carriers.count == 1 else { return nil }
         return carriers.first
+    }
+
+    /// "Chronopost France", "Royal Mail (UK)": the name before its last one to three words when those name a country, by
+    /// its English name or its code, and that country (the shared engine's `countryQualified`).
+    private static func countryQualified(_ name: String) -> (base: String, country: String)? {
+        guard let names = carrierNames else { return nil }
+        // Spaces and brackets split it into words: "Royal Mail (UK)".
+        let spaced = expression("[\(whitespace)()]+")?
+            .stringByReplacingMatches(in: name, range: NSRange(name.startIndex..., in: name), withTemplate: " ") ?? name
+        let words = spaced.split(separator: " ").map(String.init)
+        for size in stride(from: min(3, words.count - 1), to: 0, by: -1) {
+            let tail = words.suffix(size).joined(separator: " ")
+            let code = tail.unicodeScalars.count == 2 && tail.unicodeScalars.allSatisfy { ("A"..."Z").contains($0) }
+            if let country = names.countries[nameKey(tail)] ?? (code ? names.regions[tail] : nil) {
+                return (words.dropLast(size).joined(separator: " "), country)
+            }
+        }
+        return nil
     }
 
     /// The networks of a brand named bare or as a group, "DPD", "GLS Group" (the shared engine's `brandCarrierIds`).
@@ -1604,12 +1636,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return brand.value.map(CarrierID.init(rawValue:))
     }
 
-    /// Whether the catalog knows a name: a carrier's, a brand's or one of its networks' (the shared engine's `isKnownCarrierName`).
+    /// Whether the catalog knows a name: a carrier's, a brand's or one of its networks', or one of those followed by a
+    /// country (the shared engine's `isKnownCarrierName`).
     private func isKnownCarrierName(_ name: String) -> Bool {
-        let key = Self.nameKey(name)
         guard let names = Self.carrierNames else { return false }
-        return carriersByName()[key] != nil || names.aliases[key] != nil || names.ambiguous.contains(key)
-            || names.brands.keys.contains { key.hasPrefix($0) }
+        let keys = [Self.nameKey(name)] + (Self.countryQualified(name).map { [Self.nameKey($0.base)] } ?? [])
+        return keys.contains { key in
+            carriersByName()[key] != nil || names.aliases[key] != nil || names.ambiguous.contains(key)
+                || names.brands.keys.contains { key.hasPrefix($0) }
+        }
     }
 
     /// The carriers a name stands for: its own carrier, and every network of a brand named bare ("DPD", "GLS").
@@ -2421,6 +2456,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let brands: [String: [String]]
         let ambiguous: Set<String>
         let aliases: [String: String]
+        /// Each brand's one network in a country, by the country's code.
+        let brandNetworks: [String: [String: String]]
+        /// The country each English name or short form stands for, by name key, and each two-capital code's.
+        let countries: [String: String]
+        let regions: [String: String]
+        /// The clock of each country that keeps one.
+        let countryZones: [String: String]
     }
 
     private static let readingRules: ReadingRules? = {

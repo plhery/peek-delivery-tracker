@@ -192,6 +192,16 @@ internal object CatalogExpressions {
         return value.substring(matcher.start(1), matcher.end(1))
     }
 
+    /** The first group of each match, in order. */
+    fun captures(value: String, pattern: String, caseInsensitive: Boolean = false): List<String> {
+        val matcher = expression(pattern, caseInsensitive)?.matcher(subject(value, caseInsensitive)) ?: return emptyList()
+        val captures = mutableListOf<String>()
+        while (matcher.find()) {
+            if (matcher.groupCount() >= 1 && matcher.start(1) >= 0) captures += value.substring(matcher.start(1), matcher.end(1))
+        }
+        return captures
+    }
+
     /** `stringByReplacingMatches` with a template free of `$` and `\`. */
     fun replacing(pattern: String, value: String, template: String, caseInsensitive: Boolean = false): String? {
         val matcher = expression(pattern, caseInsensitive)?.matcher(subject(value, caseInsensitive)) ?: return null

@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.capture
+import com.plhery.peekdeliverytracker.core.CatalogExpressions.captures
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationMatches
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationReplacing
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.hits
@@ -808,10 +809,14 @@ class CarrierCatalog private constructor(
         numberEnteredWhole(input)?.let { whole ->
             return makeMatch(whole.number, if (whole.labelled) TrackingInputMatch.Source.Text else TrackingInputMatch.Source.Number)
         }
-        capture(prose, labelledNumberPattern, caseInsensitive = true)?.let { labelled ->
+        for (labelled in captures(prose, labelledNumberPattern, caseInsensitive = true)) {
             // A sentence can end right after its number.
             val keyword = foundationReplacing(labelled, "[.-]+$", "")
+            // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
+            // may still introduce one.
+            if (readsAsHostName(keyword)) continue
             if (validInText(keyword)) return makeMatch(keyword, TrackingInputMatch.Source.Text)
+            break
         }
         return emptyMatch
     }
@@ -825,7 +830,7 @@ class CarrierCatalog private constructor(
      * confidently claims the two together. Nor is any other word: a sentence holds no number whole.
      */
     private fun numberEnteredWhole(input: String): WholeNumber? {
-        if (input.contains("://")) return null
+        if (input.contains("://") || readsAsHostName(input)) return null
         val alternatives = mutableListOf("")
         for (word in input.splitOnWhitespace()) {
             if (word.lowercase() in alternativeWords) {
@@ -837,7 +842,7 @@ class CarrierCatalog private constructor(
         if (alternatives.count { matches(it, "[0-9]") } > 1) return null
         val claimed = detect(input).confidence == CarrierMatch.Confidence.High
         val number = capture(input, entryLabelPattern, caseInsensitive = true)
-        if (number != null && !claimed && valid(number) && !holdsWord(number)) {
+        if (number != null && !claimed && valid(number) && !holdsWord(number) && !readsAsHostName(number)) {
             return WholeNumber(number, true)
         }
         return if (valid(input) && (claimed || !holdsWord(input))) WholeNumber(input, false) else null
@@ -1822,6 +1827,12 @@ class CarrierCatalog private constructor(
                 "(?:\\s+is(?![A-Z0-9]))?\\s*[:#-]?\\s*" +
                 "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
         }
+
+        /** Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is
+         * never a tracking number, though a mailing tool's click domain can put one after a tracking word:
+         * "clicktracking-ab1.email-example.com" (the scraper's `isHostName`). */
+        private fun readsAsHostName(token: String): Boolean =
+            matches(token, "^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$")
 
         /** Letters and digits, with one underscore inside as Better Trucks writes its BTS_ numbers, or NACEX's agency and
          * shipment joined by a slash. */

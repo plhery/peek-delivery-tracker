@@ -72,14 +72,5 @@
     "https://tracking.frontierforce.com/go/plm-tracking?stid=skynet&cn=200000000001",
     "https://www.post.ch/swisspost-tracking?formattedParcelCodes=RA123456785IR%20RA987654326IR&lang=de",
     "https://shop.example/track/RA123456785IR%E0%A4%A"
-  ],
-  "Host names": [
-    "Tracking number: AB12.example.co.uk",
-    "clicktracking-ab1.email-examplebrand.com",
-    "https://clicktracking-ab1.email-examplebrand.com/c/x",
-    "https://clicktracking-ab1.email-examplebrand.com/c/x\nTracking number: 1234567",
-    "https://shop.example/r/tracking-ab1.email-examplebrand.com",
-    "https://tracking-ab1.example.com/c/x",
-    "tracking: ab1.email-examplebrand.com"
   ]
 }

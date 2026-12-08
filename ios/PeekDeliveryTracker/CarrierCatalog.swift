@@ -1375,10 +1375,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890" stays whole.
         if let whole = numberEnteredWhole(input) { return makeMatch(whole.number, source: whole.labelled ? .text : .number) }
-        if let labelled = Self.capture(prose, pattern: Self.labelledNumberPattern, caseInsensitive: true) {
+        for labelled in Self.captures(in: prose, pattern: Self.labelledNumberPattern, caseInsensitive: true) {
             // A sentence can end right after its number.
             let keyword = labelled.replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
+            // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
+            // may still introduce one.
+            if Self.readsAsHostName(keyword) { continue }
             if Self.validInText(keyword) { return makeMatch(keyword, source: .text) }
+            break
         }
         return Self.emptyMatch
     }
@@ -1405,7 +1409,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// a second number leaves it unread, and a label word before the digits is no part of it, unless a
     /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole.
     private func numberEnteredWhole(_ input: String) -> (number: String, labelled: Bool)? {
-        guard !input.contains("://") else { return nil }
+        guard !input.contains("://"), !Self.readsAsHostName(input) else { return nil }
         var alternatives = [""]
         for word in input.split(whereSeparator: \.isWhitespace) {
             if Self.alternativeWords.contains(word.lowercased()) {
@@ -1417,7 +1421,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard alternatives.filter({ Self.matches($0, pattern: "[0-9]") }).count <= 1 else { return nil }
         let claimed = detect(input).confidence == .high
         if let number = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true),
-           !claimed, valid(number), !Self.holdsWord(number) {
+           !claimed, valid(number), !Self.holdsWord(number), !Self.readsAsHostName(number) {
             return (number, true)
         }
         return valid(input) && (claimed || !Self.holdsWord(input)) ? (input, false) : nil
@@ -2812,6 +2816,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             + "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
     }()
 
+    /// Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is never
+    /// a tracking number, though a mailing tool's click domain can put one after a tracking word:
+    /// "clicktracking-ab1.email-example.com" (the scraper's `isHostName`).
+    private static func readsAsHostName(_ token: String) -> Bool {
+        matches(token, pattern: "^(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$")
+    }
+
     /// Letters and digits, with one underscore inside as Better Trucks writes its BTS_ numbers, or NACEX's agency and
     /// shipment joined by a slash.
     private static func shaped(_ value: String) -> Bool {
@@ -2896,6 +2907,19 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard let expression = expression(pattern, caseInsensitive: caseInsensitive) else { return [] }
         return expression.matches(in: value, range: NSRange(value.startIndex..., in: value)).compactMap { match in
             Range(match.range, in: value).map { (match.range, String(value[$0])) }
+        }
+    }
+
+    /// The first group of each match, in order.
+    private static func captures(
+        in value: String,
+        pattern: String,
+        caseInsensitive: Bool = false
+    ) -> [String] {
+        guard let expression = expression(pattern, caseInsensitive: caseInsensitive) else { return [] }
+        return expression.matches(in: value, range: NSRange(value.startIndex..., in: value)).compactMap { match in
+            guard match.numberOfRanges > 1, let range = Range(match.range(at: 1), in: value) else { return nil }
+            return String(value[range])
         }
     }
 

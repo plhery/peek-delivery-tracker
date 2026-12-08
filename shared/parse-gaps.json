@@ -80,5 +80,14 @@
     "https://tracking.obibox.io/XPABC1000000017_1",
     "https://tracking.xpedigo.com/XPABC1000000017_1",
     "Nº Etiqueta 01234/A567890, entrega mañana"
+  ],
+  "Host names": [
+    "Tracking number: AB12.example.co.uk",
+    "clicktracking-ab1.email-examplebrand.com",
+    "https://clicktracking-ab1.email-examplebrand.com/c/x",
+    "https://clicktracking-ab1.email-examplebrand.com/c/x\nTracking number: 1234567",
+    "https://shop.example/r/tracking-ab1.email-examplebrand.com",
+    "https://tracking-ab1.example.com/c/x",
+    "tracking: ab1.email-examplebrand.com"
   ]
 }

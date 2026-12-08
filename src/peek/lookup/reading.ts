@@ -113,6 +113,12 @@ const standsInLink = (link: string, number: string) => {
   }
   return false;
 };
+/**
+ * A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing
+ * tool's click domain): names joined by dots, the last of letters alone. A carrier's number written with dots ends in
+ * digits or in a country after them.
+ */
+const HOST_NAME = /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 /** Each shop's order number, tried in turn and read without regard to case. The iPhone reads the same file. */
 const ORDER_NUMBERS = rules.shops.map(({ shop, pattern }) => ({ shop: shop as OrderShop, pattern: new RegExp(pattern, 'i') }));
 
@@ -369,7 +375,8 @@ export function numbersInText(text: string): NumberInText[] {
       if (links.has(link) || links.size >= MOST_LINKS_READ) continue;
       links.add(link);
       const match = parseTrackingInput(link);
-      if (match.trackingNumber && (match.source === 'link' || standsInLink(link, match.trackingNumber))) keep(match);
+      if (!match.trackingNumber) continue;
+      if (match.source === 'link' || (standsInLink(link, match.trackingNumber) && !HOST_NAME.test(match.trackingNumber))) keep(match);
     }
     const prose = withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' ').replace(PERCENT_ESCAPE, ' ');
     const candidates: { index: number; end: number; text: string; detection: CarrierDetection }[] = [];

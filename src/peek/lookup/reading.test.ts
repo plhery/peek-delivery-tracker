@@ -68,6 +68,16 @@ describe('reading the field', () => {
     expect(read('Track it\nhttps://track.example/status?tracking=1zdemo202600000001')).toEqual([['1ZDEMO202600000001', 'ups']]);
   });
 
+  it('reads no number out of a host name that follows a tracking word in a link', () => {
+    const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
+    // A mailing tool's click domain, and the same name in a link's path.
+    expect(read('Your order is on its way\nhttps://clicktracking-ab1.email-examplebrand.com/qx/3x9QwErTy7uIoP')).toEqual([]);
+    expect(read('https://tracking-ab1.example.com/c/x')).toEqual([]);
+    expect(read('https://shop.example/r/tracking-ab1.email-examplebrand.com')).toEqual([]);
+    // A number a link names after its tracking word is still read.
+    expect(read('https://shop.example/tracking-1ZDEMO202600000001')).toEqual([['1ZDEMO202600000001', 'ups']]);
+  });
+
   it('reads no number after a tax or company-number label', () => {
     const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
     // Made-up numbers in Amazon's country-and-ten-digits shape, which VAT numbers share.

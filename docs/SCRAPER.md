@@ -142,8 +142,8 @@ gh workflow run adopt-scraper.yml -f version=1.2.3   # one exact release
 It never downgrades. npm lists a release before it serves its tarball, so the run waits up
 to half an hour until the tarball answers, and tries the install again for a few minutes
 while it still answers 404. It then pins the release, checks the database gate and optional
-peers, regenerates the contract, the iPhone resources and the carrier pages' links (which carry
-each carrier's brand colour), and runs the app's typecheck and unit
+peers, regenerates the contract, the iPhone resources, the carrier pages' links (which carry
+each carrier's brand colour) and the landing's own few carriers (`npm run guides`), and runs the app's typecheck and unit
 tests and the Android core's tests with them: the Android core builds with the same catalog,
 and a carrier it cannot read would leave the Android app. A second job, which runs nothing
 of the release, pushes the result to `main` as one commit. CI validates that final commit

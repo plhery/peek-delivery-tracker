@@ -25,7 +25,7 @@ const WORDMARKS: Record<string, string> = { dhl: 'DHL', gls: 'GLS', ups: 'UPS' }
  * colors. Both the palette and the livery are app data, read
  * through `src/brand`.
  */
-export function carrierBrand(carrier: CarrierInfo) {
+export function carrierBrand(carrier: Pick<CarrierInfo, 'id' | 'name' | 'color'>) {
   const family = carrierBrandFamily(carrier.id);
   const palette = carrierPalette(carrier.color, CARRIER_PALETTES[carrier.id]);
   return { family, name: WORDMARKS[family] ?? carrier.name, decal: carrierDecal(carrier.id), style: brandStyle(palette) };

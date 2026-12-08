@@ -6,9 +6,9 @@ import { PeekMark } from '../../components/PeekMark';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
-import { carrierInfo } from '../../lib/carriers';
 import { PHONE_APP_MOVES_SOURCE, phoneAppLink } from '../../lib/phoneApp';
 import { useAppStore } from '../../SiteContext';
+import { landingCarrier } from './carriers';
 import { useShown } from './counts';
 import { JOURNEY, JOURNEY_CARRIER } from './journey';
 import { lazyPicture, useLive, useNear } from './useLive';
@@ -35,7 +35,7 @@ export function Moves({ scan, card }: {
   const onScreen = useLive(card);
   const title = useRef<HTMLHeadingElement>(null);
   useShown(title, 'moves');
-  const carrier = carrierInfo(JOURNEY_CARRIER, locale);
+  const carrier = landingCarrier(JOURNEY_CARRIER, locale);
   const parcel = t('landing.parcel.sneakers');
   // The phone the answer names is the way to the apps, where the site has them: `/app` sends each phone on to its
   // own, and shows a computer both.

@@ -86,6 +86,7 @@ env:
     ios/PeekDeliveryTracker/Resources/TrackingMessages.json
     src/generated/carriers.ts
     src/generated/carrierStatuses.ts
+    src/generated/landingCarriers.ts
 
 jobs:
   # A scheduled run, one a CI run on main started, or the timer's backup in

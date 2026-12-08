@@ -435,9 +435,9 @@ class CarrierChangeTests {
         val heppner = CarrierId("heppner")
         val colisweb = CarrierId("colisweb")
         // Detection's order, which stands in France, where all three are based.
-        assertEquals(listOf(colisweb, heppner, CarrierId.MondialRelay), change.pickerSections(emptyList())[1].carriers)
-        assertEquals(listOf(colisweb, heppner, CarrierId.MondialRelay), change.pickerSections(emptyList(), country = "FR")[1].carriers)
+        assertEquals(listOf(CarrierId.MondialRelay, colisweb, heppner), change.pickerSections(emptyList())[1].carriers)
+        assertEquals(listOf(CarrierId.MondialRelay, colisweb, heppner), change.pickerSections(emptyList(), country = "FR")[1].carriers)
         // In Belgium, those that also deliver there come first.
-        assertEquals(listOf(heppner, CarrierId.MondialRelay, colisweb), change.pickerSections(emptyList(), country = "BE")[1].carriers)
+        assertEquals(listOf(CarrierId.MondialRelay, heppner, colisweb), change.pickerSections(emptyList(), country = "BE")[1].carriers)
     }
 }

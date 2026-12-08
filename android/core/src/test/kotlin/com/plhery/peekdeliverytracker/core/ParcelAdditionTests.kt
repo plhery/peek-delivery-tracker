@@ -102,9 +102,9 @@ class ParcelAdditionTests {
         val form = addition("76434219")
         val heppner = CarrierId("heppner")
         val colisweb = CarrierId("colisweb")
-        assertEquals(listOf(colisweb, heppner, CarrierId.MondialRelay), form.pickerSections(emptyList()).first { it.id == "fits" }.carriers)
+        assertEquals(listOf(CarrierId.MondialRelay, colisweb, heppner), form.pickerSections(emptyList()).first { it.id == "fits" }.carriers)
         assertEquals(
-            listOf(heppner, CarrierId.MondialRelay, colisweb),
+            listOf(CarrierId.MondialRelay, heppner, colisweb),
             form.pickerSections(emptyList(), country = "BE").first { it.id == "fits" }.carriers,
         )
     }

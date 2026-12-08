@@ -1192,14 +1192,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         let high = matches.filter { $0.confidence == .high }
         let ranked = high.isEmpty ? matches : high
-        // Number evidence first; the dictionary has no order, so sort each group. A check digit alone, which one run
-        // of digits of its length in ten or so passes, yields to a narrower preferred shape: some of 4PX's
-        // twelve-digit waybills of 311 pass FedEx's or SF Express's check digit too.
+        // Number evidence first, each group in the shared engine's order, which the dictionary doesn't keep. A check
+        // digit alone, which one run of digits of its length in ten or so passes, yields to a narrower preferred shape:
+        // some of 4PX's twelve-digit waybills of 311 pass FedEx's or SF Express's check digit too.
         let narrower = ranked.contains { $0.preferred && !$0.checkDigitOnly }
         let backed = Set(ranked.filter { $0.preferred && !(narrower && $0.checkDigitOnly) }.map(\.carrier))
-        let preferred = backed.sorted { $0.rawValue < $1.rawValue }
+        let preferred = backed.sorted(by: Self.inEngineOrder)
         let others = ranked.map(\.carrier).filter { !backed.contains($0) }
-        let candidates = preferred + others.sorted { $0.rawValue < $1.rawValue }
+        let candidates = preferred + others.sorted(by: Self.inEngineOrder)
         if high.count == 1 {
             return CarrierMatch(carrier: high[0].carrier, confidence: .high, candidates: candidates, preferred: preferred)
         }
@@ -2412,6 +2412,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let candidates: [Shape]
         let carrierNames: CarrierNames?
         let linkCarriers: [String]?
+        let detectionCarriers: [String]?
     }
 
     /// Each brand's networks, the names that stand for no one carrier, and the names whose carrier the catalog's names
@@ -2447,6 +2448,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// The names a label can give a carrier by (`carrierNames` in Reading.json).
     private static let carrierNames = readingRules?.carrierNames
+
+    /// Each carrier with detection rules and its place in the shared engine's order (`detectionCarriers` in Reading.json).
+    private static let detectionCarrierOrder: [String: Int] = Dictionary(
+        (readingRules?.detectionCarriers ?? []).enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first }
+    )
+
+    /// The order detection lists the carriers a number fits in, the shared engine's catalog order; a carrier a newer
+    /// catalog brought comes after the others, by its id.
+    private static func inEngineOrder(_ left: CarrierID, _ right: CarrierID) -> Bool {
+        let leftOrder = detectionCarrierOrder[left.rawValue] ?? .max, rightOrder = detectionCarrierOrder[right.rawValue] ?? .max
+        return leftOrder != rightOrder ? leftOrder < rightOrder : left.rawValue < right.rawValue
+    }
 
     /// Each carrier with link rules and its place in the shared engine's order (`linkCarriers` in Reading.json).
     private static let linkCarrierOrder: [String: Int] = Dictionary(

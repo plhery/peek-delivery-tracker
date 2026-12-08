@@ -2533,7 +2533,7 @@ class CarrierCatalogTests {
 
     /**
      * The scraper's published detection corpus records what the TypeScript engine answers for every sample number;
-     * the port must agree.
+     * the port must agree, the candidates in its order.
      */
     @Test
     fun detectionMatchesTheSharedGoldenFile() {
@@ -2547,14 +2547,13 @@ class CarrierCatalogTests {
                 CarrierMatch.Confidence.Low -> "low"
                 CarrierMatch.Confidence.None -> "none"
             }
-            val candidates = match.candidates.map { it.rawValue }.sorted()
-            val preferred = match.preferred.map { it.rawValue }.sorted()
+            val candidates = match.candidates.map { it.rawValue }
+            val preferred = match.preferred.map { it.rawValue }
             if (match.carrier.rawValue != entry.carrier || confidence != entry.confidence ||
-                candidates != entry.candidates.sorted() || preferred != (entry.preferred ?: emptyList()).sorted() ||
-                match.candidates.take(preferred.size).map { it.rawValue }.sorted() != preferred
+                candidates != entry.candidates || preferred != (entry.preferred ?: emptyList<String>())
             ) {
-                mismatches += "${entry.input}: expected ${entry.carrier}/${entry.confidence} ${entry.candidates}, " +
-                    "got ${match.carrier.rawValue}/$confidence $candidates"
+                mismatches += "${entry.input}: expected ${entry.carrier}/${entry.confidence} ${entry.candidates} " +
+                    "${entry.preferred ?: emptyList<String>()}, got ${match.carrier.rawValue}/$confidence $candidates $preferred"
             }
             // The catalog's static candidate order follows the shared engine.
             val asked = catalog.recognitionCandidates(entry.input).map { it.rawValue }
@@ -2579,8 +2578,8 @@ class CarrierCatalogTests {
 
     /**
      * What the scraper's parser makes of every input its own tests hand it (`npm run ios:resources` answers
-     * shared/parse-inputs.json); the port must read each the same, but for those shared/parse-gaps.json lists. The
-     * candidates compare as a set, as in the detection golden.
+     * shared/parse-inputs.json); the port must read each the same, but for those shared/parse-gaps.json lists, its
+     * candidates in the same order, as in the detection golden.
      */
     @Test
     fun parsingMatchesTheSharedGoldenFile() {
@@ -2594,9 +2593,9 @@ class CarrierCatalogTests {
                 CarrierMatch.Confidence.None -> "none"
             }
             val read = listOf(match.trackingNumber, match.carrier.rawValue, confidence, match.source.rawValue,
-                match.candidates.map { it.rawValue }.sorted().toString(), match.trackingUrl.toString())
+                match.candidates.map { it.rawValue }.toString(), match.trackingUrl.toString())
             val expected = listOf(entry.trackingNumber, entry.carrier, entry.confidence, entry.source,
-                entry.candidates.sorted().toString(), entry.trackingUrl.toString())
+                entry.candidates.toString(), entry.trackingUrl.toString())
             if (read == expected) null else "${entry.input}: expected $expected, got $read"
         }
         assertEquals(mismatches.take(10).joinToString("\n"), emptyList<String>(), mismatches)

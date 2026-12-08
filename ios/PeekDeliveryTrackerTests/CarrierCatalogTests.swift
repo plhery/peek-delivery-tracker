@@ -2705,7 +2705,7 @@ private actor CatalogRequestRecorder {
 
 extension CarrierCatalogTests {
     /// The scraper's published detection corpus records what the
-    /// TypeScript engine answers for every sample number; the Swift port must agree.
+    /// TypeScript engine answers for every sample number; the Swift port must agree, the candidates in its order.
     func testDetectionMatchesTheSharedGoldenFile() throws {
         struct Entry: Decodable {
             let input: String
@@ -2727,12 +2727,12 @@ extension CarrierCatalogTests {
             case .low: confidence = "low"
             case .none: confidence = "none"
             }
-            let candidates = match.candidates.map(\.rawValue).sorted()
-            let preferred = match.preferred.map(\.rawValue).sorted()
+            let candidates = match.candidates.map(\.rawValue)
+            let preferred = match.preferred.map(\.rawValue)
             if match.carrier.rawValue != entry.carrier || confidence != entry.confidence
-                || candidates != entry.candidates.sorted() || preferred != (entry.preferred ?? []).sorted()
-                || Array(match.candidates.prefix(preferred.count).map(\.rawValue)).sorted() != preferred {
-                mismatches.append("\(entry.input): expected \(entry.carrier)/\(entry.confidence) \(entry.candidates), got \(match.carrier.rawValue)/\(confidence) \(candidates)")
+                || candidates != entry.candidates || preferred != (entry.preferred ?? []) {
+                mismatches.append("\(entry.input): expected \(entry.carrier)/\(entry.confidence) \(entry.candidates) "
+                    + "\(entry.preferred ?? []), got \(match.carrier.rawValue)/\(confidence) \(candidates) \(preferred)")
             }
             // The catalog's static candidate order follows the shared engine.
             let asked = catalog.recognitionCandidates(for: entry.input).map(\.rawValue)
@@ -2745,7 +2745,7 @@ extension CarrierCatalogTests {
 
     /// What the scraper's parser makes of every input its own tests hand it (`npm run ios:resources`
     /// answers shared/parse-inputs.json); the port must read each the same, but for those
-    /// shared/parse-gaps.json lists. The candidates compare as a set, as in the detection golden.
+    /// shared/parse-gaps.json lists, its candidates in the same order, as in the detection golden.
     func testParsingMatchesTheSharedGoldenFile() throws {
         struct Entry: Decodable {
             let input: String
@@ -2770,9 +2770,9 @@ extension CarrierCatalogTests {
             case .none: confidence = "none"
             }
             let read = [match.trackingNumber, match.carrier.rawValue, confidence, match.source.rawValue,
-                        "\(match.candidates.map(\.rawValue).sorted())", match.trackingURL ?? "nil"]
+                        "\(match.candidates.map(\.rawValue))", match.trackingURL ?? "nil"]
             let expected = [entry.trackingNumber, entry.carrier, entry.confidence, entry.source,
-                            "\(entry.candidates.sorted())", entry.trackingUrl ?? "nil"]
+                            "\(entry.candidates)", entry.trackingUrl ?? "nil"]
             if read != expected {
                 mismatches.append("\(entry.input): expected \(expected), got \(read)")
             }

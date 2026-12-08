@@ -640,13 +640,13 @@ class CarrierCatalog private constructor(
         }
         val high = found.filter { it.confidence == CarrierMatch.Confidence.High }
         val ranked = high.ifEmpty { found }
-        // Number evidence first; the catalog's order is not the shared engine's, so sort each group. A check digit
-        // alone, which one run of digits of its length in ten or so passes, yields to a narrower preferred shape:
+        // Number evidence first, each group in the shared engine's order, which the catalog's keys don't keep. A check
+        // digit alone, which one run of digits of its length in ten or so passes, yields to a narrower preferred shape:
         // some of 4PX's twelve-digit waybills of 311 pass FedEx's or SF Express's check digit too.
         val narrower = ranked.any { it.preferred && !it.checkDigitOnly }
         val backed = ranked.filter { it.preferred && !(narrower && it.checkDigitOnly) }
-        val preferred = backed.map { it.carrier }.sortedBy { it.rawValue }
-        val candidates = preferred + ranked.filter { it !in backed }.map { it.carrier }.sortedBy { it.rawValue }
+        val preferred = backed.map { it.carrier }.sortedWith(engineOrder)
+        val candidates = preferred + ranked.filter { it !in backed }.map { it.carrier }.sortedWith(engineOrder)
         if (high.size == 1) {
             return CarrierMatch(high[0].carrier, CarrierMatch.Confidence.High, candidates, preferred)
         }
@@ -1510,6 +1510,7 @@ class CarrierCatalog private constructor(
         val candidates: List<Shape>,
         val carrierNames: CarrierNames? = null,
         val linkCarriers: List<String> = emptyList(),
+        val detectionCarriers: List<String> = emptyList(),
     ) {
         @Serializable
         class Shop(val shop: OrderShop, val pattern: String)
@@ -2025,6 +2026,18 @@ class CarrierCatalog private constructor(
         private val linkCarrierOrder: Map<String, Int> by lazy {
             readingRules?.linkCarriers.orEmpty().withIndex().associate { (index, carrier) -> carrier to index }
         }
+
+        /** Each carrier with detection rules and its place in the shared engine's order (`detectionCarriers` in Reading.json). */
+        private val detectionCarrierOrder: Map<String, Int> by lazy {
+            readingRules?.detectionCarriers.orEmpty().withIndex().associate { (index, carrier) -> carrier to index }
+        }
+
+        /**
+         * The order detection lists the carriers a number fits in, the shared engine's catalog order; a carrier a newer
+         * catalog brought comes after the others, by its id.
+         */
+        private val engineOrder: Comparator<CarrierId> =
+            compareBy<CarrierId>({ detectionCarrierOrder[it.rawValue] ?: Int.MAX_VALUE }, { it.rawValue })
 
         /** A carrier's name as the shared engine looks it up (`key`): accents fold to their letter, and letters of every
          * script and digits stay, but for Latin letters outside a–z. */

@@ -6,6 +6,7 @@ import { useMarkNewUpdatesChoice } from '../lib/newUpdate';
 import { useShowPeekAiChoice } from '../lib/peekAi';
 import { clockPreference, distancePreference, weightPreference } from '../lib/units';
 import { PeekAiSparkle } from './PeekAi';
+import { useScanPreferences } from './ScanPreferencesContext';
 import './Settings.css';
 
 /**
@@ -18,7 +19,8 @@ export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: Ap
   const [appearance, setAppearance] = useAppearance();
   const [markNewUpdates, setMarkNewUpdates] = useMarkNewUpdatesChoice(apiAuth);
   const [showPeekAi, setShowPeekAi] = useShowPeekAiChoice(apiAuth);
-  return <section className="settings-group" aria-labelledby="settings-preferences"><h3 className="settings-group__title" id="settings-preferences">{t('settings.preferences')}</h3>
+  const scan = useScanPreferences();
+  return <><section className="settings-group" aria-labelledby="settings-preferences"><h3 className="settings-group__title" id="settings-preferences">{t('settings.preferences')}</h3>
     <div className="settings-box"><fieldset className="settings-appearance"><legend>{t('native.appearance.title')}</legend>
       <div>{(['system', 'light', 'dark'] as Appearance[]).map((option) => <button type="button" key={option} aria-pressed={appearance === option} onClick={() => { setAppearance(option); trackAction('appearance-change'); }}><span className={`settings-mini-screen settings-mini-screen--${option}`} aria-hidden="true"><i /><i /></span>{t(`native.appearance.${option}`)}</button>)}</div>
     </fieldset>
@@ -58,5 +60,18 @@ export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: Ap
         <span className="settings-switch" aria-hidden="true" />
       </button>
     </div>
-  </section>;
+  </section>
+    {scan.save && <section className="settings-group" aria-labelledby="settings-delivery-cards">
+      <h3 className="settings-group__title" id="settings-delivery-cards">{t('settings.deliveryCards')}</h3>
+      <div className="settings-box">
+        <button type="button" className="settings-row settings-mark" role="switch" aria-checked={scan.flags.lastScanLocation} disabled={scan.busy} onClick={() => { trackAction('scan-location-change'); void scan.save?.({ lastScanLocation: !scan.flags.lastScanLocation }); }}>
+          <span className="settings-mark__text">{t('settings.lastScanLocation')}</span><span className="settings-switch" aria-hidden="true" />
+        </button>
+        <button type="button" className="settings-row settings-mark" role="switch" aria-checked={scan.flags.lastScanTime} disabled={scan.busy || !scan.flags.lastScanLocation} onClick={() => { trackAction('scan-time-change'); void scan.save?.({ lastScanTime: !scan.flags.lastScanTime }); }}>
+          <span className="settings-mark__text">{t('settings.lastScanTime')}</span><span className="settings-switch" aria-hidden="true" />
+        </button>
+      </div>
+      {scan.error && <p className="sheet__error" role="alert">{t('settings.scanSaveFailed')}</p>}
+    </section>}
+  </>;
 }

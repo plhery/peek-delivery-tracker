@@ -821,14 +821,6 @@ authentication. If something goes wrong, turn edge authentication back on. Never
 `packages.user_id` stays nullable: a parcel looked up without an account has no owner. The
 validated constraint is what rejects any other ownerless row.
 
-## Instance feature administration (web/PWA)
+## Delivery card scan preferences (web/PWA)
 
-Set `INSTANCE_ADMIN_IDS` to the comma-separated UUIDs of administrator accounts from Supabase Authentication → Users, and `INSTANCE_FEATURES_FILE` to an absolute file path, e.g. `/config/peek-features.json`. Without both settings, administration is disabled. No public build variables or database migrations are needed.
-
-Mount a private persistent directory at `/config` (e.g. `-v /path/to/peek-config:/config`), writable by the app's UID/GID 10001. Keep this directory outside the web root. The file is created on the first save; back it up with the instance. This file-backed implementation is for a single app container, not multiple concurrent writers.
-
-The public feature endpoint exposes only presentation booleans. The administration endpoint validates the signed-in account against the server allowlist before reading or saving state.
-
-Sign in with an authorised account and open Settings → Administration. Last known scan location and Scan date and time default off and apply to all web/PWA delivery cards. The timestamp belongs to the scan with the last known location, not a newer scan lacking a location. The administrator's open page updates after a successful save; other open pages read the flags on focus or within a minute while visible. The container does not need to restart to change flags. Native apps are unchanged.
-
-Optional analytics count displays and feature-setting changes without scan contents; see the Last scan location and administration panel in [the usage dashboard](../ops/grafana/users-and-parcels.json).
+Signed-in users can switch on the last known scan location and its date/time in Settings → Delivery cards. Both choices default off and are kept in the account's Supabase Auth user metadata, not in server configuration. They follow the account when its session is refreshed or it signs in on another web device. No database migration, administrator allowlist or extra volume is needed. The timestamp belongs to the located scan. Native apps are unchanged. Optional analytics count displays and setting changes without scan contents; see the delivery card scan preferences panel in [the usage dashboard](../ops/grafana/users-and-parcels.json).

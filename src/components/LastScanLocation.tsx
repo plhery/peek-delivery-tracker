@@ -4,11 +4,11 @@ import { localizedCalendarDate, localizedCalendarDateTime, scanDate } from '../l
 import { lastLocatedScan } from '../lib/lastScanLocation';
 import { scanPlace } from '../lib/scanPlace';
 import type { TrackingEvent } from '../types';
-import { useInstanceFeatures } from './InstanceFeaturesContext';
+import { useScanPreferences } from './ScanPreferencesContext';
 
 /** Use the timeline's place and clock conventions; the date belongs to this same scan. */
 export function useLastScanLocation(events: readonly TrackingEvent[]): string | null {
-  const { flags } = useInstanceFeatures();
+  const { flags } = useScanPreferences();
   const { locale, languageTag, use24HourTime, t } = useI18n();
   if (!flags.lastScanLocation) return null;
   const scan = lastLocatedScan(events);

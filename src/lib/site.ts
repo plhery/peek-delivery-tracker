@@ -13,8 +13,6 @@ export interface Site {
   name: string;
   /** Whether the site serves the guides and the carriers' pages (`GUIDE_PAGES`). */
   guidePages: boolean;
-  /** Whether this deployment has explicitly configured instance feature administration. */
-  featureAdministration?: boolean;
   /** The iPhone app on the App Store, or null. */
   appStore: AppStoreApp | null;
   /**

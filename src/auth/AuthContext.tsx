@@ -1,4 +1,5 @@
 import { trackAction } from '../lib/analytics';
+import { scanPreferenceMetadata, type ScanPreferences } from '../lib/scanPreferences';
 import type { AuthChangeEvent, GoTrueClient, Session, User } from '@supabase/auth-js';
 import {
   createContext,
@@ -49,6 +50,7 @@ interface AuthState {
   signInWithPassword: (email: string, password: string) => Promise<void>;
   getAccessToken: (refresh?: boolean) => Promise<string | null>;
   signOut: () => Promise<void>;
+  saveScanPreferences?: (patch: Partial<ScanPreferences>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -356,6 +358,21 @@ export function AuthProvider({
     return data.session?.access_token ?? null;
   }, [configured, requestClient, userId, state.signal]);
 
+  const saveScanPreferences = useCallback(async (patch: Partial<ScanPreferences>) => {
+    state.signal.throwIfAborted();
+    if (!userId) throw new Error('Sign in to save preferences');
+    const { auth } = arrived.current ?? await requestClient();
+    state.signal.throwIfAborted();
+    const { data, error } = await auth.getSession();
+    state.signal.throwIfAborted();
+    if (error) throw error;
+    if (data.session?.user.id !== userId) throw new DOMException('The signed-in account changed', 'AbortError');
+    const result = await auth.updateUser({ data: scanPreferenceMetadata(patch) });
+    state.signal.throwIfAborted();
+    if (result.error) throw result.error;
+    if (result.data.user?.id !== userId) throw new DOMException('The signed-in account changed', 'AbortError');
+  }, [requestClient, userId, state.signal]);
+
   const value = useMemo(
     () => ({
       ...state,
@@ -371,6 +388,7 @@ export function AuthProvider({
       signInWithPassword,
       getAccessToken,
       signOut,
+      saveScanPreferences,
     }),
     [
       state,
@@ -386,6 +404,7 @@ export function AuthProvider({
       signInWithPassword,
       getAccessToken,
       signOut,
+      saveScanPreferences,
     ],
   );
 

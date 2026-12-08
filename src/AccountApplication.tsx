@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, type ComponentProps } from 'react';
 import App from './App';
+import { ScanPreferencesProvider } from './components/ScanPreferencesContext';
+import { scanPreferences } from './lib/scanPreferences';
 import type { useAuth } from './auth/AuthContext';
 import { ArrivalScreen } from './components/ArrivalScreen';
 import { endSignInStep, type EntryScreen, type useEntryExperience } from './lib/experience';
@@ -169,6 +171,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
   if (!repo) return null;
   return (
     <FriendsActivityProvider key={auth.user?.id} auth={apiAuth!} paused={!!invitation.pending}>
+    <ScanPreferencesProvider key={auth.user?.id} flags={scanPreferences(auth.user?.user_metadata)} save={auth.saveScanPreferences}>
     <ParcelsProvider key={auth.user?.id} repo={repo}>
       <KeepPendingParcel auth={apiAuth!} />
       {linkId || landingAddress ? <SignedInPeek auth={apiAuth!} email={auth.user?.email} serverLinkId={parcelLinkId} />
@@ -184,6 +187,7 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
       {/* What a page left to say, such as how a move from another device went. At the top, clear of the tab bar. */}
       <NoticeToast place="top" /></>}
     </ParcelsProvider>
+    </ScanPreferencesProvider>
     </FriendsActivityProvider>
   );
 }

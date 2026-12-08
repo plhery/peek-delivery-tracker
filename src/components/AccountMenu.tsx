@@ -15,12 +15,11 @@ import { AssistantsPage, useAssistants } from './Assistants';
 import { Icon } from './Icon';
 import { NotificationControl } from './NotificationControl';
 import { PreferenceSettings } from './Preferences';
-import { AdminFeatures, useAdminAccess } from './AdminFeatures';
 import { SignInAgain } from './SignInAgain';
 import './Settings.css';
 
 type AccountAction = 'export' | 'delete' | 'sign-out' | 'reset-demo';
-type Page = 'home' | 'account' | 'inbox' | 'assistants' | 'admin';
+type Page = 'home' | 'account' | 'inbox' | 'assistants';
 
 /**
  * Settings. A token or the account's deletion needs a recent sign-in: with `signIn`, Settings ask for one in place and
@@ -48,8 +47,6 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
   const [inboxBusy, setInboxBusy] = useState(false);
   const [assistants, setAssistants] = useAssistants(apiAuth, open);
   const [assistantsBusy, setAssistantsBusy] = useState(false);
-  const [adminBusy, setAdminBusy] = useState(false);
-  const admin = useAdminAccess(apiAuth, open);
   useEffect(() => { if (open) return trackOverlay('account'); }, [open]);
   const [working, setWorking] = useState<AccountAction | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -65,8 +62,7 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
   const accountButton = useRef<HTMLButtonElement>(null);
   const inboxButton = useRef<HTMLButtonElement>(null);
   const assistantsButton = useRef<HTMLButtonElement>(null);
-  const adminButton = useRef<HTMLButtonElement>(null);
-  const busy = Boolean(working) || inboxBusy || assistantsBusy || adminBusy;
+  const busy = Boolean(working) || inboxBusy || assistantsBusy;
   // What the person leaves behind stays behind: a sign-in asked for again, a draft, a word about another account.
   function leaveActions() {
     setConfirmingReset(false); setConfirmingDelete(false); setSigningInAgain(false); setOtherAccount(false); setError(null);
@@ -95,7 +91,7 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
   function navigate(next: Page) {
     const from = page;
     setPage(next); leaveActions();
-    requestAnimationFrame(() => (next !== 'home' ? heading.current : from === 'inbox' ? inboxButton.current : from === 'assistants' ? assistantsButton.current : from === 'admin' ? adminButton.current : accountButton.current)?.focus());
+    requestAnimationFrame(() => (next !== 'home' ? heading.current : from === 'inbox' ? inboxButton.current : from === 'assistants' ? assistantsButton.current : accountButton.current)?.focus());
   }
 
   async function run(action: AccountAction, operation: () => Promise<void>) {
@@ -122,7 +118,7 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
       <div ref={dialog} className="sheet settings-sheet account-menu refined-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
         <div className="sheet__grabber" aria-hidden="true" />
         {page !== 'home' && <button type="button" className="settings-back" disabled={busy} onClick={() => navigate('home')}><span aria-hidden="true">‹</span>{t('settings.title')}</button>}
-        <div className="sheet__heading"><h2 ref={heading} tabIndex={-1} className="sheet__title" id="settings-title">{page === 'home' ? t('settings.title') : page === 'inbox' ? <>{t('inbox.row')} <span className="settings-badge">{t('inbox.experimental')}</span></> : page === 'assistants' ? <>{t('assistants.row')} <span className="settings-badge">{t('assistants.experimental')}</span></> : page === 'admin' ? t('admin.title') : accountTitle}</h2>
+        <div className="sheet__heading"><h2 ref={heading} tabIndex={-1} className="sheet__title" id="settings-title">{page === 'home' ? t('settings.title') : page === 'inbox' ? <>{t('inbox.row')} <span className="settings-badge">{t('inbox.experimental')}</span></> : page === 'assistants' ? <>{t('assistants.row')} <span className="settings-badge">{t('assistants.experimental')}</span></> : accountTitle}</h2>
           <button ref={closeButton} className="sheet__close" type="button" disabled={busy} onClick={close} aria-label={t('common.close')}><Icon name="close" /></button></div>
         <div hidden={page !== 'home'}>
           <div className="settings-profile"><span className="settings-profile__avatar">{initial || 'D'}</span>
@@ -131,13 +127,11 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
             {addByEmail && <button ref={inboxButton} className="settings-row" type="button" onClick={() => navigate('inbox')}><Icon name="mail" /><span>{t('inbox.row')}</span><span className="settings-badge">{t('inbox.experimental')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}
             {assistants && <button ref={assistantsButton} className="settings-row" type="button" onClick={() => navigate('assistants')}><Icon name="globe" /><span>{t('assistants.row')}</span><span className="settings-badge">{t('assistants.experimental')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}</div></section>}
           <PreferenceSettings apiAuth={apiAuth} language />
-          {admin && <div className="settings-box"><button ref={adminButton} className="settings-row" type="button" onClick={() => navigate('admin')}><Icon name="lock" /><span>{t('admin.title')}</span><span className="settings-chevron" aria-hidden="true">›</span></button></div>}
           <div className="settings-box"><button ref={accountButton} className="settings-row" type="button" onClick={() => navigate('account')}>{accountTitle}<span className="settings-chevron" aria-hidden="true">›</span></button>
             {onOpenLanding && <a className="settings-row" href={LANDING_PATH} onClick={(event) => followInPlace(event, onOpenLanding)}>{t('app.homePage')}<span className="settings-value">{window.location.host}</span><span className="settings-chevron" aria-hidden="true">›</span></a>}</div>
         </div>
         {page === 'inbox' && apiAuth && addByEmail && <AddByEmailPage apiAuth={apiAuth} email={email} offer={addByEmail} onChange={setAddByEmail} onBusy={setInboxBusy} />}
         {page === 'assistants' && apiAuth && assistants && <AssistantsPage apiAuth={apiAuth} offer={assistants} onChange={setAssistants} onBusy={setAssistantsBusy} />}
-        {page === 'admin' && apiAuth && admin && <AdminFeatures auth={apiAuth} onBusy={setAdminBusy} />}
         {page === 'account' && <>
           <p className="settings-description">{email || t('app.demo')}</p>
           {otherAccountNotice}

@@ -1242,6 +1242,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// to choose from, as the front door does (`numbersInText` in src/peek/lookup/reading.ts). Links count through
     /// their own number; each line is read on its own, so numbers on neighbouring lines never run together. A percent
     /// escape is no part of a number, in a link read as text or in the rest of one an email's text wrapped onto the next line.
+    /// A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's IBAN is a business's,
+    /// which Amazon's shape also fits, one after an order's label is the shop's order number, and one after a phone's
+    /// label ("T: 0421/38475926") is the phone's.
     func numbers(in raw: String) -> [NumberInText] {
         if let memo = numbersRead.object(forKey: raw as NSString) { return memo.value }
         var found: [NumberInText] = []
@@ -1259,13 +1262,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 }
             }
             let prose = Self.blanking(Self.percentEscapePattern,
-                                      in: Self.blanking(Self.linkPattern, in: line, caseInsensitive: true), caseInsensitive: true)
+                                      in: Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true),
+                                      caseInsensitive: true)
             var candidates: [(range: NSRange, number: String)] = []
             for shape in Self.candidatePatterns {
                 for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
                     let number = hit.text.trimmingCharacters(in: .whitespacesAndNewlines)
                     // A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number.
-                    guard Self.matches(number, pattern: "[0-9]"), detect(number).confidence == .high else { continue }
+                    guard Self.matches(number, pattern: "[0-9]"), !Self.followsOtherLabel(prose, at: hit.range.location),
+                          detect(number).confidence == .high else { continue }
                     // A shape inside another certain one is the same number read twice.
                     let overlaps = candidates.contains {
                         hit.range.location < NSMaxRange($0.range) && NSMaxRange(hit.range) > $0.range.location
@@ -1426,16 +1431,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// The parser leaves these alone, since a phone number can look the same; Add takes one when the
     /// text holds no other candidate, or when only one stands on a line that speaks of tracking, and the
     /// carriers are then asked. A candidate holds a digit: some shapes also fit a word, and a word in a
-    /// message is not a number.
+    /// message is not a number. Nor is one after a tax, an order's or a phone's label, or inside a bank account's IBAN,
+    /// as `numbers(in:)` reads them.
     private func uncertainNumber(in text: String) -> TrackingInputMatch? {
         var candidates: [String: (number: String, introduced: Bool)] = [:]
         for line in text.components(separatedBy: "\n") {
-            let prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: line, caseInsensitive: true))
+            let prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true))
             let introduced = Self.numberWords.map { Self.matches(prose, pattern: $0, caseInsensitive: true) } ?? false
             for shape in Self.candidatePatterns {
-                for hit in Self.matches(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
-                    let number = hit.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard Self.matches(number, pattern: "[0-9]"), detect(number, inText: true).confidence == .low else { continue }
+                for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
+                    let number = hit.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard Self.matches(number, pattern: "[0-9]"), !Self.followsOtherLabel(prose, at: hit.range.location) else { continue }
+                    guard detect(number, inText: true).confidence == .low else { continue }
                     let normalized = Self.normalize(number)
                     candidates[normalized] = (number, introduced || candidates[normalized]?.introduced == true)
                 }
@@ -1615,12 +1622,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     /// The first candidate in the text that one carrier claims with certainty. A candidate holds a digit:
-    /// some shapes also fit a word, and a word of a message or a link is no number.
+    /// some shapes also fit a word, and a word of a message or a link is no number. A tax number is skipped where
+    /// its label stands, as the scraper's parser skips it (`followsTaxLabel`).
     private func recognizedNumber(in text: String) -> String? {
         for shape in Self.candidatePatterns {
-            for candidate in Self.matches(in: text, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
+            for hit in Self.hits(in: text, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
+                let candidate = hit.text
                 guard Self.matches(candidate, pattern: "[0-9]") else { continue }
-                if detect(candidate).confidence == .high { return candidate.trimmingCharacters(in: .whitespaces) }
+                let number = candidate.trimmingCharacters(in: .whitespaces)
+                let offset = (candidate as NSString).range(of: number).location
+                if Self.followsTaxLabel(text, at: hit.range.location + (offset == NSNotFound ? 0 : offset)) { continue }
+                if detect(candidate).confidence == .high { return number }
             }
         }
         return nil
@@ -1921,9 +1933,132 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// the "%" are no part of the number that follows: "%3D" before nine digits reads as WeDo's digit, letter and nine digits.
     private static let percentEscapePattern = "%[0-9A-F]{2}"
 
-    /// Whether a number read out of a link's own text stands in it once its percent escapes are set apart.
+    /// Whether a number read out of a link's own text stands in it once its percent escapes are set apart: whole, with no
+    /// letter or digit either side, and written in one case (`standsInLink` in src/peek/lookup/reading.ts). A run cut out
+    /// of a mailing tool's encoded value, after a tracking word the encoding happened to spell, mixes cases and runs on
+    /// from its letters.
     private static func standsInLink(_ link: String, _ number: String) -> Bool {
-        blanking(percentEscapePattern, in: link, caseInsensitive: true).uppercased().contains(number.uppercased())
+        guard !number.isEmpty else { return false }
+        let plain = blanking(percentEscapePattern, in: link, caseInsensitive: true) as NSString
+        var from = 0
+        while from < plain.length {
+            let found = plain.range(of: number, options: .caseInsensitive, range: NSRange(location: from, length: plain.length - from))
+            guard found.location != NSNotFound else { return false }
+            let end = NSMaxRange(found)
+            let categories = plain.substring(with: found).unicodeScalars.map(\.properties.generalCategory)
+            let mixed = categories.contains(.lowercaseLetter) && categories.contains(.uppercaseLetter)
+            let whole = !isLetterOrNumber(plain, at: found.location - 1) && !isLetterOrNumber(plain, at: end)
+            if whole && !mixed { return true }
+            from = found.location + 1
+        }
+        return false
+    }
+
+    /// Whether the UTF-16 unit at `index` is a letter or a number of any script, as `[\p{L}\p{N}]` reads it.
+    private static func isLetterOrNumber(_ text: NSString, at index: Int) -> Bool {
+        guard index >= 0, index < text.length, let scalar = Unicode.Scalar(text.character(at: index)) else { return false }
+        switch scalar.properties.generalCategory {
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+             .decimalNumber, .letterNumber, .otherNumber: return true
+        default: return false
+        }
+    }
+
+    /// A tax or company number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
+    /// Belgium's, Poland's and Slovakia's VAT numbers and some of Czechia's and Romania's are a country's code and ten
+    /// digits, the shape of Amazon's tracking numbers, and a business prints its own in the signature of every email it
+    /// sends (the scraper's `TAX_LABEL`).
+    private static let taxLabelPattern: String = {
+        let words = "vat|btw|tva|ust|mwst|uid|nip|di[cč]|i[cč]\\s*dph|cui|cif|nif|iva|moms|mva|alv|[aá]fa|pvm|pvn|ddv|oib|kmkr|tax|tin"
+        let qualifiers = "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
+        return "(?<![\\p{L}0-9])(?:\(words))(?:[\\s.\\-/]*(?:\(qualifiers))(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+    }()
+
+    /// A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
+    /// commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
+    /// shape fits, as DTDC's "N" and eight digits. "Encomenda" is left out: it names a parcel in Brazil (`ORDER_LABEL` in
+    /// src/peek/lookup/reading.ts).
+    private static let orderLabelPattern: String = {
+        let words = "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
+            "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
+        let numberWords = "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
+        return "(?<![\\p{L}0-9])(?:(?:\(numberWords))[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:\(words))" +
+            "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:\(numberWords))(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+    }()
+
+    /// Whether the number starting at UTF-16 offset `index` of a text follows a tax or company number's label on its line.
+    private static func followsTaxLabel(_ text: String, at index: Int) -> Bool {
+        let text = text as NSString
+        let newline = text.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: index))
+        let start = max(newline.location == NSNotFound ? 0 : newline.location + 1, index - 48)
+        return matches(text.substring(with: NSRange(location: start, length: index - start)), pattern: taxLabelPattern, caseInsensitive: true)
+    }
+
+    /// A phone's label: "Tel.:", "Telefon", "Fon", "Fax", "Mobil", or an address footer's one letter, "T:", "F." or "M:",
+    /// with a country's code after it if any ("+49 (0)"). A number right after one is the phone's, whatever courier's shape
+    /// its digits fit, as NACEX's four digits, a slash and eight, which is how Germany writes an area code and a number
+    /// (`PHONE_LABEL` in src/peek/lookup/reading.ts).
+    private static let phoneLabelPattern =
+        "(?<![\\p{L}0-9])(?:(?:t[eé]l(?:[eé]fono|[eé]phone|efon[eo]?|efoon)?|phone|fon|fax|hotline|mobile?|handy|whatsapp)\\s*[.:]{0,2}|" +
+        "[tfm]\\s*[.:]{1,2})\\s*(?:\\+[0-9\\s()]*)?$"
+
+    /// Whether the number starting at UTF-16 offset `index` of a line is another number's, by the label before it: a tax
+    /// number's, an order's or a phone's.
+    private static func followsOtherLabel(_ line: String, at index: Int) -> Bool {
+        let text = line as NSString
+        let before = { (length: Int) in text.substring(with: NSRange(location: max(0, index - length), length: index - max(0, index - length))) }
+        return followsTaxLabel(line, at: index) || matches(before(48), pattern: orderLabelPattern, caseInsensitive: true) ||
+            matches(before(32), pattern: phoneLabelPattern, caseInsensitive: true)
+    }
+
+    /// Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one.
+    private static let ibanLengths: [String: Int] = [
+        "AD": 24, "AT": 20, "BE": 16, "BG": 22, "CH": 21, "CY": 28, "CZ": 24, "DE": 22, "DK": 18, "EE": 20,
+        "ES": 24, "FI": 18, "FO": 18, "FR": 27, "GB": 22, "GI": 23, "GL": 18, "GR": 27, "HR": 21, "HU": 28,
+        "IE": 22, "IS": 26, "IT": 27, "LI": 21, "LT": 20, "LU": 20, "LV": 21, "MC": 27, "MT": 31, "NL": 18,
+        "NO": 15, "PL": 28, "PT": 25, "RO": 24, "SE": 24, "SI": 19, "SK": 24, "SM": 27,
+    ]
+
+    /// An IBAN's check digits hold when, its first four characters moved to its end and its letters read as 10 to 35, 97
+    /// leaves 1. `iban` holds the UTF-16 units of capitals and digits.
+    private static func ibanChecks(_ iban: [UInt16]) -> Bool {
+        var rest = 0
+        for unit in iban.dropFirst(4) + iban.prefix(4) {
+            let value = unit >= 65 ? Int(unit) - 55 : Int(unit) - 48
+            rest = (value > 9 ? rest * 100 + value : rest * 10 + value) % 97
+        }
+        return rest == 1
+    }
+
+    /// A line without its bank account numbers, each set apart by as many spaces (`withoutBankAccounts` in
+    /// src/peek/lookup/reading.ts). An IBAN printed in groups of four ("BE68 5390 0754 7034") starts with a country, two
+    /// digits and ten more, which is the shape of Amazon's numbers, and a shop's footer prints one after its bank's name,
+    /// which is no label the readers know. Only an IBAN as long as its country's, whose check digits hold, is set apart.
+    private static func withoutBankAccounts(_ line: String) -> String {
+        let units = Array(line.utf16)
+        func ibanUnit(_ unit: UInt16) -> Bool { (65...90).contains(unit) || (48...57).contains(unit) }
+        var out = units
+        // Where an IBAN may start: a country's two letters and two digits, after no letter, digit or underscore.
+        for start in hits(in: line, pattern: "(?<![A-Za-z0-9_])[A-Z]{2}[0-9]{2}") {
+            guard let length = ibanLengths[String(start.text.prefix(2))] else { continue }
+            var index = start.range.location
+            var taken: [UInt16] = []
+            while index < units.count, taken.count < length {
+                let unit = units[index]
+                if ibanUnit(unit) {
+                    taken.append(unit)
+                } else if unit != 32 || taken.count % 4 != 0 || !(index + 1 < units.count && ibanUnit(units[index + 1])) {
+                    // Only one space between groups of four.
+                    break
+                }
+                index += 1
+            }
+            let ends = index >= units.count || !(ibanUnit(units[index]) || (97...122).contains(units[index]))
+            if taken.count == length, ends, ibanChecks(taken) {
+                for position in start.range.location..<index { out[position] = 32 }
+            }
+        }
+        return String(decoding: out, as: UTF16.self)
     }
 
     /// A host name, which a link's words may put after a tracking word ("clicktracking-ab1.email-example.com", a mailing

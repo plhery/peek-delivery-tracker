@@ -2938,6 +2938,88 @@ extension CarrierCatalogTests {
         XCTAssertEqual(listed("RR123456785CH\nhttps://shop.example/tracking-1ZDEMO202600000001"), ["RR123456785CH", "1ZDEMO202600000001"])
     }
 
+    /// A number read out of a link's own text stands whole in it and in one case, as the web's reader takes it: a run a
+    /// mailing tool's encoded value spells after "Track" or "Colis" is none.
+    func testANumberReadOutOfALinkStandsWholeInItInOneCase() {
+        let listed = { (text: String) in self.catalog.numbers(in: text).map(\.normalized) }
+        let value = { (tail: String) in
+            "https://shop.example/_t/c/A1234567-1234567B12345678-C12DE345?l=QWxsb3c9dHJ1ZSZhPWIrc0Ruaw+bG9yZW0y+\(tail)&c=AB12CD34"
+        }
+        let two = "1ZDEMO202600000001 RR123456785CH"
+        XCTAssertEqual(listed("\(two)\nView your order\n\(value("xyTrack12ab34cDe56FgHiJkLmNo"))"), ["1ZDEMO202600000001", "RR123456785CH"])
+        XCTAssertEqual(listed("\(two)\nView your order\n\(value("qwColis12ab34cDe56FgHiJkLmNo"))"), ["1ZDEMO202600000001", "RR123456785CH"])
+        // A number a link names, in capitals or not, is still read.
+        for link in ["https://track.example/status?tracking=1ZDEMO202600000001", "https://track.example/status?tracking=1zdemo202600000001"] {
+            XCTAssertEqual(listed("RR123456785CH\nTrack it\n\(link)"), ["RR123456785CH", "1ZDEMO202600000001"], link)
+        }
+    }
+
+    /// A business's VAT number in its signature fits Amazon's shape: none is read after a tax label.
+    func testNoNumberIsReadAfterATaxLabel() {
+        let numbers = { (text: String) in self.catalog.numbers(in: text) }
+        let listed = { (text: String) in numbers(text).map(\.normalized) }
+        let two = "1ZDEMO202600000001 RR123456785CH"
+        XCTAssertEqual(listed("Example Wholesale BV\nBTW: BE0123456789\nTVA intracommunautaire : BE0123456789\n\(two)"),
+                       ["1ZDEMO202600000001", "RR123456785CH"])
+        XCTAssertEqual(listed("VAT No. PL1234567890 | Order 12345\n\(two)"), ["1ZDEMO202600000001", "RR123456785CH"])
+        XCTAssertEqual(catalog.read("BTW: BE0123456789").trackingNumber, "")
+        XCTAssertEqual(catalog.read("USt-IdNr.: DE0123456789").trackingNumber, "")
+        // The same shape without a tax label is still Amazon's.
+        let parcels = numbers("Your parcels BE0123456789 and RR123456785CH")
+        XCTAssertEqual(parcels.map(\.normalized), ["BE0123456789", "RR123456785CH"])
+        XCTAssertEqual(parcels.first?.match.carrier, .amazonLogistics)
+        XCTAssertEqual(catalog.read("Your parcel BE0123456789 is on its way").trackingNumber, "BE0123456789")
+        XCTAssertEqual(catalog.read("Total BE0123456789").trackingNumber, "BE0123456789")
+    }
+
+    /// A shop's order number fits DTDC's "N" and eight digits: none is read right after an order's label.
+    func testNoNumberIsReadAfterAnOrderLabel() {
+        let numbers = { (text: String) in self.catalog.numbers(in: text) }
+        let listed = { (text: String) in numbers(text).map(\.normalized) }
+        let two = "1ZDEMO202600000001 RR123456785CH"
+        XCTAssertEqual(listed("Your order is on its way\nBestelling N12345678\n\(two)"), ["1ZDEMO202600000001", "RR123456785CH"])
+        for line in ["Order #N12345678 has shipped", "Bestellnummer: N12345678", "N° de commande : N12345678",
+                     "Numero d’ordine N12345678", "Nr zamówienia: N12345678"] {
+            XCTAssertEqual(listed("\(line)\n\(two)"), ["1ZDEMO202600000001", "RR123456785CH"], line)
+        }
+        // A number after another word, or after "order" in a sentence, is still read.
+        for line in ["Order 12345, tracking N12345678", "Your parcel N12345678 is on its way", "In order to follow it: N12345678"] {
+            let found = numbers("\(line)\nRR123456785CH")
+            XCTAssertEqual(found.map(\.normalized), ["N12345678", "RR123456785CH"], line)
+            XCTAssertEqual(found.first?.match.carrier, .dtdc, line)
+        }
+    }
+
+    /// A shop's footer gives its phone after "T:" or "Fax": a German area code, a slash and a number fit NACEX's shape.
+    func testNoNumberIsReadAfterAPhoneLabel() {
+        let numbers = { (text: String) in self.catalog.numbers(in: text) }
+        let two = "1ZDEMO202600000001 RR123456785CH"
+        // Made-up German phone numbers, area code, slash and number, in NACEX's four digits, a slash and eight.
+        for line in ["Beispiel GmbH, Musterweg 12, 12345 Musterstadt, T: 0421/38475926", "F. 0421/38475927 · M: 0171/52839460",
+                     "Telefon: 0421/38475926 | Fax 0421/38475927 | Tel.: +49 0421/38475926"] {
+            XCTAssertEqual(numbers("\(line)\n\(two)").map(\.normalized), ["1ZDEMO202600000001", "RR123456785CH"], line)
+        }
+        // The same shape with no such label is still read, even on a line that gives a phone number.
+        for line in ["Envío 0421/38475926 en camino", "Tel. 0800 123 456, expedición 0421/38475926", "Paket T1234567890, at: 0421/38475926"] {
+            let found = numbers("\(line)\nRR123456785CH")
+            XCTAssertEqual(found.map(\.normalized), ["0421/38475926", "RR123456785CH"], line)
+            XCTAssertEqual(found.first?.match.carrier, .nacex, line)
+        }
+    }
+
+    /// An IBAN in a shop's footer, after its bank's name, starts with Amazon's shape: none is read out of one whose
+    /// length and check digits hold.
+    func testNoNumberIsReadOutOfABankAccount() {
+        let listed = { (text: String) in self.catalog.numbers(in: text).map(\.normalized) }
+        let two = "1ZDEMO202600000001 RR123456785CH"
+        for line in ["Example Bank: BE68 5390 0754 7034 - BIC EXAMBEBB", "IBAN DE89 3704 0044 0532 0130 00", "Pay to DE89370400440532013000."] {
+            XCTAssertEqual(listed("\(line)\n\(two)"), ["1ZDEMO202600000001", "RR123456785CH"], line)
+        }
+        // A number whose digits run on into what an IBAN's check rejects, or past its length, is still read.
+        XCTAssertEqual(listed("Your parcel BE0123456789 0123\nRR123456785CH"), ["BE0123456789", "RR123456785CH"])
+        XCTAssertEqual(listed("Example Bank: BE68 5390 0754 70341\nRR123456785CH"), ["BE6853900754", "RR123456785CH"])
+    }
+
     /// The shared engine's patterns and separators are JavaScript's.
     func testPatternsAndSeparatorsReadAsInTheSharedEngine() {
         XCTAssertEqual(CarrierCatalog.normalize("\u{FEFF}ab 12.3-4\u{3000}5\u{0B}"), "AB12345")

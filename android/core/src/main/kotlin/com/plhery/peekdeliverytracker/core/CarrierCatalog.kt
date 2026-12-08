@@ -1603,9 +1603,24 @@ class CarrierCatalog private constructor(
             return matches(text.substring(maxOf(lineStart, index - 48), index), taxLabelPattern, caseInsensitive = true)
         }
 
-        /** Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's or an order's. */
+        /**
+         * A phone's label: "Tel.:", "Telefon", "Fon", "Fax", "Mobil", or an address footer's one letter, "T:", "F." or "M:",
+         * with a country's code after it if any ("+49 (0)"). A number right after one is the phone's, whatever courier's shape
+         * its digits fit, as NACEX's four digits, a slash and eight, which is how Germany writes an area code and a number
+         * (`PHONE_LABEL` in src/peek/lookup/reading.ts).
+         */
+        private const val phoneLabelPattern =
+            "(?<![\\p{L}0-9])(?:(?:t[eé]l(?:[eé]fono|[eé]phone|efon[eo]?|efoon)?|phone|fon|fax|hotline|mobile?|handy|whatsapp)\\s*[.:]{0,2}|" +
+                "[tfm]\\s*[.:]{1,2})\\s*(?:\\+[0-9\\s()]*)?$"
+
+        /**
+         * Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's, an
+         * order's or a phone's.
+         */
         private fun followsOtherLabel(line: String, index: Int): Boolean =
-            followsTaxLabel(line, index) || matches(line.substring(maxOf(0, index - 48), index), orderLabelPattern, caseInsensitive = true)
+            followsTaxLabel(line, index) ||
+                matches(line.substring(maxOf(0, index - 48), index), orderLabelPattern, caseInsensitive = true) ||
+                matches(line.substring(maxOf(0, index - 32), index), phoneLabelPattern, caseInsensitive = true)
 
         /** Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one. */
         private val ibanLengths = mapOf(

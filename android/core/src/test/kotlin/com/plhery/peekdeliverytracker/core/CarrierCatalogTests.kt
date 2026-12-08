@@ -2832,6 +2832,23 @@ class CarrierCatalogTests {
         )
     }
 
+    /** A shop's footer gives its phone after "T:" or "Fax": a German area code, a slash and a number fit NACEX's shape. */
+    @Test
+    fun noNumberIsReadAfterAPhoneLabel() {
+        // Made-up German phone numbers, area code, slash and number, in NACEX's four digits, a slash and eight.
+        for (line in listOf(
+            "Beispiel GmbH, Musterweg 12, 12345 Musterstadt, T: 0421/38475926",
+            "F. 0421/38475927 · M: 0171/52839460",
+            "Telefon: 0421/38475926 | Fax 0421/38475927 | Tel.: +49 0421/38475926",
+        )) {
+            assertEquals(line, listedTwo, listed("$line\n1ZDEMO202600000001 RR123456785CH"))
+        }
+        // The same shape with no such label is still read, even on a line that gives a phone number.
+        for (line in listOf("Envío 0421/38475926 en camino", "Tel. 0800 123 456, expedición 0421/38475926", "Paket T1234567890, at: 0421/38475926")) {
+            assertEquals(line, listOf("0421/38475926" to CarrierId.Nacex, "RR123456785CH" to CarrierId.SwissPost), listed("$line\nRR123456785CH"))
+        }
+    }
+
     /** The shared engine's patterns and separators are JavaScript's. */
     @Test
     fun patternsAndSeparatorsReadAsInTheSharedEngine() {

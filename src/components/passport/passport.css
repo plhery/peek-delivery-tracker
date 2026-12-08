@@ -34,6 +34,8 @@
 
 /* "New stamp" under a delivered card: tucked under the card, opening once the card is in place. */
 .passport-news-line { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; width: 100%; margin-top: -18px; padding: 26px 8px 8px; overflow: hidden; background: var(--tone-surface, var(--paper)); color: var(--ink); text-align: left; border-radius: 0 0 18px 18px; animation: passport-line-open 260ms 150ms var(--passport-move) both; }
+.parcel-card-swipe[data-last-scan] > .passport-news-line { margin-top: 0; padding-top: 8px; }
+.parcel-card-swipe[data-last-scan] > .passport-news-line::before { top: 8px; }
 .passport-news-line::before { content: ''; position: absolute; inset: 18px 8px 8px; z-index: -1; background: var(--paper); border-radius: 12px; }
 .passport-news-line > :first-child { margin-left: 8px; animation: passport-pop 220ms 350ms var(--passport-settle) both; }
 .passport-news-line__text { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; padding: 7px 0; animation: passport-rise 300ms 230ms var(--passport-settle) both; }

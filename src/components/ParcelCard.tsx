@@ -140,7 +140,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
 
   const check = current?.stage === 'delivered' && <Icon name="check" />;
 
-  return <div ref={row} data-parcel-id={parcel.id} data-carrier={carrier.id} data-arrived={arrived ? '' : undefined} style={branding.style} className={`parcel-card-swipe${hero ? ' parcel-card-swipe--hero' : ''}`}>
+  return <div ref={row} data-parcel-id={parcel.id} data-carrier={carrier.id} data-arrived={arrived ? '' : undefined} data-last-scan={lastScan ? '' : undefined} style={branding.style} className={`parcel-card-swipe${hero ? ' parcel-card-swipe--hero' : ''}`}>
     <div className="parcel-card-swipe__clip">
       {onArchive && <div ref={tray} className="parcel-card-swipe__tray">
         <div ref={block} className="parcel-card-swipe__block">
@@ -173,7 +173,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
           {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{statusLabel}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}</span>}
           {flagChip}
         </>}
-        {lastScan && <span className="parcel-card__sender parcel-card__last-scan"><Icon name="location" />{lastScan}</span>}
+        {lastScan && <span className="parcel-card__sender parcel-card__last-scan"><Icon name="location" /><span>{lastScan}</span></span>}
       </button>
     </div>
     {footer}

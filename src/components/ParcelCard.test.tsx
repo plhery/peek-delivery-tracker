@@ -1,8 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ParcelWithEvents } from '../types';
 import { ParcelCard } from './ParcelCard';
-import { InstanceFeaturesProvider } from './InstanceFeaturesContext';
+import { ScanPreferencesProvider } from './ScanPreferencesContext';
 
 // Friday 27 November 2026, 18:00 on this device's clock. Synthetic parcels only.
 const NOW = new Date(2026, 10, 27, 18, 0);
@@ -58,35 +58,36 @@ describe('last scan feature', () => {
     { id: 'unlocated', parcelId: 'parcel', stage: 'in_transit', description: 'Scan', occurredAt: new Date(2026, 10, 27, 10, 0).toISOString() },
   ] };
 
-  afterEach(() => vi.unstubAllGlobals());
-
   it('is hidden by default', () => {
     render(<ParcelCard parcel={moving} onOpen={vi.fn()} />);
     expect(screen.queryByText(/Last scan:/)).toBeNull();
   });
 
-  it.each(['regular', 'hero'] as const)('shows the last known location on a %s card', async variant => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: false }))));
-    render(<InstanceFeaturesProvider enabled><ParcelCard parcel={moving} variant={variant} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
+  it.each(['regular', 'hero'] as const)('shows the last known location on a %s card', variant => {
+    render(<ScanPreferencesProvider flags={{ lastScanLocation: true, lastScanTime: false }}><ParcelCard parcel={moving} variant={variant} onOpen={vi.fn()} /></ScanPreferencesProvider>);
     const card = screen.getByRole('button', { name: /Winter coat/ });
-    await waitFor(() => expect(card).toHaveAccessibleName(/Last scan: Melbourne/));
+    expect(card).toHaveAccessibleName(/Last scan: Melbourne/);
     expect(card.querySelector('.parcel-card__last-scan')).toHaveTextContent(/Melbourne/);
     expect(card.querySelector('.parcel-card__last-scan')).not.toHaveTextContent(/09:00/);
   });
 
-  it('shows the time of the located scan rather than the newer unlocated scan', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: true }))));
-    render(<InstanceFeaturesProvider enabled><ParcelCard parcel={moving} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
+  it('shows the time of the located scan rather than the newer unlocated scan', () => {
+    render(<ScanPreferencesProvider flags={{ lastScanLocation: true, lastScanTime: true }}><ParcelCard parcel={moving} onOpen={vi.fn()} /></ScanPreferencesProvider>);
     const card = screen.getByRole('button', { name: /Winter coat/ });
-    await waitFor(() => expect(card.querySelector('.parcel-card__last-scan')).toHaveTextContent(/Melbourne.*(?:09:00|9:00)/));
+    expect(card.querySelector('.parcel-card__last-scan')).toHaveTextContent(/Melbourne.*(?:09:00|9:00)/);
     expect(card.querySelector('.parcel-card__last-scan')).not.toHaveTextContent(/10:00/);
   });
 
-  it('does not display a location when the carrier has not reported one', async () => {
-    const fetcher = vi.fn(async () => new Response(JSON.stringify({ lastScanLocation: true, lastScanTime: true })));
-    vi.stubGlobal('fetch', fetcher);
-    render(<InstanceFeaturesProvider enabled><ParcelCard parcel={labelOnly} onOpen={vi.fn()} /></InstanceFeaturesProvider>);
-    await waitFor(() => expect(fetcher).toHaveBeenCalledWith('/api/instance/features', expect.anything()));
+  it('reserves a separate footer row when the scan and passport news appear together', () => {
+    render(<ScanPreferencesProvider flags={{ lastScanLocation: true, lastScanTime: true }}><ParcelCard parcel={moving} onOpen={vi.fn()} footer={<button className="passport-news-line">New stamps</button>} /></ScanPreferencesProvider>);
+    const card = screen.getByRole('button', { name: /Winter coat/ });
+    const row = card.closest('.parcel-card-swipe');
+    expect(row).toHaveAttribute('data-last-scan');
+    expect(row?.querySelector(':scope > .passport-news-line')).toBeInTheDocument();
+  });
+
+  it('does not display a location when the carrier has not reported one', () => {
+    render(<ScanPreferencesProvider flags={{ lastScanLocation: true, lastScanTime: true }}><ParcelCard parcel={labelOnly} onOpen={vi.fn()} /></ScanPreferencesProvider>);
     expect(screen.queryByText(/Last scan:/)).toBeNull();
   });
 });

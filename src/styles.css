@@ -121,6 +121,9 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .parcel-card__sender { font-size: 12px; line-height: 1.4; color: var(--ink-soft); overflow-wrap: anywhere; }
 .parcel-card__last-scan { display: flex; align-items: flex-start; gap: 4px; margin-top: 4px; }
 .parcel-card__last-scan svg { flex: none; width: 14px; height: 14px; }
+.parcel-card__last-scan > span { min-width: 0; overflow-wrap: anywhere; }
+.parcel-card-swipe[data-last-scan]:has(> .passport-news-line) { grid-template-rows: minmax(min-content, 1fr) auto; }
+.parcel-card-swipe[data-last-scan]:has(> .passport-news-line) > .parcel-card-swipe__clip { min-height: min-content; }
 .parcel-card__state, .parcel-card__eta, .parcel-card__completion, .parcel-card__place { font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--tone); }
 /* New since the parcel was last opened: a dot in the status line's own colour. It fades, and the words slide back, as it clears. */
 .parcel-card__new { display: inline-block; flex: none; width: 0; height: 5px; margin-right: 0; border-radius: 50%; background: currentColor; opacity: 0; vertical-align: middle; }

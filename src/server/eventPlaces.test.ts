@@ -1068,9 +1068,9 @@ describe('withEventPlaces', () => {
     const scan = (id: string, source: string, occurredAt: string, stage = 'in_transit', extra: Record<string, unknown> = {}) => ({
       ...event(id, null, occurredAt), stage, description: `Fixture ${id}`, provider_event_id: `${source}:${id}`, ...extra,
     });
-    const serve = (rows: Record<string, unknown>[]) => {
+    const serve = (rows: Record<string, unknown>[], data: Record<string, unknown> = {}) => {
       const served = (withEventPlaces({
-        id: 'parcel', carrier: 'packeta', carrier_data: { original_carrier: 'packeta', active_tracking_carrier: 'hermes-de' },
+        id: 'parcel', carrier: 'packeta', carrier_data: { original_carrier: 'packeta', active_tracking_carrier: 'hermes-de', ...data },
         tracking_events: rows,
       }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
       const events: TrackingEvent[] = served.map((event) => ({
@@ -1087,13 +1087,18 @@ describe('withEventPlaces', () => {
       stages: { posted: 'accepted', announced: 'registered', depot: 'in_transit', taken: 'in_transit' }, current: 'taken',
     });
     expect(serve([depot, taken, scan('round', 'hermes-de', '2026-12-05T10:17:02Z', 'out_for_delivery')]).stages.taken).toBe('in_transit');
-    // Not after customs, whose stage the parcel keeps, nor after a universal provider's row, which may tell Hermes's
-    // own scans, nor after Hermes's own scan on the way: that acceptance only tells again what came before.
+    // So after a universal provider's row on the way, which tells a leg Hermes does not.
+    expect(serve([announced, scan('told', 'unknown', '2026-12-04T00:56:47Z', 'in_transit', { universal_provider: 'ParcelsApp' }), taken]))
+      .toEqual({ stages: { announced: 'registered', told: 'in_transit', taken: 'in_transit' }, current: 'taken' });
+    // Its copy of Hermes's own scan, which it reads on the way, is left out, and comes before nothing.
+    const copy = scan('copy', 'unknown', '2026-12-04T12:06:00Z', 'in_transit', { universal_provider: 'ParcelsApp', description: 'Fixture taken' });
+    expect(serve([announced, copy, taken], { routing: { confirmed_carrier: 'hermes-de' } }))
+      .toEqual({ stages: { announced: 'registered', taken: 'accepted' }, current: 'taken' });
+    // Not after customs, whose stage the parcel keeps, nor after Hermes's own scan on the way: that acceptance only
+    // tells again what came before.
     expect(serve([scan('customs', 'packeta', '2026-12-04T00:56:47Z', 'customs'), taken])).toEqual({
       stages: { customs: 'customs', taken: 'accepted' }, current: 'customs',
     });
-    expect(serve([scan('told', 'unknown', '2026-12-04T00:56:47Z', 'in_transit', { universal_provider: 'ParcelsApp' }), taken]))
-      .toEqual({ stages: { told: 'in_transit', taken: 'accepted' }, current: 'told' });
     expect(serve([depot, scan('own', 'hermes-de', '2026-12-04T08:00:00Z'), taken])).toEqual({
       stages: { depot: 'in_transit', own: 'in_transit', taken: 'accepted' }, current: 'own',
     });

@@ -415,6 +415,21 @@ describe('a mailing tool\'s redirects', () => {
     expect(linked.redirectLinks).toEqual([]);
     expect(linked.trackingLinks).toEqual([`https://www.ups.com/track?tracknum=${UPS}`]);
   });
+
+  it('reads a link that writes the address it opens into itself as that address, words or not', async () => {
+    // Made-up values in DHL eCommerce's `/lnk/` shape (base64 of the address) and Amazon SES' (the address escaped).
+    const base64 = (text: string) => btoa(text).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const number = 'JVGL01234567890123456789';
+    const page = `https://my.dhlecommerce.nl/go-track-trace?role=consumer-receive&src=dhl-notification&tc=${number}`;
+    const lnk = `https://secure.dhlecommerce.nl/lnk/AUkAAAbcDEF/1/ox7LabcDEF/${base64(page)}`;
+    const ses = `https://0a1b2c.r.eu-west-1.awstrack.me/L0/${encodeURIComponent(lnk)}/1/0102018c-0a1b/0a1b2c=345`;
+    for (const link of [lnk, ses]) {
+      const mail = await readInboundMail(alternative(headers, null, `<p>Your order is on its way.</p><a href="${link}">Bekijk</a>`));
+      expect(mail.trackingLinks, link).toEqual([page]);
+      expect(mail.text, link).not.toContain('/lnk/');
+      expect(trackingNumbersInText(mail.text).map(({ normalized, match }) => `${normalized} ${match.carrier}`), link).toEqual([`${number} dhl-ecommerce-nl`]);
+    }
+  });
 });
 
 describe('the HTML helpers', () => {

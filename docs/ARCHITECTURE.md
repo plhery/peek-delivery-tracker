@@ -545,6 +545,8 @@ Key server modules:
     (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
+    A link that writes the address it opens into itself, as Amazon SES' click links and DHL eCommerce's `/lnk/` do, is
+    read as that address, with its words and without a request (the scraper's `carriedLink`).
     A shipping email with no link to a carrier's site or a shop's platform, whose text names no
     parcel with a sure carrier, has its mailing tool's click redirects followed instead when the
     link's words read like tracking ("Sendung verfolgen", its text or an image's, or the words

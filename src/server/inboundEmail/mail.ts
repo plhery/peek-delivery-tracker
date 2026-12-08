@@ -3,7 +3,7 @@ import 'server-only';
 import { decodeHTMLStrict } from 'entities';
 import { Parser } from 'htmlparser2';
 import PostalMime, { type Address, type Email } from 'postal-mime';
-import { shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
+import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink } from './carrierSender';
 
@@ -365,8 +365,12 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   // A mailing tool may write HTML's entities into the plain part too.
   const plain = email.text?.trim() ? withoutAddresses(decodeEntities(email.text.slice(0, MOST_HTML_LENGTH))) : null;
   const body = withoutPadding(plain ? plain.text : htmlText(html));
-  const words = htmlLinks(html);
-  for (const [link, said] of plain?.links ?? []) addWords(words, link, said);
+  const written = htmlLinks(html);
+  for (const [link, said] of plain?.links ?? []) addWords(written, link, said);
+  // A link that writes the address it opens into itself, as Amazon SES' and DHL eCommerce's `/lnk/` links do, is read
+  // as that address, with its words (the scraper's carriedLink): a carrier's link there names its parcel, words or not.
+  const words = new Map<string, string>();
+  for (const [link, said] of written) addWords(words, carriedLink(link) ?? link, said);
   const links = [...words.keys()];
   const read: string[] = [];
   let room = LINKS_SHARE;

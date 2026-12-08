@@ -73,14 +73,6 @@
     "https://www.post.ch/swisspost-tracking?formattedParcelCodes=RA123456785IR%20RA987654326IR&lang=de",
     "https://shop.example/track/RA123456785IR%E0%A4%A"
   ],
-  "Entries read whole": [
-    " PSQWERTYUIOPA ",
-    "010012345678901(2)",
-    "BTS_0123SMPL002",
-    "https://tracking.obibox.io/XPABC1000000017_1",
-    "https://tracking.xpedigo.com/XPABC1000000017_1",
-    "Nº Etiqueta 01234/A567890, entrega mañana"
-  ],
   "Host names": [
     "Tracking number: AB12.example.co.uk",
     "clicktracking-ab1.email-examplebrand.com",

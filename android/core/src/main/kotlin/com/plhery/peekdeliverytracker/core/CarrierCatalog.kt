@@ -1031,10 +1031,12 @@ class CarrierCatalog private constructor(
      * aside, and a later reading of the same text skips it too.
      */
     private fun recognizedNumber(text: String, link: Boolean = false, setAside: MutableSet<String>): String? {
+        val whole = text.trimmingWhitespacesAndNewlines()
         for (shape in candidatePatterns) {
             for (hit in hits(text, shape.pattern, shape.caseInsensitive)) {
                 val candidate = hit.text
-                if (!matches(candidate, "[0-9]")) continue
+                // A number typed alone is read whole, digits or not.
+                if (!matches(candidate, "[0-9]") && candidate.trimmingWhitespacesAndNewlines() != whole) continue
                 val number = candidate.trimmingWhitespaces()
                 val start = hit.start + candidate.indexOf(number)
                 if (followsTaxLabel(text, start)) continue
@@ -1390,7 +1392,11 @@ class CarrierCatalog private constructor(
             val compact = if (matches(typed, "^[A-Z]{5}[0-9O]{10}QY$")) typed.dropLast(2) + "YQ" else typed
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
+            // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
+            if (matches(compact, "^\\d{12,}\\(\\d\\)$")) return compact.filter { it != '(' && it != ')' }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
+            // MRW's receipts print a slash after the office's five digits, "01234/A567890".
+            if (matches(compact, "^\\d{5}/(?:\\d{7}|[A-Z]\\d{6})$")) return compact.replace("/", "")
             if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
             if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)
             if (matches(compact, "^AMTS[0-9O]{9}(FS)?$") && (compact.length == 13 || 'O' in compact.substring(4, 13))) {
@@ -1817,8 +1823,10 @@ class CarrierCatalog private constructor(
                 "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
         }
 
+        /** Letters and digits, with one underscore inside as Better Trucks writes its BTS_ numbers, or NACEX's agency and
+         * shipment joined by a slash. */
         private fun shaped(value: String): Boolean =
-            value.characterCount in 4..40 && (matches(value, "^[A-Z0-9]+$") || matches(value, "^\\d{4}/\\d{8}$"))
+            value.characterCount in 4..40 && (matches(value, "^[A-Z0-9]+(?:_[A-Z0-9]+)?$") || matches(value, "^\\d{4}/\\d{8}$"))
 
         /** A number pulled out of prose always holds a digit: a word there is not a number. */
         private fun validInText(raw: String): Boolean {

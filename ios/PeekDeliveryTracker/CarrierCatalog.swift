@@ -1631,10 +1631,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// aside, and a later reading of the same text skips it too.
     private func recognizedNumber(in text: String, link: Bool = false, setAside: inout Set<String>) -> String? {
         let units = text as NSString
+        let whole = text.trimmingCharacters(in: .whitespacesAndNewlines)
         for shape in Self.candidatePatterns {
             for hit in Self.hits(in: text, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
                 let candidate = hit.text
-                guard Self.matches(candidate, pattern: "[0-9]") else { continue }
+                // A number typed alone is read whole, digits or not.
+                guard Self.matches(candidate, pattern: "[0-9]")
+                    || candidate.trimmingCharacters(in: .whitespacesAndNewlines) == whole else { continue }
                 let number = candidate.trimmingCharacters(in: .whitespaces)
                 let offset = (candidate as NSString).range(of: number).location
                 let start = hit.range.location + (offset == NSNotFound ? 0 : offset)
@@ -1743,7 +1746,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let compact = matches(typed, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(typed.dropLast(2)) + "YQ" : typed
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
+        // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
+        if matches(compact, pattern: "^\\d{12,}\\(\\d\\)$") { return compact.filter { $0 != "(" && $0 != ")" } }
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
+        // MRW's receipts print a slash after the office's five digits, "01234/A567890".
+        if matches(compact, pattern: "^\\d{5}/(?:\\d{7}|[A-Z]\\d{6})$") { return compact.replacingOccurrences(of: "/", with: "") }
         if matches(compact, pattern: "^JD000030[0-9]{18}$") { return "J" + compact }
         if matches(compact, pattern: "^OMG0[0-9]{13}$") { return "OMGO" + compact.dropFirst(4) }
         if matches(compact, pattern: "^AMTS[0-9O]{9}(FS)?$") {
@@ -2805,9 +2812,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             + "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
     }()
 
+    /// Letters and digits, with one underscore inside as Better Trucks writes its BTS_ numbers, or NACEX's agency and
+    /// shipment joined by a slash.
     private static func shaped(_ value: String) -> Bool {
         (4...40).contains(value.count)
-            && (matches(value, pattern: "^[A-Z0-9]+$") || matches(value, pattern: "^\\d{4}/\\d{8}$"))
+            && (matches(value, pattern: "^[A-Z0-9]+(?:_[A-Z0-9]+)?$") || matches(value, pattern: "^\\d{4}/\\d{8}$"))
     }
 
     /// A number entered whole or carried by a carrier's link. Without a digit it must be

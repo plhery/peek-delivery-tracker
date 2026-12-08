@@ -1375,16 +1375,57 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890" stays whole.
         if let whole = numberEnteredWhole(input) { return makeMatch(whole.number, source: whole.labelled ? .text : .number) }
-        for labelled in Self.captures(in: prose, pattern: Self.labelledNumberPattern, caseInsensitive: true) {
+        if let labelled = labelledNumberInText(prose) { return makeMatch(labelled, source: .text) }
+        return Self.emptyMatch
+    }
+
+    /// The number a tracking label introduces, as the shared engine reads it (`labelledNumberInText`), or nil when
+    /// none does or the first label that introduces a token decides the text holds none. A label that offers two
+    /// numbers names neither, and a date, a phone number or a host name is no number, though a later label may still
+    /// introduce one. A number printed in groups is read whole when a carrier claims it, or when its groups are short
+    /// and make eight characters or more: "0034 0434 1234 5678".
+    private func labelledNumberInText(_ raw: String) -> String? {
+        var from = 0
+        while let match = Self.namedMatch(in: raw, pattern: Self.labelledNumberPattern, from: from, names: ["number"], caseInsensitive: true) {
+            from = max(NSMaxRange(match.range), match.range.location + 1)
+            guard let number = match.groups["number"] else { return nil }
+            // Each later group holds a digit, but for the two capitals that close an S10 code: "RR 123 456 789 FR".
+            let printed = number.split(whereSeparator: \.isWhitespace).map(String.init)
+            var groups = [printed[0]]
+            for group in printed.dropFirst() {
+                let digits = Self.matches(group, pattern: "[0-9]")
+                if !digits && !Self.matches(group, pattern: "^[A-Z]{2}$") { break }
+                groups.append(group)
+                if !digits { break }
+            }
+            let units = raw as NSString
+            let start = NSMaxRange(match.range) - (number as NSString).length
+            let end = start + (groups.joined(separator: " ") as NSString).length
+            if Self.matches(units.substring(from: end), pattern: Self.alternativeNumberPattern, caseInsensitive: true) { return nil }
             // A sentence can end right after its number.
-            let keyword = labelled.replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
+            let joins = groups.indices.map { count in
+                groups[...count].joined().replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
+            }
+            let claimed = joins.dropFirst().reversed().first { detect($0).confidence == .high }
             // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
             // may still introduce one.
-            if Self.readsAsHostName(keyword) { continue }
-            if Self.validInText(keyword) { return makeMatch(keyword, source: .text) }
-            break
+            if claimed == nil && Self.readsAsHostName(joins[0]) { continue }
+            // A date printed in groups or with slashes, which end the token, or a year a month and day follow is no
+            // number either: "2026/11/12发货", "2026年11月".
+            let after = units.substring(from: start)
+            let datePrefix = Self.capture(after, pattern: "^([0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})(?![0-9])") ?? ""
+            if claimed == nil && (Self.isDateToken(groups.joined(separator: ".")) || Self.isDateToken(Self.capture(after, pattern: "^(\\S*)") ?? "")
+                || Self.isDateToken(datePrefix) || Self.matches(after, pattern: "^[0-9]{4}\\s*年")) { continue }
+            // A phone number in the French and Belgian layout, a 0 and two-digit groups printed apart, is no tracking
+            // number either.
+            let printedGroups = groups.joined(separator: " ").replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
+            if claimed == nil && Self.matches(printedGroups, pattern: "^0[0-9](?:[ .-][0-9]{2}){4}$") { continue }
+            let last = joins[joins.count - 1]
+            let grouped = groups.count > 1 && groups.allSatisfy({ $0.utf16.count <= 6 }) && last.utf16.count >= 8 ? last : nil
+            let candidate = claimed ?? grouped ?? joins[0]
+            return candidate.utf16.count >= 4 && !Self.isDateToken(candidate) && Self.validInText(candidate) ? candidate : nil
         }
-        return Self.emptyMatch
+        return nil
     }
 
     /// Words that offer a second number: "1234567899 or 9987654321" holds two.
@@ -1396,10 +1437,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// "número de seguimiento", "numero di tracciamento"), Polish after the word ("numer przesyłki"),
     /// and the tracking word can stand alone ("Suivi"), as can a courier's word for its waybill ("AWB",
     /// "Guía"). An abbreviated "No." can follow the label ("AWB No."). "N°", "Waybill" and "Tracking"
-    /// can touch their digits; no carrier's number starts with those words.
+    /// can touch their digits; no carrier's number starts with those words. The first word can join it with a
+    /// hyphen: "Tracking-Code".
     private static let entryLabelPattern: String = {
-        let tracked = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
-        return "^(?:\\p{L}+\\s+)?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)"
+        let tracked = trackedWords
+        return "^(?:\\p{L}+(?:\\s+|-))?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)"
             + "(?:\\s+(?:(?:de|du|del|di|do|da)\\s+(?:\(tracked)|colis|envío|envio|spedizione)|przesyłki|paczki))?|\(tracked))"
             + "(?:\\s+(?:no|nr)\\.)?(?:[.:#\\s]+|(?<=[°º]|waybill|tracking))(?=[0-9])([\\s\\S]*)"
     }()
@@ -1420,12 +1462,53 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         guard alternatives.filter({ Self.matches($0, pattern: "[0-9]") }).count <= 1 else { return nil }
         let claimed = detect(input).confidence == .high
-        if let number = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true),
-           !claimed, valid(number), !Self.holdsWord(number), !Self.readsAsHostName(number) {
-            return (number, true)
+        // A label of an order's or a phone's number names no tracking number, and a date after a label is no number.
+        if let number = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true), !claimed,
+           !Self.matches(String(input.utf16.dropLast(number.utf16.count)) ?? "", pattern: Self.otherNumberPattern, caseInsensitive: true) {
+            if Self.isDateToken(number.replacingOccurrences(of: "\\s+", with: ".", options: .regularExpression)) { return nil }
+            if valid(number), !Self.holdsWord(number), !Self.readsAsHostName(number) { return (number, true) }
+        }
+        // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
+        if !claimed, let glued = Self.capture(input, pattern: Self.gluedTrackingWordPattern, caseInsensitive: true),
+           valid(glued), detect(glued).confidence == .high {
+            return (glued, true)
         }
         return valid(input) && (claimed || !Self.holdsWord(input)) ? (input, false) : nil
     }
+
+    /// A label of another number: an order's, a customer's, an invoice's, a phone's or a voucher's.
+    private static let otherNumberPattern = "order|bestell|auftrag|commande|pedido|ordine|zam[oó]wieni|kunden|customer|client"
+        + "|rechnung|invoice|factur|telefon|phone|gutschein|voucher|coupon|rabatt|promo"
+
+    /// A word that offers a second number after a label's: "tracking 1234567899 or 9987654321".
+    private static let alternativeNumberPattern = "^\\s+(?:or|oder|ou|o|of|lub)\\s+[A-Z0-9.-]*[0-9]"
+
+    /// Whether a labelled token is a date, day or year first, written whole or ending a sentence (`isDateToken`):
+    /// "12.11.2026", "2026-11-12". A day and month that make no date may be a month and day.
+    private static func isDateToken(_ token: String) -> Bool {
+        let value = token.replacingOccurrences(of: "[.,;:]+$", with: "", options: .regularExpression)
+        guard matches(value, pattern: "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$") else {
+            return false
+        }
+        let parts = value.split(whereSeparator: { ".-/".contains($0) }).map(String.init)
+        let yearFirst = parts[0].count == 4
+        guard let year = Int(yearFirst ? parts[0] : parts[2]), let month = Int(parts[1]),
+              let day = Int(yearFirst ? parts[2] : parts[0]) else { return false }
+        return isCalendarDay(year: year, month: month, day: day) || (!yearFirst && isCalendarDay(year: year, month: day, day: month))
+    }
+
+    /// Whether a year, month and day make a day of the Gregorian calendar.
+    private static func isCalendarDay(year: Int, month: Int, day: Int) -> Bool {
+        guard (1...12).contains(month), day >= 1 else { return false }
+        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+        return day <= [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+    }
+
+    /// The words that name what a number tracks, or a courier's waybill.
+    private static let trackedWords = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
+
+    /// A tracking word an entry glues to its number, and the rest of the entry: "SuiviJRT…MM", "tracking:RR…FR".
+    private static let gluedTrackingWordPattern = "^(?:\(trackedWords))[.:#_-]*(?=\\p{L})([\\s\\S]*)"
 
     /// A word among the groups of an entry. The letters a number prints apart are fewer,
     /// "RR 123 456 789 FR", and GLS's lettered Track IDs stand alone.
@@ -2804,16 +2887,37 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return readings.filter { matches($0, pattern: "^(?:91[0-9]{2}9|92[0-9]{3}9|93[0-9]{3}[0-8]|9[45])") }.count == 1
     }
 
-    /// A number introduced by a "tracking number:" or "Waybill No." style label, as the web engine reads it.
-    /// "No" and "ID" also start numbers, so they belong to the label only when they stand
-    /// apart from what follows. The token holds a digit, so a label followed by a plain
-    /// word does not end the search.
+    /// A number a label introduces, as the shared engine reads it (`LABELLED_NUMBER`). "No" and "ID" also start
+    /// numbers, so they belong to the label only when they stand apart from what follows. A tracking label can name
+    /// its number a code, "Tracking-Code:"; a parcel's code can be a locker's pickup code, so "code" names it only
+    /// after "tracking". Other languages name the parcel or its tracking, with a word for its number before or after,
+    /// "numéro de suivi", "Sendung Nr.", "numer przesyłki", or join the two, "Sendungsnummer"; a customer service line
+    /// is no label: "Service colis : 01 23 45 67 89". Russian: "трек-номер", "номер отправления", "почтовый
+    /// идентификатор", "ШПИ". Chinese has no space between words, so its label needs none, and never a bare "单号",
+    /// which ends "订单号", an order number. An email's template can print its separator twice, and Chinese and
+    /// Japanese text a full-width colon. The token holds a digit, so a label followed by a plain word does not end
+    /// the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784".
     private static let labelledNumberPattern: String = {
-        let suffix = "(?:numbers?(?![A-Z])|no\\.|(?:no|id)(?![A-Z0-9.]))"
-        return "(?:track(?:ing)?(?:\\s*\(suffix)|(?![A-Z]))"
-            + "|(?:parcel|shipment|waybill|awb)(?:\\s+(?:tracking(?![A-Z])|\(suffix))|(?![A-Z])))"
-            + "(?:\\s+is(?![A-Z0-9]))?\\s*[:#-]?\\s*"
-            + "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
+        let suffix = "(?:numbers?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
+        let trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
+        let parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete"
+            + "|gu[ií]a|tracciamento|spedizione|pacco|rastreio|rastreamento|encomenda|przesy[lł]k[ai]|paczk[ai]"
+        let numberWords = "num[eé]ro|n[uú]mero|numer|nummer|nr\\.?|n\\.?\\s?[°º]"
+        let russian = "(?<!\\p{L})(?:трек(?:инг)?[-\\s]?(?:номер|код)[а-яё]{0,3}"
+            + "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)"
+            + "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
+        let chinese = "(?:(?:运|運|快递|快遞|物流|包裹)(?:单|單)(?:号|號|编号|編號)|(?:运|運)(?:单|單)"
+            + "|(?:追踪|追蹤|跟踪|跟蹤)(?:单号|單號|号码|號碼|编号|編號|号|號|码|碼))(?:\\s*(?:是|为|為))?"
+        return "(?:track(?:ing)?(?:\\s*\(suffix)|\(trackingCode)|(?!\\p{L}))"
+            + "|(?:parcel|package|shipment|waybill|awb)(?:\\s+(?:tracking(?!\\p{L})|\(suffix))|(?!\\p{L}))"
+            + "|(?<!service\\s{1,3})(?:(?:\(numberWords))\\s*(?:(?:de|du|di|del|do|da)\\s+|d')?)?(?:\(parcelWords))(?!\\p{L})"
+            + "(?:\\s*(?:\(numberWords)))?"
+            + "|\(russian)|\(chinese)"
+            // A joined word is read from its start: a later start in the same word reads no more.
+            + "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)"
+            + "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}"
+            + "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))"
+            + "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
     }()
 
     /// Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is never
@@ -2910,17 +3014,28 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
     }
 
-    /// The first group of each match, in order.
-    private static func captures(
+    /// The first match at `from` or after it, in UTF-16 offsets, as JavaScript's `exec` finds it from `lastIndex`: a
+    /// lookbehind still sees the text before `from`, and `^` stays the start of the value. Each named group that took
+    /// part in it comes with its text.
+    private static func namedMatch(
         in value: String,
         pattern: String,
+        from: Int,
+        names: [String],
         caseInsensitive: Bool = false
-    ) -> [String] {
-        guard let expression = expression(pattern, caseInsensitive: caseInsensitive) else { return [] }
-        return expression.matches(in: value, range: NSRange(value.startIndex..., in: value)).compactMap { match in
-            guard match.numberOfRanges > 1, let range = Range(match.range(at: 1), in: value) else { return nil }
-            return String(value[range])
+    ) -> (range: NSRange, groups: [String: String])? {
+        let length = (value as NSString).length
+        guard from <= length, let expression = expression(pattern, caseInsensitive: caseInsensitive),
+              let match = expression.firstMatch(
+                in: value,
+                options: [.withTransparentBounds, .withoutAnchoringBounds],
+                range: NSRange(location: from, length: length - from)
+              ) else { return nil }
+        var groups: [String: String] = [:]
+        for name in names {
+            if let range = Range(match.range(withName: name), in: value) { groups[name] = String(value[range]) }
         }
+        return (match.range, groups)
     }
 
     private static func capture(

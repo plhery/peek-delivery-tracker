@@ -1,47 +1,10 @@
 {
-  "Multilingual labels": [
-    "Dein Paket mit der Sendungsnummer 12345678 kommt morgen",
-    "Ihre Sendungsnummer lautet 12345678.",
-    "Il tuo numero di tracciamento è 12345678",
-    "Je zending 12345678 is onderweg",
-    "O código de rastreio é 12345678",
-    "Su número de seguimiento es 12345678",
-    "Su número de seguimiento es 1234567890",
-    "Suivi colis 12345678",
-    "Tu número de guía es 1234567890",
-    "Twój numer przesyłki: 12345678 jest w drodze",
-    "Votre colis n°12345678 arrive demain",
-    "Votre numéro de suivi est le 12345678.",
-    "Votre colis numéro 1234 5678 9012 sera livré demain",
-    "Sendungsnummer 1234 5678 9012 wird morgen zugestellt.",
-    "Tracking-Code: 0034 0434 1234 5678",
-    "Your tracking number is 1Z 999 AA1 01 2345 6784 and it ships today",
-    "Item name:\nWool jumper\nPackage size:\nSmall\nTracking code:\nH00RVA0538924343\nShipment deadline:\n30/11/2026\nTransaction ID:\n12345678901\nDrop it off at an Evri ParcelShop.",
-    "SUIVIJRT0000000001MM",
-    "SUIVIRR123456785FR",
-    "SuiviJRT0000000001MM",
-    "trackingJRT0000000001MM"
-  ],
   "Carrier names in labels": [
     "DPD: 01234567890128",
     "FedEx: 123456789012",
     "FedEx Fulfilled by Example Shop - Standard Shipping: 123456789012",
     "Your order is on its way\n  FedEx Fulfilled by Example Shop - Standard Shipping: 123456789012\nThanks",
     "Your DHL waybill 1234567890 is ready"
-  ],
-  "Date, phone and other-number guards": [
-    "Bestellnummer 12345678",
-    "Commande n° 12345678",
-    "Order number 12345678",
-    "Telefonnummer 0612345678",
-    "Tracking number 2024 02 29",
-    "Tracking: 2026 11 12",
-    "Tracking: 2026-11-12",
-    "Tracking: 2026.11.12.",
-    "Tracking: 2026/11/12",
-    "Tracking 1234 5678 or 9999 8888",
-    "Tracking number 5555666677 or 7777888899",
-    "运单2026年11月12日发出 运单号：781234567890123"
   ],
   "Redirect handling": [
     "Your order has been placed.\nhttps://click.example.test/r?u=https%3A%2F%2Fshop.example%2Forders&h=1Z999AA10123456784\nThank you.",

@@ -4,11 +4,11 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.capture
-import com.plhery.peekdeliverytracker.core.CatalogExpressions.captures
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationMatches
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationReplacing
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.hits
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matches
+import com.plhery.peekdeliverytracker.core.CatalogExpressions.namedMatch
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matchesIn
 import java.io.File
 import java.net.URI
@@ -809,16 +809,56 @@ class CarrierCatalog private constructor(
         numberEnteredWhole(input)?.let { whole ->
             return makeMatch(whole.number, if (whole.labelled) TrackingInputMatch.Source.Text else TrackingInputMatch.Source.Number)
         }
-        for (labelled in captures(prose, labelledNumberPattern, caseInsensitive = true)) {
+        labelledNumberInText(prose)?.let { return makeMatch(it, TrackingInputMatch.Source.Text) }
+        return emptyMatch
+    }
+
+    /**
+     * The number a tracking label introduces, as the shared engine reads it (`labelledNumberInText`), or null when
+     * none does or the first label that introduces a token decides the text holds none. A label that offers two
+     * numbers names neither, and a date, a phone number or a host name is no number, though a later label may still
+     * introduce one. A number printed in groups is read whole when a carrier claims it, or when its groups are short
+     * and make eight characters or more: "0034 0434 1234 5678".
+     */
+    private fun labelledNumberInText(raw: String): String? {
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, labelledNumberPattern, from, listOf("number"), caseInsensitive = true) ?: return null
+            from = maxOf(match.end, match.start + 1)
+            val number = match["number"] ?: return null
+            // Each later group holds a digit, but for the two capitals that close an S10 code: "RR 123 456 789 FR".
+            val printed = number.splitOnWhitespace()
+            val groups = mutableListOf(printed[0])
+            for (group in printed.drop(1)) {
+                val digits = matches(group, "[0-9]")
+                if (!digits && !matches(group, "^[A-Z]{2}$")) break
+                groups += group
+                if (!digits) break
+            }
+            val start = match.end - number.length
+            if (matches(raw.substring(start + groups.joinToString(" ").length), alternativeNumberPattern, caseInsensitive = true)) {
+                return null
+            }
             // A sentence can end right after its number.
-            val keyword = foundationReplacing(labelled, "[.-]+$", "")
+            val joins = groups.indices.map { count -> foundationReplacing(groups.take(count + 1).joinToString(""), "[.-]+$", "") }
+            val claimed = joins.drop(1).asReversed().firstOrNull { detect(it).confidence == CarrierMatch.Confidence.High }
             // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
             // may still introduce one.
-            if (readsAsHostName(keyword)) continue
-            if (validInText(keyword)) return makeMatch(keyword, TrackingInputMatch.Source.Text)
-            break
+            if (claimed == null && readsAsHostName(joins[0])) continue
+            // A date printed in groups or with slashes, which end the token, or a year a month and day follow is no
+            // number either: "2026/11/12发货", "2026年11月".
+            val after = raw.substring(start)
+            val datePrefix = capture(after, "^([0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})(?![0-9])") ?: ""
+            if (claimed == null && (isDateToken(groups.joinToString(".")) || isDateToken(capture(after, "^(\\S*)") ?: "") ||
+                    isDateToken(datePrefix) || matches(after, "^[0-9]{4}\\s*年"))
+            ) continue
+            // A phone number in the French and Belgian layout, a 0 and two-digit groups printed apart, is no
+            // tracking number either.
+            if (claimed == null && matches(foundationReplacing(groups.joinToString(" "), "[.-]+$", ""), "^0[0-9](?:[ .-][0-9]{2}){4}$")) continue
+            val grouped = joins.last().takeIf { groups.size > 1 && groups.all { group -> group.length <= 6 } && it.length >= 8 }
+            val candidate = claimed ?: grouped ?: joins[0]
+            return candidate.takeIf { it.length >= 4 && !isDateToken(it) && validInText(it) }
         }
-        return emptyMatch
     }
 
     private class WholeNumber(val number: String, val labelled: Boolean)
@@ -842,8 +882,16 @@ class CarrierCatalog private constructor(
         if (alternatives.count { matches(it, "[0-9]") } > 1) return null
         val claimed = detect(input).confidence == CarrierMatch.Confidence.High
         val number = capture(input, entryLabelPattern, caseInsensitive = true)
-        if (number != null && !claimed && valid(number) && !holdsWord(number) && !readsAsHostName(number)) {
-            return WholeNumber(number, true)
+        // A label of an order's or a phone's number names no tracking number, and a date after a label is no number.
+        if (number != null && !claimed && !matches(input.dropLast(number.length), otherNumberPattern, caseInsensitive = true)) {
+            if (isDateToken(foundationReplacing(number, "\\s+", "."))) return null
+            if (valid(number) && !holdsWord(number) && !readsAsHostName(number)) return WholeNumber(number, true)
+        }
+        // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
+        if (!claimed) {
+            capture(input, gluedTrackingWordPattern, caseInsensitive = true)?.let { glued ->
+                if (valid(glued) && detect(glued).confidence == CarrierMatch.Confidence.High) return WholeNumber(glued, true)
+            }
         }
         return if (valid(input) && (claimed || !holdsWord(input))) WholeNumber(input, false) else null
     }
@@ -1353,13 +1401,46 @@ class CarrierCatalog private constructor(
          * seguimiento", "numero di tracciamento"), Polish after the word ("numer przesyłki"), and the tracking
          * word can stand alone ("Suivi"), as can a courier's word for its waybill ("AWB", "Guía"). An abbreviated
          * "No." can follow the label ("AWB No."). "N°", "Waybill" and "Tracking" can touch their digits; no
-         * carrier's number starts with those words. */
+         * carrier's number starts with those words. The first word can join it with a hyphen: "Tracking-Code". */
         private val entryLabelPattern: String = run {
-            val tracked = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
-            "^(?:\\p{L}+\\s+)?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)" +
+            val tracked = trackedWords
+            "^(?:\\p{L}+(?:\\s+|-))?(?:(?:\\p{L}*(?:code|nummer)|number|numer|numero|número|numéro|nr|n\\.?[°º]|kod|codice|codigo|código)" +
                 "(?:\\s+(?:(?:de|du|del|di|do|da)\\s+(?:$tracked|colis|envío|envio|spedizione)|przesyłki|paczki))?|$tracked)" +
                 "(?:\\s+(?:no|nr)\\.)?(?:[.:#\\s]+|(?<=[°º]|waybill|tracking))(?=[0-9])([\\s\\S]*)"
         }
+
+        /** A label of another number: an order's, a customer's, an invoice's, a phone's or a voucher's. */
+        private const val otherNumberPattern = "order|bestell|auftrag|commande|pedido|ordine|zam[oó]wieni|kunden|customer|client" +
+            "|rechnung|invoice|factur|telefon|phone|gutschein|voucher|coupon|rabatt|promo"
+
+        /** A word that offers a second number after a label's: "tracking 1234567899 or 9987654321". */
+        private const val alternativeNumberPattern = "^\\s+(?:or|oder|ou|o|of|lub)\\s+[A-Z0-9.-]*[0-9]"
+
+        /** Whether a labelled token is a date, day or year first, written whole or ending a sentence (`isDateToken`):
+         * "12.11.2026", "2026-11-12". A day and month that make no date may be a month and day. */
+        private fun isDateToken(token: String): Boolean {
+            val value = foundationReplacing(token, "[.,;:]+$", "")
+            if (!matches(value, "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$")) return false
+            val parts = value.split('.', '/', '-')
+            val yearFirst = parts[0].length == 4
+            val year = (if (yearFirst) parts[0] else parts[2]).toInt()
+            val month = parts[1].toInt()
+            val day = (if (yearFirst) parts[2] else parts[0]).toInt()
+            return isCalendarDay(year, month, day) || (!yearFirst && isCalendarDay(year, day, month))
+        }
+
+        /** Whether a year, month and day make a day of the Gregorian calendar. */
+        private fun isCalendarDay(year: Int, month: Int, day: Int): Boolean {
+            if (month !in 1..12 || day < 1) return false
+            val leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+            return day <= intArrayOf(31, if (leap) 29 else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)[month - 1]
+        }
+
+        /** The words that name what a number tracks, or a courier's waybill. */
+        private const val trackedWords = "suivi|seguimiento|rastreo|tracciamento|rastreio|rastreamento|tracking|waybill|awb|guía|guia"
+
+        /** A tracking word an entry glues to its number, and the rest of the entry: "SuiviJRT…MM", "tracking:RR…FR". */
+        private const val gluedTrackingWordPattern = "^(?:$trackedWords)[.:#_-]*(?=\\p{L})([\\s\\S]*)"
 
         /** A word among the groups of an entry. The letters a number prints apart are fewer, "RR 123 456 789 FR",
          * and GLS's lettered Track IDs stand alone. */
@@ -1817,15 +1898,37 @@ class CarrierCatalog private constructor(
             return value
         }
 
-        /** A number introduced by a "tracking number:" or "Waybill No." style label, as the web engine reads it.
-         * "No" and "ID" also start numbers, so they belong to the label only when they stand apart from what
-         * follows. The token holds a digit, so a label followed by a plain word does not end the search. */
+        /** A number a label introduces, as the shared engine reads it (`LABELLED_NUMBER`). "No" and "ID" also start
+         * numbers, so they belong to the label only when they stand apart from what follows. A tracking label can
+         * name its number a code, "Tracking-Code:"; a parcel's code can be a locker's pickup code, so "code" names it
+         * only after "tracking". Other languages name the parcel or its tracking, with a word for its number before
+         * or after, "numéro de suivi", "Sendung Nr.", "numer przesyłki", or join the two, "Sendungsnummer"; a
+         * customer service line is no label: "Service colis : 01 23 45 67 89". Russian: "трек-номер", "номер
+         * отправления", "почтовый идентификатор", "ШПИ". Chinese has no space between words, so its label needs none,
+         * and never a bare "单号", which ends "订单号", an order number. An email's template can print its separator
+         * twice, and Chinese and Japanese text a full-width colon. The token holds a digit, so a label followed by a
+         * plain word does not end the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784". */
         private val labelledNumberPattern: String = run {
-            val suffix = "(?:numbers?(?![A-Z])|no\\.|(?:no|id)(?![A-Z0-9.]))"
-            "(?:track(?:ing)?(?:\\s*$suffix|(?![A-Z]))" +
-                "|(?:parcel|shipment|waybill|awb)(?:\\s+(?:tracking(?![A-Z])|$suffix)|(?![A-Z])))" +
-                "(?:\\s+is(?![A-Z0-9]))?\\s*[:#-]?\\s*" +
-                "((?=[A-Z0-9.-]{0,39}\\d)[A-Z0-9][A-Z0-9.-]{3,39})"
+            val suffix = "(?:numbers?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
+            val trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
+            val parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete" +
+                "|gu[ií]a|tracciamento|spedizione|pacco|rastreio|rastreamento|encomenda|przesy[lł]k[ai]|paczk[ai]"
+            val numberWords = "num[eé]ro|n[uú]mero|numer|nummer|nr\\.?|n\\.?\\s?[°º]"
+            val russian = "(?<!\\p{L})(?:трек(?:инг)?[-\\s]?(?:номер|код)[а-яё]{0,3}" +
+                "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)" +
+                "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
+            val chinese = "(?:(?:运|運|快递|快遞|物流|包裹)(?:单|單)(?:号|號|编号|編號)|(?:运|運)(?:单|單)" +
+                "|(?:追踪|追蹤|跟踪|跟蹤)(?:单号|單號|号码|號碼|编号|編號|号|號|码|碼))(?:\\s*(?:是|为|為))?"
+            "(?:track(?:ing)?(?:\\s*$suffix|$trackingCode|(?!\\p{L}))" +
+                "|(?:parcel|package|shipment|waybill|awb)(?:\\s+(?:tracking(?!\\p{L})|$suffix)|(?!\\p{L}))" +
+                "|(?<!service\\s{1,3})(?:(?:$numberWords)\\s*(?:(?:de|du|di|del|do|da)\\s+|d')?)?(?:$parcelWords)(?!\\p{L})" +
+                "(?:\\s*(?:$numberWords))?" +
+                "|$russian|$chinese" +
+                // A joined word is read from its start: a later start in the same word reads no more.
+                "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)" +
+                "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}" +
+                "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))" +
+                "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
         }
 
         /** Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is

@@ -341,8 +341,9 @@ private fun MapSummary(route: ParcelRoute, stage: TrackingStage?, large: Boolean
                     val distance = distanceLabel(route.kilometres)
                     add(if (finished) distance else localizer.text("map.soFar", mapOf("distance" to distance)))
                 }
+                // How far it has to go only while its newest scan is at the last stop: from an older one, it reads short.
                 val remaining = route.remainingKilometres
-                if (!finished && remaining != null) {
+                if (!finished && route.latestLocated && remaining != null) {
                     add(localizer.text(if (estimate) "map.toGoAbout" else "map.toGo", mapOf("distance" to distanceLabel(remaining))))
                 }
                 if (route.countries.size > 1) add(localizer.text("map.countries.many", mapOf("count" to route.countries.size)))

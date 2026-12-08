@@ -113,6 +113,29 @@ final class ParcelRouteTests: XCTestCase {
         XCTAssertNil(ParcelRoute(places: [bern], destination: city("Bern centre", "CH", 7.451, 46.949)).destination)
     }
 
+    /// The summary says how far the parcel has to go only while its newest scan is at the last stop: from an older
+    /// one it would read short. It still says where the parcel is going and how far it has come.
+    @MainActor func testTheSummaryGivesTheWayToGoOnlyFromWhereTheParcelIsNow() throws {
+        let suite = "map-figures-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let localizer = Localizer(defaults: defaults, systemDistanceUnit: { .kilometres })
+        let previous = localizer.language
+        defer { localizer.language = previous }
+        localizer.language = .en
+        let tokyo = city("Tokyo", "JP", 139.69, 35.69)
+        let osaka = city("Osaka", "JP", 135.5, 34.69)
+        let placed = ParcelRoute(places: [tokyo, osaka], destination: switzerland)
+        let figures = ParcelMapScreen.figures(placed, finished: false, localizer: localizer)
+        XCTAssertEqual(figures.count, 2, "\(figures)")
+        XCTAssertTrue(figures[0].hasSuffix(" km so far"), "\(figures)")
+        XCTAssertTrue(figures[1].hasSuffix(" km to go"), "\(figures)")
+        // Newer scans with no place: still to Switzerland and as far so far, but how far to go is unknown.
+        let unplaced = ParcelRoute(places: [tokyo, osaka, nil, nil], destination: switzerland)
+        XCTAssertEqual(unplaced.destination, switzerland)
+        XCTAssertEqual(ParcelMapScreen.figures(unplaced, finished: false, localizer: localizer), [figures[0]])
+    }
+
     func testAParcelHeadsForTheTownItIsAddressedToBeforeItsCountry() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "World", withExtension: "json"))
         let atlas = try WorldAtlas(data: Data(contentsOf: url))

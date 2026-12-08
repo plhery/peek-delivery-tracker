@@ -21,6 +21,12 @@ object MapStates {
         return lamp.copy(carrierData = (lamp.carrierData ?: CarrierData()).copy(destinationCountry = "CH"))
     }
 
+    /**
+     * Moon lamp headed for Switzerland and scanned again an hour before the captures, nowhere said: to there and how far
+     * it has come, but not how far it has to go, since where it is now isn't known.
+     */
+    fun headedUnplaced(): Parcel = headed().scanned(TrackingStage.InTransit, "Sorted for its next leg", null)
+
     /** Kind of Blue scanned again an hour before the captures, nowhere said: last seen where it last was. */
     fun unplaced(): Parcel = DemoCards.parcel("Kind of Blue").scanned(TrackingStage.InTransit, "Sorted for its next leg", null)
 

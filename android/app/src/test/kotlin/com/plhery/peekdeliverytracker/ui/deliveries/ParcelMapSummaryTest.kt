@@ -36,11 +36,11 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * What the opened map's summary says in each state of the journey (A-ST30), as ParcelMapView's does: the end titled
  * "Delivered" once delivered where it is known, "To" where the parcel is headed, "Now" where it was last scanned, "Last
- * seen" where its newest scan has no place; one place and nowhere to go, only that end and no figures; a journey over
- * (delivered or returned), its length rather than how far "so far", and nothing "to go"; the views only where the
- * journey has a close-up of its own, side by side where they fit and one under the other where they don't. The
- * parcel's place pulsing until the journey is over is seen on a phone: a test's composition cancels animations that
- * never end.
+ * seen" where its newest scan has no place; how far it has to go only while its newest scan is at its last stop; one
+ * place and nowhere to go, only that end and no figures; a journey over (delivered or returned), its length rather than
+ * how far "so far", and nothing "to go"; the views only where the journey has a close-up of its own, side by side where
+ * they fit and one under the other where they don't. The parcel's place pulsing until the journey is over is seen on a
+ * phone: a test's composition cancels animations that never end.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -119,6 +119,14 @@ class ParcelMapSummaryTest {
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures[0]))
         assertTrue(figures.toString(), Regex("\\d+ km to go").matches(figures[1]))
         assertTrue(exists(MAP_VIEWS))
+    }
+
+    @Test
+    fun headedSomewhereButLastScannedNowhereSaidTheSummaryHasNothingToGo() {
+        openMap("Moon lamp", MapStates.headedUnplaced())
+        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        val figures = figures()
+        assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures.single()))
     }
 
     @Test

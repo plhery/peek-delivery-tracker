@@ -259,22 +259,28 @@ struct ParcelMapScreen: View {
         }
     }
 
-    /// How far the parcel has come, how far it has to go, and through how many countries.
-    @ViewBuilder private func figures(finished: Bool) -> some View {
-        if route.kilometres >= 1 {
-            let distance = kilometres(route.kilometres)
-            Text(finished ? distance : localizer.text("map.soFar", ["distance": distance]))
-        }
-        if !finished, let remaining = route.remainingKilometres {
-            Text(localizer.text(route.destination?.estimate != nil ? "map.toGoAbout" : "map.toGo", ["distance": kilometres(remaining)]))
-        }
-        if route.countries.count > 1 {
-            Text(localizer.text("map.countries.many", ["count": route.countries.count]))
-        }
+    private func figures(finished: Bool) -> some View {
+        ForEach(Self.figures(route, finished: finished, localizer: localizer), id: \.self) { Text($0) }
     }
 
-    private func kilometres(_ value: Double) -> String {
-        ParcelRoute.formattedKilometres(value, locale: localizer.language.locale, unit: localizer.distanceUnit)
+    /// How far the parcel has come, how far it has to go, and through how many countries.
+    static func figures(_ route: ParcelRoute, finished: Bool, localizer: Localizer) -> [String] {
+        func kilometres(_ value: Double) -> String {
+            ParcelRoute.formattedKilometres(value, locale: localizer.language.locale, unit: localizer.distanceUnit)
+        }
+        var figures: [String] = []
+        if route.kilometres >= 1 {
+            let distance = kilometres(route.kilometres)
+            figures.append(finished ? distance : localizer.text("map.soFar", ["distance": distance]))
+        }
+        // How far it has to go only while its newest scan is at the last stop: from an older one, it reads short.
+        if !finished, route.latestLocated, let remaining = route.remainingKilometres {
+            figures.append(localizer.text(route.destination?.estimate != nil ? "map.toGoAbout" : "map.toGo", ["distance": kilometres(remaining)]))
+        }
+        if route.countries.count > 1 {
+            figures.append(localizer.text("map.countries.many", ["count": route.countries.count]))
+        }
+        return figures
     }
 
     private func endpoint(_ title: String, _ place: RoutePlace, alignment: HorizontalAlignment) -> some View {

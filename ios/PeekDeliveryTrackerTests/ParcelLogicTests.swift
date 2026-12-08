@@ -966,7 +966,8 @@ final class ParcelLogicTests: XCTestCase {
         // JTDE580057748256 with a 2 typed twice: the reading with one taken out is the one whose check digit adds up.
         // With the last digit wrong too, none does. A 0 of the run after the first two digits typed twice is read as
         // the number itself, so nothing is suggested.
-        // J&T Australia's numbers have no check digit, and China Post's ZA ones start with an international serial.
+        // J&T Australia's numbers have no check digit. China Post's ZA shape is also AuExpress's, so a ZA number a
+        // digit too long names no carrier: in the bundled catalog, which a copy the server sent may predate.
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800577482005"),
                        .mistyped(carrier: .jAndTDe, change: .extra, suggestion: "JTDE580057748205"))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800577482256"),
@@ -974,7 +975,7 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(CarrierCatalog.nonTrackingShape("JTDE5800057748256"))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTDE5800057748257"), .mistyped(carrier: .jAndTDe, change: .extra))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("JTAU5582047193650"), .mistyped(carrier: .jAndTAu, change: .extra))
-        XCTAssertEqual(CarrierCatalog.nonTrackingShape("ZA714334128174"), .mistyped(carrier: .chinaPost, change: .extra))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("ZA714334128174", catalog: CarrierCatalog(cacheURL: nil)))
         XCTAssertNil(CarrierCatalog.nonTrackingShape("1Z999AA10123456784"))
         XCTAssertNil(CarrierCatalog.nonTrackingShape("JJD0000000000000000"))
         XCTAssertNil(CarrierCatalog.nonTrackingShape("1Z999AA10123456"))

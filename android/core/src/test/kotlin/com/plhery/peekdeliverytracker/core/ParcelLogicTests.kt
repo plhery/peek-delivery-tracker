@@ -855,7 +855,8 @@ class ParcelLogicTests {
         // JTDE580057748256 with a 2 typed twice: the reading with one taken out is the one whose check digit adds up.
         // With the last digit wrong too, none does. A 0 of the run after the first two digits typed twice is read as
         // the number itself, so nothing is suggested.
-        // J&T Australia's numbers have no check digit, and China Post's ZA ones start with an international serial.
+        // J&T Australia's numbers have no check digit. China Post's ZA shape is also AuExpress's, so a ZA number a
+        // digit too long names no carrier.
         val extra = NonTrackingShape.Change.Extra
         val doubled = NonTrackingShape.Mistyped(CarrierId.JAndTDe, extra, suggestion = "JTDE580057748256")
         assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTDe, extra, suggestion = "JTDE580057748205"),
@@ -865,7 +866,7 @@ class ParcelLogicTests {
         assertEquals("link.notTracking.extraSuggested", doubled.noteKey)
         assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTDe, extra), CarrierCatalog.nonTrackingShape("JTDE5800057748257"))
         assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTAu, extra), CarrierCatalog.nonTrackingShape("JTAU5582047193650"))
-        assertEquals(NonTrackingShape.Mistyped(CarrierId.ChinaPost, extra), CarrierCatalog.nonTrackingShape("ZA714334128174"))
+        assertNull(CarrierCatalog.nonTrackingShape("ZA714334128174"))
         assertNull(CarrierCatalog.nonTrackingShape("1Z999AA10123456784"))
         assertNull(CarrierCatalog.nonTrackingShape("JJD0000000000000000"))
         assertNull(CarrierCatalog.nonTrackingShape("1Z999AA10123456"))

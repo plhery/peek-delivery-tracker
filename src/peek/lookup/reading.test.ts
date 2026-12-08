@@ -241,10 +241,10 @@ describe('a looked-up number no carrier answered for', () => {
     ['JTDE5800577482005', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra', suggestion: 'JTDE580057748205' }],
     ['JTDE5800577482256', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra', suggestion: 'JTDE580057748256' }],
     ['JTDE5800057748257', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra' }],
-    // J&T Australia's numbers have no check digit, and China Post's ZA ones start with an international serial: a
-    // digit typed twice is named for neither.
+    // J&T Australia's numbers have no check digit: the digit typed twice is not named. China Post's ZA shape is
+    // also AuExpress's, so a ZA number a digit too long names no carrier.
     ['JTAU5582047193650', { kind: 'mistyped', carrier: 'j-and-t-au', change: 'extra' }],
-    ['ZA714334128174', { kind: 'mistyped', carrier: 'china-post', change: 'extra' }],
+    ['ZA714334128174', null],
     // UPS's own length, and a DHL rule that takes numbers of several lengths: neither says the number is mistyped.
     ['1Z999AA10123456784', null],
     ['JJD0000000000000000', null],

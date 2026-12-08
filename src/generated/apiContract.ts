@@ -5205,7 +5205,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^ZA\\d{11}$",
-        "confidence": "high",
+        "confidence": "low",
         "checksum": "s10-serial"
       },
       {
@@ -34433,7 +34433,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yfhex"
     },
     "trackingUrlTemplate": "https://toms.yfhex.com:6055/track_query_c.aspx?track_number={trackingNumber}",
     "linkRules": [
@@ -40657,7 +40657,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Melbourne",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ark-express",
+      "recognitionRank": 297
     },
     "trackingUrlTemplate": "https://express.arkexpress.com.au/q?s={trackingNumber}",
     "linkRules": [
@@ -40685,6 +40686,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^AP\\d{7}AU$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^AS\\d{13}$",
         "confidence": "low"
       }
     ],
@@ -41718,10 +41723,16 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Melbourne",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xd-express",
+      "recognitionRank": 298
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^XD\\d{8}AU$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.xdexpress.com.au/Express.aspx",
     "helpUrl": "https://www.xdexpress.com.au/contact.aspx"
   },
@@ -42248,7 +42259,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Vancouver",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "canada-air-express"
     },
     "trackingUrlTemplate": "https://main.air-gtc.cn/WaybillInfo.aspx?KeyWord={trackingNumber}",
     "linkRules": [
@@ -44074,9 +44085,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "360zebra",
+      "recognitionRank": 296
     },
-    "trackingUrlTemplate": "https://www.360zebra.com/web/tracking?trackingnbrs={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -44089,8 +44100,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.360zebra.com/web/tracking",
+    "detectionRules": [
+      {
+        "pattern": "^(?:FWR|REV)EZ\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "helpUrl": "https://www.360zebra.com/web/contact"
   },
   "ane-logistics": {
@@ -44132,7 +44147,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "auexpress"
+      "adapter": "auexpress",
+      "recognitionRank": 299
     },
     "trackingUrlTemplate": "https://www.auexpress.com/tracking?OrderId={trackingNumber}",
     "linkRules": [
@@ -44147,7 +44163,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^Z[AZ]\\d{11}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.auexpress.com/tracking",
     "helpUrl": "https://www.auexpress.com/support"
   },
@@ -44477,10 +44498,15 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "suning-logistics"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^SN[0-9A-Z]{2}\\d{11}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://wuliu.suning.com/home/toLogisticsDetail.htm",
     "helpUrl": "https://wuliu.suning.com/home/contact.htm"
   },
@@ -46059,7 +46085,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "suto-logistics"
     },
     "trackingUrlTemplate": "https://www.sut56.com/service-query?no={trackingNumber}",
     "linkRules": [
@@ -50407,7 +50433,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ltl-kr"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -61982,9 +62008,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Nairobi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pickup-mtaani",
+      "requirements": [
+        {
+          "field": "trackingUrl",
+          "validator": "pickupMtaaniCapabilityUrl",
+          "optional": true,
+          "label": "Pickup Mtaani tracking link",
+          "type": "url",
+          "placeholder": "https://new.pickupmtaani.com/track-package?package=…",
+          "help": "The tracking link from Pickup Mtaani's message keeps the letter case of your package code, which its tracker needs. Without it, other sources may be asked."
+        }
+      ]
     },
-    "trackingUrlTemplate": "https://new.pickupmtaani.com/track-package?package={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -61993,7 +62029,8 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/track-package/?$",
         "params": [
           "package"
-        ]
+        ],
+        "keepsCapabilityUrl": true
       }
     ],
     "detectionRules": [],
@@ -65186,7 +65223,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sgxpress"
     },
     "trackingUrlTemplate": "https://www.sgxpress.com/query/?logic_num={trackingNumber}",
     "linkRules": [

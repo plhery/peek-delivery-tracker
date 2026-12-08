@@ -5,6 +5,7 @@ import { PLAIN_SITE, type Site } from '../lib/site';
 import { UPSTREAM_SOURCE } from '../lib/source';
 import { assistantsConfigured } from './assistants/settings';
 import { guidePagesOn } from './guideSettings';
+import { featureConfiguration } from './instanceFeatures';
 import { inboundEmailConfigured } from './inboundEmail/settings';
 import { canonicalOrigin } from './siteHosts';
 
@@ -126,6 +127,7 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
   return {
     name: siteName(env),
     guidePages: guidePagesOn(env),
+    ...(featureConfiguration(env) ? { featureAdministration: true } : {}),
     appStore: appStoreApp(env),
     android: androidStoreApp(env),
     source: sourceUrl(env),

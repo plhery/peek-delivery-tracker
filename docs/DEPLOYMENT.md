@@ -820,3 +820,11 @@ authentication. If something goes wrong, turn edge authentication back on. Never
 
 `packages.user_id` stays nullable: a parcel looked up without an account has no owner. The
 validated constraint is what rejects any other ownerless row.
+
+## Instance feature administration (web/PWA)
+
+Set `INSTANCE_ADMIN_IDS` to the comma-separated UUIDs of administrator accounts from Supabase Authentication → Users, and `INSTANCE_FEATURES_FILE` to an absolute file path, e.g. `/config/peek-features.json`. Without both settings, administration is disabled. No public build variables or database migrations are needed.
+
+Mount a private persistent directory at `/config` (e.g. `-v /path/to/peek-config:/config`), writable by the app's UID/GID 10001. Keep this directory outside the web root. The file is created on the first save; back it up with the instance. This file-backed implementation is for a single app container, not multiple concurrent writers.
+
+The public feature endpoint exposes only presentation booleans. The administration endpoint validates the signed-in account against the server allowlist before reading or saving state.

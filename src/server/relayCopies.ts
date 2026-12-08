@@ -220,10 +220,12 @@ function sameSecond(copy: Scan, scan: Scan): boolean {
  * universal row that tells a carrier's row again (`sameRows`) goes under it first, and that row pairs for both. The
  * earlier carrier may tell the new carrier's one scan of a minute as several rows at one instant (DHL tells La Poste's
  * platform scan as its arrival in the country, at the parcel centre and its departure from the import parcel centre):
- * when its copy is on a minute's first second or the scan's own second, the new carrier has no other row in that minute,
- * no two of the rows name places that conflict or two countries, the instant's other rows in transit or in the scan's
- * stage repeat that scan too. After these, a third carrier's row no pair holds repeats the new carrier's at its second
- * and stage (`otherCarrierCopies`).
+ * when its copy is on a minute's first second or the scan's own second, the new carrier has no other row in that minute
+ * but rows at the scan's instant that each hold a copy of its own (Royal Mail's customs check and receipt at the hub,
+ * which Spring GDS tells as three rows), no two of the rows name places that conflict or two countries, the instant's
+ * other rows in transit or in the scan's stage repeat that scan too, a row in transit the new carrier's row in transit.
+ * After these, a third carrier's row no pair holds repeats the new carrier's at its second and stage
+ * (`otherCarrierCopies`).
  * A scan may so have several rows under it, and a row under it rows of its own: eventPlaces.ts shows them as one step.
  */
 export function relayCopies(row: JsonObject): Map<string, string> {
@@ -287,14 +289,19 @@ export function relayCopies(row: JsonObject): Map<string, string> {
       paired.add(scan.id);
     }
   }
-  // The earlier carrier's other rows at the instant of its copy of the new carrier's one scan of that minute.
+  // The earlier carrier's other rows at the instant of its copy of the new carrier's one scan of that minute, or of one
+  // of the new carrier's rows of one instant that each hold a copy of the earlier carrier's (Spring GDS tells Royal
+  // Mail's customs check and receipt at the hub as three rows): a row in transit goes under the row in transit.
   const byId = new Map(scans.map((scan) => [scan.id, scan]));
   const minute = (at: number) => Math.floor(at / MINUTE_MS);
-  for (const [copyId, scanId] of [...pairs]) {
+  const held = new Set([...pairs].filter(([copy]) => byId.get(copy)!.source === earlier).map(([, scan]) => scan));
+  const inTransit = (scan: string) => byId.get(scan)!.stage === 'in_transit' ? 0 : 1;
+  for (const [copyId, scanId] of [...pairs].sort(([, a], [, b]) => inTransit(a) - inTransit(b))) {
     const [copy, scan] = [byId.get(copyId)!, byId.get(scanId)!];
     if (copy.source !== earlier || scan.source !== current
       || (copy.at % MINUTE_MS !== 0 && Math.floor(copy.at / SECOND_MS) !== Math.floor(scan.at / SECOND_MS))
-      || scans.some((other) => other.source === current && other !== scan && minute(other.at) === minute(scan.at))) continue;
+      || scans.some((other) => other.source === current && other !== scan && minute(other.at) === minute(scan.at)
+        && (other.at !== scan.at || !held.has(other.id)))) continue;
     const others = scans.filter((other) => other.source === earlier && other !== copy && other.at === copy.at && !paired.has(other.id)
       && (other.stage === 'in_transit' || other.stage === scan.stage));
     const group = [scan, copy, ...others];

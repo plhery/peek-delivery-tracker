@@ -1295,8 +1295,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   Post's own) goes under that row before any pairing, and that row pairs for both. The earlier carrier may tell the new
   carrier's one scan of a minute as several rows at one instant (DHL tells La Poste's platform scan as its arrival in the
   country, at the parcel centre and its departure): when its copy is on a minute's first second or at the scan's own
-  second, the new carrier has no other row in that minute, and no two of the rows name places that conflict (a place
-  naming a postcode alone conflicts with none) or two countries, its other rows at that instant, in transit or in the scan's stage, go under that scan too. The apps show the words of the row with
+  second, the new carrier has no other row in that minute but rows at the scan's instant that each have a copy under them
+  (Royal Mail's customs check and receipt at the hub, which Spring GDS tells as three rows), and no two of the rows name
+  places that conflict (a place naming a postcode alone conflicts with none) or two countries, its other rows at that
+  instant, in transit or in the scan's stage, go under that scan too, a row in transit under the new carrier's row in transit. The apps show the words of the row with
   `relay_of` as a line under the other row instead of a step of its own, unless they are the other
   row's words: a row in those words spelt otherwise, case, spacing and punctuation aside (4PX's
   "designated facility" for SpeedX's "Designated Facility"), is served in the other row's spelling.

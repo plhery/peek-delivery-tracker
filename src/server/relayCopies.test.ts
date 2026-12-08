@@ -251,6 +251,24 @@ describe('relayCopies', () => {
       placed('b-centre', 'dhl', '2026-09-09T05:12:00Z'),
       placed('c-departed', 'dhl', '2026-09-09T05:12:00Z'),
     ]))).toEqual(new Map([['a-arrived', 'platform'], ['b-centre', 'platform-again']]));
+    // But when the new carrier tells the scan as rows of one instant that each hold a copy, a row in transit goes under
+    // its row in transit (Spring GDS tells Royal Mail's customs check and receipt at the hub as three rows).
+    const told = (id: string, source: string, stage: string, location: string) => placed(id, source,
+      source === 'dhl' ? '2026-09-09T05:12:00Z' : '2026-09-09T05:12:37Z', location, stage);
+    expect(relayCopies(handedOver([
+      told('checked', 'swiss-post', 'customs', 'Example Hub'),
+      told('received', 'swiss-post', 'in_transit', 'Example Hub'),
+      told('a-customs', 'dhl', 'customs', 'Switzerland'),
+      told('b-arrived', 'dhl', 'in_transit', 'Switzerland'),
+      told('c-processed', 'dhl', 'in_transit', 'Switzerland'),
+    ]))).toEqual(new Map([['a-customs', 'checked'], ['b-arrived', 'received'], ['c-processed', 'received']]));
+    // Not when one of them holds none: the row may tell it.
+    expect(relayCopies(handedOver([
+      told('checked', 'swiss-post', 'customs', 'Example Hub'),
+      told('received', 'swiss-post', 'in_transit', 'Example Hub'),
+      told('b-arrived', 'dhl', 'in_transit', 'Switzerland'),
+      told('c-processed', 'dhl', 'in_transit', 'Switzerland'),
+    ]))).toEqual(new Map([['b-arrived', 'received'], ['c-processed', 'checked']]));
     // Nor when a row names a place another conflicts with, or another country.
     for (const location of ['Other City', 'Switzerland']) {
       expect(relayCopies(handedOver([

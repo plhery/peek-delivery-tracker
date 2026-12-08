@@ -1,5 +1,5 @@
 import { linkNote, noteLink } from '../deviceNotes';
-import { feedbackMemory, type FeedbackMemory, type FeedbackNotes } from './feedbackModel';
+import { feedbackMemory, type FeedbackMemory, type FeedbackNotes } from './feedbackMemory';
 
 /**
  * Where a browser remembers that it answered for a parcel. A parcel behind a

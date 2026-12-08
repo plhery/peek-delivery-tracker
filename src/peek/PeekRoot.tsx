@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { trackAction } from '../lib/analytics';
+import { catalogCode } from '../lib/catalogCode';
 import { whenIdle } from '../lib/idle';
 import { AlertEveryParcel } from './alertsForAll';
 import { deviceOrderFor, forgetDeviceOrder } from './deviceOrders';
@@ -68,7 +69,9 @@ export function PeekRoot({ session, serverLinkId = null }: {
   const onTracked = useCallback(({ id, key, response, order }: TrackedParcel) => {
     // The start of this number, looked up here minutes ago and with no scan yet, was the number half typed: this
     // lookup takes its place, here and on the service.
-    const halfTyped = halfTypedLookups(response.parcel.trackingNumber).filter((recent) => recent.id !== id);
+    // A lookup fetches the catalog before it asks the service, so it is here to read the numbers with.
+    const catalog = catalogCode.read();
+    const halfTyped = catalog ? halfTypedLookups(response.parcel.trackingNumber, catalog.normalizeTrackingNumber).filter((recent) => recent.id !== id) : [];
     // An order's number: the parcel takes the order's name and its note, and the order makes room for it.
     const ordered = order ? deviceOrderFor(order) : null;
     if (ordered) forgetDeviceOrder(ordered.id);

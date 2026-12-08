@@ -1,4 +1,4 @@
-import type { Parcel, Stage, TrackingEvent } from '../types';
+import type { Parcel, ParcelWithEvents, Stage, TrackingEvent } from '../types';
 
 /** The happy path, in order. Progress is measured against these. */
 export const CORE_STAGES: readonly Stage[] = [
@@ -129,6 +129,12 @@ export function currentEvent(events: TrackingEvent[], returnHeld = false): Track
   const current = currentScan(scans) ?? latestEvent(events);
   return returnHeld && current && RETURN_HOLDING.has(current.stage)
     ? scans.find((scan) => scan.stage === 'returned') ?? current : current;
+}
+
+/** The stage a parcel is at: its current scan's, and none before its first scan. */
+export function parcelStage(parcel: ParcelWithEvents): Stage | null {
+  const current = currentEvent(parcel.events, parcel.returnHeld);
+  return current && current.stage !== 'pending' ? current.stage : null;
 }
 
 /**

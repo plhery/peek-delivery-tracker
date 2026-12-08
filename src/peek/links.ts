@@ -19,10 +19,8 @@ import type { Locale } from '../i18n';
 import { authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { isDemoBuild } from '../lib/buildMode';
 import { announcedMaintenance, deviceOnline, serverDown, unanswered, type MaintenanceNotice } from '../lib/maintenance';
-import { typedNumber } from '../lib/carrierDetection';
-import { CARRIERS, carrierTrackingNumber, detectCarrier, normalizeTrackingNumber } from '../lib/carriers';
+import { catalogCode, catalogReaders } from '../lib/catalogCode';
 import { pageLocale } from '../lib/locale';
-import { timeZoneRegion } from '../lib/postcodeExample';
 import { userErrorKey } from '../lib/userMessages';
 import type { CarrierId } from '../types';
 import { createDemoLinks } from './demoLinks';
@@ -104,7 +102,8 @@ async function answer<T>(response: Response): Promise<T> {
 }
 
 /** What a lookup tells about its number besides the number itself: named fields only, so a name stays on the device. */
-function lookupDetails(input: ParcelLookupInput): ApiParcelLinkCarrierRequest {
+async function lookupDetails(input: ParcelLookupInput): Promise<ApiParcelLinkCarrierRequest> {
+  const { detectCarrier, normalizeTrackingNumber, timeZoneRegion } = await catalogReaders();
   const trackingNumber = normalizeTrackingNumber(input.trackingNumber);
   const language = pageLocale();
   return {
@@ -116,13 +115,12 @@ function lookupDetails(input: ParcelLookupInput): ApiParcelLinkCarrierRequest {
     ...(input.phoneDigits?.trim() ? { phoneDigits: input.phoneDigits.trim() } : {}),
     // A carrier that words its scans in several languages answers the parcel in the page's.
     ...(language ? { language } : {}),
-    ...lookupCountryHint(),
+    ...lookupCountryHint(timeZoneRegion()),
   };
 }
 
 /** The browser clock's country, sent as the apps send their region (`timeZoneRegion`). */
-function lookupCountryHint(): { lookupCountryHint?: string } {
-  const country = timeZoneRegion();
+function lookupCountryHint(country: string | null): { lookupCountryHint?: string } {
   return country ? { lookupCountryHint: country } : {};
 }
 
@@ -192,9 +190,10 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
     mode: 'api',
 
     async detectCarrierPublic(number, signal, prefixOfSaved, carrierHint) {
+      const { CARRIERS, normalizeTrackingNumber, timeZoneRegion, typedNumber } = await catalogReaders();
       const trackingNumber = normalizeTrackingNumber(number);
       const body: ApiCarrierDetectionRequest = { trackingNumber, ...typedNumber(number, trackingNumber), ...(prefixOfSaved ? { prefixOfSaved } : {}),
-        ...(carrierHint ? { carrierHint } : {}), ...lookupCountryHint() };
+        ...(carrierHint ? { carrierHint } : {}), ...lookupCountryHint(timeZoneRegion()) };
       const response = await protectedPost('/api/public/detect', body, signal);
       if (!response.ok) throw await failure(response);
       const result = await answer<ApiCarrierDetectionResponse>(response);
@@ -206,7 +205,8 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
     },
 
     async lookupParcel(input, signal) {
-      const details = lookupDetails(input);
+      const details = await lookupDetails(input);
+      const { carrierTrackingNumber } = await catalogReaders();
       const carrierFrom = details.carrier === 'unknown' ? 'none' : input.carrier ? input.carrierFrom : 'format';
       // A Tiui folio and a JRS Express reference keep their hyphens, which their trackers need.
       const body: ApiPublicLookupRequest = {
@@ -274,7 +274,7 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
 
     async changeParcelCarrier(id, key, input, signal) {
       if (!isParcelLinkId(id) || !OWNER_KEY.test(key)) throw new ParcelLinkError('unavailable');
-      const body: ApiParcelLinkCarrierRequest = lookupDetails(input);
+      const body: ApiParcelLinkCarrierRequest = await lookupDetails(input);
       const response = await protectedPost(`/api/public/parcels/${id}/carrier`, body, signal, { method: 'PATCH', key });
       if (!response.ok) throw await failure(response);
       return { id, key, view: parcelLinkView(await answer<ApiPublicParcelResponse>(response)) };
@@ -366,12 +366,15 @@ export function detectCarrierPublic(trackingNumber: string, signal?: AbortSignal
 }
 
 /** Follows one parcel without an account. The owner key in the answer is given this once. */
-export function lookupParcel(input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+export async function lookupParcel(input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+  // The catalog reads the number, here and where the answer is handed over (`halfTypedLookups`).
+  await catalogCode.load();
   return client.lookupParcel(input, signal);
 }
 
 /** Changes a lookup's carrier on the same link, with its owner key. It counts as a lookup. */
-export function changeParcelCarrier(id: string, key: string, input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+export async function changeParcelCarrier(id: string, key: string, input: ParcelLookupInput, signal?: AbortSignal): Promise<ParcelLookup> {
+  await catalogCode.load();
   return client.changeParcelCarrier(id, key, input, signal);
 }
 

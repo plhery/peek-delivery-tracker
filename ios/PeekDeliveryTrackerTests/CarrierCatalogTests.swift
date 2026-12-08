@@ -2715,7 +2715,7 @@ extension CarrierCatalogTests {
             let preferred: [String]?
             let asked: [String]?
         }
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "DetectionGolden", withExtension: "json"))
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "DetectionGolden", withExtension: "json"))
         let entries = try JSONDecoder().decode([Entry].self, from: Data(contentsOf: url))
         XCTAssertGreaterThan(entries.count, 100)
         var mismatches: [String] = []
@@ -2800,7 +2800,7 @@ extension CarrierCatalogTests {
             let version: Int
             let vectors: [String: [Vector]]
         }
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "ChecksumVectors", withExtension: "json"))
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "ChecksumVectors", withExtension: "json"))
         let file = try JSONDecoder().decode(File.self, from: Data(contentsOf: url))
         XCTAssertEqual(file.version, 1)
         XCTAssertFalse(file.vectors.isEmpty)

@@ -78,6 +78,7 @@ interface PrometheusRuntime {
   deliveryEmailTotal: Counter<'outcome' | 'reason'>;
   inboundEmailTotal: Counter<'ending' | 'reason'>;
   inboundEmailNextLinkTotal: Counter<'outcome'>;
+  inboundEmailRedirectLinkTotal: Counter<'outcome'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
   typoCandidateTotal: Counter<'checksum' | 'carrier' | 'origin' | 'first_check'>;
@@ -297,6 +298,12 @@ function createRuntime(): PrometheusRuntime {
     inboundEmailNextLinkTotal: new Counter({
       name: 'inbound_email_next_link_total',
       help: 'Emails whose mailing-tool links were followed on after one named a parcel, one more click each at the shop\'s mailing tool, by outcome: added (a parcel only a later link named was added) or none.',
+      labelNames: ['outcome'] as const,
+      registers: [registry],
+    }),
+    inboundEmailRedirectLinkTotal: new Counter({
+      name: 'inbound_email_redirect_link_total',
+      help: 'Shipping emails\' mailing-tool links worded like tracking, when the email names no parcel with a sure carrier, by outcome: followed (one click each at the shop\'s mailing tool) or skipped_order_confirmation (held back unfollowed: the email confirms an order, before it ships).',
       labelNames: ['outcome'] as const,
       registers: [registry],
     }),
@@ -768,6 +775,14 @@ export function recordInboundEmail(ending: string, reason = 'none'): void {
  */
 export function recordInboundEmailNextLink(outcome: 'added' | 'none'): void {
   count(runtime.inboundEmailNextLinkTotal, 'inbound_email_next_link_total', { outcome });
+}
+
+/**
+ * An email's mailing-tool links worded like tracking, when it names no parcel with a sure carrier (parcelsFromText.ts):
+ * `followed`, one click each at the shop's mailing tool, or held back unfollowed, as an order confirmation's are.
+ */
+export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'skipped_order_confirmation', links: number): void {
+  count(runtime.inboundEmailRedirectLinkTotal, 'inbound_email_redirect_link_total', { outcome }, links);
 }
 
 export type ProviderInputStep = 'asked' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';

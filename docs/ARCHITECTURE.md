@@ -549,8 +549,11 @@ Key server modules:
     parcel does not stop the next, as an email with two parcels links each. A redirect stops
     unasked at an address that reads like unsubscribing or managing mail. Following one counts
     as the reader's click, so a newsletter's, read for its links alone, are never followed, and
-    none is kept as a wait. `inbound_email_next_link_total` counts the emails whose links were
-    followed on after one named a parcel, and whether that added another.
+    none is kept as a wait. Nor are an order confirmation's ("Order #1001 confirmed", "Thank you
+    for your order", by its subject in the mail filter's languages, `inboundEmail/orderConfirmation.ts`):
+    it comes before the parcel ships, and its links lead to the order. `inbound_email_redirect_link_total`
+    counts the links followed and those an order confirmation held back; `inbound_email_next_link_total`
+    the emails whose links were followed on after one named a parcel, and whether that added another.
     `src/server/parcelsFromText.ts` is that step.
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery

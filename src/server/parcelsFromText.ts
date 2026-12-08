@@ -273,6 +273,16 @@ export interface AddingOptions {
    */
   redirectLinks?: readonly ShopTrackingLink[];
   /**
+   * Why `redirectLinks` are held back, unfollowed: an order confirmation's lead to the order, before it ships
+   * (inboundEmail/orderConfirmation.ts).
+   */
+  holdRedirects?: 'order_confirmation';
+  /**
+   * Called with how many of `redirectLinks` were followed, one click each at the shop's mailing tool, or held back
+   * (`holdRedirects`), when the text named no parcel with a sure carrier and some were there to follow.
+   */
+  onRedirects?: (outcome: RedirectOutcome, links: number) => void;
+  /**
    * Called when a redirect was followed after an earlier one named a parcel (ShopLinkReading.nextLinks), with the
    * numbers only those later redirects named, before any is added.
    */
@@ -490,27 +500,44 @@ export async function addNumbersToAccount(
   return additions;
 }
 
+/** What became of an email's mailing-tool redirects: followed, or held back unfollowed and why. */
+export type RedirectOutcome = 'followed' | 'skipped_order_confirmation';
+
 /**
  * The numbers `addParcelsFromText` adds from a text, in its order, and the shop links that named none yet. Following a
  * redirect counts as the reader's click: one is followed only for a parcel the text leaves unnamed, or its carrier
- * unsure, and only among `redirectLinks`.
+ * unsure, only among `redirectLinks`, and none when `holdRedirects` says why not. `redirects` says how many were
+ * followed or held back.
  */
 export async function parcelNumbersInText(
   userId: string,
   text: string,
   carriers: readonly CarrierId[] = [],
-  { trust, redirectLinks = [] }: Pick<AddingOptions, 'trust' | 'redirectLinks'> = {},
-): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved']; pairs: NumberPair[]; nextLinks?: string[] }> {
+  { trust, redirectLinks = [], holdRedirects }: Pick<AddingOptions, 'trust' | 'redirectLinks' | 'holdRedirects'> = {},
+): Promise<{
+  numbers: NumberInText[];
+  unresolved: ShopLinkReading['unresolved'];
+  pairs: NumberPair[];
+  nextLinks?: string[];
+  redirects?: { outcome: RedirectOutcome; links: number };
+}> {
   const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
   const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
-  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects);
+  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, holdRedirects ? [] : redirects);
+  const followed = holdRedirects
+    ? { outcome: `skipped_${holdRedirects}` as const, links: redirects.length }
+    : { outcome: 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
   // A carrier's own email's values joined by " / " name one parcel.
   const pairs = carriers.length ? slashPairs(text, numbers) : [];
-  return { numbers, unresolved: links.unresolved, pairs, ...links.nextLinks ? { nextLinks: links.nextLinks } : {} };
+  return {
+    numbers, unresolved: links.unresolved, pairs,
+    ...links.nextLinks ? { nextLinks: links.nextLinks } : {},
+    ...followed.links ? { redirects: followed } : {},
+  };
 }
 
 /**
@@ -528,7 +555,8 @@ export async function addParcelsFromText(
   carriers: readonly CarrierId[] = [],
   options: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const { numbers, unresolved, pairs, nextLinks } = await parcelNumbersInText(userId, text, carriers, options);
+  const { numbers, unresolved, pairs, nextLinks, redirects } = await parcelNumbersInText(userId, text, carriers, options);
+  if (redirects) options.onRedirects?.(redirects.outcome, redirects.links);
   if (nextLinks) options.onNextLinks?.(nextLinks);
   // A link that names no parcel yet waits, unless the text names the parcel itself.
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];

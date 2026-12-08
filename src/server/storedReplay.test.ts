@@ -46,6 +46,16 @@ describe('stored scan replay', () => {
     expect(changes).toEqual([expect.objectContaining({ row: 'read', from: 'in_transit', to: 'registered', reason: 'notice', stageSource: 'none' })]);
   });
 
+  it('reads a notice the map says moves nothing as one that keeps the stage of the scan before it', () => {
+    // SZCTC's record of the parcel's data: no scan, so it moves nothing; stored in transit by a release before Peek read it so.
+    const changes = replayParcel(parcel(
+      scan('accepted', 'szctc', '2026-10-18T10:00:00Z', 'accepted', 'Fixture accepted scan', { stage: 'accepted' }),
+      scan('data', 'szctc', '2026-10-18T11:00:00Z', 'in_transit', 'Parcel data received', { stage_source: 'wording:language' }),
+    ));
+
+    expect(changes).toEqual([expect.objectContaining({ row: 'data', from: 'in_transit', to: 'accepted', reason: 'notice', stageSource: 'none' })]);
+  });
+
   it('marks a notice that keeps the stage it has, as the sync marks it, and leaves one already marked', () => {
     const changes = replayParcel(parcel(
       scan('hub', 'dpd-de', '2026-10-18T10:00:00Z', 'in_transit', 'At the hub', { provider_code: 'ZZZ', stage: 'in_transit' }),

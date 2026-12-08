@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DateTime } from 'luxon';
 import { carrierTimezone, type CarrierResult } from 'universal-parcel-scraper';
-import { carrierMovedAt, showsDelivery, withoutDisputedDelivery } from './disputedDelivery';
+import { carrierMovedAt, KEEPS_STAGE, showsDelivery, withoutDisputedDelivery } from './disputedDelivery';
 
 // Wording and clocks are invented. Both carriers read local clocks in their catalog zones: SEUR's is Europe/Madrid.
 const provider = (delivered: string): CarrierResult => ({ status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered',
@@ -82,5 +82,35 @@ describe('a delivery the parcel\'s own carrier disputes', () => {
     const answer = own({ local_time: '2026-10-21T10:00:00', description: 'In viaggio', stage: 'in_transit' });
     const undated = { ...provider('2026-10-20T18:00:00Z'), events: [{ description: 'Delivered', stage: 'delivered' }] };
     expect(withoutDisputedDelivery(undated, 'unknown', 'brt', answer)).toBeNull();
+  });
+});
+
+describe('a gap note that keeps the stage of the scan before it', () => {
+  it('reads each wording the scraper\'s notes give it, and no other gap', () => {
+    for (const note of [
+      'A notice to the recipient: it keeps the stage of the scan before it.',
+      'A record of the parcel\'s data, no scan of it, so it moves nothing.',
+      'A note on the parcel, not a movement: the parcel keeps its stage.',
+      'A delivery appointment cancelled; the parcel stays where it was.',
+      'The order waits for an update: the stage before it stands.',
+      'A repair visit after the delivery: the stage of the scan before it holds.',
+      'The barge leaves with the container; the stage stays that of the move before.',
+      'Customs cleared the cargo, often before it arrives: a notice, not a move.',
+      'The round runs late: a notice, not a movement.',
+      'A delivery forecast sent to the recipient, not a scan.',
+      'Not a scan: the tracker\'s answer for a number it holds nothing for.',
+      'The address was changed: no movement.',
+      'A pickup the carrier did not make; the parcel has not moved.',
+      'The shipment was billed; the parcel did not move.',
+      'A request to suspend the shipment was turned down; nothing moved.',
+      'A delivery planned for the next day, which is no scan.',
+    ]) expect(KEEPS_STAGE.test(note), note).toBe(true);
+    for (const note of [
+      'A failed delivery or an exception: the stored event does not keep the step.',
+      'A signature was taken at one of the order\'s stops, so it has no stage.',
+      'It ends at the recipient\'s without naming a delivery or a collection, so what it moves is unknown.',
+      'A partner\'s row whose step the page does not give, so it names no stage.',
+      'A hold the tracking page shows at no step of its progress, whose reason the state does not say.',
+    ]) expect(KEEPS_STAGE.test(note), note).toBe(false);
   });
 });

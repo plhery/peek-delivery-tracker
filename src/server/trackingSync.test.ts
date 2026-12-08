@@ -369,6 +369,9 @@ describe('tracking event normalization', () => {
     // After a delivery it is pending, as any notice.
     expect(stages('royal-mail', retention('2026-09-10T06:12:40Z'), scan('2026-09-10T06:12:00Z', 'delivered')).map((row) => row[1]))
       .toEqual(['pending', 'delivered']);
+    // A map that says so in other words: SZCTC's record of the parcel's data, which moves nothing.
+    expect(stages('szctc', { time: '2026-09-10T06:12:40Z', description: 'Parcel data received' }, scan('2026-09-10T06:12:00Z', 'accepted')))
+      .toEqual([['Parcel data received', 'accepted', 'none'], ['Fixture accepted scan', 'accepted', 'carrier_map']]);
     // Another carrier's map says nothing of it: news that the parcel moves.
     expect(stages('dpd', retention('2026-09-10T06:12:40Z'), scan('2026-09-10T06:12:00Z', 'customs'))).toEqual([
       ['Item Retention', 'in_transit', 'none'], ['Fixture customs scan', 'customs', 'carrier_map'],

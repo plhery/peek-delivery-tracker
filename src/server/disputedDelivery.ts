@@ -98,8 +98,17 @@ export function scanStages(events: readonly JsonObject[], instants: readonly (st
   });
 }
 
-/** A gap note of a carrier's status map that says its scan keeps the stage of the scan before it: a notice. */
-export const KEEPS_STAGE = /keeps? the stage/;
+/**
+ * A gap note of a carrier's status map that says its scan keeps the stage of the scan before it: a notice. The
+ * scraper's notes say it in several ways: it keeps the stage or its stage, it moves nothing, the parcel stays where
+ * it was or has not moved, nothing moved, no movement, the stage before it stands or holds, the stage stays that of
+ * the move before, it is no scan or not a scan, a move or a movement. A note that the scan names no stage, or does not
+ * say what it moves, is not one: the parcel may have moved.
+ */
+export const KEEPS_STAGE = new RegExp([
+  /keeps? (?:the|its) stage|moves? nothing|stays? where|stage (?:of the scan )?before it (?:stands|holds)|stage stays/.source,
+  /\bnot a (?:scan|move(?:ment)?)\b|\bno movement\b|\b(?:has|have|did) not moved?\b|\bnothing moved\b|\bno scan\b/.source,
+].join('|'), 'i');
 
 /**
  * The scans of one carrier's answer, a notice its adapter gave no stage of its own given the stage of the scan

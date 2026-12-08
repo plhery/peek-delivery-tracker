@@ -6425,6 +6425,13 @@ extension ParcelLogicTests {
         XCTAssertEqual(arrangement(1032, largeText: true), .sideBySide)
     }
 
+    func testTheRefreshButtonShowsForVoiceOverAndSwitchControlAndBesideAParcel() {
+        XCTAssertFalse(DeliveriesArrangement.stacked.showsRefreshButton(voiceOver: false, switchControl: false))
+        XCTAssertTrue(DeliveriesArrangement.stacked.showsRefreshButton(voiceOver: true, switchControl: false))
+        XCTAssertTrue(DeliveriesArrangement.stacked.showsRefreshButton(voiceOver: false, switchControl: true))
+        XCTAssertTrue(DeliveriesArrangement.sideBySide.showsRefreshButton(voiceOver: false, switchControl: false))
+    }
+
     func testAParcelsPageBesideTheListPutsItsHistoryBesideTheCardWhereTwoPhoneWideColumnsFit() {
         func columns(_ width: CGFloat, besideList: Bool = true, largeText: Bool = false, history: Bool = true) -> Bool {
             ParcelPageColumns.fit(width: width, besideList: besideList, largeText: largeText, history: history)

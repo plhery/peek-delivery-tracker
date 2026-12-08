@@ -1145,6 +1145,13 @@ enum DeliveriesArrangement: Equatable {
         let both = listWidth(largeText: largeText) + parcelWidth(largeText: largeText)
         return width >= (current == .sideBySide ? both - slack : both + slack) ? .sideBySide : .stacked
     }
+
+    /// Pulling refreshes the list. VoiceOver and Switch Control users also get a button, a switch pulling only
+    /// through its menu's gestures, and so does a list beside a parcel, where a pointer may be all there is to
+    /// pull with, as on the web.
+    func showsRefreshButton(voiceOver: Bool, switchControl: Bool) -> Bool {
+        voiceOver || switchControl || self == .sideBySide
+    }
 }
 
 /// A parcel's page beside the list, given room for two columns as wide as a phone's, puts its history beside its

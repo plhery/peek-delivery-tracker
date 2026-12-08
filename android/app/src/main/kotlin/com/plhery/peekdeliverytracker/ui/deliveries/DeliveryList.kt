@@ -1177,9 +1177,9 @@ private fun sectionTitleKey(kind: ParcelSectionKind): String = when (kind) {
 }
 
 /**
- * The parcels on their way and their count, the filters' and the search's buttons and, beside a parcel or for TalkBack,
- * the refresh button; under them, the search while it shows, with a snappy 0.3 s fade, shrink to 94 % from the top and
- * drop of 10, and none under reduce motion.
+ * The parcels on their way and their count, the filters' and the search's buttons and, beside a parcel or for TalkBack
+ * or Switch Access, the refresh button; under them, the search while it shows, with a snappy 0.3 s fade, shrink to
+ * 94 % from the top and drop of 10, and none under reduce motion.
  */
 @Composable
 private fun Overview(state: DeliveriesState, active: Int, sideBySide: Boolean, change: ListChange?) {

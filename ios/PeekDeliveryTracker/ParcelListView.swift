@@ -1236,9 +1236,8 @@ private struct DeliveryListView: View {
             }
             .accessibilityLabel(localizer.text(showingSearch ? "view.hideSearch" : "view.search"))
             .accessibilityIdentifier("deliveries.search")
-            // Pulling refreshes the list. VoiceOver users also get a button, and so does a list beside a parcel,
-            // where a pointer may be all there is to pull with, as on the web. ⌘R presses it.
-            if voiceOverEnabled || windowArrangement == .sideBySide {
+            // ⌘R presses it.
+            if windowArrangement.showsRefreshButton(voiceOver: voiceOverEnabled, switchControl: switchControlEnabled) {
                 // While the parcels are checked, the arrow turns where it is (pulses with Reduce Motion), at full
                 // strength, rather than giving way to a spinner.
                 Button {

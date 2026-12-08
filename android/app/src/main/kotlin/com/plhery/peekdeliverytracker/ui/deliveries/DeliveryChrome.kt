@@ -1288,11 +1288,16 @@ internal val PlainPress = PressStyle(opacity = 0.7f, animation = MotionCurve.Eas
 internal fun Modifier.plainDisabled(enabled: Boolean): Modifier = if (enabled) this else alpha(0.5f)
 
 /**
- * Whether the list's overview has the refresh button (`voiceOverEnabled || windowArrangement == .sideBySide`): beside a
- * parcel, where there may be nothing to pull with, or for TalkBack ([touchExplorationEnabled]).
+ * Whether the list's overview has the refresh button (`voiceOverEnabled || switchControlEnabled || windowArrangement ==
+ * .sideBySide`): beside a parcel, where there may be nothing to pull with, or for TalkBack ([touchExplorationEnabled])
+ * or Switch Access ([switchAccessEnabled]), which can't pull the list but through the switch menu's gestures.
  */
 @Composable
-internal fun refreshButtonShown(sideBySide: Boolean): Boolean = sideBySide || touchExplorationEnabled()
+internal fun refreshButtonShown(sideBySide: Boolean): Boolean {
+    val touch = touchExplorationEnabled()
+    val switches = switchAccessEnabled()
+    return sideBySide || touch || switches
+}
 
 /** Whether TalkBack, or another service that explores by touch, is on: the list adds a refresh button for it. */
 @Composable

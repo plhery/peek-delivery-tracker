@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
+import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
 import android.view.accessibility.AccessibilityManager
@@ -610,6 +611,36 @@ class DeliveryListTest {
         compose.onNodeWithTag(REFRESH_BUTTON).assertDoesNotExist()
     }
 
+    /**
+     * On a phone, the button shows as Switch Access is turned on, as the iPhone's does for Switch Control: a switch user
+     * pulls the list only through the switch menu's gestures. It goes as Switch Access is turned off, another service
+     * still on.
+     */
+    @Test
+    @Config(qualifiers = PHONE)
+    fun onAPhoneTheRefreshButtonShowsForSwitchAccess() {
+        show(width = 390.dp)
+        compose.onNodeWithTag(REFRESH_BUTTON).assertDoesNotExist()
+        servicesOn("$OTHER_SERVICE:$SWITCH_ACCESS")
+        compose.onNodeWithTag(REFRESH_BUTTON).assertContentDescriptionEquals("Refresh tracking").performClick()
+        compose.waitForIdle()
+        assertEquals(1, source.refreshes)
+        servicesOn(OTHER_SERVICE)
+        compose.onNodeWithTag(REFRESH_BUTTON).assertDoesNotExist()
+    }
+
+    /** The services on, as Settings lists them, and the window told as the system tells it of their change. */
+    private fun servicesOn(services: String) {
+        val resolver = view.context.contentResolver
+        val manager = shadowOf(view.context.getSystemService(AccessibilityManager::class.java))
+        compose.runOnUiThread {
+            Settings.Secure.putString(resolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, services)
+            manager.setEnabled(true)
+            resolver.notifyChange(Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), null)
+        }
+        compose.waitForIdle()
+    }
+
     @Test
     fun theSearchButtonShowsAndHidesTheSearch() {
         show(width = 600.dp)
@@ -931,3 +962,9 @@ class DeliveryListTest {
 
 /** A made-up browser's package. */
 private const val BROWSER = "com.example.browser"
+
+/** Google's Switch Access, as Settings lists it among the services on. */
+private const val SWITCH_ACCESS = "com.google.android.accessibility.switchaccess/com.android.switchaccess.SwitchAccessService"
+
+/** A service of another kind, which stays on. */
+private const val OTHER_SERVICE = "com.example.passwords/com.example.passwords.FillService"

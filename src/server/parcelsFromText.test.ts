@@ -81,6 +81,18 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     ]) expect(read(text, [], 'sent'), text).toEqual([]);
   });
 
+  it('reads once a parcel a link names by part of the number its text prints, or by a value that holds it', () => {
+    // Planzer's emails print `reference.shipment` and link their tracking page with the shipment alone.
+    const page = (number: string) => `https://tracking.app.planzer.ch/delivery/info?deliveryNumber=${number}`;
+    expect(read(`Sendungsnummer: 52817.0049361725\n${page('49361725')}`, ['planzer'])).toEqual(['528170049361725 planzer']);
+    expect(read(`Sendungsnummer: 52817.0049361725\n${page('0049361725')}`, ['planzer'])).toEqual(['528170049361725 planzer']);
+    // A link's value that holds the number the text prints is that parcel too, and names its carrier when the text doesn't.
+    expect(read('Paketnummer: 01538729460317\nhttps://tracking.dpd.de/status/de_DE/parcel/015387294603171'))
+      .toEqual(['01538729460317 dpd-de']);
+    // A link's number that shares no run with the text's is another parcel.
+    expect(read(`Sendungsnummer: 52817.0049361725\n${page('47182935')}`, ['planzer'])).toHaveLength(2);
+  });
+
   it('takes a number however short when the assistant names its carrier', () => {
     expect(read('AB12CD34EF', ['jp-home'], 'named')).toEqual(['AB12CD34EF jp-home']);
     expect(read('Tracking ID: AB12CD34EF', ['jp-home'], 'named')).toEqual(['AB12CD34EF jp-home']);

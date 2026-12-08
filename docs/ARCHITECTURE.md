@@ -521,7 +521,9 @@ Key server modules:
     fewer also names one of the couriers it fits, in words or a link, or the number stays unread: a shop's own shipment
     or order number is that short. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one, and a host name after a tracking
-    word (a mailing tool's click domain) is none. A line that opens with a long run of
+    word (a mailing tool's click domain) is none. A link whose number is part of a number the text prints, or holds
+    it, names that parcel and adds none (Planzer prints `reference.shipment` and links the shipment): the printed
+    number is read, with the link's carrier when the text named none. A line that opens with a long run of
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding is dropped before the
     reading. It reads at most 16,000 characters, with patterns that stay linear on any

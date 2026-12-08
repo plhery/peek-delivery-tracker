@@ -2743,6 +2743,43 @@ extension CarrierCatalogTests {
         XCTAssertEqual(mismatches, [], mismatches.prefix(10).joined(separator: "\n"))
     }
 
+    /// What the scraper's parser makes of every input its own tests hand it (`npm run ios:resources`
+    /// answers shared/parse-inputs.json); the port must read each the same, but for those
+    /// shared/parse-gaps.json lists. The candidates compare as a set, as in the detection golden.
+    func testParsingMatchesTheSharedGoldenFile() throws {
+        struct Entry: Decodable {
+            let input: String
+            let trackingNumber: String
+            let carrier: String
+            let confidence: String
+            let candidates: [String]
+            let source: String
+            let trackingUrl: String?
+            let gap: String?
+        }
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "ParseGolden", withExtension: "json"))
+        let entries = try JSONDecoder().decode([Entry].self, from: Data(contentsOf: url))
+        XCTAssertGreaterThan(entries.count, 1000)
+        var mismatches: [String] = []
+        for entry in entries where entry.gap == nil {
+            let match = catalog.parse(entry.input)
+            let confidence: String
+            switch match.confidence {
+            case .high: confidence = "high"
+            case .low: confidence = "low"
+            case .none: confidence = "none"
+            }
+            let read = [match.trackingNumber, match.carrier.rawValue, confidence, match.source.rawValue,
+                        "\(match.candidates.map(\.rawValue).sorted())", match.trackingURL ?? "nil"]
+            let expected = [entry.trackingNumber, entry.carrier, entry.confidence, entry.source,
+                            "\(entry.candidates.sorted())", entry.trackingUrl ?? "nil"]
+            if read != expected {
+                mismatches.append("\(entry.input): expected \(expected), got \(read)")
+            }
+        }
+        XCTAssertEqual(mismatches, [], mismatches.prefix(10).joined(separator: "\n"))
+    }
+
     /// The scraper's published checksum vectors record what each TypeScript validator
     /// answers for synthetic inputs; the Swift checksum of the same id must agree.
     func testChecksumsMatchTheSharedVectors() throws {

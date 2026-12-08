@@ -46,6 +46,7 @@
     "accessibility": "node scripts/generate-privacy.mjs accessibility",
     "guides": "node scripts/generate-guides.mjs",
     "ios:resources": "node scripts/generate-ios-resources.mjs",
+    "parse:golden": "node scripts/parse-golden.mjs",
     "grafana:alerts": "node scripts/sync-grafana-alerts.mjs",
     "grafana:dashboards": "node scripts/sync-grafana-dashboards.mjs",
     "lint": "eslint . --max-warnings=0",

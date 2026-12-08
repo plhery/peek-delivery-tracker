@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { carrierTrackingNumber, normalizeTrackingNumber, TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
+import { carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
   infoPlistStrings, intentStrings, keysNamingOnlyTheIPhone, keysWithoutAMacVariant, nativeLocalizationReferences, nativeSwiftSources,
@@ -93,6 +93,23 @@ function carrierNumberVectors() {
   };
 }
 
+// What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by
+// scripts/parse-golden.mjs), which the iPhone's and Android's readers replay. An input listed in shared/parse-gaps.json
+// carries its group: the apps do not read it as the web does yet.
+function parseGolden() {
+  const inputs = JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-inputs.json'), 'utf8'));
+  const gaps = new Map(Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'parse-gaps.json'), 'utf8')))
+    .flatMap(([group, listed]) => listed.map((input) => [input, group])));
+  const unknown = [...gaps.keys()].filter((input) => !inputs.includes(input));
+  if (unknown.length) throw new Error(`shared/parse-gaps.json lists inputs that shared/parse-inputs.json lacks: ${unknown.join(' | ')}`);
+  const records = inputs.map((input) => {
+    const { trackingNumber, carrier, confidence, candidates, source, trackingUrl } = parseTrackingInput(input);
+    const gap = gaps.get(input);
+    return { input, trackingNumber, carrier, confidence, candidates, source, ...(trackingUrl ? { trackingUrl } : {}), ...(gap ? { gap } : {}) };
+  });
+  return `[\n${records.map((record) => JSON.stringify(record)).join(',\n')}\n]\n`;
+}
+
 // The common scans' words in every language, by template: a scan the server serves with a template reads in them.
 const scanTemplates = JSON.parse(fs.readFileSync(
   fileURLToPath(import.meta.resolve('universal-parcel-scraper/data/scan-templates.json')), 'utf8',
@@ -145,6 +162,7 @@ const outputs = new Map([
   // The passport's country inks, outlines, stamp glyphs and the cases all three platforms replay.
   ['Passport.json', fs.readFileSync(path.join(root, 'shared', 'passport.json'), 'utf8')],
   ['PassportCases.json', fs.readFileSync(path.join(root, 'shared', 'passport-cases.json'), 'utf8')],
+  ['ParseGolden.json', parseGolden()],
 ]);
 const files = new Map([
   ...[...outputs].map(([name, contents]) => [path.join(resources, name), contents]),

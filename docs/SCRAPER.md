@@ -250,6 +250,13 @@ than the scraper's fails. Both read the NextSLS forwarders from that file (`next
 follow the scraper's list at each adoption; the migration that registers a NextSLS forwarder adds it
 to the database's list.
 
+Both apps' readers also replay what the scraper's parser makes of the inputs its own tests hand it:
+`npm run ios:resources` answers `shared/parse-inputs.json` with the installed release into
+`ParseGolden.json`, and the apps must read each input the same way, except those
+`shared/parse-gaps.json` lists by group. A release that reads an input differently fails the
+adoption until both apps follow it or the input is listed there. `npm run parse:golden -- <scraper
+worktree>` records the inputs again from that checkout's tests.
+
 ### Stored scans after a release
 
 A check rewrites the scans its source returns, but not a closed parcel's, nor scans a source no

@@ -47322,9 +47322,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Los_Angeles",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "7hours-express",
+      "requirements": [
+        {
+          "field": "trackingUrl",
+          "validator": "sevenHoursCapabilityUrl",
+          "optional": true,
+          "label": "7 Hours Express tracking link",
+          "type": "url",
+          "placeholder": "https://api.7hoursexpress.com/tracking/?objectId=…",
+          "help": "The tracking link from 7 Hours Express's message keeps the letter case of your order id, which its tracker needs. Without it, other sources are asked."
+        }
+      ]
     },
-    "trackingUrlTemplate": "https://api.7hoursexpress.com/tracking/?objectId={trackingNumber}&language=en",
     "linkRules": [
       {
         "domains": [
@@ -47333,7 +47343,8 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/tracking/?$",
         "params": [
           "objectId"
-        ]
+        ],
+        "keepsCapabilityUrl": true
       }
     ],
     "detectionRules": [],

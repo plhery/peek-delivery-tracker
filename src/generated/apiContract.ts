@@ -3360,6 +3360,11 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       },
       {
+        "pattern": "^089\\d{12}$",
+        "confidence": "low",
+        "preferred": true
+      },
+      {
         "pattern": "^\\d{15}$",
         "confidence": "low"
       },
@@ -3873,10 +3878,6 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^U(?!9999)\\d{15}$",
         "confidence": "low"
-      },
-      {
-        "pattern": "^[A-Z]{2}\\d{2}CAA0U\\d{9}$",
-        "confidence": "high"
       },
       {
         "pattern": "^[A-Z]{2}\\d{2}(?:CA|US)A0[A-Z]\\d{9}$",
@@ -4809,7 +4810,10 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "korea-post"
+      "adapter": "korea-post",
+      "recognitionRank": 405,
+      "recognitionPattern": "^6\\d{12}$",
+      "recognitionServedCountriesOnly": true
     },
     "linkRules": [
       {
@@ -5443,6 +5447,11 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^\\d{11}$",
+        "confidence": "low",
+        "checksum": "mod7"
+      },
+      {
+        "pattern": "^\\d{10}$",
         "confidence": "low",
         "checksum": "mod7"
       }
@@ -8357,7 +8366,13 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:reperage|tracking)/([^/?#]+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{9}(?:\\d{2})?$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://nationex.com/reperage",
     "aliases": [
       "Courant Plus",
@@ -12444,7 +12459,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "direct-freight-express"
+      "adapter": "direct-freight-express",
+      "browserRecognitionRank": 300,
+      "browserRecognitionPattern": "^[2-4]\\d{12}$"
     },
     "trackingUrlTemplate": "https://www.directfreight.com.au/ConsignmentStatus.aspx?lookuptype=0&consignment_no={trackingNumber}",
     "linkRules": [
@@ -12459,7 +12476,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[2-4]\\d{12}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.directfreight.com.au/",
     "helpUrl": "https://www.directfreight.com.au/support.aspx"
   },
@@ -14231,7 +14254,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "recognitionRank": 692,
-      "recognitionPattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$"
+      "recognitionPattern": "^(?:[A-Z]{3}[A-IK-TV-Y]\\d{7}|PHC\\d{9})$"
     },
     "trackingUrlTemplate": "https://posthaste.co.nz/track?query={trackingNumber}",
     "linkRules": [
@@ -16093,6 +16116,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^JASING\\d{8}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^XYL\\d{9}CH$",
         "confidence": "low"
       },
@@ -16109,6 +16136,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^JXC(?:US|YI|YT|ZI|ZO)\\d{10}YQ$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^9C\\d{4}J\\d{6}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.dhlink.com/trackQuery"
@@ -56655,7 +56686,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^XLWL\\d{10}EXP?$",
+        "pattern": "^XLWL\\d{10}(?:EXP?)?$",
         "confidence": "high"
       },
       {
@@ -58985,7 +59016,8 @@ export const CARRIER_CAPABILITIES = {
       "LX판토스",
       "LX PANTOS Co., Ltd.",
       "Pantos Logistics",
-      "범한판토스"
+      "범한판토스",
+      "LX Pantos / ePantos"
     ],
     "countries": [
       "KR"
@@ -59009,7 +59041,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^P(?!HC)[A-Z]{2}2\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.epantos.com/ecp/web/pr/dt/popup/dlvChaseInqPopup.do?locale=en",
     "helpUrl": "https://voc-ext.lxpantos.com/jsp/pc/en/util/customer-voice.jsp"
   },
@@ -65831,7 +65868,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "benben"
+      "adapter": "benben",
+      "recognitionRank": 59
     },
     "linkRules": [
       {
@@ -65844,7 +65882,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^SUY\\d{11}$",
+        "confidence": "low"
+      }
+    ],
     "trackingUrlTemplate": "http://119.29.253.160:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://119.29.253.160:8082/trackIndex.htm"
   },
@@ -68043,6 +68086,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^YT\\d{14}YT$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^YWD\\d{12}HQ$",
+        "confidence": "high"
       }
     ],
     "trackingUrlTemplate": "http://www.yiwangda.cn/track.html?c={trackingNumber}",
@@ -91826,7 +91873,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "manzhouli-yuanhao"
+      "adapter": "manzhouli-yuanhao",
+      "recognitionRank": 301
     },
     "trackingUrlTemplate": "https://yuanhao.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -91840,7 +91888,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^YH\\d{10}CN$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://yuanhao.kingtrans.cn/WebTrack"
   },
   "meiyoutong": {
@@ -123818,6 +123871,40 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.dpd.com/be/en/receiving/track-trace/",
     "helpUrl": "https://www.dpd.com/be/en/contact/"
+  },
+  "jiayou": {
+    "displayName": "JiaYou Express",
+    "aliases": [
+      "JIAYOU EXP",
+      "佳邮国际",
+      "Jia You International"
+    ],
+    "countries": [
+      "CN",
+      "CA"
+    ],
+    "color": "#cb1b1c",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jiayou",
+      "recognitionRank": 609,
+      "recognitionPattern": "^JY\\d{2}CA\\d{2}A\\d{9}$"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:JY|GV)\\d{2}CAA0[A-Z]\\d{9}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^JY\\d{2}CA\\d{2}A\\d{9}$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "http://www.jiayouexp.com/inquire"
   }
 } as const;
 
@@ -127788,7 +127875,8 @@ export const CARRIER_IDS = [
   "rtd-logistics",
   "rush-expediting",
   "vital-delivery-solutions",
-  "dpd-group"
+  "dpd-group",
+  "jiayou"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

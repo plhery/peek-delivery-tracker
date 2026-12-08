@@ -1181,8 +1181,9 @@ class CarrierCatalog private constructor(
     companion object {
         private const val MEMO_LIMIT = 4_096
 
-        /** A detection pattern that is a bare run of digits: only its check digit points to its carrier. */
-        private const val BARE_DIGITS_RULE = """^\^(?:\\d|\[0-9\])\{\d+\}\$$"""
+        /** A detection pattern that is a bare run of digits, perhaps behind lookaheads that only rule out some
+         * prefixes, as FedEx's fifteen digits rule out 8880: only its check digit points to its carrier. */
+        private const val BARE_DIGITS_RULE = """^\^(?:\(\?![^()]*\))*(?:\\d|\[0-9\])\{\d+\}\$$"""
 
         /**
          * What an optional postcode gives, by the adapter that asks for it; DPD's line when it only shows more.
@@ -1374,7 +1375,8 @@ class CarrierCatalog private constructor(
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
          * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
-         * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
+         * without the J its label prints before JD; a zero after OMG before thirteen digits is the letter O of an OMGO
+         * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS gets it back; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE waybill's
          * fourteen digits is a zero, and a letter J a one; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
@@ -1390,6 +1392,7 @@ class CarrierCatalog private constructor(
             australiaPostBarcodeArticleId(compact)?.let { return it }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
             if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
+            if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)
             if (matches(compact, "^AMTS[0-9O]{9}(FS)?$") && (compact.length == 13 || 'O' in compact.substring(4, 13))) {
                 return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"
             }

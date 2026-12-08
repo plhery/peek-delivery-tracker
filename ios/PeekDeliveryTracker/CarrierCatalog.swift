@@ -1706,7 +1706,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some
     /// typing slips read as the shared engine reads them: five letters, ten digits and QY is a waybill of five
     /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped; JD000030 and
-    /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a letter O among a
+    /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a zero after OMG
+    /// before thirteen digits is the letter O of an OMGO waybill; a letter O among a
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS gets it back;
     /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE
     /// waybill's fourteen digits is a zero, and a letter J a one; a
@@ -1744,6 +1745,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if let article = australiaPostBarcodeArticleId(compact) { return article }
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
         if matches(compact, pattern: "^JD000030[0-9]{18}$") { return "J" + compact }
+        if matches(compact, pattern: "^OMG0[0-9]{13}$") { return "OMGO" + compact.dropFirst(4) }
         if matches(compact, pattern: "^AMTS[0-9O]{9}(FS)?$") {
             let digits = compact.dropFirst(4).prefix(9)
             if compact.count == 13 || digits.contains("O") { return "AMTS" + digits.replacingOccurrences(of: "O", with: "0") + "FS" }
@@ -2146,8 +2148,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// lookahead that sets the length or with alternatives doesn't say how long its carrier's numbers are.
     private static let oneLengthRule = #"^\^(?:"# + rulePart + #"|\(\?!(?:"# + rulePart + #")+\))+\$$"#
 
-    /// A detection pattern that is a bare run of digits: only its check digit points to its carrier.
-    private static let bareDigitsRule = #"^\^(?:\\d|\[0-9\])\{\d+\}\$$"#
+    /// A detection pattern that is a bare run of digits, perhaps behind lookaheads that only rule out some
+    /// prefixes, as FedEx's fifteen digits rule out 8880: only its check digit points to its carrier.
+    private static let bareDigitsRule = #"^\^(?:\(\?![^()]*\))*(?:\\d|\[0-9\])\{\d+\}\$$"#
 
     /// The characters a rule of one length spells out at its start, at least two and one of them a letter, so that
     /// a number starting with them is most likely that carrier's; nil for any other rule.

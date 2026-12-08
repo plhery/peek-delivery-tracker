@@ -1818,5 +1818,12 @@
   "server.found": "Znaleziono {{name}}",
   "server.olderBadge": "Wymaga aktualizacji",
   "server.crashReports": "Wysyłaj raporty o awariach do Peek",
-  "server.crashReportsHint": "Trafiają do twórcy Peek, który poprawia aplikację, a nie do osoby prowadzącej ten serwer."
+  "server.crashReportsHint": "Trafiają do twórcy Peek, który poprawia aplikację, a nie do osoby prowadzącej ten serwer.",
+  "admin.title": "Administracja",
+  "admin.features": "Funkcje",
+  "admin.description": "Te ustawienia dotyczą kart przesyłek wszystkich użytkowników tej instancji.",
+  "admin.lastScanLocation": "Ostatnia znana lokalizacja skanu",
+  "admin.lastScanTime": "Data i godzina skanu",
+  "admin.saveFailed": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
+  "parcel.lastScanLocation": "Ostatni skan: {{location}}"
 }

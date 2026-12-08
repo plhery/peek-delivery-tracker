@@ -1818,5 +1818,12 @@
   "server.found": "{{name}} encontrado",
   "server.olderBadge": "Precisa de uma atualização",
   "server.crashReports": "Enviar relatórios de falhas ao Peek",
-  "server.crashReportsHint": "Eles vão para o desenvolvedor do Peek, para corrigir o app, e não para quem cuida deste servidor."
+  "server.crashReportsHint": "Eles vão para o desenvolvedor do Peek, para corrigir o app, e não para quem cuida deste servidor.",
+  "admin.title": "Administração",
+  "admin.features": "Recursos",
+  "admin.description": "Estas configurações se aplicam aos cartões de encomendas de todos os usuários desta instância.",
+  "admin.lastScanLocation": "Última localização conhecida",
+  "admin.lastScanTime": "Data e hora do registro",
+  "admin.saveFailed": "Não foi possível salvar as configurações. Tente novamente.",
+  "parcel.lastScanLocation": "Último registro: {{location}}"
 }

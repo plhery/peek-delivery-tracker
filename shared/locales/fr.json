@@ -1818,5 +1818,12 @@
   "server.found": "{{name}} trouvé",
   "server.olderBadge": "Doit être mis à jour",
   "server.crashReports": "Envoyer les rapports de plantage à Peek",
-  "server.crashReportsHint": "Ils vont au développeur de Peek pour corriger l’app, pas à la personne qui gère ce serveur."
+  "server.crashReportsHint": "Ils vont au développeur de Peek pour corriger l’app, pas à la personne qui gère ce serveur.",
+  "admin.title": "Administration",
+  "admin.features": "Fonctionnalités",
+  "admin.description": "Ces réglages s’appliquent aux cartes des colis de tous les utilisateurs de cette instance.",
+  "admin.lastScanLocation": "Dernier lieu de scan connu",
+  "admin.lastScanTime": "Date et heure du scan",
+  "admin.saveFailed": "Impossible d’enregistrer les réglages. Réessaie.",
+  "parcel.lastScanLocation": "Dernier scan : {{location}}"
 }

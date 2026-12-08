@@ -1818,5 +1818,12 @@
   "server.found": "{{name}} gefunden",
   "server.olderBadge": "Braucht ein Update",
   "server.crashReports": "Absturzberichte an Peek senden",
-  "server.crashReportsHint": "Sie gehen an die Entwicklung von Peek, um die App zu verbessern, nicht an die Person, die diesen Server betreibt."
+  "server.crashReportsHint": "Sie gehen an die Entwicklung von Peek, um die App zu verbessern, nicht an die Person, die diesen Server betreibt.",
+  "admin.title": "Administration",
+  "admin.features": "Funktionen",
+  "admin.description": "Diese Einstellungen gelten für die Paketkarten aller Nutzer dieser Instanz.",
+  "admin.lastScanLocation": "Letzter bekannter Scanort",
+  "admin.lastScanTime": "Datum und Uhrzeit des Scans",
+  "admin.saveFailed": "Die Einstellungen konnten nicht gespeichert werden. Versuche es erneut.",
+  "parcel.lastScanLocation": "Letzter Scan: {{location}}"
 }

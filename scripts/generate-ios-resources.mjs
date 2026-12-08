@@ -152,9 +152,14 @@ function carrierNumberVectors() {
   };
 }
 
-// Synthetic inputs the scraper's tests lack, replayed with theirs: links whose query or fragment has an escape that
-// does not decode (a lone %, %ZZ, a byte that is not UTF-8), which name nothing when a rule reads that part.
+const NOTHING_LINKS = Array.from({ length: 200 },
+  (_, index) => `https://example.com/${String.fromCharCode(97 + Math.floor(index / 26), 97 + (index % 26))}`);
+const TNT_LINK = 'https://www.tnt.com/track?cons=12345678&searchType=CON';
+
+// Synthetic inputs the scraper's tests lack, replayed with theirs.
 const APP_PARSE_INPUTS = [
+  // Links whose query or fragment has an escape that does not decode (a lone %, %ZZ, a byte that is not UTF-8), which
+  // name nothing when a rule reads that part.
   'https://www.tnt.com/track?cons=12345678&searchType=CON&source=50%',
   'https://www.tnt.com/track?cons=12345678&searchType=CON&source=%ZZ',
   'https://www.tnt.com/track?cons=12345678&searchType=CON&source=%E9',
@@ -163,6 +168,13 @@ const APP_PARSE_INPUTS = [
   'https://www.royalmail.com/track-your-item?x=%ZZ#/tracking-results/ZZ123456785GB',
   'https://www.royalmail.com/track-your-item?trackNumber=ZZ123456785GB#%',
   'https://auspost.com.au/mypost/track#/search?lang=en&id=33ZZZ0000001&q=100%',
+  // A paste reads its first 200 distinct links, those with a scheme before those without, and leaves the rest to the
+  // text read after them, which finds no number in TNT's link: the 201st names nothing, the 200th does, a link met
+  // again counts once, and a bare link written first comes after the others.
+  [...NOTHING_LINKS, TNT_LINK].join('\n'),
+  [...NOTHING_LINKS.slice(0, 199), TNT_LINK].join('\n'),
+  [...Array(250).fill(NOTHING_LINKS[0]), TNT_LINK].join('\n'),
+  [TNT_LINK.replace('https://', ''), ...NOTHING_LINKS].join('\n'),
 ];
 
 // What the scraper's parser makes of the inputs its own tests hand it (shared/parse-inputs.json, recorded by

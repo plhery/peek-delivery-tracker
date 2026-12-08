@@ -252,11 +252,11 @@ to the database's list.
 
 Both apps' readers also replay what the scraper's parser makes of the inputs its own tests hand it:
 `npm run ios:resources` answers `shared/parse-inputs.json`, and the links the generator adds
-because those tests lack them (broken escapes), with the installed release into
-`ParseGolden.json`, and the apps must read each input the same way, except those
-`shared/parse-gaps.json` lists by group. A release that reads an input differently fails the
-adoption until both apps follow it or the input is listed there. `npm run parse:golden -- <scraper
-worktree>` records the inputs again from that checkout's tests.
+because those tests lack them (broken escapes, the 200 links a paste reads), with the
+installed release into `ParseGolden.json`, and the apps must read each input the same way,
+except those `shared/parse-gaps.json` lists by group. A release that reads an input
+differently fails the adoption until both apps follow it or the input is listed there. `npm run
+parse:golden -- <scraper worktree>` records the inputs again from that checkout's tests.
 
 ### Stored scans after a release
 

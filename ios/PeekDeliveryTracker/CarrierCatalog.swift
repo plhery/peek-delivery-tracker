@@ -1326,7 +1326,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func parseTrimmed(_ input: String) -> TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         var setAside = Set<String>()
-        for pasted in Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) + bareTrackingLinks(input) {
+        // A link met again reads as it did the first time; the links past the most a paste reads are read as text. The
+        // links compare as the web's strings do, by their UTF-16 code units.
+        var seen = Set<[UInt16]>()
+        let pastedLinks = (Self.matches(in: input, pattern: Self.linkPattern, caseInsensitive: true) + bareTrackingLinks(input))
+            .filter { seen.insert(Array($0.utf16)).inserted }
+            .prefix(Self.mostPastedLinks)
+        for pasted in pastedLinks {
             if let match = linkMatch(Self.trimmedLink(pasted), setAside: &setAside) { return match }
         }
 
@@ -1346,6 +1352,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// How deep carried addresses are read: a redirect's own, and one that address carries in turn.
     private static let mostCarriedHops = 2
+
+    /// The most distinct links one paste reads, in the order written, those with a scheme first (`MOST_PASTED_URLS`). An
+    /// email prints a few dozen; the rest of a longer list is still read as text.
+    private static let mostPastedLinks = 200
 
     /// A pasted link without the spaces, brackets and punctuation around it.
     private static func trimmedLink(_ pasted: String) -> String {

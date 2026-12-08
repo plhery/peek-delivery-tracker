@@ -765,7 +765,10 @@ class CarrierCatalog private constructor(
     private fun parseTrimmed(input: String): TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
         val setAside = mutableSetOf<String>()
-        for (pasted in matchesIn(input, linkPattern, caseInsensitive = true) + bareTrackingLinks(input)) {
+        // A link met again reads as it did the first time; the links past the most a paste reads are read as text.
+        val pastedLinks = (matchesIn(input, linkPattern, caseInsensitive = true) + bareTrackingLinks(input)).distinct()
+            .take(MOST_PASTED_LINKS)
+        for (pasted in pastedLinks) {
             linkMatch(trimmedLink(pasted), setAside)?.let { return it }
         }
 
@@ -1534,6 +1537,12 @@ class CarrierCatalog private constructor(
 
         /** How deep carried addresses are read: a redirect's own, and one that address carries in turn. */
         private const val MOST_CARRIED_HOPS = 2
+
+        /**
+         * The most distinct links one paste reads, in the order written, those with a scheme first (`MOST_PASTED_URLS`).
+         * An email prints a few dozen; the rest of a longer list is still read as text.
+         */
+        private const val MOST_PASTED_LINKS = 200
 
         /** A detection pattern that is a bare run of digits, perhaps behind lookaheads that only rule out some
          * prefixes, as FedEx's fifteen digits rule out 8880: only its check digit points to its carrier. */

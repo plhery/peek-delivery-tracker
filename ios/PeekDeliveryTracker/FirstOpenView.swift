@@ -634,7 +634,7 @@ struct FirstParcelPrimaryLabel: View {
 
     var body: some View {
         HStack(spacing: large ? 10 : 9) {
-            if let symbol { Image(systemName: symbol).font((large ? Font.title3 : .body).weight(.medium)) }
+            if let symbol { Image(systemName: symbol).font((large ? Font.title3 : .body).weight(.medium)).accessibilityHidden(true) }
             Text(title).font((large ? Font.title3 : .body).weight(.semibold))
         }
         .foregroundStyle(Brand.onAccent)
@@ -855,7 +855,7 @@ struct DeliveriesEmptyState: View {
     /// One under the other, a button has the column's width and its words may take a second line.
     private func quiet(_ title: String, symbol: String, wraps: Bool) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: symbol).font(.subheadline)
+            Image(systemName: symbol).font(.subheadline).accessibilityHidden(true)
             Text(title).font(.subheadline.weight(.medium)).lineLimit(wraps ? nil : 1).minimumScaleFactor(0.8).multilineTextAlignment(.center)
         }
         .foregroundStyle(Brand.ink)

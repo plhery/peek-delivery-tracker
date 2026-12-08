@@ -200,6 +200,9 @@ class FakeDeliveries(
     /** Holds each check of one parcel until the test lets it go. */
     var checkingParcel: CompletableDeferred<Unit>? = null
 
+    /** What a check of one parcel brings it, where it brings something. */
+    var checkBrings: ((Parcel) -> Parcel)? = null
+
     /** The carrier and number pairs the server refuses, and what holds its answer until the test lets it go. */
     var refusals: Set<NumberRefusalRequest> = emptySet()
     var refusing: CompletableDeferred<Unit>? = null
@@ -282,6 +285,7 @@ class FakeDeliveries(
         checkingParcel?.await()
         failure?.let { throw it }
         checked += parcel.id
+        checkBrings?.let { bring -> parcels.value = parcels.value.map { if (it.id == parcel.id) bring(it) else it } }
     }
 
     override fun forgetUndo(parcel: Parcel) {

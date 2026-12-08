@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -318,11 +319,14 @@ private fun peekAiClock(watching: Boolean, next: (Instant) -> Instant?): Instant
  */
 @Composable
 internal fun PeekAiPageCard(state: DeliveriesState, parcel: Parcel, modifier: Modifier = Modifier) =
-    PeekAiPageCard(parcel, state.source.showPeekAi, state.source::setShowPeekAi, state.source::action, "peekAi", modifier)
+    PeekAiPageCard(parcel, state.source.showPeekAi, state.source::setShowPeekAi, state.source::action, "peekAi", modifier) {
+        state.peekAiShown = it
+    }
 
 /**
  * The same card on any page: Peek AI shown while `showPeekAi`, switched with `setShowPeekAi`, its opens and switches
- * counted with `action`, its sheet the window's layer `sheetId`.
+ * counted with `action`, its sheet the window's layer `sheetId`, and `cover` told while the sheet covers the page, until
+ * it has gone down.
  */
 @Composable
 internal fun PeekAiPageCard(
@@ -332,6 +336,7 @@ internal fun PeekAiPageCard(
     action: (String) -> Unit,
     sheetId: String,
     modifier: Modifier = Modifier,
+    cover: (Boolean) -> Unit = {},
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -346,6 +351,13 @@ internal fun PeekAiPageCard(
     // The call the sheet opened on, kept while it goes; a sheet open again after the activity is recreated keeps its own.
     var kept by remember(parcel.id) { mutableStateOf(if (open) current else null) }
     LaunchedEffect(current == null) { if (current == null) open = false }
+    // Up, or on its way down: the page's keys and Escape rest under it, as under the page's other sheets.
+    if (open || kept != null) {
+        DisposableEffect(Unit) {
+            cover(true)
+            onDispose { cover(false) }
+        }
+    }
     val carrier = identities.displayName(parcel.displayedCarrier, language)
     if (ai != null) {
         val colors = PeekTheme.colors

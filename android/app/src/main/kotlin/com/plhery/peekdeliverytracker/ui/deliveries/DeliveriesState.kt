@@ -68,6 +68,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.parcelName
+import com.plhery.peekdeliverytracker.core.trackingChanged
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.waits
 import com.plhery.peekdeliverytracker.platform.Device
@@ -497,8 +498,18 @@ internal class DeliveriesState(
     /** A search, a status, a carrier or a sort other than the list's own (`hasCustomView`). */
     val hasCustomView: Boolean get() = searched || filtered
 
-    /** `clearFilters()`: the list as it was, its query emptied too. */
-    fun clearFilters() {
+    /** "n shown", the parcels the list's search and filters leave, as the web's count says. */
+    val shownWords: String get() = text("view.shown", mapOf("count" to layout.visible.size))
+
+    /** The search and filters were cleared to show a parcel just added ([clearFilters]): the count isn't said for it. */
+    var quietNarrowing = false
+
+    /**
+     * `clearFilters()`: the list as it was, its query emptied too; `quietly` for a clear made to show a parcel just added,
+     * which doesn't say the count over its news ([quietNarrowing]).
+     */
+    fun clearFilters(quietly: Boolean = false) {
+        if (quietly && hasCustomView) quietNarrowing = true
         query = ""
         statusFilter = ParcelStatusFilter.All
         carrierFilter = null
@@ -1203,7 +1214,7 @@ internal class DeliveriesState(
             source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order.id) }
             leaveAwaited(pageId)
             if (inFront) {
-                if (layout.visible.none { it.id == parcel.id }) clearFilters()
+                if (layout.visible.none { it.id == parcel.id }) clearFilters(quietly = true)
                 revealWaits = true
                 revealParcel = parcel.id
             }
@@ -1267,7 +1278,7 @@ internal class DeliveriesState(
         if (!listShown) navigator.pop(emptyList())
         show(text("link.added"))
         if (parcelId == null || !inFront) return
-        if (layout.visible.none { it.id == parcelId }) clearFilters()
+        if (layout.visible.none { it.id == parcelId }) clearFilters(quietly = true)
         revealWaits = elsewhere
         revealParcel = parcelId
     }
@@ -1326,7 +1337,7 @@ internal class DeliveriesState(
         if (!inFront) return
         // The card comes into view without a word, so TalkBack hears that it was added.
         announce(text("link.added"))
-        if (layout.visible.none { it.id == parcelId }) clearFilters()
+        if (layout.visible.none { it.id == parcelId }) clearFilters(quietly = true)
         revealWaits = false
         revealParcel = parcelId
     }
@@ -1574,7 +1585,7 @@ internal class DeliveriesState(
     private val coveredBesidesMenu: Boolean
         get() = pageMenu != null || deleting != null || renaming != null || actionError != null || pageError != null ||
             mapCover != null || carrierEditor != null || carrierEditorClosing || deleteGoing || alerts != null || alertsClosing ||
-            sharing != null || sharingClosing || noting != null || notingClosing || source.feedbacks.covering || feedbackSheetShown || addition != null || additionClosing ||
+            sharing != null || sharingClosing || noting != null || notingClosing || source.feedbacks.covering || feedbackSheetShown || peekAiShown || addition != null || additionClosing ||
             showingAccount
 
     /**
@@ -1630,7 +1641,13 @@ internal class DeliveriesState(
      * The sync line's refresh on the page with `pageId` (`store.refresh(_:)` in the page's `run`): asks the parcel's
      * carrier again, one change at a time with the bell, the switch and delete; an alert says why it failed.
      */
-    fun refreshOnPage(pageId: UUID, parcel: Parcel) = workOnPage(pageId) { source.refresh(parcel) }
+    fun refreshOnPage(pageId: UUID, parcel: Parcel) = workOnPage(pageId) {
+        val before = source.parcels.value.filter { it.id == parcel.id }
+        source.refresh(parcel)
+        val after = source.parcels.value.filter { it.id == parcel.id || it.carrierData?.originalPackageId == parcel.id }
+        // What the check found, for a reader who can't see the page change, as the web's status line says.
+        announce(text(if (Parcel.trackingChanged(before, after)) "app.refreshComplete" else "app.refreshUnchanged"))
+    }
 
     /**
      * The `run` of the page with `pageId`, for a change that leaves the page open: `work` in the app's scope while the
@@ -1770,6 +1787,9 @@ internal class DeliveriesState(
      * sheet it had was doing ([ParcelFeedbacks.covering] says whether one is open).
      */
     var feedbackSheetShown: Boolean by mutableStateOf(false)
+
+    /** A page's Peek AI sheet is up in this window, or still on its way down until it has gone ([PeekAiPageCard]). */
+    var peekAiShown: Boolean by mutableStateOf(false)
 
     /**
      * The parcel the share sheet `request` shows, with its `work`: the page's as it is now (`if let parcel`), none once

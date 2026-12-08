@@ -8,8 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -51,6 +53,23 @@ class ArchiveShelfTest {
         header.performClick()
         compose.waitForIdle()
         assertEquals(listOf(tick, tick), feeling.played)
+    }
+
+    /** TalkBack hears whether the shelf is open, as a passport's details say it, besides "Archived, n". */
+    @Test
+    fun theHeaderSaysWhetherTheArchiveIsOpen() {
+        var expanded by mutableStateOf(false)
+        compose.setContent {
+            CardHost {
+                ArchiveShelf(DemoCards.archived(), expanded = expanded, onExpandedChange = { expanded = it }, onOpen = {})
+            }
+        }
+        compose.waitForIdle()
+        val header = compose.onNode(hasContentDescription("Archived, ${DemoCards.archived().size}") and hasClickAction())
+        header.assert(hasStateDescription("Collapsed"))
+        header.performClick()
+        compose.waitForIdle()
+        header.assert(hasStateDescription("Expanded"))
     }
 
     /** A view that keeps the touch feedback asked of it. */

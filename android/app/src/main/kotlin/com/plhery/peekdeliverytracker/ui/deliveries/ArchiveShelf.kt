@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -90,6 +91,9 @@ fun ArchiveShelf(
     val language = LocalLanguage.current
     val title = remember(localizer, language) { localizer.text("app.archived") }
     val hint = remember(localizer, language, expanded) { localizer.text(if (expanded) "design.hideArchive" else "design.showArchive") }
+    val state = remember(localizer, language, expanded) {
+        localizer.text(if (expanded) "passport.expansionState.expanded" else "passport.expansionState.collapsed")
+    }
     val reduceMotion = PeekTheme.reduceMotion
     SensoryFeedbackEffect(SensoryFeedback.Selection, expanded)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -98,6 +102,7 @@ fun ArchiveShelf(
             count = parcels.size,
             expanded = expanded,
             label = cardLabel(title, parcels.size.toString()),
+            state = state,
             hint = hint,
             onToggle = { onExpandedChange(!expanded) },
         )
@@ -119,10 +124,11 @@ fun ArchiveShelf(
 
 /**
  * The shelf's header: the archive box, `title` ("Archived"), the count in brackets and the chevron, all secondary, a
- * lift under the finger. One button, read as "Archived, n", whose action shows or hides the archive.
+ * lift under the finger. One button, read as "Archived, n" with whether it is open (`state`), as a passport's details
+ * are, whose action shows or hides the archive.
  */
 @Composable
-private fun ArchiveShelfHeader(title: String, count: Int, expanded: Boolean, label: String, hint: String, onToggle: () -> Unit) {
+private fun ArchiveShelfHeader(title: String, count: Int, expanded: Boolean, label: String, state: String, hint: String, onToggle: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val reduceMotion = PeekTheme.reduceMotion
@@ -135,6 +141,7 @@ private fun ArchiveShelfHeader(title: String, count: Int, expanded: Boolean, lab
         Modifier
             .clearAndSetSemantics {
                 contentDescription = label
+                stateDescription = state
                 role = Role.Button
                 onClick(label = hint) {
                     onToggle()

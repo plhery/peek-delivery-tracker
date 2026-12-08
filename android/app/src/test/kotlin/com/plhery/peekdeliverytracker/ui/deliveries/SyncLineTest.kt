@@ -254,6 +254,28 @@ class SyncLineTest {
         compose.onNodeWithTag(PAGE_REFRESH).assertIsEnabled()
     }
 
+    /** TalkBack hears the refresh as "Checking for updates…" while it checks, then what the check found, as the web says. */
+    @Test
+    fun theRefreshSaysWhatTheCheckFound() {
+        show { checkingParcel = CompletableDeferred() }
+        open()
+        compose.onNodeWithTag(PAGE_REFRESH).assertContentDescriptionEquals(localizer.text("detail.checkNow"))
+        compose.onNodeWithTag(PAGE_REFRESH).performClick()
+        settle()
+        compose.onNodeWithTag(PAGE_REFRESH).assertContentDescriptionEquals(localizer.text("app.refreshing"))
+        compose.runOnUiThread { source.checkingParcel?.complete(Unit) }
+        compose.waitForIdle()
+        assertEquals(localizer.text("app.refreshUnchanged"), deliveries.announcement?.text)
+        compose.onNodeWithTag(PAGE_REFRESH).assertContentDescriptionEquals(localizer.text("detail.checkNow"))
+
+        settle()
+        source.checkingParcel = null
+        source.checkBrings = { it.copy(lastStatusText = "Out for delivery") }
+        compose.onNodeWithTag(PAGE_REFRESH).performClick()
+        compose.waitForIdle()
+        assertEquals(localizer.text("app.refreshComplete"), deliveries.announcement?.text)
+    }
+
     @Test
     fun whileTheBellSavesTheRefreshWaits() {
         show { muting = CompletableDeferred() }

@@ -735,7 +735,7 @@ struct ParcelDetailView: View {
                         Link(destination: url) {
                             HStack(spacing: 6) {
                                 Text(localizer.text("parcel.carrierOutageLink", ["carrier": name]))
-                                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
+                                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
                             }
                             .font(.footnote)
                             .frame(minHeight: 44, alignment: .leading)
@@ -1062,7 +1062,7 @@ struct ParcelDetailView: View {
             Link(destination: link.url) {
                 HStack(spacing: 6) {
                     Text(localizer.text("detail.carrierWebsite", ["carrier": link.name]))
-                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
+                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
                     if let role {
                         Spacer(minLength: 4)
                         Text(role).font(.caption2).foregroundStyle(Brand.secondaryText)
@@ -1101,7 +1101,14 @@ struct ParcelDetailView: View {
 
             if sample == nil && !parcel.isArchived && !frozen && catalog.tracksAutomatically(parcel.activeTrackingCarrier) {
                 Button {
-                    run { try await store.refresh(parcel) }
+                    run {
+                        let before = store.parcels.filter { $0.id == parcel.id }
+                        try await store.refresh(parcel)
+                        let after = store.parcels.filter { $0.id == parcel.id || $0.carrierData?.originalPackageID == parcel.id }
+                        // What the check found, for a reader who can't see the page change, as the web's status line says.
+                        AccessibilityNotification.Announcement(localizer.text(Parcel.trackingChanged(from: before, to: after)
+                            ? "app.refreshComplete" : "app.refreshUnchanged")).post()
+                    }
                 } label: {
                     // The arrow turns while it checks, as the list's Refresh does.
                     Image(systemName: "arrow.clockwise")
@@ -1114,7 +1121,7 @@ struct ParcelDetailView: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(tint)
                 .disabled(working)
-                .accessibilityLabel(localizer.text("detail.checkNow"))
+                .accessibilityLabel(localizer.text(working ? "app.refreshing" : "detail.checkNow"))
             }
         }
         .font(.caption.weight(.medium))
@@ -1125,7 +1132,7 @@ struct ParcelDetailView: View {
     private var covered: Bool {
         showingTitleEditor || showingDeleteConfirmation || showingShare || showingAlerts || showingMap
             || carrierEditor != nil || errorMessage != nil || feedback.words != nil || feedback.namingCarrier
-            || editingNote || noteFile != nil
+            || editingNote || noteFile != nil || peekAiSheet != nil
     }
 
     /// Whether the keyboard reaches the page: its screen is in front, and nothing stands over the page.
@@ -2026,6 +2033,7 @@ struct ParcelJournal: View {
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                     Image(systemName: showingFullJourney ? "chevron.up" : "chevron.down")
                         .font(.system(size: 10, weight: .regular)).foregroundStyle(Brand.secondaryText)
+                        .accessibilityHidden(true)
                 }
                 .frame(minHeight: 36)
                 .contentShape(Rectangle())

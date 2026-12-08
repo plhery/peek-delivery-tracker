@@ -825,6 +825,7 @@ struct NoticeBanner: View {
                 .foregroundStyle(tint)
                 .frame(width: badge, height: badge)
                 .background(tint.opacity(0.12), in: Circle())
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.subheadline.weight(.semibold))
                 if !message.isEmpty {
@@ -940,7 +941,7 @@ struct InlineToast: View {
     }
 
     @ViewBuilder private var lead: some View {
-        if let asker { asker } else { Image(systemName: symbol).foregroundStyle(tint) }
+        if let asker { asker } else { Image(systemName: symbol).foregroundStyle(tint).accessibilityHidden(true) }
     }
 
     @ViewBuilder private var actionButton: some View {

@@ -155,6 +155,7 @@ struct ParcelMapScreen: View {
                         .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(.cancelAction)
                 .glassSurface(in: Circle())
                 .padding(.trailing, 14)
                 .padding(.top, closeTop)

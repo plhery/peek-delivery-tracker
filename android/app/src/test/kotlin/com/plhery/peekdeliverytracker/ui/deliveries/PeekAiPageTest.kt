@@ -147,6 +147,30 @@ class PeekAiPageTest {
         assertFalse(exists(PEEK_AI_CARD))
     }
 
+    /** The sheet stands over the page as the page's other sheets do: its keys and Escape rest under it until it has gone. */
+    @Test
+    fun theSheetCoversThePageUntilItHasGone() {
+        var deliveries: DeliveriesState? = null
+        source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo)
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = AuthenticationState.Demo, source = source, reduceMotion = false, now = { clock })
+            }
+        }
+        compose.waitForIdle()
+        open("Birthday gift")
+        val state = requireNotNull(deliveries)
+        assertFalse(state.modal)
+        compose.onNodeWithTag(PEEK_AI_INFO).performClick()
+        settle()
+        assertTrue(state.modal)
+        assertFalse(state.keyboardFree)
+        compose.onNodeWithTag(PEEK_AI_CLOSE).performClick()
+        settle()
+        assertFalse(exists(PEEK_AI_SHEET))
+        assertFalse(state.modal)
+    }
+
     @Test
     fun theChocolatesSheetHasTheHours() {
         show()

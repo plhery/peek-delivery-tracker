@@ -59,7 +59,9 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelSort
 import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -70,6 +72,7 @@ import com.plhery.peekdeliverytracker.ui.awaitFrame
 import com.plhery.peekdeliverytracker.ui.sheet.SHEET_PANEL
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -200,6 +203,31 @@ class ParcelSearchTest {
         // No card is featured as next up in a view of one's own, and the count is of what it shows.
         compose.onNodeWithText("NEXT UP", substring = true, ignoreCase = true, useUnmergedTree = true).assertDoesNotExist()
         compose.onNode(hasText("1") and hasAnyAncestor(hasTestTag(PARCEL_LIST))).assertExists()
+    }
+
+    /**
+     * TalkBack hears how many parcels the list shows once a search or filter has stayed 700 ms, as the web's count says;
+     * a clear made to show a parcel just added says nothing over that parcel's news.
+     */
+    @Test
+    fun aSearchSaysHowManyTheListShowsOnceItSettles() {
+        show()
+        openSearch()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(SEARCH_FIELD).performTextInput("gift")
+        compose.mainClock.advanceTimeBy(500)
+        val shown = Localizer(AppLanguage.En, variant = "android").text("view.shown", mapOf("count" to deliveries.layout.visible.size))
+        assertNotEquals(shown, deliveries.announcement?.text)
+        compose.mainClock.advanceTimeBy(400)
+        assertEquals(shown, deliveries.announcement?.text)
+        compose.mainClock.advanceTimeBy(1_500)
+        assertEquals("", deliveries.announcement?.text)
+
+        compose.runOnUiThread { deliveries.clearFilters(quietly = true) }
+        compose.mainClock.advanceTimeBy(1_500)
+        assertEquals("", deliveries.announcement?.text)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
     }
 
     @Test

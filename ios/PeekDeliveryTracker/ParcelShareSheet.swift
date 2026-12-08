@@ -129,6 +129,7 @@ struct ParcelShareSheet: View {
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
+            .keyboardShortcut(.cancelAction)
             .disabled(model.working)
             .accessibilityLabel(localizer.text("common.close"))
         }

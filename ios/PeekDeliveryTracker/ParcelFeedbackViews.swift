@@ -736,6 +736,7 @@ private struct FeedbackSheet<Content: View>: View {
                             .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
+                    .keyboardShortcut(.cancelAction)
                     .disabled(busy)
                     .accessibilityLabel(localizer.text("common.close"))
                 }

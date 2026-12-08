@@ -122,6 +122,7 @@ struct ParcelAlertSwitches: View {
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
+            .keyboardShortcut(.cancelAction)
             .accessibilityLabel(localizer.text("common.close"))
         }
     }

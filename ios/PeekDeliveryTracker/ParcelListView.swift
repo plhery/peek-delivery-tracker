@@ -260,6 +260,14 @@ struct DeliveriesFoot: View {
     }
 }
 
+/// What the reader narrows the list by: its search, status, carrier and order.
+private struct ListNarrowing: Equatable {
+    let query: String
+    let status: ParcelStatusFilter
+    let carrier: CarrierID?
+    let sort: ParcelSort
+}
+
 private struct DeliveryListView: View {
     let isSelected: Bool
     /// What the first screen asked for; this list owns the sheet that adds a parcel.
@@ -318,6 +326,10 @@ private struct DeliveryListView: View {
     @State private var addedParcelID: UUID?
     @State private var revealParcelID: UUID?
     @State private var parcelBurstID: UUID?
+    /// Says how many parcels the list shows once a search or filter has settled.
+    @State private var shownAnnouncement: Task<Void, Never>?
+    /// The search and filters were cleared to show a parcel just added, whose own news is said instead of the count.
+    @State private var quietNarrowing = false
     @State private var showingAccount = false
     @State private var sitePage: SitePage?
     @State private var archivedExpanded = false
@@ -515,6 +527,18 @@ private struct DeliveryListView: View {
         .onChange(of: statusFilter) { _, _ in DeliveryAnalytics.shared.action("filter-status") }
         .onChange(of: carrierFilter) { _, _ in DeliveryAnalytics.shared.action("filter-carrier") }
         .onChange(of: sort) { _, _ in DeliveryAnalytics.shared.action("sort-change") }
+        // How many a search or filter leaves, for a reader who can't see the list change, as the web's count says.
+        .onChange(of: ListNarrowing(query: query, status: statusFilter, carrier: carrierFilter, sort: sort)) { _, _ in
+            shownAnnouncement?.cancel()
+            if quietNarrowing {
+                quietNarrowing = false
+                return
+            }
+            shownAnnouncement = Task {
+                do { try await Task.sleep(for: .milliseconds(700)) } catch { return }
+                AccessibilityNotification.Announcement.queued(localizer.text("view.shown", ["count": visibleParcels.count])).post()
+            }
+        }
         .onChange(of: archivedExpanded) { _, open in if open { DeliveryAnalytics.shared.action("archive-open") } }
         .sensoryFeedback(.success, trigger: parcelBurstID) { _, next in next != nil }
         .fullScreenCover(isPresented: addShown(asForm: false), onDismiss: addClosed) {
@@ -754,7 +778,7 @@ private struct DeliveryListView: View {
 
     /// An order's number added on its page: the page closes and the new parcel shows, as after Add.
     private func addedToOrder(_ parcelID: UUID, from orderID: UUID, release: (() -> Void)?) {
-        if !visibleParcels.contains(where: { $0.id == parcelID }) { clearFilters() }
+        if !visibleParcels.contains(where: { $0.id == parcelID }) { clearFilters(quietly: true) }
         if release != nil {
             navigation.open(parcelID)
         } else {
@@ -933,7 +957,7 @@ private struct DeliveryListView: View {
         if let id = addedParcelID, scenePhase == .active {
             // The card comes into view without a word, so VoiceOver says it was added once it has read where it is back to.
             AccessibilityNotification.Announcement.queued(localizer.text("link.added")).post()
-            if !visibleParcels.contains(where: { $0.id == id }) { clearFilters() }
+            if !visibleParcels.contains(where: { $0.id == id }) { clearFilters(quietly: true) }
             revealParcelID = id
         }
         addedParcelID = nil
@@ -1486,7 +1510,7 @@ private struct DeliveryListView: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Text(title).lineLimit(1)
-                Image(systemName: "xmark").font(.caption2.weight(.bold))
+                Image(systemName: "xmark").font(.caption2.weight(.bold)).accessibilityHidden(true)
             }
             .font(.caption.weight(.semibold))
             .padding(.horizontal, 11)
@@ -1826,7 +1850,9 @@ private struct DeliveryListView: View {
         }
     }
 
-    private func clearFilters() {
+    /// `quietly` for a clear the app makes to show a parcel just added, which doesn't say the count over its news.
+    private func clearFilters(quietly: Bool = false) {
+        if quietly, hasCustomView { quietNarrowing = true }
         query = ""
         statusFilter = .all
         carrierFilter = nil
@@ -1906,7 +1932,7 @@ private struct DeliveryListView: View {
             toast = ListToast(text: confirmation)
             AccessibilityNotification.Announcement(confirmation).post()
             guard let parcelID, scenePhase == .active else { return }
-            if !visibleParcels.contains(where: { $0.id == parcelID }) { clearFilters() }
+            if !visibleParcels.contains(where: { $0.id == parcelID }) { clearFilters(quietly: true) }
             Task {
                 // Returning to the list clears a pending reveal, so wait until it is back.
                 if elsewhere { try? await Task.sleep(for: .milliseconds(500)) }
@@ -3275,6 +3301,8 @@ private struct ExperimentalArchiveShelf: View {
             }
             .buttonStyle(ExperimentalLiftButtonStyle())
             .accessibilityLabel("\(localizer.text("app.archived")), \(parcels.count)")
+            // Open or closed, as a passport's details say.
+            .accessibilityValue(localizer.text(isExpanded ? "passport.expansionState.expanded" : "passport.expansionState.collapsed"))
             .accessibilityHint(isExpanded ? copy.hideArchive : copy.showArchive)
 
             if isExpanded {
@@ -3368,6 +3396,7 @@ private struct ExperimentalArchivedParcelRow: View {
                         .font(.subheadline)
                         .foregroundStyle(tint)
                         .frame(width: 28)
+                        .accessibilityHidden(true)
                 }
 
                 VStack(alignment: .leading, spacing: 3) {
@@ -3393,6 +3422,7 @@ private struct ExperimentalArchivedParcelRow: View {
                 Image(systemName: "chevron.right")
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
             .padding(.horizontal, 13)
             .padding(.vertical, large ? 10 : 0)

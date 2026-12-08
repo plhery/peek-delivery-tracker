@@ -77,7 +77,8 @@ internal fun SyncLine(parcel: Parcel, tint: Color, working: Boolean, onRefresh: 
 }
 
 /**
- * The sync line's refresh: an arrow in caption in `tint`, in 26 square, which TalkBack hears as "Check now". It waits
+ * The sync line's refresh: an arrow in caption in `tint`, in 26 square, which TalkBack hears as "Check now", and as
+ * "Checking for updates…" while it checks; once the check has answered, TalkBack hears what it found. It waits
  * at half strength while `working`, its arrow turning a turn a second, or pulsing under Reduce Motion, as the list's
  * does ([refreshing]). Within its square it takes a finger in its circle alone (`.contentShape(Circle())`): one in a
  * corner of the square, outside the circle, starts nothing. Compose still takes touches outside the square up to 48
@@ -85,7 +86,7 @@ internal fun SyncLine(parcel: Parcel, tint: Color, working: Boolean, onRefresh: 
  */
 @Composable
 private fun RefreshButton(tint: Color, working: Boolean, onRefresh: () -> Unit) {
-    val label = LocalLocalizer.current.text("detail.checkNow")
+    val label = LocalLocalizer.current.text(if (working) "app.refreshing" else "detail.checkNow")
     Box(
         Modifier
             .size(REFRESH_SIDE)

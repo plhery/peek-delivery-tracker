@@ -210,6 +210,7 @@ fun DeliveriesTab(
             }
         }
         SearchCounted(state)
+        ShownSaid(state)
         val lifecycle = LocalLifecycleOwner.current.lifecycle
         val resumed = lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
         state.inFront = resumed
@@ -515,6 +516,27 @@ private fun SearchCounted(state: DeliveriesState) {
 }
 
 private const val SEARCH_SETTLE_MILLIS = 800L
+
+/**
+ * How many parcels the list shows, which TalkBack hears once a change to its search, status, carrier or order has stayed
+ * 700 ms ([DeliveriesState.shownWords]), for a reader who can't see the list change. Only a change: the list drawn
+ * again after a rotation says nothing, nor does a parcel leaving or one just added shown, whose own news is said.
+ */
+@Composable
+private fun ShownSaid(state: DeliveriesState) {
+    LaunchedEffect(state) {
+        snapshotFlow { listOf(state.query, state.statusFilter, state.carrierFilter, state.sort) }.drop(1).collectLatest {
+            if (state.quietNarrowing) {
+                state.quietNarrowing = false
+                return@collectLatest
+            }
+            delay(SHOWN_SETTLE_MILLIS)
+            state.announce(state.shownWords)
+        }
+    }
+}
+
+private const val SHOWN_SETTLE_MILLIS = 700L
 
 /** How long a parcel kept from its link waits to be revealed where the list was covered (`.milliseconds(500)`). */
 private const val LINK_REVEAL_WAIT = 500L

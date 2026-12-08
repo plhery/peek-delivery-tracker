@@ -202,12 +202,14 @@ class ListAccessDeviceTest {
         assertTrue(shelf.isButton)
         assertEquals(0, shelf.childCount)
         assertEquals(walk.text("design.showArchive"), shelf.clickLabel)
+        assertEquals(walk.text("passport.expansionState.collapsed"), shelf.state)
         assertTrue(shelf.click())
         walk.settle()
         val open = tree.await("The open shelf", read = ::list) { nodes ->
             nodes.firstOrNull { it.isStop && it.clickLabel == walk.text("design.hideArchive") && it.spoken == shelfLabel }
         }
         assertTrue(open.isButton)
+        assertEquals(walk.text("passport.expansionState.expanded"), open.state)
         val row = tree.await("${archived.first().label}'s row", read = ::list) { card(it, archived.first()) }
         assertEquals(0, row.childCount)
         assertNotNull(row.action(AccessibilityNodeInfo.ACTION_CLICK))

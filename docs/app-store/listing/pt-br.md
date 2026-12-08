@@ -74,9 +74,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Pedidos sem código de rastreamento e lojas das quais você aguarda um envio agora aparecem como cartões na sua lista, cada um com sua própria página.
-• A página de uma encomenda agora tem um link que explica o que significam os status da transportadora.
-• Quando uma encomenda consta como entregue e você responde “Não recebi a encomenda”, o Peek mostra um link para a página de reclamações da transportadora, se ela tiver uma.
-• Um número de pedido do TikTok Shop, que nenhuma transportadora rastreia, agora indica onde o app do TikTok mostra o código de rastreamento.
-• O Peek agora rastreia encomendas da Purolator International e de outras transportadoras, e reconhece um código da J&T Express Germany com um zero digitado duas vezes.
+• Quando você abre o link de uma encomenda, o Peek agora espera uma resposta atualizada da transportadora antes de perguntar se acertou o status da encomenda.
+• O Peek tem mais cuidado com o que considera código de rastreamento em links e textos colados: chega de números de telefone ou fax, de conta bancária, de pedido ou de identificação fiscal, e de trechos de links de e-mails de marketing.
+• Em uma encomenda, “Última verificação” agora mostra quando a transportadora respondeu pela última vez.
+• A página de uma encomenda e o mapa dela gastam menos bateria enquanto o Pip e o ponto em tempo real se movem.
+• No Passaporte, a data dos carimbos agora cabe dentro do carimbo em português do Brasil, russo e ucraniano.
+• O Peek agora conhece mais 20 transportadoras, a maioria empresas de entrega locais dos Estados Unidos.
 ```

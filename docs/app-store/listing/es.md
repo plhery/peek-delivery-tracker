@@ -74,9 +74,10 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Los pedidos sin número de seguimiento y las tiendas de las que esperas un envío ahora aparecen como tarjetas en tu lista, cada una con su propia página.
-• La página de un paquete ahora tiene un enlace que explica qué significan los estados de su transportista.
-• Cuando un paquete figura como entregado y respondes «No lo he recibido», Peek enlaza con la página de reclamaciones del transportista, si la tiene.
-• Con un número de pedido de TikTok Shop, que ningún transportista sigue, Peek ahora te dice dónde muestra la app de TikTok el número de seguimiento.
-• Peek ahora sigue los envíos de Purolator International y de otros transportistas, y reconoce un número de J&T Express Germany con un cero escrito dos veces.
+• Cuando abres el enlace de un paquete, Peek ahora espera una respuesta actualizada del transportista antes de preguntarte si ha acertado con el estado del paquete.
+• Peek tiene más cuidado con lo que considera un número de seguimiento en enlaces y texto pegado: se acabaron los números de teléfono o de fax, de cuenta bancaria, de pedido o de identificación fiscal, y los trozos de enlaces de correos publicitarios.
+• En un paquete, «Última consulta» ahora indica cuándo respondió su transportista por última vez.
+• La página de un paquete y su mapa gastan menos batería mientras Pip y el punto en tiempo real se mueven.
+• En el Pasaporte, la fecha de los sellos ahora cabe dentro del sello en portugués de Brasil, ruso y ucraniano.
+• Peek ahora conoce 20 transportistas más, la mayoría empresas de mensajería locales de Estados Unidos.
 ```

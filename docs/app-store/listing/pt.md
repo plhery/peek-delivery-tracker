@@ -74,9 +74,10 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Os pedidos sem número de seguimento e as lojas de que esperas um envio aparecem agora como cartões na tua lista, cada um com a sua própria página.
-• A página de uma encomenda tem agora uma ligação que explica o que significam os estados da transportadora.
-• Quando uma encomenda consta como entregue e respondes «Não recebi a encomenda», o Peek mostra uma ligação para a página de reclamações da transportadora, se esta tiver uma.
-• Um número de pedido da TikTok Shop, que nenhuma transportadora segue, diz-te agora onde a app do TikTok mostra o número de seguimento.
-• O Peek segue agora as encomendas da Purolator International e de outras transportadoras, e reconhece um número da J&T Express Germany com um zero escrito duas vezes.
+• Quando abres a ligação de uma encomenda, o Peek espera agora por uma resposta atualizada da transportadora antes de perguntar se acertou no estado da encomenda.
+• O Peek tem mais cuidado com o que considera número de seguimento em ligações e texto colado: acabaram-se os números de telefone ou fax, de conta bancária, de pedido ou de contribuinte, e os pedaços de ligações de e-mails publicitários.
+• Numa encomenda, «Última verificação» indica agora quando a transportadora respondeu pela última vez.
+• A página de uma encomenda e o seu mapa gastam menos bateria enquanto o Pip e o ponto em tempo real se mexem.
+• No Passaporte, a data dos carimbos cabe agora dentro do carimbo em português do Brasil, russo e ucraniano.
+• O Peek conhece agora mais 20 transportadoras, na maioria empresas de entregas locais dos Estados Unidos.
 ```

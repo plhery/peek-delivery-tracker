@@ -639,5 +639,111 @@
       "source": "\\b[A-Z0-9]{4,40}\\b",
       "flags": "gi"
     }
-  ]
+  ],
+  "carrierNames": {
+    "brands": {
+      "dhl": [
+        "dhl",
+        "dhl-ecommerce",
+        "dhl-ecommerce-es",
+        "dhl-ecommerce-nl",
+        "dhl-ecommerce-pl",
+        "dhl-ecommerce-uk",
+        "dhl-express",
+        "dhl-freight"
+      ],
+      "dpd": [
+        "dpd",
+        "dpd-ar",
+        "dpd-at",
+        "dpd-be",
+        "dpd-by",
+        "dpd-cn",
+        "dpd-de",
+        "dpd-fr",
+        "dpd-gr",
+        "dpd-group",
+        "dpd-hk",
+        "dpd-hu",
+        "dpd-ie",
+        "dpd-nl",
+        "dpd-pl",
+        "dpd-pt",
+        "dpd-ro",
+        "dpd-ru",
+        "dpd-uk",
+        "dpd-za"
+      ],
+      "evri": [
+        "evri",
+        "evri-uk"
+      ],
+      "gls": [
+        "gls-at",
+        "gls-ch",
+        "gls-cz",
+        "gls-de",
+        "gls-es",
+        "gls-fr",
+        "gls-hu",
+        "gls-it",
+        "gls-nl",
+        "gls-pl",
+        "gls-ro",
+        "gls-si",
+        "gls-sk"
+      ],
+      "gofo": [
+        "gofo",
+        "gofo-ca",
+        "gofo-es",
+        "gofo-fr",
+        "gofo-it",
+        "gofo-nl"
+      ],
+      "hermes": [
+        "hermes",
+        "hermes-at",
+        "hermes-de"
+      ],
+      "jumppoint": [
+        "jumppoint",
+        "jumppoint-international"
+      ]
+    },
+    "ambiguous": [
+      "cirro",
+      "ctt",
+      "dhl",
+      "dpd",
+      "gls",
+      "gofo",
+      "hermes",
+      "post"
+    ],
+    "aliases": {
+      "bimanbangladesh": "biman-bangladesh",
+      "brtitaly": "brt",
+      "citymailsweden": "citymail",
+      "cityrunnersindia": "city-runners",
+      "correosspain": "correos-spain",
+      "dnxcargoindia": "dnx-cargo",
+      "evri": "evri-uk",
+      "extransinternationalhk": "extrans",
+      "impactexpressuk": "impact-express-uk",
+      "instaboxsweden": "instabox",
+      "laposte": "la-poste",
+      "makiztouganda": "makizto",
+      "postnlnetherlands": "spring-gds",
+      "premierdeliveriesuk": "premier-deliveries-uk",
+      "sallaumlinesswitzerland": "sallaum-lines",
+      "sandahlsbolagensweden": "sandahls",
+      "satukraine": "sat-ukraine",
+      "skystockservicesindia": "skystock-services",
+      "sveltacouriercyprus": "easycourier",
+      "tcspakistan": "tcs-pakistan",
+      "teamglobaluk": "team-global-uk",
+      "wefastindia": "borzo"
+    }
+  }
 }

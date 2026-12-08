@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
+import { carrierBrand, carrierIdFromName, isAmbiguousBrandName } from 'universal-parcel-scraper/app';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
   infoPlistStrings, intentStrings, keysNamingOnlyTheIPhone, keysWithoutAMacVariant, nativeLocalizationReferences, nativeSwiftSources,
@@ -72,6 +73,51 @@ const HYPHENATED_INPUTS = [
   'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP', '１２３４-ab12',
   `1-${'2'.repeat(63)}`,
 ];
+// A carrier's name as the scraper looks it up: accents fold to their letter, and letters of every script and digits
+// stay, but for Latin letters outside a–z.
+const nameKey = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/[^\p{L}0-9]/gu, '').replace(/(?![a-z])\p{Script=Latin}/gu, '');
+
+// The names a label can give a carrier by, as the scraper's parser reads them: each brand's networks, which the brand
+// named bare stands for; the names that stand for no one carrier; and the names whose carrier is not the one the
+// catalog's names give it alone, found among the words of the catalog's names. Both apps look the rest up in the
+// catalog's names and other names.
+function carrierNames() {
+  const carriers = contract['x-carriers'];
+  const brands = {};
+  for (const id of Object.keys(carriers).sort()) {
+    const brand = carrierBrand(id);
+    if (brand) (brands[brand] ??= []).push(id);
+  }
+  const named = new Map();
+  for (const [id, carrier] of Object.entries(carriers)) {
+    if (id === 'unknown') continue;
+    for (const name of [carrier.displayName, ...(carrier.aliases ?? [])]) named.set(nameKey(name), (named.get(nameKey(name)) ?? new Set()).add(id));
+  }
+  const words = new Set();
+  for (const [id, carrier] of Object.entries(carriers)) {
+    for (const name of [carrier.displayName, ...(carrier.aliases ?? []), id.replaceAll('-', ' ')]) {
+      const parts = name.split(/[\s-]+/).filter(Boolean);
+      for (let start = 0; start < parts.length; start++) {
+        for (let end = start + 1; end <= Math.min(parts.length, start + 3); end++) words.add(parts.slice(start, end).join(' '));
+      }
+    }
+  }
+  const ambiguous = [...new Set([...words].filter((name) => isAmbiguousBrandName(name)).map(nameKey))].sort();
+  const aliases = {};
+  for (const name of words) {
+    const key = nameKey(name);
+    const carrier = carrierIdFromName(name);
+    const own = ambiguous.includes(key) || named.get(key)?.size !== 1 ? undefined : [...named.get(key)][0];
+    if (carrier && carrier !== own) aliases[key] = carrier;
+  }
+  return {
+    brands: Object.fromEntries(Object.entries(brands).sort(([left], [right]) => left.localeCompare(right))),
+    ambiguous,
+    aliases: Object.fromEntries(Object.entries(aliases).sort(([left], [right]) => left.localeCompare(right))),
+  };
+}
+
 // What the scraper's carrierTrackingNumber gives for them under every carrier of the catalog: the number each input
 // normalizes to, and the carriers that keep another, which the iPhone's and Android's ports replay. Also the NextSLS
 // forwarders, which the ports read here: the carriers that keep a reference with an underscore, as only a NextSLS
@@ -141,6 +187,7 @@ const outputs = new Map([
   ['Reading.json', `${JSON.stringify({
     ...JSON.parse(fs.readFileSync(path.join(root, 'shared', 'reading.json'), 'utf8')),
     candidates: TRACKING_CANDIDATE_PATTERNS.map(({ source, flags }) => ({ source, flags })),
+    carrierNames: carrierNames(),
   }, null, 2)}\n`],
   // How to add Peek to each assistant, which Settings › Assistants shows as the web does.
   ['AssistantSetups.json', `${JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'assistant-setups.json'), 'utf8')), null, 2)}\n`],

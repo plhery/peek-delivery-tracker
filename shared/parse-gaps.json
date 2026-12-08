@@ -1,11 +1,4 @@
 {
-  "Carrier names in labels": [
-    "DPD: 01234567890128",
-    "FedEx: 123456789012",
-    "FedEx Fulfilled by Example Shop - Standard Shipping: 123456789012",
-    "Your order is on its way\n  FedEx Fulfilled by Example Shop - Standard Shipping: 123456789012\nThanks",
-    "Your DHL waybill 1234567890 is ready"
-  ],
   "Redirect handling": [
     "Your order has been placed.\nhttps://click.example.test/r?u=https%3A%2F%2Fshop.example%2Forders&h=1Z999AA10123456784\nThank you.",
     "Your order has been placed.\nhttps://www.amazon.co.uk/gp/r.html?C=2KQ7W3M9XB4TE&M=urn:rtn:msg:20261207000000&U=https%3A%2F%2Fshop.example%2Forders&H=1Z999AA10123456784&ref_=pe_12345_67890\nThank you.",

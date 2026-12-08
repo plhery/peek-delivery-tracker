@@ -12,6 +12,7 @@ import com.plhery.peekdeliverytracker.core.CatalogExpressions.namedMatch
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.matchesIn
 import java.io.File
 import java.net.URI
+import java.text.Normalizer
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.file.Files
@@ -141,6 +142,7 @@ class CarrierCatalog private constructor(
         val readings = Memo<TrackingInputMatch>()
         val orders = Memo<OrderShop?>()
         val numbersRead = Memo<List<NumberInText>>()
+        @Volatile var carriersByName: Map<String, Set<CarrierId>>? = null
     }
 
     @Volatile private var memos = Memos()
@@ -809,8 +811,138 @@ class CarrierCatalog private constructor(
         numberEnteredWhole(input)?.let { whole ->
             return makeMatch(whole.number, if (whole.labelled) TrackingInputMatch.Source.Text else TrackingInputMatch.Source.Number)
         }
-        labelledNumberInText(prose)?.let { return makeMatch(it, TrackingInputMatch.Source.Text) }
+        labelledTrackingNumber(prose)?.let { return namedDetection(it.number, it.carriers) }
         return emptyMatch
+    }
+
+    /** A number a label introduces, and the carriers the label names: none, a carrier, or a brand's networks. */
+    private class LabelledNumber(val number: String, val carriers: List<CarrierId>)
+
+    /**
+     * The number a label introduces, as the shared engine reads it (`labelledTrackingNumber`). A text with no tracking
+     * label can still use a carrier's name as one, for a number in that carrier's shape: "DPD: 01234567890128", or a
+     * line that starts with the name and ends with the number: "FedEx Fulfilled by Example Shop - Standard Shipping:
+     * 123456789012".
+     */
+    private fun labelledTrackingNumber(raw: String): LabelledNumber? {
+        val labelled = labelledNumberInText(raw) ?: return namedNumberInText(raw) ?: namedLineNumberInText(raw)
+        return labelled.takeIf { it.number.isNotEmpty() }
+    }
+
+    /**
+     * Detection narrowed to the carriers a label names, as the shared engine does (`namedDetection`): the candidates
+     * narrow to them, and the one the number fits, or the one its shape prefers, is named. A number whose shape is
+     * surely another carrier's keeps that carrier.
+     */
+    private fun namedDetection(number: String, carriers: List<CarrierId>): TrackingInputMatch {
+        val detected = detect(number, inText = true)
+        fun match(carrier: CarrierId, confidence: CarrierMatch.Confidence, candidates: List<CarrierId>) =
+            TrackingInputMatch(number, carrier, confidence, candidates, trackingUrl = null, source = TrackingInputMatch.Source.Text)
+        val fits = detected.candidates.filter { it in carriers }
+        if (detected.confidence != CarrierMatch.Confidence.Low || fits.isEmpty()) {
+            return match(detected.carrier, detected.confidence, detected.candidates)
+        }
+        val named = fits.singleOrNull() ?: detected.preferred.filter { it in fits }.singleOrNull()
+            ?: return match(detected.carrier, detected.confidence, fits)
+        return match(named, CarrierMatch.Confidence.High, listOf(named) + fits.filter { it != named })
+    }
+
+    /** Each catalog name's key and the carriers it names, as the shared engine builds them (`CARRIERS_BY_NAME`). */
+    private fun carriersByName(): Map<String, Set<CarrierId>> {
+        val memo = memos
+        memo.carriersByName?.let { return it }
+        val named = HashMap<String, MutableSet<CarrierId>>()
+        for ((carrier, definition) in definitions) {
+            if (carrier == CarrierId.Unknown) continue
+            for (name in listOf(definition.displayName) + definition.aliases.orEmpty()) named.getOrPut(nameKey(name)) { mutableSetOf() } += carrier
+        }
+        memo.carriersByName = named
+        return named
+    }
+
+    /** The one carrier a name stands for (the shared engine's `carrierIdFromName`), but for a name with a country after it. */
+    private fun carrierIdFromName(name: String): CarrierId? {
+        val key = nameKey(name)
+        val names = carrierNames ?: return null
+        if (key in names.ambiguous) return null
+        names.aliases[key]?.let { return CarrierId(it) }
+        return carriersByName()[key]?.singleOrNull()
+    }
+
+    /** The networks of a brand named bare or as a group, "DPD", "GLS Group" (the shared engine's `brandCarrierIds`). */
+    private fun brandCarrierIds(name: String): List<CarrierId> {
+        val key = nameKey(name)
+        val brands = carrierNames?.brands ?: return emptyList()
+        return brands.entries.firstOrNull { key == it.key || key == "${it.key}group" }?.value?.map(::CarrierId) ?: emptyList()
+    }
+
+    /** Whether the catalog knows a name: a carrier's, a brand's or one of its networks' (the shared engine's `isKnownCarrierName`). */
+    private fun isKnownCarrierName(name: String): Boolean {
+        val key = nameKey(name)
+        val names = carrierNames ?: return false
+        return key in carriersByName() || key in names.aliases || key in names.ambiguous || names.brands.keys.any { key.startsWith(it) }
+    }
+
+    /** The carriers a name stands for: its own carrier, and every network of a brand named bare ("DPD", "GLS"). */
+    private fun namedCarriers(name: String): List<CarrierId> = (listOfNotNull(carrierIdFromName(name)) + brandCarrierIds(name)).distinct()
+
+    /** The carriers the words that end a text name, the most words that name any first: "DHL Express" before "DHL". */
+    private fun carriersNamedLast(text: String): List<CarrierId> {
+        val words = capture(text, wordsBeforePattern)?.split(' ', '\t')?.filter { it.isNotEmpty() } ?: return emptyList()
+        for (count in words.size downTo 1) {
+            val carriers = namedCarriers(words.takeLast(count).joinToString(" "))
+            if (carriers.isNotEmpty()) return carriers
+        }
+        return emptyList()
+    }
+
+    /** The carriers the words that start a text name, the most words that name any first: "Royal Mail" before "Royal". */
+    private fun carriersNamedFirst(words: List<String>): List<CarrierId> {
+        for (count in words.size downTo 1) {
+            val carriers = namedCarriers(words.take(count).joinToString(" "))
+            if (carriers.isNotEmpty()) return carriers
+        }
+        return emptyList()
+    }
+
+    /**
+     * A number after a carrier's name used as its label, before a colon or alone on the line above it, read only when the
+     * number's shape fits a carrier the name stands for, as the shared engine reads it (`namedNumberInText`).
+     */
+    private fun namedNumberInText(raw: String): LabelledNumber? {
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, namedNumberPattern, from, listOf("name", "alone", "number"), caseInsensitive = true) ?: return null
+            from = match.start + 1
+            val number = match["number"] ?: return null
+            val carriers = namedCarriers(match["name"] ?: match["alone"] ?: return null)
+            if (carriers.isEmpty() || matches(number, wholePhonePattern)) continue
+            val detected = detect(number, inText = true)
+            if ((listOf(detected.carrier) + detected.candidates).none { it in carriers }) continue
+            if (matches(raw.substring(match.end), alternativeNumberPattern, caseInsensitive = true)) return null
+            return if (validInText(number)) LabelledNumber(number, carriers) else null
+        }
+    }
+
+    /**
+     * A number ending a line that starts with a carrier's name, whatever words stand between, read only when the number's
+     * shape fits a carrier the name stands for, as the shared engine reads it (`namedLineNumberInText`).
+     */
+    private fun namedLineNumberInText(raw: String): LabelledNumber? {
+        var from = 0
+        while (true) {
+            val match = namedMatch(raw, namedLinePattern, from, listOf("head", "between", "number"), caseInsensitive = true) ?: return null
+            from = match.start + 1
+            val head = match["head"] ?: return null
+            val number = match["number"] ?: return null
+            val carriers = carriersNamedFirst(head.split(' ', '\t').filter { it.isNotEmpty() })
+            if (carriers.isEmpty() || matches(number, wholePhonePattern) ||
+                matches("$head ${match["between"] ?: ""}", notTrackingWordsPattern, caseInsensitive = true)
+            ) continue
+            val detected = detect(number, inText = true)
+            if ((listOf(detected.carrier) + detected.candidates).none { it in carriers }) continue
+            return if (validInText(number)) LabelledNumber(number, carriers) else null
+        }
     }
 
     /**
@@ -820,12 +952,20 @@ class CarrierCatalog private constructor(
      * introduce one. A number printed in groups is read whole when a carrier claims it, or when its groups are short
      * and make eight characters or more: "0034 0434 1234 5678".
      */
-    private fun labelledNumberInText(raw: String): String? {
+    private fun labelledNumberInText(raw: String): LabelledNumber? {
+        val none = LabelledNumber("", emptyList())
         var from = 0
         while (true) {
-            val match = namedMatch(raw, labelledNumberPattern, from, listOf("number"), caseInsensitive = true) ?: return null
+            val match = namedMatch(raw, labelledNumberPattern, from, listOf("carrier", "number"), caseInsensitive = true) ?: return null
             from = maxOf(match.end, match.start + 1)
             val number = match["number"] ?: return null
+            // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
+            // search goes on from the label's next character.
+            val carrier = match["carrier"]
+            if (carrier != null && !isKnownCarrierName(carrier)) {
+                from = match.start + 1
+                continue
+            }
             // Each later group holds a digit, but for the two capitals that close an S10 code: "RR 123 456 789 FR".
             val printed = number.splitOnWhitespace()
             val groups = mutableListOf(printed[0])
@@ -837,7 +977,7 @@ class CarrierCatalog private constructor(
             }
             val start = match.end - number.length
             if (matches(raw.substring(start + groups.joinToString(" ").length), alternativeNumberPattern, caseInsensitive = true)) {
-                return null
+                return none
             }
             // A sentence can end right after its number.
             val joins = groups.indices.map { count -> foundationReplacing(groups.take(count + 1).joinToString(""), "[.-]+$", "") }
@@ -857,7 +997,10 @@ class CarrierCatalog private constructor(
             if (claimed == null && matches(foundationReplacing(groups.joinToString(" "), "[.-]+$", ""), "^0[0-9](?:[ .-][0-9]{2}){4}$")) continue
             val grouped = joins.last().takeIf { groups.size > 1 && groups.all { group -> group.length <= 6 } && it.length >= 8 }
             val candidate = claimed ?: grouped ?: joins[0]
-            return candidate.takeIf { it.length >= 4 && !isDateToken(it) && validInText(it) }
+            if (candidate.length < 4 || isDateToken(candidate) || !validInText(candidate)) return none
+            // The label's carrier, between it and the number, or else the words on its line before it: "DPD tracking number:".
+            val lineStart = raw.lastIndexOf('\n', match.start - 1) + 1
+            return LabelledNumber(candidate, if (carrier != null) namedCarriers(carrier) else carriersNamedLast(raw.substring(lineStart, match.start)))
         }
     }
 
@@ -1216,6 +1359,7 @@ class CarrierCatalog private constructor(
         val numberWords: String,
         val lookalikes: Lookalikes,
         val candidates: List<Shape>,
+        val carrierNames: CarrierNames? = null,
     ) {
         @Serializable
         class Shop(val shop: OrderShop, val pattern: String)
@@ -1231,6 +1375,11 @@ class CarrierCatalog private constructor(
 
         @Serializable
         class Lookalikes(val digitForLetter: Map<String, String>, val letterForDigit: Map<String, String>)
+
+        /** Each brand's networks, the names that stand for no one carrier, and the names whose carrier the catalog's
+         * names alone don't give, as the shared engine reads them. */
+        @Serializable
+        class CarrierNames(val brands: Map<String, List<String>>, val ambiguous: Set<String>, val aliases: Map<String, String>)
     }
 
     companion object {
@@ -1637,6 +1786,49 @@ class CarrierCatalog private constructor(
         /** Words that introduce a tracking number in the app's languages. */
         private val numberWords: String? by lazy { readingRules?.numberWords }
 
+        /** The names a label can give a carrier by (`carrierNames` in Reading.json). */
+        private val carrierNames: ReadingRules.CarrierNames? by lazy { readingRules?.carrierNames }
+
+        /** A carrier's name as the shared engine looks it up (`key`): accents fold to their letter, and letters of every
+         * script and digits stay, but for Latin letters outside a–z. */
+        private fun nameKey(name: String): String = Normalizer.normalize(name, Normalizer.Form.NFKD).replace(marks, "")
+            .lowercase(Locale.ROOT).replace(notNameCharacters, "").replace(otherLatinLetters, "")
+
+        private val marks = Regex("\\p{M}")
+        private val notNameCharacters = Regex("[^\\p{L}0-9]")
+        private val otherLatinLetters = Regex("(?![a-z])\\p{sc=Latin}")
+
+        /** A word of a carrier's name in a label: "DPD", "Royal", "Colis-Privé". */
+        private const val nameWordPattern = "\\p{L}[\\p{L}'’&-]{0,19}"
+
+        /** Up to three words of letters that end a text, as they stand before a label: "Your DPD", "DHL Express". */
+        private const val wordsBeforePattern =
+            "(?:^|[^\\p{L}'’&-])(\\p{L}[\\p{L}'’&-]{0,19}(?:[ \\t]+\\p{L}[\\p{L}'’&-]{0,19}){0,2})[ \\t]*$"
+
+        /** A carrier's name standing as its number's label, before a colon or alone on the line above it: "DPD:
+         * 01234567890128", as a shop's order table prints its carrier's column. The number is one unbroken token, so a
+         * phone line printed in groups, "DPD : 0800 …", introduces none. */
+        private const val namedNumberPattern =
+            "(?:(?<![\\p{L}0-9'’&-])(?<name>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2}?)[ \\t]*[:：]" +
+                "|(?:^|\\n)[ \\t]*(?<alone>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})[ \\t]*\\r?\\n(?:[ \\t]*\\r?\\n)?)[ \\t]*" +
+                "(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})(?![\\p{L}0-9_-]|[./][\\p{L}0-9])"
+
+        /** A line that starts with a carrier's name and ends with a number after a colon, whatever words stand between, as
+         * a marketplace's shipping email prints its delivery option: "FedEx Fulfilled by Example Shop - Standard
+         * Shipping: 123456789012". */
+        private const val namedLinePattern =
+            "(?:^|\\n)[ \\t]*(?<head>$nameWordPattern(?:[ \\t]+$nameWordPattern){0,2})(?![\\p{L}'’&-])(?<between>[^\\n:：]{0,80}?)" +
+                "[ \\t]*[:：][ \\t]*(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})[ \\t.]*(?=\\r?\\n|$)"
+
+        /** A national phone number written whole: a 0 and eight to ten more digits. */
+        private const val wholePhonePattern = "^0[0-9]{8,10}$"
+
+        /** Words that say the number after them is no tracking number: an order's, an invoice's, a customer's or an
+         * account's number, a phone number, or a price. */
+        private const val notTrackingWordsPattern = "(?<!\\p{L})(?:order|commande|bestell|pedido|ordine|zam[oó]wieni|invoice|" +
+            "rechnung|factur|fattura|phone|tel|t[eé]l[eé]phone|telefon|hotline|fax|customer|kunde|client|account|konto|compte|" +
+            "iban|vat|tva|tax|steuer|amount|total|price|preis|prix)"
+
         private const val linkPattern = "https?://[^\\s<>\\\"']+"
 
         /**
@@ -1914,6 +2106,7 @@ class CarrierCatalog private constructor(
             val parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete" +
                 "|gu[ií]a|tracciamento|spedizione|pacco|rastreio|rastreamento|encomenda|przesy[lł]k[ai]|paczk[ai]"
             val numberWords = "num[eé]ro|n[uú]mero|numer|nummer|nr\\.?|n\\.?\\s?[°º]"
+            val nameWord = nameWordPattern
             val russian = "(?<!\\p{L})(?:трек(?:инг)?[-\\s]?(?:номер|код)[а-яё]{0,3}" +
                 "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)" +
                 "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
@@ -1926,6 +2119,9 @@ class CarrierCatalog private constructor(
                 "|$russian|$chinese" +
                 // A joined word is read from its start: a later start in the same word reads no more.
                 "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)" +
+                // A carrier's name can stand between a label and its number, before the word for the number or the
+                // separator: "N° de suivi DPD :", "Sendungsnummer DHL:", read as few words as the label needs.
+                "(?:\\s+(?<carrier>$nameWord(?:\\s+$nameWord){0,2}?)(?:\\s*(?:$numberWords))?)??" +
                 "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}" +
                 "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))" +
                 "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"

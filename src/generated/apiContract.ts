@@ -28930,7 +28930,8 @@ export const CARRIER_CAPABILITIES = {
       "XLC"
     ],
     "countries": [
-      "GB"
+      "GB",
+      "DE"
     ],
     "color": "#044ad6",
     "selectable": true,

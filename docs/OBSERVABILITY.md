@@ -355,7 +355,8 @@ needs no change; future sightings still accumulate.
 A parcel's page asks its reader whether it is right, or who carries a parcel no carrier
 was found for. A link's page on the web asks once its first answer has come and the check
 that opening the link queued has landed, or after two minutes, so no reader judges how the
-parcel stood when it was last checked weeks ago. `parcel_feedback` keeps one row per answer, service-role only: the
+parcel stood when it was last checked weeks ago. The iPhone and Android apps' link sheets wait
+for that check too, until it lands or their quick reads for it end after about a minute. `parcel_feedback` keeps one row per answer, service-role only: the
 tracking number, the carrier, the answer (`right`, `wrong` with its reasons and note,
 `found_elsewhere` with a carrier name or tracking page, or `not_received` with what the
 page said of the parcel in `page_said` and maybe a note), where it was asked, the app's

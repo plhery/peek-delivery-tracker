@@ -242,6 +242,10 @@ final class ParcelLinkStore: ObservableObject {
     /// An answer the sheet shows instead of closing: already followed, or no room.
     @Published private(set) var claim: ParcelLinkClaim?
     @Published private(set) var arrival: Arrival?
+    /// An answer says a check is queued or under way, as opening a link nobody read for a while queues one, and the
+    /// sheet still reads quickly for it (`followCheck`): the parcel it shows may be about to change, so the sheet asks
+    /// nothing about it until the check lands or those reads end.
+    @Published private(set) var catchingUp = false
 
     private let defaults: UserDefaults
     private let read: Reader?
@@ -249,6 +253,8 @@ final class ParcelLinkStore: ObservableObject {
     private let storageKey = "sdt.pendingParcelLink.v1"
     private var queuedArrival: Arrival?
     private var generation = 0
+    /// The quick reads for a check on its way are over for this presentation.
+    private var followed = false
     private struct Pending: Codable {
         let id: String
         let name: String?
@@ -278,6 +284,8 @@ final class ParcelLinkStore: ObservableObject {
         phase = .loading
         refreshFailure = nil
         claim = nil
+        catchingUp = false
+        followed = false
     }
 
     /// Reads the link, again when asked to refresh.
@@ -299,6 +307,7 @@ final class ParcelLinkStore: ObservableObject {
                 }
                 if next != route { self.route = next }
                 phase = .shown(response)
+                catchingUp = response.checkQueued == true && !followed
             } else { gone() }
         } catch is ParcelLinkStopped {
             guard current == generation, !Task.isCancelled else { return }
@@ -312,9 +321,16 @@ final class ParcelLinkStore: ObservableObject {
     /// Reads the link again while its parcel waits for a check: until the first one lands, and while an answer says one
     /// is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 2 s, then
     /// ever more slowly up to 10 s, for about a minute, as the web page does: the check's result shows as it lands
-    /// rather than at the next pull. A link opened again or gone, or the service asking for a pause, ends it.
+    /// rather than at the next pull. A link opened again or gone, or the service asking for a pause, ends it, and with
+    /// it `catchingUp`.
     func followCheck(sleep: @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) async {
         let presentation = presentationID
+        defer {
+            if presentationID == presentation {
+                followed = true
+                catchingUp = false
+            }
+        }
         var wait = Self.checkReadFirst
         var waited = Duration.zero
         while waited < Self.checkReadFor, presentationID == presentation, route != nil, refreshFailure != .rateLimited,

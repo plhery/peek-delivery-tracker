@@ -14,6 +14,8 @@ export interface CardList {
   clip?: string;
   /** The large card, which throws more paper. */
   large: string;
+  /** Whether a postmark comes down on the cards' stamp with the news: the paper waits for it to land. */
+  postmark?: boolean;
   /** The blocks that make room when a card leaves; the deliveries' own where absent. */
   blocks?: string;
 }
@@ -21,7 +23,7 @@ export interface CardList {
 /** The deliveries. */
 export const DELIVERY_CARDS: CardList = {
   card: '.parcel-card-swipe', id: 'data-parcel-id', name: '.parcel-card__label', surface: '.parcel-card', clip: '.parcel-card-swipe__clip',
-  large: '.parcel-card-swipe--hero',
+  large: '.parcel-card-swipe--hero', postmark: true,
 };
 
 /** Slower than the list's glide and with a soft landing: the card is carried to its place. */

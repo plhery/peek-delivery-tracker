@@ -6,10 +6,14 @@ import { isActiveParcel } from './parcelPriority';
 import { currentEvent, isDelivered, isFinal } from './stages';
 import type { ParcelWithEvents } from '../types';
 
-/** Long enough to read "Delivered" on the card and to see the postmark land on its stamp. */
-export const DELIVERED_HOLD_MS = 950;
-/** Pip's box, which opens with the news, is open by then: the paper comes out of it. */
-const CONFETTI_AT_MS = 330;
+/** The line a card showed fades out for this long, then its delivered line fades in. */
+const TURN_MS = 100;
+/**
+ * When the paper flies and when the card leaves, after the news. Where a card carries a stamp (`CardList.postmark`),
+ * the paper waits for the postmark to land on it (Deliveries.css); elsewhere it comes once Pip's box, which opens with
+ * the news, is open. Then the card has a moment to be read.
+ */
+const TIMING = { postmark: { paper: 500, leave: 1150 }, plain: { paper: 330, leave: 950 } };
 /** After a finger lifts, long enough for its tap to have opened what it was aimed at. */
 const AFTER_TOUCH_MS = 150;
 /** A delivery older than this is no news by the time the list is seen again. */
@@ -21,8 +25,10 @@ export const ON_THE_WAY = { deliveries: 'sdt.deliveries.onTheWay.v1', device: 's
 interface Hold {
   arrivals: ReadonlySet<string>;
   shown: ReadonlyMap<string, ParcelWithEvents>;
+  /** Each arrival as its card showed it just before the news, which may be later than `shown`. */
+  last: ReadonlyMap<string, ParcelWithEvents>;
 }
-const NONE: Hold = { arrivals: new Set(), shown: new Map() };
+const NONE: Hold = { arrivals: new Set(), shown: new Map(), last: new Map() };
 
 /** The parcel as it stood on its way, before its delivery: its journal without the final scans. */
 export function onItsWay(parcel: ParcelWithEvents): ParcelWithEvents {
@@ -123,19 +129,31 @@ export function useDeliveredHold(parcels: ParcelWithEvents[], watching: boolean,
       // The whole list keeps the arrangement it had: another parcel's news must not move the arrival out of its place.
       // One caught up with holds only itself where it stood on its way.
       const shown = new Map(held.arrivals.size ? held.shown : live.length ? seen.map((parcel) => [parcel.id, parcel]) : []);
+      const last = new Map(held.last);
       for (const was of live) {
         arrivals.add(was.id);
         if (!shown.has(was.id)) shown.set(was.id, was);
+        last.set(was.id, was);
       }
       for (const parcel of late) {
         arrivals.add(parcel.id);
         shown.set(parcel.id, onItsWay(parcel));
+        last.set(parcel.id, onItsWay(parcel));
       }
-      holding = arrivals.size ? { arrivals, shown } : NONE;
+      holding = arrivals.size ? { arrivals, shown, last } : NONE;
     }
   }
   if (!watching) holding = NONE;
   if (holding !== held) setHeld(holding);
+
+  // The held parcels whose cards show them delivered: each first lets the line it showed fade out.
+  const [turned, setTurned] = useState<ReadonlySet<string>>(NONE.arrivals);
+  if (!holding.arrivals.size && turned.size) setTurned(NONE.arrivals);
+  useEffect(() => {
+    if ([...holding.arrivals].every((id) => turned.has(id))) return;
+    const timer = window.setTimeout(() => setTurned(holding.arrivals), TURN_MS);
+    return () => window.clearTimeout(timer);
+  }, [holding, turned]);
 
   // The parcels whose arrival has had its paper: those that arrive together share one burst.
   const celebrated = useRef<ReadonlySet<string>>(NONE.arrivals);
@@ -149,6 +167,7 @@ export function useDeliveredHold(parcels: ParcelWithEvents[], watching: boolean,
       celebrated.current = NONE.arrivals;
       return;
     }
+    const timing = list.postmark ? TIMING.postmark : TIMING.plain;
     let timer = 0;
     let paper = 0;
     let pressing = false;
@@ -167,14 +186,14 @@ export function useDeliveredHold(parcels: ParcelWithEvents[], watching: boolean,
       window.clearTimeout(timer);
       window.clearTimeout(paper);
       if (document.hidden) return;
-      timer = window.setTimeout(release, DELIVERED_HOLD_MS);
+      timer = window.setTimeout(release, timing.leave);
       const fresh = [...holding.arrivals].filter((id) => !celebrated.current.has(id));
       if (fresh.length) paper = window.setTimeout(() => {
         celebrated.current = holding.arrivals;
         throwConfetti(root.current, fresh, list);
         // Shown delivered: not again, even should the list go out of view before the cards leave.
         if (record) forget(record, holding.arrivals);
-      }, CONFETTI_AT_MS);
+      }, timing.paper);
     };
     const press = () => { pressing = true; };
     const lift = () => {
@@ -205,12 +224,15 @@ export function useDeliveredHold(parcels: ParcelWithEvents[], watching: boolean,
     return was && Boolean(was.archivedAt) === Boolean(parcel.archivedAt) ? was : parcel;
   }) : parcels, [parcels, holding]);
   const fresh = useMemo(() => new Map(holding.arrivals.size ? parcels.map((parcel) => [parcel.id, parcel]) : []), [parcels, holding]);
+  const was = (parcel: ParcelWithEvents) => holding.last.get(parcel.id) ?? parcel;
   return {
     /** The parcels as the list arranges them. */
     arranged,
     /** Whether this parcel has just been delivered and is still shown where it stood. */
     arrived: (parcel: ParcelWithEvents) => holding.arrivals.has(parcel.id),
-    /** The parcel as it is now, for a card arranged as it was. */
-    current: (parcel: ParcelWithEvents) => fresh.get(parcel.id) ?? parcel,
+    /** The parcel as it is now, for a card arranged as it was: one just delivered shows as it was for a moment more. */
+    current: (parcel: ParcelWithEvents) => holding.arrivals.has(parcel.id) && !turned.has(parcel.id) ? was(parcel) : fresh.get(parcel.id) ?? parcel,
+    /** One just delivered as its card showed it just before the news. */
+    was,
   };
 }

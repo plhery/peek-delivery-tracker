@@ -75,6 +75,17 @@ describe('a parcel delivered since the list was last shown', () => {
     expect(within(active()).getByRole('button', { name: /^Next up: Lamp — / })).toBeInTheDocument();
   });
 
+  it('lets the line it showed fade out before it says Delivered', async () => {
+    renderApp();
+    const card = () => document.querySelector<HTMLElement>('.delivery-next [data-parcel-id="tea"]');
+    await waitFor(() => expect(card()).toHaveAttribute('data-arrived', 'turning'));
+    expect(tea(active())).toHaveAccessibleName(/^Tea — Out for delivery/);
+    expect(card()!.querySelector('.parcel-stamp__postmark')).toBeNull();
+    await waitFor(() => expect(card()).toHaveAttribute('data-arrived', ''));
+    expect(tea(active())).toHaveAccessibleName(/^Tea — Delivered/);
+    expect(card()!.querySelector('.parcel-stamp__postmark')).toBeInTheDocument();
+  });
+
   it('stays what it is under a finger, and leaves once the finger has lifted', async () => {
     renderApp();
     await waitFor(() => expect(tea(active())).toHaveAccessibleName(/^Tea — Delivered/));

@@ -7,7 +7,7 @@ import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
 import { awaitedCarrier, labelDayCarrier, localizedParcelCompletionDate, parcelCompletionScan, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel, shownCarrier } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
-import { currentEvent } from '../lib/stages';
+import { currentEvent, isDelivered } from '../lib/stages';
 import { userErrorMessage } from '../lib/userMessages';
 import type { ParcelWithEvents } from '../types';
 import { CarrierMark } from './CarrierMark';
@@ -30,7 +30,10 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   onArchive?: (parcel: ParcelWithEvents) => Promise<unknown>;
   notice?: string;
   variant?: 'regular' | 'hero';
-  /** Just delivered, and still shown where it stood: the card says so before it leaves for the past deliveries. */
+  /**
+   * Just delivered, and still shown where it stood: the card says so before it leaves for the past deliveries. For a
+   * moment it shows the parcel as it was, while the line it showed fades out.
+   */
   arrived?: boolean;
   /** A line under the card, its own button: the passport's news on a delivered parcel. */
   footer?: ReactNode;
@@ -76,6 +79,8 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
     ?? (parcel.syncStatus === 'error' && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
   const flagIcon = notice && actionNeeded ? <Glyph name="warning" /> : <Icon name={parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock'} />;
   const flagChip = flag && <span className={`parcel-card__notice${flag === outage ? ' parcel-card__notice--calm' : ''}`}>{flagIcon}{flag}</span>;
+  // Delivered where it stands: its delivered line takes the place of the one it showed.
+  const turned = arrived && isDelivered(parcel.events);
   const row = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const tray = useRef<HTMLDivElement>(null);
@@ -135,7 +140,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
 
   const check = current?.stage === 'delivered' && <Icon name="check" />;
 
-  return <div ref={row} data-parcel-id={parcel.id} data-carrier={carrier.id} data-arrived={arrived ? '' : undefined} style={branding.style} className={`parcel-card-swipe${hero ? ' parcel-card-swipe--hero' : ''}`}>
+  return <div ref={row} data-parcel-id={parcel.id} data-carrier={carrier.id} data-arrived={turned ? '' : arrived ? 'turning' : undefined} style={branding.style} className={`parcel-card-swipe${hero ? ' parcel-card-swipe--hero' : ''}`}>
     <div className="parcel-card-swipe__clip">
       {onArchive && <div ref={tray} className="parcel-card-swipe__tray">
         <div ref={block} className="parcel-card-swipe__block">

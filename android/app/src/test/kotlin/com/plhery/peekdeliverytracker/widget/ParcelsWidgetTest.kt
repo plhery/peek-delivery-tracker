@@ -826,7 +826,9 @@ class ParcelsWidgetTest {
             val rows = sections(french, LIST_SMALL).rows
             val first = narrowLine(rows[0], french)
             onAllNodes(hasTextEqualTo(first)).assertCountEquals(rows.count { narrowLine(it, french) == first })
-            onNode(hasTextEqualTo(Localizer(AppLanguage.Fr).text("app.needsAttention"))).assertDoesNotExist()
+            // The heading's words only as the stage of a parcel held up, which French says in the same words.
+            val attention = Localizer(AppLanguage.Fr).text("app.needsAttention")
+            onAllNodes(hasTextEqualTo(attention)).assertCountEquals(rows.count { narrowLine(it, french) == attention })
         }
         assertNotEquals(sample.parcels[0].listLine, french.parcels[0].listLine)
     }

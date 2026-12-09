@@ -70,18 +70,26 @@ class CarrierPickerSearchTests {
     @Test
     fun searchesEachLetterQuickly() {
         // Typing "colis" a letter at a time, then a query matching nothing, which walks every name, other name and
-        // country. The search this replaced took over 10 ms a query on a laptop and seconds on a small phone.
+        // country. The search this replaced took over 10 ms a query on a laptop and seconds on a small phone. Timed
+        // against it, in turns on the same machine, so a slow or busy machine slows both and no clock limit applies.
         val typed = listOf("c", "co", "col", "coli", "colis", "zzqx", "日本", "deutschland")
         val index = CarrierPickerSearch.Index(catalog, AppLanguage.Fr)
-        fun run() = typed.forEach { CarrierPickerSearch.search(it, index, preferred) }
-        repeat(3) { run() }
-        val best = (1..5).minOf {
-            val start = System.nanoTime()
-            run()
-            System.nanoTime() - start
+        val searches = listOf<() -> Unit>(
+            { typed.forEach { CarrierPickerSearch.search(it, index, preferred) } },
+            { typed.forEach { ReferenceSearch.search(it, catalog, AppLanguage.Fr, preferred) } },
+        )
+        searches.forEach { search -> repeat(3) { search() } }
+        val best = LongArray(searches.size) { Long.MAX_VALUE }
+        repeat(5) {
+            searches.forEachIndexed { number, search ->
+                val start = System.nanoTime()
+                search()
+                best[number] = minOf(best[number], System.nanoTime() - start)
+            }
         }
-        val milliseconds = best / 1_000_000.0
-        assertTrue("${typed.size} queries took $milliseconds ms", milliseconds < 50)
+        // At least four times as fast, which a return to folding each name for each query would not be.
+        val (indexed, before) = best.map { it / 1_000_000.0 }
+        assertTrue("${typed.size} queries took $indexed ms, against $before ms for the search it replaced", indexed * 4 < before)
     }
 
     /** The search as it was, which folded every name again for each query. */

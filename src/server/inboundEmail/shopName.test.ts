@@ -55,6 +55,10 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('In transit', 'Waybill number 4612345678 from Example Shop has left.')).toBe('Example Shop');
     expect(shopNamedIn('Info', 'Sendungsnummer 4612345678 vom Auftraggeber Example Shop S.L. geht heute in die Zustellung')).toBe('Example Shop');
     expect(shopNamedIn('Info', 'The sender has paid.\nAbsender: Example Shop GmbH\nEmpfänger: Alex')).toBe('Example Shop');
+    // A title written short before a seller's name is no name of its own.
+    expect(shopNamedIn('Info', 'Versender\nMag. Alex-Kim Sample\nSamplestraße 1')).toBe('Alex-Kim Sample');
+    expect(shopNamedIn('Info', 'Absender: Prof. Dr. Alex Sample')).toBe('Alex Sample');
+    expect(shopNamedIn('Info', 'Absender: Dr. Example GmbH')).toBe('Example');
     expect(shopNamedIn('Info', 'Rufen Sie 0848123456 von Montag bis Freitag an.')).toBe('');
   });
 

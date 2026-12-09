@@ -86,6 +86,12 @@ const capital = (word: string) => /^[\p{Lu}\p{N}]/u.test(word);
 /** A name starts with a capital letter: a number there is an hour, a count or a price. */
 const startsName = (word: string) => /^\p{Lu}/u.test(word) && !NOT_A_NAME.test(word) && !A_PARCEL_WORD.test(word);
 
+/**
+ * A title written short before a person's name, which a seller's label may hold ("Versender: Dr. Alex Sample"): its
+ * period ends no name, and the parcel is called after the name.
+ */
+const LEADING_TITLES = /^(?:(?:Dipl\.-Ing|DI|MMag|Mag|Dr|Prof|Ing|Hr|Fr|Mr|Mrs|Ms|Mme|Mlle|M|Dott|Sig|Sr|Sra)\.\s+)+(?=\p{Lu})/u;
+
 /** A shop named by its web address, as it writes it, with no "www.": "www.example-shop.com" is "example-shop.com". */
 const WEB_ADDRESS = /^(?:www\.)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,24})$/iu;
 
@@ -94,7 +100,7 @@ const WEB_ADDRESS = /^(?:www\.)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,24})$/iu;
  * address that stands for the shop ("Your shipment from www.example-shop.com is on the way").
  */
 function nameAtStart(rest: string): string {
-  const words = rest.split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
+  const words = rest.trim().replace(LEADING_TITLES, '').split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
   const site = WEB_ADDRESS.exec(words[0] ?? '')?.[1];
   if (site) return site;
   if (!words.length || !startsName(words[0]!)) return '';

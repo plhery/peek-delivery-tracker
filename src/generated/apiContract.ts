@@ -124022,6 +124022,86 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://swgexp.com/"
+  },
+  "ibuy-logistics": {
+    "displayName": "iBuy Logistics",
+    "aliases": [
+      "iBuy",
+      "爱拜物流",
+      "爱拜转运",
+      "ibuywl"
+    ],
+    "countries": [
+      "DE",
+      "CN"
+    ],
+    "color": "#f08419",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ibuy-logistics"
+    },
+    "trackingUrlTemplate": "https://www.ibuywl.com/yundan/status.php?ydh={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "ibuywl.com",
+          "www.ibuywl.com"
+        ],
+        "pathPattern": "^/yundan/status\\.php$",
+        "params": [
+          "ydh"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^CNIBUY\\d{9}DE$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://www.ibuywl.com/yundan/status.php"
+  },
+  "wto-logistics": {
+    "displayName": "WTO Logistics",
+    "aliases": [
+      "华信物流",
+      "華信物流",
+      "WAGON",
+      "华信(平潭)物流"
+    ],
+    "countries": [
+      "TW",
+      "CN"
+    ],
+    "color": "#1b8a7a",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "wto-logistics"
+    },
+    "trackingUrlTemplate": "http://www.wto-logistics.com.cn/Kuaidi/TrackQuery?key={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "wto-logistics.com.cn",
+          "www.wto-logistics.com.cn"
+        ],
+        "pathPattern": "^/Kuaidi/TrackQuery$",
+        "params": [
+          "key"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^CHNWTO\\d{13}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "http://www.wto-logistics.com.cn/Kuaidi/TrackQuery"
   }
 } as const;
 
@@ -127994,7 +128074,9 @@ export const CARRIER_IDS = [
   "vital-delivery-solutions",
   "dpd-group",
   "jiayou",
-  "sungwon-global-cargo"
+  "sungwon-global-cargo",
+  "ibuy-logistics",
+  "wto-logistics"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

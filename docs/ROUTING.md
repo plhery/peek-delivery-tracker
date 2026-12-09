@@ -372,7 +372,14 @@ at an instant showing that wall clock. A universal provider's copy dated by its 
 step, one to one: the same stage and provider code, the scan's place or that place without
 its postcode, the scan's words or those words followed by the place, and the scan's time on
 that day, on the clock the scan states or on the carrier's home clock. The carrier's new scan
-takes the copy's row over; a copy of a scan the carrier holds already is deleted, or not stored. The day dates no answer for routing.
+takes the copy's row over; a copy of a scan the carrier holds already is deleted, or not stored. So is
+a copy that two of the carrier's scans tell, or that another copy of the provider's tells too. A copy
+in other words, often stored while the parcel had no carrier (ParcelsApp's "picked up by the driver"
+for DPD's pick-up scan), goes once the carrier's timed scans of its day hold its step: a scan further
+on the way (registered, accepted, in transit, customs counting as in transit) at the copy's place
+when it names one, or, for a copy that names no place, a scan of its stage. A copy that names
+another carrier as the one that reported it stays, as does one at the scan's place in other words,
+which may be another step there. The day dates no answer for routing.
 
 The scraper dates a scan on a wall clock in no zone on a zone it deduces: the scan's place,
 a neighbouring scan's, the destination the carrier delivers in, or the carrier's home

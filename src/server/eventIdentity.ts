@@ -74,7 +74,7 @@
  */
 import { createHash } from 'node:crypto';
 import { DateTime, FixedOffsetZone } from 'luxon';
-import { eventTimestamp, sameInstantIdentityPolicy, statusMapAnswer, trackingPlace, type SameInstantIdentityPolicy, type SameInstantScan } from 'universal-parcel-scraper/app';
+import { carrierIdFromName, eventTimestamp, sameInstantIdentityPolicy, statusMapAnswer, trackingPlace, type SameInstantIdentityPolicy, type SameInstantScan } from 'universal-parcel-scraper/app';
 import { carrierHomeZone, locatePlace } from 'universal-parcel-scraper/places';
 import { EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
 import { isRecord, type JsonObject } from './types';
@@ -1960,14 +1960,43 @@ function withoutPostcode(place: string): string {
  * clock the scan states or on its carrier's home clock, where the sync starts a carrier's day.
  */
 function toldOnDay(copy: JsonObject, scan: JsonObject): boolean {
-  const [day, words, place] = [dayOf(copy), wordingOf(scan), placeOf(copy)];
-  const zone = carrierHomeZone(sourceOf(identity(scan)));
-  const days = [labelledTime(scan)?.toISODate(), LOCAL_CLOCK.exec(localTimeOf(scan))?.[1],
-    zone ? DateTime.fromMillis(instantOf(scan), { zone }).toISODate() : null];
-  return day !== null && days.includes(day) && stageOf(copy) === stageOf(scan)
+  const [words, place] = [wordingOf(scan), placeOf(copy)];
+  return onCopyDay(copy, scan) && stageOf(copy) === stageOf(scan)
     && (placeOf(scan) === place || (place !== '' && withoutPostcode(placeOf(scan)) === place))
     && codesAgree(copy, scan)
     && (sameWording(wordingOf(copy), words) || (words !== '' && place !== '' && wordingOf(copy) === `${words}, ${place}`));
+}
+
+/** Whether a carrier's timed scan falls on a copy's day, on the clock the scan states or on its carrier's home clock. */
+function onCopyDay(copy: JsonObject, scan: JsonObject): boolean {
+  const day = dayOf(copy);
+  const zone = carrierHomeZone(sourceOf(identity(scan)));
+  const days = [labelledTime(scan)?.toISODate(), LOCAL_CLOCK.exec(localTimeOf(scan))?.[1],
+    zone ? DateTime.fromMillis(instantOf(scan), { zone }).toISODate() : null];
+  return day !== null && days.includes(day);
+}
+
+/** The steps on the way, in order: a scan further on, a customs scan as in transit, holds the steps before it. */
+const ON_THE_WAY = ['registered', 'accepted', 'in_transit'];
+
+/**
+ * Whether a universal provider's copy dated by its day alone says nothing the carrier's timed scan
+ * of that day does not: for a step on the way (`ON_THE_WAY`), the scan is further on, at the copy's
+ * place or that place with its postcode when the copy names one; or the copy names no place, and
+ * the scan is of its stage, with codes that agree (in other words at the scan's place, the copy may
+ * tell another step there: an arrival beside the departure). The copy names no other carrier as
+ * the one that reported it (`reporting_carrier`).
+ */
+function coveredOnDay(copy: JsonObject, scan: JsonObject): boolean {
+  const [stage, place] = [stageOf(copy), placeOf(copy)];
+  const reached = ON_THE_WAY.indexOf(stageOf(scan) === 'customs' ? 'in_transit' : stageOf(scan));
+  const reporter = rawOf(copy, 'reporting_carrier');
+  return stage !== '' && !stageless(copy) && stageOf(scan) !== '' && !stageless(scan) && onCopyDay(copy, scan)
+    && (stageOf(scan) === stage ? place === '' && codesAgree(copy, scan)
+      : ON_THE_WAY.includes(stage) && reached > ON_THE_WAY.indexOf(stage)
+        && (place === '' || placeOf(scan) === place || withoutPostcode(placeOf(scan)) === place))
+    && (typeof reporter !== 'string' || reporter.trim() === ''
+      || carrierIdFromName(reporter) === sourceOf(identity(scan)));
 }
 
 export interface DatedObservations {
@@ -2001,7 +2030,9 @@ export interface DatedObservations {
  * A universal provider's copy dated by its day alone is the carrier's own
  * timed scan of that step (`toldOnDay`), one to one: a scan new to the parcel
  * takes the copy's row over, unless `matches.absorbed` deletes it, and a copy
- * of a scan the carrier holds already is absorbed, or left out of the batch.
+ * of a scan the carrier holds already is absorbed, or left out of the batch. So is a copy that
+ * tells several, or that another of the provider's copies tells too, and one that tells none in its
+ * words once the carrier's timed scans of its day hold its step (`coveredOnDay`).
  *
  * The earlier carrier's relays of the batch (`matches.relays`, `relayedScans`)
  * date a sighting no scan of the batch dates: a provider seen giving WANB's
@@ -2099,6 +2130,18 @@ export function datedObservations(
     if (!batchIds.has(id) && keys[0] === scan && batchIds.has(scan) && !storedIds.has(scan) && !dated.reused.has(scan)
       && !matches.absorbed?.has(id)) dated.reused.set(scan, id);
     else dated.absorbed.add(id);
+  }
+  // A copy dated by its day alone that tells none of those scans in its words (ParcelsApp's "picked up by the driver" for
+  // DPD's own pick-up scan, stored while the parcel had no carrier) would stand at the start of its day, before the scans
+  // that hold its step (`coveredOnDay`). It goes, or stays out of the batch.
+  // So does a copy that tells two of the carrier's scans, or one another of the provider's copies tells too.
+  const handled = new Set([...dated.skipped, ...dated.absorbed, ...dated.reused.values()]);
+  for (const [copy, keys] of told) {
+    const id = identity(copy);
+    if (handled.has(id) || (keys.length === 0 && ![...timed.values()].some((scan) => coveredOnDay(copy, scan)))) continue;
+    if (batchIds.has(id)) dated.skipped.add(id);
+    const row = storedById.get(id);
+    if (row && dayCopy(row)) dated.absorbed.add(id);
   }
   // A stored sighting whose words its source's answer no longer lists, as when the scraper rewords a
   // status, goes once a scan of that answer holds the change it saw: the answer's newest scan dated

@@ -2638,7 +2638,9 @@ describe('a provider\'s copy dated by its day alone', () => {
     // Another postcode, a copy that keeps a postcode the scan lacks, or a place that was a postcode alone are other places.
     expect(left([timed(coded)], [copied({ location: 'Example Town, CA 00001' })])).toBe(0);
     expect(left([timed()], [copied({ location: 'Example Town, CA 00000' })])).toBe(0);
-    expect(left([timed({ location: '00000' })], [copied({ location: null, description: 'Departed Shipping Partner Facility' })])).toBe(0);
+    // A copy that names no place still goes once the carrier's day holds its step (below), but takes no row over.
+    expect(found([timed({ location: '00000' })], [copied({ location: null, description: 'Departed Shipping Partner Facility' })]))
+      .toEqual({ reused: [], absorbed: ['unknown:departed'], skipped: [] });
   });
 
   it('goes once the carrier holds the scan', () => {
@@ -2664,18 +2666,13 @@ describe('a provider\'s copy dated by its day alone', () => {
     expect(found([copy()], [kept()], { ...none, skipped: new Map([['unknown:departed', 'unknown:other']]) }).skipped).toEqual([]);
   });
 
-  it('stays beside another step, place or day, or when no one scan tells it', () => {
+  it('stays beside another step, place or day', () => {
     expect(left([timed({ stage: 'out_for_delivery' })], [copied()])).toBe(0);
     expect(left([timed({ location: 'Other Town, CA' })], [copied()])).toBe(0);
     expect(left([timed({ description: 'Arrived at Shipping Partner Facility' })], [copied()])).toBe(0);
     expect(left([timed({ occurred_at: '2026-11-07T15:43:00Z', raw_data: { time: '2026-11-07T07:43:00-08:00' } })], [copied()])).toBe(0);
     expect(left([timed({ raw_data: { time: '2026-11-06T07:43:00-08:00', provider_code: 'DP' } })], [copied({ provider_code: 'XX' })])).toBe(0);
     expect(left([copy({ stage: 'out_for_delivery' })], [kept()])).toBe(0);
-    // Two scans of the step that day, or two of the provider's copies of it.
-    const again = { provider_event_id: 'ups:again', occurred_at: '2026-11-06T19:10:00Z', raw_data: { time: '2026-11-06T11:10:00-08:00' } };
-    expect(left([timed(), timed(again)], [copied()])).toBe(0);
-    expect(left([copy()], [kept(), kept({ ...again, occurred_at: '2026-11-06T19:10:00+00:00', time: '2026-11-06T11:10:00-08:00' })])).toBe(0);
-    expect(left([timed()], [copied(), copied({ provider_event_id: 'unknown:again' })])).toBe(0);
     // Peek's own rows and a provider's timed scan are no carrier's.
     expect(left([timed({ provider_event_id: 'app:departed' })], [copied()])).toBe(0);
     expect(left([timed({ provider_event_id: 'unknown:timed', raw_data: { universal_provider: 'Ship24', time: '2026-11-06T07:43:00-08:00' } })],
@@ -2683,6 +2680,53 @@ describe('a provider\'s copy dated by its day alone', () => {
     // Nor does a copy with a clock take the carrier's row, or a carrier's own day row the rule of a provider's copy.
     expect(left([copy({ raw_data: { universal_provider: 'ParcelsApp', time: '2026-11-06T07:43:00-08:00' } })], [kept()])).toBe(0);
     expect(left([timed()], [copied({ provider_event_id: 'usps:departed', universal_provider: undefined })])).toBe(0);
+  });
+
+  it('goes when it tells two of the carrier\'s scans, or another of the provider\'s copies tells the same', () => {
+    const gone = { reused: [], absorbed: ['unknown:departed'], skipped: [] };
+    const again = { provider_event_id: 'ups:again', occurred_at: '2026-11-06T19:10:00Z', raw_data: { time: '2026-11-06T11:10:00-08:00' } };
+    expect(found([timed(), timed(again)], [copied()])).toEqual(gone);
+    expect(found([copy()], [kept(), kept({ ...again, occurred_at: '2026-11-06T19:10:00+00:00', time: '2026-11-06T11:10:00-08:00' })]))
+      .toEqual({ reused: [], absorbed: [], skipped: ['unknown:departed'] });
+    expect(found([timed()], [copied(), copied({ provider_event_id: 'unknown:again' })]).absorbed)
+      .toEqual(['unknown:departed', 'unknown:again']);
+  });
+
+  describe('of a pick-up the carrier scanned that day, stored while the parcel had no carrier', () => {
+    // DPD scans the pick-up and the depot's sorting minutes apart; ParcelsApp's copy names neither place nor time.
+    const dpd = (id: string, at: string, time: string, stage: string) => ({
+      ...row(`dpd-nl:${id}`, at, `DPD scan ${id}`, stage), location: 'Example Depot', time,
+    });
+    const day = [dpd('pickup', '2026-11-30T12:54:24+00:00', '2026-11-30T13:54:24+01:00', 'accepted'),
+      dpd('sorted', '2026-11-30T13:01:24+00:00', '2026-11-30T14:01:24+01:00', 'in_transit')];
+    const pickup = (values: JsonObject = {}) => ({ ...row('unknown:pickup', '2026-11-29T23:00:00+00:00', 'Picked up by the driver', 'accepted'),
+      location: null, local_time: '2026-11-30', universal_provider: 'ParcelsApp', ...values });
+
+    it('goes when the carrier scanned its step or a later one on the way', () => {
+      expect(found([], [pickup(), ...day]).absorbed).toEqual(['unknown:pickup']);
+      expect(found([], [pickup({ location: 'Example Depot' }), day[1]!]).absorbed).toEqual(['unknown:pickup']);
+      expect(found(day.map(({ time, ...scan }) => ({ ...scan, raw_data: { time } })), [pickup()]).absorbed).toEqual(['unknown:pickup']);
+      // The sorting scan alone holds the pick-up before it; a registration's copy goes before either.
+      expect(found([], [pickup(), day[1]!]).absorbed).toEqual(['unknown:pickup']);
+      expect(found([], [pickup({ stage: 'registered' }), day[0]!]).absorbed).toEqual(['unknown:pickup']);
+    });
+
+    it('stays when it says more than the carrier\'s day, or of another carrier\'s leg', () => {
+      // A later step than the carrier's, a step off the way, or customs beside a scan in transit.
+      expect(left([], [pickup({ stage: 'in_transit' }), day[0]!])).toBe(0);
+      expect(left([], [pickup({ stage: 'exception' }), ...day])).toBe(0);
+      expect(left([], [pickup({ stage: 'customs' }), ...day])).toBe(0);
+      // Another day, another place, a step no map read, or a carrier the copy names as another.
+      expect(left([], [pickup({ local_time: '2026-11-29' }), ...day])).toBe(0);
+      expect(left([], [pickup({ location: 'Other Depot' }), ...day])).toBe(0);
+      // At the scan's place in other words, the copy may be another step there: an arrival beside the departure.
+      expect(left([], [pickup({ location: 'Example Depot' }), day[0]!])).toBe(0);
+      expect(left([], [pickup({ stage_source: 'none' }), ...day])).toBe(0);
+      expect(left([], [pickup({ reporting_carrier: 'BRT' }), ...day])).toBe(0);
+      expect(found([], [pickup({ reporting_carrier: 'DPD Netherlands' }), ...day]).absorbed).toEqual(['unknown:pickup']);
+      // Before the carrier is known, no scan of the carrier's holds it.
+      expect(left([pickup()], [])).toBe(0);
+    });
   });
 });
 

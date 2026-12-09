@@ -13,7 +13,7 @@ Peek finds the carrier, draws the journey, notifies you when the parcel moves.
 
 [![CI](https://github.com/plhery/peek-delivery-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/plhery/peek-delivery-tracker/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-[![App Store: 4.8 out of 5](https://img.shields.io/badge/App%20Store-%E2%98%85%204.8-blue.svg)](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
+[![App Store: 4.9 out of 5](https://img.shields.io/badge/App%20Store-%E2%98%85%204.9-blue.svg)](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
 
 [Try it: peektracker.com](https://peektracker.com) · [App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) · [Run it locally](#run-it-locally) · [Run your own](#run-your-own)
 
@@ -71,7 +71,7 @@ Here is what people write on the App Store.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/reviews-dark.webp">
-    <img src="docs/assets/reviews-light.webp" width="860" alt="Five stars and “4.8 out of 5 on the App Store” over three five-star reviews: “The BEST parcel tracker”, “The best shipment app that I've used in my whole life” and “Amazing”.">
+    <img src="docs/assets/reviews-light.webp" width="860" alt="Five stars and “4.9 out of 5 on the App Store” over three five-star reviews: “The BEST parcel tracker”, “The best shipment app that I've used in my whole life” and “Amazing”.">
   </picture>
 </p>
 

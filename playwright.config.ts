@@ -56,7 +56,7 @@ export default defineConfig({
       APP_STORE_HELD_BACK: '',
       // Nor on its rating there, which the landing states; and they read what the landing says of assistants and of
       // adding parcels by email, both open to every account as on Peek's site.
-      APP_STORE_RATING: '4.8',
+      APP_STORE_RATING: '4.9',
       ASSISTANT_ACCOUNTS: '*',
       CANONICAL_ORIGIN: baseURL,
       INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com',

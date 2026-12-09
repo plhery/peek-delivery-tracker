@@ -88,7 +88,7 @@ test('asks its questions in order, with the field first and the name, the code a
     'Following more than one?', 'Who’s behind Peek?',
   ]);
   // Above the title: the code and the carriers, the iPhone app's rating, and what an assistant can do.
-  await expect(page.locator('.door-pills').getByRole('link')).toHaveText(['Open source 5,500+ carriers', '4.8 on the App Store', 'AI-ready']);
+  await expect(page.locator('.door-pills').getByRole('link')).toHaveText(['Open source 5,500+ carriers', '4.9 on the App Store', 'AI-ready']);
   await expect(page.locator('.door-pill--rating')).toHaveAttribute('href', /[?&]ct=web-rating(&|$)/);
   await expect(page.getByRole('img', { name: 'Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers' })).toBeVisible();
   const moves = page.getByRole('region', { name: 'Will I know when it moves?' });
@@ -114,7 +114,7 @@ test('asks its questions in order, with the field first and the name, the code a
 
   // What people say of the iPhone app, under its rating.
   const reviews = page.getByRole('region', { name: 'Is it any good?' });
-  await expect(reviews.locator('.landing-reviews__rating')).toHaveText('4.8 out of 5 on the App Store');
+  await expect(reviews.locator('.landing-reviews__rating')).toHaveText('4.9 out of 5 on the App Store');
   await expect(reviews.locator('figcaption')).toHaveText(['b1ob · United Kingdom', 'andersonozin · Brazil', 'rk7410 · Norway']);
   await expect(reviews.getByRole('link', { name: 'More reviews on the App Store' })).toHaveAttribute('href', /[?&]ct=web-reviews(&|$)/);
 
@@ -158,7 +158,7 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(phone.locator('.parcel-card').first()).toBeDisabled();
   await expect(page.getByRole('button', { name: /Kind of Blue/ })).toHaveCount(0);
 
-  await expect(page.getByRole('region', { name: 'Following more than one?' }).getByRole('link', { name: '4.8 on the App Store' }))
+  await expect(page.getByRole('region', { name: 'Following more than one?' }).getByRole('link', { name: '4.9 on the App Store' }))
     .toHaveAttribute('href', /[?&]ct=web-more-rating(&|$)/);
   const who = page.getByRole('region', { name: 'Who’s behind Peek?' });
   await expect(who.getByRole('listitem')).toHaveCount(3);
@@ -309,7 +309,7 @@ test('everything that can be used is reached by keyboard, and Pip opens with Ent
   }
   expect(reached).not.toContain('INSIDE A PICTURE');
   for (const name of [
-    'Sign in', '4.8 on the App Store', 'AI-ready', 'Paste', 'Open a sample parcel', 'About Peek AI', 'More reviews on the App Store', 'How it works',
+    'Sign in', '4.9 on the App Store', 'AI-ready', 'Paste', 'Open a sample parcel', 'About Peek AI', 'More reviews on the App Store', 'How it works',
     'Connect an assistant', 'Sign in to keep them all', 'Try the demo', 'View on GitHub', '@plhery on X', 'Privacy', 'Language',
   ]) expect(reached).toContain(name);
   // The field comes before Pip, and Pip before what the page says below.

@@ -516,7 +516,7 @@ Key server modules:
     numbers: those a carrier's shape proves, unless a phone's label stands before one ("T: 0421/38475926", in an
     address footer, fits a courier's shape). It also takes a number the email's own label
     calls a tracking number ("Sendungsnummer 1234567899", in bold or italics too), on its line
-    or alone on the line above it as a shop's table prints one, when its shape fits a carrier
+    or alone on the line above it as a shop's table prints one (values in brackets may follow the number), when its shape fits a carrier
     without proving one, as most couriers' plain digits do; the carriers are then asked. A
     label that names a carrier or a brand ("DPD tracking number:", "FedEx:") names the one of
     them the number fits, or the one its shape prefers. A shop's email that labels a number of eight characters or
@@ -605,11 +605,12 @@ Key server modules:
     the pair merge ([ROUTING.md](ROUTING.md)). An email with more numbers, or two of the
     marketplace's, pairs none, and so does a text an assistant sends. The account's export
     lists the pairs; deleting the parcel deletes its pairs.
-  - A carrier's own email that names a parcel by two values on one line joined by " / "
-    (Chronopost's number, then the DPD number it came under with a check letter) names one
+  - A carrier's own email that names a parcel by two values on one line, joined by " / "
+    (Chronopost's number, then the DPD number it came under with a check letter) or the
+    second in brackets after the first (GLS Germany's parcel number, then its TrackID), names one
     parcel: when the account follows either value, under any carrier, or a parcel whose
     number the other holds, the email's number is that parcel, nothing is added, and the
-    pair is kept for it (`slashPairs` in `parcelsFromText.ts`).
+    pair is kept for it (`numberPairs` in `parcelsFromText.ts`).
   - A value that holds the number of a parcel the account follows with the same carrier, ten
     characters or more, finds that parcel too, and adds none: a my.dpd.de link holds DPD's
     14-digit number between letters and a date (`followedNumbers` in `parcelsFromText.ts`).

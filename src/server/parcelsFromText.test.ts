@@ -34,6 +34,9 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Livraison\n\nExpress \n\nVotre numéro de colis\n\n1234567899 \n\nPaiement')).toEqual(['1234567899 unknown']);
     expect(read('Tracking number\n1234567899')).toEqual(['1234567899 unknown']);
     expect(read('Sendungsnummer\n\n1234 5678 99')).toEqual(['1234567899 unknown']);
+    // GLS Germany prints its parcel number, an empty "( )" of a copy button, then its TrackID in brackets.
+    expect(read('Sendungsnummer\n52817394603 ( ) (Z7KQRT48)\nVersender', ['gls-de'])).toEqual(['52817394603 gls-de']);
+    expect(read('Sendungsnummer\n52817394603 (Z7KQRT48)')).toEqual(['52817394603 unknown']);
     for (const text of [
       // Words that label no tracking number, a sentence, and a number that shares its line with words stay unread.
       'Numéro de commande\n\n1234567899', 'Service client\n\n0800 123 456', 'Merci pour votre commande !\n\n1234567899',
@@ -358,6 +361,17 @@ describe('a value that holds the number of a parcel the account follows', () => 
       expect(twin).not.toHaveBeenCalled();
       vi.restoreAllMocks();
     }
+  });
+
+  it('is the parcel the account follows under the value a carrier\'s email gives in brackets after the number it reads', async () => {
+    // GLS Germany's notice: the parcel number under its label, then the TrackID the account follows the parcel by.
+    const gls = 'Dein GLS Paket wurde an eine GLS Paketstation geliefert.\nSendungsnummer\n52817394603 ( ) (Z7KQRT48)\nVersender\nExample Shop';
+    const { service, create } = database([{ id: 'kept', carrier: 'gls-de', trackingNumber: 'Z7KQRT48' }], new Map([['Z7KQRT48', 'kept']]));
+    const twin = vi.spyOn(service, 'recordTwinNumbers').mockResolvedValue(true);
+    const added = await addParcelsFromText(service, 'user', gls, 'Example Shop', ['gls-de'], { twins: true });
+    expect(outcomes(added)).toEqual([['gls-de', 'known', 'kept']]);
+    expect(create).not.toHaveBeenCalled();
+    expect(twin).toHaveBeenCalledWith('user', 'kept', 'Z7KQRT48', '52817394603');
   });
 
   it('pairs no values in a shop\'s email, or in a text that is no email', async () => {

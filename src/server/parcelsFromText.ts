@@ -69,10 +69,11 @@ const LABEL_ENDING_ITS_LINE = /:[ \t]*(?:\r?\n[ \t]*){1,2}(?=\S)/g;
 const EMPHASIS = /(?<![\p{L}\p{N}*_])([*_]{1,2})(?=[^\s*_])([^*_\n]{1,80}?)(?<=[^\s*_])\1(?![\p{L}\p{N}*_])/gu;
 /**
  * A label alone on its line without a colon, as a shop's table prints one: "Your parcel number", a blank line, then the
- * number alone on its line. It is joined as a colon would join it; the label reader still decides whether the words
- * label a tracking number, so an order's, a phone's or a sentence's line stays unread.
+ * number alone on its line, or with values in brackets after it, as GLS Germany prints its TrackID ("Sendungsnummer",
+ * then "12345678901 ( ) (Z1AB2C34)"). It is joined as a colon would join it; the label reader still decides whether the
+ * words label a tracking number, so an order's, a phone's or a sentence's line stays unread.
  */
-const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?:\r?\n[ \t]*){1,2}(?=(?=[A-Za-z0-9 -]*\d)[A-Za-z0-9][A-Za-z0-9 -]{5,40}[ \t]*(?:\r?\n|$))/gmu;
+const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?:\r?\n[ \t]*){1,2}(?=(?=[A-Za-z0-9 -]*\d)[A-Za-z0-9][A-Za-z0-9 -]{5,40}(?:[ \t]*\([^()\n]{0,40}\))*[ \t]*(?:\r?\n|$))/gmu;
 
 /**
  * The tracking numbers a text names: those a carrier claims with certainty, read as the Add sheet reads a pasted
@@ -179,20 +180,24 @@ export function twinNumbers(numbers: readonly NumberInText[]): TwinNumbers | nul
   return marketplace(first) ? { earlier: first, later: second } : { earlier: second, later: first };
 }
 
+/** A value of a pair (NUMBER_PAIR): 8 to 40 letters and digits with a digit. */
+const PAIR_VALUE = String.raw`((?=[A-Za-z]*\d)[A-Za-z0-9]{8,40})`;
 /**
- * Two values on one line of a carrier's own email joined by " / ", as Chronopost names a parcel by its own number and
- * the DPD number it came under: one parcel's. Each is 8 to 40 letters and digits with a digit, apart from a link's path.
+ * Two values on one line of a carrier's own email that name one parcel: joined by " / ", as Chronopost names a parcel
+ * by its own number and the DPD number it came under, or the second in brackets after the first, as GLS Germany prints
+ * its parcel number and its TrackID, an empty "( )" (a copy button) between them. Apart from a link's path.
  */
-const SLASH_PAIR = /(?<![\p{L}\p{N}/._-])((?=[A-Za-z]*\d)[A-Za-z0-9]{8,40})[ \t]+\/[ \t]+((?=[A-Za-z]*\d)[A-Za-z0-9]{8,40})(?![\p{L}\p{N}/_-])/gu;
+const NUMBER_PAIR = new RegExp(String.raw`(?<![\p{L}\p{N}/._-])${PAIR_VALUE}(?:[ \t]+\/[ \t]+${PAIR_VALUE}(?![\p{L}\p{N}/_-])`
+  + String.raw`|(?:[ \t]*\([ \t]*\))?[ \t]*\(${PAIR_VALUE}\))`, 'gu');
 
-/** Two values a carrier's own email names one parcel by (slashPairs). */
+/** Two values a carrier's own email names one parcel by (numberPairs). */
 export type NumberPair = readonly [string, string];
 
-/** The pairs of a text's values joined by " / " (SLASH_PAIR) of which one at least is among its numbers, in capitals. */
-export function slashPairs(text: string, numbers: readonly NumberInText[]): NumberPair[] {
+/** The pairs of a text's values (NUMBER_PAIR) of which one at least is among its numbers, in capitals. */
+export function numberPairs(text: string, numbers: readonly NumberInText[]): NumberPair[] {
   const read = new Set(numbers.map(({ normalized }) => normalized));
-  return [...text.slice(0, MOST_TEXT_LENGTH).matchAll(SLASH_PAIR)]
-    .map(([, first = '', second = '']) => [first.toUpperCase(), second.toUpperCase()] as const)
+  return [...text.slice(0, MOST_TEXT_LENGTH).matchAll(NUMBER_PAIR)]
+    .map(([, first = '', slashed, bracketed]) => [first.toUpperCase(), (slashed ?? bracketed ?? '').toUpperCase()] as const)
     .filter(([first, second]) => first !== second && (read.has(first) || read.has(second)));
 }
 
@@ -204,7 +209,7 @@ interface PairedNumber {
 }
 
 /**
- * The numbers of a text that its pairs (slashPairs) tie to a parcel the account follows: the pair's other value is a
+ * The numbers of a text that its pairs (numberPairs) tie to a parcel the account follows: the pair's other value is a
  * number the account follows, under any carrier, or holds the number of such a parcel. A pair whose values both are, or
  * neither is, ties none.
  */
@@ -288,7 +293,7 @@ export interface AddingOptions {
    */
   twins?: boolean;
   /**
-   * For an email: the values a carrier's own email names one parcel by (slashPairs). A number whose pair's other value
+   * For an email: the values a carrier's own email names one parcel by (numberPairs). A number whose pair's other value
    * the account follows, under any carrier, or that holds the number of a parcel it follows, is that parcel, and the
    * pair is kept for it as an email's twins are.
    */
@@ -365,7 +370,7 @@ const SHORTEST_HELD_NUMBER = 10;
  * Which of a text's numbers the account already follows, with its parcel's id: those it follows under them
  * (`accountTrackingNumbers`), and a longer value that holds the number of a parcel it follows with the same carrier,
  * as a my.dpd.de link holds DPD's 14-digit number between letters and a date. An open parcel is preferred, then the
- * newest. With a carrier's email's pairs (slashPairs), a number is also the parcel its pair's other value names
+ * newest. With a carrier's email's pairs (numberPairs), a number is also the parcel its pair's other value names
  * (pairedNumbers).
  */
 export async function followedNumbers(
@@ -562,8 +567,8 @@ export async function parcelNumbersInText(
     : { outcome: 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
-  // A carrier's own email's values joined by " / " name one parcel.
-  const pairs = carriers.length ? slashPairs(text, numbers) : [];
+  // A carrier's own email's values joined by " / ", or one in brackets after the other, name one parcel.
+  const pairs = carriers.length ? numberPairs(text, numbers) : [];
   return {
     numbers, unresolved: links.unresolved, pairs,
     ...links.nextLinks ? { nextLinks: links.nextLinks } : {},

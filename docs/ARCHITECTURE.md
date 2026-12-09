@@ -573,10 +573,13 @@ Key server modules:
   - An email whose subject says its parcel was delivered adds no parcel: it comes too late
     for following to help. Only the past counts, in the languages of the Gmail filter
     (`inboundEmail/delivered.ts`): a delivery to come, one that failed and one to a pickup
-    point are read as on the way. A parcel it names that the account follows is named as
-    above, and when a carrier sent the email, checked at once as a refresh is, within its
-    carrier's interval. So is one that eBay's relay passes on with numbers that are all
-    surely one carrier's: the carrier's notice, though it reads as the seller's.
+    point are read as on the way. Those words count in the language the subject says
+    delivered in, and a pickup network's name (Packstation, Amazon Hub) in any, so a shop
+    whose name is another language's word for a pickup point is just a name. A parcel it
+    names that the account follows is named as above, and when a carrier sent the email,
+    checked at once as a refresh is, within its carrier's interval. So is one that eBay's
+    relay passes on with numbers that are all surely one carrier's: the carrier's notice,
+    though it reads as the seller's.
   - A carrier's own email is read with what its sender says. The sender is a carrier when
     its domain is one of the carrier's sites in the catalogue, or has that site's name under
     another country's ending when the name is one company's, not a word several posts use

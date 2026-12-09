@@ -236,6 +236,30 @@ describe('a subject that says its parcel was delivered', () => {
     expect(Object.keys(ON_ITS_WAY).sort()).toEqual(Object.keys(rules.words).sort());
   });
 
+  it("reads another language's pickup words in a shop's name as part of the name", () => {
+    for (const subject of [
+      'Ihre Sendung von Collection Nord liegt am Ablageort',
+      'Votre commande Loja Azul a été livrée',
+      'Your Oficina Verde order was delivered',
+      'A sua encomenda Punkt Studio foi entregue',
+    ]) {
+      expect(deliveredSubject(subject)).toBe(true);
+    }
+  });
+
+  it('reads pickup networks by their names in any language', () => {
+    for (const subject of [
+      'Your parcel was delivered to a Packstation',
+      'Ihre Sendung wurde im Amazon Locker zugestellt',
+      'Tu paquete ha sido entregado en un punto Pick-Up',
+      'Il tuo pacco è stato consegnato al Fermopoint',
+      'Your parcel was delivered to the Paczkomat',
+      'Votre colis a été livré dans un ParcelShop',
+    ]) {
+      expect(deliveredSubject(subject)).toBe(false);
+    }
+  });
+
   it('reads a shipping subject as on its way', () => {
     for (const subject of ['Your order has shipped', 'Ihre Bestellung wurde versandt', 'Votre colis est en route', '']) {
       expect(deliveredSubject(subject)).toBe(false);

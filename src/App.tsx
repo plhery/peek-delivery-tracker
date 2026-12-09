@@ -6,16 +6,12 @@ import { DELIVERY_CARDS } from './lib/deliveredMove';
 import { takeResumedScreen, type ResumedScreen } from './lib/pwaUpdates';
 import { REFRESH_MESSAGES, refreshOutcome, userErrorMessage } from './lib/userMessages';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AddParcelSheet } from './components/AddParcelSheet';
 import { ParcelAddedBurst } from './components/ParcelAddedBurst';
 import { AccountMenu } from './components/AccountMenu';
 import { AppFoot } from './components/AppFoot';
 import { NotificationPrompt } from './components/NotificationPrompt';
 import { AppNavigation, type AppTab } from './components/AppNavigation';
 import { ParcelCard } from './components/ParcelCard';
-import { ParcelDetail } from './components/ParcelDetail';
-import { Passport } from './components/Passport';
-import { Friends } from './components/Friends';
 import { ListSearch } from './components/SearchMark';
 import { createFriendsClient } from './lib/friends';
 import { captureCardOrigin, type CardOrigin } from './lib/cardTransition';
@@ -72,7 +68,6 @@ import { ShopWaitCards } from './components/shopLink/ShopWaitCards';
 import { ShopWaitPage } from './components/shopLink/ShopWaitPage';
 import { useShopWaits } from './components/shopLink/useShopWaits';
 import { OrderCards } from './components/orders/OrderCards';
-import { OrderPage } from './components/orders/OrderPage';
 import { numberAsItStands } from './lib/numberAsItStands';
 import { usePageStep } from './lib/pageStep';
 import { deviceRegion } from './lib/postcodeExample';
@@ -80,6 +75,7 @@ import { useParcelOrders } from './components/orders/useParcelOrders';
 import { keepOrder } from './lib/parcelOrdersApi';
 import type { ApiParcelOrder } from './generated/apiContract';
 import { NewStampLine } from './components/passport/NewStampLine';
+import { accountScreensCode } from './accountCode';
 
 const DETAIL_HISTORY_KEY = 'parcelPostDetail';
 const PARCEL_VIEW_CONTROLS_ID = 'parcel-view-controls';
@@ -369,6 +365,9 @@ export default function App({
     () => parcels.find((p) => p.id === openParcelId || p.originalParcelId === openParcelId || p.mergedParcel?.id === openParcelId) ?? null,
     [parcels, openParcelId],
   );
+  // What opens over the deliveries comes once they are drawn, or at once when it is asked for first; until it is here,
+  // what was asked for waits, and opens when it comes.
+  const screens = accountScreensCode.useCode(!loading || adding || Boolean(openParcelId) || tab !== 'deliveries' || Boolean(cardPage));
   // Opening a parcel clears its mark for new updates, whether or not the mark is shown.
   useSeenWhileOpen(openParcel, markParcelSeen);
 
@@ -376,7 +375,7 @@ export default function App({
   // and parcel, and the saved screen restores both scroll positions before the
   // first paint, without entrance motion.
   const resumed = useRef<ResumedScreen | null | undefined>(undefined);
-  const parcelOpen = Boolean(openParcel);
+  const parcelOpen = Boolean(openParcel && screens);
   useLayoutEffect(() => {
     if (loading) return;
     if (resumed.current === undefined) {
@@ -848,12 +847,12 @@ export default function App({
             placeholders it would stand mid-screen, then jump below the fold when they come in. */}
         {openLanding && !loading && <AppFoot onOpenLanding={openLanding} />}
         </PullToRefresh>
-        {tab === 'passport' && <Passport news={passportNews} loading={loading} />}
-        {tab === 'friends' && <Friends key={apiAuth?.userId ?? 'demo'} client={friendsClient} parcels={parcels} demo={mode === 'demo'} onExitDemo={onExitDemo} />}
+        {tab === 'passport' && screens && <screens.Passport news={passportNews} loading={loading} />}
+        {tab === 'friends' && screens && <screens.Friends key={apiAuth?.userId ?? 'demo'} client={friendsClient} parcels={parcels} demo={mode === 'demo'} onExitDemo={onExitDemo} />}
       </main>
 
-      {adding && (
-        <AddParcelSheet
+      {adding && screens && (
+        <screens.AddParcelSheet
           apiAuth={apiAuth}
           onAdd={addParcel}
           onClose={() => {
@@ -892,8 +891,8 @@ export default function App({
 
       {parcelBurst && <ParcelAddedBurst key={parcelBurst} parcelId={parcelBurst} onFinished={finishParcelBurst} />}
 
-      {openParcel && (
-        <ParcelDetail
+      {openParcel && screens && (
+        <screens.ParcelDetail
           key={openParcel.id}
           onExitDemo={onExitDemo}
           parcel={openParcel}
@@ -928,8 +927,8 @@ export default function App({
         />
       )}
 
-      {cardPage?.kind === 'order' && openOrder && (
-        <OrderPage
+      {cardPage?.kind === 'order' && openOrder && screens && (
+        <screens.OrderPage
           key={openOrder.id}
           order={openOrder}
           origin={cardPage.origin}

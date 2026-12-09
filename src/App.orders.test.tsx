@@ -2,6 +2,7 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import './test/accountScreens';
 import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
 import * as analytics from './lib/analytics';
 import { lookupCarrier } from './lib/carrierDetection';

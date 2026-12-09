@@ -3,6 +3,7 @@ import { renderOnPeek } from './test/site';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import App from './App';
+import './test/accountScreens';
 import { ApiAuthenticationError } from './lib/apiClient';
 import { rememberPostcode } from './lib/postcodeMemory';
 import { announceKeepOutcome } from './peek/pending';

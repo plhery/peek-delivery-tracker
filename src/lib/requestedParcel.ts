@@ -18,6 +18,15 @@ export function rememberRequestedParcel(now = Date.now()): void {
   } catch { /* Without session storage the deliveries open without the parcel. */ }
 }
 
+/** Whether the deliveries are about to put a noted parcel back in their address. It reads session storage alone. */
+export function holdsRequestedParcel(): boolean {
+  try {
+    return window.location.pathname === '/' && window.sessionStorage.getItem(REQUESTED_PARCEL_STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Puts the noted parcel back in the address of the deliveries and tells them,
  * once: the note is dropped whether it was used or not.

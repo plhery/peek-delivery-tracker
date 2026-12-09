@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import './test/accountScreens';
 import { I18nProvider } from './i18n';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from './lib/newUpdate';
 import { SHOW_PEEK_AI_STORAGE_KEY } from './lib/peekAi';

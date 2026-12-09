@@ -937,6 +937,11 @@ The landing comes without the code of the screens behind it. The account's scree
 deliveries, signing in, an invitation, the demo) are fetched when one of them is about to
 show ([`accountCode.ts`](../src/accountCode.ts)); the parcel page and the list of the
 device's parcels once the landing is live ([`parcelCode.ts`](../src/peek/parcelCode.ts)).
+The deliveries come without what opens over them or beside them (a parcel's page, Add's
+sheet, an order's page, the passport and friends): it is fetched once they are drawn, or
+at once when one is asked for first, or the address opens on one or a sign-in brings back
+the parcel its address asked for
+([`AccountScreens.ts`](../src/AccountScreens.ts)).
 Nor does the landing come with the carrier catalog. Its sections name their carriers from a
 short list of their own ([`generate-landing-carriers.mjs`](../scripts/generate-landing-carriers.mjs)).
 What reads the field is fetched as soon as the page's own code runs, without holding the

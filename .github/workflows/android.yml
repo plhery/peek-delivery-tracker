@@ -77,7 +77,7 @@ jobs:
       # Play's build run with the screenshots.
       - name: Test the F-Droid build's own code
         working-directory: android
-        run: ./gradlew :app:testFdroidDebugUnitTest --tests 'com.plhery.peekdeliverytracker.platform.UnifiedPushTest' --tests 'com.plhery.peekdeliverytracker.platform.NoCrashReportsTest'
+        run: ./gradlew :app:testFdroidDebugUnitTest --tests 'com.plhery.peekdeliverytracker.platform.UnifiedPushTest' --tests 'com.plhery.peekdeliverytracker.platform.NoCrashReportsTest' --tests 'com.plhery.peekdeliverytracker.platform.StoreTest'
       - name: Keep the reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

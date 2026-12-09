@@ -838,6 +838,10 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
+        "pattern": "^GM[0-9]{19,37}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^[0-9]{16,17}$",
         "confidence": "low"
       },
@@ -2349,7 +2353,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
+        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
         "confidence": "high",
         "checksum": "s10"
       }
@@ -3589,7 +3593,7 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
-        "pattern": "^(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$",
+        "pattern": "^(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$",
         "confidence": "high",
         "checksum": "s10"
       },
@@ -3892,6 +3896,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^N\\d{2}T\\dD\\d{10}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^SPRCA\\d{11}$",
         "confidence": "low"
       }
     ],
@@ -4659,7 +4667,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "yto"
+      "adapter": "yto",
+      "recognitionRank": 539
     },
     "linkRules": [
       {
@@ -8783,11 +8792,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^1[A-Z]{3,5}\\d{9,12}$",
+        "pattern": "^1[A-Z]{3,5}\\d{9,12}(?:0\\d{2})?$",
         "confidence": "low"
       },
       {
-        "pattern": "^1[A-Z][A-Z0-9]{2}L[LN]\\d{9,12}$",
+        "pattern": "^1[A-Z][A-Z0-9]{2}L[LN]\\d{9,12}(?:0\\d{2})?$",
         "confidence": "low"
       },
       {
@@ -10037,7 +10046,7 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
-        "pattern": "^[A-Z]{5}\\d{9}MT$",
+        "pattern": "^[A-Z]{5}\\d{8,9}MT$",
         "confidence": "low"
       }
     ],
@@ -36756,7 +36765,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^[A-Z]{5}\\d{9}MT$",
+        "pattern": "^[A-Z]{5}\\d{8,9}MT$",
         "confidence": "low"
       },
       {
@@ -47422,7 +47431,8 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "objectId"
         ],
-        "keepsCapabilityUrl": true
+        "keepsCapabilityUrl": true,
+        "lettersOnlyIds": true
       }
     ],
     "detectionRules": [],
@@ -75724,7 +75734,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hellmann Poland",
     "aliases": [
       "Hellmann Polska",
-      "Hellmann Worldwide Logistics Polska"
+      "Hellmann Worldwide Logistics Polska",
+      "Hellmann PL"
     ],
     "countries": [
       "PL"
@@ -79421,7 +79432,9 @@ export const CARRIER_CAPABILITIES = {
   "chuanshanjia": {
     "displayName": "Chuanshanjia Logistics",
     "aliases": [
+      "CSJWL",
       "SZCSJWL",
+      "川山甲",
       "川山甲物流",
       "深圳市川山甲物流有限公司"
     ],
@@ -79433,7 +79446,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "chuanshanjia"
+      "adapter": "chuanshanjia",
+      "recognitionRank": 295
     },
     "trackingUrlTemplate": "https://api.szcsjwl.cn/index/tracknumber/track?nos={trackingNumber}",
     "linkRules": [
@@ -79447,7 +79461,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^CSJ\\d{10}YQ$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://api.szcsjwl.cn/index/tracknumber/track"
   },
   "e-fun-logistics": {
@@ -123238,7 +123257,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jingshengxin International Supply Chain",
     "aliases": [
       "景盛鑫国际供应链",
-      "景盛鑫"
+      "景盛鑫",
+      "JSX"
     ],
     "countries": [
       "CN"

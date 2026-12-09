@@ -165,9 +165,15 @@ describe('each setting', () => {
       oidc: { provider: 'custom:authentik', name: 'Authentik' },
     });
 
-    // Without SUPABASE_PUBLIC_URL on a generic build, SUPABASE_URL and SUPABASE_ANON_KEY stand in.
+    // Server-only SUPABASE_URL never leaks to the page; a generic build needs SUPABASE_PUBLIC_URL
+    // or runtime NEXT_PUBLIC_SUPABASE_URL alongside SUPABASE_PUBLISHABLE_KEY / SUPABASE_ANON_KEY.
     expect(siteAuth(env({
-      SUPABASE_URL: 'https://supabase.example.com/',
+      SUPABASE_URL: 'http://api-gw:8000',
+      SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
+    }))).toBeNull();
+    expect(siteAuth(env({
+      SUPABASE_URL: 'http://api-gw:8000',
+      NEXT_PUBLIC_SUPABASE_URL: 'https://supabase.example.com/',
       SUPABASE_ANON_KEY: 'anon-key',
     }))).toEqual({
       url: 'https://supabase.example.com',

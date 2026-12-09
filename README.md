@@ -187,9 +187,8 @@ email and OpenID Connect.
 **The env.** Copy [`.env.example`](.env.example) to `.env` and delete the services you
 don't use. What every server needs:
 
-- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, at runtime
-  (plus `SUPABASE_PUBLIC_URL` when browsers reach Supabase at a different address than the
-  container does);
+- `SUPABASE_URL`, `SUPABASE_PUBLIC_URL` (or runtime `NEXT_PUBLIC_SUPABASE_URL`),
+  `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, at runtime;
 - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, when baking public
   Supabase values into the image at build time rather than supplying them at runtime;
 - `CANONICAL_ORIGIN`, the address people reach the site at;

@@ -80,7 +80,7 @@ Follow [AUTHENTICATION.md](AUTHENTICATION.md). In short:
 
 ## 3. Build and run
 
-Public Supabase values can be passed as build arguments, or omitted at build time (`docker build -t delivery-tracker .`) and supplied at runtime through `SUPABASE_PUBLIC_URL` (or `SUPABASE_URL`), `SUPABASE_PUBLISHABLE_KEY` and `AUTH_*`:
+Public Supabase values can be passed as build arguments, or omitted at build time (`docker build -t delivery-tracker .`) and supplied at runtime through `SUPABASE_PUBLIC_URL` (or runtime `NEXT_PUBLIC_SUPABASE_URL`), `SUPABASE_PUBLISHABLE_KEY` and `AUTH_*`:
 
 ```bash
 docker build \

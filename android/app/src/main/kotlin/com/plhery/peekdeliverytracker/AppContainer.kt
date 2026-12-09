@@ -220,6 +220,7 @@ class AppContainer(
         scope = scope,
         platform = { Device.analyticsPlatform(context) },
         version = BuildConfig.VERSION_NAME,
+        store = Device.store,
         preferredLanguages = Device::systemLanguages,
         collects = !Device.isEmulator,
         catalog = AnalyticsCatalog.bundled,

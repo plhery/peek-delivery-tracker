@@ -250,7 +250,7 @@ class CountingTests {
         platform: () -> DeliveryAnalytics.Platform = { DeliveryAnalytics.Platform.Android },
         now: () -> Instant = { at("2026-11-19T08:00:00Z") },
     ): DeliveryAnalytics = DeliveryAnalytics(
-        app, transport, defaults, backgroundScope, platform, "1.2", { listOf("en") }, deviceParcels = parcels, now = now,
+        app, transport, defaults, backgroundScope, platform, "1.2", DeliveryAnalytics.Store.Play, { listOf("en") }, deviceParcels = parcels, now = now,
     )
 
     /** The configuration, the collector's 200, and `seen` for each sighting. */

@@ -139,9 +139,12 @@ android {
         create("play") {
             dimension = "store"
             isDefault = true
+            // Which store the statistics' events say the app came from (Device.store).
+            buildConfigField("String", "STORE", "\"play\"")
         }
         create("fdroid") {
             dimension = "store"
+            buildConfigField("String", "STORE", "\"fdroid\"")
         }
     }
 

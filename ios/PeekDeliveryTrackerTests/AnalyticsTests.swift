@@ -38,6 +38,8 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(payload["url"] as? String, "/parcel")
         XCTAssertEqual(payload["name"] as? String, "parcel-add")
         XCTAssertEqual((payload["data"] as? [String: String])?["platform"], DeliveryAnalytics.Platform.current.rawValue)
+        XCTAssertEqual((payload["data"] as? [String: String])?["store"], "appstore")
+        XCTAssertEqual(Set((payload["data"] as? [String: String] ?? [:]).keys), ["platform", "store", "mode", "outcome"])
         for (platform, device) in [(DeliveryAnalytics.Platform.iphone, "mobile"), (.ipad, "tablet"), (.mac, "desktop")] {
             let payload = DeliveryAnalytics.payload(.init(screen: "parcel", name: nil, outcome: nil, mode: .demo), configuration: configuration, platform: platform)
             XCTAssertEqual((payload["data"] as? [String: String])?["platform"], platform.rawValue)

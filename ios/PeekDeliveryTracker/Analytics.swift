@@ -252,7 +252,8 @@ final class DeliveryAnalytics {
     /// No account IDs, device IDs, tokens, query strings, referrers or user-entered text.
     static func payload(_ event: Event, configuration: Configuration, platform: Platform? = nil) -> [String: Any] {
         let platform = platform ?? .current
-        var properties = ["platform": platform.rawValue, "mode": event.mode.rawValue]
+        // The store the app came from, as Android's builds say play or fdroid: one place for every app.
+        var properties = ["platform": platform.rawValue, "store": "appstore", "mode": event.mode.rawValue]
         if let outcome = event.outcome { properties["outcome"] = outcome.rawValue }
         if let spot = event.spot { properties["spot"] = spot }
         if let reason = event.reason { properties["reason"] = reason }

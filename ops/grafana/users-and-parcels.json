@@ -4986,6 +4986,241 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 73,
+      "title": "Android stores",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 211,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "piechart",
+      "id": 74,
+      "title": "Android users by store, last 30 days",
+      "description": "Umami's visitors of the Android app, by the store its build is for: Google Play, or F-Droid, whose build Peek's own F-Droid repository and GitHub's releases carry too. A visitor is Umami's own estimate (no event carries an identifier), so read the share rather than the count. Android 1.1.37 and later say their store (the store property of each event); Before 1.1.37 is everyone on an older version, until they update. This one always covers the last 30 days, whatever the time range above.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 212,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "with users as (\n  select e.session_id, max(case d.string_value when 'play' then 'Google Play' when 'fdroid' then 'F-Droid and GitHub' end) as store\n  from website_event e\n  left join event_data d on d.website_event_id = e.event_id and d.data_key = 'store'\n  where e.website_id = '799a2e1c-f13f-488f-8b79-60a4a53abdef' and e.created_at >= now() - interval '30 days'\n  group by 1\n)\nselect coalesce(store, 'Before 1.1.37') as \"Store\", count(*) as \"Users\"\nfrom users\ngroup by 1\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Google Play"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "F-Droid and GitHub"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Before 1.1.37"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8e8e8e"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "pieType": "donut",
+        "displayLabels": [
+          "percent"
+        ],
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 75,
+      "title": "Android users by store, per day",
+      "description": "Umami's visitors of the Android app, by the store its build is for: Google Play, or F-Droid, whose build Peek's own F-Droid repository and GitHub's releases carry too. A visitor is Umami's own estimate (no event carries an identifier), so read the share rather than the count. Android 1.1.37 and later say their store (the store property of each event); Before 1.1.37 is everyone on an older version, until they update. Each bar is one UTC day, its parts the share of that day's visitors.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 212,
+        "w": 16,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "with users as (\n  select date_trunc('day', e.created_at) as day, e.session_id, max(case d.string_value when 'play' then 'Google Play' when 'fdroid' then 'F-Droid and GitHub' end) as store\n  from website_event e\n  left join event_data d on d.website_event_id = e.event_id and d.data_key = 'store'\n  where e.website_id = '799a2e1c-f13f-488f-8b79-60a4a53abdef' and $__timeFilter(e.created_at)\n  group by 1, 2\n)\nselect day as time, coalesce(store, 'Before 1.1.37') as metric, count(*) as value\nfrom users\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "percent",
+              "group": "A"
+            },
+            "barAlignment": 1
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Google Play"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "F-Droid and GitHub"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Before 1.1.37"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8e8e8e"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
     }
   ]
 }

@@ -4,9 +4,11 @@ Optional, self-hosted [Umami](https://umami.is). Web and PWA share one property 
 `platform=web` or `platform=pwa`); the iOS app uses a second one (`platform=iphone`,
 `ipad`, or `mac` for the iPad app on a Mac). The Android app uses a third property
 (`platform=android`, `android-tablet`, or `chromebook`). `mode` separates anonymous, demo and
-account screens. No event carries a persistent identifier or account identity, so Umami's
-visitor counts are its own estimates. Installs are counted apart, by a counting id
-([Counting installs](#counting-installs)).
+account screens. `store` says where the app came from: `play` or `fdroid`, the Android build's
+`store` flavor (F-Droid's build, which Peek's own F-Droid repository and GitHub's releases carry
+too), and `appstore` on the iPhone, iPad and Mac; the web sends none. No event carries a
+persistent identifier or account identity, so Umami's visitor counts are its own estimates.
+Installs are counted apart, by a counting id ([Counting installs](#counting-installs)).
 
 ## Configuration
 

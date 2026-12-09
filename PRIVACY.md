@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 7 December 2026
+Effective: 9 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -306,8 +306,9 @@ at [resend.com/legal/subprocessors](https://resend.com/legal/subprocessors).
 The official public web service and connected iPhone and Android apps send
 screen views and named feature actions (including success/failure) to our
 self-hosted Umami at `u.plhery.com`. This helps us understand which features
-work and where actions fail. Events include the platform, demo/account/anonymous mode, language, and
-basic browser/device information. When you come to the website from another
+work and where actions fail. Events include the platform, which store's build of the app you use
+(App Store, Google Play or F-Droid), demo/account/anonymous mode, language, and basic
+browser/device information. When you come to the website from another
 site or app, its first screen view also names the page that sent you, without
 the part of its address after a question mark or `#`, and the source, medium
 and campaign the link you followed was tagged with, if any. Umami processes IP

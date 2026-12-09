@@ -66,15 +66,20 @@ class AnalyticsTests {
     fun payloadContainsOnlyFixedNamesAndDeviceMetadata() {
         val configuration = DeliveryAnalytics.Configuration("https://analytics.example/api/send", "delivery.example", UUID.randomUUID().uuidString)
         val event = DeliveryAnalytics.Event("parcel", "parcel-add", DeliveryAnalytics.Outcome.Success, DeliveryAnalytics.Mode.Account)
-        val payload = DeliveryAnalytics.payload(event, configuration, DeliveryAnalytics.Platform.Android, "en")
+        val payload = DeliveryAnalytics.payload(event, configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Play)
         assertEquals("/parcel", payload.string("url"))
         assertEquals("parcel-add", payload.string("name"))
         assertEquals(DeliveryAnalytics.Platform.Android.rawValue, payload["data"]!!.jsonObject.string("platform"))
         assertNull(payload["data"]!!.jsonObject["spot"])
+        // The store the build is for, and nothing else about where it came from.
+        assertEquals("play", payload["data"]!!.jsonObject.string("store"))
+        val fdroid = DeliveryAnalytics.payload(event, configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Fdroid)
+        assertEquals(setOf("platform", "store", "mode", "outcome"), fdroid["data"]!!.jsonObject.keys)
+        assertEquals("fdroid", fdroid["data"]!!.jsonObject.string("store"))
         // A notification opened says what it was about.
         val opened = DeliveryAnalytics.payload(
             DeliveryAnalytics.Event("welcome", "notification-open", null, DeliveryAnalytics.Mode.Anonymous, spot = PushKind.EmailAdded.rawValue),
-            configuration, DeliveryAnalytics.Platform.Android, "en",
+            configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Play,
         )
         assertEquals("email-added", opened["data"]!!.jsonObject.string("spot"))
         for ((platform, device) in listOf(
@@ -82,7 +87,7 @@ class AnalyticsTests {
             DeliveryAnalytics.Platform.AndroidTablet to "tablet",
             DeliveryAnalytics.Platform.Chromebook to "desktop",
         )) {
-            val payload = DeliveryAnalytics.payload(DeliveryAnalytics.Event("parcel", null, null, DeliveryAnalytics.Mode.Demo), configuration, platform, "en")
+            val payload = DeliveryAnalytics.payload(DeliveryAnalytics.Event("parcel", null, null, DeliveryAnalytics.Mode.Demo), configuration, platform, "en", DeliveryAnalytics.Store.Fdroid)
             assertEquals(platform.rawValue, payload["data"]!!.jsonObject.string("platform"))
             assertEquals(device, payload.string("device"))
         }
@@ -164,7 +169,7 @@ class AnalyticsTests {
         }
         assertEquals(
             """{"website":"$website","hostname":"delivery.example","url":"/deliveries","title":"deliveries","language":"fr-CH",""" +
-                """"browser":"Delivery Android","os":"Android OS","device":"mobile","data":{"platform":"android","mode":"account"}}""",
+                """"browser":"Delivery Android","os":"Android OS","device":"mobile","data":{"platform":"android","store":"play","mode":"account"}}""",
             view.json["payload"].toString(),
         )
         assertEquals("app-open", open.payload.string("name"))
@@ -410,7 +415,7 @@ class AnalyticsTests {
         collects: Boolean = true,
         platform: () -> DeliveryAnalytics.Platform = { DeliveryAnalytics.Platform.Android },
         languages: List<String> = listOf("fr-CH", "en"),
-    ): DeliveryAnalytics = DeliveryAnalytics(app, transport, defaults, backgroundScope, platform, "1.2", { languages }, collects)
+    ): DeliveryAnalytics = DeliveryAnalytics(app, transport, defaults, backgroundScope, platform, "1.2", DeliveryAnalytics.Store.Play, { languages }, collects)
 
     /** The configuration, then `events` for each event sent. */
     private fun collector(events: (HttpRequest) -> HttpResponse = { HttpResponse(200) }) = RecordingTransport { request ->

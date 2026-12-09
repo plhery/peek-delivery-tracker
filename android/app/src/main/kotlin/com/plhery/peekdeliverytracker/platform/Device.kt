@@ -75,6 +75,9 @@ object Device {
      */
     val name: String get() = Build.MODEL.orEmpty().ifEmpty { "Android" }
 
+    /** The store this build is for, its `store` flavor's (build.gradle.kts). */
+    val store: DeliveryAnalytics.Store = DeliveryAnalytics.Store.entries.single { it.rawValue == BuildConfig.STORE }
+
     /** A Chromebook, then a tablet by its smallest width, else a phone, as DeliveryAnalytics.Platform says. */
     fun analyticsPlatform(context: Context, configuration: Configuration = context.resources.configuration): DeliveryAnalytics.Platform = when {
         context.packageManager.hasSystemFeature("org.chromium.arc") -> DeliveryAnalytics.Platform.Chromebook

@@ -70,7 +70,8 @@ data class AnalyticsCatalog(
  *   `InstallCounting.STORAGE_KEY`. Only this class writes them.
  * - `platform`: the device it runs on (see `Platform`), read as each event goes, as the iPhone reads `Platform.current`
  *   for each payload: a foldable opened into a tablet or a Chromebook taken out of tablet mode counts as what it is
- *   then. `version`: the app's version name, as `AppConfiguration.version`.
+ *   then. `version`: the app's version name, as `AppConfiguration.version`. `store`: the store the build is for
+ *   ([Store]), sent with each event.
  * - `preferredLanguages`: the device's languages as BCP 47 tags, its first one first
  *   (`Resources.getSystem().configuration.locales`), as `Locale.preferredLanguages`; not the app's own language. The
  *   first is sent as the iPhone's would be (`languageTag`).
@@ -85,6 +86,7 @@ class DeliveryAnalytics(
     private val scope: CoroutineScope,
     private val platform: () -> Platform,
     private val version: String,
+    private val store: Store,
     private val preferredLanguages: () -> List<String>,
     private val collects: Boolean = true,
     private val catalog: AnalyticsCatalog? = AnalyticsCatalog.bundled,
@@ -159,6 +161,15 @@ class DeliveryAnalytics(
         Android("android", "mobile", "Android OS"),
         AndroidTablet("android-tablet", "tablet", "Android OS"),
         Chromebook("chromebook", "desktop", "Chrome OS"),
+    }
+
+    /**
+     * The store the build is for, its `store` flavor: Google Play's, or F-Droid's, which Peek's own F-Droid repository
+     * and GitHub's releases carry too. The iPhone, iPad and Mac send `appstore`.
+     */
+    enum class Store(val rawValue: String) {
+        Play("play"),
+        Fdroid("fdroid"),
     }
 
     data class Event(
@@ -311,14 +322,16 @@ class DeliveryAnalytics(
     }
 
     private fun payload(event: Event, configuration: Configuration, platform: Platform): JsonObject =
-        payload(event, configuration, platform, preferredLanguages().firstOrNull()?.let(::languageTag) ?: "en")
+        payload(event, configuration, platform, preferredLanguages().firstOrNull()?.let(::languageTag) ?: "en", store)
 
     companion object {
         const val PREFERENCE_KEY = "sdt.analytics.enabled"
 
         /** No account IDs, device IDs, tokens, query strings, referrers or user-entered text. */
-        fun payload(event: Event, configuration: Configuration, platform: Platform, language: String): JsonObject {
-            val properties = linkedMapOf<String, JsonElement>("platform" to JsonPrimitive(platform.rawValue), "mode" to JsonPrimitive(event.mode.rawValue))
+        fun payload(event: Event, configuration: Configuration, platform: Platform, language: String, store: Store): JsonObject {
+            val properties = linkedMapOf<String, JsonElement>(
+                "platform" to JsonPrimitive(platform.rawValue), "store" to JsonPrimitive(store.rawValue), "mode" to JsonPrimitive(event.mode.rawValue),
+            )
             event.outcome?.let { properties["outcome"] = JsonPrimitive(it.rawValue) }
             event.spot?.let { properties["spot"] = JsonPrimitive(it) }
             val result = linkedMapOf<String, JsonElement>(

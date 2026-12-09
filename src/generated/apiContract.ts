@@ -12473,6 +12473,12 @@ export const CARRIER_CAPABILITIES = {
         "lastResort": true
       },
       {
+        "pattern": "^000\\d{8}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true,
+        "lastResort": true
+      },
+      {
         "pattern": "^JND\\d{17}$",
         "confidence": "low"
       }

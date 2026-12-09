@@ -5,7 +5,7 @@ import { logOperationalEvent } from '../observability';
 import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
-import { fromNoParcelSender } from './noParcelSender';
+import { fromNoParcelSender } from './senders';
 import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 

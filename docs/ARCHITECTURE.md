@@ -509,7 +509,7 @@ Key server modules:
     package"), never its text: a reader may forward all their mail, and a newsletter's codes
     and encoded links read as tracking numbers. With no such link, or links that name no
     parcel, it is ignored and unkept (`ignored`). An email written at a domain whose emails are
-    never about a parcel (`inboundEmail/noParcelSender.ts`: Uber's ride, Uber Eats and Uber One
+    never about a parcel (`ignore` in `shared/email-senders.json`: Uber's ride, Uber Eats and Uber One
     receipts, whose links' tokens read as tracking numbers) is ignored unread, whatever its
     subject, forwarded by hand too; a shop delivering through Uber Direct writes from its own
     domain and is read. A run of ignored emails is one entry of the log, the newest. They still
@@ -568,11 +568,18 @@ Key server modules:
     `src/server/parcelsFromText.ts` is that step.
   - A code a tracking or parcel label stands before that the reading leaves unread, being short or
     of no carrier's shape, is put on a ladder and counted, never added (`inboundEmail/shortCodes.ts`,
-    `inbound_email_short_code_total`). A veto refuses it first: an email that is no shipping notice,
+    `inbound_email_short_code_total`). A veto refuses it first: a sender whose short codes are never a
+    parcel's (`never` in `shared/email-senders.json`: Amazon's), an email that is no shipping notice,
     another number the email gave, several such codes, a locker's code, one that also stands after an
     order's, a customer's or a phone's label, or eight digits or fewer. Then it would be added when the
     carrier's own link carries it (row 1), or a tracking label stands before it in a shipping email
     (row 3); otherwise it is refused (row 5).
+  - `shared/email-senders.json` is what Peek knows of a sender's emails, by domain, or by name under any ending
+    (`inboundEmail/senders.ts`). An entry says what its emails are and what backs it, kept emails counted or a public
+    source, and names at least one synthetic golden email in `src/server/fixtures/golden-emails/`;
+    `inboundEmail/senders.test.ts` holds each golden's reading, the ladder's vetoes' too, and fails on an entry without one.
+    An entry comes from the email checks: a code a reader added by hand after an email that gave nothing, or a
+    parcel an email added that the reader deleted.
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
     address's, under a label such as "Delivery address" or "Leveradres" or the recipient's heading beside the sender's

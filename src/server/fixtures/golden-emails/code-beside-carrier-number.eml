@@ -1,0 +1,10 @@
+From: Example Shop <orders@example-shop.test>
+To: add+k4m2q7x9r3t5w8y2@in.example.com
+Subject: Your order has shipped
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your parcel is on its way with UPS.
+
+Tracking number: 1Z999AA10123456784
+Parcel number: K7Q2MZ4P

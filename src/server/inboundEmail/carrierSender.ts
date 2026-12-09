@@ -28,7 +28,7 @@ const PLATFORMS = new Set(['web.app', 'firebaseapp.com', 'github.io', 'herokuapp
 const PEOPLES_MAIL = new Set(['yandex.ru', 'yandex.com', 'yandex.by', 'yandex.kz', 'yandex.ua', 'ya.ru', 'skynet.be']);
 
 /** The domain a site is registered as, and its name: "tracking.example.co.uk" is "example.co.uk", named "example". */
-function site(host: string): { domain: string; name: string } | null {
+export function site(host: string): { domain: string; name: string } | null {
   const labels = host.toLowerCase().split('.').filter(Boolean);
   if (labels.length < 2) return null;
   const count = labels.length >= 3 && labels.at(-1)!.length === 2 && SECOND_LEVELS.has(labels.at(-2)!) ? 3 : 2;

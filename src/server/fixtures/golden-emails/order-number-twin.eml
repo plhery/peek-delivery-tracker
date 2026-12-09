@@ -1,0 +1,10 @@
+From: Example Shop <orders@example-shop.test>
+To: add+k4m2q7x9r3t5w8y2@in.example.com
+Subject: Your order has shipped
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Good news: your order has shipped.
+
+Order number: K7Q2MZ
+Tracking number: K7Q2MZ

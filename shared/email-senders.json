@@ -1,0 +1,20 @@
+{
+  "senders": [
+    {
+      "id": "uber",
+      "domains": ["uber.com"],
+      "verdict": "ignore",
+      "why": "Ride, Uber Eats and Uber One receipts: about no parcel a carrier follows, and their click-tracking links hold long tokens that read as tracking numbers. A shop that delivers through Uber Direct writes from its own domain and is read.",
+      "evidence": "Receipts whose click tokens were added as parcels until the domain was ignored; none of its kept emails since names a parcel.",
+      "golden": ["uber-receipt.eml"]
+    },
+    {
+      "id": "amazon",
+      "names": ["amazon"],
+      "verdict": "never",
+      "why": "Amazon's shipping emails name no carrier's number, only its own order number and links to its own pages: a short code in one is never a parcel's. A carrier's number in its shape is still read.",
+      "evidence": "27 kept emails from 8 accounts, none with a tracking number.",
+      "golden": ["amazon-shipped.eml"]
+    }
+  ]
+}

@@ -5,8 +5,8 @@ import { shortCodeVerdict } from './shortCodes';
 const SHIPPED = 'Your order has shipped';
 const SHIPPING = { delivered: false, linksOnly: false, orderConfirmation: false };
 
-function verdict(body: string, { subject = SHIPPED, links = [] as string[], read = [] as string[], others = false, reading = SHIPPING } = {}) {
-  return shortCodeVerdict({ subject, text: `${subject}\n${body}`, trackingLinks: links }, reading, read, others);
+function verdict(body: string, { subject = SHIPPED, links = [] as string[], read = [] as string[], others = false, reading = SHIPPING, from = 'orders@example-shop.test' } = {}) {
+  return shortCodeVerdict({ from, origin: from, subject, text: `${subject}\n${body}`, trackingLinks: links }, reading, read, others);
 }
 
 describe('shortCodeVerdict', () => {
@@ -41,6 +41,13 @@ describe('shortCodeVerdict', () => {
     expect(verdict('Track your parcel online. Parcel number: K7Q2MZ4P')).toEqual({ row: '5', outcome: 'refused', reason: 'shipment_label' });
     expect(verdict('Tracking number: K7Q2MZ', { subject: 'A note from Example Shop' }))
       .toEqual({ row: '5', outcome: 'refused', reason: 'subject' });
+  });
+
+  it('refuses any code of a sender whose short codes are never a parcel’s, first', () => {
+    expect(verdict('Tracking ID: K7Q2MZ4P9', { from: 'shipment-tracking@amazon.co.uk' })).toEqual({ row: '0', outcome: 'refused', reason: 'sender' });
+    expect(verdict('Tracking ID: K7Q2MZ4P9', { from: 'shipment-tracking@amazon.co.uk', reading: { ...SHIPPING, delivered: true } }))
+      .toEqual({ row: '0', outcome: 'refused', reason: 'sender' });
+    expect(verdict('Tracking ID: K7Q2MZ4P9', { from: 'orders@amazon-parts.example.test' })).toEqual({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
   });
 
   it('refuses a code an email that is no shipping notice holds', () => {

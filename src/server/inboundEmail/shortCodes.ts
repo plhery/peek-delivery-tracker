@@ -6,6 +6,7 @@ import { labelledCodes } from '../parcelsFromText';
 import { carrierLink } from './carrierSender';
 import type { InboundMail } from './mail';
 import type { MailReading } from './receive';
+import { senderEntry } from './senders';
 import { shippingSubject } from './shippingSubject';
 
 /**
@@ -41,15 +42,17 @@ function carriesCode(link: string, code: string): boolean {
  * a locker's code. Null when the email holds none. `read` are the numbers the email gave, added or not, and `others`
  * says it named a parcel some other way, as a shop's link that waits.
  *
- * It only counts for now: no row adds a parcel. The first row that fits decides. A veto comes first: an email that is
- * no shipping notice, another number the email gave, several such codes, a locker's code, a code that also stands
- * after an order's, a customer's or a phone's label, or eight digits or fewer that no carrier's link carries.
+ * It only counts for now: no row adds a parcel. The first row that fits decides. A veto comes first: a sender whose
+ * short codes are never a parcel's (senders.ts), an email that is no shipping notice, another number the email gave,
+ * several such codes, a locker's code, a code that also stands after an order's, a customer's or a phone's label, or
+ * eight digits or fewer that no carrier's link carries.
  */
-export function shortCodeVerdict(mail: Pick<InboundMail, 'subject' | 'text' | 'trackingLinks'>, reading: Pick<MailReading, 'delivered' | 'linksOnly' | 'orderConfirmation'>, read: readonly string[], others = false): ShortCodeVerdict | null {
+export function shortCodeVerdict(mail: Pick<InboundMail, 'from' | 'origin' | 'subject' | 'text' | 'trackingLinks'>, reading: Pick<MailReading, 'delivered' | 'linksOnly' | 'orderConfirmation'>, read: readonly string[], others = false): ShortCodeVerdict | null {
   const known = read.map(normalizeTrackingNumber);
   const codes = labelledCodes(mail.text).filter(({ normalized }) => !known.some((number) => number.includes(normalized) || normalized.includes(number)));
   if (!codes.length) return null;
   const refused = (reason: string, row: ShortCodeRow = '0'): ShortCodeVerdict => ({ row, outcome: 'refused', reason });
+  if (senderEntry(mail)?.verdict === 'never') return refused('sender');
   if (reading.linksOnly) return refused('links_only');
   if (reading.orderConfirmation) return refused('order_confirmation');
   if (reading.delivered) return refused('delivered');

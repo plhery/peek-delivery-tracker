@@ -16,7 +16,7 @@ import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
-import { fromNoParcelSender } from './noParcelSender';
+import { fromNoParcelSender } from './senders';
 import { orderConfirmationSubject } from './orderConfirmation';
 import { sentByReader, sentName } from './sentByReader';
 import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
@@ -319,7 +319,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
  * request to confirm forwarding is kept for the owner instead, and the server's own emails are dropped. An email
  * whose subject and sender are about no parcel is read for its links to a carrier's site or a shop's tracking platform
  * alone, and is ignored, unread, counting only as received, when it has none or they name no parcel; one from a sender
- * whose emails are never about a parcel (noParcelSender.ts, Uber's receipts) is ignored unread. What an email did
+ * whose emails are never about a parcel (senders.ts, Uber's receipts) is ignored unread. What an email did
  * is noted with its sender's name, and the email itself is kept 30 days, but for one ignored, one an allowance or the
  * parcel limit stopped, one read for its links that added no parcel, and Gmail's request, which holds a code.
  */

@@ -1,0 +1,14 @@
+From: "Amazon.co.uk" <shipment-tracking@amazon.co.uk>
+To: add+k4m2q7x9r3t5w8y2@in.example.com
+Subject: Your Amazon.co.uk order has been dispatched
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello Alex,
+
+Your package is on its way and will arrive on Friday.
+
+Order #202-4817395-6620418
+Tracking ID: K7Q2MZ4P9
+
+Track your package: https://www.amazon.co.uk/gp/your-account/ship-track?orderId=202-4817395-6620418

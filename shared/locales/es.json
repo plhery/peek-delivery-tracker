@@ -887,7 +887,7 @@
   "stage.accepted": "Admitido por el transportista",
   "stage.customs": "En aduanas",
   "stage.delivered": "Entregado",
-  "stage.exception": "Incidencia",
+  "stage.exception": "Requiere atención",
   "stage.failed_attempt": "Intento de entrega",
   "stage.in_transit": "En tránsito",
   "stage.out_for_delivery": "En reparto",

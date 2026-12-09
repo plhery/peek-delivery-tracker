@@ -120,7 +120,7 @@ No siempre. Significa que el repartidor lo ha escaneado como entregado:
 
 No. Correos llama «envío estacionado» al que tiene una incidencia que impide entregarlo: un paquete roto o dañado, datos del destinatario insuficientes, una dirección incorrecta o desconocida, que nadie se haga cargo o que falte el prerregistro. Lo guarda 5 días naturales a la espera de que se corrijan los datos, y puedes corregirlos tú en «Gestión de estacionados» con el [número de envío](guide:find-tracking-number) y el PIN que te manda por SMS o email. Si no tienes PIN, habla con la empresa que te lo envía: ella se encarga del trámite.
 
-En SEUR, el estado que empieza por `EL ENVÍO ESTÁ PENDIENTE DE LLEGAR A DESTINO.` avisa de una demora, no de una pérdida: el paquete aún no ha llegado a la instalación de destino. En MRW, `Entrega aplazada pendiente de cobro o cita previa` («Incidencia» en Peek) espera a que pagues o pidas cita.
+En SEUR, el estado que empieza por `EL ENVÍO ESTÁ PENDIENTE DE LLEGAR A DESTINO.` avisa de una demora, no de una pérdida: el paquete aún no ha llegado a la instalación de destino. En MRW, `Entrega aplazada pendiente de cobro o cita previa` («Requiere atención» en Peek) espera a que pagues o pidas cita.
 
 Eso sí, fíjate bien si el motivo es la dirección o un pago. En Correos, corrige un estacionado dentro de esos 5 días naturales; si te lo envía un particular, es él quien tiene que llamar a Atención al Cliente antes de que pasen.
 

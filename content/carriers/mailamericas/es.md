@@ -48,7 +48,7 @@ MailAmericas identifica cada escaneo con un código de tramo y número (como `WH
 | `LM-3`, `LM-7`, `LM-9` | Intento de entrega sin éxito — destinatario ausente o problema de dirección. | «Intento de entrega» |
 | `PF-1` | Entregado al destinatario o en el punto de entrega. | «Entregado» |
 | `LM-5`, `PF-2`, `RT-1`, `RT-3` | Devuelto tras intentos fallidos, recibido de vuelta en el almacén de devoluciones o marcado allí para destrucción en lugar de devolución (`RT-3`, que MailAmericas sigue resumiendo como devuelto). | «Devuelto al remitente» |
-| `Claim`, `Cancelled`, retención en origen o intervención aduanera | Reclamación abierta por pérdida o daño, cancelado, retenido en origen o con intervención aduanera. | «Incidencia» |
+| `Claim`, `Cancelled`, retención en origen o intervención aduanera | Reclamación abierta por pérdida o daño, cancelado, retenido en origen o con intervención aduanera. | «Requiere atención» |
 
 Los códigos informativos o administrativos — comprobaciones del documento fiscal y de los datos del comprador (`SM-1`, `SM-2`, `SM-4`, `SM-9`), registro de impuestos prepagados (`AD-4`), avisos (`AV-1`) y reparto movido a otra ronda (`LM-11`) — aparecen en el historial sin cambiar la etapa actual del paquete.
 

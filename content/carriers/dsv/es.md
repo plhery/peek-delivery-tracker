@@ -59,7 +59,7 @@ El antiguo rastreador de DB Schenker cubre envíos por carretera con sus propios
 | `Picked up by consignee`, `Picked up at agent` | Recogido por el destinatario o en un agente. | «Entregado» |
 | `ePOD available` | Ya está disponible la prueba electrónica de entrega. | «Entregado» |
 
-Durante el trayecto también aparecen `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` y `Vessel/Train Unloaded`: todos constan como «En tránsito» en Peek. `Not Collected` (recogida fallida) y `Not loaded` (perdió la carga prevista, con motivo) muestran «Incidencia». Cuando el rastreador incluye un motivo junto a un paso, Peek lo añade al texto. Más en [significado de los estados de seguimiento](guide:tracking-statuses).
+Durante el trayecto también aparecen `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` y `Vessel/Train Unloaded`: todos constan como «En tránsito» en Peek. `Not Collected` (recogida fallida) y `Not loaded` (perdió la carga prevista, con motivo) muestran «Requiere atención». Cuando el rastreador incluye un motivo junto a un paso, Peek lo añade al texto. Más en [significado de los estados de seguimiento](guide:tracking-statuses).
 
 ## Cómo entrega DSV
 

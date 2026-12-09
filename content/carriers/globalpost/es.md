@@ -44,8 +44,8 @@ El rastreador de GlobalPost ordena los escaneos del más reciente al más antigu
 | `Cleared Customs` | Aduana superada; el envío continúa. | «En tránsito» |
 | `Out for Delivery` | En el reparto del día. | «En reparto» |
 | `Attempted Delivery` | Se intentó entregar sin que nadie pudiera recogerlo. | «Intento de entrega» |
-| `Exception, No Action Required` | Incidencia durante el reparto en destino que no requiere gestión por tu parte. | «Incidencia» |
-| `Delayed, No Action Required` | Retraso comunicado sin que tengas que hacer nada. | «Incidencia» |
+| `Exception, No Action Required` | Incidencia durante el reparto en destino que no requiere gestión por tu parte. | «Requiere atención» |
+| `Delayed, No Action Required` | Retraso comunicado sin que tengas que hacer nada. | «Requiere atención» |
 | `Delivered` | Entregado (o devuelto al remitente: ver abajo). | «Entregado» |
 
 Algunas líneas añaden al final un aviso de GlobalPost indicando que las actualizaciones pueden tardar: Peek clasifica el estado que va delante manteniendo la frase entera, y un registro posterior a la puesta en marcha no hace retroceder el estado. Cualquier otro texto se lee con las reglas comunes de Peek.

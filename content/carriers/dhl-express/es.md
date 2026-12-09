@@ -41,8 +41,8 @@ Estos son los textos de escaneo que Peek lee de DHL Express, en el inglés de DH
 | `Shipment is scheduled for delivery` | En tránsito | Hay una entrega prevista en un reparto posterior, por ejemplo tras un intento fallido. |
 | `Awaiting collection by the consignee` | Listo para recoger | Te espera en un centro de DHL para que lo recojas. |
 | `Delivered` | Entregado | Ya está entregado. |
-| `Shipment is on hold` | Incidencia | DHL ha parado el envío por ahora. |
-| `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Incidencia | Se clasificó en un centro equivocado y sigue hacia el correcto, con retraso. |
+| `Shipment is on hold` | Requiere atención | DHL ha parado el envío por ahora. |
+| `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Requiere atención | Se clasificó en un centro equivocado y sigue hacia el correcto, con retraso. |
 | `Returned to shipper` | Devuelto al remitente | Vuelve al remitente. |
 
 ## Entrega fallida de DHL Express

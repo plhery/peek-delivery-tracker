@@ -41,9 +41,9 @@ El buscador de Ekart acompaña cada escaneo de fecha, hora y ciudad, unas veces 
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted`, `undelivered_update` | Se intentó entregar sin éxito (`undelivered_update` puede salir en el mismo instante junto al centro). | «Intento de entrega» |
 | `undelivered_unattempted` | La ruta del día concluyó sin llegar a intentar la entrega. | «Intento de entrega» |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Entrega fallida descrita con texto; la fecha tras `Rescheduled to:` señala el próximo intento previsto (un `Unsuccessful` de recogida no cuenta así). | «Intento de entrega» |
-| `PickupCancel` | Se canceló la recogida antes de que el envío entrara en la red de Ekart. | «Incidencia» |
-| `ShipmentRtoConfirmed` | Confirmada la devolución al origen (*Return to Origin*, RTO): vuelve al vendedor. | «Incidencia» |
-| `Marked RTO: ORDER_REJECT` | Tras intentos fallidos, el envío queda marcado para volver al vendedor con el motivo tras los dos puntos. | «Incidencia» |
+| `PickupCancel` | Se canceló la recogida antes de que el envío entrara en la red de Ekart. | «Requiere atención» |
+| `ShipmentRtoConfirmed` | Confirmada la devolución al origen (*Return to Origin*, RTO): vuelve al vendedor. | «Requiere atención» |
+| `Marked RTO: ORDER_REJECT` | Tras intentos fallidos, el envío queda marcado para volver al vendedor con el motivo tras los dos puntos. | «Requiere atención» |
 | `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Viajando de vuelta hacia el vendedor. | «En tránsito» |
 
 **Qué es RTO.** Peek interpreta `ShipmentRtoConfirmed`, cualquier línea `Marked RTO` o cualquier código que empiece por `Rto` o `Return` como inicio de la devolución al vendedor: esa fila y todas las posteriores pertenecen al regreso. A partir de ahí, `InscannedAtDH` es la base del vendedor y un `Delivered` posterior indica que llegó de vuelta al comercio: Peek muestra entonces «Devuelto al remitente» en lugar de «Entregado» ([qué significan los estados de seguimiento](guide:tracking-statuses)).

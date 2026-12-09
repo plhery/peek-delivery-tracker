@@ -41,7 +41,7 @@ El localizador de YWE muestra cada escaneo con su fecha y hora, su diferencia re
 | `Parcel has been delivered.(Front door)` | Entregado en Estados Unidos. El texto entre paréntesis indica dónde se dejó el paquete. | «Entregado» |
 | `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | La entrega en Estados Unidos falló por el motivo indicado entre corchetes; el paquete vuelve al almacén estadounidense de YWE, no al remitente. | «Intento de entrega» |
 | `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | El mismo regreso al almacén de YWE en Estados Unidos formulado como entrega fallida, desde donde el paquete puede volver a salir a reparto. | «Intento de entrega» |
-| `Return to sender` | Se ha iniciado la devolución al remitente, aunque todavía no ha llegado a sus manos. | «Incidencia» |
+| `Return to sender` | Se ha iniciado la devolución al remitente, aunque todavía no ha llegado a sus manos. | «Requiere atención» |
 | `Returned to sender, shipment has been received in sender warehouse.` | Devuelto y recibido en el almacén del remitente. | «Devuelto al remitente» |
 
 **Códigos de centro, motivos y lugares de entrega.** `LAX01` y `NJC01` son códigos de instalaciones estadounidenses de YWE: en otros centros aparece su propio código en ese lugar. Del mismo modo, `[Restricted Address]` o `[Wrong Address]` son ejemplos de causas de intento fallido y `(Front door)` es un ejemplo del punto donde quedó el paquete.

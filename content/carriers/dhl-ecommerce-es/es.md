@@ -48,7 +48,7 @@ Algunos piden explicación:
 
 ## Entrega DHL eCommerce: ausente y ServicePoint
 
-**Si no estás.** El intento fallido sale como `The delivery could not be made due to consignee absent`, o como `Receiver closed: delivery not possible` si el sitio estaba cerrado. Si después ves `New delivery date requested` o `Delivery agreed with recipient`, se ha pedido o acordado una nueva fecha de entrega. Si en cambio ves `Incorrect address details: delivery not possible`, los datos de la dirección no han permitido entregarlo: Peek lo muestra como «Incidencia», y tú o el remitente tenéis que resolverlo antes de que el paquete siga su camino.
+**Si no estás.** El intento fallido sale como `The delivery could not be made due to consignee absent`, o como `Receiver closed: delivery not possible` si el sitio estaba cerrado. Si después ves `New delivery date requested` o `Delivery agreed with recipient`, se ha pedido o acordado una nueva fecha de entrega. Si en cambio ves `Incorrect address details: delivery not possible`, los datos de la dirección no han permitido entregarlo: Peek lo muestra como «Requiere atención», y tú o el remitente tenéis que resolverlo antes de que el paquete siga su camino.
 
 **ServicePoint.** `Parcel will be delivered to a DHL ServicePoint` y `Parcel is on it's way to our DHL ServicePoint` quieren decir que el paquete va camino de una tienda DHL ServicePoint. Cuando ya está allí, Peek te enseña una tarjeta «Punto de recogida» con el nombre y la dirección de la tienda, cómo llegar y un botón para copiar la dirección. Peek no recibe el horario: consúltalo con DHL, igual que el tiempo que te guardan el paquete.
 

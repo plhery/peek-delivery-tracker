@@ -41,9 +41,9 @@ Chronodiali escribe su seguimiento en francés. En el orden en que suelen aparec
 | `La livraison a échoué : le client n'a pas le montant COD requis.` | Intento de entrega | No tenías el importe contra reembolso (COD). |
 | `La livraison a échoué : le client a refusé le colis.` | Intento de entrega | El paquete fue rechazado. |
 | `La livraison a échoué.` | Intento de entrega | Entrega fallida, sin motivo indicado. |
-| `Le colis est retenu au hub.` | Incidencia | El paquete está retenido en un centro. |
-| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Incidencia | El paquete está dañado y no se puede entregar. |
-| `Le colis a été annulé.` | Incidencia | El envío fue cancelado. |
+| `Le colis est retenu au hub.` | Requiere atención | El paquete está retenido en un centro. |
+| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Requiere atención | El paquete está dañado y no se puede entregar. |
+| `Le colis a été annulé.` | Requiere atención | El envío fue cancelado. |
 | `Le colis va être renvoyé à l'expéditeur.` | Devuelto al remitente | Va de vuelta a la tienda. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Devuelto al remitente | Ya está de vuelta en la dirección de la tienda. |
 

@@ -37,7 +37,7 @@ El sistema de La Poste responde a los códigos Delivengo igual que al resto de s
 | «En reparto» | En el centro de distribución preparando el reparto del día. |
 | «Intento de entrega» / «Listo para recoger» | Entrega fallida en domicilio o paquete esperando en una oficina postal o punto de recogida. |
 | «Entregado» | Entregado. Si no aparece, revisa [entregado pero no recibido](guide:delivered-not-received). |
-| «Incidencia» | Problema en ruta (daño, rechazo, dirección incompleta, plazo vencido) o devolución en marcha hacia la tienda. |
+| «Requiere atención» | Problema en ruta (daño, rechazo, dirección incompleta, plazo vencido) o devolución en marcha hacia la tienda. |
 | «Devuelto al remitente» | El paquete ya ha sido devuelto al vendedor. |
 
 Tras la exportación desde Francia, el correo de destino asume la entrega final y el historial en `laposte.fr` puede quedarse sin nuevos eventos después de salir de Francia.

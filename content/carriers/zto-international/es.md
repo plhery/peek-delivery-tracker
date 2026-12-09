@@ -35,7 +35,7 @@ Cada escaneo lleva una línea en chino y, casi siempre, una en inglés, que es l
 | `The parcel has been scanned` | En reparto | Un mensajero de ZTO lo lleva en reparto. |
 | `Dispatch Signed for` | Entregado | Entregado. |
 
-En envíos hacia Europa, el rastreador de ZTO copia algunos escaneos del transportista local: `Express shipment / transshipment` («En tránsito»: transferido), `clearance completed, customs` («En tránsito»: aduana de tu país superada) y `Parcel with exceptions` («Incidencia»: un problema tras la ruta de reparto que la línea no concreta).
+En envíos hacia Europa, el rastreador de ZTO copia algunos escaneos del transportista local: `Express shipment / transshipment` («En tránsito»: transferido), `clearance completed, customs` («En tránsito»: aduana de tu país superada) y `Parcel with exceptions` («Requiere atención»: un problema tras la ruta de reparto que la línea no concreta).
 
 **Paquetes que entran en China:**
 

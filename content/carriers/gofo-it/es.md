@@ -38,9 +38,9 @@ Peek lee el seguimiento italiano de GOFO, por lo que los escaneos aparecen con l
 | `Il pacco è stato restituito al centro di smistamento` | Devuelto al centro de clasificación de GOFO tras una entrega fallida. |
 | `Consegnato` | Entregado. |
 
-Dos mensajes suelen confundir. Mientras no aparezca otro escaneo tras el primero, GOFO aún no tiene el paquete y Peek lo muestra como «Etiqueta creada». Además, `Il pacco è stato restituito al centro di smistamento` no significa que vuelva a la tienda: ha regresado al centro de clasificación de GOFO y Peek lo muestra como «Incidencia». Una entrega aparece simplemente como `Consegnato` en todos los idiomas: la línea de GOFO puede incluir detalles adicionales sobre el destinatario que Peek descarta.
+Dos mensajes suelen confundir. Mientras no aparezca otro escaneo tras el primero, GOFO aún no tiene el paquete y Peek lo muestra como «Etiqueta creada». Además, `Il pacco è stato restituito al centro di smistamento` no significa que vuelva a la tienda: ha regresado al centro de clasificación de GOFO y Peek lo muestra como «Requiere atención». Una entrega aparece simplemente como `Consegnato` en todos los idiomas: la línea de GOFO puede incluir detalles adicionales sobre el destinatario que Peek descarta.
 
-El seguimiento de GOFO clasifica también los paquetes en categorías amplias. `Avviso` indica un problema señalado por GOFO, que Peek muestra como «Incidencia»; por sí solo no implica que hubiera intento de entrega. `Restituito` indica un paquete en devolución al remitente («Devuelto al remitente»).
+El seguimiento de GOFO clasifica también los paquetes en categorías amplias. `Avviso` indica un problema señalado por GOFO, que Peek muestra como «Requiere atención»; por sí solo no implica que hubiera intento de entrega. `Restituito` indica un paquete en devolución al remitente («Devuelto al remitente»).
 
 Si [YunExpress](carrier:yunexpress) entregó tu paquete a GOFO Italy, el seguimiento de YunExpress puede retransmitir escaneos de GOFO en inglés: `Preparing for delivery` en el centro antes de salir a reparto y `Package departed from sorting center` junto al italiano `Il pacco ha lasciato il centro di smistamento`.
 

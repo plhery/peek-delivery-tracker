@@ -35,7 +35,7 @@ Peek no consulta directamente el rastreador de Transpress, por lo que su código
 | «Listo para recoger» | Espera a que lo recojas, por ejemplo en una oficina de Transpress. Consulta dónde en el rastreador de Transpress o pregunta a la tienda. |
 | «Entregado» | Entregado a ti o a quien lo recogió por ti. |
 | «Devuelto al remitente» | Ha regresado al remitente. |
-| «Incidencia» | El servicio comunica un problema. Lee la línea situada debajo. |
+| «Requiere atención» | El servicio comunica un problema. Lee la línea situada debajo. |
 
 Antes de que algún servicio tenga datos, Peek muestra «Buscando novedades» mientras consulta y luego «Esperando a Transpress». Si fallan dos consultas seguidas, el paquete sigue mostrando «Esperando a Transpress» y su ficha dice «Aún no se ha podido conectar con Transpress. Peek sigue intentándolo.». Si dejas la elección del transportista a Peek, la misma espera suele mostrar «Todavía no hay historial de seguimiento», y «Actualización no disponible» indica dos intentos fallidos seguidos; Peek sigue probando. Más en [estados de seguimiento explicados](guide:tracking-statuses).
 

@@ -33,7 +33,7 @@ GOFO Canada comparte los códigos de escaneo de GOFO US, y Peek los clasifica co
 | `Out for Delivery` | En reparto | Con el repartidor. |
 | `Delivered` | Entregado | Entregado. |
 
-Al compartirse los códigos, cualquier texto habitual en envíos de EE. UU. se muestra igual en Canadá. `Delivery Exception, Business Closed` marca una entrega fallida, que aparece como «Intento de entrega» (el motivo tras la coma varía). `Label Cancelled` significa que la etiqueta fue anulada y no llegará ningún paquete con ese código; Peek muestra «Incidencia».
+Al compartirse los códigos, cualquier texto habitual en envíos de EE. UU. se muestra igual en Canadá. `Delivery Exception, Business Closed` marca una entrega fallida, que aparece como «Intento de entrega» (el motivo tras la coma varía). `Label Cancelled` significa que la etiqueta fue anulada y no llegará ningún paquete con ese código; Peek muestra «Requiere atención».
 
 GOFO añade a veces su teléfono y correo de soporte a ciertos escaneos; Peek elimina esa línea, igual que hace la propia página de GOFO. Un escaneo de entrega aparece tal como lo escribe GOFO: `Delivered`, con lo que GOFO añada tras la coma.
 

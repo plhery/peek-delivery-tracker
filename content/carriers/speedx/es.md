@@ -43,9 +43,9 @@ La página de seguimiento de SpeedX está disponible únicamente en inglés. Est
 | `Delivered` | Entregado. En la web de SpeedX se añade dónde quedó dejado (por ejemplo, cuarto de correo) y una foto. | «Entregado» |
 | `Waiting for collection from Parcelshop` | Tras el reparto, el paquete quedó depositado en un punto *parcelshop* a la espera de que pases a recogerlo. | «Listo para recoger» |
 | `Self picked up from Parcelshop` | El paquete ya fue recogido en el *parcelshop*. | «Entregado» |
-| `Parcel Void` | SpeedX marcó una incidencia en el envío. Consulta con la tienda. | «Incidencia» |
-| `Exception- Parcel not found at the sort facility` | No se localizó el paquete en el centro de clasificación. Habla con el vendedor. | «Incidencia» |
-| `Parcel Disposal` | SpeedX registró una baja o incidencia sin detallar el motivo. Pregunta a la tienda los pasos siguientes. | «Incidencia» |
+| `Parcel Void` | SpeedX marcó una incidencia en el envío. Consulta con la tienda. | «Requiere atención» |
+| `Exception- Parcel not found at the sort facility` | No se localizó el paquete en el centro de clasificación. Habla con el vendedor. | «Requiere atención» |
+| `Parcel Disposal` | SpeedX registró una baja o incidencia sin detallar el motivo. Pregunta a la tienda los pasos siguientes. | «Requiere atención» |
 
 Mientras el seguimiento muestre únicamente `Shipping Label Created`, SpeedX no ha recibido la mercancía: sigue en manos de la tienda o de su almacén logístico.
 

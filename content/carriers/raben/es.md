@@ -44,7 +44,7 @@ El rastreador de Raben, myRaben, muestra el estado, cada paso con lugar y hora, 
 
 **Otras entregas fallidas.** `not delivered - delivery refused`, `not delivered - wrong address`, `not delivered - truck with lift required` (requiere camión con plataforma elevadora) y `not delivered - wrong/missing docs` indican el motivo. Peek muestra «Intento de entrega».
 
-**Incidencias.** `not delivered - breakdown lorry` y `not delivered - strike` señalan retrasos en ruta; `not delivered - at sender disposal` significa que Raben retiene el envío a la espera de instrucciones del remitente; `cancelled` indica que el transporte se canceló. Peek muestra «Incidencia».
+**Incidencias.** `not delivered - breakdown lorry` y `not delivered - strike` señalan retrasos en ruta; `not delivered - at sender disposal` significa que Raben retiene el envío a la espera de instrucciones del remitente; `cancelled` indica que el transporte se canceló. Peek muestra «Requiere atención».
 
 **Entregado con anotación.** `delivered - damages`, `delivered - discrepancies`, `delivered - partly returned` y `delivered with delay` confirman la entrega indicando qué ocurrió. Peek muestra «Entregado».
 

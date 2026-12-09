@@ -106,7 +106,7 @@ Eso confunde a mucha gente: Correos cierra una devolución con `Entregado al rem
 
 Con las notificaciones en «Pasos importantes», [Peek](/) te avisa de las devoluciones, así que te enteras de cuándo el paquete da la vuelta. Lo que no puede es pararla.
 
-Cuando Correos escribe `En proceso de devolución`, `Finalizado plazo retirada` o, al final, `Entregado al remitente`, Peek muestra «Devuelto al remitente», no «Entregado», y en tu lista el paquete pasa a «Devueltos»; en peektracker.com, su página añade «Devolución iniciada:» con la fecha y la nota «Correos lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.» Con CTT Express, `En devolución` sale primero como «Incidencia»: «Devuelto al remitente» llega con `Devuelto a remitente`.
+Cuando Correos escribe `En proceso de devolución`, `Finalizado plazo retirada` o, al final, `Entregado al remitente`, Peek muestra «Devuelto al remitente», no «Entregado», y en tu lista el paquete pasa a «Devueltos»; en peektracker.com, su página añade «Devolución iniciada:» con la fecha y la nota «Correos lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.» Con CTT Express, `En devolución` sale primero como «Requiere atención»: «Devuelto al remitente» llega con `Devuelto a remitente`.
 
 ## ¿Cuánto tarda un paquete devuelto al remitente?
 

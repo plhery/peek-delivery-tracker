@@ -37,7 +37,7 @@ El rastreador de Emirates Post incluye fecha, hora y casi siempre un lugar en ca
 | `Item presented to export Customs/Security` | En controles de aduana o seguridad de exportación antes de salir. | «En aduanas» |
 | `Item returned from export Customs/Security` | Liberado: vuelve a estar en camino. | «En tránsito» |
 | `Item presented to import Customs` | En aduanas en el país de destino. | «En aduanas» |
-| `Import terminated` | El país de destino detuvo la importación. Aún pueden aparecer pasos posteriores. | «Incidencia» |
+| `Import terminated` | El país de destino detuvo la importación. Aún pueden aparecer pasos posteriores. | «Requiere atención» |
 | `Item held at delivery depot` | Está en el depósito de reparto del país de destino. No indica todavía que puedas recogerlo. | «En tránsito» |
 | `Ready for collection by customer` | Listo para que lo recojas. | «Listo para recoger» |
 | `Out for delivery` | En reparto. | «En reparto» |
@@ -95,7 +95,7 @@ Emirates Post tiene los datos del envío, pero todavía no se ha depositado en v
 
 ### ¿Qué significa «Import terminated» en Emirates Post?
 
-El país de destino detuvo la importación del envío. Peek lo muestra como «Incidencia». Aún pueden aparecer pasos posteriores, así que sigue revisando y pregunta al remitente o a la tienda qué ocurrió.
+El país de destino detuvo la importación del envío. Peek lo muestra como «Requiere atención». Aún pueden aparecer pasos posteriores, así que sigue revisando y pregunta al remitente o a la tienda qué ocurrió.
 
 ### ¿Puedo seguir un envío de Emirates Post en el correo de mi país?
 

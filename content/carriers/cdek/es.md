@@ -43,9 +43,9 @@ Cada paso de CDEK tiene un código (en el que se basa Peek) y texto en ruso, que
 | `Курьер не смог доставить заказ` | El mensajero no pudo entregar el pedido. | «Intento de entrega» |
 | `Готов к выдаче`, `Поступил. Заберите заказ` | Listo: llegó a tu punto de recogida o taquilla. Ya puedes recogerlo. | «Listo para recoger» |
 | `Вручён` | Entregado al destinatario. | «Entregado» |
-| `Не вручён` | No entregado: el pedido terminó sin entrega (no recogido o rechazado). | «Incidencia» |
+| `Не вручён` | No entregado: el pedido terminó sin entrega (no recogido o rechazado). | «Requiere atención» |
 
-CDEK también puede cerrar un pedido como cancelado («Incidencia» en Peek) o entregado parcialmente cuando aceptaste una parte y rechazaste el resto («Entregado» en Peek).
+CDEK también puede cerrar un pedido como cancelado («Requiere atención» en Peek) o entregado parcialmente cuando aceptaste una parte y rechazaste el resto («Entregado» en Peek).
 
 ## Cómo entrega CDEK: mensajero o punto de recogida
 

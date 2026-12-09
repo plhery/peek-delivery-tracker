@@ -40,7 +40,7 @@ El seguimiento en `vas.brt.it` abre en italiano y cambia a inglés, francés o a
 | `FOR DELIVERY` | El repartidor va en ruta con tu paquete. | «En reparto» |
 | `NOTICE OF ATTEMPTED DELIVERY` | No había nadie y el mensajero dejó aviso. | «Intento de entrega» |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Sin entregar: destinatario desconocido o dirección incompleta. | «Intento de entrega» |
-| `TURMOIL` | Una manifestación pública retiene el envío. | «Incidencia» |
+| `TURMOIL` | Una manifestación pública retiene el envío. | «Requiere atención» |
 | `PATRONAL HOLIDAY` | Fiesta patronal en destino: el bulto espera el día antes de la delegación de reparto, sin intento. | «En tránsito» |
 | `ARRIVED AT BRT-fermopoint` | Listo para recoger en un punto *BRT-fermopoint*. | «Listo para recoger» |
 | `COLLECTED AT BRT-fermopoint` | Recogido por ti en el *BRT-fermopoint*. | «Entregado» |

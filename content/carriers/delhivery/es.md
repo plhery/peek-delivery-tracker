@@ -31,12 +31,12 @@ El seguimiento de Delhivery combina una barra de etapas con la lista de escaneos
 | `In Transit`, `IN_TRANSIT`, `On the Way` | Viajando por la red de Delhivery (`IN_TRANSIT` como código, `On the Way` como hito de carga). | «En tránsito» |
 | `Dispatched`, `Out for Delivery` | En reparto hacia tu dirección (`Dispatched` en el escaneo de paquetería, `Out for Delivery` en la barra de progreso). | «En reparto» |
 | `Delivered` | Entregado (en un flujo de devolución significa entregado de vuelta al vendedor). | «Entregado» (o «Devuelto al remitente») |
-| `Undelivered` | No entregado y de regreso al vendedor; en carga, Delhivery renombra así el paso `On the Way` conservando su fecha original, por lo que no fecha un intento de entrega. | «Incidencia» |
+| `Undelivered` | No entregado y de regreso al vendedor; en carga, Delhivery renombra así el paso `On the Way` conservando su fecha original, por lo que no fecha un intento de entrega. | «Requiere atención» |
 | `REACHED_SEL_CITY` | Un envío en devolución ha llegado a la ciudad del vendedor. | «En tránsito» |
 | `RTO`, `DELIVERED_SELLER` | *Return to Origin*: el paquete devuelto llegó de vuelta al comercio. | «Devuelto al remitente» |
 | `DTO` | Una devolución enviada por el comprador llegó al vendedor. | «Devuelto al remitente» |
-| `LOST` | Delhivery ha dado el envío por perdido. | «Incidencia» |
-| `CANCELLED`, `Canceled` | El envío o la recogida de devolución se canceló. | «Incidencia» |
+| `LOST` | Delhivery ha dado el envío por perdido. | «Requiere atención» |
+| `CANCELLED`, `Canceled` | El envío o la recogida de devolución se canceló. | «Requiere atención» |
 
 Más detalles sobre cada fase en [qué significan los estados de seguimiento](guide:tracking-statuses).
 

@@ -32,7 +32,7 @@ GLS Poland muestra descripciones en polaco en su web polaca y descripciones en i
 | Llegada a un GLS Point o taquilla, que GLS marca como entregado | Esperando recogida en un GLS Point o taquilla 24/7. | «Listo para recoger» |
 | `The parcel has been delivered.`, `Paczka została doręczona`, `Handing over the parcel to the recipient at the GLS ParcelShop.` | Entregado a ti, a una persona autorizada o a un vecino, o recogido en un GLS Point. | «Entregado» |
 | `Paczka niedoreczona - odmowa przyjecia przez Odbiorce` | El destinatario rechazó el paquete. | «Intento de entrega» |
-| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Rechazado y retenido en la delegación de reparto. | «Incidencia» |
+| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Rechazado y retenido en la delegación de reparto. | «Requiere atención» |
 
 El día de reparto, [Live Tracking de GLS Poland](https://gls-group.com/PL/en/live-tracking/) envía un correo con un enlace que ajusta la hora prevista a un margen de 15 minutos y muestra al mensajero en el mapa cuando faltan 20 paradas o menos. La barra de progreso de GLS marca como entregado un paquete dejado en un GLS Point o taquilla mientras te espera; Peek muestra ese paso como «Listo para recoger» y como «Entregado» una vez que lo recoges.
 

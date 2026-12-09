@@ -37,7 +37,7 @@ La web de OnTrac está solo en inglés. Estos son los estados y avisos de demora
 | `Delivery Pending` | El conductor intentó entregarlo sin dejarlo (por seguridad o firma); OnTrac volverá a intentarlo. | «Intento de entrega» |
 | `Business closed. Please provide hours` | Negocio cerrado; OnTrac reintenta hasta 3 veces y solicita tu horario comercial. | «Intento de entrega» |
 | `Incomplete address. Please contact us` | Dirección incompleta al repartir; facilita los datos o puede devolverse. | «Intento de entrega» |
-| `Details needed. Please contact us` | Paquete retenido a la espera de detalles de dirección o acceso. | «Incidencia» |
+| `Details needed. Please contact us` | Paquete retenido a la espera de detalles de dirección o acceso. | «Requiere atención» |
 | `Order has been transferred to another carrier` | Entregado a otro transportista cuyo nombre OnTrac no indica (aunque el titular en `ontrac.com` diga *Delivered*). | «En tránsito» |
 | `Delivery Delay`, `Delayed. Delivery date updated`, `Delayed by road closure`, `Delayed. Could not reach delivery area` | Retraso operativo, carretera cortada o zona inaccesible, con nueva fecha de entrega. | «En tránsito» |
 | `Weather delay. Delivery date updated`, `Weather delay. See service alerts` | Demora meteorológica en la red de OnTrac. | «En tránsito» |

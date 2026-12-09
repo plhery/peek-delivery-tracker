@@ -35,9 +35,9 @@ El rastreador de J&T maneja estos estados, aproximadamente en este orden:
 | `派件中` | En reparto: un mensajero lo lleva en su ruta. | «En reparto» |
 | `已代收` | Recibido en tu nombre por un tercero, como un punto de recogida (`代收点`): acude a retirarlo. | «Listo para recoger» |
 | `已签收` | Firmado / entregado: recibido por ti o en tu nombre, con la hora (`签收时间`) y, si existe, foto (`查看签收图片`). | «Entregado» |
-| `已拒收` | Rechazado por el destinatario. | «Incidencia» |
+| `已拒收` | Rechazado por el destinatario. | «Requiere atención» |
 | `已退回` | Devuelto al remitente, con hora de devolución (`退回时间`). | «Devuelto al remitente» |
-| `已取消` | Envío cancelado. | «Incidencia» |
+| `已取消` | Envío cancelado. | «Requiere atención» |
 
 Cuando surge un contratiempo, el buscador de J&T puede mostrar además un aviso de incidencia logística con la explicación de J&T. Peek muestra estos textos chinos en cuanto introduces los cuatro últimos dígitos del teléfono; hasta entonces, muestra lo que informan los servicios de seguimiento.
 

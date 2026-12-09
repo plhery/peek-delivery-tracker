@@ -40,11 +40,11 @@ Speedaf registra sus escaneos en inglés, si no en chino y, a veces, también en
 | `Loaded at`, `Departed for`, `Arrive at Distribution`, `Arrived at Site` | En tránsito | En ruta entre los centros de clasificación de Speedaf y la base que te reparte. |
 | `scanned for delivery` | En reparto | Un mensajero lo lleva en su ruta de entrega. |
 | `Issue Parcel Reason【Rescheduled delivery】` | Intento de entrega | Entrega aplazada al día indicado entre corchetes justo detrás. |
-| `Issue Parcel Reason【Receiver Rejected Parcel】` | Incidencia | El destinatario rechazó el paquete. |
+| `Issue Parcel Reason【Receiver Rejected Parcel】` | Requiere atención | El destinatario rechazó el paquete. |
 | `Issue Parcel Reason【Delayed payment of tax by customer】` | En aduanas | El mensajero regresó con el paquete porque los impuestos seguían sin pagarse. |
 | `Please come to collect with the Pick-Up Code` | Listo para recoger | Espera en el punto de Speedaf nombrado antes; acude con tu código de recogida. |
 | `Parcel delivered 【Collected】`, `【Parcel delivered】` | Entregado | Entregado en mano o recogido; la línea puede indicar el punto de recogida. |
-| `Transported to the warehouse，【Return Overdue】` | Incidencia | Regresa hacia el almacén de Speedaf. |
+| `Transported to the warehouse，【Return Overdue】` | Requiere atención | Regresa hacia el almacén de Speedaf. |
 | `Warehouse received` | Devuelto al remitente | El paquete devuelto ha vuelto a entrar en el almacén de Speedaf. |
 
 Un `In Transit` escueto puede ocultar una retención interna: su código corresponde a un paquete apartado para recuento de inventario. `Products not for personal use` y `Clearance Exception` indican una consulta o incidencia en aduanas; `Long Time Tax No Paid,Email To Sender`, que los impuestos llevan tiempo sin abonarse y Speedaf está escribiendo al remitente. En chino verás sobre todo `进行处理，订单已操作入库` («Admitido por el transportista»), `清关中` («En aduanas»), `已做派件扫描` («En reparto») y `包裹【已签收】` («Entregado»).

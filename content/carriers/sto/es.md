@@ -39,7 +39,7 @@ Cada escaneo del seguimiento de STO incluye un tipo en chino, una hora en hora d
 | `客户签收` | «Entregado» | Entregado | Alguien firmó la recepción. STO también registra esto cuando firma una estación o taquilla. |
 | `签收` | «Entregado» | Entregado | Firmado. |
 
-Otros tipos de escaneo mantienen en Peek el texto en chino de STO. Un tipo que indique devolución (`退回` o `退件`) aparece como `Return to the sender started` («Incidencia»). Los escaneos de entrega posteriores corresponden al viaje de vuelta: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` y `Returned to the sender`.
+Otros tipos de escaneo mantienen en Peek el texto en chino de STO. Un tipo que indique devolución (`退回` o `退件`) aparece como `Return to the sender started` («Requiere atención»). Los escaneos de entrega posteriores corresponden al viaje de vuelta: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` y `Returned to the sender`.
 
 **¿Enviado a un transitario?** Entonces `签收` significa que el almacén del transitario firmó la recepción y el tramo de STO terminó. A partir de ahí toma el relevo el número del transitario.
 

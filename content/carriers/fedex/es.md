@@ -35,10 +35,10 @@ Peek lee los escaneos de FedEx en inglés, tal como los escribe FedEx, y encima 
 | `Delivery exception`, `Customer not available or business closed` | Intento de entrega | La entrega no se pudo hacer. |
 | `Ready for pickup` | Listo para recoger | Te espera en un punto de recogida. |
 | `Delivered` | Entregado | Está entregado. |
-| `Shipment exception` | Incidencia | FedEx informa de un problema con el envío. |
+| `Shipment exception` | Requiere atención | FedEx informa de un problema con el envío. |
 | `Returning to shipper` | Devuelto al remitente | Vuelve al remitente. |
 
-Cuando FedEx marca un paquete como retrasado, Peek muestra «Incidencia», salvo si el último escaneo es `Package received after FedEx cutoff`: FedEx lo recibió después de la hora de corte del día y sale el siguiente día hábil.
+Cuando FedEx marca un paquete como retrasado, Peek muestra «Requiere atención», salvo si el último escaneo es `Package received after FedEx cutoff`: FedEx lo recibió después de la hora de corte del día y sale el siguiente día hábil.
 
 ## Entrega fallida de FedEx y puntos de recogida
 

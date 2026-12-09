@@ -35,7 +35,7 @@ El seguimiento de Blue Dart muestra el estado actual del envío y debajo sus esc
 | `Delivery Scheduled For Next Working Day` | En la oficina de reparto, pero pasada la hora de corte del día: saldrá en la ruta del siguiente día laborable. | «En tránsito» |
 | `Shipment Out For Delivery` | En ruta de reparto. | «En reparto» |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | No entregado por rechazo del destinatario (*Cnee*, *consignee*) o porque no se facilitó o fue incorrecto el documento de identidad o el código de un solo uso (*OTP*). | «Intento de entrega» |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | La entrega lleva retraso; el segundo texto atribuye la causa a factores ajenos a Blue Dart. | «Incidencia» |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | La entrega lleva retraso; el segundo texto atribuye la causa a factores ajenos a Blue Dart. | «Requiere atención» |
 | `Shipment Delivered` | Entregado. | «Entregado» |
 | `Shipment Returned Back To Shipper` | El envío ha vuelto al remitente. Blue Dart lo pone como estado del envío al completarse la devolución. | «Devuelto al remitente» |
 
@@ -65,7 +65,7 @@ Para un reembolso o un envío nuevo, habla con la tienda: ella contrató a Blue 
 
 **Parado en `Pickup Employee Is Out To P/U Shipment`.** Blue Dart todavía no ha recogido el envío del remitente. Pregunta a la tienda cuándo lo entregará.
 
-**`Delivery Delayed` o `Delay Caused Beyond Control`.** Peek muestra «Incidencia». Si no se mueve después, contacta con la tienda.
+**`Delivery Delayed` o `Delay Caused Beyond Control`.** Peek muestra «Requiere atención». Si no se mueve después, contacta con la tienda.
 
 **Días sin actualizaciones.** Cuando un envío en camino lleva cuatro días sin un nuevo escaneo, Peek lo señala con el día de ese escaneo: «Sin novedades desde el lun 12 oct». Mira [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 

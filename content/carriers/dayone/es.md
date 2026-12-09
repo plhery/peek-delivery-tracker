@@ -37,7 +37,7 @@ El rastreador de DayOne asigna un estado general a cada paquete, en inglés y ch
 | `Out for Delivery` (派送途中) | En reparto. | «En reparto» |
 | `Undelivered` (投递失败) | Falló un intento de entrega. | «Intento de entrega» |
 | `Delivered` (成功签收) | Entregado. | «Entregado» |
-| `Alert` (可能异常) | Puede haber una incidencia. | «Incidencia» |
+| `Alert` (可能异常) | Puede haber una incidencia. | «Requiere atención» |
 | `Expired` (运输过久) | En chino, «en tránsito demasiado tiempo»: lleva mucho tiempo en camino. | el estado del escaneo más reciente |
 
 Peek se guía por el escaneo más reciente que entiende. Solo recurre al estado general de DayOne cuando no reconoce ninguno de los escaneos.

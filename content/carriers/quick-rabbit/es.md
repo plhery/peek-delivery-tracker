@@ -35,14 +35,14 @@ La página de seguimiento de Quick Rabbit se abre en español (también está en
 | `Entrega Citibox Iniciada` | `Citibox Delivery Initiated`: En reparto | El repartidor lo lleva a un casillero Citibox. |
 | `Depositado en Citibox` | `Deposited in Citibox`: Listo para recoger | Está en el casillero, esperándote. |
 | `Retirado de Citibox` | `Retrieved from Citibox`: Entregado | Lo has recogido del casillero. |
-| `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Incidencia | Se ha agotado el tiempo que podía estar en el casillero. |
+| `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Requiere atención | Se ha agotado el tiempo que podía estar en el casillero. |
 | `En Camino a Punto de Recogida`, luego `En Punto de Recogida` o `Listo para Recoger` | `En Route to Pickup Store` (En tránsito), luego `At Pickup Store` o `Ready for Pickup`: Listo para recoger | Va hacia un punto de recogida y luego te espera allí. |
 | `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Recipient Absent`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Intento de entrega | No había nadie, al repartidor no le dio tiempo o pasó fuera del horario de servicio. |
 | `Dirección Incorrecta`, `Dirección Incompleta`, `Destinatario Desconocido` | `Incorrect Address`, `Incomplete Address`, `Unknown Recipient`: Intento de entrega | El repartidor no ha podido entregarlo en esa dirección: corrígela (te lo explicamos más abajo). |
 | `Entrega Rechazada` | `Delivery Rejected`: Intento de entrega | Han rechazado el paquete en la puerta. |
-| `Potencialmente perdido` | `Under investigation`: Incidencia | Quick Rabbit está comprobando dónde está el paquete. Puede que siga en camino. |
-| `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Incidencia | Se da por perdido, o no está donde debería estar. |
-| `Incidencia logística` | `Logistics incident`: Incidencia | Un problema en la entrega. La descripción de Quick Rabbit dice: «Puede solicitar el reembolso; nuestro equipo está revisando su caso.» |
+| `Potencialmente perdido` | `Under investigation`: Requiere atención | Quick Rabbit está comprobando dónde está el paquete. Puede que siga en camino. |
+| `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Requiere atención | Se da por perdido, o no está donde debería estar. |
+| `Incidencia logística` | `Logistics incident`: Requiere atención | Un problema en la entrega. La descripción de Quick Rabbit dice: «Puede solicitar el reembolso; nuestro equipo está revisando su caso.» |
 | `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`, `Returned to Sender`: Devuelto al remitente | Se prepara la devolución a la tienda, por ejemplo tras agotar los intentos de entrega previstos, y luego vuelve allí. |
 
 Algunas líneas solo dejan constancia de algo, y Peek las muestra sin cambiar el estado del paquete: `Cliente Solicitó Cambio de Dirección`, `No Se Pudo Contactar al Cliente`, `Almacén - Esperando Gestión de Cliente` (espera en el almacén a que atención al cliente resuelva una incidencia) o `Primer Intento de Entrega desde Almacén`, que dice que se ha programado un intento, pero no cómo ha ido.
@@ -99,7 +99,7 @@ Pulsa `Actualizar datos de entrega` en la página de seguimiento y escribe tu em
 
 ### ¿Qué significa «Potencialmente perdido» o «Depositado en Citibox» en Quick Rabbit?
 
-«Potencialmente perdido» (`Under investigation` en Peek, con el estado Incidencia) indica que Quick Rabbit está investigando dónde está el paquete y que «puede estar en tránsito o en proceso de entrega»; si después aparece `Paquete perdido`, pide a la tienda el reembolso o un nuevo envío. `Depositado en Citibox` (Listo para recoger) significa que el paquete ya te espera en el casillero Citibox.
+«Potencialmente perdido» (`Under investigation` en Peek, con el estado «Requiere atención») indica que Quick Rabbit está investigando dónde está el paquete y que «puede estar en tránsito o en proceso de entrega»; si después aparece `Paquete perdido`, pide a la tienda el reembolso o un nuevo envío. `Depositado en Citibox` (Listo para recoger) significa que el paquete ya te espera en el casillero Citibox.
 
 ### ¿Cuál es el correo y el horario de atención al cliente de Quick Rabbit?
 

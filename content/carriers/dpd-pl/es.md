@@ -36,7 +36,7 @@ En cualquier idioma distinto del polaco, Peek lee la versión en inglés del loc
 | `Parcel dispatched to be collected by pickup point` | De camino al punto de recogida o taquilla que lo guardará. |
 | `Parcel collected by pickup point` | Recibido en la tienda DPD Pickup: ya puedes pasar a recogerlo («Listo para recoger»). |
 | `The Parcel has been placed in the DPD Pickup Station` | Depositado en una taquilla automática DPD Pickup («Listo para recoger», igual que `To be collected personally`). |
-| `Waiting for pickup timeout` | Venció el plazo de recogida («Incidencia») y el paquete vuelve al remitente. |
+| `Waiting for pickup timeout` | Venció el plazo de recogida («Requiere atención») y el paquete vuelve al remitente. |
 | `Parcel return` | Devolución al remitente bajo un número nuevo («Devuelto al remitente»). |
 | `Parcel delivered` | Entregado («Entregado»). |
 

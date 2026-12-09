@@ -68,7 +68,7 @@ El propio portal advierte que sus estados generales se asignan de forma automát
 | `Out for delivery` | El paquete va en el vehículo de reparto del mensajero local. | «En reparto» |
 | `Abnormal delivery` | El reparto no pudo completarse; el motivo concreto suele figurar aparte entre paréntesis angulares, como `<Incorrect address.>`. | «Intento de entrega» |
 | `The recipient is unknown` | En un reparto de DHL en Alemania no se localizó al destinatario en la dirección indicada; el paquete inicia la vuelta. | «Intento de entrega» |
-| `Shipment will be returned to origin-Bad address` | DHL devuelve el envío por dirección incorrecta: está de regreso, todavía no en manos del remitente. Contacta con el vendedor. | «Incidencia» |
+| `Shipment will be returned to origin-Bad address` | DHL devuelve el envío por dirección incorrecta: está de regreso, todavía no en manos del remitente. Contacta con el vendedor. | «Requiere atención» |
 | `Delivered by post man`, `This parcel has been delivered` | El servicio postal o la mensajería local ha entregado el paquete. | «Entregado», una vez que el estado general de Shouwu marca también `Delivered` |
 | `Shipment sent directly from parcel center to business customer` | DHL ha entregado el envío directamente desde su centro de paquetería a un cliente empresarial; si venía de una devolución previa, indica que el retorno llegó al remitente. | «Entregado», o «Devuelto al remitente» tras una devolución |
 
@@ -81,8 +81,8 @@ Cuando [iMile](carrier:imile) realiza la entrega en Italia, el historial de Shou
 | `【ROM 10】Shipment out for delivery.` | En ruta de reparto con iMile. | «En reparto» |
 | `<User not at home>`, `【ROM 10】 Back To DS.` | El repartidor no encontró a nadie en casa y el paquete ha vuelto a la estación de entrega. | «Intento de entrega» |
 | `【ROM 10】Parcel shipped to【Milan Transit Center】.` | Tras dos intentos fallidos, la estación devuelve el envío al centro de tránsito de iMile. | «En tránsito» |
-| `Back to Sender for reason: wrong recipient address or address related problem` | Tras los intentos sin éxito, iMile devuelve el paquete (aquí por un problema con la dirección, aunque puede figurar otro motivo tras los dos puntos): va de vuelta, aún no está con el remitente. Contacta con la tienda. | «Incidencia» |
-| `【Milan Transit Center】Order Closed.` | iMile cierra la orden de entrega sin haber podido entregar; avisa al vendedor. | «Incidencia» |
+| `Back to Sender for reason: wrong recipient address or address related problem` | Tras los intentos sin éxito, iMile devuelve el paquete (aquí por un problema con la dirección, aunque puede figurar otro motivo tras los dos puntos): va de vuelta, aún no está con el remitente. Contacta con la tienda. | «Requiere atención» |
+| `【Milan Transit Center】Order Closed.` | iMile cierra la orden de entrega sin haber podido entregar; avisa al vendedor. | «Requiere atención» |
 
 **Cuando reparte DPD.** En las líneas donde entrega [DPD](carrier:dpd-de), el historial prosigue con los mensajes en inglés de DPD terminados en punto: `In transit.`, luego `At parcel delivery centre.` —la delegación de reparto de DPD, antes de salir a calle y también tras un intento fallido («En tránsito»)— y `Out for delivery.` («En reparto»). `Unfortunately we have not been able to deliver your parcel. Consignee address not correct.` señala un intento fallido por dirección errónea en el que la caja regresa a la delegación de DPD, no todavía al remitente («Intento de entrega»).
 

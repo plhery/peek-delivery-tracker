@@ -45,7 +45,7 @@ Las líneas de seguimiento de Stone3PL están en inglés, con fecha y hora pero 
 
 Las líneas del país de destino pueden usar otras palabras. Peek detecta expresiones habituales como entrega o aduana. Una línea que Peek no reconozca permanece en el historial y el estado queda en el último paso comprendido.
 
-**Estado general.** El rastreador de Stone3PL asigna también un estado global a cada envío. Cuando ese estado indica listo para recoger, entregado o incidencia, Peek muestra «Listo para recoger», «Entregado» o «Incidencia» incluso antes de que una línea concreta lo diga.
+**Estado general.** El rastreador de Stone3PL asigna también un estado global a cada envío. Cuando ese estado indica listo para recoger, entregado o incidencia, Peek muestra «Listo para recoger», «Entregado» o «Requiere atención» incluso antes de que una línea concreta lo diga.
 
 **Horas.** Stone3PL ofrece horas sin zona horaria. Peek fecha las líneas del inicio del trayecto en la hora de China (UTC+8), y las del país de destino y `International shipment release - Import` en la hora de ese país (en una sola de sus zonas si tiene varias), y las muestra en la zona horaria de tu dispositivo («Horas en tu zona horaria:»).
 
@@ -69,7 +69,7 @@ Stone3PL trabaja para las empresas que envían con él y no ofrece páginas de a
 
 **Días sin actualizaciones.** Cuando un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» lleva cuatro días sin nuevas líneas, Peek muestra la fecha del último escaneo («Sin novedades desde el …») y señala «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», junto al enlace «Pide ayuda a Stone3PL» hacia su página de contacto. Consulta [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) y [seguir paquetes desde China](guide:tracking-from-china).
 
-**«Incidencia».** Stone3PL registró un problema. Lee la línea más reciente y pregunta al vendedor cómo proceder.
+**«Requiere atención».** Stone3PL registró un problema. Lee la línea más reciente y pregunta al vendedor cómo proceder.
 
 **Entregado, pero no está.** Revisa los alrededores de tu domicilio y pregunta a los vecinos; luego avisa al vendedor. Consulta [entregado pero no recibido](guide:delivered-not-received).
 

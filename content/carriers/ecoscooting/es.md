@@ -57,7 +57,7 @@ Ecoscooting habla de más de 8000 puntos de recogida, además de taquillas. Cuan
 
 ## Paquete de Ecoscooting que no llega, perdido o robado
 
-Ecoscooting dice que solo se encarga del reparto local. Si faltan artículos o no son los que pediste, para devoluciones y para reembolsos, habla con la tienda o la plataforma donde compraste. Si el seguimiento lleva días sin moverse, mira [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating). Con la línea `Your shipment has an operational anomaly occurred at the sorting center. Issue is being resolved, updates will follow`, Peek pasa a «Incidencia»: Ecoscooting dice que está resolviendo un problema en el centro de clasificación y que dará novedades.
+Ecoscooting dice que solo se encarga del reparto local. Si faltan artículos o no son los que pediste, para devoluciones y para reembolsos, habla con la tienda o la plataforma donde compraste. Si el seguimiento lleva días sin moverse, mira [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating). Con la línea `Your shipment has an operational anomaly occurred at the sorting center. Issue is being resolved, updates will follow`, Peek pasa a «Requiere atención»: Ecoscooting dice que está resolviendo un problema en el centro de clasificación y que dará novedades.
 
 **Entregado, pero no lo tienes.** Busca el correo de entrega de Ecoscooting, «¡Bien! Hemos entregado tu paquete», con el número en el asunto, y pulsa «No recibido». También puedes escribir al chat de atención al cliente o mandar su formulario, que Ecoscooting responde en un plazo de 10 días hábiles. Más en [paquete entregado pero no recibido](guide:delivered-not-received).
 

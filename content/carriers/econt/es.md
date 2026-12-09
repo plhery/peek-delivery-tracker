@@ -31,13 +31,13 @@ Otros transportistas usan también 13 dígitos —entre ellos DPD France, Ukrpos
 | `Failed delivery` | No se pudo entregar (motivo entre paréntesis) y volvió a la oficina indicada. | «Intento de entrega» |
 | `Delivered` | Entregado o recogido (seguido del nombre de quien lo recibió si Econt lo registra). | «Entregado» |
 | `Delivery return` | El envío regresa al remitente. | «Devuelto al remitente» |
-| `Shipment destruction` | Envío marcado para destrucción; contacta enseguida con la tienda o con Econt. | «Incidencia» |
+| `Shipment destruction` | Envío marcado para destrucción; contacta enseguida con la tienda o con Econt. | «Requiere atención» |
 | `Information` | Nota informativa sin cambio de etapa. | *(nota sin etapa)* |
 | `Return receipt: Delivered` | Seguimiento del acuse de recibo firmado que vuelve al remitente; no añade pasos a tu paquete. | *(acuse, sin etapa)* |
 
 Ten en cuenta `Submitted to courier`: antes de cualquier oficina, ruta troncal, reexpedición o intento de entrega significa recogida en origen; después, reparto de última milla.
 
-El rastreador de Econt devuelve además un **resumen en búlgaro** con el que Peek fija la etapa cuando resulta concluyente: `Очаква предаване към Еконт` y `Подготвена в eEcont` («Etiqueta creada»), `Приета в Еконт` y `Приета в офис` («Admitido por el transportista»), `Пътува по линия` («En tránsito»), `В офис` y `Пристигнала в офис` («Listo para recoger» en cuanto Econt indica qué oficina custodia el paquete), `Доставена` («Entregado»), `Върната` y `Върната и доставена към подател` («Devuelto al remitente»), y `Връща се към подател`, `Анулирана след изпращане` y `Анулирана преди изпращане` («Incidencia»). Si el resumen dice `В куриер` (con mensajero), manda el último escaneo.
+El rastreador de Econt devuelve además un **resumen en búlgaro** con el que Peek fija la etapa cuando resulta concluyente: `Очаква предаване към Еконт` y `Подготвена в eEcont` («Etiqueta creada»), `Приета в Еконт` y `Приета в офис` («Admitido por el transportista»), `Пътува по линия` («En tránsito»), `В офис` y `Пристигнала в офис` («Listo para recoger» en cuanto Econt indica qué oficina custodia el paquete), `Доставена` («Entregado»), `Върната` y `Върната и доставена към подател` («Devuelto al remitente»), y `Връща се към подател`, `Анулирана след изпращане` y `Анулирана преди изпращане` («Requiere atención»). Si el resumen dice `В куриер` (con mensajero), manda el último escaneo.
 
 ## Entrega a domicilio, oficinas Econt y taquillas Econtomat
 

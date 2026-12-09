@@ -41,13 +41,13 @@ Peek lee el seguimiento de GOFO en francés, así que los escaneos aparecen en f
 
 Las dos primeras líneas suelen confundir: hasta que aparece `Arrivé au site de prise en charge` o el escaneo del centro de clasificación, GOFO no tiene el paquete, y Peek lo muestra como «Etiqueta creada». La entrega aparece en el historial solo como `Livré`, en cualquier idioma, con el estado «Entregado»: GOFO puede añadir más texto, incluso datos del destinatario, y Peek lo deja fuera.
 
-El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `Alerte` (alerta) es un problema que GOFO ha detectado, y Peek lo muestra como «Incidencia»; por sí sola no significa que haya habido un intento de entrega. `Retourné` (devuelto) es un paquete que vuelve al remitente, y Peek lo muestra como «Devuelto al remitente».
+El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `Alerte` (alerta) es un problema que GOFO ha detectado, y Peek lo muestra como «Requiere atención»; por sí sola no significa que haya habido un intento de entrega. `Retourné` (devuelto) es un paquete que vuelve al remitente, y Peek lo muestra como «Devuelto al remitente».
 
 ## Paquete de GOFO con retraso, sin entregar, perdido o dañado
 
 **No se mueve.** Peek sigue consultando a GOFO. Si pasan cuatro días sin escaneos nuevos antes de que el paquete salga a reparto, su página en Peek lo indica y enlaza con la página de ayuda de GOFO France («Pide ayuda a GOFO France»). Si solo figura `Votre colis est en cours de préparation par l'expéditeur` o `Expédition en transit vers GOFO`, la página dice en cambio, desde el día siguiente, «El remitente aún no lo ha entregado a GOFO France.» Mira también [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating).
 
-**Intento de entrega fallido.** Tras `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek muestra «Intento de entrega»; si GOFO da otro motivo después de `motif :` (motivo), el estado es «Incidencia». Lo que pasa después lo decide GOFO; mira qué comprobar en [qué hacer tras un intento de entrega fallido](guide:missed-delivery).
+**Intento de entrega fallido.** Tras `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek muestra «Intento de entrega»; si GOFO da otro motivo después de `motif :` (motivo), el estado es «Requiere atención». Lo que pasa después lo decide GOFO; mira qué comprobar en [qué hacer tras un intento de entrega fallido](guide:missed-delivery).
 
 **Con retraso.** Según las normas de consumo de la UE, la tienda tiene que entregarte el pedido en un plazo de 30 días, salvo que hayáis acordado otro. Si no lo hace, comunícaselo y dale un plazo adicional razonable; si tampoco lo cumple, puedes cancelar el pedido y recuperar tu dinero.
 

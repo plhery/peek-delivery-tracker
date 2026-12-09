@@ -6,6 +6,8 @@ import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.time.Duration
+import java.time.Instant
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.asin
@@ -151,7 +153,7 @@ enum class DistancePreference(val code: String, private val unit: DistanceUnit?)
  * A parcel's scans as a journey: its stops, the legs between them and what is left to go.
  * It follows the same rules as the web map (`src/components/map/route.ts`).
  */
-class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: RoutePlace? = null) {
+class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: RoutePlace? = null, movedOnAt: Instant? = null) {
     enum class Scale { None, Point, City, Local, Region, World }
     enum class Mode { Journey, Now }
 
@@ -171,6 +173,13 @@ class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: R
      * doesn't put it at a facility there.
      */
     val latestLocated: Boolean
+
+    /**
+     * When newer scans with no place have likely taken the parcel on from its last stop, so the way left measured from
+     * there no longer holds: at once after a customs scan, a day after one that moves it on (in transit, out for
+     * delivery…). Labels, notices and information received leave it there. Null while no such scan follows the stop.
+     */
+    val movedOnAt: Instant? = movedOnAt
 
     /** Where the parcel is headed, until it gets there; where a delivery with no place happened, its country included. */
     val destination: RoutePlace?
@@ -260,12 +269,23 @@ class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: R
         },
         deliveries = journal.newestFirst.takeWhile { it.stage == TrackingStage.Delivered }.size,
         destination = destination,
+        movedOnAt = journal.movedOnAt,
     )
 
     /** A generated track's places are left out: the route ends where the parcel really was last. */
     private class Journal(events: List<TrackingEvent>) {
         val newestFirst: List<TrackingEvent> = GeneratedTrack.without(events).sortedWith(eventOrderComparator)
+
+        val movedOnAt: Instant? = newestFirst.takeWhile { it.place == null }.mapNotNull { event ->
+            movesOnAfter(event.stage)?.let { after ->
+                // A scan whose time can't be read may be of any age.
+                DateParser.date(event.occurredAt)?.plus(after) ?: Instant.MIN
+            }
+        }.minOrNull()
     }
+
+    /** How far is left at `time`, measured from the last stop: unknown once newer scans have likely taken the parcel on. */
+    fun remainingKilometres(at: Instant): Double? = if (movedOnAt != null && at >= movedOnAt) null else remainingKilometres
 
     /** Both views only make sense when part of the journey, travelled or still to go, lies outside the close-up. */
     val hasNearView: Boolean get() = near.size < stops.size || (remainingKilometres ?: 0.0) >= NEAR_KILOMETRES
@@ -280,6 +300,14 @@ class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: R
     }
 
     companion object {
+        /** How long after a scan with no place the parcel has likely left its last stop; null for the stages that leave it there. */
+        private fun movesOnAfter(stage: TrackingStage): Duration? = when (stage) {
+            TrackingStage.Customs -> Duration.ZERO
+            TrackingStage.InTransit, TrackingStage.OutForDelivery, TrackingStage.ReadyForPickup, TrackingStage.FailedAttempt,
+            TrackingStage.Exception -> Duration.ofDays(1)
+            TrackingStage.Pending, TrackingStage.Registered, TrackingStage.Accepted, TrackingStage.Delivered, TrackingStage.Returned -> null
+        }
+
         /** Places closer than this to the current one belong to the close-up. */
         const val NEAR_KILOMETRES = 400.0
 

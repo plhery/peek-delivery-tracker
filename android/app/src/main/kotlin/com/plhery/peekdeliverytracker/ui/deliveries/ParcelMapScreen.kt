@@ -87,6 +87,7 @@ import com.plhery.peekdeliverytracker.ui.theme.materialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.monospacedDigit
 import com.plhery.peekdeliverytracker.ui.theme.rememberMaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import java.time.Instant
 import kotlin.math.max
 
 /**
@@ -214,7 +215,7 @@ internal fun ParcelMapScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        MapSummary(route, stage, large)
+                        MapSummary(route, stage, large, time)
                         // With every place close by there is only one view: no buttons.
                         if (route.hasNearView) {
                             val fill = colors.label.copy(alpha = colors.label.alpha * 0.06f)
@@ -301,7 +302,7 @@ private fun mapLabel(route: ParcelRoute, localizer: Localizer): String {
  * countries, in caption figures, one under the other where they don't fit on a line.
  */
 @Composable
-private fun MapSummary(route: ParcelRoute, stage: TrackingStage?, large: Boolean) {
+private fun MapSummary(route: ParcelRoute, stage: TrackingStage?, large: Boolean, time: Instant) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val origin = route.origin ?: return
@@ -341,9 +342,10 @@ private fun MapSummary(route: ParcelRoute, stage: TrackingStage?, large: Boolean
                     val distance = distanceLabel(route.kilometres)
                     add(if (finished) distance else localizer.text("map.soFar", mapOf("distance" to distance)))
                 }
-                // How far it has to go only while its newest scan is at the last stop: from an older one, it reads short.
-                val remaining = route.remainingKilometres
-                if (!finished && route.latestLocated && remaining != null) {
+                // Measured from the last stop: newer scans with no place are mostly a stop or two in the same country, so it
+                // holds until a customs scan, or one a day old that moves the parcel on, says it has likely gone further.
+                val remaining = route.remainingKilometres(time)
+                if (!finished && remaining != null) {
                     add(localizer.text(if (estimate) "map.toGoAbout" else "map.toGo", mapOf("distance" to distanceLabel(remaining))))
                 }
                 if (route.countries.size > 1) add(localizer.text("map.countries.many", mapOf("count" to route.countries.size)))

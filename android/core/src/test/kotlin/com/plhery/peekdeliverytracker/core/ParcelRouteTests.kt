@@ -138,6 +138,33 @@ class ParcelRouteTests {
         assertEquals(listOf("Bern", "Zürich"), sameSecond.stops.map { it.place.name })
     }
 
+    /**
+     * Scans with no place a few hours old are mostly a stop or two on in the same country, so the way left from the last
+     * stop holds a day after one that moves the parcel on, and until a customs scan; labels, notices and information
+     * received leave it there, and a scan placed again measures it from there (route.test.ts tells the web map the same).
+     */
+    @Test
+    fun theWayLeftHoldsUntilScansWithNoPlaceHaveLikelyTakenTheParcelOn() {
+        val start = Instant.parse("2026-09-28T00:00:00Z")
+        fun hours(count: Long): Instant = start.plusSeconds(count * 3_600)
+        fun event(hour: Long, stage: TrackingStage = TrackingStage.InTransit, place: EventPlace? = null): TrackingEvent =
+            event(stage, hours(hour).toString(), place)
+        val kyoto = EventPlace(latitude = 35.01, longitude = 135.77, precision = EventPlacePrecision.City, country = "JP", name = "Kyoto")
+        val leipzig = EventPlace(latitude = 51.34, longitude = 12.37, precision = EventPlacePrecision.City, country = "DE", name = "Leipzig")
+        fun route(vararg events: TrackingEvent) = ParcelRoute(events.toList(), switzerland) { it }
+        val moving = route(event(0, place = kyoto), event(2), event(6))
+        assertEquals(hours(26), moving.movedOnAt)
+        assertEquals(moving.remainingKilometres, moving.remainingKilometres(hours(25)))
+        assertNull(moving.remainingKilometres(hours(26)))
+        assertEquals(hours(6), route(event(0, place = kyoto), event(2), event(6, TrackingStage.Customs)).movedOnAt)
+        val announced = route(event(0, place = kyoto), event(2, TrackingStage.Registered), event(3, TrackingStage.Pending))
+        assertNull(announced.movedOnAt)
+        assertNotNull(announced.remainingKilometres(hours(400)))
+        val placedAgain = route(event(0, place = kyoto), event(2), event(40, place = leipzig))
+        assertNull(placedAgain.movedOnAt)
+        assertNotNull(placedAgain.remainingKilometres(hours(400)))
+    }
+
     @Test
     fun aDeliveryNoScanPlacesIsInTheDestinationCountry() {
         val hub = zurich.copy(site = "Zürich-Mülligen")

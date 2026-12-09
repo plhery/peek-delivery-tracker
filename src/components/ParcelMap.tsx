@@ -8,7 +8,7 @@ import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents, Stage } from '../types';
 import { Icon } from './Icon';
 import { countryLabel, useWorld } from './map/geography';
-import { countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, routeFromEvents, type MapMode, type Route } from './map/route';
+import { countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, remainingKmAt, routeFromEvents, type MapMode, type Route } from './map/route';
 import { pipMood } from './map/Pip';
 import { WorldMap, type PipPlacing, type Rect } from './map/WorldMap';
 
@@ -147,7 +147,7 @@ export function CardRoute({ route }: { route: Route | null }) {
   </span>;
 }
 
-function RouteSummary({ route, stage }: { route: Route; stage?: Stage }) {
+function RouteSummary({ route, stage, time }: { route: Route; stage?: Stage; time: Date }) {
   const { t, languageTag, distanceUnit } = useI18n();
   const origin = route.origin;
   const current = route.current;
@@ -159,9 +159,9 @@ function RouteSummary({ route, stage }: { route: Route; stage?: Stage }) {
   // A delivery no scan places was in the destination country, which the route keeps; with none, the last stop is only where the parcel was last seen.
   // A town the map only estimates says so: "Usually delivered near Lyon, about 120 km to go".
   const estimate = Boolean(route.destination?.estimate);
-  // The way left is measured from the last stop, so it is said only while the newest scan is there too: a newer scan
-  // with no place may have taken the parcel far from it.
-  const left = !finished && route.latestLocated ? route.remainingKm : undefined;
+  // The way left is measured from the last stop: newer scans with no place are mostly a stop or two in the same country,
+  // so it holds until a customs scan, or one a day old that moves the parcel on, says it has likely gone further.
+  const left = finished ? undefined : remainingKmAt(route, time);
   const endLabel = delivered && (route.latestLocated || route.destination) ? t('map.delivered')
     : estimate ? t('map.usually') : route.destination ? t('map.to') : route.latestLocated ? t('map.now') : t('map.lastSeen');
   const single = route.stops.length === 1 && !route.destination;
@@ -236,7 +236,7 @@ export function ParcelMapSheet({ route, stage, brand, onClose }: {
       <Icon name="close" />
     </button>
     <div className="parcel-map__bar" ref={bar}>
-      <RouteSummary route={route} stage={stage} />
+      <RouteSummary route={route} stage={stage} time={time} />
       {/* With every place close by there is only one view: no buttons, even once the map is moved. */}
       {hasNearView(route) && <div className="parcel-map__views" role="group" aria-label={t('map.view')}>
         <button type="button" aria-pressed={mode === 'journey' && !free} onClick={() => change('journey')}>

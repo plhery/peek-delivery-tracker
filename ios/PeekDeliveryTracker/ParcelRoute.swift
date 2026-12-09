@@ -122,6 +122,10 @@ struct ParcelRoute: Sendable {
     /// its scan was placed: a later delivery scan with no place doesn't make it unknown, and one for a whole country
     /// doesn't put it at a facility there.
     let latestLocated: Bool
+    /// When newer scans with no place have likely taken the parcel on from its last stop, so the way left measured from
+    /// there no longer holds: at once after a customs scan, a day after one that moves it on (in transit, out for
+    /// delivery…). Labels, notices and information received leave it there. Nil while no such scan follows the stop.
+    let movedOnAt: Date?
     /// Where the parcel is headed, until it gets there; where a delivery with no place happened, its country included.
     let destination: RoutePlace?
     let remainingKilometres: Double?
@@ -136,7 +140,7 @@ struct ParcelRoute: Sendable {
     var current: Stop? { stops.last }
 
     /// Places oldest first; nil for a scan without one. `deliveries` counts the newest scans that are deliveries.
-    init(places: [RoutePlace?], deliveries: Int = 0, destination: RoutePlace? = nil) {
+    init(places: [RoutePlace?], deliveries: Int = 0, destination: RoutePlace? = nil, movedOnAt: Date? = nil) {
         var stops: [Stop] = []
         for case let place? in places {
             if let last = stops.last {
@@ -179,6 +183,7 @@ struct ParcelRoute: Sendable {
         self.stops = stops
         self.legs = legs
         latestLocated = located
+        self.movedOnAt = movedOnAt
         self.destination = remaining
         if let current = stops.last, let remaining {
             remainingKilometres = current.place.point.kilometres(to: remaining.point)
@@ -200,12 +205,35 @@ struct ParcelRoute: Sendable {
     init(events: [TrackingEvent], destination: RoutePlace? = nil, countryName: (String) -> String) {
         // A generated track's places are left out: the route ends where the parcel really was last.
         let newestFirst = GeneratedTrack.without(events).sorted(by: Parcel.eventPrecedes)
+        var movedOnAt: Date?
+        for event in newestFirst {
+            guard event.place == nil else { break }
+            guard let after = Self.movesOnAfter(event.stage) else { continue }
+            // A scan whose time can't be read may be of any age.
+            let moved = DateParser.date(event.occurredAt)?.addingTimeInterval(after) ?? .distantPast
+            movedOnAt = min(movedOnAt ?? .distantFuture, moved)
+        }
         self.init(places: newestFirst.reversed().map { event in
             guard let place = event.place else { return nil }
             var located = RoutePlace(place)
             if located.isCountry { located.name = countryName(located.country) }
             return located
-        }, deliveries: newestFirst.prefix { $0.stage == .delivered }.count, destination: destination)
+        }, deliveries: newestFirst.prefix { $0.stage == .delivered }.count, destination: destination, movedOnAt: movedOnAt)
+    }
+
+    /// How long after a scan with no place the parcel has likely left its last stop; nil for the stages that leave it there.
+    private static func movesOnAfter(_ stage: TrackingStage) -> TimeInterval? {
+        switch stage {
+        case .customs: return 0
+        case .inTransit, .outForDelivery, .readyForPickup, .failedAttempt, .exception: return 86_400
+        case .pending, .registered, .accepted, .delivered, .returned: return nil
+        }
+    }
+
+    /// How far is left at `date`, measured from the last stop: unknown once newer scans have likely taken the parcel on.
+    func remainingKilometres(at date: Date) -> Double? {
+        if let movedOnAt, date >= movedOnAt { return nil }
+        return remainingKilometres
     }
 
     /// Both views only make sense when part of the journey, travelled or still to go, lies outside the close-up.

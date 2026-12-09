@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { EventPlace, Stage, TrackingEvent } from '../../types';
-import { buildRoute, countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, routeFromEvents, type Place, type Scan } from './route';
+import { buildRoute, countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, remainingKmAt, routeFromEvents, type Place, type Scan } from './route';
 
 const city = (name: string, country: string, longitude: number, latitude: number): Place => ({
   id: name, name, country, coordinate: [longitude, latitude], precision: 'city',
@@ -75,6 +75,30 @@ describe('buildRoute', () => {
     const travelling = buildRoute([scan(hub), scan()], switzerland);
     expect(travelling.latestLocated).toBe(false);
     expect(travelling.destination).toBeUndefined();
+  });
+
+  it('knows when newer scans with no place have likely taken the parcel on from its last stop', () => {
+    const switzerland = countryPlace('CH', 'Switzerland', [7.46, 46.72]);
+    const start = Date.UTC(2026, 8, 28);
+    const hours = (count: number) => start + count * 3_600_000;
+    const at = (count: number, place?: Place, stage: Stage = 'in_transit'): Scan => ({ ...scan(place, stage), at: new Date(hours(count)).toISOString() });
+    // A day after the first scan with no place that moves it on, the way left from Kyoto no longer holds.
+    const moving = buildRoute([at(0, kyoto), at(2), at(6)], switzerland);
+    expect(moving.movedOnAt).toBe(hours(26));
+    expect(remainingKmAt(moving, new Date(hours(25)))).toBe(moving.remainingKm);
+    expect(remainingKmAt(moving, new Date(hours(26)))).toBeUndefined();
+    // A customs scan says it at once: the parcel is at a border.
+    expect(buildRoute([at(0, kyoto), at(2), at(6, undefined, 'customs')], switzerland).movedOnAt).toBe(hours(6));
+    // A label, a notice or information received leaves the parcel at its stop.
+    const announced = buildRoute([at(0, kyoto), at(2, undefined, 'registered'), at(3, undefined, 'pending')], switzerland);
+    expect(announced.movedOnAt).toBeUndefined();
+    expect(remainingKmAt(announced, new Date(hours(400)))).toBe(announced.remainingKm);
+    // A scan the map places again measures the way left from there.
+    const placedAgain = buildRoute([at(0, kyoto), at(2), at(40, leipzig)], switzerland);
+    expect(placedAgain.movedOnAt).toBeUndefined();
+    expect(remainingKmAt(placedAgain, new Date(hours(400)))).toBe(placedAgain.remainingKm);
+    // A scan whose time can't be read may be of any age.
+    expect(buildRoute([at(0, kyoto), { ...scan(), at: 'soon' }], switzerland).movedOnAt).toBe(-Infinity);
   });
 
   it('draws the remaining leg until the parcel reaches its destination', () => {

@@ -24,6 +24,8 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import java.time.Duration
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -36,7 +38,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * What the opened map's summary says in each state of the journey (A-ST30), as ParcelMapView's does: the end titled
  * "Delivered" once delivered where it is known, "To" where the parcel is headed, "Now" where it was last scanned, "Last
- * seen" where its newest scan has no place; how far it has to go only while its newest scan is at its last stop; one
+ * seen" where its newest scan has no place; how far it has to go until newer scans with no place have likely taken it on
+ * from its last stop (a day after one that moves it on, at once after customs); one
  * place and nowhere to go, only that end and no figures; a journey over (delivered or returned), its length rather than
  * how far "so far", and nothing "to go"; the views only where the journey has a close-up of its own, side by side where
  * they fit and one under the other where they don't. The parcel's place pulsing until the journey is over is seen on a
@@ -50,14 +53,14 @@ class ParcelMapSummaryTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     /** The demo, `changed` in place of the demo's parcel of the same id, its map opened from `name`'s page and at rest. */
-    private fun openMap(name: String, changed: Parcel? = null, fontScale: Float = 1f) {
+    private fun openMap(name: String, changed: Parcel? = null, fontScale: Float = 1f, at: Instant = CAPTURED) {
         val parcels = DemoCards.parcels().map { if (it.id == changed?.id) changed else it }
         val source = FakeDeliveries(parcels, AuthenticationState.Demo)
         compose.waitsForMaps()
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
-                RootHost(state = AuthenticationState.Demo, source = source)
+                RootHost(state = AuthenticationState.Demo, source = source, now = { at })
             }
         }
         compose.waitForIdle()
@@ -122,8 +125,27 @@ class ParcelMapSummaryTest {
     }
 
     @Test
-    fun headedSomewhereButLastScannedNowhereSaidTheSummaryHasNothingToGo() {
+    fun headedSomewhereAndScannedNowhereSaidAnHourAgoTheWayToGoStillHolds() {
         openMap("Moon lamp", MapStates.headedUnplaced())
+        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        val figures = figures()
+        assertEquals(figures.toString(), 2, figures.size)
+        assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures[0]))
+        assertTrue(figures.toString(), Regex("\\d+ km to go").matches(figures[1]))
+    }
+
+    @Test
+    fun headedSomewhereAndMovedOnNowhereSaidForADayTheSummaryHasNothingToGo() {
+        // Opened a day after the scan an hour before the captures.
+        openMap("Moon lamp", MapStates.headedUnplaced(), at = CAPTURED.plus(Duration.ofHours(23)))
+        assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
+        val figures = figures()
+        assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures.single()))
+    }
+
+    @Test
+    fun headedSomewhereAndThroughCustomsNowhereSaidTheSummaryHasNothingToGo() {
+        openMap("Moon lamp", MapStates.headedThroughCustoms())
         assertEquals(listOf("From, Berlin, Germany", "To, Switzerland"), ends())
         val figures = figures()
         assertTrue(figures.toString(), Regex("\\d+ km so far").matches(figures.single()))

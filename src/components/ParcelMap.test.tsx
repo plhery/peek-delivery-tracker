@@ -184,15 +184,28 @@ describe('map summary', () => {
     expect(within(views).getByRole('button', { name: 'Journey' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('says no distance left once newer scans have no place, since the parcel has moved on from its last stop', () => {
+  it('says how far is left from the last stop until newer scans with no place have likely taken the parcel on', () => {
     const switzerland = countryPlace('CH', 'Switzerland', [7.46, 46.72]);
-    // Departed and arrived at a linehaul office after Tokyo, neither scan placed.
-    const route = buildRoute([scan(tokyo), scan(city('Osaka', 'JP', 135.5, 34.69)), scan(), scan()], switzerland);
-    expect(route.remainingKm).toBeGreaterThan(9000);
-    sheet(route, 'in_transit');
-    expect(screen.getByText('To').nextElementSibling).toHaveTextContent('Switzerland');
-    expect(screen.getByText(/ so far$/)).toBeInTheDocument();
-    expect(screen.queryByText(/to go/)).not.toBeInTheDocument();
+    const osaka = city('Osaka', 'JP', 135.5, 34.69);
+    const ago = (hours: number, stage: Stage = 'in_transit'): Scan => ({ ...scan(undefined, stage), at: new Date(Date.now() - hours * 3_600_000).toISOString() });
+    const toGo = (newer: Scan[]) => {
+      const { unmount } = sheet(buildRoute([scan(tokyo), scan(osaka), ...newer], switzerland), 'in_transit');
+      // Where it is going and how far it has come stay either way.
+      expect(screen.getByText('To').nextElementSibling).toHaveTextContent('Switzerland');
+      expect(screen.getByText(/ so far$/)).toBeInTheDocument();
+      const said = screen.queryByText(/ to go$/) !== null;
+      unmount();
+      return said;
+    };
+    // A few hours of scans with no place are mostly a stop or two on in the same country: the way left still holds.
+    expect(toGo([ago(5), ago(2)])).toBe(true);
+    // A day after one that moves the parcel on, or at once after customs, it has likely gone much further.
+    expect(toGo([ago(30), ago(2)])).toBe(false);
+    expect(toGo([ago(1, 'customs')])).toBe(false);
+    // A label, a notice or information received leaves it where it was.
+    expect(toGo([ago(72, 'registered'), ago(48, 'pending')])).toBe(true);
+    // Placed again, it is measured from there.
+    expect(toGo([ago(30), { ...scan(city('Leipzig', 'DE', 12.37, 51.34)), at: new Date().toISOString() }])).toBe(true);
   });
 
   it('names a facility in full, where the card names its town', () => {

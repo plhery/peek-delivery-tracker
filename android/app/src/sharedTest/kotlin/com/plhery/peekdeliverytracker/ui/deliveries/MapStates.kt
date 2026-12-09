@@ -22,10 +22,16 @@ object MapStates {
     }
 
     /**
-     * Moon lamp headed for Switzerland and scanned again an hour before the captures, nowhere said: to there and how far
-     * it has come, but not how far it has to go, since where it is now isn't known.
+     * Moon lamp headed for Switzerland and scanned again an hour before the captures, nowhere said: to there, how far it
+     * has come and how far it has to go from its last stop, which a scan an hour old with no place has likely not left far.
      */
     fun headedUnplaced(): Parcel = headed().scanned(TrackingStage.InTransit, "Sorted for its next leg", null)
+
+    /**
+     * Moon lamp headed for Switzerland and through customs an hour before the captures, nowhere said: to there and how far
+     * it has come, but not how far it has to go, since it has likely left its last stop for a border.
+     */
+    fun headedThroughCustoms(): Parcel = headed().scanned(TrackingStage.Customs, "Customs clearance", null)
 
     /** Kind of Blue scanned again an hour before the captures, nowhere said: last seen where it last was. */
     fun unplaced(): Parcel = DemoCards.parcel("Kind of Blue").scanned(TrackingStage.InTransit, "Sorted for its next leg", null)

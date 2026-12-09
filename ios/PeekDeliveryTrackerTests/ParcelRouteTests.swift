@@ -113,9 +113,9 @@ final class ParcelRouteTests: XCTestCase {
         XCTAssertNil(ParcelRoute(places: [bern], destination: city("Bern centre", "CH", 7.451, 46.949)).destination)
     }
 
-    /// The summary says how far the parcel has to go only while its newest scan is at the last stop: from an older
-    /// one it would read short. It still says where the parcel is going and how far it has come.
-    @MainActor func testTheSummaryGivesTheWayToGoOnlyFromWhereTheParcelIsNow() throws {
+    /// The summary says how far the parcel has to go, measured from the last stop, until newer scans with no place have
+    /// likely taken it on from there. It still says where the parcel is going and how far it has come.
+    @MainActor func testTheSummaryGivesTheWayToGoUntilTheParcelHasLikelyMovedOn() throws {
         let suite = "map-figures-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -125,15 +125,43 @@ final class ParcelRouteTests: XCTestCase {
         localizer.language = .en
         let tokyo = city("Tokyo", "JP", 139.69, 35.69)
         let osaka = city("Osaka", "JP", 135.5, 34.69)
+        let now = Date()
         let placed = ParcelRoute(places: [tokyo, osaka], destination: switzerland)
-        let figures = ParcelMapScreen.figures(placed, finished: false, localizer: localizer)
+        let figures = ParcelMapScreen.figures(placed, finished: false, at: now, localizer: localizer)
         XCTAssertEqual(figures.count, 2, "\(figures)")
         XCTAssertTrue(figures[0].hasSuffix(" km so far"), "\(figures)")
         XCTAssertTrue(figures[1].hasSuffix(" km to go"), "\(figures)")
-        // Newer scans with no place: still to Switzerland and as far so far, but how far to go is unknown.
-        let unplaced = ParcelRoute(places: [tokyo, osaka, nil, nil], destination: switzerland)
+        // Newer scans with no place: still to Switzerland and as far so far, and how far to go until it has likely moved on.
+        let unplaced = ParcelRoute(places: [tokyo, osaka, nil, nil], destination: switzerland, movedOnAt: now.addingTimeInterval(3_600))
         XCTAssertEqual(unplaced.destination, switzerland)
-        XCTAssertEqual(ParcelMapScreen.figures(unplaced, finished: false, localizer: localizer), [figures[0]])
+        XCTAssertEqual(ParcelMapScreen.figures(unplaced, finished: false, at: now, localizer: localizer), figures)
+        XCTAssertEqual(ParcelMapScreen.figures(unplaced, finished: false, at: now.addingTimeInterval(3_600), localizer: localizer), [figures[0]])
+    }
+
+    /// Scans with no place a few hours old are mostly a stop or two on in the same country, so the way left from the last
+    /// stop holds a day after one that moves the parcel on, and until a customs scan; labels, notices and information
+    /// received leave it there, and a scan placed again measures it from there (route.test.ts tells the web map the same).
+    func testTheWayLeftHoldsUntilScansWithNoPlaceHaveLikelyTakenTheParcelOn() {
+        let start = DateParser.date("2026-09-28T00:00:00Z")!
+        func event(_ hour: Int, _ stage: TrackingStage = .inTransit, _ place: EventPlace? = nil) -> TrackingEvent {
+            TrackingEvent(id: UUID(), packageID: UUID(), stage: stage, description: "Scan", location: nil,
+                          occurredAt: ISO8601DateFormatter().string(from: start.addingTimeInterval(Double(hour) * 3_600)), place: place)
+        }
+        let kyoto = EventPlace(latitude: 35.01, longitude: 135.77, precision: .city, country: "JP", name: "Kyoto")
+        let leipzig = EventPlace(latitude: 51.34, longitude: 12.37, precision: .city, country: "DE", name: "Leipzig")
+        func route(_ events: [TrackingEvent]) -> ParcelRoute { ParcelRoute(events: events, destination: switzerland, countryName: { $0 }) }
+        let hours = { (count: Double) in start.addingTimeInterval(count * 3_600) }
+        let moving = route([event(0, .inTransit, kyoto), event(2), event(6)])
+        XCTAssertEqual(moving.movedOnAt, hours(26))
+        XCTAssertEqual(moving.remainingKilometres(at: hours(25)), moving.remainingKilometres)
+        XCTAssertNil(moving.remainingKilometres(at: hours(26)))
+        XCTAssertEqual(route([event(0, .inTransit, kyoto), event(2), event(6, .customs)]).movedOnAt, hours(6))
+        let announced = route([event(0, .inTransit, kyoto), event(2, .registered), event(3, .pending)])
+        XCTAssertNil(announced.movedOnAt)
+        XCTAssertNotNil(announced.remainingKilometres(at: hours(400)))
+        let placedAgain = route([event(0, .inTransit, kyoto), event(2), event(40, .inTransit, leipzig)])
+        XCTAssertNil(placedAgain.movedOnAt)
+        XCTAssertNotNil(placedAgain.remainingKilometres(at: hours(400)))
     }
 
     func testAParcelHeadsForTheTownItIsAddressedToBeforeItsCountry() throws {

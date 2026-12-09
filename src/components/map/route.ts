@@ -57,6 +57,12 @@ export interface Route {
    * put it at a facility there.
    */
   latestLocated: boolean;
+  /**
+   * When newer scans with no place have likely taken the parcel on from its last stop, so the way left measured from
+   * there no longer holds: at once after a customs scan, a day after one that moves it on (in transit, out for
+   * delivery…). Labels, notices and information received leave it there. Unset while no such scan follows the stop.
+   */
+  movedOnAt?: number;
   /** Where the parcel is headed, until it gets there; where a delivery with no place happened, its country included. */
   destination?: Place;
   remainingKm?: number;
@@ -102,6 +108,24 @@ function newestPlaced(scans: readonly Scan[], last?: Stop): boolean {
   let start = scans.length - 1;
   while (start > 0 && scans[start].stage === 'delivered' && scans[start - 1].stage === 'delivered') start -= 1;
   return scans.slice(Math.max(start, 0)).some((scan) => scan.place && (scan.stage !== 'delivered' || scan.place.id === last?.place.id));
+}
+
+const DAY_MS = 86_400_000;
+/** How long after a scan with no place the parcel has likely left its last stop; the stages missing leave it there. */
+const MOVES_ON_AFTER: Partial<Record<Stage, number>> = {
+  customs: 0, in_transit: DAY_MS, out_for_delivery: DAY_MS, ready_for_pickup: DAY_MS, failed_attempt: DAY_MS, exception: DAY_MS,
+};
+
+function movedOnAt(scans: readonly Scan[]): number | undefined {
+  let moved: number | undefined;
+  for (let index = scans.length - 1; index >= 0 && !scans[index].place; index -= 1) {
+    const after = MOVES_ON_AFTER[scans[index].stage];
+    if (after === undefined) continue;
+    // A scan whose time can't be read may be of any age.
+    const at = Date.parse(scans[index].at);
+    moved = Math.min(moved ?? Infinity, Number.isNaN(at) ? -Infinity : at + after);
+  }
+  return moved;
 }
 
 export function buildRoute(scans: readonly Scan[], destination?: Place): Route {
@@ -151,6 +175,7 @@ export function buildRoute(scans: readonly Scan[], destination?: Place): Route {
     origin: stops[0],
     current,
     latestLocated,
+    movedOnAt: movedOnAt(scans),
     destination: remaining,
     remainingKm: current && remaining ? distanceKm(current.place.coordinate, remaining.coordinate) : undefined,
     km: legs.reduce((sum, leg) => sum + leg.km, 0),
@@ -177,6 +202,11 @@ export function routeFromEvents(events: readonly TrackingEvent[], destination?: 
       return { at: event.occurredAt, description: event.description, stage: event.stage, place };
     });
   return buildRoute(scans, destination);
+}
+
+/** How far is left at `time`, measured from the last stop: unknown once newer scans have likely taken the parcel on. */
+export function remainingKmAt(route: Route, time: Date): number | undefined {
+  return route.movedOnAt !== undefined && time.getTime() >= route.movedOnAt ? undefined : route.remainingKm;
 }
 
 /** Both views only make sense when part of the journey, travelled or still to go, lies outside the close-up. */

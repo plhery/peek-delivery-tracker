@@ -261,11 +261,11 @@ struct ParcelMapScreen: View {
     }
 
     private func figures(finished: Bool) -> some View {
-        ForEach(Self.figures(route, finished: finished, localizer: localizer), id: \.self) { Text($0) }
+        ForEach(Self.figures(route, finished: finished, at: time, localizer: localizer), id: \.self) { Text($0) }
     }
 
     /// How far the parcel has come, how far it has to go, and through how many countries.
-    static func figures(_ route: ParcelRoute, finished: Bool, localizer: Localizer) -> [String] {
+    static func figures(_ route: ParcelRoute, finished: Bool, at time: Date, localizer: Localizer) -> [String] {
         func kilometres(_ value: Double) -> String {
             ParcelRoute.formattedKilometres(value, locale: localizer.language.locale, unit: localizer.distanceUnit)
         }
@@ -274,8 +274,9 @@ struct ParcelMapScreen: View {
             let distance = kilometres(route.kilometres)
             figures.append(finished ? distance : localizer.text("map.soFar", ["distance": distance]))
         }
-        // How far it has to go only while its newest scan is at the last stop: from an older one, it reads short.
-        if !finished, route.latestLocated, let remaining = route.remainingKilometres {
+        // Measured from the last stop: newer scans with no place are mostly a stop or two in the same country, so it holds
+        // until a customs scan, or one a day old that moves the parcel on, says it has likely gone further.
+        if !finished, let remaining = route.remainingKilometres(at: time) {
             figures.append(localizer.text(route.destination?.estimate != nil ? "map.toGoAbout" : "map.toGo", ["distance": kilometres(remaining)]))
         }
         if route.countries.count > 1 {

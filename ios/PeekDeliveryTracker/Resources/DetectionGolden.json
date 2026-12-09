@@ -108677,6 +108677,14 @@
     ]
   },
   {
+    "input": "JDAP99999999901",
+    "carrier": "jd-logistics",
+    "confidence": "high",
+    "candidates": [
+      "jd-logistics"
+    ]
+  },
+  {
     "input": "JDF002579935",
     "carrier": "unknown",
     "confidence": "low",

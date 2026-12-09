@@ -590,7 +590,8 @@ Key server modules:
     When no number was read, the one number in that carrier's shape that stands without a
     label is taken, unless a phone number's line holds it. The parcel is named after the
     shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop",
-    `inboundEmail/shopName.ts`), without its legal form, or left unnamed: a carrier's
+    `inboundEmail/shopName.ts`), without its legal form, or by its web address without "www." when the email names it
+    so ("Your shipment from www.example-shop.com"), unless it is the carrier's own; or left unnamed: a carrier's
     mailbox name says nothing of the parcel. An email eBay passes on to a member's eBay
     address ("eBay - <member>", from its members' domain) is named after the seller it says
     the parcel comes from, else "eBay": the member's name is never the shop's.

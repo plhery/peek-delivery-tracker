@@ -79,6 +79,17 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Die Zustellung von Paketen erfolgt werktags.')).toBe('');
   });
 
+  it('reads a shop the text names by its web address, as it writes it', () => {
+    const notice = (from: string) => `Your shipment is on the way 401234567890\nHi, Alex\nYour shipment from ${from} is on the way.\nEstimated delivery date`;
+    expect(shopNamedIn('Your shipment is on the way 401234567890', notice('www.ExampleShop.com'), ['FedEx'])).toBe('ExampleShop.com');
+    expect(shopNamedIn('On its way', notice('example-shop.co.uk'), ['FedEx'])).toBe('example-shop.co.uk');
+    expect(shopNamedIn('On its way', 'Thanks!\nYour order from www.example-shop.de.', ['DHL'])).toBe('example-shop.de');
+    // The carrier's own site is no shop, its name written as one word too.
+    expect(shopNamedIn('On its way', notice('www.fedex.com'), ['FedEx'])).toBe('');
+    expect(shopNamedIn('On its way', notice('www.examplemail.com'), ['Example Mail'])).toBe('');
+    expect(shopNamedIn('On its way', notice('www.'), ['FedEx'])).toBe('');
+  });
+
   it('never takes the carrier\'s own name for a shop', () => {
     expect(shopNamedIn('Your Example Express shipment is on its way', '', ['Example Express'])).toBe('');
     expect(shopNamedIn('Ihre neue Example Express Sendung', '', ['Example Express'])).toBe('');

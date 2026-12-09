@@ -8397,6 +8397,7 @@ data class NotificationPreferences(
     val showPeekAi: Boolean? = null,
     val clock: NotificationPreferencesClock? = null,
     val distance: NotificationPreferencesDistance? = null,
+    val advanced: Map<String, Boolean>? = null,
 )
 
 @Serializable

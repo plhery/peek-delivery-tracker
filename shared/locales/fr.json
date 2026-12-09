@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Point sur les colis mis à jour",
   "settings.markNewUpdatesHint": "Un point apparaît sur un colis qui a bougé depuis la dernière fois que tu l’as ouvert.",
   "settings.peekAiHint": "Quand Peek a un indice solide, il te dit quand il pense que le colis arrivera.",
+  "settings.advanced": "Avancé",
+  "settings.advancedLead": "Des détails en plus pour qui les veut. Chacun reste désactivé tant que tu ne l’actives pas.",
   "settings.preferences": "Préférences",
   "settings.accountData": "Compte et données",
   "settings.demoData": "Démo et données",

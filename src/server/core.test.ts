@@ -984,11 +984,11 @@ describe('input validation', () => {
   it('reads the delivery email as a switch, and keeps the stored choice when it is left out', () => {
     const saved = { enabledStages: ['delivered'], quietHoursStart: null, quietHoursEnd: null, timezone: 'Europe/Zurich' };
     // What released apps send: the four fields they know.
-    expect(notificationPreferences(saved)).toEqual({ ...saved, emailOnDelivery: null, markNewUpdates: null, clock: null, distance: null, showPeekAi: null });
+    expect(notificationPreferences(saved)).toEqual({ ...saved, emailOnDelivery: null, markNewUpdates: null, clock: null, distance: null, showPeekAi: null, advanced: null });
     expect(notificationPreferences({ ...saved, emailOnDelivery: null, emailAvailable: true })).toMatchObject({ ...saved, emailOnDelivery: null });
     expect(notificationPreferences({ ...saved, emailOnDelivery: true })).toMatchObject({ ...saved, emailOnDelivery: true });
     expect(notificationPreferences({ ...saved, emailOnDelivery: false })).toMatchObject({ ...saved, emailOnDelivery: false });
-    expect(notificationPreferences({ ...saved, markNewUpdates: false })).toEqual({ ...saved, emailOnDelivery: null, markNewUpdates: false, clock: null, distance: null, showPeekAi: null });
+    expect(notificationPreferences({ ...saved, markNewUpdates: false })).toEqual({ ...saved, emailOnDelivery: null, markNewUpdates: false, clock: null, distance: null, showPeekAi: null, advanced: null });
     expect(notificationPreferences({ ...saved, showPeekAi: false })).toMatchObject({ markNewUpdates: null, showPeekAi: false });
     for (const showPeekAi of ['off', 0, {}]) {
       expect(() => notificationPreferences({ ...saved, showPeekAi })).toThrow('Peek AI must be true or false');
@@ -1000,7 +1000,7 @@ describe('input validation', () => {
     const row = { enabled_stages: ['delivered'], quiet_hours_start: '22:00:00', quiet_hours_end: '07:30:00', timezone: 'Europe/Paris' };
     expect(notificationPreferencesResponse({ ...row, email_on_delivery: true, email_enabled_at: '2026-10-03T08:00:00Z' }, true)).toEqual({
       enabledStages: ['delivered'], quietHoursStart: '22:00', quietHoursEnd: '07:30', timezone: 'Europe/Paris',
-      emailOnDelivery: true, emailAvailable: true, markNewUpdates: true, showPeekAi: true,
+      emailOnDelivery: true, emailAvailable: true, markNewUpdates: true, showPeekAi: true, advanced: {},
     });
     expect(notificationPreferencesResponse({ ...row, show_peek_ai: false }, true)).toMatchObject({ showPeekAi: false });
     expect(notificationPreferencesResponse({ ...row, mark_new_updates: false }, true)).toMatchObject({ markNewUpdates: false });

@@ -12,6 +12,7 @@ declare
     'friends_activity', 'friends_snapshot', 'keep_parcels_apart', 'mark_owned_package_seen', 'merge_suggested_parcel',
     'missing_migrations', 'owned_delivery_emails', 'owned_package_share',
     'record_account_opened', 'remove_package_email_note', 'rename_owned_package', 'set_owned_notification_preferences', 'patch_owned_notification_preferences',
+    'set_owned_advanced_switch',
     'set_owned_package_archived', 'set_owned_package_email_muted',
     'set_owned_package_notifications_muted', 'set_owned_package_provider_postcode', 'set_package_note',
     'share_owned_package', 'stop_owned_package_share', 'undo_parcel_merge'
@@ -100,6 +101,35 @@ begin
   perform public.delete_owned_archived_package(parcel.id);
   if exists (select 1 from public.packages where id = parcel.id) then
     raise exception 'The owner could not delete the archived parcel';
+  end if;
+
+  -- An advanced switch: on, then off, for the signed-in account only.
+  set local role anon;
+  begin
+    perform public.set_owned_advanced_switch('someSwitch', true);
+    raise exception 'set_owned_advanced_switch ran without a sign-in';
+  exception when insufficient_privilege then null;
+  end;
+  set local role authenticated;
+  if public.set_owned_advanced_switch('someSwitch', true) <> array['someSwitch'] then
+    raise exception 'The account could not switch an advanced switch on';
+  end if;
+  if public.set_owned_advanced_switch('someSwitch', true) <> array['someSwitch'] then
+    raise exception 'Switching an advanced switch on twice did not keep it on';
+  end if;
+  if (select count(*) from public.advanced_switches) <> 1 then
+    raise exception 'Switching an advanced switch on twice kept two';
+  end if;
+  begin
+    perform public.set_owned_advanced_switch('Not a name', true);
+    raise exception 'set_owned_advanced_switch took a name it should refuse';
+  exception when invalid_parameter_value then null;
+  end;
+  if public.set_owned_advanced_switch('someSwitch', false) <> '{}'::text[] then
+    raise exception 'The account could not switch an advanced switch off';
+  end if;
+  if exists (select 1 from public.advanced_switches) then
+    raise exception 'Switching an advanced switch off left its row';
   end if;
 end;
 $$;

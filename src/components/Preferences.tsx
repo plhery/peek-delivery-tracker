@@ -5,19 +5,20 @@ import type { ApiAuth } from '../lib/apiClient';
 import { useMarkNewUpdatesChoice } from '../lib/newUpdate';
 import { useShowPeekAiChoice } from '../lib/peekAi';
 import { clockPreference, distancePreference, weightPreference } from '../lib/units';
+import { AdvancedSettings } from './AdvancedSettings';
 import { PeekAiSparkle } from './PeekAiParts';
 
 /**
  * The reader’s preferences: appearance, time format, distance and weight units, the new-update mark and Peek AI, kept in
- * this browser. With `apiAuth`, the mark's and Peek AI's choices follow the account to its other devices; with `language`,
- * the language too.
+ * this browser, then the advanced switches once there are any. With `apiAuth`, the mark's, Peek AI's and the advanced
+ * switches' choices follow the account to its other devices; with `language`, the language too.
  */
 export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: ApiAuth; language?: boolean }) {
   const { t, clock, setClock, distance, setDistance, weight, setWeight, automatic } = useI18n();
   const [appearance, setAppearance] = useAppearance();
   const [markNewUpdates, setMarkNewUpdates] = useMarkNewUpdatesChoice(apiAuth);
   const [showPeekAi, setShowPeekAi] = useShowPeekAiChoice(apiAuth);
-  return <section className="settings-group" aria-labelledby="settings-preferences"><h3 className="settings-group__title" id="settings-preferences">{t('settings.preferences')}</h3>
+  return <><section className="settings-group" aria-labelledby="settings-preferences"><h3 className="settings-group__title" id="settings-preferences">{t('settings.preferences')}</h3>
     <div className="settings-box"><fieldset className="settings-appearance"><legend>{t('native.appearance.title')}</legend>
       <div>{(['system', 'light', 'dark'] as Appearance[]).map((option) => <button type="button" key={option} aria-pressed={appearance === option} onClick={() => { setAppearance(option); trackAction('appearance-change'); }}><span className={`settings-mini-screen settings-mini-screen--${option}`} aria-hidden="true"><i /><i /></span>{t(`native.appearance.${option}`)}</button>)}</div>
     </fieldset>
@@ -57,5 +58,6 @@ export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: Ap
         <span className="settings-switch" aria-hidden="true" />
       </button>
     </div>
-  </section>;
+  </section>
+  <AdvancedSettings apiAuth={apiAuth} /></>;
 }

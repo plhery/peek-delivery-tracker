@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Punkt bei aktualisierten Paketen",
   "settings.markNewUpdatesHint": "Ein Punkt erscheint bei einem Paket, bei dem sich seit dem letzten Öffnen etwas getan hat.",
   "settings.peekAiHint": "Wenn Peek einen starken Hinweis hat, sagt es dir, wann ein Paket wohl kommt.",
+  "settings.advanced": "Erweitert",
+  "settings.advancedLead": "Zusätzliche Details für alle, die sie möchten. Jedes bleibt aus, bis du es einschaltest.",
   "settings.preferences": "Präferenzen",
   "settings.accountData": "Konto & Daten",
   "settings.demoData": "Demo & Daten",

@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Крапка на оновлених посилках",
   "settings.markNewUpdatesHint": "Крапка позначає посилку, у якої є нове оновлення відтоді, як ви востаннє її відкривали.",
   "settings.peekAiHint": "Коли Peek має вагомі підстави, він підказує, коли, імовірно, прибуде посилка.",
+  "settings.advanced": "Додатково",
+  "settings.advancedLead": "Додаткові подробиці для тих, кому вони потрібні. Кожна лишається вимкненою, доки ви її не ввімкнете.",
   "settings.preferences": "Параметри",
   "settings.accountData": "Акаунт і дані",
   "settings.demoData": "Демо і дані",

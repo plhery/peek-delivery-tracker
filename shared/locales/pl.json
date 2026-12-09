@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Kropka przy zaktualizowanych przesyłkach",
   "settings.markNewUpdatesHint": "Kropka pojawia się przy przesyłce, w której coś się zmieniło od ostatniego otwarcia.",
   "settings.peekAiHint": "Gdy Peek ma mocną wskazówkę, podaje, kiedy jego zdaniem przyjdzie przesyłka.",
+  "settings.advanced": "Zaawansowane",
+  "settings.advancedLead": "Dodatkowe szczegóły dla chętnych. Każdy pozostaje wyłączony, dopóki go nie włączysz.",
   "settings.preferences": "Preferencje",
   "settings.accountData": "Konto i dane",
   "settings.demoData": "Demo i dane",

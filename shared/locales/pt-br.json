@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Ponto nas encomendas atualizadas",
   "settings.markNewUpdatesHint": "Aparece um ponto em uma encomenda com novidades desde a última vez que você a abriu.",
   "settings.peekAiHint": "Quando tem uma pista forte, o Peek diz quando acha que a encomenda vai chegar.",
+  "settings.advanced": "Avançado",
+  "settings.advancedLead": "Detalhes extras para quem quiser. Cada um fica desligado até você ligar.",
   "settings.preferences": "Preferências",
   "settings.accountData": "Conta e dados",
   "settings.demoData": "Demonstração e dados",

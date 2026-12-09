@@ -44,6 +44,8 @@ elsewhere, run `:app:testDebugUnitTest` instead of `:app:verifyRoborazziDebug` a
 - **Database changes** are new, append-only migrations, with assertions in
   `supabase/tests/assertions.sql`.
 - **API changes** start in `contracts/openapi.json`; regenerate the types from it.
+- **A tweak a few readers want** (one more detail on a card, say) goes in Settings > Preferences >
+  Advanced as a switch, off until switched on: see [docs/ADVANCED.md](docs/ADVANCED.md).
 - **Carriers** live in [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper):
   fix an adapter or [add a carrier](https://github.com/plhery/universal-parcel-scraper/blob/main/CONTRIBUTING.md)
   there. The app [adopts its releases](docs/SCRAPER.md) by itself, and the maintainers write

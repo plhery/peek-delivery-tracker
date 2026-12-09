@@ -125138,6 +125138,17 @@
                       "mi"
                     ],
                     "description": "How the account's emails write a distance: in kilometres or miles, as its app shows distances. Sent and kept as clock is."
+                  },
+                  "advanced": {
+                    "type": "object",
+                    "maxProperties": 32,
+                    "propertyNames": {
+                      "pattern": "^[a-z][a-zA-Z0-9]{1,39}$"
+                    },
+                    "additionalProperties": {
+                      "type": "boolean"
+                    },
+                    "description": "The advanced switches (Settings > Preferences > Advanced, docs/ADVANCED.md), by name, each off until the account switches it on. A response names every switch this server offers (shared/advanced-switches.json); a request names those to switch, and the others stay."
                   }
                 }
               }
@@ -134880,6 +134891,17 @@
               "mi"
             ],
             "description": "How the account's emails write a distance: in kilometres or miles, as its app shows distances. Sent and kept as clock is."
+          },
+          "advanced": {
+            "type": "object",
+            "maxProperties": 32,
+            "propertyNames": {
+              "pattern": "^[a-z][a-zA-Z0-9]{1,39}$"
+            },
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "description": "The advanced switches (Settings > Preferences > Advanced, docs/ADVANCED.md), by name, each off until the account switches it on. A response names every switch this server offers (shared/advanced-switches.json); a request names those to switch, and the others stay."
           }
         }
       },

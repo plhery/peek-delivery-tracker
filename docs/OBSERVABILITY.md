@@ -1519,6 +1519,8 @@ the Supabase stack's network to reach the database.
   counted when read: lookups of the last 30 days opened again on a later day (by anyone holding
   the link), accounts that kept a lookup made before them, and devices with alerts on links,
   following one parcel or several. They stand in for an id on guests who don't send one.
+- `metrics.advanced_switches`, counted when read: accounts with each advanced switch on, and
+  when the first switched it on ([ADVANCED.md](ADVANCED.md)).
 - `metrics.installs_daily`, `metrics.active_installs` and `metrics.guest_cohorts`: apps and
   browsers counted by their counting id ([ANALYTICS.md](ANALYTICS.md)), each day by kind, over
   the last 1, 7 and 30 days by platform, and guests by the week they were first seen.

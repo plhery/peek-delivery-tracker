@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Punto en los paquetes actualizados",
   "settings.markNewUpdatesHint": "Aparece un punto en un paquete con novedades desde la última vez que lo abriste.",
   "settings.peekAiHint": "Cuando Peek tiene una pista clara, te dice cuándo cree que llegará el paquete.",
+  "settings.advanced": "Avanzado",
+  "settings.advancedLead": "Detalles extra para quien los quiera. Cada uno sigue desactivado hasta que lo actives.",
   "settings.preferences": "Preferencias",
   "settings.accountData": "Cuenta y datos",
   "settings.demoData": "Demo y datos",

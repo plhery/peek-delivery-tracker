@@ -106,6 +106,15 @@ export async function saveShowPeekAi(enabled: boolean, auth: ApiAuth): Promise<N
   return save({ showPeekAi: enabled }, auth);
 }
 
+/**
+ * Switches one advanced switch (docs/ADVANCED.md) on or off for the account, and nothing else: the other switches,
+ * the events and the other choices go as they were last saved.
+ */
+export async function saveAdvancedSwitch(name: string, on: boolean, auth: ApiAuth): Promise<NotificationPreferences> {
+  await loadNotificationPreferences(auth, { once: true });
+  return save({ advanced: { [name]: on } }, auth);
+}
+
 /** How the app writes a time and a distance here. */
 export interface ShownUnits {
   clock: '24' | '12';

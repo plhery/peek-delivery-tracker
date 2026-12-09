@@ -4,21 +4,24 @@ import type { NotificationPreferences } from './pushNotifications';
 import { useNotificationPreferences } from '../store/notificationPreferences';
 
 /**
- * A switch this browser keeps, on until switched off, that follows the account: what the server holds replaces this
- * browser's copy whenever it is read or saved. A choice made here that the account has not taken, made without one or
+ * A switch this browser keeps, on until switched off (or, with `initial` false, off until switched on), that follows
+ * the account: what the server holds replaces this browser's copy whenever it is read or saved. A choice made here that the account has not taken, made without one or
  * while the server could not take it, stands until it is saved, and goes to the account when its preferences are next
  * read: one made without an account goes to the account signed in to, and one an account made waits for that account,
  * so another signed in meanwhile neither takes it nor loses it.
  */
-export function accountChoice({ storageKey, unsavedKey, field, save }: {
-  /** Where this browser keeps the choice: "off", or nothing for on. */
+export function accountChoice({ storageKey, unsavedKey, field, initial = true, save }: {
+  /** Where this browser keeps the choice: "off" or "on", or nothing for `initial`. */
   storageKey: string;
   /** Set while a choice made here has not been saved to the account: whose it is ("device" without one) and what. */
   unsavedKey: string;
-  /** The choice's name in the account's preferences. */
-  field: 'markNewUpdates' | 'showPeekAi';
+  /** The choice in the account's preferences: its name, or how to read it there (undefined when they lack it). */
+  field: 'markNewUpdates' | 'showPeekAi' | ((preferences: NotificationPreferences) => boolean | undefined);
+  /** The choice before one is made: on, unless an account must switch it on. */
+  initial?: boolean;
   save: (enabled: boolean, auth: ApiAuth) => Promise<NotificationPreferences>;
 }) {
+  const stored = (preferences: NotificationPreferences) => typeof field === 'function' ? field(preferences) : preferences[field];
   const eventName = `peek-choice-change:${storageKey}`;
   // Storage that cannot be read or written leaves the choice working for as long as the page lives.
   let memory: boolean | null = null;
@@ -28,15 +31,18 @@ export function accountChoice({ storageKey, unsavedKey, field, save }: {
 
   function read(): boolean {
     if (memory !== null) return memory;
-    try { return window.localStorage.getItem(storageKey) !== 'off'; } catch { return true; }
+    try {
+      const kept = window.localStorage.getItem(storageKey);
+      return kept === null ? initial : kept !== 'off';
+    } catch { return initial; }
   }
 
   function write(enabled: boolean): void {
     if (read() === enabled) return;
     memory = enabled;
     try {
-      if (enabled) window.localStorage.removeItem(storageKey);
-      else window.localStorage.setItem(storageKey, 'off');
+      if (enabled === initial) window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey, enabled ? 'on' : 'off');
       memory = null;
     } catch {
       // Kept in memory.
@@ -81,7 +87,7 @@ export function accountChoice({ storageKey, unsavedKey, field, save }: {
 
   /** The choice as this browser has it. */
   function useValue(): boolean {
-    return useSyncExternalStore(subscribe, read, () => true);
+    return useSyncExternalStore(subscribe, read, () => initial);
   }
 
   /** The choice with its switch; with `auth`, it follows the account to its other devices. */
@@ -95,16 +101,16 @@ export function accountChoice({ storageKey, unsavedKey, field, save }: {
       void save(next, auth).then((saved) => {
         // Switched again meanwhile: that choice stands, and its own save is on its way.
         const left = unsaved();
-        if (saved[field] === next && left?.enabled === next && mine(left, auth)) setUnsaved(null);
+        if (stored(saved) === next && left?.enabled === next && mine(left, auth)) setUnsaved(null);
       }).catch(() => undefined).finally(() => { if (saving === next) saving = null; });
     }, [auth]);
     useEffect(() => {
-      const stored = preferences?.[field];
-      if (typeof stored !== 'boolean') return;
+      const held = preferences && stored(preferences);
+      if (typeof held !== 'boolean') return;
       const left = unsaved();
-      if (!left || !mine(left, auth)) return write(stored);
+      if (!left || !mine(left, auth)) return write(held);
       write(left.enabled);
-      if (stored === left.enabled) setUnsaved(null);
+      if (held === left.enabled) setUnsaved(null);
       else keep(left.enabled);
     }, [preferences, keep, auth]);
     const choose = useCallback((next: boolean) => {

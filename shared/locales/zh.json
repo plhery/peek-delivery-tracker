@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "有新动态的包裹显示圆点",
   "settings.markNewUpdatesHint": "包裹在你上次打开后有了新动态，就会显示一个圆点。",
   "settings.peekAiHint": "当 Peek 有明确线索时，会告诉你它认为包裹何时送达。",
+  "settings.advanced": "高级",
+  "settings.advancedLead": "为想看更多细节的人准备。每一项都保持关闭，直到你打开它。",
   "settings.preferences": "偏好设置",
   "settings.accountData": "账号与数据",
   "settings.demoData": "演示与数据",

@@ -37,6 +37,7 @@ export const PATCH = apiRoute(async (context) => {
     values.clock,
     values.distance,
     values.showPeekAi,
+    values.advanced,
   );
   return json(notificationPreferencesResponse(row, available));
 }, { serviceRequired: true });

@@ -5796,6 +5796,65 @@
         }
       },
       "interval": "1d"
+    },
+    {
+      "type": "row",
+      "id": 84,
+      "title": "Advanced switches",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 265,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 85,
+      "title": "Advanced switches on",
+      "description": "Accounts with each advanced switch on now (Settings > Preferences > Advanced, docs/ADVANCED.md), and when the first switched it on. Empty until a switch is declared and someone switches it on. Switching on and off are Umami's advanced-<switch>-on and -off events. From metrics.advanced_switches.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 266,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select switch as \"Switch\", accounts as \"Accounts with it on\", first_on as \"First switched on\"\nfrom metrics.advanced_switches\norder by accounts desc, switch"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
     }
   ]
 }

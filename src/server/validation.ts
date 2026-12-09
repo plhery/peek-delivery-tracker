@@ -12,6 +12,7 @@ import { readsPostcodeCountry, sentPostcodeCountry, takesAnyPostcode } from '../
 import type { CarrierId } from '../types';
 import { amazonAccountMessage } from './amazonGuide';
 import { ALERT_PRESET_STAGES, ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
+import { ADVANCED_SWITCH_NAMES } from '../lib/advancedSwitchList';
 import { isLocale, type Locale } from '../lib/locale';
 import { createECDH } from 'node:crypto';
 import { HttpError, parseUuid } from './api';
@@ -657,9 +658,12 @@ export interface NotificationPreferencesValues {
   distance: 'km' | 'mi' | null;
   /** Peek AI's own estimates on cards and pages, switched on or off. Null keeps the stored choice. */
   showPeekAi: boolean | null;
+  /** Advanced switches to switch on (true) or off (false), by name; the others stay. Null changes none. */
+  advanced: Record<string, boolean> | null;
 }
 
-export function notificationPreferences(payload: JsonObject): NotificationPreferencesValues {
+/** `switches`: the advanced switches this server offers (shared/advanced-switches.json). */
+export function notificationPreferences(payload: JsonObject, switches: readonly string[] = ADVANCED_SWITCH_NAMES): NotificationPreferencesValues {
   const rawStages = payload.enabledStages;
   let enabledStages: string[] | undefined;
   if (rawStages !== undefined) {
@@ -716,6 +720,12 @@ export function notificationPreferences(payload: JsonObject): NotificationPrefer
   // And Peek AI.
   const showPeekAi = payload.showPeekAi ?? null;
   if (showPeekAi !== null && typeof showPeekAi !== 'boolean') throw new HttpError(400, 'Peek AI must be true or false');
+  // And the advanced switches: only those this server offers.
+  const advanced = payload.advanced ?? null;
+  if (advanced !== null && (!isRecord(advanced)
+    || Object.entries(advanced).some(([name, on]) => !switches.includes(name) || typeof on !== 'boolean'))) {
+    throw new HttpError(400, 'Name advanced switches this server offers, each true or false');
+  }
   return {
     enabledStages,
     quietHoursStart: quietHoursStart as string | null,
@@ -726,11 +736,16 @@ export function notificationPreferences(payload: JsonObject): NotificationPrefer
     clock,
     distance,
     showPeekAi,
+    advanced: advanced as Record<string, boolean> | null,
   };
 }
 
-/** The preferences as stored, and whether this server can email the account at all. */
-export function notificationPreferencesResponse(row: JsonObject, emailAvailable: boolean): JsonObject {
+/**
+ * The preferences as stored, and whether this server can email the account at all. `advanced_switches`, the names the
+ * account has on, gives each switch this server offers (`switches`) as on or off.
+ */
+export function notificationPreferencesResponse(row: JsonObject, emailAvailable: boolean, switches: readonly string[] = ADVANCED_SWITCH_NAMES): JsonObject {
+  const switchedOn = Array.isArray(row.advanced_switches) ? row.advanced_switches : [];
   const shortTime = (value: unknown) => typeof value === 'string' ? value.slice(0, 5) : null;
   return {
     enabledStages: Array.isArray(row.enabled_stages) ? row.enabled_stages : [],
@@ -741,6 +756,7 @@ export function notificationPreferencesResponse(row: JsonObject, emailAvailable:
     emailAvailable,
     markNewUpdates: row.mark_new_updates !== false,
     showPeekAi: row.show_peek_ai !== false,
+    advanced: Object.fromEntries(switches.map((name) => [name, switchedOn.includes(name)])),
     // None until an app has sent them.
     ...(row.clock === '24' || row.clock === '12' ? { clock: row.clock } : {}),
     ...(row.distance === 'km' || row.distance === 'mi' ? { distance: row.distance } : {}),

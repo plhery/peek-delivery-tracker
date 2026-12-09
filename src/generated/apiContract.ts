@@ -128587,6 +128587,7 @@ export interface ApiNotificationPreferences {
   "showPeekAi"?: boolean;
   "clock"?: "24" | "12";
   "distance"?: "km" | "mi";
+  "advanced"?: Record<string, boolean>;
 }
 
 export interface ApiDeliveryEmailSwitchRequest {

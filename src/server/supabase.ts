@@ -4,6 +4,7 @@ import { CARRIER_DEFINITIONS, type ObservedCoverage } from 'universal-parcel-scr
 import type { AdapterHold, DpdSession } from 'universal-parcel-scraper/node';
 import type { ApiGiftWords, ApiNativePushTransport, ApiTwinNumbers } from '../generated/apiContract';
 import { ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
+import { ADVANCED_SWITCH_NAMES } from '../lib/advancedSwitchList';
 import type { TrackingEvent } from '../types';
 import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types';
 import type { StoredAppNotice } from './appNotices';
@@ -3922,7 +3923,7 @@ export class SupabaseUserClient extends SupabaseClient {
       limit: '1',
     });
     const result = rows(await this.request(`/rest/v1/notification_preferences?${params}`));
-    return result[0] ?? {
+    const row = result[0] ?? {
       enabled_stages: [...ALL_NOTIFICATION_STAGES],
       quiet_hours_start: null,
       quiet_hours_end: null,
@@ -3931,12 +3932,21 @@ export class SupabaseUserClient extends SupabaseClient {
       mark_new_updates: true,
       show_peek_ai: true,
     };
+    return ADVANCED_SWITCH_NAMES.length ? { ...row, advanced_switches: await this.advancedSwitches() } : row;
+  }
+
+  /** The names of the advanced switches the account has on (docs/ADVANCED.md). */
+  private async advancedSwitches(): Promise<string[]> {
+    const params = query({ select: 'switch', order: 'switch' });
+    return rows(await this.request(`/rest/v1/advanced_switches?${params}`))
+      .map((row) => row.switch).filter((name): name is string => typeof name === 'string');
   }
 
   /**
    * `emailOnDelivery` switches the delivery email, `markNewUpdates` the list's mark on a parcel with
    * news, `showPeekAi` Peek AI's own estimates, and `clock` and `distance` are how the account's app shows
-   * a time and a distance; left out or null, the stored choice stays.
+   * a time and a distance; left out or null, the stored choice stays. `advanced` switches the named advanced switches
+   * on or off and leaves the others.
    */
   async setNotificationPreferences(
     enabledStages: string[] | undefined,
@@ -3948,7 +3958,13 @@ export class SupabaseUserClient extends SupabaseClient {
     clock: '24' | '12' | null = null,
     distance: 'km' | 'mi' | null = null,
     showPeekAi: boolean | null = null,
+    advanced: Record<string, boolean> | null = null,
   ): Promise<JsonObject> {
+    let switchedOn: string[] | undefined;
+    for (const [name, on] of Object.entries(advanced ?? {})) {
+      const answer = await this.request('/rest/v1/rpc/set_owned_advanced_switch', { method: 'POST', body: { p_switch: name, p_on: on } });
+      switchedOn = Array.isArray(answer) ? answer.filter((item): item is string => typeof item === 'string') : [];
+    }
     // Every save patches the row, so it records whether the save sent a time zone (`timezone_chosen`).
     let result = await this.request('/rest/v1/rpc/patch_owned_notification_preferences', {
       method: 'POST',
@@ -3969,7 +3985,8 @@ export class SupabaseUserClient extends SupabaseClient {
     if (!isRecord(result)) {
       throw new SupabaseError('Supabase did not return notification preferences');
     }
-    return result;
+    if (!ADVANCED_SWITCH_NAMES.length) return result;
+    return { ...result, advanced_switches: switchedOn ?? await this.advancedSwitches() };
   }
 
   /** The delivery emails this account was sent: the parcel, when it still exists, what each told, and the time. */

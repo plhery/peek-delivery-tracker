@@ -8452,6 +8452,7 @@ struct NotificationPreferences: Codable, Equatable, Hashable, Sendable {
     var showPeekAi: Bool? = nil
     var clock: NotificationPreferencesClock? = nil
     var distance: NotificationPreferencesDistance? = nil
+    var advanced: [String: Bool]? = nil
 }
 
 struct DeliveryEmailSwitchRequest: Codable, Equatable, Hashable, Sendable {

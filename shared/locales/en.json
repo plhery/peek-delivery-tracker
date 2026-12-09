@@ -1017,6 +1017,8 @@
   "settings.markNewUpdates": "Dot on updated parcels",
   "settings.markNewUpdatesHint": "A dot appears on a parcel with a new update since you last opened it.",
   "settings.peekAiHint": "When Peek has a strong hint, it says when it thinks a parcel will come.",
+  "settings.advanced": "Advanced",
+  "settings.advancedLead": "Extra details for those who want them. Each stays off until you switch it on.",
   "settings.preferences": "Preferences",
   "settings.accountData": "Account & data",
   "settings.demoData": "Demo & data",

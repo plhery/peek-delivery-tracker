@@ -33208,6 +33208,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JCZ\\d{10}(?:DH|IN)$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^JCE[A-Z]{2}\\d{10}YQ$",
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://track.jcex.com/",

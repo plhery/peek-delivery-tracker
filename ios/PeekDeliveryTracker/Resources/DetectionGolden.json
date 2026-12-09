@@ -108440,6 +108440,14 @@
     ]
   },
   {
+    "input": "JCEZK9900000004YQ",
+    "carrier": "jcex",
+    "confidence": "high",
+    "candidates": [
+      "jcex"
+    ]
+  },
+  {
     "input": "JCHSG0000003334625",
     "carrier": "unknown",
     "confidence": "low",

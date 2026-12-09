@@ -37,7 +37,8 @@ import { requireRoyalBrowser, royalBrowserAllowed, usesRoyalBrowser, withRoyalBr
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
-import { recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { recordEmailDoubtfulParcel, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { firstAnswer } from './firstAnswer';
 import { takePreflightRecognition } from './preflightRecognition';
 import {
   captureOperationalError,
@@ -3794,6 +3795,18 @@ export class TrackingSyncService {
         values.carrier_data = { ...(isRecord(values.carrier_data) ? values.carrier_data : previousData),
           clock_offsets: [...offsetsShown, ...offsetRows.filter((row) => !offsetsShown.includes(row))] };
       }
+      // A parcel an email added from a doubtful code (toVerify.ts): its first answer with scans confirms it, and the
+      // write clears its mark, or shows another shipment, which goes before any of it is stored or announced.
+      const verified = firstAnswer(parcel, result, persistedEvents);
+      if (verified?.verdict === 'contradicted'
+        && await this.client.deleteContradictedParcel(String(parcel.id), String(parcel.tracking_generation))) {
+        recordEmailDoubtfulParcel('contradicted');
+        logOperationalEvent('email_doubtful_parcel_contradicted', { package_id: String(parcel.id), carrier: sourceCarrierId,
+          reason: verified.reason });
+        await audit.finish({ outcome: 'superseded' });
+        return 'superseded';
+      }
+      if (verified) values.verify_until = null;
       // The log line names the stage the parcel keeps, and why it is not the selected one: the answer
       // was set aside (an older or unproven summary, a delivery it does not dispute), or it reads as
       // an earlier stage than the saved one or the stored scans show.
@@ -3808,6 +3821,7 @@ export class TrackingSyncService {
         ...(selectedStage !== null && savedStage !== selectedStage
           ? { stage_held: preserveSummary ? 'answer_set_aside' : 'earlier_stage' } : {}),
       }));
+      if (verified?.verdict === 'confirmed') recordEmailDoubtfulParcel('confirmed');
       // A correction to the carrier detection names or asks first is expected: it is logged and is no signal.
       if (values.carrier) audit.reportRouting('carrier_auto_swapped', {
         carrier: carrierId, provider: String(values.carrier), trackingNumber: String(parcel.tracking_number ?? ''),

@@ -81,6 +81,7 @@ interface PrometheusRuntime {
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
+  emailDoubtfulParcelTotal: Counter<'event'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
   typoCandidateTotal: Counter<'checksum' | 'carrier' | 'origin' | 'first_check'>;
@@ -319,6 +320,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'parcel_order_total',
       help: 'Orders kept without a tracking number (kept) and numbers given to them later (numbered), by where it came from: web, app, api (a script or integration with a Peek token), assistant (a tool call) or email.',
       labelNames: ['action', 'source'] as const,
+      registers: [registry],
+    }),
+    emailDoubtfulParcelTotal: new Counter({
+      name: 'email_doubtful_parcel_total',
+      help: 'Parcels an email added from a doubtful code, marked to verify, by event: added (marked), confirmed (the carrier\'s first answer with scans agreed with the email), contradicted (it did not, and the parcel was deleted unshown), put_away (archived once a week passed with no scan) or reader_deleted (its owner deleted it while marked).',
+      labelNames: ['event'] as const,
       registers: [registry],
     }),
     providerInputTotal: new Counter({
@@ -810,6 +817,14 @@ export type ParcelOrderSource = 'web' | 'app' | 'api' | 'assistant' | 'email';
 /** An order kept without a tracking number, or one given its number later, by where it came from. */
 export function recordParcelOrder(action: 'kept' | 'numbered', source: ParcelOrderSource): void {
   count(runtime.parcelOrderTotal, 'parcel_order_total', { action, source });
+}
+
+/** What became of a parcel an email added from a doubtful code (toVerify.ts). */
+export type EmailDoubtfulParcelEvent = 'added' | 'confirmed' | 'contradicted' | 'put_away' | 'reader_deleted';
+
+/** A parcel an email added from a doubtful code: marked, confirmed, contradicted, put away or deleted by its owner. */
+export function recordEmailDoubtfulParcel(event: EmailDoubtfulParcelEvent, parcels = 1): void {
+  if (Number.isSafeInteger(parcels) && parcels > 0) count(runtime.emailDoubtfulParcelTotal, 'email_doubtful_parcel_total', { event }, parcels);
 }
 
 export type ProviderInputStep = 'asked' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';

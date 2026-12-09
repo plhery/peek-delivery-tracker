@@ -467,6 +467,16 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('inbound_email_short_code_total{row="0",outcome="refused",reason="several"} 1');
   });
 
+  it('counts what became of parcels an email added from a doubtful code', async () => {
+    metrics.recordEmailDoubtfulParcel('added');
+    metrics.recordEmailDoubtfulParcel('added');
+    metrics.recordEmailDoubtfulParcel('put_away', 3);
+    metrics.recordEmailDoubtfulParcel('put_away', 0);
+    const text = await scraped();
+    expect(text).toContain('email_doubtful_parcel_total{event="added"} 2');
+    expect(text).toContain('email_doubtful_parcel_total{event="put_away"} 3');
+  });
+
   it('counts provider postcode requests by provider and step', async () => {
     metrics.recordProviderInput('ParcelsApp', 'asked');
     metrics.recordProviderInput('ParcelsApp', 'supplied');

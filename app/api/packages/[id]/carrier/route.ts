@@ -18,6 +18,7 @@ import { recordProviderInput } from '../../../../../src/server/metrics';
 import { logOperationalEvent } from '../../../../../src/server/observability';
 import { holdsPostcodeCountry, savePostcodeCountry } from '../../../../../src/server/postcodeCountry';
 import { isRecord } from '../../../../../src/server/types';
+import { keptByOwner } from '../../../../../src/server/toVerify';
 import { packageCarrierValues } from '../../../../../src/server/validation';
 
 interface PackageParameters extends RouteParameters {
@@ -85,6 +86,8 @@ export const PATCH = apiRoute<PackageParameters>(async (context) => {
     archived: original.archived_at != null,
   });
 
+  // A carrier the reader picks is theirs to judge: its answer is no test of the email's code.
+  await keptByOwner(service, requireUser(context).id, original);
   const jobIds = original.archived_at == null ? await queueCarrierCheck(service, requireUser(context).id, packageId) : [];
 
   const parcel = await client.getPackage(packageId);

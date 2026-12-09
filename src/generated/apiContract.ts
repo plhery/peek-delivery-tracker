@@ -128349,6 +128349,7 @@ export interface ApiPackageRow {
   "note"?: string;
   "files"?: Array<ApiPackageFile>;
   "email_note"?: ApiEmailNote;
+  "to_verify"?: boolean;
   "carrier": ApiCarrierId;
   "created_at": string;
   "expected_delivery": string | null;

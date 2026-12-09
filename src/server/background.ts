@@ -17,7 +17,7 @@ import {
 } from './observability';
 import { deliveryEmailService } from './email/deliveryEmails';
 import { startOutgoingEmailWatch, stopOutgoingEmailWatch } from './email/limits';
-import { readSyncQueueWith, recordParcelAlertRemoved, recordParcelsForgotten, recordPublicLookupUsage } from './metrics';
+import { readSyncQueueWith, recordEmailDoubtfulParcel, recordParcelAlertRemoved, recordParcelsForgotten, recordPublicLookupUsage } from './metrics';
 import { pushServices } from './push';
 import { EmailAddedPushService, EmailAddedPushWorker } from './emailAddedPush';
 import { AssistantAddedPushService, AssistantAddedPushWorker } from './assistantAddedPush';
@@ -560,6 +560,25 @@ export class SyncJobWorker {
       captureOperationalError(maintenanceError, {
         component: 'inbound-email',
         operation: 'maintenance',
+        jobId,
+        trigger: kind,
+      });
+    }
+    try {
+      // A parcel an email added from a doubtful code (toVerify.ts) that no scan confirmed within its week, and that its
+      // reader left as it came, is put away; any other parcel whose week is over just loses its mark.
+      const putAway = await this.service.client.putAwayUnconfirmedParcels();
+      if (putAway > 0) {
+        recordEmailDoubtfulParcel('put_away', putAway);
+        logOperationalEvent('parcels_to_verify_put_away', { parcels: putAway });
+      }
+    } catch (maintenanceError) {
+      logOperationalEvent('parcels_to_verify_maintenance_failed', {
+        error_type: errorType(maintenanceError),
+      }, 'error');
+      captureOperationalError(maintenanceError, {
+        component: 'packages',
+        operation: 'put_away_unconfirmed',
         jobId,
         trigger: kind,
       });

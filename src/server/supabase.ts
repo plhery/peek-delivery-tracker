@@ -81,9 +81,10 @@ const SYNC_EVENT_IDENTITIES = `${STORED_EVENT_IDENTITIES}:tracking_events(provid
 /**
  * What the sync loaders read besides the parcel's columns: the owner's app language (a computed
  * field, migration 20261025180000), in which a carrier that words its scans in several languages
- * answers, and the stored event identities.
+ * answers, the mark of a parcel to verify, which its first answer is checked against (firstAnswer.ts),
+ * and the stored event identities.
  */
-const SYNC_EXTRAS = `owner_locale,${SYNC_EVENT_IDENTITIES}`;
+const SYNC_EXTRAS = `owner_locale,verify_until,verify_context,${SYNC_EVENT_IDENTITIES}`;
 
 /** Where each channel records that a scan was announced, or handled without an alert. */
 const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries', 'live_activity_event_deliveries'];
@@ -1590,6 +1591,40 @@ export class SupabaseServiceClient extends SupabaseClient {
       body: columns,
       prefer: 'return=minimal',
     });
+  }
+
+  /** Marks a parcel the account has just added to verify until `until`, with what its first answer is checked against (toVerify.ts). */
+  async markToVerify(userId: string, packageId: string, until: string, context: JsonObject): Promise<void> {
+    await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}` })}`, {
+      method: 'PATCH',
+      body: { verify_until: until, verify_context: context },
+      prefer: 'return=minimal',
+    });
+  }
+
+  /** Clears the mark to verify of the account's parcel, which its owner kept (toVerify.ts). False when it had none. */
+  async clearToVerify(userId: string, packageId: string): Promise<boolean> {
+    return rows(await this.request(`/rest/v1/packages?${query({
+      id: `eq.${packageId}`, user_id: `eq.${userId}`, verify_until: 'not.is.null', select: 'id',
+    })}`, { method: 'PATCH', body: { verify_until: null }, prefer: 'return=representation' })).length > 0;
+  }
+
+  /**
+   * Deletes a parcel to verify whose carrier's first answer contradicts its email (firstAnswer.ts), unless its owner
+   * kept it or its carrier, number or inputs changed since the check read it. False when it did not.
+   */
+  async deleteContradictedParcel(packageId: string, trackingGeneration: string): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/delete_contradicted_parcel', {
+      method: 'POST', body: { p_package_id: packageId, p_tracking_generation: trackingGeneration },
+    }) === true;
+  }
+
+  /**
+   * Archives the parcels to verify whose week passed with no scan and no confirmed carrier, which their owners never
+   * kept, and clears every mark past its end. Returns how many it archived.
+   */
+  async putAwayUnconfirmedParcels(): Promise<number> {
+    return Number(await this.request('/rest/v1/rpc/put_away_unconfirmed_parcels', { method: 'POST', body: {} }) ?? 0);
   }
 
   /** Says who named a new lookup's carrier, on a lookup that says nothing yet (carrierNamedBy.ts). */
@@ -3674,17 +3709,27 @@ export interface NewPackageFile {
   height: number | null;
 }
 
+/** The owner's parcel row with `to_verify: true` in place of its mark to verify (toVerify.ts), and nothing of it once there is none. */
+function withToVerify(row: JsonObject): JsonObject {
+  if (!('verify_until' in row)) return row;
+  const { verify_until: until, ...parcel } = row;
+  return until == null ? parcel : { ...parcel, to_verify: true };
+}
+
 export class SupabaseUserClient extends SupabaseClient {
   /** The account the token signs in, when the server read it: a review demo parcel reads as its scenario (reviewDemo.ts). */
   ownerId: string | null = null;
 
-  /** The owner's reads carry the parcel's private note and its files (parcelNotes.ts); nobody else's do. */
+  /**
+   * The owner's reads carry the parcel's private note and its files (parcelNotes.ts), and whether an email added it
+   * from a doubtful code that nothing has confirmed yet (toVerify.ts); nobody else's do.
+   */
   protected override packageSelect(): string {
-    return `${PACKAGE_SELECT},${NOTE_EMBED}`;
+    return `${PACKAGE_SELECT},verify_until,${NOTE_EMBED}`;
   }
 
   private owned(parcel: JsonObject): JsonObject {
-    return withOwnerNote(withReviewDemo(parcel, this.ownerId), this.ownerId);
+    return withToVerify(withOwnerNote(withReviewDemo(parcel, this.ownerId), this.ownerId));
   }
 
   override async listPackages(includeArchived = false): Promise<JsonObject[]> {

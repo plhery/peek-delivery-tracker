@@ -103,6 +103,7 @@ beforeEach(() => {
   // The account's days are this machine's, as `dayFromToday` counts them.
   vi.spyOn(service, 'accountTimeZone').mockResolvedValue(Intl.DateTimeFormat().resolvedOptions().timeZone);
   vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
+  vi.spyOn(service, 'clearToVerify').mockResolvedValue(false);
   peekAiSays.value = null;
   vi.mocked(addParcelsFromText).mockReset();
   vi.mocked(recordAssistantToolCall).mockClear();
@@ -1210,11 +1211,15 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: 'Parcel names can be at most 80 characters' }],
     });
     expect(update).toHaveBeenCalledTimes(3);
+    // A name the reader gives keeps a parcel an email added to verify (toVerify.ts).
+    expect(service.clearToVerify).toHaveBeenCalledTimes(3);
+    expect(service.clearToVerify).toHaveBeenLastCalledWith(userId, parcel.id);
 
     expect((await call(otherAccount(), 'rename_parcel', { parcel: parcel.id, name: 'Mine' })).result).toMatchObject({
       isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
     });
     expect(update).toHaveBeenCalledTimes(3);
+    expect(service.clearToVerify).toHaveBeenCalledTimes(3);
   });
 
   it('changes the carrier of the caller\'s own parcel and checks it again, as the edit sheet does', async () => {

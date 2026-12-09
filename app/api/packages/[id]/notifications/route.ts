@@ -4,9 +4,12 @@ import {
   json,
   parseUuid,
   readJsonObject,
+  requireService,
+  requireUser,
   requireUserClient,
   type RouteParameters,
 } from '../../../../../src/server/api';
+import { keptByOwner } from '../../../../../src/server/toVerify';
 import { servedOwnParcel } from '../../../../../src/server/usualPlace';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { SupabaseError } from '../../../../../src/server/supabase';
@@ -37,6 +40,7 @@ export const PATCH = apiRoute<PackageParameters>(async (context) => {
     }
     throw error;
   }
+  await keptByOwner(requireService(context), requireUser(context).id, found);
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new HttpError(404, 'Package not found');
   return json(await servedOwnParcel(client, parcel, clientInputs(context.request)));

@@ -3,9 +3,12 @@ import {
   HttpError,
   json,
   parseUuid,
+  requireService,
+  requireUser,
   requireUserClient,
   type RouteParameters,
 } from '../../../../../src/server/api';
+import { keptByOwner } from '../../../../../src/server/toVerify';
 import { servedOwnParcel } from '../../../../../src/server/usualPlace';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { SupabaseError } from '../../../../../src/server/supabase';
@@ -34,5 +37,6 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
     }
     throw error;
   }
+  await keptByOwner(requireService(context), requireUser(context).id, original);
   return json(await servedOwnParcel(client, await client.getPackage(packageId) ?? { ...original, archived_at: null }, clientInputs(context.request)));
 }, { serviceRequired: true });

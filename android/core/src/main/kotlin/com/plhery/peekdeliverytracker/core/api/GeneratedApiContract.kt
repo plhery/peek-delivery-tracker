@@ -8160,6 +8160,7 @@ data class Parcel(
     val note: String? = null,
     val files: List<PackageFile>? = null,
     @SerialName("email_note") val emailNote: EmailNote? = null,
+    @SerialName("to_verify") val toVerify: Boolean? = null,
     val carrier: CarrierId,
     @SerialName("created_at") val createdAt: String,
     @SerialName("expected_delivery") val expectedDelivery: String? = null,

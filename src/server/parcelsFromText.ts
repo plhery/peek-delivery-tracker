@@ -21,6 +21,7 @@ import { settleTypedSupportCases } from './reviewQueues';
 import { shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
 import { keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
+import { markToVerify, type ToVerify } from './toVerify';
 import { requiredRequirements } from './carriers';
 import type { DeliveryPostcode } from './inboundEmail/deliveryPostcode';
 import { routingState } from './trackingRouting';
@@ -367,6 +368,11 @@ export interface AddingOptions {
    * added as any other.
    */
   order?: { id: string; keepTitle?: boolean };
+  /**
+   * For an email that adds a parcel from a doubtful code: what it says of it (toVerify.ts). Each parcel it adds, but
+   * an order it fills, is marked to verify, and the carrier's first answer with scans is checked against it.
+   */
+  verify?: ToVerify;
 }
 
 /** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
@@ -435,7 +441,7 @@ export async function addNumbersToAccount(
   userId: string,
   numbers: readonly NumberInText[],
   label: string,
-  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy, order }: AddingOptions = {},
+  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy, order, verify }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
   const filling = order && numbers.length === 1 ? order : undefined;
   const known = await followedNumbers(service, userId, numbers);
@@ -554,6 +560,7 @@ export async function addNumbersToAccount(
     known.set(normalized, packageId);
     if (number === pair?.earlier) twin = packageId;
     if (addedBy) await noteAddedBy(service, userId, packageId, addedBy);
+    if (verify && !demo && !filled) await markToVerify(service, userId, packageId, verify);
     if (demo) {
       additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId: null, ...filled ? { order: filled } : {} });
       continue;

@@ -133623,6 +133623,11 @@
             "$ref": "#/components/schemas/EmailNote",
             "description": "What a forwarded email said about the parcel. Absent when none did, once the owner removed it, or for a parcel not the account's own. Served only on the account's own routes, like `note`."
           },
+          "to_verify": {
+            "type": "boolean",
+            "const": true,
+            "description": "An email added the parcel from a code it could not be sure of, and no scan has confirmed it yet. The carrier's first answer with scans confirms the parcel, or deletes it when they are another shipment's; the owner's rename, mute, carrier change, archive or restore keeps it; one that no scan confirmed within a week is archived. Absent otherwise. Served only on the account's own routes, like `note`."
+          },
           "carrier": {
             "$ref": "#/components/schemas/CarrierId"
           },

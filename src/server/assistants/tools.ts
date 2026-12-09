@@ -35,6 +35,7 @@ import { holdsPostcodeCountry, savePostcodeCountry } from '../postcodeCountry';
 import { privateValues, redactedScans, viewerStatusText } from '../privateDetails';
 import { assistantServerTitle } from '../siteSettings';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
+import { keptByOwner } from '../toVerify';
 import { isRecord, type JsonObject } from '../types';
 import { packageCarrierValues, packageLabel } from '../validation';
 import type { AssistantFamily } from './family';
@@ -835,6 +836,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const parcel = await ownedParcel(service, caller.userId, named);
     if (!parcel) return refusal(NO_PARCEL);
     if (!parcel.archivedAt && !await service.setAccountPackageArchived(caller.userId, parcel.id, true)) return refusal(NO_PARCEL);
+    await keptByOwner(service, caller.userId, parcel.id);
     return answer({ id: parcel.id, archived: true });
   }));
 
@@ -858,6 +860,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         throw error;
       }
     }
+    await keptByOwner(service, caller.userId, parcel.id);
     return answer({ id: parcel.id, archived: false });
   }));
 
@@ -881,6 +884,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     const parcel = await ownedParcel(service, caller.userId, named);
     if (!parcel || !await service.updateAccountPackage(caller.userId, parcel.id, { label })) return refusal(NO_PARCEL);
+    await keptByOwner(service, caller.userId, parcel.id);
     return answer({ id: parcel.id, name: label || null });
   }));
 
@@ -904,6 +908,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       throw error;
     }
     recordProviderInput(provider, 'supplied');
+    await keptByOwner(service, caller.userId, id);
     logOperationalEvent('package_provider_input_changed', {
       package_id: id,
       previous_carrier: String(row.carrier ?? 'unknown'),
@@ -993,6 +998,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       // The postcode's country is kept with the postcode the change stored, unless another change was saved since.
       await savePostcodeCountry(service, id, values.dpdPostcode, values.dpdPostcodeCountry);
     }
+    await keptByOwner(service, caller.userId, id);
     logOperationalEvent('package_carrier_changed', {
       package_id: id,
       previous_carrier: String(row.carrier ?? 'unknown'),
@@ -1026,6 +1032,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       ...emails === undefined ? {} : { email_muted: !emails },
     };
     if (!await service.updateAccountPackage(caller.userId, parcel.id, values)) return refusal(NO_PARCEL);
+    await keptByOwner(service, caller.userId, parcel.id);
     // What was left out is the parcel's to tell, so only a grant that may see parcels reads it.
     const reads = caller.scopes.includes('parcels:read');
     return answer({

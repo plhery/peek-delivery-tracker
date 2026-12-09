@@ -4,9 +4,12 @@ import {
   json,
   parseUuid,
   readJsonObject,
+  requireService,
+  requireUser,
   requireUserClient,
   type RouteParameters,
 } from '../../../../src/server/api';
+import { keptByOwner } from '../../../../src/server/toVerify';
 import { servedOwnParcel } from '../../../../src/server/usualPlace';
 import { clientInputs } from '../../../../src/server/suggestedInputs';
 import { packageChanges } from '../../../../src/server/validation';
@@ -36,6 +39,7 @@ export const PATCH = apiRoute<PackageParameters>(async (context) => {
     throw new HttpError(404, 'Package not found');
   }
   if (changes.removeEmailNote && !await client.removePackageEmailNote(packageId)) throw new HttpError(404, 'Package not found');
+  await keptByOwner(requireService(context), requireUser(context).id, found);
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new HttpError(404, 'Package not found');
   return json(await servedOwnParcel(client, parcel, clientInputs(context.request)));
@@ -47,5 +51,6 @@ export const DELETE = apiRoute<PackageParameters>(async (context) => {
   const found = await client.getPackage(parseUuid(id, 'package id'));
   if (!found) throw new HttpError(404, 'Package not found');
   await client.archivePackage(String(found.id));
+  await keptByOwner(requireService(context), requireUser(context).id, found);
   return json({ ok: true });
 }, { serviceRequired: true });

@@ -1384,6 +1384,7 @@ dashboard's failure panels leave out.
 | `inbound_email_total` (ending, reason) | Emails received at accounts' forwarding addresses, by how each ended, as its `inbound_email` line's `outcome`: `added`, `full`, `limited`, `named`, `known`, `waiting`, `delivered`, `none`, `ignored`, `confirmation` or `dropped`, and that line's `reason` (`none` without one), such as `subject` or `sender` for one ignored and `address` or `closed` for one dropped |
 | `inbound_email_redirect_link_total` (outcome) | Shipping emails' mailing-tool click redirects worded like tracking, when the email names no parcel with a sure carrier: `followed`, one click each at the shop's mailing tool, or `skipped_order_confirmation`, held back unfollowed because the email confirms an order before it ships |
 | `inbound_email_short_code_total` (row, outcome, reason) | Emails read whose one tracking or parcel label stands before a code today's reading leaves unread, a short or shapeless code, by the doubt ladder's row (`src/server/inboundEmail/shortCodes.ts`): `1` the carrier's own link carries it, `3` a tracking label in a shipping email that names nothing else, `5` nothing anchors it, `0` a veto; `outcome` `would_add` (rows that only count for now), `added` or `refused`; `reason` the veto or what decided the row |
+| `email_doubtful_parcel_total` (event) | Parcels an email added from a doubtful code, marked to verify for a week (`src/server/toVerify.ts`): `added`; `confirmed` by the carrier's first answer with scans; `contradicted`, deleted before its scans were stored because they show another shipment (`src/server/firstAnswer.ts`); `put_away`, archived by the upkeep after a week with no scan and nothing the reader did; `reader_deleted`, deleted for good by its reader while marked |
 | `inbound_email_next_link_total` (outcome) | Emails whose mailing-tool click redirects were followed on after one named a parcel, as an email with two parcels links each, one more click each at the shop's mailing tool: `added` when a parcel only a later link named was added, `none` when they added none |
 | `public_lookup_clients` | Clients that made a lookup yesterday (UTC) |
 | `public_lookups_per_client` (stat) | Yesterday's lookups per client: `p50`, `p90`, `max` |
@@ -1537,7 +1538,8 @@ the Supabase stack's network to reach the database.
   added beside the emails received each day by how they ended (`inbound_email_total`), and shows the emails whose
   links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`),
   beside the mailing-tool links followed and those order confirmations held back (`inbound_email_redirect_link_total`),
-  and the emails with a short or shapeless code by the doubt ladder's row (`inbound_email_short_code_total`).
+  and the emails with a short or shapeless code by the doubt ladder's row (`inbound_email_short_code_total`), beside
+  what became of the parcels such a code added each week (`email_doubtful_parcel_total`).
 - `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
   they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
   format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the

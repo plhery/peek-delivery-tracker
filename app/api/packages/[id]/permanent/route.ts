@@ -6,6 +6,7 @@ import {
   requireUserClient,
   type RouteParameters,
 } from '../../../../../src/server/api';
+import { recordEmailDoubtfulParcel } from '../../../../../src/server/metrics';
 
 interface PackageParameters extends RouteParameters {
   id: string;
@@ -22,5 +23,7 @@ export const DELETE = apiRoute<PackageParameters>(async (context) => {
   if (!found || !await client.deletePackage(String(found.id))) {
     throw new HttpError(404, 'Package not found');
   }
+  // A parcel an email added from a doubtful code (toVerify.ts) its reader deleted before any scan confirmed it.
+  if (found.to_verify === true) recordEmailDoubtfulParcel('reader_deleted');
   return json({ ok: true });
 }, { serviceRequired: true });

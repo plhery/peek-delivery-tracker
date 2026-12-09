@@ -1,0 +1,83 @@
+// A parcel an email added from a doubtful code (toVerify.ts): its reader's write keeps it and clears its mark, and its
+// reader's deleting it is counted.
+import { NextRequest } from 'next/server';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { DELETE as archive, PATCH as rename } from '../../app/api/packages/[id]/route';
+import { PATCH as changeCarrier } from '../../app/api/packages/[id]/carrier/route';
+import { PATCH as changeAlerts } from '../../app/api/packages/[id]/notifications/route';
+import { DELETE as deleteForever } from '../../app/api/packages/[id]/permanent/route';
+import { POST as restore } from '../../app/api/packages/[id]/restore/route';
+import { SupabaseAuthenticator } from './auth';
+import * as metrics from './metrics';
+import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
+
+vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
+
+// Synthetic identifiers only.
+const userId = '6f000000-0000-4000-a000-000000000001';
+const packageId = '6f000000-0000-4000-a000-000000000002';
+const parcel = { id: packageId, tracking_number: '1234560891', carrier: 'dhl-express', tracking_url: null, dpd_postcode: null,
+  archived_at: null, carrier_data: {} };
+
+type Handler = (request: NextRequest, context: { params: Promise<{ id: string }> }) => Promise<Response>;
+
+function call(handler: Handler, method: string, body?: object, path = '') {
+  return handler(new NextRequest(`https://delivery.example/api/packages/${packageId}${path}`, {
+    method,
+    headers: { Authorization: 'Bearer synthetic-token', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  }), { params: Promise.resolve({ id: packageId }) });
+}
+
+function read(marked: boolean) {
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackage').mockResolvedValue(marked ? { ...parcel, to_verify: true } : parcel);
+}
+
+beforeEach(() => {
+  vi.stubEnv('SUPABASE_URL', 'https://database.example');
+  vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'public-key');
+  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'service-key');
+  vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
+  vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: '6f000000-0000-4000-a000-000000000003' }, queued: true });
+  vi.spyOn(SupabaseServiceClient.prototype, 'pendingSyncJobCount').mockResolvedValue(1);
+  vi.spyOn(SupabaseUserClient.prototype, 'updatePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseUserClient.prototype, 'archivePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseUserClient.prototype, 'restorePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseUserClient.prototype, 'changePackageCarrier').mockResolvedValue(true);
+  vi.spyOn(SupabaseUserClient.prototype, 'deletePackage').mockResolvedValue(true);
+});
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+
+it('clears the mark when its reader renames, mutes, picks a carrier for, archives or restores the parcel', async () => {
+  read(true);
+  const cleared = vi.spyOn(SupabaseServiceClient.prototype, 'clearToVerify').mockResolvedValue(true);
+  expect((await call(rename, 'PATCH', { label: 'Boots' })).status).toBe(200);
+  expect((await call(changeAlerts, 'PATCH', { muted: true }, '/notifications')).status).toBe(200);
+  expect((await call(changeCarrier, 'PATCH', { carrier: 'unknown' }, '/carrier')).status).toBe(200);
+  expect((await call(archive, 'DELETE')).status).toBe(200);
+  expect((await call(restore, 'POST', undefined, '/restore')).status).toBe(200);
+  expect(cleared.mock.calls).toEqual(Array.from({ length: 5 }, () => [userId, packageId]));
+});
+
+it('asks nothing of a parcel without a mark, and keeps the reader\'s write when clearing fails', async () => {
+  read(false);
+  const cleared = vi.spyOn(SupabaseServiceClient.prototype, 'clearToVerify').mockResolvedValue(false);
+  expect((await call(rename, 'PATCH', { label: 'Boots' })).status).toBe(200);
+  expect(cleared).not.toHaveBeenCalled();
+  read(true);
+  cleared.mockRejectedValue(new Error('database down'));
+  expect((await call(rename, 'PATCH', { label: 'Boots' })).status).toBe(200);
+  expect(cleared).toHaveBeenCalledOnce();
+});
+
+it('counts a marked parcel its reader deletes, and no other', async () => {
+  const counted = vi.spyOn(metrics, 'recordEmailDoubtfulParcel');
+  read(false);
+  expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
+  expect(counted).not.toHaveBeenCalled();
+  read(true);
+  expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
+  expect(counted).toHaveBeenCalledExactlyOnceWith('reader_deleted');
+});

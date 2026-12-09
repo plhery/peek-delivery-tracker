@@ -574,6 +574,16 @@ Key server modules:
     order's, a customer's or a phone's label, or eight digits or fewer. Then it would be added when the
     carrier's own link carries it (row 1), or a tracking label stands before it in a shipping email
     (row 3); otherwise it is refused (row 5).
+  - A parcel added from such a code is marked to verify for a week (`AddingOptions.verify`, `src/server/toVerify.ts`;
+    no reading passes it yet): `packages.verify_until`, with the email's time, delivery postcode and shop in
+    `verify_context`. The carrier's first answer with scans confirms it, and the write that stores them clears the mark,
+    or shows another shipment (`src/server/firstAnswer.ts`): a newest scan more than 30 days before the email, a delivery
+    a day or more before it, or, where both name one, another country, postcode or shop. That parcel is deleted, with
+    nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). A rename, a mute, a
+    carrier picked, an archive or a restore keeps the parcel and clears its mark; a note, a file or a share link keeps it
+    from both. The scheduled upkeep archives a parcel whose week is over with no scan or carrier confirmed and nothing
+    its reader did, and clears any other mark that is over (`put_away_unconfirmed_parcels`). The account's own routes
+    serve `to_verify: true` while the mark lasts.
   - `shared/email-senders.json` is what Peek knows of a sender's emails, by domain, or by name under any ending
     (`inboundEmail/senders.ts`). An entry says what its emails are and what backs it, kept emails counted or a public
     source, and names at least one synthetic golden email in `src/server/fixtures/golden-emails/`;

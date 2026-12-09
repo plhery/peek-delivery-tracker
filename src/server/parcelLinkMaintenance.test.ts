@@ -21,13 +21,14 @@ function scheduledRun() {
   const review = vi.spyOn(client, 'forgetUnfollowedTrackingReview').mockResolvedValue({ cases: 0, signals: 0 });
   const inbox = vi.spyOn(client, 'forgetExpiredPushInbox').mockResolvedValue(0);
   const mail = vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);
+  const putAway = vi.spyOn(client, 'putAwayUnconfirmedParcels').mockResolvedValue(0);
   const usage = vi.spyOn(client, 'recordUsageMetrics').mockResolvedValue();
   const service = new TrackingSyncService(client);
   const sync = vi.spyOn(service, 'sync').mockResolvedValue(emptySyncSummary());
   const redetections = vi.spyOn(service, 'queueRedetections').mockResolvedValue(0);
   const state: BackgroundState = { workerHeartbeat: null, lastScheduledSync: null, nextScheduledSync: null,
     lastSummary: null, lastError: null, lastAutoArchived: 0 };
-  return { client, feedback, finish, inbox, mail, redetections, review, state, sync, usage, worker: new SyncJobWorker(service, state) };
+  return { client, feedback, finish, inbox, mail, putAway, redetections, review, state, sync, usage, worker: new SyncJobWorker(service, state) };
 }
 
 it('forgets expired lookups, stopped links and finished alerts, and refreshes the usage gauges, after each scheduled sync', async () => {
@@ -126,6 +127,40 @@ it('finishes the scheduled sync when deleting review entries fails, and reports 
   worker.stop();
   expect(report).toHaveBeenCalledExactlyOnceWith(failure, expect.objectContaining({ component: 'tracking-review', operation: 'maintenance' }));
   expect(logged).toHaveBeenCalledWith('tracking_review_maintenance_failed', { error_type: 'SupabaseError' }, 'error');
+  expect(finish).toHaveBeenCalledExactlyOnceWith('job', worker.workerId, { result: expect.anything() });
+  expect(state.lastError).toBeNull();
+});
+
+it('puts away the parcels to verify that no scan confirmed within their week, after each scheduled sync', async () => {
+  const { client, putAway, worker } = scheduledRun();
+  vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
+  vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
+  putAway.mockResolvedValue(2);
+  const counted = vi.spyOn(metrics, 'recordEmailDoubtfulParcel');
+  const logged = vi.spyOn(monitoring, 'logOperationalEvent');
+  worker.start();
+  await vi.advanceTimersByTimeAsync(1);
+  worker.stop();
+  expect(putAway).toHaveBeenCalledOnce();
+  expect(counted).toHaveBeenCalledExactlyOnceWith('put_away', 2);
+  expect(logged).toHaveBeenCalledWith('parcels_to_verify_put_away', { parcels: 2 });
+});
+
+it('finishes the scheduled sync when putting parcels to verify away fails, and reports it', async () => {
+  const { client, finish, putAway, state, worker } = scheduledRun();
+  vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
+  vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
+  const failure = new SupabaseError('database down', 503);
+  putAway.mockRejectedValue(failure);
+  const counted = vi.spyOn(metrics, 'recordEmailDoubtfulParcel');
+  const logged = vi.spyOn(monitoring, 'logOperationalEvent');
+  const report = vi.spyOn(monitoring, 'captureOperationalError').mockReturnValue(null);
+  worker.start();
+  await vi.advanceTimersByTimeAsync(1);
+  worker.stop();
+  expect(report).toHaveBeenCalledExactlyOnceWith(failure, expect.objectContaining({ component: 'packages', operation: 'put_away_unconfirmed' }));
+  expect(logged).toHaveBeenCalledWith('parcels_to_verify_maintenance_failed', { error_type: 'SupabaseError' }, 'error');
+  expect(counted).not.toHaveBeenCalled();
   expect(finish).toHaveBeenCalledExactlyOnceWith('job', worker.workerId, { result: expect.anything() });
   expect(state.lastError).toBeNull();
 });

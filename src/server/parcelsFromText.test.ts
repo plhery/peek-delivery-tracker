@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { addParcelsFromText, parcelNumbersInText, trackingNumbersInText } from './parcelsFromText';
+import * as metrics from './metrics';
+import * as observability from './observability';
 import { SupabaseError, SupabaseServiceClient } from './supabase';
 
 // Every number here is made up, but UPS's published sample.
@@ -437,5 +439,64 @@ describe('an order without a number that a text\'s number fills', () => {
     expect(added).toMatchObject({ outcome: 'added', packageId: `new-${UPS}` });
     expect(added).not.toHaveProperty('order');
     expect(create).toHaveBeenCalledExactlyOnceWith('user', UPS, 'Lamp', 'ups', null, null);
+  });
+});
+
+describe('a parcel an email adds from a doubtful code', () => {
+  afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
+
+  const ORDER = '7e000000-0000-4000-a000-000000000002';
+  const verify = { emailAt: '2026-12-01T08:00:00+01:00', postcode: { postcode: '75011', country: 'FR' }, shop: ' Example Shop ' };
+
+  function database(followed = new Map<string, string>()) {
+    const service = new SupabaseServiceClient('https://database.example', 'service-key');
+    vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null);
+    vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async () => followed);
+    vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]);
+    vi.spyOn(service, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 } as never);
+    vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`);
+    vi.spyOn(service, 'addAccountOrderNumber').mockImplementation(async (_, __, number) => `order-${number}`);
+    vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));
+    vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
+    vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true }) as never);
+    vi.spyOn(service, 'markAddedBy').mockResolvedValue(undefined);
+    vi.spyOn(service, 'updatePackage').mockResolvedValue(undefined);
+    const mark = vi.spyOn(service, 'markToVerify').mockResolvedValue(undefined);
+    return { service, mark };
+  }
+
+  it('is marked to verify for a week, with what its first answer is checked against', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-01T09:00:00Z'), toFake: ['Date'] });
+    const { service, mark } = database();
+    const counted = vi.spyOn(metrics, 'recordEmailDoubtfulParcel');
+    const [added] = await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, 'Example Shop', [], {
+      addedBy: { by: 'email' }, verify,
+    });
+    expect(added).toMatchObject({ outcome: 'added', packageId: `new-${UPS}` });
+    expect(mark).toHaveBeenCalledExactlyOnceWith('user', `new-${UPS}`, '2026-12-08T09:00:00.000Z',
+      { email_at: '2026-12-01T07:00:00.000Z', postcode: '75011', country: 'FR', shop: 'Example Shop' });
+    expect(counted).toHaveBeenCalledExactlyOnceWith('added');
+  });
+
+  it('marks no parcel the account follows, no order it fills, and none without the email\'s word', async () => {
+    const { service, mark } = database(new Map([[UPS, 'followed']]));
+    const [known] = await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, '', [], { verify });
+    expect(known).toMatchObject({ outcome: 'known' });
+    vi.mocked(service.accountTrackingNumbers).mockImplementation(async () => new Map());
+    const [filled] = await addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent', order: { id: ORDER }, verify });
+    expect(filled).toMatchObject({ outcome: 'added', order: ORDER });
+    await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, '', []);
+    expect(mark).not.toHaveBeenCalled();
+  });
+
+  it('stays added, unmarked, when the mark fails, which is reported', async () => {
+    const { service, mark } = database();
+    mark.mockRejectedValue(new SupabaseError('Supabase PATCH request failed (500)', 500));
+    const reported = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
+    const counted = vi.spyOn(metrics, 'recordEmailDoubtfulParcel');
+    const [added] = await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, '', [], { verify });
+    expect(added).toMatchObject({ outcome: 'added', jobId: `job-new-${UPS}` });
+    expect(reported).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseError), { component: 'packages', operation: 'mark_to_verify' });
+    expect(counted).not.toHaveBeenCalled();
   });
 });

@@ -207,8 +207,9 @@ describe('guarded tracking writes', () => {
     await user.listActivePackages();
 
     const identities = `${STORED_EVENT_IDENTITIES}:tracking_events(provider_event_id,occurred_at,stage,description,location,time:raw_data->>time,provider_code:raw_data->>provider_code,observed_without_provider_timestamp:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,local_time:raw_data->>local_time,time_zone:raw_data->>time_zone,time_zone_basis:raw_data->>time_zone_basis,time_provenance:raw_data->>time_provenance,provider_time_iso:raw_data->>provider_time_iso,retimed_from:raw_data->>retimed_from,stage_source:raw_data->>stage_source,summary_snapshot:raw_data->summary_snapshot,provider_leg:raw_data->>provider_leg,created_at)`;
-    expect(select(serviceRequest, 0).endsWith(`,owner_locale,${identities}`)).toBe(true);
-    expect(select(serviceRequest, 1).endsWith(`,owner_locale,${identities}`)).toBe(true);
+    // With the mark on a parcel to verify and what its first answer is checked against (firstAnswer.ts).
+    expect(select(serviceRequest, 0).endsWith(`,owner_locale,verify_until,verify_context,${identities}`)).toBe(true);
+    expect(select(serviceRequest, 1).endsWith(`,owner_locale,verify_until,verify_context,${identities}`)).toBe(true);
     // The API's package shape reads provider_event_id only to tell Peek's own rows, the stage source and its mark only to
     // tell a notice, and the stored times only to name a scan's day, which eventPlaces.ts serves without them, and never when
     // the parcel joined its account. When a scan was stored only dates the parcel's news, and with the time a carrier
@@ -220,8 +221,9 @@ describe('guarded tracking writes', () => {
       + 'time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,'
       + 'recipient_action:raw_data->>recipient_action,tie_order:raw_data->tie_order,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,'
       + 'retimed_from:raw_data->>retimed_from,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
-    // The owner's own reads add the parcel's private note and its files; the service role's never do.
-    const ownerShape = `${apiShape},${NOTE_EMBED}`;
+    // The owner's own reads add whether the parcel is to verify (toVerify.ts), and its private note and its files; the
+    // service role's never do.
+    const ownerShape = `${apiShape},verify_until,${NOTE_EMBED}`;
     expect(select(userRequest, 0)).toBe(ownerShape);
     expect(select(userRequest, 1)).toBe(ownerShape);
     expect(select(userRequest, 2)).toBe(ownerShape);
@@ -430,7 +432,8 @@ describe('one-off parcels and their links', () => {
     expect(options).toEqual({ method: 'POST',
       body: { p_added_since: '2026-09-21T10:00:00.000Z', p_carriers: ['unknown', 'intl-post', 'z-leading'] } });
     // The other candidates' columns, without what the sync loaders read besides them.
-    expect(params(request.mock.calls[2][0]).get('select')!.startsWith(`${params(path).get('select')},owner_locale,${STORED_EVENT_IDENTITIES}:`))
+    expect(params(request.mock.calls[2][0]).get('select')!.startsWith(
+      `${params(path).get('select')},owner_locale,verify_until,verify_context,${STORED_EVENT_IDENTITIES}:`))
       .toBe(true);
     expect(params(path).get('select')).not.toContain(STORED_EVENT_IDENTITIES);
     expect(params(path).get('order')).toBe('id.asc');
@@ -1192,8 +1195,8 @@ describe('delivery emails', () => {
     const owned = user();
     const ownerRequest = vi.spyOn(owned, 'request').mockResolvedValue([{ id: parcel }]);
     await owned.getPackage(parcel);
-    // The owner's own read adds the note; an assistant's asks for it (tools.ts).
-    expect(`${params.get('select')},${NOTE_EMBED}`).toBe(new URL(`https://database.example${ownerRequest.mock.calls[0]![0]}`).searchParams.get('select'));
+    // The owner's own read adds whether it is to verify and the note; an assistant's asks for the note (tools.ts).
+    expect(`${params.get('select')},verify_until,${NOTE_EMBED}`).toBe(new URL(`https://database.example${ownerRequest.mock.calls[0]![0]}`).searchParams.get('select'));
     await client.getOwnedPackage(parcel, owner, { note: true });
     expect(new URL(`https://database.example${request.mock.calls[2]![0]}`).searchParams.get('select'))
       .toBe(`${params.get('select')},${ASSISTANT_NOTE_EMBED}`);
@@ -1606,10 +1609,10 @@ describe('Friends passports', () => {
     const owned = user();
     const ownerRequest = vi.spyOn(owned, 'request').mockResolvedValue([]);
     await owned.listPackages(true);
-    const scans = (select: string | null) => select?.slice(select.indexOf('tracking_events(')).replace(`,${NOTE_EMBED}`, '');
+    const scans = (select: string | null) => select?.slice(select.indexOf('tracking_events(')).replace(`,verify_until,${NOTE_EMBED}`, '');
     expect(scans(read.get('select'))).toBe(scans(params(ownerRequest.mock.calls[0]![0]).searchParams.get('select')));
-    // Never the owner's private note.
-    expect(read.get('select')).not.toMatch(/package_notes|package_files/);
+    // Never the owner's private note, nor whether a parcel is to verify.
+    expect(read.get('select')).not.toMatch(/package_notes|package_files|verify_until/);
     expect(parcels.get(friend)![0]!.tracking_events).not.toEqual([]);
     // No account: nothing to read.
     await expect(client.passportParcels([])).resolves.toEqual(new Map());

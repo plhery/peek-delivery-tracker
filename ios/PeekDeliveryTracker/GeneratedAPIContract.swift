@@ -8137,6 +8137,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var note: String? = nil
     var files: [PackageFile]? = nil
     var emailNote: EmailNote? = nil
+    var toVerify: Bool? = nil
     var carrier: CarrierID
     var createdAt: String
     var expectedDelivery: String? = nil
@@ -8173,6 +8174,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case note
         case files
         case emailNote
+        case toVerify
         case carrier
         case createdAt
         case expectedDelivery
@@ -9883,6 +9885,7 @@ extension Parcel {
         note = try values.decodeIfPresent(String.self, forKey: .note)
         files = try values.decodeIfPresent([PackageFile].self, forKey: .files)
         emailNote = try values.decodeIfPresent(EmailNote.self, forKey: .emailNote)
+        toVerify = try values.decodeIfPresent(Bool.self, forKey: .toVerify)
         carrier = try values.decode(CarrierID.self, forKey: .carrier)
         createdAt = try values.decode(String.self, forKey: .createdAt)
         expectedDelivery = try values.decodeIfPresent(String.self, forKey: .expectedDelivery)

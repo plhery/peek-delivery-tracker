@@ -20,6 +20,9 @@ const DELIVERED: Record<string, string[]> = {
     'Ihr Paket ist zugestellt worden',
     'Deine Bestellung wurde geliefert',
     'WG: Ihre DHL Sendung wurde heute zugestellt',
+    'WG: Ihre Example Shop GmbH Sendung liegt am gewünschten Ablageort',
+    'Ihr Paket wurde am Ablageort abgelegt',
+    'Zustellung erfolgreich',
     'Zustellung erfolgt: Paket von Example Shop AG',
   ],
   fr: [
@@ -117,6 +120,8 @@ const ON_ITS_WAY: Record<string, string[]> = {
     'Ihr Paket wird morgen zwischen 10:00 und 12:00 zugestellt',
     'Ihre Sendung konnte nicht zugestellt werden',
     'Ihre Sendung wurde nicht zugestellt',
+    'Ihr Paket wird am Ablageort abgelegt',
+    'Ablageort für Ihre Sendung ändern',
     'Paket von Example Shop wird heute zugestellt',
     'Ihr Paket ist in Zustellung',
     'Ihr Paket wurde in eine Packstation geliefert',

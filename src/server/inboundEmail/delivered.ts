@@ -35,7 +35,7 @@ const WORDINGS: Record<string, Wording> = {
     transit: String.raw`shipped|dispatched|on\s+(?:its|the)\s+way|in\s+transit|out\s+for\s+delivery|order\s+confirm\p{L}*|arriving|arrives|coming\s+(?:today|tomorrow)|due\s+(?:today|tomorrow|on)`,
   },
   de: {
-    done: String.raw`zugestellt|geliefert|ausgeliefert|zustellung\s+erfolgt`,
+    done: String.raw`zugestellt|geliefert|ausgeliefert|zustellung\s+erfolgt|zustellung\s+erfolgreich|abgelegt|liegt\s+am\s+(?:gew[üu]nschten\s+|vereinbarten\s+)?ablageort`,
     before: String.raw`wird|werden|wirst|würde|soll|sollte|sollen|kann|konnte|könnte|können|nicht|kein|keine|nie|bald|voraussichtlich|morgen|kostenlos|schnell`,
     after: String.raw`werden|in\s+\d+\p{L}*|innerhalb|zwischen|morgen|bis`,
     pickup: String.raw`packstation|paketshop|filiale|postfiliale|abholstation|paketstation|abholung|abholpunkt|paketbox`,

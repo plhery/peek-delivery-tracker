@@ -1,0 +1,4 @@
+You can now add a letters-only ID that Peek doesn’t recognize, and choose its carrier.
+Peek reads more of what you paste, like “Royal Mail UK: …” or “Tracking number:” in more languages, and no longer takes a date, phone or order number for the tracking number.
+Peek no longer shows too short a distance to go when the latest scans aren’t on the map.
+TalkBack reads more on Add and says when a parcel is added, how many parcels a search shows, if the archive is open and what Check now found.

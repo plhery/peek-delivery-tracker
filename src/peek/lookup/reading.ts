@@ -463,11 +463,42 @@ const YEAR_FIRST_DATE = /^\d{4}([./-])\d{1,2}\1\d{1,2}$/;
 // Shipping-date labels contain words that can also introduce a parcel number.
 const SHIPPING_DATE = /\b(?:date\s+d['’]envoi|fecha\s+de\s+env[ií]o|shipping\s+date|ship\s+date)\s*[:：-]?\s*\d{8}\b/giu;
 
-/** Where a number the label reader read ends in the text: it joins a number printed in groups ("1234 5678 9012"). */
-function numberEnd(prose: string, number: string): number {
-  const printed = new RegExp([...number].map((char) => char.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('\\s?'));
+/** A character as a regular expression reads it literally. */
+const literal = (char: string) => char.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
+
+/**
+ * Where a number the label reader read starts and ends in the text: it joins a number printed in groups ("1234 5678
+ * 9012").
+ */
+function numberSpan(prose: string, number: string): [number, number] {
+  const printed = new RegExp([...number].map(literal).join('\\s?'));
   const found = printed.exec(prose);
-  return found ? found.index + found[0].length : prose.length;
+  return found ? [found.index, found.index + found[0].length] : [prose.length, prose.length];
+}
+
+/** A number a label stands right before, and the line's words up to it. */
+interface LabelRead {
+  match: TrackingInputMatch;
+  /** The line's words before the number, its label last. */
+  before: string;
+}
+
+/**
+ * The numbers labels stand right before, as the parser reads one (`keywordNumberMatchInText`), at most
+ * MOST_LABELS_PER_LINE on each line, in the order written. Order numbers, bank accounts, shipping dates and links are
+ * no part of a line's words.
+ */
+function* labelReads(text: string): Generator<LabelRead> {
+  for (const line of text.split(/\r?\n/)) {
+    let prose = withoutOrders(withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' '));
+    for (let label = 0; label < MOST_LABELS_PER_LINE; label += 1) {
+      const match = keywordNumberMatchInText(prose);
+      if (!match) break;
+      const [start, end] = numberSpan(prose, match.trackingNumber);
+      yield { match, before: prose.slice(0, start) };
+      prose = prose.slice(end);
+    }
+  }
 }
 
 /**
@@ -484,21 +515,80 @@ function numberEnd(prose: string, number: string): number {
  */
 export function labelledNumbersInText(text: string, trust?: TextTrust): NumberInText[] {
   const found = new Map<string, NumberInText>();
-  for (const line of text.split(/\r?\n/)) {
-    let prose = withoutOrders(withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' '));
-    for (let label = 0; label < MOST_LABELS_PER_LINE && found.size < MOST_CANDIDATES_READ; label += 1) {
-      const match = keywordNumberMatchInText(prose);
-      if (!match) break;
-      const number = match.trackingNumber;
-      prose = prose.slice(numberEnd(prose, number));
-      const normalized = normalizeTrackingNumber(number);
-      if (!normalized || found.has(normalized) || YEAR_FIRST_DATE.test(number.trim())) continue;
-      if (trust === 'named' ? neverTracked(normalized) : nonTrackingShape(normalized)) continue;
-      const shape = detectCarrierMatch(number, IN_TEXT).confidence;
-      if (shape === 'low' || (trust && shape === 'none')) found.set(normalized, { normalized, match });
-    }
+  for (const { match } of labelReads(text)) {
+    if (found.size >= MOST_CANDIDATES_READ) break;
+    const number = match.trackingNumber;
+    const normalized = normalizeTrackingNumber(number);
+    if (!normalized || found.has(normalized) || YEAR_FIRST_DATE.test(number.trim())) continue;
+    if (trust === 'named' ? neverTracked(normalized) : nonTrackingShape(normalized)) continue;
+    const shape = detectCarrierMatch(number, IN_TEXT).confidence;
+    if (shape === 'low' || (trust && shape === 'none')) found.set(normalized, { normalized, match });
   }
   return [...found.values()];
+}
+
+/** A code a tracking or parcel label stands right before, whatever its length and shape (`labelledCodesInText`). */
+export interface LabelledCode {
+  normalized: string;
+  /** Its label is a tracking one ("Tracking number", "N° de suivi", "Trackingnummer", a waybill's), not only a parcel's or a shipment's. */
+  tracking: boolean;
+  /** A pickup's, a PIN's or a locker's word stands in its label: the code opens a locker or a counter's shelf. */
+  pickup: boolean;
+}
+
+/** A code `labelledCodesInText` reads: four to forty letters and digits. */
+const CODE = /^[A-Z0-9]{4,40}$/;
+/** How far before a code its label is read: the label, a carrier's name and the separators. */
+const LABEL_REACH = 48;
+/** Where a label's phrase starts: after a sentence's end, a dash or a column's bar. */
+const PHRASE_BREAK = /^.*(?:[.!?](?=\s)|\s[–—|•-]\s)/su;
+/** A tracking label's words, in the languages the parser reads labels in, and a carrier's own words for its number (waybill, AWB, guía). */
+const TRACKING_LABEL = /track|trace|suivi|verfolg|seguimiento|rastreo|rastreio|rastreamento|tracciamento|śledz|sledz|waybill|awb|gu[ií]a|трек|отслеж|идентификатор|шпи|运单|運單|快递单|快遞單|追踪|追蹤|跟踪|跟蹤/iu;
+/** A pickup's words: a locker's or a counter's code is no parcel's number. */
+const PICKUP_LABEL = /pick[\s-]?up|collect|abhol|retrait|ritiro|recogida|recolha|levantamento|odbi[oó]r|afhaal|(?<!\p{L})pin(?!\p{L})|locker|packstation|paczkomat|取件|自提/iu;
+
+/**
+ * Every code a tracking or parcel label stands right before, as `labelledNumbersInText` reads them, whatever carrier
+ * its shape fits or none, of four to forty letters and digits (CODE): what a shipping email's labels call its
+ * parcel's number. A shop's order number by its shape, a container's, a SHEIN package's or a carrier's number a
+ * character off is none. Each once, with what its label says (`LabelledCode`).
+ */
+export function labelledCodesInText(text: string): LabelledCode[] {
+  const found = new Map<string, LabelledCode>();
+  for (const { match, before } of labelReads(text)) {
+    if (found.size >= MOST_CANDIDATES_READ) break;
+    const number = match.trackingNumber;
+    const normalized = normalizeTrackingNumber(number);
+    if (!CODE.test(normalized) || found.has(normalized)) continue;
+    if (YEAR_FIRST_DATE.test(number.trim())) continue;
+    const shape = nonTrackingShape(normalized);
+    if (shape && shape.kind !== 'short') continue;
+    const label = before.slice(-LABEL_REACH).replace(PHRASE_BREAK, '');
+    found.set(normalized, { normalized, tracking: TRACKING_LABEL.test(label), pickup: PICKUP_LABEL.test(label) });
+  }
+  return [...found.values()];
+}
+
+/**
+ * A customer's or an invoice's label: "Kundennummer:", "Customer no.", "N° client :", "Invoice #". A code after one is
+ * the shop's own.
+ */
+const ACCOUNT_LABEL = new RegExp(String.raw`(?<![\p{L}\d])(?:(?:n[°º]|num[eé]ro|n[uú]mero|numer|number|no)[\s.]*(?:de\s+|du\s+|of\s+)?)?`
+  + String.raw`(?:customer|client|kunden|klant|cliente|invoice|rechnungs?|facture|factura|fattura|factuur|faktura)\p{L}*`
+  + String.raw`(?:[\s.\-/]*(?:numbers?|nummer|nr|no|n[°º]|num[eé]ro|n[uú]mero|numer|id|ref)(?!\p{L}))*[\s.]*[:#]?\s*$`, 'iu');
+
+/**
+ * Whether a code stands, anywhere in a text, after an order's, a customer's, an invoice's, a tax number's or a phone's
+ * label: it is then that number, whatever label stands before it elsewhere.
+ */
+export function codeFollowsOtherLabel(text: string, normalized: string): boolean {
+  const printed = new RegExp(String.raw`(?<![A-Za-z0-9])${[...normalized].map(literal).join('[\\s.-]?')}(?![A-Za-z0-9])`, 'gi');
+  for (const line of text.split(/\r?\n/)) {
+    for (const found of line.matchAll(printed)) {
+      if (followsOtherLabel(line, found.index) || ACCOUNT_LABEL.test(line.slice(Math.max(0, found.index - LABEL_REACH), found.index))) return true;
+    }
+  }
+  return false;
 }
 
 /**

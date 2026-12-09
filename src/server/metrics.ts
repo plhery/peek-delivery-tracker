@@ -79,6 +79,7 @@ interface PrometheusRuntime {
   inboundEmailTotal: Counter<'ending' | 'reason'>;
   inboundEmailNextLinkTotal: Counter<'outcome'>;
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
+  inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
   typoCandidateTotal: Counter<'checksum' | 'carrier' | 'origin' | 'first_check'>;
@@ -305,6 +306,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'inbound_email_redirect_link_total',
       help: 'Shipping emails\' mailing-tool links worded like tracking, when the email names no parcel with a sure carrier, by outcome: followed (one click each at the shop\'s mailing tool) or skipped_order_confirmation (held back unfollowed: the email confirms an order, before it ships).',
       labelNames: ['outcome'] as const,
+      registers: [registry],
+    }),
+    inboundEmailShortCodeTotal: new Counter({
+      name: 'inbound_email_short_code_total',
+      help: 'Emails read whose one tracking or parcel label stands before a code today\'s reading leaves unread, by the doubt ladder\'s row (0 a veto, 1 the carrier\'s own link carries it, 3 a tracking label in a shipping email, 5 nothing anchors it), outcome (added, would_add, refused) and reason (the veto, or what decided the row).',
+      labelNames: ['row', 'outcome', 'reason'] as const,
       registers: [registry],
     }),
     providerInputTotal: new Counter({
@@ -783,6 +790,11 @@ export function recordInboundEmailNextLink(outcome: 'added' | 'none'): void {
  */
 export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'skipped_order_confirmation', links: number): void {
   count(runtime.inboundEmailRedirectLinkTotal, 'inbound_email_redirect_link_total', { outcome }, links);
+}
+
+/** An email's doubtful code, by the doubt ladder (inboundEmail/shortCodes.ts): one count for each email that holds one. */
+export function recordInboundEmailShortCode({ row, outcome, reason }: { row: string; outcome: string; reason: string }): void {
+  count(runtime.inboundEmailShortCodeTotal, 'inbound_email_short_code_total', { row, outcome, reason });
 }
 
 export type ProviderInputStep = 'asked' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';

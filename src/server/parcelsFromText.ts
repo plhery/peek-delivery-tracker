@@ -3,7 +3,8 @@ import 'server-only';
 import { isAmazonTrackingNumber } from '../lib/amazon';
 import { carrierRequirements, detectCarrierMatch } from '../lib/carriers';
 import {
-  carrierNumberInText, fromCarrier, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText, type NumberInText, type TextTrust,
+  carrierNumberInText, fromCarrier, labelledCodesInText, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText,
+  type LabelledCode, type NumberInText, type TextTrust,
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
 import { CARRIER_DEFINITIONS, type ShopTrackingLink } from 'universal-parcel-scraper';
@@ -91,11 +92,10 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  * as short as an order's names one of the couriers it fits (`unnamedShortNumber`).
  */
 export function trackingNumbersInText(text: string, carriers: readonly CarrierId[] = [], trust?: TextTrust): NumberInText[] {
-  const read = text.slice(0, MOST_TEXT_LENGTH).replace(GLUED_CELL, '$1\n');
+  const read = readPart(text);
   const certain = numbersInText(read).filter(({ normalized }) => nonTrackingShape(normalized)?.kind !== 'order');
   const named = new Set(certain.map(({ normalized }) => normalized));
-  const unmarked = read.replace(EMPHASIS, '$2');
-  const labelled = labelledNumbersInText(unmarked.replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: '), trust)
+  const labelled = labelledNumbersInText(labelsJoined(read), trust)
     .filter((number) => trust || carriers.length || !unnamedShortNumber(number, read));
   const numbers = [...certain, ...labelled.filter(({ normalized }) => !named.has(normalized))];
   if (!numbers.length) {
@@ -103,6 +103,21 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
     if (bare) numbers.push(bare);
   }
   return linkedNumbersOnce(numbers.map((number) => fromCarrier(number, carriers))).slice(0, MOST_NUMBERS_PER_TEXT);
+}
+
+/** The part of a text that is read, with a number glued to the next cell's words set on its own line (GLUED_CELL). */
+const readPart = (text: string) => text.slice(0, MOST_TEXT_LENGTH).replace(GLUED_CELL, '$1\n');
+
+/** A text as the label reader reads it: without bold marks, and with a label that ends its line joined to its number. */
+const labelsJoined = (read: string) => read.replace(EMPHASIS, '$2').replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: ');
+
+/**
+ * The codes a text's tracking and parcel labels stand before, whatever their shape, read where `trackingNumbersInText`
+ * reads its labelled numbers (`labelledCodesInText`): those it leaves unread are an email's doubtful codes
+ * (inboundEmail/shortCodes.ts).
+ */
+export function labelledCodes(text: string): LabelledCode[] {
+  return labelledCodesInText(labelsJoined(readPart(text)));
 }
 
 /** The shortest part of a text's number that a link may name its parcel by: Planzer's shipment half. */

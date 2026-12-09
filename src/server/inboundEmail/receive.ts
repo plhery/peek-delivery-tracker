@@ -6,7 +6,7 @@ import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
-import { recordInboundEmail, recordInboundEmailNextLink, recordInboundEmailRedirectLinks } from '../metrics';
+import { recordInboundEmail, recordInboundEmailNextLink, recordInboundEmailRedirectLinks, recordInboundEmailShortCode } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
@@ -20,6 +20,7 @@ import { fromNoParcelSender } from './noParcelSender';
 import { orderConfirmationSubject } from './orderConfirmation';
 import { sentByReader, sentName } from './sentByReader';
 import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
+import { shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
 import { shippingSubject } from './shippingSubject';
 import { inboundEmailOpenTo, tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -255,9 +256,23 @@ export function emailPostcode(mail: InboundMail, { linksOnly }: MailReading): De
 }
 
 /**
+ * The doubt ladder's verdict on an email's doubtful code (shortCodes.ts), once its numbers are read; null when it holds
+ * none. A failure of the ladder never stops the email.
+ */
+function shortCodeOf(mail: InboundMail, reading: MailReading, additions: readonly ParcelAddition[], waiting: boolean): ShortCodeVerdict | null {
+  try {
+    return shortCodeVerdict(mail, reading, additions.map(({ trackingNumber }) => trackingNumber), waiting);
+  } catch (error) {
+    captureOperationalError(error, { component: 'inbound-email', operation: 'short_code' });
+    return null;
+  }
+}
+
+/**
  * Adds an email's parcels once it is counted, names those followed without a name, puts what it says on its one
  * parcel's page and announces those it added: what an email that comes does, and one the maintainer reads again
- * (reread.ts). `result` is the email's outcome (mailResult).
+ * (reread.ts). `result` is the email's outcome (mailResult); `shortCode` what the doubt ladder says of its doubtful
+ * code.
  */
 export async function addFromMail(service: SupabaseServiceClient, userId: string, mail: InboundMail, reading: MailReading): Promise<{
   additions: ParcelAddition[];
@@ -266,6 +281,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   /** The followed parcels a carrier's delivered notice queued a check of (`checkDelivered`). */
   checked: number;
   result: InboundMailResult | 'unavailable';
+  shortCode: ShortCodeVerdict | null;
 }> {
   const { carriers, delivered, linksOnly, orderConfirmation, label } = reading;
   // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
@@ -286,12 +302,13 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
     }),
   });
   if (nextLinks) recordInboundEmailNextLink(nextLinkOutcome(nextLinks, additions));
+  const shortCode = shortCodeOf(mail, reading, additions, waiting);
   const named = await nameFollowedParcels(service, userId, additions, name);
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
   await announce(service, userId, additions);
   const checked = delivered && (carriers.length || relaysCarrier(mail, reading)) ? await checkDelivered(service, userId, additions) : 0;
-  return { additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }) };
+  return { additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }), shortCode };
 }
 
 /**
@@ -356,8 +373,9 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'limited', 0);
     return finish('limited', claim.scope ?? 'account');
   }
-  const { additions, named, noted, checked, result } = await addFromMail(service, userId, mail, reading);
+  const { additions, named, noted, checked, result, shortCode } = await addFromMail(service, userId, mail, reading);
   if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
+  if (shortCode) recordInboundEmailShortCode(shortCode);
   const added = additions.filter(({ outcome }) => outcome === 'added').length;
   if (linksOnly && result === 'none') return ignored('links');
   await service.recordInboundMail(userId, result, added, null, label || mail.sender);

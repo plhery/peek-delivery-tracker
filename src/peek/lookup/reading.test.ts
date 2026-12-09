@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { carrierNumberInText, checkDigitTrouble, isContainerNumber, labelledNumbersInText, looksLikeNumber, nonTrackingNote, nonTrackingShape, numbersInText, readText, shopName } from './reading';
+import {
+  carrierNumberInText, checkDigitTrouble, codeFollowsOtherLabel, isContainerNumber, labelledCodesInText, labelledNumbersInText, looksLikeNumber,
+  nonTrackingNote, nonTrackingShape, numbersInText, readText, shopName,
+} from './reading';
 import type { Translate } from '../../lib/messages';
 import { isPickupCode, normalizeTrackingNumber } from '../../lib/carriers';
 import rules from '../../../shared/reading.json';
@@ -44,6 +47,22 @@ describe('reading the field', () => {
     // The PRO printed with its dash before the check digit is R+L's in a text too.
     expect(labelledNumbersInText('Tracking number: AB123456-7').map(({ normalized, match }) => [normalized, match.candidates]))
       .toEqual([['AB1234567', ['rl-carriers']]]);
+  });
+
+  it('reads the codes labels stand before whatever their shape, with what their label says', () => {
+    const codes = (text: string) => labelledCodesInText(text).map(({ normalized, tracking, pickup }) => `${normalized}${tracking ? ' tracking' : ''}${pickup ? ' pickup' : ''}`);
+    expect(codes('Tracking number: K7Q2MZ\nNuméro de colis : P9X4R2\nTracking number: k7q2mz')).toEqual(['K7Q2MZ tracking', 'P9X4R2']);
+    expect(codes('Abholcode für Ihr Paket: 7Q4K9M')).toEqual(['7Q4K9M pickup']);
+    // A tracking word in an earlier sentence labels nothing; a date, a code too short or an order's number is no code.
+    expect(codes('Track it online. Parcel number: K7Q2MZ4P')).toEqual(['K7Q2MZ4P']);
+    expect(codes('Tracking number: 2026-11-12\nParcel number: 7Q4\nShipment number: 112-4829163-7395104')).toEqual([]);
+  });
+
+  it('tells a code that also stands after an order’s, a customer’s or a phone’s label', () => {
+    expect(codeFollowsOtherLabel('Tracking number: K7Q2MZ\nOrder number: K7Q2MZ', 'K7Q2MZ')).toBe(true);
+    expect(codeFollowsOtherLabel('Tracking number: K7Q2MZ\nN° client : K7Q2MZ', 'K7Q2MZ')).toBe(true);
+    expect(codeFollowsOtherLabel('Tracking number: 7392 1485\nTel.: 7392 1485', '73921485')).toBe(true);
+    expect(codeFollowsOtherLabel('Tracking number: K7Q2MZ\nOrder number: K7Q2MZ4', 'K7Q2MZ')).toBe(false);
   });
 
   it('reads no number out of a percent escape in a link, and the numbers an encoded link holds', () => {

@@ -4008,13 +4008,123 @@
       "interval": "1d"
     },
     {
+      "type": "timeseries",
+      "id": 78,
+      "title": "Short codes in emails: added, would add, refused, per day",
+      "description": "Emails read whose one tracking or parcel label stands before a code today's reading leaves unread: a short or shapeless code, by the doubt ladder (inbound_email_short_code_total): row 1, the carrier's own link carries it; row 3, a tracking label in a shipping email that names nothing else; row 5, nothing anchors it; row 0, a veto (several codes, another number read, a locker's code, eight digits or fewer, an order's label, no shipping notice). would_add rows only count for now. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 149,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (row, outcome, reason) (increase(inbound_email_short_code_total[1d]))",
+          "legendFormat": "row {{row}} {{outcome}}: {{reason}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* added: .*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2ca02c"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* would_add: .*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1f77b4"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* refused: .*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#898781"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 52,
       "title": "Landing",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 149,
+        "y": 157,
         "w": 24,
         "h": 1
       },
@@ -4031,7 +4141,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 150,
+        "y": 158,
         "w": 16,
         "h": 12
       },
@@ -4117,7 +4227,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 162,
+        "y": 170,
         "w": 24,
         "h": 1
       },
@@ -4134,7 +4244,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 163,
+        "y": 171,
         "w": 16,
         "h": 8
       },
@@ -4260,7 +4370,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 163,
+        "y": 171,
         "w": 8,
         "h": 8
       },
@@ -4330,7 +4440,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 163,
+        "y": 171,
         "w": 24,
         "h": 1
       },
@@ -4347,7 +4457,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 164,
+        "y": 172,
         "w": 12,
         "h": 9
       },
@@ -4421,7 +4531,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 164,
+        "y": 172,
         "w": 12,
         "h": 9
       },
@@ -4491,7 +4601,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 173,
+        "y": 181,
         "w": 24,
         "h": 1
       },
@@ -4508,7 +4618,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 174,
+        "y": 182,
         "w": 24,
         "h": 8
       },
@@ -4573,7 +4683,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 182,
+        "y": 190,
         "w": 12,
         "h": 9
       },
@@ -4708,7 +4818,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 182,
+        "y": 190,
         "w": 12,
         "h": 9
       },
@@ -4762,7 +4872,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 191,
+        "y": 199,
         "w": 24,
         "h": 1
       },
@@ -4779,7 +4889,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 192,
+        "y": 200,
         "w": 12,
         "h": 9
       },
@@ -4853,7 +4963,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 192,
+        "y": 200,
         "w": 12,
         "h": 9
       },
@@ -4923,7 +5033,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 201,
+        "y": 209,
         "w": 24,
         "h": 1
       },
@@ -4940,7 +5050,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 202,
+        "y": 210,
         "w": 24,
         "h": 9
       },
@@ -4994,7 +5104,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 211,
+        "y": 219,
         "w": 24,
         "h": 1
       },
@@ -5011,7 +5121,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 212,
+        "y": 220,
         "w": 8,
         "h": 9
       },
@@ -5122,7 +5232,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 212,
+        "y": 220,
         "w": 16,
         "h": 9
       },
@@ -5229,7 +5339,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 221,
+        "y": 229,
         "w": 24,
         "h": 1
       },
@@ -5246,7 +5356,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 222,
+        "y": 230,
         "w": 12,
         "h": 9
       },

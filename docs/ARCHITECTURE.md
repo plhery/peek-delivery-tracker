@@ -561,6 +561,13 @@ Key server modules:
     counts the links followed and those an order confirmation held back; `inbound_email_next_link_total`
     the emails whose links were followed on after one named a parcel, and whether that added another.
     `src/server/parcelsFromText.ts` is that step.
+  - A code a tracking or parcel label stands before that the reading leaves unread, being short or
+    of no carrier's shape, is put on a ladder and counted, never added (`inboundEmail/shortCodes.ts`,
+    `inbound_email_short_code_total`). A veto refuses it first: an email that is no shipping notice,
+    another number the email gave, several such codes, a locker's code, one that also stands after an
+    order's, a customer's or a phone's label, or eight digits or fewer. Then it would be added when the
+    carrier's own link carries it (row 1), or a tracking label stands before it in a shipping email
+    (row 3); otherwise it is refused (row 5).
   - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
     parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
     address's, under a label such as "Delivery address" or "Leveradres" or the recipient's heading beside the sender's

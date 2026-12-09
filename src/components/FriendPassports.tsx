@@ -8,8 +8,6 @@ import { FriendStampCollection } from './FriendStampCollection';
 import { CountryInk } from './passport/CountryInk';
 import { STAMP_COPY } from './passport/copy';
 import { PassportSeal } from './passport/PassportSeal';
-import './passport/passport.css';
-import './FriendPassports.css';
 
 const stampOf = (key: string) => STAMPS.find((stamp) => stamp.key === key)!;
 

@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react';
 import { useI18n } from '../i18n';
 import { noteSnippet, searchPieces, searchRanges, type NoteSnippet, type SearchRange } from '../lib/searchMatch';
-import './SearchMark.css';
 
 /**
  * What the reader's own list is searching for, empty when it isn't. Only the account's list and the device's list give

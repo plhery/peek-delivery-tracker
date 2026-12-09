@@ -16,7 +16,6 @@ import { Icon } from './Icon';
 import { NotificationControl } from './NotificationControl';
 import { PreferenceSettings } from './Preferences';
 import { SignInAgain } from './SignInAgain';
-import './Settings.css';
 
 type AccountAction = 'export' | 'delete' | 'sign-out' | 'reset-demo';
 type Page = 'home' | 'account' | 'inbox' | 'assistants';

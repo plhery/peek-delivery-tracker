@@ -12,7 +12,6 @@ import { landingCarrier, type LandingCarrierId } from './carriers';
 import { followed, useShown } from './counts';
 import { JOURNEY_CARRIER } from './journey';
 import { useRise } from './useLive';
-import './Auto.css';
 
 /** The section's name in the page's address: the hero's third pill leads here. */
 export const AUTO_ID = 'landing-auto';

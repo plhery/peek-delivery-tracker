@@ -953,7 +953,8 @@ and to anyone else once the page is idle or a sign-in starts
 what it will open on as its page loads, and comes alive with it: for the device's own parcels, their
 screens, what reads their numbers, the catalog and, in a build without an API, the demo's answers. An address that opens on
 such a screen (`/demo`, `/invite`, `/p/<id>`, `/sample`) brings the code along. Every page
-of the app loads all the stylesheets, in one order ([`cascade.ts`](../src/cascade.ts)). A
+of the app loads all the stylesheets, in one order, from [`cascade.ts`](../src/cascade.ts)
+alone: a screen that imported one as well would split them into more files on every page. A
 guide is drawn by the server alone, with the site's base styles and its own
 [`guides.css`](../src/guides/guides.css): the only script it adds to the page's own is its
 usage count. A carrier's page is drawn the same way, and adds one more: its tracking box,

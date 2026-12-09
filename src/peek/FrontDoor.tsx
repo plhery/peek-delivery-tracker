@@ -39,7 +39,6 @@ import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
 import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
 import { UnlockSheet, type UnlockReason } from './Unlock';
-import './FrontDoor.css';
 
 const subscribeToHydration = () => () => undefined;
 

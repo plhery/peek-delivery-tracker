@@ -15,7 +15,6 @@ import { Glyph } from '../../peek/parcel/glyphs';
 import { Toast } from '../../peek/parcel/Toast';
 import type { EmailNote, ParcelFile } from '../../types';
 import { fileTitle, useNoteController, type NoteController, type NoteFile, type NoteStore, type NoteUpload } from './noteController';
-import './ParcelNote.css';
 
 export type { NoteFile, NoteStore } from './noteController';
 

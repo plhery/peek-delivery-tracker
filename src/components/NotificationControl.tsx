@@ -29,7 +29,6 @@ import { useAppStore, useSite } from '../SiteContext';
 import { AppOffer, HomeScreenInstead } from './AppOffer';
 import { HomeScreenSteps } from './HomeScreenSteps';
 import { Icon } from './Icon';
-import './Settings.css';
 
 type EventPreset = 'all' | 'important' | 'delivery-day';
 

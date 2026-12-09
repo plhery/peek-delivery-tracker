@@ -15,7 +15,6 @@ import { usePendingKeep } from '../pending';
 import { recentFor, useRecents, type RecentParcel } from '../recents';
 import { bringable, bringableOrders, bringAlong, bringAlongInDemo, bringOrdersAlong, markOffered, type BroughtAlong } from './deviceParcels';
 import { parcelDetail, parcelHeadline } from './summary';
-import './BringAlong.css';
 
 /** A long number keeps its two ends: "DEMOGLS…0001". */
 function shortNumber(number: string): string {

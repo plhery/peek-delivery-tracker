@@ -1,7 +1,6 @@
 import { useI18n } from '../i18n';
 import { peekAiStrip, peekAiStripSpoken, type PeekAiWording } from '../lib/peekAi';
 import type { PeekAi } from '../types';
-import './PeekAi.css';
 
 // Peek AI's drawings and its strip of days: what the landing shows of it, in a module of its own that needs no carrier catalog.
 

@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { useSheetDialog } from '../../lib/modal';
-import './Sheets.css';
 
 /**
  * A sheet over the page: it rises from the bottom on a phone, keeps the

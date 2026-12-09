@@ -1,4 +1,3 @@
-import './components/Deliveries.css';
 import { trackAction, trackScreen } from './lib/analytics';
 import { focusClickedButton } from './lib/modal';
 import { glideNextListChange } from './lib/listGlide';

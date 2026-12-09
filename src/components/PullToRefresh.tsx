@@ -3,7 +3,6 @@ import { flushSync } from 'react-dom';
 import { useI18n } from '../i18n';
 import { REFRESH_MESSAGES, type RefreshOutcome } from '../lib/userMessages';
 import { Icon } from './Icon';
-import './Refresh.css';
 
 const THRESHOLD = 72;
 const HOLD = 56;

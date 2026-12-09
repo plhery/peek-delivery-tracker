@@ -4,7 +4,6 @@ import { useI18n } from '../i18n';
 import { useSheetDialog } from '../lib/modal';
 import { Icon } from './Icon';
 import { PreferenceSettings } from './Preferences';
-import './Settings.css';
 
 /**
  * Settings for a visitor without an account: appearance, time format, distance units and the new-update mark,

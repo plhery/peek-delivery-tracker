@@ -6,7 +6,6 @@ import { useMarkNewUpdatesChoice } from '../lib/newUpdate';
 import { useShowPeekAiChoice } from '../lib/peekAi';
 import { clockPreference, distancePreference, weightPreference } from '../lib/units';
 import { PeekAiSparkle } from './PeekAiParts';
-import './Settings.css';
 
 /**
  * The reader’s preferences: appearance, time format, distance and weight units, the new-update mark and Peek AI, kept in

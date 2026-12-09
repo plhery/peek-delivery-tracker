@@ -11,7 +11,6 @@ import { useSite } from '../SiteContext';
 import { AppOffer } from './AppOffer';
 import { Icon } from './Icon';
 import { PeekMark } from './PeekMark';
-import './AndroidTest.css';
 
 /** How long the toast after × stays. */
 const HIDDEN_TOAST_MS = 6_000;

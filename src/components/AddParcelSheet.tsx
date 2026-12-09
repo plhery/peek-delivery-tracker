@@ -40,7 +40,6 @@ import { CarrierTruck } from './CarrierMark';
 import { CarrierPickerSheet } from './CarrierPickerSheet';
 import { PostcodeCountry } from './PostcodeCountry';
 import { LookupCountrySentence } from './LookupCountry';
-import './AddParcelSheet.css';
 import { useTypingPause } from '../lib/typingPause';
 import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';

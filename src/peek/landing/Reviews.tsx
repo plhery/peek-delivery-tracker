@@ -7,7 +7,6 @@ import { PlatformLogo } from './glyphs';
 import { REVIEWED_APP, reviewsFor, type Review } from './appReviews';
 import { followed, useShown } from './counts';
 import { useRise } from './useLive';
-import './Reviews.css';
 
 const STAR = 'M12 2.4l2.95 6.05 6.65.9-4.85 4.65 1.2 6.6L12 17.45 6.05 20.6l1.2-6.6L2.4 9.35l6.65-.9z';
 

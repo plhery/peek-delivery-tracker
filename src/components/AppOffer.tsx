@@ -3,7 +3,6 @@ import { useI18n } from '../i18n';
 import { homeScreenPath } from '../lib/homeScreen';
 import { HomeScreenSteps } from './HomeScreenSteps';
 import { PeekMark } from './PeekMark';
-import './AppOffer.css';
 
 /**
  * Notifications in the Peek app, offered where Safari notifies only from the

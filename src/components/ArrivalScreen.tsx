@@ -7,7 +7,6 @@ import { InvitationParcelArtwork } from './InvitationParcel';
 import { Icon, ParcelIllustration } from './Icon';
 import { PeekLockup } from './PeekMark';
 import { SignInScreen } from './SignInScreen';
-import './Arrival.css';
 
 const subscribeToHydration = () => () => undefined;
 const clientReady = () => true;

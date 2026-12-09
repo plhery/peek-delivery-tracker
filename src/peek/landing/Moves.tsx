@@ -12,7 +12,6 @@ import { landingCarrier } from './carriers';
 import { useShown } from './counts';
 import { JOURNEY, JOURNEY_CARRIER } from './journey';
 import { lazyPicture, useLive, useNear } from './useLive';
-import './Moves.css';
 
 // The map and its data are for whoever scrolls this far.
 const JourneyMap = lazyPicture(() => import('./JourneyMap'));

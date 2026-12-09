@@ -63,7 +63,6 @@ import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
 import { carrierBrand } from '../lib/carrierBrand';
-import './ParcelDetail.css';
 import { Icon } from './Icon';
 import { ParcelStamp } from './ParcelStamp';
 import { parcelTone } from '../lib/parcelDesign';
@@ -91,7 +90,6 @@ import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
 import { hasNote } from '../lib/parcelNote';
 import { presetTitleKey } from './NotificationControl';
 import { ParcelAlertsSheet } from './ParcelAlertsSheet';
-import './Refresh.css';
 
 export function ParcelDetail({
   parcel,

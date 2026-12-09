@@ -1,6 +1,5 @@
 import type { SearchRange } from '../../lib/searchMatch';
 import { SearchMarked } from '../SearchMark';
-import './NoteMark.css';
 
 /** The list's quiet mark: a note, or a paperclip once it holds a photo or a file. */
 export function NoteMark({ files = false }: { files?: boolean }) {

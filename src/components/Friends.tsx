@@ -12,7 +12,6 @@ import type { ParcelWithEvents } from '../types';
 import { Icon } from './Icon';
 import { InvitationParcel } from './InvitationParcel';
 import { FriendPassportCompare, FriendsSample } from './FriendPassports';
-import './Friends.css';
 import { useFriendsActivity } from './FriendsActivity';
 
 type Panel = 'settings' | 'create' | 'invite' | ApiFriendCard | null;

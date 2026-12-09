@@ -5,7 +5,6 @@ import { SignInScreen } from '../components/SignInScreen';
 import { useI18n, type MessageKey } from '../i18n';
 import { useSheetDialog } from '../lib/modal';
 import type { SignInMethods } from './session';
-import './Unlock.css';
 
 /** What signing in unlocks, as the sheet says it. */
 export type UnlockReason = 'several' | 'daily';

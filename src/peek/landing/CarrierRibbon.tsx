@@ -4,7 +4,6 @@ import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { landingCarrier, type LandingCarrier, type LandingCarrierId } from './carriers';
 import { useLive } from './useLive';
-import './CarrierRibbon.css';
 
 /** The carriers that roll by, in their own liveries. */
 export const RIBBON_CARRIERS: readonly LandingCarrierId[] = [

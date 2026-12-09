@@ -13,7 +13,6 @@ import { countryName } from 'universal-parcel-scraper/app';
 import type { CarrierId } from '../types';
 import { CarrierTruck, TruckDefinitions } from './CarrierMark';
 import { Icon } from './Icon';
-import './CarrierPickerSheet.css';
 
 export interface CarrierPickerSection {
   key: string;

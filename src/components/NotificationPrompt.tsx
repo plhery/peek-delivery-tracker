@@ -12,7 +12,6 @@ import { enablePushNotifications, inspectPushState, type PushState } from '../li
 import { useAppStore } from '../SiteContext';
 import { HomeScreenSteps } from './HomeScreenSteps';
 import { Icon } from './Icon';
-import './NotificationPrompt.css';
 
 /** A nonmodal invitation: no automatic permission request or focus change. */
 export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; eligible: boolean }) {

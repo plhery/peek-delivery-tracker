@@ -8,7 +8,6 @@ import { ParcelMapSheet, useParcelRoute } from '../components/ParcelMap';
 import type { Rect } from '../components/map/WorldMap';
 import type { CarrierId } from '../types';
 // The journal and the pickup card keep their styles with the deliveries' detail.
-import '../components/ParcelDetail.css';
 import { PeekLockup } from '../components/PeekMark';
 import { PeekAiCard } from '../components/PeekAi';
 import { PickupPointCard } from '../components/PickupPointCard';
@@ -79,7 +78,6 @@ import { SAMPLE_LINK_ID } from './sample';
 import { usePeekSession } from './session';
 import { useSite } from '../SiteContext';
 import { useParcelLink, type ParcelLinkState } from './useParcelLink';
-import './ParcelPage.css';
 
 /** How long a word at the edge of the screen stays. */
 const TOAST_MS = 4_000;

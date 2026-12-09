@@ -17,7 +17,6 @@ import {
 import { Glyph } from './glyphs';
 import { Sheet } from './Sheet';
 import { Toast } from './Toast';
-import './Feedback.css';
 
 /**
  * The question a parcel's page asks its reader. For a parcel a carrier

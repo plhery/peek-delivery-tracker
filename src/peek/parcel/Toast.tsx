@@ -1,7 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { ToastMark } from '../../components/ToastMark';
 import { useI18n, type MessageKey } from '../../i18n';
-import './Toast.css';
 
 /** A short word at the edge of the screen. It is a status: read out, never focused. */
 export function Toast({ mark, kind = 'success', children, action, place = 'bottom', tone = false }: {

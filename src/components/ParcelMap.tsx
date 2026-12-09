@@ -11,7 +11,6 @@ import { countryLabel, useWorld } from './map/geography';
 import { countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, routeFromEvents, type MapMode, type Route } from './map/route';
 import { pipMood } from './map/Pip';
 import { WorldMap, type PipPlacing, type Rect } from './map/WorldMap';
-import './ParcelMap.css';
 
 /**
  * The parcel's route once its scans have places and the map data has loaded.

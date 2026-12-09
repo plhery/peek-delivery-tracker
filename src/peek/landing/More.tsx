@@ -15,7 +15,6 @@ import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
 import { RatingLine } from './Reviews';
 import { lazyPicture, useLive, useNear, useRise } from './useLive';
-import './More.css';
 
 // The cards and their sample parcels are for whoever scrolls this far.
 const SampleList = lazyPicture(() => import('./SampleList'));

@@ -4,7 +4,6 @@ import { trackAction } from '../lib/analytics';
 import { homeScreenPath, safariHandoff } from '../lib/homeScreen';
 import { Icon } from './Icon';
 import { PeekMark } from './PeekMark';
-import './HomeScreenSteps.css';
 
 /** Safari's own glyphs, redrawn in the app's line so that a step shows what to look for. */
 const GLYPHS = {

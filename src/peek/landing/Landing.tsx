@@ -8,7 +8,6 @@ import { Reviews } from './Reviews';
 import { useJourneyStory } from './useJourneyStory';
 import { useLive, useReducedMotion } from './useLive';
 import { Who } from './Who';
-import './Landing.css';
 
 /**
  * What the landing says below the field, each section a question a visitor

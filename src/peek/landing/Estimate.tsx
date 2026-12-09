@@ -11,8 +11,6 @@ import type { PeekAi } from '../../types';
 import { landingCarrier, type LandingCarrierId } from './carriers';
 import { followed, useShown } from './counts';
 import { useRise } from './useLive';
-import '../parcel/Sheets.css';
-import './Estimate.css';
 
 /** Three of the things Peek AI says: an hour on delivery day, a day sooner than the carrier's, and that today will not happen. */
 type Case = 'hour' | 'sooner' | 'unlikely';

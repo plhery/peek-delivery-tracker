@@ -16,7 +16,6 @@ import { Glyph } from '../peek/parcel/glyphs';
 import { CarrierMark } from './CarrierMark';
 import { ParcelIllustration } from './Icon';
 import { line, PeekAiPhrase, PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from './PeekAiParts';
-import './PeekAi.css';
 
 export { PeekAiPhrase, PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph };
 

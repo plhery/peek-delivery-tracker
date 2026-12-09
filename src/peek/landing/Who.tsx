@@ -13,7 +13,6 @@ import { AndroidRobotCredit, LandingIcon, XLogo } from './glyphs';
 import { GuidesLink } from './Guides';
 import { AUTHOR_URL, OTHER_SITES } from './links';
 import { WhoReviews } from './Reviews';
-import './Who.css';
 
 const FACTS: readonly { icon: ReactNode; title: MessageKey; body: MessageKey }[] = [
   { icon: <LandingIcon name="github" />, title: 'link.source', body: 'landing.who.source' },

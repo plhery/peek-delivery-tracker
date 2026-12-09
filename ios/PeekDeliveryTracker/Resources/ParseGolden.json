@@ -43,7 +43,7 @@
 {"input":"Date d'envoi : 2026-11-12","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
 {"input":"Dein Paket mit der Sendungsnummer 12345678 kommt morgen","trackingNumber":"12345678","carrier":"unknown","confidence":"low","candidates":["mondial-relay","colisweb","heppner"],"source":"text"},
 {"input":"EE 123 456 785 CA","trackingNumber":"EE 123 456 785 CA","carrier":"canada-post","confidence":"high","candidates":["canada-post"],"source":"number"},
-{"input":"Envio VD900000000017","trackingNumber":"VD900000000017","carrier":"unknown","confidence":"low","candidates":["viadireta"],"source":"text"},
+{"input":"Envio VD900000000017","trackingNumber":"VD900000000017","carrier":"unknown","confidence":"low","candidates":["vdtrack","viadireta"],"source":"text"},
 {"input":"Es1012345678901Ab1234567890c","trackingNumber":"Es1012345678901Ab1234567890c","carrier":"speedpak","confidence":"high","candidates":["speedpak"],"source":"number"},
 {"input":"Fecha de envío: 2026-11-12","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
 {"input":"FedEx Fulfilled by Example Shop - Standard Shipping: 123456789012","trackingNumber":"123456789012","carrier":"fedex","confidence":"high","candidates":["fedex"],"source":"text"},

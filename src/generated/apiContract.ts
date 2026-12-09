@@ -4293,6 +4293,10 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "gs1-digits"
       },
       {
+        "pattern": "^4PX306\\d{10}CN$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^LP\\d{13}CN$",
         "confidence": "low"
       },
@@ -124140,6 +124144,42 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://szthhq.com/"
+  },
+  "vdtrack": {
+    "displayName": "VDtrack",
+    "aliases": [
+      "VD Track"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#ff6b35",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "vdtrack",
+      "recognitionRank": 78
+    },
+    "trackingUrlTemplate": "https://www.vdtrack.com/tracker/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "vdtrack.com",
+          "www.vdtrack.com"
+        ],
+        "path": "^/tracker/([^/?#]+)/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^VD\\d{12}$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://www.vdtrack.com/",
+    "helpUrl": "https://www.vdtrack.com/contact"
   }
 } as const;
 
@@ -128115,7 +128155,8 @@ export const CARRIER_IDS = [
   "sungwon-global-cargo",
   "ibuy-logistics",
   "wto-logistics",
-  "thhq"
+  "thhq",
+  "vdtrack"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

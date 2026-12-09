@@ -57434,6 +57434,17 @@
     ]
   },
   {
+    "input": "4PX3069999999991CN",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "four-px"
+    ],
+    "asked": [
+      "four-px"
+    ]
+  },
+  {
     "input": "4PX9999999999980CN",
     "carrier": "unknown",
     "confidence": "none",
@@ -129744,9 +129755,62 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "vdtrack",
       "viadireta"
     ],
+    "preferred": [
+      "vdtrack"
+    ],
     "asked": [
+      "vdtrack",
+      "viadireta"
+    ]
+  },
+  {
+    "input": "VD329878483582",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "vdtrack",
+      "viadireta"
+    ],
+    "preferred": [
+      "vdtrack"
+    ],
+    "asked": [
+      "vdtrack",
+      "viadireta"
+    ]
+  },
+  {
+    "input": "VD336020770026",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "vdtrack",
+      "viadireta"
+    ],
+    "preferred": [
+      "vdtrack"
+    ],
+    "asked": [
+      "vdtrack",
+      "viadireta"
+    ]
+  },
+  {
+    "input": "VD708970962184",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "vdtrack",
+      "viadireta"
+    ],
+    "preferred": [
+      "vdtrack"
+    ],
+    "asked": [
+      "vdtrack",
       "viadireta"
     ]
   },

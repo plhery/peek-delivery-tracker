@@ -5221,6 +5221,93 @@
         }
       },
       "interval": "1d"
+    },
+    {
+      "type": "row",
+      "id": 76,
+      "title": "Assistants",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 221,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 77,
+      "title": "ChatGPT listing: shown and followed per week",
+      "description": "The link to Peek Parcel Tracker in ChatGPT's plugin directory, the first of ChatGPT's steps under \"Add Peek to your assistant\": how many sessions it showed in and how many followed it, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. It shows as ChatGPT's steps open in Settings, and on the web's page on connecting an assistant and in the guides as the link comes into view. Sessions shown counts each session once a week; followed of shown is the share of those that tapped it. The apps count it from their release after this panel. From Umami's chatgpt-listing-shown and chatgpt-listing-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 222,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id,\n    bool_or(e.event_name = 'chatgpt-listing-shown') as shown,\n    count(*) filter (where e.event_name = 'chatgpt-listing-open') as taps\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('chatgpt-listing-shown', 'chatgpt-listing-open')\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where taps > 0) as \"Sessions that followed\",\n  round(100.0 * count(*) filter (where shown and taps > 0) / nullif(count(*) filter (where shown), 0), 1) as \"Followed of shown\",\n  sum(taps) as \"Taps\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Followed of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

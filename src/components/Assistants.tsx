@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { assistantsPath } from '../assistants/paths';
-import { ASSISTANT_SETUPS, setupSteps, SetupText } from '../assistants/setups';
+import { ASSISTANT_SETUPS, countedListings, setupSteps, SetupText } from '../assistants/setups';
 import type { ApiAssistantConnection, ApiAssistantScope, ApiAssistantsResponse } from '../generated/apiContract';
 import { useI18n } from '../i18n';
 import type { ApiAuth } from '../lib/apiClient';
+import { trackAction } from '../lib/analytics';
 import { readAssistants, revokeAssistant, setAssistantsNotify } from '../lib/assistants';
 import { localizedRelativeTime, type MessageKey, type Translate } from '../lib/messages';
 import { userErrorMessage } from '../lib/userMessages';
@@ -14,23 +15,28 @@ import { PipPerch } from './PipPerch';
  * Each assistant's name with the one thing to do under it, and folded beneath, which plans and places can, the steps and
  * what to do where they don't apply; then a line for any other assistant. Signing in to Peek is the step before the
  * last: the assistant asks for it when the connector is added or first used. A command to type holds `address`, Peek's
- * address for assistants.
+ * address for assistants. A page in an assistant's directory that Peek counts is counted as shown as its steps open,
+ * and as followed.
  */
 function Setups({ address }: { address: string }) {
   const { t } = useI18n();
+  const follow = (event: string) => trackAction(`${event}-open`);
   return <section className="settings-group" aria-labelledby="assistants-setup"><h3 className="settings-group__title" id="assistants-setup">{t('assistants.setup')}</h3>
     <div className="settings-box">
-      {ASSISTANT_SETUPS.map(({ name, lead, who, steps, fallback }) => {
+      {ASSISTANT_SETUPS.map((setup) => {
+        const { name, lead, who, steps, fallback } = setup;
         const lines = setupSteps(t, steps);
-        return <details key={name} className="assistants__setup">
+        const listings = countedListings(setup);
+        return <details key={name} className="assistants__setup"
+          onToggle={listings.length ? (toggle) => { if (toggle.currentTarget.open) for (const { event } of listings) trackAction(`${event}-shown`); } : undefined}>
           <summary className="settings-row">
-            <span className="assistants__head"><span translate="no">{name}</span><span className="assistants__lead"><SetupText text={t(lead[0])} labels={lead[1]} address={address} /></span></span>
+            <span className="assistants__head"><span translate="no">{name}</span><span className="assistants__lead"><SetupText text={t(lead[0])} labels={lead[1]} address={address} onFollow={follow} /></span></span>
             <span className="settings-chevron" aria-hidden="true">›</span>
           </summary>
           <div className="assistants__setup-body">
-            <p className="assistants__who"><SetupText text={t(who[0])} labels={who[1]} address={address} /></p>
-            <ol className="add-by-email__steps">{lines.map(([key, labels]) => <li key={key}><SetupText text={t(key)} labels={labels} address={address} /></li>)}</ol>
-            {fallback && <p className="assistants__who assistants__fallback"><SetupText text={t(fallback[0])} labels={fallback[1]} address={address} /></p>}
+            <p className="assistants__who"><SetupText text={t(who[0])} labels={who[1]} address={address} onFollow={follow} /></p>
+            <ol className="add-by-email__steps">{lines.map(([key, labels]) => <li key={key}><SetupText text={t(key)} labels={labels} address={address} onFollow={follow} /></li>)}</ol>
+            {fallback && <p className="assistants__who assistants__fallback"><SetupText text={t(fallback[0])} labels={fallback[1]} address={address} onFollow={follow} /></p>}
           </div>
         </details>;
       })}

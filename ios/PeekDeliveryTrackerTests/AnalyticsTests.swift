@@ -32,6 +32,11 @@ final class AnalyticsTests: XCTestCase {
         }
     }
 
+    func testChatGPTsListingCountsShownAndFollowedInTheSharedCatalog() throws {
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        for name in ["chatgpt-listing-shown", "chatgpt-listing-open"] { XCTAssertTrue(catalog.actions.contains(name), name) }
+    }
+
     @MainActor func testPayloadContainsOnlyFixedNamesAndDeviceMetadata() throws {
         let configuration = DeliveryAnalytics.Configuration(endpoint: URL(string: "https://analytics.example/api/send")!, hostname: "delivery.example", iosWebsite: UUID().uuidString)
         let payload = DeliveryAnalytics.payload(.init(screen: "parcel", name: "parcel-add", outcome: .success, mode: .account), configuration: configuration)

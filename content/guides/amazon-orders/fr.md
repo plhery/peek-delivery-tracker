@@ -4,7 +4,7 @@ description: Suivi de commande Amazon : où trouver le transporteur et le numér
 slug: suivi-commande-amazon
 picture: Un téléphone affiche l'avancée d'une commande, deux camionnettes se passent un colis, et Pip regarde.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 Pour le suivi d'une commande Amazon, ouvre **Vos commandes** puis **Suivre le colis** : Amazon y affiche le transporteur et le numéro de suivi de chaque colis, distinct du numéro de commande à 17 chiffres. Copie ce numéro dans [Peek](/) pour suivre ton colis Amazon avec tous les autres, sur tous les sites Amazon ; si Amazon livre lui-même (Amazon Logistics), le suivi reste parfois réservé à ton compte Amazon.
@@ -48,7 +48,7 @@ Oui, si l'assistant peut piloter un navigateur où tu es connecté à Amazon. Le
 
 ### Avec Peek dans l'assistant
 
-Connecte Peek une fois. Dans Claude, ajoute « Peek Parcel Tracker » depuis le [répertoire de connecteurs de Claude](https://claude.ai/directory/peek-parcel-tracker). Dans ChatGPT, ajoute Peek comme plugin, avec une offre Plus, Pro, Business, Enterprise ou Edu. [Toutes les étapes sont ici](guide:ai-assistants).
+Connecte Peek une fois. Dans Claude, ajoute « Peek Parcel Tracker » depuis le [répertoire de connecteurs de Claude](https://claude.ai/directory/peek-parcel-tracker). Dans ChatGPT, installe « Peek Parcel Tracker » depuis le [répertoire de plugins de ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Toutes les étapes sont ici](guide:ai-assistants).
 
 Puis demande :
 

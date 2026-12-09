@@ -105,13 +105,29 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
         }
     }
 
-    /// The name of an assistant's menu or button, a page of its own, or a command to type.
+    /// The events of the pages the setup links to that Peek counts, once each, as `<event>-shown` and `<event>-open`.
+    var listingEvents: [String] {
+        var events: [String] = []
+        for case .link(_, _, let event?) in lines.flatMap(\.labels.values) where !events.contains(event) { events.append(event) }
+        return events
+    }
+
+    /// The event of the counted page at `url`, if the setup links to one there.
+    func listingEvent(for url: URL) -> String? {
+        for case .link(_, url, let event?) in lines.flatMap(\.labels.values) { return event }
+        return nil
+    }
+
+    private var lines: [Line] { [lead, who].compactMap { $0 } + steps + [fallback].compactMap { $0 } }
+
+    /// The name of an assistant's menu or button, a page of its own, or a command to type. A page with an event is
+    /// counted as `<event>-shown` and `<event>-open`.
     enum Label: Decodable, Sendable {
         case name(String)
-        case link(text: String, url: URL)
+        case link(text: String, url: URL, event: String?)
         case command(String)
 
-        private enum Keys: String, CodingKey { case text, href, command }
+        private enum Keys: String, CodingKey { case text, href, event, command }
 
         init(from decoder: any Decoder) throws {
             if let name = try? decoder.singleValueContainer().decode(String.self) {
@@ -122,7 +138,10 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
             if let command = try container.decodeIfPresent(String.self, forKey: .command) {
                 self = .command(command)
             } else if let url = URL(string: try container.decode(String.self, forKey: .href)) {
-                self = .link(text: try container.decode(String.self, forKey: .text), url: url)
+                self = .link(
+                    text: try container.decode(String.self, forKey: .text), url: url,
+                    event: try container.decodeIfPresent(String.self, forKey: .event)
+                )
             } else {
                 throw DecodingError.dataCorruptedError(forKey: .href, in: container, debugDescription: "Invalid link")
             }
@@ -134,7 +153,7 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
                 var text = AttributedString(name)
                 text.inlinePresentationIntent = .stronglyEmphasized
                 return text
-            case .link(let words, let url):
+            case .link(let words, let url, _):
                 var text = AttributedString(words)
                 text.link = url
                 text.underlineStyle = .single

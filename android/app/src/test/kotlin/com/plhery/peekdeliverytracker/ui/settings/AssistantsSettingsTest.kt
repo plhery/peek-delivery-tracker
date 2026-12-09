@@ -6,12 +6,16 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.state.ToggleableState
@@ -61,12 +65,18 @@ class AssistantsSettingsTest {
     private lateinit var deliveries: DeliveriesState
     private val localizer = Localizer(AppLanguage.En, variant = "android")
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 7), email = "reader@example.com"))
+    private val opened = mutableListOf<String>()
+    private val links = object : UriHandler {
+        override fun openUri(uri: String) {
+            opened += uri
+        }
+    }
 
     private fun show(session: AuthenticationState = reader, prepare: FakeDeliveries.() -> Unit = {}) {
         source = FakeDeliveries(DemoCards.parcels(), session).apply(prepare)
         compose.waitsForMaps()
         compose.setContent {
-            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }, LocalUriHandler provides links) {
                 RootHost(state = session, dark = false, source = source)
             }
         }
@@ -161,6 +171,26 @@ class AssistantsSettingsTest {
         assertTrue(exists("$ASSISTANTS_STEPS.OpenClaw"))
         tap("$ASSISTANTS_SETUP.OpenClaw")
         assertFalse(exists("$ASSISTANTS_STEPS.OpenClaw"))
+    }
+
+    /** ChatGPT's steps open on its listing, counted as shown each time they open and as followed when tapped. */
+    @Test
+    fun chatGptsListingIsCountedAsItsStepsOpenAndAsItIsFollowed() {
+        show { assistantsClient.offer = offer() }
+        tap(SETTINGS_ASSISTANTS)
+        fun listing() = source.actions.filter { it.startsWith("chatgpt-listing") }
+
+        tap("$ASSISTANTS_SETUP.Claude")
+        assertEquals(emptyList<String>(), listing())
+        tap("$ASSISTANTS_SETUP.ChatGPT")
+        assertTrue(shows("Select Install plugin, then Connect if ChatGPT asks."))
+        assertEquals(listOf("chatgpt-listing-shown"), listing())
+
+        compose.onNode(hasText("ChatGPT’s plugin directory, or", substring = true) and hasAnyAncestor(hasTestTag("$ASSISTANTS_STEPS.ChatGPT")))
+            .performScrollTo().performFirstLinkClick()
+        settle()
+        assertEquals(listOf("https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31"), opened)
+        assertEquals(listOf("chatgpt-listing-shown", "chatgpt-listing-open"), listing())
     }
 
     @Test

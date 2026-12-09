@@ -147,6 +147,12 @@ struct AssistantsPage: View {
             }
             .padding(.horizontal, 15).padding(.bottom, 15)
             .frame(maxWidth: .infinity, alignment: .leading)
+            // A page in the assistant's directory that Peek counts: shown as the steps open, and followed.
+            .onAppear { for event in setup.listingEvents { DeliveryAnalytics.shared.action("\(event)-shown") } }
+            .environment(\.openURL, OpenURLAction { url in
+                if let event = setup.listingEvent(for: url) { DeliveryAnalytics.shared.action("\(event)-open") }
+                return .systemAction
+            })
         }
     }
 

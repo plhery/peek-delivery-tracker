@@ -4,7 +4,7 @@ description: Gdzie znaleźć numer śledzenia paczki na Amazon.pl („Moje zamó
 slug: sledzenie-zamowienia-amazon
 picture: Telefon pokazuje postęp zamówienia, dwie furgonetki przekazują sobie paczkę, a Pip się przygląda.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 Aby sprawdzić numer śledzenia i przewoźnika paczki z **Amazon.pl**, otwórz „Moje zamówienia” i kliknij „Śledź przesyłkę” obok konkretnej przesyłki — nazwa firmy kurierskiej i numer pojawiają się pod spodem (e-maile z Amazona zwykle go nie zawierają). Skopiuj numer do [Peek](/), aby śledzić paczkę razem z innymi zamówieniami z dowolnej wersji sklepu Amazon, albo pozwól Claude lub ChatGPT na komputerze zaimportować paczki za ciebie.
@@ -48,7 +48,7 @@ Tak, jeśli asystent może sterować przeglądarką, w której logujesz się na 
 
 ### Z Peek w asystencie
 
-Połącz Peek raz. W Claude dodaj „Peek Parcel Tracker” z [katalogu konektorów Claude](https://claude.ai/directory/peek-parcel-tracker). W ChatGPT dodaj Peek jako wtyczkę, w planie Plus, Pro, Business, Enterprise lub Edu. [Tu są wszystkie kroki](guide:ai-assistants).
+Połącz Peek raz. W Claude dodaj „Peek Parcel Tracker” z [katalogu konektorów Claude](https://claude.ai/directory/peek-parcel-tracker). W ChatGPT zainstaluj „Peek Parcel Tracker” z [katalogu wtyczek ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Tu są wszystkie kroki](guide:ai-assistants).
 
 Potem napisz:
 

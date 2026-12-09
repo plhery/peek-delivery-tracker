@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ApiAssistantConnection, ApiAssistantsResponse } from '../generated/apiContract';
@@ -7,6 +7,8 @@ import { readAssistants, revokeAssistant, setAssistantsNotify } from '../lib/ass
 import { AccountMenu } from './AccountMenu';
 import { AssistantsPage } from './Assistants';
 
+const mocks = vi.hoisted(() => ({ track: vi.fn() }));
+vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 vi.mock('../lib/addByEmail', () => ({ readAddByEmail: vi.fn(), openAddByEmail: vi.fn(), closeAddByEmail: vi.fn() }));
 vi.mock('../lib/assistants', () => ({ readAssistants: vi.fn(), revokeAssistant: vi.fn(), setAssistantsNotify: vi.fn() }));
 vi.mock('./NotificationControl', () => ({ NotificationControl: () => null }));
@@ -97,7 +99,7 @@ describe('assistants in Settings', () => {
     // Each row says the one thing to do; the rest folds under it.
     expect(rows.map((details) => details.querySelector('.assistants__lead')?.textContent)).toEqual([
       'Add Peek Parcel Tracker from Claude’s connector directory.',
-      'In Plugins, add the address above as a custom MCP server.',
+      'Install Peek Parcel Tracker from ChatGPT’s plugin directory.',
       'On gemini.google.com, add the address above as a custom app.',
       'From a terminal, add the address above with openclaw mcp set, then sign in with openclaw mcp login.',
       'Install the Peek integration from Settings › Marketplace.',
@@ -110,7 +112,7 @@ describe('assistants in Settings', () => {
       'Sign in to Peek when it asks, then select Allow.',
       'In a chat, select + at the bottom left, then Connectors, and turn Peek on.',
     ]);
-    expect(screen.getByRole('link', { name: 'Peek Parcel Tracker' })).toHaveAttribute('href', 'https://claude.ai/directory/peek-parcel-tracker');
+    expect(within(claudeSetup!).getByRole('link', { name: 'Peek Parcel Tracker' })).toHaveAttribute('href', 'https://claude.ai/directory/peek-parcel-tracker');
     expect(claudeSetup?.querySelector('.assistants__fallback')).toHaveTextContent(
       'If Claude doesn’t list Peek Parcel Tracker, add Peek as a custom connector instead, on claude.ai or in the desktop app '
       + '(not in the phone apps; the Free plan allows one custom connector): open Customize › Connectors, select + Add, then Add custom '
@@ -163,5 +165,31 @@ describe('assistants in Settings', () => {
     for (const name of screen.getAllByText('Connected Apps')) expect(name).toHaveAttribute('translate', 'no');
     const uses = screen.getByRole('region', { name: 'What to ask it' });
     expect(uses.querySelector('li')).toHaveTextContent('Ask it to look through your emails and add the tracking numbers it finds. This works when it can read your mail too, for example through its Gmail connector.');
+  });
+
+  it('opens ChatGPT’s steps on Peek’s listing in its plugin directory, counted as the steps open and as it is followed', async () => {
+    const user = userEvent.setup();
+    render(<AssistantsPage apiAuth={apiAuth} offer={offer([])} onChange={vi.fn()} />);
+    const rows = Array.from(screen.getByRole('region', { name: 'Add Peek to your assistant' }).querySelectorAll('details'));
+    const chatgpt = rows.find((details) => details.querySelector('.assistants__head > span')?.textContent === 'ChatGPT')!;
+    expect(chatgpt.querySelector('.assistants__who')).toHaveTextContent(
+      'At chatgpt.com and in the ChatGPT apps. Which plugins you can install depends on your plan and country. In a workspace, an admin may have to allow Peek first.',
+    );
+    expect(Array.from(chatgpt.querySelectorAll('li')).map((step) => step.textContent)).toEqual([
+      'Open Peek Parcel Tracker in ChatGPT’s plugin directory, or in ChatGPT open Plugins in the sidebar and search for Peek.',
+      'Select Install plugin, then Connect if ChatGPT asks.',
+      'Sign in to Peek when it asks, then select Allow.',
+      'Then type @ in a new chat and pick Peek.',
+    ]);
+    const listing = within(chatgpt).getByRole('link', { name: 'Peek Parcel Tracker' });
+    expect(listing).toHaveAttribute('href', 'https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31');
+    expect(listing).toHaveAttribute('target', '_blank');
+    // Claude's steps count nothing; ChatGPT's count its listing shown as they open, and followed.
+    await user.click(screen.getByText('Claude'));
+    await user.click(within(chatgpt).getByText('ChatGPT'));
+    await waitFor(() => expect(mocks.track).toHaveBeenCalledWith('chatgpt-listing-shown'));
+    expect(mocks.track.mock.calls.filter(([name]) => String(name).startsWith('chatgpt-listing'))).toEqual([['chatgpt-listing-shown']]);
+    fireEvent.click(listing);
+    expect(mocks.track).toHaveBeenLastCalledWith('chatgpt-listing-open');
   });
 });

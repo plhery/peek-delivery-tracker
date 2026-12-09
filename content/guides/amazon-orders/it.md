@@ -4,7 +4,7 @@ description: Dove Amazon mostra il corriere e il numero di tracciamento del tuo 
 slug: tracciamento-ordine-amazon
 picture: Un telefono mostra l'avanzamento di un ordine, due furgoni si passano un pacco e Pip guarda.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 Amazon mostra il corriere e il numero di tracciamento di ogni pacco in I miei ordini, poi Traccia il mio pacco. Copia il numero in [Peek](/) e segui il pacco insieme a tutti gli altri. Funziona allo stesso modo su ogni sito Amazon.
@@ -48,7 +48,7 @@ Sì, se l'assistente può controllare un browser in cui hai effettuato l'accesso
 
 ### Con Peek nell'assistente
 
-Collega Peek una volta. In Claude, aggiungi «Peek Parcel Tracker» dalla [directory dei connettori di Claude](https://claude.ai/directory/peek-parcel-tracker). In ChatGPT, aggiungi Peek come plugin, con un piano Plus, Pro, Business, Enterprise o Edu. [Qui trovi tutti i passaggi](guide:ai-assistants).
+Collega Peek una volta. In Claude, aggiungi «Peek Parcel Tracker» dalla [directory dei connettori di Claude](https://claude.ai/directory/peek-parcel-tracker). In ChatGPT, installa «Peek Parcel Tracker» dalla [directory dei plugin di ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Qui trovi tutti i passaggi](guide:ai-assistants).
 
 Poi chiedi:
 

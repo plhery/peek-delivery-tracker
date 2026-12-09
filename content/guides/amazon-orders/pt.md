@@ -4,7 +4,7 @@ description: Qual é a transportadora da tua encomenda da Amazon em Portugal (Am
 slug: seguimento-encomenda-amazon
 picture: Um telemóvel mostra o progresso de uma encomenda, duas carrinhas passam uma encomenda de uma para a outra e o Pip observa.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 Em Portugal compras na Amazon.es: para saberes qual é a transportadora da tua encomenda Amazon (como a CTT Express ou a própria Amazon) e o número de seguimento, abre «Mis pedidos» («Os meus pedidos») e clica em «Localiza tu paquete» («Acompanhar embalagem»). Copia o número para o [Peek](/) e segues a encomenda ao lado de todas as outras — funciona da mesma maneira em todos os sites da Amazon.
@@ -52,7 +52,7 @@ Sim, se o assistente conseguir controlar um navegador onde tens sessão iniciada
 
 ### Com o Peek no assistente
 
-Liga o Peek uma vez. No Claude, adiciona «Peek Parcel Tracker» a partir do [diretório de conectores do Claude](https://claude.ai/directory/peek-parcel-tracker). No ChatGPT, adiciona o Peek como plugin, num plano Plus, Pro, Business, Enterprise ou Edu. [Tens aqui todos os passos](guide:ai-assistants).
+Liga o Peek uma vez. No Claude, adiciona «Peek Parcel Tracker» a partir do [diretório de conectores do Claude](https://claude.ai/directory/peek-parcel-tracker). No ChatGPT, instala «Peek Parcel Tracker» a partir do [diretório de plugins do ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Tens aqui todos os passos](guide:ai-assistants).
 
 Depois pede:
 

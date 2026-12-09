@@ -4,7 +4,7 @@ description: Amazon-Sendungsnummer finden unter „Meine Bestellungen“ und „
 slug: amazon-sendungsverfolgung
 picture: Ein Handy zeigt den Fortschritt einer Bestellung, zwei Lieferwagen reichen sich ein Paket weiter, und Pip schaut zu.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in deinem Konto unter „Meine Bestellungen“ und dann „Sendung verfolgen“ – direkt unter dem Namen des Paketdiensts. Die 17-stellige Bestellnummer ist keine Sendungsnummer. Kopier die Sendungsnummer einfach in [Peek](/), um dein Paket neben allen anderen zu verfolgen; liefert Amazon selbst (Amazon Logistics), zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern.
@@ -48,7 +48,7 @@ Ja, wenn der Assistent einen Browser steuern kann, in dem du bei Amazon angemeld
 
 ### Mit Peek im Assistenten
 
-Verbinde Peek einmal. In Claude fügst du „Peek Parcel Tracker“ aus dem [Konnektor-Verzeichnis von Claude](https://claude.ai/directory/peek-parcel-tracker) hinzu. In ChatGPT fügst du Peek als Plugin hinzu, mit einem Plus-, Pro-, Business-, Enterprise- oder Edu-Tarif. [Hier stehen alle Schritte](guide:ai-assistants).
+Verbinde Peek einmal. In Claude fügst du „Peek Parcel Tracker“ aus dem [Konnektor-Verzeichnis von Claude](https://claude.ai/directory/peek-parcel-tracker) hinzu. In ChatGPT installierst du „Peek Parcel Tracker“ aus dem [Plugin-Verzeichnis von ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Hier stehen alle Schritte](guide:ai-assistants).
 
 Dann schreib:
 

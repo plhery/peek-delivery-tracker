@@ -4,10 +4,10 @@ description: Collega Peek a ChatGPT, Claude o Gemini e chiedigli dove sono i tuo
 slug: tracciare-pacchi-chatgpt-claude-gemini
 picture: Pip, il pacco con la faccia, si sporge da una finestra di chat su un portatile, dove a una domanda sui pacchi di questa settimana risponde una breve lista.
 published: 2026-11-19
-updated: 2026-12-05
+updated: 2026-12-09
 ---
 
-Puoi tracciare i tuoi pacchi in Claude, ChatGPT o Gemini collegandoli a [Peek](/), un tracker di pacchi gratuito: l'assistente può poi dirti dove sono i tuoi pacchi e aggiungere i codici tracking che gli dai. Ti serve un account Peek, e ogni assistente decide chi può farlo: Claude con qualsiasi piano, ChatGPT con un piano Plus, Pro, Business, Enterprise o Edu, Gemini in inglese (negli Stati Uniti per i maggiorenni con un account Google personale, altrove tramite il suo «Developer Mode»), e OpenClaw per chi lo fa girare. Peek indica la funzione come «Beta», quindi potrebbe ancora cambiare.
+Puoi tracciare i tuoi pacchi in Claude, ChatGPT o Gemini collegandoli a [Peek](/), un tracker di pacchi gratuito: l'assistente può poi dirti dove sono i tuoi pacchi e aggiungere i codici tracking che gli dai. Ti serve un account Peek, e ogni assistente decide chi può farlo: Claude con qualsiasi piano, ChatGPT su chatgpt.com e nelle sue app (a seconda del piano e del Paese), Gemini in inglese (negli Stati Uniti per i maggiorenni con un account Google personale, altrove tramite il suo «Developer Mode»), e OpenClaw per chi lo fa girare. Peek indica la funzione come «Beta», quindi potrebbe ancora cambiare.
 
 ## ChatGPT, Claude o Gemini possono tracciare i miei pacchi?
 
@@ -16,7 +16,7 @@ Sì, una volta collegati a Peek. Ogni assistente fissa le sue condizioni:
 | Assistente | Dove funziona | Chi può aggiungere Peek |
 | --- | --- | --- |
 | Claude | claude.ai e le app Claude per desktop, iPhone e Android | Qualsiasi piano. Con un piano Team o Enterprise, prima un proprietario aggiunge Peek |
-| ChatGPT | Si aggiunge da computer, su chatgpt.com o nell'app ChatGPT per desktop | Un piano Plus, Pro, Business, Enterprise o Edu, non Free né Go. In uno spazio di lavoro, un amministratore potrebbe dover prima aggiungere o consentire Peek |
+| ChatGPT | Su chatgpt.com e nelle app ChatGPT | Dipende dal tuo piano e dal tuo Paese. In uno spazio di lavoro, un amministratore potrebbe dover prima consentire Peek |
 | Gemini | Si collega su gemini.google.com, poi funziona anche nell'app Gemini | In inglese. Negli Stati Uniti: almeno 18 anni, con un account Google personale e «History» attivo. Altrove: tramite il «Developer Mode» di Gemini |
 | OpenClaw | Il computer o il server su cui lo fai girare, nelle chat dei suoi agenti | Chi lo fa girare, da un terminale su quella macchina |
 | Un altro assistente | Qualsiasi assistente che permetta di aggiungere un connettore personalizzato o un server MCP | Chi può aggiungerne uno lì |
@@ -27,7 +27,7 @@ Home Assistant si collega invece con l'integrazione di Peek: vedi la guida [Trac
 
 ## Come aggiungo Peek a Claude, ChatGPT o Gemini?
 
-Aggiungi Peek nell'assistente, con l'indirizzo di Peek per gli assistenti: `https://peektracker.com/mcp`. I passaggi qui sotto sono [quelli di Peek](https://peektracker.com/it/assistants); se hai effettuato l'accesso sul sito di Peek (non nelle sue app), li trovi anche in «Impostazioni» → «Consegne» → «Assistenti», con il pulsante «Copia indirizzo».
+Aggiungi Peek nell'assistente, dalla sua directory o con l'indirizzo di Peek per gli assistenti: `https://peektracker.com/mcp`. I passaggi qui sotto sono [quelli di Peek](https://peektracker.com/it/assistants); se hai effettuato l'accesso sul sito di Peek (non nelle sue app), li trovi anche in «Impostazioni» → «Consegne» → «Assistenti», con il pulsante «Copia indirizzo».
 
 ### Claude
 
@@ -51,10 +51,10 @@ Se Claude non mostra «Peek Parcel Tracker», aggiungi Peek come connettore pers
 ### ChatGPT
 
 :::steps
-- Apri «Plugins» | È nella barra laterale di ChatGPT, oppure su «chatgpt.com/plugins». Seleziona «+» in alto a destra, poi «Add custom MCP server».
-- Chiamalo Peek | Incolla `https://peektracker.com/mcp` e scegli «OAuth» come autenticazione. Seleziona «I understand and want to continue», poi «Create as a plugin».
+- Apri «Peek Parcel Tracker» | Nella [directory dei plugin di ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31), oppure in ChatGPT: apri «Plugins» nella barra laterale e cerca Peek.
+- Seleziona «Install plugin» | Poi «Connect», se ChatGPT lo chiede.
 - Accedi a Peek | Scegli cosa può fare ChatGPT, poi seleziona «Consenti».
-- Installalo | Apri Peek nei tuoi plugin e seleziona «Install plugin». Poi scrivi @ in una nuova chat e scegli Peek.
+- Scegli Peek in una chat | Scrivi @ in una nuova chat e scegli Peek.
 :::
 
 ### Gemini
@@ -151,10 +151,9 @@ Altri casi sono in «Se qualcosa non va» sulla [pagina di Peek sugli assistenti
 - [Peek su GitHub: condizioni d'uso (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/TERMS.md) – gratuito, senza costi né abbonamento
 - [Peek: aiuto (in inglese)](https://peektracker.com/support.html) – accesso con un codice di sei cifre
 - [Assistenza Claude: Iniziare con i connettori personalizzati utilizzando MCP remoto](https://support.claude.com/it/articles/11175166-iniziare-con-i-connettori-personalizzati-utilizzando-mcp-remoto) – passaggi per il connettore personalizzato, uno solo con il piano Free
-- [OpenAI: Add custom MCP server (in inglese)](https://developers.openai.com/api/docs/guides/custom-mcp-server) – i passaggi in ChatGPT, con i nomi di menu e pulsanti
-- [Assistenza OpenAI: Plugins in ChatGPT (in inglese)](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) – «Plugins» nella barra laterale, «Install plugin»
-- [ChatGPT: Pricing (in inglese)](https://chatgpt.com/pricing/) – «Developer mode», in cui rientra un server MCP personalizzato: Plus e Pro, non Free né Go
-- [Assistenza OpenAI: Connecting custom MCP servers in ChatGPT (in inglese)](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) – Business, Enterprise ed Edu, e chi può aggiungerne uno in uno spazio di lavoro
+- [Peek Parcel Tracker nella directory dei plugin di ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31) – la scheda, «Install plugin»
+- [Assistenza OpenAI: Plugins in ChatGPT (in inglese)](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) – «Plugins» nella barra laterale, sul web, su desktop e sul telefono, «Install plugin», @ per usarne uno, disponibilità secondo piano, spazio di lavoro e area geografica
+- [Assistenza OpenAI: Connecting and managing app accounts in ChatGPT (in inglese)](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) – «Connect», l'accesso, «Settings > Plugins» per scollegare
 - [Guida di Gemini: Connect & manage custom apps for Gemini Apps (in inglese)](https://support.google.com/gemini/answer/17209137?hl=en&co=GENIE.Platform%3DDesktop) – chi può collegare un'app personalizzata, History attivo, inglese, collegamento sul web
 - [Google for Developers: Test, debug, and evaluate in Gemini Apps Developer Mode (in inglese)](https://developers.google.com/connected-apps/mcp/dev-mode/usage) – aprire il Developer Mode, aggiungere un server come app personalizzata, le sue finestre e i suoi pulsanti
 - [OpenClaw: Transports and OAuth (in inglese)](https://docs.openclaw.ai/cli/mcp/transports) – salvare un server con OAuth, `openclaw mcp login` con il Gateway attivo, `--callback-url`, un accesso condiviso

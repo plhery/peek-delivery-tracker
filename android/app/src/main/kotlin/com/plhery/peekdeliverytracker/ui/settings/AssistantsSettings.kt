@@ -22,10 +22,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -143,7 +145,7 @@ internal fun AssistantsPage(state: AccountHost, account: UUID, scroll: ScrollSta
         }
         if (offer != null) {
             AddressGroup(state, offer.mcpUrl)
-            Setups(offer.mcpUrl)
+            Setups(offer.mcpUrl) { source.action(it) }
             Uses()
             Connected(
                 offer.assistants, offer.notifyAdded, working,
@@ -186,10 +188,11 @@ private fun AddressGroup(state: AccountHost, address: String) {
 
 /**
  * "assistants.setup": each assistant's name with the one thing to do under it, its steps folded beneath, one open at a
- * time, then a note for any other assistant.
+ * time, then a note for any other assistant. A page in an assistant's directory that Peek counts is counted ([onAction])
+ * as shown as its steps open, and as followed.
  */
 @Composable
-private fun Setups(address: String) {
+private fun Setups(address: String, onAction: (String) -> Unit) {
     val setups = remember { AssistantSetups.bundled }
     // The assistant whose steps are open.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
@@ -197,7 +200,7 @@ private fun Setups(address: String) {
         SettingsGroup(localized("assistants.setup")) {
             setups.forEachIndexed { index, setup ->
                 if (index > 0) SettingsDivider()
-                SetupRow(setup, address, open == setup.name) { open = if (open == setup.name) null else setup.name }
+                SetupRow(setup, address, open == setup.name, onAction) { open = if (open == setup.name) null else setup.name }
             }
         }
         Note(localized("assistants.how"))
@@ -212,7 +215,7 @@ private fun Setups(address: String) {
  * apply, 12 apart and 15 in.
  */
 @Composable
-private fun SetupRow(setup: AssistantSetup, address: String, shown: Boolean, onToggle: () -> Unit) {
+private fun SetupRow(setup: AssistantSetup, address: String, shown: Boolean, onAction: (String) -> Unit, onToggle: () -> Unit) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -257,21 +260,22 @@ private fun SetupRow(setup: AssistantSetup, address: String, shown: Boolean, onT
             exit = if (reduceMotion) ExitTransition.None else fadeOut(Motion.easeOut(0.2)) + shrinkVertically(Motion.easeOut(0.2)),
         ) {
             val steps = remember(setup, localizer, language) { setup.stepsWithSignIn(localizer) }
+            LaunchedEffect(setup) { setup.listingEvents.forEach { onAction("$it-shown") } }
             Column(
                 Modifier.fillMaxWidth().padding(start = ROW_PADDING, end = ROW_PADDING, bottom = ROW_PADDING).testTag("$ASSISTANTS_STEPS.${setup.name}"),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                SetupText(setup.who, address, secondary = true)
+                SetupText(setup.who, address, onAction = onAction, secondary = true)
                 steps.forEachIndexed { index, step ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             "${index + 1}.", Modifier.alignByBaseline().clearAndSetSemantics {},
                             color = colors.secondaryText, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
                         )
-                        SetupText(step, address, Modifier.weight(1f).alignByBaseline())
+                        SetupText(step, address, Modifier.weight(1f).alignByBaseline(), onAction = onAction)
                     }
                 }
-                setup.fallback?.let { SetupText(it, address, secondary = true) }
+                setup.fallback?.let { SetupText(it, address, onAction = onAction, secondary = true) }
             }
         }
     }
@@ -283,10 +287,16 @@ private fun SetupRow(setup: AssistantSetup, address: String, shown: Boolean, onT
  * the ink, or caption secondary where [secondary].
  */
 @Composable
-private fun SetupText(line: SetupLine, address: String, modifier: Modifier = Modifier, secondary: Boolean = false) {
+private fun SetupText(
+    line: SetupLine,
+    address: String,
+    modifier: Modifier = Modifier,
+    onAction: (String) -> Unit = {},
+    secondary: Boolean = false,
+) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val text = setupText(line, address)
+    val text = setupText(line, address, onAction)
     SelectionContainer(modifier) {
         Text(
             text, Modifier.fillMaxWidth(),
@@ -296,14 +306,18 @@ private fun SetupText(line: SetupLine, address: String, modifier: Modifier = Mod
     }
 }
 
-/** A setup line's text, in the reader's language, with its menus and buttons in bold, its pages linked and commands in monospace. */
+/**
+ * A setup line's text, in the reader's language, with its menus and buttons in bold, its pages linked and commands in
+ * monospace; a page Peek counts is counted as followed ([onAction]).
+ */
 @Composable
-private fun setupText(line: SetupLine, address: String): AnnotatedString {
+private fun setupText(line: SetupLine, address: String, onAction: (String) -> Unit = {}): AnnotatedString {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
+    val action by rememberUpdatedState(onAction)
     val pieces = remember(line, address, localizer, language) { line.pieces(localizer, address) }
     val ink = colors.ink
     return remember(pieces, ink, context, uriHandler) {
@@ -314,6 +328,7 @@ private fun setupText(line: SetupLine, address: String): AnnotatedString {
                     is SetupPiece.Name -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(piece.text) }
                     is SetupPiece.Link -> withLink(
                         LinkAnnotation.Url(piece.url, TextLinkStyles(SpanStyle(color = ink, textDecoration = TextDecoration.Underline))) {
+                            piece.event?.let { action("$it-open") }
                             SitePage.open(context, piece.url, uriHandler)
                         },
                     ) { append(piece.text) }

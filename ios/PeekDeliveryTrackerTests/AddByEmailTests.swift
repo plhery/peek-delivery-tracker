@@ -691,6 +691,28 @@ final class AssistantsTests: XCTestCase {
         XCTAssertTrue(line.runs.contains { $0.inlinePresentationIntent == .stronglyEmphasized && String(line[$0.range].characters) == "Customize › Connectors" })
     }
 
+    func testChatGPTsStepsOpenOnItsListingWhichIsCounted() throws {
+        let localizer = Localizer()
+        let original = localizer.language
+        defer { localizer.language = original }
+        localizer.language = .en
+        let chatGPT = try XCTUnwrap(AssistantSetup.bundled.first { $0.name == "ChatGPT" })
+        let listing = try XCTUnwrap(URL(string: "https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31"))
+        XCTAssertTrue(chatGPT.steps[0].text(localizer, address: address).runs.contains { $0.link == listing })
+        XCTAssertEqual(chatGPT.stepsWithSignIn(localizer).map { String($0.text(localizer, address: address).characters) }, [
+            "Open Peek Parcel Tracker in ChatGPT’s plugin directory, or in ChatGPT open Plugins in the sidebar and search for Peek.",
+            "Select Install plugin, then Connect if ChatGPT asks.",
+            "Sign in to Peek when it asks, then select Allow.",
+            "Then type @ in a new chat and pick Peek.",
+        ])
+        XCTAssertEqual(chatGPT.listingEvents, ["chatgpt-listing"])
+        XCTAssertEqual(chatGPT.listingEvent(for: listing), "chatgpt-listing")
+        XCTAssertNil(chatGPT.listingEvent(for: try XCTUnwrap(URL(string: "https://chatgpt.com/plugins"))))
+        // Claude's listing isn't counted.
+        let claude = try XCTUnwrap(AssistantSetup.bundled.first { $0.name == "Claude" })
+        XCTAssertEqual(claude.listingEvents, [])
+    }
+
     func testAConnectionThisAppCantReadDropsOut() throws {
         let data = Data("""
         {"mcpUrl":"\(address)","connections":[

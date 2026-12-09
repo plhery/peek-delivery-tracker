@@ -4,7 +4,7 @@ description: How to track your Amazon shipment: where to find Delivery By and yo
 slug: amazon-order-tracking
 picture: A phone showing an order's progress, two vans passing a parcel between them, and Pip watching.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 To track your Amazon shipment, open **Returns & Orders** (in the app, **Your Orders**) and select **Track package**: Amazon shows the carrier after "Delivery By" and the Tracking ID beneath it, distinct from your 17-digit order number. Copy that Tracking ID into [Peek](/) to follow your Amazon parcel alongside all your other deliveries across every Amazon site; "Shipped with Amazon" orders (`TBA` and 12 digits in the US, or a country code and 10 digits) sometimes track only inside your Amazon account.
@@ -48,7 +48,7 @@ Yes, when the assistant can control a web browser where you're signed in to Amaz
 
 ### With Peek in the assistant
 
-Connect Peek once. In Claude, add "Peek Parcel Tracker" from [Claude's connector directory](https://claude.ai/directory/peek-parcel-tracker). In ChatGPT, add Peek as a plugin, on a Plus, Pro, Business, Enterprise or Edu plan. [Here are all the steps](guide:ai-assistants).
+Connect Peek once. In Claude, add "Peek Parcel Tracker" from [Claude's connector directory](https://claude.ai/directory/peek-parcel-tracker). In ChatGPT, install "Peek Parcel Tracker" from [ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Here are all the steps](guide:ai-assistants).
 
 Then ask:
 

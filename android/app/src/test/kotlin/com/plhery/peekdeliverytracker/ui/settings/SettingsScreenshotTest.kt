@@ -259,7 +259,7 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_assistants_row_light")
     }
 
-    /** The Assistants page: the intro and the guide, Peek's address with Copy, and Claude's steps open. */
+    /** The Assistants page: the intro and the guide, Peek's address with Copy, then Claude's steps open, then ChatGPT's. */
     @Test
     fun assistants() {
         show { assistantsClient.offer = AssistantsFixtures.offer() }
@@ -267,6 +267,8 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_assistants_light")
         tap("$ASSISTANTS_SETUP.Claude")
         compose.screenshot("settings_assistants_claude_light")
+        tap("$ASSISTANTS_SETUP.ChatGPT")
+        compose.screenshot("settings_assistants_chatgpt_light")
     }
 
     /**

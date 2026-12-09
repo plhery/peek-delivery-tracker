@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from 'react';
+import { COUNTED_LISTINGS } from '../assistants/setups';
 import mark from '../brand/mark.json';
 import { carrierListPath } from '../carriers/paths';
 import { documentLanguage, guideLanguage, hrefLanguage, languagePath, PAGE_LANGUAGES, type Locale, type PageAddresses, type PageLanguage } from '../lib/locale';
@@ -68,6 +69,6 @@ export function GuideFrame({ locale, language = locale, t, addresses, languageNa
           aria-current={other === language ? 'page' : undefined}>{languageNames[other]}</a>)}
       </nav>
     </footer>
-    <GuideAnalytics screen={screen} />
+    <GuideAnalytics screen={screen} listings={COUNTED_LISTINGS} />
   </div>;
 }

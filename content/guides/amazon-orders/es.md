@@ -4,7 +4,7 @@ description: Dónde encontrar el número de seguimiento de Amazon en Mis pedidos
 slug: seguimiento-pedido-amazon
 picture: Un móvil muestra el avance de un pedido, dos furgonetas se pasan un paquete y Pip lo observa.
 published: 2026-10-16
-updated: 2026-12-02
+updated: 2026-12-09
 ---
 
 El número de seguimiento de Amazon no viene en el correo del pedido: entra en tu cuenta, abre **Mis pedidos** y pulsa **Localiza tu paquete** para ver el transportista y su número de seguimiento justo debajo. El número de pedido de 17 cifras no sirve para rastrear. Copia el número de seguimiento en [Peek](/) para verlo junto a todos tus demás envíos; si reparte Amazon Logistics, puede llevar un código propio de dos letras de país y 10 cifras.
@@ -48,7 +48,7 @@ Sí, si el asistente puede controlar un navegador en el que has iniciado sesión
 
 ### Con Peek en el asistente
 
-Conecta Peek una vez. En Claude, añade «Peek Parcel Tracker» desde el [directorio de conectores de Claude](https://claude.ai/directory/peek-parcel-tracker). En ChatGPT, añade Peek como plugin, con un plan Plus, Pro, Business, Enterprise o Edu. [Aquí tienes todos los pasos](guide:ai-assistants).
+Conecta Peek una vez. En Claude, añade «Peek Parcel Tracker» desde el [directorio de conectores de Claude](https://claude.ai/directory/peek-parcel-tracker). En ChatGPT, instala «Peek Parcel Tracker» desde el [directorio de plugins de ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31). [Aquí tienes todos los pasos](guide:ai-assistants).
 
 Luego pide:
 

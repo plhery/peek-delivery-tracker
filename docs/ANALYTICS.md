@@ -115,6 +115,10 @@ are virtual names, never real URLs.
   carrier of a parcel none was found for. Never the reasons, the words or the parcel. Its
   link to the carrier's claim page, under a delivered parcel that never came, counts
   `parcel-carrier-claim-shown` as it shows and `parcel-carrier-claim` as it is followed.
+- **Assistants**: the link to Peek Parcel Tracker in ChatGPT's plugin directory (`"event"` on
+  a link in `shared/assistant-setups.json`) counts `chatgpt-listing-shown` as it shows (as
+  ChatGPT's steps open in Settings, or as it comes into view on the page on connecting an
+  assistant or in a guide) and `chatgpt-listing-open` as it is followed.
 - **Rating** (iPhone and Android): each time the app asks for a rating with the system's
   prompt (StoreKit's, Play In-App Review), on the screen it asks from: `parcel` after a "Yes"
   there, `deliveries` after a parcel seen arriving. Neither store says whether the prompt

@@ -58,7 +58,7 @@
       "lead": [
         "assistants.setup.chatgpt.lead",
         {
-          "plugins": "Plugins"
+          "listing": "Peek Parcel Tracker"
         }
       ],
       "who": [
@@ -68,25 +68,23 @@
         [
           "assistants.setup.chatgpt.open",
           {
-            "plugins": "Plugins",
-            "page": "chatgpt.com/plugins",
-            "plus": "+",
-            "custom": "Add custom MCP server"
+            "listing": {
+              "text": "Peek Parcel Tracker",
+              "href": "https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31",
+              "event": "chatgpt-listing"
+            },
+            "plugins": "Plugins"
           }
         ],
         [
           "assistants.setup.chatgpt.add",
           {
-            "oauth": "OAuth",
-            "accept": "I understand and want to continue",
-            "create": "Create as a plugin"
+            "install": "Install plugin",
+            "connect": "Connect"
           }
         ],
         [
-          "assistants.setup.chatgpt.use",
-          {
-            "install": "Install plugin"
-          }
+          "assistants.setup.chatgpt.use"
         ]
       ]
     },

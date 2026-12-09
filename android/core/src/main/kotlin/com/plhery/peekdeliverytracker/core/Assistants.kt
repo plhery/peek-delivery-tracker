@@ -104,7 +104,8 @@ fun assistantsGuideUrl(apiBaseUrl: String, language: AppLanguage): String =
 sealed interface SetupLabel {
     data class Name(val name: String) : SetupLabel
 
-    data class Link(val text: String, val url: String) : SetupLabel
+    /** A page of the assistant's; one with an [event] is counted as `<event>-shown` and `<event>-open`. */
+    data class Link(val text: String, val url: String, val event: String? = null) : SetupLabel
 
     data class Command(val command: String) : SetupLabel
 }
@@ -117,7 +118,7 @@ sealed interface SetupPiece {
 
     data class Name(override val text: String) : SetupPiece
 
-    data class Link(override val text: String, val url: String) : SetupPiece
+    data class Link(override val text: String, val url: String, val event: String? = null) : SetupPiece
 
     data class Command(override val text: String) : SetupPiece
 }
@@ -151,7 +152,7 @@ data class SetupLine(val key: String, val labels: Map<String, SetupLabel> = empt
                 flush()
                 pieces += when (label) {
                     is SetupLabel.Name -> SetupPiece.Name(label.name)
-                    is SetupLabel.Link -> SetupPiece.Link(label.text, label.url)
+                    is SetupLabel.Link -> SetupPiece.Link(label.text, label.url, label.event)
                     is SetupLabel.Command -> SetupPiece.Command(label.command.replace("{{address}}", address))
                 }
             }
@@ -189,6 +190,13 @@ data class AssistantSetup(
         val signIn = SetupLine("assistants.setup.signIn", mapOf("allow" to SetupLabel.Name(localizer.text("assistants.consent.allow"))))
         return steps.dropLast(1) + signIn + steps.takeLast(1)
     }
+
+    /** The events of the pages the setup links to that Peek counts, once each (`listingEvents`). */
+    val listingEvents: List<String>
+        get() = (listOfNotNull(lead, who) + steps + listOfNotNull(fallback))
+            .flatMap { it.labels.values }
+            .mapNotNull { (it as? SetupLabel.Link)?.event }
+            .distinct()
 }
 
 /**
@@ -227,14 +235,14 @@ object AssistantSetups {
         return SetupLine(key, labels?.mapNotNull { (name, value) -> label(value)?.let { name to it } }?.toMap().orEmpty())
     }
 
-    /** A string (a menu's or a button's name), `{"text", "href"}` (a link of the web's) or `{"command"}`. */
+    /** A string (a menu's or a button's name), `{"text", "href", "event"?}` (a link of the web's) or `{"command"}`. */
     private fun label(element: JsonElement): SetupLabel? {
         element.string()?.let { return SetupLabel.Name(it) }
         val label = element as? JsonObject ?: return null
         label["command"]?.string()?.let { return SetupLabel.Command(it) }
         val text = label["text"]?.string() ?: return null
         val href = label["href"]?.string()?.takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return null
-        return SetupLabel.Link(text, href)
+        return SetupLabel.Link(text, href, label["event"]?.string())
     }
 
     private fun JsonElement.string(): String? = (this as? JsonPrimitive)?.takeIf { it.isString }?.content

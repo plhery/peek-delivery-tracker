@@ -102,6 +102,26 @@ class AssistantsTests {
     }
 
     @Test
+    fun chatGptsStepsOpenOnItsListingWhichIsCounted() {
+        val localizer = Localizer(AppLanguage.En)
+        val chatGpt = setup("ChatGPT")
+        val listing = "https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31"
+        assertTrue(chatGpt.steps[0].pieces(localizer, address).contains(SetupPiece.Link("Peek Parcel Tracker", listing, "chatgpt-listing")))
+        assertEquals(
+            listOf(
+                "Open Peek Parcel Tracker in ChatGPT’s plugin directory, or in ChatGPT open Plugins in the sidebar and search for Peek.",
+                "Select Install plugin, then Connect if ChatGPT asks.",
+                "Sign in to Peek when it asks, then select Allow.",
+                "Then type @ in a new chat and pick Peek.",
+            ),
+            chatGpt.stepsWithSignIn(localizer).map { it.text(localizer, address) },
+        )
+        assertEquals(listOf("chatgpt-listing"), chatGpt.listingEvents)
+        // Claude's listing isn't counted.
+        assertEquals(emptyList<String>(), setup("Claude").listingEvents)
+    }
+
+    @Test
     fun aNameTheLineHasNoLabelForStaysAsWritten() {
         val localizer = Localizer(AppLanguage.En)
         assertEquals(listOf(SetupPiece.Plain("Select {{connect}}.")), SetupLine("assistants.setup.claude.add").pieces(localizer, address))

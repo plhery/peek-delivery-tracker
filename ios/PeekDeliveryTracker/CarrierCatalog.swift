@@ -2145,7 +2145,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// before thirteen digits is the letter O of an OMGO waybill; a letter O among a
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS gets it back;
     /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE
-    /// waybill's fourteen digits is a zero, and a letter J a one; a
+    /// waybill's fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three
+    /// zeros and a one is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1
+    /// check digit holds; a
     /// Straightship Canada waybill, STRCA and thirteen digits with a Luhn check digit, typed with a letter S
     /// after it reads without the S; a 1 or a 0 typed for the second letter of a Juxi Express waybill's
     /// line, JXC, two letters, ten digits and YQ, is the letter I or O; a 0 typed for the second letter
@@ -2217,6 +2219,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 return "YWE" + digits.replacingOccurrences(of: "O", with: "0").replacingOccurrences(of: "J", with: "1")
             }
         }
+        if matches(compact, pattern: "^YWE0001[0-9]{9}$"), hasGs1CheckDigitInDigits(compact) { return "YWE0" + compact.dropFirst(3) }
         if matches(compact, pattern: "^STRCA[0-9]{13}S$") {
             let waybill = String(compact.dropLast())
             if hasLuhnCheckDigitInDigits(waybill) { return waybill }

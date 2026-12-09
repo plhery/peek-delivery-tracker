@@ -1820,7 +1820,8 @@ class CarrierCatalog private constructor(
          * without the J its label prints before JD; a zero after OMG before thirteen digits is the letter O of an OMGO
          * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS gets it back; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE waybill's
-         * fourteen digits is a zero, and a letter J a one; a Straightship Canada waybill, STRCA and thirteen digits
+         * fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three zeros and a one
+         * is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1 check digit holds; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
          * letter of a Juxi Express waybill's line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0
          * typed for the second letter of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O;
@@ -1864,6 +1865,7 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
                 return "YWE" + compact.substring(3).replace('O', '0').replace('J', '1')
             }
+            if (matches(compact, "^YWE0001[0-9]{9}$") && hasGs1CheckDigitInDigits(compact)) return "YWE0" + compact.substring(3)
             if (matches(compact, "^STRCA[0-9]{13}S$") && hasLuhnCheckDigitInDigits(compact.dropLast(1))) {
                 return compact.dropLast(1)
             }

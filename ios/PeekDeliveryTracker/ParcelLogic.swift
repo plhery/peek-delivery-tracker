@@ -1003,6 +1003,9 @@ struct DeliveredHold: Equatable {
     func holds(_ id: UUID) -> Bool { ids.contains(id) }
     /// The held parcels the list has yet to show delivered: a hold cut short before then still has them to show.
     var unstamped: Set<UUID> { ids.subtracting(stamped) }
+    /// The hold's first postmarks have landed, with their buzz and paper: a parcel that arrives while they still fly has
+    /// its own postmark and leaves with the others, without a second buzz or burst cutting the first.
+    var celebrated: Bool { !stamped.isEmpty }
 
     /// The postmark lands on every held card.
     mutating func stamp() {

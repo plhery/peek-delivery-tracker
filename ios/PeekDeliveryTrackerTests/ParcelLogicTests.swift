@@ -3653,6 +3653,40 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(unseen, DeliveredHold())
     }
 
+    func testAParcelArrivingWhileTheFirstPaperFliesJoinsTheHoldWithoutASecondBurst() {
+        let tea = UUID(), lamp = UUID()
+        let earlier = DateParser.isoString(Date().addingTimeInterval(-7_200))
+        let lately = DateParser.isoString(Date().addingTimeInterval(-600))
+        let shown = [
+            makeParcel(id: tea, events: [event(tea, .outForDelivery, earlier)]),
+            makeParcel(id: lamp, events: [event(lamp, .outForDelivery, earlier)]),
+        ]
+        var first = shown
+        first[0].trackingEvents.append(event(tea, .delivered, lately))
+        var second = first
+        second[1].trackingEvents.append(event(lamp, .delivered, lately))
+
+        var hold = DeliveredHold()
+        hold.receive(shown: shown, next: first, watching: true)
+        // Until its postmark lands, a hold has had no buzz or paper: one that grows meanwhile still has one, for all.
+        XCTAssertFalse(hold.celebrated)
+        hold.stamp()
+        XCTAssertTrue(hold.celebrated)
+
+        // The lamp arrives while the tea's paper flies: it is held with the tea and has its postmark still to land,
+        // but the hold has had its buzz and paper.
+        hold.receive(shown: first, next: second, watching: true)
+        XCTAssertEqual(hold.ids, [tea, lamp])
+        XCTAssertEqual(hold.unstamped, [lamp])
+        XCTAssertTrue(hold.celebrated)
+        hold.stamp()
+        XCTAssertTrue(hold.unstamped.isEmpty)
+
+        // Once the cards have left, the next arrival has its own.
+        hold.release()
+        XCTAssertFalse(hold.celebrated)
+    }
+
     func testACopyNoLongerUpdatedNeverLeadsTheListAsksNothingAndHasNoLinkOrCarrierToChange() {
         let tea = UUID(), lamp = UUID()
         let earlier = DateParser.isoString(Date().addingTimeInterval(-7_200))

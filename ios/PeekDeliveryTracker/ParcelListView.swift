@@ -463,8 +463,10 @@ private struct DeliveryListView: View {
                     // The postmark lands, then the card has a moment to be read before it leaves. A list coming
                     // into view has its cards come to rest first.
                     try await Task.sleep(for: .milliseconds(delivered.late ? 700 : 300))
-                    postmarks += 1
-                    throwPaper()
+                    if !delivered.celebrated {
+                        postmarks += 1
+                        throwPaper()
+                    }
                     // Shown delivered: not again, even should the list go out of view before the card leaves.
                     delivered.stamp()
                     OnTheWayRecord().forget(delivered.ids)

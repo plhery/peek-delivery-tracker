@@ -8,32 +8,16 @@ enum DeliveryListSpace {
     static let name = "deliveries"
 }
 
-/// Alternatives to how a delivery lands on its card, to watch beside the design in debug builds:
-/// `-sdt.debug.deliveredMoment fade` cross-fades the delivered line and the leaving "Next up" over 0.2 s, `postmark` has
-/// the buzz and the paper wait for the postmark to land, `both` does both. Release builds land a delivery as designed.
-enum DeliveredMomentTrial {
-    #if DEBUG
-    private static let choice = UserDefaults.standard.string(forKey: "sdt.debug.deliveredMoment") ?? ""
-    static let fades = choice == "fade" || choice == "both"
-    /// How long after the delivered line shows the phone buzzes and the paper flies, in milliseconds.
-    static let postmarkWait = choice == "postmark" || choice == "both" ? 500 : 300
-    #else
-    static let postmarkWait = 300
-    #endif
-}
-
 extension View {
-    /// The delivered line's trial cross-fade (`DeliveredMomentTrial`); the view as it is otherwise.
-    @ViewBuilder func deliveredLineTrial(_ arrived: Bool) -> some View {
-        #if DEBUG
-        if DeliveredMomentTrial.fades {
-            contentTransition(.opacity).animation(.easeInOut(duration: 0.2), value: arrived)
-        } else {
-            self
+    /// A card's status line as its parcel arrives: the line as it was fades out, then the delivered line fades in,
+    /// 0.1 s each, so that the two never show over each other. As the card leaves the hold, the line simply changes.
+    func deliveredLine(_ arrived: Bool) -> some View {
+        ZStack(alignment: .leading) {
+            id(arrived).transition(.asymmetric(
+                insertion: arrived ? .opacity.animation(.easeOut(duration: 0.1).delay(0.1)) : .identity,
+                removal: arrived ? .identity : .opacity.animation(.easeIn(duration: 0.1))))
         }
-        #else
-        self
-        #endif
+        .animation(arrived ? .linear(duration: 0.2) : nil, value: arrived)
     }
 }
 

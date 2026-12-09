@@ -467,9 +467,10 @@ private struct DeliveryListView: View {
             .task(id: delivered.ids) {
                 guard !delivered.isEmpty else { return }
                 do {
-                    // The postmark lands, then the card has a moment to be read before it leaves. A list coming
-                    // into view has its cards come to rest first.
-                    try await Task.sleep(for: .milliseconds(delivered.late ? 700 : DeliveredMomentTrial.postmarkWait))
+                    // The postmark lands (`stampDeliveryDate`'s animation, done at 0.48 s), then the buzz and the paper,
+                    // then the card has a moment to be read before it leaves. A list coming into view has its cards
+                    // come to rest first.
+                    try await Task.sleep(for: .milliseconds(delivered.late ? 700 : 500))
                     if !delivered.celebrated {
                         postmarks += 1
                         throwPaper()
@@ -2046,7 +2047,7 @@ private struct ExperimentalNextDeliveryPass: View {
                     .minimumScaleFactor(0.7)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .opacity(arrived ? 0 : 1)
-                    .deliveredLineTrial(arrived)
+                    .animation(arrived ? .easeIn(duration: 0.1) : nil, value: arrived)
                     .accessibilityHidden(arrived)
             }
             HStack(alignment: .center, spacing: 16) {
@@ -2099,7 +2100,7 @@ private struct ExperimentalNextDeliveryPass: View {
                         status
                     }
                 }
-                .deliveredLineTrial(arrived)
+                .deliveredLine(arrived)
                 .fullDateHelp(arrived ? localizer.parcelCompletionFullDate(parcel) : nil)
             }
                 .font(.caption)
@@ -2285,7 +2286,7 @@ private struct ExperimentalParcelPassCard: View {
                             if parcel.isDelivered { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
                             Text([localizer.parcelStatus(parcel), parcel.pickupPlace].compactMap { $0 }.joined(separator: " · "))
                         }
-                        .deliveredLineTrial(arrived)
+                        .deliveredLine(arrived)
                     }
                         .font(.caption)
                         // A long status runs over the start of the route's map.

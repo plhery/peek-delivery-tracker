@@ -351,6 +351,8 @@ private struct DeliveryListView: View {
         get { holding.hold }
         nonmutating set { if holding.hold != newValue { holding.hold = newValue } }
     }
+    /// The held parcels whose cards no longer show a flag (`holdingDelivered`).
+    @State private var unflagged: Set<UUID> = []
     @State private var places = DeliveryCardPlaces()
     @State private var flights: [DeliveredFlight] = []
     @State private var flightProgress: CGFloat = 0
@@ -457,6 +459,11 @@ private struct DeliveryListView: View {
             }
             .onChange(of: looking, initial: true) { _, looking in if looking { see(store.parcels) } }
             .onChange(of: watching) { _, watching in if !watching { delivered.release() } }
+            // A held card's flag goes a moment after the hold began, so that the card's new height moves the cards
+            // under it rather than jumping them.
+            .onChange(of: delivered.ids) { _, ids in
+                withAnimation(reduceMotion ? nil : .snappy(duration: 0.32)) { unflagged = ids }
+            }
             .task(id: delivered.ids) {
                 guard !delivered.isEmpty else { return }
                 do {
@@ -1647,7 +1654,9 @@ private struct DeliveryListView: View {
     private func card(_ parcel: Parcel, flagged: Bool, leaving: Set<UUID>) -> some View {
         let arrived = delivered.holds(parcel.id)
         let current = shown(parcel)
-        let notice = flagged && !arrived ? current.notice().map { $0.text(for: current, localizer) } : nil
+        // One just delivered keeps the flag it showed as it was until it lets it go (`unflagged`), so that its height moves.
+        let flagging = arrived ? (unflagged.contains(parcel.id) ? nil : parcel) : current
+        let notice = flagged ? flagging.flatMap { was in was.notice().map { $0.text(for: was, localizer) } } : nil
         return ExperimentalParcelPassCard(
             parcel: shown(parcel), notice: notice, transition: parcelTransition,
             arrived: arrived, frozen: store.isFrozen(parcel), onName: { places.name(parcel.id, at: $0) },

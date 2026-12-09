@@ -62,6 +62,8 @@
    past deliveries in a box of its own, drawn over the list and moving with it. */
 .app--deliveries .deliveries-page { position: relative; }
 .parcel-card-swipe[data-arrived=""] .parcel-card__next-label { visibility: hidden; }
+/* Its flag fades as the card shrinks (ParcelCard). */
+.parcel-card__notice[data-leaving] { overflow: hidden; }
 .delivered-moves { position: absolute; inset: 0; z-index: 2; overflow-y: clip; pointer-events: none; }
 .delivered-move { position: absolute; --delivered-shadow: drop-shadow(0 16px 22px light-dark(rgb(18 20 14 / 20%), rgb(0 0 0 / 55%))); }
 .delivered-move__clip, .delivered-move__next, .delivered-move__ground { position: absolute; inset: 0; }

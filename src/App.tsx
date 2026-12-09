@@ -549,7 +549,8 @@ export default function App({
     setViewNow(Date.now());
   }
 
-  // A card held where it stood is flagged for what its parcel needs now, which may be nothing.
+  // A card held where it stood is flagged for what its parcel needs now, which may be nothing. One just delivered keeps
+  // the flag it showed, to let it go as its card turns Delivered.
   const noticeFor = (parcel: ParcelWithEvents, reason: ParcelAttention) => {
     const now = listed === parcels ? reason : parcelAttention(parcel, viewNow);
     // A number to check says so in its status line: no update was missed.
@@ -759,7 +760,7 @@ export default function App({
             <div className="parcel-grid">
               {prioritized.attention.map(({ parcel, reason }) => (
                 <ParcelCard key={parcel.id} parcel={delivered.current(parcel)} arrived={delivered.arrived(parcel)}
-                  notice={noticeFor(delivered.current(parcel), reason)}
+                  notice={noticeFor(delivered.arrived(parcel) ? delivered.was(parcel) : delivered.current(parcel), reason)}
                   onOpen={(p, source) => openParcelDetail(p.id, source)} onArchive={handleArchive} />
               ))}
             </div>

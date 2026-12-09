@@ -1,5 +1,5 @@
 import { AutoCarrierNotice } from './AutoCarrierNotice';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
 import { estimateDays, numberToCheck } from '../lib/messages';
@@ -78,9 +78,24 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const flag = (notice && !carrierIssue && !outage ? notice : null) ?? outage
     ?? (parcel.syncStatus === 'error' && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
   const flagIcon = notice && actionNeeded ? <Glyph name="warning" /> : <Icon name={parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock'} />;
-  const flagChip = flag && <span className={`parcel-card__notice${flag === outage ? ' parcel-card__notice--calm' : ''}`}>{flagIcon}{flag}</span>;
-  // Delivered where it stands: its delivered line takes the place of the one it showed.
+  // Delivered where it stands, the card lets go of the flag it showed: the flag fades as the card shrinks to its new
+  // height, so that the cards under it glide up.
   const turned = arrived && isDelivered(parcel.events);
+  const unflagging = turned && Boolean(flag);
+  const chip = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const flagged = chip.current;
+    if (!unflagging || !flagged?.animate || !flagged.parentElement) return;
+    const gap = parseFloat(getComputedStyle(flagged.parentElement).rowGap) || 0;
+    const { height, marginTop, paddingTop, paddingBottom } = getComputedStyle(flagged);
+    const leaving = flagged.animate([
+      { height, marginTop, paddingTop, paddingBottom, opacity: 1 },
+      { height: '0px', marginTop: `${-gap}px`, paddingTop: '0px', paddingBottom: '0px', opacity: 0 },
+    ], { duration: 320, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' });
+    return () => leaving.cancel();
+  }, [unflagging]);
+  const flagChip = flag && <span ref={chip} className={`parcel-card__notice${flag === outage ? ' parcel-card__notice--calm' : ''}`}
+    data-leaving={unflagging ? '' : undefined}>{flagIcon}{flag}</span>;
   const row = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const tray = useRef<HTMLDivElement>(null);
@@ -132,7 +147,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
 
   // New since the parcel was last opened: a dot before the status line, which a screen reader hears first.
   const marked = useMarkNewUpdates() && hasNewUpdate(parcel);
-  const described = [statusAria, peekAiWords && t('peekAi.says', { words: peekAiWords }), flag, deliveryLabel].filter(Boolean).join('. ');
+  const described = [statusAria, peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, deliveryLabel].filter(Boolean).join('. ');
   const placedLabel = hero && !arrived ? `${t('app.nextUp')}: ${described}` : described;
   const label = marked ? `${t('parcel.newUpdate')}. ${placedLabel}` : placedLabel;
   // Always there, so it fades and the words slide back as it clears.

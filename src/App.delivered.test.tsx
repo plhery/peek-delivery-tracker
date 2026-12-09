@@ -86,6 +86,23 @@ describe('a parcel delivered since the list was last shown', () => {
     expect(card()!.querySelector('.parcel-stamp__postmark')).toBeInTheDocument();
   });
 
+  it('lets go of the flag it showed as it turns Delivered', async () => {
+    // No tracking update for five days.
+    const stalled = parcel('shoes', 'Shoes', ['accepted', 'in_transit']);
+    stalled.events = stalled.events.map((event) => ({ ...event, occurredAt: new Date(Date.parse(event.occurredAt) - 5 * 24 * HOUR).toISOString() }));
+    const arrived = { ...stalled, events: [...stalled.events, scan('shoes', 'delivered', 0)] };
+    render(<ParcelsProvider repo={{ ...repo(), cachedList: () => [...saved, stalled], list: vi.fn().mockResolvedValue([...fresh, arrived]) }}><App /></ParcelsProvider>);
+    const card = () => document.querySelector<HTMLElement>('[data-parcel-id="shoes"]');
+    expect(card()!.querySelector('.parcel-card__notice')).toHaveTextContent(/No tracking update/);
+    await waitFor(() => expect(card()).toHaveAttribute('data-arrived', ''));
+    // It fades as the card shrinks, and is no longer said.
+    expect(card()!.querySelector('.parcel-card__notice')).toHaveAttribute('data-leaving');
+    expect(card()!.querySelector('.parcel-card')).toHaveAccessibleName(/^Shoes — Delivered/);
+    expect(card()!.querySelector('.parcel-card')).not.toHaveAccessibleName(/No tracking update/);
+    await waitFor(() => expect(within(past()).getByRole('button', { name: /^Shoes — Delivered/ })).toBeInTheDocument());
+    expect(card()!.querySelector('.parcel-card__notice')).toBeNull();
+  });
+
   it('stays what it is under a finger, and leaves once the finger has lifted', async () => {
     renderApp();
     await waitFor(() => expect(tea(active())).toHaveAccessibleName(/^Tea — Delivered/));

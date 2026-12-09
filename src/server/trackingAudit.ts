@@ -586,7 +586,12 @@ export class TrackingSyncAudit {
         && [...this.#healthSamples.values()].every((sample) => sample === ownAnswer || sample.healthy || sample.recovered);
       const awaiting = completion.awaitsCarrier === true && completion.outcome === 'waiting';
       const thin = completion.thinAnswer === undefined ? {} : { thin_answer: completion.thinAnswer };
-      const samples: JsonObject[] = [...this.#healthSamples.values(), ...(abstained || awaiting ? [] : [{
+      // The parcel's own carrier's inconclusive answer before it has answered for the number tells nothing of its
+      // health, as a candidate's tells nothing (confirmationLookup): two pending parcels filed under Via Direta, which
+      // never confirmed them, opened its incident.
+      const counted = [...this.#healthSamples.values()].filter((sample) => !(sample.inconclusive
+        && sample.subject === this.configuredCarrier && this.answeredBy !== this.configuredCarrier));
+      const samples: JsonObject[] = [...counted, ...(abstained || awaiting ? [] : [{
         kind: 'refresh', subject, healthy,
         // The failing tier's own error class is better evidence than the attempt's summary, unless
         // its lookup recovered from it.

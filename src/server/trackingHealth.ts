@@ -13,6 +13,11 @@ export interface HealthSample extends JsonObject {
   details: JsonObject;
   /** A direct step's failure its lookup answered past, through a retry or another step: still counted, never a refresh's evidence. */
   recovered?: boolean;
+  /**
+   * An inconclusive answer (`inconclusive`): the parcel's own carrier's counts only once it has answered for the number
+   * (TrackingSyncAudit), since until then it may simply not hold the parcel.
+   */
+  inconclusive?: boolean;
 }
 const observations = new AsyncLocalStorage<Map<string, HealthSample>>();
 const confirmations = new AsyncLocalStorage<true>();
@@ -92,11 +97,11 @@ function details(record: StepRecord | LookupRecord, outcome: string): JsonObject
     ...(proxy === null ? {} : { proxy_status: proxy }), step: 'step' in record ? record.step : record.finalStep };
 }
 /**
- * A confirmation's inconclusive answer, such as an item listed without scans: the carrier may
- * simply not hold the parcel yet. An HTTP error or a failed browser capture is still a failure.
+ * An inconclusive answer, such as an item listed without scans: the carrier may simply not hold
+ * the parcel yet. An HTTP error or a failed browser capture is still a failure.
  */
 function inconclusive(record: StepRecord | LookupRecord, outcome: string): boolean {
-  if (!confirmations.getStore() || outcome !== 'indeterminate') return false;
+  if (outcome !== 'indeterminate') return false;
   let current = record.error;
   for (let depth = 0; current instanceof Error && depth < 8; depth++, current = current.cause) {
     if (current instanceof UpstreamHttpError && (current.status >= 500 || current.status === 429)) return false;
@@ -117,8 +122,11 @@ function save(kind: 'provider' | 'direct', record: StepRecord | LookupRecord): v
   // Neither healthy nor failing: no sample. Nor is a hand-off to the group's unit abroad, which
   // the next step asks: counted as failures, three parcels bound for France made DPD Germany's
   // direct step look broken on 95% of its checks. Nor a lookup our own pacing refused, which asked nobody.
-  if (outcome === 'handed_off' || inconclusive(record, outcome) || selfPacedRefusal(record.error) || (shared && kind === 'direct')) return;
-  const sample: HealthSample = { kind, subject: record.carrier.slice(0, 100), healthy: shared || answered.has(outcome), details: details(record, outcome) };
+  // Nor is a confirmation's inconclusive answer.
+  const vague = inconclusive(record, outcome);
+  if (outcome === 'handed_off' || (vague && confirmations.getStore()) || selfPacedRefusal(record.error) || (shared && kind === 'direct')) return;
+  const sample: HealthSample = { kind, subject: record.carrier.slice(0, 100), healthy: shared || answered.has(outcome), details: details(record, outcome),
+    ...vague ? { inconclusive: true } : {} };
   // A retry cannot count as another lookup. One that answered counts the lookup by its final
   // outcome; a direct step keeps its failure, marked recovered.
   if (previous && !previous.healthy) {

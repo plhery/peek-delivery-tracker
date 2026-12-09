@@ -395,6 +395,28 @@ it('leaves a direct failure its lookup recovered from out of the refresh evidenc
   expect((samples.find((sample) => sample.kind === 'refresh')!.details as JsonObject).step).toBeUndefined();
 });
 
+it("leaves the parcel's own carrier's inconclusive answer uncounted until it has answered for the number", async () => {
+  const client = { completeSyncAttempt: vi.fn().mockResolvedValue(true), recordTrackingHealth: vi.fn().mockResolvedValue([]), ackTrackingHealth: vi.fn() };
+  const check = async (answeredBy: string | null, error: Error) => {
+    const audit = new TrackingSyncAudit(client as unknown as SupabaseServiceClient, 'synthetic-package', 'TEST1234', 'happy-post', 'pending',
+      { trigger: 'scheduled' }, new Date(), answeredBy);
+    await audit.observeFetch(async () => {
+      healthStepRecorder.step({ ...step, carrier: 'happy-post', outcome: 'indeterminate', errorType: error.name, error });
+      healthStepRecorder.lookup({ carrier: 'happy-post', finalStep: 'direct', outcome: 'indeterminate', errorType: error.name, durationMs: 1, attempts: 1, error });
+    });
+    await audit.finish({ outcome: 'error' });
+    return (client.recordTrackingHealth.mock.lastCall![2] as JsonObject[]).map((sample) => `${sample.kind}:${sample.subject}`);
+  };
+  const vague = new IndeterminateError('Happy Post', 'Happy Post returned no tracking scans');
+  expect(await check(null, vague)).toEqual(['refresh:happy-post']);
+  expect(await check('other-post', vague)).toEqual(['refresh:happy-post']);
+  // A server error is still a failure.
+  const down = new IndeterminateError('Happy Post', 'Happy Post failed', { cause: new UpstreamHttpError('Happy Post', 503) });
+  expect(await check(null, down)).toEqual(['direct:happy-post', 'provider:happy-post', 'refresh:happy-post']);
+  // Once the carrier has answered for the number, its inconclusive answers count.
+  expect(await check('happy-post', vague)).toEqual(['direct:happy-post', 'provider:happy-post', 'refresh:happy-post']);
+});
+
 it('counts a failed lookup by its final outcome once a retry of it answers', async () => {
   const samples = new Map<string, HealthSample>();
   await observeTrackingHealth(samples, async () => {

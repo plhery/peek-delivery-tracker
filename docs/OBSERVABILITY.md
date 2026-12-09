@@ -1295,6 +1295,12 @@ Expected JD browser-matcher abstentions remain in the scheduled health samples a
 dashboard shows them separately; they count toward neither an outage nor recovery.
 Other lookup failures still open health incidents.
 
+An inconclusive answer from a carrier asked whether it holds a parcel not yet its own takes no
+health sample: a delivery partner before the handover, a carrier detection or a provider names,
+or the carrier the parcel is filed under until it has answered for the number. Its server errors,
+429s and failed captures still count ([trackingHealth.ts](../src/server/trackingHealth.ts),
+[trackingAudit.ts](../src/server/trackingAudit.ts)).
+
 The host [step recorder](../src/server/stepRecorder.ts) turns each adapter step into
 metrics. Steps are declared per carrier in the scraper's `carrier.json` (`direct`, `retry`,
 `trawl`, `browser`…). `phase:total` is one runner invocation, not the whole refresh. Filter

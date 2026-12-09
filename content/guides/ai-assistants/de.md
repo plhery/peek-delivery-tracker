@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-12-09
 ---
 
-Du kannst deine Pakete in Claude, ChatGPT oder Gemini verfolgen, wenn du sie mit [Peek](/) verbindest, einem kostenlosen Paket-Tracker: Der Assistent kann dir dann sagen, wo deine Pakete sind, und die Sendungsnummern hinzufügen, die du ihm gibst. Du brauchst ein Peek-Konto, und wer es nutzen kann, legt jeder Assistent selbst fest: Claude mit jedem Tarif, ChatGPT auf chatgpt.com und in seinen Apps (je nach Tarif und Land), Gemini auf Englisch (in den USA für Erwachsene mit einem privaten Google-Konto, anderswo über seinen „Developer Mode“) und OpenClaw für alle, die es selbst betreiben. Peek kennzeichnet die Funktion mit „Beta“, sie kann sich also noch ändern.
+Du kannst deine Pakete in Claude, ChatGPT oder Gemini verfolgen, wenn du sie mit [Peek](/) verbindest, einem kostenlosen Paket-Tracker: Der Assistent kann dir dann sagen, wo deine Pakete sind, und die Sendungsnummern hinzufügen, die du ihm gibst. Du brauchst ein Peek-Konto, und wer es nutzen kann, legt jeder Assistent selbst fest: Claude mit jedem Tarif, ChatGPT auf chatgpt.com und in seinen Apps (mit jedem Tarif, auch Free und Go, auch in den Apps für iPhone und Android), Gemini auf Englisch (in den USA für Erwachsene mit einem privaten Google-Konto, anderswo über seinen „Developer Mode“) und OpenClaw für alle, die es selbst betreiben. Peek kennzeichnet die Funktion mit „Beta“, sie kann sich also noch ändern.
 
 ## Können ChatGPT, Claude oder Gemini meine Pakete verfolgen?
 
@@ -16,7 +16,7 @@ Ja, sobald du sie mit Peek verbindest. Jeder Assistent legt eigene Bedingungen f
 | Assistent | Wo es funktioniert | Wer Peek hinzufügen kann |
 | --- | --- | --- |
 | Claude | claude.ai und die Claude-Apps für Desktop, iPhone und Android | Jeder Tarif. Mit einem Team- oder Enterprise-Tarif fügt zuerst ein Inhaber Peek hinzu |
-| ChatGPT | Auf chatgpt.com und in den ChatGPT-Apps | Hängt von deinem Tarif und deinem Land ab. In einem Workspace muss ein Admin Peek eventuell zuerst erlauben |
+| ChatGPT | Auf chatgpt.com und in den ChatGPT-Apps | Jeder Tarif, auch Free und Go. In einem Workspace muss ein Admin Peek eventuell zuerst erlauben |
 | Gemini | Verbunden auf gemini.google.com, danach auch in der Gemini-App | Auf Englisch. In den USA: ab 18, mit privatem Google-Konto und eingeschalteter Einstellung „History“. Anderswo: über den „Developer Mode“ von Gemini |
 | OpenClaw | Auf dem Computer oder Server, auf dem du es betreibst, in den Chats seiner Agenten | Wer es betreibt, über ein Terminal dort |
 | Ein anderer Assistent | Jeder, bei dem du einen benutzerdefinierten Konnektor oder MCP-Server hinzufügen kannst | Wer dort einen hinzufügen darf |
@@ -52,7 +52,7 @@ Zeigt Claude „Peek Parcel Tracker“ nicht an, füge Peek als benutzerdefinier
 
 :::steps
 - Öffne „Peek Parcel Tracker“ | Im [Plugin-Verzeichnis von ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31) oder in ChatGPT: Öffne „Plugins“ in der Seitenleiste und suche nach Peek.
-- Wähle „Install plugin“ | Dann „Connect“, wenn ChatGPT danach fragt.
+- Wähle „Install plugin“ | Dann „Connect“.
 - Melde dich bei Peek an | Wähle aus, was ChatGPT tun darf, und dann „Erlauben“.
 - Wähle Peek in einem Chat | Tippe in einem neuen Chat @ und wähle Peek.
 :::

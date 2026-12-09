@@ -110,7 +110,7 @@ class AssistantsTests {
         assertEquals(
             listOf(
                 "Open Peek Parcel Tracker in ChatGPT’s plugin directory, or in ChatGPT open Plugins in the sidebar and search for Peek.",
-                "Select Install plugin, then Connect if ChatGPT asks.",
+                "Select Install plugin, then Connect.",
                 "Sign in to Peek when it asks, then select Allow.",
                 "Then type @ in a new chat and pick Peek.",
             ),

@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-12-09
 ---
 
-You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (depending on your plan and country), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it. Peek labels the feature "Beta", so it may still change.
+You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (on any plan, Free and Go too, iPhone and Android apps included), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it. Peek labels the feature "Beta", so it may still change.
 
 ## Can ChatGPT, Claude or Gemini track my parcels?
 
@@ -16,7 +16,7 @@ Yes, once you connect them to Peek. Each assistant sets its own conditions:
 | Assistant | Where it works | Who can add Peek |
 | --- | --- | --- |
 | Claude | claude.ai, and Claude's desktop, iPhone and Android apps | Any plan. On a Team or Enterprise plan, an owner adds Peek first |
-| ChatGPT | At chatgpt.com and in the ChatGPT apps | Depends on your plan and country. In a workspace, an admin may have to allow Peek first |
+| ChatGPT | At chatgpt.com and in the ChatGPT apps | Any plan, Free and Go too. In a workspace, an admin may have to allow Peek first |
 | Gemini | Connected at gemini.google.com, then in the Gemini app too | In English. In the US: 18 or over, with a personal Google Account and History on. Elsewhere: through Gemini's Developer Mode |
 | OpenClaw | The computer or server you run it on, in the chats its agents answer | Whoever runs it, from a terminal there |
 | Another assistant | Any that lets you add a custom connector or MCP server | Whoever can add one there |
@@ -52,7 +52,7 @@ If Claude doesn't list "Peek Parcel Tracker", add Peek as a custom connector on 
 
 :::steps
 - Open "Peek Parcel Tracker" | In [ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31), or in ChatGPT: open "Plugins" in the sidebar and search for Peek.
-- Select "Install plugin" | Then "Connect" if ChatGPT asks.
+- Select "Install plugin" | Then "Connect".
 - Sign in to Peek | Choose what ChatGPT may do, then select "Allow".
 - Pick Peek in a chat | Type @ in a new chat and pick Peek.
 :::

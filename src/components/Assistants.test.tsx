@@ -173,11 +173,11 @@ describe('assistants in Settings', () => {
     const rows = Array.from(screen.getByRole('region', { name: 'Add Peek to your assistant' }).querySelectorAll('details'));
     const chatgpt = rows.find((details) => details.querySelector('.assistants__head > span')?.textContent === 'ChatGPT')!;
     expect(chatgpt.querySelector('.assistants__who')).toHaveTextContent(
-      'At chatgpt.com and in the ChatGPT apps. Which plugins you can install depends on your plan and country. In a workspace, an admin may have to allow Peek first.',
+      'At chatgpt.com and in the ChatGPT apps, iPhone and Android included, on any plan, Free and Go too. In a workspace, an admin may have to allow Peek first.',
     );
     expect(Array.from(chatgpt.querySelectorAll('li')).map((step) => step.textContent)).toEqual([
       'Open Peek Parcel Tracker in ChatGPT’s plugin directory, or in ChatGPT open Plugins in the sidebar and search for Peek.',
-      'Select Install plugin, then Connect if ChatGPT asks.',
+      'Select Install plugin, then Connect.',
       'Sign in to Peek when it asks, then select Allow.',
       'Then type @ in a new chat and pick Peek.',
     ]);

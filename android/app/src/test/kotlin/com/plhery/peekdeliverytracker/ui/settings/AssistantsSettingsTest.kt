@@ -183,7 +183,7 @@ class AssistantsSettingsTest {
         tap("$ASSISTANTS_SETUP.Claude")
         assertEquals(emptyList<String>(), listing())
         tap("$ASSISTANTS_SETUP.ChatGPT")
-        assertTrue(shows("Select Install plugin, then Connect if ChatGPT asks."))
+        assertTrue(shows("Select Install plugin, then Connect."))
         assertEquals(listOf("chatgpt-listing-shown"), listing())
 
         compose.onNode(hasText("ChatGPT’s plugin directory, or", substring = true) and hasAnyAncestor(hasTestTag("$ASSISTANTS_STEPS.ChatGPT")))

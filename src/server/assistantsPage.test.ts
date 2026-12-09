@@ -70,7 +70,7 @@ describe('the page on connecting an assistant', () => {
     expect(html).toContain('<a class="add-by-email__ui" href="https://claude.ai/directory/peek-parcel-tracker" target="_blank" rel="noopener noreferrer" translate="no">Peek Parcel Tracker</a>');
     // ChatGPT's steps start from Peek's listing in its plugin directory.
     expect(html).toContain('<a class="add-by-email__ui" href="https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31" target="_blank" rel="noopener noreferrer" translate="no">Peek Parcel Tracker</a>');
-    expect(words).toContain('Select Install plugin, then Connect if ChatGPT asks.');
+    expect(words).toContain('Select Install plugin, then Connect.');
     expect(words).not.toContain('custom MCP server');
     expect(words).toContain(`If Claude doesn’t list Peek Parcel Tracker, add Peek as a custom connector instead`);
     // At least three things to ask that work.

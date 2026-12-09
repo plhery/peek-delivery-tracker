@@ -469,7 +469,7 @@ private struct DeliveryListView: View {
                 do {
                     // The postmark lands, then the card has a moment to be read before it leaves. A list coming
                     // into view has its cards come to rest first.
-                    try await Task.sleep(for: .milliseconds(delivered.late ? 700 : 300))
+                    try await Task.sleep(for: .milliseconds(delivered.late ? 700 : DeliveredMomentTrial.postmarkWait))
                     if !delivered.celebrated {
                         postmarks += 1
                         throwPaper()
@@ -2046,6 +2046,7 @@ private struct ExperimentalNextDeliveryPass: View {
                     .minimumScaleFactor(0.7)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .opacity(arrived ? 0 : 1)
+                    .deliveredLineTrial(arrived)
                     .accessibilityHidden(arrived)
             }
             HStack(alignment: .center, spacing: 16) {
@@ -2098,6 +2099,7 @@ private struct ExperimentalNextDeliveryPass: View {
                         status
                     }
                 }
+                .deliveredLineTrial(arrived)
                 .fullDateHelp(arrived ? localizer.parcelCompletionFullDate(parcel) : nil)
             }
                 .font(.caption)
@@ -2283,6 +2285,7 @@ private struct ExperimentalParcelPassCard: View {
                             if parcel.isDelivered { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
                             Text([localizer.parcelStatus(parcel), parcel.pickupPlace].compactMap { $0 }.joined(separator: " · "))
                         }
+                        .deliveredLineTrial(arrived)
                     }
                         .font(.caption)
                         // A long status runs over the start of the route's map.

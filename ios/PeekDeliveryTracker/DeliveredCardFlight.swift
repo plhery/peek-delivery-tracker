@@ -8,6 +8,35 @@ enum DeliveryListSpace {
     static let name = "deliveries"
 }
 
+/// Alternatives to how a delivery lands on its card, to watch beside the design in debug builds:
+/// `-sdt.debug.deliveredMoment fade` cross-fades the delivered line and the leaving "Next up" over 0.2 s, `postmark` has
+/// the buzz and the paper wait for the postmark to land, `both` does both. Release builds land a delivery as designed.
+enum DeliveredMomentTrial {
+    #if DEBUG
+    private static let choice = UserDefaults.standard.string(forKey: "sdt.debug.deliveredMoment") ?? ""
+    static let fades = choice == "fade" || choice == "both"
+    /// How long after the delivered line shows the phone buzzes and the paper flies, in milliseconds.
+    static let postmarkWait = choice == "postmark" || choice == "both" ? 500 : 300
+    #else
+    static let postmarkWait = 300
+    #endif
+}
+
+extension View {
+    /// The delivered line's trial cross-fade (`DeliveredMomentTrial`); the view as it is otherwise.
+    @ViewBuilder func deliveredLineTrial(_ arrived: Bool) -> some View {
+        #if DEBUG
+        if DeliveredMomentTrial.fades {
+            contentTransition(.opacity).animation(.easeInOut(duration: 0.2), value: arrived)
+        } else {
+            self
+        }
+        #else
+        self
+        #endif
+    }
+}
+
 /// Where each card stands in the list, and the scroll view the list is drawn in. A card that
 /// leaves for another place is first pictured as it shows, so that the picture can fly there.
 @MainActor final class DeliveryCardPlaces {

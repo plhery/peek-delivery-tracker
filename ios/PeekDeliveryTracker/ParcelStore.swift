@@ -658,6 +658,16 @@ final class ParcelStore: ObservableObject {
         let returning = active && !isActive
         isActive = active
         if active { liveActivityRevocations.retry() }
+        #if DEBUG
+        // `-sdt.debug.demoRefreshOnReturn YES`: the demo moves its parcels on a stage a moment after the app comes back,
+        // as an account's list read at the return does, so that a parcel turning delivered as the app opens can be watched.
+        if returning, isDemo, UserDefaults.standard.bool(forKey: "sdt.debug.demoRefreshOnReturn") {
+            Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(500))
+                _ = try? await self?.refreshAll()
+            }
+        }
+        #endif
         if active && session.isAuthenticated {
             registerCurrentDeliveryPushToStartToken()
             registerCurrentDeliveryActivityUpdateTokens()

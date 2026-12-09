@@ -346,7 +346,11 @@ private struct DeliveryListView: View {
     @State private var prompts = CardPrompts()
     @State private var pull = PullToRefreshModel()
     /// Parcels delivered since the list was last shown, held in place until their cards leave.
-    @State private var delivered = DeliveredHold()
+    @State private var holding = DeliveredHolding()
+    private var delivered: DeliveredHold {
+        get { holding.hold }
+        nonmutating set { if holding.hold != newValue { holding.hold = newValue } }
+    }
     @State private var places = DeliveryCardPlaces()
     @State private var flights: [DeliveredFlight] = []
     @State private var flightProgress: CGFloat = 0

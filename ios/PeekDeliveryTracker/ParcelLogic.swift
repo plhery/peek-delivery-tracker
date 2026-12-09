@@ -1061,6 +1061,15 @@ struct DeliveredHold: Equatable {
     }
 }
 
+/// The deliveries list's `DeliveredHold`, kept by reference. A hold begins as the store announces its next list, and
+/// the list must find it there as it first lays that list out. A state change made at that moment only reached the list
+/// on the pass after: for one pass the cards stood where they were about to go, told the list so, and were later
+/// pictured and flown from there (a blank where a card stood, a picture of another card, an arrival that faded out).
+@MainActor @Observable
+final class DeliveredHolding {
+    var hold = DeliveredHold()
+}
+
 extension Parcel {
     /// The parcel as it stood on its way, before its delivery: its journal without the final scans.
     var onItsWay: Parcel {

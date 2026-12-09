@@ -3,14 +3,19 @@ import {
   HttpError,
   json,
   parseUuid,
+  requireUser,
   requireUserClient,
   type RouteParameters,
 } from '../../../../../src/server/api';
 import { recordEmailDoubtfulParcel } from '../../../../../src/server/metrics';
+import { logOperationalEvent } from '../../../../../src/server/observability';
 
 interface PackageParameters extends RouteParameters {
   id: string;
 }
+
+/** A parcel deleted this soon after it was added may have been added wrongly, as from an email misread. */
+const SOON_MS = 86_400_000;
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -25,5 +30,13 @@ export const DELETE = apiRoute<PackageParameters>(async (context) => {
   }
   // A parcel an email added from a doubtful code (toVerify.ts) its reader deleted before any scan confirmed it.
   if (found.to_verify === true) recordEmailDoubtfulParcel('reader_deleted');
+  // The email checks pair it with the email that added it, if one did; no number is logged.
+  const age = Date.now() - Date.parse(String(found.created_at ?? ''));
+  if (age >= 0 && age < SOON_MS) {
+    logOperationalEvent('parcel_deleted_soon', {
+      user_id: requireUser(context).id, package_id: String(found.id), minutes: Math.round(age / 60_000),
+      carrier: String(found.carrier ?? 'unknown'), stage: String(found.current_stage ?? 'unknown'),
+    });
+  }
   return json({ ok: true });
 }, { serviceRequired: true });

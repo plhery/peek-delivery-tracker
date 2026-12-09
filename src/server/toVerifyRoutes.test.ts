@@ -9,6 +9,7 @@ import { DELETE as deleteForever } from '../../app/api/packages/[id]/permanent/r
 import { POST as restore } from '../../app/api/packages/[id]/restore/route';
 import { SupabaseAuthenticator } from './auth';
 import * as metrics from './metrics';
+import * as observability from './observability';
 import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
 
 vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
@@ -80,4 +81,18 @@ it('counts a marked parcel its reader deletes, and no other', async () => {
   read(true);
   expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
   expect(counted).toHaveBeenCalledExactlyOnceWith('reader_deleted');
+});
+
+it('logs a parcel deleted within a day of its add, without its number, for the email checks', async () => {
+  const logged = vi.spyOn(observability, 'logOperationalEvent');
+  const deletedSoon = () => logged.mock.calls.filter(([event]) => event === 'parcel_deleted_soon').map(([, fields]) => fields);
+  const added = (hoursAgo: number) => vi.spyOn(SupabaseUserClient.prototype, 'getPackage')
+    .mockResolvedValue({ ...parcel, current_stage: 'pending', created_at: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() });
+  added(2);
+  expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
+  expect(deletedSoon()).toEqual([{ user_id: userId, package_id: packageId, minutes: 120, carrier: 'dhl-express', stage: 'pending' }]);
+  added(30);
+  expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
+  expect(deletedSoon()).toHaveLength(1);
+  expect(JSON.stringify(logged.mock.calls)).not.toContain(parcel.tracking_number);
 });

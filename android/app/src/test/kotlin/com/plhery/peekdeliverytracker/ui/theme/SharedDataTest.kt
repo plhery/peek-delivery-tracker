@@ -11,6 +11,9 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalogRefreshResult
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
+import org.json.JSONObject
+import org.json.JSONTokener
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -37,6 +40,25 @@ class SharedDataTest {
             "PostcodeExamples.json", "Reading.json", "TrackingMessages.json", "World.json", "WorldDetail.pack", "carrierStatuses.ts",
         )
         assertEquals(expected, assets)
+    }
+
+    @Test
+    fun theSharedJsonComesWithoutTheSpacesThatLayItOut() {
+        // ContractFixtures.json is a debug build's alone, as :core has it.
+        val names = context.assets.list("peek")!!.filter { it.endsWith(".json") && it != "ContractFixtures.json" }
+        for (name in names) {
+            val asset = context.assets.open("peek/$name").use { it.readBytes().decodeToString() }
+            val laidOut = javaClass.classLoader!!.getResource("peek/$name")!!.readText()
+            assertTrue(name, asset.none { it == '\n' || it == '\r' || it == '\t' })
+            assertEquals(name, plain(JSONTokener(laidOut).nextValue()), plain(JSONTokener(asset).nextValue()))
+        }
+    }
+
+    /** A JSON value as maps, lists and its scalars, which compare by what they hold. */
+    private fun plain(value: Any?): Any? = when (value) {
+        is JSONObject -> value.keys().asSequence().associateWith { plain(value.get(it)) }
+        is JSONArray -> (0 until value.length()).map { plain(value.get(it)) }
+        else -> value
     }
 
     @Test
@@ -83,7 +105,7 @@ class SharedDataTest {
     @Test
     fun theLiveriesFollowTheAppsCatalogAsItRefreshes() {
         val bundled = SharedResources.text("CarrierCatalog.json")
-        val renamed = bundled.replace("\"displayName\": \"DHL\"", "\"displayName\": \"DHL Renamed\"")
+        val renamed = bundled.replace(Regex("\"displayName\":\\s*\"DHL\""), "\"displayName\":\"DHL Renamed\"")
         val catalog = CarrierCatalog(bundled.encodeToByteArray(), loader = { CarrierCatalog.Response(200, body = renamed.encodeToByteArray()) })
         var shown: String? = null
         compose.setContent {

@@ -824,7 +824,7 @@ class PassNotesTest {
     /** The app's catalog with UPS followed through its site only, which none is but Amazon Logistics. */
     private val linkOnlyUps: CarrierIdentities by lazy {
         val bundled = SharedResources.text("CarrierCatalog.json")
-        val ups = Regex("\"ups\": \\{[^}]*?\"tracking\": \\{\\s*\"mode\": \"automatic\"").find(bundled)!!
+        val ups = Regex("\"ups\":\\s*\\{[^}]*?\"tracking\":\\s*\\{\\s*\"mode\":\\s*\"automatic\"").find(bundled)!!
         val changed = bundled.replaceRange(ups.range, ups.value.replace("\"automatic\"", "\"link-only\""))
         runBlocking { CarrierIdentities.load(CarrierCatalog(changed.encodeToByteArray())) }
     }

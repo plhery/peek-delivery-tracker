@@ -368,7 +368,7 @@ class ParcelStatesDeviceShots {
     /** The app's catalog with UPS followed through its site only, which none is but Amazon Logistics. */
     private fun linkOnlyUps(): CarrierIdentities {
         val bundled = SharedResources.text("CarrierCatalog.json")
-        val ups = checkNotNull(Regex("\"ups\": \\{[^}]*?\"tracking\": \\{\\s*\"mode\": \"automatic\"").find(bundled))
+        val ups = checkNotNull(Regex("\"ups\":\\s*\\{[^}]*?\"tracking\":\\s*\\{\\s*\"mode\":\\s*\"automatic\"").find(bundled))
         val changed = bundled.replaceRange(ups.range, ups.value.replace("\"automatic\"", "\"link-only\""))
         return runBlocking { CarrierIdentities.load(CarrierCatalog(changed.encodeToByteArray())) }
     }

@@ -1,10 +1,10 @@
 # Android app
 
-The app reads the data the iPhone app bundles (brand, carrier catalog, copy, map) from its assets: `:app` packages
-the files `:core` reads, synced from `ios/PeekDeliveryTracker/Resources` along with its own country names, under
-`peek/`, and `SharedResources` reads them there. The web's list of the carriers whose page explains their statuses
-(`src/generated/carrierStatuses.ts`) goes with them, for a parcel's link to that section. The contract fixtures, read
-only by debug previews, ship in debug builds alone.
+The app reads the data the iPhone app bundles (brand, carrier catalog, copy, map) from its assets: `:app` packages the
+files `:core` reads, synced from `ios/PeekDeliveryTracker/Resources` along with its own country names, under `peek/`,
+without the whitespace that lays the JSON out for people, and `SharedResources` reads them there. The web's list of
+the carriers whose page explains their statuses (`src/generated/carrierStatuses.ts`) goes with them, for a parcel's
+link to that section. The contract fixtures, read only by debug previews, ship in debug builds alone.
 
 ## Two builds
 
@@ -205,8 +205,9 @@ goes with them: `scripts/upload-app-symbols.sh android/app/build/outputs/mapping
 The app uses Play App Signing: Google holds the key that signs the app phones install, and ours is only the upload
 key, which Google can replace if it is lost.
 
-The bundle has no language splits, so each install from Google Play carries every language rather than the phone's
-alone: the words the app takes from Material are read in the app's language, which needn't be one of the phone's.
+The bundle has no language splits, so each install from Google Play carries every language the app speaks rather than
+the phone's alone: the words the app takes from Material are read in the app's language, which needn't be one of the
+phone's. Its libraries' words in other languages are left out (`localeFilters`).
 
 Google Play warns that the bundle has native code without debug symbols. The app builds no native code of its own: its
 native libraries come stripped from its dependencies (ML Kit's barcode scanner, CameraX, AndroidX's graphics path and

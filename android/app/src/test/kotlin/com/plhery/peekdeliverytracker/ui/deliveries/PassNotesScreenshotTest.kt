@@ -255,7 +255,7 @@ class PassNotesScreenshotTest {
     @Test
     fun aCarrierPeekDoesNotAsk() {
         val bundled = SharedResources.text("CarrierCatalog.json")
-        val ups = Regex("\"ups\": \\{[^}]*?\"tracking\": \\{\\s*\"mode\": \"automatic\"").find(bundled)!!
+        val ups = Regex("\"ups\":\\s*\\{[^}]*?\"tracking\":\\s*\\{\\s*\"mode\":\\s*\"automatic\"").find(bundled)!!
         val catalog = CarrierCatalog(bundled.replaceRange(ups.range, ups.value.replace("\"automatic\"", "\"link-only\"")).encodeToByteArray())
         val identities = runBlocking { CarrierIdentities.load(catalog) }
         val vinyl = DemoCards.parcel("Kind of Blue")

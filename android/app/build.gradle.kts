@@ -1,4 +1,6 @@
 import com.android.build.api.variant.BuildConfigField
+import java.io.FilterReader
+import java.io.Reader
 import java.net.URI
 import java.util.Properties
 import java.util.UUID
@@ -94,6 +96,15 @@ val firebaseSettings = mapOf(
     "SDTFirebaseAppID" to "SDT_FIREBASE_APP_ID",
     "SDTFirebaseAPIKey" to "SDT_FIREBASE_API_KEY",
     "SDTFirebaseSenderID" to "SDT_FIREBASE_SENDER_ID",
+)
+
+/**
+ * The languages the app speaks, Localization.json's, as the iPhone's .lproj folders name them, each with the resource
+ * folder its words go in (systemStrings), English the default one.
+ */
+val appLanguages = mapOf(
+    "en" to "", "de" to "de", "fr" to "fr", "it" to "it", "es" to "es", "pt" to "pt", "pt-br" to "pt-rBR",
+    "pl" to "pl", "ru" to "ru", "zh" to "b+zh+Hans", "uk" to "uk",
 )
 
 android {
@@ -198,12 +209,22 @@ android {
     androidResources {
         // The map's detail pack is mapped into memory as it is (WorldDetailPacks), which a compressed asset can't be.
         noCompress += "pack"
+        // Libraries' words only in the languages the app speaks rather than in some eighty, all of which every install
+        // from Google Play carries (bundle above): a phone set to another language gets the app in one of these
+        // (AppLanguage), and the libraries' words now come in it too. A bare language keeps its script's folder
+        // (b+zh+Hans) but none of its regions', so those the app and its libraries have are named.
+        localeFilters += appLanguages.keys.map { it.substringBefore('-') }.distinct() + listOf(
+            "en-rAU", "en-rCA", "en-rGB", "en-rIN", "es-rUS", "fr-rCA", "pt-rBR", "pt-rPT", "zh-rCN", "zh-rHK", "zh-rTW",
+        )
     }
 
     packaging {
         resources {
             // :core's copy of the shared data; the app reads the assets below instead.
             excludes += "peek/**"
+            // Libraries' files nothing in the app opens: protobuf's schema sources, which its runtime never reads, the
+            // built-ins only kotlin-reflect reads, and the probes only the coroutines debug agent reads.
+            excludes += listOf("**/*.proto", "**/*.kotlin_builtins", "DebugProbesKt.bin")
         }
     }
 
@@ -258,6 +279,54 @@ val sharedAssets = tasks.register<Sync>("sharedAssets") {
     }
     from(rootDir.resolve("core/src/main/resources")) {
         include("peek/CountryNames.json")
+    }
+    // Without the spaces that lay the files out for people to read, some 3 MB of them.
+    filesMatching("**/*.json") { filter(CompactJson::class.java) }
+    filteringCharset = "UTF-8"
+    // Gradle sees the files a Sync copies, not its filters: the filter's code, so a change to it copies them again.
+    val filter = CompactJson::class.java
+    val filterCode = filter.getResource("${filter.name.substringAfterLast('.')}.class")!!.readBytes()
+    inputs.property("filter", filterCode.contentHashCode())
+}
+
+/**
+ * JSON without the whitespace between its tokens: strings, the one place where it counts, pass through as they are, and
+ * JSON keeps line breaks out of them.
+ */
+class CompactJson(input: Reader) : FilterReader(input) {
+    private var inString = false
+    private var escaped = false
+
+    override fun read(): Int {
+        while (true) {
+            val char = super.read()
+            when {
+                char == -1 -> return -1
+                inString -> {
+                    when {
+                        escaped -> escaped = false
+                        char == '\\'.code -> escaped = true
+                        char == '"'.code -> inString = false
+                    }
+                    return char
+                }
+                char == ' '.code || char == '\n'.code || char == '\r'.code || char == '\t'.code -> continue
+                else -> {
+                    if (char == '"'.code) inString = true
+                    return char
+                }
+            }
+        }
+    }
+
+    override fun read(buffer: CharArray, offset: Int, length: Int): Int {
+        var count = 0
+        while (count < length) {
+            val char = read()
+            if (char == -1) return if (count == 0) -1 else count
+            buffer[offset + count++] = char.toChar()
+        }
+        return count
     }
 }
 
@@ -329,13 +398,7 @@ val systemStrings = tasks.register<SystemStrings>("systemStrings") {
     strings.put("widget_gallery_description", "widget.listGalleryDescription")
     // The "Add a parcel" shortcut on the app's icon (res/xml/shortcuts.xml), the iPhone's AddParcelIntent's title.
     strings.put("shortcut_add_parcel", "appIntents.addParcel")
-    // Localization.json's languages, as the iPhone's .lproj folders name them.
-    qualifiers.putAll(
-        mapOf(
-            "en" to "", "de" to "de", "fr" to "fr", "it" to "it", "es" to "es", "pt" to "pt", "pt-br" to "pt-rBR",
-            "pl" to "pl", "ru" to "ru", "zh" to "b+zh+Hans", "uk" to "uk",
-        ),
-    )
+    qualifiers.putAll(appLanguages)
     outputDirectory.set(layout.buildDirectory.dir("generated/systemStrings"))
 }
 

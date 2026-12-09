@@ -74,10 +74,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Quando você abre o link de uma encomenda, o Peek agora espera uma resposta atualizada da transportadora antes de perguntar se acertou o status da encomenda.
-• O Peek tem mais cuidado com o que considera código de rastreamento em links e textos colados: chega de números de telefone ou fax, de conta bancária, de pedido ou de identificação fiscal, e de trechos de links de e-mails de marketing.
-• Em uma encomenda, “Última verificação” agora mostra quando a transportadora respondeu pela última vez.
-• A página de uma encomenda e o mapa dela gastam menos bateria enquanto o Pip e o ponto em tempo real se movem.
-• No Passaporte, a data dos carimbos agora cabe dentro do carimbo em português do Brasil, russo e ucraniano.
-• O Peek agora conhece mais 20 transportadoras, a maioria empresas de entrega locais dos Estados Unidos.
+• Quando uma encomenda chega, o cartão dela agora desce para as suas encomendas entregues em vez de sumir, mesmo nos maiores tamanhos de texto.
+• Sua lista de encomendas aparece mais rápido quando você abre o Peek.
+• “Adicionar encomenda” agora aceita um código de rastreamento que o Peek ainda não reconhece e lê corretamente mais códigos em links e textos colados, como um código da UPS digitado com a letra O no lugar de um zero.
+• O VoiceOver lê mais da sua lista, da página de uma encomenda e de “Adicionar encomenda”, e o Controle Assistivo agora alcança o botão de atualizar.
+• As etapas para usar o Peek no ChatGPT agora começam pela página do Peek no diretório de plugins do ChatGPT.
+• O Peek agora conhece mais 5 transportadoras.
 ```

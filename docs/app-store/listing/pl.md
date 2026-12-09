@@ -74,10 +74,11 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Gdy otwierasz link do przesyłki, Peek czeka teraz na świeżą odpowiedź jej przewoźnika, zanim zapyta, czy dobrze odczytał status przesyłki.
-• Peek ostrożniej decyduje, co w linkach i wklejonym tekście uznać za numer śledzenia: koniec z numerami telefonu lub faksu, numerami kont bankowych, numerami zamówień lub numerami podatkowymi oraz fragmentami linków z e-maili marketingowych.
-• „Ostatnio sprawdzono” przy przesyłce pokazuje teraz, kiedy jej przewoźnik ostatnio odpowiedział.
-• Strona przesyłki i jej mapa zużywają mniej baterii, gdy Pip i kropka na żywo są w ruchu.
-• W brazylijskim portugalskim, rosyjskim i ukraińskim daty na pieczątkach w Paszporcie mieszczą się teraz w pieczątce.
-• Peek zna teraz 20 kolejnych przewoźników, w większości lokalne firmy kurierskie w USA.
+• Gdy przesyłka dotrze, jej karta, zamiast znikać, przesuwa się teraz w dół do twoich dostarczonych przesyłek, nawet przy największej wielkości tekstu.
+• Lista przesyłek pojawia się szybciej, gdy otwierasz Peek.
+• Ekran „Dodaj przesyłkę” przyjmuje teraz numer śledzenia, którego Peek jeszcze nie rozpoznaje, i poprawnie odczytuje więcej numerów w linkach i wklejonym tekście, na przykład numer UPS wpisany z literą O zamiast zera.
+• VoiceOver odczytuje więcej z twojej listy, strony przesyłki i ekranu „Dodaj przesyłkę”, a za pomocą Sterowania przełączaniem można teraz dotrzeć do przycisku odświeżania.
+• Instrukcja korzystania z Peek w ChatGPT zaczyna się teraz od strony Peek w katalogu wtyczek ChatGPT.
+• Przesyłka z problemem jest teraz oznaczona jako „Wymaga uwagi”, tak samo jak odpowiadający jej filtr.
+• Peek zna teraz 5 kolejnych przewoźników.
 ```

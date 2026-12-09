@@ -76,10 +76,10 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• When you open a link to a parcel, Peek now waits for its carrier’s fresh answer before asking whether the parcel’s status is right.
-• Peek is more careful about what it takes for a tracking number in links and pasted text: no more phone or fax numbers, bank account numbers, order or tax numbers, or parts of a marketing email’s links.
-• “Last checked” on a parcel now says when its carrier last answered.
-• A parcel’s page and its map use less battery while Pip and the live dot are moving.
-• Passport stamps’ dates now fit inside the stamp in Brazilian Portuguese, Russian and Ukrainian.
-• Peek now knows 20 more carriers, most of them local couriers in the US.
+• When a parcel arrives, its card now moves down to your delivered parcels instead of fading out, even at the largest text sizes.
+• Your parcel list shows up sooner when you open Peek.
+• Add now takes a tracking ID that Peek doesn’t recognize yet, and reads more numbers right in links and pasted text, such as a UPS number typed with the letter O instead of a zero.
+• VoiceOver reads more of your list, a parcel’s page and Add, and Switch Control can now reach the refresh button.
+• The steps to use Peek in ChatGPT now start from Peek’s listing in ChatGPT’s plugin directory.
+• Peek now knows 5 more carriers.
 ```

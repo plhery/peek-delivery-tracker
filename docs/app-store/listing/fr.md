@@ -76,10 +76,11 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Quand tu ouvres le lien d’un colis, Peek attend désormais une réponse à jour de son transporteur avant de te demander si le statut du colis est bon.
-• Peek fait plus attention à ce qu’il prend pour un numéro de suivi dans les liens et le texte collé : fini les numéros de téléphone ou de fax, de compte bancaire, de commande ou fiscaux, et les morceaux de liens des e-mails promotionnels.
-• « Dernière vérification » indique désormais, pour un colis, quand son transporteur a répondu pour la dernière fois.
-• La page d’un colis et sa carte consomment moins de batterie quand Pip et le point en direct bougent.
-• Dans le Passeport, la date des tampons tient désormais dans le tampon en portugais du Brésil, en russe et en ukrainien.
-• Peek connaît désormais 20 transporteurs de plus, pour la plupart des sociétés de livraison locales aux États-Unis.
+• Quand un colis arrive, sa carte descend désormais vers tes colis livrés au lieu de s’effacer, même avec les plus grandes tailles de texte.
+• Ta liste de colis s’affiche plus vite quand tu ouvres Peek.
+• « Ajouter un colis » accepte désormais un numéro de suivi que Peek ne reconnaît pas encore, et lit correctement plus de numéros dans les liens et le texte collé, comme un numéro UPS tapé avec la lettre O au lieu d’un zéro.
+• VoiceOver lit plus d’éléments dans ta liste, sur la page d’un colis et dans « Ajouter un colis », et Contrôle de sélection peut maintenant atteindre le bouton d’actualisation.
+• Les étapes pour utiliser Peek dans ChatGPT commencent désormais par la fiche de Peek dans le répertoire de plugins de ChatGPT.
+• Un colis qui pose problème est maintenant marqué « À vérifier », comme le filtre correspondant.
+• Peek connaît désormais 5 transporteurs de plus.
 ```

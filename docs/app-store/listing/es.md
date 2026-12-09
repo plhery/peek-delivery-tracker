@@ -74,10 +74,11 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Cuando abres el enlace de un paquete, Peek ahora espera una respuesta actualizada del transportista antes de preguntarte si ha acertado con el estado del paquete.
-• Peek tiene más cuidado con lo que considera un número de seguimiento en enlaces y texto pegado: se acabaron los números de teléfono o de fax, de cuenta bancaria, de pedido o de identificación fiscal, y los trozos de enlaces de correos publicitarios.
-• En un paquete, «Última consulta» ahora indica cuándo respondió su transportista por última vez.
-• La página de un paquete y su mapa gastan menos batería mientras Pip y el punto en tiempo real se mueven.
-• En el Pasaporte, la fecha de los sellos ahora cabe dentro del sello en portugués de Brasil, ruso y ucraniano.
-• Peek ahora conoce 20 transportistas más, la mayoría empresas de mensajería locales de Estados Unidos.
+• Cuando llega un paquete, su tarjeta ahora baja hasta tus paquetes entregados en lugar de desvanecerse, incluso con los tamaños de texto más grandes.
+• Tu lista de paquetes aparece antes al abrir Peek.
+• «Añadir un paquete» ahora acepta un número de seguimiento que Peek aún no reconoce, y lee correctamente más números en enlaces y texto pegado, como un número de UPS escrito con la letra O en lugar de un cero.
+• VoiceOver lee más de tu lista, de la página de un paquete y de «Añadir un paquete», y con Control por botón ahora puedes llegar al botón de actualizar.
+• Los pasos para usar Peek en ChatGPT ahora empiezan en la ficha de Peek del directorio de plugins de ChatGPT.
+• Un paquete con un problema ahora aparece marcado como «Requiere atención», igual que el filtro correspondiente.
+• Peek ahora conoce 5 transportistas más.
 ```

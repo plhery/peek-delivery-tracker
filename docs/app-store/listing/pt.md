@@ -74,10 +74,11 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Quando abres a ligação de uma encomenda, o Peek espera agora por uma resposta atualizada da transportadora antes de perguntar se acertou no estado da encomenda.
-• O Peek tem mais cuidado com o que considera número de seguimento em ligações e texto colado: acabaram-se os números de telefone ou fax, de conta bancária, de pedido ou de contribuinte, e os pedaços de ligações de e-mails publicitários.
-• Numa encomenda, «Última verificação» indica agora quando a transportadora respondeu pela última vez.
-• A página de uma encomenda e o seu mapa gastam menos bateria enquanto o Pip e o ponto em tempo real se mexem.
-• No Passaporte, a data dos carimbos cabe agora dentro do carimbo em português do Brasil, russo e ucraniano.
-• O Peek conhece agora mais 20 transportadoras, na maioria empresas de entregas locais dos Estados Unidos.
+• Quando uma encomenda chega, o seu cartão desce agora para as tuas encomendas entregues em vez de desaparecer, mesmo com os maiores tamanhos de texto.
+• A tua lista de encomendas aparece mais depressa quando abres o Peek.
+• «Adicionar uma encomenda» aceita agora um número de seguimento que o Peek ainda não reconhece e lê corretamente mais números em ligações e texto colado, como um número da UPS escrito com a letra O em vez de um zero.
+• O VoiceOver lê mais da tua lista, da página de uma encomenda e de «Adicionar uma encomenda», e o Controlo por comutação já consegue chegar ao botão de atualizar.
+• Os passos para usar o Peek no ChatGPT começam agora pela página do Peek no diretório de plugins do ChatGPT.
+• Uma encomenda com um problema aparece agora marcada como «Precisa de atenção», tal como o respetivo filtro.
+• O Peek conhece agora mais 5 transportadoras.
 ```

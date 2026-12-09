@@ -74,10 +74,11 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Öffnest du einen Link zu einem Paket, wartet Peek jetzt auf eine aktuelle Antwort des Paketdienstes und fragt erst dann, ob der Status des Pakets richtig ist.
-• Peek hält in Links und eingefügtem Text nicht mehr so schnell etwas für eine Sendungsnummer: keine Telefon- oder Faxnummern, Kontonummern, Bestell- oder Steuernummern und keine Teile von Links aus Werbe-E-Mails mehr.
-• „Zuletzt geprüft“ zeigt bei einem Paket jetzt, wann sein Paketdienst zuletzt geantwortet hat.
-• Die Seite eines Pakets und seine Karte verbrauchen weniger Akku, während sich Pip und der Live-Punkt bewegen.
-• Im Reisepass passt das Datum eines Stempels auf brasilianischem Portugiesisch, Russisch und Ukrainisch jetzt in den Stempel.
-• Peek kennt jetzt 20 weitere Paketdienste, die meisten davon lokale Kurierdienste in den USA.
+• Kommt ein Paket an, verblasst seine Karte nicht mehr, sondern wandert nach unten zu deinen zugestellten Paketen, auch bei maximaler Textgröße.
+• Deine Paketliste erscheint schneller, wenn du Peek öffnest.
+• „Paket hinzufügen“ nimmt jetzt auch eine Sendungsnummer an, die Peek noch nicht erkennt, und liest mehr Nummern in Links und eingefügtem Text richtig, etwa eine UPS-Nummer, in der statt einer Null der Buchstabe O getippt wurde.
+• VoiceOver liest mehr aus deiner Liste, der Seite eines Pakets und „Paket hinzufügen“ vor, und mit der Schaltersteuerung erreichst du jetzt die Schaltfläche zum Aktualisieren.
+• Die Schritte, um Peek in ChatGPT zu nutzen, beginnen jetzt beim Eintrag von Peek im Plugin-Verzeichnis von ChatGPT.
+• Ein Paket mit einem Problem ist jetzt mit „Handlungsbedarf“ gekennzeichnet – so heißt auch der passende Filter.
+• Peek kennt jetzt 5 weitere Paketdienste.
 ```

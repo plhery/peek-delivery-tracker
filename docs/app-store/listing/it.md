@@ -74,10 +74,11 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Quando apri il link di un pacco, Peek ora aspetta una risposta aggiornata del corriere prima di chiederti se ha azzeccato lo stato del pacco.
-• Peek fa più attenzione a ciò che considera un numero di tracciamento nei link e nel testo incollato: niente più numeri di telefono o di fax, di conto bancario, d’ordine o fiscali, né pezzi dei link delle e-mail promozionali.
-• Su un pacco, «Ultimo controllo» ora indica quando il suo corriere ha risposto l’ultima volta.
-• La pagina di un pacco e la sua mappa consumano meno batteria mentre Pip e il puntino in tempo reale si muovono.
-• Nel Passaporto, la data dei timbri ora sta dentro il timbro in portoghese brasiliano, russo e ucraino.
-• Peek ora conosce 20 corrieri in più, per lo più corrieri locali degli Stati Uniti.
+• Quando un pacco arriva, la sua scheda ora scende tra i tuoi pacchi consegnati invece di svanire, anche con le dimensioni del testo più grandi.
+• La lista dei tuoi pacchi compare prima quando apri Peek.
+• «Aggiungi un pacco» ora accetta un numero di tracciamento che Peek non riconosce ancora e legge correttamente più numeri nei link e nel testo incollato, come un numero UPS scritto con la lettera O al posto dello zero.
+• VoiceOver legge più elementi della tua lista, della pagina di un pacco e di «Aggiungi un pacco», e con Controllo switch ora puoi raggiungere il pulsante di aggiornamento.
+• I passaggi per usare Peek in ChatGPT ora partono dalla scheda di Peek nella directory dei plugin di ChatGPT.
+• Un pacco con un problema ora porta la dicitura «Da controllare», la stessa del filtro corrispondente.
+• Peek ora conosce 5 corrieri in più.
 ```

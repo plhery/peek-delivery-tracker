@@ -2185,7 +2185,8 @@ function placesDiffer(left: readonly string[], right: readonly string[]): boolea
  * minute (17TRACK adds seconds to USPS's minute), or a whole number of hours
  * up to 14 h later, the scan read in another zone (ParcelsApp reads a London
  * office's wall clock as UTC), with stages that agree and from no other place,
- * unless such a scan falls in the copy's own minute. The latest such scan
+ * unless such a scan falls in the copy's own minute, or the same provider
+ * copied that scan in its own minute. The latest such scan
  * counts. A scan dated by its day alone has no clock: it neither dates a copy
  * nor counts as a misdated one. A provider's scan dated more than a few
  * minutes past the check that first returned it counts at none (NaN): no clock
@@ -2211,8 +2212,14 @@ export function misdatedCopies(scans: readonly JsonObject[], stored: readonly Js
     const agrees = (scan: JsonObject) => stagesAgree(stageOf(row), stageOf(scan)) && !placesDiffer(placeWords(row), placeWords(scan));
     // A carrier's scan in the copy's own minute dates it: a scan whole hours away only shares its minute of the hour.
     const dated = carriers.some((scan) => Math.floor(instantOf(scan) / MINUTE_MS) === Math.floor(at / MINUTE_MS) && agrees(scan));
+    // Nor is the copy a scan in another zone when the same provider also copied that scan in its own minute: it reads
+    // the carrier's clock there, and the copy is a later scan of the place (Ship24's copy of FedEx's release at a hub,
+    // an hour after its copy of the arrival scan).
+    const copiedOnTime = (scan: JsonObject) => rows.some((other) => other !== row && sourceOf(identity(other)) === UNIVERSAL
+      && providerOf(other) === providerOf(row) && Math.floor(instantOf(other) / MINUTE_MS) === Math.floor(instantOf(scan) / MINUTE_MS)
+      && stagesAgree(stageOf(other), stageOf(scan)) && !placesDiffer(placeWords(other), placeWords(scan)));
     const twins = carriers.filter((scan) => at > instantOf(scan) && agrees(scan)
-      && (sameTruncated(at, instantOf(scan)) || (!dated && hoursApart(at, instantOf(scan)))));
+      && (sameTruncated(at, instantOf(scan)) || (!dated && hoursApart(at, instantOf(scan)) && !copiedOnTime(scan))));
     if (twins.length) misdated.set(identity(row), Math.max(...twins.map(instantOf)));
   }
   return misdated;

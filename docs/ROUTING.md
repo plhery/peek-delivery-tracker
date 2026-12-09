@@ -1426,7 +1426,10 @@ carrier's scan: one later in the scan's minute, or a whole number of hours up to
 in any wording, with stages that agree and from no other place (a word may shorten another,
 as Swiss Post's LON does ParcelsApp's LONDON). A copy with a carrier's scan in its own minute,
 in a stage that agrees and from no other place, is dated right, even when its clock is whole
-hours from another scan. A scan dated by its day alone has no clock: it neither dates a copy
+hours from another scan. So is a copy whole hours after a carrier's scan its provider also
+copied to the minute, in a stage that agrees and from no other place: the provider reads the
+carrier's clock, and the later copy is a later scan there (Ship24's copy of FedEx's release at a hub an hour after its
+arrival). A scan dated by its day alone has no clock: it neither dates a copy
 nor counts as a misdated one. A provider's scan dated more than 5 minutes past the check
 that first returned it counts at no instant: only a misread zone dates a scan in the future. A
 provider that misread the zone therefore cannot set the watermark hours ahead and make the

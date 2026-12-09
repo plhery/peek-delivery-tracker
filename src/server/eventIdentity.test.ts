@@ -2842,6 +2842,21 @@ describe('a provider\'s copies a carrier\'s answer cannot tell from its own scan
     expect(misdated([relayed], [arrived])).toEqual({ 'unknown:notice': at('2026-01-04T05:01:00Z') });
   });
 
+  it('reads no zone into a copy whose provider copied the carrier\'s scan in its own minute', () => {
+    // FedEx's arrival at a hub, the provider's copy of it to the minute, and its copy of the release there an hour on.
+    const arrived = { ...row('fedex:arrived', '2026-01-04T21:14:00+00:00', 'Arrived at FedEx hub', 'in_transit'), location: 'HUBTOWN, XX' };
+    const copied = { ...scan('unknown:arrived', '2026-01-04T21:14:00Z', 'Arrived at hub', 'in_transit'), location: 'Hubtown' };
+    const released = { ...scan('unknown:released', '2026-01-04T22:14:00Z', 'Departed hub', 'in_transit'), location: 'Hubtown' };
+    expect(misdated([copied, released], [arrived])).toEqual({});
+    expect(misdated([released], [arrived])).toEqual({ 'unknown:released': at('2026-01-04T21:14:00Z') });
+    // Another provider's copy, or one of another place, tells nothing of this provider's clock.
+    const elsewhere = { ...copied, location: 'Lyon' };
+    const other = { ...copied, raw_data: { universal_provider: 'Ship24' } };
+    for (const copy of [elsewhere, other]) {
+      expect(misdated([copy, released], [arrived]), JSON.stringify(copy)).toEqual({ 'unknown:released': at('2026-01-04T21:14:00Z') });
+    }
+  });
+
   it('reads no zone into a copy of a scan the carrier dated by its day alone, nor into such a copy', () => {
     // USPS's day alone starts at midnight in New York; a provider copies the scan an hour into that day.
     const printed = { ...row('usps:printed', '2026-01-04T05:00:00+00:00', 'Shipping Label Printed at Post Office', 'registered'),

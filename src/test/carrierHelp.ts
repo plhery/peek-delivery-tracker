@@ -1,16 +1,16 @@
-import type * as Carriers from '../lib/carriers';
+import type * as Pages from 'universal-parcel-scraper/pages';
 
 /**
- * The carriers module with these carriers' help pages taken away, for tests of a carrier that has none: whether a live
- * carrier has one is the scraper catalog's to change. Use it in `vi.mock('…/lib/carriers', …)`.
+ * The scraper's carrier pages with these carriers' help pages taken away, for tests of a carrier that has none: whether
+ * a live carrier has one is the scraper catalog's to change. Use it in `vi.mock('universal-parcel-scraper/pages', …)`.
  */
-export function withoutHelpPages(carriers: typeof Carriers, ids: readonly string[]): typeof Carriers {
+export function withoutHelpPages(pages: typeof Pages, ids: readonly string[]): typeof Pages {
   return {
-    ...carriers,
-    carrierInfo: (id, locale) => {
-      const info = carriers.carrierInfo(id, locale);
-      if (!ids.includes(id)) return info;
-      const { helpUrl, ...rest } = info;
+    ...pages,
+    carrierPages: (id) => {
+      const found = pages.carrierPages(id);
+      if (!ids.includes(id)) return found;
+      const { helpUrl, ...rest } = found;
       void helpUrl;
       return rest;
     },

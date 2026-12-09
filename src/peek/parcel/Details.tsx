@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import { Icon } from '../../components/Icon';
 import { trackingFailureMessage, useI18n, type MessageKey } from '../../i18n';
 import { AMAZON_HISTORY_EXPIRED } from '../../lib/amazon';
@@ -41,8 +42,9 @@ export function carrierLinks(view: ParcelLinkView, locale: string): ParcelTracki
   const { parcel } = view;
   if (parcel.trackingNumber) return parcelTrackingLinks(parcel, locale);
   const carrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
-  if (!carrier.trackingSearchUrl) return [];
-  const url = localizedCarrierUrl(carrier.id, carrier.trackingSearchUrl, locale);
+  const { trackingSearchUrl } = carrierPages(carrier.id);
+  if (!trackingSearchUrl) return [];
+  const url = localizedCarrierUrl(carrier.id, trackingSearchUrl, locale);
   return [{ carrier, name: carrier.trackingSiteName ?? carrier.name, url, active: true, ready: true, role: 'active' }];
 }
 
@@ -143,8 +145,8 @@ const LONG_QUIET_MS = 21 * 24 * 60 * 60 * 1000;
  */
 export function carrierHelp(parcel: ParcelWithEvents, carrier: CarrierInfo, locale: Locale): { name: string; href: string } | null {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
-  const help = [active, carrier].find((candidate) => candidate.helpUrl);
-  return help?.helpUrl ? { name: help.name, href: localizedCarrierUrl(help.id, help.helpUrl, locale) } : null;
+  const help = [active, carrier].map((candidate) => ({ candidate, url: carrierPages(candidate.id).helpUrl })).find(({ url }) => url);
+  return help?.url ? { name: help.candidate.name, href: localizedCarrierUrl(help.candidate.id, help.url, locale) } : null;
 }
 
 /**

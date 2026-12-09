@@ -13,6 +13,8 @@ See [architecture](ARCHITECTURE.md), [routing](ROUTING.md) and [observability](O
   parcel view, the clocks its sync uses, carrier scan-identity policies and what a carrier's
   status map says about observed wording. The scraper changes them with the app, outside
   its semver contract.
+- `universal-parcel-scraper/pages`: each carrier's search and help pages. The browser's
+  catalog leaves them out, so the browser reads them only through `carrierPages`.
 - `universal-parcel-scraper/node`: registry, tracking, transport and telemetry interfaces.
 - `universal-parcel-scraper/places`: server-side place resolution.
 - `universal-parcel-scraper/data/*`: published data used by generators.

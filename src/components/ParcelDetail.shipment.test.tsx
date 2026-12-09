@@ -1,4 +1,5 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ParcelDetail } from './ParcelDetail';
@@ -9,7 +10,7 @@ import type { ParcelWithEvents } from '../types';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
 // catalog gives them.
-vi.mock('../lib/carriers', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl', 'yunexpress']));
+vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl', 'yunexpress']));
 
 const parcel: ParcelWithEvents = { id: 'parcel', carrier: 'heppner', trackingNumber: '12345678', label: 'Books', createdAt: '2026-09-10T12:00:00Z', syncStatus: 'ok', events: [] };
 function show(values: Partial<ParcelWithEvents> = {}, onChangeCarrier = vi.fn()) {
@@ -246,7 +247,7 @@ describe('shipment details', () => {
     const view = show({ carrier: 'dhl', events: [...quiet] });
     const note = within(document.querySelector<HTMLElement>('.detail__quiet')!);
     expect(note.getByText('Parcels often go quiet on long flights, at customs or over a weekend.')).toBeVisible();
-    expect(note.getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
+    expect(note.getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierPages('dhl').helpUrl);
     view.unmount();
 
     // YunExpress has no help page (the mock above takes any away).
@@ -261,7 +262,7 @@ describe('shipment details', () => {
     const view = show({ carrier: 'dhl', deliveryRoundEndsAt: ended, events: [...out] });
     const note = document.querySelector<HTMLElement>('.detail__quiet')!;
     expect(note.querySelector('p')).toBeNull();
-    expect(within(note).getByRole('link', { name: 'Questions? Contact DHL support.' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
+    expect(within(note).getByRole('link', { name: 'Questions? Contact DHL support.' })).toHaveAttribute('href', carrierPages('dhl').helpUrl);
     view.unmount();
 
     show({ carrier: 'yunexpress', trackingNumber: 'YT0000000000000001', deliveryRoundEndsAt: ended, events: [...out] });
@@ -272,7 +273,7 @@ describe('shipment details', () => {
     const view = show({ carrier: 'dhl' });
     await userEvent.click(screen.getByLabelText('Parcel actions'));
     const contact = screen.getByRole('link', { name: 'Contact DHL support' });
-    expect(contact).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
+    expect(contact).toHaveAttribute('href', carrierPages('dhl').helpUrl);
     expect(contact).toHaveAttribute('target', '_blank');
     view.unmount();
 

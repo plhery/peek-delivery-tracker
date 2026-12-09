@@ -1,4 +1,5 @@
 import type { ApiParcelFeedbackPageSaid, ApiParcelFeedbackReason, ApiParcelFeedbackRequest } from '../../generated/apiContract';
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import {
   activeTrackingCarrierId,
   carrierInfo,
@@ -60,8 +61,8 @@ export interface MissingStep {
  */
 export function missingStep(parcel: ParcelWithEvents, stage: Stage | null | undefined, displayed: CarrierInfo, locale: Locale): MissingStep {
   const active = carrierInfo(activeTrackingCarrierId(parcel), locale);
-  const helper = [active, displayed].find((candidate) => candidate.helpUrl);
-  const help = helper?.helpUrl ? { carrier: helper.name, href: localizedCarrierUrl(helper.id, helper.helpUrl, locale) } : undefined;
+  const helper = [active, displayed].map((candidate) => ({ candidate, url: carrierPages(candidate.id).helpUrl })).find(({ url }) => url);
+  const help = helper?.url ? { carrier: helper.candidate.name, href: localizedCarrierUrl(helper.candidate.id, helper.url, locale) } : undefined;
   const written = scheduledDelivery(parcel, stage) || writtenDelivery(parcel, stage) || (stage !== 'delivered' && !!parcel.writtenAheadBy);
   const writer = written && parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : null;
   const page = written ? 'written_ahead' : stage === 'delivered' ? 'delivered' : 'in_transit';

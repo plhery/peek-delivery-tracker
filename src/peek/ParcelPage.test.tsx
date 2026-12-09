@@ -1,4 +1,5 @@
 import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -19,7 +20,7 @@ import { servingGuides } from '../test/guidePages';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
 // catalog gives them.
-vi.mock('../lib/carriers', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl', 'yunexpress']));
+vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl', 'yunexpress']));
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn() }));
 vi.mock('./links', async (original) => ({
@@ -600,7 +601,7 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText(`No tracking update since ${part('weekday')} ${part('day')} ${part('month')}`)).toBeVisible();
     const note = screen.getByRole('note');
     expect(note.querySelector('p')).toHaveTextContent(/^Parcels often go quiet on long flights, at customs or over a weekend\.$/);
-    expect(within(note).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
+    expect(within(note).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierPages('dhl').helpUrl);
     expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
   });
 
@@ -619,7 +620,7 @@ describe('ParcelPage stages and troubles', () => {
     // No in-transit reasons for a parcel already on the van: only the way to its carrier's support.
     const note = screen.getByRole('note');
     expect(note.querySelector('p')).toBeNull();
-    expect(within(note).getByRole('link', { name: 'Questions? Contact DHL support.' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
+    expect(within(note).getByRole('link', { name: 'Questions? Contact DHL support.' })).toHaveAttribute('href', carrierPages('dhl').helpUrl);
     cleanup();
 
     // YunExpress has no help page: the line under the status stays, with no note.

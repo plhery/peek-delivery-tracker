@@ -12,6 +12,7 @@ import type { SignInMethods } from '../peek/session';
 import { useSite } from '../SiteContext';
 import { AddByEmailPage, useAddByEmail } from './AddByEmail';
 import { AssistantsPage, useAssistants } from './Assistants';
+import { ComputerAppRow } from './ComputerAppRow';
 import { Icon } from './Icon';
 import { NotificationControl } from './NotificationControl';
 import { PreferenceSettings } from './Preferences';
@@ -126,6 +127,7 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
             {addByEmail && <button ref={inboxButton} className="settings-row" type="button" onClick={() => navigate('inbox')}><Icon name="mail" /><span>{t('inbox.row')}</span><span className="settings-badge">{t('inbox.experimental')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}
             {assistants && <button ref={assistantsButton} className="settings-row" type="button" onClick={() => navigate('assistants')}><Icon name="globe" /><span>{t('assistants.row')}</span><span className="settings-badge">{t('assistants.experimental')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}</div></section>}
           <PreferenceSettings apiAuth={apiAuth} language />
+          {page === 'home' && <ComputerAppRow />}
           <div className="settings-box"><button ref={accountButton} className="settings-row" type="button" onClick={() => navigate('account')}>{accountTitle}<span className="settings-chevron" aria-hidden="true">›</span></button>
             {onOpenLanding && <a className="settings-row" href={LANDING_PATH} onClick={(event) => followInPlace(event, onOpenLanding)}>{t('app.homePage')}<span className="settings-value">{window.location.host}</span><span className="settings-chevron" aria-hidden="true">›</span></a>}</div>
         </div>

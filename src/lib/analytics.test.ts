@@ -140,6 +140,22 @@ describe('safe analytics collection', () => {
     await settle(); expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  it('tags each event of the app the Microsoft Store installed with that store, and no other', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(display-mode: standalone)' }));
+    const a = await import('./analytics');
+    a.trackAction('search');
+    (await import('./webStore')).rememberStoreLaunch('app-info://platform/microsoft-store');
+    a.trackAction('search');
+    await a.startAnalytics(); await settle();
+    const sent = requests.filter((r) => r.url === config.endpoint).map((r) => JSON.parse(r.init!.body as string).payload.data);
+    expect(sent.map(({ platform, store }) => [platform, store])).toEqual([['pwa', 'microsoft'], ['pwa', 'microsoft'], ['pwa', 'microsoft']]);
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    a.trackAction('search'); await settle();
+    const last = JSON.parse(requests.at(-1)!.init!.body as string).payload.data;
+    expect(last).toMatchObject({ platform: 'web' });
+    expect(last).not.toHaveProperty('store');
+  });
+
   it('bounds the initialization queue and tolerates failed event sends', async () => {
     const a = await import('./analytics');
     for (let i = 0; i < 100; i++) a.trackAction('search');

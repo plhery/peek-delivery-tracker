@@ -3,6 +3,7 @@ import { type CodeReloadCause, takeCodeReload } from './codeReloads';
 import { countBrowser, forgetCountingId } from './counting';
 import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
 import type { PushKind } from './pushKinds';
+import { webStore } from './webStore';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
 type Configuration = { endpoint: string; hostname: string; webWebsite: string; iosWebsite: string; androidWebsite?: string };
@@ -15,7 +16,7 @@ export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 're
  * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
  * about, or the kind of notification opened.
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | LandingPart | PushKind;
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'settings' | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */
@@ -169,6 +170,7 @@ async function flush() {
       // A view knows whether the reader is signed in; the app-open queued before it may not.
       if (counts && !event.name && event.mode !== 'demo') void countBrowser(event.mode === 'account');
       const locale = pageLocale();
+      const store = webStore();
       try {
         const response = await fetch(config.endpoint, {
           method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
@@ -180,7 +182,7 @@ async function flush() {
             language: navigator.language, screen: `${window.screen.width}x${window.screen.height}`,
             ...(event.name ? { name: event.name } : {}),
             data: { platform: window.matchMedia?.('(display-mode: standalone)').matches ? 'pwa' : 'web',
-              mode: event.mode, ...(locale ? { locale } : {}), ...(event.outcome ? { outcome: event.outcome } : {}),
+              ...(store ? { store } : {}), mode: event.mode, ...(locale ? { locale } : {}), ...(event.outcome ? { outcome: event.outcome } : {}),
               ...(event.spot ? { spot: event.spot } : {}), ...(event.reason ? { reason: event.reason } : {}) },
           } }),
         });

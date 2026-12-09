@@ -382,6 +382,22 @@ describe('App', () => {
     expect(window.location.search).toBe('');
   });
 
+  it('opens the add sheet from the installed app icon’s menu, pasting what was copied for “Paste tracking number”', async () => {
+    const user = userEvent.setup();
+    await navigator.clipboard.writeText('Track 993412345699999980');
+    window.history.replaceState({}, '', '/?shortcut=paste');
+    renderApp();
+    let sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    await waitFor(() => expect(within(sheet).getByLabelText(/tracking number or link/i)).toHaveValue('Track 993412345699999980'));
+    expect(window.location.search).toBe('');
+    // Opened again by its button, the sheet pastes nothing by itself.
+    await user.click(within(sheet).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add a parcel' })).not.toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: 'Add a parcel' }));
+    sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    expect(within(sheet).getByLabelText(/tracking number or link/i)).toHaveValue('');
+  });
+
   it('opens the add sheet with what a visitor typed at the door before signing in to follow it', async () => {
     rememberPendingAdd('1ZDEMO202600000001\n1ZDEMO202600000029');
     renderApp();

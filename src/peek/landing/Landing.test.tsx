@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider, loadMessages, type Locale } from '../../i18n';
+import { holdPromptForTest, resetInstallPrompt } from '../../lib/installPrompt';
 import { servingGuides } from '../../test/guidePages';
 import { scroll, stubIntersections } from '../../test/intersections';
 import { PeekSessionProvider } from '../session';
@@ -354,6 +355,33 @@ describe('Landing', () => {
     expect([iphone.className, android.className]).toEqual(['button', 'button']);
     // The steps say what the early access takes, once the link is followed.
     expect(screen.queryByText(/early access/)).not.toBeInTheDocument();
+  });
+
+  it('offers Windows the web app beside the phones’, through the browser’s prompt or else the Microsoft Store, and a Mac nothing more', async () => {
+    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
+    const userAgent = vi.spyOn(navigator, 'userAgent', 'get')
+      .mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36');
+    const view = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ microsoftStore: '9NPEEKSTORE1' }) });
+    const store = screen.getByRole('link', { name: 'Windows app' });
+    expect(store).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9NPEEKSTORE1?mode=direct&cid=web-landing');
+    expect(store.parentElement).toBe(screen.getByRole('link', { name: 'iPhone app' }).parentElement);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    scroll(store, 1);
+    pass(SHOWN_AFTER_MS);
+    expect(counted.mock.calls).toEqual([['computer-app-view', undefined, 'landing']]);
+    store.addEventListener('click', (event) => event.preventDefault());
+    fireEvent.click(store);
+    expect(counted).toHaveBeenLastCalledWith('computer-app-store', undefined, 'landing');
+    const prompt = { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) };
+    act(() => holdPromptForTest(prompt));
+    fireEvent.click(screen.getByRole('button', { name: 'Windows app' }));
+    expect(prompt.prompt).toHaveBeenCalledOnce();
+    view.unmount();
+    act(() => resetInstallPrompt());
+    userAgent.mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15');
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ microsoftStore: '9NPEEKSTORE1' }) });
+    expect(screen.queryByRole('link', { name: 'Windows app' })).not.toBeInTheDocument();
+    userAgent.mockRestore();
   });
 
   it('ends with the name, the privacy notice, the iPhone and Android apps, the code and the language', () => {

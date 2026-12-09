@@ -96,11 +96,13 @@ describe('public product metadata', () => {
     const response = GET();
     expect(response.headers.get('content-type')).toBe('application/manifest+json');
     // Only the words and their language differ: installed from any language, it is one app.
+    const english = await englishManifest().json() as { shortcuts: { name: string }[] };
     expect(await response.json()).toEqual({
-      ...await englishManifest().json(),
+      ...english,
       name: `Peek — ${words['app.tagline']}`,
       description: words['preview.site.description'],
       lang: documentLanguage(language),
+      shortcuts: english.shortcuts.map((shortcut, index) => ({ ...shortcut, name: words[(['app.addParcel', 'menuBar.paste'] as const)[index]] })),
     });
     // A browser fetches the manifest without cookies: the page names the one in its language.
     request.language = `${language},en;q=0.5`;

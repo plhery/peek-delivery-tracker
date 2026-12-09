@@ -809,6 +809,20 @@ describe('FrontDoor', () => {
     expect(screen.queryByRole('button', { name: 'Paste' })).not.toBeInTheDocument();
   });
 
+  it('takes the installed app icon’s menu at the door: “Paste tracking number” pastes, “Add parcel” readies the field', async () => {
+    window.history.replaceState(null, '', '/?shortcut=paste');
+    userEvent.setup();
+    await navigator.clipboard.writeText(`Your order has shipped: ${UPS}`);
+    const pasted = door();
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal)));
+    expect(window.location.search).toBe('');
+    pasted.view.unmount();
+    window.history.replaceState(null, '', '/?shortcut=add');
+    const { field } = door();
+    await waitFor(() => expect(field).toHaveFocus());
+    expect(window.location.search).toBe('');
+  });
+
   it('explains how to paste by hand when the browser keeps the clipboard to itself, or when it is empty', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     const { user, field } = door();

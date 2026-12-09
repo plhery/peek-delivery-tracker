@@ -1,8 +1,8 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { trackAction, type LandingPart } from '../../lib/analytics';
 
-/** The parts already counted as shown on this page load. */
-const shown = new Set<LandingPart>();
+/** The parts, and the other things, already counted as shown on this page load. */
+const shown = new Set<string>();
 /** How long a part has to stay on screen to count as shown: a page flicked through shows nothing. */
 export const SHOWN_AFTER_MS = 1_000;
 
@@ -11,9 +11,19 @@ export const SHOWN_AFTER_MS = 1_000;
  * or the part itself, has stayed on screen for a second ([ANALYTICS.md](../../../docs/ANALYTICS.md)).
  */
 export function useShown(target: RefObject<Element | null>, part: LandingPart): void {
+  useSeen(target, part, () => trackAction('landing-view', undefined, part));
+}
+
+/**
+ * Counts `target` as shown with `report`, once per page load under `part`, when half of it has stayed on screen for a
+ * second. `shows` tells when the target is drawn, for one that comes and goes.
+ */
+export function useSeen(target: RefObject<Element | null>, part: string, report: () => void, shows = true): void {
+  const reported = useRef(report);
+  useEffect(() => { reported.current = report; });
   useEffect(() => {
     const element = target.current;
-    if (!element || shown.has(part) || typeof IntersectionObserver === 'undefined') return;
+    if (!shows || !element || shown.has(part) || typeof IntersectionObserver === 'undefined') return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= .5)) {
@@ -25,7 +35,7 @@ export function useShown(target: RefObject<Element | null>, part: LandingPart): 
         observer.disconnect();
         if (shown.has(part)) return;
         shown.add(part);
-        trackAction('landing-view', undefined, part);
+        reported.current();
       }, SHOWN_AFTER_MS);
     }, { threshold: .5 });
     observer.observe(element);
@@ -33,7 +43,7 @@ export function useShown(target: RefObject<Element | null>, part: LandingPart): 
       clearTimeout(timer);
       observer.disconnect();
     };
-  }, [target, part]);
+  }, [target, part, shows]);
 }
 
 /** Counts a part's link as followed (`landing-open`). */

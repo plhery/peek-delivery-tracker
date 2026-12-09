@@ -5418,6 +5418,223 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 79,
+      "title": "Computer app",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 239,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 80,
+      "title": "Computer app offer: shown and used per week",
+      "description": "The offer to install Peek on a computer that has no app of its own (Windows, Linux, ChromeOS), on the landing's apps card (landing) and in Settings (settings), each week (from Monday, UTC), by system as Umami reads the browser. Sessions shown counts each session once a week: the landing's button after a second on screen, Settings' row as Settings open. Prompt opened: Chrome's or Edge's install prompt shown from the offer; Installed: accepted there. Store page opened: on Windows without the browser's prompt, the Microsoft Store's page followed, once the site has a listing (MICROSOFT_STORE_ID); Partner Center counts what follows. Used of shown is the share of sessions shown that installed or opened the Store. From Umami's computer-app-view, computer-app-install and computer-app-store events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 240,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sessions as (\n  select date_trunc('week', e.created_at)::date as week, coalesce(sp.string_value, '') as spot,\n    case when s.os like 'Windows%' then 'Windows' when s.os = 'Chrome OS' then 'ChromeOS' when s.os = 'Android OS' then 'Android' when s.os = 'Mac OS' then 'Mac' else coalesce(nullif(s.os, ''), 'Other') end as system, e.session_id,\n    bool_or(e.event_name = 'computer-app-view') as shown,\n    bool_or(e.event_name = 'computer-app-install' and o.string_value = 'started') as started,\n    bool_or(e.event_name = 'computer-app-install' and o.string_value = 'accepted') as installed,\n    bool_or(e.event_name = 'computer-app-store') as store\n  from website_event e\n  join session s on s.session_id = e.session_id\n  left join event_data sp on sp.website_event_id = e.event_id and sp.data_key = 'spot'\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2 and $__timeFilter(e.created_at)\n    and e.event_name in ('computer-app-view', 'computer-app-install', 'computer-app-store')\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", spot as \"Place\", system as \"System\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where started) as \"Prompt opened\",\n  count(*) filter (where installed) as \"Installed\",\n  count(*) filter (where store) as \"Store page opened\",\n  round(100.0 * count(*) filter (where shown and (installed or store)) / nullif(count(*) filter (where shown), 0), 1) as \"Used of shown\"\nfrom sessions\ngroup by 1, 2, 3\norder by 1 desc, 2, 3"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Used of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 81,
+      "title": "App icon menu: tasks per day",
+      "description": "The installed web app opened from its icon's menu (a right click on Peek in Windows' taskbar or Start menu, a long press on Android, ChromeOS's and Linux's own menus): Add parcel and Paste tracking number, each UTC day, by system. The menu itself counts nothing: the installed web app's readers below stand for those who can see it. From Umami's shortcut-add and shortcut-paste events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 240,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_trunc('day', e.created_at) as time,\n  case e.event_name when 'shortcut-add' then 'Add parcel' else 'Paste tracking number' end || ' · ' || case when s.os like 'Windows%' then 'Windows' when s.os = 'Chrome OS' then 'ChromeOS' when s.os = 'Android OS' then 'Android' when s.os = 'Mac OS' then 'Mac' else coalesce(nullif(s.os, ''), 'Other') end as metric,\n  count(*) as value\nfrom website_event e\njoin session s on s.session_id = e.session_id\nwhere e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2 and $__timeFilter(e.created_at)\n  and e.event_name in ('shortcut-add', 'shortcut-paste')\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
+      "id": 82,
+      "title": "Installed web app readers per day, by where it came from",
+      "description": "Umami's visitors of the installed web app (platform pwa), each UTC day, by where it was installed from and the system: Microsoft Store for the app the Store installed (the store property, which Edge's first launch from the Store sets), Browser for one Chrome, Edge or Safari installed. A visitor is Umami's own estimate (no event carries an identifier), so read the trend rather than the count. From Umami's events of the web property.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 249,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "with readers as (\n  select date_trunc('day', e.created_at) as day, e.session_id,\n    max(case st.string_value when 'microsoft' then 'Microsoft Store' end) as store,\n    max(case when s.os like 'Windows%' then 'Windows' when s.os = 'Chrome OS' then 'ChromeOS' when s.os = 'Android OS' then 'Android' when s.os = 'Mac OS' then 'Mac' else coalesce(nullif(s.os, ''), 'Other') end) as system\n  from website_event e\n  join session s on s.session_id = e.session_id\n  join event_data p on p.website_event_id = e.event_id and p.data_key = 'platform' and p.string_value = 'pwa'\n  left join event_data st on st.website_event_id = e.event_id and st.data_key = 'store'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and $__timeFilter(e.created_at)\n  group by 1, 2\n)\nselect day as time, coalesce(store, 'Browser') || ' · ' || system as metric, count(*) as value\nfrom readers\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
     }
   ]
 }

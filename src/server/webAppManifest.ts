@@ -1,5 +1,6 @@
 import 'server-only';
 import type { MetadataRoute } from 'next';
+import { appShortcutAddress } from '../lib/appShortcut';
 import { documentLanguage, type Locale } from '../lib/locale';
 import { siteTitle, wordsIn } from './sitePreview';
 import { siteName } from './siteSettings';
@@ -40,6 +41,12 @@ export function webAppManifest(locale: Locale): MetadataRoute.Manifest {
       enctype: 'multipart/form-data',
       params: { title: 'title', text: 'text', url: 'url' },
     },
+    // The icon's menu, as the Mac's menu bar has them: a right click on Peek in Windows' taskbar or Start menu.
+    shortcuts: [
+      { name: t('app.addParcel'), url: appShortcutAddress('add'), icons: [{ src: '/icons/shortcut-add.png', sizes: '96x96', type: 'image/png' }] },
+      { name: t('menuBar.paste'), url: appShortcutAddress('paste'), icons: [{ src: '/icons/shortcut-paste.png', sizes: '96x96', type: 'image/png' }] },
+    ],
+    categories: ['shopping', 'productivity', 'utilities'],
   } as MetadataRoute.Manifest;
 }
 

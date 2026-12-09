@@ -87,6 +87,15 @@ export function androidStoreApp(env: NodeJS.ProcessEnv = process.env): AndroidAp
   };
 }
 
+/**
+ * The web app's listing in the Microsoft Store (`MICROSOFT_STORE_ID`, its 12-character product id), which Windows
+ * browsers that can't install the app themselves are offered. Undefined without one.
+ */
+export function microsoftStoreId(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const id = env.MICROSOFT_STORE_ID?.trim().toUpperCase();
+  return id && /^[0-9A-Z]{12}$/.test(id) ? id : undefined;
+}
+
 /** Where the code lives (`SOURCE_URL`): the repository it comes from unless another is set. */
 export function sourceUrl(env: NodeJS.ProcessEnv = process.env): string {
   return webAddress(env.SOURCE_URL)?.replace(/\/+$/, '') ?? UPSTREAM_SOURCE;
@@ -128,6 +137,7 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     guidePages: guidePagesOn(env),
     appStore: appStoreApp(env),
     android: androidStoreApp(env),
+    ...(microsoftStoreId(env) ? { microsoftStore: microsoftStoreId(env) } : {}),
     source: sourceUrl(env),
     author: authorLinksOn(env),
     legalPages: legalPagesOn(env),

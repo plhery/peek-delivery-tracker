@@ -1,0 +1,101 @@
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const mocks = vi.hoisted(() => ({ track: vi.fn() }));
+vi.mock('./analytics', () => ({ trackAction: mocks.track }));
+
+const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0';
+const LINUX = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+const CHROMEOS = 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36';
+const STORE = '9NPEEKSTORE1';
+
+let lib: { prompt: typeof import('./installPrompt'); app: typeof import('./computerApp') };
+
+/** A fresh page load in a browser that says it runs on `userAgent`, in a tab or as the installed app. */
+async function load(userAgent: string, { standalone = false } = {}) {
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: standalone && query === '(display-mode: standalone)' }));
+  vi.resetModules();
+  lib = { prompt: await import('./installPrompt'), app: await import('./computerApp') };
+}
+
+/** The browser's install prompt, which the reader answers with `outcome`. */
+function browserPrompt(outcome: 'accepted' | 'dismissed') {
+  return { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome }) };
+}
+
+const offer = (microsoftStore?: string) => renderHook(() => lib.app.useComputerApp(microsoftStore));
+const events = () => mocks.track.mock.calls.map(([name, outcome, spot]) => [name, outcome, spot]);
+
+beforeEach(() => { mocks.track.mockReset(); });
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe('the offer to install Peek on a computer', () => {
+  it('installs it on Windows with the browser’s prompt, counted, and then offers it no more', async () => {
+    await load(WINDOWS);
+    const { result } = offer(STORE);
+    const prompt = browserPrompt('accepted');
+    act(() => lib.prompt.holdPromptForTest(prompt));
+    expect(result.current).toMatchObject({ system: 'windows', kind: 'prompt' });
+    let accepted = false;
+    await act(async () => { accepted = await (result.current as { install: (spot: 'landing') => Promise<boolean> }).install('landing'); });
+    expect(accepted).toBe(true);
+    expect(prompt.prompt).toHaveBeenCalledOnce();
+    expect(events()).toEqual([['computer-app-install', 'started', 'landing'], ['computer-app-install', 'accepted', 'landing']]);
+    expect(result.current).toBeNull();
+    await load(WINDOWS);
+    lib.prompt.holdInstallPrompt();
+    expect(offer(STORE).result.current).toBeNull();
+  });
+
+  it('counts a dismissed prompt as started alone', async () => {
+    await load(LINUX);
+    const { result } = offer();
+    act(() => lib.prompt.holdPromptForTest(browserPrompt('dismissed')));
+    expect(result.current).toMatchObject({ system: 'linux', kind: 'prompt' });
+    await act(async () => { await (result.current as { install: (spot: 'settings') => Promise<boolean> }).install('settings'); });
+    expect(events()).toEqual([['computer-app-install', 'started', 'settings']]);
+    expect(result.current).toBeNull();
+  });
+
+  it('sends Windows to the Microsoft Store where the browser can’t install it and the site has a listing', async () => {
+    await load(WINDOWS);
+    const { result } = offer(STORE);
+    expect(result.current).toMatchObject({ system: 'windows', kind: 'store' });
+    expect((result.current as { href: (spot: 'settings') => string }).href('settings'))
+      .toBe('https://apps.microsoft.com/detail/9NPEEKSTORE1?mode=direct&cid=web-settings');
+    expect(offer().result.current).toBeNull();
+    await load(LINUX);
+    expect(offer(STORE).result.current).toBeNull();
+  });
+
+  it('offers nothing on a Mac, a phone, in the installed app, or once installed in this browser', async () => {
+    for (const userAgent of [MAC, ANDROID]) {
+      await load(userAgent);
+      act(() => lib.prompt.holdPromptForTest(browserPrompt('accepted')));
+      expect(offer(STORE).result.current).toBeNull();
+    }
+    await load(CHROMEOS, { standalone: true });
+    act(() => lib.prompt.holdPromptForTest(browserPrompt('accepted')));
+    expect(offer(STORE).result.current).toBeNull();
+    localStorage.setItem('peek.appInstalled', '1');
+    await load(WINDOWS);
+    lib.prompt.holdInstallPrompt();
+    expect(offer(STORE).result.current).toBeNull();
+  });
+
+  it('holds the browser’s prompt from the start, and lets it go once the app is installed', async () => {
+    await load(CHROMEOS);
+    lib.prompt.holdInstallPrompt();
+    const { result } = offer();
+    const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), browserPrompt('accepted'));
+    act(() => { window.dispatchEvent(event); });
+    expect(event.defaultPrevented).toBe(true);
+    expect(result.current).toMatchObject({ system: 'linux', kind: 'prompt' });
+    act(() => { window.dispatchEvent(new Event('appinstalled')); });
+    expect(result.current).toBeNull();
+    expect(localStorage.getItem('peek.appInstalled')).toBe('1');
+  });
+});

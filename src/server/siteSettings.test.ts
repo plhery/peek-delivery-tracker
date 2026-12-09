@@ -9,6 +9,7 @@ import {
   assistantServerTitle,
   authorLinksOn,
   legalPagesOn,
+  microsoftStoreId,
   privacyAddress,
   siteAlternateNames,
   siteName,
@@ -63,6 +64,14 @@ describe('each setting', () => {
     expect(appStoreHeldBackVersions(env({}))).toEqual(['1.1.20']);
     expect(appStoreHeldBackVersions(env({ APP_STORE_HELD_BACK: ' 1.1.20, 1.2 ,' }))).toEqual(['1.1.20', '1.2']);
     expect(appStoreHeldBackVersions(env({ APP_STORE_HELD_BACK: '' }))).toEqual([]);
+  });
+
+  it('reads the Microsoft Store listing by its 12-character product id, and offers it only then', () => {
+    expect(microsoftStoreId(env({ MICROSOFT_STORE_ID: ' 9npeekstore1 ' }))).toBe('9NPEEKSTORE1');
+    expect(microsoftStoreId(env({ MICROSOFT_STORE_ID: 'peek' }))).toBeUndefined();
+    expect(microsoftStoreId(env({}))).toBeUndefined();
+    expect(siteSettings(env({ MICROSOFT_STORE_ID: '9NPEEKSTORE1' })).microsoftStore).toBe('9NPEEKSTORE1');
+    expect(siteSettings(env({ MICROSOFT_STORE_ID: 'https://apps.microsoft.com/detail/9NPEEKSTORE1' }))).not.toHaveProperty('microsoftStore');
   });
 
   it('reads the Android app by its package, keeping only the https addresses that go with it', () => {

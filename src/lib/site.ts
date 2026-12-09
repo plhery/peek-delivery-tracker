@@ -24,6 +24,8 @@ export interface Site {
   appStoreRating?: number;
   /** The Android app, or null. */
   android: AndroidApp | null;
+  /** The web app's product id in the Microsoft Store, where it has a listing (`MICROSOFT_STORE_ID`). */
+  microsoftStore?: string;
   /** Whether assistants can connect (`ASSISTANT_ACCOUNTS`): the page on connecting one is served. Absent, they can't. */
   assistants?: boolean;
   /** Whether every account may connect one (`ASSISTANT_ACCOUNTS` lists `*`): the landing then says so. Absent, it says nothing of them. */

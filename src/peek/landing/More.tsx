@@ -7,10 +7,11 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
+import { useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
-import { useShown } from './counts';
+import { useSeen, useShown } from './counts';
 import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
 import { RatingLine } from './Reviews';
@@ -40,7 +41,7 @@ const DELIVERED = 10;
  * signing in adds, and the passport, where a stamp lands each time the
  * journey above delivers. One button signs in, with the demo deliveries a link beside it to try first; the site's apps,
  * where it has any, stand in one card, with the iPhone app's rating under them where the site states one and, on a
- * computer, a code to scan.
+ * computer, a code to scan. On Windows, Linux and ChromeOS the card also installs the web app ([computerApp.ts](../../lib/computerApp.ts)).
  */
 export function More({ onSignIn, landed }: {
   onSignIn: () => void;
@@ -52,6 +53,10 @@ export function More({ onSignIn, landed }: {
   const site = useSite();
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
+  // Windows, Linux and ChromeOS have no app of their own: their browser installs the web app, or Windows' Store does.
+  const computer = useComputerApp(site.microsoftStore);
+  const computerButton = useRef<HTMLElement>(null);
+  useSeen(computerButton, 'computer-app', () => trackAction('computer-app-view', undefined, 'landing'), Boolean(computer));
   // Someone signed in already has what the section offers: it leads to their deliveries.
   const mine = account === 'signed-in' && openDeliveries;
   const phone = useRef<HTMLDivElement>(null);
@@ -111,7 +116,7 @@ export function More({ onSignIn, landed }: {
             : <button type="button" className="button button--primary" onClick={onSignIn}>{t('landing.more.signIn')}</button>}
           <a className="landing-more__demo" href={DEMO_PATH} onClick={followDemoLink}>{t('landing.more.demo')}<Icon name="chevron" /></a>
         </div>
-        {(appStore || android) && <div className="landing-apps">
+        {(appStore || android || computer) && <div className="landing-apps">
           {/* On a computer either phone is a scan away: the code's address, `/app`, sends each on to its own app. A site
               without an iPhone app has no such address. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing, fetched only where it shows */}
@@ -123,6 +128,9 @@ export function More({ onSignIn, landed }: {
               {appStore && <a className="button" href={appStoreLink(appStore, 'web-more')} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
               {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
               {android && <a className="button" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
+              {computer && (computer.kind === 'prompt'
+                ? <button ref={(element) => { computerButton.current = element; }} type="button" className="button" onClick={() => void computer.install('landing')}><PlatformLogo name="computer" />{t(computer.system === 'windows' ? 'landing.more.windows' : 'landing.more.desktop')}</button>
+                : <a ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer" onClick={() => trackAction('computer-app-store', undefined, 'landing')}><PlatformLogo name="computer" />{t('landing.more.windows')}</a>)}
             </div>
             <RatingLine campaign="web-more-rating" part="more-rating" />
           </div>

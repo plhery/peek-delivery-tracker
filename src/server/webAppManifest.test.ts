@@ -37,7 +37,21 @@ describe('the installed app', () => {
     const [manifest, german] = await Promise.all([manifestIn('en'), manifestIn('de')]);
     expect(german.lang).toBe('de');
     expect(german.description).not.toBe(manifest.description);
-    expect({ ...german, name: manifest.name, description: manifest.description, lang: manifest.lang }).toEqual(manifest);
+    const names = (shortcuts: unknown) => (shortcuts as { name: string }[]).map(({ name }) => name);
+    expect(names(german.shortcuts)).toEqual(['Paket hinzufügen', 'Sendungsnummer einfügen']);
+    const withoutNames = (shortcuts: unknown) => (shortcuts as { name: string }[]).map((shortcut) => ({ ...shortcut, name: undefined }));
+    expect({ ...german, name: manifest.name, description: manifest.description, lang: manifest.lang, shortcuts: withoutNames(german.shortcuts) })
+      .toEqual({ ...manifest, shortcuts: withoutNames(manifest.shortcuts) });
+  });
+
+  it('offers adding and pasting a parcel from its icon’s menu, each opening the app for that task', async () => {
+    stubPeekEnv();
+    const manifest = await manifestIn('en');
+    expect(manifest.shortcuts).toEqual([
+      { name: 'Add parcel', url: '/?shortcut=add', icons: [{ src: '/icons/shortcut-add.png', sizes: '96x96', type: 'image/png' }] },
+      { name: 'Paste tracking number', url: '/?shortcut=paste', icons: [{ src: '/icons/shortcut-paste.png', sizes: '96x96', type: 'image/png' }] },
+    ]);
+    expect(manifest.categories).toEqual(['shopping', 'productivity', 'utilities']);
   });
 
   it('takes the site’s name at each request, and is a plain parcel tracker without one', async () => {

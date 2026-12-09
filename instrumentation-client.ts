@@ -1,4 +1,5 @@
 import { watchBrowserErrors } from './src/lib/errorReports';
+import { holdInstallPrompt } from './src/lib/installPrompt';
 import { toleratePageTranslation } from './src/lib/pageTranslation';
 import { standInForPerformance } from './src/lib/performanceStandIn';
 import { holdMove } from './src/peek/moveAddress';
@@ -11,3 +12,5 @@ standInForPerformance();
 // Runs before the app renders, so an error its first render throws is reported too.
 if (process.env.NODE_ENV === 'production') watchBrowserErrors();
 toleratePageTranslation();
+// Before the browser offers to install the app, which it does once a page: the page's own offer shows it.
+holdInstallPrompt();

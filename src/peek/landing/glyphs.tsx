@@ -9,6 +9,8 @@ const APPLE = 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4
 /** The Android robot's head, drawn after Google's robot (CC BY 3.0, credited by `AndroidRobotCredit`): its eyes are holes. */
 const ANDROID_HEAD = 'M3 18.5a9 9 0 0 1 18 0zM8.6 13.85a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3zM15.4 13.85a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 1 0 0-2.3z';
 const ANDROID_ANTENNAS = 'M7.5 11.4 5.5 8M16.5 11.4l2-3.4';
+/** A screen on its stand: a computer, not any company's mark. */
+const COMPUTER = 'M3.5 4h17A1.5 1.5 0 0 1 22 5.5v10a1.5 1.5 0 0 1-1.5 1.5H14v2h3v1.6H7V19h3v-2H3.5A1.5 1.5 0 0 1 2 15.5v-10A1.5 1.5 0 0 1 3.5 4Zm.5 2v9h16V6H4Z';
 
 /** The X logo: a filled mark, unlike the line drawings below. */
 export function XLogo() {
@@ -25,11 +27,13 @@ export function LandingIcon({ name }: { name: keyof typeof drawings }) {
 }
 
 /** The apps' platforms on their buttons: Apple's logo and the Android robot's head, filled marks in the button's ink. */
-export function PlatformLogo({ name }: { name: 'apple' | 'android' }) {
+export function PlatformLogo({ name }: { name: 'apple' | 'android' | 'computer' }) {
   return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
     {name === 'apple'
       ? <path fill="currentColor" d={APPLE} />
-      : <><path fill="currentColor" fillRule="evenodd" d={ANDROID_HEAD} /><path d={ANDROID_ANTENNAS} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></>}
+      : name === 'computer'
+        ? <path fill="currentColor" fillRule="evenodd" d={COMPUTER} />
+        : <><path fill="currentColor" fillRule="evenodd" d={ANDROID_HEAD} /><path d={ANDROID_ANTENNAS} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></>}
   </svg>;
 }
 

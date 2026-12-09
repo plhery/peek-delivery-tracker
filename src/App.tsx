@@ -57,6 +57,8 @@ import {
   type SharedParcel,
 } from './lib/shareTarget';
 import { takePendingAdd } from './peek/pendingAdd';
+import type { AppShortcut } from './lib/appShortcut';
+import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { currentStage, isDelivered } from './lib/stages';
 import { loadNotificationPreferences, saveShownUnits, useNotificationPreferences } from './store/notificationPreferences';
 import { useParcels } from './store/ParcelsContext';
@@ -174,6 +176,9 @@ export default function App({
   // What was shared to the installed app, handed to the add sheet it opens.
   const [shared, setShared] = useState<SharedParcel | null>(null);
   const [adding, setAdding] = useState(false);
+  // The add sheet opened from the app icon's "Paste tracking number" pastes as it opens.
+  const [pasteOnOpen, setPasteOnOpen] = useState(false);
+  const appShortcut = useRef<AppShortcut | null>(null);
   const [parcelBurst, setParcelBurst] = useState<string | null>(null);
   const finishParcelBurst = useCallback(() => setParcelBurst(null), []);
   const [undoParcel, setUndoParcel] = useState<ParcelWithEvents | null>(null);
@@ -251,8 +256,12 @@ export default function App({
 
   // A share opens the add sheet: filled in with what came, or saying why nothing did. So does what a visitor typed at
   // the door before signing in to follow it.
+  // The app icon's menu opens it too, to type a number or with the clipboard's.
   useEffect(() => {
     let active = true;
+    // Kept for a second run of this effect, as in development: the address no longer names it then.
+    appShortcut.current ??= takeAppShortcut();
+    const shortcut = appShortcut.current;
     void readSharedParcel().then((received) => {
       if (!active) return;
       if (received && 'input' in received) trackAction('parcel-share-received');
@@ -260,6 +269,9 @@ export default function App({
       const opened = received ?? (typed ? { input: { label: '', trackingInput: typed } } : null);
       if (opened) {
         setShared(opened);
+        setAdding(true);
+      } else if (shortcut) {
+        setPasteOnOpen(shortcut === 'paste');
         setAdding(true);
       }
     }).finally(() => clearSharedParcelInput());
@@ -859,6 +871,7 @@ export default function App({
             setAdding(false);
             setShared(null);
             setNumberFor(null);
+            setPasteOnOpen(false);
           }}
           onAdded={(id) => {
             // The order whose number this was is the parcel now: its card and its page go.
@@ -873,6 +886,7 @@ export default function App({
           usedCarriers={usedCarriers}
           initialLabel={shared && 'input' in shared ? shared.input.label : undefined}
           initialTrackingInput={numberFor ? numberFor.text : shared && 'input' in shared ? shared.input.trackingInput : undefined}
+          pasteOnOpen={pasteOnOpen}
           shareError={shared && 'failure' in shared ? t(SHARE_FAILURE_MESSAGES[shared.failure]) : undefined}
           order={numberFor?.order}
           onKeepOrder={mode === 'api' && apiAuth && !shared ? async (label) => { await keepOrder(label, apiAuth); } : undefined}

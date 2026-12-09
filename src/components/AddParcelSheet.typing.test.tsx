@@ -128,3 +128,17 @@ describe('Add parcel feedback while typing', () => {
     expect(add).toBeDisabled();
   });
 });
+
+describe('Add parcel opened from the app icon’s “Paste tracking number”', () => {
+  it('pastes what was copied as it opens, once', async () => {
+    const readText = vi.fn(async () => 'JMX674829503162');
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { readText } });
+    const view = render(<AddParcelSheet onAdd={vi.fn()} onClose={vi.fn()} pasteOnOpen />);
+    await act(async () => {});
+    expect(screen.getByRole('textbox', { name: /^Tracking number or link/ })).toHaveValue('JMX674829503162');
+    view.rerender(<AddParcelSheet onAdd={vi.fn()} onClose={vi.fn()} pasteOnOpen />);
+    await act(async () => {});
+    expect(readText).toHaveBeenCalledOnce();
+    Reflect.deleteProperty(navigator, 'clipboard');
+  });
+});

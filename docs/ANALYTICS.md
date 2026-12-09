@@ -6,7 +6,9 @@ Optional, self-hosted [Umami](https://umami.is). Web and PWA share one property 
 (`platform=android`, `android-tablet`, or `chromebook`). `mode` separates anonymous, demo and
 account screens. `store` says where the app came from: `play` or `fdroid`, the Android build's
 `store` flavor (F-Droid's build, which Peek's own F-Droid repository and GitHub's releases carry
-too), and `appstore` on the iPhone, iPad and Mac; the web sends none. No event carries a
+too), `appstore` on the iPhone, iPad and Mac, and `microsoft` from the web app the Microsoft
+Store installed (Edge opens it from the Store with `app-info://platform/microsoft-store` as its
+referrer, and the app keeps that in `localStorage`); the rest of the web sends none. No event carries a
 persistent identifier or account identity, so Umami's visitor counts are its own estimates.
 Installs are counted apart, by a counting id ([Counting installs](#counting-installs)).
 
@@ -145,6 +147,18 @@ are virtual names, never real URLs.
   carries the source. A computer, or an iPad whose Safari says
   it is a Mac, gets a page with the code and both apps (`get-app`); the iPad goes on to the App
   Store from there, uncounted.
+- **Computer app** (web): on Windows, Linux and ChromeOS, which have no app of their own, the
+  landing's apps card and Settings offer the web app, `spot` `landing` or `settings`. Each counts
+  `computer-app-view` as it shows (the landing's once per page load, after a second on screen).
+  Where Chrome or Edge holds its install prompt, the offer shows it: `computer-app-install`
+  `started`, then `accepted` once installed. Elsewhere on Windows, where the site has a
+  listing (`MICROSOFT_STORE_ID`), it opens the app's Microsoft Store page instead
+  (`computer-app-store`), with `cid=web-landing` or `web-settings`, which Partner Center reports.
+  The offer is gone in the installed app and once it was installed in that browser.
+- **App icon menu** (web): the installed app's "Add parcel" and "Paste tracking number" (a right
+  click on its icon in Windows' taskbar or Start menu, a long press on Android) count
+  `shortcut-add` and `shortcut-paste` as they open the app. The menu itself counts nothing, so
+  the installed app's readers (`platform=pwa`) stand for those who see it.
 - **Settings**: language, appearance, notifications and the app row beside them (`notifications-app-get`),
   widgets, export, account deletion, app opens.
 - **Delivery email**: switched on or off in Settings, the one-time offer accepted or
@@ -212,7 +226,9 @@ Gaps:
   only a `parcel-lookup` just before tells them apart.
 - `parcel-link-keep` counts requests, not parcels: one keeps the parcel on its page, one
   brings a device's parcels along after sign-in, which the iPhone does on its own.
-- Installing the web app isn't counted; later events just carry `platform=pwa`.
+- Installing the web app is counted only from Peek's own offer (`computer-app-install`
+  `accepted`); an install from the browser's menu or address bar isn't, and later events just
+  carry `platform=pwa`. Installs from the Microsoft Store are Partner Center's to count.
 
 Downloads of the iPhone app are App Store Connect's to count, not Umami's. Each link to the
 App Store carries a campaign token (`ct`) naming its place on the site, listed in
@@ -228,6 +244,7 @@ terms, or any query string but the campaign below. A parcel page is the `parcel-
 sees the IP, user agent, basic device data and language.
 
 On the web, every event carries the app's language (`locale`) when the page declares one, the
+app the Microsoft Store installed its `store`, the
 Android test's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
 `door-verification` or `door-verification-shown` its `reason`, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts

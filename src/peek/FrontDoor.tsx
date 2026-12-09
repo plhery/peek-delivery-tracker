@@ -7,6 +7,7 @@ import { PeekLockup } from '../components/PeekMark';
 import { useI18n } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
 import { takeCarrierHandoff } from '../lib/carrierHandoff';
+import { takeAppShortcut } from '../lib/appShortcutLaunch';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
 import { catalogCode } from '../lib/catalogCode';
@@ -286,6 +287,16 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     }).finally(() => { if (active) clearSharedParcelInput(); });
     return () => { active = false; };
   }, [account, covered, works, put, send, touch]);
+
+  // The app icon's menu opens Peek here for a visitor, under the same wait: Paste reads the clipboard as the Paste
+  // button does, and Add leaves the field ready to type in.
+  useEffect(() => {
+    if (account === 'checking' || covered || !works) return;
+    const shortcut = takeAppShortcut();
+    if (shortcut === 'paste') void paste();
+    else if (shortcut === 'add') field.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once the door can take it
+  }, [account, covered, works]);
 
   // Where going on stopped is where the visitor continues: the choice to make or the input to give.
   // Without either, the focus stays where it is; only a focus left nowhere is brought back.

@@ -77,6 +77,7 @@ export function AddParcelSheet({
   usedCarriers = [],
   order,
   onKeepOrder,
+  pasteOnOpen = false,
 }: {
   onAdd: (input: NewParcelInput) => Promise<{ id: string } | void>;
   onClose: () => void;
@@ -95,6 +96,8 @@ export function AddParcelSheet({
   order?: ApiParcelOrder;
   /** Keeps an order with only a name, when no number is given: an account's alone (parcelOrdersApi.ts). */
   onKeepOrder?: (label: string) => Promise<void>;
+  /** Opened from the app icon's "Paste tracking number": the clipboard comes in at once, as Paste brings it. */
+  pasteOnOpen?: boolean;
 }) {
   const { locale, languageTag, t } = useI18n();
   const [label, setLabel] = useState(order?.label ?? initialLabel);
@@ -148,6 +151,16 @@ export function AddParcelSheet({
     onDismissed();
     if (saved.current) onAdded?.(saved.current);
   }, trackingInput);
+
+  // Once, as the sheet opens: the browser may first ask to let Peek read the clipboard, and a refusal says so where a
+  // failed paste does.
+  const pasting = useRef(pasteOnOpen);
+  useEffect(() => {
+    if (!pasting.current) return;
+    pasting.current = false;
+    void pasteTrackingInput();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as the sheet opens
+  }, []);
 
   // Mobile keyboards resize the visual viewport without resizing the layout
   // viewport. Keep the full-screen form and its action inside the visible area.

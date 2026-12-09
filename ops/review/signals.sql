@@ -472,6 +472,30 @@ group by d.subject
 having count(*) filter (where not d.healthy and r.rescued) >= 10
 order by rescued desc, carrier;
 
+\echo '== FedEx without its own answers: hours of the window with ten FedEx checks or more and none that FedEx itself'
+\echo '   answered (its browser step), so providers served them or nothing did. ended: the hour''s end; asked: checks'
+\echo '   whose lookup asked FedEx; refused: those its verification or edge stopped; served: those a provider answered'
+with checks as (
+  select a.started_at,
+         (select s.details ->> 'lookup_trail' from public.tracking_sync_steps as s
+          where s.attempt_id = a.id and s.step = 'fetch' and s.details ? 'lookup_trail' limit 1) as trail
+  from public.tracking_sync_attempts as a
+  where a.configured_carrier = 'fedex' and a.started_at >= :since and a.started_at < :upto
+), hours as (
+  select least(floor(extract(epoch from :upto - started_at) / 3600)::int, :hours - 1) as back, trail,
+         substring(trail from '(?:^|; )fedex ([^;]*)') as own
+  from checks
+)
+select 'fedex' as carrier, 'adapters' as lane,
+       to_char(:upto - make_interval(hours => back), 'YYYY-MM-DD HH24:MI') as ended,
+       count(*) as checks, count(own) as asked,
+       count(*) filter (where own ~ 'challenge') as refused,
+       count(*) filter (where trail ~ '(?:^|; )(?!fedex )[^;]*:ok') as served
+from hours
+group by back
+having count(*) >= 10 and count(*) filter (where own ~ ':ok\M') = 0
+order by back;
+
 \echo '== Unfinished parcels a provider tracks, by the carrier that could take them (new: added in the window)'
 \echo '   carriers: no carrier known; adapters: the adapter refuses, fails or half-answers the number, answered it without'
 \echo '   movement, on local clocks only, without dates or behind a provider''s delivered or returned stage, or gave no'

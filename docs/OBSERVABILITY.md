@@ -608,7 +608,8 @@ carrier that tracked it, as when recognition ran out of time: the parcel is trac
 window or open and failing in it, lookups and refreshes only (an open one nothing checked, or
 whose checks answered, waits unlisted until it fails, recovers or closes), carriers whose direct step failed ten times
 or more while the check still answered (no alert reads these; the weekly review runs the file with `hours=168`, as
-samples are kept a week), the unfinished parcels a provider tracks, grouped by type, carrier and
+samples are kept a week), the hours with ten FedEx checks or more and none that FedEx itself answered (its browser
+step refused or not asked, so providers served them or nothing did), the unfinished parcels a provider tracks, grouped by type, carrier and
 provider, with `why` they stay with it, followed parcels not checked for 24 h (a scheduler fault: an
 account's parcel with a scan, or a lookup with an alert or a link opened in 24 h; one whose check was queued in the last
 hour, as reopening a dormant lookup's link queues one, waits unlisted for it, and so does a delivered one that a hand fix

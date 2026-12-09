@@ -24,6 +24,9 @@ describe('the shop a carrier\'s email names', () => {
     ['Fwd: Ihre examplia Example Store Sendung ist unterwegs', 'Example Store'],
     ['Ihre neue Example Sendung ist unterwegs', 'Example'],
     ['Your upcoming Example Shop delivery', 'Example Shop'],
+    // A legal form ends the name: a slogan after it is no part of it.
+    ['Fwd: Ihre Example-Futter GmbH & Co. KG Gutes Essen für Hunde Sendung ist unterwegs', 'Example-Futter'],
+    ['Your Example Shop Ltd. Quality For Everyone shipment is on its way', 'Example Shop'],
   ])('reads "%s"', (subject, shop) => {
     expect(shopNamedIn(subject, subject)).toBe(shop);
   });

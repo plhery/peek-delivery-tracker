@@ -117,12 +117,24 @@ function nameAtStart(rest: string): string {
  * the rest, and a word such as "neue" or "upcoming" is no name ("Ihre neue Example Sendung").
  */
 function nameBetween(between: string): string {
-  const all = between.trim().split(/\s+/);
+  const all = untilLegalForm(between.trim().split(/\s+/));
   const small = all.length > 1 && /^\p{Ll}/u.test(all[0]!);
   const words = small ? all.slice(1) : all;
-  if (words.length > MOST_NAME_WORDS || NAME_END.test(between) || !startsName(words[0]!) || !capital(words.at(-1)!)) return '';
+  if (words.length > MOST_NAME_WORDS || NAME_END.test(all.join(' ')) || !startsName(words[0]!) || !capital(words.at(-1)!)) return '';
   // Words that follow a name end it, the small first word too: "Ihre ist Example Sendung" names nobody.
   return (small ? all : all.slice(1)).some((word) => AFTER_NAME.has(word.toLowerCase())) ? '' : words.join(' ');
+}
+
+/** A legal form that ends a company's name, written with a capital: "GmbH", "AG", "S.A.R.L.", "Ltd". */
+const NAME_ENDING_FORMS = new Set([...LEGAL_FORMS].filter((form) => !CONNECTORS.has(form) && !['co', 'as', 'limited'].includes(form)));
+
+/**
+ * The words up to a company's legal form, which ends its name: what follows is its slogan ("Ihre Example GmbH & Co. KG
+ * Gutes für Ihr Tier Sendung" names Example). Words with none stay as they are.
+ */
+function untilLegalForm(words: string[]): string[] {
+  const form = words.findIndex((word, index) => index > 0 && capital(word) && NAME_ENDING_FORMS.has(word.replace(/\./g, '').toLowerCase()));
+  return form > 0 ? words.slice(0, form) : words;
 }
 
 /** Words written in capitals as a name is said: "EXAMPLE SHOP" is "Example Shop", while "IKEA" and "H&M" stay. */

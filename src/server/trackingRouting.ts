@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
-import { appInputField, detectCarrierMatch, unrecognizedTrackingNumber } from '../lib/carriers';
+import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
 import { activeRequirements, AUTOMATIC_CARRIER_IDS, carrierAdapter, carrierTimezone, requiredRequirements } from './carriers';
 import { checksumRejections, fillPartialAnswer, inferStage, isPartialAnswer, normalizeCarrierResult, resultStage, STAGES, type CarrierResult } from 'universal-parcel-scraper';
 import { isRecord, type JsonObject } from './types';
@@ -1272,7 +1272,7 @@ export class TrackingRouter {
       // The filed carrier asks for the delivery postcode it lists for the number (PostNL's for a 3S
       // parcel sent within the Netherlands): its owner is offered it while other sources track the parcel.
       if (!universalSource && kind === 'input_required' && provider === declared && !parcel.dpd_postcode
-        && activeRequirements(provider, number).some(({ field }) => field === 'postcode')) {
+        && activeRequirements(provider, number).some(({ field }) => field === 'postcode') && !needsUnaskedInput(provider, number)) {
         if (state.input_needed?.carrier !== provider) report('carrier_input_needed', provider);
         state.input_needed = { carrier: provider, field: 'dpdPostcode' };
       }
@@ -2106,9 +2106,11 @@ export class TrackingRouter {
       // the parcel behind an input it lists as optional (DHL's postcode, when
       // several shipments share the number, and GLS Austria's). Not one that wants phone digits (J&T Express
       // Mexico's and China's): the apps read a postcode or a link here, and its owner gives them with that carrier.
+      // Nor one that also needs an input the apps don't ask yet (trans-o-flex's house number): part of an address finds nothing.
       const asking = outcomes.map((outcome) => ({ ...outcome, needsInput: outcome.needsInput
         ?? (heldDirect.has(outcome.carrier) ? activeRequirements(outcome.carrier, number)[0]?.field ?? null : null) }))
-        .filter((outcome) => outcome.needsInput && outcome.needsInput !== 'phoneDigits');
+        .filter((outcome) => outcome.needsInput && outcome.needsInput !== 'phoneDigits' && appAsksInput(outcome.needsInput)
+          && !needsUnaskedInput(outcome.carrier, number));
       const needing = settleRecognition(asking, now()).carrier;
       const field = asking.find((outcome) => outcome.carrier === needing)?.needsInput;
       if (needing && field) {

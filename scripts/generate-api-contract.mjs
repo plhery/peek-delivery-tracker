@@ -44,13 +44,18 @@ const contractKeyOrder = ['displayName', 'displayNames', 'aliases', 'countries',
 
 // The API names a carrier's postcode input as the app stores it; the scraper calls it `postcode`.
 const contractField = (field) => (field === 'postcode' ? 'dpdPostcode' : field);
+// The scraper's input fields the apps ask for (src/lib/carriers.ts). A carrier that also needs one they don't ask
+// yet (trans-o-flex's house number) keeps only its link, as the web does: part of an address finds nothing.
+const APP_INPUT_FIELDS = new Set(['trackingUrl', 'postcode', 'phoneDigits']);
+const askableRequirements = (requirements) => (requirements.some(({ field }) => !APP_INPUT_FIELDS.has(field))
+  ? requirements.filter(({ field }) => field === 'trackingUrl') : requirements);
 
 /** Leaves out what only the scraper uses: the page its canary probes, refresh pacing, clocks and browsers. */
 function contractEntry(carrier) {
   const tracking = Object.fromEntries(Object.entries(carrier.tracking)
     .filter(([key]) => !['refresh', 'localClocks', 'dateOnlyScans', 'browser'].includes(key))
     .map(([key, value]) => (key === 'requirements'
-      ? [key, value.map((requirement) => ({ ...requirement, field: contractField(requirement.field) }))]
+      ? [key, askableRequirements(value).map((requirement) => ({ ...requirement, field: contractField(requirement.field) }))]
       : [key, value])));
   const entry = { ...carrier, tracking };
   delete entry.canaryUrl;

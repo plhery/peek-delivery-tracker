@@ -1,5 +1,6 @@
 /** Browser-safe carrier data and detection come from the scraper's public API. */
 import {
+  activeRequirements,
   carrierInfo as scraperCarrierInfo,
   carrierRequirements as scraperRequirements,
   type CarrierId,
@@ -77,11 +78,36 @@ export function trackingLinksByNumber(numbers: ReturnType<typeof parcelTrackingN
  * The app's API, database and clients call a carrier's postcode input `dpdPostcode`:
  * DPD was the first carrier to ask for one. The scraper calls it `postcode`.
  */
-export type CarrierInputField = Exclude<ScraperInputField, 'postcode'> | 'dpdPostcode';
+/** The inputs the apps ask a reader for, under the app's names: the scraper's postcode is the stored `dpdPostcode`. */
+export type CarrierInputField = 'trackingUrl' | 'dpdPostcode' | 'phoneDigits';
 export type CarrierInputRequirement = Omit<ScraperInputRequirement, 'field'> & { field: CarrierInputField };
 
+/** The scraper's input fields the apps ask for. A field the scraper adds stays unasked until the apps take it. */
+const APP_INPUT_FIELDS: ReadonlySet<string> = new Set(['trackingUrl', 'postcode', 'phoneDigits']);
+
+/** Whether the apps ask for this scraper input field. */
+export function appAsksInput(field: string): boolean {
+  return APP_INPUT_FIELDS.has(field);
+}
+
+/** The app's name for a scraper input field the apps ask for (`appAsksInput`). */
 export function appInputField(field: ScraperInputField): CarrierInputField {
-  return field === 'postcode' ? 'dpdPostcode' : field;
+  return (field === 'postcode' ? 'dpdPostcode' : field) as CarrierInputField;
+}
+
+/**
+ * A carrier's requirements for a number as the apps ask them: all of them, unless one is a field the apps don't
+ * ask yet (trans-o-flex's house number). Then only a link is asked, since part of an address finds nothing and a
+ * shipper's link can carry the rest.
+ */
+export function askableRequirements<T extends { field: string }>(requirements: readonly T[]): T[] {
+  return requirements.some(({ field }) => !APP_INPUT_FIELDS.has(field))
+    ? requirements.filter(({ field }) => field === 'trackingUrl') : [...requirements];
+}
+
+/** Whether the carrier needs an input the apps don't ask yet for this number, so no ask of theirs can complete its lookup. */
+export function needsUnaskedInput(carrierId: string, trackingNumber: string): boolean {
+  return activeRequirements(carrierId, trackingNumber).some(({ field }) => !APP_INPUT_FIELDS.has(field));
 }
 
 // One object per catalog requirement, as the scraper returns: callers may compare them.
@@ -89,7 +115,7 @@ const appRequirements = new WeakMap<ScraperInputRequirement, CarrierInputRequire
 
 /** What the forms ask for with this carrier and number, under the app's field names. */
 export function carrierRequirements(carrierId: CarrierId, trackingNumber: string): CarrierInputRequirement[] {
-  return scraperRequirements(carrierId, trackingNumber).map((requirement) => {
+  return askableRequirements(scraperRequirements(carrierId, trackingNumber)).map((requirement) => {
     let named = appRequirements.get(requirement);
     if (!named) {
       named = { ...requirement, field: appInputField(requirement.field) };

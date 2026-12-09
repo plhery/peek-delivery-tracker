@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CARRIERS,
+  askableRequirements,
   SELECTABLE_CARRIERS,
   carrierClaimingNumber,
   carrierInfo,
@@ -2312,5 +2313,17 @@ describe('IDs no carrier recognises', () => {
     expect(reading.trackingNumber).toBe(example.number);
     expect(reading.unrecognized ?? false).toBe(example.unrecognized ?? false);
     if (example.unrecognized) expect(reading).toMatchObject({ carrier: 'unknown', confidence: 'none', source: 'number' });
+  });
+});
+
+describe('askableRequirements', () => {
+  it('keeps every input the apps ask, and only the link when one is a field they do not ask yet', () => {
+    const link = { field: 'trackingUrl' };
+    const postcode = { field: 'postcode' };
+    expect(askableRequirements([postcode, link])).toEqual([postcode, link]);
+    expect(askableRequirements([{ field: 'phoneDigits' }])).toEqual([{ field: 'phoneDigits' }]);
+    // trans-o-flex: a postcode without the house number finds nothing, so only its shipper's link is asked.
+    expect(askableRequirements([postcode, { field: 'houseNumber' }, link])).toEqual([link]);
+    expect(askableRequirements([{ field: 'houseNumber' }])).toEqual([]);
   });
 });

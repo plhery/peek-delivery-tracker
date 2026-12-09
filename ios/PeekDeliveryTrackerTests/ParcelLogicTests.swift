@@ -6425,6 +6425,19 @@ extension ParcelLogicTests {
         XCTAssertEqual(arrangement(1032, largeText: true), .sideBySide)
     }
 
+    func testADayReadAgainInAnotherTimeZoneStartsThatDayThere() throws {
+        let paris = try XCTUnwrap(TimeZone(identifier: "Europe/Paris"))
+        let tokyo = try XCTUnwrap(TimeZone(identifier: "Asia/Tokyo"))
+        let parisDay = try XCTUnwrap(DateParser.deliveryDate("2026-09-27", in: paris))
+        XCTAssertEqual(parisDay, DateParser.date("2026-09-26T22:00:00Z"))
+        XCTAssertEqual(DateParser.deliveryDate("2026-09-27", in: paris), parisDay)
+        XCTAssertEqual(DateParser.deliveryDate("2026-09-27", in: tokyo), DateParser.date("2026-09-26T15:00:00Z"))
+        XCTAssertEqual(DateParser.deliveryDate("2026-09-27", in: paris), parisDay)
+        XCTAssertEqual(DateParser.deliveryDate("2026-09-27"), DateParser.deliveryDate("2026-09-27", in: .current))
+        XCTAssertEqual(DateParser.deliveryDate("2026-09-27T08:30:00Z", in: tokyo), DateParser.date("2026-09-27T08:30:00Z"))
+        XCTAssertNil(DateParser.deliveryDate("soon", in: paris))
+    }
+
     func testTheRefreshButtonShowsForVoiceOverAndSwitchControlAndBesideAParcel() {
         XCTAssertFalse(DeliveriesArrangement.stacked.showsRefreshButton(voiceOver: false, switchControl: false))
         XCTAssertTrue(DeliveriesArrangement.stacked.showsRefreshButton(voiceOver: true, switchControl: false))

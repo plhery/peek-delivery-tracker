@@ -1321,6 +1321,12 @@ enum DateParser {
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter
     }()
+    /// Days by the time zone they were read in: a card's estimate is read several times at every body.
+    private static let parsedDays: NSCache<NSString, NSDate> = {
+        let cache = NSCache<NSString, NSDate>()
+        cache.countLimit = 1_024
+        return cache
+    }()
     private static let dayLock = NSLock()
 
     static func date(_ value: String) -> Date? {
@@ -1339,13 +1345,20 @@ enum DateParser {
         }
     }
 
-    static func deliveryDate(_ value: String) -> Date? {
+    /// A timestamp, or the start of the day a date names in its first ten characters, in this device's zone: days are
+    /// local, so a time zone change while the app runs reads them again.
+    static func deliveryDate(_ value: String) -> Date? { deliveryDate(value, in: TimeZone.current) }
+
+    static func deliveryDate(_ value: String, in zone: TimeZone) -> Date? {
         if let timestamp = date(value) { return timestamp }
         let day = String(value.prefix(10))
+        let key = "\(zone.identifier) \(day)" as NSString
         return dayLock.withLock {
-            // Days are local, so follow a time zone change while the app runs.
-            if dayFormatter.timeZone != TimeZone.current { dayFormatter.timeZone = TimeZone.current }
-            return dayFormatter.date(from: day)
+            if let known = parsedDays.object(forKey: key) { return known as Date }
+            if dayFormatter.timeZone != zone { dayFormatter.timeZone = zone }
+            guard let date = dayFormatter.date(from: day) else { return nil }
+            parsedDays.setObject(date as NSDate, forKey: key)
+            return date
         }
     }
 

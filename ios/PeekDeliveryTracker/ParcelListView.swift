@@ -2225,20 +2225,24 @@ private struct ExperimentalParcelPassCard: View {
     }
 
     private func card(at now: Date) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        // Read once a body: the top row is laid out twice, and each estimate takes several parses.
+        let date = self.date
+        let fullDate = date == nil ? nil : localizer.parcelCompletionFullDate(parcel)
+        let peekAi = self.peekAi(at: now)
+        return VStack(alignment: .leading, spacing: 5) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 12) {
                     CarrierFleetMark(identity: identity).fixedSize()
                     Spacer(minLength: 0)
                     VStack(alignment: .trailing, spacing: 3) {
-                        if let date { dateLabel(date).fixedSize() }
-                        if let peekAi = peekAi(at: now) { peekAiLabel(peekAi).fixedSize() }
+                        if let date { dateLabel(date, full: fullDate).fixedSize() }
+                        if let peekAi { peekAiLabel(peekAi).fixedSize() }
                     }
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     CarrierFleetMark(identity: identity)
-                    if let date { dateLabel(date) }
-                    if let peekAi = peekAi(at: now) { peekAiLabel(peekAi, wraps: true) }
+                    if let date { dateLabel(date, full: fullDate) }
+                    if let peekAi { peekAiLabel(peekAi, wraps: true) }
                 }
             }
             .padding(.bottom, 3)
@@ -2298,10 +2302,10 @@ private struct ExperimentalParcelPassCard: View {
         }
     }
 
-    private func dateLabel(_ date: String) -> some View {
+    private func dateLabel(_ date: String, full: String?) -> some View {
         Text(date).font(.caption).foregroundStyle(identity.ink)
             .fixedSize(horizontal: false, vertical: true)
-            .fullDateHelp(localizer.parcelCompletionFullDate(parcel))
+            .fullDateHelp(full)
     }
 
     /// Peek AI's words on one line beside the date, or, where they `wrap`, on as many as they need under it.

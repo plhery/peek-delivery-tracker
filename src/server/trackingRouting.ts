@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
-import { appInputField, detectCarrierMatch } from '../lib/carriers';
+import { appInputField, detectCarrierMatch, unrecognizedTrackingNumber } from '../lib/carriers';
 import { activeRequirements, AUTOMATIC_CARRIER_IDS, carrierAdapter, carrierTimezone, requiredRequirements } from './carriers';
 import { checksumRejections, fillPartialAnswer, inferStage, isPartialAnswer, normalizeCarrierResult, resultStage, STAGES, type CarrierResult } from 'universal-parcel-scraper';
 import { isRecord, type JsonObject } from './types';
@@ -1243,6 +1243,13 @@ export class TrackingRouter {
         : refused ? DAY : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
       const retryAt = now().getTime() + Math.max(retryAfterMs, wait);
       const unseen = kind === 'no_history' || (kind === 'not_found' && !daily);
+      // An ID of letters alone that no carrier's rule claims, filed under no carrier (`unrecognizedTrackingNumber`), is
+      // most often an order's id that no provider knows. A provider that finds nothing for it on the parcel's first
+      // day, nothing having answered with history, is asked again once that day is over, and as usual from then on.
+      const addedAt = millis(parcel.created_at);
+      const unrecognizedFirstDay = universalSource && (kind === 'no_history' || kind === 'not_found') && declared === 'unknown'
+        && unrecognizedTrackingNumber(number) && !state.last_success_at && !state.last_event_at
+        && typeof parcel.created_at === 'string' && now().getTime() < addedAt + FIRST_ROUND_MS;
       const abstained = kind === 'verification' && ABSTAINED_REASONS.has(carrierErrorReason(error) ?? '');
       const wrongNumber = kind === 'invalid_input' && carrierErrorReason(error) === 'wrong_number';
       const holder = universalSource ? undefined
@@ -1251,7 +1258,9 @@ export class TrackingRouter {
       const failure: Failure = { count, kind, ...(userError ? { user_error: userError } : {}), ...(abstained ? { abstained: true as const } : {}),
         ...(wrongNumber ? { wrong_number: true as const } : {}), ...(holder && holder !== provider ? { holder } : {}),
         ...(listed ? { listed: true as const } : {}), ...(withheld ? { withheld: true as const } : {}),
-        ...(passing ? { passing: true as const } : {}), retry_at: iso(unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
+        ...(passing ? { passing: true as const } : {}),
+        retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + FIRST_ROUND_MS)
+          : unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
       state.failures[provider] = failure;
       // A provider sent the parcel's own postcode that asks for one all the same asks its owner to check it, in the
       // carrier's field. One sent the postcode given it in a field of its own beside the parcel's asks nothing.

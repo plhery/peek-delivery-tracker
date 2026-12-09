@@ -2663,6 +2663,41 @@ describe('persistent tracking routing', () => {
     await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ discovered_carrier: 'fedex' }) } }));
     expect(asked()).toContain('Ship24');
   });
+  it('asks about an ID of letters alone filed under no carrier once on its first day, then as before', async () => {
+    const { direct, universal, health } = setup();
+    const hoursAgo = (hours: number) => new Date(time.getTime() - hours * 3_600_000).toISOString();
+    const fetch = async (input: JsonObject, hourly = true) => {
+      universal.mockClear();
+      // Added two hours ago, it is checked hourly for four more, as a number nobody has seen.
+      const router = new TrackingRouter({ direct, universal, health, now: () => time,
+        ...(hourly ? { hourlyUntil: time.getTime() + 4 * 3_600_000 } : {}) });
+      const outcome = await router.fetch(input, true).catch((error: unknown) => error);
+      expect(outcome).toBeInstanceOf(RoutingDeferred);
+      return (outcome as RoutingDeferred).routing;
+    };
+    const retries = (routing: RoutingDeferred['routing']) => Object.fromEntries(Object.entries(routing.failures)
+      .map(([source, failure]) => [source, failure?.retry_at]));
+    universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
+    // Added two hours ago, both providers of the first round find nothing: they are asked again once its first day is over.
+    const first = await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(2) }));
+    expect(universal.mock.calls.map(([source]) => source).sort()).toEqual(['17TRACK', 'ParcelsApp']);
+    expect(retries(first)).toEqual({ ParcelsApp: hoursAgo(-22), '17TRACK': hoursAgo(-22) });
+    expect(first).toMatchObject({ quiet_until: hoursAgo(-22) });
+    // A provider's "not found" already waits a day from the ask.
+    universal.mockImplementation(async (source: string) => { throw new NotFoundError(source); });
+    expect(retries(await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(2) }))))
+      .toEqual({ ParcelsApp: hoursAgo(-24), '17TRACK': hoursAgo(-24) });
+    universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
+    // A number with a digit, a parcel a provider has answered for, and a later day keep the usual waits.
+    expect(retries(await fetch(parcel({ tracking_number: 'MZQWPRTKV7', created_at: hoursAgo(2) }))))
+      .toEqual({ ParcelsApp: hoursAgo(-0.75), '17TRACK': hoursAgo(-0.75) });
+    const answered = await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(2),
+      carrier_data: { routing: state({ last_success_at: hoursAgo(1) }) } }));
+    expect(Date.parse(answered.failures.ParcelsApp?.retry_at ?? '')).toBeLessThan(Date.parse(hoursAgo(-2)));
+    const later = await fetch(parcel({ tracking_number: 'MZQWPRTKVL', created_at: hoursAgo(25), carrier_data: { routing: state({
+      failures: Object.fromEntries(['ParcelsApp', '17TRACK'].map((source) => [source, { kind: 'no_history', count: 1, retry_at: hoursAgo(1) }])) }) } }), false);
+    expect(retries(later)).toMatchObject({ ParcelsApp: hoursAgo(-4), '17TRACK': hoursAgo(-4) });
+  });
   it('asks only the providers the setting allows, and none once it stops them', async () => {
     const { direct, universal, health } = setup();
     universal.mockRejectedValue(new Error('down'));

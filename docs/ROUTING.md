@@ -80,8 +80,11 @@ Clients show the earliest next-check eligibility; polling windows can delay the 
 
 An ID of 6 to 40 letters alone that no carrier's rule claims, typed alone, is added as it is
 (`unrecognizedTrackingNumber`): no preflight asks anyone, Add says Peek doesn't recognize it, and the
-parcel is filed under no carrier or under the one the reader picks. The universal providers refuse a
-number without a digit, so its checks reach only a picked carrier whose adapter takes it.
+parcel is filed under no carrier or under the one the reader picks. The universal providers take such a
+number only for a parcel filed under no carrier; filed under a carrier, its checks reach only that carrier's
+adapter, when it takes it. Most such IDs are an order's id that no provider knows: a provider that finds nothing
+for one on the parcel's first day, nothing having answered with history, is asked again once that day is over,
+and as usual from then on.
 
 ## Source order
 

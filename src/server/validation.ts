@@ -15,7 +15,7 @@ import { ALERT_PRESET_STAGES, ALL_NOTIFICATION_STAGES } from '../lib/notificatio
 import { isLocale, type Locale } from '../lib/locale';
 import { createECDH } from 'node:crypto';
 import { HttpError, parseUuid } from './api';
-import { normalizeCarrierInputs } from './carriers';
+import { capabilityUrlFromTyped, normalizeCarrierInputs } from './carriers';
 import { normalizedLookupCountry } from './lookupCountry';
 import { isPublicHost, urlHost } from './publicAddress';
 import { vapidPublicKey, type RelayTarget } from './pushRelay';
@@ -72,8 +72,11 @@ function postcodeCountry(carrier: CarrierId, trackingNumber: string, postcode: s
   return readsPostcodeCountry(carrier, trackingNumber) ? sentPostcodeCountry(carrier, code) ?? null : null;
 }
 
-/** `country`: the reader's (lookupCountry), where a mobile number as dialled there is refused. */
-export function newPackageValues(payload: JsonObject, country: string | null = null): NewPackageValues {
+/**
+ * `country`: the reader's (lookupCountry), where a mobile number as dialled there is refused. `typed`: false for the
+ * number a parcel is saved under, which has lost the letter case it was typed in (packageCarrierValues).
+ */
+export function newPackageValues(payload: JsonObject, country: string | null = null, typed = true): NewPackageValues {
   const rawTracking = payload.trackingNumber ?? '';
   const rawLabel = payload.label ?? '';
   const rawCarrier = payload.carrier ?? 'unknown';
@@ -116,12 +119,15 @@ export function newPackageValues(payload: JsonObject, country: string | null = n
   if (carrier === 'amazon-shipping' && !isAmazonTrackingNumber(trackingNumber)) throw new HttpError(400, 'Invalid Amazon tracking number');
   if (requiresAmazonAccount(carrier, trackingNumber)) throw new HttpError(400, amazonAccountMessage());
   if (/^44\d{16}$/.test(trackingNumber)) carrier = 'quickpac';
+  // A carrier whose tracker reads the id's letter case, which the number checked above loses (7 Hours Express, Trusk),
+  // is asked about an id given without its link through the link its page opens, built from the id as typed.
+  const trackingUrl = rawTrackingUrl.trim() || !typed ? rawTrackingUrl : capabilityUrlFromTyped(carrier, rawTracking) ?? '';
   let extras: ReturnType<typeof normalizeCarrierInputs>;
   try {
     extras = normalizeCarrierInputs(
       carrier,
       trackingNumber,
-      rawTrackingUrl,
+      trackingUrl,
       rawDpdPostcode,
       rawPhoneDigits,
     );
@@ -155,7 +161,7 @@ export function packageCarrierValues(
     dpdPostcode: payload.dpdPostcode ?? '',
     dpdPostcodeCountry: payload.dpdPostcodeCountry ?? '',
     phoneDigits: payload.phoneDigits ?? '',
-  });
+  }, null, false);
   return {
     carrier: values.carrier,
     trackingUrl: values.trackingUrl,

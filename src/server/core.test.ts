@@ -773,6 +773,22 @@ describe('input validation', () => {
     }
   });
 
+  it("builds the link a carrier's tracker reads the letter case from, from the id as typed", () => {
+    // Made-up order ids in the case 7 Hours Express's records keep.
+    const link = (id: string) => `https://api.7hoursexpress.com/tracking/?objectId=${id}`;
+    const add = (carrier: string, trackingNumber: string, trackingUrl = '') =>
+      newPackageValues({ trackingNumber, label: '', carrier, trackingUrl, dpdPostcode: '' });
+    expect(add('7hours-express', ' Qm7tVx2KpL ')).toMatchObject({ trackingNumber: 'QM7TVX2KPL', trackingUrl: link('Qm7tVx2KpL') });
+    expect(add('7hours-express', 'KwTzQvLpRm')).toMatchObject({ trackingNumber: 'KWTZQVLPRM', trackingUrl: link('KwTzQvLpRm') });
+    // A link given is the one kept.
+    expect(add('7hours-express', 'qm7tvx2kpl', `${link('Qm7tVx2KpL')}&language=en`).trackingUrl).toBe(link('Qm7tVx2KpL'));
+    // No carrier, or one whose link the id alone cannot make: no link.
+    expect(add('unknown', 'Qm7tVx2KpL').trackingUrl).toBeNull();
+    expect(add('dhl', 'Qm7tVx2KpL').trackingUrl).toBeNull();
+    // A carrier changed on a saved parcel has only the number in capitals, which names no order.
+    expect(packageCarrierValues({ carrier: '7hours-express' }, 'QM7TVX2KPL').trackingUrl).toBeNull();
+  });
+
   it('counts user-visible characters and trims package labels', () => {
     expect(packageLabel({ label: '  Coffee  ' })).toBe('Coffee');
     expect(() => packageLabel({ label: '😀'.repeat(81) })).toThrow('80 characters');

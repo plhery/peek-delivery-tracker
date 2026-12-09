@@ -307,6 +307,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^SPX[A-Z]{3}\\d{12}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^JY\\d{2}CAA0[A-Z]\\d{9}$",
         "confidence": "low"
       },
@@ -759,7 +763,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^0034043(?!400|447|464|489|525|533|537|542|571|579|580)(?:38[3-9]|39\\d|[45]\\d{2})\\d{10}$",
+        "pattern": "^0034043(?!400|447|4640|489|525|533|537|542|571|579|580)(?:38[3-9]|39\\d|[45]\\d{2})\\d{10}$",
         "confidence": "high",
         "checksum": "sscc"
       },
@@ -768,7 +772,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^34043(?!400|447|464|489|525|533|537|542|571|579|580)(?:38[3-9]|39\\d|[45]\\d{2})\\d{10}$",
+        "pattern": "^34043(?!400|447|4640|489|525|533|537|542|571|579|580)(?:38[3-9]|39\\d|[45]\\d{2})\\d{10}$",
         "confidence": "high",
         "checksum": "gs1"
       },
@@ -3376,6 +3380,10 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       },
       {
+        "pattern": "^BRT\\d{12}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^089\\d{12}$",
         "confidence": "low",
         "preferred": true
@@ -3904,7 +3912,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^N\\d{2}T\\dD\\d{10}$",
+        "pattern": "^N\\d{2}[ET]\\dD\\d{10}$",
         "confidence": "low"
       },
       {
@@ -14242,7 +14250,7 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "pos-indonesia",
-      "recognitionRank": 964
+      "browserRecognitionRank": 964
     },
     "trackingUrlTemplate": "https://www.posindonesia.co.id/id/tracking/{trackingNumber}",
     "linkRules": [
@@ -16191,6 +16199,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^9C\\d{4}J\\d{6}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^HLS\\d{11}$",
         "confidence": "low"
       }
     ],
@@ -24623,6 +24635,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^JSE[A-Z]{2}(?:\\d{9}|\\d{11})YQ$",
+        "confidence": "high"
+      },
+      {
         "pattern": "^JCHSG\\d{13}$",
         "confidence": "low",
         "preferred": true
@@ -26723,7 +26739,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^N\\d{2}T\\dD\\d{10}$",
+        "pattern": "^N\\d{2}[ET]\\dD\\d{10}$",
         "confidence": "low"
       }
     ],
@@ -61851,7 +61867,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Johannesburg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "fastway-za"
+      "adapter": "fastway-za",
+      "recognitionRank": 662
     },
     "trackingUrlTemplate": "https://www.fastway.co.za/our-services/track-your-parcel/?l={trackingNumber}",
     "linkRules": [
@@ -61868,7 +61885,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:B1|D6)\\d{10}$",
+        "pattern": "^(?:B1|D[6-8])\\d{10}$",
         "confidence": "low"
       }
     ],

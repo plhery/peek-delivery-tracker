@@ -2098,6 +2098,14 @@
     ]
   },
   {
+    "input": "00340434647999999993",
+    "carrier": "dhl",
+    "confidence": "high",
+    "candidates": [
+      "dhl"
+    ]
+  },
+  {
     "input": "00340434664515067820",
     "carrier": "dhl",
     "confidence": "high",
@@ -93305,7 +93313,8 @@
     ],
     "asked": [
       "bjs-home-delivery",
-      "colis-prive"
+      "colis-prive",
+      "fastway-za"
     ]
   },
   {
@@ -93319,7 +93328,8 @@
     ],
     "asked": [
       "bjs-home-delivery",
-      "colis-prive"
+      "colis-prive",
+      "fastway-za"
     ]
   },
   {
@@ -93333,7 +93343,8 @@
     ],
     "asked": [
       "bjs-home-delivery",
-      "colis-prive"
+      "colis-prive",
+      "fastway-za"
     ]
   },
   {
@@ -93347,7 +93358,8 @@
     ],
     "asked": [
       "bjs-home-delivery",
-      "colis-prive"
+      "colis-prive",
+      "fastway-za"
     ]
   },
   {
@@ -94613,6 +94625,17 @@
     ]
   },
   {
+    "input": "BRT999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "brt"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
     "input": "BRU1414966",
     "carrier": "unknown",
     "confidence": "low",
@@ -95564,7 +95587,6 @@
       "intl-post"
     ],
     "asked": [
-      "pos-indonesia",
       "chronopost"
     ]
   },
@@ -99630,6 +99652,7 @@
     ],
     "asked": [
       "colis-prive",
+      "fastway-za",
       "yto"
     ]
   },
@@ -99645,6 +99668,36 @@
     "confidence": "high",
     "candidates": [
       "canpar"
+    ]
+  },
+  {
+    "input": "D79999999998",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "colis-prive",
+      "yto",
+      "fastway-za"
+    ],
+    "asked": [
+      "colis-prive",
+      "fastway-za",
+      "yto"
+    ]
+  },
+  {
+    "input": "D89999999993",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "colis-prive",
+      "yto",
+      "fastway-za"
+    ],
+    "asked": [
+      "colis-prive",
+      "fastway-za",
+      "yto"
     ]
   },
   {
@@ -101513,7 +101566,6 @@
       "intl-post"
     ],
     "asked": [
-      "pos-indonesia",
       "chronopost"
     ]
   },
@@ -107457,6 +107509,17 @@
     ]
   },
   {
+    "input": "HLS99999999999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhlink"
+    ],
+    "asked": [
+      "dhlink"
+    ]
+  },
+  {
     "input": "HM0000000006854729TR",
     "carrier": "unknown",
     "confidence": "none",
@@ -109851,6 +109914,22 @@
     "confidence": "high",
     "candidates": [
       "jetspeed"
+    ]
+  },
+  {
+    "input": "JSEAA999999998YQ",
+    "carrier": "js-express",
+    "confidence": "high",
+    "candidates": [
+      "js-express"
+    ]
+  },
+  {
+    "input": "JSEAA99999999980YQ",
+    "carrier": "js-express",
+    "confidence": "high",
+    "candidates": [
+      "js-express"
     ]
   },
   {
@@ -112602,7 +112681,6 @@
       "intl-post"
     ],
     "asked": [
-      "pos-indonesia",
       "chronopost"
     ]
   },
@@ -115386,7 +115464,33 @@
     ]
   },
   {
+    "input": "N25E4D9999999970",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "uniuni",
+      "neighbour-express"
+    ],
+    "asked": [
+      "uniuni",
+      "neighbour-express"
+    ]
+  },
+  {
     "input": "N25T4D9999999974",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "uniuni",
+      "neighbour-express"
+    ],
+    "asked": [
+      "uniuni",
+      "neighbour-express"
+    ]
+  },
+  {
+    "input": "N26E2D9999999987",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -117211,9 +117315,6 @@
     "confidence": "low",
     "candidates": [
       "pos-indonesia"
-    ],
-    "asked": [
-      "pos-indonesia"
     ]
   },
   {
@@ -117240,9 +117341,6 @@
     "confidence": "low",
     "candidates": [
       "pos-indonesia"
-    ],
-    "asked": [
-      "pos-indonesia"
     ]
   },
   {
@@ -117251,9 +117349,6 @@
     "confidence": "low",
     "candidates": [
       "pos-indonesia"
-    ],
-    "asked": [
-      "pos-indonesia"
     ]
   },
   {
@@ -117261,9 +117356,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "pos-indonesia"
-    ],
-    "asked": [
       "pos-indonesia"
     ]
   },
@@ -122518,7 +122610,6 @@
       "intl-post"
     ],
     "asked": [
-      "pos-indonesia",
       "chronopost"
     ]
   },
@@ -125518,6 +125609,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "SPXHOU039709256671",
+    "carrier": "speedx",
+    "confidence": "high",
+    "candidates": [
+      "speedx"
+    ]
   },
   {
     "input": "SPXID021249556759",
@@ -134752,9 +134851,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "pos-indonesia"
-    ],
-    "asked": [
       "pos-indonesia"
     ]
   },

@@ -40,7 +40,7 @@ Le suivi sur `vas.brt.it` s’ouvre en italien et passe en français, anglais ou
 | `FOR DELIVERY` | Le chauffeur est en tournée avec ton colis. | « En livraison » |
 | `NOTICE OF ATTEMPTED DELIVERY` | Personne sur place ; le livreur a laissé un avis. | « Tentative de livraison » |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Non livré : destinataire inconnu ou adresse incomplète. | « Tentative de livraison » |
-| `TURMOIL` | Une manifestation publique retarde l’acheminement. | « Problème signalé » |
+| `TURMOIL` | Une manifestation publique retarde l’acheminement. | « À vérifier » |
 | `PATRONAL HOLIDAY` | Fête du saint patron à destination : le colis attend la journée avant l’agence de livraison, sans tournée. | « En transit » |
 | `ARRIVED AT BRT-fermopoint` | Disponible dans un commerce relais *BRT-fermopoint*. | « Prêt à être retiré » |
 | `COLLECTED AT BRT-fermopoint` | Retiré par tes soins au *BRT-fermopoint*. | « Livré » |

@@ -39,7 +39,7 @@ Ogni scansione nel tracciamento STO ha un tipo in cinese, un orario sull’ora c
 | `客户签收` | «Consegnato» | Consegnato | Qualcuno ha firmato. STO registra questo stato anche quando firma una stazione o un locker. |
 | `签收` | «Consegnato» | Consegnato | Firmato. |
 
-Gli altri tipi di scansione mantengono in Peek il testo cinese di STO. Un tipo che indica un reso (`退回` o `退件`) appare come `Return to the sender started` («Problema segnalato»). Le scansioni di consegna successive riguardano il rientro: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
+Gli altri tipi di scansione mantengono in Peek il testo cinese di STO. Un tipo che indica un reso (`退回` o `退件`) appare come `Return to the sender started` («Da controllare»). Le scansioni di consegna successive riguardano il rientro: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
 
 **Inviato a uno spedizioniere?** Allora `签收` significa che il magazzino dello spedizioniere ha firmato per ricezione e il tratto di STO è concluso. Da lì subentra il codice dello spedizioniere.
 

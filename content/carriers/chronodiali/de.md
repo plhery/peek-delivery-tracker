@@ -41,9 +41,9 @@ Chronodiali schreibt seine Meldungen auf Französisch. In der üblichen Reihenfo
 | `La livraison a échoué : le client n'a pas le montant COD requis.` | Zustellversuch | Du hattest den Nachnahmebetrag (COD) nicht bereit. |
 | `La livraison a échoué : le client a refusé le colis.` | Zustellversuch | Die Annahme wurde verweigert. |
 | `La livraison a échoué.` | Zustellversuch | Fehlgeschlagen, ohne genannten Grund. |
-| `Le colis est retenu au hub.` | Problem gemeldet | Das Paket wird im Hub zurückgehalten. |
-| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Problem gemeldet | Das Paket ist beschädigt und wird nicht zugestellt. |
-| `Le colis a été annulé.` | Problem gemeldet | Die Sendung wurde storniert. |
+| `Le colis est retenu au hub.` | Handlungsbedarf | Das Paket wird im Hub zurückgehalten. |
+| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Handlungsbedarf | Das Paket ist beschädigt und wird nicht zugestellt. |
+| `Le colis a été annulé.` | Handlungsbedarf | Die Sendung wurde storniert. |
 | `Le colis va être renvoyé à l'expéditeur.` | Zurück an Absender | Geht zurück an den Shop. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Zurück an Absender | Wieder an der Adresse des Shops angekommen. |
 

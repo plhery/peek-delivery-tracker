@@ -31,13 +31,13 @@ Il sito `econt.com` si apre in bulgaro (`Проследи пратка`) con sel
 | `Failed delivery` | Consegna non riuscita (motivo tra parentesi) e rientro nell'ufficio indicato. | «Tentativo di consegna» |
 | `Delivered` | Consegnato o ritirato (seguito dal nome di chi ha ricevuto il pacco quando Econt lo registra). | «Consegnato» |
 | `Delivery return` | Il pacco sta tornando al mittente. | «Restituito al mittente» |
-| `Shipment destruction` | Spedizione avviata a distruzione; contatta subito il venditore o Econt. | «Problema segnalato» |
+| `Shipment destruction` | Spedizione avviata a distruzione; contatta subito il venditore o Econt. | «Da controllare» |
 | `Information` | Nota informativa senza avanzamento di tappa. | *(nota senza fase)* |
 | `Return receipt: Delivered` | Tracciamento della ricevuta di ritorno firmata diretta al mittente: riguarda la ricevuta, non il pacco. | *(ricevuta, senza fase)* |
 
 Fai attenzione a `Submitted to courier`: prima di qualsiasi ufficio, tratta di linea, rispedizione o tentativo di consegna indica il ritiro presso il mittente; dopo, la consegna finale a destinazione.
 
-Il tracker Econt fornisce anche uno **stato riepilogativo in bulgaro** con cui Peek fissa la fase attuale quando è univoca: `Очаква предаване към Еконт` e `Подготвена в eEcont` («Etichetta creata»), `Приета в Еконт` e `Приета в офис` («Preso in carico»), `Пътува по линия` («In transito»), `В офис` e `Пристигнала в офис` («Pronto per il ritiro» non appena Econt specifica l'ufficio che custodisce il pacco), `Доставена` («Consegnato»), `Върната` e `Върната и доставена към подател` («Restituito al mittente»), oltre a `Връща се към подател`, `Анулирана след изпращане` e `Анулирана преди изпращане` («Problema segnalato»). Quando il riepilogo è `В куриер` (in mano al corriere), decide l'ultima scansione.
+Il tracker Econt fornisce anche uno **stato riepilogativo in bulgaro** con cui Peek fissa la fase attuale quando è univoca: `Очаква предаване към Еконт` e `Подготвена в eEcont` («Etichetta creata»), `Приета в Еконт` e `Приета в офис` («Preso in carico»), `Пътува по линия` («In transito»), `В офис` e `Пристигнала в офис` («Pronto per il ritiro» non appena Econt specifica l'ufficio che custodisce il pacco), `Доставена` («Consegnato»), `Върната` e `Върната и доставена към подател` («Restituito al mittente»), oltre a `Връща се към подател`, `Анулирана след изпращане` e `Анулирана преди изпращане` («Da controllare»). Quando il riepilogo è `В куриер` (in mano al corriere), decide l'ultima scansione.
 
 ## Consegna a domicilio, uffici Econt ed Econtomat
 

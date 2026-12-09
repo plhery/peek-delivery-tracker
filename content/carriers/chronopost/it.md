@@ -41,8 +41,8 @@ Chronopost scrive gli stati in francese; Peek ne conserva la maggior parte nella
 | `Colis non livré : client absent` | Il corriere incaricato non ti ha trovato a casa. | «Tentativo di consegna» |
 | `Colis mis à disposition au point de retrait` | Ti aspetta in un punto di ritiro o locker. | «Pronto per il ritiro» |
 | `Colis remis au destinataire au point de retrait` | Ritirato al punto di ritiro. | «Consegnato» |
-| `Colis en attente d'informations complémentaires de votre part` | Serve un'informazione tua: usa i canali ufficiali, mai link da SMS dubbi. | «Problema segnalato» |
-| `Colis en retour expéditeur` | Sta tornando al mittente. | «Problema segnalato» |
+| `Colis en attente d'informations complémentaires de votre part` | Serve un'informazione tua: usa i canali ufficiali, mai link da SMS dubbi. | «Da controllare» |
+| `Colis en retour expéditeur` | Sta tornando al mittente. | «Da controllare» |
 | `Livraison effectuée` | Consegnato. | «Consegnato» |
 
 `Livraison reportée de 24h` (verifica indirizzo, errore di smistamento o chiusura) non significa pacco perso. `Destinataire informé par SMS ou mail` e `Instruction de livraison reçue` segnano solo un avviso o una tua istruzione. Un `Livraison effectuée` dopo `Colis en retour expéditeur` indica il rientro dal venditore («Restituito al mittente» su Peek). Approfondisci in [stati di una spedizione](guide:tracking-statuses).

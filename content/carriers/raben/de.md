@@ -44,7 +44,7 @@ Rabens Tracker myRaben zeigt Status, jede Station mit Ort und Uhrzeit, voraussic
 
 **Weitere fehlgeschlagene Zustellungen.** `not delivered - delivery refused`, `not delivered - wrong address`, `not delivered - truck with lift required` (Lkw mit Hebebühne erforderlich) und `not delivered - wrong/missing docs` nennen den Grund. Peek zeigt „Zustellversuch“.
 
-**Verzögerungen und Stopps.** `not delivered - breakdown lorry` und `not delivered - strike` sind Störungen unterwegs; `not delivered - at sender disposal` heißt, Raben hält die Sendung für Weisungen des Absenders zurück; `cancelled` bedeutet Stornierung des Transports. Peek zeigt „Problem gemeldet“.
+**Verzögerungen und Stopps.** `not delivered - breakdown lorry` und `not delivered - strike` sind Störungen unterwegs; `not delivered - at sender disposal` heißt, Raben hält die Sendung für Weisungen des Absenders zurück; `cancelled` bedeutet Stornierung des Transports. Peek zeigt „Handlungsbedarf“.
 
 **Zugestellt mit Vermerk.** `delivered - damages`, `delivered - discrepancies`, `delivered - partly returned` und `delivered with delay` bedeuten alle Übergabe mit Hinweis auf die Abweichung. Peek zeigt „Zugestellt“.
 

@@ -44,7 +44,7 @@ Le suivi de Raben, myRaben, affiche le statut, chaque étape avec son lieu et so
 
 **Autres livraisons échouées.** `not delivered - delivery refused`, `not delivered - wrong address`, `not delivered - truck with lift required` (un camion à hayon est nécessaire) et `not delivered - wrong/missing docs` précisent le motif. Peek affiche « Tentative de livraison ».
 
-**Blocages.** `not delivered - breakdown lorry` et `not delivered - strike` signalent un aléa sur la route ; `not delivered - at sender disposal` signifie que Raben garde l'envoi dans l'attente des instructions de l'expéditeur ; `cancelled` indique l'annulation du transport. Peek affiche « Problème signalé ».
+**Blocages.** `not delivered - breakdown lorry` et `not delivered - strike` signalent un aléa sur la route ; `not delivered - at sender disposal` signifie que Raben garde l'envoi dans l'attente des instructions de l'expéditeur ; `cancelled` indique l'annulation du transport. Peek affiche « À vérifier ».
 
 **Livré avec réserve.** `delivered - damages`, `delivered - discrepancies`, `delivered - partly returned` et `delivered with delay` signifient tous que la marchandise a été remise, en précisant l'incident. Peek affiche « Livré ».
 

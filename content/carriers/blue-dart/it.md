@@ -35,7 +35,7 @@ Il tracciamento di Blue Dart mostra lo stato attuale della spedizione e sotto le
 | `Delivery Scheduled For Next Working Day` | Arrivata alla sede di consegna dopo l'orario limite giornaliero: partirà con il giro del giorno lavorativo successivo. | «In transito» |
 | `Shipment Out For Delivery` | In consegna. | «In consegna» |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Non consegnata per rifiuto del destinatario (*Cnee*, *consignee*) oppure perché documento o codice monouso (*OTP*) non sono stati forniti o risultano errati. | «Tentativo di consegna» |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | La consegna è in ritardo; la seconda dicitura attribuisce la causa a fattori fuori dal controllo di Blue Dart. | «Problema segnalato» |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | La consegna è in ritardo; la seconda dicitura attribuisce la causa a fattori fuori dal controllo di Blue Dart. | «Da controllare» |
 | `Shipment Delivered` | Consegnata. | «Consegnato» |
 | `Shipment Returned Back To Shipper` | La spedizione è tornata al mittente. Blue Dart la indica come stato finale a reso completato. | «Restituito al mittente» |
 
@@ -65,7 +65,7 @@ Per un rimborso o una nuova spedizione rivolgiti al negozio: ha prenotato lui Bl
 
 **Ferma su `Pickup Employee Is Out To P/U Shipment`.** Blue Dart non ha ancora ritirato la spedizione dal mittente. Chiedi al negozio quando avverrà il ritiro.
 
-**`Delivery Delayed` o `Delay Caused Beyond Control`.** Peek mostra «Problema segnalato». Se poi non cambia nulla, contatta il negozio.
+**`Delivery Delayed` o `Delay Caused Beyond Control`.** Peek mostra «Da controllare». Se poi non cambia nulla, contatta il negozio.
 
 **Giorni senza aggiornamenti.** Quando una spedizione in viaggio non registra scansioni per quattro giorni, Peek la segnala con il giorno di quella scansione: «Nessun aggiornamento da lun 12 ott». Vedi [perché il tracciamento si ferma](guide:tracking-not-updating).
 

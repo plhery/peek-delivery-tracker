@@ -37,7 +37,7 @@ Spacje i małe litery nie mają znaczenia po wklejeniu numeru do Peek. Nie może
 | `Item presented to export Customs/Security` | Kontrola celna lub bezpieczeństwa przy eksporcie przed wylotem. | „W urzędzie celnym” |
 | `Item returned from export Customs/Security` | Zwolniona: rusza dalej. | „W transporcie” |
 | `Item presented to import Customs` | W urzędzie celnym w kraju docelowym. | „W urzędzie celnym” |
-| `Import terminated` | Kraj docelowy wstrzymał import. Kolejne kroki nadal mogą się pojawić. | „Zgłoszono problem” |
+| `Import terminated` | Kraj docelowy wstrzymał import. Kolejne kroki nadal mogą się pojawić. | „Wymaga uwagi” |
 | `Item held at delivery depot` | W oddziale doręczeń w kraju docelowym. Sam komunikat nie oznacza jeszcze gotowości do odbioru. | „W transporcie” |
 | `Ready for collection by customer` | Czeka na twój odbiór. | „Do odbioru” |
 | `Out for delivery` | W doręczeniu. | „W doręczeniu” |
@@ -95,7 +95,7 @@ Emirates Post otrzymała dane przesyłki, ale paczka nie została jeszcze nadana
 
 ### Co oznacza „Import terminated” w Emirates Post?
 
-Kraj docelowy wstrzymał import przesyłki. Peek wyświetla to jako „Zgłoszono problem”. Późniejsze wpisy nadal mogą się pojawić, więc obserwuj śledzenie i zapytaj nadawcę lub sklep, co się stało.
+Kraj docelowy wstrzymał import przesyłki. Peek wyświetla to jako „Wymaga uwagi”. Późniejsze wpisy nadal mogą się pojawić, więc obserwuj śledzenie i zapytaj nadawcę lub sklep, co się stało.
 
 ### Czy mogę śledzić paczkę Emirates Post na poczcie mojego kraju?
 

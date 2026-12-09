@@ -35,8 +35,8 @@ Fino a dieci passaggi del tracking, a seconda della tua scelta:
 
 | Scelta | Descrizione di Peek | Passaggi notificati |
 | --- | --- | --- |
-| «Ogni scansione» | «Ogni nuovo evento, incluse le normali scansioni del corriere.» | Etichetta creata, preso in carico, in transito, in dogana, problema segnalato, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
-| «Passaggi importanti» | «Consegna, ritiro, dogana, tentativi non riusciti e resi.» | In dogana, problema segnalato, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
+| «Ogni scansione» | «Ogni nuovo evento, incluse le normali scansioni del corriere.» | Etichetta creata, preso in carico, in transito, in dogana, da controllare, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
+| «Passaggi importanti» | «Consegna, ritiro, dogana, tentativi non riusciti e resi.» | In dogana, da controllare, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
 | «Solo la consegna» | «Quando il pacco è in consegna e quando arriva.» | In consegna, consegnato |
 
 Un account che non ha mai scelto riceve ogni passaggio. Sei passaggi hanno un titolo proprio: «Etichetta creata», «In viaggio», «Pronto per il ritiro», «È arrivato», «Consegna mancata» e «Sulla via del ritorno»; gli altri usano il nome del passaggio, come «In consegna».

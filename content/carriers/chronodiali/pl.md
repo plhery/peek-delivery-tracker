@@ -41,9 +41,9 @@ Chronodiali zapisuje komunikaty po francusku. W kolejności, w jakiej paczka zwy
 | `La livraison a échoué : le client n'a pas le montant COD requis.` | Próba doręczenia | Brak wymaganej kwoty za pobraniem (COD). |
 | `La livraison a échoué : le client a refusé le colis.` | Próba doręczenia | Odmowa przyjęcia przesyłki. |
 | `La livraison a échoué.` | Próba doręczenia | Doręczenie nieudane bez podanej przyczyny. |
-| `Le colis est retenu au hub.` | Zgłoszono problem | Przesyłka jest wstrzymana w hubie. |
-| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Zgłoszono problem | Paczka jest uszkodzona i nie zostanie doręczona. |
-| `Le colis a été annulé.` | Zgłoszono problem | Przesyłka została anulowana. |
+| `Le colis est retenu au hub.` | Wymaga uwagi | Przesyłka jest wstrzymana w hubie. |
+| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Wymaga uwagi | Paczka jest uszkodzona i nie zostanie doręczona. |
+| `Le colis a été annulé.` | Wymaga uwagi | Przesyłka została anulowana. |
 | `Le colis va être renvoyé à l'expéditeur.` | Zwrócona nadawcy | Wraca do sklepu. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Zwrócona nadawcy | Wróciła pod adres sklepu. |
 

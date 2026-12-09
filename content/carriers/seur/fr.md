@@ -47,7 +47,7 @@ Le site de SEUR existe en espagnol et en anglais, mais ses scans arrivent en maj
 | `EL ENVÍO ESTÁ EN REPARTO.` | En livraison aujourd’hui (`INTERNACIONAL` pour un envoi transfrontalier). |
 | `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Absent ou fermé ; nouvelle livraison programmable. |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Adresse incorrecte (ou `INCOMPLETA O ERRÓNEA`) : Peek affiche « Tentative de livraison ». |
-| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Ce n’est plus l’adresse actuelle du destinataire : Peek affiche « Problème signalé ». |
+| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Ce n’est plus l’adresse actuelle du destinataire : Peek affiche « À vérifier ». |
 | `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO` | Le point Pickup choisi n’a pas pu recevoir le colis. |
 | `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.` | Prêt à être retiré au point SEUR Pickup. |
 | `EL ENVÍO ESTÁ ENTREGADO.` | Livré (`ENTREGADO A UN VECINO.` si remis à un voisin). |

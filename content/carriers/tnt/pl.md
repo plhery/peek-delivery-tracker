@@ -36,9 +36,9 @@ Peek pobiera śledzenie z tnt.com w wersji angielskiej. W historii przesyłki wi
 | `Shipment is out for delivery.` | W doręczeniu | Kurier wiezie ją dziś do ciebie. |
 | `Receiver not home. We've left them a message and we're waiting for them to get in contact` | Próba doręczenia | Kurier cię nie zastał, zostawił wiadomość i TNT czeka, aż się odezwiesz. |
 | `Shipment delivered in good condition` | Dostarczona | Doręczona w dobrym stanie. |
-| `Shipment partially delivered. Recovery actions underway` | Zgłoszono problem | Dotarła tylko część przesyłki, a TNT szuka reszty. |
-| `Delay due to routing error. We're working hard to deliver on time.` | Zgłoszono problem | Pojechała złą trasą. TNT stara się doręczyć ją na czas. |
-| `Delay due to routing error. Recovery actions underway` | Zgłoszono problem | Pojechała złą trasą, a TNT kieruje ją z powrotem na właściwą. |
+| `Shipment partially delivered. Recovery actions underway` | Wymaga uwagi | Dotarła tylko część przesyłki, a TNT szuka reszty. |
+| `Delay due to routing error. We're working hard to deliver on time.` | Wymaga uwagi | Pojechała złą trasą. TNT stara się doręczyć ją na czas. |
+| `Delay due to routing error. Recovery actions underway` | Wymaga uwagi | Pojechała złą trasą, a TNT kieruje ją z powrotem na właściwą. |
 | `Returned to sender as agreed` | Zwrócona nadawcy | Wraca do nadawcy zgodnie z ustaleniami. |
 
 Na tnt.com widzisz też, kiedy TNT spodziewa się doręczenia, a po doręczeniu, kto pokwitował odbiór. Jeśli status jest dla ciebie niejasny, strona śledzenia odsyła do Działu Obsługi Klienta TNT.

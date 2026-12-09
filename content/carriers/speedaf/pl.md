@@ -40,11 +40,11 @@ Speedaf zapisuje skany po angielsku, w przeciwnym razie po chińsku, a niekiedy 
 | `Loaded at`, `Departed for`, `Arrive at Distribution`, `Arrived at Site` | W transporcie | Przewóz między sortowniami aż do lokalnej stacji doręczeń. |
 | `scanned for delivery` | W doręczeniu | Kurier zeskanował paczkę i zabrał ją w trasę. |
 | `Issue Parcel Reason【Rescheduled delivery】` | Próba doręczenia | Doręczenie przełożono na dzień podany w nawiasie na końcu wpisu. |
-| `Issue Parcel Reason【Receiver Rejected Parcel】` | Zgłoszono problem | Odbiorca odmówił przyjęcia przesyłki. |
+| `Issue Parcel Reason【Receiver Rejected Parcel】` | Wymaga uwagi | Odbiorca odmówił przyjęcia przesyłki. |
 | `Issue Parcel Reason【Delayed payment of tax by customer】` | W urzędzie celnym | Kurier zabrał paczkę z powrotem, ponieważ opłaty celno-podatkowe nie zostały jeszcze uregulowane. |
 | `Please come to collect with the Pick-Up Code` | Do odbioru | Przesyłka czeka na odbiór z kodem odbioru we wskazanej placówce Speedaf. |
 | `Parcel delivered 【Collected】`, `【Parcel delivered】` | Dostarczona | Doręczona pod adres lub odebrana w punkcie; komunikat może wymieniać placówkę odbioru. |
-| `Transported to the warehouse，【Return Overdue】` | Zgłoszono problem | Przesyłka wraca do magazynu Speedaf po przekroczeniu czasu oczekiwania. |
+| `Transported to the warehouse，【Return Overdue】` | Wymaga uwagi | Przesyłka wraca do magazynu Speedaf po przekroczeniu czasu oczekiwania. |
 | `Warehouse received` | Zwrócona nadawcy | Zwrot dotarł z powrotem do magazynu Speedaf. |
 
 Sam napis `In Transit` może kryć chwilowe wstrzymanie: pod wewnętrznym kodem tego zdarzenia kryje się paczka zatrzymana do inwentaryzacji. Komunikaty `Products not for personal use` oraz `Clearance Exception` oznaczają zastrzeżenie lub pytanie ze strony służb celnych, natomiast `Long Time Tax No Paid,Email To Sender` informuje, że należności pozostają nieopłacone od dłuższego czasu i Speedaf wysyła wiadomość do nadawcy. W wersji chińskiej najważniejsze etapy to `进行处理，订单已操作入库` („Przyjęta przez przewoźnika”), `清关中` („W urzędzie celnym”), `已做派件扫描` („W doręczeniu”) oraz `包裹【已签收】` („Dostarczona”).

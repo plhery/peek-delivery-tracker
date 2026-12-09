@@ -44,8 +44,8 @@ Allegros Tracking liefert Scans auf Polnisch oder Englisch. Auf Deutsch liest Pe
 | `Notice` | Niemand angetroffen; Benachrichtigung (*Awizo*) hinterlassen. | „Zustellversuch“ |
 | `Parcel is awaiting pick-up` | Abholbereit in der One Box oder im One Punkt. | „Abholbereit“ |
 | `Parcel is awaiting pick-up — pick-up deadline is about to expire` | Abholfrist läuft bald ab (`Time for pick-up has been extended` bei Verlängerung). | „Abholbereit“ |
-| `Time for parcel pick-up has expired` | Nicht rechtzeitig abgeholt; Rücksendung an den Verkäufer. | „Problem gemeldet“ |
-| `Parcel has been returned to the sender` | Auf dem Rückweg („Problem gemeldet“, solange weitere Scans folgen, sonst „Zurück an Absender“). | „Problem gemeldet“ / „Zurück an Absender“ |
+| `Time for parcel pick-up has expired` | Nicht rechtzeitig abgeholt; Rücksendung an den Verkäufer. | „Handlungsbedarf“ |
+| `Parcel has been returned to the sender` | Auf dem Rückweg („Handlungsbedarf“, solange weitere Scans folgen, sonst „Zurück an Absender“). | „Handlungsbedarf“ / „Zurück an Absender“ |
 | `Parcel has been delivered` | Zugestellt oder von dir an One Box bzw. One Punkt abgeholt. | „Zugestellt“ |
 
 Einen separaten Abhol-Status gibt es nicht: Auch nach deiner Abholung am Automaten steht dort `Parcel has been delivered`. `Parcel may be delivered with delay` und `Parcel delivery time has been arranged with the recipient` sind bloße Hinweise („Unterwegs“), `Parcel has been redirected to a different point` bestätigt deine eigene Umleitung, und selbst nach `No parcel` oder `Parcel has been lost` können spätere Scans das Paket wiederfinden.

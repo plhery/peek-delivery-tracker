@@ -36,7 +36,7 @@ Peek mostra le scansioni originali di La Poste in francese, parola per parola, e
 | `Nous sommes passés mais nous n'avons pu vous remettre votre colis. Il va être acheminé vers votre point de retrait.` | Tentativo di consegna | Assente al passaggio; il pacco viene indirizzato a un punto di ritiro. |
 | `Votre colis est disponible dans votre point de retrait pendant un délai de 15 jours calendaires.` | Pronto per il ritiro | Ti aspetta al punto di ritiro entro la scadenza indicata nel messaggio (per esempio 15 giorni di calendario o `Le délai de retrait est de 5 jours.`). |
 | `Votre colis est livré dans votre boite aux lettres.` | Consegnato | Consegnato nella cassetta delle lettere. |
-| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Problema segnalato | Non ritirato entro il termine; rientra al mittente. |
+| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Da controllare | Non ritirato entro il termine; rientra al mittente. |
 | `Votre colis est livré à son expéditeur à la suite d'un retour.` | Restituito al mittente | Il reso è tornato al mittente. |
 
 La riga che trae più spesso in inganno è `Votre colis est sur son site de distribution…`: sembra indicare un pacco fermo in deposito, ma segna lo smistamento mattutino per l'uscita del corriere in giornata. Approfondisci in [consegna mancata](guide:missed-delivery) e [pacco non ritirato](guide:uncollected-parcel).

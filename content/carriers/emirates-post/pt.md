@@ -37,7 +37,7 @@ O seguimento da Emirates Post dá data, hora e, quase sempre, local a cada passo
 | `Item presented to export Customs/Security` | Em controlo aduaneiro ou de segurança de exportação antes de sair. | «Na alfândega» |
 | `Item returned from export Customs/Security` | Libertado: de novo a caminho. | «Em trânsito» |
 | `Item presented to import Customs` | Na alfândega do país de destino. | «Na alfândega» |
-| `Import terminated` | O país de destino interrompeu a importação. Ainda podem surgir etapas posteriores. | «Problema reportado» |
+| `Import terminated` | O país de destino interrompeu a importação. Ainda podem surgir etapas posteriores. | «Precisa de atenção» |
 | `Item held at delivery depot` | No depósito de distribuição do país de destino. Não significa ainda que possas levantar. | «Em trânsito» |
 | `Ready for collection by customer` | À espera para levantamento. | «Pronta para levantamento» |
 | `Out for delivery` | Em distribuição. | «Em distribuição» |
@@ -95,7 +95,7 @@ A Emirates Post recebeu os dados do envio, mas o objeto ainda não foi entregue 
 
 ### O que significa «Import terminated» na Emirates Post?
 
-O país de destino interrompeu a importação do envio. O Peek mostra-o como «Problema reportado». Ainda podem surgir etapas posteriores: continua a acompanhar e pergunta ao remetente ou à loja o que aconteceu.
+O país de destino interrompeu a importação do envio. O Peek mostra-o como «Precisa de atenção». Ainda podem surgir etapas posteriores: continua a acompanhar e pergunta ao remetente ou à loja o que aconteceu.
 
 ### Posso seguir uma encomenda Emirates Post no correio do meu país?
 

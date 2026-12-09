@@ -36,7 +36,7 @@ Peek wyświetla komunikaty La Poste dokładnie tak, jak publikuje je francuski p
 | `Nous sommes passés mais nous n'avons pu vous remettre votre colis. Il va être acheminé vers votre point de retrait.` | Próba doręczenia | Nikogo nie zastano; paczka jedzie do punktu odbioru. |
 | `Votre colis est disponible dans votre point de retrait pendant un délai de 15 jours calendaires.` | Do odbioru | Czeka w punkcie odbioru przez czas podany w komunikacie (np. 15 dni kalendarzowych lub `Le délai de retrait est de 5 jours.`). |
 | `Votre colis est livré dans votre boite aux lettres.` | Dostarczona | Doręczona do skrzynki pocztowej. |
-| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Zgłoszono problem | Nieodebrana w terminie; wraca do nadawcy. |
+| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Wymaga uwagi | Nieodebrana w terminie; wraca do nadawcy. |
 | `Votre colis est livré à son expéditeur à la suite d'un retour.` | Zwrócona nadawcy | Zwrot dotarł z powrotem do nadawcy. |
 
 Najbardziej mylący bywa wpis `Votre colis est sur son site de distribution…`: brzmi tak, jakby paczka utknęła w magazynie, ale w La Poste oznacza poranne sortowanie na trasę doręczeniową tego samego dnia. Więcej wskazówek znajdziesz w poradnikach [nieudana próba doręczenia](guide:missed-delivery) oraz [nieodebrana paczka](guide:uncollected-parcel).

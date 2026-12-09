@@ -40,9 +40,9 @@ Peek legge il tracciamento internazionale di `tnt.com` in inglese, quindi gli ev
 | `Shipment is out for delivery.` | In consegna | Affidato oggi all'autista per la consegna. |
 | `Receiver not home. We've left them a message and we're waiting for them to get in contact` | Tentativo di consegna | Destinatario assente: l'autista ha lasciato un avviso e TNT attende un tuo contatto. |
 | `Shipment delivered in good condition` | Consegnato | Consegnato in buone condizioni. |
-| `Shipment partially delivered. Recovery actions underway` | Problema segnalato | È arrivata solo una parte dei colli; TNT sta rintracciando il resto. |
-| `Delay due to routing error. We're working hard to deliver on time.` | Problema segnalato | Errore di instradamento; TNT lavora per rispettare la consegna prevista. |
-| `Delay due to routing error. Recovery actions underway` | Problema segnalato | Instradamento errato in fase di correzione. |
+| `Shipment partially delivered. Recovery actions underway` | Da controllare | È arrivata solo una parte dei colli; TNT sta rintracciando il resto. |
+| `Delay due to routing error. We're working hard to deliver on time.` | Da controllare | Errore di instradamento; TNT lavora per rispettare la consegna prevista. |
+| `Delay due to routing error. Recovery actions underway` | Da controllare | Instradamento errato in fase di correzione. |
 | `Returned to sender as agreed` | Restituito al mittente | Spedizione in rientro al mittente come concordato. |
 
 La pagina di tracking di `tnt.com` indica anche la data di consegna prevista e, a consegna avvenuta, il nome di chi ha firmato la ricevuta. Se uno stato non ti è chiaro, il Servizio Clienti TNT può verificarlo per te; vedi anche [cosa significano gli stati di tracciamento](guide:tracking-statuses).

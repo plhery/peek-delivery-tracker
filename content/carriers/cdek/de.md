@@ -43,9 +43,9 @@ Jeder CDEK-Schritt trägt einen Code (nach dem Peek die Stufe setzt) und russisc
 | `Курьер не смог доставить заказ` | Der Kurier konnte nicht zustellen. | „Zustellversuch“ |
 | `Готов к выдаче`, `Поступил. Заберите заказ` | Abholbereit am Abholpunkt oder in der Paketstation. | „Abholbereit“ |
 | `Вручён` | Übergeben: zugestellt. | „Zugestellt“ |
-| `Не вручён` | Nicht übergeben: Auftrag endete ohne Zustellung (nicht abgeholt oder verweigert). | „Problem gemeldet“ |
+| `Не вручён` | Nicht übergeben: Auftrag endete ohne Zustellung (nicht abgeholt oder verweigert). | „Handlungsbedarf“ |
 
-CDEK kann Aufträge auch storniert („Problem gemeldet“) oder teilweise zugestellt abschließen („Zugestellt“ in Peek, wenn du einen Teil angenommen und den Rest abgelehnt hast).
+CDEK kann Aufträge auch storniert („Handlungsbedarf“) oder teilweise zugestellt abschließen („Zugestellt“ in Peek, wenn du einen Teil angenommen und den Rest abgelehnt hast).
 
 ## Wie CDEK zustellt: Kurier oder Abholpunkt
 

@@ -35,9 +35,9 @@ Wyszukiwarka J&T obsługuje poniższe statusy, mniej więcej w kolejności podr�
 | `派件中` | W doręczeniu: kurier zabrał paczkę w trasę. | „W doręczeniu” |
 | `已代收` | Odebrana w twoim imieniu przez punkt odbioru (`代收点`): udaj się po odbiór. | „Do odbioru” |
 | `已签收` | Podpisana / doręczona: wydana tobie lub w twoim imieniu, z godziną (`签收时间`) oraz — gdy jest dostępne — zdjęciem (`查看签收图片`). | „Dostarczona” |
-| `已拒收` | Odmowa przyjęcia przez odbiorcę. | „Zgłoszono problem” |
+| `已拒收` | Odmowa przyjęcia przez odbiorcę. | „Wymaga uwagi” |
 | `已退回` | Zwrócona do nadawcy wraz z czasem zwrotu (`退回时间`). | „Zwrócona nadawcy” |
-| `已取消` | Anulowana. | „Zgłoszono problem” |
+| `已取消` | Anulowana. | „Wymaga uwagi” |
 
 W razie utrudnień wyszukiwarka J&T potrafi też wyświetlić powiadomienie o problemie logistycznym z wyjaśnieniem przewoźnika. Peek pokazuje te chińskie nazwy po wpisaniu czterech ostatnich cyfr telefonu; bez nich wyświetla informacje z serwisów śledzenia.
 

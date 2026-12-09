@@ -38,7 +38,7 @@ La Poste beantwortet Delivengo-Codes wie jede andere Postsendung. Peek ordnet je
 | „In Zustellung“ | Am Zustellstandort für die heutige Tour eingeplant oder unterwegs zu dir. |
 | „Zustellversuch“ / „Abholbereit“ | Zustellung war nicht möglich oder die Sendung liegt in einer Postfiliale bzw. Abholstelle bereit. |
 | „Zugestellt“ | Zugestellt. Liegt nichts im Briefkasten oder vor Ort, lies [zugestellt, aber nicht erhalten](guide:delivered-not-received). |
-| „Problem gemeldet“ | Störung (Beschädigung, Annahmeverweigerung, unvollständige Adresse, abgelaufene Abholfrist) oder laufender Rücktransport zum Händler. |
+| „Handlungsbedarf“ | Störung (Beschädigung, Annahmeverweigerung, unvollständige Adresse, abgelaufene Abholfrist) oder laufender Rücktransport zum Händler. |
 | „Zurück an Absender“ | Die Sendung ist wieder beim Shop eingetroffen. |
 
 Nach dem Export aus Frankreich übernimmt die Zielpost die Zustellung; der Verlauf auf `laposte.fr` kann ab dem Ausgangsscan ohne weitere Einträge bleiben.

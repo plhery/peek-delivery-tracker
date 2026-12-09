@@ -31,13 +31,13 @@ Strona `econt.com` otwiera się po bułgarsku (`Проследи пратка`) 
 | `Failed delivery` | Nieudana próba doręczenia (powód w nawiasie) i zwrot do wskazanego oddziału. | „Próba doręczenia” |
 | `Delivered` | Doręczono lub odebrano (z nazwiskiem osoby odbierającej po `Delivered:`, jeśli Econt je podaje). | „Dostarczona” |
 | `Delivery return` | Przesyłka wraca do nadawcy. | „Zwrócona nadawcy” |
-| `Shipment destruction` | Przesyłka skierowana do utylizacji; od razu skontaktuj się ze sklepem lub z Econt. | „Zgłoszono problem” |
+| `Shipment destruction` | Przesyłka skierowana do utylizacji; od razu skontaktuj się ze sklepem lub z Econt. | „Wymaga uwagi” |
 | `Information` | Komunikat informacyjny bez zmiany etapu. | *(notatka bez etapu)* |
 | `Return receipt: Delivered` | Skan podpisanego zwrotnego potwierdzenia odbioru wracającego do nadawcy — nie dotyczy już twojej paczki. | *(potwierdzenie, bez etapu)* |
 
 Zwróć uwagę na `Submitted to courier`: przed jakimkolwiek oddziałem, trasą liniową, przekierowaniem lub próbą doręczenia oznacza odbiór od nadawcy, a później — ostatnią milę do odbiorcy.
 
-Wyszukiwarka Econt zwraca też **bułgarski status zbiorczy**, z którego Peek ustala bieżący etap, gdy jest on jednoznaczny: `Очаква предаване към Еконт` i `Подготвена в eEcont` („Zarejestrowana”), `Приета в Еконт` i `Приета в офис` („Przyjęta przez przewoźnika”), `Пътува по линия` („W transporcie”), `В офис` i `Пристигнала в офис` („Do odbioru”, gdy tylko Econt wskaże oddział przechowujący przesyłkę), `Доставена` („Dostarczona”), `Върната` i `Върната и доставена към подател` („Zwrócona nadawcy”), a także `Връща се към подател`, `Анулирана след изпращане` i `Анулирана преди изпращане` („Zgłoszono problem”). Przy statusie `В куриер` (u kuriera) rozstrzyga najnowszy skan.
+Wyszukiwarka Econt zwraca też **bułgarski status zbiorczy**, z którego Peek ustala bieżący etap, gdy jest on jednoznaczny: `Очаква предаване към Еконт` i `Подготвена в eEcont` („Zarejestrowana”), `Приета в Еконт` i `Приета в офис` („Przyjęta przez przewoźnika”), `Пътува по линия` („W transporcie”), `В офис` i `Пристигнала в офис` („Do odbioru”, gdy tylko Econt wskaże oddział przechowujący przesyłkę), `Доставена` („Dostarczona”), `Върната` i `Върната и доставена към подател` („Zwrócona nadawcy”), a także `Връща се към подател`, `Анулирана след изпращане` i `Анулирана преди изпращане` („Wymaga uwagi”). Przy statusie `В куриер` (u kuriera) rozstrzyga najnowszy skan.
 
 ## Doręczenie pod adres, oddziały Econt i automaty Econtomat
 

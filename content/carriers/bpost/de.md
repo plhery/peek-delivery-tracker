@@ -67,7 +67,7 @@ Pakete innerhalb Belgiens will bpost am nächsten Werktag zustellen. Das angekü
 
 ## Paket hängt fest, ist verloren, beschädigt oder zurück
 
-**Runde abgebrochen.** Nach `Delivery interrupted due to unforeseen circumstances` endete die Runde aus Gründen, die bei bpost liegen, und ein neuer Liefertag folgt, erkennbar an `New delivery scheduled`. Peek zeigt bei der ersten Zeile „Problem gemeldet“, bei der zweiten wieder „Unterwegs“.
+**Runde abgebrochen.** Nach `Delivery interrupted due to unforeseen circumstances` endete die Runde aus Gründen, die bei bpost liegen, und ein neuer Liefertag folgt, erkennbar an `New delivery scheduled`. Peek zeigt bei der ersten Zeile „Handlungsbedarf“, bei der zweiten wieder „Unterwegs“.
 
 **Keine Bewegung.** Ändert sich bei einer Sendung ins Ausland der Status nicht mehr, wende dich an den Absender: bei einem Nachbarland nach mindestens 5 Werktagen, beim Vereinigten Königreich und allen anderen Ländern nach mindestens 10. Der Absender meldet sich dann bei bpost, denn nur er kann eine Beschwerde einreichen. Ist das Paket laut Track & Trace noch unterwegs nach Belgien, ist es noch nicht hier: Track & Trace zeigt, wie lange das im Schnitt dauert. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 

@@ -44,14 +44,14 @@ A SPX apresenta as leituras no português usado no Brasil (com algumas designaç
 | `Pedido entregue` | Entregue. | «Entregue» |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Segue de volta para o vendedor; a segunda variante apenas pede que aguardes. | «Devolvida ao remetente» |
 | `Pedido devolvido` | Devolvida ao vendedor. | «Devolvida ao remetente» |
-| `Pedido extraviado. Estorno será processado automaticamente.` | Encomenda dada como extraviada; a SPX indica que o reembolso será processado automaticamente. | «Problema reportado» |
-| `Pedido descartado` | Após falha na entrega, o volume foi descartado: não foi entregue nem devolvido ao vendedor. Contacta a Shopee. | «Problema reportado» |
+| `Pedido extraviado. Estorno será processado automaticamente.` | Encomenda dada como extraviada; a SPX indica que o reembolso será processado automaticamente. | «Precisa de atenção» |
+| `Pedido descartado` | Após falha na entrega, o volume foi descartado: não foi entregue nem devolvido ao vendedor. Contacta a Shopee. | «Precisa de atenção» |
 
 Alguns envios recebem antes leituras da frota de entrega da SPX iniciadas por `Seu pacote`, como `Seu pacote foi recebido pelo centro de triagem`, `Seu pacote foi recebido pelo centro de distribuição` (o centro que serve a zona do destinatário), `Seu pacote está sendo entregue pelo entregador` (com o hub no início: em distribuição) e `Seu pacote foi entregue`. O Peek atribui-lhes as mesmas etapas, como «Em distribuição».
 
 **Encomendas vindas do estrangeiro para o Brasil.** As leituras que começam por `[China]` dizem respeito à origem (por exemplo, `[China]O pedido foi liberado na alfândega de exportação` após a saída aduaneira). Seguem-se `Pedido chegou no Brasil`, `Pedido está na alfândega de importação`, `Pedido em inspeção na alfândega de importação` e, em inglês, `Import Customs Cleared` (desalfandegamento concluído). O Peek mostra «Na alfândega» nas duas etapas aduaneiras e regressa a «Em trânsito» após `Import Customs Cleared`.
 
-Já a linha `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` significa que a alfândega brasileira recusou a importação e que a remessa será devolvida ou apreendida; o Peek mostra «Problema reportado». Nesse caso, pede o reembolso na Shopee pelos passos habituais.
+Já a linha `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` significa que a alfândega brasileira recusou a importação e que a remessa será devolvida ou apreendida; o Peek mostra «Precisa de atenção». Nesse caso, pede o reembolso na Shopee pelos passos habituais.
 
 ## Entrega da SPX no Brasil: tentativas, palavra-chave e Agência Shopee
 

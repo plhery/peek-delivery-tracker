@@ -35,7 +35,7 @@ Peek zna jeden format dla Blue Dart: 11 cyfr, z których ostatnia jest cyfrą ko
 | `Delivery Scheduled For Next Working Day` | W oddziale doręczającym, ale po godzinie granicznej: wyjedzie w trasę w następnym dniu roboczym. | „W transporcie” |
 | `Shipment Out For Delivery` | W trasie do doręczenia. | „W doręczeniu” |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Niedoręczona z powodu odmowy odbiorcy (*Cnee*, *consignee*) albo niepodania lub podania błędnego dokumentu tożsamości lub jednorazowego kodu (*OTP*). | „Próba doręczenia” |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | Doręczenie jest opóźnione; drugi komunikat wskazuje na przyczyny niezależne od Blue Dart. | „Zgłoszono problem” |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | Doręczenie jest opóźnione; drugi komunikat wskazuje na przyczyny niezależne od Blue Dart. | „Wymaga uwagi” |
 | `Shipment Delivered` | Doręczona. | „Dostarczona” |
 | `Shipment Returned Back To Shipper` | Przesyłka wróciła do nadawcy. Blue Dart podaje to jako status przesyłki po zakończeniu zwrotu. | „Zwrócona nadawcy” |
 
@@ -65,7 +65,7 @@ W sprawie zwrotu pieniędzy lub nowej wysyłki skontaktuj się ze sklepem: to on
 
 **Stoi na `Pickup Employee Is Out To P/U Shipment`.** Blue Dart nie odebrał jeszcze przesyłki od nadawcy. Zapytaj sklep, kiedy ją przekaże.
 
-**`Delivery Delayed` lub `Delay Caused Beyond Control`.** Peek wyświetla „Zgłoszono problem”. Jeśli potem nic się nie zmienia, skontaktuj się ze sklepem.
+**`Delivery Delayed` lub `Delay Caused Beyond Control`.** Peek wyświetla „Wymaga uwagi”. Jeśli potem nic się nie zmienia, skontaktuj się ze sklepem.
 
 **Dni bez aktualizacji.** Gdy przesyłka w drodze nie ma nowego skanu od czterech dni, Peek oznacza ją komunikatem z dniem tego skanu: „Brak aktualizacji od pon 12 paź”. Zobacz [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating).
 

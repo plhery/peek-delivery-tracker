@@ -37,7 +37,7 @@ Il tracciamento di Emirates Post riporta data, ora e quasi sempre il luogo di og
 | `Item presented to export Customs/Security` | Ai controlli doganali o di sicurezza in esportazione prima della partenza. | «In dogana» |
 | `Item returned from export Customs/Security` | Sdoganato: di nuovo in viaggio. | «In transito» |
 | `Item presented to import Customs` | In dogana nel paese di destinazione. | «In dogana» |
-| `Import terminated` | Il paese di destinazione ha interrotto l’importazione. Possono comunque seguire altri eventi. | «Problema segnalato» |
+| `Import terminated` | Il paese di destinazione ha interrotto l’importazione. Possono comunque seguire altri eventi. | «Da controllare» |
 | `Item held at delivery depot` | Presso il deposito di consegna nel paese di destinazione. Non indica ancora che puoi ritirarlo. | «In transito» |
 | `Ready for collection by customer` | Pronto per il ritiro. | «Pronto per il ritiro» |
 | `Out for delivery` | In consegna. | «In consegna» |
@@ -95,7 +95,7 @@ Emirates Post ha i dati della spedizione, ma il pacco non è ancora stato conseg
 
 ### Cosa significa «Import terminated» su Emirates Post?
 
-Il paese di destinazione ha interrotto l’importazione dell’invio. Peek lo mostra come «Problema segnalato». Possono comunque seguire altri passaggi: continua a controllare e chiedi al mittente o al negozio cosa è successo.
+Il paese di destinazione ha interrotto l’importazione dell’invio. Peek lo mostra come «Da controllare». Possono comunque seguire altri passaggi: continua a controllare e chiedi al mittente o al negozio cosa è successo.
 
 ### Posso tracciare un pacco Emirates Post con la posta del mio paese?
 

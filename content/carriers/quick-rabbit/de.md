@@ -35,14 +35,14 @@ Die Trackingseite von Quick Rabbit öffnet auf Spanisch (Englisch und Chinesisch
 | `Entrega Citibox Iniciada` | `Citibox Delivery Initiated`: In Zustellung | Der Kurier bringt das Paket zu einem Citibox-Paketkasten. |
 | `Depositado en Citibox` | `Deposited in Citibox`: Abholbereit | Das Paket liegt im Fach und wartet auf dich. |
 | `Retirado de Citibox` | `Retrieved from Citibox`: Zugestellt | Du hast es herausgenommen. |
-| `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Problem gemeldet | Die Lagerzeit im Paketkasten ist abgelaufen. |
+| `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Handlungsbedarf | Die Lagerzeit im Paketkasten ist abgelaufen. |
 | `En Camino a Punto de Recogida`, dann `En Punto de Recogida` oder `Listo para Recoger` | `En Route to Pickup Store` (Unterwegs), dann `At Pickup Store` oder `Ready for Pickup`: Abholbereit | Auf dem Weg zu einer Abholstelle, anschließend dort zur Abholung bereit. |
 | `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Recipient Absent`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Zustellversuch | Niemand war da, oder dem Fahrer fehlte die Zeit beziehungsweise er kam außerhalb der Lieferzeiten. |
 | `Dirección Incorrecta`, `Dirección Incompleta`, `Destinatario Desconocido` | `Incorrect Address`, `Incomplete Address`, `Unknown Recipient`: Zustellversuch | Der Kurier konnte an dieser Adresse nicht zustellen: korrigiere sie (siehe unten). |
 | `Entrega Rechazada` | `Delivery Rejected`: Zustellversuch | Die Annahme wurde an der Tür verweigert. |
-| `Potencialmente perdido` | `Under investigation`: Problem gemeldet | Quick Rabbit prüft, wo das Paket ist. Es kann weiterhin unterwegs sein. |
-| `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Problem gemeldet | Verloren oder nicht am erwarteten Ort auffindbar. |
-| `Incidencia logística` | `Logistics incident`: Problem gemeldet | Ein Lieferproblem. Der Hinweis von Quick Rabbit lautet „Puede solicitar el reembolso“ (du kannst eine Erstattung anfragen), während das Team den Fall prüft. |
+| `Potencialmente perdido` | `Under investigation`: Handlungsbedarf | Quick Rabbit prüft, wo das Paket ist. Es kann weiterhin unterwegs sein. |
+| `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Handlungsbedarf | Verloren oder nicht am erwarteten Ort auffindbar. |
+| `Incidencia logística` | `Logistics incident`: Handlungsbedarf | Ein Lieferproblem. Der Hinweis von Quick Rabbit lautet „Puede solicitar el reembolso“ (du kannst eine Erstattung anfragen), während das Team den Fall prüft. |
 | `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`, `Returned to Sender`: Zurück an Absender | Auf dem Rückweg zum Shop, etwa nach den regulären Versuchen, und schließlich dort wieder eingetroffen. |
 
 Einige Zeilen vermerken lediglich einen Vorgang: `Cliente Solicitó Cambio de Dirección` (du hast eine Adressänderung angefragt), `No Se Pudo Contactar al Cliente` (Quick Rabbit konnte dich nicht erreichen), `Almacén - Esperando Gestión de Cliente` (im Lager zurückgehalten, bis der Kundenservice einen Vorfall klärt). `Primer Intento de Entrega desde Almacén` besagt nur, dass ein Versuch eingeplant wurde, nicht wie er ausging. Peek listet diese Einträge auf, ohne den Status des Pakets zu ändern.

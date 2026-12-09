@@ -40,11 +40,11 @@ Speedaf registra le scansioni in inglese, altrimenti in cinese e talvolta anche 
 | `Loaded at`, `Departed for`, `Arrive at Distribution`, `Arrived at Site` | In transito | In movimento tra gli hub di Speedaf e la filiale che effettua la consegna. |
 | `scanned for delivery` | In consegna | Un corriere lo ha preso in carico per il giro di consegna. |
 | `Issue Parcel Reason【Rescheduled delivery】` | Tentativo di consegna | Consegna spostata al giorno indicato tra parentesi subito dopo. |
-| `Issue Parcel Reason【Receiver Rejected Parcel】` | Problema segnalato | Il pacco è stato rifiutato alla consegna. |
+| `Issue Parcel Reason【Receiver Rejected Parcel】` | Da controllare | Il pacco è stato rifiutato alla consegna. |
 | `Issue Parcel Reason【Delayed payment of tax by customer】` | In dogana | Il corriere è rientrato perché i dazi non erano ancora stati pagati. |
 | `Please come to collect with the Pick-Up Code` | Pronto per il ritiro | Ti aspetta nella sede Speedaf indicata prima, da ritirare con il codice di ritiro. |
 | `Parcel delivered 【Collected】`, `【Parcel delivered】` | Consegnato | Consegnato o ritirato; la riga può riportare il punto di ritiro. |
-| `Transported to the warehouse，【Return Overdue】` | Problema segnalato | Sta rientrando verso il magazzino di Speedaf. |
+| `Transported to the warehouse，【Return Overdue】` | Da controllare | Sta rientrando verso il magazzino di Speedaf. |
 | `Warehouse received` | Restituito al mittente | Il reso è rientrato nel magazzino di Speedaf. |
 
 Un semplice `In Transit` può nascondere una giacenza interna: il codice associato indica un pacco trattenuto per verifica d'inventario. `Products not for personal use` e `Clearance Exception` segnalano una richiesta di chiarimenti o un blocco in dogana; `Long Time Tax No Paid,Email To Sender` indica che i dazi sono rimasti insoluti a lungo e Speedaf sta scrivendo al mittente. In cinese compaiono soprattutto `进行处理，订单已操作入库` («Preso in carico»), `清关中` («In dogana»), `已做派件扫描` («In consegna») e `包裹【已签收】` («Consegnato»).

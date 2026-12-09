@@ -40,11 +40,11 @@ Speedaf écrit ses scans en anglais, sinon en chinois, parfois dans la langue de
 | `Loaded at`, `Departed for`, `Arrive at Distribution`, `Arrived at Site` | En transit | Entre les centres de Speedaf et le site qui te livre. |
 | `scanned for delivery` | En livraison | Un livreur l'a pris pour sa tournée. |
 | `Issue Parcel Reason【Rescheduled delivery】` | Tentative de livraison | Livraison reportée au jour indiqué entre crochets juste après. |
-| `Issue Parcel Reason【Receiver Rejected Parcel】` | Problème signalé | Colis refusé. |
+| `Issue Parcel Reason【Receiver Rejected Parcel】` | À vérifier | Colis refusé. |
 | `Issue Parcel Reason【Delayed payment of tax by customer】` | À la douane | Le livreur est revenu : les droits n'étaient pas payés. |
 | `Please come to collect with the Pick-Up Code` | Prêt à être retiré | Il t'attend au site Speedaf nommé juste avant, à retirer avec ton code. |
 | `Parcel delivered 【Collected】`, `【Parcel delivered】` | Livré | Livré ou retiré. La ligne peut nommer le site de retrait. |
-| `Transported to the warehouse，【Return Overdue】` | Problème signalé | Il repart vers l'entrepôt de Speedaf. |
+| `Transported to the warehouse，【Return Overdue】` | À vérifier | Il repart vers l'entrepôt de Speedaf. |
 | `Warehouse received` | Retourné à l’expéditeur | Le colis renvoyé est revenu à l'entrepôt de Speedaf. |
 
 Un `In Transit` seul peut cacher un blocage : son code désigne un colis retenu pour un inventaire. `Products not for personal use` et `Clearance Exception` signalent une question ou un problème à la douane ; `Long Time Tax No Paid,Email To Sender`, que les droits attendent depuis longtemps et que Speedaf écrit à l'expéditeur. En chinois, Speedaf écrit notamment `进行处理，订单已操作入库` (Pris en charge), `清关中` (À la douane), `已做派件扫描` (En livraison) et `包裹【已签收】` (Livré).

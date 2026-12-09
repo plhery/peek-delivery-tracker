@@ -44,7 +44,7 @@ Sur `ecmsglobal.com`, le traceur demande d'abord de valider un contrôle visuel 
 | `Shipment completed customs clearance process.` | Le dédouanement d'importation est terminé ; le colis repart. | « En transit » |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Arrivée au centre de destination, pesée et préparation pour le transporteur local. | « En transit » |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS remet le colis au transporteur local chargé de la livraison finale, dont le numéro peut apparaître dès cette étape. | « En transit » |
-| `Return to origin` | Incident signalé au centre de destination, qui ne signifie pas toujours un renvoi effectif : dans un historique connu du code de Peek, le transporteur local a pris le colis le lendemain et la livraison s'est poursuivie. | « Problème signalé » |
+| `Return to origin` | Incident signalé au centre de destination, qui ne signifie pas toujours un renvoi effectif : dans un historique connu du code de Peek, le transporteur local a pris le colis le lendemain et la livraison s'est poursuivie. | « À vérifier » |
 | `Local carrier has accepted package for final delivery` | Le transporteur local a pris le colis en charge. | « En transit » |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Acheminement dans le réseau du transporteur local tel que relayé par ECMS (la seconde ligne peut réapparaître sur plusieurs jours). | « En transit » |
 | `Shipment is out for delivery.` | Colis en tournée de livraison. | « En livraison » |

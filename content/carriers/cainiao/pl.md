@@ -43,7 +43,7 @@ Stronę global.cainiao.com przełączysz na polski przyciskiem języka w prawym 
 
 `Carrier update` to komunikat Cainiao: paczka jest w drodze. `Accepted for transportation by postal service` znaczy, że po przekazaniu przejął ją partner pocztowy, a nie że to pierwszy skan; `Delivery Carrier Accepted`, że ma ją przewoźnik na miejscu. Linie w rodzaju `Arrived in transit country/region` mówią, że paczka jedzie przez kraj trzeci. Już przy statusie `Leaving Origin` (paczka opuściła kraj nadania) pomoc Cainiao pisze, żeby się nie martwić, jeśli nie jedzie prosto do kraju docelowego. `Processing delay at sorting center` to opóźnienie, nie błąd.
 
-Linia o punkcie odbioru znaczy, że paczkę pokwitował punkt, nie ty: `Package delivered` pojawia się dopiero, gdy ją odbierzesz. `Delivery failed` zamyka doręczenie jako nieudane po wszystkich próbach. `Shipment cancelled` znaczy, że zlecenie odbioru paczki u sprzedawcy zamknięto, zanim ktokolwiek ją odebrał: przesyłka jest anulowana i nie zostanie doręczona, a Peek pokazuje „Zgłoszono problem”. Etapy, przez które przechodzi każda paczka, opisuje poradnik [statusy przesyłek krok po kroku](guide:tracking-statuses).
+Linia o punkcie odbioru znaczy, że paczkę pokwitował punkt, nie ty: `Package delivered` pojawia się dopiero, gdy ją odbierzesz. `Delivery failed` zamyka doręczenie jako nieudane po wszystkich próbach. `Shipment cancelled` znaczy, że zlecenie odbioru paczki u sprzedawcy zamknięto, zanim ktokolwiek ją odebrał: przesyłka jest anulowana i nie zostanie doręczona, a Peek pokazuje „Wymaga uwagi”. Etapy, przez które przechodzi każda paczka, opisuje poradnik [statusy przesyłek krok po kroku](guide:tracking-statuses).
 
 ## Paczka Cainiao w Polsce: doręczenie, punkty i automaty
 

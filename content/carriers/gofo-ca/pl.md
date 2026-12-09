@@ -33,7 +33,7 @@ GOFO Canada używa tych samych kodów skanów co GOFO US, a Peek przypisuje je w
 | `Out for Delivery` | W doręczeniu | U kuriera w doręczeniu. |
 | `Delivered` | Dostarczona | Doręczona. |
 
-Ponieważ kody są wspólne, komunikaty znane z przesyłek w USA wyświetlają się tak samo w Kanadzie. `Delivery Exception, Business Closed` oznacza nieudaną próbę i pojawia się jako „Próba doręczenia” (powód po przecinku bywa różny). `Label Cancelled` oznacza anulowaną etykietę — pod tym numerem żadna paczka nie przyjdzie; Peek wyświetla „Zgłoszono problem”.
+Ponieważ kody są wspólne, komunikaty znane z przesyłek w USA wyświetlają się tak samo w Kanadzie. `Delivery Exception, Business Closed` oznacza nieudaną próbę i pojawia się jako „Próba doręczenia” (powód po przecinku bywa różny). `Label Cancelled` oznacza anulowaną etykietę — pod tym numerem żadna paczka nie przyjdzie; Peek wyświetla „Wymaga uwagi”.
 
 GOFO dodaje do części skanów telefon i e-mail działu wsparcia; Peek usuwa tę linię, tak jak robi to strona GOFO. Skan doręczenia wyświetla się tak, jak zapisuje go GOFO: `Delivered` wraz z dopiskami po przecinku.
 

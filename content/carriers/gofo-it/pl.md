@@ -38,9 +38,9 @@ Peek odczytuje włoskie śledzenie GOFO, więc skany pojawiają się w oryginaln
 | `Il pacco è stato restituito al centro di smistamento` | Wróciła do sortowni GOFO po nieudanej próbie doręczenia. |
 | `Consegnato` | Dostarczona. |
 
-Dwa komunikaty często mylą odbiorców. Dopóki po pierwszym wpisie nie pojawi się kolejny skan, GOFO nie ma jeszcze paczki i Peek pokazuje „Zarejestrowana”. Z kolei `Il pacco è stato restituito al centro di smistamento` nie oznacza zwrotu do sklepu: paczka wróciła do sortowni GOFO i Peek pokazuje „Zgłoszono problem”. Doręczenie wyświetla się jako samo `Consegnato` w każdym języku: własny opis GOFO może zawierać dodatkowe dane o odbiorcy, które Peek pomija.
+Dwa komunikaty często mylą odbiorców. Dopóki po pierwszym wpisie nie pojawi się kolejny skan, GOFO nie ma jeszcze paczki i Peek pokazuje „Zarejestrowana”. Z kolei `Il pacco è stato restituito al centro di smistamento` nie oznacza zwrotu do sklepu: paczka wróciła do sortowni GOFO i Peek pokazuje „Wymaga uwagi”. Doręczenie wyświetla się jako samo `Consegnato` w każdym języku: własny opis GOFO może zawierać dodatkowe dane o odbiorcy, które Peek pomija.
 
-Śledzenie GOFO przypisuje też paczki do ogólnych kategorii. `Avviso` to problem oznaczony przez GOFO, który Peek wyświetla jako „Zgłoszono problem”; samo w sobie nie oznacza próby doręczenia. `Restituito` to przesyłka wracająca do nadawcy („Zwrócona nadawcy”).
+Śledzenie GOFO przypisuje też paczki do ogólnych kategorii. `Avviso` to problem oznaczony przez GOFO, który Peek wyświetla jako „Wymaga uwagi”; samo w sobie nie oznacza próby doręczenia. `Restituito` to przesyłka wracająca do nadawcy („Zwrócona nadawcy”).
 
 Jeśli [YunExpress](carrier:yunexpress) przekazał paczkę do GOFO Italy, śledzenie YunExpress może pokazywać skany GOFO po angielsku: `Preparing for delivery` w magazynie przed wyjazdem oraz `Package departed from sorting center` obok włoskiego `Il pacco ha lasciato il centro di smistamento`.
 

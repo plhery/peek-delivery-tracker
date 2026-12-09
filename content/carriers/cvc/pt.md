@@ -35,7 +35,7 @@ O Peek lê diretamente a página de seguimento da CVC em my.e-cvc.bg/track e apr
 | `Приета за разнос` | Em distribuição | A encomenda saiu hoje para entrega. |
 | `Доставена`, `Доставена на …` | Entregue | A encomenda foi entregue. |
 
-Quando o seguimento da CVC não encontra o número, responde `Пратката не е открита!` (envio não encontrado). Se o seguimento próprio da CVC não responder, o Peek pode também consultar serviços de seguimento como ParcelsApp, Ship24 e 17TRACK, apresentando o histórico do primeiro que tiver a encomenda nas etapas habituais do Peek («Pronta para levantamento», «Tentativa de entrega», «Devolvida ao remetente», «Problema reportado»).
+Quando o seguimento da CVC não encontra o número, responde `Пратката не е открита!` (envio não encontrado). Se o seguimento próprio da CVC não responder, o Peek pode também consultar serviços de seguimento como ParcelsApp, Ship24 e 17TRACK, apresentando o histórico do primeiro que tiver a encomenda nas etapas habituais do Peek («Pronta para levantamento», «Tentativa de entrega», «Devolvida ao remetente», «Precisa de atenção»).
 
 Antes de existir qualquer registo, o Peek mostra «A procurar atualizações» enquanto consulta e depois «À espera de CVC». Se duas verificações seguidas falharem, mantém «À espera de CVC» e a página indica: «Ainda não foi possível contactar CVC. O Peek continua a tentar.» Mais em [estados de seguimento explicados](guide:tracking-statuses).
 

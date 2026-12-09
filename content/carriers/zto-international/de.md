@@ -35,7 +35,7 @@ Jeder Scan hat eine chinesische und meistens auch eine englische Zeile, die Peek
 | `The parcel has been scanned` | In Zustellung | Ein ZTO-Kurier ist damit auf Tour. |
 | `Dispatch Signed for` | Zugestellt | Zugestellt. |
 
-Bei Paketen nach Europa übernimmt ZTOs Tracker einige Scans des lokalen Zustellers: `Express shipment / transshipment` („Unterwegs“: weitergeleitet), `clearance completed, customs` („Unterwegs“: Zoll im Zielland abgeschlossen) und `Parcel with exceptions` („Problem gemeldet“: ein nicht näher benanntes Problem nach der Zustelltour).
+Bei Paketen nach Europa übernimmt ZTOs Tracker einige Scans des lokalen Zustellers: `Express shipment / transshipment` („Unterwegs“: weitergeleitet), `clearance completed, customs` („Unterwegs“: Zoll im Zielland abgeschlossen) und `Parcel with exceptions` („Handlungsbedarf“: ein nicht näher benanntes Problem nach der Zustelltour).
 
 **Pakete nach China:**
 

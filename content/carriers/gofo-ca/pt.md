@@ -33,7 +33,7 @@ A GOFO Canada partilha os códigos de registo da GOFO US e o Peek lê-os com o m
 | `Out for Delivery` | Em distribuição | Com o estafeta. |
 | `Delivered` | Entregue | Entregue. |
 
-Por os códigos serem partilhados, linhas vistas em envios dos EUA aparecem da mesma forma no Canadá. `Delivery Exception, Business Closed` sinaliza uma tentativa falhada, exibida como «Tentativa de entrega» (o motivo após a vírgula varia). `Label Cancelled` indica que a etiqueta foi anulada e nenhuma encomenda circula com esse número; o Peek mostra «Problema reportado».
+Por os códigos serem partilhados, linhas vistas em envios dos EUA aparecem da mesma forma no Canadá. `Delivery Exception, Business Closed` sinaliza uma tentativa falhada, exibida como «Tentativa de entrega» (o motivo após a vírgula varia). `Label Cancelled` indica que a etiqueta foi anulada e nenhuma encomenda circula com esse número; o Peek mostra «Precisa de atenção».
 
 A GOFO acrescenta por vezes o telefone e e-mail de apoio a alguns registos; o Peek remove essa linha tal como a página da GOFO. Um registo de entrega aparece tal como a GOFO o escreve: `Delivered`, com o que a GOFO adiciona após a vírgula.
 

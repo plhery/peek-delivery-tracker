@@ -43,7 +43,7 @@ USPS rédige son suivi en anglais. Ces libellés, expliqués dans l’aide d’U
 | `No Access to Delivery Location` | Accès impossible à la boîte ou à la porte ; USPS retente le prochain jour ouvré. | « Tentative de livraison » |
 | `Notice Left (No Authorized Recipient Available)` | Signature requise en ton absence : avis PS Form 3849 laissé, sans second passage automatique. | « Tentative de livraison » |
 | `Available for Pickup` | À retirer au bureau de poste dès le prochain jour ouvré. | « Prêt à être retiré » |
-| `Alert` | Retard lié à la météo ou à un autre incident. | « Problème signalé » |
+| `Alert` | Retard lié à la météo ou à un autre incident. | « À vérifier » |
 
 Avec `Available for Pickup`, aucune nouvelle livraison ne se réserve selon USPS : retrait au guichet avec pièce d’identité avec photo. `Notice Left (No Secure Location Available)` indique l’absence d’endroit sûr et le retour au bureau, sans second passage automatique. `Insufficient Address` et `No Such Number` signifient un retour à l’expéditeur, qui doit réexpédier à ses frais (« Tentative de livraison » dans Peek). À l’international, `Attempted Delivery Abroad` signale un échec de remise par la poste locale (« Tentative de livraison »), `Held at Delivery Depot/Delivery Office` un dépôt au bureau local affiché quelques minutes après l’arrivée (« Prêt à être retiré »), et `Payment of charges - Item being held, addressee being notified` une retenue jusqu’au règlement des frais d’importation par le destinataire averti (« À la douane »).
 

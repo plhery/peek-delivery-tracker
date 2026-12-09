@@ -40,7 +40,7 @@ O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou a
 | `FOR DELIVERY` | O estafeta saiu para distribuição com a encomenda. | «Em distribuição» |
 | `NOTICE OF ATTEMPTED DELIVERY` | Ninguém presente; o estafeta deixou aviso. | «Tentativa de entrega» |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Não entregue: destinatário desconhecido ou morada incompleta. | «Tentativa de entrega» |
-| `TURMOIL` | Uma manifestação pública atrasa o transporte. | «Problema reportado» |
+| `TURMOIL` | Uma manifestação pública atrasa o transporte. | «Precisa de atenção» |
 | `PATRONAL HOLIDAY` | Feriado do padroeiro no destino: o volume aguarda o dia antes da filial de entrega, sem tentativa. | «Em trânsito» |
 | `ARRIVED AT BRT-fermopoint` | Pronta para levantamento num ponto *BRT-fermopoint*. | «Pronta para levantamento» |
 | `COLLECTED AT BRT-fermopoint` | Levantada por ti no *BRT-fermopoint*. | «Entregue» |

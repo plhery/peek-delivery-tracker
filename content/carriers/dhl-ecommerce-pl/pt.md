@@ -43,7 +43,7 @@ O Peek pede o estado atual ao Mój DHL em polaco se usar o Peek em polaco, e em 
 
 Quando a DHL apresenta o histórico de registos, cada etapa surge em polaco ou inglês: `Przesyłka została nadana przez nadawcę w oddziale DHL.` (`The shipment has been dropped off at depot by the sender.`) na entrega pelo remetente, `Przesyłka w transporcie do oddziału doręczającego.` (`The shipment is in transit to the delivery depot.`) em trânsito, `Przesyłka przekazana kurierowi do doręczenia` (`With delivery courier`) no dia de entrega e `Przesyłka doręczona do Odbiorcy.` (`Delivered to customer.`) no final. Uma encomenda dirigida a um ponto DHL POP ou cacifo DHL BOX recebe `Delivery in the way to the DHL Point` e depois `Shipment is waiting in …` com morada e horário do ponto, surgindo no Peek como «Pronta para levantamento».
 
-Numa encomenda retirada, eliminada ou dada como perdida já não há entrega a aguardar: o Peek assinala-a como «Problema reportado». Contacte primeiro a loja e consulte depois a secção de reclamações abaixo.
+Numa encomenda retirada, eliminada ou dada como perdida já não há entrega a aguardar: o Peek assinala-a como «Precisa de atenção». Contacte primeiro a loja e consulte depois a secção de reclamações abaixo.
 
 ## Pontos DHL POP, cacifos DHL BOX e alteração de entrega
 

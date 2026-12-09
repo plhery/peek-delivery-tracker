@@ -44,8 +44,8 @@ Der Tracker von GlobalPost listet die Scans absteigend unter Tagesüberschriften
 | `Cleared Customs` | Vom Zoll freigegeben; der Weitertransport läuft. | „Unterwegs“ |
 | `Out for Delivery` | Heute auf der Zustelltour. | „In Zustellung“ |
 | `Attempted Delivery` | Zustellversuch fehlgeschlagen; niemand konnte annehmen. | „Zustellversuch“ |
-| `Exception, No Action Required` | Störung bei der Zustellung im Zielland, bei der du nichts unternehmen musst. | „Problem gemeldet“ |
-| `Delayed, No Action Required` | Verzögerung ohne Handlungsbedarf auf deiner Seite. | „Problem gemeldet“ |
+| `Exception, No Action Required` | Störung bei der Zustellung im Zielland, bei der du nichts unternehmen musst. | „Handlungsbedarf“ |
+| `Delayed, No Action Required` | Verzögerung ohne Handlungsbedarf auf deiner Seite. | „Handlungsbedarf“ |
 | `Delivered` | Zugestellt (oder zurück beim Absender – siehe unten). | „Zugestellt“ |
 
 Eine Zeile kann mit dem Hinweis von GlobalPost enden, dass Tracking-Updates Zeit brauchen können: Peek wertet den Statuswortlaut davor aus und behält den ganzen Text; ein nachträglicher Registrierungseintrag stuft ein bereits bewegtes Paket nicht zurück. Andere Texte liest Peek nach seinen allgemeinen Wortlaut-Regeln.

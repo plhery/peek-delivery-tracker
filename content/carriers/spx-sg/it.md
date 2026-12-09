@@ -42,7 +42,7 @@ Il tracker SPX, letto da Peek, scrive ogni riga in inglese. Ecco le diciture ric
 | `[SPX Express] Parcel is out for delivery` | È in consegna. | «In consegna» |
 | `Parcel has been delivered` | Consegnato. | «Consegnato» |
 
-**Altri passaggi.** Il codice di Peek riconosce altri stati SPX: ritiro presso il venditore o deposito in punto di consegna («Preso in carico»), consegna fallita («Tentativo di consegna») e reso al venditore («Restituito al mittente», oppure «Problema segnalato» se il reso si blocca). Di più in [significato degli stati di tracciamento](guide:tracking-statuses).
+**Altri passaggi.** Il codice di Peek riconosce altri stati SPX: ritiro presso il venditore o deposito in punto di consegna («Preso in carico»), consegna fallita («Tentativo di consegna») e reso al venditore («Restituito al mittente», oppure «Da controllare» se il reso si blocca). Di più in [significato degli stati di tracciamento](guide:tracking-statuses).
 
 ## Consegna SPX Express a Singapore
 

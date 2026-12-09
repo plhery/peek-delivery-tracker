@@ -44,7 +44,7 @@ Na stronie `ecmsglobal.com` tracker najpierw prosi o przejście zabezpieczenia o
 | `Shipment completed customs clearance process.` | Odprawa celna importowa zakończona; paczka rusza dalej. | „W transporcie” |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Paczka jest w sortowni docelowej, została zważona i czeka na wydanie lokalnemu kurierowi. | „W transporcie” |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS przekazuje paczkę lokalnemu przewoźnikowi do doręczenia końcowego; od tego momentu może być widoczny jego własny numer. | „W transporcie” |
-| `Return to origin` | Zgłoszenie problemu w sortowni docelowej, które nie zawsze oznacza faktyczny zwrot: w historii zapisanej w kodzie Peek lokalny przewoźnik przejął paczkę następnego dnia i normalnie ją doręczył. | „Zgłoszono problem” |
+| `Return to origin` | Zgłoszenie problemu w sortowni docelowej, które nie zawsze oznacza faktyczny zwrot: w historii zapisanej w kodzie Peek lokalny przewoźnik przejął paczkę następnego dnia i normalnie ją doręczył. | „Wymaga uwagi” |
 | `Local carrier has accepted package for final delivery` | Lokalny przewoźnik przyjął paczkę do doręczenia. | „W transporcie” |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Przemieszczanie w sieci lokalnego przewoźnika przekazywane przez ECMS (drugi komunikat może powtarzać się w kolejnych dniach). | „W transporcie” |
 | `Shipment is out for delivery.` | Kurier wyjechał z paczką do doręczenia. | „W doręczeniu” |

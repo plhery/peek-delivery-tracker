@@ -35,7 +35,7 @@ Każdy skan ma wiersz po chińsku i zazwyczaj wersję angielską, którą wyświ
 | `The parcel has been scanned` | W doręczeniu | Kurier ZTO ma ją w trasie. |
 | `Dispatch Signed for` | Dostarczona | Doręczona. |
 
-W przesyłkach do Europy śledzenie ZTO kopiuje część skanów lokalnego przewoźnika: `Express shipment / transshipment` („W transporcie”: przekazana dalej), `clearance completed, customs` („W transporcie”: zakończona odprawa celna w twoim kraju) oraz `Parcel with exceptions` („Zgłoszono problem”: problem po trasie doręczenia, nienazwany w wierszu).
+W przesyłkach do Europy śledzenie ZTO kopiuje część skanów lokalnego przewoźnika: `Express shipment / transshipment` („W transporcie”: przekazana dalej), `clearance completed, customs` („W transporcie”: zakończona odprawa celna w twoim kraju) oraz `Parcel with exceptions` („Wymaga uwagi”: problem po trasie doręczenia, nienazwany w wierszu).
 
 **Przesyłki do Chin:**
 

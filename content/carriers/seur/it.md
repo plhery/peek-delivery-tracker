@@ -47,7 +47,7 @@ Il portale SEUR è in spagnolo e inglese, ma gli eventi arrivano in maiuscolo sp
 | `EL ENVÍO ESTÁ EN REPARTO.` | In consegna oggi (`INTERNACIONAL` per spedizioni estere). |
 | `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Assente o chiuso; puoi riprogrammare la consegna. |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Indirizzo errato (o `INCOMPLETA O ERRÓNEA`): Peek mostra «Tentativo di consegna». |
-| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Non è più l’indirizzo attuale del destinatario: Peek indica «Problema segnalato». |
+| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Non è più l’indirizzo attuale del destinatario: Peek indica «Da controllare». |
 | `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO` | Il punto Pickup richiesto non ha potuto accogliere il collo. |
 | `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.` | Pronto per il ritiro nel punto SEUR Pickup. |
 | `EL ENVÍO ESTÁ ENTREGADO.` | Consegnato (`ENTREGADO A UN VECINO.` se lasciato a un vicino). |

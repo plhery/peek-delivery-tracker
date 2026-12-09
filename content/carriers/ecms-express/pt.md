@@ -44,7 +44,7 @@ Em `ecmsglobal.com`, o localizador pede primeiro para passar uma verificação v
 | `Shipment completed customs clearance process.` | O desalfandegamento de importação terminou e a encomenda segue caminho. | «Em trânsito» |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Nas instalações no país de destino, onde é pesada e aguarda a transportadora local. | «Em trânsito» |
 | `Shipment is tendering to third party carrier for final delivery.` | A ECMS está a entregar a encomenda à transportadora local responsável pela distribuição final; o número próprio dela pode surgir a partir daqui. | «Em trânsito» |
-| `Return to origin` | Problema registado nas instalações de destino, que nem sempre representa uma devolução efetiva: num histórico presente no código do Peek, a transportadora local aceitou o pacote no dia seguinte e concluiu a entrega. | «Problema reportado» |
+| `Return to origin` | Problema registado nas instalações de destino, que nem sempre representa uma devolução efetiva: num histórico presente no código do Peek, a transportadora local aceitou o pacote no dia seguinte e concluiu a entrega. | «Precisa de atenção» |
 | `Local carrier has accepted package for final delivery` | A transportadora local recebeu a encomenda. | «Em trânsito» |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Circulação na rede da transportadora local retransmitida pela ECMS (a segunda frase pode repetir-se em dias seguintes). | «Em trânsito» |
 | `Shipment is out for delivery.` | Saiu para distribuição. | «Em distribuição» |

@@ -43,9 +43,9 @@ La pagina di tracciamento di SpeedX è solo in inglese. Questi sono i passaggi a
 | `Delivered` | Consegnato. La pagina di SpeedX indica anche dove è stato lasciato (ad esempio locale posta) e allega una foto. | «Consegnato» |
 | `Delivered to PUDO` / `Waiting for collection from Parcelshop` | Dopo il giro il pacco è stato lasciato in un negozio convenzionato (*parcelshop*) in attesa del tuo ritiro. | «Pronto per il ritiro» |
 | `Self picked up from Parcelshop` | Il pacco è stato ritirato al *parcelshop*. | «Consegnato» |
-| `Parcel Void` | SpeedX ha segnalato un'anomalia sulla spedizione. Contatta il negozio. | «Problema segnalato» |
-| `Exception- Parcel not found at the sort facility` | Pacco non rintracciato nel centro di smistamento. Rivolgiti al venditore. | «Problema segnalato» |
-| `Parcel Disposal` | SpeedX ha registrato un problema senza specificarne la causa. Chiedi al negozio come procedere. | «Problema segnalato» |
+| `Parcel Void` | SpeedX ha segnalato un'anomalia sulla spedizione. Contatta il negozio. | «Da controllare» |
+| `Exception- Parcel not found at the sort facility` | Pacco non rintracciato nel centro di smistamento. Rivolgiti al venditore. | «Da controllare» |
+| `Parcel Disposal` | SpeedX ha registrato un problema senza specificarne la causa. Chiedi al negozio come procedere. | «Da controllare» |
 
 Finché compare soltanto `Shipping Label Created` (o un ritiro non riuscito presso il mittente come `Pickup Failure:Closed Business Hours`), SpeedX non ha ancora ricevuto la merce, che resta presso il negozio o il suo magazzino.
 

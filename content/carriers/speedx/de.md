@@ -43,9 +43,9 @@ Die Trackingseite von SpeedX ist ausschließlich auf Englisch verfügbar. Typisc
 | `Delivered` | Zugestellt. Auf der Website von SpeedX stehen zusätzlich Ablageort (etwa Postraum) und ein Zustellfoto. | „Zugestellt“ |
 | `Delivered to PUDO` / `Waiting for collection from Parcelshop` | Nach der Tour wurde das Paket in einem Partner-Paketshop (*parcelshop*) zur Abholung hinterlegt. | „Abholbereit“ |
 | `Self picked up from Parcelshop` | Das Paket wurde im *parcelshop* abgeholt. | „Zugestellt“ |
-| `Parcel Void` | SpeedX hat ein Problem mit der Sendung vermerkt. Wende dich an den Shop. | „Problem gemeldet“ |
-| `Exception- Parcel not found at the sort facility` | Paket im Sortierzentrum nicht auffindbar. Kontaktiere den Händler. | „Problem gemeldet“ |
-| `Parcel Disposal` | SpeedX hat eine Störung ohne nähere Begründung gebucht. Kläre das weitere Vorgehen mit dem Shop. | „Problem gemeldet“ |
+| `Parcel Void` | SpeedX hat ein Problem mit der Sendung vermerkt. Wende dich an den Shop. | „Handlungsbedarf“ |
+| `Exception- Parcel not found at the sort facility` | Paket im Sortierzentrum nicht auffindbar. Kontaktiere den Händler. | „Handlungsbedarf“ |
+| `Parcel Disposal` | SpeedX hat eine Störung ohne nähere Begründung gebucht. Kläre das weitere Vorgehen mit dem Shop. | „Handlungsbedarf“ |
 
 Solange lediglich `Shipping Label Created` (oder eine gescheiterte Abholung beim Versender wie `Pickup Failure:Closed Business Hours`) angezeigt wird, befindet sich die Ware noch beim Händler oder dessen Lager.
 

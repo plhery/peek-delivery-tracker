@@ -39,7 +39,7 @@ Każdy skan w śledzeniu STO ma typ po chińsku, godzinę w czasie chińskim (UT
 | `客户签收` | „Dostarczona” | Dostarczona | Ktoś pokwitował odbiór. STO zapisuje to także, gdy pokwituje punkt lub automat. |
 | `签收` | „Dostarczona” | Dostarczona | Pokwitowana. |
 
-Pozostałe typy skanów zachowują w Peek chińskie nazwy STO. Typ wskazujący zwrot (`退回` lub `退件`) wyświetla się jako `Return to the sender started` („Zgłoszono problem”). Późniejsze skany doręczenia dotyczą drogi powrotnej: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` oraz `Returned to the sender`.
+Pozostałe typy skanów zachowują w Peek chińskie nazwy STO. Typ wskazujący zwrot (`退回` lub `退件`) wyświetla się jako `Return to the sender started` („Wymaga uwagi”). Późniejsze skany doręczenia dotyczą drogi powrotnej: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` oraz `Returned to the sender`.
 
 **Wysłana do spedytora?** Wtedy `签收` oznacza, że magazyn spedytora pokwitował odbiór i część STO dobiegła końca. Dalej przesyłkę prowadzi numer spedytora.
 

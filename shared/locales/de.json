@@ -887,7 +887,7 @@
   "stage.accepted": "Beim Paketdienst eingegangen",
   "stage.customs": "Beim Zoll",
   "stage.delivered": "Zugestellt",
-  "stage.exception": "Problem gemeldet",
+  "stage.exception": "Handlungsbedarf",
   "stage.failed_attempt": "Zustellversuch",
   "stage.in_transit": "Unterwegs",
   "stage.out_for_delivery": "In Zustellung",

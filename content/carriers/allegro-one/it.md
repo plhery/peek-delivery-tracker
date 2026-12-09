@@ -44,8 +44,8 @@ Il tracciamento di Allegro fornisce le scansioni in polacco o in inglese. In ita
 | `Notice` | Nessuno in casa; lasciato avviso (*Awizo*). | «Tentativo di consegna» |
 | `Parcel is awaiting pick-up` | Pronto per il ritiro nella One Box o nel One Punkt. | «Pronto per il ritiro» |
 | `Parcel is awaiting pick-up — pick-up deadline is about to expire` | Scadenza di ritiro vicina (`Time for pick-up has been extended` se prorogata). | «Pronto per il ritiro» |
-| `Time for parcel pick-up has expired` | Tempo scaduto; il pacco torna al venditore. | «Problema segnalato» |
-| `Parcel has been returned to the sender` | In rientro al venditore («Problema segnalato» se seguono altre scansioni, altrimenti «Restituito al mittente»). | «Problema segnalato» / «Restituito al mittente» |
+| `Time for parcel pick-up has expired` | Tempo scaduto; il pacco torna al venditore. | «Da controllare» |
+| `Parcel has been returned to the sender` | In rientro al venditore («Da controllare» se seguono altre scansioni, altrimenti «Restituito al mittente»). | «Da controllare» / «Restituito al mittente» |
 | `Parcel has been delivered` | Consegnato o ritirato da te presso One Box o One Punkt. | «Consegnato» |
 
 Non esiste uno stato distinto dopo il prelievo dall'armadietto: compare comunque `Parcel has been delivered`. `Parcel may be delivered with delay` e `Parcel delivery time has been arranged with the recipient` sono semplici avvisi («In transito»), `Parcel has been redirected to a different point` registra il cambio di punto scelto da te, e anche dopo `No parcel` o `Parcel has been lost` possono arrivare nuove scansioni se il pacco riappare.

@@ -35,10 +35,10 @@ Peek liest FedEx' Scans auf Englisch, so wie FedEx sie schreibt, und zeigt darü
 | `Delivery exception`, `Customer not available or business closed` | Zustellversuch | Die Zustellung hat nicht geklappt. |
 | `Ready for pickup` | Abholbereit | Es wartet an einem Abholort auf dich. |
 | `Delivered` | Zugestellt | Es ist zugestellt. |
-| `Shipment exception` | Problem gemeldet | FedEx meldet ein Problem mit der Sendung. |
+| `Shipment exception` | Handlungsbedarf | FedEx meldet ein Problem mit der Sendung. |
 | `Returning to shipper` | Zurück an Absender | Es geht zurück an den Versender. |
 
-Markiert FedEx ein Paket als verspätet, zeigt Peek „Problem gemeldet“, außer solange der letzte Scan `Package received after FedEx cutoff` lautet: Dann kam das Paket nach Annahmeschluss bei FedEx an und geht am nächsten Werktag weiter.
+Markiert FedEx ein Paket als verspätet, zeigt Peek „Handlungsbedarf“, außer solange der letzte Scan `Package received after FedEx cutoff` lautet: Dann kam das Paket nach Annahmeschluss bei FedEx an und geht am nächsten Werktag weiter.
 
 ## FedEx Zustellung verpasst und Abholort
 

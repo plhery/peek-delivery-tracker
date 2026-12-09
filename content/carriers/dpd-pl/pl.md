@@ -36,10 +36,10 @@ Strona śledzenia DPD otwiera się po polsku. Gdy korzystasz z Peek po polsku, P
 | `Parcel dispatched to be collected by pickup point` (tylko po angielsku) | W transporcie | Paczka jedzie do punktu, który ją przechowa. |
 | `Przyjęcie przesyłki do punktu Pickup` (`Parcel collected by pickup point`) | Do odbioru | Punkt przyjął paczkę: możesz ją odebrać. |
 | `The Parcel has been placed in the DPD Pickup Station` (tylko po angielsku) | Do odbioru | Paczka czeka w automacie DPD Pickup. |
-| `Waiting for pickup timeout` (tylko po angielsku) | Zgłoszono problem | Nikt nie odebrał paczki na czas, wraca do nadawcy. |
+| `Waiting for pickup timeout` (tylko po angielsku) | Wymaga uwagi | Nikt nie odebrał paczki na czas, wraca do nadawcy. |
 | `Przesyłka doręczona` (`Parcel delivered`) | Dostarczona | Doręczona. |
 
-W angielskich komunikatach słowo „collected” myli: znaczy, że paczkę wziął kurier albo punkt, nie ty. `Parcel collected by pickup point` to więc dobra wiadomość. `Przesyłka niedoręczona - rezygnacja klienta z przesyłki` (`Parcel not delivered - recipient resigned`) oznacza, że odbiorca odmówił przyjęcia; paczka wraca wtedy do nadawcy, który płaci za zwrot. Przy tym komunikacie Peek pokazuje etap „Zgłoszono problem”. `Zwrot przesyłki` (`Parcel return`) to zwrot pod nowym numerem, z etapem „Zwrócona nadawcy”. `Powiadomienie mail` i `Powiadomienie SMS` (`Mail notification`, `SMS notification`) to wiadomości wysłane do ciebie, nie ruch paczki, więc nie zmieniają etapu. Ogólne etapy opisuje poradnik o [statusach przesyłek](guide:tracking-statuses).
+W angielskich komunikatach słowo „collected” myli: znaczy, że paczkę wziął kurier albo punkt, nie ty. `Parcel collected by pickup point` to więc dobra wiadomość. `Przesyłka niedoręczona - rezygnacja klienta z przesyłki` (`Parcel not delivered - recipient resigned`) oznacza, że odbiorca odmówił przyjęcia; paczka wraca wtedy do nadawcy, który płaci za zwrot. Przy tym komunikacie Peek pokazuje etap „Wymaga uwagi”. `Zwrot przesyłki` (`Parcel return`) to zwrot pod nowym numerem, z etapem „Zwrócona nadawcy”. `Powiadomienie mail` i `Powiadomienie SMS` (`Mail notification`, `SMS notification`) to wiadomości wysłane do ciebie, nie ruch paczki, więc nie zmieniają etapu. Ogólne etapy opisuje poradnik o [statusach przesyłek](guide:tracking-statuses).
 
 ## Dostawa DPD, punkty i automaty DPD Pickup
 

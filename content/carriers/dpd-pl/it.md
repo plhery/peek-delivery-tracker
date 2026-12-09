@@ -36,7 +36,7 @@ Nelle lingue diverse dal polacco, Peek interroga la versione inglese del portale
 | `Parcel dispatched to be collected by pickup point` | In viaggio verso il punto di ritiro o il locker che lo custodirà. |
 | `Parcel collected by pickup point` | Preso in carico dal punto DPD Pickup: puoi andare a ritirarlo («Pronto per il ritiro»). |
 | `The Parcel has been placed in the DPD Pickup Station` | Inserito in un armadietto automatico DPD Pickup («Pronto per il ritiro», come `To be collected personally`). |
-| `Waiting for pickup timeout` | Giacenza scaduta senza ritiro («Problema segnalato»): il pacco torna al mittente. |
+| `Waiting for pickup timeout` | Giacenza scaduta senza ritiro («Da controllare»): il pacco torna al mittente. |
 | `Parcel return` | Rientro al mittente con un nuovo numero collo («Restituito al mittente»). |
 | `Parcel delivered` | Consegnato («Consegnato»). |
 

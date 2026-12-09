@@ -40,11 +40,11 @@ Speedaf schreibt seine Scans auf Englisch, andernfalls auf Chinesisch und teils 
 | `Loaded at`, `Departed for`, `Arrive at Distribution`, `Arrived at Site` | Unterwegs | Weitertransport zwischen Verteilzentren und der Zustellbasis vor Ort. |
 | `scanned for delivery` | In Zustellung | Ein Zusteller hat das Paket für seine Tour geladen. |
 | `Issue Parcel Reason【Rescheduled delivery】` | Zustellversuch | Die Zustellung wurde auf den in Klammern dahinter genannten Tag verschoben. |
-| `Issue Parcel Reason【Receiver Rejected Parcel】` | Problem gemeldet | Die Annahme wurde verweigert. |
+| `Issue Parcel Reason【Receiver Rejected Parcel】` | Handlungsbedarf | Die Annahme wurde verweigert. |
 | `Issue Parcel Reason【Delayed payment of tax by customer】` | Beim Zoll | Der Fahrer hat das Paket zurückgebracht, weil die Abgaben noch nicht bezahlt waren. |
 | `Please come to collect with the Pick-Up Code` | Abholbereit | Liegt am davor genannten Speedaf-Standort zur Abholung mit Abholcode bereit. |
 | `Parcel delivered 【Collected】`, `【Parcel delivered】` | Zugestellt | Zugestellt oder abgeholt; die Zeile kann den Abholstandort nennen. |
-| `Transported to the warehouse，【Return Overdue】` | Problem gemeldet | Geht zurück ins Lager von Speedaf. |
+| `Transported to the warehouse，【Return Overdue】` | Handlungsbedarf | Geht zurück ins Lager von Speedaf. |
 | `Warehouse received` | Zurück an Absender | Die Rücksendung ist wieder im Speedaf-Lager eingetroffen. |
 
 Ein bloßes `In Transit` kann einen Zwischenstopp verbergen: Hinter dem internen Code steckt ein Paket, das für eine Bestandszählung zurückgehalten wird. `Products not for personal use` und `Clearance Exception` weisen auf eine Rückfrage oder Beanstandung beim Zoll hin; `Long Time Tax No Paid,Email To Sender` bedeutet, dass die Abgaben schon länger offen sind und Speedaf den Absender anschreibt. Auf Chinesisch lauten die wichtigsten Schritte `进行处理，订单已操作入库` („Beim Paketdienst eingegangen“), `清关中` („Beim Zoll“), `已做派件扫描` („In Zustellung“) und `包裹【已签收】` („Zugestellt“).

@@ -36,7 +36,7 @@ La pagina di tracking di UPS in inglese mostra una barra di avanzamento (`Label 
 | `DELIVERED` | Consegnato | Consegnato, oppure ritirato da te in un Access Point. |
 | `Return to Sender` | Restituito al mittente | Torna al mittente. |
 
-`Exception` è lo stato generico di UPS e può voler dire anche solo un ritardo. Conta la scansione sotto: `We're sorry this package may experience a temporary delay.` è proprio un ritardo, mentre `The company or receiver name is incorrect. This will delay delivery.` vuol dire che la consegna aspetta i tuoi dati (Peek mostra «Problema segnalato»). Peek si basa sulla scansione più recente, non sullo stato generico.
+`Exception` è lo stato generico di UPS e può voler dire anche solo un ritardo. Conta la scansione sotto: `We're sorry this package may experience a temporary delay.` è proprio un ritardo, mentre `The company or receiver name is incorrect. This will delay delivery.` vuol dire che la consegna aspetta i tuoi dati (Peek mostra «Da controllare»). Peek si basa sulla scansione più recente, non sullo stato generico.
 
 ## Consegna UPS mancata e UPS Access Point
 

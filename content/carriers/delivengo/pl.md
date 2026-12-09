@@ -37,7 +37,7 @@ System La Poste obsługuje numery Delivengo tak samo jak pozostałe przesyłki p
 | „W doręczeniu” | W jednostce doręczeniowej, przygotowywana na dzisiejszy rejon doręczeń. |
 | „Próba doręczenia” / „Do odbioru” | Nieudana próba doręczenia pod adresem albo paczka czekająca w placówce pocztowej lub punkcie odbioru. |
 | „Dostarczona” | Doręczona. Gdy przesyłki nie ma, zajrzyj do poradnika [dostarczona, ale nieodebrana](guide:delivered-not-received). |
-| „Zgłoszono problem” | Problem na trasie (uszkodzenie, odmowa przyjęcia, błędny adres, przekroczony termin odbioru) lub trwający zwrot do sklepu. |
+| „Wymaga uwagi” | Problem na trasie (uszkodzenie, odmowa przyjęcia, błędny adres, przekroczony termin odbioru) lub trwający zwrot do sklepu. |
 | „Zwrócona nadawcy” | Przesyłka wróciła już do nadawcy. |
 
 Po eksporcie z Francji ostatni odcinek obsługuje poczta kraju docelowego, dlatego historia na `laposte.fr` potrafi zamilknąć po opuszczeniu Francji.

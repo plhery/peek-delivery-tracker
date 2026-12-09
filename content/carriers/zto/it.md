@@ -36,7 +36,7 @@ Ogni scansione porta un breve nome di fase in cinese, che Peek traduce in ingles
 | `派件中` | `In consegna` | «In consegna» | Un addetto ZTO ha il pacco nel giro di consegna. |
 | `已代收` | `Held at a collection point for the recipient` | «Pronto per il ritiro» | Un punto di raccolta (come una stazione pacchi) custodisce il collo per il ritiro. |
 | `已签收` | `Signed for` | «Consegnato» | Qualcuno ha firmato la ricezione (`签收`): tu, un delegato o il magazzino destinatario. |
-| `异常通知` | `Exception notice` | «Problema segnalato» | ZTO ha registrato un imprevisto. Peek mostra solo la fase; la frase completa è sul tracker di ZTO. |
+| `异常通知` | `Exception notice` | «Da controllare» | ZTO ha registrato un imprevisto. Peek mostra solo la fase; la frase completa è sul tracker di ZTO. |
 
 Altre voci, come resi (`退回件`) o reindirizzamenti, mantengono su Peek la dicitura cinese originale. Approfondisci in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 

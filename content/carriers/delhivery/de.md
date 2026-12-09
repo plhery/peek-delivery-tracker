@@ -31,12 +31,12 @@ Delhiverys Sendungsverfolgung zeigt eine Fortschrittsleiste sowie die bisherigen
 | `In Transit`, `IN_TRANSIT`, `On the Way` | Unterwegs im Delhivery-Netz (`IN_TRANSIT` als Statuscode, `On the Way` als Fracht-Meilenstein). | „Unterwegs“ |
 | `Dispatched`, `Out for Delivery` | Auf dem Weg zur Zustellung (`Dispatched` im Paketscan, `Out for Delivery` in der Fortschrittsleiste). | „In Zustellung“ |
 | `Delivered` | Zugestellt (auf einem Rücksendeweg: zurück beim Verkäufer eingetroffen). | „Zugestellt“ (bzw. „Zurück an Absender“) |
-| `Undelivered` | Nicht zugestellt und auf dem Rückweg zum Händler; bei Frachtsendungen benennt Delhivery den Schritt `On the Way` unter Beibehaltung seines Datums so um – das Datum ist also kein Zustellversuch. | „Problem gemeldet“ |
+| `Undelivered` | Nicht zugestellt und auf dem Rückweg zum Händler; bei Frachtsendungen benennt Delhivery den Schritt `On the Way` unter Beibehaltung seines Datums so um – das Datum ist also kein Zustellversuch. | „Handlungsbedarf“ |
 | `REACHED_SEL_CITY` | Eine Rücksendung hat die Stadt des Verkäufers erreicht. | „Unterwegs“ |
 | `RTO`, `DELIVERED_SELLER` | *Return to Origin*: Das unzustellbare Paket ist wieder beim Verkäufer angekommen. | „Zurück an Absender“ |
 | `DTO` | Eine von dir aufgegebene Kundenretoure hat den Händler erreicht. | „Zurück an Absender“ |
-| `LOST` | Delhivery hat die Sendung als verloren markiert. | „Problem gemeldet“ |
-| `CANCELLED`, `Canceled` | Sendung oder Rückholauftrag wurde storniert. | „Problem gemeldet“ |
+| `LOST` | Delhivery hat die Sendung als verloren markiert. | „Handlungsbedarf“ |
+| `CANCELLED`, `Canceled` | Sendung oder Rückholauftrag wurde storniert. | „Handlungsbedarf“ |
 
 Mehr zu den allgemeinen Versandphasen liest du unter [Tracking-Status verstehen](guide:tracking-statuses).
 

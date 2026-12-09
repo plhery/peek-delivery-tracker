@@ -887,7 +887,7 @@
   "stage.accepted": "Preso in carico",
   "stage.customs": "In dogana",
   "stage.delivered": "Consegnato",
-  "stage.exception": "Problema segnalato",
+  "stage.exception": "Da controllare",
   "stage.failed_attempt": "Tentativo di consegna",
   "stage.in_transit": "In transito",
   "stage.out_for_delivery": "In consegna",

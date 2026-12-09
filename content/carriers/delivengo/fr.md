@@ -36,7 +36,7 @@ Le suivi de La Poste répond aux numéros Delivengo comme à n'importe quel envo
 | `En transit` | Le colis avance : en France, prêt à quitter la France, ou arrivé dans ton pays et en route. |
 | `À la douane` | Le colis est entré en douane. Une fois dédouané, il repasse `En transit`. |
 | `Livré` | Le colis a été livré. S'il n'est pas là, lis [colis livré mais non reçu](guide:delivered-not-received). |
-| `Problème signalé` | Quelque chose ne va pas (un dommage, un refus, une adresse fausse), ou le colis repart chez la boutique. Le scan de La Poste peut en donner la raison : adresse incorrecte, délai de retrait dépassé ou documents d'import non conformes. |
+| `À vérifier` | Quelque chose ne va pas (un dommage, un refus, une adresse fausse), ou le colis repart chez la boutique. Le scan de La Poste peut en donner la raison : adresse incorrecte, délai de retrait dépassé ou documents d'import non conformes. |
 | `Retourné à l’expéditeur` | Le colis est revenu chez la boutique. |
 
 Après l'export, c'est la poste de ton pays qui fait le dernier kilomètre, et l'historique de La Poste peut rester muet : le dernier scan visible peut être la sortie de France ou l'arrivée dans ton pays.
@@ -57,7 +57,7 @@ La boutique a envoyé le colis depuis son compte Delivengo : commence par elle.
 
 **Perdu ou abîmé.** Demande à la boutique un nouvel envoi ou un remboursement. Si tu vis dans l'UE, en Belgique ou au Luxembourg par exemple, Your Europe rappelle que le commerçant est responsable de tout dommage causé à tes marchandises, de l'expédition à la réception. Sans livraison dans les 30 jours, ou à la date convenue, signale-le-lui et laisse-lui un délai supplémentaire raisonnable ; s'il ne livre toujours pas, tu as le droit de mettre fin au contrat et d'être remboursé. Lis [colis perdu](guide:lost-parcel).
 
-**Retour.** Un colis impossible à livrer repart chez la boutique : Peek affiche `Problème signalé` pendant le trajet retour, puis `Retourné à l’expéditeur`. Demande à la boutique si elle le renvoie. Lis [colis retourné à l'expéditeur](guide:returned-to-sender).
+**Retour.** Un colis impossible à livrer repart chez la boutique : Peek affiche `À vérifier` pendant le trajet retour, puis `Retourné à l’expéditeur`. Demande à la boutique si elle le renvoie. Lis [colis retourné à l'expéditeur](guide:returned-to-sender).
 
 ## Delivengo contact : à qui s'adresser
 

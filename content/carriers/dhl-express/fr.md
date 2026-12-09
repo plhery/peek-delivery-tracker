@@ -43,8 +43,8 @@ Voici les libellés de scan que Peek lit chez DHL Express, dans l'anglais de DHL
 | `Shipment is scheduled for delivery` | En transit | Une livraison est prévue lors d'une tournée suivante, par exemple après une tentative manquée. |
 | `Awaiting collection by the consignee` | Prêt à être retiré | Il t'attend dans un site DHL pour que tu viennes le chercher. |
 | `Delivered` | Livré | Il est livré. |
-| `Shipment is on hold` | Problème signalé | DHL a arrêté l'envoi pour l'instant. |
-| `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Problème signalé | Il a été trié vers le mauvais site et repart vers le bon, avec du retard. |
+| `Shipment is on hold` | À vérifier | DHL a arrêté l'envoi pour l'instant. |
+| `Shipment arrived at incorrect facility. It will be sent to the correct destination` | À vérifier | Il a été trié vers le mauvais site et repart vers le bon, avec du retard. |
 | `Returned to shipper` | Retourné à l’expéditeur | Il repart chez l'expéditeur. |
 
 ## Livraison DHL Express manquée

@@ -37,7 +37,7 @@ Strona OnTrac działa wyłącznie po angielsku. Oto zdarzenia i komunikaty opó�
 | `Delivery Pending` | Kurier nie mógł zostawić paczki (względy bezpieczeństwa lub wymagany podpis); OnTrac ponowi próbę. | „Próba doręczenia” |
 | `Business closed. Please provide hours` | Firma zamknięta; do 3 prób doręczenia, OnTrac prosi o podanie godzin otwarcia. | „Próba doręczenia” |
 | `Incomplete address. Please contact us` | Niepełny adres; uzupełnij dane, inaczej paczka może wrócić. | „Próba doręczenia” |
-| `Details needed. Please contact us` | Paczka wstrzymana do czasu podania szczegółów adresu lub dostępu. | „Zgłoszono problem” |
+| `Details needed. Please contact us` | Paczka wstrzymana do czasu podania szczegółów adresu lub dostępu. | „Wymaga uwagi” |
 | `Order has been transferred to another carrier` | Przekazana innemu przewoźnikowi, którego OnTrac nie podaje z nazwy (mimo nagłówka *Delivered* na `ontrac.com`). | „W transporcie” |
 | `Delivery Delay`, `Delayed. Delivery date updated`, `Delayed by road closure`, `Delayed. Could not reach delivery area` | Opóźnienie w trasie, zamknięta droga lub brak dojazdu z nową datą dostawy. | „W transporcie” |
 | `Weather delay. Delivery date updated`, `Weather delay. See service alerts` | Opóźnienie pogodowe w sieci OnTrac. | „W transporcie” |

@@ -44,8 +44,8 @@ O localizador da GlobalPost lista as leituras da mais recente para a mais antiga
 | `Cleared Customs` | Desalfandegamento concluído; segue viagem. | «Em trânsito» |
 | `Out for Delivery` | Em distribuição hoje. | «Em distribuição» |
 | `Attempted Delivery` | Tentativa de entrega sem sucesso. | «Tentativa de entrega» |
-| `Exception, No Action Required` | Imprevisto na entrega no país de chegada que não exige ação da tua parte. | «Problema reportado» |
-| `Delayed, No Action Required` | Atraso registado sem que precises de fazer nada. | «Problema reportado» |
+| `Exception, No Action Required` | Imprevisto na entrega no país de chegada que não exige ação da tua parte. | «Precisa de atenção» |
+| `Delayed, No Action Required` | Atraso registado sem que precises de fazer nada. | «Precisa de atenção» |
 | `Delivered` | Entregue (ou devolvida ao remetente: vê abaixo). | «Entregue» |
 
 Uma linha pode terminar com a nota da GlobalPost de que as atualizações podem demorar: o Peek classifica o estado anterior mantendo o texto completo, e um registo listado depois de o pacote avançar não faz recuar o estado. Outras frases são lidas pelas regras gerais do Peek.

@@ -35,7 +35,7 @@ Chaque scan comporte une ligne en chinois et, la plupart du temps, une ligne en 
 | `The parcel has been scanned` | En livraison | Un livreur ZTO l’a pris en tournée. |
 | `Dispatch Signed for` | Livré | Livré. |
 
-Sur les colis vers l’Europe, le suivi de ZTO recopie certains scans du transporteur local : `Express shipment / transshipment` (« En transit » : transmis plus loin), `clearance completed, customs` (« En transit » : dédouanement terminé dans ton pays) et `Parcel with exceptions` (« Problème signalé » : incident après la tournée de livraison sans motif précisé dans la ligne).
+Sur les colis vers l’Europe, le suivi de ZTO recopie certains scans du transporteur local : `Express shipment / transshipment` (« En transit » : transmis plus loin), `clearance completed, customs` (« En transit » : dédouanement terminé dans ton pays) et `Parcel with exceptions` (« À vérifier » : incident après la tournée de livraison sans motif précisé dans la ligne).
 
 **Colis à destination de la Chine :**
 

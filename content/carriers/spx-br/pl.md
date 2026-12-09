@@ -44,14 +44,14 @@ SPX publikuje komunikaty po portugalsku (z pojedynczymi wpisami po angielsku); c
 | `Pedido entregue` | Doręczono. | „Dostarczona” |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Paczka wraca do sprzedawcy; dłuższa wersja prosi jedynie o cierpliwość. | „Zwrócona nadawcy” |
 | `Pedido devolvido` | Zwrócona sprzedawcy. | „Zwrócona nadawcy” |
-| `Pedido extraviado. Estorno será processado automaticamente.` | Przesyłka uznana za zagubioną; SPX informuje o automatycznym zwrocie pieniędzy. | „Zgłoszono problem” |
-| `Pedido descartado` | Po nieudanym doręczeniu paczka została zutylizowana — ani nie trafiła do odbiorcy, ani nie wróciła do sprzedawcy. Skontaktuj się z Shopee. | „Zgłoszono problem” |
+| `Pedido extraviado. Estorno será processado automaticamente.` | Przesyłka uznana za zagubioną; SPX informuje o automatycznym zwrocie pieniędzy. | „Wymaga uwagi” |
+| `Pedido descartado` | Po nieudanym doręczeniu paczka została zutylizowana — ani nie trafiła do odbiorcy, ani nie wróciła do sprzedawcy. Skontaktuj się z Shopee. | „Wymaga uwagi” |
 
 Niektóre przesyłki otrzymują wpisy z systemu floty kurierskiej SPX zaczynające się od `Seu pacote`, m.in. `Seu pacote foi recebido pelo centro de triagem` (w sortowni), `Seu pacote foi recebido pelo centro de distribuição` (w lokalnym centrum dystrybucyjnym), `Seu pacote está sendo entregue pelo entregador` (z nazwą hubu na początku: w doręczeniu) oraz `Seu pacote foi entregue` (doręczona). Peek przypisuje im te same etapy, np. „W doręczeniu”.
 
 **Przesyłki z zagranicy do Brazylii.** Wpisy z prefiksem `[China]` pochodzą z kraju nadania, jak `[China]O pedido foi liberado na alfândega de exportação` po odprawie wywozowej. Następnie pojawiają się `Pedido chegou no Brasil` (dotarła do Brazylii), `Pedido está na alfândega de importação` (w brazylijskim urzędzie celnym przywozu), `Pedido em inspeção na alfândega de importação` (kontrola celna) oraz po angielsku `Import Customs Cleared` (zwolniona przez urząd celny). Peek pokazuje przy obu krokach celnych „W urzędzie celnym”, a po `Import Customs Cleared` ponownie „W transporcie”.
 
-Z kolei komunikat `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` oznacza odmowę przywozu przez brazylijskie służby celne i zwrot lub zajęcie przesyłki; Peek wyświetla „Zgłoszono problem”. W takiej sytuacji złóż wniosek o zwrot środków na Shopee.
+Z kolei komunikat `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` oznacza odmowę przywozu przez brazylijskie służby celne i zwrot lub zajęcie przesyłki; Peek wyświetla „Wymaga uwagi”. W takiej sytuacji złóż wniosek o zwrot środków na Shopee.
 
 ## Doręczenie SPX w Brazylii: próby, hasło odbioru i Agência Shopee
 

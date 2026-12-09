@@ -35,9 +35,9 @@ J&Ts Tracking-Seite verwendet diese Statusbezeichnungen, grob in der Reihenfolge
 | `派件中` | In Zustellung: Ein Kurier hat das Paket auf seiner Tour. | „In Zustellung“ |
 | `已代收` | Stellvertretend angenommen, etwa von einer Abholstelle (`代收点`): Hol es dort ab. | „Abholbereit“ |
 | `已签收` | Quittiert / zugestellt: an dich oder für dich übergeben, samt Zeitpunkt (`签收时间`) und – falls vorhanden – Zustellfoto (`查看签收图片`). | „Zugestellt“ |
-| `已拒收` | Vom Empfänger verweigert. | „Problem gemeldet“ |
+| `已拒收` | Vom Empfänger verweigert. | „Handlungsbedarf“ |
 | `已退回` | An den Absender zurückgeschickt, samt Rücksendezeit (`退回时间`). | „Zurück an Absender“ |
-| `已取消` | Storniert. | „Problem gemeldet“ |
+| `已取消` | Storniert. | „Handlungsbedarf“ |
 
 Bei Störungen blendet J&Ts Tracker zusätzlich einen Ausnahmehinweis mit J&Ts Erläuterung ein. Peek zeigt diese chinesischen Originalbegriffe, sobald du die letzten vier Telefonziffern hinterlegst; ohne sie erscheinen die Meldungen der Tracking-Dienste.
 

@@ -41,9 +41,9 @@ Le traceur d'Ekart associe à chaque scan une date, une heure et une ville. Cert
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted`, `undelivered_update` | Une tentative de livraison a eu lieu sans aboutir (`undelivered_update` peut s'afficher au même instant à côté de l'agence). | « Tentative de livraison » |
 | `undelivered_unattempted` | La tournée s'est terminée sans passage effectif. | « Tentative de livraison » |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Échec de la tournée en toutes lettres ; la date après `Rescheduled to:` indique le prochain essai prévu (une mention `Unsuccessful` visant une collecte n'est pas lue comme échec de livraison). | « Tentative de livraison » |
-| `PickupCancel` | La collecte chez le vendeur a été annulée avant l'entrée dans le réseau Ekart. | « Problème signalé » |
-| `ShipmentRtoConfirmed` | Le retour à l'expéditeur (*Return to Origin*, RTO) est confirmé : le colis repart chez le vendeur. | « Problème signalé » |
-| `Marked RTO: ORDER_REJECT` | Après des tournées infructueuses, le colis est marqué en retour vendeur avec le motif après les deux-points. | « Problème signalé » |
+| `PickupCancel` | La collecte chez le vendeur a été annulée avant l'entrée dans le réseau Ekart. | « À vérifier » |
+| `ShipmentRtoConfirmed` | Le retour à l'expéditeur (*Return to Origin*, RTO) est confirmé : le colis repart chez le vendeur. | « À vérifier » |
+| `Marked RTO: ORDER_REJECT` | Après des tournées infructueuses, le colis est marqué en retour vendeur avec le motif après les deux-points. | « À vérifier » |
 | `RtoExpected`, `RtoReceived`, `ReturnInscanned` | En cours d'acheminement retour vers le vendeur. | « En transit » |
 
 **Comprendre le RTO.** Peek interprète `ShipmentRtoConfirmed`, toute ligne `Marked RTO` ou tout code commençant par `Rto` ou `Return` comme le départ du retour vers le vendeur : cette ligne et toutes les suivantes appartiennent au trajet retour. Dès lors, `InscannedAtDH` désigne l'agence du vendeur et un `Delivered` ultérieur signifie que le vendeur a récupéré l'envoi : Peek affiche alors « Retourné à l’expéditeur » et non « Livré » ([que signifient les statuts de suivi](guide:tracking-statuses)).

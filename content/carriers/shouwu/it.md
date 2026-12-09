@@ -68,7 +68,7 @@ Shouwu avverte che i suoi stati sono «auto-judged by the system», cioè assegn
 | `Out for delivery` | Il giro di consegna del corriere locale. | «In consegna» |
 | `The shipment could not be delivered. Please find more information here.` | Il corriere non è riuscito a consegnare; segue un altro giro. Il link annunciato non viene riportato. | «Tentativo di consegna» |
 | `The recipient is unknown` | Nel giro di DHL in Germania il destinatario risulta sconosciuto all'indirizzo: il pacco torna indietro. | «Tentativo di consegna» |
-| `Shipment will be returned to origin-Bad address` | DHL rimanda indietro il pacco perché non ha trovato l'indirizzo: è in viaggio di ritorno, non ancora dal mittente. Chiedi al venditore. | «Problema segnalato» |
+| `Shipment will be returned to origin-Bad address` | DHL rimanda indietro il pacco perché non ha trovato l'indirizzo: è in viaggio di ritorno, non ancora dal mittente. Chiedi al venditore. | «Da controllare» |
 | `Delivered by post man`, `This parcel has been delivered` | La posta o il corriere locale l'ha consegnato. | «Consegnato», quando anche lo stato di Shouwu è `Delivered` |
 | `Shipment sent directly from parcel center to business customer` | DHL l'ha consegnato direttamente dal centro pacchi a un indirizzo aziendale. Se DHL aveva rimandato indietro il pacco, la stessa riga vuol dire che il reso è arrivato al mittente. | «Consegnato», o «Restituito al mittente» dopo un reso |
 
@@ -81,8 +81,8 @@ Quando in Italia consegna iMile, la cronologia riprende le sue righe, con il cen
 | `【ROM 10】Shipment out for delivery.` | Il giro di consegna di iMile. | «In consegna» |
 | `<User not at home>`, `【ROM 10】 Back To DS.` | Il corriere non ti ha trovato e il pacco è tornato alla sede di consegna. | «Tentativo di consegna» |
 | `【ROM 10】Parcel shipped to【Milan Transit Center】.` | Dopo due giri a vuoto, la sede lo rimanda al centro di iMile. | «In transito» |
-| `Back to Sender for reason: wrong recipient address or address related problem` | Dopo i giri a vuoto, iMile rimanda indietro il pacco, qui per un problema d'indirizzo (dopo i due punti può comparire un altro motivo): è in viaggio di ritorno, non ancora dal mittente. Chiedi al venditore. | «Problema segnalato» |
-| `【Milan Transit Center】Order Closed.` | iMile chiude la consegna senza averla fatta; chiedi al venditore. | «Problema segnalato» |
+| `Back to Sender for reason: wrong recipient address or address related problem` | Dopo i giri a vuoto, iMile rimanda indietro il pacco, qui per un problema d'indirizzo (dopo i due punti può comparire un altro motivo): è in viaggio di ritorno, non ancora dal mittente. Chiedi al venditore. | «Da controllare» |
+| `【Milan Transit Center】Order Closed.` | iMile chiude la consegna senza averla fatta; chiedi al venditore. | «Da controllare» |
 
 **Quando consegna DPD.** Su una linea consegnata da DPD, la cronologia prosegue con le righe di DPD, in inglese e ognuna con il punto finale: `In transit.`, poi `At parcel delivery centre.`, il deposito DPD che consegna, prima del giro e di nuovo dopo un giro a vuoto («In transito»), e `Out for delivery.` («In consegna»). `Unfortunately we have not been able to deliver your parcel. Consignee address not correct.` è un giro fallito per un indirizzo sbagliato: il pacco torna al deposito DPD, non al mittente («Tentativo di consegna»).
 

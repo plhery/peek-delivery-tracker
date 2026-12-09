@@ -59,7 +59,7 @@ L'ex portale DB Schenker copre le spedizioni su strada con proprie diciture:
 | `Picked up by consignee`, `Picked up at agent` | Ritirata dal destinatario o presso un agente. | «Consegnato» |
 | `ePOD available` | Prova di consegna elettronica disponibile. | «Consegnato» |
 
-Lungo il percorso compaiono anche `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` e `Vessel/Train Unloaded`: tutti «In transito» in Peek. `Not Collected` (ritiro fallito) e `Not loaded` (carico mancato, con motivo) appaiono come «Problema segnalato». Se il portale aggiunge una motivazione accanto a una tappa, Peek la riporta di seguito. Altro in [significato degli stati di tracciamento](guide:tracking-statuses).
+Lungo il percorso compaiono anche `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` e `Vessel/Train Unloaded`: tutti «In transito» in Peek. `Not Collected` (ritiro fallito) e `Not loaded` (carico mancato, con motivo) appaiono come «Da controllare». Se il portale aggiunge una motivazione accanto a una tappa, Peek la riporta di seguito. Altro in [significato degli stati di tracciamento](guide:tracking-statuses).
 
 ## Come consegna DSV
 

@@ -37,7 +37,7 @@ Le suivi DayOne attribue un statut global à chaque colis, en anglais et en chin
 | `Out for Delivery` (派送途中) | En cours de livraison. | « En livraison » |
 | `Undelivered` (投递失败) | Une tentative de livraison a échoué. | « Tentative de livraison » |
 | `Delivered` (成功签收) | Livré. | « Livré » |
-| `Alert` (可能异常) | Il y a peut-être un problème. | « Problème signalé » |
+| `Alert` (可能异常) | Il y a peut-être un problème. | « À vérifier » |
 | `Expired` (运输过久) | En chinois, « en transit trop longtemps » : le colis voyage depuis longtemps. | le statut du scan le plus récent |
 
 Peek se fie au scan le plus récent qu’il comprend. Il n’utilise le statut global de DayOne que s’il ne comprend aucun des scans.

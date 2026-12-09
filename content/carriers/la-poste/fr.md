@@ -39,7 +39,7 @@ Peek affiche les scans de La Poste en français, mot pour mot, et donne au colis
 | `Nous sommes passés mais nous n'avons pu vous remettre votre colis. Il va être acheminé vers votre point de retrait.` | Tentative de livraison | Passage manqué ; il part vers un point de retrait. |
 | `Votre colis est disponible dans votre point de retrait pendant un délai de 15 jours calendaires.` | Prêt à être retiré | Il t'attend au point de retrait, jusqu'à la date limite indiquée. |
 | `Votre colis est livré dans votre boite aux lettres.` | Livré | Livré dans ta boîte aux lettres. |
-| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Problème signalé | Pas retiré à temps ; il repart chez l'expéditeur. |
+| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | À vérifier | Pas retiré à temps ; il repart chez l'expéditeur. |
 | `Votre colis est livré à son expéditeur à la suite d'un retour.` | Retourné à l’expéditeur | Il est de retour chez l'expéditeur. |
 
 Le plus trompeur, c'est `Votre colis est sur son site de distribution. Nous le préparons pour le mettre en livraison.` On croirait le colis encore coincé au dépôt. En fait, c'est le tri du matin avant la tournée : la livraison, ou un passage manqué, suit le même jour.

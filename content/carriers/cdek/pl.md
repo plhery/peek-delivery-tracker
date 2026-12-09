@@ -43,9 +43,9 @@ Każdy krok CDEK ma kod (według którego działa Peek) oraz rosyjski opis wyśw
 | `Курьер не смог доставить заказ` | Kurier nie zdołał doręczyć przesyłki. | „Próba doręczenia” |
 | `Готов к выдаче`, `Поступил. Заберите заказ` | Gotowa: dotarła do punktu odbioru lub automatu. Możesz ją odebrać. | „Do odbioru” |
 | `Вручён` | Wydana odbiorcy: doręczona. | „Dostarczona” |
-| `Не вручён` | Niewydana: zamówienie zakończyło się bez doręczenia (nieodebrane lub odmowa). | „Zgłoszono problem” |
+| `Не вручён` | Niewydana: zamówienie zakończyło się bez doręczenia (nieodebrane lub odmowa). | „Wymaga uwagi” |
 
-CDEK może też zakończyć zamówienie jako anulowane („Zgłoszono problem”) albo częściowo doręczone, jeśli odebrałeś część zawartości, a reszty odmówiłeś („Dostarczona” w Peek).
+CDEK może też zakończyć zamówienie jako anulowane („Wymaga uwagi”) albo częściowo doręczone, jeśli odebrałeś część zawartości, a reszty odmówiłeś („Dostarczona” w Peek).
 
 ## Jak doręcza CDEK: kurier lub punkt odbioru
 

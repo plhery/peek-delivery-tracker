@@ -31,13 +31,13 @@ Dreizehn Ziffern nutzen auch andere Paketdienste – darunter DPD France, Ukrpos
 | `Failed delivery` | Zustellversuch fehlgeschlagen (Grund in Klammern); Rücknahme in das genannte Econt-Büro. | „Zustellversuch“ |
 | `Delivered` | Zugestellt oder abgeholt (mit dem Namen des Empfängers hinter `Delivered:`, sofern Econt ihn angibt). | „Zugestellt“ |
 | `Delivery return` | Rücksendung an den Absender. | „Zurück an Absender“ |
-| `Shipment destruction` | Vernichtung der Sendung vorgesehen; wende dich sofort an den Händler oder an Econt. | „Problem gemeldet“ |
+| `Shipment destruction` | Vernichtung der Sendung vorgesehen; wende dich sofort an den Händler oder an Econt. | „Handlungsbedarf“ |
 | `Information` | Reine Infonotiz ohne neuen Transportschritt. | *(Hinweis ohne Stufe)* |
 | `Return receipt: Delivered` | Betrifft den unterschriebenen Rückschein auf dem Weg zurück zum Absender, nicht dein Paket. | *(Rückschein, ohne Stufe)* |
 
 Achte besonders auf `Submitted to courier`: Vor jedem Büro-, Linien-, Weiterleitungs- oder Zustellversuchsscan steht derselbe Wortlaut für die Abholung beim Absender, danach für die letzte Meile zu dir.
 
-Zusätzlich liefert Econt einen **bulgarischen Gesamtstatus**, nach dem Peek die aktuelle Stufe setzt, sobald er eindeutig ist: `Очаква предаване към Еконт` und `Подготвена в eEcont` („Etikett erstellt“), `Приета в Еконт` und `Приета в офис` („Beim Paketdienst eingegangen“), `Пътува по линия` („Unterwegs“), `В офис` und `Пристигнала в офис` („Abholbereit“, sobald Econt das lagernde Büro nennt), `Доставена` („Zugestellt“), `Върната` und `Върната и доставена към подател` („Zurück an Absender“) sowie `Връща се към подател`, `Анулирана след изпращане` und `Анулирана преди изпращане` („Problem gemeldet“). Steht dort `В куриер` (beim Kurier), entscheidet der jüngste Scan zwischen Abholung und Zustellung.
+Zusätzlich liefert Econt einen **bulgarischen Gesamtstatus**, nach dem Peek die aktuelle Stufe setzt, sobald er eindeutig ist: `Очаква предаване към Еконт` und `Подготвена в eEcont` („Etikett erstellt“), `Приета в Еконт` und `Приета в офис` („Beim Paketdienst eingegangen“), `Пътува по линия` („Unterwegs“), `В офис` und `Пристигнала в офис` („Abholbereit“, sobald Econt das lagernde Büro nennt), `Доставена` („Zugestellt“), `Върната` und `Върната и доставена към подател` („Zurück an Absender“) sowie `Връща се към подател`, `Анулирана след изпращане` und `Анулирана преди изпращане` („Handlungsbedarf“). Steht dort `В куриер` (beim Kurier), entscheidet der jüngste Scan zwischen Abholung und Zustellung.
 
 ## Zustellung, Econt-Büros und Econtomat-Paketautomaten
 

@@ -38,9 +38,9 @@ Peek lit le suivi italien de GOFO : les scans apparaissent donc dans les mots it
 | `Il pacco è stato restituito al centro di smistamento` | Revenu au centre de tri GOFO après un échec de livraison. |
 | `Consegnato` | Livré. |
 
-Deux lignes prêtent souvent à confusion. Tant qu'aucun scan ne suit la première, GOFO n'a pas encore le colis, et Peek affiche « Étiquette créée ». Quant à `Il pacco è stato restituito al centro di smistamento`, cela ne signifie pas que le colis repart chez le vendeur : il est revenu au centre de tri de GOFO, et Peek l'affiche comme « Problème signalé ». Une livraison apparaît sous le seul mot `Consegnato`, dans toutes les langues : la ligne de GOFO peut en dire davantage (notamment sur le destinataire), ce que Peek laisse de côté.
+Deux lignes prêtent souvent à confusion. Tant qu'aucun scan ne suit la première, GOFO n'a pas encore le colis, et Peek affiche « Étiquette créée ». Quant à `Il pacco è stato restituito al centro di smistamento`, cela ne signifie pas que le colis repart chez le vendeur : il est revenu au centre de tri de GOFO, et Peek l'affiche comme « À vérifier ». Une livraison apparaît sous le seul mot `Consegnato`, dans toutes les langues : la ligne de GOFO peut en dire davantage (notamment sur le destinataire), ce que Peek laisse de côté.
 
-Le suivi de GOFO regroupe aussi les colis en grandes catégories. `Avviso` signale un problème relevé par GOFO, affiché par Peek comme « Problème signalé » ; à lui seul, il n'implique pas qu'une tentative de livraison ait eu lieu. `Restituito` désigne un colis retourné à l'expéditeur, affiché comme « Retourné à l’expéditeur ».
+Le suivi de GOFO regroupe aussi les colis en grandes catégories. `Avviso` signale un problème relevé par GOFO, affiché par Peek comme « À vérifier » ; à lui seul, il n'implique pas qu'une tentative de livraison ait eu lieu. `Restituito` désigne un colis retourné à l'expéditeur, affiché comme « Retourné à l’expéditeur ».
 
 Si [YunExpress](carrier:yunexpress) a remis ton colis à GOFO Italy, le suivi de YunExpress peut relayer les scans de GOFO en anglais : `Preparing for delivery` au dépôt avant la tournée, et `Package departed from sorting center` à côté de l'italien `Il pacco ha lasciato il centro di smistamento`.
 

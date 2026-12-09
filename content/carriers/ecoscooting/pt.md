@@ -58,7 +58,7 @@ A Ecoscooting anuncia mais de 8.000 pontos de recolha, além de cacifos, sem diz
 
 ## Encomenda Ecoscooting perdida, atrasada ou não recebida
 
-A Ecoscooting diz que só trata da entrega local. Para artigos em falta ou errados, devoluções e reembolsos, fala com a loja ou a plataforma onde compraste. Se o seguimento não mexe há dias, vê [porque é que o tracking não atualiza](guide:tracking-not-updating). Com a linha `Your shipment has an operational anomaly occurred at the sorting center. Issue is being resolved, updates will follow`, o estado no Peek passa a «Problema reportado»: a Ecoscooting diz que está a resolver um problema no centro de triagem e que dará notícias.
+A Ecoscooting diz que só trata da entrega local. Para artigos em falta ou errados, devoluções e reembolsos, fala com a loja ou a plataforma onde compraste. Se o seguimento não mexe há dias, vê [porque é que o tracking não atualiza](guide:tracking-not-updating). Com a linha `Your shipment has an operational anomaly occurred at the sorting center. Issue is being resolved, updates will follow`, o estado no Peek passa a «Precisa de atenção»: a Ecoscooting diz que está a resolver um problema no centro de triagem e que dará notícias.
 
 **Dada como entregue mas não recebida.** Procura o e-mail de entrega da Ecoscooting («Bom! Entregamos seu pacote», com o número) e carrega em «Não recebido», fala com o apoio ao cliente pelo chat ou envia o formulário, a que a Ecoscooting responde dentro de 10 dias úteis. Mais em [encomenda dada como entregue mas não recebi](guide:delivered-not-received).
 

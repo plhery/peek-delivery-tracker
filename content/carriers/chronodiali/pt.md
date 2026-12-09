@@ -41,9 +41,9 @@ A Chronodiali escreve os estados em francês. Pela ordem habitual em que surgem:
 | `La livraison a échoué : le client n'a pas le montant COD requis.` | Tentativa de entrega | Não tinhas o valor exigido para pagamento na entrega (COD). |
 | `La livraison a échoué : le client a refusé le colis.` | Tentativa de entrega | A encomenda foi recusada. |
 | `La livraison a échoué.` | Tentativa de entrega | Falhou sem motivo especificado. |
-| `Le colis est retenu au hub.` | Problema reportado | A encomenda está retida num hub. |
-| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Problema reportado | A encomenda está danificada e não pode ser entregue. |
-| `Le colis a été annulé.` | Problema reportado | O envio foi cancelado. |
+| `Le colis est retenu au hub.` | Precisa de atenção | A encomenda está retida num hub. |
+| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Precisa de atenção | A encomenda está danificada e não pode ser entregue. |
+| `Le colis a été annulé.` | Precisa de atenção | O envio foi cancelado. |
 | `Le colis va être renvoyé à l'expéditeur.` | Devolvida ao remetente | Vai regressar à loja. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Devolvida ao remetente | Voltou à morada da loja. |
 

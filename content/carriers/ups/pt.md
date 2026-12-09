@@ -36,7 +36,7 @@ A página de seguimento da UPS em inglês tem uma barra de progresso (`Label Cre
 | `DELIVERED` | Entregue | Entregue, ou levantada por ti num Access Point. |
 | `Return to Sender` | Devolvida ao remetente | Vai voltar ao remetente. |
 
-`Exception` é o estado genérico da UPS e pode indicar só um atraso. O que conta é a leitura por baixo: `We're sorry this package may experience a temporary delay.` é isso mesmo, enquanto `The company or receiver name is incorrect. This will delay delivery.` quer dizer que a entrega depende dos teus dados (o Peek mostra «Problema reportado»). O Peek guia-se pela leitura mais recente, não pelo estado genérico.
+`Exception` é o estado genérico da UPS e pode indicar só um atraso. O que conta é a leitura por baixo: `We're sorry this package may experience a temporary delay.` é isso mesmo, enquanto `The company or receiver name is incorrect. This will delay delivery.` quer dizer que a entrega depende dos teus dados (o Peek mostra «Precisa de atenção»). O Peek guia-se pela leitura mais recente, não pelo estado genérico.
 
 ## Entrega UPS falhada e Access Point
 

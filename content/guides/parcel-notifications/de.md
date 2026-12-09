@@ -35,8 +35,8 @@ Bis zu zehn Sendungsschritte, je nach deiner Wahl:
 
 | Option | Peeks Beschreibung | Gemeldete Schritte |
 | --- | --- | --- |
-| „Jeden Scan“ | „Jedes neue Sendungsupdate, auch reguläre Scans beim Paketdienst.“ | Etikett erstellt, beim Paketdienst eingegangen, unterwegs, beim Zoll, Problem gemeldet, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
-| „Wichtige Schritte“ | „Zustellung, Abholung, Zoll, fehlgeschlagene Zustellversuche und Rücksendungen.“ | Beim Zoll, Problem gemeldet, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
+| „Jeden Scan“ | „Jedes neue Sendungsupdate, auch reguläre Scans beim Paketdienst.“ | Etikett erstellt, beim Paketdienst eingegangen, unterwegs, beim Zoll, Handlungsbedarf, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
+| „Wichtige Schritte“ | „Zustellung, Abholung, Zoll, fehlgeschlagene Zustellversuche und Rücksendungen.“ | Beim Zoll, Handlungsbedarf, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
 | „Nur die Zustellung“ | „Wenn dein Paket in Zustellung geht und wenn es ankommt.“ | In Zustellung, zugestellt |
 
 Ein Konto, das nie gewählt hat, bekommt jeden Schritt. Sechs Schritte haben eigene Titel: „Etikett erstellt“, „Unterwegs“, „Abholbereit“, „Angekommen“, „Zustellung verpasst“ und „Auf dem Rückweg“; die übrigen tragen den Namen des Schritts, etwa „In Zustellung“.

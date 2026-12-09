@@ -32,7 +32,7 @@ GLS Poland affiche des libellés en polonais sur son site polonais et des libell
 | Arrivée en GLS Point ou consigne automatique, que GLS indique comme livrée | En attente de retrait dans un GLS Point ou une consigne 24h/24. | « Prêt à être retiré » |
 | `The parcel has been delivered.`, `Paczka została doręczona`, `Handing over the parcel to the recipient at the GLS ParcelShop.` | Livré à toi, à une personne autorisée ou à un voisin, ou retiré en GLS Point. | « Livré » |
 | `Paczka niedoreczona - odmowa przyjecia przez Odbiorce` | Le destinataire a refusé le colis. | « Tentative de livraison » |
-| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Refusé et conservé à l’agence distributrice. | « Problème signalé » |
+| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Refusé et conservé à l’agence distributrice. | « À vérifier » |
 
 Le jour de la livraison, [Live Tracking de GLS Poland](https://gls-group.com/PL/en/live-tracking/) envoie par e-mail un lien indiquant l’heure prévue à 15 minutes près et affiche le livreur sur une carte dès qu’il reste 20 arrêts ou moins. La barre de progression GLS marque comme livré un colis déposé en GLS Point ou en consigne tant qu’il t’attend ; Peek affiche cette étape en « Prêt à être retiré », puis en « Livré » une fois le retrait effectué.
 

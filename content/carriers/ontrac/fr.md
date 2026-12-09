@@ -37,7 +37,7 @@ Le site d'OnTrac est uniquement en anglais. Voici les libellés d'événements e
 | `Delivery Pending` | Le chauffeur n'a pas pu laisser le colis (accès sécurisé, signature requise, etc.) ; nouvelle tentative prévue. | « Tentative de livraison » |
 | `Business closed. Please provide hours` | Commerce fermé lors du passage ; OnTrac retente jusqu'à 3 fois et demande tes horaires d'ouverture. | « Tentative de livraison » |
 | `Incomplete address. Please contact us` | Adresse incomplète lors de la tournée ; fournis le complément pour éviter le retour. | « Tentative de livraison » |
-| `Details needed. Please contact us` | Colis retenu au centre en attente de précisions d'adresse ou d'accès. | « Problème signalé » |
+| `Details needed. Please contact us` | Colis retenu au centre en attente de précisions d'adresse ou d'accès. | « À vérifier » |
 | `Order has been transferred to another carrier` | OnTrac a remis le colis à un transporteur tiers non nommé (le titre sur `ontrac.com` affiche pourtant *Delivered*). | « En transit » |
 | `Delivery Delay`, `Delayed. Delivery date updated`, `Delayed by road closure`, `Delayed. Could not reach delivery area` | Retard d'acheminement, route fermée ou zone inaccessible ; une nouvelle date de livraison est calculée. | « En transit » |
 | `Weather delay. Delivery date updated`, `Weather delay. See service alerts` | Retard météorologique sur le réseau OnTrac. | « En transit » |

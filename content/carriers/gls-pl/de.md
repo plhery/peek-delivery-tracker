@@ -32,7 +32,7 @@ GLS Poland zeigt auf seiner polnischen Website polnische Statusbeschreibungen un
 | Ankunft in einem GLS Point oder Paketautomaten, was GLS als zugestellt markiert | Wartet in einem GLS Point oder 24/7-Paketautomaten auf dich. | „Abholbereit“ |
 | `The parcel has been delivered.`, `Paczka została doręczona`, `Handing over the parcel to the recipient at the GLS ParcelShop.` | An dich, eine bevollmächtigte Person oder einen Nachbarn übergeben oder im GLS Point abgeholt. | „Zugestellt“ |
 | `Paczka niedoreczona - odmowa przyjecia przez Odbiorce` | Der Empfänger hat die Annahme verweigert. | „Zustellversuch“ |
-| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Annahme verweigert, das Paket liegt in der Zustellniederlassung. | „Problem gemeldet“ |
+| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Annahme verweigert, das Paket liegt in der Zustellniederlassung. | „Handlungsbedarf“ |
 
 Am Zustelltag verschickt [Live Tracking von GLS Poland](https://gls-group.com/PL/en/live-tracking/) per E-Mail einen Link mit einer auf 15 Minuten eingegrenzten Lieferzeit und zeigt den Fahrer auf einer Karte, sobald 20 Stopps oder weniger verbleiben. Die GLS-Fortschrittsleiste markiert ein im GLS Point oder Automaten abgelegtes Paket bereits als zugestellt, während es auf dich wartet; Peek zeigt diesen Schritt als „Abholbereit“ und erst nach der Abholung als „Zugestellt“.
 

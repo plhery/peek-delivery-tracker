@@ -41,9 +41,9 @@ O localizador da Ekart apresenta cada leitura com data, hora e cidade — umas v
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted`, `undelivered_update` | Tentativa de entrega sem sucesso (`undelivered_update` pode surgir no mesmo instante junto ao centro). | «Tentativa de entrega» |
 | `undelivered_unattempted` | O giro do dia terminou sem tentativa de entrega. | «Tentativa de entrega» |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Entrega não conseguida descrita por extenso; a data após `Rescheduled to:` indica a próxima tentativa prevista (um `Unsuccessful` de recolha não é lido assim). | «Tentativa de entrega» |
-| `PickupCancel` | A recolha no vendedor foi cancelada antes de a encomenda entrar na rede da Ekart. | «Problema reportado» |
-| `ShipmentRtoConfirmed` | Devolução à origem (*Return to Origin*, RTO) confirmada: a encomenda regressa ao vendedor. | «Problema reportado» |
-| `Marked RTO: ORDER_REJECT` | Após voltas sem entrega, a encomenda foi marcada para regressar ao vendedor com o motivo após os dois pontos. | «Problema reportado» |
+| `PickupCancel` | A recolha no vendedor foi cancelada antes de a encomenda entrar na rede da Ekart. | «Precisa de atenção» |
+| `ShipmentRtoConfirmed` | Devolução à origem (*Return to Origin*, RTO) confirmada: a encomenda regressa ao vendedor. | «Precisa de atenção» |
+| `Marked RTO: ORDER_REJECT` | Após voltas sem entrega, a encomenda foi marcada para regressar ao vendedor com o motivo após os dois pontos. | «Precisa de atenção» |
 | `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Em viagem de regresso ao vendedor. | «Em trânsito» |
 
 **O que é RTO.** O Peek lê `ShipmentRtoConfirmed`, qualquer linha `Marked RTO` ou qualquer código iniciado por `Rto` ou `Return` como o início da devolução ao vendedor: essa linha e todas as seguintes fazem parte do regresso. A partir daí, `InscannedAtDH` refere-se ao centro do vendedor e um `Delivered` posterior significa que o volume chegou ao comerciante: o Peek mostra «Devolvida ao remetente» em vez de «Entregue» ([o que significam os estados de seguimento](guide:tracking-statuses)).

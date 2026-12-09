@@ -36,7 +36,7 @@ Każdy skan ma krótką chińską nazwę etapu, którą Peek pokazuje po angiels
 | `派件中` | `W doręczeniu` | „W doręczeniu” | Kurier ZTO zabrał paczkę w trasę doręczeń. |
 | `已代收` | `Held at a collection point for the recipient` | „Do odbioru” | Punkt odbioru (np. stacja paczkowa) przechowuje przesyłkę do odebrania. |
 | `已签收` | `Signed for` | „Dostarczona” | Ktoś pokwitował odbiór (`签收`): ty, osoba upoważniona lub magazyn docelowy. |
-| `异常通知` | `Exception notice` | „Zgłoszono problem” | ZTO odnotowało utrudnienie. Peek pokazuje samą nazwę etapu; pełny opis znajduje się w trackerze ZTO. |
+| `异常通知` | `Exception notice` | „Wymaga uwagi” | ZTO odnotowało utrudnienie. Peek pokazuje samą nazwę etapu; pełny opis znajduje się w trackerze ZTO. |
 
 Pozostałe wpisy, takie jak zwrot (`退回件`) czy przekierowanie, zachowują w Peek oryginalne chińskie brzmienie. Więcej o ogólnych etapach w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
 

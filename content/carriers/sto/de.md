@@ -39,7 +39,7 @@ Jeder Scan im STO-Tracking trägt einen Typ auf Chinesisch, eine Uhrzeit in chin
 | `客户签收` | „Zugestellt“ | Zugestellt | Jemand hat unterschrieben. STO trägt das auch ein, wenn eine Station oder ein Locker unterschreibt. |
 | `签收` | „Zugestellt“ | Zugestellt | Unterschrieben. |
 
-Andere Scantypen behalten in Peek STOs chinesische Bezeichnung. Ein Scantyp mit Rücksendung (`退回` oder `退件`) erscheint als `Return to the sender started` („Problem gemeldet“). Spätere Zustellscans bilden den Rückweg ab: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` und `Returned to the sender`.
+Andere Scantypen behalten in Peek STOs chinesische Bezeichnung. Ein Scantyp mit Rücksendung (`退回` oder `退件`) erscheint als `Return to the sender started` („Handlungsbedarf“). Spätere Zustellscans bilden den Rückweg ab: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` und `Returned to the sender`.
 
 **An einen Weiterleiter geschickt?** Dann bedeutet `签收`, dass das Lager des Weiterleiters unterschrieben hat und STOs Abschnitt beendet ist. Danach übernimmt die eigene Nummer des Weiterleiters.
 

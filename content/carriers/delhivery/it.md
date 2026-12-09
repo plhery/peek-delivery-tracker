@@ -31,12 +31,12 @@ Il tracciamento Delhivery affianca una barra di avanzamento alle singole scansio
 | `In Transit`, `IN_TRANSIT`, `On the Way` | In viaggio nella rete Delhivery (`IN_TRANSIT` come codice, `On the Way` come tappa cargo). | «In transito» |
 | `Dispatched`, `Out for Delivery` | Uscito per la consegna (`Dispatched` nella scansione pacco, `Out for Delivery` sulla barra di avanzamento). | «In consegna» |
 | `Delivered` | Consegnato (nei flussi di reso indica la riconsegna al venditore). | «Consegnato» (o «Restituito al mittente») |
-| `Undelivered` | Non consegnato e in rientro al venditore; nelle spedizioni cargo Delhivery rinomina così la tappa `On the Way` mantenendone la data originale, che quindi non indica un tentativo di consegna. | «Problema segnalato» |
+| `Undelivered` | Non consegnato e in rientro al venditore; nelle spedizioni cargo Delhivery rinomina così la tappa `On the Way` mantenendone la data originale, che quindi non indica un tentativo di consegna. | «Da controllare» |
 | `REACHED_SEL_CITY` | Un collo in reso ha raggiunto la città del venditore. | «In transito» |
 | `RTO`, `DELIVERED_SELLER` | *Return to Origin*: il pacco non consegnato è tornato al venditore. | «Restituito al mittente» |
 | `DTO` | Un reso inviato dal cliente ha raggiunto il venditore. | «Restituito al mittente» |
-| `LOST` | Delhivery ha contrassegnato la spedizione come smarrita. | «Problema segnalato» |
-| `CANCELLED`, `Canceled` | Spedizione o ritiro di reso annullato. | «Problema segnalato» |
+| `LOST` | Delhivery ha contrassegnato la spedizione come smarrita. | «Da controllare» |
+| `CANCELLED`, `Canceled` | Spedizione o ritiro di reso annullato. | «Da controllare» |
 
 Per approfondire il significato delle varie fasi, vedi [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 

@@ -41,7 +41,7 @@ Il tracciamento su vas.brt.it si apre in italiano e si può passare a English, F
 | `IN CONSEGNA` | `FOR DELIVERY` | È con il corriere per la consegna. | «In consegna» |
 | `Destin.Assente:LASCIATO AVVISO` | `NOTICE OF ATTEMPTED DELIVERY` | Il corriere non ha trovato nessuno e ha lasciato un avviso. | «Tentativo di consegna» |
 | `DESTINATAR.SCONOSC./INCOMPLETO` | `UNKNOWN/INCOMPLETE CONSIGNEE` | Non consegnato: destinatario o indirizzo non trovati. | «Tentativo di consegna» |
-| `MANIFESTAZIONE PUBBLICA` | `TURMOIL` | Una manifestazione lo blocca temporaneamente. | «Problema segnalato» |
+| `MANIFESTAZIONE PUBBLICA` | `TURMOIL` | Una manifestazione lo blocca temporaneamente. | «Da controllare» |
 | – | `PATRONAL HOLIDAY` | Nella località di destinazione è la festa patronale: il pacco resta fermo per la giornata, prima di arrivare alla filiale che lo consegna, e non si tenta la consegna. | «In transito» |
 | `CONSEGNATA` | `DELIVERED` | Consegnato. | «Consegnato» |
 | `ARRIVATA AL BRT-fermopoint` | `ARRIVED AT BRT-fermopoint` | Ti aspetta in un BRT-fermopoint. | «Pronto per il ritiro» |

@@ -65,7 +65,7 @@ Shouwu prévient que ses statuts sont « auto-judged by the system », attribué
 | `Out for delivery` | La tournée de livraison du transporteur local. | « En livraison » |
 | `The shipment could not be delivered. Please find more information here.` | Le transporteur n'a pas pu livrer ; une autre tournée suit. Le lien annoncé n'est pas repris. | « Tentative de livraison » |
 | `The recipient is unknown` | Lors de la tournée de DHL en Allemagne, le destinataire est inconnu à l'adresse : le colis repart. | « Tentative de livraison » |
-| `Shipment will be returned to origin-Bad address` | DHL renvoie le colis faute d'avoir trouvé l'adresse : il est sur le chemin du retour, pas encore chez l'expéditeur. Contacte le vendeur. | « Problème signalé » |
+| `Shipment will be returned to origin-Bad address` | DHL renvoie le colis faute d'avoir trouvé l'adresse : il est sur le chemin du retour, pas encore chez l'expéditeur. Contacte le vendeur. | « À vérifier » |
 | `Delivered by post man`, `This parcel has been delivered` | La poste ou le transporteur local l'a livré. | « Livré », une fois que le statut de Shouwu dit aussi `Delivered` |
 | `Shipment sent directly from parcel center to business customer` | DHL l'a livré directement depuis son centre colis à une adresse professionnelle. Si DHL avait renvoyé le colis, la même ligne veut dire que le retour est arrivé chez l'expéditeur. | « Livré », ou « Retourné à l’expéditeur » après un retour |
 
@@ -89,8 +89,8 @@ Quand iMile livre en Italie, l'historique de Shouwu reprend les lignes d'iMile, 
 | `【ROM 10】Shipment out for delivery.` | La tournée de livraison d'iMile. | « En livraison » |
 | `<User not at home>`, `【ROM 10】 Back To DS.` | Le livreur ne t'a pas trouvé, et le colis est revenu à l'agence de livraison. | « Tentative de livraison » |
 | `【ROM 10】Parcel shipped to【Milan Transit Center】.` | Après deux tournées sans livraison, l'agence le renvoie au centre d'iMile. | « En transit » |
-| `Back to Sender for reason: wrong recipient address or address related problem` | Après ses tournées sans livraison, iMile renvoie le colis, ici à cause de l'adresse (une autre raison peut suivre les deux-points) : il est sur le chemin du retour, pas encore chez l'expéditeur. Contacte le vendeur. | « Problème signalé » |
-| `【Milan Transit Center】Order Closed.` | iMile clôt la livraison sans avoir livré ; contacte le vendeur. | « Problème signalé » |
+| `Back to Sender for reason: wrong recipient address or address related problem` | Après ses tournées sans livraison, iMile renvoie le colis, ici à cause de l'adresse (une autre raison peut suivre les deux-points) : il est sur le chemin du retour, pas encore chez l'expéditeur. Contacte le vendeur. | « À vérifier » |
+| `【Milan Transit Center】Order Closed.` | iMile clôt la livraison sans avoir livré ; contacte le vendeur. | « À vérifier » |
 
 **Quand DPD livre.** Sur une ligne que livre DPD, l'historique de Shouwu continue avec les lignes de DPD, en anglais et terminées chacune par un point : `In transit.`, puis `At parcel delivery centre.`, l'agence DPD qui livre, avant la tournée et de nouveau après une tournée sans livraison (« En transit »), et `Out for delivery.` (« En livraison »). `Unfortunately we have not been able to deliver your parcel. Consignee address not correct.` est une tournée qui a échoué à cause d'une adresse erronée : le colis revient à l'agence DPD, pas chez l'expéditeur (« Tentative de livraison »).
 

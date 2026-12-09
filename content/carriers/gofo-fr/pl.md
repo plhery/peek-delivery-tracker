@@ -41,13 +41,13 @@ Peek pobiera dane z francuskiego systemu GOFO, dlatego skany wyświetlają się 
 
 Dwa pierwsze wiersze często mylą kupujących: dopóki nie pojawi się `Arrivé au site de prise en charge` albo skan z sortowni, GOFO nie ma jeszcze paczki u siebie, a Peek wyświetla etap „Zarejestrowana”. Doręczenie widnieje w historii wyłącznie jako `Livré`, w każdym języku, ze statusem „Dostarczona”: jeśli GOFO dopisze dalszy ciąg – w tym dane odbiorcy – Peek go pomija.
 
-System GOFO dzieli ponadto przesyłki na ogólne kategorie. `Alerte` (alert) oznacza problem odnotowany przez GOFO i w Peek ma postać „Zgłoszono problem”; sam w sobie nie oznacza, że podjęto już próbę doręczenia. `Retourné` (zwrócona) to paczka wracająca do nadawcy, widoczna w Peek jako „Zwrócona nadawcy”.
+System GOFO dzieli ponadto przesyłki na ogólne kategorie. `Alerte` (alert) oznacza problem odnotowany przez GOFO i w Peek ma postać „Wymaga uwagi”; sam w sobie nie oznacza, że podjęto już próbę doręczenia. `Retourné` (zwrócona) to paczka wracająca do nadawcy, widoczna w Peek jako „Zwrócona nadawcy”.
 
 ## Paczka GOFO opóźniona, niedoręczona, zagubiona lub uszkodzona
 
 **Brak nowych skanów.** Peek nadal odpytuje GOFO. Jeśli przed wydaniem paczki do doręczenia miną cztery dni bez nowego skanu, karta przesyłki w Peek informuje o tym („Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”) i odsyła do strony pomocy GOFO France przyciskiem „Poproś przewoźnika GOFO France o pomoc”. Po trzech tygodniach bez skanu pojawia się zamiast tego: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.” Gdy widać tylko `Votre colis est en cours de préparation par l'expéditeur` albo `Expédition en transit vers GOFO`, przesyłka nie dostaje żadnego z tych dwóch komunikatów: od następnego dnia Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi GOFO France.” Zobacz też [dlaczego śledzenie przesyłki się nie aktualizuje](guide:tracking-not-updating).
 
-**Nieudana próba doręczenia.** Po wpisie `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek pokazuje „Próba doręczenia”; gdy po `motif :` widnieje inny powód, status zmienia się na „Zgłoszono problem”. O dalszych krokach decyduje GOFO; co warto sprawdzić, opisuje poradnik [nieudana próba doręczenia](guide:missed-delivery).
+**Nieudana próba doręczenia.** Po wpisie `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek pokazuje „Próba doręczenia”; gdy po `motif :` widnieje inny powód, status zmienia się na „Wymaga uwagi”. O dalszych krokach decyduje GOFO; co warto sprawdzić, opisuje poradnik [nieudana próba doręczenia](guide:missed-delivery).
 
 **Opóźniona dostawa.** Zgodnie z unijnymi przepisami konsumenckimi sprzedawca musi dostarczyć zamówienie w terminie 30 dni, chyba że wspólnie ustaliliście inny termin. Jeśli tego nie zrobi, skontaktuj się z nim i wyznacz dodatkowy rozsądny termin; po jego bezskutecznym upływie możesz odstąpić od umowy i odzyskać pieniądze.
 

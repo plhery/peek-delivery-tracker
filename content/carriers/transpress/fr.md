@@ -35,7 +35,7 @@ Peek n’interroge pas le suivi de Transpress directement ; son code ne contient
 | « Prêt à être retiré » | Le colis attend que vous veniez le chercher, par exemple dans un bureau Transpress. Vérifiez où sur le suivi Transpress ou demandez à la boutique. |
 | « Livré » | Livré à vous ou à la personne qui l’a réceptionné pour vous. |
 | « Retourné à l’expéditeur » | Le colis est reparti chez l’expéditeur. |
-| « Problème signalé » | Le service indique un incident. Lisez la ligne située juste dessous. |
+| « À vérifier » | Le service indique un incident. Lisez la ligne située juste dessous. |
 
 Avant qu’un service ne renvoie une ligne, Peek affiche « Recherche de mises à jour » pendant la requête, puis « En attente de Transpress ». Si deux vérifications de suite échouent, le colis continue d’afficher « En attente de Transpress » et sa fiche indique « Impossible de joindre Transpress pour l’instant. Peek continue d’essayer. ». Si vous laissez Peek détecter le transporteur, la même attente affiche généralement « Aucun historique de suivi pour le moment », et « Mise à jour indisponible » signifie que deux vérifications de suite ont échoué ; Peek continue d’essayer. Plus de détails dans [signification des statuts de suivi](guide:tracking-statuses).
 

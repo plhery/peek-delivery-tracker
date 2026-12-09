@@ -35,7 +35,7 @@ Peek liest das Tracking von CVC auf my.e-cvc.bg/track direkt aus und zeigt jede 
 | `Приета за разнос` | In Zustellung | Das Paket ist heute auf der Auslieferungstour. |
 | `Доставена`, `Доставена на …` | Zugestellt | Das Paket wurde zugestellt. |
 
-Kennt das CVC-Tracking eine Nummer nicht, meldet es `Пратката не е открита!` (Sendung nicht gefunden). Antwortet CVCs eigener Tracker nicht, kann Peek zusätzlich Tracking-Dienste wie ParcelsApp, Ship24 und 17TRACK abfragen und den Verlauf des ersten Dienstes anzeigen, der das Paket kennt, eingeordnet in die üblichen Peek-Stufen („Abholbereit“, „Zustellversuch“, „Zurück an Absender“, „Problem gemeldet“).
+Kennt das CVC-Tracking eine Nummer nicht, meldet es `Пратката не е открита!` (Sendung nicht gefunden). Antwortet CVCs eigener Tracker nicht, kann Peek zusätzlich Tracking-Dienste wie ParcelsApp, Ship24 und 17TRACK abfragen und den Verlauf des ersten Dienstes anzeigen, der das Paket kennt, eingeordnet in die üblichen Peek-Stufen („Abholbereit“, „Zustellversuch“, „Zurück an Absender“, „Handlungsbedarf“).
 
 Bevor ein Eintrag vorliegt, zeigt Peek beim Abfragen „Aktualisierungen werden geprüft“, danach „Warten auf CVC“. Scheitern zwei Abfragen hintereinander, bleibt es bei „Warten auf CVC“, und auf der Paketseite steht „CVC war noch nicht erreichbar. Peek versucht es weiter.“ Mehr unter [Tracking-Status erklärt](guide:tracking-statuses).
 

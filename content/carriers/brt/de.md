@@ -40,7 +40,7 @@ BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich a
 | `FOR DELIVERY` | Der Zusteller ist damit zu dir unterwegs. | „In Zustellung“ |
 | `NOTICE OF ATTEMPTED DELIVERY` | Der Zusteller hat niemanden angetroffen und eine Nachricht hinterlassen. | „Zustellversuch“ |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Nicht zugestellt: Empfänger nicht gefunden oder Adresse unvollständig. | „Zustellversuch“ |
-| `TURMOIL` | Eine Demonstration hält das Paket vorübergehend auf. | „Problem gemeldet“ |
+| `TURMOIL` | Eine Demonstration hält das Paket vorübergehend auf. | „Handlungsbedarf“ |
 | `PATRONAL HOLIDAY` | Am Zielort ist der Feiertag des Schutzpatrons: Das Paket bleibt den Tag über liegen, bevor es die zustellende Filiale erreicht. Einen Zustellversuch gibt es nicht. | „Unterwegs“ |
 | `ARRIVED AT BRT-fermopoint` | Es liegt in einem BRT-fermopoint (Abholstelle in einem Geschäft) für dich bereit. | „Abholbereit“ |
 | `COLLECTED AT BRT-fermopoint` | Du hast es im BRT-fermopoint abgeholt. | „Zugestellt“ |

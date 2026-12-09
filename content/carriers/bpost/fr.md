@@ -65,7 +65,7 @@ Dans Peek, qui affiche les libellés anglais de bpost, une tournée interrompue 
 
 **Le suivi ne bouge plus.** Pour un envoi vers l'étranger, bpost demande d'attendre au moins 5 jours ouvrables sans changement (pays voisin) ou 10 jours ouvrables (Royaume-Uni et autres pays), puis de demander à l'expéditeur de contacter le service clientèle de bpost. Voir aussi [pourquoi un suivi ne bouge plus](guide:tracking-not-updating).
 
-**Tournée interrompue.** Avec `Delivery interrupted due to unforeseen circumstances`, l'arrêt vient de bpost et un nouveau jour de livraison suit, annoncé par `New delivery scheduled`. Peek affiche « Problème signalé » pour la première ligne, puis de nouveau « En transit ».
+**Tournée interrompue.** Avec `Delivery interrupted due to unforeseen circumstances`, l'arrêt vient de bpost et un nouveau jour de livraison suit, annoncé par `New delivery scheduled`. Peek affiche « À vérifier » pour la première ligne, puis de nouveau « En transit ».
 
 **Qui réclame.** En tant que destinataire, tu ne peux pas introduire toi-même une plainte. La plupart des expéditeurs ont un accord avec bpost pour les colis perdus ou abîmés : demande à la boutique un nouvel envoi ou un remboursement. Seul l'expéditeur peut lancer une enquête chez bpost.
 

@@ -59,7 +59,7 @@ L'ancien suivi DB Schenker couvre les envois routiers avec ses propres libellés
 | `Picked up by consignee`, `Picked up at agent` | Retiré par le destinataire ou chez un agent. | « Livré » |
 | `ePOD available` | La preuve de livraison électronique est disponible. | « Livré » |
 
-En chemin, il affiche aussi `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` et `Vessel/Train Unloaded` : tous apparaissent comme « En transit » dans Peek. `Not Collected` (enlèvement manqué) et `Not loaded` (chargement prévu manqué, avec un motif) affichent « Problème signalé ». Quand le suivi affiche un motif à côté d'une étape, par exemple la raison d'un échec de livraison, Peek l'ajoute après le libellé. Plus sur les étapes dans [signification des statuts de suivi](guide:tracking-statuses).
+En chemin, il affiche aussi `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` et `Vessel/Train Unloaded` : tous apparaissent comme « En transit » dans Peek. `Not Collected` (enlèvement manqué) et `Not loaded` (chargement prévu manqué, avec un motif) affichent « À vérifier ». Quand le suivi affiche un motif à côté d'une étape, par exemple la raison d'un échec de livraison, Peek l'ajoute après le libellé. Plus sur les étapes dans [signification des statuts de suivi](guide:tracking-statuses).
 
 ## Comment DSV livre
 

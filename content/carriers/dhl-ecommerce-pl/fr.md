@@ -43,7 +43,7 @@ Peek interroge Mój DHL pour obtenir le statut actuel en polonais si vous utilis
 
 Lorsque DHL affiche l’historique des scans, chaque étape est libellée en polonais ou en anglais : `Przesyłka została nadana przez nadawcę w oddziale DHL.` (`The shipment has been dropped off at depot by the sender.`) lors du dépôt par l’expéditeur, `Przesyłka w transporcie do oddziału doręczającego.` (`The shipment is in transit to the delivery depot.`) en transit, `Przesyłka przekazana kurierowi do doręczenia` (`With delivery courier`) le jour de la livraison et `Przesyłka doręczona do Odbiorcy.` (`Delivered to customer.`) à la remise. Un colis envoyé vers un point DHL POP ou une consigne DHL BOX reçoit `Delivery in the way to the DHL Point`, puis `Shipment is waiting in …` avec l’adresse et les horaires du point, et Peek l’affiche sous « Prêt à être retiré ».
 
-Pour un colis retiré par l’expéditeur, détruit ou perdu, il n’y a plus rien à attendre : Peek le signale comme « Problème signalé ». Adressez-vous d’abord à la boutique, puis consultez la section sur les réclamations ci-dessous.
+Pour un colis retiré par l’expéditeur, détruit ou perdu, il n’y a plus rien à attendre : Peek le signale comme « À vérifier ». Adressez-vous d’abord à la boutique, puis consultez la section sur les réclamations ci-dessous.
 
 ## Points DHL POP, consignes DHL BOX et modification de livraison
 

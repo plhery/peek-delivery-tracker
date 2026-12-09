@@ -42,7 +42,7 @@ System SPX odczytywany przez Peek podaje wszystkie wpisy po angielsku. Oto komun
 | `[SPX Express] Parcel is out for delivery` | Dziś w doręczeniu. | „W doręczeniu” |
 | `Parcel has been delivered` | Doręczona. | „Dostarczona” |
 
-**Inne etapy.** Kod Peek rozpoznaje też inne komunikaty SPX: odbiór od sprzedawcy lub nadanie w punkcie („Przyjęta przez przewoźnika”), nieudaną próbę doręczenia („Próba doręczenia”) oraz zwrot do sprzedawcy („Zwrócona nadawcy” albo „Zgłoszono problem”, gdy zwrot utknie). Więcej w [znaczeniu statusów śledzenia](guide:tracking-statuses).
+**Inne etapy.** Kod Peek rozpoznaje też inne komunikaty SPX: odbiór od sprzedawcy lub nadanie w punkcie („Przyjęta przez przewoźnika”), nieudaną próbę doręczenia („Próba doręczenia”) oraz zwrot do sprzedawcy („Zwrócona nadawcy” albo „Wymaga uwagi”, gdy zwrot utknie). Więcej w [znaczeniu statusów śledzenia](guide:tracking-statuses).
 
 ## Doręczenie SPX Express w Singapurze
 

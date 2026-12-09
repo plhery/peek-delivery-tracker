@@ -42,7 +42,7 @@ Le suivi SPX, tel que Peek le lit, affiche chaque ligne en anglais. Voici les li
 | `[SPX Express] Parcel is out for delivery` | Il est en cours de livraison. | « En livraison » |
 | `Parcel has been delivered` | Livré. | « Livré » |
 
-**Autres étapes.** Le code de Peek reconnaît d'autres statuts SPX : colis collecté chez le vendeur ou déposé en point de dépôt (« Pris en charge »), échec de livraison (« Tentative de livraison ») et retour au vendeur (« Retourné à l’expéditeur », ou « Problème signalé » si le retour se bloque). Plus de détails dans [la signification des statuts de suivi](guide:tracking-statuses).
+**Autres étapes.** Le code de Peek reconnaît d'autres statuts SPX : colis collecté chez le vendeur ou déposé en point de dépôt (« Pris en charge »), échec de livraison (« Tentative de livraison ») et retour au vendeur (« Retourné à l’expéditeur », ou « À vérifier » si le retour se bloque). Plus de détails dans [la signification des statuts de suivi](guide:tracking-statuses).
 
 ## Livraison SPX Express à Singapour
 

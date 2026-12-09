@@ -47,7 +47,7 @@ SEUR schreibt seine Scans in spanischen Großbuchstaben:
 | `EL ENVÍO ESTÁ EN REPARTO.` | Heute in Zustellung (`INTERNACIONAL` bei Auslandssendungen). |
 | `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Niemand da oder geschlossen; neuer Termin buchbar. |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Adresse falsch (oder `INCOMPLETA O ERRÓNEA`): Peek zeigt „Zustellversuch“. |
-| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Nicht mehr die aktuelle Empfängeradresse: Peek zeigt „Problem gemeldet“. |
+| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Nicht mehr die aktuelle Empfängeradresse: Peek zeigt „Handlungsbedarf“. |
 | `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO` | Gewünschter Pickup-Punkt konnte das Paket nicht annehmen. |
 | `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.` | Abholbereit im SEUR-Pickup-Punkt. |
 | `EL ENVÍO ESTÁ ENTREGADO.` | Zugestellt (`ENTREGADO A UN VECINO.` bei Nachbarschaftsabgabe). |

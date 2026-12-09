@@ -37,7 +37,7 @@ O site da DayOne atribui um estado global a cada encomenda, em inglês e chinês
 | `Out for Delivery` (派送途中) | Em distribuição. | «Em distribuição» |
 | `Undelivered` (投递失败) | Uma tentativa de entrega falhou. | «Tentativa de entrega» |
 | `Delivered` (成功签收) | Entregue. | «Entregue» |
-| `Alert` (可能异常) | Pode existir um problema. | «Problema reportado» |
+| `Alert` (可能异常) | Pode existir um problema. | «Precisa de atenção» |
 | `Expired` (运输过久) | Em chinês, «em trânsito há tempo demais»: a encomenda viaja há muito tempo. | o estado do registo mais recente |
 
 O Peek orienta-se pelo registo mais recente que entende. Só usa o estado global da DayOne quando não compreende nenhum dos registos.

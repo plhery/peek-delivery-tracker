@@ -40,11 +40,11 @@ A Speedaf escreve as suas leituras em inglês, caso contrário em chinês e, por
 | `Loaded at`, `Departed for`, `Arrive at Distribution`, `Arrived at Site` | Em trânsito | Em circulação entre os centros da Speedaf e a estação que faz a entrega. |
 | `scanned for delivery` | Em distribuição | Um estafeta levou a encomenda para a volta de entrega. |
 | `Issue Parcel Reason【Rescheduled delivery】` | Tentativa de entrega | Entrega reagendada para o dia indicado entre parênteses logo a seguir. |
-| `Issue Parcel Reason【Receiver Rejected Parcel】` | Problema reportado | A encomenda foi recusada na entrega. |
+| `Issue Parcel Reason【Receiver Rejected Parcel】` | Precisa de atenção | A encomenda foi recusada na entrega. |
 | `Issue Parcel Reason【Delayed payment of tax by customer】` | Na alfândega | O estafeta regressou com a encomenda porque os direitos ainda não estavam pagos. |
 | `Please come to collect with the Pick-Up Code` | Pronta para levantamento | Aguarda na estação da Speedaf indicada antes; levanta-a com o teu código. |
 | `Parcel delivered 【Collected】`, `【Parcel delivered】` | Entregue | Entregue ou levantada; a linha pode identificar o ponto de recolha. |
-| `Transported to the warehouse，【Return Overdue】` | Problema reportado | Está a regressar ao armazém da Speedaf. |
+| `Transported to the warehouse，【Return Overdue】` | Precisa de atenção | Está a regressar ao armazém da Speedaf. |
 | `Warehouse received` | Devolvida ao remetente | A encomenda devolvida deu novamente entrada no armazém da Speedaf. |
 
 Um simples `In Transit` pode esconder uma retenção interna: o código associado indica uma encomenda retida para contagem de inventário. `Products not for personal use` e `Clearance Exception` assinalam uma dúvida ou problema na alfândega; `Long Time Tax No Paid,Email To Sender` significa que as taxas estão por pagar há bastante tempo e que a Speedaf está a contactar o remetente. Em chinês surgem sobretudo `进行处理，订单已操作入库` («Aceite pela transportadora»), `清关中` («Na alfândega»), `已做派件扫描` («Em distribuição») e `包裹【已签收】` («Entregue»).

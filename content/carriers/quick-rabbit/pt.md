@@ -35,14 +35,14 @@ A página de seguimento da Quick Rabbit abre em espanhol (há também versões e
 | `Entrega Citibox Iniciada` | `Citibox Delivery Initiated`: Em distribuição | O estafeta está a levar a encomenda para um cacifo Citibox. |
 | `Depositado en Citibox` | `Deposited in Citibox`: Pronta para levantamento | Está no cacifo, à sua espera. |
 | `Retirado de Citibox` | `Retrieved from Citibox`: Entregue | Já a levantou. |
-| `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Problema reportado | O prazo de guarda no cacifo terminou. |
+| `Almacenamiento Citibox Expirado` | `Citibox Storage Expired`: Precisa de atenção | O prazo de guarda no cacifo terminou. |
 | `En Camino a Punto de Recogida`, depois `En Punto de Recogida` ou `Listo para Recoger` | `En Route to Pickup Store` (Em trânsito), depois `At Pickup Store` ou `Ready for Pickup`: Pronta para levantamento | A caminho de um ponto de recolha e depois pronta para levantar lá. |
 | `Destinatario Ausente`, `Primera Ausencia`, `Segunda Ausencia`, `Tiempo Insuficiente`, `Fuera de Horario` | `Recipient Absent`, `First Absence`, `Second Absence`, `Insufficient Time`, `Outside Delivery Hours`: Tentativa de entrega | Não estava ninguém, ou o estafeta ficou sem tempo ou passou fora do horário. |
 | `Dirección Incorrecta`, `Dirección Incompleta`, `Destinatario Desconocido` | `Incorrect Address`, `Incomplete Address`, `Unknown Recipient`: Tentativa de entrega | O estafeta não conseguiu entregar na morada indicada: corrija-a (ver abaixo). |
 | `Entrega Rechazada` | `Delivery Rejected`: Tentativa de entrega | A encomenda foi recusada à porta. |
-| `Potencialmente perdido` | `Under investigation`: Problema reportado | A Quick Rabbit está a apurar onde se encontra a encomenda. Ainda pode estar a caminho. |
-| `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Problema reportado | Perdida, ou não localizada onde deveria estar. |
-| `Incidencia logística` | `Logistics incident`: Problema reportado | Um problema de entrega. A nota da Quick Rabbit diz «Puede solicitar el reembolso» (pode pedir reembolso) enquanto a equipa analisa o caso. |
+| `Potencialmente perdido` | `Under investigation`: Precisa de atenção | A Quick Rabbit está a apurar onde se encontra a encomenda. Ainda pode estar a caminho. |
+| `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Precisa de atenção | Perdida, ou não localizada onde deveria estar. |
+| `Incidencia logística` | `Logistics incident`: Precisa de atenção | Um problema de entrega. A nota da Quick Rabbit diz «Puede solicitar el reembolso» (pode pedir reembolso) enquanto a equipa analisa o caso. |
 | `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`, `Returned to Sender`: Devolvida ao remetente | A regressar à loja, por exemplo após as tentativas previstas, e depois já de volta ao remetente. |
 
 Algumas linhas limitam-se a registar uma ocorrência: `Cliente Solicitó Cambio de Dirección` (pediu alteração de morada), `No Se Pudo Contactar al Cliente` (a Quick Rabbit não conseguiu contactá-lo), `Almacén - Esperando Gestión de Cliente` (retida no armazém até o apoio ao cliente resolver uma incidência). `Primer Intento de Entrega desde Almacén` indica que foi agendada uma tentativa, mas não o resultado. O Peek apresenta estas linhas sem alterar o estado da encomenda.

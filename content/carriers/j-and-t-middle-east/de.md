@@ -33,7 +33,7 @@ Diese Überschriften kennt Peek im Einzelnen:
 | `Picked-up` | Von J&T abgeholt. Folgt der Scan auf eine frühere Bewegung wie die Einfuhrverzollung, zählt er als Weitertransport für die letzte Meile. | „Beim Paketdienst eingegangen“ (bzw. „Unterwegs“ nach dem Zoll) |
 | `In transit` | Unterwegs zwischen J&T-Stationen, jeweils mit Ort und Provinz. | „Unterwegs“ |
 | `Delivering` | Mit einem J&T-Fahrer auf Zustelltour – halte dein Telefon bereit, da J&T Empfänger per Anruf, SMS oder E-Mail kontaktiert. | „In Zustellung“ |
-| `Abnormal Parcel` | Direkt nach `Delivering` eine erfolglose Zustelltour; an anderer Stelle ein Problemfall, dessen genauer Grund im Untertext auf J&Ts Tracker steht. | „Zustellversuch“ nach `Delivering`, sonst „Problem gemeldet“ |
+| `Abnormal Parcel` | Direkt nach `Delivering` eine erfolglose Zustelltour; an anderer Stelle ein Problemfall, dessen genauer Grund im Untertext auf J&Ts Tracker steht. | „Zustellversuch“ nach `Delivering`, sonst „Handlungsbedarf“ |
 | `Signed` | Unterschrifts-Scan nach der Tour: an der Zieladresse zugestellt (der Untertext im Tracker nennt die unterzeichnende Person). | „Zugestellt“ |
 
 Weitere Überschriften ordnet Peek anhand ihrer Wörter ein (z. B. Zustellversuch als „Zustellversuch“, Rücksendung als „Zurück an Absender“); eine Überschrift, die Peek nicht einordnen kann, lässt das Paket auf dem bereits erreichten Schritt. Kennt J&T die Nummer noch nicht oder listet sie ohne Scans, steht zunächst „Warten auf J&T Express Middle East“; kennt J&T sie nach zwei Tagen noch immer nicht und hat kein anderer Dienst geantwortet, zeigt Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“

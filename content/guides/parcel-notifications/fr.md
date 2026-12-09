@@ -35,8 +35,8 @@ Jusqu'à dix étapes du suivi, selon ton choix :
 
 | Choix | Description de Peek | Étapes notifiées |
 | --- | --- | --- |
-| « Chaque scan » | « Chaque nouvel événement, y compris les scans habituels du transporteur. » | Étiquette créée, pris en charge, en transit, à la douane, problème signalé, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
-| « Étapes importantes » | « Livraison, retrait, douane, tentatives de livraison échouées et retours. » | À la douane, problème signalé, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
+| « Chaque scan » | « Chaque nouvel événement, y compris les scans habituels du transporteur. » | Étiquette créée, pris en charge, en transit, à la douane, à vérifier, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
+| « Étapes importantes » | « Livraison, retrait, douane, tentatives de livraison échouées et retours. » | À la douane, à vérifier, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
 | « Livraison seulement » | « Quand ton colis part en livraison et quand il arrive. » | En livraison, livré |
 
 Un compte qui n'a jamais choisi reçoit toutes les étapes. Six étapes ont leur propre titre : « Étiquette créée », « En route », « Prêt à être retiré », « Bien arrivé », « Livraison manquée » et « Sur le chemin du retour » ; les autres prennent le nom de l'étape, comme « En livraison ».

@@ -31,12 +31,12 @@ Wyszukiwarka Delhivery łączy pasek postępu ze spisem dotychczasowych skanów 
 | `In Transit`, `IN_TRANSIT`, `On the Way` | W drodze przez sieć Delhivery (`IN_TRANSIT` jako kod, `On the Way` jako etap frachtowy). | „W transporcie” |
 | `Dispatched`, `Out for Delivery` | Wydana do doręczenia (`Dispatched` w skanie paczki, `Out for Delivery` na pasku postępu). | „W doręczeniu” |
 | `Delivered` | Doręczona (w obiegu zwrotnym oznacza oddanie przesyłki z powrotem sprzedawcy). | „Dostarczona” (lub „Zwrócona nadawcy”) |
-| `Undelivered` | Niedoręczona i skierowana z powrotem do sprzedawcy; we frachcie Delhivery przemianowuje tak etap `On the Way` z jego pierwotną datą, więc data nie oznacza próby doręczenia. | „Zgłoszono problem” |
+| `Undelivered` | Niedoręczona i skierowana z powrotem do sprzedawcy; we frachcie Delhivery przemianowuje tak etap `On the Way` z jego pierwotną datą, więc data nie oznacza próby doręczenia. | „Wymaga uwagi” |
 | `REACHED_SEL_CITY` | Zwracana przesyłka dotarła do miasta sprzedawcy. | „W transporcie” |
 | `RTO`, `DELIVERED_SELLER` | *Return to Origin*: niedoręczona paczka wróciła do sprzedawcy. | „Zwrócona nadawcy” |
 | `DTO` | Zwrot konsumencki nadany przez ciebie dotarł do sprzedawcy. | „Zwrócona nadawcy” |
-| `LOST` | Delhivery oznaczyło przesyłkę jako zagubioną. | „Zgłoszono problem” |
-| `CANCELLED`, `Canceled` | Przesyłka lub zlecenie odbioru zwrotu zostało anulowane. | „Zgłoszono problem” |
+| `LOST` | Delhivery oznaczyło przesyłkę jako zagubioną. | „Wymaga uwagi” |
+| `CANCELLED`, `Canceled` | Przesyłka lub zlecenie odbioru zwrotu zostało anulowane. | „Wymaga uwagi” |
 
 Więcej o etapach podróży paczki znajdziesz w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
 

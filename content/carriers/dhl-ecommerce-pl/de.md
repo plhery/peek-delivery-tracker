@@ -43,7 +43,7 @@ Peek fragt Mój DHL nach dem aktuellen Status auf Polnisch ab, wenn du Peek auf 
 
 Wenn DHL den Scanverlauf liefert, steht jeder Schritt auf Polnisch oder Englisch: `Przesyłka została nadana przez nadawcę w oddziale DHL.` (`The shipment has been dropped off at depot by the sender.`) bei der Einlieferung, `Przesyłka w transporcie do oddziału doręczającego.` (`The shipment is in transit to the delivery depot.`) auf dem Transportweg, `Przesyłka przekazana kurierowi do doręczenia` (`With delivery courier`) am Zustelltag und `Przesyłka doręczona do Odbiorcy.` (`Delivered to customer.`) bei Übergabe. Ein Paket an einen DHL POP-Punkt oder einen DHL BOX-Automaten erhält `Delivery in the way to the DHL Point` und dann `Shipment is waiting in …` mit Adresse und Öffnungszeiten des Punkts; Peek zeigt es als „Abholbereit“.
 
-Bei zurückgezogenen, entsorgten oder verlorenen Paketen gibt es nichts mehr abzuwarten: Peek markiert sie als „Problem gemeldet“. Wende dich zuerst an den Shop und lies den Abschnitt zu Reklamationen unten.
+Bei zurückgezogenen, entsorgten oder verlorenen Paketen gibt es nichts mehr abzuwarten: Peek markiert sie als „Handlungsbedarf“. Wende dich zuerst an den Shop und lies den Abschnitt zu Reklamationen unten.
 
 ## DHL POP-Punkte, DHL BOX-Automaten und Lieferänderung
 

@@ -887,7 +887,7 @@
   "stage.accepted": "Pris en charge",
   "stage.customs": "À la douane",
   "stage.delivered": "Livré",
-  "stage.exception": "Problème signalé",
+  "stage.exception": "À vérifier",
   "stage.failed_attempt": "Tentative de livraison",
   "stage.in_transit": "En transit",
   "stage.out_for_delivery": "En livraison",

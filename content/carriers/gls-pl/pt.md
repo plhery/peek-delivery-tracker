@@ -32,7 +32,7 @@ A GLS Poland apresenta descrições em polaco no seu site polaco e descrições 
 | Chegada a um GLS Point ou cacifo, que a GLS marca como entregue | À espera de levantamento num GLS Point ou cacifo 24/7. | «Pronta para levantamento» |
 | `The parcel has been delivered.`, `Paczka została doręczona`, `Handing over the parcel to the recipient at the GLS ParcelShop.` | Entregue a ti, a pessoa autorizada ou a um vizinho, ou levantada num GLS Point. | «Entregue» |
 | `Paczka niedoreczona - odmowa przyjecia przez Odbiorce` | O destinatário recusou a encomenda. | «Tentativa de entrega» |
-| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Recusada e retida na filial distribuidora. | «Problema reportado» |
+| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Recusada e retida na filial distribuidora. | «Precisa de atenção» |
 
 No dia da entrega, o [Live Tracking da GLS Poland](https://gls-group.com/PL/en/live-tracking/) envia por e-mail um link com a hora prevista ajustada a 15 minutos e mostra o estafeta no mapa quando faltam 20 paragens ou menos. A barra de progresso da GLS marca como entregue uma encomenda deixada num GLS Point ou cacifo enquanto espera por ti; o Peek mostra essa etapa como «Pronta para levantamento», e como «Entregue» assim que a levantas.
 

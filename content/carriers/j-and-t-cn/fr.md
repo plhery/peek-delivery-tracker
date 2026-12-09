@@ -35,9 +35,9 @@ Le traceur de J&T gère les statuts suivants, dans l'ordre habituel du trajet :
 | `派件中` | En tournée de livraison avec un livreur. | « En livraison » |
 | `已代收` | Reçu en ton nom par un tiers tel qu'un point de retrait (`代收点`) : va le récupérer. | « Prêt à être retiré » |
 | `已签收` | Signé / livré : remis à toi ou pour ton compte, avec l'heure (`签收时间`) et, lorsqu'elle existe, une photo (`查看签收图片`). | « Livré » |
-| `已拒收` | Refusé par le destinataire. | « Problème signalé » |
+| `已拒收` | Refusé par le destinataire. | « À vérifier » |
 | `已退回` | Retourné à l'expéditeur, avec l'heure de retour (`退回时间`). | « Retourné à l’expéditeur » |
-| `已取消` | Envoi annulé. | « Problème signalé » |
+| `已取消` | Envoi annulé. | « À vérifier » |
 
 En cas d'anomalie, le traceur de J&T peut aussi afficher un encadré d'alerte logistique avec l'explication de J&T. Peek affiche ces intitulés chinois dès que tu renseignes les quatre derniers chiffres du téléphone ; sans eux, il affiche les étapes fournies par les services de suivi.
 

@@ -32,7 +32,7 @@ Polska strona GLS wyświetla komunikaty po polsku, natomiast międzynarodowe API
 | Dotarcie do punktu GLS lub automatu, które GLS oznacza jako doręczenie | Przesyłka czeka na Twój odbiór w punkcie GLS albo w automacie paczkowym. | "Do odbioru" |
 | `Paczka została doręczona`, `The parcel has been delivered.`, `Handing over the parcel to the recipient at the GLS ParcelShop.` | Doręczona Tobie, osobie upoważnionej albo sąsiadowi lub odebrana w punkcie GLS. | "Dostarczona" |
 | `Paczka niedoreczona - odmowa przyjecia przez Odbiorce` | Odbiorca odmówił przyjęcia paczki. | "Próba doręczenia" |
-| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Po odmowie przyjęcia paczka czeka w filii doręczającej. | "Zgłoszono problem" |
+| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Po odmowie przyjęcia paczka czeka w filii doręczającej. | "Wymaga uwagi" |
 
 W dniu doręczenia usługa [Śledzenie na żywo](https://gls-group.com/PL/pl/sledzenie-na-zywo/) wysyła e-mailem link z przewidywaną godziną doręczenia, podawaną z dokładnością do 15 minut, a pozycję kuriera pokazuje na mapie, gdy do Twojego adresu zostaje 20 przystanków lub mniej. Pasek postępu GLS oznacza paczkę zostawioną w punkcie GLS lub automacie jako doręczoną, choć czeka ona tam na Ciebie; Peek pokazuje ten etap jako „Do odbioru”, a „Dostarczona” dopiero po odbiorze.
 

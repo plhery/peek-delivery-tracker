@@ -37,7 +37,7 @@ Der DayOne-Tracker vergibt für jedes Paket einen Gesamtstatus auf Englisch und 
 | `Out for Delivery` (派送途中) | In Zustellung. | „In Zustellung“ |
 | `Undelivered` (投递失败) | Ein Zustellversuch ist fehlgeschlagen. | „Zustellversuch“ |
 | `Delivered` (成功签收) | Zugestellt. | „Zugestellt“ |
-| `Alert` (可能异常) | Möglicherweise liegt ein Problem vor. | „Problem gemeldet“ |
+| `Alert` (可能异常) | Möglicherweise liegt ein Problem vor. | „Handlungsbedarf“ |
 | `Expired` (运输过久) | Auf Chinesisch „zu lange unterwegs“: Das Paket ist schon sehr lange unterwegs. | Status des neuesten Scans |
 
 Peek richtet sich nach dem neuesten Scan, den es versteht. DayOnes Gesamtstatus nutzt es nur, wenn keiner der Scans zugeordnet werden kann.

@@ -35,7 +35,7 @@ Peek non interroga direttamente il tracker di Transpress, quindi il suo codice n
 | «Pronto per il ritiro» | Ti aspetta per il ritiro, ad esempio presso un ufficio Transpress. Verifica dove sul tracker di Transpress o chiedi al negozio. |
 | «Consegnato» | Consegnato a te o a chi lo ha ritirato per te. |
 | «Restituito al mittente» | È tornato al mittente. |
-| «Problema segnalato» | Il servizio segnala un inconveniente. Leggi la riga sottostante. |
+| «Da controllare» | Il servizio segnala un inconveniente. Leggi la riga sottostante. |
 
 Prima che qualsiasi servizio restituisca una riga, Peek mostra «Ricerca degli aggiornamenti» mentre interroga e poi «In attesa di Transpress». Se due controlli consecutivi falliscono, il pacco continua a mostrare «In attesa di Transpress» e la sua pagina dice «Non è ancora stato possibile raggiungere Transpress. Peek continua a provare.». Se lasci a Peek la scelta del corriere, la stessa attesa mostra di solito «Nessuna cronologia di tracciamento per ora», mentre «Aggiornamento non disponibile» indica due verifiche fallite di fila; Peek continua a provare. Altro in [stati di tracciamento spiegati](guide:tracking-statuses).
 

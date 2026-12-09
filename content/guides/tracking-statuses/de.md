@@ -131,7 +131,7 @@ Genauer hinschauen solltest du, wenn es um die Adresse geht. `Leider war eine Zu
 
 Die Paketdienste nennen diese Gründe: nicht rechtzeitig abgeholt, Adresse falsch oder unvollständig, Annahme verweigert, Zollpapiere fehlen oder Einfuhrabgaben nicht bezahlt. Die Schweizerische Post führt außerdem einen nicht angeschriebenen Briefkasten und einen abgelaufenen Nachsendeauftrag auf. Manche Meldungen sagen nicht deutlich, dass das Paket zurückgeht:
 
-- **DHL** `Die Sendung wurde nicht abgeholt und wird zurückgesandt.`: Die 7 Werktage in Filiale, Paketshop oder Packstation sind vorbei, und Peek zeigt „Zurück an Absender“. `Der Empfänger hat die Sendung innerhalb der siebentägigen Lagerfrist nicht in der Filiale abgeholt.` heißt dasselbe, in Peek „Problem gemeldet“.
+- **DHL** `Die Sendung wurde nicht abgeholt und wird zurückgesandt.`: Die 7 Werktage in Filiale, Paketshop oder Packstation sind vorbei, und Peek zeigt „Zurück an Absender“. `Der Empfänger hat die Sendung innerhalb der siebentägigen Lagerfrist nicht in der Filiale abgeholt.` heißt dasselbe, in Peek „Handlungsbedarf“.
 - **Österreichische Post** `Rücksendung/Adressierungsfehler`: Das Paket ist schon auf dem Rückweg, und nur der Absender kann die Adresse ändern oder ergänzen.
 - **Schweizerische Post** `Nicht erfolgreiche Zustellung`: Das Paket liegt je nach Fall noch einige Tage in der Filiale, dann geht es an den Absender zurück oder wird nachgesandt.
 

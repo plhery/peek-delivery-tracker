@@ -33,7 +33,7 @@ GOFO Canada nutzt die Scan-Codes von GOFO US, und Peek ordnet sie identisch zu. 
 | `Out for Delivery` | In Zustellung | Unterwegs mit dem Fahrer. |
 | `Delivered` | Zugestellt | Zugestellt. |
 
-Weil die Codes geteilt werden, erscheinen auch US-Meldungen genauso bei kanadischen Paketen. `Delivery Exception, Business Closed` bedeutet einen gescheiterten Zustellversuch und erscheint als „Zustellversuch“; der Grund hinter dem Komma wechselt. `Label Cancelled` heißt, dass das Etikett storniert wurde und unter dieser Nummer kein Paket kommt; Peek zeigt „Problem gemeldet“.
+Weil die Codes geteilt werden, erscheinen auch US-Meldungen genauso bei kanadischen Paketen. `Delivery Exception, Business Closed` bedeutet einen gescheiterten Zustellversuch und erscheint als „Zustellversuch“; der Grund hinter dem Komma wechselt. `Label Cancelled` heißt, dass das Etikett storniert wurde und unter dieser Nummer kein Paket kommt; Peek zeigt „Handlungsbedarf“.
 
 GOFO hängt manchen Scans seine Support-Telefonnummer und E-Mail an; Peek blendet diese Zeile ebenso aus wie GOFOs eigene Trackingseite. Ein Zustellscan erscheint so, wie GOFO ihn schreibt: `Delivered`, mit dem Zusatz hinter dem Komma.
 

@@ -59,7 +59,7 @@ Dawny system DB Schenker obsługuje przesyłki drogowe własnymi komunikatami:
 | `Picked up by consignee`, `Picked up at agent` | Odebrane przez odbiorcę lub u agenta. | „Dostarczona” |
 | `ePOD available` | Dostępne elektroniczne potwierdzenie doręczenia. | „Dostarczona” |
 
-Po drodze pojawiają się też `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` i `Vessel/Train Unloaded` – wszystkie jako „W transporcie” w Peek. `Not Collected` (nieudany odbiór) oraz `Not loaded` (niezaładowane na planowany transport, z powodem) pokazują „Zgłoszono problem”. Gdy system dopisuje powód obok etapu, Peek dołącza go po komunikacie. Więcej w [znaczenie statusów śledzenia](guide:tracking-statuses).
+Po drodze pojawiają się też `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` i `Vessel/Train Unloaded` – wszystkie jako „W transporcie” w Peek. `Not Collected` (nieudany odbiór) oraz `Not loaded` (niezaładowane na planowany transport, z powodem) pokazują „Wymaga uwagi”. Gdy system dopisuje powód obok etapu, Peek dołącza go po komunikacie. Więcej w [znaczenie statusów śledzenia](guide:tracking-statuses).
 
 ## Jak doręcza DSV
 

@@ -39,10 +39,10 @@ Peek lit les scans de Postes Canada en anglais. Voici ceux que tu croiseras le p
 | `Notice card left indicating where and when to pick up item` | La livraison a été tentée ; le colis part dans un bureau de poste, et l'avis laissé dit où et quand aller le chercher. | « Tentative de livraison » |
 | `Item available for pickup at Post Office` | Il t'attend au bureau de poste. | « Prêt à être retiré » |
 | `Final Notice; Item will be returned to sender if not collected within 10 days` | Dernier avis : va le chercher d'ici 10 jours, sinon il repart chez l'expéditeur. | « Prêt à être retiré » |
-| `Recipient not located at address provided. Item being returned to sender.` | Le destinataire n'a pas été trouvé à l'adresse indiquée ; le colis repart. | « Problème signalé » |
+| `Recipient not located at address provided. Item being returned to sender.` | Le destinataire n'a pas été trouvé à l'adresse indiquée ; le colis repart. | « À vérifier » |
 | `Item has been returned and is enroute to the Sender` | Il est en route vers l'expéditeur. | « En transit » |
 
-`Delivered to your concierge or building manager` (remis au concierge ou au gestionnaire de l'immeuble) et `Delivered to mailroom` (livré à la salle du courrier) s'affichent aussi « Livré ». `Item re-routed due to processing error; Possible delay` et `Delivery may be delayed due to transportation delay` annoncent un retard possible : « Problème signalé ». Avec `Expected delivery date updated`, Postes Canada donne un nouveau jour de livraison prévu ; le colis, lui, n'a pas bougé.
+`Delivered to your concierge or building manager` (remis au concierge ou au gestionnaire de l'immeuble) et `Delivered to mailroom` (livré à la salle du courrier) s'affichent aussi « Livré ». `Item re-routed due to processing error; Possible delay` et `Delivery may be delayed due to transportation delay` annoncent un retard possible : « À vérifier ». Avec `Expected delivery date updated`, Postes Canada donne un nouveau jour de livraison prévu ; le colis, lui, n'a pas bougé.
 
 **De l'étranger vers le Canada**
 

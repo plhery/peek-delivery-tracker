@@ -37,7 +37,7 @@ Le suivi d’Emirates Post attribue à chaque étape une date, une heure et, la 
 | `Item presented to export Customs/Security` | Contrôle douanier ou de sûreté à l’exportation avant le départ. | « À la douane » |
 | `Item returned from export Customs/Security` | Libéré : le colis repart. | « En transit » |
 | `Item presented to import Customs` | En douane dans le pays de destination. | « À la douane » |
-| `Import terminated` | Le pays de destination a interrompu l’importation. D’autres étapes peuvent encore suivre. | « Problème signalé » |
+| `Import terminated` | Le pays de destination a interrompu l’importation. D’autres étapes peuvent encore suivre. | « À vérifier » |
 | `Item held at delivery depot` | Le dépôt de livraison du pays de destination a le colis. Cette ligne n’indique pas encore qu’il est prêt au retrait. | « En transit » |
 | `Ready for collection by customer` | Il t’attend pour être retiré. | « Prêt à être retiré » |
 | `Out for delivery` | En cours de livraison. | « En livraison » |
@@ -95,7 +95,7 @@ Emirates Post a reçu les données de l’envoi, mais le colis n’a pas encore 
 
 ### Que signifie « Import terminated » sur le suivi Emirates Post ?
 
-Le pays de destination a arrêté l’importation de l’envoi. Peek l’affiche sous « Problème signalé ». D’autres étapes peuvent encore suivre : continue de surveiller et demande à l’expéditeur ou à la boutique ce qui s’est passé.
+Le pays de destination a arrêté l’importation de l’envoi. Peek l’affiche sous « À vérifier ». D’autres étapes peuvent encore suivre : continue de surveiller et demande à l’expéditeur ou à la boutique ce qui s’est passé.
 
 ### Puis-je suivre un colis Emirates Post auprès de la poste de mon pays ?
 

@@ -45,7 +45,7 @@ Wpisy śledzenia Stone3PL są po angielsku, z datą i godziną, lecz bez lokaliz
 
 Wpisy z kraju docelowego mogą używać innych sformułowań. Peek rozpoznaje w nich typowe słowa, np. o doręczeniu lub odprawie celnej. Linia, której Peek nie rozpozna, zostaje w historii, a status pozostaje na ostatnim zrozumianym etapie.
 
-**Status ogólny.** Tracker Stone3PL podaje też dla każdej paczki status zbiorczy. Gdy oznacza on gotowość do odbioru, doręczenie lub problem, Peek pokazuje „Do odbioru”, „Dostarczona” albo „Zgłoszono problem”, nawet zanim wspomni o tym pojedyncza linia.
+**Status ogólny.** Tracker Stone3PL podaje też dla każdej paczki status zbiorczy. Gdy oznacza on gotowość do odbioru, doręczenie lub problem, Peek pokazuje „Do odbioru”, „Dostarczona” albo „Wymaga uwagi”, nawet zanim wspomni o tym pojedyncza linia.
 
 **Godziny.** Stone3PL podaje godziny bez strefy czasowej. Peek datuje wpisy z początku trasy według czasu chińskiego (UTC+8), a wpisy z kraju docelowego oraz `International shipment release - Import` według czasu tego kraju (przy kilku strefach według jednej z nich), i wyświetla godziny w strefie czasowej twojego urządzenia („Godziny w twojej strefie czasowej:”).
 
@@ -69,7 +69,7 @@ Stone3PL obsługuje firmy nadające paczki i nie prowadzi stron pomocy dla odbio
 
 **Brak aktualizacji od kilku dni.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego wpisu przez cztery dni, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Stone3PL o pomoc” do strony kontaktu. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
 
-**„Zgłoszono problem”.** Stone3PL oznaczył usterkę. Przeczytaj najnowszy wpis i zapytaj sprzedawcę, co dalej.
+**„Wymaga uwagi”.** Stone3PL oznaczył usterkę. Przeczytaj najnowszy wpis i zapytaj sprzedawcę, co dalej.
 
 **Dostarczona, ale jej nie ma.** Rozejrzyj się wokół domu i zapytaj sąsiadów, po czym poinformuj sprzedawcę. Zobacz [dostarczona, ale nieotrzymana](guide:delivered-not-received).
 

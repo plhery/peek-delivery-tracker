@@ -36,7 +36,7 @@ Fora do idioma polaco, o Peek consulta a versão inglesa do seguimento da DPD Po
 | `Parcel dispatched to be collected by pickup point` | A caminho da loja ou cacifo DPD Pickup onde ficará disponível. |
 | `Parcel collected by pickup point` | Recebida pelo ponto DPD Pickup: já a podes levantar («Pronta para levantamento»). |
 | `The Parcel has been placed in the DPD Pickup Station` | Colocada num cacifo automático DPD Pickup («Pronta para levantamento», tal como `To be collected personally`). |
-| `Waiting for pickup timeout` | Prazo de levantamento ultrapassado («Problema reportado»); segue de volta ao remetente. |
+| `Waiting for pickup timeout` | Prazo de levantamento ultrapassado («Precisa de atenção»); segue de volta ao remetente. |
 | `Parcel return` | Devolução ao remetente sob um novo número («Devolvida ao remetente»). |
 | `Parcel delivered` | Entregue («Entregue»). |
 

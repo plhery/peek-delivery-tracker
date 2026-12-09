@@ -44,8 +44,8 @@ Tracker GlobalPost wyświetla skany od najnowszego pod nagłówkami kolejnych dn
 | `Cleared Customs` | Zwolniona przez urząd celny; jedzie dalej. | „W transporcie” |
 | `Out for Delivery` | Wydana kurierowi do doręczenia w danym dniu. | „W doręczeniu” |
 | `Attempted Delivery` | Nieudana próba doręczenia. | „Próba doręczenia” |
-| `Exception, No Action Required` | Utrudnienie przy doręczeniu w kraju docelowym, które nie wymaga żadnego działania z twojej strony. | „Zgłoszono problem” |
-| `Delayed, No Action Required` | Opóźnienie w trasie niewymagające reakcji odbiorcy. | „Zgłoszono problem” |
+| `Exception, No Action Required` | Utrudnienie przy doręczeniu w kraju docelowym, które nie wymaga żadnego działania z twojej strony. | „Wymaga uwagi” |
+| `Delayed, No Action Required` | Opóźnienie w trasie niewymagające reakcji odbiorcy. | „Wymaga uwagi” |
 | `Delivered` | Doręczona (albo zwrócona do nadawcy — patrz niżej). | „Dostarczona” |
 
 Wpis może kończyć się uwagą GlobalPost, że aktualizacje mogą zająć trochę czasu: Peek odczytuje status przed tą uwagą, zachowując pełny opis, a wpis rejestracyjny dodany już po ruszeniu paczki nie cofa statusu. Pozostałe komunikaty przechodzą przez ogólne reguły Peek.

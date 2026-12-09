@@ -41,9 +41,9 @@ Chronodiali publie son suivi en français. Voici les mentions habituelles dans l
 | `La livraison a échoué : le client n'a pas le montant COD requis.` | Tentative de livraison | Tu n’avais pas le montant du paiement à la livraison (COD). |
 | `La livraison a échoué : le client a refusé le colis.` | Tentative de livraison | Le colis a été refusé. |
 | `La livraison a échoué.` | Tentative de livraison | Échec sans motif précisé. |
-| `Le colis est retenu au hub.` | Problème signalé | Le colis est retenu dans un hub. |
-| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Problème signalé | Le colis est endommagé et ne sera pas livré. |
-| `Le colis a été annulé.` | Problème signalé | L’envoi a été annulé. |
+| `Le colis est retenu au hub.` | À vérifier | Le colis est retenu dans un hub. |
+| `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | À vérifier | Le colis est endommagé et ne sera pas livré. |
+| `Le colis a été annulé.` | À vérifier | L’envoi a été annulé. |
 | `Le colis va être renvoyé à l'expéditeur.` | Retourné à l’expéditeur | Le colis repart vers la boutique. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Retourné à l’expéditeur | Il est revenu à l’adresse de la boutique. |
 

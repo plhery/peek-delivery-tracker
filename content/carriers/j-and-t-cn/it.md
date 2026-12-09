@@ -35,9 +35,9 @@ Il tracker di J&T utilizza questi stati, all'incirca in quest'ordine:
 | `派件中` | In consegna: un corriere lo ha con sé nel giro di recapito. | «In consegna» |
 | `已代收` | Ricevuto per tuo conto da terzi, come un punto di ritiro (`代收点`): vai a ritirarlo. | «Pronto per il ritiro» |
 | `已签收` | Firmato / consegnato: recapitato a te o per tuo conto, con l'ora (`签收时间`) e, quando disponibile, la foto (`查看签收图片`). | «Consegnato» |
-| `已拒收` | Rifiutato dal destinatario. | «Problema segnalato» |
+| `已拒收` | Rifiutato dal destinatario. | «Da controllare» |
 | `已退回` | Restituito al mittente, con l'orario di rientro (`退回时间`). | «Restituito al mittente» |
-| `已取消` | Spedizione annullata. | «Problema segnalato» |
+| `已取消` | Spedizione annullata. | «Da controllare» |
 
 In caso di imprevisti il tracker di J&T può mostrare anche un avviso di anomalia logistica con la spiegazione di J&T. Peek mostra queste diciture cinesi non appena inserisci le ultime quattro cifre del telefono; finché mancano, mostra gli aggiornamenti forniti dai servizi di tracciamento.
 

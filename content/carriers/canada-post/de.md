@@ -55,10 +55,10 @@ Statt `Item has arrived in foreign country` kann auch `International shipment ha
 | `Final Notice; Item will be returned to sender if not collected within 10 days` | Letzte Erinnerung: Holst du es nicht innerhalb von 10 Tagen ab, geht es zurück. | „Abholbereit“ |
 | `Delivered to your community mailbox, parcel locker or apt./condo mailbox` | In den Gemeinschaftsbriefkasten, ein Paketfach oder den Briefkasten im Wohnhaus zugestellt. | „Zugestellt“ |
 | `Delivered to recipient's safe drop location` | An deinem sicheren Ablageort abgelegt. | „Zugestellt“ |
-| `Recipient not located at address provided. Item being returned to sender.` | Der Empfänger war unter der Adresse nicht zu finden; das Paket geht zurück. | „Problem gemeldet“ |
+| `Recipient not located at address provided. Item being returned to sender.` | Der Empfänger war unter der Adresse nicht zu finden; das Paket geht zurück. | „Handlungsbedarf“ |
 | `Item has been returned and is enroute to the Sender` | Es ist auf dem Rückweg zum Absender. | „Unterwegs“ |
 
-`Item re-routed due to processing error; Possible delay` und `Delivery may be delayed due to transportation delay` kündigen eine Verzögerung an; Peek zeigt dafür „Problem gemeldet“. `Expected delivery date updated` heißt, dass Canada Post einen neuen Liefertag nennt. Bewegt hat sich das Paket damit nicht; Peek zeigt den neuen Tag als voraussichtlichen Liefertag.
+`Item re-routed due to processing error; Possible delay` und `Delivery may be delayed due to transportation delay` kündigen eine Verzögerung an; Peek zeigt dafür „Handlungsbedarf“. `Expected delivery date updated` heißt, dass Canada Post einen neuen Liefertag nennt. Bewegt hat sich das Paket damit nicht; Peek zeigt den neuen Tag als voraussichtlichen Liefertag.
 
 Im Verlauf zeigt Peek einige Scans in eigenen Worten: Jede Zustellung heißt dort „Zugestellt“, eine Zustellung auf dem Rückweg „Zurück an Absender“ und `Out for delivery` „In Zustellung“. Alles andere bleibt auf Englisch, wie Canada Post es schreibt, auch `Item out for delivery`.
 

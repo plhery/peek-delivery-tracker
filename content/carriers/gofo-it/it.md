@@ -38,9 +38,9 @@ Peek legge il tracciamento italiano di GOFO e ne riporta le parole così come so
 | `Il pacco è stato restituito al centro di smistamento` | È tornato al centro di smistamento di GOFO dopo una consegna non riuscita. |
 | `Consegnato` | Consegnato. |
 
-Due righe possono trarre in inganno. Finché alla prima non ne segue un'altra, GOFO non ha il pacco, e Peek lo mostra come «Etichetta creata». E `Il pacco è stato restituito al centro di smistamento` non vuol dire che il pacco torna al negozio: è di nuovo al centro di smistamento di GOFO, e Peek lo mostra come «Problema segnalato». Una consegna appare come `Consegnato` e basta, in ogni lingua: la riga di consegna di GOFO può dire di più, anche dettagli sul destinatario, che Peek lascia fuori.
+Due righe possono trarre in inganno. Finché alla prima non ne segue un'altra, GOFO non ha il pacco, e Peek lo mostra come «Etichetta creata». E `Il pacco è stato restituito al centro di smistamento` non vuol dire che il pacco torna al negozio: è di nuovo al centro di smistamento di GOFO, e Peek lo mostra come «Da controllare». Una consegna appare come `Consegnato` e basta, in ogni lingua: la riga di consegna di GOFO può dire di più, anche dettagli sul destinatario, che Peek lascia fuori.
 
-Il tracciamento di GOFO raggruppa anche i pacchi in grandi categorie. `Avviso` è un problema segnalato da GOFO, che Peek mostra come «Problema segnalato»; da solo non vuol dire che c'è stato un tentativo di consegna. `Restituito` è un pacco che torna al mittente, mostrato come «Restituito al mittente».
+Il tracciamento di GOFO raggruppa anche i pacchi in grandi categorie. `Avviso` è un problema segnalato da GOFO, che Peek mostra come «Da controllare»; da solo non vuol dire che c'è stato un tentativo di consegna. `Restituito` è un pacco che torna al mittente, mostrato come «Restituito al mittente».
 
 Se GOFO Italy ha ricevuto il pacco da [YunExpress](carrier:yunexpress), il tracciamento di YunExpress può riportare le scansioni di GOFO in inglese: `Preparing for delivery` al deposito prima che parta il corriere, e `Package departed from sorting center` accanto all'italiano `Il pacco ha lasciato il centro di smistamento`.
 

@@ -45,7 +45,7 @@ Le righe di tracciamento di Stone3PL sono in inglese, con data e ora ma senza lu
 
 Le righe del paese di destinazione possono usare parole diverse. Peek riconosce termini comuni come consegna o dogana. Una riga che Peek non riconosce resta nella cronologia e lo stato rimane sull’ultimo passaggio compreso.
 
-**Stato complessivo.** Il tracker di Stone3PL assegna anche uno stato generale a ogni pacco. Quando indica pronto per il ritiro, consegnato o un problema, Peek mostra «Pronto per il ritiro», «Consegnato» o «Problema segnalato», anche prima che una singola riga lo riporti.
+**Stato complessivo.** Il tracker di Stone3PL assegna anche uno stato generale a ogni pacco. Quando indica pronto per il ritiro, consegnato o un problema, Peek mostra «Pronto per il ritiro», «Consegnato» o «Da controllare», anche prima che una singola riga lo riporti.
 
 **Orari.** Stone3PL fornisce orari privi di fuso orario. Peek data le righe dell’inizio del viaggio sull’ora cinese (UTC+8), quelle del paese di destinazione e `International shipment release - Import` sull’ora di quel paese (su uno solo dei suoi fusi se ne ha diversi), e mostra gli orari nel fuso del tuo dispositivo («Orari nel tuo fuso orario:»).
 
@@ -69,7 +69,7 @@ Stone3PL lavora per le aziende che spediscono con lui e non offre pagine di assi
 
 **Nessun aggiornamento da giorni.** Quando un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove righe, Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e il messaggio «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», insieme al link «Chiedi aiuto a Stone3PL» verso la pagina contatti. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
 
-**«Problema segnalato».** Stone3PL ha indicato un’anomalia. Leggi la riga più recente e chiedi al venditore cosa succede ora.
+**«Da controllare».** Stone3PL ha indicato un’anomalia. Leggi la riga più recente e chiedi al venditore cosa succede ora.
 
 **Consegnato, ma non c’è.** Controlla intorno a casa e chiedi ai vicini, poi avvisa il venditore. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 

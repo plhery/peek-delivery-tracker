@@ -31,7 +31,7 @@ Acima das linhas de histórico, o localizador da CNE apresenta um estado geral e
 | `Shipping` | Em caminho. | o estado da linha mais recente |
 | `Customs inspection` | Retida na alfândega (`扣关` na página chinesa da CNE). | «Na alfândega» |
 | `Delivered` | Entregue. | «Entregue» |
-| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Morada incorreta, encomenda perdida ou destruída ou outro imprevisto. | «Problema reportado» |
+| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Morada incorreta, encomenda perdida ou destruída ou outro imprevisto. | «Precisa de atenção» |
 | `Returned` | Devolvida ao vendedor (`退件` em chinês). | «Devolvida ao remetente» |
 | `Not delivered` | A página chinesa indica `未发送` («não enviada»): a encomenda ainda não partiu. | o estado da linha mais recente |
 
@@ -55,8 +55,8 @@ Também podem surgir `Time out` e `Unknown`, casos em que o Peek se guia pelas l
 | `The shipment has been processed in the parcel center of origin.` | Triagem da DHL na Alemanha retransmitida pela CNE após a entrega ao parceiro. | «Em trânsito» |
 | `Pendiente de recepción en CTT Express`, `Enviado`, `En reparto`, `Entregado` | Estados ibéricos da [CTT Express](carrier:ctt-express) retransmitidos com explicação após vírgula: pré-registo («Etiqueta criada», sem recuar depois de a remessa avançar), expedição («Em trânsito»), distribuição («Em distribuição») e entrega («Entregue»). | conforme a etapa |
 | `On Board with Courier`, `Your shipment is out for delivery` | Na carrinha do estafeta para distribuição hoje. | «Em distribuição» |
-| `Your shipment delivery attempt failed [Recipient not at home]` | Ninguém em casa na tentativa de entrega; haverá nova tentativa. | «Tentativa de entrega», ou «Problema reportado» enquanto o resumo indicar `Exception` |
-| `Sorting failed []` | Falha na triagem (os parênteses retos vazios são da CNE). | «Problema reportado» |
+| `Your shipment delivery attempt failed [Recipient not at home]` | Ninguém em casa na tentativa de entrega; haverá nova tentativa. | «Tentativa de entrega», ou «Precisa de atenção» enquanto o resumo indicar `Exception` |
+| `Sorting failed []` | Falha na triagem (os parênteses retos vazios são da CNE). | «Precisa de atenção» |
 | `It was returned to customer's address by CNE` | Devolvida pela CNE à morada do vendedor expedidor. | «Devolvida ao remetente» |
 
 Após a entrega ao parceiro local, as linhas deste surgem muitas vezes como «etiqueta；explicação» (ou com vírgula na CTT Express): o Peek lê apenas a etiqueta inicial, mantém em «Em trânsito» uma aceitação do parceiro codificada como `Shipping` e usa o código de estado da CNE quando desconhece a frase. Um estado de resumo final ou bloqueador (`Delivered`, `Returned`, `Customs inspection`, `Invalid address`, `Lost`, `Exception`, `Destroyed`) sobrepõe-se à última linha.

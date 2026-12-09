@@ -36,7 +36,7 @@ Cada leitura tem um nome curto de etapa em chinês, que o Peek apresenta em ingl
 | `派件中` | `Em distribuição` | «Em distribuição» | Um estafeta da ZTO leva a encomenda no giro de entrega. |
 | `已代收` | `Held at a collection point for the recipient` | «Pronta para levantamento» | Um ponto de recolha (como uma estação de bairro) guarda a encomenda para a levantares. |
 | `已签收` | `Signed for` | «Entregue» | Alguém assinou a receção (`签收`): tu, outra pessoa por ti ou o armazém destinatário. |
-| `异常通知` | `Exception notice` | «Problema reportado» | A ZTO registou uma ocorrência. O Peek mostra apenas a etapa; a frase completa está no localizador da ZTO. |
+| `异常通知` | `Exception notice` | «Precisa de atenção» | A ZTO registou uma ocorrência. O Peek mostra apenas a etapa; a frase completa está no localizador da ZTO. |
 
 Outras etapas, como devoluções (`退回件`) ou reencaminhamentos, mantêm no Peek o texto chinês original. Mais detalhes em [o que significam os estados de seguimento](guide:tracking-statuses).
 

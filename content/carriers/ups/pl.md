@@ -36,7 +36,7 @@ Angielska strona śledzenia UPS ma pasek postępu (`Label Created`, `We Have You
 | `DELIVERED` | Dostarczona | Doręczona albo odebrana przez ciebie w punkcie Access Point. |
 | `Return to Sender` | Zwrócona nadawcy | Paczka wraca do nadawcy. |
 
-`Exception` to ogólny status UPS i może oznaczać zwykłe opóźnienie. Liczy się skan pod nim: `We're sorry this package may experience a temporary delay.` oznacza właśnie opóźnienie, a `The company or receiver name is incorrect. This will delay delivery.` – że doręczenie czeka na twoje dane (Peek pokazuje wtedy „Zgłoszono problem”). Peek kieruje się najnowszym skanem, nie ogólnym statusem.
+`Exception` to ogólny status UPS i może oznaczać zwykłe opóźnienie. Liczy się skan pod nim: `We're sorry this package may experience a temporary delay.` oznacza właśnie opóźnienie, a `The company or receiver name is incorrect. This will delay delivery.` – że doręczenie czeka na twoje dane (Peek pokazuje wtedy „Wymaga uwagi”). Peek kieruje się najnowszym skanem, nie ogólnym statusem.
 
 ## Kurier UPS cię nie zastał i punkty Access Point
 

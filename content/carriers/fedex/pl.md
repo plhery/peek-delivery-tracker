@@ -36,10 +36,10 @@ Peek odczytuje skany FedEx po angielsku, tak jak zapisuje je FedEx, a nad nimi p
 | `Delivery exception`, `Customer not available or business closed` | Próba doręczenia | Doręczenie się nie udało. |
 | `Ready for pickup` | Do odbioru | Czeka na ciebie w punkcie odbioru. |
 | `Delivered` | Dostarczona | Paczka została doręczona. |
-| `Shipment exception` | Zgłoszono problem | FedEx zgłasza problem z przesyłką. |
+| `Shipment exception` | Wymaga uwagi | FedEx zgłasza problem z przesyłką. |
 | `Returning to shipper` | Zwrócona nadawcy | Wraca do nadawcy. |
 
-Gdy FedEx oznaczy paczkę jako opóźnioną, Peek pokazuje „Zgłoszono problem”, chyba że ostatni skan to `Package received after FedEx cutoff`: FedEx przyjął paczkę po godzinie granicznej danego dnia, więc wyruszy w następnym dniu roboczym.
+Gdy FedEx oznaczy paczkę jako opóźnioną, Peek pokazuje „Wymaga uwagi”, chyba że ostatni skan to `Package received after FedEx cutoff`: FedEx przyjął paczkę po godzinie granicznej danego dnia, więc wyruszy w następnym dniu roboczym.
 
 ## Kurier FedEx cię nie zastał: nieudane doręczenie i punkty odbioru
 

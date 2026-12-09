@@ -41,7 +41,7 @@ Wyszukiwarka YWE wyświetla każdy skan z datą i godziną, przesunięciem wzgl�
 | `Parcel has been delivered.(Front door)` | Doręczona w USA. W nawiasie okrągłym podano miejsce pozostawienia paczki. | „Dostarczona” |
 | `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | Próba doręczenia w USA nie powiodła się z powodu podanego w nawiasie kwadratowym; paczka wraca do amerykańskiego magazynu YWE, a nie do nadawcy. | „Próba doręczenia” |
 | `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | Taki sam powrót do magazynu YWE w USA opisany jako nieudane doręczenie, skąd przesyłka może ponownie wyjechać na trasę. | „Próba doręczenia” |
-| `Return to sender` | Rozpoczął się zwrot do nadawcy, ale przesyłka jeszcze do niego nie dotarła. | „Zgłoszono problem” |
+| `Return to sender` | Rozpoczął się zwrot do nadawcy, ale przesyłka jeszcze do niego nie dotarła. | „Wymaga uwagi” |
 | `Returned to sender, shipment has been received in sender warehouse.` | Zwrócona i przyjęta w magazynie nadawcy. | „Zwrócona nadawcy” |
 
 **Kody sortowni, powody i miejsca doręczenia.** `LAX01` i `NJC01` to oznaczenia amerykańskich hubów YWE: skany z innych obiektów mają w tym miejscu własny kod. Podobnie `[Restricted Address]` lub `[Wrong Address]` to przykładowe przyczyny nieudanego doręczenia, a `(Front door)` to przykład miejsca zostawienia paczki.

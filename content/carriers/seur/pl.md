@@ -47,7 +47,7 @@ SEUR zapisuje opisy skanów wielkimi literami po hiszpańsku:
 | `EL ENVÍO ESTÁ EN REPARTO.` | Dziś w doręczeniu (`INTERNACIONAL` przy przesyłce międzynarodowej). |
 | `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Nikogo nie zastano lub zamknięte; można przełożyć dostawę. |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Błędny adres (lub `INCOMPLETA O ERRÓNEA`): Peek pokazuje „Próba doręczenia”. |
-| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Nieaktualny adres odbiorcy: Peek pokazuje „Zgłoszono problem”. |
+| `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Nieaktualny adres odbiorcy: Peek pokazuje „Wymaga uwagi”. |
 | `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO` | Wybrany punkt Pickup nie mógł przyjąć paczki. |
 | `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.` | Gotowa do odbioru w punkcie SEUR Pickup. |
 | `EL ENVÍO ESTÁ ENTREGADO.` | Doręczona (`ENTREGADO A UN VECINO.` przy odbiorze przez sąsiada). |

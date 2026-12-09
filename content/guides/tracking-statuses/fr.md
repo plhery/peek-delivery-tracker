@@ -50,7 +50,7 @@ Voici des libellés de chacun et l'étape qu'affiche Peek (chez Colis Privé, de
 | Tentative de livraison | Colissimo : `nous n'avons pu vous remettre votre colis` (la phrase nomme ensuite le point de retrait). Chronopost : `Colis non livré : client absent`. Colis Privé : `nous avons tenté de livrer`. Mondial Relay : `Échec de livraison` |
 | Prêt à être retiré | Chronopost : `Colis mis à disposition au point de retrait`. Colis Privé : `vous attend au relais`. Mondial Relay : `Disponible dans votre locker` |
 | Livré | Chronopost : `Colis remis au destinataire au point de retrait`. Colis Privé : `a été livré`. Mondial Relay : `Retiré par le destinataire` |
-| Problème signalé | Chronopost : `Colis en attente d'informations complémentaires de votre part` (à toi d'agir), `Remise du colis annulée par l'expéditeur`. Colis Privé : `adresse incorrecte`. Mondial Relay : `Colis refusé` |
+| À vérifier | Chronopost : `Colis en attente d'informations complémentaires de votre part` (à toi d'agir), `Remise du colis annulée par l'expéditeur`. Colis Privé : `adresse incorrecte`. Mondial Relay : `Colis refusé` |
 | Retourné à l’expéditeur | Colis Privé : `retourné à l'expéditeur`. Mondial Relay : `Retour en cours` |
 
 Chez Chronopost, `Colis retardé durant l'acheminement` et `Livraison reportée` restent « En transit » : le colis repart seul. `Destinataire informé par SMS ou mail` et `Instruction de livraison reçue` (ta consigne) ne sont pas des scans : Peek garde l'étape d'avant.
@@ -133,7 +133,7 @@ Sur le suivi en anglais de [Planzer](carrier:planzer), qui sert aussi aux colis 
 
 Non. Chez UPS, `Exception` est le statut générique, et il peut ne signaler qu'un simple retard : lis le scan en dessous.
 
-Chez La Poste, Peek affiche « Problème signalé » quand le scan parle d'incident, d'anomalie, d'avarie, de colis endommagé ou refusé, ou d'adresse incorrecte ou incomplète. Et `Erreur d'acheminement` (La Poste suisse) signale un envoi parti au mauvais endroit, par exemple à cause d'un NPA (code postal) erroné : il est réacheminé, avec un retard possible.
+Chez La Poste, Peek affiche « À vérifier » quand le scan parle d'incident, d'anomalie, d'avarie, de colis endommagé ou refusé, ou d'adresse incorrecte ou incomplète. Et `Erreur d'acheminement` (La Poste suisse) signale un envoi parti au mauvais endroit, par exemple à cause d'un NPA (code postal) erroné : il est réacheminé, avec un retard possible.
 
 Regarde de plus près quand le problème touche l'adresse, comme `Tentative de distribution, adresse incorrecte` à La Poste suisse : chez La Poste aussi, le suivi cite l'adresse incorrecte parmi les raisons d'un retour.
 
@@ -142,7 +142,7 @@ Regarde de plus près quand le problème touche l'adresse, comme `Tentative de d
 Les raisons que donnent les transporteurs : colis non retiré à temps, adresse incorrecte, destinataire introuvable ou déménagé, refus, documents d'importation non conformes. Certains retours ne se reconnaissent pas au premier coup d'œil :
 
 - **Mondial Relay :** en Belgique, un colis non retiré dans le délai repart automatiquement vers l'expéditeur.
-- **Chronopost :** `Colis en retour expéditeur` ouvre le retour ; si le suivi affiche ensuite `Livraison effectuée`, c'est l'expéditeur qui a reçu le colis. Dans Peek : « Problème signalé », puis « Retourné à l’expéditeur ».
+- **Chronopost :** `Colis en retour expéditeur` ouvre le retour ; si le suivi affiche ensuite `Livraison effectuée`, c'est l'expéditeur qui a reçu le colis. Dans Peek : « À vérifier », puis « Retourné à l’expéditeur ».
 - **La Poste suisse :** `Renvoi`, avec le motif : `Envoi non retiré`, `Refusé`, `Destinataire introuvable à l'adresse indiquée` ou `Destinataire a déménagé, délai de réexpédition expiré`.
 
 Et ensuite ? Contacte l'expéditeur (le site marchand) pour [un nouvel envoi ou un remboursement](guide:returned-to-sender).

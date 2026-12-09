@@ -44,14 +44,14 @@ SPX scrive gli aggiornamenti in portoghese (con qualche dicitura in inglese); al
 | `Pedido entregue` | Consegnato. | «Consegnato» |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Il pacco sta tornando al venditore; la variante più lunga invita solo ad attendere. | «Restituito al mittente» |
 | `Pedido devolvido` | Rientrato al venditore. | «Restituito al mittente» |
-| `Pedido extraviado. Estorno será processado automaticamente.` | Pacco dichiarato smarrito; SPX segnala che il rimborso viene elaborato in automatico. | «Problema segnalato» |
-| `Pedido descartado` | Dopo una mancata consegna il pacco è stato smaltito: né consegnato né restituito al venditore. Contatta Shopee. | «Problema segnalato» |
+| `Pedido extraviado. Estorno será processado automaticamente.` | Pacco dichiarato smarrito; SPX segnala che il rimborso viene elaborato in automatico. | «Da controllare» |
+| `Pedido descartado` | Dopo una mancata consegna il pacco è stato smaltito: né consegnato né restituito al venditore. Contatta Shopee. | «Da controllare» |
 
 Alcuni pacchi ricevono invece le righe della flotta di consegna SPX che iniziano con `Seu pacote`, tra cui `Seu pacote foi recebido pelo centro de triagem` (al centro di smistamento), `Seu pacote foi recebido pelo centro de distribuição` (al centro di distribuzione di zona), `Seu pacote está sendo entregue pelo entregador` (con l'hub all'inizio: in consegna) e `Seu pacote foi entregue` (consegnato). Peek mostra per queste righe le stesse fasi, come «In consegna».
 
 **Pacchi dall'estero verso il Brasile.** Le righe che iniziano con `[China]` sono scansioni nel Paese di partenza, ad esempio `[China]O pedido foi liberado na alfândega de exportação` a sdoganamento d'esportazione concluso. Seguono `Pedido chegou no Brasil` (arrivato in Brasile), `Pedido está na alfândega de importação` (alla dogana d'importazione brasiliana), `Pedido em inspeção na alfândega de importação` (in ispezione doganale) e, in inglese, `Import Customs Cleared` (svincolato dalla dogana). Peek mostra «In dogana» durante i due passaggi doganali e torna a «In transito» dopo `Import Customs Cleared`.
 
-Al contrario, `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` indica che la dogana brasiliana ha rifiutato l'importazione e il pacco verrà rispedito indietro o confiscato; Peek mostra «Problema segnalato». Rivolgiti a Shopee seguendo la normale procedura di rimborso.
+Al contrario, `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` indica che la dogana brasiliana ha rifiutato l'importazione e il pacco verrà rispedito indietro o confiscato; Peek mostra «Da controllare». Rivolgiti a Shopee seguendo la normale procedura di rimborso.
 
 ## Consegna SPX in Brasile: tentativi, parola chiave e Agência Shopee
 

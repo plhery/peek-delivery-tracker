@@ -37,7 +37,7 @@ OnTracs Website ist ausschließlich auf Englisch verfügbar. Diese Ereignisse un
 | `Delivery Pending` | Zustellversuch ohne Ablage (z. B. Sicherheitsbedenken oder fehlende Unterschrift); OnTrac versucht es erneut. | „Zustellversuch“ |
 | `Business closed. Please provide hours` | Geschäftsadresse geschlossen; bis zu 3 Versuche, OnTrac bittet um Öffnungszeiten. | „Zustellversuch“ |
 | `Incomplete address. Please contact us` | Unvollständige Adresse bei der Zustellung; Details nachreichen, sonst droht Rücksendung. | „Zustellversuch“ |
-| `Details needed. Please contact us` | Paket im Depot zurückgehalten, bis du Adress- oder Zugangshinweise gibst. | „Problem gemeldet“ |
+| `Details needed. Please contact us` | Paket im Depot zurückgehalten, bis du Adress- oder Zugangshinweise gibst. | „Handlungsbedarf“ |
 | `Order has been transferred to another carrier` | An einen nicht genannten Drittzusteller übergeben (obwohl die Überschrift auf `ontrac.com` *Delivered* lautet). | „Unterwegs“ |
 | `Delivery Delay`, `Delayed. Delivery date updated`, `Delayed by road closure`, `Delayed. Could not reach delivery area` | Verzögerung im Lauf, Straßensperrung oder Gebiet nicht erreichbar; Lieferdatum aktualisiert. | „Unterwegs“ |
 | `Weather delay. Delivery date updated`, `Weather delay. See service alerts` | Wetterbedingte Verzögerung im OnTrac-Netz. | „Unterwegs“ |

@@ -38,9 +38,9 @@ O Peek lê o seguimento italiano da GOFO, pelo que os registos aparecem nas pala
 | `Il pacco è stato restituito al centro di smistamento` | Regressou ao centro de triagem da GOFO após entrega falhada. |
 | `Consegnato` | Entregue. |
 
-Duas linhas costumam baralhar. Enquanto nenhum outro registo se seguir ao primeiro, a GOFO ainda não tem a encomenda e o Peek mostra «Etiqueta criada». E `Il pacco è stato restituito al centro di smistamento` não quer dizer que voltou à loja: está de volta ao centro de triagem da GOFO, e o Peek mostra-o como «Problema reportado». Uma entrega surge apenas como `Consegnato`, em qualquer idioma: a linha da GOFO pode trazer mais detalhes sobre o destinatário, que o Peek deixa de fora.
+Duas linhas costumam baralhar. Enquanto nenhum outro registo se seguir ao primeiro, a GOFO ainda não tem a encomenda e o Peek mostra «Etiqueta criada». E `Il pacco è stato restituito al centro di smistamento` não quer dizer que voltou à loja: está de volta ao centro de triagem da GOFO, e o Peek mostra-o como «Precisa de atenção». Uma entrega surge apenas como `Consegnato`, em qualquer idioma: a linha da GOFO pode trazer mais detalhes sobre o destinatário, que o Peek deixa de fora.
 
-O rastreio da GOFO agrupa também as encomendas em categorias gerais. `Avviso` assinala um problema marcado pela GOFO, mostrado pelo Peek como «Problema reportado»; por si só não implica uma tentativa de entrega. `Restituito` indica devolução ao remetente («Devolvida ao remetente»).
+O rastreio da GOFO agrupa também as encomendas em categorias gerais. `Avviso` assinala um problema marcado pela GOFO, mostrado pelo Peek como «Precisa de atenção»; por si só não implica uma tentativa de entrega. `Restituito` indica devolução ao remetente («Devolvida ao remetente»).
 
 Se a [YunExpress](carrier:yunexpress) entregou a tua encomenda à GOFO Italy, o rastreio da YunExpress pode retransmitir registos da GOFO em inglês: `Preparing for delivery` no depósito antes de sair para entrega e `Package departed from sorting center` a par do italiano `Il pacco ha lasciato il centro di smistamento`.
 

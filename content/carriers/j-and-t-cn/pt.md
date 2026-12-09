@@ -35,9 +35,9 @@ O localizador da J&T apresenta estes estados, aproximadamente por esta ordem:
 | `派件中` | Em distribuição: um estafeta leva-a no giro de entrega. | «Em distribuição» |
 | `已代收` | Recebida em teu nome por terceiros, como um ponto de recolha (`代收点`): vai levantá-la. | «Pronta para levantamento» |
 | `已签收` | Assinada / entregue: entregue a ti ou em teu nome, com a hora (`签收时间`) e, quando existe, fotografia (`查看签收图片`). | «Entregue» |
-| `已拒收` | Recusada pelo destinatário. | «Problema reportado» |
+| `已拒收` | Recusada pelo destinatário. | «Precisa de atenção» |
 | `已退回` | Devolvida ao remetente, com hora de devolução (`退回时间`). | «Devolvida ao remetente» |
-| `已取消` | Cancelada. | «Problema reportado» |
+| `已取消` | Cancelada. | «Precisa de atenção» |
 
 Quando algo corre mal, o localizador da J&T pode mostrar também um aviso de problema logístico com a explicação da J&T. O Peek mostra estes termos em chinês assim que indicas os últimos quatro dígitos do telefone; até lá, mostra o que dizem os serviços de seguimento.
 

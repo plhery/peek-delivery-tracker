@@ -35,7 +35,7 @@ Ogni scansione ha una riga in cinese e, di solito, una in inglese, che Peek most
 | `The parcel has been scanned` | In consegna | Un corriere ZTO è in giro per consegnarlo. |
 | `Dispatch Signed for` | Consegnato | Consegnato. |
 
-Sui pacchi diretti in Europa, il tracker di ZTO copia alcune scansioni del corriere locale: `Express shipment / transshipment` («In transito»: inoltrato), `clearance completed, customs` («In transito»: dogana del tuo paese completata) e `Parcel with exceptions` («Problema segnalato»: un’anomalia dopo il giro di consegna non precisata dalla riga).
+Sui pacchi diretti in Europa, il tracker di ZTO copia alcune scansioni del corriere locale: `Express shipment / transshipment` («In transito»: inoltrato), `clearance completed, customs` («In transito»: dogana del tuo paese completata) e `Parcel with exceptions` («Da controllare»: un’anomalia dopo il giro di consegna non precisata dalla riga).
 
 **Pacchi in ingresso in Cina:**
 

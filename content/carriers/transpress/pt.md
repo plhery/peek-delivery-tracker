@@ -35,7 +35,7 @@ O Peek não consulta diretamente o site da Transpress, pelo que o seu código n�
 | «Pronta para levantamento» | Está à espera que a levante, por exemplo num escritório da Transpress. Confirme onde no seguimento da Transpress ou pergunte à loja. |
 | «Entregue» | Entregue a si ou a quem a recebeu por si. |
 | «Devolvida ao remetente» | Regressou ao remetente. |
-| «Problema reportado» | O serviço reporta um problema. Leia a linha por baixo. |
+| «Precisa de atenção» | O serviço reporta um problema. Leia a linha por baixo. |
 
 Antes de algum serviço devolver uma linha, o Peek mostra «A procurar atualizações» enquanto consulta e depois «À espera de Transpress». Se duas verificações seguidas falharem, a encomenda continua a mostrar «À espera de Transpress» e a respetiva página indica «Ainda não foi possível contactar Transpress. O Peek continua a tentar.». Se deixar a transportadora ao critério do Peek, a mesma espera mostra normalmente «Ainda sem histórico de seguimento», e «Atualização indisponível» significa duas falhas seguidas; o Peek continua a tentar. Mais em [estados de seguimento explicados](guide:tracking-statuses).
 

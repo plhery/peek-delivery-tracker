@@ -36,7 +36,7 @@ Jeder Scan trägt bei ZTO eine kurze chinesische Phasenbezeichnung, die Peek auf
 | `派件中` | `In Zustellung` | „In Zustellung“ | Ein ZTO-Zusteller hat das Paket auf seiner Tour dabei. |
 | `已代收` | `Held at a collection point for the recipient` | „Abholbereit“ | Eine Abholstelle wie eine Paketstation bewahrt das Paket zur Abholung auf. |
 | `已签收` | `Signed for` | „Zugestellt“ | Jemand hat quittiert (`签收`): du selbst, eine vertretungsberechtigte Person oder das Empfängerlager. |
-| `异常通知` | `Exception notice` | „Problem gemeldet“ | ZTO meldet eine Störung. Peek zeigt nur die Kurzbezeichnung; der vollständige Satz steht im ZTO-Tracker. |
+| `异常通知` | `Exception notice` | „Handlungsbedarf“ | ZTO meldet eine Störung. Peek zeigt nur die Kurzbezeichnung; der vollständige Satz steht im ZTO-Tracker. |
 
 Andere Einträge wie Rücksendungen (`退回件`) oder Umleitungen behalten in Peek ihren chinesischen Wortlaut. Mehr zu Versandphasen unter [Was Tracking-Status bedeuten](guide:tracking-statuses).
 

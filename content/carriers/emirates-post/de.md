@@ -37,7 +37,7 @@ Das Tracking von Emirates Post versieht jeden Schritt mit Datum, Uhrzeit und mei
 | `Item presented to export Customs/Security` | Bei der Ausfuhrzoll- oder Sicherheitskontrolle vor dem Abflug. | „Beim Zoll“ |
 | `Item returned from export Customs/Security` | Freigegeben: wieder unterwegs. | „Unterwegs“ |
 | `Item presented to import Customs` | Beim Zoll im Zielland. | „Beim Zoll“ |
-| `Import terminated` | Das Zielland hat die Einfuhr gestoppt. Weitere Schritte können dennoch folgen. | „Problem gemeldet“ |
+| `Import terminated` | Das Zielland hat die Einfuhr gestoppt. Weitere Schritte können dennoch folgen. | „Handlungsbedarf“ |
 | `Item held at delivery depot` | Im Zustelldepot des Ziellands. Die Zeile heißt noch nicht, dass du abholen kannst. | „Unterwegs“ |
 | `Ready for collection by customer` | Liegt zur Abholung bereit. | „Abholbereit“ |
 | `Out for delivery` | In Zustellung. | „In Zustellung“ |
@@ -95,7 +95,7 @@ Emirates Post hat die Sendungsdaten erhalten, doch das Paket wurde noch nicht am
 
 ### Was bedeutet „Import terminated“ bei Emirates Post?
 
-Das Zielland hat die Einfuhr gestoppt. Peek zeigt das als „Problem gemeldet“. Weitere Einträge können noch folgen, beobachte das Tracking weiter und frag Absender oder Shop nach dem Grund.
+Das Zielland hat die Einfuhr gestoppt. Peek zeigt das als „Handlungsbedarf“. Weitere Einträge können noch folgen, beobachte das Tracking weiter und frag Absender oder Shop nach dem Grund.
 
 ### Kann ich eine Emirates Post Sendung bei meiner Landespost verfolgen?
 

@@ -43,9 +43,9 @@ Cada passo da CDEK tem um código (pelo qual o Peek define o estado) e texto em 
 | `Курьер не смог доставить заказ` | O estafeta não conseguiu entregar o pedido. | «Tentativa de entrega» |
 | `Готов к выдаче`, `Поступил. Заберите заказ` | Pronta: chegou ao ponto de recolha ou cacifo. Já podes levantar. | «Pronta para levantamento» |
 | `Вручён` | Entregue ao destinatário. | «Entregue» |
-| `Не вручён` | Não entregue: o pedido terminou sem entrega (não levantado ou recusado). | «Problema reportado» |
+| `Не вручён` | Não entregue: o pedido terminou sem entrega (não levantado ou recusado). | «Precisa de atenção» |
 
-A CDEK também pode encerrar um pedido como cancelado («Problema reportado») ou parcialmente entregue quando aceitaste parte e recusaste o resto («Entregue» no Peek).
+A CDEK também pode encerrar um pedido como cancelado («Precisa de atenção») ou parcialmente entregue quando aceitaste parte e recusaste o resto («Entregue» no Peek).
 
 ## Como entrega a CDEK: estafeta ou ponto de recolha
 

@@ -47,7 +47,7 @@ Alcune diciture richiedono attenzione:
 
 ## Mancata consegna e ServicePoint
 
-**Nessuno in casa.** Un tentativo non riuscito appare come `The delivery could not be made due to consignee absent`, oppure `Receiver closed: delivery not possible` se l’indirizzo risultava chiuso. Scansioni successive come `New delivery date requested` o `Delivery agreed with recipient` indicano una nuova data chiesta o concordata. Se compare `Incorrect address details: delivery not possible`, i dati dell’indirizzo non hanno consentito la consegna: Peek mostra «Problema segnalato» e tu o il mittente dovete correggerlo prima che il pacco riparta.
+**Nessuno in casa.** Un tentativo non riuscito appare come `The delivery could not be made due to consignee absent`, oppure `Receiver closed: delivery not possible` se l’indirizzo risultava chiuso. Scansioni successive come `New delivery date requested` o `Delivery agreed with recipient` indicano una nuova data chiesta o concordata. Se compare `Incorrect address details: delivery not possible`, i dati dell’indirizzo non hanno consentito la consegna: Peek mostra «Da controllare» e tu o il mittente dovete correggerlo prima che il pacco riparta.
 
 **ServicePoint.** `Parcel will be delivered to a DHL ServicePoint` e `Parcel is on it's way to our DHL ServicePoint` indicano che il pacco sta andando in un punto DHL ServicePoint. Quando è pronto lì, Peek mostra una scheda «Punto di ritiro» con nome e indirizzo del negozio, indicazioni stradali e pulsante per copiare l’indirizzo. Peek non riceve gli orari di apertura: verificali, insieme ai giorni di giacenza, presso DHL.
 

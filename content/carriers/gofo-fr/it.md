@@ -41,13 +41,13 @@ Peek legge il tracciamento di GOFO in francese, quindi le scansioni compaiono ne
 
 Le prime due righe traggono spesso in inganno: finché non compaiono `Arrivé au site de prise en charge` o la scansione del centro di smistamento, GOFO non ha ancora il pacco in mano e Peek mostra «Etichetta creata». La consegna appare nella cronologia semplicemente come `Livré`, in qualsiasi lingua, con lo stato «Consegnato»: eventuali dettagli aggiuntivi inseriti da GOFO, inclusi i dati del destinatario, vengono lasciati fuori da Peek.
 
-Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` indica un imprevisto rilevato da GOFO e su Peek appare come «Problema segnalato»; da sola non significa che ci sia stato un tentativo di consegna. `Retourné` indica un pacco in rientro al mittente, mostrato su Peek come «Restituito al mittente».
+Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` indica un imprevisto rilevato da GOFO e su Peek appare come «Da controllare»; da sola non significa che ci sia stato un tentativo di consegna. `Retourné` indica un pacco in rientro al mittente, mostrato su Peek come «Restituito al mittente».
 
 ## Pacco GOFO in ritardo, non consegnato, perso o danneggiato
 
 **Il tracciamento non avanza.** Peek continua a interrogare GOFO. Se passano quattro giorni senza nuove scansioni prima che il pacco esca in consegna, la scheda del pacco su Peek lo segnala («Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.») e rimanda alla pagina di assistenza con «Chiedi aiuto a GOFO France». Dopo tre settimane senza scansioni scrive invece «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Se c’è solo `Votre colis est en cours de préparation par l'expéditeur` o `Expédition en transit vers GOFO`, il pacco non riceve nessuno dei due messaggi: dal giorno dopo Peek scrive «Il mittente non l’ha ancora affidato a GOFO France.» Leggi anche [il tracciamento non si aggiorna](guide:tracking-not-updating).
 
-**Tentativo di consegna fallito.** Dopo `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek mostra «Tentativo di consegna»; se dopo `motif :` GOFO indica una causale diversa, lo stato diventa «Problema segnalato». I passaggi successivi dipendono da GOFO; vedi cosa controllare in [consegna mancata](guide:missed-delivery).
+**Tentativo di consegna fallito.** Dopo `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek mostra «Tentativo di consegna»; se dopo `motif :` GOFO indica una causale diversa, lo stato diventa «Da controllare». I passaggi successivi dipendono da GOFO; vedi cosa controllare in [consegna mancata](guide:missed-delivery).
 
 **In ritardo.** Secondo le norme UE a tutela dei consumatori, il venditore deve consegnare l’ordine entro 30 giorni, salvo diverso accordo. Se non rispetta il termine, contattalo concedendo un ulteriore termine ragionevole; se non consegna nemmeno entro quella scadenza, hai diritto a risolvere il contratto e ottenere il rimborso.
 

@@ -42,7 +42,7 @@ O seguimento da SPX, tal como o Peek o lê, escreve todas as linhas em inglês. 
 | `[SPX Express] Parcel is out for delivery` | Está em distribuição. | «Em distribuição» |
 | `Parcel has been delivered` | Entregue. | «Entregue» |
 
-**Outros passos.** O código do Peek reconhece mais estados SPX: recolha junto do vendedor ou entrega num ponto de depósito («Aceite pela transportadora»), entrega falhada («Tentativa de entrega») e devolução ao vendedor («Devolvida ao remetente», ou «Problema reportado» se a devolução parar). Mais em [significado dos estados de seguimento](guide:tracking-statuses).
+**Outros passos.** O código do Peek reconhece mais estados SPX: recolha junto do vendedor ou entrega num ponto de depósito («Aceite pela transportadora»), entrega falhada («Tentativa de entrega») e devolução ao vendedor («Devolvida ao remetente», ou «Precisa de atenção» se a devolução parar). Mais em [significado dos estados de seguimento](guide:tracking-statuses).
 
 ## Entrega SPX Express em Singapura
 

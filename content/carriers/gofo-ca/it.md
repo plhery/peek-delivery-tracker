@@ -33,7 +33,7 @@ GOFO Canada utilizza gli stessi codici di scansione di GOFO US e Peek li interpr
 | `Out for Delivery` | In consegna | Con il corriere per la consegna. |
 | `Delivered` | Consegnato | Consegnato. |
 
-Poiché i codici sono condivisi, le diciture usate negli USA compaiono allo stesso modo anche in Canada. `Delivery Exception, Business Closed` indica un tentativo fallito, mostrato come «Tentativo di consegna» (il motivo dopo la virgola cambia). `Label Cancelled` significa che l’etichetta è stata annullata e nessun pacco viaggerà con quel codice; Peek mostra «Problema segnalato».
+Poiché i codici sono condivisi, le diciture usate negli USA compaiono allo stesso modo anche in Canada. `Delivery Exception, Business Closed` indica un tentativo fallito, mostrato come «Tentativo di consegna» (il motivo dopo la virgola cambia). `Label Cancelled` significa che l’etichetta è stata annullata e nessun pacco viaggerà con quel codice; Peek mostra «Da controllare».
 
 GOFO aggiunge talvolta telefono ed e-mail di assistenza ad alcune righe; Peek rimuove questa riga proprio come fa il sito di GOFO. Una consegna appare come la scrive GOFO: `Delivered`, con gli eventuali testi dopo la virgola.
 

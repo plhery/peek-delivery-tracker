@@ -41,7 +41,7 @@ Il tracciamento di YWE elenca ogni scansione con data e ora, scostamento da GMT 
 | `Parcel has been delivered.(Front door)` | Consegnato negli Stati Uniti. Tra parentesi tonde è indicato il punto in cui il pacco è stato lasciato. | «Consegnato» |
 | `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | Tentativo di consegna non riuscito negli Stati Uniti per il motivo indicato tra parentesi quadre; il pacco rientra nel magazzino statunitense di YWE, non dal mittente. | «Tentativo di consegna» |
 | `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | Lo stesso rientro al magazzino statunitense di YWE formulato come consegna fallita, da cui il pacco può uscire nuovamente in consegna. | «Tentativo di consegna» |
-| `Return to sender` | È iniziato il reso verso il mittente, ma il pacco non è ancora tornato nei suoi magazzini. | «Problema segnalato» |
+| `Return to sender` | È iniziato il reso verso il mittente, ma il pacco non è ancora tornato nei suoi magazzini. | «Da controllare» |
 | `Returned to sender, shipment has been received in sender warehouse.` | Rientrato e ricevuto nel magazzino del mittente. | «Restituito al mittente» |
 
 **Codici hub, causali e luoghi di consegna.** `LAX01` e `NJC01` sono codici degli hub statunitensi di YWE: le scansioni registrate in altri impianti riportano il rispettivo codice. Allo stesso modo, `[Restricted Address]` o `[Wrong Address]` sono esempi di causali di mancata consegna e `(Front door)` è un esempio del punto in cui viene lasciato il pacco.

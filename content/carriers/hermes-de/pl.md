@@ -38,7 +38,7 @@ Strona `myhermes.de` działa wyłącznie po niemiecku; gdy sprawdzasz paczkę po
 | `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` / `The shipment was loaded into the delivery vehicle. The delivery is expected to take place today.` | "W doręczeniu" | Kurier załadował paczkę do samochodu z planowanym doręczeniem dzisiaj. |
 | `The shipment is ready for pick up in a parcel shop/store.` | "Do odbioru" | Przesyłka czeka na odbiór w punkcie odbioru lub *PaketShopie*. |
 | `The shipment could not be delivered.` / `The shipment could not be delivered because the address was not found.` | "Próba doręczenia" | Nieudane doręczenie lub problem z odnalezieniem adresu (`Die Zustelladresse wurde nicht gefunden. Mögliche Gründe: Fehler in der Adressübermittlung. Bitte PaketShop buchen oder Kundenservice kontaktieren.`). |
-| `The shipment was not picked up in the parcel shop/store.` | "Zgłoszono problem" | Paczka nie została odebrana z punktu w terminie i wraca do nadawcy. |
+| `The shipment was not picked up in the parcel shop/store.` | "Wymaga uwagi" | Paczka nie została odebrana z punktu w terminie i wraca do nadawcy. |
 | `The shipment was delivered to the recipient address.` / `Die Sendung wurde erfolgreich zugestellt.` | "Dostarczona" | Przesyłka została doręczona pod wskazany adres lub przez partnera za granicą. |
 
 Dwie istotne uwagi przy czytaniu osi czasu:

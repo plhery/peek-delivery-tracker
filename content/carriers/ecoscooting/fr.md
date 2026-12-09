@@ -62,7 +62,7 @@ Ecoscooting compte plus de 8 000 points de retrait, ainsi que des consignes. Qua
 
 ## Colis Ecoscooting non livré, perdu ou volé
 
-Ecoscooting dit ne s'occuper que de la livraison locale. Article manquant ou erroné, retour, remboursement : contacte la boutique ou la plateforme où tu as acheté. Si le suivi ne bouge plus depuis des jours, lis [suivi de colis qui ne bouge plus](guide:tracking-not-updating). Avec la ligne `Your shipment has an operational anomaly occurred at the sorting center. Issue is being resolved, updates will follow`, Peek passe à « Problème signalé » : Ecoscooting dit qu'il règle un problème au centre de tri et qu'il donnera des nouvelles.
+Ecoscooting dit ne s'occuper que de la livraison locale. Article manquant ou erroné, retour, remboursement : contacte la boutique ou la plateforme où tu as acheté. Si le suivi ne bouge plus depuis des jours, lis [suivi de colis qui ne bouge plus](guide:tracking-not-updating). Avec la ligne `Your shipment has an operational anomaly occurred at the sorting center. Issue is being resolved, updates will follow`, Peek passe à « À vérifier » : Ecoscooting dit qu'il règle un problème au centre de tri et qu'il donnera des nouvelles.
 
 **Livré mais pas reçu.** Retrouve l'e-mail de livraison d'Ecoscooting (en Espagne « ¡Bien! Hemos entregado tu paquete », suivi du numéro ; au Portugal « Bom! Entregamos seu pacote ») et clique sur « No recibido » (« Não recebido » au Portugal), ou remplis le formulaire du service client : Ecoscooting répond sous 10 jours ouvrables. La suite dans [colis livré mais non reçu](guide:delivered-not-received).
 

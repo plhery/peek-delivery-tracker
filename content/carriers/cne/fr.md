@@ -31,7 +31,7 @@ Le traceur de CNE affiche un statut récapitulatif au-dessus de l'historique :
 | `Shipping` | Colis en cours d'acheminement. | le statut de la dernière ligne |
 | `Customs inspection` | Retenu par la douane (`扣关` sur la page chinoise de CNE). | « À la douane » |
 | `Delivered` | Livré. | « Livré » |
-| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Adresse invalide, colis perdu ou détruit, ou autre anomalie. | « Problème signalé » |
+| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Adresse invalide, colis perdu ou détruit, ou autre anomalie. | « À vérifier » |
 | `Returned` | Renvoyé au vendeur (`退件` en chinois). | « Retourné à l’expéditeur » |
 | `Not delivered` | La page chinoise indique `未发送` (« non expédié ») : le colis n'est pas encore parti. | le statut de la dernière ligne |
 
@@ -55,8 +55,8 @@ Le traceur de CNE affiche un statut récapitulatif au-dessus de l'historique :
 | `The shipment has been processed in the parcel center of origin.` | Tri DHL en Allemagne relayé par CNE après la remise. | « En transit » |
 | `Pendiente de recepción en CTT Express`, `Enviado`, `En reparto`, `Entregado` | Étapes espagnoles de [CTT Express](carrier:ctt-express) relayées avec explication après une virgule : préannonce (« Étiquette créée », sans recul si le colis bouge déjà), expédition (« En transit »), tournée (« En livraison ») et remise (« Livré »). | selon l'étape |
 | `On Board with Courier`, `Your shipment is out for delivery` | Chargé dans la camionnette du livreur pour la tournée du jour. | « En livraison » |
-| `Your shipment delivery attempt failed [Recipient not at home]` | Personne au domicile lors du passage ; une nouvelle présentation suit. | « Tentative de livraison », ou « Problème signalé » tant que le résumé indique `Exception` |
-| `Sorting failed []` | Erreur de tri (crochets vides affichés tels quels par CNE). | « Problème signalé » |
+| `Your shipment delivery attempt failed [Recipient not at home]` | Personne au domicile lors du passage ; une nouvelle présentation suit. | « Tentative de livraison », ou « À vérifier » tant que le résumé indique `Exception` |
+| `Sorting failed []` | Erreur de tri (crochets vides affichés tels quels par CNE). | « À vérifier » |
 | `It was returned to customer's address by CNE` | Renvoyé par CNE à l'adresse du vendeur expéditeur. | « Retourné à l’expéditeur » |
 
 Après la remise au partenaire local, ses lignes apparaissent souvent sous la forme « libellé；explication » (ou avec virgule pour CTT Express) : Peek ne lit que le libellé qui précède, maintient en « En transit » une préannonce partenaire codée `Shipping` et s'appuie sur le code CNE pour tout libellé inconnu. Un statut récapitulatif final ou bloquant (`Delivered`, `Returned`, `Customs inspection`, `Invalid address`, `Lost`, `Exception`, `Destroyed`) prime sur la dernière ligne.

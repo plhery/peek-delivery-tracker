@@ -31,13 +31,13 @@ Le site `econt.com` s'ouvre par défaut en bulgare (`Проследи пратк
 | `Failed delivery` | La remise a échoué (motif entre parenthèses) et le coursier a rapporté le colis à l'agence indiquée. | « Tentative de livraison » |
 | `Delivered` | Colis remis ou retiré (suivi du nom de la personne qui l'a réceptionné lorsqu'Econt le renseigne). | « Livré » |
 | `Delivery return` | Le colis repart vers l'expéditeur. | « Retourné à l’expéditeur » |
-| `Shipment destruction` | Destruction programmée de l'envoi ; contacte immédiatement le vendeur ou Econt. | « Problème signalé » |
+| `Shipment destruction` | Destruction programmée de l'envoi ; contacte immédiatement le vendeur ou Econt. | « À vérifier » |
 | `Information` | Note d'information sans changement d'étape. | *(note sans étape)* |
 | `Return receipt: Delivered` | Suivi de l'accusé de réception signé renvoyé à l'expéditeur : cette ligne concerne le récépissé, pas ton colis. | *(récépissé, sans étape)* |
 
 Le libellé `Submitted to courier` sert deux fois : avant toute agence, ligne interurbaine, réexpédition ou tentative de livraison, il correspond à l'enlèvement chez l'expéditeur ; ensuite, à la tournée finale vers chez toi.
 
-En en-tête, le traceur d'Econt renvoie aussi un **statut récapitulatif en bulgare** que Peek utilise lorsqu'il tranche l'étape en cours : `Очаква предаване към Еконт` et `Подготвена в eEcont` (« Étiquette créée »), `Приета в Еконт` et `Приета в офис` (« Pris en charge »), `Пътува по линия` (« En transit »), `В офис` et `Пристигнала в офис` (« Prêt à être retiré » dès qu'Econt désigne l'agence qui stocke le colis), `Доставена` (« Livré »), `Върната` et `Върната и доставена към подател` (« Retourné à l’expéditeur »), ainsi que `Връща се към подател`, `Анулирана след изпращане` et `Анулирана преди изпращане` (« Problème signalé »). Lorsque le résumé indique `В куриер` (avec un coursier), c'est le dernier scan qui départage collecte et livraison.
+En en-tête, le traceur d'Econt renvoie aussi un **statut récapitulatif en bulgare** que Peek utilise lorsqu'il tranche l'étape en cours : `Очаква предаване към Еконт` et `Подготвена в eEcont` (« Étiquette créée »), `Приета в Еконт` et `Приета в офис` (« Pris en charge »), `Пътува по линия` (« En transit »), `В офис` et `Пристигнала в офис` (« Prêt à être retiré » dès qu'Econt désigne l'agence qui stocke le colis), `Доставена` (« Livré »), `Върната` et `Върната и доставена към подател` (« Retourné à l’expéditeur »), ainsi que `Връща се към подател`, `Анулирана след изпращане` et `Анулирана преди изпращане` (« À vérifier »). Lorsque le résumé indique `В куриер` (avec un coursier), c'est le dernier scan qui départage collecte et livraison.
 
 ## Livraison Econt, agences et consignes Econtomat
 

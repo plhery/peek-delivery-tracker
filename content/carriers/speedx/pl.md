@@ -43,9 +43,9 @@ Strona śledzenia SpeedX działa wyłącznie po angielsku. Oto typowe wpisy w ko
 | `Delivered` | Doręczono. Strona SpeedX dopisuje miejsce pozostawienia paczki (np. pomieszczenie pocztowe) oraz zdjęcie. | „Dostarczona” |
 | `Delivered to PUDO` / `Waiting for collection from Parcelshop` | Po trasie kurierskiej paczka została zostawiona w punkcie partnerskim (*parcelshop*), gdzie czeka na odbiór. | „Do odbioru” |
 | `Self picked up from Parcelshop` | Przesyłka została odebrana z punktu *parcelshop*. | „Dostarczona” |
-| `Parcel Void` | SpeedX oznaczył problem z przesyłką. Skontaktuj się ze sklepem. | „Zgłoszono problem” |
-| `Exception- Parcel not found at the sort facility` | Nie odnaleziono paczki w sortowni. Napisz do sprzedawcy. | „Zgłoszono problem” |
-| `Parcel Disposal` | SpeedX odnotował problem bez podania przyczyny. Zapytaj sklep o dalsze kroki. | „Zgłoszono problem” |
+| `Parcel Void` | SpeedX oznaczył problem z przesyłką. Skontaktuj się ze sklepem. | „Wymaga uwagi” |
+| `Exception- Parcel not found at the sort facility` | Nie odnaleziono paczki w sortowni. Napisz do sprzedawcy. | „Wymaga uwagi” |
+| `Parcel Disposal` | SpeedX odnotował problem bez podania przyczyny. Zapytaj sklep o dalsze kroki. | „Wymaga uwagi” |
 
 Dopóki w historii widnieje wyłącznie `Shipping Label Created` (albo nieudany odbiór u nadawcy, np. `Pickup Failure:Closed Business Hours`), paczka wciąż znajduje się u sprzedawcy lub w jego magazynie.
 

@@ -43,9 +43,9 @@ A página de seguimento da SpeedX está apenas em inglês. Estas são as leitura
 | `Delivered` | Entregue. A página da SpeedX indica onde ficou (por exemplo, sala de correio) e junta uma fotografia. | «Entregue» |
 | `Delivered to PUDO` / `Waiting for collection from Parcelshop` | Após a volta, a encomenda ficou depositada num ponto parceiro (*parcelshop*) a aguardar levantamento. | «Pronta para levantamento» |
 | `Self picked up from Parcelshop` | O volume foi levantado no *parcelshop*. | «Entregue» |
-| `Parcel Void` | A SpeedX assinalou um problema no envio. Fala com a loja. | «Problema reportado» |
-| `Exception- Parcel not found at the sort facility` | Encomenda não localizada no centro de triagem. Contacta o vendedor. | «Problema reportado» |
-| `Parcel Disposal` | A SpeedX registou uma ocorrência sem detalhar o motivo. Pergunta à loja os passos seguintes. | «Problema reportado» |
+| `Parcel Void` | A SpeedX assinalou um problema no envio. Fala com a loja. | «Precisa de atenção» |
+| `Exception- Parcel not found at the sort facility` | Encomenda não localizada no centro de triagem. Contacta o vendedor. | «Precisa de atenção» |
+| `Parcel Disposal` | A SpeedX registou uma ocorrência sem detalhar o motivo. Pergunta à loja os passos seguintes. | «Precisa de atenção» |
 
 Enquanto apenas surgir `Shipping Label Created` (ou uma recolha sem sucesso no remetente como `Pickup Failure:Closed Business Hours`), a SpeedX ainda não recebeu a mercadoria: continua na loja ou no respetivo armazém.
 

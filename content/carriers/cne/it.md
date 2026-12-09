@@ -31,7 +31,7 @@ Sopra le righe di movimento il tracker di CNE mostra uno stato complessivo in in
 | `Shipping` | In viaggio. | lo stato della riga più recente |
 | `Customs inspection` | Trattenuto in dogana (`扣关` sulla pagina cinese di CNE). | «In dogana» |
 | `Delivered` | Consegnato. | «Consegnato» |
-| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Indirizzo errato, pacco smarrito o distrutto o altro imprevisto. | «Problema segnalato» |
+| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Indirizzo errato, pacco smarrito o distrutto o altro imprevisto. | «Da controllare» |
 | `Returned` | Rispedito al venditore (`退件` in cinese). | «Restituito al mittente» |
 | `Not delivered` | La pagina cinese riporta `未发送` («non spedito»): il pacco non è ancora partito. | lo stato della riga più recente |
 
@@ -55,8 +55,8 @@ Possono comparire anche `Time out` e `Unknown`, per i quali Peek segue le righe 
 | `The shipment has been processed in the parcel center of origin.` | Scansione di smistamento DHL in Germania ritrasmessa da CNE dopo l'affidamento. | «In transito» |
 | `Pendiente de recepción en CTT Express`, `Enviado`, `En reparto`, `Entregado` | Stati spagnoli di [CTT Express](carrier:ctt-express) ritrasmessi con spiegazione dopo la virgola: preavviso («Etichetta creata», senza arretramento se già in movimento), invio («In transito»), uscita («In consegna») e recapito («Consegnato»). | in base alla fase |
 | `On Board with Courier`, `Your shipment is out for delivery` | Sul furgone del corriere per la consegna odierna. | «In consegna» |
-| `Your shipment delivery attempt failed [Recipient not at home]` | Nessuno in casa al passaggio; seguirà un nuovo tentativo. | «Tentativo di consegna», o «Problema segnalato» finché il riepilogo indica `Exception` |
-| `Sorting failed []` | Errore di smistamento (le parentesi quadre vuote sono di CNE). | «Problema segnalato» |
+| `Your shipment delivery attempt failed [Recipient not at home]` | Nessuno in casa al passaggio; seguirà un nuovo tentativo. | «Tentativo di consegna», o «Da controllare» finché il riepilogo indica `Exception` |
+| `Sorting failed []` | Errore di smistamento (le parentesi quadre vuote sono di CNE). | «Da controllare» |
 | `It was returned to customer's address by CNE` | Restituito da CNE all'indirizzo del venditore mittente. | «Restituito al mittente» |
 
 Dopo il passaggio al partner locale, le sue voci appaiono spesso come «etichetta；spiegazione» (o con virgola per CTT Express): Peek legge solo l'etichetta iniziale, mantiene «In transito» una presa in carico del partner codificata come `Shipping` e usa il codice stato di CNE per le frasi non mappate. Uno stato di riepilogo finale o bloccante (`Delivered`, `Returned`, `Customs inspection`, `Invalid address`, `Lost`, `Exception`, `Destroyed`) prevale sull'ultima riga.

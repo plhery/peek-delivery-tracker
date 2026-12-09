@@ -32,7 +32,7 @@ GLS Poland mostra descrizioni in polacco sul proprio sito polacco e descrizioni 
 | Arrivo in un GLS Point o locker, che GLS segna come consegnato | In attesa di ritiro presso un GLS Point o locker 24/7. | «Pronto per il ritiro» |
 | `The parcel has been delivered.`, `Paczka została doręczona`, `Handing over the parcel to the recipient at the GLS ParcelShop.` | Consegnato a te, a una persona autorizzata o a un vicino, oppure ritirato al GLS Point. | «Consegnato» |
 | `Paczka niedoreczona - odmowa przyjecia przez Odbiorce` | Il destinatario ha rifiutato il pacco. | «Tentativo di consegna» |
-| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Rifiutato e trattenuto presso la filiale di consegna. | «Problema segnalato» |
+| `Paczka pozostawiona w filii doreczajacej - Odbiorca odmowil przyjecia` | Rifiutato e trattenuto presso la filiale di consegna. | «Da controllare» |
 
 Il giorno della consegna, [Live Tracking di GLS Poland](https://gls-group.com/PL/en/live-tracking/) invia via e-mail un link con l’orario previsto entro 15 minuti e mostra il corriere sulla mappa quando restano 20 fermate o meno. La barra di avanzamento GLS segna come consegnato un pacco depositato in un GLS Point o locker mentre ti aspetta; Peek mostra quel passaggio come «Pronto per il ritiro» e come «Consegnato» dopo il ritiro.
 

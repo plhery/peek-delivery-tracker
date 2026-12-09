@@ -41,7 +41,7 @@ Peek liest Chronoposts Sendungsverfolgung auf Französisch und zeigt die meisten
 | `Colis non livré : client absent` | Der zustellende Partner hat dich nicht angetroffen. | „Zustellversuch“ |
 | `Colis mis à disposition au point de retrait` | Es liegt an einer Abholstelle für dich bereit. | „Abholbereit“ |
 | `Colis remis au destinataire au point de retrait` | Du hast es an der Abholstelle abgeholt. | „Zugestellt“ |
-| `Colis en retour expéditeur` | Es geht zurück an den Shop. | „Problem gemeldet“ |
+| `Colis en retour expéditeur` | Es geht zurück an den Shop. | „Handlungsbedarf“ |
 | `Livraison effectuée` | Das Paket ist zugestellt. | „Zugestellt“ |
 
 `Livraison reportée de 24h` (etwa nach einer Fehlleitung, zur Prüfung der Adresse oder weil ein Betrieb geschlossen hat) heißt nicht, dass das Paket verloren ist. `Destinataire informé par SMS ou mail` und `Instruction de livraison reçue` halten nur eine Benachrichtigung an dich oder deine Anweisung fest: Das Paket hat sich nicht bewegt, und Peeks Stufe bleibt, wie sie war. Folgt `Livraison effectuée` auf `Colis en retour expéditeur`, ist das Paket wieder beim Shop, nicht bei dir: Peek zeigt dann „Zurück an Absender“, auch wenn die Zeile im Verlauf „Zugestellt“ heißt. Mehr in [Sendungsstatus erklärt](guide:tracking-statuses).

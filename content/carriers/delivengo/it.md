@@ -37,7 +37,7 @@ Il tracking di La Poste risponde ai codici Delivengo come a qualsiasi altra sped
 | «In consegna» | Presso il centro di recapito, in preparazione per l'uscita di consegna. |
 | «Tentativo di consegna» / «Pronto per il ritiro» | Consegna non riuscita a domicilio oppure pacco in attesa presso un ufficio postale o punto di ritiro. |
 | «Consegnato» | Consegnato. Se non lo trovi, vedi [pacco consegnato ma non ricevuto](guide:delivered-not-received). |
-| «Problema segnalato» | Anomalia (danneggiamento, rifiuto, indirizzo errato o giacenza scaduta) oppure reso in viaggio verso il mittente. |
+| «Da controllare» | Anomalia (danneggiamento, rifiuto, indirizzo errato o giacenza scaduta) oppure reso in viaggio verso il mittente. |
 | «Restituito al mittente» | Il pacco è tornato al negozio. |
 
 Dopo l'uscita dalla Francia, la posta del Paese di arrivo gestisce l'ultimo miglio e la cronologia su `laposte.fr` può restare ferma alla partenza o all'arrivo alla frontiera.

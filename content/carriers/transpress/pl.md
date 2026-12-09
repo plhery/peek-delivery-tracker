@@ -35,7 +35,7 @@ Peek nie odpytuje bezpośrednio systemu Transpress, więc nie zawiera własnych 
 | „Do odbioru” | Paczka czeka na odbiór, np. w oddziale Transpress. Sprawdź miejsce w śledzeniu Transpress lub zapytaj sklep. |
 | „Dostarczona” | Doręczona Tobie lub osobie, która ją odebrała w Twoim imieniu. |
 | „Zwrócona nadawcy” | Paczka wróciła do nadawcy. |
-| „Zgłoszono problem” | Usługa zgłasza problem. Przeczytaj wpis pod spodem. |
+| „Wymaga uwagi” | Usługa zgłasza problem. Przeczytaj wpis pod spodem. |
 
 Zanim jakakolwiek usługa zwróci wpis, Peek pokazuje „Sprawdzanie aktualizacji” podczas odpytywania, a potem „Oczekiwanie na przewoźnika Transpress”. Jeśli dwa kolejne sprawdzenia się nie powiodą, przesyłka nadal wyświetla „Oczekiwanie na przewoźnika Transpress”, a jej strona informuje: „Nie udało się jeszcze połączyć z przewoźnikiem Transpress. Peek próbuje dalej.”. Jeśli zostawisz wybór przewoźnika aplikacji Peek, to samo oczekiwanie zwykle pokazuje „Brak historii śledzenia”, a „Aktualizacja niedostępna” oznacza dwie nieudane próby pod rząd; Peek próbuje dalej. Więcej w [wyjaśnieniu statusów śledzenia](guide:tracking-statuses).
 

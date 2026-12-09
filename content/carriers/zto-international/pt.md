@@ -35,7 +35,7 @@ Cada registo tem uma linha em chinês e, normalmente, uma em inglês, que o Peek
 | `The parcel has been scanned` | Em distribuição | Um estafeta da ZTO está na rota de entrega. |
 | `Dispatch Signed for` | Entregue | Entregue. |
 
-Em encomendas para a Europa, o rastreador da ZTO copia alguns registos da transportadora local: `Express shipment / transshipment` («Em trânsito»: reencaminhada), `clearance completed, customs` («Em trânsito»: alfândega do teu país concluída) e `Parcel with exceptions` («Problema reportado»: problema após a rota de entrega não especificado na linha).
+Em encomendas para a Europa, o rastreador da ZTO copia alguns registos da transportadora local: `Express shipment / transshipment` («Em trânsito»: reencaminhada), `clearance completed, customs` («Em trânsito»: alfândega do teu país concluída) e `Parcel with exceptions` («Precisa de atenção»: problema após a rota de entrega não especificado na linha).
 
 **Encomendas a entrar na China:**
 

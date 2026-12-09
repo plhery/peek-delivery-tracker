@@ -41,7 +41,7 @@ YWEs Sendungsverfolgung führt jeden Scan mit Datum und Uhrzeit, dem Versatz zu 
 | `Parcel has been delivered.(Front door)` | In den USA zugestellt. In den runden Klammern steht der Ablageort. | „Zugestellt“ |
 | `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | Die Zustellung in den USA ist aus dem in eckigen Klammern genannten Grund gescheitert. Das Paket geht zurück in YWEs US-Lager, nicht an den Absender. | „Zustellversuch“ |
 | `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | Ebenfalls ein fehlgeschlagener Zustellversuch mit Rückkehr in YWEs US-Lager, von wo aus das Paket erneut in Zustellung gehen kann. | „Zustellversuch“ |
-| `Return to sender` | Die Rücksendung an den Absender hat begonnen, ist dort aber noch nicht eingetroffen. | „Problem gemeldet“ |
+| `Return to sender` | Die Rücksendung an den Absender hat begonnen, ist dort aber noch nicht eingetroffen. | „Handlungsbedarf“ |
 | `Returned to sender, shipment has been received in sender warehouse.` | Zurück im Lager des Absenders eingegangen. | „Zurück an Absender“ |
 
 **Hub-Codes, Gründe und Ablageorte.** `LAX01` und `NJC01` sind Standortcodes von US-Hubs bei YWE; andere Sortierzentren setzen dort ihren eigenen Code ein. Ebenso stehen `[Restricted Address]` oder `[Wrong Address]` beispielhaft für den Grund einer fehlgeschlagenen Zustellung und `(Front door)` für den Ort, an dem das Paket abgelegt wurde.

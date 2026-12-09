@@ -35,7 +35,7 @@ Blue Darts Tracker zeigt den aktuellen Status der Sendung und darunter die Scans
 | `Delivery Scheduled For Next Working Day` | Im zustellenden Depot eingetroffen, aber nach dem täglichen Annahmeschluss: geht am nächsten Werktag in die Zustellung. | „Unterwegs“ |
 | `Shipment Out For Delivery` | Auf der Zustelltour. | „In Zustellung“ |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Nicht zugestellt wegen Annahmeverweigerung durch den Empfänger (*Cnee*, *consignee*) oder weil Ausweis beziehungsweise Einmalcode (*OTP*) nicht genannt wurden oder falsch waren. | „Zustellversuch“ |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | Die Zustellung verspätet sich; der zweite Text nennt Gründe außerhalb des Einflusses von Blue Dart. | „Problem gemeldet“ |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | Die Zustellung verspätet sich; der zweite Text nennt Gründe außerhalb des Einflusses von Blue Dart. | „Handlungsbedarf“ |
 | `Shipment Delivered` | Zugestellt. | „Zugestellt“ |
 | `Shipment Returned Back To Shipper` | Die Sendung ist wieder beim Absender. Blue Dart zeigt das als Sendungsstatus an, sobald die Rücksendung abgeschlossen ist. | „Zurück an Absender“ |
 
@@ -65,7 +65,7 @@ Für eine Erstattung oder Ersatzlieferung ist der Shop dein Ansprechpartner: Er 
 
 **Steht auf `Pickup Employee Is Out To P/U Shipment`.** Blue Dart hat die Sendung noch nicht beim Absender abgeholt. Frage den Shop nach dem Übergabetermin.
 
-**`Delivery Delayed` oder `Delay Caused Beyond Control`.** Peek zeigt „Problem gemeldet“. Bewegt sich danach nichts mehr, kontaktiere den Shop.
+**`Delivery Delayed` oder `Delay Caused Beyond Control`.** Peek zeigt „Handlungsbedarf“. Bewegt sich danach nichts mehr, kontaktiere den Shop.
 
 **Tagelang kein Update.** Wenn eine Sendung unterwegs vier Tage lang keinen neuen Scan erhält, kennzeichnet Peek sie mit dem Tag dieses Scans: „Keine Aktualisierung seit Mo 12. Okt“. Siehe [wenn sich das Tracking nicht aktualisiert](guide:tracking-not-updating).
 

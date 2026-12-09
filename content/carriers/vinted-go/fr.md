@@ -43,12 +43,12 @@ Le site de suivi de Vinted Go existe en sept langues, dont le français ; en Bel
 | `Colis prêt à être récupéré` | Le nom de l'étape. Le délai de 7 jours pour le retirer commence. | « Prêt à être retiré » |
 | `Le colis a été retiré par le destinataire` | Le colis a été retiré au point. | « Livré » |
 | `Colis retiré par le destinataire` | La dernière étape : c'est le « livré » de Vinted Go. | « Livré » |
-| `Colis introuvable dans la consigne` | Le colis n'est pas dans son casier. Signale-le sur Vinted. | « Problème signalé » |
+| `Colis introuvable dans la consigne` | Le colis n'est pas dans son casier. Signale-le sur Vinted. | « À vérifier » |
 | `Colis en cours de retour vers l'expéditeur` | Il repart chez le vendeur, par exemple parce que personne ne l'a retiré en 7 jours. | « Retourné à l’expéditeur » |
 
 `Colis expédié` ne veut pas dire que le colis est près de chez toi : le vendeur l'a seulement remis à Vinted Go. Et chez Vinted Go, un colis n'est « livré » qu'une fois retiré, pas quand il arrive dans la consigne. Si ton code ne marche pas, la FAQ de Vinted Go conseille de vérifier si le suivi indique déjà `Le colis est prêt à être retiré en consigne`.
 
-La page de suivi prévoit aussi d'autres libellés, comme `En cours de livraison`, `Colis impossible à livrer` ou `Colis perdu`. Tu ne les vois que si ton colis passe par cette étape. Pour un colis perdu ou impossible à livrer, Peek affiche « Problème signalé » ; un colis déclaré perdu peut encore être retrouvé plus tard.
+La page de suivi prévoit aussi d'autres libellés, comme `En cours de livraison`, `Colis impossible à livrer` ou `Colis perdu`. Tu ne les vois que si ton colis passe par cette étape. Pour un colis perdu ou impossible à livrer, Peek affiche « À vérifier » ; un colis déclaré perdu peut encore être retrouvé plus tard.
 
 ## Consigne Vinted Go et point relais : retirer ou déposer un colis
 

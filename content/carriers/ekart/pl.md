@@ -41,9 +41,9 @@ Wyszukiwarka Ekart podaje przy każdym skanie datę, godzinę i miasto — czase
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted`, `undelivered_update` | Nieudana próba doręczenia (`undelivered_update` potrafi pojawić się w tej samej sekundzie przy oddziale). | „Próba doręczenia” |
 | `undelivered_unattempted` | Trasa kurierska zakończyła się bez podjęcia próby doręczenia. | „Próba doręczenia” |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Opisowe niedoręczenie po trasie; data po `Rescheduled to:` wskazuje dzień kolejnej próby (`Unsuccessful` dotyczące odbioru od nadawcy nie jest tak liczone). | „Próba doręczenia” |
-| `PickupCancel` | Odbiór od sprzedawcy anulowano zanim paczka trafiła do sieci Ekart. | „Zgłoszono problem” |
-| `ShipmentRtoConfirmed` | Potwierdzono zwrot do nadawcy (*Return to Origin*, RTO): paczka wraca do sprzedawcy. | „Zgłoszono problem” |
-| `Marked RTO: ORDER_REJECT` | Po nieudanych próbach przesyłkę oznaczono do zwrotu sprzedawcy wraz z powodem po dwukropku. | „Zgłoszono problem” |
+| `PickupCancel` | Odbiór od sprzedawcy anulowano zanim paczka trafiła do sieci Ekart. | „Wymaga uwagi” |
+| `ShipmentRtoConfirmed` | Potwierdzono zwrot do nadawcy (*Return to Origin*, RTO): paczka wraca do sprzedawcy. | „Wymaga uwagi” |
+| `Marked RTO: ORDER_REJECT` | Po nieudanych próbach przesyłkę oznaczono do zwrotu sprzedawcy wraz z powodem po dwukropku. | „Wymaga uwagi” |
 | `RtoExpected`, `RtoReceived`, `ReturnInscanned` | W drodze powrotnej do sprzedawcy. | „W transporcie” |
 
 **Co oznacza RTO.** Peek odczytuje `ShipmentRtoConfirmed`, każdy wpis `Marked RTO` oraz każdy kod zaczynający się od `Rto` lub `Return` jako początek zwrotu do sprzedawcy: ten i wszystkie późniejsze skany należą do trasy powrotnej. Wówczas `InscannedAtDH` oznacza oddział sprzedawcy, a późniejsze `Delivered` potwierdza oddanie paczki sklepowi — Peek pokazuje wtedy „Zwrócona nadawcy” zamiast „Dostarczona” ([co oznaczają statusy śledzenia](guide:tracking-statuses)).

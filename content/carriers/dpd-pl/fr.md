@@ -36,7 +36,7 @@ En dehors du polonais, Peek interroge la version anglaise du portail de DPD Polo
 | `Parcel dispatched to be collected by pickup point` | En route vers le point relais ou la consigne qui le conservera. |
 | `Parcel collected by pickup point` | Arrivé au point relais : vous pouvez aller le retirer (`« Prêt à être retiré »`). |
 | `The Parcel has been placed in the DPD Pickup Station` | Déposé dans un automate DPD Pickup (`« Prêt à être retiré »`, tout comme `To be collected personally`). |
-| `Waiting for pickup timeout` | Délai de garde expiré sans retrait (`« Problème signalé »`), le colis repart vers l'expéditeur. |
+| `Waiting for pickup timeout` | Délai de garde expiré sans retrait (`« À vérifier »`), le colis repart vers l'expéditeur. |
 | `Parcel return` | Retour vers l'expéditeur sous un nouveau numéro (`« Retourné à l’expéditeur »`). |
 | `Parcel delivered` | Remis au destinataire (`« Livré »`). |
 

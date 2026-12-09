@@ -44,8 +44,8 @@ Il tracker di GlobalPost elenca le scansioni dalla più recente alla più vecchi
 | `Cleared Customs` | Svincolato dalla dogana; riprende il viaggio. | «In transito» |
 | `Out for Delivery` | In uscita per la consegna odierna. | «In consegna» |
 | `Attempted Delivery` | Tentativo di recapito non riuscito. | «Tentativo di consegna» |
-| `Exception, No Action Required` | Imprevisto sulla consegna nel Paese d'arrivo che non richiede azioni da parte tua. | «Problema segnalato» |
-| `Delayed, No Action Required` | Ritardo segnalato senza azioni richieste dal destinatario. | «Problema segnalato» |
+| `Exception, No Action Required` | Imprevisto sulla consegna nel Paese d'arrivo che non richiede azioni da parte tua. | «Da controllare» |
+| `Delayed, No Action Required` | Ritardo segnalato senza azioni richieste dal destinatario. | «Da controllare» |
 | `Delivered` | Consegnato (oppure restituito al mittente: vedi sotto). | «Consegnato» |
 
 Una riga può chiudersi con la nota di GlobalPost secondo cui gli aggiornamenti richiedono tempo: Peek valuta lo stato che la precede mantenendo l'intero testo, e una registrazione elencata dopo la partenza non fa arretrare lo stato. Le altre voci passano per le regole condivise di Peek.

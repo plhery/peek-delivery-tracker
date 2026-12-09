@@ -45,7 +45,7 @@ Les lignes de suivi de Stone3PL sont en anglais, avec une date et une heure mais
 
 Les lignes issues du pays de destination peuvent employer d’autres termes. Peek reconnaît les mots courants comme la livraison ou la douane. Une ligne que Peek ne reconnaît pas reste dans l’historique, et le statut reste sur la dernière étape comprise.
 
-**Statut global.** Le suivi de Stone3PL attribue aussi un statut général à chaque colis. Lorsque ce statut indique un colis prêt au retrait, livré ou en incident, Peek affiche « Prêt à être retiré », « Livré » ou « Problème signalé », même avant qu’une ligne précise ne le dise.
+**Statut global.** Le suivi de Stone3PL attribue aussi un statut général à chaque colis. Lorsque ce statut indique un colis prêt au retrait, livré ou en incident, Peek affiche « Prêt à être retiré », « Livré » ou « À vérifier », même avant qu’une ligne précise ne le dise.
 
 **Heures.** Stone3PL fournit les heures sans fuseau horaire. Peek date les lignes du début du trajet à l’heure de Chine (UTC+8), et celles du pays de destination ainsi que `International shipment release - Import` à l’heure de ce pays (sur un seul de ses fuseaux s’il en a plusieurs), puis les affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom).
 
@@ -69,7 +69,7 @@ Stone3PL travaille pour les entreprises qui expédient avec lui et ne publie auc
 
 **Aucune mise à jour depuis des jours.** Lorsqu’un colis en « Étiquette créée », « Pris en charge » ou « En transit » n’a aucun nouveau scan depuis quatre jours, Peek affiche la date du dernier scan (« Aucune mise à jour depuis … ») ainsi que « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », avec le lien « Demande de l’aide à Stone3PL » vers sa page de contact. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating) et [suivre des colis venant de Chine](guide:tracking-from-china).
 
-**« Problème signalé ».** Stone3PL a signalé une anomalie. Lis la dernière ligne, puis demande au vendeur quelle est la suite.
+**« À vérifier ».** Stone3PL a signalé une anomalie. Lis la dernière ligne, puis demande au vendeur quelle est la suite.
 
 **Livré, mais introuvable.** Vérifie autour de chez toi et demande aux voisins, puis préviens le vendeur. Voir [colis indiqué livré mais non reçu](guide:delivered-not-received).
 

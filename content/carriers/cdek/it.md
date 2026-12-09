@@ -43,9 +43,9 @@ Ogni passaggio CDEK ha un codice (usato da Peek) e un testo in russo, che Peek m
 | `Курьер не смог доставить заказ` | Il corriere non è riuscito a consegnare. | «Tentativo di consegna» |
 | `Готов к выдаче`, `Поступил. Заберите заказ` | Pronto: è arrivato al punto di ritiro o al locker. Puoi ritirarlo. | «Pronto per il ritiro» |
 | `Вручён` | Consegnato al destinatario. | «Consegnato» |
-| `Не вручён` | Non consegnato: l’ordine si è chiuso senza consegna (non ritirato o rifiutato). | «Problema segnalato» |
+| `Не вручён` | Non consegnato: l’ordine si è chiuso senza consegna (non ritirato o rifiutato). | «Da controllare» |
 
-CDEK può anche chiudere un ordine come annullato («Problema segnalato» in Peek) oppure parzialmente consegnato se hai accettato solo una parte («Consegnato» in Peek).
+CDEK può anche chiudere un ordine come annullato («Da controllare» in Peek) oppure parzialmente consegnato se hai accettato solo una parte («Consegnato» in Peek).
 
 ## Come consegna CDEK: corriere o punto di ritiro
 

@@ -41,7 +41,7 @@ Peek pobiera historię Chronopost po francusku i pokazuje większość komunikat
 | `Colis non livré : client absent` | Partner zagraniczny nie zastał cię pod adresem. | „Próba doręczenia” |
 | `Colis mis à disposition au point de retrait` | Czeka na ciebie w punkcie odbioru lub automacie. | „Do odbioru” |
 | `Colis remis au destinataire au point de retrait` | Odebrana w punkcie odbioru. | „Dostarczona” |
-| `Colis en retour expéditeur` | Wraca do nadawcy. | „Zgłoszono problem” |
+| `Colis en retour expéditeur` | Wraca do nadawcy. | „Wymaga uwagi” |
 | `Livraison effectuée` | Paczka doręczona. | „Dostarczona” |
 
 Wpis `Livraison reportée de 24h` (np. po omyłkowym skierowaniu, podczas weryfikacji adresu albo gdy firma odbiorcy jest zamknięta) nie oznacza zagubienia przesyłki. Komunikaty `Destinataire informé par SMS ou mail` oraz `Instruction de livraison reçue` odnotowują jedynie wysłane powiadomienie lub twoją dyspozycję – paczka nie zmieniła miejsca, więc etap w Peek pozostaje ten sam. Jeżeli po `Colis en retour expéditeur` pojawi się `Livraison effectuée`, przesyłkę odebrał z powrotem nadawca, a nie ty: Peek oznacza wtedy paczkę jako „Zwrócona nadawcy”. Zobacz też [co oznaczają statusy przesyłek](guide:tracking-statuses).

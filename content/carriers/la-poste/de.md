@@ -36,7 +36,7 @@ Peek übernimmt die Scan-Texte von La Poste im französischen Wortlaut und ordne
 | `Nous sommes passés mais nous n'avons pu vous remettre votre colis. Il va être acheminé vers votre point de retrait.` | Zustellversuch | Niemand angetroffen; das Paket wird an eine Abholstelle weitergeleitet. |
 | `Votre colis est disponible dans votre point de retrait pendant un délai de 15 jours calendaires.` | Abholbereit | Liegt zur Abholung bereit – die Frist (zum Beispiel 15 Kalendertage oder `Le délai de retrait est de 5 jours.`) steht direkt in der Meldung. |
 | `Votre colis est livré dans votre boite aux lettres.` | Zugestellt | Im Briefkasten zugestellt. |
-| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Problem gemeldet | Abholfrist verstrichen; das Paket geht zurück an den Absender. |
+| `Votre colis vous a attendu dans votre point de retrait jusqu'à la date limite. Nous sommes contraints de le renvoyer à l'expéditeur.` | Handlungsbedarf | Abholfrist verstrichen; das Paket geht zurück an den Absender. |
 | `Votre colis est livré à son expéditeur à la suite d'un retour.` | Zurück an Absender | Die Rücksendung ist wieder beim Absender angekommen. |
 
 Besonders leicht missverständlich ist `Votre colis est sur son site de distribution…`: Das klingt, als läge das Paket noch ruhend im Depot, markiert bei La Poste aber bereits die morgendliche Vorbereitung für die Zustelltour desselben Tages. Mehr zu erfolglosen Zustellungen und Abholfristen steht in unseren Ratgebern [Zustellung verpasst](guide:missed-delivery) und [Paket nicht abgeholt](guide:uncollected-parcel).

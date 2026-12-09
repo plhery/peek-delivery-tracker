@@ -35,10 +35,10 @@ Peek legge le scansioni di FedEx in inglese, come le scrive FedEx, e sopra mostr
 | `Delivery exception`, `Customer not available or business closed` | Tentativo di consegna | La consegna non è andata a buon fine. |
 | `Ready for pickup` | Pronto per il ritiro | Ti aspetta in un punto di ritiro. |
 | `Delivered` | Consegnato | È stato consegnato. |
-| `Shipment exception` | Problema segnalato | FedEx segnala un problema con la spedizione. |
+| `Shipment exception` | Da controllare | FedEx segnala un problema con la spedizione. |
 | `Returning to shipper` | Restituito al mittente | Torna al mittente. |
 
-Quando FedEx segna un pacco come in ritardo, Peek mostra «Problema segnalato», tranne se l'ultima scansione è `Package received after FedEx cutoff`: FedEx ha ricevuto il pacco dopo l'orario limite del giorno, e il pacco parte il giorno lavorativo successivo.
+Quando FedEx segna un pacco come in ritardo, Peek mostra «Da controllare», tranne se l'ultima scansione è `Package received after FedEx cutoff`: FedEx ha ricevuto il pacco dopo l'orario limite del giorno, e il pacco parte il giorno lavorativo successivo.
 
 ## Consegna FedEx mancata e punto di ritiro
 

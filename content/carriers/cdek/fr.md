@@ -43,9 +43,9 @@ Chaque étape CDEK comporte un code (utilisé par Peek) et un libellé en russe 
 | `Курьер не смог доставить заказ` | Le coursier n’a pas pu livrer la commande. | « Tentative de livraison » |
 | `Готов к выдаче`, `Поступил. Заберите заказ` | Prêt : le colis est arrivé au point de retrait ou dans la consigne. Tu peux aller le chercher. | « Prêt à être retiré » |
 | `Вручён` | Remis au destinataire : livré. | « Livré » |
-| `Не вручён` | Non remis : la commande s’est terminée sans livraison (non retirée ou refusée). | « Problème signalé » |
+| `Не вручён` | Non remis : la commande s’est terminée sans livraison (non retirée ou refusée). | « À vérifier » |
 
-CDEK peut aussi clôturer une commande comme annulée (« Problème signalé » dans Peek) ou partiellement livrée si tu as accepté une partie seulement du colis (« Livré » dans Peek).
+CDEK peut aussi clôturer une commande comme annulée (« À vérifier » dans Peek) ou partiellement livrée si tu as accepté une partie seulement du colis (« Livré » dans Peek).
 
 ## Comment livre CDEK : coursier ou point de retrait
 

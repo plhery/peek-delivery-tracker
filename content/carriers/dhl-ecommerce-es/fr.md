@@ -47,7 +47,7 @@ Certains statuts méritent précision :
 
 ## Livraison manquée et ServicePoints
 
-**Personne à domicile.** Une tentative échouée s’affiche sous `The delivery could not be made due to consignee absent`, ou `Receiver closed: delivery not possible` si le lieu était fermé. Des scans ultérieurs comme `New delivery date requested` ou `Delivery agreed with recipient` indiquent qu’une nouvelle date a été demandée ou convenue. Si tu vois plutôt `Incorrect address details: delivery not possible`, l’adresse n’a pas permis la livraison : Peek affiche « Problème signalé », et toi ou l’expéditeur devez corriger l’adresse avant que le colis ne reparte.
+**Personne à domicile.** Une tentative échouée s’affiche sous `The delivery could not be made due to consignee absent`, ou `Receiver closed: delivery not possible` si le lieu était fermé. Des scans ultérieurs comme `New delivery date requested` ou `Delivery agreed with recipient` indiquent qu’une nouvelle date a été demandée ou convenue. Si tu vois plutôt `Incorrect address details: delivery not possible`, l’adresse n’a pas permis la livraison : Peek affiche « À vérifier », et toi ou l’expéditeur devez corriger l’adresse avant que le colis ne reparte.
 
 **ServicePoints.** `Parcel will be delivered to a DHL ServicePoint` et `Parcel is on it's way to our DHL ServicePoint` signifient que le colis se dirige vers un commerce DHL ServicePoint. Une fois disponible sur place, Peek affiche une carte « Point de retrait » avec le nom et l’adresse du magasin, l’itinéraire et un bouton pour copier l’adresse. Peek ne reçoit pas les horaires d’ouverture : vérifie-les, ainsi que le délai de garde, directement auprès de DHL.
 

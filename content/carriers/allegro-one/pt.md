@@ -44,8 +44,8 @@ O seguimento da Allegro apresenta cada leitura em polaco ou em inglês. Em portu
 | `Notice` | Ninguém na morada; deixado aviso (*Awizo*). | «Tentativa de entrega» |
 | `Parcel is awaiting pick-up` | À tua espera na One Box ou no One Punkt. | «Pronta para levantamento» |
 | `Parcel is awaiting pick-up — pick-up deadline is about to expire` | Prazo de recolha quase no fim (`Time for pick-up has been extended` se prolongado). | «Pronta para levantamento» |
-| `Time for parcel pick-up has expired` | Prazo esgotado; regressa ao vendedor. | «Problema reportado» |
-| `Parcel has been returned to the sender` | Em devolução ao vendedor («Problema reportado» enquanto houver leituras de retorno, senão «Devolvida ao remetente»). | «Problema reportado» / «Devolvida ao remetente» |
+| `Time for parcel pick-up has expired` | Prazo esgotado; regressa ao vendedor. | «Precisa de atenção» |
+| `Parcel has been returned to the sender` | Em devolução ao vendedor («Precisa de atenção» enquanto houver leituras de retorno, senão «Devolvida ao remetente»). | «Precisa de atenção» / «Devolvida ao remetente» |
 | `Parcel has been delivered` | Entregue em casa ou levantada por ti numa One Box ou One Punkt. | «Entregue» |
 
 Não há um estado separado após o levantamento no cacifo: surge igualmente `Parcel has been delivered`. `Parcel may be delivered with delay` e `Parcel delivery time has been arranged with the recipient` são simples avisos («Em trânsito»), `Parcel has been redirected to a different point` confirma a tua mudança de ponto, e mesmo após `No parcel` ou `Parcel has been lost` podem surgir leituras posteriores se a encomenda reaparecer.

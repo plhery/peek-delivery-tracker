@@ -35,10 +35,10 @@ O Peek lê as leituras da FedEx em inglês, tal como a FedEx as escreve, e mostr
 | `Delivery exception`, `Customer not available or business closed` | Tentativa de entrega | A entrega não se fez. |
 | `Ready for pickup` | Pronta para levantamento | Está à tua espera num ponto de recolha. |
 | `Delivered` | Entregue | Foi entregue. |
-| `Shipment exception` | Problema reportado | A FedEx reporta um problema com o envio. |
+| `Shipment exception` | Precisa de atenção | A FedEx reporta um problema com o envio. |
 | `Returning to shipper` | Devolvida ao remetente | Volta para o remetente. |
 
-Quando a FedEx marca uma encomenda como atrasada, o Peek mostra «Problema reportado», exceto se a última leitura for `Package received after FedEx cutoff`: a FedEx recebeu a encomenda depois da hora-limite do dia, e ela só segue no dia útil seguinte.
+Quando a FedEx marca uma encomenda como atrasada, o Peek mostra «Precisa de atenção», exceto se a última leitura for `Package received after FedEx cutoff`: a FedEx recebeu a encomenda depois da hora-limite do dia, e ela só segue no dia útil seguinte.
 
 ## Entrega FedEx falhada e pontos de recolha
 

@@ -45,7 +45,7 @@ Die Tracking-Zeilen von Stone3PL sind auf Englisch, mit Datum und Uhrzeit, aber 
 
 Zeilen aus dem Zielland können andere Formulierungen nutzen. Peek erkennt gebräuchliche Begriffe wie Zustellung oder Zoll. Eine Zeile, die Peek nicht zuordnen kann, bleibt im Verlauf stehen, und der Status bleibt auf dem zuletzt verstandenen Schritt.
 
-**Gesamtstatus.** Der Tracker von Stone3PL vergibt zudem einen übergeordneten Status. Bedeutet dieser abholbereit, zugestellt oder ein Problem, zeigt Peek „Abholbereit“, „Zugestellt“ oder „Problem gemeldet“, selbst wenn noch keine einzelne Zeile dies nennt.
+**Gesamtstatus.** Der Tracker von Stone3PL vergibt zudem einen übergeordneten Status. Bedeutet dieser abholbereit, zugestellt oder ein Problem, zeigt Peek „Abholbereit“, „Zugestellt“ oder „Handlungsbedarf“, selbst wenn noch keine einzelne Zeile dies nennt.
 
 **Uhrzeiten.** Stone3PL liefert Uhrzeiten ohne Zeitzone. Peek datiert die Zeilen vom Beginn der Reise auf chinesische Zeit (UTC+8), die Zeilen aus dem Zielland und `International shipment release - Import` auf die Zeit dieses Landes (bei mehreren Zeitzonen auf eine davon), und rechnet sie in deine Geräte-Zeitzone um („Uhrzeiten in deiner Zeitzone:“).
 
@@ -69,7 +69,7 @@ Stone3PL arbeitet für versendende Unternehmen und bietet keine Hilfeseiten für
 
 **Seit Tagen kein Update.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neue Zeile, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) und den Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ samt dem Link „Hol dir Hilfe bei Stone3PL“ zur Kontaktseite. Siehe [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
 
-**„Problem gemeldet“.** Stone3PL hat eine Störung vermerkt. Lies die neueste Zeile und frag den Verkäufer, wie es weitergeht.
+**„Handlungsbedarf“.** Stone3PL hat eine Störung vermerkt. Lies die neueste Zeile und frag den Verkäufer, wie es weitergeht.
 
 **Zugestellt, aber nicht da.** Schau rund ums Haus und frag Nachbarn, dann informiere den Verkäufer. Siehe [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received).
 

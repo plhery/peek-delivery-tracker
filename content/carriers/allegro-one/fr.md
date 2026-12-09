@@ -44,8 +44,8 @@ Le suivi d'Allegro existe en polonais et en anglais. En français, Peek lit les 
 | `Notice` | Personne à l'adresse ; un avis (*Awizo*) a été laissé. | « Tentative de livraison » |
 | `Parcel is awaiting pick-up` | Disponible dans la One Box ou au One Punkt. | « Prêt à être retiré » |
 | `Parcel is awaiting pick-up — pick-up deadline is about to expire` | Ton délai de retrait expire bientôt (`Time for pick-up has been extended` s'il est prolongé). | « Prêt à être retiré » |
-| `Time for parcel pick-up has expired` | Non retiré à temps ; retour vers le vendeur. | « Problème signalé » |
-| `Parcel has been returned to the sender` | En retour vers le vendeur (« Problème signalé » tant que d'autres scans suivent, sinon « Retourné à l’expéditeur »). | « Problème signalé » / « Retourné à l’expéditeur » |
+| `Time for parcel pick-up has expired` | Non retiré à temps ; retour vers le vendeur. | « À vérifier » |
+| `Parcel has been returned to the sender` | En retour vers le vendeur (« À vérifier » tant que d'autres scans suivent, sinon « Retourné à l’expéditeur »). | « À vérifier » / « Retourné à l’expéditeur » |
 | `Parcel has been delivered` | Livré à domicile ou retiré par toi en One Box ou One Punkt. | « Livré » |
 
 Il n'existe pas de statut séparé après un retrait en consigne : `Parcel has been delivered` s'affiche aussi dès que tu récupères le colis. `Parcel may be delivered with delay` et `Parcel delivery time has been arranged with the recipient` sont de simples avis (« En transit »), `Parcel has been redirected to a different point` suit ton choix d'un autre point, et même après `No parcel` ou `Parcel has been lost` des scans ultérieurs peuvent retrouver le colis.

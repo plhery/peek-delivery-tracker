@@ -38,7 +38,7 @@ Il sito `myhermes.de` è in tedesco; per chi legge in italiano, Peek richiede a 
 | `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` / `The shipment was loaded into the delivery vehicle. The delivery is expected to take place today.` | "In consegna" | Caricato sul furgone per la consegna prevista oggi. |
 | `The shipment is ready for pick up in a parcel shop/store.` | "Pronto per il ritiro" | Disponibile in un punto di ritiro o *PaketShop*. |
 | `The shipment could not be delivered.` / `The shipment could not be delivered because the address was not found.` | "Tentativo di consegna" | Consegna non riuscita o indirizzo non trovato (`Die Zustelladresse wurde nicht gefunden. Mögliche Gründe: Fehler in der Adressübermittlung. Bitte PaketShop buchen oder Kundenservice kontaktieren.`). |
-| `The shipment was not picked up in the parcel shop/store.` | "Problema segnalato" | Non ritirato entro la giacenza nel punto di ritiro; rientra al mittente. |
+| `The shipment was not picked up in the parcel shop/store.` | "Da controllare" | Non ritirato entro la giacenza nel punto di ritiro; rientra al mittente. |
 | `The shipment was delivered to the recipient address.` / `Die Sendung wurde erfolgreich zugestellt.` | "Consegnato" | Consegnato all'indirizzo indicato o dal partner estero. |
 
 Le righe `Für die Sendung wurde ein WunschPaketShop gebucht.` e `Ein WunschTag für die Zustellung wurde gebucht.` indicano una preferenza prenotata, non uno spostamento: Peek le ignora. Se il giro termina per mancanza di tempo prima del tuo indirizzo, il collo resta "In transito" per il giorno lavorativo successivo.

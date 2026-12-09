@@ -59,7 +59,7 @@ Der frühere DB-Schenker-Tracker deckt Landverkehrssendungen mit eigenen Formuli
 | `Picked up by consignee`, `Picked up at agent` | Vom Empfänger oder bei einem Agenten abgeholt. | „Zugestellt“ |
 | `ePOD available` | Elektronischer Abliefernachweis verfügbar. | „Zugestellt“ |
 
-Unterwegs erscheinen außerdem `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` und `Vessel/Train Unloaded` – alle als „Unterwegs“ in Peek. `Not Collected` (Abholung gescheitert) und `Not loaded` (geplante Verladung verpasst, mit Grund) erscheinen als „Problem gemeldet“. Nennt der Tracker neben einem Schritt einen Grund, hängt Peek diesen an. Mehr zu den Stufen unter [Bedeutung von Tracking-Status](guide:tracking-statuses).
+Unterwegs erscheinen außerdem `Linehaul departed`, `Linehaul arrived`, `Terminal inventory`, `Vessel Loaded`, `Vessel Unloaded`, `Train Loaded`, `Train Unloaded`, `Vessel/Train Loaded` und `Vessel/Train Unloaded` – alle als „Unterwegs“ in Peek. `Not Collected` (Abholung gescheitert) und `Not loaded` (geplante Verladung verpasst, mit Grund) erscheinen als „Handlungsbedarf“. Nennt der Tracker neben einem Schritt einen Grund, hängt Peek diesen an. Mehr zu den Stufen unter [Bedeutung von Tracking-Status](guide:tracking-statuses).
 
 ## Wie DSV liefert
 

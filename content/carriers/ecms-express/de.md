@@ -44,7 +44,7 @@ Auf `ecmsglobal.com` verlangt der Tracker zunächst eine Bildprüfung (*Security
 | `Shipment completed customs clearance process.` | Der Einfuhrzoll hat die Sendung freigegeben. | „Unterwegs“ |
 | `Shipment arrived at destination facility`, `Parcel at destination facility, ready for next step`, `Parcel Weight` | Im Zieldepot angekommen, gewogen und bereit für die Übergabe an den lokalen Zusteller. | „Unterwegs“ |
 | `Shipment is tendering to third party carrier for final delivery.` | ECMS übergibt das Paket an den lokalen Zusteller; ab hier kann dessen eigene Sendungsnummer erscheinen. | „Unterwegs“ |
-| `Return to origin` | Störungsmeldung im Zieldepot – nicht zwingend eine echte Rücksendung: In einem in Peeks Code hinterlegten Verlauf übernahm der lokale Zusteller das Paket am Folgetag und stellte es normal zu. | „Problem gemeldet“ |
+| `Return to origin` | Störungsmeldung im Zieldepot – nicht zwingend eine echte Rücksendung: In einem in Peeks Code hinterlegten Verlauf übernahm der lokale Zusteller das Paket am Folgetag und stellte es normal zu. | „Handlungsbedarf“ |
 | `Local carrier has accepted package for final delivery` | Der lokale Zusteller hat das Paket übernommen. | „Unterwegs“ |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | Weitertransport im Netz des lokalen Zustellers laut ECMS-Weiterleitung (die zweite Meldung kann an Folgetagen erneut auftauchen). | „Unterwegs“ |
 | `Shipment is out for delivery.` | Auf dem Zustellfahrzeug. | „In Zustellung“ |

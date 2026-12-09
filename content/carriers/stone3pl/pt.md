@@ -45,7 +45,7 @@ As linhas de seguimento da Stone3PL estão em inglês, com data e hora mas sem l
 
 As linhas do país de destino podem usar outras palavras. O Peek reconhece termos comuns como entrega ou alfândega. Uma linha que o Peek não reconheça fica no histórico e o estado permanece na última etapa compreendida.
 
-**Estado geral.** O rastreador da Stone3PL dá também um estado global a cada encomenda. Quando esse estado indica pronta para levantamento, entregue ou problema, o Peek mostra «Pronta para levantamento», «Entregue» ou «Problema reportado», mesmo antes de uma linha o dizer.
+**Estado geral.** O rastreador da Stone3PL dá também um estado global a cada encomenda. Quando esse estado indica pronta para levantamento, entregue ou problema, o Peek mostra «Pronta para levantamento», «Entregue» ou «Precisa de atenção», mesmo antes de uma linha o dizer.
 
 **Horas.** A Stone3PL fornece horas sem fuso horário. O Peek data as linhas do início do percurso na hora da China (UTC+8), e as do país de destino e `International shipment release - Import` na hora desse país (num só dos seus fusos, se tiver vários), e apresenta as horas no teu fuso horário («Horas no teu fuso horário:»).
 
@@ -69,7 +69,7 @@ A Stone3PL trabalha para as empresas que expedem consigo e não tem páginas de 
 
 **Dias sem atualização.** Quando uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passa quatro dias sem novas linhas, o Peek mostra a data do último registo («Sem atualizações desde …») e indica «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a Stone3PL» para a página de contactos. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating) e [seguir encomendas da China](guide:tracking-from-china).
 
-**«Problema reportado».** A Stone3PL assinalou um problema. Lê a linha mais recente e pergunta ao vendedor o que acontece a seguir.
+**«Precisa de atenção».** A Stone3PL assinalou um problema. Lê a linha mais recente e pergunta ao vendedor o que acontece a seguir.
 
 **Entregue, mas não está cá.** Procura à volta de casa e pergunta aos vizinhos; depois avisa o vendedor. Vê [entregue mas não recebida](guide:delivered-not-received).
 

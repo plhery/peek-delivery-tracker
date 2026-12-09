@@ -39,7 +39,7 @@ Cada registo no seguimento da STO inclui um tipo em chinês, uma hora na hora da
 | `客户签收` | «Entregue» | Entregue | Alguém assinou. A STO também regista isto quando uma estação ou cacifo assina pela encomenda. |
 | `签收` | «Entregue» | Entregue | Assinada. |
 
-Outros tipos de registo mantêm no Peek o texto chinês da STO. Um tipo que mencione devolução (`退回` ou `退件`) aparece como `Return to the sender started` («Problema reportado»). Os registos de entrega seguintes correspondem ao regresso: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
+Outros tipos de registo mantêm no Peek o texto chinês da STO. Um tipo que mencione devolução (`退回` ou `退件`) aparece como `Return to the sender started` («Precisa de atenção»). Os registos de entrega seguintes correspondem ao regresso: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
 
 **Enviada para um transitário?** Então `签收` significa que o armazém do transitário assinou a receção e a parte da STO terminou. A partir daí entra o número próprio do transitário.
 

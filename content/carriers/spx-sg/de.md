@@ -42,7 +42,7 @@ Der SPX-Tracker schreibt jede Zeile auf Englisch. Dies sind die Zeilen, die Peek
 | `[SPX Express] Parcel is out for delivery` | Heute in Zustellung. | „In Zustellung“ |
 | `Parcel has been delivered` | Zugestellt. | „Zugestellt“ |
 
-**Weitere Schritte.** Peeks Code erkennt weitere SPX-Meldungen: Abholung beim Verkäufer oder Abgabe an einer Annahmestelle („Beim Paketdienst eingegangen“), erfolgloser Zustellversuch („Zustellversuch“) sowie Rücksendung an den Verkäufer („Zurück an Absender“, oder „Problem gemeldet“, wenn die Rücksendung stockt). Mehr unter [Sendungsstatus erklärt](guide:tracking-statuses).
+**Weitere Schritte.** Peeks Code erkennt weitere SPX-Meldungen: Abholung beim Verkäufer oder Abgabe an einer Annahmestelle („Beim Paketdienst eingegangen“), erfolgloser Zustellversuch („Zustellversuch“) sowie Rücksendung an den Verkäufer („Zurück an Absender“, oder „Handlungsbedarf“, wenn die Rücksendung stockt). Mehr unter [Sendungsstatus erklärt](guide:tracking-statuses).
 
 ## Zustellung mit SPX Express in Singapur
 

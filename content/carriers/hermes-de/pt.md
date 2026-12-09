@@ -38,7 +38,7 @@ O portal `myhermes.de` está apenas em alemão; em português, o Peek pede à He
 | `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` / `The shipment was loaded into the delivery vehicle. The delivery is expected to take place today.` | "Em distribuição" | Na carrinha para entrega prevista hoje. |
 | `The shipment is ready for pick up in a parcel shop/store.` | "Pronta para levantamento" | Disponível num ponto de recolha ou *PaketShop*. |
 | `The shipment could not be delivered.` / `The shipment could not be delivered because the address was not found.` | "Tentativa de entrega" | Entrega não conseguida ou morada não encontrada (`Die Zustelladresse wurde nicht gefunden. Mögliche Gründe: Fehler in der Adressübermittlung. Bitte PaketShop buchen oder Kundenservice kontaktieren.`). |
-| `The shipment was not picked up in the parcel shop/store.` | "Problema reportado" | Prazo de recolha no ponto expirado; regressa ao remetente. |
+| `The shipment was not picked up in the parcel shop/store.` | "Precisa de atenção" | Prazo de recolha no ponto expirado; regressa ao remetente. |
 | `The shipment was delivered to the recipient address.` / `Die Sendung wurde erfolgreich zugestellt.` | "Entregue" | Entregue na morada indicada ou pelo parceiro internacional. |
 
 As linhas `Für die Sendung wurde ein WunschPaketShop gebucht.` e `Ein WunschTag für die Zustellung wurde gebucht.` registam apenas uma preferência marcada, não um movimento: o Peek ignora-as. Se a volta ficar sem tempo antes da tua morada, não há falha registada e o volume mantém-se "Em trânsito" para o dia útil seguinte.

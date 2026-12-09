@@ -37,7 +37,7 @@ Il tracker di DayOne assegna a ogni pacco uno stato complessivo, in inglese e ci
 | `Out for Delivery` (派送途中) | In consegna. | «In consegna» |
 | `Undelivered` (投递失败) | Un tentativo di consegna non è riuscito. | «Tentativo di consegna» |
 | `Delivered` (成功签收) | Consegnato. | «Consegnato» |
-| `Alert` (可能异常) | Potrebbe esserci un problema. | «Problema segnalato» |
+| `Alert` (可能异常) | Potrebbe esserci un problema. | «Da controllare» |
 | `Expired` (运输过久) | In cinese, «in transito troppo a lungo»: il pacco viaggia da molto tempo. | lo stato della scansione più recente |
 
 Peek si basa sulla scansione più recente che capisce. Usa lo stato generale di DayOne solo quando non riconosce nessuna scansione.

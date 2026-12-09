@@ -35,7 +35,7 @@ Peek legge direttamente la pagina di tracciamento di CVC su my.e-cvc.bg/track e 
 | `Приета за разнос` | In consegna | Il pacco è sul giro di consegna di oggi. |
 | `Доставена`, `Доставена на …` | Consegnato | Il pacco è stato consegnato. |
 
-Quando il tracciamento di CVC non trova il numero, risponde `Пратката не е открита!` (spedizione non trovata). Se il tracciamento diretto di CVC non risponde, Peek può interrogare anche servizi di tracciamento come ParcelsApp, Ship24 e 17TRACK mostrando la cronologia del primo che ha il pacco, classificata nelle fasi abituali di Peek («Pronto per il ritiro», «Tentativo di consegna», «Restituito al mittente», «Problema segnalato»).
+Quando il tracciamento di CVC non trova il numero, risponde `Пратката не е открита!` (spedizione non trovata). Se il tracciamento diretto di CVC non risponde, Peek può interrogare anche servizi di tracciamento come ParcelsApp, Ship24 e 17TRACK mostrando la cronologia del primo che ha il pacco, classificata nelle fasi abituali di Peek («Pronto per il ritiro», «Tentativo di consegna», «Restituito al mittente», «Da controllare»).
 
 Prima che compaia una riga, Peek mostra «Ricerca degli aggiornamenti» mentre controlla, poi «In attesa di CVC». Se due controlli di fila falliscono, resta su «In attesa di CVC» e la pagina indica: «Non è ancora stato possibile raggiungere CVC. Peek continua a provare.» Altro in [stati di tracciamento spiegati](guide:tracking-statuses).
 

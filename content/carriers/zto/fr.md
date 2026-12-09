@@ -36,7 +36,7 @@ Chaque scan comporte un court intitulé d'étape en chinois, que Peek affiche en
 | `派件中` | `En livraison` | « En livraison » | Un livreur ZTO a le colis en tournée. |
 | `已代收` | `Held at a collection point for the recipient` | « Prêt à être retiré » | Un point de retrait (comme une station de quartier) garde le colis pour vous. |
 | `已签收` | `Signed for` | « Livré » | Quelqu'un a réceptionné le colis (`签收`) : vous, un tiers pour vous ou l'entrepôt destinataire. |
-| `异常通知` | `Exception notice` | « Problème signalé » | ZTO a signalé une anomalie. Peek n'affiche que le nom de l'étape ; le traceur de ZTO contient la phrase complète. |
+| `异常通知` | `Exception notice` | « À vérifier » | ZTO a signalé une anomalie. Peek n'affiche que le nom de l'étape ; le traceur de ZTO contient la phrase complète. |
 
 Les autres étapes, telles qu'un retour (`退回件`) ou une réexpédition, conservent leur libellé chinois d'origine dans Peek. Plus de repères dans [que signifient les statuts de suivi](guide:tracking-statuses).
 

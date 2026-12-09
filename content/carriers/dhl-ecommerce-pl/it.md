@@ -43,7 +43,7 @@ Peek chiede lo stato attuale a Mój DHL in polacco se usi Peek in polacco, e in 
 
 Quando DHL fornisce la cronologia delle scansioni, ogni passaggio è in polacco o inglese: `Przesyłka została nadana przez nadawcę w oddziale DHL.` (`The shipment has been dropped off at depot by the sender.`) alla consegna dal mittente, `Przesyłka w transporcie do oddziału doręczającego.` (`The shipment is in transit to the delivery depot.`) in transito, `Przesyłka przekazana kurierowi do doręczenia` (`With delivery courier`) il giorno di consegna e `Przesyłka doręczona do Odbiorcy.` (`Delivered to customer.`) alla consegna finale. Un pacco diretto a un punto DHL POP o a un locker DHL BOX mostra `Delivery in the way to the DHL Point`, poi `Shipment is waiting in …` con indirizzo e orari del punto, e Peek lo mostra come «Pronto per il ritiro».
 
-Un pacco ritirato dal mittente, smaltito o smarrito non è più in attesa di consegna: Peek lo segnala come «Problema segnalato». Rivolgiti prima al negozio e poi consulta la sezione sui reclami qui sotto.
+Un pacco ritirato dal mittente, smaltito o smarrito non è più in attesa di consegna: Peek lo segnala come «Da controllare». Rivolgiti prima al negozio e poi consulta la sezione sui reclami qui sotto.
 
 ## Punti DHL POP, locker DHL BOX e modifica della consegna
 

@@ -44,7 +44,7 @@ System śledzenia Raben (myRaben) pokazuje status, każdy etap z miejscowością
 
 **Inne nieudane doręczenia.** `not delivered - delivery refused`, `not delivered - wrong address`, `not delivered - truck with lift required` (wymagany samochód z windą) i `not delivered - wrong/missing docs` podają przyczynę. Peek wyświetla „Próba doręczenia”.
 
-**Wstrzymania.** `not delivered - breakdown lorry` i `not delivered - strike` to opóźnienia na trasie; `not delivered - at sender disposal` oznacza wstrzymanie przesyłki do dyspozycji nadawcy; `cancelled` oznacza anulowanie transportu. Peek wyświetla „Zgłoszono problem”.
+**Wstrzymania.** `not delivered - breakdown lorry` i `not delivered - strike` to opóźnienia na trasie; `not delivered - at sender disposal` oznacza wstrzymanie przesyłki do dyspozycji nadawcy; `cancelled` oznacza anulowanie transportu. Peek wyświetla „Wymaga uwagi”.
 
 **Doręczona z adnotacją.** `delivered - damages`, `delivered - discrepancies`, `delivered - partly returned` oraz `delivered with delay` oznaczają przekazanie przesyłki z opisem zastrzeżenia. Peek wyświetla „Dostarczona”.
 

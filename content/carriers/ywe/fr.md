@@ -41,7 +41,7 @@ Le suivi de YWE affiche chaque scan avec sa date et son heure, le décalage par 
 | `Parcel has been delivered.(Front door)` | Colis livré aux États-Unis. La mention entre parenthèses indique l’endroit où le livreur l’a déposé. | « Livré » |
 | `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | Échec de livraison aux États-Unis pour le motif indiqué entre crochets : le colis retourne à l’entrepôt américain de YWE, pas chez l’expéditeur. | « Tentative de livraison » |
 | `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | Même retour vers l’entrepôt américain de YWE, formulé comme échec (par exemple adresse erronée ou refus), d’où une nouvelle mise en livraison reste possible. | « Tentative de livraison » |
-| `Return to sender` | Le retour vers l’expéditeur a commencé ; le colis ne lui est pas encore revenu. | « Problème signalé » |
+| `Return to sender` | Le retour vers l’expéditeur a commencé ; le colis ne lui est pas encore revenu. | « À vérifier » |
 | `Returned to sender, shipment has been received in sender warehouse.` | Le colis est revenu dans l’entrepôt de l’expéditeur. | « Retourné à l’expéditeur » |
 
 **Codes, motifs et lieux de dépôt.** `LAX01` et `NJC01` sont des codes de plateformes américaines de YWE : sur d’autres hubs, leur propre code prend cette place. De même, `[Restricted Address]` ou `[Wrong Address]` ne sont que des exemples de motifs entre crochets, et `(Front door)` un exemple d’emplacement de dépôt entre parenthèses.

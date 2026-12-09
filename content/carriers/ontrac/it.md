@@ -37,7 +37,7 @@ Il sito OnTrac è solo in inglese. Queste sono le scansioni e le voci di ritardo
 | `Delivery Pending` | Il corriere non ha potuto lasciare il pacco (motivi di sicurezza o firma richiesta); OnTrac riproverà. | «Tentativo di consegna» |
 | `Business closed. Please provide hours` | Attività chiusa al passaggio; fino a 3 tentativi, OnTrac chiede gli orari di apertura. | «Tentativo di consegna» |
 | `Incomplete address. Please contact us` | Indirizzo incompleto; invia i dettagli per evitare il reso. | «Tentativo di consegna» |
-| `Details needed. Please contact us` | Spedizione ferma in attesa di precisazioni su indirizzo o accesso. | «Problema segnalato» |
+| `Details needed. Please contact us` | Spedizione ferma in attesa di precisazioni su indirizzo o accesso. | «Da controllare» |
 | `Order has been transferred to another carrier` | Affidato a un altro corriere non specificato da OnTrac (anche se l'intestazione su `ontrac.com` segna *Delivered*). | «In transito» |
 | `Delivery Delay`, `Delayed. Delivery date updated`, `Delayed by road closure`, `Delayed. Could not reach delivery area` | Ritardo operativo, strada chiusa o area non raggiungibile, con nuova data prevista. | «In transito» |
 | `Weather delay. Delivery date updated`, `Weather delay. See service alerts` | Ritardo per maltempo sulla rete OnTrac. | «In transito» |

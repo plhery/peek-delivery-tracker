@@ -31,7 +31,7 @@ Nad wierszami historii wyszukiwarka CNE wyświetla ogólny status przesyłki po 
 | `Shipping` | W drodze. | status najnowszego wiersza |
 | `Customs inspection` | Zatrzymana przez urząd celny (`扣关` na chińskiej stronie CNE). | „W urzędzie celnym” |
 | `Delivered` | Doręczona. | „Dostarczona” |
-| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Błędny adres, paczka zagubiona lub zniszczona albo inna przeszkoda. | „Zgłoszono problem” |
+| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Błędny adres, paczka zagubiona lub zniszczona albo inna przeszkoda. | „Wymaga uwagi” |
 | `Returned` | Odesłana do sprzedawcy (`退件` po chińsku). | „Zwrócona nadawcy” |
 | `Not delivered` | Na chińskiej stronie widnieje `未发送` („niewysłana”): paczka jeszcze nie wyruszyła. | status najnowszego wiersza |
 
@@ -55,8 +55,8 @@ Mogą też wystąpić `Time out` i `Unknown` — wówczas Peek kieruje się samy
 | `The shipment has been processed in the parcel center of origin.` | Skan sortowni DHL w Niemczech przekazany przez CNE po oddaniu paczki. | „W transporcie” |
 | `Pendiente de recepción en CTT Express`, `Enviado`, `En reparto`, `Entregado` | Hiszpańskie statusy [CTT Express](carrier:ctt-express) przekazywane z opisem po przecinku: zapowiedź („Zarejestrowana”, bez cofania statusu w trasie), nadanie („W transporcie”), wydanie kurierowi („W doręczeniu”) i doręczenie („Dostarczona”). | zależnie od kroku |
 | `On Board with Courier`, `Your shipment is out for delivery` | W samochodzie kuriera — wydana do doręczenia na dziś. | „W doręczeniu” |
-| `Your shipment delivery attempt failed [Recipient not at home]` | Kurier nie zastał nikogo w domu; doręczenie zostanie ponowione. | „Próba doręczenia”, albo „Zgłoszono problem”, gdy podsumowanie wskazuje `Exception` |
-| `Sorting failed []` | Błąd sortowania (puste nawiasy kwadratowe pochodzą z CNE). | „Zgłoszono problem” |
+| `Your shipment delivery attempt failed [Recipient not at home]` | Kurier nie zastał nikogo w domu; doręczenie zostanie ponowione. | „Próba doręczenia”, albo „Wymaga uwagi”, gdy podsumowanie wskazuje `Exception` |
+| `Sorting failed []` | Błąd sortowania (puste nawiasy kwadratowe pochodzą z CNE). | „Wymaga uwagi” |
 | `It was returned to customer's address by CNE` | Zwrócona przez CNE na adres sprzedawcy. | „Zwrócona nadawcy” |
 
 Po przekazaniu partnerowi lokalnemu jego wpisy często mają postać „etykieta；wyjaśnienie” (lub z przecinkiem w CTT Express): Peek czyta samą etykietę przed separatorem, pozostawia „W transporcie” przy przyjęciu partnera oznaczonym kodem `Shipping`, a dla nieznanych opisów bierze kod statusu CNE. Końcowy lub blokujący status podsumowania (`Delivered`, `Returned`, `Customs inspection`, `Invalid address`, `Lost`, `Exception`, `Destroyed`) ma pierwszeństwo przed ostatnim wierszem.

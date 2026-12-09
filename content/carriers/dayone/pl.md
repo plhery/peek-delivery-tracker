@@ -37,7 +37,7 @@ Serwis DayOne przypisuje każdej paczce jeden ogólny status po angielsku i chi�
 | `Out for Delivery` (派送途中) | W doręczeniu. | „W doręczeniu” |
 | `Undelivered` (投递失败) | Próba doręczenia nie powiodła się. | „Próba doręczenia” |
 | `Delivered` (成功签收) | Doręczona. | „Dostarczona” |
-| `Alert` (可能异常) | Może występować problem. | „Zgłoszono problem” |
+| `Alert` (可能异常) | Może występować problem. | „Wymaga uwagi” |
 | `Expired` (运输过久) | Po chińsku „zbyt długo w transporcie”: paczka jedzie już bardzo długo. | status najnowszego skanu |
 
 Peek kieruje się najnowszym skanem, który rozumie. Ogólnego statusu DayOne używa dopiero wtedy, gdy nie rozpoznaje żadnego ze skanów.

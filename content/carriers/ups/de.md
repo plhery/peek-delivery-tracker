@@ -37,7 +37,7 @@ UPS' englische Tracking-Seite zeigt einen Fortschrittsbalken (`Label Created`, `
 | `DELIVERED` | Zugestellt | Zugestellt oder von dir im Access Point abgeholt. |
 | `Return to Sender` | Zurück an Absender | Es geht zurück an den Versender. |
 
-`Exception` ist UPS' allgemeiner Status und kann eine bloße Verspätung bedeuten. Entscheidend ist der Scan darunter: `We're sorry this package may experience a temporary delay.` heißt genau das, `The company or receiver name is incorrect. This will delay delivery.` dagegen, dass die Zustellung an deinen Angaben hängt (Peek zeigt dann „Problem gemeldet“). Peek richtet sich nach dem neuesten Scan, nicht nach dem allgemeinen Status.
+`Exception` ist UPS' allgemeiner Status und kann eine bloße Verspätung bedeuten. Entscheidend ist der Scan darunter: `We're sorry this package may experience a temporary delay.` heißt genau das, `The company or receiver name is incorrect. This will delay delivery.` dagegen, dass die Zustellung an deinen Angaben hängt (Peek zeigt dann „Handlungsbedarf“). Peek richtet sich nach dem neuesten Scan, nicht nach dem allgemeinen Status.
 
 ## UPS Zustellung verpasst und Access Point
 

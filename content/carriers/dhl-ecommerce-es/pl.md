@@ -47,7 +47,7 @@ Kilka komunikatów wymaga wyjaśnienia:
 
 ## Nieudane doręczenie i punkty ServicePoint
 
-**Brak odbiorcy w domu.** Nieudana próba widnieje jako `The delivery could not be made due to consignee absent` lub `Receiver closed: delivery not possible`, gdy lokal był zamknięty. Późniejsze wpisy jak `New delivery date requested` albo `Delivery agreed with recipient` oznaczają prośbę lub ustalenie nowej daty dostawy. Jeśli widzisz `Incorrect address details: delivery not possible`, dane adresowe uniemożliwiły doręczenie: Peek pokazuje „Zgłoszono problem”, a ty lub nadawca musicie poprawić adres, by paczka ruszyła dalej.
+**Brak odbiorcy w domu.** Nieudana próba widnieje jako `The delivery could not be made due to consignee absent` lub `Receiver closed: delivery not possible`, gdy lokal był zamknięty. Późniejsze wpisy jak `New delivery date requested` albo `Delivery agreed with recipient` oznaczają prośbę lub ustalenie nowej daty dostawy. Jeśli widzisz `Incorrect address details: delivery not possible`, dane adresowe uniemożliwiły doręczenie: Peek pokazuje „Wymaga uwagi”, a ty lub nadawca musicie poprawić adres, by paczka ruszyła dalej.
 
 **ServicePoint.** `Parcel will be delivered to a DHL ServicePoint` i `Parcel is on it's way to our DHL ServicePoint` oznaczają kierowanie paczki do punktu DHL ServicePoint. Gdy będzie gotowa do odbioru, Peek wyświetli kartę „Punkt odbioru” z nazwą i adresem punktu, wskazówkami dojazdu i przyciskiem kopiowania adresu. Peek nie pobiera godzin otwarcia — sprawdź je wraz z czasem przechowywania w DHL.
 

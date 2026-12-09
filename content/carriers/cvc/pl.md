@@ -35,7 +35,7 @@ Peek odczytuje bezpośrednio stronę śledzenia CVC pod adresem my.e-cvc.bg/trac
 | `Приета за разнос` | W doręczeniu | Paczka wyjechała dziś na trasę doręczeń. |
 | `Доставена`, `Доставена на …` | Dostarczona | Paczka została doręczona. |
 
-Gdy system CVC nie zna numeru, odpowiada `Пратката не е открита!` (przesyłka nie została znaleziona). Jeśli bezpośrednie śledzenie CVC nie odpowiada, Peek może zapytać także usługi śledzenia takie jak ParcelsApp, Ship24 i 17TRACK i pokazać historię pierwszej z nich, która ma przesyłkę, przyporządkowaną do standardowych etapów Peek („Do odbioru”, „Próba doręczenia”, „Zwrócona nadawcy”, „Zgłoszono problem”).
+Gdy system CVC nie zna numeru, odpowiada `Пратката не е открита!` (przesyłka nie została znaleziona). Jeśli bezpośrednie śledzenie CVC nie odpowiada, Peek może zapytać także usługi śledzenia takie jak ParcelsApp, Ship24 i 17TRACK i pokazać historię pierwszej z nich, która ma przesyłkę, przyporządkowaną do standardowych etapów Peek („Do odbioru”, „Próba doręczenia”, „Zwrócona nadawcy”, „Wymaga uwagi”).
 
 Zanim pojawi się pierwszy wpis, Peek wyświetla „Sprawdzanie aktualizacji”, a potem „Oczekiwanie na przewoźnika CVC”. Jeśli dwa sprawdzenia z rzędu się nie powiodą, pozostaje „Oczekiwanie na przewoźnika CVC”, a na stronie przesyłki pojawia się „Nie udało się jeszcze połączyć z przewoźnikiem CVC. Peek próbuje dalej.” Więcej w [wyjaśnieniu statusów przesyłek](guide:tracking-statuses).
 

@@ -31,7 +31,7 @@ Kleinschreibung, Leerzeichen und Bindestriche ignoriert Peek. CNEs eigener Track
 | `Shipping` | Unterwegs. | den Status der neuesten Zeile |
 | `Customs inspection` | Vom Zoll angehalten (`扣关` auf CNEs chinesischer Seite). | „Beim Zoll“ |
 | `Delivered` | Zugestellt. | „Zugestellt“ |
-| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Falsche Adresse, verlorenes oder zerstörtes Paket oder eine sonstige Störung. | „Problem gemeldet“ |
+| `Invalid address`, `Lost`, `Exception`, `Destroyed` | Falsche Adresse, verlorenes oder zerstörtes Paket oder eine sonstige Störung. | „Handlungsbedarf“ |
 | `Returned` | An den Verkäufer zurückgeschickt (`退件` auf Chinesisch). | „Zurück an Absender“ |
 | `Not delivered` | Auf CNEs chinesischer Seite `未发送` („nicht verschickt“): Das Paket ist noch nicht abgegangen. | den Status der neuesten Zeile |
 
@@ -55,8 +55,8 @@ Auch `Time out` und `Unknown` kommen vor; Peek richtet sich dann nach den Verlau
 | `The shipment has been processed in the parcel center of origin.` | Von CNE übernommener DHL-Sortierscan in Deutschland nach der Übergabe. | „Unterwegs“ |
 | `Pendiente de recepción en CTT Express`, `Enviado`, `En reparto`, `Entregado` | Spanische Meldungen von [CTT Express](carrier:ctt-express) mit Erklärung hinter einem Komma: Vorankündigung („Etikett erstellt“, ohne Rückstufung nach Transportbeginn), Versand („Unterwegs“), Zustelltour („In Zustellung“) und Zustellung („Zugestellt“). | je nach Schritt |
 | `On Board with Courier`, `Your shipment is out for delivery` | Im Zustellfahrzeug auf der heutigen Tour. | „In Zustellung“ |
-| `Your shipment delivery attempt failed [Recipient not at home]` | Niemand zu Hause angetroffen; ein weiterer Versuch folgt. | „Zustellversuch“, oder „Problem gemeldet“, solange oben `Exception` steht |
-| `Sorting failed []` | Sortierfehler (die leeren Klammern stammen von CNE). | „Problem gemeldet“ |
+| `Your shipment delivery attempt failed [Recipient not at home]` | Niemand zu Hause angetroffen; ein weiterer Versuch folgt. | „Zustellversuch“, oder „Handlungsbedarf“, solange oben `Exception` steht |
+| `Sorting failed []` | Sortierfehler (die leeren Klammern stammen von CNE). | „Handlungsbedarf“ |
 | `It was returned to customer's address by CNE` | Von CNE an die Adresse des Verkäufers zurückgesandt. | „Zurück an Absender“ |
 
 Nach der Übergabe stehen Partnerzeilen oft als „Kurztext；Erklärung“ (oder mit Komma bei CTT Express): Peek wertet nur den Teil davor aus, belässt eine als `Shipping` codierte Partner-Annahme auf „Unterwegs“ und nutzt bei unbekanntem Wortlaut CNEs Statuscode. Ein abschließender oder blockierender Kopfstatus (`Delivered`, `Returned`, `Customs inspection`, `Invalid address`, `Lost`, `Exception`, `Destroyed`) überstimmt die letzte Zeile.

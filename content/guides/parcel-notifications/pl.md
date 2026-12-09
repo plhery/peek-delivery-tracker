@@ -35,8 +35,8 @@ O maksymalnie dziesięciu etapach śledzenia, zależnie od twojego wyboru:
 
 | Opcja | Opis Peek | Etapy w powiadomieniach |
 | --- | --- | --- |
-| „Każdy skan” | „Każde nowe zdarzenie, w tym rutynowe skany przewoźnika.” | Zarejestrowana, przyjęta przez przewoźnika, w transporcie, w urzędzie celnym, zgłoszono problem, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
-| „Ważne etapy” | „Dostawa, odbiór, odprawa celna, nieudane doręczenia i zwroty.” | W urzędzie celnym, zgłoszono problem, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
+| „Każdy skan” | „Każde nowe zdarzenie, w tym rutynowe skany przewoźnika.” | Zarejestrowana, przyjęta przez przewoźnika, w transporcie, w urzędzie celnym, wymaga uwagi, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
+| „Ważne etapy” | „Dostawa, odbiór, odprawa celna, nieudane doręczenia i zwroty.” | W urzędzie celnym, wymaga uwagi, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
 | „Tylko doręczenie” | „Gdy przesyłka trafia do doręczenia i gdy dociera.” | W doręczeniu, dostarczona |
 
 Konto, na którym nigdy nie dokonano wyboru, dostaje wszystkie etapy. Sześć etapów ma własne tytuły: „Zarejestrowana przez nadawcę”, „W drodze”, „Do odbioru”, „Dotarła”, „Nieudane doręczenie” i „W drodze powrotnej”; pozostałe mają nazwę etapu, np. „W doręczeniu”.

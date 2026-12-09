@@ -36,7 +36,7 @@ Außerhalb des Polnischen liest Peek die englische Sendungsverfolgung von DPD Po
 | `Parcel dispatched to be collected by pickup point` | Auf dem Weg zum Paketshop oder Automaten, der die Sendung bereithält. |
 | `Parcel collected by pickup point` | Im DPD-Pickup-Shop eingetroffen und abholbereit („Abholbereit“). |
 | `The Parcel has been placed in the DPD Pickup Station` | Liegt im DPD-Pickup-Paketautomaten bereit („Abholbereit“, ebenso `To be collected personally`). |
-| `Waiting for pickup timeout` | Abholfrist verstrichen („Problem gemeldet“); das Paket geht zurück an den Absender. |
+| `Waiting for pickup timeout` | Abholfrist verstrichen („Handlungsbedarf“); das Paket geht zurück an den Absender. |
 | `Parcel return` | Rücksendung an den Absender unter einer neuen Paketnummer („Zurück an Absender“). |
 | `Parcel delivered` | Zugestellt („Zugestellt“). |
 

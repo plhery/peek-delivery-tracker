@@ -66,7 +66,7 @@ Shouwu nennt seine Status „auto-judged by the system“, also automatisch verg
 | `Out for delivery` | Die Zustelltour des Paketdiensts vor Ort. | „In Zustellung“ |
 | `The shipment could not be delivered. Please find more information here.` | Der Paketdienst konnte nicht zustellen; eine weitere Tour folgt. Den angekündigten Link gibt Shouwu nicht weiter. | „Zustellversuch“ |
 | `The recipient is unknown` | DHLs Zustelltour in Deutschland: Unter der Adresse ist der Empfänger unbekannt, das Paket geht zurück. | „Zustellversuch“ |
-| `Shipment will be returned to origin-Bad address` | DHL schickt das Paket zurück, weil die Adresse nicht zu finden war: Es ist auf dem Rückweg, noch nicht beim Absender. Frag den Shop. | „Problem gemeldet“ |
+| `Shipment will be returned to origin-Bad address` | DHL schickt das Paket zurück, weil die Adresse nicht zu finden war: Es ist auf dem Rückweg, noch nicht beim Absender. Frag den Shop. | „Handlungsbedarf“ |
 | `Delivered by post man`, `This parcel has been delivered` | Die Post oder der Paketdienst vor Ort hat es zugestellt. | „Zugestellt“, sobald auch Shouwus Status `Delivered` lautet |
 | `Shipment sent directly from parcel center to business customer` | DHL hat es direkt ab Paketzentrum an eine Geschäftsadresse zugestellt. Hatte DHL das Paket zurückgeschickt, heißt dieselbe Zeile, dass die Rücksendung beim Absender angekommen ist. | „Zugestellt“, nach einer Rücksendung „Zurück an Absender“ |
 
@@ -98,8 +98,8 @@ Stellt in Italien iMile zu, übernimmt Shouwus Verlauf dessen Zeilen, mit dem Ze
 | `【ROM 10】Shipment out for delivery.` | iMiles Zustelltour. | „In Zustellung“ |
 | `<User not at home>`, `【ROM 10】 Back To DS.` | Der Fahrer hat dich nicht angetroffen, und das Paket ist zurück an der Zustellbasis. | „Zustellversuch“ |
 | `【ROM 10】Parcel shipped to【Milan Transit Center】.` | Nach zwei erfolglosen Touren schickt die Basis es an iMiles Zentrum zurück. | „Unterwegs“ |
-| `Back to Sender for reason: wrong recipient address or address related problem` | Nach den erfolglosen Touren schickt iMile das Paket zurück, hier wegen der Adresse (nach dem Doppelpunkt kann auch ein anderer Grund stehen): Es ist auf dem Rückweg, noch nicht beim Absender. Frag den Shop. | „Problem gemeldet“ |
-| `【Milan Transit Center】Order Closed.` | iMile schließt den Zustellauftrag, ohne zugestellt zu haben; frag den Shop. | „Problem gemeldet“ |
+| `Back to Sender for reason: wrong recipient address or address related problem` | Nach den erfolglosen Touren schickt iMile das Paket zurück, hier wegen der Adresse (nach dem Doppelpunkt kann auch ein anderer Grund stehen): Es ist auf dem Rückweg, noch nicht beim Absender. Frag den Shop. | „Handlungsbedarf“ |
+| `【Milan Transit Center】Order Closed.` | iMile schließt den Zustellauftrag, ohne zugestellt zu haben; frag den Shop. | „Handlungsbedarf“ |
 
 **Zeilen auf Chinesisch.** Manche Pakete bekommen auch Zeilen, die Shouwu auf Chinesisch schreibt; Peek zeigt sie so, wie sie dastehen. `货物电子信息已经收到` (die elektronischen Warendaten sind eingegangen) kommt mit den Bestelldaten: „Etikett erstellt“. Danach, alle „Unterwegs“: `申报过港中` nach dem Code einer Charge (die Charge ist für den Landweg nach Hongkong angemeldet), `已到港，安排航班中` (am Abflugort angekommen, wartet auf einen Flug), `预计23号的航班` (der gebuchte Flug, hier am 23.; mit `二程` davor für die zweite Etappe), `航班已飞` (der Flug ist gestartet), `二程航班已飞` (der Flug der zweiten Etappe ist gestartet) und `已落地` (gelandet). `已落地，清关提货中` (gelandet, wird verzollt und bei der Fluggesellschaft abgeholt) zeigt Peek als „Beim Zoll“, `清关完成` (verzollt) und `已交仓扫描` (im Lager des zustellenden Paketdiensts eingescannt) wieder als „Unterwegs“.
 

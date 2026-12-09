@@ -31,12 +31,12 @@ Le suivi Delhivery associe une barre de progression et la liste des scans accomp
 | `In Transit`, `IN_TRANSIT`, `On the Way` | Colis en cours d'acheminement dans le réseau Delhivery (`IN_TRANSIT` est le code brut, `On the Way` le jalon fret). | « En transit » |
 | `Dispatched`, `Out for Delivery` | Départ en tournée finale vers ton adresse (`Dispatched` sur le scan colis, `Out for Delivery` sur la barre de progression). | « En livraison » |
 | `Delivered` | Colis livré (ou rendu au vendeur lorsqu'il s'agit d'un flux retour). | « Livré » (ou « Retourné à l’expéditeur ») |
-| `Undelivered` | Non livré et reparti vers le vendeur ; en fret, Delhivery renomme ainsi l'étape `On the Way` en gardant sa date initiale, qui n'est donc pas celle d'une tentative. | « Problème signalé » |
+| `Undelivered` | Non livré et reparti vers le vendeur ; en fret, Delhivery renomme ainsi l'étape `On the Way` en gardant sa date initiale, qui n'est donc pas celle d'une tentative. | « À vérifier » |
 | `REACHED_SEL_CITY` | Un colis en cours de retour a atteint la ville du vendeur. | « En transit » |
 | `RTO`, `DELIVERED_SELLER` | *Return to Origin* : le colis non livré est revenu jusqu'au vendeur. | « Retourné à l’expéditeur » |
 | `DTO` | Un retour client expédié par tes soins a été remis au vendeur. | « Retourné à l’expéditeur » |
-| `LOST` | Delhivery a déclaré l'envoi perdu. | « Problème signalé » |
-| `CANCELLED`, `Canceled` | L'expédition ou l'enlèvement retour a été annulé. | « Problème signalé » |
+| `LOST` | Delhivery a déclaré l'envoi perdu. | « À vérifier » |
+| `CANCELLED`, `Canceled` | L'expédition ou l'enlèvement retour a été annulé. | « À vérifier » |
 
 Pour mieux comprendre la différence entre création d'étiquette, transit et retour, consulte [que signifient les statuts de suivi](guide:tracking-statuses).
 

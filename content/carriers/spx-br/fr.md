@@ -44,14 +44,14 @@ SPX rédige son suivi en portugais (avec quelques intitulés en anglais) ; certa
 | `Pedido entregue` | Livré. | « Livré » |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Le colis repart vers le vendeur ; la seconde variante invite simplement à patienter. | « Retourné à l’expéditeur » |
 | `Pedido devolvido` | Rendu au vendeur. | « Retourné à l’expéditeur » |
-| `Pedido extraviado. Estorno será processado automaticamente.` | Colis déclaré égaré ; SPX indique que le remboursement sera traité automatiquement. | « Problème signalé » |
-| `Pedido descartado` | Après un échec de livraison, le colis a été mis au rebut : ni livré ni retourné au vendeur. Contacte Shopee. | « Problème signalé » |
+| `Pedido extraviado. Estorno será processado automaticamente.` | Colis déclaré égaré ; SPX indique que le remboursement sera traité automatiquement. | « À vérifier » |
+| `Pedido descartado` | Après un échec de livraison, le colis a été mis au rebut : ni livré ni retourné au vendeur. Contacte Shopee. | « À vérifier » |
 
 Certains envois reçoivent les messages du flux de flotte SPX, qui commencent par `Seu pacote`, comme `Seu pacote foi recebido pelo centro de triagem` (reçu au centre de tri), `Seu pacote foi recebido pelo centro de distribuição` (reçu au centre de distribution local), `Seu pacote está sendo entregue pelo entregador` (avec le hub en tête : en cours de livraison) et `Seu pacote foi entregue` (livré). Peek leur associe les mêmes étapes, par exemple « En livraison ».
 
 **Colis venus de l'étranger vers le Brésil.** Les lignes préfixées par `[China]` correspondent aux opérations d'origine (par exemple `[China]O pedido foi liberado na alfândega de exportação` une fois le dédouanement export terminé). Viennent ensuite `Pedido chegou no Brasil` (arrivé au Brésil), `Pedido está na alfândega de importação` (à la douane d'importation brésilienne), `Pedido em inspeção na alfândega de importação` (en inspection douanière) puis, en anglais, `Import Customs Cleared` (dédouané). Peek affiche « À la douane » pendant les deux étapes douanières, puis à nouveau « En transit » après `Import Customs Cleared`.
 
-En revanche, `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` signifie que la douane brésilienne a refusé l'importation et que le colis sera renvoyé ou saisi ; Peek affiche « Problème signalé ». Adresse-toi alors à Shopee selon la procédure habituelle de remboursement.
+En revanche, `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` signifie que la douane brésilienne a refusé l'importation et que le colis sera renvoyé ou saisi ; Peek affiche « À vérifier ». Adresse-toi alors à Shopee selon la procédure habituelle de remboursement.
 
 ## Livraison SPX au Brésil : tentatives, mot-clé et Agência Shopee
 

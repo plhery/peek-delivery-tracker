@@ -47,7 +47,7 @@ Einige Einträge verdienen Erklärung:
 
 ## Verpasste Zustellung und ServicePoints
 
-**Niemand zu Hause.** Ein fehlgeschlagener Versuch erscheint als `The delivery could not be made due to consignee absent`, oder `Receiver closed: delivery not possible`, wenn die Adresse geschlossen war. Spätere Scans wie `New delivery date requested` oder `Delivery agreed with recipient` bedeuten, dass ein neuer Liefertermin angefragt oder vereinbart wurde. Steht dagegen `Incorrect address details: delivery not possible`, reichten die Adressdaten nicht für die Zustellung: Peek zeigt „Problem gemeldet“, und du oder der Absender müssen die Adresse klären, bevor es weitergeht.
+**Niemand zu Hause.** Ein fehlgeschlagener Versuch erscheint als `The delivery could not be made due to consignee absent`, oder `Receiver closed: delivery not possible`, wenn die Adresse geschlossen war. Spätere Scans wie `New delivery date requested` oder `Delivery agreed with recipient` bedeuten, dass ein neuer Liefertermin angefragt oder vereinbart wurde. Steht dagegen `Incorrect address details: delivery not possible`, reichten die Adressdaten nicht für die Zustellung: Peek zeigt „Handlungsbedarf“, und du oder der Absender müssen die Adresse klären, bevor es weitergeht.
 
 **ServicePoints.** `Parcel will be delivered to a DHL ServicePoint` und `Parcel is on it's way to our DHL ServicePoint` bedeuten, dass das Paket zu einem DHL-ServicePoint-Shop unterwegs ist. Sobald es dort bereitliegt, zeigt Peek eine „Abholstelle“-Karte mit Name, Adresse, Wegbeschreibung und Kopier-Button. Öffnungszeiten erhält Peek nicht — prüfe sie samt Lagerfrist direkt bei DHL.
 

@@ -41,9 +41,9 @@ Ekarts Tracker nennt zu jedem Scan Datum, Uhrzeit und Stadt – teils als englis
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted`, `undelivered_update` | Zustellversuch ohne Erfolg (`undelivered_update` erscheint oft zeitgleich neben dem Hub). | „Zustellversuch“ |
 | `undelivered_unattempted` | Die Tagestour endete ohne Zustellversuch. | „Zustellversuch“ |
 | `Unsuccessful Unable to attempt delivery due to operational issues`, `Unsuccessful Undelivered. (Rescheduled to: …)` | Ausgeschriebene Fehlzustellung; das Datum hinter `Rescheduled to:` nennt den geplanten nächsten Versuch (ein `Unsuccessful` zur Abholung zählt nicht als Zustellversuch). | „Zustellversuch“ |
-| `PickupCancel` | Die Abholung beim Verkäufer wurde storniert, bevor das Paket ins Netz gelangte. | „Problem gemeldet“ |
-| `ShipmentRtoConfirmed` | Rücksendung an den Verkäufer (*Return to Origin*, RTO) bestätigt: Das Paket geht zurück. | „Problem gemeldet“ |
-| `Marked RTO: ORDER_REJECT` | Nach erfolglosen Touren mit Grund hinter dem Doppelpunkt als Rückläufer zum Händler markiert. | „Problem gemeldet“ |
+| `PickupCancel` | Die Abholung beim Verkäufer wurde storniert, bevor das Paket ins Netz gelangte. | „Handlungsbedarf“ |
+| `ShipmentRtoConfirmed` | Rücksendung an den Verkäufer (*Return to Origin*, RTO) bestätigt: Das Paket geht zurück. | „Handlungsbedarf“ |
+| `Marked RTO: ORDER_REJECT` | Nach erfolglosen Touren mit Grund hinter dem Doppelpunkt als Rückläufer zum Händler markiert. | „Handlungsbedarf“ |
 | `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Auf dem Rückweg zum Verkäufer. | „Unterwegs“ |
 
 **Was RTO bedeutet.** `ShipmentRtoConfirmed`, jede `Marked RTO`-Zeile sowie Codes mit `Rto` oder `Return` am Anfang leiten in Peek den Rückweg zum Händler ein: Ab dieser Zeile steht `InscannedAtDH` für das Zustellzentrum des Verkäufers, und ein späteres `Delivered` zeigt die Rückgabe an den Händler – Peek meldet dann „Zurück an Absender“ statt „Zugestellt“ ([Tracking-Status verstehen](guide:tracking-statuses)).

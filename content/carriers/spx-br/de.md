@@ -44,14 +44,14 @@ SPX gibt seine Statusmeldungen auf Portugiesisch aus (einzelne Zeilen auf Englis
 | `Pedido entregue` | Zugestellt. | „Zugestellt“ |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Das Paket geht an den Verkäufer zurück; der Zusatz bittet lediglich um Geduld. | „Zurück an Absender“ |
 | `Pedido devolvido` | Beim Verkäufer eingetroffen. | „Zurück an Absender“ |
-| `Pedido extraviado. Estorno será processado automaticamente.` | Sendung als verloren gemeldet; laut SPX erfolgt die Rückerstattung automatisch. | „Problem gemeldet“ |
-| `Pedido descartado` | Nach gescheiterter Zustellung wurde das Paket entsorgt – weder zugestellt noch an den Händler zurückgesandt. Wende dich an Shopee. | „Problem gemeldet“ |
+| `Pedido extraviado. Estorno será processado automaticamente.` | Sendung als verloren gemeldet; laut SPX erfolgt die Rückerstattung automatisch. | „Handlungsbedarf“ |
+| `Pedido descartado` | Nach gescheiterter Zustellung wurde das Paket entsorgt – weder zugestellt noch an den Händler zurückgesandt. Wende dich an Shopee. | „Handlungsbedarf“ |
 
 Manche Pakete erhalten stattdessen Meldungen aus dem Flottensystem von SPX, beginnend mit `Seu pacote`, etwa `Seu pacote foi recebido pelo centro de triagem` (im Sortierzentrum), `Seu pacote foi recebido pelo centro de distribuição` (im regionalen Verteilzentrum), `Seu pacote está sendo entregue pelo entregador` (mit vorangestelltem Hub: in Zustellung) und `Seu pacote foi entregue` (zugestellt). Peek ordnet ihnen dieselben Phasen zu, zum Beispiel „In Zustellung“.
 
 **Sendungen aus dem Ausland nach Brasilien.** Zeilen mit `[China]` stammen aus dem Abgangsland, etwa `[China]O pedido foi liberado na alfândega de exportação` nach erledigter Ausfuhrzollabfertigung. Danach folgen `Pedido chegou no Brasil` (in Brasilien eingetroffen), `Pedido está na alfândega de importação` (beim brasilianischen Einfuhrzoll), `Pedido em inspeção na alfândega de importação` (in Zollprüfung) und auf Englisch `Import Customs Cleared` (vom Zoll freigegeben). Peek zeigt während der beiden Zollschnitte „Beim Zoll“ und nach `Import Customs Cleared` wieder „Unterwegs“.
 
-Die Meldung `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` bedeutet hingegen, dass der brasilianische Zoll die Einfuhr abgelehnt hat und das Paket zurückgeht oder eingezogen wird; Peek zeigt „Problem gemeldet“. Beantrage in diesem Fall die Erstattung über Shopee.
+Die Meldung `O pacote não pôde ser importado, será retornado ou confiscado pela alfândega` bedeutet hingegen, dass der brasilianische Zoll die Einfuhr abgelehnt hat und das Paket zurückgeht oder eingezogen wird; Peek zeigt „Handlungsbedarf“. Beantrage in diesem Fall die Erstattung über Shopee.
 
 ## Zustellung in Brasilien: Versuche, Codewort und Agência Shopee
 

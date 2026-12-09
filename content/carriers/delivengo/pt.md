@@ -37,7 +37,7 @@ A pesquisa da La Poste responde aos números Delivengo como a qualquer outro env
 | «Em distribuição» | No centro de distribuição, em preparação para sair para entrega. |
 | «Tentativa de entrega» / «Pronta para levantamento» | Entrega não conseguida na morada ou encomenda a aguardar levantamento numa loja ou posto de correio. |
 | «Entregue» | Entregue. Se não estiver na caixa ou na morada, consulta [entregue mas não recebida](guide:delivered-not-received). |
-| «Problema reportado» | Incidência (dano, recusa, morada incompleta ou prazo de levantamento expirado) ou devolução em curso para a loja. |
+| «Precisa de atenção» | Incidência (dano, recusa, morada incompleta ou prazo de levantamento expirado) ou devolução em curso para a loja. |
 | «Devolvida ao remetente» | A encomenda regressou às mãos do vendedor. |
 
 Depois da exportação a partir de França, o correio do teu país assegura o último quilómetro e o histórico em `laposte.fr` pode ficar sem novas leituras após a saída de França.

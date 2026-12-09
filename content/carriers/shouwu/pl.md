@@ -68,7 +68,7 @@ Samo Shouwu zaznacza na stronie, że te ogólne statusy są nadawane automatyczn
 | `Out for delivery` | Przesyłka wyjechała z lokalnym kurierem do doręczenia. | „W doręczeniu” |
 | `Abnormal delivery` | Kurier nie zdołał doręczyć przesyłki; powód pojawia się w osobnym wierszu w nawiasach ostrokątnych, np. `<Incorrect address.>`. | „Próba doręczenia” |
 | `The recipient is unknown` | Podczas próby doręczenia przez DHL w Niemczech nie znaleziono takiego adresata pod wskazanym adresem; paczka jest kierowana do zwrotu. | „Próba doręczenia” |
-| `Shipment will be returned to origin-Bad address` | DHL odsyła przesyłkę z powodu błędnego adresu: paczka jest w drodze powrotnej, ale nie dotarła jeszcze do nadawcy. Skontaktuj się ze sprzedawcą. | „Zgłoszono problem” |
+| `Shipment will be returned to origin-Bad address` | DHL odsyła przesyłkę z powodu błędnego adresu: paczka jest w drodze powrotnej, ale nie dotarła jeszcze do nadawcy. Skontaktuj się ze sprzedawcą. | „Wymaga uwagi” |
 | `Delivered by post man`, `This parcel has been delivered` | Lokalna poczta lub kurier doręczył przesyłkę. | „Dostarczona”, gdy ogólny status Shouwu również wskazuje `Delivered` |
 | `Shipment sent directly from parcel center to business customer` | DHL doręczył paczkę bezpośrednio z centrum paczkowego do klienta firmowego; jeśli wcześniej trwał zwrot, ten sam komunikat oznacza oddanie przesyłki nadawcy. | „Dostarczona” albo „Zwrócona nadawcy” po zwrocie |
 
@@ -81,8 +81,8 @@ Gdy we Włoszech doręcza [iMile](carrier:imile), historia w Shouwu powtarza kom
 | `【ROM 10】Shipment out for delivery.` | Kurier iMile wyjechał z paczką w trasę. | „W doręczeniu” |
 | `<User not at home>`, `【ROM 10】 Back To DS.` | Kurier nie zastał nikogo pod adresem i paczka wróciła do stacji doręczeń. | „Próba doręczenia” |
 | `【ROM 10】Parcel shipped to【Milan Transit Center】.` | Po dwóch nieudanych próbach doręczenia stacja odsyła paczkę do centrum tranzytowego iMile. | „W transporcie” |
-| `Back to Sender for reason: wrong recipient address or address related problem` | Po nieudanych próbach iMile kieruje przesyłkę do zwrotu (tutaj z powodu problemu z adresem, choć po dwukropku może widnieć inny powód) — paczka jedzie z powrotem, jeszcze nie jest u nadawcy. Napisz do sprzedawcy. | „Zgłoszono problem” |
-| `【Milan Transit Center】Order Closed.` | iMile zamyka zlecenie bez doręczenia; skontaktuj się ze sklepem. | „Zgłoszono problem” |
+| `Back to Sender for reason: wrong recipient address or address related problem` | Po nieudanych próbach iMile kieruje przesyłkę do zwrotu (tutaj z powodu problemu z adresem, choć po dwukropku może widnieć inny powód) — paczka jedzie z powrotem, jeszcze nie jest u nadawcy. Napisz do sprzedawcy. | „Wymaga uwagi” |
+| `【Milan Transit Center】Order Closed.` | iMile zamyka zlecenie bez doręczenia; skontaktuj się ze sklepem. | „Wymaga uwagi” |
 
 **Gdy doręcza DPD.** Na liniach obsługiwanych przez [DPD](carrier:dpd-de) dalsza historia składa się z angielskich komunikatów DPD zakończonych kropką: `In transit.`, następnie `At parcel delivery centre.` — oddział doręczający DPD przed wyjazdem kuriera oraz ponownie po nieudanej próbie („W transporcie”) — i `Out for delivery.` („W doręczeniu”). Wpis `Unfortunately we have not been able to deliver your parcel. Consignee address not correct.` oznacza nieudaną próbę doręczenia z powodu nieprawidłowego adresu, po której paczka wraca do oddziału DPD, a nie od razu do nadawcy („Próba doręczenia”).
 

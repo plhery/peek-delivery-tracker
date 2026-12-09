@@ -43,9 +43,9 @@ La page de suivi de SpeedX existe uniquement en anglais. Voici les étapes coura
 | `Delivered` | Livré. La page SpeedX précise l'endroit où le colis a été déposé (par exemple local courrier) et joint une photo. | « Livré » |
 | `Delivered to PUDO` / `Waiting for collection from Parcelshop` | Après la tournée, le colis a été déposé dans un commerce relais (*parcelshop*) où il attend ton retrait. | « Prêt à être retiré » |
 | `Self picked up from Parcelshop` | Le colis a été retiré au *parcelshop*. | « Livré » |
-| `Parcel Void` | SpeedX a signalé un problème sur l'envoi. Contacte la boutique. | « Problème signalé » |
-| `Exception- Parcel not found at the sort facility` | Colis introuvable au centre de tri. Vois avec le marchand. | « Problème signalé » |
-| `Parcel Disposal` | SpeedX a enregistré un incident sans en publier le motif. Demande la suite au vendeur. | « Problème signalé » |
+| `Parcel Void` | SpeedX a signalé un problème sur l'envoi. Contacte la boutique. | « À vérifier » |
+| `Exception- Parcel not found at the sort facility` | Colis introuvable au centre de tri. Vois avec le marchand. | « À vérifier » |
+| `Parcel Disposal` | SpeedX a enregistré un incident sans en publier le motif. Demande la suite au vendeur. | « À vérifier » |
 
 Tant que le suivi n'affiche que `Shipping Label Created` (ou un enlèvement échoué chez l'expéditeur comme `Pickup Failure:Closed Business Hours`), SpeedX n'a pas encore reçu la marchandise : elle se trouve toujours chez le vendeur ou son logisticien.
 

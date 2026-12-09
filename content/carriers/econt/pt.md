@@ -31,13 +31,13 @@ O site `econt.com` abre em búlgaro (`Проследи пратка`) com opçã
 | `Failed delivery` | Entrega não conseguida (motivo entre parênteses) e regresso ao balcão indicado. | «Tentativa de entrega» |
 | `Delivered` | Entregue ou levantada (seguida do nome de quem a recebeu quando a Econt o regista). | «Entregue» |
 | `Delivery return` | A encomenda está a voltar para o remetente. | «Devolvida ao remetente» |
-| `Shipment destruction` | Envio marcado para destruição; fala já com a loja ou com a Econt. | «Problema reportado» |
+| `Shipment destruction` | Envio marcado para destruição; fala já com a loja ou com a Econt. | «Precisa de atenção» |
 | `Information` | Nota informativa sem mudança de fase. | *(nota sem etapa)* |
 | `Return receipt: Delivered` | Registo do aviso de receção assinado que regressa ao remetente; não altera o estado da tua encomenda. | *(recibo, sem etapa)* |
 
 Repara em `Submitted to courier`: antes de qualquer balcão, linha interurbana, reencaminhamento ou tentativa de entrega significa recolha na origem; depois disso, distribuição final até ti.
 
-O localizador da Econt devolve também um **estado resumido em búlgaro**, que o Peek usa quando define claramente a fase atual: `Очаква предаване към Еконт` e `Подготвена в eEcont` («Etiqueta criada»), `Приета в Еконт` e `Приета в офис` («Aceite pela transportadora»), `Пътува по линия` («Em trânsito»), `В офис` e `Пристигнала в офис` («Pronta para levantamento» assim que a Econt indica o balcão onde o pacote aguarda), `Доставена` («Entregue»), `Върната` e `Върната и доставена към подател` («Devolvida ao remetente»), bem como `Връща се към подател`, `Анулирана след изпращане` e `Анулирана преди изпращане` («Problema reportado»). Quando o resumo diz `В куриер` (com estafeta), decide a leitura mais recente.
+O localizador da Econt devolve também um **estado resumido em búlgaro**, que o Peek usa quando define claramente a fase atual: `Очаква предаване към Еконт` e `Подготвена в eEcont` («Etiqueta criada»), `Приета в Еконт` e `Приета в офис` («Aceite pela transportadora»), `Пътува по линия` («Em trânsito»), `В офис` e `Пристигнала в офис` («Pronta para levantamento» assim que a Econt indica o balcão onde o pacote aguarda), `Доставена` («Entregue»), `Върната` e `Върната и доставена към подател` («Devolvida ao remetente»), bem como `Връща се към подател`, `Анулирана след изпращане` e `Анулирана преди изпращане` («Precisa de atenção»). Quando o resumo diz `В куриер` (com estafeta), decide a leitura mais recente.
 
 ## Entrega ao domicílio, balcões Econt e cacifos Econtomat
 

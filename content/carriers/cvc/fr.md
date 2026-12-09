@@ -35,7 +35,7 @@ Peek lit directement la page de suivi de CVC sur my.e-cvc.bg/track et affiche ch
 | `Приета за разнос` | En livraison | Le colis est pris en charge pour la tournée de livraison du jour. |
 | `Доставена`, `Доставена на …` | Livré | Le colis a été livré. |
 
-Quand le suivi de CVC ne connaît pas le numéro, il répond `Пратката не е открита!` (envoi introuvable). Si le suivi propre de CVC ne répond pas, Peek peut aussi interroger des services de suivi comme ParcelsApp, Ship24 et 17TRACK et afficher l’historique du premier qui a le colis, classé dans les étapes habituelles de Peek (« Prêt à être retiré », « Tentative de livraison », « Retourné à l’expéditeur », « Problème signalé »).
+Quand le suivi de CVC ne connaît pas le numéro, il répond `Пратката не е открита!` (envoi introuvable). Si le suivi propre de CVC ne répond pas, Peek peut aussi interroger des services de suivi comme ParcelsApp, Ship24 et 17TRACK et afficher l’historique du premier qui a le colis, classé dans les étapes habituelles de Peek (« Prêt à être retiré », « Tentative de livraison », « Retourné à l’expéditeur », « À vérifier »).
 
 Avant qu’une ligne n’apparaisse, Peek affiche « Recherche de mises à jour » pendant la vérification, puis « En attente de CVC ». Si deux vérifications d’affilée échouent, le colis reste sur « En attente de CVC » et sa page précise : « Impossible de joindre CVC pour l’instant. Peek continue d’essayer. » Plus de détails dans [signification des statuts de suivi](guide:tracking-statuses).
 

@@ -35,8 +35,8 @@ Até dez passos do seguimento, conforme a tua escolha:
 
 | Opção | Descrição do Peek | Passos que notifica |
 | --- | --- | --- |
-| «Todos os registos» | «Cada novo evento, incluindo os registos habituais da transportadora.» | Etiqueta criada, aceite pela transportadora, em trânsito, na alfândega, problema reportado, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
-| «Passos importantes» | «Entrega, levantamento, alfândega, tentativas falhadas e devoluções.» | Na alfândega, problema reportado, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
+| «Todos os registos» | «Cada novo evento, incluindo os registos habituais da transportadora.» | Etiqueta criada, aceite pela transportadora, em trânsito, na alfândega, precisa de atenção, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
+| «Passos importantes» | «Entrega, levantamento, alfândega, tentativas falhadas e devoluções.» | Na alfândega, precisa de atenção, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
 | «Só a entrega» | «Quando a encomenda sai para entrega e quando chega.» | Em distribuição, entregue |
 
 Uma conta que nunca escolheu recebe todos os passos. Seis passos têm título próprio: «Etiqueta criada», «A caminho», «Pronta para levantamento», «Chegou», «Entrega falhada» e «De regresso»; os outros usam o nome do passo, como «Em distribuição».

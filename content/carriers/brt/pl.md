@@ -40,7 +40,7 @@ Jeśli BRT nic nie znajduje, sprawdź, czy nie ma literówki, lub poczekaj, aż 
 | `FOR DELIVERY` | Kurier wyjechał z paczką na trasę doręczeń. | „W doręczeniu” |
 | `NOTICE OF ATTEMPTED DELIVERY` | Kurier nikogo nie zastał i zostawił awizo. | „Próba doręczenia” |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Niedoręczona: nieznany odbiorca lub niepełny adres. | „Próba doręczenia” |
-| `TURMOIL` | Demonstracja publiczna chwilowo wstrzymuje przewóz. | „Zgłoszono problem” |
+| `TURMOIL` | Demonstracja publiczna chwilowo wstrzymuje przewóz. | „Wymaga uwagi” |
 | `PATRONAL HOLIDAY` | Święto patrona w miejscowości docelowej: paczka czeka przez dzień przed dotarciem do oddziału doręczającego, bez próby dostawy. | „W transporcie” |
 | `ARRIVED AT BRT-fermopoint` | Gotowa do odbioru w punkcie partnerskim *BRT-fermopoint*. | „Do odbioru” |
 | `COLLECTED AT BRT-fermopoint` | Odebrałeś paczkę w punkcie *BRT-fermopoint*. | „Dostarczona” |

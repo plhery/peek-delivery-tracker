@@ -35,7 +35,7 @@ O seguimento da Blue Dart mostra o estado atual do envio e abaixo os registos, d
 | `Delivery Scheduled For Next Working Day` | Na estação de entrega, mas depois da hora limite do dia: segue na volta do dia útil seguinte. | «Em trânsito» |
 | `Shipment Out For Delivery` | Em distribuição. | «Em distribuição» |
 | `Cnee Refused Id/Otp Not Shared-Incorrect` | Não entregue devido a recusa do destinatário (*Cnee*, *consignee*) ou porque o documento de identificação ou código único (*OTP*) não foi fornecido ou estava errado. | «Tentativa de entrega» |
-| `Delivery Delayed`, `Delay Caused Beyond Control` | A entrega está atrasada; a segunda linha atribui a causa a fatores fora do controlo da Blue Dart. | «Problema reportado» |
+| `Delivery Delayed`, `Delay Caused Beyond Control` | A entrega está atrasada; a segunda linha atribui a causa a fatores fora do controlo da Blue Dart. | «Precisa de atenção» |
 | `Shipment Delivered` | Entregue. | «Entregue» |
 | `Shipment Returned Back To Shipper` | O envio regressou ao remetente. A Blue Dart apresenta-o como estado final assim que a devolução termina. | «Devolvida ao remetente» |
 
@@ -65,7 +65,7 @@ Para um reembolso ou novo envio, fala com a loja: foi ela quem contratou a Blue 
 
 **Parado em `Pickup Employee Is Out To P/U Shipment`.** A Blue Dart ainda não recolheu o envio no remetente. Pergunta à loja quando será entregue à transportadora.
 
-**`Delivery Delayed` ou `Delay Caused Beyond Control`.** O Peek mostra «Problema reportado». Se nada mudar depois, fala com a loja.
+**`Delivery Delayed` ou `Delay Caused Beyond Control`.** O Peek mostra «Precisa de atenção». Se nada mudar depois, fala com a loja.
 
 **Dias sem atualizações.** Quando um envio a caminho fica quatro dias sem novo registo, o Peek assinala-o com o dia desse registo: «Sem atualizações desde seg 12 out». Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating).
 

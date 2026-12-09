@@ -33,7 +33,7 @@ GOFO Canada reprend les codes de scan de GOFO US, et Peek les traduit avec la m�
 | `Out for Delivery` | En livraison | En tournée avec le livreur. |
 | `Delivered` | Livré | Livré. |
 
-Les codes étant partagés, un libellé vu sur les colis américains s’affiche de la même façon au Canada. `Delivery Exception, Business Closed` signale un échec de livraison, affiché comme « Tentative de livraison » ; la raison après la virgule varie. `Label Cancelled` signifie que l’étiquette a été annulée après sa création et qu’aucun colis ne circule sous ce numéro ; Peek affiche « Problème signalé ».
+Les codes étant partagés, un libellé vu sur les colis américains s’affiche de la même façon au Canada. `Delivery Exception, Business Closed` signale un échec de livraison, affiché comme « Tentative de livraison » ; la raison après la virgule varie. `Label Cancelled` signifie que l’étiquette a été annulée après sa création et qu’aucun colis ne circule sous ce numéro ; Peek affiche « À vérifier ».
 
 GOFO ajoute parfois son téléphone et son e-mail d’assistance à certains scans ; Peek retire cette mention, tout comme la page de suivi officielle de GOFO. Un scan de livraison apparaît tel que GOFO l’écrit : `Delivered`, avec le texte que GOFO ajoute après la virgule.
 

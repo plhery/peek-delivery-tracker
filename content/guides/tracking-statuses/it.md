@@ -50,7 +50,7 @@ Le scansioni di UPS sono in inglese, così come le legge Peek. In Svizzera, nel 
 | Tentativo di consegna | `Destin.Assente:LASCIATO AVVISO`, `DESTINATAR.SCONOSC./INCOMPLETO` | `Destinatario assente al primo passaggio. Prego prenotare la consegna entro 3 giorni lavorativi, seguendo le istruzioni ricevute via mail o sms.` |
 | Pronto per il ritiro | `ARRIVATA AL BRT-fermopoint` | – |
 | Consegnato | `CONSEGNATA`, `RITIRATA AL BRT-fermopoint` (l'hai ritirato tu) | `Consegnata.` |
-| Problema segnalato | `MANIFESTAZIONE PUBBLICA`: una manifestazione blocca il pacco, che poi riparte | `Spedizione non in consegna. Il destinatario puo' prenotare la riconsegna tramite link presente in email / sms ricevuto` |
+| Da controllare | `MANIFESTAZIONE PUBBLICA`: una manifestazione blocca il pacco, che poi riparte | `Spedizione non in consegna. Il destinatario puo' prenotare la riconsegna tramite link presente in email / sms ricevuto` |
 | Restituito al mittente | `RESO MITTENTE` | – |
 
 Con GLS, dopo una mancata consegna e la tua prenotazione compare una riga che comincia con `Consegna prenotata il`, seguita dalla data che hai scelto: il pacco aspetta in sede fino a quel giorno, e Peek lo mostra «In transito».

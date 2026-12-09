@@ -4179,7 +4179,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Brazil Post",
       "Brazil Correios",
-      "Correios (Brazil Post)"
+      "Correios (Brazil Post)",
+      "Correios do Brasil"
     ],
     "helpUrl": "https://www.correios.com.br/falecomoscorreios/central-de-atendimento"
   },
@@ -4722,6 +4723,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{12}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^7[39]\\d{12}$",
+        "confidence": "low",
+        "preferred": true
       },
       {
         "pattern": "^7\\d{13}$",
@@ -14339,6 +14345,7 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^PHC\\d{9}$",
         "confidence": "low",
+        "preferred": true,
         "servedCountriesOnly": true
       }
     ],
@@ -35063,7 +35070,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^VD\\d{12}$",
-        "confidence": "high"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^VDVD(?:0[1-9]|[12]\\d|3[01])(?:0[1-9]|1[0-2])\\d{8}$",
@@ -56742,7 +56750,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^NUDE\\d{10}EX$",
+        "pattern": "^NUDE\\d{10}(?:EX)?$",
         "confidence": "high"
       },
       {
@@ -124106,6 +124114,32 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "http://www.wto-logistics.com.cn/Kuaidi/TrackQuery"
+  },
+  "thhq": {
+    "displayName": "THHQ",
+    "aliases": [
+      "拓海环球",
+      "拓海環球",
+      "Tuohai Huanqiu"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#0095d9",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^THHQ\\d{10}SZ$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "http://szthhq.com/"
   }
 } as const;
 
@@ -128080,7 +128114,8 @@ export const CARRIER_IDS = [
   "jiayou",
   "sungwon-global-cargo",
   "ibuy-logistics",
-  "wto-logistics"
+  "wto-logistics",
+  "thhq"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

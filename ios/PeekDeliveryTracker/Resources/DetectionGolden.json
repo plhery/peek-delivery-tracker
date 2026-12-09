@@ -74380,6 +74380,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "zto",
       "dpd",
       "mondial-relay",
       "chronopost",
@@ -74387,7 +74388,6 @@
       "hermes-de",
       "seur",
       "brt",
-      "zto",
       "dhl-ecommerce-uk",
       "dpd-at",
       "dpd-be",
@@ -74400,6 +74400,9 @@
       "dpd-uk",
       "gls-nl",
       "jadlog"
+    ],
+    "preferred": [
+      "zto"
     ],
     "asked": [
       "hermes-de",
@@ -74414,6 +74417,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "zto",
       "dpd",
       "mondial-relay",
       "chronopost",
@@ -74421,7 +74425,6 @@
       "seur",
       "brt",
       "delhivery",
-      "zto",
       "dhl-ecommerce-uk",
       "dpd-at",
       "dpd-be",
@@ -74434,6 +74437,9 @@
       "dpd-uk",
       "gls-nl",
       "jadlog"
+    ],
+    "preferred": [
+      "zto"
     ],
     "asked": [
       "dpd-be",
@@ -77609,6 +77615,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "zto",
       "dpd",
       "chronopost",
       "ciblex",
@@ -77616,7 +77623,6 @@
       "seur",
       "brt",
       "delhivery",
-      "zto",
       "dhl-ecommerce-uk",
       "dpd-at",
       "dpd-be",
@@ -77629,6 +77635,9 @@
       "dpd-uk",
       "gls-nl",
       "jadlog"
+    ],
+    "preferred": [
+      "zto"
     ],
     "asked": [
       "hermes-de",
@@ -77643,6 +77652,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "zto",
       "dpd",
       "mondial-relay",
       "chronopost",
@@ -77651,7 +77661,6 @@
       "seur",
       "brt",
       "delhivery",
-      "zto",
       "dhl-ecommerce-uk",
       "dpd-at",
       "dpd-be",
@@ -77664,6 +77673,9 @@
       "dpd-uk",
       "gls-nl",
       "jadlog"
+    ],
+    "preferred": [
+      "zto"
     ],
     "asked": [
       "hermes-de",
@@ -77693,6 +77705,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "zto",
       "dpd",
       "mondial-relay",
       "chronopost",
@@ -77701,7 +77714,6 @@
       "seur",
       "brt",
       "delhivery",
-      "zto",
       "dhl-ecommerce-uk",
       "dpd-at",
       "dpd-be",
@@ -77714,6 +77726,9 @@
       "dpd-uk",
       "gls-nl",
       "jadlog"
+    ],
+    "preferred": [
+      "zto"
     ],
     "asked": [
       "hermes-de",
@@ -77835,13 +77850,13 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "zto",
       "dpd",
       "chronopost",
       "ciblex",
       "seur",
       "brt",
       "delhivery",
-      "zto",
       "dhl-ecommerce-uk",
       "dpd-at",
       "dpd-be",
@@ -77854,6 +77869,9 @@
       "dpd-uk",
       "gls-nl",
       "jadlog"
+    ],
+    "preferred": [
+      "zto"
     ],
     "asked": [
       "dpd-be",
@@ -116304,6 +116322,14 @@
     ]
   },
   {
+    "input": "NUDE9999999981",
+    "carrier": "xyl-ships",
+    "confidence": "high",
+    "candidates": [
+      "xyl-ships"
+    ]
+  },
+  {
     "input": "NVIDARKZO000000884",
     "carrier": "unknown",
     "confidence": "low",
@@ -118285,9 +118311,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "purolator",
       "post-haste",
+      "purolator",
       "tnt-au"
+    ],
+    "preferred": [
+      "post-haste"
     ],
     "asked": [
       "post-haste",
@@ -127459,6 +127488,14 @@
     ]
   },
   {
+    "input": "THHQ9999999980SZ",
+    "carrier": "thhq",
+    "confidence": "high",
+    "candidates": [
+      "thhq"
+    ]
+  },
+  {
     "input": "THUMA4869178",
     "carrier": "unknown",
     "confidence": "none",
@@ -129704,9 +129741,12 @@
   },
   {
     "input": "VD307149723551",
-    "carrier": "viadireta",
-    "confidence": "high",
+    "carrier": "unknown",
+    "confidence": "low",
     "candidates": [
+      "viadireta"
+    ],
+    "asked": [
       "viadireta"
     ]
   },

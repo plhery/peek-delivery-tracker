@@ -292,7 +292,7 @@ class AppContainer(
     private fun reviewForced(): Boolean = debug && defaults.bool(DEBUG_REVIEW_DUE)
 
     /** The guest's invitation to an account under their parcels, for every window the process makes. */
-    val accountInvitation = AccountInvitationVisit(AccountInvitationMemory(defaults))
+    val accountInvitation = AccountInvitationVisit(AccountInvitationMemory(defaults, configuration.remindsOfAccount, configuration.storageSuffix))
 
     /**
      * `DemoModeBar.hidden`: a debug build's `sdt.debug.storeScreenshots` leaves the demo's bar out, for the store's

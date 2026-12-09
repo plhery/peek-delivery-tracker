@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiParcelFeedbackRequest } from '../../generated/apiContract';
 import { GuidePagesProvider } from '../../guides/GuidePagesContext';
 import { CARRIER_CLAIM_PAGES } from '../../generated/carrierClaims';
+import { renderOnPeek } from '../../test/site';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback, type FeedbackSubject } from './Feedback';
 import type { FeedbackMemory, FeedbackNotes } from './feedbackModel';
 
@@ -28,11 +29,12 @@ function Page(subject: FeedbackSubject) {
   </>;
 }
 
-function open(values: Partial<FeedbackSubject> = {}) {
+/** The page on Peek's own site, which asks; `onPeek` false, on a site that keeps no answers. */
+function open(values: Partial<FeedbackSubject> = {}, onPeek = true) {
   const send = vi.fn<(feedback: ApiParcelFeedbackRequest) => Promise<void>>(async () => undefined);
   const notes = memoryNotes();
   const subject: FeedbackSubject = { kind: 'found', scan: SCAN, carrier: 'UPS', notes, send, ...values };
-  const view = render(<Page {...subject} />);
+  const view = (onPeek ? renderOnPeek : render)(<Page {...subject} />);
   return { send: vi.mocked(subject.send), notes: subject.notes as ReturnType<typeof memoryNotes>, subject, ...view };
 }
 
@@ -144,7 +146,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const missing: FeedbackSubject['missing'] = { page: 'delivered', carrier: 'Colis Privé',
       claimants: [{ id: 'no-such-carrier', name: 'Nobody' }, { id: 'colis-prive', name: 'Colis Privé' }] };
     const subject: FeedbackSubject = { kind: 'found', scan: SCAN, carrier: 'Colis Privé', notes: memoryNotes(), send: vi.fn(async () => undefined), missing };
-    const served = render(<GuidePagesProvider on><Page {...subject} /></GuidePagesProvider>);
+    const served = renderOnPeek(<GuidePagesProvider on><Page {...subject} /></GuidePagesProvider>);
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
     const claim = await within(bubble()).findByRole('link', { name: 'Claims and complaints at Colis Privé' });
@@ -157,7 +159,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     served.unmount();
     mocks.track.mockClear();
 
-    render(<GuidePagesProvider on={false}><Page {...subject} /></GuidePagesProvider>);
+    renderOnPeek(<GuidePagesProvider on={false}><Page {...subject} /></GuidePagesProvider>);
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
     await act(async () => { await import('../../generated/carrierClaims'); });
@@ -331,6 +333,19 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     open({ kind: null });
     expect(bubble()).toBeNull();
     expect(row()).toBeNull();
+  });
+
+  it('asks nothing, on the page or on the way back from the carrier’s site, where the site keeps no answers', async () => {
+    const user = userEvent.setup();
+    const { send, notes } = open({}, false);
+    const before = notes.memory;
+    expect(bubble()).toBeNull();
+    expect(row()).toBeNull();
+    await leaveAndReturn(user);
+    expect(screen.queryByText('Does UPS say the same?')).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(send).not.toHaveBeenCalled();
+    expect(notes.memory).toBe(before);
   });
 
   it('starts over for another parcel, and for a carrier found while the page was open', async () => {

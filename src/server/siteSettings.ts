@@ -118,6 +118,22 @@ export function legalPagesOn(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.LEGAL_PAGES?.trim() === 'on';
 }
 
+/**
+ * Whether a parcel's page asks the reader if it got the parcel right, and the server keeps the answers: off unless
+ * `PARCEL_FEEDBACK` is `on`. Answers are read by the site's operator, so only a site whose operator reads them asks.
+ */
+export function parcelFeedbackOn(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.PARCEL_FEEDBACK?.trim() === 'on';
+}
+
+/**
+ * Whether the invitation to an account a visitor sees holds for a few visits before it can be closed and comes back a
+ * month after it is closed: off unless `ACCOUNT_REMINDERS` is `on`. Off, it can be closed at once and stays closed.
+ */
+export function accountRemindersOn(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.ACCOUNT_REMINDERS?.trim() === 'on';
+}
+
 /** Where the pages and emails link the privacy notice: `PRIVACY_URL`, else the site's own where it serves one, else nowhere. */
 export function privacyAddress(env: NodeJS.ProcessEnv = process.env): string | null {
   return webAddress(env.PRIVACY_URL) ?? (legalPagesOn(env) ? '/privacy.html' : null);
@@ -146,5 +162,7 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     // The landing offers what any visitor who signs in gets, not what a few listed accounts try out.
     ...(assistants?.accounts.everyone ? { assistantsForAll: true } : {}),
     ...(inboundEmailConfigured(env)?.accounts.everyone ? { emailImportForAll: true } : {}),
+    ...(parcelFeedbackOn(env) ? { parcelFeedback: true } : {}),
+    ...(accountRemindersOn(env) ? { accountReminders: true } : {}),
   };
 }

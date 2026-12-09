@@ -77,6 +77,35 @@ class ServerSettingTests {
         assertEquals("", own.storageSuffix)
     }
 
+    /**
+     * Peek's own server asks about parcels and reminds guests of accounts as it always did; another does what it says,
+     * and one that says nothing, older than the question, does neither.
+     */
+    @Test
+    fun anotherServerAsksAboutParcelsAndRemindsOfAccountsOnlyWhereItSaysSo() {
+        assertTrue(builtIn.asksParcelFeedback)
+        assertTrue(builtIn.remindsOfAccount)
+        val instance = instance()
+        assertNull(instance.parcelFeedback)
+        val silent = ServerSetting.configuration(builtIn, ServerChoice("https://parcels.example", instance))
+        assertFalse(silent.asksParcelFeedback)
+        assertFalse(silent.remindsOfAccount)
+        val asking = ServerSetting.configuration(builtIn, ServerChoice("https://parcels.example", instance.copy(parcelFeedback = true, accountReminders = false)))
+        assertTrue(asking.asksParcelFeedback)
+        assertFalse(asking.remindsOfAccount)
+        val reminding = ServerSetting.configuration(builtIn, ServerChoice("https://parcels.example", instance.copy(parcelFeedback = false, accountReminders = true)))
+        assertFalse(reminding.asksParcelFeedback)
+        assertTrue(reminding.remindsOfAccount)
+        // The fields as the server sends them.
+        val said = instance(answer.replace("\"name\":\"Parcels\",", "\"name\":\"Parcels\",\"parcelFeedback\":true,\"accountReminders\":false,"))
+        assertEquals(true, said.parcelFeedback)
+        assertEquals(false, said.accountReminders)
+        // Peek's own server, even with an answer that says otherwise, keeps what it always did.
+        val own = ServerSetting.configuration(builtIn, ServerChoice("https://peektracker.com", instance))
+        assertTrue(own.asksParcelFeedback)
+        assertTrue(own.remindsOfAccount)
+    }
+
     @Test
     fun onlyAServerHoldingTheAppsFirebaseProjectNotifiesTheApp() {
         val instance = instance()

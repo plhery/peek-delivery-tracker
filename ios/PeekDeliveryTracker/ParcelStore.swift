@@ -1185,11 +1185,11 @@ final class ParcelStore: ObservableObject {
     }
 
     /// How a parcel's page sends what its reader says of it. The demo's pages ask nothing; an
-    /// answer for one of its parcels would go nowhere.
+    /// answer for one of its parcels would go nowhere. Nor does one to a server that keeps none.
     func feedbackClient(for parcel: Parcel) -> ParcelFeedbackClient {
         let id = parcel.id
         return ParcelFeedbackClient { [self] feedback in
-            if isDemo { return }
+            if isDemo || !configuration.asksParcelFeedback { return }
             if isGuest { try await device.sendFeedback(feedback, id: id); return }
             let generation = session.generation
             try await api.sendFeedback(id: id, feedback)
@@ -1201,7 +1201,7 @@ final class ParcelStore: ObservableObject {
     func feedbackClient(forLink linkID: String) -> ParcelFeedbackClient {
         ParcelFeedbackClient { [self] feedback in
             // A build without a server reads no link: what it shows is made up.
-            guard tracksWithoutAccount else { return }
+            guard tracksWithoutAccount, configuration.asksParcelFeedback else { return }
             try await device.sendFeedback(feedback, linkID: linkID)
         }
     }

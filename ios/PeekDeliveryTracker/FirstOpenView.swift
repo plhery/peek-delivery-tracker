@@ -875,12 +875,13 @@ private struct PipPressStyle: ButtonStyle {
     }
 }
 
-/// When the guest's invitation to an account stands under their parcels. It shows on every visit,
-/// and from the sixth it can be closed: then it stays away 30 days, comes back for one visit, and
-/// stays away again whether or not it is closed then. One record for this iPhone, which never
-/// leaves it.
+/// When the guest's invitation to an account stands under their parcels. It shows on every visit.
+/// On a server that reminds guests of accounts (`AppConfiguration.remindsOfAccount`), from the sixth
+/// it can be closed: then it stays away 30 days, comes back for one visit, and stays away again
+/// whether or not it is closed then. On another, it can be closed at once, for good. One record
+/// for each server on this iPhone, which never leaves it.
 struct AccountInvitationMemory {
-    private static let key = "sdt.accountInvitation.v1"
+    private static let record = "sdt.accountInvitation.v1"
     /// The row seen again within this is the same visit, counted once.
     static let visit: TimeInterval = 30 * 60
     /// The visits it is shown in before it can be closed.
@@ -900,28 +901,40 @@ struct AccountInvitationMemory {
 
     private let defaults: UserDefaults
     private let now: () -> Date
+    private let reminds: Bool
+    /// Peek's own server keeps the record it always had; another server keeps its own beside it.
+    private let key: String
 
-    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init) {
+    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init, reminds: Bool = true, suffix: String = "") {
         self.defaults = defaults
         self.now = now
+        self.reminds = reminds
+        key = Self.record + suffix
     }
 
-    /// Never closed, back after its time away, or within the visit it came back for.
+    /// The invitation on the server the app works with.
+    init(configuration: AppConfiguration) {
+        self.init(reminds: configuration.remindsOfAccount, suffix: configuration.storageSuffix)
+    }
+
+    /// Never closed, back after its time away, or within the visit it came back for. Closed on a server that reminds
+    /// no one, it stays away.
     var shows: Bool {
         let memory = read()
+        guard reminds else { return memory.hiddenUntil == nil }
         let now = now()
         guard let hiddenUntil = memory.hiddenUntil, now < hiddenUntil else { return true }
         return memory.showingUntil.map { now < $0 } ?? false
     }
 
-    /// It has a × from its sixth visit on.
-    var closable: Bool { read().displays > Self.closableAfter }
+    /// It has a × from its sixth visit on, and at once on a server that reminds no one.
+    var closable: Bool { !reminds || read().displays > Self.closableAfter }
 
     /// The row came on screen. Back after its time away, it stays for this visit and is away again after it.
     func seen() {
         update { memory in
             let now = now()
-            if let hiddenUntil = memory.hiddenUntil, now >= hiddenUntil {
+            if reminds, let hiddenUntil = memory.hiddenUntil, now >= hiddenUntil {
                 memory.hiddenUntil = now + Self.away
                 memory.showingUntil = now + Self.visit
             }
@@ -942,11 +955,11 @@ struct AccountInvitationMemory {
     private func update(_ change: (inout Memory) -> Void) {
         var memory = read()
         change(&memory)
-        defaults.set(try? JSONEncoder().encode(memory), forKey: Self.key)
+        defaults.set(try? JSONEncoder().encode(memory), forKey: key)
     }
 
     private func read() -> Memory {
-        defaults.data(forKey: Self.key).flatMap { try? JSONDecoder().decode(Memory.self, from: $0) } ?? Memory()
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Memory.self, from: $0) } ?? Memory()
     }
 }
 
@@ -959,7 +972,7 @@ final class AccountInvitationVisit {
     @ObservationIgnored private let memory: AccountInvitationMemory
     @ObservationIgnored private var onScreen = false
 
-    init(memory: AccountInvitationMemory = AccountInvitationMemory()) {
+    init(memory: AccountInvitationMemory = AccountInvitationMemory(configuration: .current)) {
         self.memory = memory
         stands = memory.shows
         closable = memory.closable
@@ -992,7 +1005,7 @@ final class AccountInvitationVisit {
 }
 
 /// Under the parcels someone follows without an account: the account, offered quietly. After a few visits a × hides
-/// it for a while (`AccountInvitationMemory`).
+/// it for a while, or at once for good on a server that reminds no one (`AccountInvitationMemory`).
 struct DeviceAccountRow: View {
     let invitation: AccountInvitationVisit
 

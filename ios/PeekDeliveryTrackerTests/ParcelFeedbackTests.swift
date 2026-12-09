@@ -909,6 +909,30 @@ final class ParcelFeedbackTests: XCTestCase {
         }
     }
 
+    func testAStoreOnAServerThatKeepsNoAnswersSendsNone() async throws {
+        let transport = FeedbackTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        var configuration = FeedbackTestURLProtocol.configuration
+        configuration.asksParcelFeedback = false
+        nonisolated(unsafe) var asked: [String] = []
+        FeedbackTestURLProtocol.handler = { request in
+            asked.append(request.url?.path ?? "")
+            return (204, Data())
+        }
+        let (preferences, suite) = defaults()
+        defer { preferences.removePersistentDomain(forName: suite) }
+        let session = SessionStore(configuration: configuration, defaults: preferences, persistence: FeedbackTestSessionPersistence(), transport: transport)
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: FeedbackTestStorage()))
+        store.setDeliveryLiveActivitiesEnabled(false)
+        let answer = ParcelFeedbackRequest.right(asked: .page, language: .en)
+
+        try await store.feedbackClient(for: parcel()).send(answer)
+        try await store.feedbackClient(forLink: linkID).send(answer)
+
+        XCTAssertEqual(asked.filter { $0.hasSuffix("/feedback") }, [])
+    }
+
     func testTheStoreSendsThroughTheAccountAndNothingInABuildWithoutAServer() async throws {
         let transport = FeedbackTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }

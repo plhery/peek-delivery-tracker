@@ -257,12 +257,13 @@ private fun rememberFeedback(state: DeliveriesState, pageId: UUID, parcel: Parce
 /**
  * `feedbackPage(_:)`: what the question at the end of the page is asked about, or null while it asks nothing. The demo's
  * stories and the sample are made up: nothing is asked of them, but under a debug build's `sdt.debug.parcelFeedback`.
- * Nor is anything asked of a copy the service forgot, which has no lookup left to answer about.
+ * Nor is anything asked of a copy the service forgot, which has no lookup left to answer about, nor on a server that
+ * keeps no answers (`asksParcelFeedback`).
  */
 @Composable
 private fun feedbackPage(state: DeliveriesState, pageId: UUID, parcel: Parcel?): ParcelFeedbackModel.Page? {
     val language = LocalLanguage.current
-    if (parcel == null || state.source.isFrozen(parcel)) return null
+    if (parcel == null || state.source.isFrozen(parcel) || !state.source.asksParcelFeedback) return null
     return ParcelFeedbackModel.Page(
         parcel, ParcelFeedbackSubject.Parcel(parcel.id), showsHistory(parcel), madeUp = (state.source.isDemo || state.sample(pageId) != null) && state.source.launchPreviews.feedback == null,
         carrier = CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName, language = language,

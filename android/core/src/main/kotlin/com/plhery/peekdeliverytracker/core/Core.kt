@@ -60,6 +60,13 @@ data class AppConfiguration(
      * ([ServerSetting.storageSuffix]): empty on the build's own server, where nothing moves.
      */
     val storageSuffix: String = "",
+    /** Whether a parcel's page asks if it got the parcel right: on Peek's own server, and on another that says it keeps the answers. */
+    val asksParcelFeedback: Boolean = true,
+    /**
+     * Whether a guest's invitation to an account holds for its first visits and comes back a month after it is closed: on
+     * Peek's own server, and on another that says so. Elsewhere it closes at once, for good.
+     */
+    val remindsOfAccount: Boolean = true,
 ) {
     enum class Mode { Demo, Api }
 

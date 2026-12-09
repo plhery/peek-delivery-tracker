@@ -3,6 +3,7 @@ import { PLAIN_SITE } from '../lib/site';
 import { UPSTREAM_SOURCE } from '../lib/source';
 import { PEEK_ENV } from '../test/peekEnv';
 import {
+  accountRemindersOn,
   androidStoreApp,
   appStoreApp,
   appStoreHeldBackVersions,
@@ -10,6 +11,7 @@ import {
   authorLinksOn,
   legalPagesOn,
   microsoftStoreId,
+  parcelFeedbackOn,
   privacyAddress,
   siteAlternateNames,
   siteName,
@@ -92,15 +94,21 @@ describe('each setting', () => {
     expect(sourceUrl(env({ SOURCE_URL: 'http://git.example/parcels' }))).toBe(UPSTREAM_SOURCE);
   });
 
-  it('turns the author links and the documents on with on, and nothing else', () => {
+  it('turns the author links, the documents, the question on a parcel and the reminders of accounts on with on, and nothing else', () => {
     for (const value of ['on', ' on ']) {
       expect(authorLinksOn(env({ AUTHOR_LINKS: value }))).toBe(true);
       expect(legalPagesOn(env({ LEGAL_PAGES: value }))).toBe(true);
+      expect(parcelFeedbackOn(env({ PARCEL_FEEDBACK: value }))).toBe(true);
+      expect(accountRemindersOn(env({ ACCOUNT_REMINDERS: value }))).toBe(true);
     }
     for (const value of ['', 'true', '1', 'ON']) {
       expect(authorLinksOn(env({ AUTHOR_LINKS: value }))).toBe(false);
       expect(legalPagesOn(env({ LEGAL_PAGES: value }))).toBe(false);
+      expect(parcelFeedbackOn(env({ PARCEL_FEEDBACK: value }))).toBe(false);
+      expect(accountRemindersOn(env({ ACCOUNT_REMINDERS: value }))).toBe(false);
     }
+    expect(siteSettings(env({}))).not.toHaveProperty('parcelFeedback');
+    expect(siteSettings(env({}))).not.toHaveProperty('accountReminders');
   });
 
   it('links the privacy notice the site names, else its own where it serves the documents', () => {
@@ -156,6 +164,8 @@ describe("Peek's own settings", () => {
       author: true,
       legalPages: true,
       privacy: '/privacy.html',
+      parcelFeedback: true,
+      accountReminders: true,
     });
     expect(siteAlternateNames(peek)).toEqual(['Peek Tracker']);
   });

@@ -1,6 +1,7 @@
 /**
  * The settings Peek's own site runs with, all of them public: its name, its apps in the stores, its testers' group,
- * its F-Droid repository and releases, its author's links, its documents and its guides. A test that checks Peek's
+ * its F-Droid repository and releases, its author's links, its documents, its guides, the question on a parcel's page
+ * and its reminders of accounts. A test that checks Peek's
  * own output sets these, and the browser journeys' server runs with them (playwright.config.ts); the code itself names
  * none of them.
  */
@@ -19,4 +20,6 @@ export const PEEK_ENV = {
   AUTHOR_LINKS: 'on',
   LEGAL_PAGES: 'on',
   GUIDE_PAGES: 'on',
+  PARCEL_FEEDBACK: 'on',
+  ACCOUNT_REMINDERS: 'on',
 } as const;

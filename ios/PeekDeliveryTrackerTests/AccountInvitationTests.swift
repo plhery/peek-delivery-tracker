@@ -2,7 +2,7 @@ import XCTest
 @testable import PeekDeliveryTracker
 
 /// The guest's invitation to an account under their parcels: shown on every visit, closable from the sixth, away 30
-/// days once closed, then back for one visit.
+/// days once closed, then back for one visit; on a server that reminds no one, closable at once and away for good.
 @MainActor
 final class AccountInvitationTests: XCTestCase {
     private final class Clock {
@@ -83,6 +83,29 @@ final class AccountInvitationTests: XCTestCase {
         clock.now += 10 * 60
         fresh.seen()
         XCTAssertFalse(fresh.closable, "Ten minutes later is the same visit")
+    }
+
+    func testOnAServerThatRemindsNoOneTheRowClosesAtOnceForGoodAndPeeksOwnRecordStaysAsItWas() {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let memory = AccountInvitationMemory(defaults: store, now: { clock.now }, reminds: false, suffix: "-parcels.example")
+        XCTAssertTrue(memory.shows)
+        memory.seen()
+        XCTAssertTrue(memory.closable, "With its × on its first visit")
+        XCTAssertTrue(AccountInvitationVisit(memory: memory).closable)
+
+        memory.close()
+
+        XCTAssertFalse(memory.shows)
+        visits(1, memory, clock)
+        clock.now += 12 * AccountInvitationMemory.away
+        XCTAssertFalse(memory.shows, "Closed, it stays away")
+        XCTAssertFalse(AccountInvitationVisit(memory: memory).stands)
+        // Peek's own server keeps its own record, untouched.
+        let peek = AccountInvitationMemory(defaults: store, now: { clock.now })
+        XCTAssertTrue(peek.shows)
+        XCTAssertFalse(peek.closable)
     }
 
     func testClosedItStaysAway30DaysThenComesBackForOneVisit() {

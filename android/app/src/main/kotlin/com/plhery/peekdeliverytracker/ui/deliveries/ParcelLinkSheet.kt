@@ -433,8 +433,10 @@ private fun ParcelLinkSheet(source: ParcelLinkSource, state: ParcelLinkSheetStat
     val language = LocalLanguage.current
     // A build without a server reads no link: what it shows is made up, but under a debug build's question preview.
     val madeUp = !source.tracksWithoutAccount && source.feedbackPreview == null
-    val feedbackPage = remember(shown, route, catchingUp, language, madeUp) {
-        feedbackPage(shown?.response?.takeIf { !catchingUp }, route, madeUp, language)
+    // A server that keeps no answers is asked nothing.
+    val asks = source.asksParcelFeedback
+    val feedbackPage = remember(shown, route, catchingUp, language, madeUp, asks) {
+        if (asks) feedbackPage(shown?.response?.takeIf { !catchingUp }, route, madeUp, language) else null
     }
     LaunchedEffect(feedback, feedbackPage) { feedback?.show(feedbackPage, route?.let { source.feedbackClient(it.id) }, source.feedbackPreview) }
     var covered by remember { mutableStateOf(false) }

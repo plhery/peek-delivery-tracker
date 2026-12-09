@@ -3,14 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FEEDBACK_STORAGE_KEY } from '../peek/parcel/feedbackNotes';
 import { testParcel } from '../test/parcelLinks';
+import { renderOnPeek } from '../test/site';
 import type { ParcelWithEvents } from '../types';
 import { ParcelDetail } from './ParcelDetail';
 
 const auth = { userId: 'user-1', getAccessToken: async () => 'token' };
 const parcel = testParcel({ id: 'package-1', label: 'New sneakers', lastSyncedAt: '2026-10-01T12:00:00.000Z' });
 
-function open(values: Partial<ParcelWithEvents> = {}, signedIn = true) {
-  return render(<ParcelDetail parcel={{ ...parcel, ...values }} apiAuth={signedIn ? auth : undefined} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
+/** The parcel's detail on Peek's own site, unless `onPeek` is false. */
+function open(values: Partial<ParcelWithEvents> = {}, signedIn = true, onPeek = true) {
+  return (onPeek ? renderOnPeek : render)(<ParcelDetail parcel={{ ...parcel, ...values }} apiAuth={signedIn ? auth : undefined} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
     onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />);
 }
 const requests = (fetch: ReturnType<typeof vi.fn<typeof globalThis.fetch>>) => fetch.mock.calls.filter(([path]) => String(path).endsWith('/feedback'));
@@ -76,6 +78,14 @@ describe('the question in the detail of an account’s parcel', () => {
     expect(bubble()).toBeNull();
     demo.unmount();
     open({ carrier: 'unknown', events: [] }, false);
+    expect(row()).toBeNull();
+  });
+
+  it('is not asked on a site that keeps no answers', () => {
+    const found = open({}, true, false);
+    expect(bubble()).toBeNull();
+    found.unmount();
+    open({ carrier: 'unknown', events: [] }, true, false);
     expect(row()).toBeNull();
   });
 });

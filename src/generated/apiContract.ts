@@ -128558,6 +128558,8 @@ export interface ApiInstanceResponse {
   "apnsBundleId": string | null;
   "fcmProjectId": string | null;
 };
+  "parcelFeedback"?: boolean;
+  "accountReminders"?: boolean;
 }
 
 export interface ApiInstanceAuth {

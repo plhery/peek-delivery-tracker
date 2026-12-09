@@ -8401,6 +8401,8 @@ struct InstanceResponse: Codable, Equatable, Hashable, Sendable {
     var name: String
     var auth: InstanceAuth? = nil
     var push: InstanceResponsePush
+    var parcelFeedback: Bool? = nil
+    var accountReminders: Bool? = nil
 }
 
 struct InstanceAuth: Codable, Equatable, Hashable, Sendable {

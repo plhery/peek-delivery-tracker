@@ -5,6 +5,7 @@ import { Icon } from '../../components/Icon';
 import { ParcelStamp } from '../../components/ParcelStamp';
 import { SignInScreen } from '../../components/SignInScreen';
 import { useI18n } from '../../i18n';
+import { useSite } from '../../SiteContext';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, type CarrierInfo } from '../../lib/carriers';
 import { useSheetDialog } from '../../lib/modal';
@@ -25,12 +26,14 @@ export function CardStack({ carrier }: { carrier: CarrierInfo }) {
 }
 
 /**
- * The invitation to an account, under the card: the whole row leads to signing in. After a few visits it can be
- * closed for a while (`accountInvitation`); what this visit shows is settled when it first appears.
+ * The invitation to an account, under the card: the whole row leads to signing in. Where the site reminds visitors of
+ * accounts, it can be closed for a while after a few visits; elsewhere at once, for good (`accountInvitation`). What
+ * this visit shows is settled when it first appears.
  */
 export function AccountRow({ carrier, onSignIn }: { carrier: CarrierInfo; onSignIn: () => void }) {
   const { t } = useI18n();
-  const [visit, setVisit] = useState(showAccountInvitation);
+  const reminds = useSite().accountReminders === true;
+  const [visit, setVisit] = useState(() => showAccountInvitation(reminds));
   if (!visit.shows) return null;
   return <div className="peekp-account-row">
     <button type="button" className="peekp-account" onClick={onSignIn}>

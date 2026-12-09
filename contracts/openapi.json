@@ -134745,6 +134745,14 @@
                 "description": "The Firebase project the server's key sends Android alerts through; null without Firebase."
               }
             }
+          },
+          "parcelFeedback": {
+            "type": "boolean",
+            "description": "Whether a parcel's page asks if it got the parcel right, and the server keeps the answers. An app on a server that leaves it out asks nothing."
+          },
+          "accountReminders": {
+            "type": "boolean",
+            "description": "Whether the invitation to an account holds for a few visits before it can be closed and comes back a month after. An app on a server that leaves it out lets it be closed at once, for good."
           }
         }
       },

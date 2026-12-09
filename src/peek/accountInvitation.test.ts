@@ -36,32 +36,42 @@ describe('the invitation to an account', () => {
     expect(invitationSeen(memory, NOW - DAY)).toEqual({ displays: 2, lastShownAt: NOW - DAY });
   });
 
-  it('can be closed from the sixth visit on', () => {
-    expect(invitationClosable(shown(5).memory)).toBe(false);
-    expect(invitationClosable(shown(6).memory)).toBe(true);
-    expect(invitationClosable(shown(20).memory)).toBe(true);
+  it('can be closed from the sixth visit on where the site reminds visitors of accounts, and at once elsewhere', () => {
+    expect(invitationClosable(shown(5).memory, true)).toBe(false);
+    expect(invitationClosable(shown(6).memory, true)).toBe(true);
+    expect(invitationClosable(shown(20).memory, true)).toBe(true);
+    expect(invitationClosable(shown(1).memory, false)).toBe(true);
+  });
+
+  it('stays away for good once closed on a site that reminds no one of accounts', () => {
+    const closed = invitationClosed(shown(1).memory, NOW + MINUTE);
+    expect(invitationShows({ displays: 0 }, NOW, false)).toBe(true);
+    expect(invitationShows(shown(1).memory, NOW + DAY, false)).toBe(true);
+    expect(invitationShows(closed, NOW + 2 * MINUTE, false)).toBe(false);
+    expect(invitationShows(closed, NOW + 31 * DAY, false)).toBe(false);
+    expect(invitationShows(closed, NOW + 400 * DAY, false)).toBe(false);
   });
 
   it('stays away for 30 days once closed, then comes back for one visit, and stays away again after it', () => {
     const { memory: before, at } = shown(6);
     const closed = invitationClosed(before, at + MINUTE);
-    expect(invitationShows(closed, at + 2 * MINUTE)).toBe(false);
-    expect(invitationShows(closed, at + 29 * DAY)).toBe(false);
+    expect(invitationShows(closed, at + 2 * MINUTE, true)).toBe(false);
+    expect(invitationShows(closed, at + 29 * DAY, true)).toBe(false);
     const back = at + 31 * DAY;
-    expect(invitationShows(closed, back)).toBe(true);
+    expect(invitationShows(closed, back, true)).toBe(true);
     const seen = invitationSeen(closed, back);
     expect(seen).toMatchObject({ displays: 7, hiddenUntil: back + 30 * DAY, showingUntil: back + 30 * MINUTE });
-    expect(invitationClosable(seen)).toBe(true);
+    expect(invitationClosable(seen, true)).toBe(true);
     // The visit it came back for: still there on another page of it, gone after it.
-    expect(invitationShows(seen, back + 20 * MINUTE)).toBe(true);
-    expect(invitationShows(invitationSeen(seen, back + 20 * MINUTE), back + 20 * MINUTE)).toBe(true);
-    expect(invitationShows(seen, back + 31 * MINUTE)).toBe(false);
-    expect(invitationShows(seen, back + 29 * DAY)).toBe(false);
-    expect(invitationShows(seen, back + 30 * DAY)).toBe(true);
+    expect(invitationShows(seen, back + 20 * MINUTE, true)).toBe(true);
+    expect(invitationShows(invitationSeen(seen, back + 20 * MINUTE), back + 20 * MINUTE, true)).toBe(true);
+    expect(invitationShows(seen, back + 31 * MINUTE, true)).toBe(false);
+    expect(invitationShows(seen, back + 29 * DAY, true)).toBe(false);
+    expect(invitationShows(seen, back + 30 * DAY, true)).toBe(true);
     // Closed during the visit it came back for: gone at once, for another 30 days.
     const again = invitationClosed(seen, back + MINUTE);
-    expect(invitationShows(again, back + 2 * MINUTE)).toBe(false);
-    expect(invitationShows(again, back + MINUTE + 30 * DAY)).toBe(true);
+    expect(invitationShows(again, back + 2 * MINUTE, true)).toBe(false);
+    expect(invitationShows(again, back + MINUTE + 30 * DAY, true)).toBe(true);
   });
 
   it('reads back only what it stored', () => {
@@ -72,12 +82,20 @@ describe('the invitation to an account', () => {
   });
 
   it('is remembered by the browser', () => {
-    for (let visit = 0; visit < 5; visit += 1) expect(showAccountInvitation(NOW + visit * DAY)).toEqual({ shows: true, closable: false });
-    expect(showAccountInvitation(NOW + 5 * DAY)).toEqual({ shows: true, closable: true });
+    for (let visit = 0; visit < 5; visit += 1) expect(showAccountInvitation(true, NOW + visit * DAY)).toEqual({ shows: true, closable: false });
+    expect(showAccountInvitation(true, NOW + 5 * DAY)).toEqual({ shows: true, closable: true });
     closeAccountInvitation(NOW + 5 * DAY + MINUTE);
-    expect(showAccountInvitation(NOW + 6 * DAY)).toEqual({ shows: false, closable: false });
+    expect(showAccountInvitation(true, NOW + 6 * DAY)).toEqual({ shows: false, closable: false });
     expect(JSON.parse(localStorage.getItem(ACCOUNT_INVITATION_STORAGE_KEY)!)).toEqual({ displays: 6, lastShownAt: NOW + 5 * DAY, hiddenUntil: NOW + 35 * DAY + MINUTE });
-    expect(showAccountInvitation(NOW + 36 * DAY)).toEqual({ shows: true, closable: true });
-    expect(showAccountInvitation(NOW + 37 * DAY)).toEqual({ shows: false, closable: false });
+    expect(showAccountInvitation(true, NOW + 36 * DAY)).toEqual({ shows: true, closable: true });
+    expect(showAccountInvitation(true, NOW + 37 * DAY)).toEqual({ shows: false, closable: false });
+  });
+
+  it('is remembered by the browser on a site that reminds no one of accounts: closable at once, gone once closed', () => {
+    expect(showAccountInvitation(false, NOW)).toEqual({ shows: true, closable: true });
+    expect(showAccountInvitation(false, NOW + DAY)).toEqual({ shows: true, closable: true });
+    closeAccountInvitation(NOW + DAY + MINUTE);
+    expect(showAccountInvitation(false, NOW + 2 * DAY)).toEqual({ shows: false, closable: false });
+    expect(showAccountInvitation(false, NOW + 60 * DAY)).toEqual({ shows: false, closable: false });
   });
 });

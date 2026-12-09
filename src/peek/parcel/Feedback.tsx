@@ -4,6 +4,7 @@ import { Icon, SmallPip } from '../../components/Icon';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import type { ApiParcelFeedbackReason } from '../../generated/apiContract';
 import { useI18n, type MessageKey } from '../../i18n';
+import { useSite } from '../../SiteContext';
 import { trackAction } from '../../lib/analytics';
 import {
   asksOnReturn,
@@ -116,8 +117,10 @@ export interface ParcelFeedbackState {
   close(): void;
 }
 
-export function useParcelFeedback({ kind, scan, carrier, scanned = true, estimated = false, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
+export function useParcelFeedback({ kind: subject, scan, carrier, scanned = true, estimated = false, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
   const { locale } = useI18n();
+  // A site that doesn't keep answers (`PARCEL_FEEDBACK`) asks nothing: no question, no question on the way back.
+  const kind = useSite().parcelFeedback ? subject : null;
   // Said right about the scan the page ends on: the question keeps quiet until the next one.
   const quiet = useMemo(() => kind === 'found' && notes.read().right === scan, [kind, notes, scan]);
   const start: Moment = quiet ? 'quiet' : 'ask';

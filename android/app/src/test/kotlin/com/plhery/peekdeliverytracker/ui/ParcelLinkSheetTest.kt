@@ -907,6 +907,15 @@ class ParcelLinkSheetTest {
     }
 
     @Test
+    fun aServerThatKeepsNoAnswersIsAskedNothing() {
+        val links = FakeParcelLinks(asksParcelFeedback = false)
+        show(links)
+        open()
+        check(exists(LINK_CARD))
+        assertFalse(exists(FEEDBACK_QUESTION) || exists(FEEDBACK_ROW))
+    }
+
+    @Test
     fun whatABuildWithoutAServerShowsIsMadeUpAndAsksNothing() {
         show(FakeParcelLinks(tracksWithoutAccount = false))
         open()

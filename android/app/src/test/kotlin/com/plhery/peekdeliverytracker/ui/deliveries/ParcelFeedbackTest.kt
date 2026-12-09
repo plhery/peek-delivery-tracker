@@ -297,6 +297,15 @@ class ParcelFeedbackTest {
     }
 
     @Test
+    fun aServerThatKeepsNoAnswersIsAskedNothing() {
+        show { asksParcelFeedback = false }
+        open(gift)
+        assertTrue(exists(PAGE_CONTENT))
+        assertFalse(exists(FEEDBACK_QUESTION))
+        assertFalse(exists(FEEDBACK_ROW))
+    }
+
+    @Test
     fun theSampleAsksNothing() {
         show(emptyList())
         compose.runOnUiThread { deliveries.openSample() }

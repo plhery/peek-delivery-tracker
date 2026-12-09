@@ -67,6 +67,8 @@ it('tells an app the sign-in the page offers and the apps the server sends alert
       oidc: { provider: 'custom:company', name: 'Company' },
     },
     push: { vapidPublicKey: vapid.publicKey, apnsBundleId: 'com.example.parcels', fcmProjectId: 'parcels-example' },
+    parcelFeedback: false,
+    accountReminders: false,
   });
   // Without OpenID Connect, and on a server with no sign-in and no alerts.
   expect(instanceDescription({ ...auth, oidc: undefined }, null, env({})).auth?.oidc).toBeNull();
@@ -75,7 +77,15 @@ it('tells an app the sign-in the page offers and the apps the server sends alert
     name: 'Parcel Tracker',
     auth: null,
     push: { vapidPublicKey: null, apnsBundleId: null, fcmProjectId: null },
+    parcelFeedback: false,
+    accountReminders: false,
   });
+});
+
+it('tells an app whether a parcel asks if it got it right, and whether the invitation to an account comes back', () => {
+  expect(instanceDescription(null, null, env({ PARCEL_FEEDBACK: 'on' }))).toMatchObject({ parcelFeedback: true, accountReminders: false });
+  expect(instanceDescription(null, null, env({ ACCOUNT_REMINDERS: 'on' }))).toMatchObject({ parcelFeedback: false, accountReminders: true });
+  expect(instanceDescription(null, null, env({ PARCEL_FEEDBACK: 'yes', ACCOUNT_REMINDERS: 'off' }))).toMatchObject({ parcelFeedback: false, accountReminders: false });
 });
 
 it('answers without sign-in, with what the contract lists', async () => {
@@ -89,7 +99,7 @@ it('answers without sign-in, with what the contract lists', async () => {
   expect(body).toMatchObject({ apiVersion: INSTANCE_API_VERSION, auth: { supabaseUrl: 'https://supabase.example', google: true },
     push: { vapidPublicKey: vapid.publicKey, apnsBundleId: null, fcmProjectId: null } });
   const schemas = contract.components.schemas;
-  expect(Object.keys(body).sort()).toEqual([...schemas.InstanceResponse.required].sort());
+  expect(Object.keys(body).sort()).toEqual(Object.keys(schemas.InstanceResponse.properties).sort());
   expect(Object.keys(body.auth).sort()).toEqual([...schemas.InstanceAuth.required].sort());
   expect(Object.keys(body.push).sort()).toEqual([...schemas.InstanceResponse.properties.push.required].sort());
   expect(contract.paths['/api/public/instance'].get.security).toEqual([]);

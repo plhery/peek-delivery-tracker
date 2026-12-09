@@ -282,8 +282,8 @@ struct ParcelDetailView: View {
 
     /// What the question at the end of the page is asked about, or nil while it asks nothing.
     private func feedbackPage(_ parcel: Parcel) -> ParcelFeedbackModel.Page? {
-        // A copy no longer updated is past asking about.
-        if store.isFrozen(parcel) { return nil }
+        // A copy no longer updated is past asking about, and a server that keeps no answers asks nothing.
+        if store.isFrozen(parcel) || !store.configuration.asksParcelFeedback { return nil }
         // The demo's stories and the sample are made up: nothing is asked of them.
         var madeUp = store.isDemo || sample != nil
         #if DEBUG

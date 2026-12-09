@@ -1,7 +1,8 @@
 /**
- * How often a visitor is invited to an account (`AccountRow`), as this browser remembers it. The invitation can be
- * closed once it has been shown in more than five visits; closed, it stays away for 30 days, then comes back for one
- * visit, and after that visit stays away another 30 days. Nothing of it leaves the browser.
+ * How often a visitor is invited to an account (`AccountRow`), as this browser remembers it. Where the site reminds
+ * visitors of accounts (`ACCOUNT_REMINDERS`), the invitation can be closed once it has been shown in more than five
+ * visits; closed, it stays away for 30 days, then comes back for one visit, and after that visit stays away another 30
+ * days. Elsewhere it can be closed at once, and closed it stays away. Nothing of it leaves the browser.
  */
 export const ACCOUNT_INVITATION_STORAGE_KEY = 'sdt.accountInvitation.v1'; // gitleaks:allow -- public localStorage name
 
@@ -22,7 +23,8 @@ export interface AccountInvitation {
   showingUntil?: number;
 }
 
-export function invitationShows(memory: AccountInvitation, now: number): boolean {
+export function invitationShows(memory: AccountInvitation, now: number, reminds: boolean): boolean {
+  if (!reminds) return memory.hiddenUntil === undefined;
   return memory.hiddenUntil === undefined || now >= memory.hiddenUntil || (memory.showingUntil !== undefined && now < memory.showingUntil);
 }
 
@@ -35,7 +37,7 @@ export function invitationSeen(memory: AccountInvitation, now: number): AccountI
   return next;
 }
 
-export const invitationClosable = (memory: AccountInvitation) => memory.displays > CLOSABLE_AFTER;
+export const invitationClosable = (memory: AccountInvitation, reminds: boolean) => !reminds || memory.displays > CLOSABLE_AFTER;
 
 export function invitationClosed(memory: AccountInvitation, now: number): AccountInvitation {
   return { displays: memory.displays, lastShownAt: memory.lastShownAt, hiddenUntil: now + AWAY_MS };
@@ -76,13 +78,16 @@ function write(memory: AccountInvitation) {
   }
 }
 
-/** The invitation is about to show: whether it does on this visit, counted if so, and whether it can be closed. */
-export function showAccountInvitation(now = Date.now()): { shows: boolean; closable: boolean } {
+/**
+ * The invitation is about to show: whether it does on this visit, counted if so, and whether it can be closed. `reminds`
+ * is the site's `ACCOUNT_REMINDERS`.
+ */
+export function showAccountInvitation(reminds: boolean, now = Date.now()): { shows: boolean; closable: boolean } {
   const memory = read();
-  if (!invitationShows(memory, now)) return { shows: false, closable: false };
+  if (!invitationShows(memory, now, reminds)) return { shows: false, closable: false };
   const seen = invitationSeen(memory, now);
   write(seen);
-  return { shows: true, closable: invitationClosable(seen) };
+  return { shows: true, closable: invitationClosable(seen, reminds) };
 }
 
 export function closeAccountInvitation(now = Date.now()) {

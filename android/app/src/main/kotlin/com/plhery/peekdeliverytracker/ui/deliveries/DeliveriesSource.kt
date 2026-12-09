@@ -355,6 +355,9 @@ interface DeliveriesSource {
     /** `store.feedbackClient(for:)`: how a page sends what its reader says of the parcel. */
     fun feedbackClient(parcel: Parcel): ParcelFeedbackClient
 
+    /** `store.configuration.asksParcelFeedback`: the server keeps what readers answer, so a page asks it. */
+    val asksParcelFeedback: Boolean
+
     /** `localizer.errorMessage(error)`. */
     fun errorMessage(error: Throwable): String
 
@@ -740,6 +743,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
      * as sent, as on the iPhone.
      */
     override fun feedbackClient(parcel: Parcel): ParcelFeedbackClient = container.parcels.feedbackClient(parcel)
+
+    override val asksParcelFeedback: Boolean get() = container.configuration.asksParcelFeedback
 
     override fun errorMessage(error: Throwable): String = container.localizer.errorMessage(error)
 

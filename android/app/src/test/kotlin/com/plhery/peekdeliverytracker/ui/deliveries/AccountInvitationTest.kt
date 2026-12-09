@@ -61,9 +61,10 @@ class AccountInvitationTest {
     private fun show(
         fontScale: Float = 1f,
         parcels: List<Parcel> = DemoCards.parcels(),
+        reminds: Boolean = true,
         record: (AccountInvitationMemory, Instant) -> Unit = { _, _ -> },
     ) {
-        source = FakeDeliveries(parcels, AuthenticationState.Welcome)
+        source = FakeDeliveries(parcels, AuthenticationState.Welcome).also { it.remindsOfAccount = reminds }
         record(AccountInvitationMemory(source.accountInvitationDefaults) { source.now }, source.now)
         compose.setContent {
             val density = LocalDensity.current
@@ -158,6 +159,23 @@ class AccountInvitationTest {
 
         away(Duration.ofDays(29))
         assertFalse("Away for 30 days", offered())
+    }
+
+    /** A server that reminds no one of accounts: the row has its × on its first visit, and once closed it stays away. */
+    @Test
+    fun onAServerThatRemindsNoOneTheRowClosesAtOnceForGood() {
+        show(reminds = false)
+        scrollToTheOffer()
+        assertTrue(exists(DEVICE_ACCOUNT_ROW))
+        assertTrue("Its first visit", exists(DEVICE_ACCOUNT_HIDE))
+
+        compose.onNodeWithTag(DEVICE_ACCOUNT_HIDE).performClick()
+        compose.waitForIdle()
+        assertEquals(0, source.signIns)
+        assertFalse(offered())
+
+        away(Duration.ofDays(365))
+        assertFalse("Away for good", offered())
     }
 
     /** Every parcel arrived: the row under them speaks to the guest, not "All arrived". */

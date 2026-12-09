@@ -32,6 +32,13 @@ export interface Site {
   assistantsForAll?: boolean;
   /** Whether every account may add parcels by email (`INBOUND_EMAIL_ACCOUNTS` lists `*`): the landing then says so. Absent, it says nothing of it. */
   emailImportForAll?: boolean;
+  /** Whether a parcel's page asks if it got the parcel right, and the site keeps the answers (`PARCEL_FEEDBACK`). Absent, it asks nothing. */
+  parcelFeedback?: boolean;
+  /**
+   * Whether the invitation to an account holds for a few visits before it can be closed and comes back a month after
+   * (`ACCOUNT_REMINDERS`). Absent, it can be closed at once, for good.
+   */
+  accountReminders?: boolean;
   /** Where the code lives. */
   source: string;
   /** Whether the landing names its author and the other sites they make (`AUTHOR_LINKS`). */

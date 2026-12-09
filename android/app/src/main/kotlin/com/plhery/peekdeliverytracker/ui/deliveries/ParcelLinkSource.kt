@@ -94,6 +94,9 @@ interface ParcelLinkSource {
     /** `parcels.feedbackClient(forLink:)`: where an answer about the parcel behind link `linkId` goes. */
     fun feedbackClient(linkId: String): ParcelFeedbackClient
 
+    /** `configuration.asksParcelFeedback`: the server keeps what readers answer, so the sheet asks it. */
+    val asksParcelFeedback: Boolean
+
     /** A debug build's `sdt.debug.parcelFeedback`: the question's state shown under the history ([LaunchPreviews]). */
     val feedbackPreview: String? get() = null
 }
@@ -149,6 +152,8 @@ class ContainerParcelLinks(private val container: AppContainer) : ParcelLinkSour
      * server, whose links are made up.
      */
     override fun feedbackClient(linkId: String) = container.parcels.feedbackClient(linkId)
+
+    override val asksParcelFeedback get() = container.configuration.asksParcelFeedback
 
     override val feedbackPreview get() = container.launchPreviews.feedback
 }

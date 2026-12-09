@@ -8,7 +8,8 @@ import org.junit.Test
 
 /**
  * AccountInvitationTests.swift: the guest's invitation to an account under their parcels, shown on every visit, closable
- * from the sixth, away 30 days once closed, then back for one visit.
+ * from the sixth, away 30 days once closed, then back for one visit; on a server that reminds no one, closable at once
+ * and away for good.
  */
 class AccountInvitationTests {
     private class Clock(var now: Instant = Instant.parse("2026-09-21T14:13:20Z")) {
@@ -133,6 +134,28 @@ class AccountInvitationTests {
         assertFalse("Another launch reads the same record", again.shows)
         assertTrue(again.closable)
         assertEquals(setOf("sdt.accountInvitation.v1"), defaults.values.keys)
+    }
+
+    @Test
+    fun onAServerThatRemindsNoOneTheRowClosesAtOnceForGoodAndPeeksOwnRecordStaysAsItWas() {
+        val clock = Clock()
+        val defaults = MemoryDefaults()
+        val memory = AccountInvitationMemory(defaults, reminds = false, suffix = "-parcels.example") { clock.now }
+        assertTrue(memory.shows)
+        memory.seen()
+        assertTrue("With its × on its first visit", memory.closable)
+
+        memory.close()
+
+        assertFalse(memory.shows)
+        visits(1, memory, clock)
+        clock.move(12 * away)
+        assertFalse("Closed, it stays away", memory.shows)
+        // Peek's own server keeps its own record, untouched.
+        val peek = AccountInvitationMemory(defaults) { clock.now }
+        assertTrue(peek.shows)
+        assertFalse(peek.closable)
+        assertEquals(setOf("sdt.accountInvitation.v1-parcels.example"), defaults.values.keys)
     }
 
     @Test

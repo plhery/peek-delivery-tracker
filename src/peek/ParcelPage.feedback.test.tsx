@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
+import { renderOnPeek } from '../test/site';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { forgetAllLinkNotes, linkNote } from './deviceNotes';
 import type { ParcelLinkView } from './links';
@@ -28,12 +29,12 @@ function view({ events = journey, parcel = {}, owner = true, link = {} }: {
   return { ...shown, link: { ...shown.link, gift: false, shared: true, ...link }, parcel: { ...shown.parcel, events } };
 }
 
-/** Opens the page; as the owner, this device holds the link's key. */
-async function open(shown: ParcelLinkView, linkId = LINK_ID) {
+/** Opens the page, on Peek's own site unless `onPeek` is false; as the owner, this device holds the link's key. */
+async function open(shown: ParcelLinkView, linkId = LINK_ID, onPeek = true) {
   history.replaceState(null, '', `/p/${linkId}`);
   if (shown.link.role === 'owner' && linkId === LINK_ID) rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: shown });
   mocks.read.mockResolvedValue(shown);
-  const page = render(<ParcelPage linkId={linkId} />);
+  const page = (onPeek ? renderOnPeek : render)(<ParcelPage linkId={linkId} />);
   await screen.findByRole('heading', { level: 1 });
   return page;
 }
@@ -139,7 +140,7 @@ describe('the question on a parcel’s page', () => {
     const queued: ParcelLinkView = { ...stale, checkQueued: true };
     history.replaceState(null, '', `/p/${LINK_ID}`);
     mocks.read.mockResolvedValueOnce(queued).mockResolvedValue(view({ owner: false, events: arrived }));
-    render(<ParcelPage linkId={LINK_ID} />);
+    renderOnPeek(<ParcelPage linkId={LINK_ID} />);
     await screen.findByRole('heading', { level: 1 });
     expect(bubble()).toBeNull();
     expect(row()).toBeNull();
@@ -155,5 +156,12 @@ describe('the question on a parcel’s page', () => {
     await open(view({ events: [scan('pending', 0)], parcel: { syncStatus: 'pending', lastSyncedAt: undefined } }));
     expect(bubble()).toBeNull();
     expect(row()).toBeNull();
+  });
+
+  it('is not asked on a site that keeps no answers', async () => {
+    await open(view(), LINK_ID, false);
+    expect(bubble()).toBeNull();
+    expect(row()).toBeNull();
+    expect(mocks.feedback).not.toHaveBeenCalled();
   });
 });

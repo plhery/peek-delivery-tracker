@@ -1,4 +1,4 @@
-import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { carrierPages } from 'universal-parcel-scraper/pages';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
@@ -1182,6 +1182,24 @@ describe('ParcelPage keeping', () => {
     expect(within(document.querySelector('header')!).getByRole('button', { name: 'Sign in' })).toBeVisible();
     page.unmount();
     open({ account: 'visitor', signIn });
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
+  });
+
+  it('lets a visitor close the invitation to an account on the first visit where the site reminds no one, and keeps it away', async () => {
+    const signIn = vi.fn();
+    mocks.read.mockResolvedValue(testView());
+    const user = userEvent.setup();
+    const elsewhere = () => render(<PeekSessionProvider value={{ account: 'visitor', signIn }}><ParcelPage linkId={LINK_ID} /></PeekSessionProvider>, { wrapper: servingGuides });
+    const page = elsewhere();
+    await user.click(await screen.findByRole('button', { name: 'Hide for now' }));
+    expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
+    expect(within(document.querySelector('header')!).getByRole('button', { name: 'Sign in' })).toBeVisible();
+    page.unmount();
+    // A month on, where Peek's own site would bring it back for a visit.
+    const closed = JSON.parse(localStorage.getItem(ACCOUNT_INVITATION_STORAGE_KEY)!);
+    localStorage.setItem(ACCOUNT_INVITATION_STORAGE_KEY, JSON.stringify({ ...closed, lastShownAt: Date.now() - 31 * 24 * HOUR, hiddenUntil: Date.now() - HOUR }));
+    elsewhere();
     await screen.findByRole('heading', { level: 1 });
     expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
   });

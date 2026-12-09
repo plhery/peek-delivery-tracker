@@ -85,6 +85,12 @@ struct AppConfiguration: Sendable {
     var serverNotifies = true
     /// The Web Push key of a server that can't notify this app itself, through which Peek's relay may pass its notices on.
     var relayKey: String?
+    /// Whether a parcel's page asks if it got the parcel right: on Peek's own server, and on another that says it keeps
+    /// the answers (`parcelFeedback`).
+    var asksParcelFeedback = true
+    /// Whether a guest's invitation to an account holds for its first visits and comes back a month after it is closed:
+    /// on Peek's own server, and on another that says so (`accountReminders`). Elsewhere it closes at once, for good.
+    var remindsOfAccount = true
 
     /// Whether the app gets the server's notifications: from the server itself, or through Peek's relay once the reader
     /// turned it on. Without them the app asks for no notifications and gives the server no token.
@@ -350,7 +356,10 @@ enum ServerSetting {
             oidcName: auth?.oidc?.name ?? "",
             storageSuffix: storageSuffix(for: choice.origin),
             serverNotifies: sendsAppNotifications(choice.instance),
-            relayKey: sendsAppNotifications(choice.instance) ? nil : choice.instance.push.vapidPublicKey
+            relayKey: sendsAppNotifications(choice.instance) ? nil : choice.instance.push.vapidPublicKey,
+            // A server that leaves them out, older than them, asks nothing and reminds no one.
+            asksParcelFeedback: choice.instance.parcelFeedback ?? false,
+            remindsOfAccount: choice.instance.accountReminders ?? false
         )
     }
 

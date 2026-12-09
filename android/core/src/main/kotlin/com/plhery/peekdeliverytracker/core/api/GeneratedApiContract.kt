@@ -8348,6 +8348,8 @@ data class InstanceResponse(
     val name: String,
     val auth: InstanceAuth? = null,
     val push: InstanceResponsePush,
+    val parcelFeedback: Boolean? = null,
+    val accountReminders: Boolean? = null,
 )
 
 @Serializable

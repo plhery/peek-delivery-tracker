@@ -1232,6 +1232,22 @@ class ParcelFeedbackTests {
         assertNotNull(page(ParcelFeedbackSubject.Link(linkId), madeUp = !store.tracksWithoutAccount))
     }
 
+    /** A server that keeps no answers is sent none, from the account, a guest's parcel or a link. */
+    @Test
+    fun aStoreOnAServerThatKeepsNoAnswersSendsNone() = runTest {
+        val configuration = serviceConfiguration.copy(asksParcelFeedback = false)
+        val transport = RecordingTransport { jsonResponse(204) }
+        val session = testSessionStore(configuration, backgroundScope, transport = transport)
+        val store = testParcelStore(configuration, session, transport, backgroundScope)
+        store.setDeliveryLiveActivitiesEnabled(false)
+        val answer = ParcelFeedbackRequest.right(asked = ParcelFeedbackRequestAsked.Page, language = AppLanguage.En, app = android)
+
+        store.feedbackClient(parcel()).send(answer)
+        store.feedbackClient(linkId).send(answer)
+
+        assertEquals(emptyList<String>(), transport.requests.mapNotNull { it.path }.filter { it.endsWith("/feedback") })
+    }
+
     /** A guest's parcel is answered for through the link this phone follows it by, with its key; the account's route goes unasked. */
     @Test
     fun aGuestsParcelIsAnsweredForThroughItsLink() = runTest {

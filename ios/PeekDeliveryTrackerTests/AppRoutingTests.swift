@@ -536,6 +536,33 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertEqual(own.linkHosts, ["delivery.plhery.com"])
     }
 
+    /// Peek's own server asks about parcels and reminds guests of accounts as it always did; another does what it says,
+    /// and one that says nothing, older than the question, does neither.
+    func testAnotherServerAsksAboutParcelsAndRemindsOfAccountsOnlyWhereItSaysSo() throws {
+        XCTAssertTrue(builtIn.asksParcelFeedback)
+        XCTAssertTrue(builtIn.remindsOfAccount)
+        var instance = try ServerSetting.instance(from: answer, status: 200).get()
+        XCTAssertNil(instance.parcelFeedback)
+        let origin = URL(string: "https://parcels.example")!
+        let silent = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance))
+        XCTAssertFalse(silent.asksParcelFeedback)
+        XCTAssertFalse(silent.remindsOfAccount)
+        instance.parcelFeedback = true
+        instance.accountReminders = false
+        let asking = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance))
+        XCTAssertTrue(asking.asksParcelFeedback)
+        XCTAssertFalse(asking.remindsOfAccount)
+        instance.parcelFeedback = false
+        instance.accountReminders = true
+        let reminding = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance))
+        XCTAssertFalse(reminding.asksParcelFeedback)
+        XCTAssertTrue(reminding.remindsOfAccount)
+        // Peek's own server, even with an answer that says otherwise, keeps what it always did.
+        let own = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://peektracker.com")!, instance: instance))
+        XCTAssertTrue(own.asksParcelFeedback)
+        XCTAssertTrue(own.remindsOfAccount)
+    }
+
     func testOnlyAServerHoldingTheAppsKeyNotifiesTheApp() throws {
         var instance = try ServerSetting.instance(from: answer, status: 200).get()
         XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))

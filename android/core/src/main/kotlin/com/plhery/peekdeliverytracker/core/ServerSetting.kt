@@ -125,6 +125,9 @@ object ServerSetting {
             oidcProvider = auth?.oidc?.provider.orEmpty(),
             oidcName = auth?.oidc?.name.orEmpty(),
             storageSuffix = storageSuffix(choice.origin),
+            // A server that leaves them out, older than them, asks nothing and reminds no one.
+            asksParcelFeedback = choice.instance.parcelFeedback ?: false,
+            remindsOfAccount = choice.instance.accountReminders ?: false,
         )
     }
 

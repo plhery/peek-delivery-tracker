@@ -675,7 +675,12 @@ class FakeDeliveries(
      * The guest's invitation to an account, on [now], made as the list first asks for it: a test may fill its record
      * first.
      */
-    override val accountInvitation by lazy { AccountInvitationVisit(AccountInvitationMemory(accountInvitationDefaults) { now }) }
+    /** Whether the server reminds guests of accounts, read as the invitation is first asked for: off for a self-hosted one. */
+    var remindsOfAccount = true
+
+    override val accountInvitation by lazy {
+        AccountInvitationVisit(AccountInvitationMemory(accountInvitationDefaults, remindsOfAccount) { now })
+    }
 
     /** Holds each answer until the test lets it go, and what it throws when it fails. */
     var feedbackSending: CompletableDeferred<Unit>? = null
@@ -695,6 +700,9 @@ class FakeDeliveries(
         scope = scope, memory = ParcelFeedbackMemory(feedbackDefaults) { now }, now = { now }, report = { name, outcome -> action(name, outcome) },
         review = reviewPrompt, app = ParcelFeedbackRequestApp.Android,
     )
+
+    /** Whether the server keeps answers: a test sets it off for a self-hosted one. */
+    override var asksParcelFeedback = true
 
     override fun feedbackClient(parcel: Parcel): ParcelFeedbackClient = ParcelFeedbackClient { feedback ->
         feedbackSending?.await()

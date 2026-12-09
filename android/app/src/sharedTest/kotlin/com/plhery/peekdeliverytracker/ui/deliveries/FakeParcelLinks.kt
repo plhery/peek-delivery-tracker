@@ -51,6 +51,7 @@ class FakeParcelLinks(
     override val tracksWithoutAccount: Boolean = true,
     override val authenticationConfigured: Boolean = true,
     override val pushAvailable: Boolean = true,
+    override val asksParcelFeedback: Boolean = true,
 ) : ParcelLinkSource {
     override val linkBaseUrl = "https://example.com/"
     val defaults = MemoryDefaults()

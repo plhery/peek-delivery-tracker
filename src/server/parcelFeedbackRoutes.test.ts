@@ -74,6 +74,7 @@ beforeEach(() => {
   vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service');
   vi.stubEnv('TRUST_PROXY_HEADERS', 'true');
+  vi.stubEnv('PARCEL_FEEDBACK', 'on');
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
@@ -324,6 +325,19 @@ describe('an answer through a link', () => {
     for (let attempt = 0; attempt < 21; attempt++) statuses.push((await send()).status);
     expect(statuses.slice(0, 20).every((status) => status === 204)).toBe(true);
     expect(statuses[20]).toBe(429);
+  });
+});
+
+describe('a site that asks nothing', () => {
+  it('keeps no answer, through a link or from an account, and reads no parcel for one', async () => {
+    vi.stubEnv('PARCEL_FEEDBACK', '');
+    const throughLink = vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel');
+    const ofAccount = vi.spyOn(SupabaseUserClient.prototype, 'getPackage');
+    expect((await viaLink(answer())).status).toBe(404);
+    expect((await viaAccount(answer({ answer: 'right', reasons: [] }))).status).toBe(404);
+    expect(throughLink).not.toHaveBeenCalled();
+    expect(ofAccount).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
   });
 });
 

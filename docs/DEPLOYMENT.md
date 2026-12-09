@@ -130,8 +130,10 @@ optional:
 
 `GET /api/public/instance` tells an app what the server offers: the version of the API it
 speaks, the Supabase values and sign-in methods its page uses (the `NEXT_PUBLIC_*` settings), and
-which apps it sends alerts to (the APNs bundle ID, the Firebase project and the VAPID key). All of
-it is public already.
+which apps it sends alerts to (the APNs bundle ID, the Firebase project and the VAPID key), and
+whether it asks about parcels and reminds guests of accounts (`PARCEL_FEEDBACK`,
+`ACCOUNT_REMINDERS`; an app takes a server that leaves them out as off). All of it is public
+already.
 
 The iPhone, iPad and Mac apps read it when someone chooses this server (Settings › Account & data
 › Advanced › Server), over HTTPS only. They sign in with its Supabase and the methods its page
@@ -480,6 +482,11 @@ comes from. Peek's own site sets each of them.
 - `SOURCE_URL` (default the repository the code comes from) is where the pages, the emails
   and the Sentry alerts' runbook link the code.
 - `AUTHOR_LINKS=on` names Peek's author on the landing, on X, and the other sites they make.
+- `PARCEL_FEEDBACK=on` asks on a parcel's page, on the web and in the apps, whether it got the
+  parcel right, and keeps the answers. Off, nothing asks and the answer routes are not found.
+- `ACCOUNT_REMINDERS=on` keeps a guest's invitation to an account for five visits before it
+  can be closed and brings it back a month after, on the web and in the apps. Off, it can be
+  closed at once and stays closed.
 - `LEGAL_PAGES=on` serves the privacy notice, the terms of use, the help page and the
   accessibility page (`public/*.html`). They name Peek's operator, so only Peek's own site
   turns them on. Off, their addresses are the 404 page, the sitemap leaves them out, no page

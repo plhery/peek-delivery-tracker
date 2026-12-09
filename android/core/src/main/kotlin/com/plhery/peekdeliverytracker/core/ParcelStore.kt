@@ -1148,7 +1148,7 @@ class ParcelStore(
     fun feedbackClient(parcel: Parcel): ParcelFeedbackClient {
         val id = parcel.id
         return ParcelFeedbackClient { feedback ->
-            if (isDemo) return@ParcelFeedbackClient
+            if (isDemo || !configuration.asksParcelFeedback) return@ParcelFeedbackClient
             if (isGuest) {
                 device.sendFeedback(feedback, id)
                 return@ParcelFeedbackClient
@@ -1161,8 +1161,8 @@ class ParcelStore(
 
     /** The same for a parcel opened through a link, which is read with or without an account. */
     fun feedbackClient(linkId: String): ParcelFeedbackClient = ParcelFeedbackClient { feedback ->
-        // A build without a server reads no link: what it shows is made up.
-        if (!tracksWithoutAccount) return@ParcelFeedbackClient
+        // A build without a server reads no link: what it shows is made up. A server that keeps no answers gets none.
+        if (!tracksWithoutAccount || !configuration.asksParcelFeedback) return@ParcelFeedbackClient
         device.sendFeedback(feedback, linkId)
     }
 

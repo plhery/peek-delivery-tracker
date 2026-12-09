@@ -75,10 +75,10 @@ struct ParcelLinkSheet: View {
 
     /// What the question under the history is asked about. A gift as its recipient sees it, a
     /// link that shows no parcel, and one whose check opening it queued is on its way (it may still show
-    /// the parcel as it stood weeks ago) ask nothing.
+    /// the parcel as it stood weeks ago) ask nothing, nor does a server that keeps no answers.
     private var feedbackPage: ParcelFeedbackModel.Page? {
         guard case .shown(let response) = links.phase, let link = links.route, !links.catchingUp,
-              response.gift != .wrapped, response.gift != .opened else { return nil }
+              response.gift != .wrapped, response.gift != .opened, parcels.configuration.asksParcelFeedback else { return nil }
         let parcel = Parcel(shared: response.package)
         // A build without a server reads no link: what it shows is made up.
         var madeUp = !parcels.tracksWithoutAccount

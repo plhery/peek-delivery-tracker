@@ -3529,13 +3529,174 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 83,
+      "title": "Orders without a number: kept and numbered per day, by where",
+      "description": "Orders kept without a tracking number (kept, solid) and numbers given to them later (numbered, dashed), by where each came from (parcel_order_total): web or app with the app's session, api a script or an integration with a Peek token, assistant a tool call (keep_order, add_order_number), email a forwarded email. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 122,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (action, source) (increase(parcel_order_total[1d]))",
+          "legendFormat": "{{action}} from {{source}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* from web"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1f77b4"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* from app"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#9467bd"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* from api"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#ff7f0e"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* from assistant"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2ca02c"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".* from email"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#17becf"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "numbered .*"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 47,
       "title": "Order-number notes",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 122,
+        "y": 130,
         "w": 24,
         "h": 1
       }
@@ -3551,7 +3712,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 123,
+        "y": 131,
         "w": 24,
         "h": 9
       },
@@ -3605,7 +3766,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 132,
+        "y": 140,
         "w": 24,
         "h": 1
       },
@@ -3622,7 +3783,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 133,
+        "y": 141,
         "w": 12,
         "h": 8
       },
@@ -3747,7 +3908,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 133,
+        "y": 141,
         "w": 12,
         "h": 8
       },
@@ -3828,7 +3989,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 141,
+        "y": 149,
         "w": 12,
         "h": 8
       },
@@ -3923,7 +4084,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 141,
+        "y": 149,
         "w": 12,
         "h": 8
       },
@@ -4018,7 +4179,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 149,
+        "y": 157,
         "w": 12,
         "h": 8
       },
@@ -4124,7 +4285,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 157,
+        "y": 165,
         "w": 24,
         "h": 1
       },
@@ -4141,7 +4302,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 158,
+        "y": 166,
         "w": 16,
         "h": 12
       },
@@ -4227,7 +4388,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 170,
+        "y": 178,
         "w": 24,
         "h": 1
       },
@@ -4244,7 +4405,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 171,
+        "y": 179,
         "w": 16,
         "h": 8
       },
@@ -4370,7 +4531,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 171,
+        "y": 179,
         "w": 8,
         "h": 8
       },
@@ -4440,7 +4601,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 171,
+        "y": 179,
         "w": 24,
         "h": 1
       },
@@ -4457,7 +4618,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 172,
+        "y": 180,
         "w": 12,
         "h": 9
       },
@@ -4531,7 +4692,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 172,
+        "y": 180,
         "w": 12,
         "h": 9
       },
@@ -4601,7 +4762,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 181,
+        "y": 189,
         "w": 24,
         "h": 1
       },
@@ -4618,7 +4779,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 182,
+        "y": 190,
         "w": 24,
         "h": 8
       },
@@ -4683,7 +4844,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 190,
+        "y": 198,
         "w": 12,
         "h": 9
       },
@@ -4818,7 +4979,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 190,
+        "y": 198,
         "w": 12,
         "h": 9
       },
@@ -4872,7 +5033,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 199,
+        "y": 207,
         "w": 24,
         "h": 1
       },
@@ -4889,7 +5050,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 200,
+        "y": 208,
         "w": 12,
         "h": 9
       },
@@ -4963,7 +5124,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 200,
+        "y": 208,
         "w": 12,
         "h": 9
       },
@@ -5033,7 +5194,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 209,
+        "y": 217,
         "w": 24,
         "h": 1
       },
@@ -5050,7 +5211,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 210,
+        "y": 218,
         "w": 24,
         "h": 9
       },
@@ -5104,7 +5265,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 219,
+        "y": 227,
         "w": 24,
         "h": 1
       },
@@ -5121,7 +5282,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 220,
+        "y": 228,
         "w": 8,
         "h": 9
       },
@@ -5232,7 +5393,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 220,
+        "y": 228,
         "w": 16,
         "h": 9
       },
@@ -5339,7 +5500,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 229,
+        "y": 237,
         "w": 24,
         "h": 1
       },
@@ -5356,7 +5517,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 230,
+        "y": 238,
         "w": 12,
         "h": 9
       },
@@ -5426,7 +5587,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 239,
+        "y": 247,
         "w": 24,
         "h": 1
       },
@@ -5443,7 +5604,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 240,
+        "y": 248,
         "w": 14,
         "h": 9
       },
@@ -5517,7 +5678,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 240,
+        "y": 248,
         "w": 10,
         "h": 9
       },
@@ -5582,7 +5743,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 249,
+        "y": 257,
         "w": 24,
         "h": 8
       },

@@ -44,7 +44,11 @@ export type ParcelAddition =
    * `postcode`: the parcel was given the delivery postcode the text came with (AddingOptions.postcode, emailPostcode).
    * `asks`: it was filed under no carrier yet, and its owner is asked for the postcode this carrier needs.
    */
-  | { trackingNumber: string; carrier: string; outcome: 'added'; packageId: string; jobId: string | null; postcode?: true; asks?: string }
+  | {
+    trackingNumber: string; carrier: string; outcome: 'added'; packageId: string; jobId: string | null; postcode?: true; asks?: string;
+    /** The order without a number (AddingOptions.order) whose place the parcel took. */
+    order?: string;
+  }
   | { trackingNumber: string; carrier: string; outcome: 'known'; packageId: string | null }
   /** Not a number the account can follow, such as an Amazon number only Amazon's own account tracks. */
   | { trackingNumber: string; carrier: string; outcome: 'refused'; reason: string }
@@ -355,6 +359,14 @@ export interface AddingOptions {
   emailPostcode?: DeliveryPostcode | null;
   /** How the text came in (addedBy.ts): each parcel it adds, and each shop's wait it keeps, says so. */
   addedBy?: AddedBy;
+  /**
+   * An order without a number (parcelOrders.ts) that the text's number fills, as the number the reader gives it later:
+   * the parcel takes the order's place, with its note, named `label`, or as the order when there is none or
+   * `keepTitle` holds. Only a text that names one number fills it, and only with a number the account doesn't follow
+   * yet: otherwise its numbers are added as any other's and the order stays. An order gone meanwhile leaves the number
+   * added as any other.
+   */
+  order?: { id: string; keepTitle?: boolean };
 }
 
 /** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
@@ -423,8 +435,9 @@ export async function addNumbersToAccount(
   userId: string,
   numbers: readonly NumberInText[],
   label: string,
-  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy }: AddingOptions = {},
+  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy, order }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
+  const filling = order && numbers.length === 1 ? order : undefined;
   const known = await followedNumbers(service, userId, numbers);
   const demos = numbers.some(({ normalized }) => reviewDemoCarrier(userId, normalized));
   const pair = twins && !demos ? twinNumbers(numbers) : null;
@@ -511,8 +524,21 @@ export async function addNumbersToAccount(
       continue;
     }
     let packageId: string;
+    let filled: string | undefined;
     try {
-      packageId = await service.createAccountPackage(userId, trackingNumber, values.label, values.carrier, values.trackingUrl, values.dpdPostcode);
+      const create = () => service.createAccountPackage(userId, trackingNumber, values.label, values.carrier, values.trackingUrl, values.dpdPostcode);
+      if (filling) {
+        try {
+          packageId = await service.addAccountOrderNumber(userId, filling.id, trackingNumber, filling.keepTitle ? '' : values.label,
+            values.carrier, values.trackingUrl, values.dpdPostcode);
+          filled = filling.id;
+        } catch (error) {
+          if (!(error instanceof SupabaseError && error.code === 'P0002')) throw error;
+          packageId = await create();
+        }
+      } else {
+        packageId = await create();
+      }
     } catch (error) {
       if (error instanceof SupabaseError && error.code === 'P0001') {
         stopped = { trackingNumber, carrier: values.carrier, outcome: 'full' };
@@ -529,7 +555,7 @@ export async function addNumbersToAccount(
     if (number === pair?.earlier) twin = packageId;
     if (addedBy) await noteAddedBy(service, userId, packageId, addedBy);
     if (demo) {
-      additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId: null });
+      additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId: null, ...filled ? { order: filled } : {} });
       continue;
     }
     // Marked new as the Add sheet marks it, so its first check asks a second batch of carriers when the first knows
@@ -544,7 +570,7 @@ export async function addNumbersToAccount(
     await settleTypedSupportCases(service, trackingNumber);
     const jobId = await queueFirstCheck(service, userId, packageId);
     additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId,
-      ...values.dpdPostcode ? { postcode: true as const } : {}, ...asks ? { asks } : {} });
+      ...values.dpdPostcode ? { postcode: true as const } : {}, ...asks ? { asks } : {}, ...filled ? { order: filled } : {} });
   }
   if (pair && twin) await keepTwins(service, userId, twin, pair.earlier.normalized, pair.later.normalized);
   for (const { number, packageId, held } of paired) await keepTwins(service, userId, packageId, held, number);

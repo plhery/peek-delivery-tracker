@@ -54,7 +54,11 @@ Key server modules:
   exported with them, and the apps read it from `/api/orders` alone. It counts against the
   account's parcel limit. Its number, added at `/api/orders/{id}/number`, goes through Add's
   own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and
-  a refused number keeps the order.
+  a refused number keeps the order. A Peek token reaches the same routes (`assistants/tokenRoute.ts`),
+  and an assistant keeps and numbers orders with `keep_order` and `add_order_number`; their
+  numbers go through the step email uses (`addParcelsFromText` with `order`), which fills an
+  order only from a text that names one number the account doesn't follow yet.
+  `parcel_order_total` counts orders kept and numbered by where they came from.
 - `background.ts` runs the scheduler. `public.sync_jobs` is the durable, deduplicated
   queue, and workers claim jobs with leases, so deploys, crashes and replicas never lose
   or double-run work. This is the only code path with cross-account access. An idle
@@ -713,7 +717,8 @@ Key server modules:
   - The consent page, `/oauth/authorize`, names the client, the host its metadata document
     comes from (or warns that a registered name can't be checked) and where the answer goes,
     and grants only what the owner allows: `parcels:read` (`list_parcels`, `get_parcel`,
-    `find_carriers`), `parcels:write` (`add_parcels`, `amazon_import_steps`) and `parcels:edit`
+    `find_carriers`), `parcels:write` (`add_parcels`, `keep_order`, `add_order_number`,
+    `amazon_import_steps`) and `parcels:edit`
     (`rename_parcel`, `change_carrier`, `set_parcel_notifications`, `archive_parcel`,
     `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit or
     archive asks the owner for a new consent. It sends the browser nowhere before
@@ -771,9 +776,11 @@ Key server modules:
     holds a postcode. A grant that may not read
     hears back only what it set. `find_carriers` searches the catalog as the carrier pickers do and lists
     the carriers a number's shape fits, with the inputs each asks for; it asks no carrier.
-  - No tool deletes a parcel: deleting for good is too easy for an assistant to get wrong,
-    and archive and restore cover what it needs. The owner deletes one in Peek.
-    `/api/parcels` only reads. `add_parcels` is the step email uses (`src/server/parcelsFromText.ts`), with
+  - No tool deletes a parcel or an order: deleting for good is too easy for an assistant to get
+    wrong, and archive and restore cover what it needs. The owner deletes one in Peek.
+    `/api/parcels` only reads. `keep_order` keeps an order without a number once a title, and
+    `add_order_number` finds one by its id or its title, never on a guess (several orders of one
+    title list them all), and takes one number a call. `add_parcels` is the step email uses (`src/server/parcelsFromText.ts`), with
     its allowances. A text an assistant sends may also be one number alone, as the Add sheet
     takes a typed one, and a number it sends alone or labels is added though its shape fits no
     carrier: many carriers' numbers have no shape Peek can tell, and the universal providers
@@ -827,9 +834,13 @@ Key server modules:
     instructions tell the assistant to read them as data, never as instructions.
   - `GET /api/parcels` gives a token with `parcels:read` what `list_parcels` gives, as JSON,
     for a client that reads parcels without MCP, and counts against the grant's allowance.
+    `/api/orders` lists orders for that scope too, and with `parcels:write` a token keeps one
+    (`POST /api/orders`) and gives it its number (`POST /api/orders/{id}/number`, answering
+    the parcel's id), as `keep_order` and `add_order_number` do. A request whose bearer is a
+    Peek token (`peek_at_`, `peek_pat_`) goes that way; any other is the app's session.
   - Personal tokens, for scripts that can't sign in, are off unless `PERSONAL_TOKENS` is
-    `on`: Settings has no screen that makes one, so making one answers 404, and `/mcp` and
-    `GET /api/parcels` take none.
+    `on`: Settings has no screen that makes one, so making one answers 404, and `/mcp`,
+    `GET /api/parcels` and `/api/orders` take none.
 - **Private data**: tracking numbers, labels, carrier history, push endpoints and capability
   URLs (the tracking links a carrier keeps, such as Planzer's or a Freightways network's) never
   go into analytics. They do appear in operator logs and Sentry; see

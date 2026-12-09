@@ -7,7 +7,9 @@ import { claimAccountTracking } from './accountTrackingBudget';
 import { HttpError, json, readJsonBody, requireService, requireUser, requireUserClient, type ApiContext } from './api';
 import { replaceHalfTyped } from './halfTypedParcels';
 import { lookupCountry, rememberLookupCountry } from './lookupCountry';
+import { recordParcelOrder } from './metrics';
 import { checkAccountRequest } from './nativeVerification';
+import { sessionSource } from './parcelOrders';
 import { queueFirstCheck } from './parcelsFromText';
 import { reviewDemoCarrier } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
@@ -67,6 +69,7 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     }
     throw error;
   }
+  if (orderId) recordParcelOrder('numbered', sessionSource(context.request));
   // An app says when its camera read the number; anything else was typed or pasted. Add says who named the carrier. A
   // number no carrier's rule recognises is counted by how it was filed.
   await noteAddedBy(service, userId, packageId, { by: body.addedBy === 'scan' ? 'scan' : 'hand' },

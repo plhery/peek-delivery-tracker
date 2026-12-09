@@ -129281,3 +129281,7 @@ export interface ApiUpdateParcelOrderRequest {
   "label"?: string;
   "note"?: string | null;
 }
+
+export interface ApiOrderNumberTokenResponse {
+  "packageId": string;
+}

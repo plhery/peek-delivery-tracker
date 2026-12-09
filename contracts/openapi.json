@@ -128441,7 +128441,7 @@
     "/api/orders": {
       "get": {
         "operationId": "listParcelOrders",
-        "description": "The account's orders without a tracking number yet, the oldest first. An order is not a parcel: the parcel list, its checks and its notifications never hold one.",
+        "description": "The account's orders without a tracking number yet, the oldest first. An order is not a parcel: the parcel list, its checks and its notifications never hold one. A Peek token that may read parcels (`parcels:read`) lists them too, as `GET /api/parcels` lists the parcels.",
         "responses": {
           "200": {
             "description": "The orders",
@@ -128456,14 +128456,32 @@
           "401": {
             "$ref": "#/components/responses/ApiError"
           },
+          "403": {
+            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate), or an account assistants may not connect to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "502": {
             "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "security": [
+          {
+            "supabaseBearer": []
+          },
+          {
+            "peekToken": []
+          }
+        ]
       },
       "post": {
         "operationId": "createParcelOrder",
-        "description": "Keeps an order that has no tracking number yet, under its title. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all.",
+        "description": "Keeps an order that has no tracking number yet, under its title. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
         "requestBody": {
           "required": true,
           "content": {
@@ -128491,13 +128509,31 @@
           "401": {
             "$ref": "#/components/responses/ApiError"
           },
+          "403": {
+            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate), or an account assistants may not connect to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "409": {
             "$ref": "#/components/responses/ApiError"
           },
           "502": {
             "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "security": [
+          {
+            "supabaseBearer": []
+          },
+          {
+            "peekToken": []
+          }
+        ]
       }
     },
     "/api/orders/{orderId}": {
@@ -128593,7 +128629,7 @@
       ],
       "post": {
         "operationId": "addParcelOrderNumber",
-        "description": "Gives an order its tracking number: Peek adds the parcel as `createPackage` does, with the same checks, allowance, duplicate rule and first check, named as the order unless `label` names it, with the order's note; the order goes. A refused number keeps the order: 409 when the account already follows the number, with that parcel's `packageId`.",
+        "description": "Gives an order its tracking number: Peek adds the parcel as `createPackage` does, with the same checks, allowance, duplicate rule and first check, named as the order unless `label` names it, with the order's note; the order goes. A refused number keeps the order: 409 when the account already follows the number, with that parcel's `packageId`. A Peek token that may add parcels (`parcels:write`) gives the number as an assistant's `add_parcels` reads a number sent alone: from `trackingNumber`, with `carrier` (an id) when given, `label`, and `dpdPostcode` with `dpdPostcodeCountry`; 400 when it holds no number or more than one. Its answer is the new parcel's id (`OrderNumberTokenResponse`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -128606,11 +128642,18 @@
         },
         "responses": {
           "201": {
-            "description": "The parcel",
+            "description": "The parcel: as the app shows it for a session, its id for a Peek token",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CreatePackageResponse"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/CreatePackageResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OrderNumberTokenResponse"
+                    }
+                  ]
                 }
               }
             }
@@ -128620,6 +128663,16 @@
           },
           "401": {
             "$ref": "#/components/responses/ApiError"
+          },
+          "403": {
+            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate), or an account assistants may not connect to",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "404": {
             "$ref": "#/components/responses/ApiError"
@@ -128636,7 +128689,15 @@
           "503": {
             "$ref": "#/components/responses/ApiError"
           }
-        }
+        },
+        "security": [
+          {
+            "supabaseBearer": []
+          },
+          {
+            "peekToken": []
+          }
+        ]
       }
     }
   },
@@ -137896,6 +137957,20 @@
               "null"
             ],
             "maxLength": 1000
+          }
+        }
+      },
+      "OrderNumberTokenResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The parcel a Peek token's number added in an order's place.",
+        "required": [
+          "packageId"
+        ],
+        "properties": {
+          "packageId": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       }

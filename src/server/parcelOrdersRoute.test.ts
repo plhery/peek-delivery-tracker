@@ -4,7 +4,13 @@ import { GET, POST } from '../../app/api/orders/route';
 import { DELETE, PATCH } from '../../app/api/orders/[orderId]/route';
 import { POST as ADD_NUMBER } from '../../app/api/orders/[orderId]/number/route';
 import { SupabaseAuthenticator } from './auth';
+import { recordParcelOrder } from './metrics';
 import { SupabaseClient, SupabaseError, SupabaseServiceClient, SupabaseUserClient } from './supabase';
+
+vi.mock('./metrics', async (importOriginal) => ({
+  ...await importOriginal<typeof import('./metrics')>(),
+  recordParcelOrder: vi.fn(),
+}));
 
 // Synthetic identifiers only.
 const userId = '56000000-0000-4000-a000-000000000001';
@@ -33,7 +39,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
   vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
 });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.mocked(recordParcelOrder).mockClear(); });
 
 it('lists the account\'s orders, oldest first, and keeps a new one with its title and note', async () => {
   const request = vi.spyOn(SupabaseServiceClient.prototype, 'request')
@@ -54,6 +60,7 @@ it('lists the account\'s orders, oldest first, and keeps a new one with its titl
   expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/create_account_order', {
     method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: 'Size 42' },
   });
+  expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['kept', 'web']]);
 });
 
 it('refuses an order without a title, and one past the parcel limit', async () => {
@@ -116,6 +123,7 @@ it('turns an order into a parcel with its number, as Add adds one, and checks it
   expect(create).not.toHaveBeenCalled();
   expect(allowance).toHaveBeenCalledOnce();
   expect(queue).toHaveBeenCalledOnce();
+  expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['numbered', 'web']]);
 });
 
 it('keeps the order when its number is refused: no such order, a number already followed, or the limit', async () => {
@@ -136,10 +144,22 @@ it('keeps the order when its number is refused: no such order, a number already 
   expect(full.status).toBe(409);
   expect((await full.json()).error).toBe('Your delivery box has reached its parcel limit');
   expect(queue).not.toHaveBeenCalled();
+  expect(recordParcelOrder).not.toHaveBeenCalled();
 });
 
 it('asks for a number when the body names none', async () => {
   const add = vi.spyOn(SupabaseServiceClient.prototype, 'addAccountOrderNumber');
   expect((await addNumber({ carrier: 'swiss-post' })).status).toBe(400);
   expect(add).not.toHaveBeenCalled();
+});
+
+it('counts an order an app keeps as the app\'s, by its user-agent', async () => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValueOnce(order);
+  const created = await POST(new NextRequest('https://delivery.example/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer order-test', 'User-Agent': 'PeekDeliveryTracker/412 okhttp/4.12.0 Android/16' },
+    body: JSON.stringify({ label: 'Shoes' }),
+  }), { params: Promise.resolve({}) });
+  expect(created.status).toBe(201);
+  expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['kept', 'app']]);
 });

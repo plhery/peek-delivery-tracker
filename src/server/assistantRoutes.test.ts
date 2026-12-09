@@ -11,6 +11,8 @@ import { POST as consent } from '../../app/api/account/assistants/consent/route'
 import { GET as readAssistants, PATCH as setAssistantsNotify, POST as createToken } from '../../app/api/account/assistants/route';
 import * as tokenApi from '../../app/api/parcels/route';
 import { GET as tokenParcels } from '../../app/api/parcels/route';
+import { POST as orderNumber } from '../../app/api/orders/[orderId]/number/route';
+import { GET as listOrders, POST as keepOrder } from '../../app/api/orders/route';
 import { DELETE as mcpDelete, GET as mcpGet, POST as mcpPost } from '../../app/mcp/route';
 import { GET as homeAssistant } from '../../app/oauth/clients/home-assistant.json/route';
 import { POST as register } from '../../app/oauth/register/route';
@@ -23,13 +25,14 @@ import { forgetAssistantEmails } from './assistants/access';
 import { newClientId, newSecret, pkceChallenge, secretDigest, type Scope } from './assistants/settings';
 import { serverName } from './assistants/tools';
 import { SupabaseAuthenticator } from './auth';
-import { recordAssistantToolCall } from './metrics';
+import { recordAssistantToolCall, recordParcelOrder } from './metrics';
 import { addParcelsFromText } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, type AssistantGrant, type AssistantTokenOwner } from './supabase';
 
 vi.mock('./metrics', async (importOriginal) => ({
   ...await importOriginal<typeof import('./metrics')>(),
   recordAssistantToolCall: vi.fn(),
+  recordParcelOrder: vi.fn(),
 }));
 vi.mock('./parcelsFromText', async (importOriginal) => ({
   ...await importOriginal<typeof import('./parcelsFromText')>(),
@@ -103,6 +106,7 @@ beforeEach(() => {
   peekAiSays.value = null;
   vi.mocked(addParcelsFromText).mockReset();
   vi.mocked(recordAssistantToolCall).mockClear();
+  vi.mocked(recordParcelOrder).mockClear();
   forgetAssistantEmails();
   owners.clear();
 });
@@ -184,6 +188,22 @@ function dayFromToday(days: number): string {
   const date = new Date(Date.now() + days * 86_400_000);
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
+
+/** The account's orders without a number, in a database that keeps each new one. */
+function orders(...kept: Array<{ id: string; label: string; note: string | null; created_at: string }>) {
+  return vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
+    if (String(path).startsWith('/rest/v1/parcel_orders?')) return kept;
+    if (path === '/rest/v1/rpc/create_account_order') {
+      const body = (init as { body: { p_label: string; p_note: string | null } }).body;
+      const order = { id: `7e000000-0000-4000-a000-00000000000${kept.length + 1}`, label: body.p_label, note: body.p_note, created_at: ADDED };
+      kept.push(order);
+      return order;
+    }
+    throw new Error(`Unexpected request ${String(path)}`);
+  });
+}
+const SHOES = { id: '7e000000-0000-4000-a000-000000000001', label: 'Shoes from Example Shop', note: 'Size 42', created_at: ADDED };
+const ADDED_ID = '7d000000-0000-4000-a000-0000000000aa';
 
 describe('the MCP endpoint', () => {
   it('asks for a token, and says when the one given is unknown', async () => {
@@ -294,7 +314,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.1.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.2.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -323,6 +343,8 @@ describe('the MCP endpoint', () => {
     const read = [{ type: 'oauth2', scopes: ['parcels:read'] }];
     const schemes = {
       add_parcels: write,
+      keep_order: write,
+      add_order_number: write,
       amazon_import_steps: write,
       rename_parcel: edit,
       change_carrier: edit,
@@ -344,8 +366,8 @@ describe('the MCP endpoint', () => {
       name: string; annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean };
     }>;
     expect(tools.map(({ name }) => name).sort()).toEqual([
-      'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'find_carriers', 'get_parcel', 'list_parcels',
-      'rename_parcel', 'restore_parcel', 'set_parcel_notifications',
+      'add_order_number', 'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'find_carriers', 'get_parcel',
+      'keep_order', 'list_parcels', 'rename_parcel', 'restore_parcel', 'set_parcel_notifications',
     ]);
     // A new name or carrier replaces the old one; nothing else is lost, and every call may be repeated.
     expect(tools.filter(({ annotations }) => annotations?.destructiveHint !== false).map(({ name }) => name).sort())
@@ -937,6 +959,66 @@ describe('the MCP endpoint', () => {
     expect((await call(connect(['parcels:write']), 'add_parcels', { text: 'SYNTHETIC9' })).result!.content![0]!.text).not.toContain('looking for the carrier');
   });
 
+
+  it('keeps an order without a number for the caller\'s own account, once a title, with the write scope only', async () => {
+    const request = orders();
+    const writer = connect(['parcels:write']);
+    const kept = await call(writer, 'keep_order', { title: '  Shoes from Example Shop ', note: 'Size 42' });
+    expect(kept.result!.structuredContent).toEqual({ order: { id: SHOES.id, title: SHOES.label, note: 'Size 42' }, outcome: 'kept' });
+    expect(kept.result!.content![0]!.text).toContain('give it with add_order_number');
+    expect(request).toHaveBeenCalledWith('/rest/v1/rpc/create_account_order', {
+      method: 'POST', body: { p_user_id: userId, p_label: 'Shoes from Example Shop', p_note: 'Size 42' },
+    });
+    // An assistant that calls again keeps no second order of that title.
+    const again = await call(writer, 'keep_order', { title: 'shoes from example shop' });
+    expect(again.result!.structuredContent).toMatchObject({ order: { id: SHOES.id }, outcome: 'known' });
+    expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['kept', 'assistant']]);
+    const reader = await call(connect(['parcels:read']), 'keep_order', { title: 'Lamp' });
+    expect(reader.result).toMatchObject({ isError: true });
+    expect(request.mock.calls.filter(([path]) => path === '/rest/v1/rpc/create_account_order')).toHaveLength(1);
+  });
+
+  it('gives an order its one number by its id or its title, and the parcel takes its place', async () => {
+    orders({ ...SHOES });
+    vi.mocked(addParcelsFromText).mockResolvedValue([
+      { trackingNumber: UPS, carrier: 'ups', outcome: 'added', packageId: ADDED_ID, jobId: null, order: SHOES.id },
+    ]);
+    const writer = connect(['parcels:write']);
+    const answer = await call(writer, 'add_order_number', { order: ' shoes from example shop', trackingNumber: UPS });
+    expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, UPS, '', [], {
+      trust: 'sent', addedBy: { by: 'assistant', assistant: 'claude' }, order: { id: SHOES.id },
+    });
+    expect(answer.result!.structuredContent).toEqual({
+      parcel: { trackingNumber: UPS, carrier: 'UPS', outcome: 'added', id: ADDED_ID },
+      order: { id: SHOES.id, title: SHOES.label, note: 'Size 42', filled: true },
+    });
+    expect(answer.result!.content![0]!.text).toContain(`${UPS} (UPS): added, in the place of the order "Shoes from Example Shop".`);
+    expect(service.parcelsAddedByAssistant).toHaveBeenCalledExactlyOnceWith(userId, owners.get(secretDigest(writer))!.grantId, [ADDED_ID]);
+    expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['numbered', 'assistant']]);
+
+    vi.mocked(addParcelsFromText).mockResolvedValue([{ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: ADDED_ID }]);
+    const known = await call(writer, 'add_order_number', { order: SHOES.id, trackingNumber: UPS, carrier: 'ups' });
+    expect(vi.mocked(addParcelsFromText).mock.lastCall?.[5]).toMatchObject({ trust: 'named', order: { id: SHOES.id } });
+    expect(known.result!.content![0]!.text).toContain('already followed; the order "Shoes from Example Shop" stays.');
+    expect(recordParcelOrder).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives an order no number on a guess: one number a call, and the orders listed when none is the one named', async () => {
+    orders({ ...SHOES });
+    const writer = connect(['parcels:write']);
+    const two = await call(writer, 'add_order_number', { order: SHOES.label, trackingNumber: `${UPS}\n1Z999AA10123456793` });
+    expect(two.result).toMatchObject({ isError: true, content: [{ text: 'An order takes one tracking number: give one number a call.' }] });
+    const none = await call(writer, 'add_order_number', { order: SHOES.label, trackingNumber: 'next week' });
+    expect(none.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('No tracking number found') }] });
+    const other = await call(writer, 'add_order_number', { order: 'Boots', trackingNumber: UPS });
+    expect(other.result).toMatchObject({
+      isError: true,
+      content: [{ text: `No one order is "Boots". The user's orders without a tracking number: "${SHOES.label}" (${SHOES.id}).` }],
+      structuredContent: { orders: [{ id: SHOES.id, title: SHOES.label, note: 'Size 42' }] },
+    });
+    expect(addParcelsFromText).not.toHaveBeenCalled();
+  });
+
   it('names itself after the site and what it does, and Parcel Tracker alone where the site sets no name', async () => {
     vi.stubEnv('SITE_NAME', '');
     const reader = connect(['parcels:read']);
@@ -1358,6 +1440,71 @@ describe('the MCP endpoint', () => {
     const secret = connect(['parcels:read']);
     expect((await mcpPost(mcpRequest(secret, 'tools/list', {}, 'legacy', { origin: 'https://attacker.example.net' }), none)).status).toBe(403);
     expect((await mcpPost(mcpRequest(secret, 'tools/list', {}, 'legacy', { 'sec-fetch-site': 'cross-site' }), none)).status).toBe(403);
+  });
+});
+
+describe('the order routes, for a Peek token', () => {
+  function send(route: typeof keepOrder, secret: string, path: string, body?: unknown) {
+    return route(new NextRequest(`https://peek.example${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { authorization: `Bearer ${secret}`, ...body === undefined ? {} : { 'content-type': 'application/json' } },
+      ...body === undefined ? {} : { body: JSON.stringify(body) },
+    }), none);
+  }
+  const numbered = (secret: string, body: unknown, id = SHOES.id) => orderNumber(new NextRequest(`https://peek.example/api/orders/${id}/number`, {
+    method: 'POST', headers: { authorization: `Bearer ${secret}`, 'content-type': 'application/json' }, body: JSON.stringify(body),
+  }), { params: Promise.resolve({ orderId: id }) });
+
+  it('lists and keeps the account\'s orders and gives one its number, as a script does with a personal token', async () => {
+    vi.stubEnv('PERSONAL_TOKENS', 'on');
+    const request = orders({ ...SHOES });
+    const secret = connect(['parcels:read', 'parcels:write'], userId, 'personal');
+    const listed = await send(listOrders, secret, '/api/orders');
+    expect(listed.status).toBe(200);
+    expect(await listed.json()).toEqual({ orders: [SHOES] });
+    const kept = await send(keepOrder, secret, '/api/orders', { label: 'Desk lamp', note: 'Blue' });
+    expect(kept.status).toBe(201);
+    expect(await kept.json()).toMatchObject({ label: 'Desk lamp', note: 'Blue' });
+    expect(request).toHaveBeenCalledWith('/rest/v1/rpc/create_account_order', { method: 'POST', body: { p_user_id: userId, p_label: 'Desk lamp', p_note: 'Blue' } });
+
+    vi.mocked(addParcelsFromText).mockResolvedValue([
+      { trackingNumber: UPS, carrier: 'ups', outcome: 'added', packageId: ADDED_ID, jobId: null, order: SHOES.id },
+    ]);
+    const added = await numbered(secret, { trackingNumber: ` ${UPS} `, carrier: 'unknown' });
+    expect(added.status).toBe(201);
+    expect(await added.json()).toEqual({ packageId: ADDED_ID });
+    expect(addParcelsFromText).toHaveBeenCalledExactlyOnceWith(expect.any(SupabaseServiceClient), userId, UPS, '', [], {
+      trust: 'sent', addedBy: { by: 'assistant', assistant: 'personal' }, order: { id: SHOES.id },
+    });
+    expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['kept', 'api'], ['numbered', 'api']]);
+    expect(vi.mocked(recordAssistantToolCall).mock.calls).toEqual([
+      ['personal', 'api_orders', 'ok'], ['personal', 'api_keep_order', 'ok'], ['personal', 'api_order_number', 'ok'],
+    ]);
+
+    vi.mocked(addParcelsFromText).mockResolvedValue([{ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: ADDED_ID }]);
+    const twice = await numbered(secret, { trackingNumber: UPS });
+    expect(twice.status).toBe(409);
+    expect(await twice.json()).toEqual({ error: 'This tracking number is already in your delivery box', packageId: ADDED_ID });
+    const elsewhere = await numbered(secret, { trackingNumber: UPS }, '7e000000-0000-4000-a000-0000000000ff');
+    expect(elsewhere.status).toBe(404);
+    expect((await numbered(secret, { trackingNumber: `${UPS} 1Z999AA10123456793` })).status).toBe(400);
+    expect((await numbered(secret, {})).status).toBe(400);
+    expect(addParcelsFromText).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets a token that may only read list the orders and nothing more, and takes no personal token while those are off', async () => {
+    const request = orders({ ...SHOES });
+    const reader = connect(['parcels:read']);
+    expect((await send(listOrders, reader, '/api/orders')).status).toBe(200);
+    const refused = await send(keepOrder, reader, '/api/orders', { label: 'Desk lamp' });
+    expect(refused.status).toBe(403);
+    expect(refused.headers.get('www-authenticate')).toBe('Bearer error="insufficient_scope", scope="parcels:write"');
+    expect((await numbered(reader, { trackingNumber: UPS })).status).toBe(403);
+    vi.stubEnv('PERSONAL_TOKENS', '');
+    const personal = connect(['parcels:read', 'parcels:write'], userId, 'personal');
+    expect((await send(keepOrder, personal, '/api/orders', { label: 'Desk lamp' })).status).toBe(401);
+    expect(request.mock.calls.filter(([path]) => path === '/rest/v1/rpc/create_account_order')).toHaveLength(0);
+    expect(addParcelsFromText).not.toHaveBeenCalled();
   });
 });
 

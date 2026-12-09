@@ -2,6 +2,8 @@ import 'server-only';
 
 import type { ApiParcelOrder } from '../generated/apiContract';
 import { HttpError } from './api';
+import { recordParcelOrder, type ParcelOrderSource } from './metrics';
+import { appPlatform } from './nativeVerification';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import type { JsonObject } from './types';
 import { packageLabel, packageNote } from './validation';
@@ -11,7 +13,9 @@ import { packageLabel, packageNote } from './validation';
  * check. It is not a parcel, so nothing that reads parcels sees it: it is never checked, counted, announced, shared
  * or exported with them. It counts against the account's parcel limit. Its number, added later through
  * /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, and the order goes.
- * Only the server reads the table (parcel_orders).
+ * Only the server reads the table (parcel_orders). The app's session keeps and numbers them, and so do a Peek token
+ * (a script's, or an integration's, on the same routes) and an assistant's tools; each is counted by where it came
+ * from (recordParcelOrder).
  */
 
 const ORDER_COLUMNS = 'id,label,note,created_at';
@@ -38,8 +42,31 @@ export async function accountOrders(service: SupabaseServiceClient, userId: stri
   return orderRows(await service.request(`/rest/v1/parcel_orders?${params}`));
 }
 
+/** Where a request with the app's session comes from: an app, as its user-agent names it, else the web. */
+export function sessionSource(request: Request): ParcelOrderSource {
+  return appPlatform(request) ? 'app' : 'web';
+}
+
+/**
+ * One of the account's orders, by its id or by its title, ignoring case: null when none, or when several have that
+ * title, as a guess would be.
+ */
+export async function findOrder(service: SupabaseServiceClient, userId: string, named: string): Promise<ApiParcelOrder | null> {
+  const orders = await accountOrders(service, userId);
+  const wanted = named.trim();
+  const byId = orders.find(({ id }) => id === wanted.toLowerCase());
+  if (byId) return byId;
+  const titled = orders.filter(({ label }) => label.toLocaleLowerCase() === wanted.toLocaleLowerCase());
+  return titled.length === 1 ? titled[0]! : null;
+}
+
 /** Keeps an order for the account, with its title and an optional note, within the parcel limit. */
-export async function createOrder(service: SupabaseServiceClient, userId: string, body: JsonObject): Promise<ApiParcelOrder> {
+export async function createOrder(
+  service: SupabaseServiceClient,
+  userId: string,
+  body: JsonObject,
+  source: ParcelOrderSource,
+): Promise<ApiParcelOrder> {
   const label = orderLabel(body);
   const note = body.note === undefined ? null : packageNote(body.note);
   let created: unknown;
@@ -59,6 +86,7 @@ export async function createOrder(service: SupabaseServiceClient, userId: string
   }
   const [order] = orderRows(Array.isArray(created) ? created : [created]);
   if (!order) throw new SupabaseError('Supabase did not return the new order');
+  recordParcelOrder('kept', source);
   return order;
 }
 

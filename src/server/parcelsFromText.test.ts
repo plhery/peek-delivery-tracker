@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { addParcelsFromText, parcelNumbersInText, trackingNumbersInText } from './parcelsFromText';
-import { SupabaseServiceClient } from './supabase';
+import { SupabaseError, SupabaseServiceClient } from './supabase';
 
 // Every number here is made up, but UPS's published sample.
 const UPS = '1Z999AA10123456784';
@@ -382,5 +382,60 @@ describe('a value that holds the number of a parcel the account follows', () => 
       expect(create).toHaveBeenCalledOnce();
       vi.restoreAllMocks();
     }
+  });
+});
+
+describe('an order without a number that a text\'s number fills', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  const ORDER = '7e000000-0000-4000-a000-000000000001';
+  // A synthetic DPD Germany number beside UPS's published sample.
+  const DPD = '09981234567452';
+
+  function database() {
+    const service = new SupabaseServiceClient('https://database.example', 'service-key');
+    vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null);
+    vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async () => new Map());
+    vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]);
+    vi.spyOn(service, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 } as never);
+    const create = vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`);
+    const fill = vi.spyOn(service, 'addAccountOrderNumber').mockImplementation(async (_, __, number) => `order-${number}`);
+    vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));
+    vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
+    vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true }) as never);
+    return { service, create, fill };
+  }
+
+  it('takes the order\'s place with the text\'s one number, named as the caller says or as the order', async () => {
+    const { service, create, fill } = database();
+    const [added] = await addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent', order: { id: ORDER } });
+    expect(added).toMatchObject({ trackingNumber: UPS, outcome: 'added', packageId: `order-${UPS}`, order: ORDER });
+    expect(fill).toHaveBeenCalledExactlyOnceWith('user', ORDER, UPS, 'Lamp', 'ups', null, null);
+    await addParcelsFromText(service, 'user', `UPS tracking number: ${UPS}`, 'Example Shop', [], { order: { id: ORDER, keepTitle: true } });
+    expect(fill).toHaveBeenLastCalledWith('user', ORDER, UPS, '', 'ups', null, null);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('is never filled on a guess: a text of two numbers, or one the account follows, leaves it as it is', async () => {
+    const { service, create, fill } = database();
+    const two = await addParcelsFromText(service, 'user', `DPD tracking number: ${DPD}\nUPS tracking number: ${UPS}`, 'Example Shop', ['dpd-de'], {
+      trust: 'named', order: { id: ORDER },
+    });
+    expect(two.map(({ outcome }) => outcome)).toEqual(['added', 'added']);
+    expect(two.some((addition) => 'order' in addition)).toBe(false);
+    expect(create).toHaveBeenCalledTimes(2);
+    vi.mocked(service.accountTrackingNumbers).mockImplementation(async () => new Map([[UPS, 'followed']]));
+    const [known] = await addParcelsFromText(service, 'user', UPS, '', [], { trust: 'sent', order: { id: ORDER } });
+    expect(known).toEqual({ trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: 'followed' });
+    expect(fill).not.toHaveBeenCalled();
+  });
+
+  it('adds the number as any other once the order is gone', async () => {
+    const { service, create, fill } = database();
+    fill.mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (404)', 404, 'P0002'));
+    const [added] = await addParcelsFromText(service, 'user', UPS, 'Lamp', [], { trust: 'sent', order: { id: ORDER } });
+    expect(added).toMatchObject({ outcome: 'added', packageId: `new-${UPS}` });
+    expect(added).not.toHaveProperty('order');
+    expect(create).toHaveBeenCalledExactlyOnceWith('user', UPS, 'Lamp', 'ups', null, null);
   });
 });

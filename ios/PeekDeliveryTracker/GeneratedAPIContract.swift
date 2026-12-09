@@ -9450,6 +9450,14 @@ struct UpdateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
     var note: String? = nil
 }
 
+struct OrderNumberTokenResponse: Codable, Equatable, Hashable, Sendable {
+    var packageID: UUID
+
+    private enum CodingKeys: String, CodingKey {
+        case packageID = "packageId"
+    }
+}
+
 enum CarrierDetectionResponseAmazonShippingStatus: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case available
     case expired

@@ -9364,6 +9364,11 @@ data class UpdateParcelOrderRequest(
 )
 
 @Serializable
+data class OrderNumberTokenResponse(
+    val packageId: UUID,
+)
+
+@Serializable
 enum class CarrierDetectionResponseAmazonShippingStatus(val rawValue: String) {
     @SerialName("available") Available("available"),
     @SerialName("expired") Expired("expired"),

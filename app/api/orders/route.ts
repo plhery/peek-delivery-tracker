@@ -1,18 +1,25 @@
 import { apiRoute, json, readJsonObject, requireService, requireUser } from '../../../src/server/api';
-import { accountOrders, createOrder } from '../../../src/server/parcelOrders';
+import { withPeekToken } from '../../../src/server/assistants/tokenRoute';
+import { accountOrders, createOrder, sessionSource } from '../../../src/server/parcelOrders';
 import type { ApiParcelOrdersResponse } from '../../../src/generated/apiContract';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** The account's orders without a tracking number yet (parcelOrders.ts). */
-export const GET = apiRoute(async (context) => {
+/** The account's orders without a tracking number yet (parcelOrders.ts), for the app's session or a Peek token. */
+export const GET = withPeekToken(apiRoute(async (context) => {
   const answer: ApiParcelOrdersResponse = { orders: await accountOrders(requireService(context), requireUser(context).id) };
   return json(answer);
-}, { serviceRequired: true });
+}, { serviceRequired: true }), { scope: 'parcels:read', name: 'api_orders' }, async (_context, service, caller) => {
+  const answer: ApiParcelOrdersResponse = { orders: await accountOrders(service, caller.userId) };
+  return json(answer);
+});
 
-/** Keeps an order with a title and no tracking number yet. */
-export const POST = apiRoute(async (context) => {
+/** Keeps an order with a title and no tracking number yet, for the app's session or a Peek token that may add parcels. */
+export const POST = withPeekToken(apiRoute(async (context) => {
   const body = await readJsonObject(context.request);
-  return json(await createOrder(requireService(context), requireUser(context).id, body), 201);
-}, { serviceRequired: true });
+  return json(await createOrder(requireService(context), requireUser(context).id, body, sessionSource(context.request)), 201);
+}, { serviceRequired: true }), { scope: 'parcels:write', name: 'api_keep_order' }, async (context, service, caller) => {
+  const body = await readJsonObject(context.request);
+  return json(await createOrder(service, caller.userId, body, 'api'), 201);
+});

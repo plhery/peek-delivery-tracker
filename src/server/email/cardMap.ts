@@ -8,6 +8,7 @@ import { countryPlace, defaultMode, routeFromEvents, type Route } from '../../co
 import { countryLabel, geography, loadWorld } from '../../components/map/world';
 import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents } from '../../types';
+import type { Tint } from '../carrierDrawings';
 import { PICTURE_FACES, textWidth, writable } from '../pictureFont';
 import type { EmailStage } from './types';
 
@@ -25,7 +26,7 @@ export interface JourneyMap {
 }
 
 /** The card's two colours: its ink and its surface, as `#rrggbb`. */
-export interface Tint { tone: string; surface: string }
+export type { Tint };
 
 /**
  * A parcel's journey as the app's card draws it once the parcel is delivered,

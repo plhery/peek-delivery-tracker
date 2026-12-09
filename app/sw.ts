@@ -5,6 +5,7 @@ import { namesOnly } from '../src/lib/builtFiles';
 import { pageServerDown } from '../src/lib/maintenance';
 import { isShareDraftId, SHARE_DRAFTS, shareDraftAddress, shareTargetAddress, type ShareFailure } from '../src/lib/shareTarget';
 import { WORKER_WITHOUT_DOCUMENTS } from '../src/lib/site';
+import { listenForWidgets, type WidgetWorkerScope } from '../src/lib/widgetBoardWorker';
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -17,6 +18,8 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 importScripts('/push-sw.js');
+// Peek's widget on Windows 11's Widgets Board.
+listenForWidgets(self as WidgetWorkerScope);
 
 const SHARE_TARGET_CACHE = 'sdt-private-share-target-v1';
 const SHARE_TARGET_MAX_AGE_MS = 10 * 60 * 1_000;

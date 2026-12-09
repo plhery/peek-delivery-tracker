@@ -293,8 +293,9 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   useEffect(() => {
     if (account === 'checking' || covered || !works) return;
     const shortcut = takeAppShortcut();
-    if (shortcut === 'paste') void paste();
-    else if (shortcut === 'add') field.current?.focus();
+    // A browser that can't read the clipboard leaves the reader to paste into the field.
+    if (shortcut === 'paste' && typeof navigator.clipboard?.readText === 'function') void paste();
+    else if (shortcut) field.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once the door can take it
   }, [account, covered, works]);
 

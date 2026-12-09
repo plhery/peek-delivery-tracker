@@ -18,6 +18,13 @@ export function rememberStoreLaunch(referrer = typeof document === 'undefined' ?
   } catch { /* Storage refused: the app goes uncounted as the Store's. */ }
 }
 
+/** Forgets the Microsoft Store's app, as the browser installs the app itself. */
+export function forgetStoreLaunch(): void {
+  try {
+    localStorage.removeItem(STORE_KEY);
+  } catch { /* Storage refused: nothing was kept. */ }
+}
+
 /** `microsoft` when the page runs as the app the Microsoft Store installed. */
 export function webStore(): 'microsoft' | undefined {
   if (!runsInstalled()) return undefined;

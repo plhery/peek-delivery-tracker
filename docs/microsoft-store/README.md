@@ -2,9 +2,9 @@
 
 Peek's Windows app is the web app in a Microsoft Store package made with
 [PWABuilder](https://www.pwabuilder.com): Edge runs `https://peektracker.com` in its own
-window, with the site's sign-in, notifications, badge, share target and icon menu. The pages
-come from the site, so a deploy reaches the Store's app as it reaches the browser; a new package
-is needed only for a new name, icon or identity.
+window, with the site's sign-in, notifications, badge, share target, icon menu and widget. The
+pages come from the site, so a deploy reaches the Store's app as it reaches the browser; a new
+package is needed only for a new name, icon or identity.
 
 ## Package
 
@@ -13,8 +13,12 @@ is needed only for a new name, icon or identity.
 2. Product management → Product identity gives `Package/Identity/Name` (the package id),
    `Package/Identity/Publisher` (the publisher id, `CN=…`) and
    `Package/Properties/PublisherDisplayName`.
+   Peek's are `plhery.PeekPackageDeliveryTracker`, `CN=ADCFBE62-B20A-4DF5-82B2-F22F2B8C341A` and
+   `plhery`; its Store ID is `9MWQCVHZZBLQ`.
 3. On PWABuilder, enter `https://peektracker.com`, Package for stores → Windows, give those three
-   values and a version higher than the last one sent, and download the zip.
+   values and a version higher than the last one sent, keep Enable Widgets ticked, and download
+   the zip. PWABuilder reads the live manifest for the widget, so package after the deploy that
+   changed it.
 4. Upload its `.msixbundle` and `.classic.appxbundle` to the submission's Packages; the Store
    signs them.
 
@@ -22,10 +26,11 @@ is needed only for a new name, icon or identity.
 
 [`listing/`](listing) has the title, short description, description, product features and
 keywords for each of the app's languages, with Partner Center's limits at the top of
-[`en-US.md`](listing/en-US.md). They are the [Google Play](../google-play/README.md) listing's, for
-what the Windows app does: no label scanner or widget; Windows notifications, the taskbar badge,
-the icon's menu and sharing from other apps instead. `en-US.md` says “package”, `en-GB.md`
-“parcel”. The title is the name reserved in Partner Center, and the package's display name.
+[`en-US.md`](listing/en-US.md). They adapt the [Google Play](../google-play/README.md) listing to
+the Windows app: no label scanner, but Windows notifications, the taskbar badge, the icon's menu,
+sharing from other apps and a widget, and no URL, which the description can't hold. `en-US.md`
+says “package”, `en-GB.md` “parcel”. The title, Peek: Package Delivery Tracker, is the name
+reserved in Partner Center, the same in every language, and the package's display name.
 
 The screenshots, 1920 × 1080, are the demo with its bar hidden, six in each language: the list, a
 parcel's page, the opened map, Peek AI, the passport and the Add sheet.
@@ -36,15 +41,42 @@ parcel's page, the opened map, Peek AI, the passport and the Add sheet.
 - Category Productivity.
 - Privacy policy `https://peektracker.com/privacy.html`, website `https://peektracker.com`,
   support `https://peektracker.com/support.html`.
-- Age ratings: no violence, gambling or purchases; readers share parcels only with friends they
-  invite.
+- Age ratings: no violence, gambling or purchases; friends a reader invites see each other's
+  delivery counts and stamps, never parcels or messages.
 
 ## Once it is listed
 
 Set `MICROSOFT_STORE_ID` to the 12-character Store ID (Product identity) in the app's
-environment ([DEPLOYMENT.md](../DEPLOYMENT.md)). On Windows, a browser without its own install
-prompt then offers the Store's page from the landing's apps and from Settings.
+environment ([DEPLOYMENT.md](../DEPLOYMENT.md)). On Windows, where the browser holds no install
+prompt for the page (Firefox, or Edge and Chrome until they give one), the landing's apps and
+Settings then offer the Store's page.
 
 Edge opens the Store's app with `app-info://platform/microsoft-store` as its first page's
-referrer; the app keeps that, and its events carry `store=microsoft`
+referrer; the app keeps that, and tags its events `store=microsoft`
 ([ANALYTICS.md](../ANALYTICS.md)). Partner Center counts the installs.
+
+## Widget
+
+The manifest's `widgets` entry puts “Parcels” in the Windows 11 widgets board, laid out as the
+iPhone and Mac widget: a card for each parcel while the size holds them (one, two or three), a
+pass in its carrier's colours for each while it holds twice as many, else rows under the app
+list's sections and a line for the others. Each opens its parcel; with none on the way, the
+widget says what the app's list says and a tap opens the add sheet. The board draws
+`public/widgets/parcels.json`, an Adaptive Card template that `npm run widget-template` writes
+([`generate-widget-template.mjs`](../../scripts/generate-widget-template.mjs)), with data the service worker gives it
+([`widgetBoardWorker.ts`](../../src/lib/widgetBoardWorker.ts)). The worker can't read the account,
+so the open app writes the list to Cache Storage, worded for the next week's days
+([`widgetBoardSnapshot.ts`](../../src/lib/widgetBoardSnapshot.ts)), and the worker redraws it
+every hour and whenever the app writes it again. Without an account in that browser, the widget
+shows its description and opens the app.
+The trucks, the carriers' marks, Pip and the cards' surfaces are pictures the server draws at
+`/widgets/pictures/` ([`widgetPictures.ts`](../../src/lib/widgetPictures.ts)), light and dark,
+under names that change with what they draw. The template picks them by the theme the board
+says, else by the app's: a surface then is a tint the board's background shows through. The
+cards draw no route.
+PWABuilder's package declares it where Enable Widgets is ticked, as it is for a manifest with
+`widgets`; an app installed from Edge shows it only on Windows 11 with the Windows App SDK
+runtime.
+
+The picker's pictures, `public/widgets/parcels-picker-<language>.png`, 600 × 608, are the
+medium widget drawn from the template with two sample parcels.

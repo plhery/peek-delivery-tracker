@@ -16,9 +16,10 @@ export function useShown(target: RefObject<Element | null>, part: LandingPart): 
 
 /**
  * Counts `target` as shown with `report`, once per page load under `part`, when half of it has stayed on screen for a
- * second. `shows` tells when the target is drawn, for one that comes and goes.
+ * second. For a target that comes and goes, `shows` is falsy while it isn't drawn and changes whenever another element
+ * takes its place.
  */
-export function useSeen(target: RefObject<Element | null>, part: string, report: () => void, shows = true): void {
+export function useSeen(target: RefObject<Element | null>, part: string, report: () => void, shows: unknown = true): void {
   const reported = useRef(report);
   useEffect(() => { reported.current = report; });
   useEffect(() => {
@@ -33,9 +34,7 @@ export function useSeen(target: RefObject<Element | null>, part: string, report:
       }
       timer ??= setTimeout(() => {
         observer.disconnect();
-        if (shown.has(part)) return;
-        shown.add(part);
-        reported.current();
+        seen(part, reported.current);
       }, SHOWN_AFTER_MS);
     }, { threshold: .5 });
     observer.observe(element);
@@ -44,6 +43,13 @@ export function useSeen(target: RefObject<Element | null>, part: string, report:
       observer.disconnect();
     };
   }, [target, part, shows]);
+}
+
+/** Counts `part` as shown now with `report`, unless it was: a reader can use it before its second on screen is up. */
+export function seen(part: string, report: () => void): void {
+  if (shown.has(part)) return;
+  shown.add(part);
+  report();
 }
 
 /** Counts a part's link as followed (`landing-open`). */

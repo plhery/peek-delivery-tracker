@@ -5904,7 +5904,7 @@
       "type": "timeseries",
       "id": 81,
       "title": "App icon menu: tasks per day",
-      "description": "The installed web app opened from its icon's menu (a right click on Peek in Windows' taskbar or Start menu, a long press on Android, ChromeOS's and Linux's own menus): Add parcel and Paste tracking number, each UTC day, by system. The menu itself counts nothing: the installed web app's readers below stand for those who can see it. From Umami's shortcut-add and shortcut-paste events.",
+      "description": "The installed web app opened from its icon's menu (a right click on Peek in Windows' taskbar or Start menu, a long press on Android, ChromeOS's and Linux's own menus): Add parcel and Paste tracking number, each UTC day, by system. The menu itself counts nothing: the installed web app's readers below on Windows, Linux, ChromeOS and Android stand for those who can see it; Safari's web apps have no menu. From Umami's shortcut-add and shortcut-paste events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -6031,13 +6031,78 @@
       "interval": "1d"
     },
     {
+      "type": "timeseries",
+      "id": 88,
+      "title": "Windows widget: placed, shown and used per day",
+      "description": "Peek's widget on Windows 11's widgets board, each UTC day, by where the app came from (Microsoft Store, the store property; Browser, an app Edge installed). Placed and Removed: the widget added to or taken off the board. Shown: devices that showed it, once per device and day. The service worker notes those three, and the app sends them at its next open, so they fall on the day it opened. Parcel opened and Widget opened: taps on a parcel's card, pass or row, or elsewhere on the widget, each opening the app; Add tapped: the empty widget, which opens the add sheet. From Umami's widget-place, widget-remove, widget-show, widget-open and widget-add events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 273,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_trunc('day', e.created_at) as time,\n  case e.event_name when 'widget-place' then 'Placed' when 'widget-remove' then 'Removed' when 'widget-show' then 'Shown' when 'widget-add' then 'Add tapped'\n    else case sp.string_value when 'parcel' then 'Parcel opened' else 'Widget opened' end end\n  || ' · ' || case st.string_value when 'microsoft' then 'Microsoft Store' else 'Browser' end as metric,\n  count(*) as value\nfrom website_event e\nleft join event_data sp on sp.website_event_id = e.event_id and sp.data_key = 'spot'\nleft join event_data st on st.website_event_id = e.event_id and st.data_key = 'store'\nwhere e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2 and $__timeFilter(e.created_at)\n  and e.event_name in ('widget-place', 'widget-remove', 'widget-show', 'widget-open', 'widget-add')\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "pointSize": 5
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 84,
       "title": "Advanced switches",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 273,
+        "y": 281,
         "w": 24,
         "h": 1
       },
@@ -6054,7 +6119,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 274,
+        "y": 282,
         "w": 12,
         "h": 7
       },

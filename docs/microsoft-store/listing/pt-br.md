@@ -5,15 +5,15 @@ Adapted from Google Play's [pt-br.md](../../google-play/listing/pt-br.md), for W
 ## Title
 
 ```text
-Peek: rastreio de encomendas
+Peek: Package Delivery Tracker
 ```
 
-(28 characters)
+(30 characters)
 
 ## Short description
 
 ```text
-Rastreie encomendas e pedidos de qualquer transportadora num mapa. O Windows avisa quando elas se mexem, e o Peek IA estima o dia da entrega quando a transportadora não dá nenhum. Sem cadastro.
+Rastreie encomendas e pedidos de qualquer transportadora num mapa. O Windows avisa quando eles se mexem, e o Peek IA estima o dia da entrega quando a transportadora não dá nenhum. Sem cadastro.
 ```
 
 (193 characters)
@@ -34,7 +34,7 @@ QUANDO CHEGA DE VERDADE?
 As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
 
 TENHO QUE COLAR CADA CÓDIGO?
-Clique com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um código de rastreamento, ou compartilhe um código ou link de rastreamento com o Peek a partir de outro app. Com uma conta, encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o seu assistente de IA. Os dois recursos estão em beta.
+Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o seu assistente de IA. Os dois recursos estão em beta. Com ou sem conta, compartilhe um código ou link de rastreamento com o Peek a partir de outro app, ou clique com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um código de rastreamento.
 
 RASTREANDO MAIS DE UMA?
 Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu PC, no seu celular e na web. Entre com Google, Apple ou um código enviado por e-mail.
@@ -46,6 +46,7 @@ MAIS DE 5.500 TRANSPORTADORAS
 Correios, Jadlog, Loggi, Total Express, J&T Express, SPX Express, Azul Cargo Express, Mandaê, AliExpress/Cainiao, China Post, YunExpress, DHL, FedEx, UPS e milhares de outras: correios nacionais, empresas de entrega expressa e as transportadoras das grandes lojas online.
 
 TAMBÉM VEM NA CAIXA
+• Um widget do Windows com as encomendas a caminho, a próxima primeiro
 • Com uma conta, um passaporte de entregas para comparar com os amigos
 • Temas claro e escuro, em onze idiomas
 
@@ -55,7 +56,7 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas, então ne
 O Peek é independente das transportadoras que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
 ```
 
-(2577 characters)
+(2671 characters)
 
 ## Product features
 
@@ -66,6 +67,7 @@ A viagem de cada encomenda no mapa, com cada movimentação
 O Peek IA estima o dia da entrega quando a transportadora não dá nenhum
 Notificações do Windows quando uma encomenda se mexe, e um indicador no ícone da barra de tarefas
 Botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um código de rastreamento
+Um widget do Windows com as encomendas a caminho, a próxima primeiro
 Compartilhe códigos e links de rastreamento com o Peek a partir de outros apps
 Compartilhe a página de uma encomenda com um link, ou embrulhe para presente
 Com uma conta, encaminhe e-mails de envio para o Peek e tenha a mesma lista no PC, no celular e na web
@@ -73,7 +75,7 @@ Temas claro e escuro, em onze idiomas
 Sem cadastro, sem anúncios, sem venda de dados e de código aberto
 ```
 
-(11 features, longest 105 characters)
+(12 features, longest 105 characters)
 
 ## Keywords
 

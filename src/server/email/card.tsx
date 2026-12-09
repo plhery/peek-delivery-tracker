@@ -2,9 +2,7 @@ import 'server-only';
 
 import { ImageResponse } from 'next/og';
 import type { CSSProperties } from 'react';
-import { CARRIER_PALETTES, CARRIER_TRUCK, carrierBrand, carrierBrandFamily, carrierDecal, mix, type CarrierPalette, type TruckDecalShape } from '../../brand';
-import { CARRIER_LIVERIES } from '../liveries';
-import { PARCEL, flapPoints } from '../../components/Icon';
+import { CARRIER_PALETTES, CARRIER_TRUCK, carrierBrand, mix } from '../../brand';
 import { PIP_FRAME } from '../../components/map/pipGeometry';
 import type { Rect } from '../../components/map/layout';
 import { formatKm, type DistanceUnit, type Route } from '../../components/map/route';
@@ -13,6 +11,7 @@ import type { Translate } from '../../lib/messages';
 import { formatJourneyDuration } from '../../lib/passport';
 import { CORE_STAGES, stageMeta } from '../../lib/stages';
 import type { ParcelWithEvents } from '../../types';
+import { pipSvg, truckSvg, wordmark } from '../carrierDrawings';
 import { GEIST, PICTURE_FACES, PICTURE_FONTS, textWidth, writable } from '../pictureFont';
 import { journeyMap, LABEL_SIZE, type Tint } from './cardMap';
 import type { EmailStage } from './types';
@@ -42,8 +41,6 @@ const BESIDE = { pip: 96, gap: 12 };
 const INK = '#20251e';
 /** A card whose carrier is not known, as the app paints it. */
 const NEUTRAL: Tint = { tone: '#657060', surface: '#eceee7' };
-/** The wordmarks the app sets by hand, by brand family. */
-const WORDMARKS: Record<string, string> = { dhl: 'DHL', gls: 'GLS', ups: 'UPS' };
 
 /** CSS pixels of the card as pixels of the picture. */
 const u = (value: number) => value * SCALE;
@@ -54,28 +51,6 @@ const heavy = (width: number, color: string) => ({ WebkitTextStroke: `${u(width)
 function Drawing({ svg, width, height, style }: { svg: string; width: number; height: number; style?: CSSProperties }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`} width={u(width)} height={u(height)} alt="" style={style} />;
-}
-
-/** The carrier's truck in its own livery, with every paint resolved: a picture has no style sheet. */
-function truckSvg(carrier: CarrierInfo, palette: CarrierPalette): string {
-  const { viewBox, strokeWidth, body, cab, windshield, wheels } = CARRIER_TRUCK;
-  const paint = (value: string) => value.startsWith('#') ? value : palette[value as keyof CarrierPalette];
-  const decal = (shape: TruckDecalShape) => shape.type === 'circle' ? `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" fill="${paint(shape.fill)}"/>`
-    : shape.type === 'polygon' ? `<path d="${shape.d}" fill="${paint(shape.fill)}"/>`
-      : `<path d="${shape.d}" stroke="${paint(shape.stroke)}" stroke-width="${shape.strokeWidth}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBox.width} ${viewBox.height}" fill="none" stroke-linecap="round" stroke-linejoin="round">`
-    + `<rect x="${body.x}" y="${body.y}" width="${body.width}" height="${body.height}" rx="${body.rx}" fill="${paint(body.fill)}" stroke="${paint(body.stroke)}" stroke-width="${strokeWidth}"/>`
-    + `<path d="${cab.d}" fill="${paint(cab.fill)}" stroke="${paint(cab.stroke)}" stroke-width="${strokeWidth}"/>`
-    + `<path d="${windshield.d}" fill="${paint(windshield.fill)}"/>`
-    + CARRIER_LIVERIES[carrierDecal(carrier.id)].map(decal).join('')
-    + wheels.centers.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${wheels.tire.r}" fill="${paint(wheels.tire.fill)}"/><circle cx="${x}" cy="${y}" r="${wheels.hub.r}" fill="${paint(wheels.hub.fill)}"/>`).join('')
-    + '</svg>';
-}
-
-/** The carrier's name as its mark writes it, when the picture's face can. */
-function wordmark(carrier: CarrierInfo): { family: string; name: string | null } {
-  const family = carrierBrandFamily(carrier.id);
-  return { family, name: writable(WORDMARKS[family] ?? carrier.name, ...PICTURE_FACES) };
 }
 
 /** The carrier's mark: its truck, and its name in its own colour. */
@@ -96,45 +71,6 @@ function secondMarkBox(carrier: CarrierInfo): Rect {
   const { family, name } = wordmark(carrier);
   const words = name ? 7 + textWidth(family === 'gls' ? `${name}.` : name, 12, ...PICTURE_FACES) : 0;
   return { x: 20, y: TOP.inset + TOP.height + MARK_GAP, width: 27 + words + 2, height: TOP.height };
-}
-
-/**
- * Pip as he stands on the parcel's map in the app: his box open once it is
- * delivered, shut and looking up while it waits at its pickup point. The kraft
- * parcel's geometry in the card's ink mixed toward its surface.
- */
-function pipSvg({ tone, surface }: Tint, open: boolean): string {
-  const toward = (amount: number) => mix(surface, tone, amount);
-  const deep = mix(tone, '#000000', .18);
-  const paper = mix(surface, '#ffffff', .62);
-  const blush = mix(toward(.56), '#f0707e', .55);
-  const flap = (name: keyof typeof PARCEL.flaps, fill: string) => `<polygon points="${flapPoints(PARCEL.flaps[name], open)}" fill="${fill}" stroke="${tone}" stroke-opacity=".24" stroke-width=".7"/>`;
-  const glints = [tone, toward(.72), tone, toward(.86), toward(.72), tone];
-  // Happy, or his two eyes raised toward the dot above him and his mouth a line.
-  const face = open
-    ? `<path d="M14.25 37.5Q26.25 21 38.25 37.5M57.75 37.5Q69.75 21 81.75 37.5" stroke="${deep}" stroke-width="4.5" stroke-linecap="round"/>`
-      + [25.25, 68.75].map((x) => `<ellipse cx="${x}" cy="55.5" rx="9.75" ry="4.8" fill="${blush}" opacity=".55"/>`).join('')
-      + `<path d="M33.75 53.25Q48 78 62.25 53.25Z" fill="${deep}" stroke="${deep}" stroke-width="2.7" stroke-linejoin="round"/>`
-      + `<path d="M41.1 66Q48 61.5 54.9 66Q48 71.4 41.1 66Z" fill="${blush}"/>`
-    : [26.25, 69.75].map((x) => `<ellipse cx="${x}" cy="33" rx="15" ry="17.25" fill="${paper}"/>`
-      + `<circle cx="${x - 2.52}" cy="27.54" r="8.1" fill="${deep}"/><circle cx="${x - 5.22}" cy="24.54" r="2.4" fill="${paper}"/>`).join('')
-      + `<path d="M41.25 59.25H54.75" stroke="${deep}" stroke-width="3.6" stroke-linecap="round"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PIP_FRAME.width} ${PIP_FRAME.height}" fill="none">`
-    + `<ellipse cx="150" cy="286" rx="84" ry="10" fill="${deep}" opacity=".14"/>`
-    + `<path d="${PARCEL.inside}" fill="${deep}"/>`
-    // Shut, two of the flaps are folded under the other two.
-    + (open ? flap('backLeft', toward(.62)) : '') + flap('backRight', toward(.4))
-    + `<path d="${PARCEL.left}" fill="${toward(.56)}"/><path d="${PARCEL.right}" fill="${toward(.84)}"/>`
-    + `<path d="${PARCEL.left}" fill="${paper}" opacity=".07"/>`
-    + `<path d="${PARCEL.hairlines}" stroke="${tone}" stroke-opacity=".25" stroke-width=".8"/>`
-    + `<path d="${PARCEL.edges}" stroke="${paper}" stroke-width="1" opacity=".4"/>`
-    // The face is on the side, under the front flaps: open, the left one is a brim over his eyes.
-    + `<g transform="${PARCEL.facePlane}">${face}</g>`
-    + (open ? flap('frontRight', toward(.5)) : '') + flap('frontLeft', toward(.36))
-    + (open
-      ? PARCEL.glints.map(({ x, y, size }, index) => `<path d="${PARCEL.glint}" transform="translate(${x} ${y}) scale(${size / 2})" fill="${glints[index]}"/>`).join('')
-      : `<path d="${PARCEL.tape}" fill="${toward(.2)}"/><path d="${PARCEL.seam}" stroke="${toward(.7)}" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 3"/>`)
-    + '</svg>';
 }
 
 /** What the app's map tells of a finished journey: how far, through how many countries, in how long. */

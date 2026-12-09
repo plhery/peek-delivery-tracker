@@ -26,7 +26,17 @@ describe('a notification opened in the browser', () => {
     expect(window.history.state).toEqual({ kept: true });
   });
 
-  it.each(['push-test', 'delivery', 'push-', ''])('drops a mark of no kind it knows (%j) without counting', (mark) => {
+  it.each([
+    ['/?parcel=package-1&opened=widget-parcel', 'parcel', '/?parcel=package-1'],
+    ['/?opened=widget-home', 'home', '/'],
+  ])('counts a tap on the Widgets Board widget (%s) as the widget’s', (address, spot, left) => {
+    window.history.replaceState(null, '', address);
+    countNotificationOpen();
+    expect(trackAction.mock.calls).toEqual([['widget-open', undefined, spot]]);
+    expect(`${window.location.pathname}${window.location.search}`).toBe(left);
+  });
+
+  it.each(['push-test', 'delivery', 'push-', '', 'widget-'])('drops a mark of no kind it knows (%j) without counting', (mark) => {
     window.history.replaceState(null, '', `/?parcel=package-1&opened=${mark}`);
     countNotificationOpen();
     expect(trackAction).not.toHaveBeenCalled();

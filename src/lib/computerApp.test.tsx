@@ -12,10 +12,14 @@ const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, l
 const STORE = '9NPEEKSTORE1';
 
 let lib: { prompt: typeof import('./installPrompt'); app: typeof import('./computerApp') };
+/** What lets go of the browser's events, for each page load that held them: an earlier load's listeners go with it. */
+const releases: Array<() => void> = [];
+const hold = () => { releases.push(lib.prompt.holdInstallPrompt()); };
 
 /** A fresh page load in a browser that says it runs on `userAgent`, in a tab or as the installed app. */
-async function load(userAgent: string, { standalone = false } = {}) {
+async function load(userAgent: string, { standalone = false, platform = undefined as string | undefined } = {}) {
   vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+  Object.defineProperty(navigator, 'userAgentData', { configurable: true, value: platform ? { platform } : undefined });
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: standalone && query === '(display-mode: standalone)' }));
   vi.resetModules();
   lib = { prompt: await import('./installPrompt'), app: await import('./computerApp') };
@@ -30,7 +34,12 @@ const offer = (microsoftStore?: string) => renderHook(() => lib.app.useComputerA
 const events = () => mocks.track.mock.calls.map(([name, outcome, spot]) => [name, outcome, spot]);
 
 beforeEach(() => { mocks.track.mockReset(); });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+afterEach(() => {
+  for (const release of releases.splice(0)) release();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
 
 describe('the offer to install Peek on a computer', () => {
   it('installs it on Windows with the browser’s prompt, counted, and then offers it no more', async () => {
@@ -46,7 +55,7 @@ describe('the offer to install Peek on a computer', () => {
     expect(events()).toEqual([['computer-app-install', 'started', 'landing'], ['computer-app-install', 'accepted', 'landing']]);
     expect(result.current).toBeNull();
     await load(WINDOWS);
-    lib.prompt.holdInstallPrompt();
+    hold();
     expect(offer(STORE).result.current).toBeNull();
   });
 
@@ -77,18 +86,22 @@ describe('the offer to install Peek on a computer', () => {
       act(() => lib.prompt.holdPromptForTest(browserPrompt('accepted')));
       expect(offer(STORE).result.current).toBeNull();
     }
+    // An Android tablet asking for desktop pages names Linux, but not as its platform.
+    await load(LINUX, { platform: 'Android' });
+    act(() => lib.prompt.holdPromptForTest(browserPrompt('accepted')));
+    expect(offer(STORE).result.current).toBeNull();
     await load(CHROMEOS, { standalone: true });
     act(() => lib.prompt.holdPromptForTest(browserPrompt('accepted')));
     expect(offer(STORE).result.current).toBeNull();
     localStorage.setItem('peek.appInstalled', '1');
     await load(WINDOWS);
-    lib.prompt.holdInstallPrompt();
+    hold();
     expect(offer(STORE).result.current).toBeNull();
   });
 
   it('holds the browser’s prompt from the start, and lets it go once the app is installed', async () => {
     await load(CHROMEOS);
-    lib.prompt.holdInstallPrompt();
+    hold();
     const { result } = offer();
     const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), browserPrompt('accepted'));
     act(() => { window.dispatchEvent(event); });
@@ -97,5 +110,17 @@ describe('the offer to install Peek on a computer', () => {
     act(() => { window.dispatchEvent(new Event('appinstalled')); });
     expect(result.current).toBeNull();
     expect(localStorage.getItem('peek.appInstalled')).toBe('1');
+  });
+
+  it('offers it no more once another tab installed it, and forgets the Store once the browser installs it', async () => {
+    localStorage.setItem('peek.installedFrom', 'microsoft');
+    await load(WINDOWS);
+    hold();
+    const { result } = offer(STORE);
+    expect(result.current).toMatchObject({ kind: 'store' });
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'peek.appInstalled', newValue: '1' })); });
+    expect(result.current).toBeNull();
+    act(() => { window.dispatchEvent(new Event('appinstalled')); });
+    expect(localStorage.getItem('peek.installedFrom')).toBeNull();
   });
 });

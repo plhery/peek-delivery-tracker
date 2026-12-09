@@ -8,8 +8,8 @@ https://learn.microsoft.com/windows/apps/publish/publish-your-app/pwa/add-and-ed
 - What's new in this version: up to 1,500 characters, left blank on the first submission.
 https://learn.microsoft.com/windows/apps/publish/publish-your-app/pwa/add-additional-information
 - Keywords (formerly search terms): up to 7, at most 40 characters each and 21 words in all; not shown.
-https://learn.microsoft.com/windows/apps/publish/store-policies (10.1)
-- Keywords are relevant, name no prices and no other company's product. The product name carries no marketing text.
+https://learn.microsoft.com/windows/apps/publish/store-policies (10.1.1, 10.1.3)
+- Keywords are relevant, name no prices and no other company's product. The title is a name reserved in Partner Center, unique, with no marketing or descriptive text or extra keywords; certification can question descriptive words after the name.
 -->
 
 # English (United States) (en-US)
@@ -48,7 +48,7 @@ WHEN WILL IT REALLY ARRIVE?
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
 
 DO I HAVE TO PASTE EVERY NUMBER?
-Right-click Peek on the taskbar to add a package or paste a tracking number, or share a number or a tracking link to Peek from another app. With an account, forward the shipping email to your Peek address and Peek adds the package, or leave it to your AI assistant. Both are in beta.
+Not with an account: forward the shipping email to your Peek address and Peek adds the package, or leave it to your AI assistant. Both are in beta. Account or not, share a number or a tracking link to Peek from another app, or right-click Peek on the taskbar to add a package or paste a tracking number.
 
 TRACKING MORE THAN ONE?
 Your packages and orders share one list, the next to arrive on top, riding on its map. With an account, the same list is on your PC, on your phone, and on the web. Sign in with Google, Apple, or a code sent by email.
@@ -60,6 +60,7 @@ Share the package’s page with a link. They need no app and no account. Wrap it
 USPS, UPS, FedEx, DHL, Canada Post, Royal Mail, Evri, DPD, GLS, An Post, Australia Post, La Poste, Swiss Post, PostNL, Correos, Poste Italiane, InPost, China Post, Cainiao, YunExpress, and thousands more: national postal services, couriers, and marketplace shippers, for domestic and international shipments.
 
 ALSO IN THE BOX
+• A Windows widget with the packages on their way, the next one first
 • With an account, a passport of deliveries to compare with friends
 • Light and dark themes, in eleven languages
 
@@ -69,25 +70,26 @@ No ads, and no data sold. Peek draws its own maps, so no map service sees where 
 Peek is independent of the carriers it reads and the assistants it works with. Their names belong to their owners.
 ```
 
-(2308 characters)
+(2398 characters)
 
 ## Product features
 
 ```text
 Track packages and orders from 5,500+ carriers
-Paste a tracking number, a carrier link or a whole shipping email
+Paste a tracking number, a carrier link, or a whole shipping email
 Each package’s journey on a map, with every scan
 Peek AI estimates the arrival day when the carrier gives none
 Windows notifications when a package moves, and a badge on the taskbar icon
 Right-click Peek on the taskbar to add a package or paste a tracking number
+A Windows widget with the packages on their way, the next one first
 Share a tracking number or link to Peek from another app
 Share a package’s page with a link, or wrap it as a gift
-With an account, forward shipping emails to Peek and keep one list on your PC, phone and the web
+With an account, forward shipping emails to Peek and keep one list on your PC, phone, and the web
 Light and dark themes, in eleven languages
 No account needed, no ads, no data sold, and open source
 ```
 
-(11 features, longest 96 characters)
+(12 features, longest 97 characters)
 
 ## Keywords
 

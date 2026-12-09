@@ -5,10 +5,10 @@ Adapted from Google Play's [es.md](../../google-play/listing/es.md), for Windows
 ## Title
 
 ```text
-Peek: seguimiento de paquetes
+Peek: Package Delivery Tracker
 ```
 
-(29 characters)
+(30 characters)
 
 ## Short description
 
@@ -34,7 +34,7 @@ Sí, con cuenta o sin ella: te avisa una notificación de Windows, y un distinti
 Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 8 de cada 10 veces, o no dice nada.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
-Haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento, o comparte un número o un enlace de seguimiento con Peek desde otra app. Con una cuenta, reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga tu asistente de IA. Las dos opciones están en beta.
+Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga tu asistente de IA. Las dos opciones están en beta. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.
 
 ¿SIGUES MÁS DE UNO?
 Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu PC, en tu móvil y en la web. Inicia sesión con Google, Apple o un código que te llega por correo.
@@ -46,6 +46,7 @@ MÁS DE 5500 TRANSPORTISTAS
 Correos, Correos Express, SEUR, MRW, NACEX, CTT Express, GLS, DHL, UPS, FedEx, InPost, DPD, TIPSA, Mondial Relay, Cainiao, China Post, YunExpress y miles más: correos de cada país, empresas de mensajería y transportistas de las grandes tiendas online.
 
 TAMBIÉN VIENE EN LA CAJA
+• Un widget de Windows con los paquetes en camino, el próximo primero
 • Con una cuenta, un pasaporte de entregas para comparar con tus amigos
 • Modo claro y modo oscuro, en once idiomas
 
@@ -55,7 +56,7 @@ Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio d
 Peek es independiente de los transportistas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2490 characters)
+(2587 characters)
 
 ## Product features
 
@@ -66,6 +67,7 @@ El viaje de cada paquete en el mapa, con cada escaneo
 Peek IA estima el día de llegada cuando el transportista no da ninguno
 Notificaciones de Windows cuando un paquete se mueve, y un distintivo en el icono de la barra de tareas
 Clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento
+Un widget de Windows con los paquetes en camino, el próximo primero
 Comparte un número o un enlace de seguimiento con Peek desde otra app
 Comparte la página de un paquete con un enlace, o envuélvelo como regalo
 Con una cuenta, reenvía tus correos de envío a Peek y ten la misma lista en tu PC, tu móvil y la web
@@ -73,7 +75,7 @@ Modo claro y modo oscuro, en once idiomas
 Sin cuenta, sin anuncios, sin venta de datos y de código abierto
 ```
 
-(11 features, longest 103 characters)
+(12 features, longest 103 characters)
 
 ## Keywords
 

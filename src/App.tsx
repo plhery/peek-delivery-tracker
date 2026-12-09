@@ -59,6 +59,7 @@ import {
 import { takePendingAdd } from './peek/pendingAdd';
 import type { AppShortcut } from './lib/appShortcut';
 import { takeAppShortcut } from './lib/appShortcutLaunch';
+import { useWidgetBoard } from './lib/widgetBoardPage';
 import { currentStage, isDelivered } from './lib/stages';
 import { loadNotificationPreferences, saveShownUnits, useNotificationPreferences } from './store/notificationPreferences';
 import { useParcels } from './store/ParcelsContext';
@@ -173,6 +174,8 @@ export default function App({
   // account's passport counts once its list was read without an error, not while a first read that failed shows none.
   const passportLoaded = !loading && !error && (mode !== 'api' || readAt !== null);
   const passportNews = usePassportNews(parcels, mode === 'api' && apiAuth ? apiAuth.userId : 'guest', !passportLoaded);
+  // The Widgets Board's widget lists the account's parcels as the server last gave them; the demo's never reach it.
+  useWidgetBoard(mode === 'api' && passportLoaded ? parcels : null);
   // What was shared to the installed app, handed to the add sheet it opens.
   const [shared, setShared] = useState<SharedParcel | null>(null);
   const [adding, setAdding] = useState(false);

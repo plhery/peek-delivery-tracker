@@ -1,5 +1,5 @@
 import { onIPhoneOrIPad } from './appStore';
-import { rememberStoreLaunch } from './webStore';
+import { forgetStoreLaunch, rememberStoreLaunch } from './webStore';
 
 /**
  * Chrome's and Edge's offer to install the web app (`beforeinstallprompt`), held from the moment the page starts
@@ -24,9 +24,15 @@ function changed() {
   for (const listener of listeners) listener();
 }
 
-/** Windows, Linux or ChromeOS, or null: a Mac, which has the Mac app, an iPhone, an iPad, an Android phone or tablet. */
-export function computerSystem(userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent): 'windows' | 'linux' | null {
-  if (!userAgent || onIPhoneOrIPad() || /Android|Macintosh|Mac OS X/.test(userAgent)) return null;
+/**
+ * Windows, Linux or ChromeOS, or null: a Mac, which has the Mac app, an iPhone, an iPad, an Android phone or tablet. An
+ * Android tablet that asks for desktop pages names Linux in its user agent, and Android as its platform.
+ */
+export function computerSystem(
+  userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent,
+  platform = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform,
+): 'windows' | 'linux' | null {
+  if (!userAgent || platform === 'Android' || onIPhoneOrIPad() || /Android|Macintosh|Mac OS X/.test(userAgent)) return null;
   if (/Windows NT/.test(userAgent)) return 'windows';
   return /Linux|CrOS/.test(userAgent) ? 'linux' : null;
 }
@@ -40,12 +46,15 @@ function markInstalled() {
 
 /**
  * Holds the browser's install prompt, on a computer without an app of its own, and notes when Edge opened Peek as the
- * Microsoft Store's app. Called once, before the app renders.
+ * Microsoft Store's app. Called once, before the app renders; what it returns lets go of the browser's events.
  */
-export function holdInstallPrompt(): void {
-  if (typeof window === 'undefined') return;
+export function holdInstallPrompt(): () => void {
+  const listening = new AbortController();
+  const release = () => listening.abort();
+  if (typeof window === 'undefined') return release;
   rememberStoreLaunch();
-  if (!computerSystem()) return;
+  if (!computerSystem()) return release;
+  const { signal } = listening;
   try {
     installed = localStorage.getItem(INSTALLED_KEY) === '1';
   } catch { /* Storage refused: nothing kept. */ }
@@ -57,12 +66,22 @@ export function holdInstallPrompt(): void {
     installed = false;
     held = event as InstallPromptEvent;
     changed();
-  });
+  }, { signal });
   window.addEventListener('appinstalled', () => {
     held = null;
     markInstalled();
+    // Installed by the browser itself: the app is no longer the Microsoft Store's, if it once was.
+    forgetStoreLaunch();
     changed();
-  });
+  }, { signal });
+  // Installed from another tab: this one offers it no more either.
+  window.addEventListener('storage', (event) => {
+    if (event.key !== INSTALLED_KEY || event.newValue !== '1') return;
+    held = null;
+    installed = true;
+    changed();
+  }, { signal });
+  return release;
 }
 
 /** The held prompt, taken: a prompt shows once, and the next one comes with the next page. */

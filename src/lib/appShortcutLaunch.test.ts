@@ -24,4 +24,11 @@ describe('a task of the installed app’s icon menu', () => {
     expect(takeAppShortcut()).toBe('add');
     expect(mocks.track.mock.calls).toEqual([['shortcut-add']]);
   });
+
+  it('counts the Widgets Board widget’s button as the widget’s, not the icon menu’s', () => {
+    history.replaceState(null, '', '/?shortcut=add&via=widget');
+    expect(takeAppShortcut()).toBe('add');
+    expect(location.search).toBe('');
+    expect(mocks.track.mock.calls).toEqual([['widget-add']]);
+  });
 });

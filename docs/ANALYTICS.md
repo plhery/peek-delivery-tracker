@@ -162,6 +162,11 @@ are virtual names, never real URLs.
   click on its icon in Windows' taskbar or Start menu, a long press on Android) count
   `shortcut-add` and `shortcut-paste` as they open the app. The menu itself counts nothing, so
   the installed app's readers (`platform=pwa`) stand for those who see it.
+- **Widget** (web, Windows 11's widgets board): the service worker notes the widget placed
+  (`widget-place`) and removed (`widget-remove`), and each day the board showed it
+  (`widget-show`, once a day); the app sends those at its next open. A tap opens the app and
+  counts `widget-open`, `spot` `parcel` for a parcel's card, pass or row or `home` for the rest
+  of the widget; a tap on the empty widget opens the add sheet and counts `widget-add`.
 - **Settings**: language, appearance, notifications and the app row beside them (`notifications-app-get`),
   widgets, export, account deletion, app opens.
 - **Delivery email**: switched on or off in Settings, the one-time offer accepted or
@@ -246,8 +251,8 @@ postcodes, invitation codes, error messages, search
 terms, or any query string but the campaign below. A parcel page is the `parcel-link` screen, whatever its address; the sample parcel's is in `demo` mode. Umami still
 sees the IP, user agent, basic device data and language.
 
-On the web, every event carries the app's language (`locale`) when the page declares one, the
-app the Microsoft Store installed its `store`, the
+On the web, every event carries the app's language (`locale`) when the page declares one, events in
+the app the Microsoft Store installed their `store`, the
 Android test's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
 `door-verification` or `door-verification-shown` its `reason`, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts

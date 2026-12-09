@@ -5,10 +5,10 @@ Adapted from Google Play's [pl.md](../../google-play/listing/pl.md), for Windows
 ## Title
 
 ```text
-Peek: śledzenie przesyłek
+Peek: Package Delivery Tracker
 ```
 
-(25 characters)
+(30 characters)
 
 ## Short description
 
@@ -34,7 +34,7 @@ KIEDY NAPRAWDĘ DOTRZE?
 Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 8 razy na 10 albo nic nie mówi.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
-Kliknij prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę albo wkleić numer śledzenia, albo udostępnij Peekowi numer lub link śledzenia z innej aplikacji. Z kontem przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to swojemu asystentowi AI. Obie funkcje są w wersji beta.
+Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to swojemu asystentowi AI. Obie funkcje są w wersji beta. Z kontem i bez możesz udostępnić Peekowi numer lub link śledzenia z innej aplikacji albo kliknąć prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę lub wkleić numer śledzenia.
 
 ŚLEDZISZ WIĘCEJ NIŻ JEDNĄ?
 Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na komputerze, na telefonie i w przeglądarce. Zaloguj się przez Google, Apple albo kodem wysłanym e-mailem.
@@ -46,6 +46,7 @@ PONAD 5500 PRZEWOŹNIKÓW
 InPost, Poczta Polska, DPD, DHL, GLS, UPS, FedEx, Packeta, Nova Poshta, Cainiao, China Post, YunExpress i tysiące innych: poczty narodowe, firmy kurierskie i przewoźnicy dużych platform zakupowych.
 
 W PACZCE ZNAJDZIESZ TEŻ
+• Widżet Windows z przesyłkami w drodze, najbliższą na początku
 • Z kontem: paszport dostaw do porównywania ze znajomymi
 • Jasny i ciemny motyw oraz jedenaście języków
 
@@ -55,7 +56,7 @@ Bez reklam i bez sprzedawania danych. Peek sam rysuje swoje mapy: żaden serwis 
 Peek jest niezależny od przewoźników, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
 ```
 
-(2420 characters)
+(2518 characters)
 
 ## Product features
 
@@ -66,6 +67,7 @@ Podróż każdej paczki na mapie, z każdym skanem
 Peek AI szacuje dzień doręczenia, gdy przewoźnik go nie podaje
 Powiadomienia Windows, gdy paczka ruszy, i znaczek na ikonie na pasku zadań
 Prawy przycisk myszy na ikonie Peeka na pasku zadań: dodaj przesyłkę albo wklej numer śledzenia
+Widżet Windows z przesyłkami w drodze, najbliższą na początku
 Udostępniaj Peekowi numery i linki śledzenia z innych aplikacji
 Udostępnij stronę paczki linkiem albo zapakuj ją na prezent
 Z kontem przekazuj e-maile o wysyłce do Peeka i miej tę samą listę na komputerze, telefonie i w przeglądarce
@@ -73,7 +75,7 @@ Jasny i ciemny motyw, jedenaście języków
 Bez konta, bez reklam, bez sprzedawania danych, z otwartym kodem
 ```
 
-(11 features, longest 108 characters)
+(12 features, longest 108 characters)
 
 ## Keywords
 

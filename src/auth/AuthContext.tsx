@@ -16,6 +16,7 @@ import { abortable } from '../lib/apiClient';
 import { whenIdle } from '../lib/idle';
 import { rememberRequestedParcel } from '../lib/requestedParcel';
 import { browserStorage, clearApiCache } from '../store/apiRepo';
+import { clearWidgetBoard } from '../lib/widgetBoardCache';
 import { holdsSignIn } from './savedSignIn';
 import { SessionStorage, sessionStorageKey } from './sessionStorage';
 import type { OidcConfig } from './authConfig';
@@ -177,7 +178,10 @@ export function AuthProvider({
     const userId = next.user?.id ?? null;
     if (identity.current.userId !== userId || identity.current.controller.signal.aborted) {
       identity.current.controller.abort();
-      if (identity.current.userId) clearApiCache(browserStorage(), identity.current.userId);
+      if (identity.current.userId) {
+        clearApiCache(browserStorage(), identity.current.userId);
+        clearWidgetBoard();
+      }
       identity.current = { userId, controller: new AbortController() };
     }
     setState({ ...next, signal: identity.current.controller.signal });

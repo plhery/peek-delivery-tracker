@@ -158,7 +158,8 @@ export function AddParcelSheet({
   useEffect(() => {
     if (!pasting.current) return;
     pasting.current = false;
-    void pasteTrackingInput();
+    // A browser that can't read the clipboard leaves the reader to paste into the field.
+    if (typeof navigator.clipboard?.readText === 'function') void pasteTrackingInput();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as the sheet opens
   }, []);
 

@@ -11,7 +11,7 @@ import { useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
-import { useSeen, useShown } from './counts';
+import { seen, useSeen, useShown } from './counts';
 import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
 import { RatingLine } from './Reviews';
@@ -56,7 +56,9 @@ export function More({ onSignIn, landed }: {
   // Windows, Linux and ChromeOS have no app of their own: their browser installs the web app, or Windows' Store does.
   const computer = useComputerApp(site.microsoftStore);
   const computerButton = useRef<HTMLElement>(null);
-  useSeen(computerButton, 'computer-app', () => trackAction('computer-app-view', undefined, 'landing'), Boolean(computer));
+  const computerShown = () => trackAction('computer-app-view', undefined, 'landing');
+  // The button turns from the Store's link into the browser's prompt once the browser offers one.
+  useSeen(computerButton, 'computer-app', computerShown, computer?.kind);
   // Someone signed in already has what the section offers: it leads to their deliveries.
   const mine = account === 'signed-in' && openDeliveries;
   const phone = useRef<HTMLDivElement>(null);
@@ -129,8 +131,8 @@ export function More({ onSignIn, landed }: {
               {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
               {android && <a className="button" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
               {computer && (computer.kind === 'prompt'
-                ? <button ref={(element) => { computerButton.current = element; }} type="button" className="button" onClick={() => void computer.install('landing')}><PlatformLogo name="computer" />{t(computer.system === 'windows' ? 'landing.more.windows' : 'landing.more.desktop')}</button>
-                : <a ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer" onClick={() => trackAction('computer-app-store', undefined, 'landing')}><PlatformLogo name="computer" />{t('landing.more.windows')}</a>)}
+                ? <button ref={(element) => { computerButton.current = element; }} type="button" className="button" onClick={() => { seen('computer-app', computerShown); void computer.install('landing'); }}><PlatformLogo name="computer" />{t(computer.system === 'windows' ? 'landing.more.windows' : 'landing.more.desktop')}</button>
+                : <a ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer" onClick={() => { seen('computer-app', computerShown); trackAction('computer-app-store', undefined, 'landing'); }}><PlatformLogo name="computer" />{t('landing.more.windows')}</a>)}
             </div>
             <RatingLine campaign="web-more-rating" part="more-rating" />
           </div>

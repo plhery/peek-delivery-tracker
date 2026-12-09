@@ -842,6 +842,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^GM(?=\\d)(?=[0-9A-Z]*[A-Z])[0-9A-Z]{10,37}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^[0-9]{16,17}$",
         "confidence": "low"
       },
@@ -886,7 +890,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "ups",
       "recognitionRank": 671,
-      "recognitionPattern": "^9261\\d{22}$"
+      "recognitionPattern": "^(?:9261\\d{22}|80\\d{16})$"
     },
     "trackingUrlTemplate": "https://www.ups.com/track?tracknum={trackingNumber}",
     "linkRules": [
@@ -914,6 +918,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^9261\\d{22}$",
         "confidence": "low",
         "checksum": "usps"
+      },
+      {
+        "pattern": "^80\\d{16}$",
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "aliases": [

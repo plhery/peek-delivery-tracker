@@ -78540,9 +78540,16 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "ups",
       "bpost",
       "ecoscooting",
       "gls-es"
+    ],
+    "preferred": [
+      "ups"
+    ],
+    "asked": [
+      "ups"
     ]
   },
   {
@@ -105552,6 +105559,17 @@
   },
   {
     "input": "GM99999999999999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce"
+    ],
+    "asked": [
+      "dhl-ecommerce"
+    ]
+  },
+  {
+    "input": "GM999A99BF999A99B9999F",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

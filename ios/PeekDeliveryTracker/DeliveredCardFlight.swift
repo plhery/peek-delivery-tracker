@@ -52,6 +52,9 @@ extension View {
     private var pip: (id: UUID, frame: CGRect)?
     #if os(iOS)
     weak var scrollView: UIScrollView?
+    /// The view the list's space is drawn in (`DeliveryScrollProbe`). It stands lower in the scroll view than the
+    /// scroll view's top by the room a refresh makes for its words at the largest text sizes.
+    weak var space: UIView?
     #endif
 
     func stand(_ id: UUID, at frame: CGRect) { frames[id] = frame }
@@ -94,16 +97,25 @@ extension View {
 
     func picture(of frame: CGRect) -> PlatformImage? { nil }
     #else
+    /// Where the list's space starts in the scroll view.
+    private var origin: CGPoint {
+        guard let scrollView, let space else { return .zero }
+        return space.convert(CGPoint.zero, to: scrollView)
+    }
+
     /// The part of the list that shows.
     var visible: CGRect? {
-        scrollView.map { CGRect(origin: $0.contentOffset, size: $0.bounds.size) }
+        guard let scrollView else { return nil }
+        let origin = origin
+        return CGRect(x: scrollView.contentOffset.x - origin.x, y: scrollView.contentOffset.y - origin.y,
+                      width: scrollView.bounds.width, height: scrollView.bounds.height)
     }
 
     /// The first card that shows under the bars, to find again in the list laid out anew; none while the
     /// list shows from its head.
     var topmost: UUID? {
         guard let scrollView else { return nil }
-        let top = scrollView.contentOffset.y + scrollView.adjustedContentInset.top
+        let top = scrollView.contentOffset.y + scrollView.adjustedContentInset.top - origin.y
         let showing = frames.filter { $0.value.maxY > top }
         guard showing.count < frames.count else { return nil }
         return showing.min { $0.value.minY < $1.value.minY }?.key
@@ -121,7 +133,8 @@ extension View {
             if shown.contains(mouth) { return mouth }
         }
         let end = CGPoint(x: frame.maxX - 52, y: frame.minY + min(frame.height / 2, 64))
-        return visible.contains(end) ? scrollView.convert(end, to: nil) : nil
+        let origin = origin
+        return visible.contains(end) ? scrollView.convert(CGPoint(x: end.x + origin.x, y: end.y + origin.y), to: nil) : nil
     }
 
     /// A picture of what the list shows in `frame`.
@@ -129,8 +142,10 @@ extension View {
         guard let scrollView, frame.width >= 1, frame.height >= 1 else { return nil }
         let format = UIGraphicsImageRendererFormat.preferred()
         format.opaque = false
+        let origin = origin
         return UIGraphicsImageRenderer(size: frame.size, format: format).image { context in
-            context.cgContext.translateBy(x: scrollView.contentOffset.x - frame.minX, y: scrollView.contentOffset.y - frame.minY)
+            context.cgContext.translateBy(x: scrollView.contentOffset.x - origin.x - frame.minX,
+                                          y: scrollView.contentOffset.y - origin.y - frame.minY)
             scrollView.drawHierarchy(in: CGRect(origin: .zero, size: scrollView.bounds.size), afterScreenUpdates: false)
         }
     }
@@ -144,7 +159,7 @@ struct DeliveryScrollProbe: View {
     var body: some View { Color.clear }
 }
 #else
-/// Finds the scroll view the list is drawn in.
+/// Finds the scroll view the list is drawn in, and stands where the list's space starts in it.
 struct DeliveryScrollProbe: UIViewRepresentable {
     let places: DeliveryCardPlaces
 
@@ -172,6 +187,7 @@ struct DeliveryScrollProbe: UIViewRepresentable {
             var view = superview
             while let current = view, !(current is UIScrollView) { view = current.superview }
             places?.scrollView = view as? UIScrollView
+            places?.space = self
         }
     }
 }

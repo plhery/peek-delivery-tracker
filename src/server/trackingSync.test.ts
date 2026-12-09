@@ -6823,9 +6823,10 @@ describe('TrackingSyncService', () => {
   });
 
   it.each([
-    ['a scan of its own in transit', {}],
-    ['the stage its summary showed', { observed_without_provider_timestamp: true }],
-  ])('signals a delivery partner’s first answer without %s, once for that partner', async (_case, observed) => {
+    ['a scan of its own in transit', {}, ['scans_withdrawn']],
+    // The row of the stage its summary showed is Peek's own (`observed_without_provider_timestamp`): no scan it withdrew.
+    ['the stage its summary showed', { observed_without_provider_timestamp: true }, []],
+  ])('signals a delivery partner’s first answer without %s, once for that partner', async (_case, observed, signalled) => {
     const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
     let now = new Date('2026-01-12T10:30:00Z');
     const moved = { time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' };
@@ -6851,9 +6852,10 @@ describe('TrackingSyncService', () => {
     parcel = { ...parcel, carrier_data: { ...parcel.carrier_data as JsonObject, scans_withdrawn: { 'la-poste': '2026-01-10T08:00:00.000Z' } },
       [STORED_EVENT_IDENTITIES]: [row('la-poste', moved), row('posti', posted), { ...row('posti', sorted), ...observed }] };
     now = new Date('2026-01-12T12:30:00Z');
-    expect(await sync()).toEqual({ stage: 'in_transit', anomalies: ['scans_withdrawn'] });
+    expect(await sync()).toEqual({ stage: 'in_transit', anomalies: signalled });
     expect(parcel).toMatchObject({ sync_status: 'ok', sync_error: null,
-      carrier_data: { scans_withdrawn: { 'la-poste': '2026-01-10T08:00:00.000Z', posti: '2026-01-12T12:30:00.000Z' } } });
+      carrier_data: { scans_withdrawn: { 'la-poste': '2026-01-10T08:00:00.000Z', ...(signalled.length > 0 ? { posti: '2026-01-12T12:30:00.000Z' } : {}) } } });
+    if (signalled.length === 0) expect((parcel.carrier_data as JsonObject).scans_withdrawn).not.toHaveProperty('posti');
     now = new Date('2026-01-12T13:30:00Z');
     expect(await sync()).toEqual({ stage: 'in_transit', anomalies: [] });
   });

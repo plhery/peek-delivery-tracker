@@ -3337,11 +3337,14 @@ export class TrackingSyncService {
         && events.every((event) => rowOf(event) !== undefined || Date.parse(String(event.occurred_at ?? '')) < progressAt);
       if (fewerStoredScans || othersProgress || reread) anomalies = anomalies.filter((code) => code !== 'progress_disappeared');
       if (reread) anomalies = [...anomalies, 'stages_reread'];
-      // A delivery partner that falls behind rows of its own and no longer lists them withdraws scans the
-      // same way (Posti back at its posting scan without its own scan in transit, or a summary back at
-      // the drop-off after one in transit). The parcel holds its stage anyway: this only signals it.
-      const partnerWithdrew = sourceCarrierId !== carrierId && typeof result.tracking_provider !== 'string' && leftOut
-        && listsFewer(events.filter((event) => String(event.provider_event_id).startsWith(`${sourceCarrierId}:`)), latest(ownRows));
+      // A delivery partner that falls behind scans of its own and no longer lists them withdraws scans the
+      // same way (Posti back at its posting scan without its own scan in transit). The parcel holds its stage
+      // anyway: this only signals it. The row of a stage the partner's summary showed is Peek's own
+      // (`observed_without_provider_timestamp`), no scan the partner lists or withdraws.
+      const partnerScans = ownRows.filter((row) => row.observed_without_provider_timestamp !== true);
+      const partnerWithdrew = sourceCarrierId !== carrierId && typeof result.tracking_provider !== 'string'
+        && partnerScans.some((row) => !shown.has(String(row.provider_event_id)))
+        && listsFewer(events.filter((event) => String(event.provider_event_id).startsWith(`${sourceCarrierId}:`)), latest(partnerScans));
       const progressDisappeared = anomalies.includes('progress_disappeared');
       // A fallback that knows less is no error: what is saved stays, as with an older snapshot.
       const fallbackWithoutProgress = anomalies.includes('fallback_without_progress');

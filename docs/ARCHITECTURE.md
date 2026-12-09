@@ -531,7 +531,7 @@ Key server modules:
     reading. It reads at most 16,000 characters, with patterns that stay linear on any
     input, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name, without trademark signs or legal form and in
-    the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop"), and without the team word a shop signs with
+    the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop"), and without the team or customer-service words a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"). A sender without a name, or with its
     address for one, is called by its domain, unless the shop's thanks for the order name it ("Thank you for shopping
     at Example Shop", in the eight languages it reads). The reader's own message to a Peek address, written in a mail

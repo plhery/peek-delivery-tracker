@@ -212,14 +212,20 @@ function domainOnly(sender: string, origin: string): boolean {
   return /^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+$/u.test(domain) && (address.endsWith(`@${domain}`) || address.endsWith(`.${domain}`));
 }
 
+/** A shop's customer service, as its mails sign: "Kundenbetreuung Example", "Example Customer Service". */
+const CUSTOMER_SERVICE = String.raw`kunden(?:service|betreuung|dienst|support)|customer\s+(?:service|care|support)|service\s+clients?|service\s+client[eè]le`
+  + String.raw`|servizio\s+clienti|atenci[oó]n\s+al\s+cliente|klantenservice|obs[lł]uga\s+klienta`;
+
 /**
- * A shop that signs as its team ("Team Example", "The Example Team", "Dein Example-Team", "L'équipe Example") is the
- * shop. Only when its address's domain holds the rest of the name and not the team word: "Team Example" writing from
- * teamexample.com is a shop of that name.
+ * A shop that signs as its team ("Team Example", "The Example Team", "Dein Example-Team", "L'équipe Example") or its
+ * customer service ("Kundenbetreuung Example") is the shop. Only when its address's domain holds the rest of the name
+ * and not the team word: "Team Example" writing from teamexample.com is a shop of that name.
  */
 const TEAM_NAMES = [
   /^(?:(?:the|your|dein|ihr|euer|das|het|jouw|uw)\s+)?(.+?)(?:\s+|-)team$/iu,
   /^(?:team|l['’]\s?[ée]quipe(?:\s+de)?|[ée]quipe|equipa|el\s+equipo\s+de|equipo|il\s+team\s+di|zesp[oó][lł])\s+(.+)$/iu,
+  new RegExp(String.raw`^(?:${CUSTOMER_SERVICE})(?:\s+(?:von|de|du|di|of))?\s+(.+)$`, 'iu'),
+  new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${CUSTOMER_SERVICE})$`, 'iu'),
 ];
 
 function withoutTeam(sender: string, origin: string): string {

@@ -136,6 +136,10 @@ describe('a shop that signs as its team', () => {
     ['Il team di Esempio', 'ciao@esempio.it', 'Esempio'],
     ['TEAM EXAMPLE', 'notice@example.com', 'Example'],
     ['Team Example', 'hello@team.example.nl', 'Example'],
+    // Its customer service, before or after the name.
+    ['Kundenbetreuung Example-Shop', 'service@example-shop.de', 'Example-Shop'],
+    ['Example Customer Service', 'help@example.com', 'Example'],
+    ['Service client de Exemple', 'contact@exemple.fr', 'Exemple'],
   ])('reads "%s" from %s as "%s"', (sender, origin, shop) => {
     expect(shopNameOf(sender, origin)).toBe(shop);
   });
@@ -146,6 +150,7 @@ describe('a shop that signs as its team', () => {
     ['Example Team', 'hello@example-team.de'],
     // A domain that is not the shop's, or none: nothing says the rest is the shop.
     ['Team Example', 'news@mailer.invalid'],
+    ['Kundenservice Example', 'news@mailer.invalid'],
     ['Team Example', ''],
     // A word that only starts like a prefix ("The").
     ['Thermo Team', 'info@rmo.com'],

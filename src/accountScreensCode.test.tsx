@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { REQUESTED_PARCEL_STORAGE_KEY } from './lib/requestedParcel';
 import { createDemoRepo } from './store/demoRepo';
+import { settleImports } from './test/settleImports';
 import type { ParcelRepo, ParcelWithEvents } from './types';
 
 // What opens over the deliveries stands in as plain words, and arrives when the test lets it.
@@ -64,7 +65,10 @@ beforeEach(() => {
   window.history.replaceState({}, '', '/');
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<!doctype html>', { status: 404, headers: { 'Content-Type': 'text/html' } })));
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.doUnmock('./AccountScreens'); delete root.dataset.entry; window.history.replaceState({}, '', '/'); });
+afterEach(async () => {
+  await settleImports(mocks.arrive);
+  vi.unstubAllGlobals(); vi.doUnmock('./AccountScreens'); delete root.dataset.entry; window.history.replaceState({}, '', '/');
+}, 20_000);
 
 describe('what opens over the deliveries', () => {
   it('is fetched once the deliveries are drawn, so it never shares a slow connection with them', async () => {

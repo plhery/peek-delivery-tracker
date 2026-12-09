@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
+import { settleImports } from '../test/settleImports';
 import type { PeekSession } from './session';
 
 // The parcel's screens stand in as plain words, and arrive when the test lets them.
@@ -37,7 +38,11 @@ async function page() {
 }
 
 beforeEach(() => { mocks.lookup.mockResolvedValue({ id: LINK_ID, key: OWNER_KEY, view: pendingView() }); });
-afterEach(() => { vi.useRealTimers(); vi.doUnmock('./ParcelScreens'); delete root.dataset.entry; localStorage.clear(); history.replaceState(null, '', '/'); });
+afterEach(async () => {
+  vi.useRealTimers();
+  await settleImports(mocks.arrive);
+  vi.doUnmock('./ParcelScreens'); delete root.dataset.entry; localStorage.clear(); history.replaceState(null, '', '/');
+}, 20_000);
 
 describe('the parcel screens’ code', () => {
   it('is fetched once the door is live, so a lookup’s answer finds its page ready', async () => {

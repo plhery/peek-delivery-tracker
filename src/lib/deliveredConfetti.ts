@@ -30,7 +30,8 @@ function random(seed: number) {
 function mouth(card: HTMLElement) {
   const pip = card.querySelector('[data-pip] svg')?.getBoundingClientRect();
   if (pip?.width) return { x: pip.left + pip.width / 2, y: pip.top + pip.height * .38 };
-  const end = (card.querySelector('g[data-kind="current"]') ?? card.querySelector('.parcel-stamp'))?.getBoundingClientRect();
+  // The route's last stop: where a scan places the parcel now, or, when its delivery scan has no place, where it was last seen.
+  const end = ([...card.querySelectorAll('g[data-kind]')].at(-1) ?? card.querySelector('.parcel-stamp'))?.getBoundingClientRect();
   return end?.width ? { x: end.left + end.width / 2, y: end.top + end.height / 2 } : null;
 }
 

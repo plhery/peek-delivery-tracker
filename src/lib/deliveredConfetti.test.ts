@@ -13,7 +13,7 @@ function list(cards: { id: string; hero?: boolean; arrived?: boolean; inside: st
     if (arrived) card.dataset.arrived = '';
     card.style.setProperty('--tone', 'navy');
     card.innerHTML = inside;
-    const mark = card.querySelector('[data-pip] svg, g, .parcel-stamp');
+    const mark = card.querySelector('[data-pip] svg') ?? [...card.querySelectorAll('g')].at(-1) ?? card.querySelector('.parcel-stamp');
     if (mark && at) mark.getBoundingClientRect = () => at;
     root.append(card);
   }
@@ -76,6 +76,12 @@ describe('the paper thrown when a parcel has arrived', () => {
     expect(paper()!.querySelectorAll('i')).toHaveLength(38);
     clear();
     expect(paper()).toBeNull();
+  });
+
+  it('comes out of where the route was last seen when the delivery scan has no place', () => {
+    const root = list([{ id: 'tea', inside: '<svg><g data-kind="origin"></g><g data-kind="last-known"></g></svg>', at: box(300, 400, 8, 8) }]);
+    throwConfetti(root, ['tea']);
+    expect(paper()!.querySelectorAll('i')).toHaveLength(38);
   });
 
   it('is thrown once for parcels that arrive together, from the first card on screen', () => {

@@ -295,7 +295,6 @@ internal fun SignInView(
     onServer: (() -> Unit)? = null,
 ) {
     val colors = PeekTheme.colors
-    val type = PeekTheme.type
     val density = LocalDensity.current
     val configuration = session.configuration
     val flow = rememberSignInFlow(session, work)
@@ -315,7 +314,7 @@ internal fun SignInView(
             Modifier
                 .fillMaxWidth()
                 .wrapContentWidth()
-                .widthIn(max = COLUMN_WIDTH)
+                .widthIn(max = SIGN_IN_COLUMN)
                 .padding(horizontal = 24.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -325,62 +324,69 @@ internal fun SignInView(
                 LanguageMenu(menus)
             }
             Box(Modifier.size(if (invitation == null) 160.dp else 180.dp, if (invitation == null) 165.dp else 186.dp).onGloballyPositioned(onAnchor))
-            val card = ContinuousRoundedShape(24.dp)
-            Column(
-                if (invitation != null) {
-                    Modifier.fillMaxWidth()
-                } else {
-                    Modifier
-                        // At the accessibility sizes the card takes the width a word needs not to break.
-                        .widthIn(max = if (PeekTheme.dynamicTypeSize.isAccessibilitySize) COLUMN_WIDTH else CARD_WIDTH)
-                        .fillMaxWidth()
-                        .testTag(AUTH_CARD)
-                        .background(colors.paper, card)
-                        .border(0.75.dp, colors.separator.copy(alpha = colors.separator.alpha * 0.35f), card)
-                        .padding(22.dp)
-                },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Column(
-                    Modifier.fillMaxWidth().padding(top = if (invitation == null) 0.dp else 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if (invitation != null) {
-                        InvitationHeading(invitation.nickname)
-                    } else {
-                        Text(
-                            localized("arrival.signInTitle"), Modifier.semantics { heading() }, color = colors.label, textAlign = TextAlign.Center,
-                            style = type.tracking(type.style(IosTextStyle.Title, FontWeight.SemiBold), -0.6f).sfLines(),
-                        )
-                    }
-                    Text(
-                        localized(if (invitation == null) "arrival.signInSubtitle" else "friends.signInToAccept"), color = colors.secondaryText,
-                        textAlign = TextAlign.Center, style = type.footnote.sfLines(),
-                    )
-                }
-                val top = if (invitation == null) 23.dp else 28.dp
-                when {
-                    invitation != null && invitation.nickname == null -> {
-                        val error = invitation.errorKey
-                        if (error != null) {
-                            LeadingFootnote(localized(error), Modifier.padding(top = top).testTag(SIGN_IN_INVITATION_ERROR))
-                            PlainTextButton(localized("common.retry"), SIGN_IN_INVITATION_RETRY, Modifier.padding(top = top), onClick = invitation.retry)
-                        } else {
-                            ActivityIndicator(Modifier.padding(top = top).testTag(SIGN_IN_INVITATION_LOADING), size = 20.dp, tint = colors.secondaryLabel)
-                        }
-                    }
-                    else -> Box(Modifier.padding(top = top)) { SignInWays(flow, invited = invitation != null) }
-                }
-                if (invitation == null) PrivacyLine(configuration.privacyUrl, Modifier.padding(top = 18.dp))
-            }
             if (invitation == null) {
+                SignInCard(flow, localized("arrival.signInTitle"), localized("arrival.signInSubtitle"), Modifier.testTag(AUTH_CARD))
                 DemoLink(enabled = !form.working, Modifier.padding(top = 12.dp)) { session.enterDemo() }
                 val chooser = LocalServerChooser.current
                 if (chooser != null && onServer != null) ServerLink(chooser.signInName(), enabled = !form.working, onClick = onServer)
             } else {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    SignInHeading(localized("friends.signInToAccept"), Modifier.padding(top = 8.dp)) { InvitationHeading(invitation.nickname) }
+                    val top = 28.dp
+                    val error = invitation.errorKey
+                    when {
+                        invitation.nickname != null -> Box(Modifier.padding(top = top)) { SignInWays(flow, invited = true) }
+                        error != null -> {
+                            LeadingFootnote(localized(error), Modifier.padding(top = top).testTag(SIGN_IN_INVITATION_ERROR))
+                            PlainTextButton(localized("common.retry"), SIGN_IN_INVITATION_RETRY, Modifier.padding(top = top), onClick = invitation.retry)
+                        }
+                        else -> ActivityIndicator(Modifier.padding(top = top).testTag(SIGN_IN_INVITATION_LOADING), size = 20.dp, tint = colors.secondaryLabel)
+                    }
+                }
                 PrivacyNotice(configuration.privacyUrl, Modifier.padding(top = 12.dp))
             }
         }
+    }
+}
+
+/**
+ * `authenticationContent` without an invitation, on its card (paper, corners of 24, a hairline of the separator at
+ * 35 %, 22 in, 365 wide at most, or the column's 520 at the accessibility sizes, where a word would break): the [title]
+ * in title semibold over the [line] in footnote secondary ([lineModifier]), both centred, 8 apart; 23 under them the
+ * ways in ([SignInWays]); 18 under those the short privacy line. The sign-in screen's says "arrival.signInTitle", the
+ * unlock sheet's what signing in unlocks ([UnlockSheetHost]).
+ */
+@Composable
+internal fun SignInCard(flow: SignInFlow, title: String, line: String, modifier: Modifier = Modifier, lineModifier: Modifier = Modifier) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val card = ContinuousRoundedShape(24.dp)
+    Column(
+        modifier
+            .widthIn(max = if (PeekTheme.dynamicTypeSize.isAccessibilitySize) SIGN_IN_COLUMN else CARD_WIDTH)
+            .fillMaxWidth()
+            .background(colors.paper, card)
+            .border(0.75.dp, colors.separator.copy(alpha = colors.separator.alpha * 0.35f), card)
+            .padding(22.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        SignInHeading(line, lineModifier = lineModifier) {
+            Text(
+                title, Modifier.semantics { heading() }, color = colors.label, textAlign = TextAlign.Center,
+                style = type.tracking(type.style(IosTextStyle.Title, FontWeight.SemiBold), -0.6f).sfLines(),
+            )
+        }
+        Box(Modifier.padding(top = 23.dp)) { SignInWays(flow) }
+        PrivacyLine(flow.session.configuration.privacyUrl, Modifier.padding(top = 18.dp))
+    }
+}
+
+/** A title over its [line] in footnote secondary, both centred, 8 apart. */
+@Composable
+private fun SignInHeading(line: String, modifier: Modifier = Modifier, lineModifier: Modifier = Modifier, title: @Composable () -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        title()
+        Text(line, lineModifier, color = PeekTheme.colors.secondaryText, textAlign = TextAlign.Center, style = PeekTheme.type.footnote.sfLines())
     }
 }
 
@@ -491,23 +497,24 @@ internal fun SignInWays(flow: SignInFlow, invited: Boolean = false) {
 }
 
 /**
- * The back: `chevron.left` in the body's size in the ink on a glass circle 42 across, read as `welcome.back`. The
- * chevron grows with the text past the circle, which doesn't.
+ * The back: `chevron.left` in the body's size in the ink on a glass circle 42 across, read as `welcome.back`; or, as
+ * the unlock sheet's [close], `xmark` read as `common.close`, dimmed while it is not [enabled]. The symbol grows with
+ * the text past the circle, which doesn't.
  */
 @Composable
-private fun SignInBack(onBack: () -> Unit) {
+internal fun SignInBack(onBack: () -> Unit, close: Boolean = false, enabled: Boolean = true, tag: String = WELCOME_BACK) {
     val colors = PeekTheme.colors
-    val label = localized("welcome.back")
-    GlassSurface(CircleShape, Modifier.size(BACK_SIZE), backdrop = null, behind = colors.background) {
+    val label = localized(if (close) "common.close" else "welcome.back")
+    GlassSurface(CircleShape, Modifier.size(BACK_SIZE).plainDisabled(enabled), backdrop = null, behind = colors.background) {
         Box(
             Modifier
                 .size(BACK_SIZE)
-                .testTag(WELCOME_BACK)
-                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onBack)
+                .testTag(tag)
+                .button(interactionSource = null, indication = PlainPress, enabled = enabled, role = Role.Button, onClick = onBack)
                 .semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
         ) {
-            PeekSymbol("chevron.left", font = PeekTheme.type.body, tint = colors.ink)
+            PeekSymbol(if (close) "xmark" else "chevron.left", font = PeekTheme.type.body, tint = colors.ink)
         }
     }
 }
@@ -1088,7 +1095,8 @@ internal fun languageTag(language: AppLanguage) = "$LANGUAGE_MENU.${language.raw
 
 private const val GOOGLE = "google"
 private const val OIDC = "oidc"
-private val COLUMN_WIDTH: Dp = 520.dp
+/** The sign-in's column at its widest, the unlock sheet's too. */
+internal val SIGN_IN_COLUMN: Dp = 520.dp
 private val CARD_WIDTH: Dp = 365.dp
 
 /** How long after the code is sent TalkBack goes to its field, in milliseconds. */

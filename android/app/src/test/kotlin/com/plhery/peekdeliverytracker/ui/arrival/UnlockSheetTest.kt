@@ -137,7 +137,7 @@ class UnlockSheetTest {
         assertEquals(AuthenticationState.Welcome, session.state)
     }
 
-    /** TalkBack reads the sheet alone, from its grabber to Not now: nothing of the list under it. */
+    /** TalkBack reads the sheet alone, from its ✕ to Not now: nothing of the list under it. */
     @Test
     fun talkBackReadsTheSheetAlone() {
         show()
@@ -146,9 +146,9 @@ class UnlockSheetTest {
         compose.waitForIdle()
         assertEquals(
             listOf(
-                "Drag handle [button]",
-                "${text("unlock.title")} [heading]",
                 "${text("common.close")} [button]",
+                "EN, Language [dropdownlist, English]",
+                "${text("unlock.title")} [heading]",
                 "${text("unlock.several")} ${text("unlock.comes")}",
                 "Peek will email you a sign-in code.",
                 "Email address [edit box]",

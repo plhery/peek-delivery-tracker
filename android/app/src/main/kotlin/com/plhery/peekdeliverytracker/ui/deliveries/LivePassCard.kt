@@ -416,12 +416,13 @@ internal fun LivePassCard(
                 if (roundOver) {
                     Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
                 }
-                // A day Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.
+                // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A day
+                // Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.
                 val date = localizer.parcelCompletionDate(parcel, now)
-                    ?: localizer.parcelDeliveryWindow(parcel, now)?.let { localizer.carrierEstimate(parcel, it) }
+                    ?: if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)?.let { localizer.carrierEstimate(parcel, it) }
                 if (date != null) {
                     Text(date, color = ink, style = type.caption.sfLines())
-                } else if (!roundOver) {
+                } else if (!roundOver && !frozen) {
                     // A day the carrier expected that has passed: when it was, muted, for a week.
                     localizer.parcelPassedEstimate(parcel, now)?.let {
                         Text(it, Modifier.testTag(PAGE_PASSED_ESTIMATE), color = secondary, style = type.caption.sfLines())
@@ -431,7 +432,7 @@ internal fun LivePassCard(
             val displayed = identities.displayName(parcel.displayedCarrier, language)
             // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until then; unless
             // the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
-            if (!parcel.isArchived && parcel.awaitingHandover(now) && parcel.writtenAheadBy == null) {
+            if (!parcel.isArchived && !frozen && parcel.awaitingHandover(now) && parcel.writtenAheadBy == null) {
                 Text(
                     localizer.text("parcel.awaitingHandover", mapOf("carrier" to displayed)),
                     color = secondary,
@@ -443,11 +444,11 @@ internal fun LivePassCard(
             if (parcel.scheduledDelivery) {
                 EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines())
             }
-            parcel.writtenAheadBy?.takeIf { !parcel.isArchived && parcel.writtenDelivery }?.let { writer ->
+            parcel.writtenAheadBy?.takeIf { !parcel.isArchived && !frozen && parcel.writtenDelivery }?.let { writer ->
                 EstimatesNote(writer, color = secondary, style = type.caption.sfLines())
             }
             // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
-            if (!parcel.isArchived && parcel.heldReturn) {
+            if (!parcel.isArchived && !frozen && parcel.heldReturn) {
                 Text(
                     localizer.text("parcel.returnUnderWay", mapOf("carrier" to displayed)),
                     color = secondary,

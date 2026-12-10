@@ -585,7 +585,10 @@ internal fun OverviewRow(state: DeliveriesState, active: Int, change: ListChange
                 },
             contentAlignment = Alignment.Center,
         ) {
-            PeekSymbol("magnifyingglass", font = PeekTheme.type.body, tint = colors.ink)
+            // The symbols keep to their buttons at the largest text sizes, as the iPhone's `...accessibility1`.
+            CappedDynamicTypeSize(DynamicTypeSize.Accessibility1) {
+                PeekSymbol("magnifyingglass", font = PeekTheme.type.body, tint = colors.ink)
+            }
         }
         if (refreshes) RefreshButton(state)
     }
@@ -625,7 +628,9 @@ private fun FiltersButton(state: DeliveriesState) {
         contentAlignment = Alignment.Center,
     ) {
         Box {
-            PeekSymbol("line.3.horizontal.decrease", font = PeekTheme.type.body, tint = colors.ink)
+            CappedDynamicTypeSize(DynamicTypeSize.Accessibility1) {
+                PeekSymbol("line.3.horizontal.decrease", font = PeekTheme.type.body, tint = colors.ink)
+            }
             AnimatedVisibility(
                 visible = filtered,
                 modifier = Modifier.align(Alignment.TopEnd),
@@ -665,12 +670,14 @@ private fun RefreshButton(state: DeliveriesState) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        PeekSymbol(
-            "arrow.clockwise",
-            if (refreshing) Modifier.refreshing(reduceMotion) else Modifier,
-            font = PeekTheme.type.body,
-            tint = PeekTheme.colors.ink,
-        )
+        CappedDynamicTypeSize(DynamicTypeSize.Accessibility1) {
+            PeekSymbol(
+                "arrow.clockwise",
+                if (refreshing) Modifier.refreshing(reduceMotion) else Modifier,
+                font = PeekTheme.type.body,
+                tint = PeekTheme.colors.ink,
+            )
+        }
     }
 }
 

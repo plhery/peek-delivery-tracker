@@ -255,7 +255,7 @@ private fun PredictedSteps(steps: List<PlannedTrackingEvent>, now: Instant, note
             exit = if (reduceMotion) ExitTransition.None else
                 fadeOut(Motion.easeInOut(TOGGLE)) + shrinkVertically(Motion.easeInOut<IntSize>(TOGGLE), Alignment.Top, clip = false),
         ) {
-            Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     ordered.forEachIndexed { index, step -> PredictedStepRow(step, joinsNext = index < ordered.lastIndex, now = now) }
                 }
@@ -278,10 +278,10 @@ private fun PredictedSteps(steps: List<PlannedTrackingEvent>, now: Instant, note
 }
 
 /**
- * The line the predicted steps are folded behind, in caption2 in the opaque secondary grey: `note`,
+ * The line the predicted steps are folded behind, in caption in the opaque secondary grey: `note`,
  * then "Show them", or "Hide them" while they show, in semibold in the primary colour, kept on one line and underlined
- * 3 under its baseline in the separator's colour. The whole line is a plain button 44 tall at least, its words in the
- * middle, which TalkBack reads as one that expands and collapses.
+ * 3 under its baseline in the separator's colour. The whole line is a plain button 44 tall at least, its words at its
+ * top, 10 in and 2 over the rest, which TalkBack reads as one that expands and collapses.
  */
 @Composable
 private fun PredictedLine(note: String, open: Boolean, onToggle: () -> Unit) {
@@ -317,11 +317,11 @@ private fun PredictedLine(note: String, open: Boolean, onToggle: () -> Unit) {
                     }
                 }
             },
-        contentAlignment = Alignment.CenterStart,
+        contentAlignment = Alignment.TopStart,
     ) {
         Text(
             words,
-            Modifier.drawBehind {
+            Modifier.padding(top = 10.dp, bottom = 2.dp).drawBehind {
                 val result = layout?.takeIf { it.layoutInput.text == words } ?: return@drawBehind
                 val end = words.length
                 for (line in result.getLineForOffset(start)..result.getLineForOffset(end - 1)) {
@@ -335,25 +335,25 @@ private fun PredictedLine(note: String, open: Boolean, onToggle: () -> Unit) {
                 }
             },
             color = colors.secondaryText,
-            style = type.caption2.sfLines(),
+            style = type.caption.sfLines(),
             onTextLayout = { layout = it },
         )
     }
 }
 
 /**
- * The line alone, 10 under the header, for a carrier that writes its route ahead with no step to list: in caption2 in
- * the opaque secondary grey, without its button.
+ * The line alone, 10 under the header and 2 over the rest, for a carrier that writes its route ahead with no step to
+ * list: in caption in the opaque secondary grey, without its button.
  */
 @Composable
 private fun PredictedNote(note: String) {
     Text(
         note,
         Modifier
-            .padding(top = 10.dp)
+            .padding(top = 10.dp, bottom = 2.dp)
             .testTag(JOURNAL_PREDICTED),
         color = PeekTheme.colors.secondaryText,
-        style = PeekTheme.type.caption2.sfLines(),
+        style = PeekTheme.type.caption.sfLines(),
     )
 }
 
@@ -432,7 +432,8 @@ private fun PredictedStepRow(step: PlannedTrackingEvent, joinsNext: Boolean, now
  * The journal's header, a plain button 36 tall at least across the journal: "Tracking history" in semibold
  * subheadline, then, 28 on at least, the count of its rows in caption2 and a chevron at 10 points, 12 apart, both in
  * the secondary grey. The chevron points up while the days show and down while they don't, the one fading into the
- * other with the days. TalkBack hears whether a tap shows less or the full journey.
+ * other with the days. At the accessibility text sizes the count goes under the words, 2 below. TalkBack hears whether
+ * a tap shows less or the full journey.
  */
 @Composable
 private fun JournalHeader(count: Int, full: Boolean, reduceMotion: Boolean, onToggle: () -> Unit) {
@@ -450,19 +451,20 @@ private fun JournalHeader(count: Int, full: Boolean, reduceMotion: Boolean, onTo
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // `Spacer(minLength: 4)` after the words, 12 on either side of it: the words take what the count leaves.
-        Text(
-            localizer.text("timeline.label"),
-            Modifier.weight(1f),
-            color = colors.label,
-            style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
-        )
-        Text(
-            localizer.text(if (count == 1) "detail.updateCount.one" else "detail.updateCount.many", mapOf("count" to count)),
-            Modifier.padding(start = 16.dp),
-            color = colors.secondaryText,
-            style = type.caption2.sfLines(),
-        )
+        val heading = localizer.text("timeline.label")
+        val counted = localizer.text(if (count == 1) "detail.updateCount.one" else "detail.updateCount.many", mapOf("count" to count))
+        val headingStyle = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines()
+        if (PeekTheme.dynamicTypeSize.isAccessibilitySize) {
+            // At the largest text sizes the count goes under the heading, which would break mid-word beside it.
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(heading, color = colors.label, style = headingStyle)
+                Text(counted, color = colors.secondaryText, style = type.caption2.sfLines())
+            }
+        } else {
+            // `Spacer(minLength: 4)` after the words, 12 on either side of it: the words take what the count leaves.
+            Text(heading, Modifier.weight(1f), color = colors.label, style = headingStyle)
+            Text(counted, Modifier.padding(start = 16.dp), color = colors.secondaryText, style = type.caption2.sfLines())
+        }
         // The symbol changes in the toggle's transaction, which SwiftUI draws as a crossfade (its `.opacity` content
         // transition).
         Crossfade(full, animationSpec = if (reduceMotion) snap() else Motion.easeInOut<Float>(TOGGLE), label = "chevron") { up ->

@@ -212,8 +212,9 @@ fun ArchivedParcelGroup(
 }
 
 /**
- * `ExperimentalArchivedParcelRow` (A-S40): an archived parcel's stage symbol in its tint, its name, its carrier and status,
- * and the day it was delivered or archived, on one line each; at the accessibility sizes the symbol goes and the words
+ * `ExperimentalArchivedParcelRow` (A-S40): an archived parcel's stage symbol in its tint, its name with its note mark,
+ * its carrier and status, and the day it was delivered or archived, on one line each; while the list is searching, the
+ * name marks the match and a match in the note shows its few words, as on a parcel's card; at the accessibility sizes the symbol goes and the words
  * wrap, with the day under them. One button, its texts read together, selected while the parcel is shown beside the
  * list; tinted with the ink then. A lift under the finger; a long press calls `onLongClick` ([cardTouches]). A pointer
  * over it lights it up, and the keyboard's focus rings it, in its 18-point continuous shape (`cardMenu(menu, shape:)`).
@@ -237,10 +238,12 @@ fun ArchivedParcelRow(
     val detail = "${identities.displayName(parcel.activeTrackingCarrier, language)} · ${localizer.parcelStatus(parcel)}"
     val date = parcel.archivedDisplayDate?.let(localizer::shortDate)
     val lines = if (large) Int.MAX_VALUE else 1
+    val nameMarks = listSearchMarks(parcel.label)
+    val noteHit = listNoteMatch(parcel)
 
     Row(
         modifier
-            .cardTouches(cardLabel(name, detail, date), hint = null, selected = selected, onOpen = onOpen, onLongClick = onLongClick, indication = ArchivedRowPress)
+            .cardTouches(cardLabel(name, noteHeard(parcel, noteHit, localizer), detail, date), hint = null, selected = selected, onOpen = onOpen, onLongClick = onLongClick, indication = ArchivedRowPress)
             .then(if (selected) Modifier.background(colors.ink.copy(alpha = colors.ink.alpha * 0.08f)) else Modifier)
             .fillMaxWidth()
             .heightIn(min = 58.dp)
@@ -258,10 +261,12 @@ fun ArchivedParcelRow(
             }
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(
-                name, color = colors.label, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
-                maxLines = lines, overflow = TextOverflow.Ellipsis,
+            val (marked, markContent) = noteMarked(name, parcel)
+            SearchMarkedText(
+                marked, nameMarks, Modifier, color = colors.label, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
+                maxLines = lines, inlineContent = markContent,
             )
+            if (noteHit != null) NoteMatchLine(noteHit)
             Text(detail, color = colors.secondaryText, style = type.caption.sfLines(), maxLines = lines, overflow = TextOverflow.Ellipsis)
             if (large && date != null) ArchivedDate(date)
         }

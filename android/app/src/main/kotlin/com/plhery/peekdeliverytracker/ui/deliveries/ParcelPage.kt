@@ -416,7 +416,8 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
         RoundOverCounted(state, parcel)
-        PeekAiPageCard(state, parcel)
+        // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
+        if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
         PickupPoint(state, parcel)
         CarrierNotes(state, parcel)
         ParcelNoteCard(state, parcel, pageId)
@@ -510,9 +511,10 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel) {
         val carrier = LocalCarrierIdentities.current?.displayName(parcel.activeTrackingCarrier, language)
         if (carrier != null) CarrierSaysNote(words, carrier, Modifier.testTag(PAGE_CARRIER_SAYS))
     }
-    // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
-    if (parcel.isArchived || parcel.displayedCarrier == CarrierId.Unknown || parcel.attention(now) != ParcelAttention.Stalled ||
-        parcel.awaitingHandover(now)
+    // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it. A copy no
+    // longer updated says nothing of going quiet.
+    if (parcel.isArchived || state.source.isFrozen(parcel) || parcel.displayedCarrier == CarrierId.Unknown ||
+        parcel.attention(now) != ParcelAttention.Stalled || parcel.awaitingHandover(now)
     ) {
         return
     }

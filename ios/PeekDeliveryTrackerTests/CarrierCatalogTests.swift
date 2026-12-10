@@ -3150,6 +3150,11 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("omg0 0000 0009 99999"), "OMGO0000000999999")
         XCTAssertEqual(CarrierCatalog.normalize("OMG0000000099999"), "OMG0000000099999")
         XCTAssertEqual(CarrierCatalog.normalize("OMG10000000999999"), "OMG10000000999999")
+        // A letter O typed after CAA in a JiaYou reference is its zero; anywhere else it stays as typed.
+        XCTAssertEqual(CarrierCatalog.normalize("jy99 caaod 999990001"), "JY99CAA0D999990001")
+        XCTAssertEqual(CarrierCatalog.normalize("GV99CAAOU999990001"), "GV99CAA0U999990001")
+        XCTAssertEqual(CarrierCatalog.normalize("JY99CAAOD99999000"), "JY99CAAOD99999000")
+        XCTAssertEqual(CarrierCatalog.normalize("AB99CAAOD999990001"), "AB99CAAOD999990001")
         XCTAssertEqual(CarrierCatalog.normalize("amtsO99999999fs"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("AMTS099999999FS"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("amts 0999 9999 9"), "AMTS099999999FS")

@@ -2981,6 +2981,11 @@ class CarrierCatalogTests {
         assertEquals("OMGO0000000999999", CarrierCatalog.normalize("omg0 0000 0009 99999"))
         assertEquals("OMG0000000099999", CarrierCatalog.normalize("OMG0000000099999"))
         assertEquals("OMG10000000999999", CarrierCatalog.normalize("OMG10000000999999"))
+        // A letter O typed after CAA in a JiaYou reference is its zero; anywhere else it stays as typed.
+        assertEquals("JY99CAA0D999990001", CarrierCatalog.normalize("jy99 caaod 999990001"))
+        assertEquals("GV99CAA0U999990001", CarrierCatalog.normalize("GV99CAAOU999990001"))
+        assertEquals("JY99CAAOD99999000", CarrierCatalog.normalize("JY99CAAOD99999000"))
+        assertEquals("AB99CAAOD999990001", CarrierCatalog.normalize("AB99CAAOD999990001"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amtsO99999999fs"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("AMTS099999999FS"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amts 0999 9999 9"))

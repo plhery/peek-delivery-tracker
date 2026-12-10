@@ -2207,6 +2207,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if digits.contains("O") { return "JRT" + digits.replacingOccurrences(of: "O", with: "0") + "MM" }
         }
         if matches(compact, pattern: "^GF(?:US|CA)O[0-9]{13}$") { return String(compact.prefix(4)) + "0" + compact.dropFirst(5) }
+        // A letter O typed after CAA in a JiaYou reference (JY or GV, two digits, CAA0, a letter and nine digits) is its zero.
+        if matches(compact, pattern: "^(?:JY|GV)[0-9]{2}CAAO[A-Z][0-9]{9}$") { return String(compact.prefix(7)) + "0" + compact.dropFirst(8) }
         if matches(compact, pattern: "^OMG0[0-9]{13}$") { return "OMGO" + compact.dropFirst(4) }
         if matches(compact, pattern: "^AMTS[0-9O]{9}(FS)?$") {
             let digits = compact.dropFirst(4).prefix(9)

@@ -1857,6 +1857,8 @@ class CarrierCatalog private constructor(
                 return "JRT" + compact.substring(3, 13).replace('O', '0') + "MM"
             }
             if (matches(compact, "^GF(?:US|CA)O[0-9]{13}$")) return compact.substring(0, 4) + "0" + compact.substring(5)
+            // A letter O typed after CAA in a JiaYou reference (JY or GV, two digits, CAA0, a letter and nine digits) is its zero.
+            if (matches(compact, "^(?:JY|GV)[0-9]{2}CAAO[A-Z][0-9]{9}$")) return compact.substring(0, 7) + "0" + compact.substring(8)
             if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)
             if (matches(compact, "^AMTS[0-9O]{9}(FS)?$") && (compact.length == 13 || 'O' in compact.substring(4, 13))) {
                 return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"

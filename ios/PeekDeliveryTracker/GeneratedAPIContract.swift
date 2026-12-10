@@ -4479,6 +4479,105 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zylExpress = CarrierID(rawValue: "zyl-express")
     static let jomalls = CarrierID(rawValue: "jomalls")
     static let turkishCargo = CarrierID(rawValue: "turkish-cargo")
+    static let abeexp = CarrierID(rawValue: "abeexp")
+    static let acsWorldwideExpress = CarrierID(rawValue: "acs-worldwide-express")
+    static let aegeanAirCargo = CarrierID(rawValue: "aegean-air-cargo")
+    static let aercaribeCargo = CarrierID(rawValue: "aercaribe-cargo")
+    static let aflLogistics = CarrierID(rawValue: "afl-logistics")
+    static let aflow = CarrierID(rawValue: "aflow")
+    static let airAustralCargo = CarrierID(rawValue: "air-austral-cargo")
+    static let airBalticCargo = CarrierID(rawValue: "air-baltic-cargo")
+    static let airBurkina = CarrierID(rawValue: "air-burkina")
+    static let airCaledonie = CarrierID(rawValue: "air-caledonie")
+    static let airClass = CarrierID(rawValue: "air-class")
+    static let airCoteDivoire = CarrierID(rawValue: "air-cote-divoire")
+    static let airMacauCargo = CarrierID(rawValue: "air-macau-cargo")
+    static let airMauritius = CarrierID(rawValue: "air-mauritius")
+    static let airMenzies = CarrierID(rawValue: "air-menzies")
+    static let airMoldova = CarrierID(rawValue: "air-moldova")
+    static let airPremiaCargo = CarrierID(rawValue: "air-premia-cargo")
+    static let airSerbia = CarrierID(rawValue: "air-serbia")
+    static let airTanzaniaCargo = CarrierID(rawValue: "air-tanzania-cargo")
+    static let airVanuatu = CarrierID(rawValue: "air-vanuatu")
+    static let airlinkCargo = CarrierID(rawValue: "airlink-cargo")
+    static let anaCargo = CarrierID(rawValue: "ana-cargo")
+    static let aqrum = CarrierID(rawValue: "aqrum")
+    static let ausExpress = CarrierID(rawValue: "aus-express")
+    static let bahrainPost = CarrierID(rawValue: "bahrain-post")
+    static let balContainerLine = CarrierID(rawValue: "bal-container-line")
+    static let bangkokAirwaysCargo = CarrierID(rawValue: "bangkok-airways-cargo")
+    static let barbadosPost = CarrierID(rawValue: "barbados-post")
+    static let barsan = CarrierID(rawValue: "barsan")
+    static let birdSystem = CarrierID(rawValue: "bird-system")
+    static let blowhorn = CarrierID(rawValue: "blowhorn")
+    static let boxfleet = CarrierID(rawValue: "boxfleet")
+    static let brouwerLogistics = CarrierID(rawValue: "brouwer-logistics")
+    static let bugeLogistics = CarrierID(rawValue: "buge-logistics")
+    static let bulkGroup = CarrierID(rawValue: "bulk-group")
+    static let canadianNorth = CarrierID(rawValue: "canadian-north")
+    static let capitalExpress = CarrierID(rawValue: "capital-express")
+    static let cargogate = CarrierID(rawValue: "cargogate")
+    static let caribbeanAirlinesCargo = CarrierID(rawValue: "caribbean-airlines-cargo")
+    static let caymanAirways = CarrierID(rawValue: "cayman-airways")
+    static let chht = CarrierID(rawValue: "chht")
+    static let cn56 = CarrierID(rawValue: "cn56")
+    static let cntoin = CarrierID(rawValue: "cntoin")
+    static let condorCargo = CarrierID(rawValue: "condor-cargo")
+    static let congoAirways = CarrierID(rawValue: "congo-airways")
+    static let connectedLogistics = CarrierID(rawValue: "connected-logistics")
+    static let courierExpressUk = CarrierID(rawValue: "courier-express-uk")
+    static let dlxInternational = CarrierID(rawValue: "dlx-international")
+    static let eastWestCourier = CarrierID(rawValue: "east-west-courier")
+    static let edaycome = CarrierID(rawValue: "edaycome")
+    static let ekol = CarrierID(rawValue: "ekol")
+    static let elAlCargo = CarrierID(rawValue: "el-al-cargo")
+    static let els = CarrierID(rawValue: "els")
+    static let eteen = CarrierID(rawValue: "eteen")
+    static let excellenceGlobalLogistics = CarrierID(rawValue: "excellence-global-logistics")
+    static let finnairCargo = CarrierID(rawValue: "finnair-cargo")
+    static let gbtechnology = CarrierID(rawValue: "gbtechnology")
+    static let guangliyuanLogistics = CarrierID(rawValue: "guangliyuan-logistics")
+    static let hhyExpress = CarrierID(rawValue: "hhy-express")
+    static let hilife = CarrierID(rawValue: "hilife")
+    static let hosExp = CarrierID(rawValue: "hos-exp")
+    static let hotsinCargo = CarrierID(rawValue: "hotsin-cargo")
+    static let huahangJiyun = CarrierID(rawValue: "huahang-jiyun")
+    static let ibcAirways = CarrierID(rawValue: "ibc-airways")
+    static let jPlusGlobalExpress = CarrierID(rawValue: "j-plus-global-express")
+    static let jalCargo = CarrierID(rawValue: "jal-cargo")
+    static let japoTransport = CarrierID(rawValue: "japo-transport")
+    static let kaigenLogistics = CarrierID(rawValue: "kaigen-logistics")
+    static let kwaiBon = CarrierID(rawValue: "kwai-bon")
+    static let laHuoExpress = CarrierID(rawValue: "la-huo-express")
+    static let masAir = CarrierID(rawValue: "mas-air")
+    static let mx56 = CarrierID(rawValue: "mx-56")
+    static let omanAirCargo = CarrierID(rawValue: "oman-air-cargo")
+    static let pafeiteLogistics = CarrierID(rawValue: "pafeite-logistics")
+    static let piaCargo = CarrierID(rawValue: "pia-cargo")
+    static let pickuppMy = CarrierID(rawValue: "pickupp-my")
+    static let pickuppTw = CarrierID(rawValue: "pickupp-tw")
+    static let porterExpress = CarrierID(rawValue: "porter-express")
+    static let qingniaoSupplyChain = CarrierID(rawValue: "qingniao-supply-chain")
+    static let royalAirMarocCargo = CarrierID(rawValue: "royal-air-maroc-cargo")
+    static let rsaGlobal = CarrierID(rawValue: "rsa-global")
+    static let servientregaEcuador = CarrierID(rawValue: "servientrega-ecuador")
+    static let shenzhenBeila = CarrierID(rawValue: "shenzhen-beila")
+    static let sinoair = CarrierID(rawValue: "sinoair")
+    static let skyAirlineCargo = CarrierID(rawValue: "sky-airline-cargo")
+    static let smartwingsCargo = CarrierID(rawValue: "smartwings-cargo")
+    static let southAfricanAirwaysCargo = CarrierID(rawValue: "south-african-airways-cargo")
+    static let sprintpack = CarrierID(rawValue: "sprintpack")
+    static let ssdExpress = CarrierID(rawValue: "ssd-express")
+    static let sunnywayInternational = CarrierID(rawValue: "sunnyway-international")
+    static let suyitong = CarrierID(rawValue: "suyitong")
+    static let taishiFreight = CarrierID(rawValue: "taishi-freight")
+    static let tuoweiTianhai = CarrierID(rawValue: "tuowei-tianhai")
+    static let vietjetAirCargo = CarrierID(rawValue: "vietjet-air-cargo")
+    static let vietnamAirlinesCargo = CarrierID(rawValue: "vietnam-airlines-cargo")
+    static let worldwideLogistics = CarrierID(rawValue: "worldwide-logistics")
+    static let yangchengInternational = CarrierID(rawValue: "yangcheng-international")
+    static let yibaiSupplyChain = CarrierID(rawValue: "yibai-supply-chain")
+    static let yusenLogistics = CarrierID(rawValue: "yusen-logistics")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -8890,6 +8989,105 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zylExpress,
         .jomalls,
         .turkishCargo,
+        .abeexp,
+        .acsWorldwideExpress,
+        .aegeanAirCargo,
+        .aercaribeCargo,
+        .aflLogistics,
+        .aflow,
+        .airAustralCargo,
+        .airBalticCargo,
+        .airBurkina,
+        .airCaledonie,
+        .airClass,
+        .airCoteDivoire,
+        .airMacauCargo,
+        .airMauritius,
+        .airMenzies,
+        .airMoldova,
+        .airPremiaCargo,
+        .airSerbia,
+        .airTanzaniaCargo,
+        .airVanuatu,
+        .airlinkCargo,
+        .anaCargo,
+        .aqrum,
+        .ausExpress,
+        .bahrainPost,
+        .balContainerLine,
+        .bangkokAirwaysCargo,
+        .barbadosPost,
+        .barsan,
+        .birdSystem,
+        .blowhorn,
+        .boxfleet,
+        .brouwerLogistics,
+        .bugeLogistics,
+        .bulkGroup,
+        .canadianNorth,
+        .capitalExpress,
+        .cargogate,
+        .caribbeanAirlinesCargo,
+        .caymanAirways,
+        .chht,
+        .cn56,
+        .cntoin,
+        .condorCargo,
+        .congoAirways,
+        .connectedLogistics,
+        .courierExpressUk,
+        .dlxInternational,
+        .eastWestCourier,
+        .edaycome,
+        .ekol,
+        .elAlCargo,
+        .els,
+        .eteen,
+        .excellenceGlobalLogistics,
+        .finnairCargo,
+        .gbtechnology,
+        .guangliyuanLogistics,
+        .hhyExpress,
+        .hilife,
+        .hosExp,
+        .hotsinCargo,
+        .huahangJiyun,
+        .ibcAirways,
+        .jPlusGlobalExpress,
+        .jalCargo,
+        .japoTransport,
+        .kaigenLogistics,
+        .kwaiBon,
+        .laHuoExpress,
+        .masAir,
+        .mx56,
+        .omanAirCargo,
+        .pafeiteLogistics,
+        .piaCargo,
+        .pickuppMy,
+        .pickuppTw,
+        .porterExpress,
+        .qingniaoSupplyChain,
+        .royalAirMarocCargo,
+        .rsaGlobal,
+        .servientregaEcuador,
+        .shenzhenBeila,
+        .sinoair,
+        .skyAirlineCargo,
+        .smartwingsCargo,
+        .southAfricanAirwaysCargo,
+        .sprintpack,
+        .ssdExpress,
+        .sunnywayInternational,
+        .suyitong,
+        .taishiFreight,
+        .tuoweiTianhai,
+        .vietjetAirCargo,
+        .vietnamAirlinesCargo,
+        .worldwideLogistics,
+        .yangchengInternational,
+        .yibaiSupplyChain,
+        .yusenLogistics,
     ]
 
     init(from decoder: Decoder) throws {

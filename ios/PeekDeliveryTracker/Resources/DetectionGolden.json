@@ -84647,6 +84647,29 @@
     ]
   },
   {
+    "input": "906-12148802",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "90617363115",
     "carrier": "unknown",
     "confidence": "low",
@@ -104495,6 +104518,12 @@
     "asked": [
       "four-px"
     ]
+  },
+  {
+    "input": "FR000421525HD",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "FR2926265395",

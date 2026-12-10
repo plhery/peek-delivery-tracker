@@ -4476,6 +4476,105 @@ value class CarrierId(val rawValue: String) {
         val ZylExpress: CarrierId get() = CarrierId("zyl-express")
         val Jomalls: CarrierId get() = CarrierId("jomalls")
         val TurkishCargo: CarrierId get() = CarrierId("turkish-cargo")
+        val Abeexp: CarrierId get() = CarrierId("abeexp")
+        val AcsWorldwideExpress: CarrierId get() = CarrierId("acs-worldwide-express")
+        val AegeanAirCargo: CarrierId get() = CarrierId("aegean-air-cargo")
+        val AercaribeCargo: CarrierId get() = CarrierId("aercaribe-cargo")
+        val AflLogistics: CarrierId get() = CarrierId("afl-logistics")
+        val Aflow: CarrierId get() = CarrierId("aflow")
+        val AirAustralCargo: CarrierId get() = CarrierId("air-austral-cargo")
+        val AirBalticCargo: CarrierId get() = CarrierId("air-baltic-cargo")
+        val AirBurkina: CarrierId get() = CarrierId("air-burkina")
+        val AirCaledonie: CarrierId get() = CarrierId("air-caledonie")
+        val AirClass: CarrierId get() = CarrierId("air-class")
+        val AirCoteDivoire: CarrierId get() = CarrierId("air-cote-divoire")
+        val AirMacauCargo: CarrierId get() = CarrierId("air-macau-cargo")
+        val AirMauritius: CarrierId get() = CarrierId("air-mauritius")
+        val AirMenzies: CarrierId get() = CarrierId("air-menzies")
+        val AirMoldova: CarrierId get() = CarrierId("air-moldova")
+        val AirPremiaCargo: CarrierId get() = CarrierId("air-premia-cargo")
+        val AirSerbia: CarrierId get() = CarrierId("air-serbia")
+        val AirTanzaniaCargo: CarrierId get() = CarrierId("air-tanzania-cargo")
+        val AirVanuatu: CarrierId get() = CarrierId("air-vanuatu")
+        val AirlinkCargo: CarrierId get() = CarrierId("airlink-cargo")
+        val AnaCargo: CarrierId get() = CarrierId("ana-cargo")
+        val Aqrum: CarrierId get() = CarrierId("aqrum")
+        val AusExpress: CarrierId get() = CarrierId("aus-express")
+        val BahrainPost: CarrierId get() = CarrierId("bahrain-post")
+        val BalContainerLine: CarrierId get() = CarrierId("bal-container-line")
+        val BangkokAirwaysCargo: CarrierId get() = CarrierId("bangkok-airways-cargo")
+        val BarbadosPost: CarrierId get() = CarrierId("barbados-post")
+        val Barsan: CarrierId get() = CarrierId("barsan")
+        val BirdSystem: CarrierId get() = CarrierId("bird-system")
+        val Blowhorn: CarrierId get() = CarrierId("blowhorn")
+        val Boxfleet: CarrierId get() = CarrierId("boxfleet")
+        val BrouwerLogistics: CarrierId get() = CarrierId("brouwer-logistics")
+        val BugeLogistics: CarrierId get() = CarrierId("buge-logistics")
+        val BulkGroup: CarrierId get() = CarrierId("bulk-group")
+        val CanadianNorth: CarrierId get() = CarrierId("canadian-north")
+        val CapitalExpress: CarrierId get() = CarrierId("capital-express")
+        val Cargogate: CarrierId get() = CarrierId("cargogate")
+        val CaribbeanAirlinesCargo: CarrierId get() = CarrierId("caribbean-airlines-cargo")
+        val CaymanAirways: CarrierId get() = CarrierId("cayman-airways")
+        val Chht: CarrierId get() = CarrierId("chht")
+        val Cn56: CarrierId get() = CarrierId("cn56")
+        val Cntoin: CarrierId get() = CarrierId("cntoin")
+        val CondorCargo: CarrierId get() = CarrierId("condor-cargo")
+        val CongoAirways: CarrierId get() = CarrierId("congo-airways")
+        val ConnectedLogistics: CarrierId get() = CarrierId("connected-logistics")
+        val CourierExpressUk: CarrierId get() = CarrierId("courier-express-uk")
+        val DlxInternational: CarrierId get() = CarrierId("dlx-international")
+        val EastWestCourier: CarrierId get() = CarrierId("east-west-courier")
+        val Edaycome: CarrierId get() = CarrierId("edaycome")
+        val Ekol: CarrierId get() = CarrierId("ekol")
+        val ElAlCargo: CarrierId get() = CarrierId("el-al-cargo")
+        val Els: CarrierId get() = CarrierId("els")
+        val Eteen: CarrierId get() = CarrierId("eteen")
+        val ExcellenceGlobalLogistics: CarrierId get() = CarrierId("excellence-global-logistics")
+        val FinnairCargo: CarrierId get() = CarrierId("finnair-cargo")
+        val Gbtechnology: CarrierId get() = CarrierId("gbtechnology")
+        val GuangliyuanLogistics: CarrierId get() = CarrierId("guangliyuan-logistics")
+        val HhyExpress: CarrierId get() = CarrierId("hhy-express")
+        val Hilife: CarrierId get() = CarrierId("hilife")
+        val HosExp: CarrierId get() = CarrierId("hos-exp")
+        val HotsinCargo: CarrierId get() = CarrierId("hotsin-cargo")
+        val HuahangJiyun: CarrierId get() = CarrierId("huahang-jiyun")
+        val IbcAirways: CarrierId get() = CarrierId("ibc-airways")
+        val JPlusGlobalExpress: CarrierId get() = CarrierId("j-plus-global-express")
+        val JalCargo: CarrierId get() = CarrierId("jal-cargo")
+        val JapoTransport: CarrierId get() = CarrierId("japo-transport")
+        val KaigenLogistics: CarrierId get() = CarrierId("kaigen-logistics")
+        val KwaiBon: CarrierId get() = CarrierId("kwai-bon")
+        val LaHuoExpress: CarrierId get() = CarrierId("la-huo-express")
+        val MasAir: CarrierId get() = CarrierId("mas-air")
+        val Mx56: CarrierId get() = CarrierId("mx-56")
+        val OmanAirCargo: CarrierId get() = CarrierId("oman-air-cargo")
+        val PafeiteLogistics: CarrierId get() = CarrierId("pafeite-logistics")
+        val PiaCargo: CarrierId get() = CarrierId("pia-cargo")
+        val PickuppMy: CarrierId get() = CarrierId("pickupp-my")
+        val PickuppTw: CarrierId get() = CarrierId("pickupp-tw")
+        val PorterExpress: CarrierId get() = CarrierId("porter-express")
+        val QingniaoSupplyChain: CarrierId get() = CarrierId("qingniao-supply-chain")
+        val RoyalAirMarocCargo: CarrierId get() = CarrierId("royal-air-maroc-cargo")
+        val RsaGlobal: CarrierId get() = CarrierId("rsa-global")
+        val ServientregaEcuador: CarrierId get() = CarrierId("servientrega-ecuador")
+        val ShenzhenBeila: CarrierId get() = CarrierId("shenzhen-beila")
+        val Sinoair: CarrierId get() = CarrierId("sinoair")
+        val SkyAirlineCargo: CarrierId get() = CarrierId("sky-airline-cargo")
+        val SmartwingsCargo: CarrierId get() = CarrierId("smartwings-cargo")
+        val SouthAfricanAirwaysCargo: CarrierId get() = CarrierId("south-african-airways-cargo")
+        val Sprintpack: CarrierId get() = CarrierId("sprintpack")
+        val SsdExpress: CarrierId get() = CarrierId("ssd-express")
+        val SunnywayInternational: CarrierId get() = CarrierId("sunnyway-international")
+        val Suyitong: CarrierId get() = CarrierId("suyitong")
+        val TaishiFreight: CarrierId get() = CarrierId("taishi-freight")
+        val TuoweiTianhai: CarrierId get() = CarrierId("tuowei-tianhai")
+        val VietjetAirCargo: CarrierId get() = CarrierId("vietjet-air-cargo")
+        val VietnamAirlinesCargo: CarrierId get() = CarrierId("vietnam-airlines-cargo")
+        val WorldwideLogistics: CarrierId get() = CarrierId("worldwide-logistics")
+        val YangchengInternational: CarrierId get() = CarrierId("yangcheng-international")
+        val YibaiSupplyChain: CarrierId get() = CarrierId("yibai-supply-chain")
+        val YusenLogistics: CarrierId get() = CarrierId("yusen-logistics")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids, CarrierIdEntries4.ids)
@@ -8915,6 +9014,105 @@ private object CarrierIdEntries4 {
         "zyl-express",
         "jomalls",
         "turkish-cargo",
+        "abeexp",
+        "acs-worldwide-express",
+        "aegean-air-cargo",
+        "aercaribe-cargo",
+        "afl-logistics",
+        "aflow",
+        "air-austral-cargo",
+        "air-baltic-cargo",
+        "air-burkina",
+        "air-caledonie",
+        "air-class",
+        "air-cote-divoire",
+        "air-macau-cargo",
+        "air-mauritius",
+        "air-menzies",
+        "air-moldova",
+        "air-premia-cargo",
+        "air-serbia",
+        "air-tanzania-cargo",
+        "air-vanuatu",
+        "airlink-cargo",
+        "ana-cargo",
+        "aqrum",
+        "aus-express",
+        "bahrain-post",
+        "bal-container-line",
+        "bangkok-airways-cargo",
+        "barbados-post",
+        "barsan",
+        "bird-system",
+        "blowhorn",
+        "boxfleet",
+        "brouwer-logistics",
+        "buge-logistics",
+        "bulk-group",
+        "canadian-north",
+        "capital-express",
+        "cargogate",
+        "caribbean-airlines-cargo",
+        "cayman-airways",
+        "chht",
+        "cn56",
+        "cntoin",
+        "condor-cargo",
+        "congo-airways",
+        "connected-logistics",
+        "courier-express-uk",
+        "dlx-international",
+        "east-west-courier",
+        "edaycome",
+        "ekol",
+        "el-al-cargo",
+        "els",
+        "eteen",
+        "excellence-global-logistics",
+        "finnair-cargo",
+        "gbtechnology",
+        "guangliyuan-logistics",
+        "hhy-express",
+        "hilife",
+        "hos-exp",
+        "hotsin-cargo",
+        "huahang-jiyun",
+        "ibc-airways",
+        "j-plus-global-express",
+        "jal-cargo",
+        "japo-transport",
+        "kaigen-logistics",
+        "kwai-bon",
+        "la-huo-express",
+        "mas-air",
+        "mx-56",
+        "oman-air-cargo",
+        "pafeite-logistics",
+        "pia-cargo",
+        "pickupp-my",
+        "pickupp-tw",
+        "porter-express",
+        "qingniao-supply-chain",
+        "royal-air-maroc-cargo",
+        "rsa-global",
+        "servientrega-ecuador",
+        "shenzhen-beila",
+        "sinoair",
+        "sky-airline-cargo",
+        "smartwings-cargo",
+        "south-african-airways-cargo",
+        "sprintpack",
+        "ssd-express",
+        "sunnyway-international",
+        "suyitong",
+        "taishi-freight",
+        "tuowei-tianhai",
+        "vietjet-air-cargo",
+        "vietnam-airlines-cargo",
+        "worldwide-logistics",
+        "yangcheng-international",
+        "yibai-supply-chain",
+        "yusen-logistics",
     )
 }
 

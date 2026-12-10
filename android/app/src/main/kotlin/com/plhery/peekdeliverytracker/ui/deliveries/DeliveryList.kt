@@ -1137,10 +1137,10 @@ private fun DeliveriesState.cardPlace(parcelId: UUID): Modifier {
 private fun DeliveriesState.names(parcelId: UUID): (Float) -> Unit =
     remember(this, parcelId) { { middle: Float -> places.name(parcelId, middle) } }
 
-/** Whether the parcel has just arrived and keeps its place a moment. */
+/** Whether the parcel has just arrived and keeps its place a moment ([DeliveriesState.arrived]). */
 @Composable
 private fun DeliveriesState.holds(parcelId: UUID): State<Boolean> =
-    remember(this, parcelId) { derivedStateOf(structuralEqualityPolicy()) { hold.holds(parcelId) } }
+    remember(this, parcelId) { derivedStateOf(structuralEqualityPolicy()) { arrived(parcelId) } }
 
 /** The parcel as it is now, for its card arranged as it was ([DeliveriesState.shown]). */
 @Composable

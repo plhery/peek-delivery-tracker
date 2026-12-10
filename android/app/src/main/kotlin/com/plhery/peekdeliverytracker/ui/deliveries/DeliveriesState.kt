@@ -595,8 +595,16 @@ internal class DeliveriesState(
     val listShown: Boolean
         get() = arrangement == DeliveriesArrangement.SideBySide || navigator.navigation.chosen == null
 
-    /** The parcel as it is now, for a card arranged as it was. */
-    fun shown(parcel: Parcel): Parcel = if (hold.isEmpty) parcel else parcels.firstOrNull { it.id == parcel.id } ?: parcel
+    /** The parcel as it is now, for a card arranged as it was, or for one let go whose picture still flies ([arrived]). */
+    fun shown(parcel: Parcel): Parcel =
+        if (hold.isEmpty && flights.isEmpty()) parcel else parcels.firstOrNull { it.id == parcel.id } ?: parcel
+
+    /**
+     * Whether the parcel has just arrived: held where its card was, or let go while its card's picture still flies to its
+     * new place. The card stays a few frames in the list after it, unseen, and the picture draws it as it is: were it to
+     * show its parcel as it was before arriving again, its picture would fly blank or as another card.
+     */
+    fun arrived(parcelId: UUID): Boolean = hold.holds(parcelId) || flights.any { it.id == parcelId && it.lifted }
 
     /** The parcels came from the store. */
     fun receive(next: List<Parcel>) {

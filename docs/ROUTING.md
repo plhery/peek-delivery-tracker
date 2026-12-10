@@ -1327,6 +1327,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   `relay_of` as a line under the other row instead of a step of its own, unless they are the other
   row's words: a row in those words spelt otherwise, case, spacing and punctuation aside (4PX's
   "designated facility" for SpeedX's "Designated Facility"), is served in the other row's spelling.
+  A row served in another row's words takes that row's scan template too, so a reader of another
+  language reads both rows in the same words ([LOCALIZATION.md](LOCALIZATION.md)).
   A scan several rows tell is one step: the first of its copies that would go on top does, else the
   scan, and every other row of it is served with `relay_of` that one, never a row with `relay_of` itself.
   A copy an hour or more from the scan it tells, on another clock, never goes on top: the step keeps the
@@ -1334,15 +1336,19 @@ A parcel often changes carrier at the border. The origin history is always kept.
   An earlier carrier's copy whose words read as a stage neither row is in, or that tells the scan's
   second (not a minute's first) and stage in words sharing none of three letters or more, or adding
   none to the scan's words and place, or that tells the scan's stage within a minute of it, a minute's
-  first second included, in words sharing none and plainly in another language (another script, or
-  words only another language uses: [`scanLanguage.ts`](../src/server/scanLanguage.ts)), is served in
-  the words of the scan it tells, on top or under it, so the apps show the carrier's own words alone
+  first second included, plainly in another language (another script, or words only another language
+  uses: [`scanLanguage.ts`](../src/server/scanLanguage.ts)) whatever words both use (a carrier's name,
+  "Depot" in German and English), from a place not apart from the scan's when both name one (a country
+  alone is the country of the other's town), is served in the words of the scan it tells, on top or
+  under it, so the apps show the carrier's own words alone
   (TopYou tells GOFO's arrival at a transfer centre as "Shipment is out for delivery", in a code it
   means as in transit, and GOFO France's French scans in English; 4PX tells iMile's scans cut short to
-  the centre's name and "arrived"; DHL tells La Poste's scans in English to the minute), unless the
-  copy alone tells a problem: those words keep it on top. A copy that shares a word and adds one keeps
-  its line: it may say more. So does one a second or more away whose words do not plainly show another
-  language: it may be a scan of its own. An earlier carrier's copy in transit of the new carrier's
+  the centre's name and "arrived"; DHL tells La Poste's scans in English to the minute; YunExpress
+  tells J&T Germany's English scans in German at their second), unless the
+  copy alone tells a problem: those words keep it on top. A copy in the scan's language that shares a
+  word and adds one keeps its line: it may say more. So does one a second or more away whose words do
+  not plainly show another language: it may be a scan of its own. One from a place apart is. An
+  earlier carrier's copy in transit of the new carrier's
   acceptance at its second (not a minute's first) and place, both rows naming a place, is served in
   the acceptance's words (YunExpress tells GOFO France's acceptance at its sorting centre as an
   arrival there); other such copies keep their own words.

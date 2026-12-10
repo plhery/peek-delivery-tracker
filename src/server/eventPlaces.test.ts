@@ -990,6 +990,56 @@ describe('withEventPlaces', () => {
       .toBe('The package left sorting center');
   });
 
+  it('serves an earlier carrier\'s copy in another language in the words and template of its scan, unless from a place apart', () => {
+    const scan = (id: string, source: string, occurredAt: string, description: string, stage = 'in_transit', location: string | null = null) => ({
+      ...event(id, location, occurredAt), stage, description, provider_event_id: `${source}:${id}`,
+    });
+    const row = {
+      id: 'parcel', carrier: 'yunexpress', carrier_data: { original_carrier: 'yunexpress', active_tracking_carrier: 'j-and-t-de' },
+      tracking_events: [
+        // YunExpress tells J&T Germany's English scans in German at their second: one step for every reader, the
+        // German one reading J&T's template in German rather than that line and J&T's English words under it.
+        scan('hub', 'j-and-t-de', '2026-12-09T22:36:12+00:00',
+          'The shipment arrives at the distribution center and is prepared for transport to the next destination.'),
+        scan('hub-copy', 'yunexpress', '2026-12-09T22:36:12+00:00',
+          'Die Sendung ist im Umschlagzentrum eingetroffen und wird für den Weitertransport vorbereitet'),
+        scan('left', 'j-and-t-de', '2026-12-09T23:23:05+00:00', 'The shipment is dispatched from the transit center to the next destination'),
+        scan('left-copy', 'yunexpress', '2026-12-09T23:23:05+00:00', 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt'),
+        // In another stage, the copy keeps its words and J&T's acceptance its own template, under the copy in transit.
+        scan('picked', 'j-and-t-de', '2026-12-09T17:10:48+00:00',
+          'The shipment has been successfully picked up and is being prepared for transportation', 'accepted'),
+        scan('picked-copy', 'yunexpress', '2026-12-09T17:10:48+00:00',
+          'Die Sendung wurde erfolgreich abgeholt und wird derzeit für den Transport vorbereitet'),
+        // Plainly in two languages, it is the scan whatever word both use: a carrier's name, or one both languages have.
+        scan('depot', 'j-and-t-de', '2026-12-10T05:12:40+00:00', 'The shipment was sorted at the J&T depot'),
+        scan('depot-copy', 'yunexpress', '2026-12-10T05:12:40+00:00', 'Die Sendung wurde im J&T Depot sortiert'),
+        // A country alone, its postcode's words aside, is the country of the other's town.
+        scan('land', 'j-and-t-de', '2026-12-08T11:02:31+00:00', 'The shipment was sorted at the J&T depot', 'in_transit', 'Leipzig, DE'),
+        scan('land-copy', 'yunexpress', '2026-12-08T11:02:00+00:00', 'Die Sendung wurde im J&T Depot sortiert', 'in_transit',
+          'PLZ 04109 DE, Deutschland'),
+        // From a place apart, it is a scan of its own.
+        scan('far', 'j-and-t-de', '2026-12-08T09:30:21+00:00', 'The shipment is dispatched from the transit center to the next destination',
+          'in_transit', 'Leipzig, DE'),
+        scan('far-copy', 'yunexpress', '2026-12-08T09:30:00+00:00', 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt',
+          'in_transit', 'Hamburg, DE'),
+      ],
+    };
+    const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    const byId = Object.fromEntries(served.map((one) => [one.id, one]));
+    expect(byId['hub']!.template).toEqual({ id: 'arrived_sorting_center', language: 'en' });
+    expect(byId['hub-copy']).toMatchObject({ relay_of: 'hub', description: byId['hub']!.description, template: byId['hub']!.template });
+    expect(byId['left']!.template).toEqual({ id: 'departed_facility', language: 'en' });
+    expect(byId['left-copy']).toMatchObject({ relay_of: 'left', description: byId['left']!.description, template: byId['left']!.template });
+    expect(byId['picked']).toMatchObject({ relay_of: 'picked-copy', template: { id: 'picked_up', language: 'en' } });
+    expect(byId['picked-copy']).toMatchObject({ description: 'Die Sendung wurde erfolgreich abgeholt und wird derzeit für den Transport vorbereitet' });
+    expect(byId['picked-copy']).not.toHaveProperty('template');
+    expect(byId['depot-copy']).toMatchObject({ relay_of: 'depot', description: 'The shipment was sorted at the J&T depot' });
+    expect(byId['land-copy']).toMatchObject({ relay_of: 'land', description: 'The shipment was sorted at the J&T depot' });
+    expect(byId['far-copy']).toMatchObject({ relay_of: 'far',
+      description: 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt' });
+    expect(byId['far-copy']).not.toHaveProperty('template');
+  });
+
   it('serves an earlier carrier\'s copy in transit of the new carrier\'s acceptance at its second and place on top, in the new carrier\'s words', () => {
     const scan = (id: string, source: string, occurredAt: string, location: string | null, description: string, stage = 'in_transit') => ({
       ...event(id, location, occurredAt), stage, description, provider_event_id: `${source}:${id}`,

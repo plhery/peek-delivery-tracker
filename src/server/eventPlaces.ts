@@ -37,11 +37,12 @@ let reported = false;
  * gave no words for is served without Peek's stand-in, so the apps name its
  * stage. A scan in which the carrier asks
  * the recipient to act names what (`recipient_action`, see `scanAction`), and a common scan the template that words
- * it in every language (`template`, see `servedTemplate`).
+ * it in every language (`template`, see `servedTemplate`): the template of the row whose words it is served in (`words`),
+ * its own or another row's of the same scan.
  */
-function served(event: JsonObject, relayOf?: string, firstOfRun?: string): JsonObject {
+function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words: JsonObject = event): JsonObject {
   const action = scanAction(event);
-  const template = servedTemplate(event);
+  const template = servedTemplate(words);
   const rest: JsonObject = { ...dated(event), ...(relayOf ? { relay_of: relayOf } : {}), ...(firstOfRun ? { first_of_run: firstOfRun } : {}),
     ...(event.description === UNWORDED_STEP ? { description: '' } : {}), ...(template ? { template } : {}) };
   delete rest.point;
@@ -360,12 +361,15 @@ function textWords(text: unknown): string[] {
  * Whether an earlier carrier's copy tells its scan and nothing more, in the same stage, neither row dated by its day,
  * in words of three letters or more: at the scan's second (not a minute's first, which a carrier keeping minutes gives
  * every scan), sharing none with the scan's words or adding none to its words and place; or within a minute of the
- * scan, a minute's first second included, sharing none and plainly in another language (`otherLanguages`). The copy
- * is then the scan in its own language (TopYou tells GOFO France's "Colis en cours d'acheminement" as "The package
- * left sorting center", HayPost a Russian Post bagging to the minute), or the scan cut short (4PX tells iMile's "Your
- * order has been received" at a centre as "【<centre>】received"); a copy that shares a word and adds one may say
- * more, and one a second or more away in the same language may be a scan of its own. A copy in the scan's very words
- * is served in the upper row's spelling (`spelt`).
+ * scan, a minute's first second included, plainly in another language (`otherLanguages`), whatever words both use (a
+ * carrier's name, a word both languages have: JS Express tells DHL's German scans in English, "DHL" in both), from a
+ * place not apart from the scan's when both name one (a country alone is the country of the other's town: Austrian
+ * Post tells Poczta Polska's acceptance at a post office as "angenommen" in "Polen"). The copy is then the scan in its own language (TopYou tells GOFO
+ * France's "Colis en cours d'acheminement" as "The package left sorting center", HayPost a Russian Post bagging to the
+ * minute), or the scan cut short (4PX tells iMile's "Your order has been received" at a centre as "【<centre>】
+ * received"); a copy in the scan's language that shares a word and adds one may say more, one a second or more away in
+ * that language may be a scan of its own, and one from another place is. A copy in the scan's very words is served in
+ * the upper row's spelling (`wordedBy`).
  */
 function toldAgain(copy: JsonObject, scan: JsonObject): boolean {
   const time = (row: JsonObject) => row.observed === true || scanDay(row) || clockDay(row) ? NaN : Date.parse(String(row.occurred_at));
@@ -373,10 +377,10 @@ function toldAgain(copy: JsonObject, scan: JsonObject): boolean {
   const copyWords = longWords(copy);
   const scanWords = longWords(scan);
   if (copy.stage !== scan.stage || !copyWords.length || !scanWords.length) return false;
+  if (Math.abs(time(copy) - time(scan)) <= 60_000 && otherLanguages(copy.description, scan.description)
+    && !(placed(copy) && placed(scan) && placesApart(copy, scan) && !placeWithin(copy, scan) && !placeWithin(scan, copy))) return true;
   const shared = copyWords.some((word) => scanWords.includes(word));
-  if (second(copy) !== second(scan) || second(copy) % 60 === 0) {
-    return !shared && Math.abs(time(copy) - time(scan)) <= 60_000 && otherLanguages(copy.description, scan.description);
-  }
+  if (second(copy) !== second(scan) || second(copy) % 60 === 0) return false;
   const told = [...scanWords, ...textWords(scan.location)];
   return !shared || (copyWords.every((word) => told.includes(word)) && !sameWords(copy, scan));
 }
@@ -821,24 +825,27 @@ function placedEvents(row: JsonObject): JsonObject {
   // otherwise, it is served in the other row's spelling, so they are shown once. So is an earlier carrier's copy whose
   // words read as a stage neither row is in, that tells the scan's stage and nothing more (`toldAgain`), or that tells
   // the new carrier's acceptance at its second and place (`handOver`), in the words of the carrier whose scan it tells,
-  // whichever row is on top.
+  // whichever row is on top. Such a row takes the template of the row whose words it is served in too, so a reader of
+  // another language reads both rows in the same words and the step once (YunExpress tells J&T Germany's English
+  // scans in German at their second: the German reader read J&T's template in German and J&T's English words under it).
   const retold = new Map([...pairs].map(([copy, scan]) => [byId.get(copy)!, byId.get(scan)!] as const)
     .filter(([copy, scan]) => copyMisleads(copy, scan) || (toldAgain(copy, scan) && !copyTellsProblem(copy, scan))
       || handOver(copy, scan, current))
-    .map(([copy, scan]) => [String(copy.id), scan.description]));
-  const told = (event: JsonObject) => retold.has(String(event.id)) ? { ...event, description: retold.get(String(event.id)) } : event;
-  const spelt = (event: JsonObject, under: JsonObject | undefined) => {
+    .map(([copy, scan]) => [String(copy.id), scan]));
+  // The row whose words a row is served in: its own, or those of the scan it tells.
+  const told = (event: JsonObject) => retold.get(String(event.id)) ?? event;
+  const wordedBy = (event: JsonObject, under: JsonObject | undefined) => {
     const own = told(event);
     const other = under && told(under);
-    return other && sameWords(own, other) && own.description !== other.description
-      ? { ...own, description: other.description } : own;
+    return other && sameWords(own, other) && own.description !== other.description ? other : own;
   };
   const handed = handedOverAcceptances(events, new Set([...relays.keys(), ...notices.keys(), ...repeats.keys()]));
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
     const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
-    return served(spelt(staged, relayOf ? byId.get(relayOf) : undefined),
-      relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)));
+    const words = wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
+    return served(words === event ? staged : { ...staged, description: words.description },
+      relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)), words);
   };
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
   try {

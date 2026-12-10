@@ -685,8 +685,10 @@ private extension VerticalAlignment {
 
 extension Localizer {
     /// Where a shared parcel waits and when it is expected, or the day it arrived. It is a line of its own, so it starts with a capital.
+    /// While Peek doubts the carrier's day, it says whose estimate it is, as the parcel's page does (`carrierEstimate`).
     func sharedParcelDetail(_ parcel: Parcel, now: Date = Date()) -> String? {
-        let line = [parcel.pickupPlace, parcelCompletionDate(parcel, now: now) ?? parcelExpectedDay(parcel, now: now)]
+        let doubted = doubtedEstimateCarrier(parcel) == nil ? nil : parcelDeliveryEstimate(parcel, now: now).map { carrierEstimate(parcel, date: $0) }
+        let line = [parcel.pickupPlace, parcelCompletionDate(parcel, now: now) ?? doubted ?? parcelExpectedDay(parcel, now: now)]
             .compactMap { $0 }.joined(separator: " · ")
         return (line.prefix(1).uppercased(with: language.locale) + line.dropFirst()).nonEmpty
     }

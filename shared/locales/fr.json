@@ -194,6 +194,7 @@
   "detail.deleting": "Suppression…",
   "detail.editTitle": "Modifier le nom du colis",
   "detail.expected": "Prévu : {{date}}",
+  "detail.carrierEstimate": "Estimation {{carrier}} : {{date}}",
   "detail.label": "Détails du colis",
   "detail.lastChecked": "Dernière vérification : {{date}}",
   "detail.lastUpdate": "Dernière mise à jour du colis : {{date}}",

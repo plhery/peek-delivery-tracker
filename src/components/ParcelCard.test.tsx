@@ -19,18 +19,20 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('a card’s day', () => {
-  it('gives a label’s day as the carrier’s word, as a bare one reads as the day the parcel came', () => {
+  it('gives no day while the carrier has only the label, whose day often doesn’t hold', () => {
     render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} />);
     const card = screen.getByRole('button', { name: /Winter coat/ });
-    expect(card.querySelector('.parcel-card__top > .parcel-card__eta')).toHaveTextContent(/^Planzer says today$/);
-    expect(card).toHaveAccessibleName(/Planzer says today/);
+    expect(card.querySelector('.parcel-card__eta')).toBeNull();
+    expect(card).not.toHaveTextContent(/today|expected|Planzer says/);
+    expect(card).not.toHaveAccessibleName(/today|expected/);
   });
 
-  it('follows the stage on Next up', () => {
+  it('gives the stage alone on Next up', () => {
     render(<ParcelCard parcel={labelOnly} variant="hero" onOpen={vi.fn()} />);
     const summary = screen.getByRole('button', { name: /Winter coat/ }).querySelector('.parcel-card__summary');
-    expect(summary?.querySelector('.parcel-card__eta')).toHaveTextContent(/^Planzer says today$/);
-    expect(summary?.querySelector('.parcel-card__state')).not.toHaveTextContent(/today/);
+    expect(summary?.querySelector('.parcel-card__eta')).toBeNull();
+    expect(summary?.querySelector('.parcel-card__state')).toHaveTextContent('Label created');
+    expect(summary).not.toHaveTextContent(/today/);
   });
 
   it('says the day is expected again once the parcel moves', () => {

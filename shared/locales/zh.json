@@ -194,6 +194,7 @@
   "detail.deleting": "正在删除…",
   "detail.editTitle": "编辑包裹名称",
   "detail.expected": "预计送达：{{date}}",
+  "detail.carrierEstimate": "{{carrier}} 预估：{{date}}",
   "detail.label": "包裹详情",
   "detail.lastChecked": "上次查询：{{date}}",
   "detail.lastUpdate": "最近物流更新：{{date}}",

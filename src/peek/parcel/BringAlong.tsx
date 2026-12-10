@@ -25,7 +25,7 @@ function Row({ recent, checked, onChange }: { recent: RecentParcel; checked: boo
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const { parcel } = recent.snapshot;
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
-  const detail = parcelDetail(parcel, { t, languageTag, use24HourTime });
+  const detail = parcelDetail(parcel, { t, languageTag, locale, use24HourTime });
   return <label className="peekp-bring__row" style={carrierBrand(carrier).style}>
     <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
     <CarrierTruck carrier={carrier} />

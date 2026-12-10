@@ -194,6 +194,7 @@
   "detail.deleting": "Wird gelöscht…",
   "detail.editTitle": "Paketnamen bearbeiten",
   "detail.expected": "Erwartet: {{date}}",
+  "detail.carrierEstimate": "{{carrier}} schätzt: {{date}}",
   "detail.label": "Paketdetails",
   "detail.lastChecked": "Zuletzt geprüft: {{date}}",
   "detail.lastUpdate": "Letztes Sendungsupdate: {{date}}",

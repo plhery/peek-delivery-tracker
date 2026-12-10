@@ -25,7 +25,7 @@ export function SharePreview({ parcel, name, showNumber, gift, early }: {
 }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const caption = useId();
-  const wording = { t, languageTag, use24HourTime };
+  const wording = { t, languageTag, locale, use24HourTime };
   const delivered = parcelStage(parcel) === 'delivered';
   const wrapped = gift && !delivered;
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);

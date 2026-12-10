@@ -50,6 +50,19 @@ describe('what the card says under the headline', () => {
     expect(parcelDetail(moving({ expectedDeliveryFrom: '2026-10-05', expectedDelivery: '2026-10-06' }), wording)).toBe('Expected: Mon 5 Oct – Tue 6 Oct');
   });
 
+  it('says whose estimate it is while the carrier has only the label, whose day often doesn’t hold', () => {
+    const label = parcel([['registered', at(2, 9)]], { carrier: 'swiss-post', expectedDeliveryFrom: '2026-10-03', expectedDelivery: '2026-10-05' });
+    expect(parcelDetail(label, wording, true, true)).toBe('Swiss Post estimate: tomorrow – Mon 5 Oct');
+    expect(parcelDetail(label, { ...german, locale: 'de' }, true, true)).toBe('Swiss Post schätzt: morgen – Mo 5. Okt');
+    expect(parcelDetail(parcel([], { carrier: 'swiss-post', expectedDelivery: '2026-10-06' }), wording)).toBe('Swiss Post estimate: Tue 6 Oct');
+    // A tab, as a list's line, gives no day Peek doubts.
+    expect(parcelTabTitle({ parcel: label }, wording)).toBe('Label created · Peek');
+    // Once the parcel moves, or while no carrier is known, the day reads as it is.
+    const moved = parcel([['registered', at(1, 9)], ['in_transit', at(2, 9)]], { carrier: 'swiss-post', expectedDelivery: '2026-10-05' });
+    expect(parcelDetail(moved, wording, true, true)).toBe('Expected: Mon 5 Oct');
+    expect(parcelDetail({ ...label, carrier: 'unknown' }, wording, true, true)).toBe('Tomorrow – Mon 5 Oct');
+  });
+
   it('says there is no date yet while the parcel travels without one, and nothing once it waits or failed', () => {
     expect(parcelDetail(moving(), wording)).toBe('No delivery date yet');
     // An estimate that has passed no longer helps.

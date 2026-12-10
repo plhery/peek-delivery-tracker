@@ -1124,16 +1124,28 @@ final class Localizer: ObservableObject {
         return deliveryEstimate(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
     }
 
+    /// The carrier's name while it has only the label: its day often doesn't hold, so Peek doubts it. A list's line and a
+    /// widget leave that day out (`parcelExpectedDay`); a line about the parcel alone, its page or a shared card, names
+    /// whose estimate it is (`carrierEstimate`). None once the parcel moves, nor for a carrier not known yet, as on the
+    /// web (`labelDayCarrier`).
+    func doubtedEstimateCarrier(_ parcel: Parcel) -> String? {
+        guard [nil, .pending, .registered].contains(parcel.currentStage), parcel.displayedCarrier != .unknown else { return nil }
+        return CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: language).displayName
+    }
+
+    /// A day as a line about the parcel alone gives it: while Peek doubts the carrier's, whose estimate it is ("Swiss Post
+    /// estimate: tomorrow – Mon 14 Dec"); else the day as it is.
+    func carrierEstimate(_ parcel: Parcel, date: String) -> String {
+        guard let carrier = doubtedEstimateCarrier(parcel) else { return date }
+        return text("detail.carrierEstimate", ["carrier": carrier, "date": date])
+    }
+
     /// The estimate as a list's line or a widget gives it, which says it is expected: "expected today". A bare day
-    /// would read as the day the parcel came, as a delivered one's does. While the carrier has only the label, the day
-    /// is its word, as such a day often doesn't hold: "Planzer says today".
+    /// would read as the day the parcel came, as a delivered one's does. None while the carrier has only the label,
+    /// whose day often doesn't hold (`doubtedEstimateCarrier`): the line gives the stage alone.
     func parcelExpectedDay(_ parcel: Parcel, now: Date = Date()) -> String? {
-        guard let date = parcelDeliveryEstimate(parcel, now: now) else { return nil }
-        guard [nil, .pending, .registered].contains(parcel.currentStage), parcel.displayedCarrier != .unknown else {
-            return text("parcel.expectedDay", ["date": date])
-        }
-        let carrier = CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: language).displayName
-        return text("parcel.carrierSaysDay", ["carrier": carrier, "date": date])
+        guard doubtedEstimateCarrier(parcel) == nil, let date = parcelDeliveryEstimate(parcel, now: now) else { return nil }
+        return text("parcel.expectedDay", ["date": date])
     }
 
     /// The estimate the parcel's page gives, with a window of days whole.
@@ -1142,11 +1154,12 @@ final class Localizer: ObservableObject {
         return deliveryWindow(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
     }
 
-    /// The date under the status on a parcel's page: the day it ended, else the window still to come, else, quieter
-    /// (`passed`), when it was expected. A copy no longer updated (`frozen`) has no estimate left to give, nor a day it
-    /// was expected.
+    /// The date under the status on a parcel's page: the day it ended, else the window still to come, named as the
+    /// carrier's while Peek doubts it (`carrierEstimate`), else, quieter (`passed`), when it was expected. A copy no
+    /// longer updated (`frozen`) has no estimate left to give, nor a day it was expected.
     func parcelPageDate(_ parcel: Parcel, frozen: Bool, now: Date = Date()) -> (text: String, passed: Bool)? {
-        if let date = parcelCompletionDate(parcel, now: now) ?? (frozen ? nil : parcelDeliveryWindow(parcel, now: now)) {
+        if let date = parcelCompletionDate(parcel, now: now)
+            ?? (frozen ? nil : parcelDeliveryWindow(parcel, now: now).map { carrierEstimate(parcel, date: $0) }) {
             return (date, false)
         }
         // Not beside a delivery round that is over, which names its day and says no delivery was recorded since.

@@ -704,7 +704,7 @@ describe('App', () => {
       createdAt: new Date().toISOString(),
       expectedDelivery,
       syncStatus: 'ok',
-      events: [],
+      events: [{ id: 'event-moving', parcelId: 'parcel-with-eta', stage: 'in_transit', description: 'Scan', occurredAt: new Date().toISOString() }],
     };
     const repo: ParcelRepo = {
       mode: 'api',
@@ -718,8 +718,7 @@ describe('App', () => {
 
     renderApp(repo);
 
-    // No scan yet: the day is the carrier's word.
-    expect(await screen.findByText('Swiss Post says tomorrow', { selector: '.parcel-card__eta' }))
+    expect(await screen.findByText('expected tomorrow', { selector: '.parcel-card__eta' }))
       .toBeInTheDocument();
     const onTheWay = screen.getByRole('region', { name: 'On the way' });
     expect(within(onTheWay).getByRole('button', { name: /Next up: Tomorrow parcel/ })).toBeInTheDocument();

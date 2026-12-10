@@ -2,7 +2,7 @@ import { carrierInfo, displayedCarrierId, type CarrierInfo } from './carriers';
 import type { Locale } from './locale';
 import { localizedDeliveryEstimate, type MessageKey, type Translate } from './messages';
 import { isActiveParcel, nextPriorityParcel, prioritizeActiveParcels } from './parcelPriority';
-import { labelDayCarrier, localizedParcelCompletionDate, parcelCompletionScan, parcelDeliveryEstimate, parcelStatusLabel, shownCarrier } from './parcelStatus';
+import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelStatusLabel, shownCarrier } from './parcelStatus';
 import { parcelPeekAi, peekAiCardWords } from './peekAi';
 import { pickupPoint } from './pickupPoint';
 import { currentEvent, currentStage } from './stages';
@@ -133,11 +133,10 @@ function shownParcel(parcel: ParcelWithEvents, section: SectionKind, wording: Wi
   const carrier = shownCarrier(parcel, carrierInfo(displayedCarrierId(parcel), locale), t, locale);
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const pickupPlace = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : undefined;
-  const estimate = parcelDeliveryEstimate(parcel, at);
+  // None while the carrier has only the label, whose day often doesn't hold, as on the cards.
+  const estimate = listedDeliveryEstimate(parcel, at);
   const expected = estimate ? localizedDeliveryEstimate(parcel.expectedDeliveryFrom, estimate, t, languageTag, at, use24HourTime) : null;
-  const labelCarrier = labelDayCarrier(parcel, locale);
-  const expectedDay = expected && (labelCarrier ? t('parcel.carrierSaysDay', { carrier: labelCarrier, date: expected })
-    : t('parcel.expectedDay', { date: expected }));
+  const expectedDay = expected && t('parcel.expectedDay', { date: expected });
   const completion = localizedParcelCompletionDate(parcel, languageTag, t, at);
   const ai = wording.peekAi && !completion ? parcelPeekAi(parcel, at) : null;
   return {

@@ -44,6 +44,8 @@ import { formatDimensions, formatWeight } from '../lib/units';
 import { useShowPeekAi } from '../lib/peekAi';
 import {
   awaitedCarrier,
+  carrierEstimate,
+  labelDayCarrier,
   localizedParcelCompletionDate,
   parcelCompletionScan,
   parcelDeliveryEstimate,
@@ -792,7 +794,8 @@ export function ParcelDetail({
           <p className="detail__arrival" title={arrivalTitle}>
             {completionDate
               ? localizedDatePhrase(completionDate, t)
-              : localizedDeliveryWindow(parcel.expectedDeliveryFrom, estimate!, t, languageTag, undefined, use24HourTime)}
+              // While the carrier has only the label, its day often doesn't hold: the page says whose estimate it is.
+              : carrierEstimate(localizedDeliveryWindow(parcel.expectedDeliveryFrom, estimate!, t, languageTag, undefined, use24HourTime), labelDayCarrier(parcel, locale), t)}
           </p>
         )}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}

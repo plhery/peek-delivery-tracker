@@ -194,6 +194,7 @@
   "detail.deleting": "Удаляем…",
   "detail.editTitle": "Изменить название посылки",
   "detail.expected": "Ожидается: {{date}}",
+  "detail.carrierEstimate": "Прогноз {{carrier}}: {{date}}",
   "detail.label": "Подробности о посылке",
   "detail.lastChecked": "Последняя проверка: {{date}}",
   "detail.lastUpdate": "Последнее обновление по посылке: {{date}}",

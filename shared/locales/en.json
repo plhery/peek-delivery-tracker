@@ -194,6 +194,7 @@
   "detail.deleting": "Deleting…",
   "detail.editTitle": "Edit parcel name",
   "detail.expected": "Expected: {{date}}",
+  "detail.carrierEstimate": "{{carrier}} estimate: {{date}}",
   "detail.label": "Parcel details",
   "detail.lastChecked": "Last checked: {{date}}",
   "detail.lastUpdate": "Last shipment update: {{date}}",

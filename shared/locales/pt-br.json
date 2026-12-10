@@ -194,6 +194,7 @@
   "detail.deleting": "Excluindo…",
   "detail.editTitle": "Editar nome da encomenda",
   "detail.expected": "Previsão: {{date}}",
+  "detail.carrierEstimate": "Previsão de {{carrier}}: {{date}}",
   "detail.label": "Detalhes da encomenda",
   "detail.lastChecked": "Última verificação: {{date}}",
   "detail.lastUpdate": "Última atualização da encomenda: {{date}}",

@@ -43,7 +43,7 @@ export interface ParcelLinkPreview {
 function wordingIn(locale: Locale, now: number): Wording & { now: number } {
   const messages = messagesFor(locale);
   const t: Translate = (key, variables) => translateMessage(locale, key, variables, messages);
-  return { t, languageTag: languageTags[locale], now };
+  return { t, languageTag: languageTags[locale], locale, now };
 }
 
 /** The sample parcel's preview: its story's beginning, and the note that it is a sample. */

@@ -9,7 +9,7 @@ import {
   type Translate,
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
-import { parcelArrivesToday, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { carrierEstimate, labelDayCarrier, listedDeliveryEstimate, parcelArrivesToday, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { currentEvent, isFinal, parcelStage } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 
@@ -22,6 +22,8 @@ export { parcelStage };
 export interface Wording {
   t: Translate;
   languageTag: string;
+  /** The reader's language, for a carrier's name as the catalog gives it in that language. */
+  locale?: string;
   now?: number;
   use24HourTime?: boolean;
 }
@@ -55,12 +57,16 @@ export function momentLabel(at: string | Pick<TrackingEvent, 'occurredAt' | 'day
 /**
  * An estimate the way the card writes it: "Today, 13:00–17:00" for a day close by, "By Fri 6 Nov" in a window of days
  * that has begun, "Expected: Fri 2 Oct" otherwise. `whole` gives a window of days whole, as the parcel's page does.
+ * While the carrier has only the label, whose day often doesn't hold, the line says whose estimate it is: "Swiss Post
+ * estimate: tomorrow – Mon 14 Dec" (`labelDayCarrier`).
  */
 function estimateLine(parcel: ParcelWithEvents, estimate: string, wording: Wording, whole = false): string {
-  const { t, languageTag, now = Date.now(), use24HourTime } = wording;
+  const { t, languageTag, locale, now = Date.now(), use24HourTime } = wording;
   const from = parcel.expectedDeliveryFrom;
   const open = !whole && deliveryWindowOpen(from, estimate, now);
   const text = (whole ? localizedDeliveryWindow : localizedDeliveryEstimate)(from, estimate, t, languageTag, now, use24HourTime);
+  const doubted = labelDayCarrier(parcel, locale);
+  if (doubted) return carrierEstimate(text, doubted, t);
   const nearby = (['time.today', 'time.tomorrow', 'time.yesterday'] as const).some((key) => text.startsWith(t(key)));
   return open || nearby ? capitalized(text, languageTag) : t('detail.expected', { date: text });
 }
@@ -181,10 +187,10 @@ export function parcelFreshness({ parcel, checking, offline, trouble, seenAt }: 
   };
 }
 
-/** The estimate as short as a tab can carry it: the hours when it is today, else the day. */
+/** The estimate as short as a tab can carry it: the hours when it is today, else the day; none that Peek doubts. */
 function shortEstimate(parcel: ParcelWithEvents, wording: Wording): string | null {
   const { t, languageTag, now = Date.now(), use24HourTime } = wording;
-  const estimate = parcelDeliveryEstimate(parcel, now);
+  const estimate = listedDeliveryEstimate(parcel, now);
   if (!estimate) return null;
   const text = localizedDeliveryEstimate(parcel.expectedDeliveryFrom, estimate, t, languageTag, now, use24HourTime);
   const today = `${t('time.today')}, `;

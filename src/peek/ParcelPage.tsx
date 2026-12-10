@@ -236,7 +236,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const canKeep = link.canKeep && !frozen;
   const now = useNow();
   const wide = useWideLayout();
-  const wording = { t, languageTag, now, use24HourTime };
+  const wording = { t, languageTag, locale, now, use24HourTime };
 
   const stage = parcelStage(parcel);
   const delivered = stage === 'delivered';

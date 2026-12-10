@@ -194,6 +194,7 @@
   "detail.deleting": "Usuwanie…",
   "detail.editTitle": "Zmień nazwę przesyłki",
   "detail.expected": "Planowana dostawa: {{date}}",
+  "detail.carrierEstimate": "Prognoza przewoźnika {{carrier}}: {{date}}",
   "detail.label": "Szczegóły przesyłki",
   "detail.lastChecked": "Ostatnio sprawdzono: {{date}}",
   "detail.lastUpdate": "Ostatnia aktualizacja przesyłki: {{date}}",

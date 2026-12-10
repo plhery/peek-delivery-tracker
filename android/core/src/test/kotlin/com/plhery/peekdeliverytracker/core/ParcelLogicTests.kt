@@ -1283,6 +1283,62 @@ class ParcelLogicTests {
         assertTrue(ends in DeliveryWidgetDays.changes(published, after = morning))
     }
 
+    /**
+     * A round that is over with no scan since names its day in the status line, and its flag says no delivery was
+     * recorded, as on the web: "Out for delivery" while it lasts, "Out for delivery yesterday" the next morning, then
+     * the day; without the server's end of the round, or once a scan follows, the status alone.
+     */
+    @Test
+    fun aRoundThatIsOverNamesItsDay() {
+        val localizer = Localizer(AppLanguage.En)
+        val zone = ZoneId.systemDefault()
+        val friday = java.time.LocalDate.of(2026, 12, 4)
+        val scan = friday.atTime(8, 42).atZone(zone).toInstant()
+        val id = UUID.randomUUID()
+        val out = makeParcel(id, events = listOf(
+            event(id, TrackingStage.InTransit, DateParser.isoString(scan.minusSeconds(10 * 3_600))),
+            event(id, TrackingStage.OutForDelivery, DateParser.isoString(scan)),
+        )).copy(deliveryRoundEndsAt = DateParser.isoString(friday.plusDays(1).atStartOfDay(zone).toInstant()))
+
+        val afternoon = friday.atTime(15, 0).atZone(zone).toInstant()
+        assertEquals("Out for delivery", localizer.parcelStatus(out, afternoon))
+        assertFalse(out.roundOver(afternoon))
+        assertNull(out.attention(afternoon))
+
+        val saturday = friday.plusDays(1).atTime(9, 0).atZone(zone).toInstant()
+        assertTrue(out.roundOver(saturday))
+        assertEquals("Out for delivery yesterday", localizer.parcelStatus(out, saturday))
+        assertEquals(ParcelAttention.Stalled, out.attention(saturday))
+        assertEquals("No delivery recorded yet", out.attention(saturday)?.label(out, localizer, saturday))
+        // The widget still words it as on its way, its Next up gone with the round.
+        assertEquals("In transit", localizer.widgetStatus(out, saturday))
+
+        val monday = friday.plusDays(3).atTime(9, 0).atZone(zone).toInstant()
+        assertEquals("Out for delivery on Fri 4 Dec", localizer.parcelStatus(out, monday))
+
+        val unknown = out.copy(deliveryRoundEndsAt = null)
+        assertEquals("Out for delivery", localizer.parcelStatus(unknown, monday))
+        assertFalse(unknown.roundOver(monday))
+
+        val delivered = out.copy(trackingEvents = out.trackingEvents + event(id, TrackingStage.Delivered, DateParser.isoString(saturday)))
+        assertEquals("Delivered", localizer.parcelStatus(delivered, monday))
+        assertNull(delivered.roundOverDay(monday))
+    }
+
+    /** The round-over status counts once a day for each parcel, on the phone's calendar. */
+    @Test
+    fun aRoundThatIsOverCountsOnceADay() {
+        RoundOverShown.reset()
+        val zone = ZoneId.of("Europe/Paris")
+        val first = UUID.randomUUID()
+        val morning = java.time.LocalDate.of(2026, 12, 5).atTime(9, 0).atZone(zone).toInstant()
+        assertTrue(RoundOverShown.take(first, morning, zone))
+        assertFalse(RoundOverShown.take(first, morning.plusSeconds(10 * 3_600), zone))
+        assertTrue(RoundOverShown.take(UUID.randomUUID(), morning, zone))
+        assertTrue(RoundOverShown.take(first, morning.plusSeconds(86_400), zone))
+        RoundOverShown.reset()
+    }
+
     /** Sent out late on 5 August UTC, its round ending at midnight on the carrier's clock, ten hours east. */
     private fun outForDeliveryOnAugustFifth(): Parcel {
         val id = UUID.randomUUID()

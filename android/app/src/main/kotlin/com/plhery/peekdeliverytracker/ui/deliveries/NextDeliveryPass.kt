@@ -150,7 +150,7 @@ fun NextDeliveryPass(
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
     }
     val status = listOfNotNull(
-        localizer.parcelStatus(parcel),
+        localizer.parcelStatus(parcel, now),
         parcel.pickupPlace,
         localizer.parcelExpectedDay(parcel, now) ?: if (arrived) localizer.parcelCompletionDate(parcel, now) else null,
     ).joinToString(" · ")

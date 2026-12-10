@@ -908,7 +908,7 @@ private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean,
     val headline = when {
         wrapped -> localizer.text("share.gift.headline")
         gift -> localizer.text("share.gift.here")
-        else -> localizer.parcelStatus(parcel)
+        else -> localizer.parcelStatus(parcel, now)
     }
     val detail = if (gift) {
         localizer.giftDetail(parcel, opened = delivered, now) ?: if (delivered) localizer.sharedParcelDetail(parcel, now) else null

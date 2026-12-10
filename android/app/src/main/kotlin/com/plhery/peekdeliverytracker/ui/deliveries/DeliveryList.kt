@@ -98,11 +98,13 @@ import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
+import com.plhery.peekdeliverytracker.core.RoundOverShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
 import com.plhery.peekdeliverytracker.core.notice
+import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -925,6 +927,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
     val markNew by state.source.markNewUpdates.collectAsState()
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
+    RoundOverCounted(state, parcel)
     ArrivalCelebration(state, parcel.id, place, ParcelArrival.NEXT_STUB_INSET) {
         SwipeableCard(state, shown, Radii.nextUp, shadow = true, pictured = true) { moved, open, tap, menu, archive ->
             CompositionLocalProvider(LocalPipSight provides sight) {
@@ -953,6 +956,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     val markNew by state.source.markNewUpdates.collectAsState()
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
+    RoundOverCounted(state, parcel)
     // One just delivered keeps the flag it showed as it was until it lets it go, a moment later, so that the card's new
     // height moves the cards under it rather than jumping them (`unflagged`); under Reduce Motion it goes at once.
     var unflagged by remember(parcel.id) { mutableStateOf(arrived) }
@@ -989,6 +993,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
     // An archived parcel found here carries no dot, as the archive's rows carry none.
     val newUpdate = !parcel.isArchived && parcel.marksNewUpdate(markNew)
     CardComposed(parcel.id)
+    RoundOverCounted(state, parcel)
     when {
         item.kind == ParcelSectionKind.Delivered -> {
             val place = state.cardPlace(parcel.id)
@@ -1155,6 +1160,19 @@ internal val LocalCardComposed = staticCompositionLocalOf<((UUID) -> Unit)?> { n
 private fun CardComposed(parcelId: UUID) {
     val told = LocalCardComposed.current ?: return
     SideEffect { told(parcelId) }
+}
+
+/**
+ * Counts a card or a parcel's page naming the day of a delivery round that is over, with no delivery recorded since
+ * ([roundOver]): once a day for each parcel ([RoundOverShown]), as the web counts its card and its page.
+ */
+@Composable
+internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
+    val now = LocalNow.current
+    val roundOver = parcel.roundOver(now())
+    LaunchedEffect(parcel.id, roundOver) {
+        if (roundOver && RoundOverShown.take(parcel.id, now())) state.source.action(RoundOverShown.ACTION)
+    }
 }
 
 /** A section's name and its count, as the overview's, read as one heading. */

@@ -86,6 +86,7 @@ import com.plhery.peekdeliverytracker.core.nonTrackingShape
 import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
 import com.plhery.peekdeliverytracker.core.providerRequest
 import com.plhery.peekdeliverytracker.core.refusedPostcode
+import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
@@ -409,11 +410,16 @@ internal fun LivePassCard(
                 ) { onEditCarrier(null, it) }
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(localizer.parcelStatus(parcel), color = ink, style = type.subheadline.sfLines())
+                Text(localizer.parcelStatus(parcel, now), color = ink, style = type.subheadline.sfLines())
+                // A round that is over, named in the status: that no delivery was recorded since, muted, instead of a passed day.
+                val roundOver = parcel.roundOver(now)
+                if (roundOver) {
+                    Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
+                }
                 val date = localizer.parcelCompletionDate(parcel, now) ?: localizer.parcelDeliveryWindow(parcel, now)
                 if (date != null) {
                     Text(date, color = ink, style = type.caption.sfLines())
-                } else {
+                } else if (!roundOver) {
                     // A day the carrier expected that has passed: when it was, muted, for a week.
                     localizer.parcelPassedEstimate(parcel, now)?.let {
                         Text(it, Modifier.testTag(PAGE_PASSED_ESTIMATE), color = secondary, style = type.caption.sfLines())

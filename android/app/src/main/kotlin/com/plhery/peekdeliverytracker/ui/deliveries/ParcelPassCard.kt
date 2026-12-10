@@ -153,7 +153,7 @@ fun ParcelPassCard(
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
     }
     val status = listOfNotNull(
-        localizer.parcelStatus(parcel), parcel.pickupPlace, localizer.text("link.frozen.label").takeIf { stale },
+        localizer.parcelStatus(parcel, now), parcel.pickupPlace, localizer.text("link.frozen.label").takeIf { stale },
     ).joinToString(" · ")
     // As the parcel arrives on its card, the status it showed fades out, then the delivered one fades in.
     val line = deliveredLine(arrived, CardStatusLine(status, parcel.isDelivered))

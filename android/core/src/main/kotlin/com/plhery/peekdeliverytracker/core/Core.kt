@@ -686,10 +686,13 @@ class Localizer(
 
     /**
      * The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that
-     * carrier's first scan.
+     * carrier's first scan, and the day of a delivery round that is over with no scan since ([roundOverDay]): "Out for
+     * delivery yesterday", "Out for delivery on Fri 4 Dec".
      */
-    fun parcelStatus(parcel: Parcel): String {
+    fun parcelStatus(parcel: Parcel, now: Instant = AppClock.now()): String {
         val key = parcel.displayStatus.key
+        val roundDay = if (key == TrackingStage.OutForDelivery.localizationKey) parcel.roundOverDay(now) else null
+        if (roundDay != null) return text("status.outForDeliveryOn", mapOf("when" to datePhrase(deliveryDate(roundDay, now))))
         val named = when (key) {
             "status.waitingFor" -> parcel.awaitedCarrier
             "status.likelyCarrier" -> parcel.likelyCarrier
@@ -697,6 +700,10 @@ class Localizer(
         } ?: return text(key)
         return text(key, mapOf("carrier" to CarrierCatalog.shared.info(named, language).displayName))
     }
+
+    /** A day as a sentence takes it (`localizedDatePhrase`): "yesterday", "today" and "tomorrow" alone, else "on Fri 4 Dec". */
+    private fun datePhrase(day: String): String =
+        if (day in listOf(text("time.yesterday"), text("time.today"), text("time.tomorrow"))) day else text("parcel.onDate", mapOf("date" to day))
 
     /**
      * A status's shorter words for a widget's line too narrow for `status`, the status `key`'s: `widget.<key>`, as the
@@ -712,7 +719,7 @@ class Localizer(
      * scan since ([widgetStage]), else the list's.
      */
     fun widgetStatus(parcel: Parcel, now: Instant = AppClock.now()): String =
-        if (parcel.widgetStage(now) == parcel.currentStage) parcelStatus(parcel) else text(TrackingStage.InTransit.localizationKey)
+        if (parcel.widgetStage(now) == parcel.currentStage) parcelStatus(parcel, now) else text(TrackingStage.InTransit.localizationKey)
 
     /** The estimate a card, a widget or a shared line gives: a window of days that has begun, by the day it ends. */
     fun parcelDeliveryEstimate(parcel: Parcel, now: Instant = AppClock.now()): String? {

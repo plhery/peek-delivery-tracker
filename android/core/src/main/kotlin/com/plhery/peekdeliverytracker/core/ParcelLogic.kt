@@ -591,6 +591,40 @@ val Parcel.deliveryRoundEnd: Instant?
     }
 
 /**
+ * The day of the parcel's out-for-delivery scan once that round is over on the parcel's clock ([Parcel.deliveryRoundEndsAt])
+ * with no scan since, as the list's stalled flag reads it (`roundOverDay`); none while the round lasts, nor without the
+ * server's end of it, as on the web.
+ */
+fun Parcel.roundOverDay(now: Instant = AppClock.now()): Instant? {
+    val event = currentEvent?.takeIf { it.stage == TrackingStage.OutForDelivery } ?: return null
+    val ends = deliveryRoundEndsAt?.let(DateParser::date) ?: return null
+    return if (now >= ends) event.displayDate else null
+}
+
+/** Whether the status line names the day of a delivery round that is over ([roundOverDay]): "Out for delivery on Fri 4 Dec". */
+fun Parcel.roundOver(now: Instant = AppClock.now()): Boolean =
+    displayStatus.key == TrackingStage.OutForDelivery.localizationKey && roundOverDay(now) != null
+
+/**
+ * Counts `parcel-round-over-shown` as a card or a parcel's page names the day of a delivery round that is over with no
+ * delivery recorded ([Parcel.roundOver]): at most once a day for each parcel while the app runs, as the web counts it
+ * on a page load (`useRoundOverShown`).
+ */
+object RoundOverShown {
+    const val ACTION = "parcel-round-over-shown"
+    private val counted = mutableSetOf<String>()
+
+    /** Whether the parcel's round-over status counts as shown at `now`: once each day on the phone's calendar. */
+    @Synchronized
+    fun take(parcelId: UUID, now: Instant = AppClock.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
+        counted.add("$parcelId:${now.atZone(zone).toLocalDate()}")
+
+    /** Forgets what was counted, for tests. */
+    @Synchronized
+    fun reset() = counted.clear()
+}
+
+/**
  * When the day of the parcel's delivery round ends, as the server gives it ([Parcel.deliveryRoundOverAt]): the round's
  * end but for a carrier whose round the server lets last days longer (China Post), whose day still ends that night.
  * Without it, the round's end ([deliveryRoundEnd]).
@@ -888,9 +922,11 @@ enum class ParcelAttention(val rawValue: String) {
     /**
      * What `parcel`'s flag says (`attentionLabel`). One that went quiet names the day of its current scan as a short
      * date ([Localizer.shortDate]): "No tracking update since Mon 12 Oct", so a parcel silent for a month doesn't read
-     * as four days.
+     * as four days; one out for delivery on a round that is over, that no delivery was recorded yet.
      */
     fun label(parcel: Parcel, localizer: Localizer, now: Instant = AppClock.now()): String {
+        // A round that is over names its day in the status line: the flag says only what is missing.
+        if (this == Stalled && parcel.currentEvent?.stage == TrackingStage.OutForDelivery) return localizer.text("attention.noDeliveryYet")
         val latest = if (this == Stalled) parcel.currentEvent?.displayDate else null
         if (latest == null) return localizer.text(localizationKey)
         return localizer.text("attention.stalledSince", mapOf("date" to localizer.shortDate(latest, now)))

@@ -415,6 +415,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             PassHeader(state, parcel, pageId)
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
+        RoundOverCounted(state, parcel)
         PeekAiPageCard(state, parcel)
         PickupPoint(state, parcel)
         CarrierNotes(state, parcel)

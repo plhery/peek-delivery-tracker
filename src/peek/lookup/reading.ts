@@ -1,5 +1,6 @@
 import {
-  CARRIER_DEFINITIONS, followsTaxLabel, keywordNumberMatchInText, recognizedNumberInText, TRACKING_CANDIDATE_PATTERNS, validTrackingNumber,
+  CARRIER_DEFINITIONS, followsTaxLabel, keywordNumberMatchInText, namedOnlyCarriers, recognizedNumberInText, TRACKING_CANDIDATE_PATTERNS,
+  validTrackingNumber,
 } from 'universal-parcel-scraper';
 import {
   type CarrierDetection,
@@ -534,6 +535,11 @@ export interface LabelledCode {
   tracking: boolean;
   /** A pickup's, a PIN's or a locker's word stands in its label: the code opens a locker or a counter's shelf. */
   pickup: boolean;
+  /**
+   * The carrier its label's line names ("Airmee tracking number:"), when the code fits a shape that carrier gives only
+   * beside its name (`namedOnlyCarriers`, Airmee's six letters and digits).
+   */
+  carrier?: CarrierId;
 }
 
 /** A code `labelledCodesInText` reads: four to forty letters and digits. */
@@ -551,7 +557,7 @@ const PICKUP_LABEL = /pick[\s-]?up|collect|abhol|retrait|ritiro|recogida|recolha
  * Every code a tracking or parcel label stands right before, as `labelledNumbersInText` reads them, whatever carrier
  * its shape fits or none, of four to forty letters and digits (CODE): what a shipping email's labels call its
  * parcel's number. A shop's order number by its shape, a container's, a SHEIN package's or a carrier's number a
- * character off is none. Each once, with what its label says (`LabelledCode`).
+ * character off is none. Each once, with what its label says and the carrier it names (`LabelledCode`).
  */
 export function labelledCodesInText(text: string): LabelledCode[] {
   const found = new Map<string, LabelledCode>();
@@ -564,7 +570,8 @@ export function labelledCodesInText(text: string): LabelledCode[] {
     const shape = nonTrackingShape(normalized);
     if (shape && shape.kind !== 'short') continue;
     const label = before.slice(-LABEL_REACH).replace(PHRASE_BREAK, '');
-    found.set(normalized, { normalized, tracking: TRACKING_LABEL.test(label), pickup: PICKUP_LABEL.test(label) });
+    const carrier = match.confidence === 'high' ? namedOnlyCarriers(normalized, [match.carrier as CarrierId])[0] : undefined;
+    found.set(normalized, { normalized, tracking: TRACKING_LABEL.test(label), pickup: PICKUP_LABEL.test(label), ...carrier ? { carrier } : {} });
   }
   return [...found.values()];
 }

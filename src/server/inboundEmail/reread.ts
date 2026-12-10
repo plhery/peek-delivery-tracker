@@ -3,10 +3,12 @@ import 'server-only';
 import { HttpError } from '../api';
 import { logOperationalEvent } from '../observability';
 import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAddition } from '../parcelsFromText';
+import { waitableLinks } from '../shopWaits';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './senders';
 import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
+import { shortCodeNumber, shortCodeVerdict } from './shortCodes';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
 /**
@@ -35,6 +37,8 @@ export interface RereadNumber {
   outcome: string;
   /** For a carrier that finds a parcel only with its postcode: the email gives it, or its owner is asked for it. */
   postcode?: 'email' | 'asked';
+  /** A dry run's: the doubt ladder's code a carrier's name anchors, which adding marks to verify (shortCodes.ts). */
+  toVerify?: true;
 }
 
 export interface RereadReport {
@@ -85,7 +89,7 @@ export async function rereadKeptMail(
     : !await openTo(service, settings, kept.userId) ? 'closed' : null;
 
   if (!held) {
-    const { additions, result } = await addFromMail(service, kept.userId, mail, reading);
+    const { additions, result } = await addFromMail(service, kept.userId, mail, reading, kept.receivedAt);
     if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
     const added = additions.filter(({ outcome }) => outcome === 'added').length;
     if (result === 'added' || result === 'named') await service.recordInboundMail(kept.userId, result, added, null, reading.label || mail.sender);
@@ -93,7 +97,11 @@ export async function rereadKeptMail(
   }
 
   // What adding would do, without adding, claiming or following anything a reader would.
-  const { numbers, pairs } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
+  const { numbers, pairs, unresolved } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
+  // The code the doubt ladder takes, once the email's numbers are read, as a number of the email's.
+  const waiting = !reading.delivered && !numbers.length && waitableLinks(unresolved).length > 0;
+  const ladder = shortCodeVerdict(mail, reading, numbers.map(({ normalized }) => normalized), waiting);
+  if (ladder?.add) numbers.push(shortCodeNumber(ladder.add));
   const followed = await followedNumbers(service, kept.userId, numbers, pairs);
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';
   return report({
@@ -107,6 +115,7 @@ export async function rereadKeptMail(
         confidence: match.confidence,
         outcome: known ? 'followed' : reading.delivered ? 'not added' : 'new',
         ...!known && !reading.delivered && needsPostcodeOnly(match.carrier, normalized) ? { postcode } : {},
+        ...!known && ladder?.row === '2' && ladder.add?.normalized === normalized ? { toVerify: true as const } : {},
       };
     }),
   });

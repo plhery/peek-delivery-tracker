@@ -4172,7 +4172,7 @@
       "type": "timeseries",
       "id": 78,
       "title": "Short codes in emails: added, would add, refused, per day",
-      "description": "Emails read whose one tracking or parcel label stands before a code today's reading leaves unread: a short or shapeless code, by the doubt ladder (inbound_email_short_code_total): row 1, the carrier's own link carries it; row 3, a tracking label in a shipping email that names nothing else; row 5, nothing anchors it; row 0, a veto (several codes, another number read, a locker's code, eight digits or fewer, an order's label, no shipping notice). would_add rows only count for now. From Prometheus; the counters restart with each deploy.",
+      "description": "Emails read whose one tracking or parcel label stands before a code today's reading leaves unread: a short or shapeless code, by the doubt ladder (inbound_email_short_code_total): row 1, the carrier's own link carries it; row 2, a carrier that gives such codes only beside its name (Airmee) names it on its line or in the subject, or sent the email; row 3, a tracking label in a shipping email that names nothing else; row 4, a shipment's label and one such carrier named in the text; row 5, nothing anchors it; row 0, a veto (several codes, another number read, a locker's code, eight digits or fewer, an order's label, no shipping notice). added codes are given to the account; would_add and would_check rows only count for now. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"

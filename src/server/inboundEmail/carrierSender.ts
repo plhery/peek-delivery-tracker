@@ -95,11 +95,14 @@ export function carriersOfAddress(address: string): readonly CarrierId[] {
   return known.domains.get(found.name)?.size === 1 || new Set(named.map((carrier) => carrier.split('-')[0])).size === 1 ? named : [];
 }
 
-/** Whether a link leads to a carrier's own site, as its emails' addresses do (carriersOfAddress): a parcel's page there. */
-export function carrierLink(link: string): boolean {
+/** The carriers whose own site a link leads to, as their emails' addresses do (carriersOfAddress): a parcel's page there. */
+export function carriersOfLink(link: string): readonly CarrierId[] {
   const name = host(link);
-  return Boolean(name) && carriersOfAddress(`@${name}`).length > 0;
+  return name ? carriersOfAddress(`@${name}`) : [];
 }
+
+/** Whether a link leads to a carrier's own site (carriersOfLink). */
+export const carrierLink = (link: string): boolean => carriersOfLink(link).length > 0;
 
 /** A name however it is written: "La Poste - Colissimo" is "La Poste / Colissimo". */
 const compactName = (name: string) => name.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
@@ -131,4 +134,32 @@ export function carrierNames(carriers: readonly CarrierId[]): string[] {
     const definition = CARRIER_DEFINITIONS[carrier];
     return definition ? [definition.displayName, ...(definition.aliases ?? [])] : [];
   });
+}
+
+let shortCodeNames: { carrier: CarrierId; name: RegExp }[] | undefined;
+
+/**
+ * The carriers that give a short code only beside their name (`namedOnlyRules`, Airmee's six letters and digits) which
+ * a text names, by a name or an alias written whole however its words are joined ("trans-o-flex", "trans o flex"). A
+ * short name in capitals ("TOF") counts only in capitals, as no everyday word.
+ */
+export function shortCodeCarriersNamed(text: string): readonly CarrierId[] {
+  if (!shortCodeNames) {
+    shortCodeNames = [];
+    for (const [id, definition] of Object.entries(CARRIER_DEFINITIONS)) {
+      if (!definition.namedOnlyRules?.length) continue;
+      const names = [definition.displayName, ...(definition.aliases ?? []), ...Object.values(definition.displayNames ?? {})];
+      for (const written of new Set(names.filter((name): name is string => Boolean(name)))) {
+        // Letters and digits alone: nothing a regular expression reads otherwise.
+        const words = written.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        if (!words.length) continue;
+        const capitals = written.length <= 4 && written === written.toUpperCase();
+        shortCodeNames.push({
+          carrier: id as CarrierId,
+          name: new RegExp(String.raw`(?<![\p{L}\p{N}])${words.join(String.raw`[\s.-]?`)}(?![\p{L}\p{N}])`, capitals ? 'u' : 'iu'),
+        });
+      }
+    }
+  }
+  return [...new Set(shortCodeNames.filter(({ name }) => name.test(text)).map(({ carrier }) => carrier))];
 }

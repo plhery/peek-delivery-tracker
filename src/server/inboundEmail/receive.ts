@@ -8,7 +8,7 @@ import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
 import { recordInboundEmail, recordInboundEmailNextLink, recordInboundEmailRedirectLinks, recordInboundEmailShortCode } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
-import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
+import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { carrierNames, carriersNamed, carriersOfAddress } from './carrierSender';
@@ -20,7 +20,7 @@ import { fromNoParcelSender } from './senders';
 import { orderConfirmationSubject } from './orderConfirmation';
 import { sentByReader, sentName } from './sentByReader';
 import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
-import { shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
+import { shortCodeNumber, shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
 import { shippingSubject } from './shippingSubject';
 import { inboundEmailOpenTo, tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -269,12 +269,39 @@ function shortCodeOf(mail: InboundMail, reading: MailReading, additions: readonl
 }
 
 /**
- * Adds an email's parcels once it is counted, names those followed without a name, puts what it says on its one
- * parcel's page and announces those it added: what an email that comes does, and one the maintainer reads again
- * (reread.ts). `result` is the email's outcome (mailResult); `shortCode` what the doubt ladder says of its doubtful
- * code.
+ * Adds the code the doubt ladder takes (`ShortCodeVerdict.add`) as any of the email's numbers, under the carrier that
+ * anchors it. One a carrier's name anchors (row 2) is marked to verify against what the email says (toVerify.ts):
+ * when it came (`emailAt`), its delivery postcode and its shop.
  */
-export async function addFromMail(service: SupabaseServiceClient, userId: string, mail: InboundMail, reading: MailReading): Promise<{
+function addShortCode(
+  service: SupabaseServiceClient,
+  userId: string,
+  mail: InboundMail,
+  reading: MailReading,
+  name: string,
+  verdict: ShortCodeVerdict & { add: NonNullable<ShortCodeVerdict['add']> },
+  emailAt: string,
+): Promise<ParcelAddition[]> {
+  const postcode = emailPostcode(mail, reading);
+  return addNumbersToAccount(service, userId, [shortCodeNumber(verdict.add)], name, {
+    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode,
+    ...verdict.row === '2' ? { verify: { emailAt, postcode, shop: reading.label || null } } : {},
+  });
+}
+
+/**
+ * Adds an email's parcels once it is counted, with the code its doubt ladder takes, names those followed without a
+ * name, puts what it says on its one parcel's page and announces those it added: what an email that comes does, and
+ * one the maintainer reads again (reread.ts), which says when it came (`emailAt`). `result` is the email's outcome
+ * (mailResult); `shortCode` what the doubt ladder says of its doubtful code.
+ */
+export async function addFromMail(
+  service: SupabaseServiceClient,
+  userId: string,
+  mail: InboundMail,
+  reading: MailReading,
+  emailAt = new Date().toISOString(),
+): Promise<{
   additions: ParcelAddition[];
   named: number;
   noted: boolean;
@@ -303,6 +330,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   });
   if (nextLinks) recordInboundEmailNextLink(nextLinkOutcome(nextLinks, additions));
   const shortCode = shortCodeOf(mail, reading, additions, waiting);
+  if (shortCode?.add) additions.push(...await addShortCode(service, userId, mail, reading, name, { ...shortCode, add: shortCode.add }, emailAt));
   const named = await nameFollowedParcels(service, userId, additions, name);
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);

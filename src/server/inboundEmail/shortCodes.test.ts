@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { shortCodeVerdict } from './shortCodes';
+import type { CarrierId } from '../../types';
+import { shortCodeNumber, shortCodeVerdict } from './shortCodes';
 
 // Emails as shops write them, with made-up shops and codes.
 const SHIPPED = 'Your order has shipped';
-const SHIPPING = { delivered: false, linksOnly: false, orderConfirmation: false };
+const SHIPPING = { carriers: [] as CarrierId[], delivered: false, linksOnly: false, orderConfirmation: false };
 
 function verdict(body: string, { subject = SHIPPED, links = [] as string[], read = [] as string[], others = false, reading = SHIPPING, from = 'orders@example-shop.test' } = {}) {
   return shortCodeVerdict({ from, origin: from, subject, text: `${subject}\n${body}`, trackingLinks: links }, reading, read, others);
@@ -33,6 +34,50 @@ describe('shortCodeVerdict', () => {
       .toEqual({ row: '0', outcome: 'refused', reason: 'short_digits' });
     expect(verdict('Parcel number: 48271639', { links: [link('482716394')] }))
       .toEqual({ row: '0', outcome: 'refused', reason: 'short_digits' });
+  });
+
+  it('adds, on row 2, a code that fits the shape a carrier gives only beside its name, named on its line, in the subject or by its own email', () => {
+    const airmee = (reason: string) => ({ row: '2', outcome: 'added', reason, add: { normalized: 'X7K2P9', carrier: 'airmee' } });
+    expect(verdict('Airmee tracking number: X7K2P9')).toEqual(airmee('label_line'));
+    expect(verdict('Your Airmee tracking number is X7K2P9')).toEqual(airmee('label_line'));
+    expect(verdict('Tracking number: X7K2P9', { subject: 'Your Airmee delivery is on its way' })).toEqual(airmee('subject'));
+    expect(verdict('Tracking number: X7K2P9', { reading: { ...SHIPPING, carriers: ['airmee'] } })).toEqual(airmee('carrier_mail'));
+    // Lowercase, as a shop's template may print the carrier's slot.
+    expect(verdict('airmee tracking number: x7k2p9')).toEqual(airmee('label_line'));
+  });
+
+  it('leaves row 2 to a code that fits its named carrier’s shape, the name where the code’s template puts it', () => {
+    // Seven characters are no Airmee code: the label alone is left.
+    expect(verdict('Airmee tracking number: X7K2P9Q')).toEqual({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
+    // A name elsewhere in the text is a guess, not an anchor.
+    expect(verdict('Your courier is Airmee.\nTracking number: X7K2P9')).toEqual({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
+    expect(verdict('Tracking number: X7K2P9', { reading: { ...SHIPPING, carriers: ['dhl'] } })).toEqual({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
+    // A veto still comes first: six digits are a locker's code, and a code an order's label also names is the order's.
+    expect(verdict('Airmee tracking number: 739214')).toEqual({ row: '0', outcome: 'refused', reason: 'pickup_code' });
+    expect(verdict('Airmee tracking number: X7K2P9\nOrder number: X7K2P9')).toEqual({ row: '0', outcome: 'refused', reason: 'other_label' });
+    expect(verdict('Airmee tracking number: X7K2P9', { reading: { ...SHIPPING, orderConfirmation: true } }))
+      .toEqual({ row: '0', outcome: 'refused', reason: 'order_confirmation' });
+  });
+
+  it('adds, on row 1, a code that the carrier’s own link carries and its shape given beside its name fits', () => {
+    expect(verdict('Tracking number: X7K2P9', { links: ['https://www.airmee.com/en/parcel/X7K2P9'] }))
+      .toEqual({ row: '1', outcome: 'added', reason: 'carrier_link', add: { normalized: 'X7K2P9', carrier: 'airmee' } });
+  });
+
+  it('counts, on row 4, a shipment’s code that the one carrier the text names would be asked about first', () => {
+    expect(verdict('Your courier is Airmee.\nShipment number: X7K2P9')).toEqual({ row: '4', outcome: 'would_check', reason: 'carrier_in_text' });
+    // Two such carriers named, a shape the named one doesn't give, or no shipping subject: nothing to ask.
+    expect(verdict('Airmee or trans-o-flex delivers it.\nShipment number: X7K2P9')).toEqual({ row: '5', outcome: 'refused', reason: 'shipment_label' });
+    expect(verdict('Your courier is Airmee.\nShipment number: X7K2P9Q4')).toEqual({ row: '5', outcome: 'refused', reason: 'shipment_label' });
+    expect(verdict('Your courier is Airmee.\nShipment number: X7K2P9', { subject: 'A note from Example Shop' }))
+      .toEqual({ row: '5', outcome: 'refused', reason: 'shipment_label' });
+  });
+
+  it('gives the account an added code as its carrier’s', () => {
+    expect(shortCodeNumber({ normalized: 'X7K2P9', carrier: 'airmee' })).toEqual({
+      normalized: 'X7K2P9',
+      match: { trackingNumber: 'X7K2P9', source: 'text', carrier: 'airmee', confidence: 'high', candidates: ['airmee'], preferred: [] },
+    });
   });
 
   it('refuses a code nothing anchors on row 5, saying why', () => {

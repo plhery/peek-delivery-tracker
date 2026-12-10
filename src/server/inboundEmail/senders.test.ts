@@ -65,6 +65,8 @@ const GOLDEN: Record<string, Golden> = {
   'uber-receipt.eml': { backs: 'uber', read: 'ignored', numbers: [], ladder: null },
   'amazon-shipped.eml': { backs: 'amazon', read: 'read', numbers: [], ladder: '0 refused sender' },
   'shop-carrier-line.eml': { backs: 'row 3', read: 'read', numbers: [], ladder: '3 would_add tracking_label' },
+  'shop-carrier-slot.eml': { backs: 'row 2', read: 'read', numbers: [], ladder: '2 added label_line' },
+  'courier-named-in-text.eml': { backs: 'row 4', read: 'read', numbers: [], ladder: '4 would_check carrier_in_text' },
   'locker-pickup-code.eml': { backs: 'veto pickup_code', read: 'read', numbers: [], ladder: '0 refused pickup_code' },
   'order-number-twin.eml': { backs: 'veto other_label', read: 'read', numbers: [], ladder: '0 refused other_label' },
   'code-beside-carrier-number.eml': { backs: 'veto other_read', read: 'read', numbers: ['1Z999AA10123456784'], ladder: '0 refused other_read' },

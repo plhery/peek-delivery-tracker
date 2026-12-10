@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
-import { carrierNames, carriersNamed, carriersOfAddress } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, shortCodeCarriersNamed } from './carrierSender';
 import { readInboundMail } from './mail';
 import { shopNamedIn } from './shopName';
 
@@ -71,3 +71,29 @@ describe('the carriers an email address writes for', () => {
     expect(carrierNames(['dhl-express'])).toContain('DHL Express');
   });
 });
+
+describe('the carriers a link leads to the site of', () => {
+  it('names the carrier of its host, and none for a shop', () => {
+    expect(carriersOfLink('https://www.airmee.com/en/parcel/X7K2P9')).toEqual(['airmee']);
+    expect(carriersOfLink('https://shop.example/track/X7K2P9')).toEqual([]);
+    expect(carriersOfLink('not a link')).toEqual([]);
+  });
+});
+
+describe('the carriers that give a short code only beside their name, named in a text', () => {
+  it('reads a name or an alias written whole, however its words are joined', () => {
+    expect(shortCodeCarriersNamed('Your Airmee delivery is on its way')).toEqual(['airmee']);
+    expect(shortCodeCarriersNamed('AIRMEE tracking number')).toEqual(['airmee']);
+    expect(shortCodeCarriersNamed('Delivered by trans o flex')).toEqual(['trans-o-flex']);
+    expect(shortCodeCarriersNamed('Delivered by transoflex')).toEqual(['trans-o-flex']);
+    expect(shortCodeCarriersNamed('Airmee or trans-o-flex')).toEqual(['airmee', 'trans-o-flex']);
+  });
+
+  it('reads a short name only in its own capitals, and no name inside a word', () => {
+    expect(shortCodeCarriersNamed('Shipped with TOF')).toEqual(['trans-o-flex']);
+    expect(shortCodeCarriersNamed('Tof dat je bij ons bestelde')).toEqual([]);
+    expect(shortCodeCarriersNamed('Airmeet the team')).toEqual([]);
+    expect(shortCodeCarriersNamed('Royal Mail tracking number')).toEqual([]);
+  });
+});
+

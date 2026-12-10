@@ -571,15 +571,19 @@ Key server modules:
     the emails whose links were followed on after one named a parcel, and whether that added another.
     `src/server/parcelsFromText.ts` is that step.
   - A code a tracking or parcel label stands before that the reading leaves unread, being short or
-    of no carrier's shape, is put on a ladder and counted, never added (`inboundEmail/shortCodes.ts`,
+    of no carrier's shape, is put on a ladder and counted (`inboundEmail/shortCodes.ts`,
     `inbound_email_short_code_total`). A veto refuses it first: a sender whose short codes are never a
     parcel's (`never` in `shared/email-senders.json`: Amazon's), an email that is no shipping notice,
-    another number the email gave, several such codes, a locker's code, one that also stands after an
-    order's, a customer's or a phone's label, or eight digits or fewer. Then it would be added when the
-    carrier's own link carries it (row 1), or a tracking label stands before it in a shipping email
-    (row 3); otherwise it is refused (row 5).
-  - A parcel added from such a code is marked to verify for a week (`AddingOptions.verify`, `src/server/toVerify.ts`;
-    no reading passes it yet): `packages.verify_until`, with the email's time, delivery postcode and shop in
+    another number the email gave, several such codes, a locker's code, or one that also stands after an
+    order's, a customer's or a phone's label. A carrier that gives a short code only beside its name
+    (the scraper's `namedOnly` rules: Airmee's six letters and digits) anchors one that fits its shape:
+    the code is added under it when the carrier's own link carries it (row 1), or when its name stands on
+    the code's line or in the subject, or the email is its own (row 2). Eight digits or fewer that nothing
+    anchors are refused. Otherwise it would be added when another carrier's own link carries it (row 1) or a
+    tracking label stands before it in a shipping email (row 3), and checked first with the one such
+    carrier the text names when a shipment's label stands before it (row 4); otherwise it is refused (row 5).
+  - A parcel row 2 adds is marked to verify for a week (`AddingOptions.verify`, `src/server/toVerify.ts`):
+    `packages.verify_until`, with the email's time, delivery postcode and shop in
     `verify_context`. The carrier's first answer with scans confirms it, and the write that stores them clears the mark,
     or shows another shipment (`src/server/firstAnswer.ts`): a newest scan more than 30 days before the email, a delivery
     a day or more before it, or, where both name one, another country, postcode or shop. That parcel is deleted, with

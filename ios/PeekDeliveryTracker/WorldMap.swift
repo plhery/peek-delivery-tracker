@@ -804,7 +804,7 @@ struct MapOverlay {
         let viewCenter = CGPoint(x: (insets.leading + size.width - insets.trailing) / 2, y: (insets.top + size.height - insets.bottom) / 2)
         if mode == .now, let current = route.current, let middle = projection.invert(viewCenter) {
             for place in [route.origin?.place, route.destination].compactMap({ $0 }) {
-                // The parcel's own place has its dot and its name already, and no distance from itself.
+                // A chip gives the way and the distance from where the parcel is: none for an end it is at, where it began or came back to.
                 if place.id == current.place.id { continue }
                 if visible(place.point) && inside(at(place.point), 12) { continue }
                 let toward = middle.interpolated(to: place.point, min(1, 0.01 / max(middle.angle(to: place.point), 1e-6)))

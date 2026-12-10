@@ -481,7 +481,7 @@ export function layout(route: Route, camera: Camera, size: Size, insets: Insets,
     const middle = project.invert?.(viewCenter) as Coordinate | undefined;
     const ends = [route.origin?.place, route.destination].filter((place): place is NonNullable<typeof place> => Boolean(place));
     for (const place of ends) {
-      // The parcel's own place has its dot and its name already, and no distance from itself.
+      // A chip gives the way and the distance from where the parcel is: none for an end it is at, where it began or came back to.
       if (place.id === route.current.place.id) continue;
       if (!middle || (visible(place.coordinate) && inside(at(place.coordinate), 12))) continue;
       const distance = geoDistance(middle, place.coordinate);

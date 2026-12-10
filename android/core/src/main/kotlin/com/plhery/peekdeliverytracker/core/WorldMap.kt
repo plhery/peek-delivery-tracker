@@ -1733,7 +1733,7 @@ class MapOverlay(
         val middle = if (mode == ParcelRoute.Mode.Now && currentStop != null) projection.invert(viewCenter) else null
         if (currentStop != null && middle != null) {
             for (place in listOfNotNull(route.origin?.place, route.destination)) {
-                // The parcel's own place has its dot and its name already, and no distance from itself.
+                // A chip gives the way and the distance from where the parcel is: none for an end it is at, where it began or came back to.
                 if (place.id == currentStop.place.id) continue
                 if (visible(place.point) && inside(at(place.point), 12.0)) continue
                 val toward = middle.interpolated(place.point, swiftMin(1.0, 0.01 / swiftMax(middle.angle(place.point), 1e-6)))

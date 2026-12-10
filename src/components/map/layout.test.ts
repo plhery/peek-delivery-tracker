@@ -222,6 +222,14 @@ describe('layout of the opened map', () => {
     expect(overlay.pointers.map(pointer => pointer.text)).toEqual(['New York']);
   });
 
+  it('points no chip at the place where the journey began once the parcel is back there', async () => {
+    await loadWorld();
+    const route = buildRoute([at(zurich), at(city('Bern', 'CH', 7.45, 46.95)), at(zurich)], city('New York', 'US', -74.01, 40.71));
+    const panned: Camera = { ...close(300), center: [2, 47.37] };
+    const overlay = layout(route, panned, WIDE, NO_INSETS, 'rect', 'all', true, 'now', true, 'en', null, width);
+    expect(overlay.pointers.map(pointer => pointer.text)).toEqual(['New York']);
+  });
+
   it('names as many places as the map has room for', async () => {
     await loadWorld();
     const route = buildRoute([at(zurich)]);

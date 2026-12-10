@@ -334,12 +334,15 @@ internal fun BarCancel(cancel: () -> Unit, tag: String, behind: Color = PeekThem
 /**
  * iOS 26's hard scroll edge on an attached sheet, over the top of a page whose bar is [barHeight] tall: once what is
  * under the bar has scrolled ([scrolled], in pixels), a band the cells' colour, which leaves a ghost of what is under
- * it, down to a hairline EDGE_BELOW under the bar. On the sheet's glass there is none ([LocalSheetAttachment]).
+ * it, down to a hairline EDGE_BELOW under the bar. At the accessibility sizes the band is solid: iOS blurs the ghost,
+ * and the words of these sizes would read through it, under the bar's own. On the sheet's glass there is none
+ * ([LocalSheetAttachment]).
  */
 @Composable
 internal fun FormScrollEdge(barHeight: Dp, scrolled: () -> Float) {
     val colors = PeekTheme.colors
     val attachment = LocalSheetAttachment.current
+    val opacity = if (PeekTheme.dynamicTypeSize.isAccessibilitySize) 1f else EDGE_OPACITY
     Box(
         Modifier
             .fillMaxWidth()
@@ -347,7 +350,7 @@ internal fun FormScrollEdge(barHeight: Dp, scrolled: () -> Float) {
             .drawBehind {
                 val shown = (scrolled() / EDGE_BELOW.toPx()).coerceIn(0f, 1f) * attachment()
                 if (shown <= 0f) return@drawBehind
-                drawRect(colors.secondaryGroupedBackground, alpha = shown * EDGE_OPACITY)
+                drawRect(colors.secondaryGroupedBackground, alpha = shown * opacity)
                 val line = 1.dp.toPx()
                 drawRect(colors.separator, Offset(0f, size.height - line), Size(size.width, line), alpha = shown)
             },

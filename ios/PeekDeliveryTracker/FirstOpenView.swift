@@ -635,7 +635,8 @@ struct FirstParcelPrimaryLabel: View {
     var body: some View {
         HStack(spacing: large ? 10 : 9) {
             if let symbol { Image(systemName: symbol).font((large ? Font.title3 : .body).weight(.medium)).accessibilityHidden(true) }
-            Text(title).font((large ? Font.title3 : .body).weight(.semibold))
+            // Words that wrap at the largest text sizes stay centred in the button.
+            Text(title).font((large ? Font.title3 : .body).weight(.semibold)).multilineTextAlignment(.center)
         }
         .foregroundStyle(Brand.onAccent)
         .padding(.horizontal, large ? 30 : 0)

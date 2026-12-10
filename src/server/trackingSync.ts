@@ -1611,15 +1611,17 @@ export function normalizeObservedDescription(description: string): string {
 }
 
 /**
- * Wording that names a shop or a postcode, kept as one template: every place shares one
- * row the review closes once, and no place is stored. Its maps still read the wording itself.
+ * Wording that names a shop, a postcode or an order, kept as one template: every place or order
+ * shares one row the review closes once, and none is stored. Its maps still read the wording itself.
  */
 const PLACE_WORDINGS: readonly (readonly [RegExp, string])[] = [
   [/^received at .+ local express(?: [a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2})?$/, 'received at <store> local express <postcode>'],
+  [/^order\(s\) \S+ updated to status ('[^']*')$/, 'order(s) <order> updated to status $1'],
 ];
 
 function observedTemplate(description: string): string {
-  return PLACE_WORDINGS.find(([pattern]) => pattern.test(description))?.[1] ?? description;
+  const template = PLACE_WORDINGS.find(([pattern]) => pattern.test(description));
+  return template ? description.replace(template[0], template[1]) : description;
 }
 
 /** How a universal provider's copy of a direct carrier's scan is observed. */

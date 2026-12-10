@@ -466,9 +466,10 @@ leaves: no map change would read it otherwise.
 There is one row per carrier, provider code and normalized
 description. A code longer than the row's 100 characters keys the row whole and is stored as
 its start and a short hash of the whole code, so codes that start alike keep their own rows.
-Wording that names a shop or a postcode is kept as one template instead
+Wording that names a shop, a postcode or an order is kept as one template instead
 (`PLACE_WORDINGS` in `src/server/trackingSync.ts`, such as `received at <store> local express
-<postcode>`): every place shares its row, which the review closes once, and no place is stored.
+<postcode>` and `order(s) <order> updated to status 'received'`): every place or order shares its row,
+which the review closes once, and none is stored.
 The maps still read the wording itself. `count` and `last_seen` grow on repeat sightings. It holds no tracking number
 or account reference. Each refresh records at most 32 observations, and a failed write
 never fails the refresh. `last_seen_version` names the server version of the latest

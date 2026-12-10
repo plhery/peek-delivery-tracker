@@ -934,6 +934,22 @@ describe('status observation collection', () => {
     expect(universalKey(rows[0])).toBe(universalKey(rows[1]));
   });
 
+  it('keeps wording that names an order as one template for each status, without the order', () => {
+    const scan = (description: string, id: string) => ({
+      package_id: 'package-1', stage: 'pending', description, provider_event_id: `unknown:${id}`, raw_data: { stage_source: 'none' },
+    });
+    const rows = [
+      scan("Order(s) AB1CDE23FG updated to status 'received'", 'a'),
+      scan("Order(s) H4IJKLM5NO updated to status 'received'", 'b'),
+      scan("Order(s) AB1CDE23FG updated to status 'checkin'", 'c'),
+    ];
+    expect(collectStatusObservations(rows, 'unknown').map((observation) => observation.description_normalized)).toEqual([
+      "order(s) <order> updated to status 'received'", "order(s) <order> updated to status 'checkin'",
+    ]);
+    expect(universalKey(rows[0])).toBe(universalKey(rows[1]));
+    expect(universalKey(rows[0])).not.toBe(universalKey(rows[2]));
+  });
+
   it('reads only universal scans with the universal map: a direct carrier\'s wording fallback is still reviewed', () => {
     const scan = (carrier: string) => ({
       package_id: 'package-1', stage: 'in_transit', description: 'Sorted in regional hub',

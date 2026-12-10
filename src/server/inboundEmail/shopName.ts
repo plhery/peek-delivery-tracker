@@ -66,10 +66,13 @@ const MOST_TRIES = 12;
 const NAME_END = /[(:,;!?|•·<>]|\s[-–—]\s|\.(?=\s|$)/;
 /** Small words a name holds between its capitalised ones: "Galeries de Paris", "Marks and Spencer". */
 const CONNECTORS = new Set(['de', 'la', 'le', 'du', 'des', 'von', 'der', 'und', 'and', 'et', 'y', 'e', 'di', 'del', 'the', 'of', '&', '+']);
-/** Words that follow a name, whatever their capitals: a subject in title case writes "Is On Its Way". */
+/**
+ * Words that follow a name, whatever their capitals: a subject in title case writes "Is On Its Way", and a German sole
+ * trader names its owner after the shop ("Example Inh. Alex Sample").
+ */
 const AFTER_NAME = new Set([
   'is', 'was', 'has', 'will', 'are', 'on', 'out', 'arrives', 'arriving', 'delivered', 'shipped',
-  'ist', 'wird', 'wurde', 'wurden', 'hat', 'kommt', 'geht', 'durch', 'unterwegs', 'zugestellt', 'verzögert',
+  'ist', 'wird', 'wurde', 'wurden', 'hat', 'kommt', 'geht', 'durch', 'unterwegs', 'zugestellt', 'verzögert', 'inh', 'inhaber', 'inhaberin',
   'est', 'sera', 'a', 'arrive', 'livré', 'livrée', 'en', 'è', 'sarà', 'in', 'está', 'será', 'ha', 'foi', 'wordt', 'komt',
 ]);
 /** A first word that names nobody: "Paket von Ihrem Händler", "Colis de votre commande", "von Montag bis Freitag". */
@@ -100,20 +103,34 @@ const WEB_ADDRESS = /^(?:www\.)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,24})$/iu;
  * address that stands for the shop ("Your shipment from www.example-shop.com is on the way").
  */
 function nameAtStart(rest: string): string {
-  const words = rest.trim().replace(LEADING_TITLES, '').split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
-  const site = WEB_ADDRESS.exec(words[0] ?? '')?.[1];
+  const all = rest.trim().replace(LEADING_TITLES, '').split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
+  const site = WEB_ADDRESS.exec(all[0] ?? '')?.[1];
   if (site) return site;
-  if (!words.length || !startsName(words[0]!)) return '';
+  const capitalised = all.length > 0 && startsName(all[0]!);
+  if (!capitalised && !(all.length > 0 && smallStart(all))) return '';
+  const words = capitalised ? all : untilLegalForm(all);
   const name: string[] = [];
   for (const [index, word] of words.entries()) {
     if (name.length >= MOST_NAME_WORDS) break;
     const lower = word.toLowerCase();
     if (index > 0 && AFTER_NAME.has(lower)) break;
-    if (capital(word)) name.push(word);
+    if (capital(word) || index === 0) name.push(word);
     else if (CONNECTORS.has(lower) && words[index + 1] && capital(words[index + 1]!) && !AFTER_NAME.has(words[index + 1]!.toLowerCase())) name.push(word);
     else break;
   }
   return name.join(' ');
+}
+
+/**
+ * A company that writes its name's first word in small letters, as the legal form after it shows: "Colis de examplia
+ * Werkstatt GmbH" is "examplia Werkstatt". Without that form a word in small letters is no name ("Paket von heute").
+ */
+function smallStart(words: string[]): boolean {
+  const first = words[0]!;
+  const name = untilLegalForm(words);
+  return /^\p{Ll}/u.test(first) && !NOT_A_NAME.test(first) && !A_PARCEL_WORD.test(first) && !CONNECTORS.has(first.toLowerCase())
+    && !AFTER_NAME.has(first.toLowerCase()) && name.length < words.length && name.length < MOST_NAME_WORDS
+    && name.slice(1).every((word) => capital(word) || CONNECTORS.has(word.toLowerCase()));
 }
 
 /**

@@ -24,6 +24,9 @@ describe('the shop a carrier\'s email names', () => {
     ['Fwd: Ihre examplia Example Store Sendung ist unterwegs', 'Example Store'],
     ['Ihre neue Example Sendung ist unterwegs', 'Example'],
     ['Your upcoming Example Shop delivery', 'Example Shop'],
+    // Unless a legal form shows it is a company's name, as it writes it.
+    ['En préparation: Colis de examplia Werkstatt GmbH', 'examplia Werkstatt'],
+    ['Paket von examplia GmbH & Co. KG ist unterwegs', 'examplia'],
     // A legal form ends the name: a slogan after it is no part of it.
     ['Fwd: Ihre Example-Futter GmbH & Co. KG Gutes Essen für Hunde Sendung ist unterwegs', 'Example-Futter'],
     ['Your Example Shop Ltd. Quality For Everyone shipment is on its way', 'Example Shop'],
@@ -45,6 +48,9 @@ describe('the shop a carrier\'s email names', () => {
     'Ihre Example ist unterwegs Sendung',
     'Ihre examplia Sendung ist unterwegs',
     'Ihre ist Example Sendung',
+    'Colis de petite taille livré',
+    'Paket von unserem Partner Example GmbH',
+    'Paket von heute Example GmbH',
   ])('reads no shop in "%s"', (subject) => {
     expect(shopNamedIn(subject, subject)).toBe('');
   });
@@ -59,6 +65,9 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Versender\nMag. Alex-Kim Sample\nSamplestraße 1')).toBe('Alex-Kim Sample');
     expect(shopNamedIn('Info', 'Absender: Prof. Dr. Alex Sample')).toBe('Alex Sample');
     expect(shopNamedIn('Info', 'Absender: Dr. Example GmbH')).toBe('Example');
+    // A sole trader's owner after the shop is no part of its name.
+    expect(shopNamedIn('Info', 'Versender\nExample Werkstatt Inh. Alex Sample\nSamplestraße 1')).toBe('Example Werkstatt');
+    expect(shopNamedIn('Info', 'Absender: Example Inhaberin Alex Sample')).toBe('Example');
     expect(shopNamedIn('Info', 'Rufen Sie 0848123456 von Montag bis Freitag an.')).toBe('');
   });
 

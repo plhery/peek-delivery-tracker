@@ -74,11 +74,10 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Quando uma encomenda chega, o seu cartão desce agora para as tuas encomendas entregues em vez de desaparecer, mesmo com os maiores tamanhos de texto.
-• A tua lista de encomendas aparece mais depressa quando abres o Peek.
-• «Adicionar uma encomenda» aceita agora um número de seguimento que o Peek ainda não reconhece e lê corretamente mais números em ligações e texto colado, como um número da UPS escrito com a letra O em vez de um zero.
-• O VoiceOver lê mais da tua lista, da página de uma encomenda e de «Adicionar uma encomenda», e o Controlo por comutação já consegue chegar ao botão de atualizar.
-• Os passos para usar o Peek no ChatGPT começam agora pela página do Peek no diretório de plugins do ChatGPT.
-• Uma encomenda com um problema aparece agora marcada como «Precisa de atenção», tal como o respetivo filtro.
-• O Peek conhece agora mais 5 transportadoras.
+• Quando a volta do estafeta termina e a encomenda continua em distribuição, passa agora a mostrar o dia em que saiu, como «Saiu para distribuição ontem», e que ainda não há entrega registada.
+• Quando uma encomenda chega enquanto estás a ver, «Entregue» aparece agora aos poucos assim que o carimbo postal é aplicado, com a vibração e os confétis.
+• O mapa continua a mostrar a distância que falta durante algumas leituras sem local e já não diz que uma encomenda ainda no ponto de partida esteja a «1 km».
+• Os passos para usar o Peek no ChatGPT indicam agora que funciona com qualquer plano do ChatGPT, no chatgpt.com e nas apps do ChatGPT.
+• Num servidor Peek autoalojado, a app segue agora as definições do servidor que determinam se te faz perguntas sobre as tuas encomendas e se convida quem ainda não tem conta a criar uma.
+• O Peek conhece agora mais 491 transportadoras, de estafetas locais a transitários e divisões de carga de companhias aéreas.
 ```

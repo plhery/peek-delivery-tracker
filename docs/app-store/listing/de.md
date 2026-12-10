@@ -74,11 +74,10 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Kommt ein Paket an, verblasst seine Karte nicht mehr, sondern wandert nach unten zu deinen zugestellten Paketen, auch bei maximaler Textgröße.
-• Deine Paketliste erscheint schneller, wenn du Peek öffnest.
-• „Paket hinzufügen“ nimmt jetzt auch eine Sendungsnummer an, die Peek noch nicht erkennt, und liest mehr Nummern in Links und eingefügtem Text richtig, etwa eine UPS-Nummer, in der statt einer Null der Buchstabe O getippt wurde.
-• VoiceOver liest mehr aus deiner Liste, der Seite eines Pakets und „Paket hinzufügen“ vor, und mit der Schaltersteuerung erreichst du jetzt die Schaltfläche zum Aktualisieren.
-• Die Schritte, um Peek in ChatGPT zu nutzen, beginnen jetzt beim Eintrag von Peek im Plugin-Verzeichnis von ChatGPT.
-• Ein Paket mit einem Problem ist jetzt mit „Handlungsbedarf“ gekennzeichnet – so heißt auch der passende Filter.
-• Peek kennt jetzt 5 weitere Paketdienste.
+• Ist ein Paket nach dem Ende der Zustelltour noch in Zustellung, zeigt es jetzt, an welchem Tag es auf Tour ging, etwa gestern, und dass noch keine Zustellung erfasst ist.
+• Kommt ein Paket an, während du zuschaust, wird „Zugestellt“ jetzt sanft eingeblendet, sobald der Poststempel aufsetzt – mit Vibration und Konfetti.
+• Die Karte zeigt die restliche Entfernung jetzt auch über ein paar Scans ohne Ort hinweg an und sagt nicht mehr, ein Paket, das noch am Ausgangsort liegt, sei „1 km“ entfernt.
+• In den Schritten, um Peek in ChatGPT zu nutzen, steht jetzt, dass es mit jedem ChatGPT-Tarif funktioniert, auf chatgpt.com und in den ChatGPT-Apps.
+• Auf einem selbst gehosteten Peek-Server richtet sich die App jetzt nach dessen Einstellungen dazu, ob sie dir Fragen zu deinen Paketen stellt und ob sie Gäste einlädt, ein Konto zu erstellen.
+• Peek kennt jetzt 491 weitere Paketdienste, von lokalen Kurierdiensten über Frachtsparten von Fluggesellschaften bis zu Speditionen.
 ```

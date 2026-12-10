@@ -76,11 +76,10 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Quand un colis arrive, sa carte descend désormais vers tes colis livrés au lieu de s’effacer, même avec les plus grandes tailles de texte.
-• Ta liste de colis s’affiche plus vite quand tu ouvres Peek.
-• « Ajouter un colis » accepte désormais un numéro de suivi que Peek ne reconnaît pas encore, et lit correctement plus de numéros dans les liens et le texte collé, comme un numéro UPS tapé avec la lettre O au lieu d’un zéro.
-• VoiceOver lit plus d’éléments dans ta liste, sur la page d’un colis et dans « Ajouter un colis », et Contrôle de sélection peut maintenant atteindre le bouton d’actualisation.
-• Les étapes pour utiliser Peek dans ChatGPT commencent désormais par la fiche de Peek dans le répertoire de plugins de ChatGPT.
-• Un colis qui pose problème est maintenant marqué « À vérifier », comme le filtre correspondant.
-• Peek connaît désormais 5 transporteurs de plus.
+• Un colis encore en livraison une fois la tournée terminée indique désormais le jour où il est parti, par exemple « Parti en livraison hier », et qu’aucune livraison n’a encore été enregistrée.
+• Quand un colis arrive sous tes yeux, « Livré » apparaît désormais en fondu dès que le cachet de la poste se pose, avec la vibration et les confettis.
+• La carte continue d’afficher la distance restante pendant quelques scans sans lieu et n’indique plus « 1 km » pour un colis encore à son point de départ.
+• Les étapes pour utiliser Peek dans ChatGPT précisent maintenant qu’il fonctionne avec n’importe quelle offre ChatGPT, sur chatgpt.com et dans les applications ChatGPT.
+• Sur un serveur Peek auto-hébergé, l’app respecte désormais les réglages du serveur qui déterminent si elle te pose des questions sur tes colis et si elle propose aux invités de créer un compte.
+• Peek connaît désormais 491 transporteurs de plus, des coursiers locaux aux branches fret des compagnies aériennes en passant par les transitaires.
 ```

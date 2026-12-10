@@ -74,10 +74,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Quando uma encomenda chega, o cartão dela agora desce para as suas encomendas entregues em vez de sumir, mesmo nos maiores tamanhos de texto.
-• Sua lista de encomendas aparece mais rápido quando você abre o Peek.
-• “Adicionar encomenda” agora aceita um código de rastreamento que o Peek ainda não reconhece e lê corretamente mais códigos em links e textos colados, como um código da UPS digitado com a letra O no lugar de um zero.
-• O VoiceOver lê mais da sua lista, da página de uma encomenda e de “Adicionar encomenda”, e o Controle Assistivo agora alcança o botão de atualizar.
-• As etapas para usar o Peek no ChatGPT agora começam pela página do Peek no diretório de plugins do ChatGPT.
-• O Peek agora conhece mais 5 transportadoras.
+• Quando a rota do entregador termina e a encomenda ainda está em entrega, ela agora mostra o dia em que saiu, como “Saiu para entrega ontem”, e que nenhuma entrega foi registrada ainda.
+• Quando uma encomenda chega enquanto você está olhando, “Entregue” agora aparece aos poucos assim que o carimbo postal é aplicado, com a vibração e os confetes.
+• O mapa continua mostrando a distância restante durante alguns escaneamentos sem local e não diz mais que uma encomenda ainda no ponto de origem esteja a “1 km”.
+• As etapas para usar o Peek no ChatGPT agora dizem que ele funciona em qualquer plano do ChatGPT, no chatgpt.com e nos apps do ChatGPT.
+• Em um servidor Peek auto-hospedado, o app agora segue as configurações do servidor que definem se ele faz perguntas sobre as suas encomendas e se convida quem ainda não tem conta a criar uma.
+• O Peek agora conhece mais 491 transportadoras, de serviços de entrega locais a agentes de carga e divisões de carga de companhias aéreas.
 ```

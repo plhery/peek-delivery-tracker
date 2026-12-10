@@ -74,11 +74,10 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Cuando llega un paquete, su tarjeta ahora baja hasta tus paquetes entregados en lugar de desvanecerse, incluso con los tamaños de texto más grandes.
-• Tu lista de paquetes aparece antes al abrir Peek.
-• «Añadir un paquete» ahora acepta un número de seguimiento que Peek aún no reconoce, y lee correctamente más números en enlaces y texto pegado, como un número de UPS escrito con la letra O en lugar de un cero.
-• VoiceOver lee más de tu lista, de la página de un paquete y de «Añadir un paquete», y con Control por botón ahora puedes llegar al botón de actualizar.
-• Los pasos para usar Peek en ChatGPT ahora empiezan en la ficha de Peek del directorio de plugins de ChatGPT.
-• Un paquete con un problema ahora aparece marcado como «Requiere atención», igual que el filtro correspondiente.
-• Peek ahora conoce 5 transportistas más.
+• Un paquete que sigue en reparto cuando ya ha terminado la ruta ahora indica el día en que salió, por ejemplo «Salió a reparto ayer», y que aún no consta la entrega.
+• Cuando llega un paquete mientras lo estás viendo, «Entregado» ahora aparece poco a poco en cuanto se estampa el matasellos, con la vibración y el confeti.
+• El mapa sigue mostrando la distancia restante durante algunos escaneos sin ubicación y ya no indica que un paquete todavía en su punto de origen esté a «1 km».
+• Los pasos para usar Peek en ChatGPT ahora indican que funciona con cualquier plan de ChatGPT, en chatgpt.com y en las apps de ChatGPT.
+• En un servidor de Peek autoalojado, la app ahora respeta los ajustes del servidor sobre si te pregunta por tus paquetes y si propone a los invitados que creen una cuenta.
+• Peek ahora conoce 491 transportistas más, desde mensajerías locales hasta transitarios y divisiones de carga de aerolíneas.
 ```

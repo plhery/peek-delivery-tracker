@@ -74,11 +74,10 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Gdy przesyłka dotrze, jej karta, zamiast znikać, przesuwa się teraz w dół do twoich dostarczonych przesyłek, nawet przy największej wielkości tekstu.
-• Lista przesyłek pojawia się szybciej, gdy otwierasz Peek.
-• Ekran „Dodaj przesyłkę” przyjmuje teraz numer śledzenia, którego Peek jeszcze nie rozpoznaje, i poprawnie odczytuje więcej numerów w linkach i wklejonym tekście, na przykład numer UPS wpisany z literą O zamiast zera.
-• VoiceOver odczytuje więcej z twojej listy, strony przesyłki i ekranu „Dodaj przesyłkę”, a za pomocą Sterowania przełączaniem można teraz dotrzeć do przycisku odświeżania.
-• Instrukcja korzystania z Peek w ChatGPT zaczyna się teraz od strony Peek w katalogu wtyczek ChatGPT.
-• Przesyłka z problemem jest teraz oznaczona jako „Wymaga uwagi”, tak samo jak odpowiadający jej filtr.
-• Peek zna teraz 5 kolejnych przewoźników.
+• Przesyłka, która po zakończeniu trasy kuriera wciąż jest w doręczeniu, pokazuje teraz, którego dnia wyjechała w trasę, na przykład „Wydana do doręczenia wczoraj”, oraz że doręczenia jeszcze nie odnotowano.
+• Kiedy przesyłka dotrze na twoich oczach, napis „Dostarczona” pojawia się teraz płynnie, gdy tylko opadnie stempel pocztowy, razem z wibracją i konfetti.
+• Mapa nadal pokazuje pozostałą odległość przez kilka skanów bez lokalizacji i nie twierdzi już, że przesyłka wciąż znajdująca się w miejscu nadania jest oddalona o „1 km”.
+• Instrukcja korzystania z Peek w ChatGPT podaje teraz, że działa on w każdym planie ChatGPT, na chatgpt.com i w aplikacjach ChatGPT.
+• Na własnym serwerze Peek aplikacja stosuje się teraz do ustawień tego serwera dotyczących zadawania ci pytań o przesyłki i zapraszania gości do założenia konta.
+• Peek zna teraz 491 kolejnych przewoźników, od lokalnych kurierów po spedytorów i działy cargo linii lotniczych.
 ```

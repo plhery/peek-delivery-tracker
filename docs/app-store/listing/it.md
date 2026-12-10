@@ -74,11 +74,10 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Quando un pacco arriva, la sua scheda ora scende tra i tuoi pacchi consegnati invece di svanire, anche con le dimensioni del testo più grandi.
-• La lista dei tuoi pacchi compare prima quando apri Peek.
-• «Aggiungi un pacco» ora accetta un numero di tracciamento che Peek non riconosce ancora e legge correttamente più numeri nei link e nel testo incollato, come un numero UPS scritto con la lettera O al posto dello zero.
-• VoiceOver legge più elementi della tua lista, della pagina di un pacco e di «Aggiungi un pacco», e con Controllo switch ora puoi raggiungere il pulsante di aggiornamento.
-• I passaggi per usare Peek in ChatGPT ora partono dalla scheda di Peek nella directory dei plugin di ChatGPT.
-• Un pacco con un problema ora porta la dicitura «Da controllare», la stessa del filtro corrispondente.
-• Peek ora conosce 5 corrieri in più.
+• Un pacco ancora in consegna quando il giro del corriere è finito ora indica il giorno in cui è partito, per esempio «Partito per la consegna ieri», e che non è stata ancora registrata nessuna consegna.
+• Quando un pacco arriva sotto i tuoi occhi, «Consegnato» ora compare in dissolvenza appena si posa il timbro postale, con la vibrazione e i coriandoli.
+• La mappa continua a mostrare la distanza rimanente anche durante qualche scansione senza luogo e non dice più che un pacco ancora al punto di partenza si trovi a «1 km».
+• I passaggi per usare Peek in ChatGPT ora indicano che funziona con qualsiasi piano di ChatGPT, su chatgpt.com e nelle app di ChatGPT.
+• Su un server Peek self-hosted, l’app ora rispetta le impostazioni del server che stabiliscono se farti domande sui tuoi pacchi e se invitare gli ospiti a creare un account.
+• Peek ora conosce altri 491 corrieri, da quelli locali alle divisioni cargo delle compagnie aeree e agli spedizionieri.
 ```

@@ -76,10 +76,10 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• When a parcel arrives, its card now moves down to your delivered parcels instead of fading out, even at the largest text sizes.
-• Your parcel list shows up sooner when you open Peek.
-• Add now takes a tracking ID that Peek doesn’t recognise yet, and reads more numbers right in links and pasted text, such as a UPS number typed with the letter O instead of a zero.
-• VoiceOver reads more of your list, a parcel’s page and Add, and Switch Control can now reach the refresh button.
-• The steps to use Peek in ChatGPT now start from Peek’s listing in ChatGPT’s plugin directory.
-• Peek now knows 5 more carriers.
+• A parcel still out for delivery after its round has ended now says which day it went out, such as “Out for delivery yesterday”, and that no delivery has been recorded yet.
+• When a parcel arrives while you’re watching, “Delivered” now fades in once the postmark lands, with the buzz and the confetti.
+• The map keeps showing the distance left through a few scans with no place, and no longer says a parcel still where it started is “1 km” away.
+• The steps to use Peek in ChatGPT now say it works on any ChatGPT plan, on chatgpt.com and in the ChatGPT apps.
+• On a self-hosted Peek server, the app now follows the server’s settings for asking about parcels and for inviting guests to make an account.
+• Peek now knows 491 more carriers, from local couriers to airline cargo lines and freight forwarders.
 ```

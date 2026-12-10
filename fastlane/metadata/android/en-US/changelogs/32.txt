@@ -1,0 +1,4 @@
+A parcel that arrives as you look at the list fades to Delivered, and the buzz and confetti wait for the postmark. Parcels arriving together buzz once.
+Settings › Assistants shows ChatGPT’s new steps: Install plugin, then Connect, on any plan, Free and Go too.
+The map keeps the distance to go through a few scans without a place, and no longer puts a parcel’s own place 1 km away.
+With a self-hosted server, Peek asks nothing about your parcels, and its account invitation can be closed for good.

@@ -217,21 +217,25 @@ const CUSTOMER_SERVICE = String.raw`kunden(?:service|betreuung|dienst|support)|c
   + String.raw`|servizio\s+clienti|atenci[oó]n\s+al\s+cliente|klantenservice|obs[lł]uga\s+klienta`;
 
 /**
- * A shop that signs as its team ("Team Example", "The Example Team", "Dein Example-Team", "L'équipe Example") or its
- * customer service ("Kundenbetreuung Example") is the shop. Only when its address's domain holds the rest of the name
- * and not the team word: "Team Example" writing from teamexample.com is a shop of that name.
+ * A shop that signs as its team ("Team Example", "The Example Team", "Dein Example-Team", "L'équipe Example"), its
+ * customer service ("Kundenbetreuung Example") or its service desk ("Example Service") is the shop. Only when its
+ * address's domain holds the rest of the name and not the team or service word: "Team Example" writing from
+ * teamexample.com and "Example Service" from exampleservice.com are shops of those names.
  */
 const TEAM_NAMES = [
   /^(?:(?:the|your|dein|ihr|euer|das|het|jouw|uw)\s+)?(.+?)(?:\s+|-)team$/iu,
   /^(?:team|l['’]\s?[ée]quipe(?:\s+de)?|[ée]quipe|equipa|el\s+equipo\s+de|equipo|il\s+team\s+di|zesp[oó][lł])\s+(.+)$/iu,
   new RegExp(String.raw`^(?:${CUSTOMER_SERVICE})(?:\s+(?:von|de|du|di|of))?\s+(.+)$`, 'iu'),
   new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${CUSTOMER_SERVICE})$`, 'iu'),
+  /^(.+?)(?:\s+|-)(?:service|support)$/iu,
 ];
 
 function withoutTeam(sender: string, origin: string): string {
   const compact = (text: string) => text.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
   // Each part of the domain on its own: a "team." mail subdomain is no part of the shop's name.
   const parts = (origin.split('@')[1] ?? '').split('.').map(compact);
+  const whole = compact(sender);
+  if (whole && parts.some((part) => part.includes(whole))) return sender;
   for (const pattern of TEAM_NAMES) {
     const rest = pattern.exec(sender.trim())?.[1]?.trim() ?? '';
     const shop = compact(rest);

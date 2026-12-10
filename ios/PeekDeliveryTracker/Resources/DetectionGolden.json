@@ -14331,6 +14331,32 @@
     ]
   },
   {
+    "input": "100074043561",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "purolator",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "purolator",
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "1000814",
     "carrier": "unknown",
     "confidence": "low",
@@ -64614,6 +64640,16 @@
     ]
   },
   {
+    "input": "60116971",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
     "input": "60120235918537",
     "carrier": "unknown",
     "confidence": "low",
@@ -79690,6 +79726,29 @@
     ]
   },
   {
+    "input": "820000332109",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "820161562297",
     "carrier": "unknown",
     "confidence": "low",
@@ -82996,6 +83055,29 @@
     "confidence": "high",
     "candidates": [
       "lion-parcel"
+    ]
+  },
+  {
+    "input": "890039832460",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -107125,6 +107207,12 @@
       "aramex-au",
       "aramex-nz"
     ]
+  },
+  {
+    "input": "HER00684405",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "HEZ000654921",

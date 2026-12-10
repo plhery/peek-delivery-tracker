@@ -21555,7 +21555,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kuwait",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "postaplus"
     },
     "trackingUrlTemplate": "https://www.postaplus.com/?trackid={trackingNumber}&trackby=awb",
     "linkRules": [
@@ -40392,7 +40392,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Taipei",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "maple-logistics"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -112748,7 +112748,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "un-line"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -139401,6 +139401,34 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": []
+  },
+  "triton-express": {
+    "displayName": "Triton Express",
+    "countries": [
+      "ZA"
+    ],
+    "color": "#fed03d",
+    "selectable": true,
+    "timezone": "Africa/Johannesburg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "triton-express"
+    },
+    "trackingUrlTemplate": "https://login.tritonexpress.co.za/triton/trackit?waybillNo={trackingNumber}&pUser=PUBLIC&pLevel=P",
+    "linkRules": [
+      {
+        "domains": [
+          "login.tritonexpress.co.za"
+        ],
+        "pathPattern": "^/triton/trackit$",
+        "params": [
+          "waybillNo"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.tritonexpress.co.za/triton-online/quick-track",
+    "helpUrl": "https://www.tritonexpress.co.za/contact"
   }
 } as const;
 
@@ -144116,7 +144144,8 @@ export const CARRIER_IDS = [
   "zhongou-chen",
   "zhoubotong",
   "zto-cloud-warehouse",
-  "zuozhan-international"
+  "zuozhan-international",
+  "triton-express"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

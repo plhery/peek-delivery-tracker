@@ -21554,7 +21554,7 @@
       "timezone": "Asia/Kuwait",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "postaplus"
       },
       "trackingUrlTemplate": "https://www.postaplus.com/?trackid={trackingNumber}&trackby=awb",
       "linkRules": [
@@ -40391,7 +40391,7 @@
       "timezone": "Asia/Taipei",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "maple-logistics"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -112747,7 +112747,7 @@
       "timezone": "Asia/Hong_Kong",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "un-line"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -139400,6 +139400,34 @@
       },
       "linkRules": [],
       "detectionRules": []
+    },
+    "triton-express": {
+      "displayName": "Triton Express",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#fed03d",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "triton-express"
+      },
+      "trackingUrlTemplate": "https://login.tritonexpress.co.za/triton/trackit?waybillNo={trackingNumber}&pUser=PUBLIC&pLevel=P",
+      "linkRules": [
+        {
+          "domains": [
+            "login.tritonexpress.co.za"
+          ],
+          "pathPattern": "^/triton/trackit$",
+          "params": [
+            "waybillNo"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.tritonexpress.co.za/triton-online/quick-track",
+      "helpUrl": "https://www.tritonexpress.co.za/contact"
     }
   }
 }

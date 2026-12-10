@@ -5,7 +5,9 @@ import {
   CARRIER_CATALOG, CARRIER_IDS, carrierTrackingNumber, normalizeTrackingNumber, parseTrackingInput, TRACKING_CANDIDATE_PATTERNS,
   TRACKING_LINK_RULES, countryTimeZone,
 } from 'universal-parcel-scraper';
-import { brandNameCountry, carrierBrand, carrierIdFromName, isAmbiguousBrandName } from 'universal-parcel-scraper/app';
+import {
+  AMBIGUOUS_CARRIER_BRANDS, CARRIER_NAME_ALIASES, brandNameCountry, carrierBrand, carrierIdFromName, carrierNameKey,
+} from 'universal-parcel-scraper/app';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
   infoPlistStrings, intentStrings, keysNamingOnlyTheIPhone, keysWithoutAMacVariant, nativeLocalizationReferences, nativeSwiftSources,
@@ -87,10 +89,8 @@ const TYPED_SLIPS = [
   'RAO23456782IRRAO23456782IR',
 ];
 const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS];
-// A carrier's name as the scraper looks it up: accents fold to their letter, and letters of every script and digits
-// stay, but for Latin letters outside a–z.
-const nameKey = (name) => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
-  .replace(/[^\p{L}0-9]/gu, '').replace(/(?![a-z])\p{Script=Latin}/gu, '');
+// A carrier's name as the scraper looks it up.
+const nameKey = carrierNameKey;
 
 // The region names, their clocks and the brands' networks read with them, as Reading.json has them, when this Node
 // reads regions from the system's ICU (Homebrew's does). The scraper reads region names from Node's ICU at run time, and
@@ -138,8 +138,9 @@ function carrierNameCountries() {
 
 // The names a label can give a carrier by, as the scraper's parser reads them: each brand's networks, which the brand
 // named bare stands for, and its one network in each country; the names that stand for no one carrier; the names
-// whose carrier is not the one the catalog's names give it alone, found among the words of the catalog's names; and
-// the countries a name can end with. Both apps look the rest up in the catalog's names and other names.
+// whose carrier is not the one the catalog's names give it alone, the scraper's own and those found among the words of
+// the catalog's names; and the countries a name can end with. Both apps look the rest up in the catalog's names and
+// other names.
 function carrierNames() {
   const carriers = contract['x-carriers'];
   const brands = {};
@@ -161,13 +162,17 @@ function carrierNames() {
       }
     }
   }
-  const ambiguous = [...new Set([...words].filter((name) => isAmbiguousBrandName(name)).map(nameKey))].sort();
+  const ambiguous = [...AMBIGUOUS_CARRIER_BRANDS].sort();
   const aliases = {};
+  const own = (key) => (ambiguous.includes(key) || named.get(key)?.size !== 1 ? undefined : [...named.get(key)][0]);
+  for (const [key, carrier] of Object.entries(CARRIER_NAME_ALIASES)) {
+    if (!carriers[carrier]) throw new Error(`The scraper names ${key} as ${carrier}, which the catalog doesn't have`);
+    if (carrier !== own(key)) aliases[key] = carrier;
+  }
   for (const name of words) {
     const key = nameKey(name);
     const carrier = carrierIdFromName(name);
-    const own = ambiguous.includes(key) || named.get(key)?.size !== 1 ? undefined : [...named.get(key)][0];
-    if (carrier && carrier !== own) aliases[key] = carrier;
+    if (carrier && carrier !== own(key)) aliases[key] = carrier;
   }
   const kept = writtenRegionNames();
   if (kept) {

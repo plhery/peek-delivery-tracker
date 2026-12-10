@@ -2307,6 +2307,11 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "gls"
       },
       {
+        "pattern": "^0\\d{11}$",
+        "confidence": "low",
+        "checksum": "gs1"
+      },
+      {
         "pattern": "^[A-Z]{6}$",
         "confidence": "low"
       }
@@ -3660,6 +3665,11 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "gs1"
       },
       {
+        "pattern": "^10\\d{13}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
         "pattern": "^[A-Z]{2}\\d{9}CA$",
         "confidence": "high",
         "checksum": "s10"
@@ -4540,7 +4550,10 @@ export const CARRIER_CAPABILITIES = {
       "JP"
     ],
     "trackingSearchUrl": "https://trackings.post.japanpost.jp/services/srv/search/input?locale=en",
-    "helpUrl": "https://www.post.japanpost.jp/question/"
+    "helpUrl": "https://www.post.japanpost.jp/question/",
+    "aliases": [
+      "日本郵便"
+    ]
   },
   "sf-express": {
     "displayName": "SF Express",
@@ -4840,7 +4853,13 @@ export const CARRIER_CAPABILITIES = {
       "JP"
     ],
     "trackingSearchUrl": "https://toi.kuronekoyamato.co.jp/cgi-bin/tneko",
-    "helpUrl": "https://www.kuronekoyamato.co.jp/ytc/contact/"
+    "helpUrl": "https://www.kuronekoyamato.co.jp/ytc/contact/",
+    "aliases": [
+      "Yamato",
+      "ヤマト運輸",
+      "Kuroneko Yamato",
+      "クロネコヤマト"
+    ]
   },
   "korea-post": {
     "displayName": "Korea Post",
@@ -6318,7 +6337,8 @@ export const CARRIER_CAPABILITIES = {
   "sagawa": {
     "displayName": "Sagawa Express",
     "aliases": [
-      "佐川急便"
+      "佐川急便",
+      "Sagawa"
     ],
     "countries": [
       "JP"
@@ -134349,6 +134369,64 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "helpUrl": "https://www.zylexpress.au/contact.html"
+  },
+  "jomalls": {
+    "displayName": "Jomalls",
+    "aliases": [
+      "Jomall",
+      "JMWL",
+      "jomalls360",
+      "九猫国际物流",
+      "九貓國際物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ff9200",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^JMWL\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ]
+  },
+  "turkish-cargo": {
+    "displayName": "Turkish Cargo",
+    "aliases": [
+      "Turkish Airlines Cargo",
+      "THY Cargo",
+      "TK Cargo"
+    ],
+    "countries": [
+      "TR"
+    ],
+    "color": "#C90C0F",
+    "selectable": true,
+    "timezone": "Europe/Istanbul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "turkish-cargo"
+    },
+    "trackingUrlTemplate": "https://www.turkishcargo.com/en/cargo-tracking",
+    "linkRules": [
+      {
+        "domains": [
+          "www.turkishcargo.com",
+          "turkishcargo.com"
+        ],
+        "pathPattern": "^/(?:[a-z]{2}/)?cargo-tracking/?$",
+        "query": "^(?=(?:.*&)?awbPrefix=235(?:&|$))(?:.*&)?awbNumber=(\\d{8})(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.turkishcargo.com/en/cargo-tracking"
   }
 } as const;
 
@@ -138814,7 +138892,9 @@ export const CARRIER_IDS = [
   "zjhcexp",
   "zoom2u",
   "zu-express",
-  "zyl-express"
+  "zyl-express",
+  "jomalls",
+  "turkish-cargo"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

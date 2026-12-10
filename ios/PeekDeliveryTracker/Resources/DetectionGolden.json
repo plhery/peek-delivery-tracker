@@ -4,6 +4,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -19,6 +20,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -4561,6 +4563,7 @@
     "confidence": "low",
     "candidates": [
       "sf-express",
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -4580,6 +4583,7 @@
       "sf-express"
     ],
     "asked": [
+      "gls-de",
       "purolator",
       "brt",
       "colis-prive"
@@ -5793,6 +5797,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -5808,6 +5813,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -6891,6 +6897,7 @@
     "confidence": "low",
     "candidates": [
       "sf-express",
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -6908,6 +6915,7 @@
       "sf-express"
     ],
     "asked": [
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -7655,6 +7663,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -7671,6 +7680,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -8570,6 +8580,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -8589,6 +8600,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "poste-italiane",
       "japan-post",
       "brt",
@@ -9490,6 +9502,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -9505,6 +9518,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -10481,6 +10495,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -10497,6 +10512,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "poste-italiane",
       "brt",
       "colis-prive"
@@ -10534,6 +10550,7 @@
     "confidence": "low",
     "candidates": [
       "dhl",
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -10550,6 +10567,7 @@
     ],
     "asked": [
       "dhl",
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -11093,6 +11111,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "gls-de",
       "dpd-fr",
       "mondial-relay",
       "colis-prive",
@@ -11108,6 +11127,7 @@
       "sending"
     ],
     "asked": [
+      "gls-de",
       "brt",
       "colis-prive"
     ]
@@ -16597,6 +16617,7 @@
       "fedex",
       "dpd-fr",
       "brt",
+      "canada-post",
       "yunda",
       "ozon-logistics"
     ],
@@ -16604,7 +16625,8 @@
       "fedex"
     ],
     "asked": [
-      "brt"
+      "brt",
+      "canada-post"
     ]
   },
   {
@@ -17545,11 +17567,13 @@
     "candidates": [
       "dpd-fr",
       "brt",
+      "canada-post",
       "yunda",
       "ozon-logistics"
     ],
     "asked": [
-      "brt"
+      "brt",
+      "canada-post"
     ]
   },
   {
@@ -37284,6 +37308,145 @@
       "dhl-express",
       "acs-courier",
       "packeta"
+    ]
+  },
+  {
+    "input": "235-35940166",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "235-36022254",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "235-38214105",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "235-38699150",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "old-dominion",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "235-67264584",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "235-70680105",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -109518,6 +109681,14 @@
     "confidence": "high",
     "candidates": [
       "india-post"
+    ]
+  },
+  {
+    "input": "JMWL9999999981YQ",
+    "carrier": "jomalls",
+    "confidence": "high",
+    "candidates": [
+      "jomalls"
     ]
   },
   {

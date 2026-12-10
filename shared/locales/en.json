@@ -1386,6 +1386,7 @@
   "note.email.keep": "Keep in my note",
   "note.email.remove": "Remove",
   "note.email.failed": "Couldn’t change it. Try again.",
+  "note.email.toVerify": "Peek isn’t sure this code from your email is a tracking number: if no carrier knows it within a week, Peek archives it.",
   "status.noHistory": "No tracking history yet",
   "status.likelyCarrier": "Waiting for {{carrier}}’s first scan",
   "status.inputNeeded": "Delivery postcode needed",

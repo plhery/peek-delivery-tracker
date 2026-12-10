@@ -300,6 +300,58 @@ final class ParcelNoteTests: XCTestCase {
         XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["parcel-email-note-keep", "parcel-email-note-remove"]))
     }
 
+    // MARK: - A code from an email no carrier has confirmed
+
+    func testTheParcelsRowCarriesTheMarkToVerifyAndThePageShowsTheLineOnlyWhileItLasts() throws {
+        let id = UUID()
+        let fields = #""id":"\#(id.uuidString)","tracking_number":"TESTNOTE0001","label":"Socks","carrier":"unknown","created_at":"2026-11-01T08:00:00Z","sync_status":"ok","notifications_muted":false"#
+        let marked = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data("{\(fields),\"to_verify\":true}".utf8))
+        XCTAssertEqual(marked.toVerify, true)
+        XCTAssertTrue(ParcelToVerify.shows(marked, takesEmailNote: true))
+        // A guest's or the demo's page shows nothing of what emails said.
+        XCTAssertFalse(ParcelToVerify.shows(marked, takesEmailNote: false))
+        XCTAssertFalse(marked.hasNote, "The line is no note of the reader's")
+        // The saved list keeps the mark until a read comes without it.
+        let saved = try JSONDecoder.deliveryTracker.decode([Parcel].self, from: JSONEncoder.deliveryTracker.encode([marked]))
+        XCTAssertEqual(saved.first?.toVerify, true)
+        let confirmed = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data("{\(fields)}".utf8))
+        XCTAssertNil(confirmed.toVerify)
+        XCTAssertFalse(ParcelToVerify.shows(confirmed, takesEmailNote: true))
+    }
+
+    func testTheLineReadsAsOnTheWeb() {
+        let localizer = Localizer()
+        let previous = localizer.language
+        defer { localizer.language = previous }
+        localizer.language = .en
+        XCTAssertEqual(localizer.text("note.email.toVerify"),
+                       "Peek isn’t sure this code from your email is a tracking number: if no carrier knows it within a week, Peek archives it.")
+        localizer.language = .fr
+        XCTAssertTrue(localizer.text("note.email.toVerify").contains("numéro de suivi\u{00A0}: si aucun transporteur"))
+    }
+
+    func testTheLineIsCountedOnceForEachParcelAndAnActionOnlyWhereItShowed() throws {
+        var counted: UUID?
+        var events: [String] = []
+        let first = parcel(label: "Socks"), second = parcel(label: "Mug")
+        ParcelToVerify.countShown(first, counted: &counted) { events.append($0) }
+        // Drawn again for the same parcel, as the page changes: not counted again.
+        ParcelToVerify.countShown(first, counted: &counted) { events.append($0) }
+        XCTAssertEqual(events, ["parcel-to-verify-shown"])
+        ParcelToVerify.countShown(second, counted: &counted) { events.append($0) }
+        XCTAssertEqual(events, ["parcel-to-verify-shown", "parcel-to-verify-shown"])
+
+        // Archived, restored or deleted from a page that showed the line; one that didn't counts nothing.
+        events = []
+        ParcelToVerify.countActed(showing: true) { events.append($0) }
+        ParcelToVerify.countActed(showing: false) { events.append($0) }
+        XCTAssertEqual(events, ["parcel-to-verify-acted"])
+
+        // A name the catalog does not list is never sent.
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: [ParcelToVerify.shownEvent, ParcelToVerify.actedEvent]))
+    }
+
     // MARK: - Files
 
     func testAFilesNameKeepsWithin120CharactersAndFollowsItsType() {
@@ -632,6 +684,20 @@ final class ParcelNoteTests: XCTestCase {
                     XCTAssertGreaterThan(emailed.height, emailOnly.height, label)
                     XCTAssertEqual(waiting.height, emailed.height, label)
                     XCTAssertNotEqual(waiting.pixels, emailed.pixels, "Keep shows it waits: \(label)")
+
+                    // The line on a code from an email no carrier has confirmed, at the top: alone, which makes the card,
+                    // and above what the email said and the reader's words. As wide as the card, and taller with it.
+                    let verifyOnly = try render(ParcelNoteCard(text: "", files: [], fileURL: { _ in nil }, edit: {}, open: { _ in }, toVerify: true),
+                                                width: width, scheme: scheme, size: size, localizer: localizer, name: "note-card-to-verify-\(label)")
+                    let verifyEmailed = try render(ParcelNoteCard(text: short, files: [], fileURL: { _ in nil }, edit: {}, open: { _ in },
+                                                                  emailNote: emailNote, keepsEmailNote: true, changeEmailNote: { _ in }, toVerify: true),
+                                                   width: width, scheme: scheme, size: size, localizer: localizer, name: "note-card-to-verify-email-\(label)")
+                    let titleOnly = try render(ParcelNoteCard(text: "", files: [], fileURL: { _ in nil }, edit: {}, open: { _ in }),
+                                               width: width, scheme: scheme, size: size, localizer: localizer, name: nil)
+                    XCTAssertEqual(verifyOnly.width, Int(width) * 2, label)
+                    XCTAssertEqual(verifyEmailed.width, Int(width) * 2, label)
+                    XCTAssertGreaterThan(verifyOnly.height, titleOnly.height, label)
+                    XCTAssertGreaterThan(verifyEmailed.height, emailed.height, label)
 
                     // The name of a card in the list: the mark is drawn after it, in the name's font, and the name is never cut.
                     func name(_ noted: Bool) -> some View {

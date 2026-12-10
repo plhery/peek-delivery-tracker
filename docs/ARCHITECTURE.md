@@ -579,11 +579,12 @@ Key server modules:
     `verify_context`. The carrier's first answer with scans confirms it, and the write that stores them clears the mark,
     or shows another shipment (`src/server/firstAnswer.ts`): a newest scan more than 30 days before the email, a delivery
     a day or more before it, or, where both name one, another country, postcode or shop. That parcel is deleted, with
-    nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). A rename, a mute, a
-    carrier picked, an archive or a restore keeps the parcel and clears its mark; a note, a file or a share link keeps it
-    from both. The scheduled upkeep archives a parcel whose week is over with no scan or carrier confirmed and nothing
+    nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). A rename, a note, a
+    file, a share link, a mute, a carrier picked, an archive or a restore keeps the parcel and clears its mark, and the
+    database keeps one with a note, a file or a share link from both whatever wrote it. The scheduled upkeep archives a parcel whose week is over with no scan or carrier confirmed and nothing
     its reader did, and clears any other mark that is over (`put_away_unconfirmed_parcels`). The account's own routes
-    serve `to_verify: true` while the mark lasts.
+    serve `to_verify: true` while the mark lasts, and the parcel's page then says, at the top of its note, that Peek
+    isn't sure the code is a tracking number and archives the parcel if no carrier knows it within a week.
   - `shared/email-senders.json` is what Peek knows of a sender's emails, by domain, or by name under any ending
     (`inboundEmail/senders.ts`). An entry says what its emails are and what backs it, kept emails counted or a public
     source, and names at least one synthetic golden email in `src/server/fixtures/golden-emails/`;

@@ -4,6 +4,8 @@ import {
   json,
   parseUuid,
   readBodyBytes,
+  requireService,
+  requireUser,
   requireUserClient,
   type RouteParameters,
 } from '../../../../../src/server/api';
@@ -11,6 +13,7 @@ import { declaredFileType, fileSizeRefusal, fileTypeRefusal, packageFileName, st
 import { MAX_FILE_BYTES, MAX_PARCEL_FILES, servedFile } from '../../../../../src/server/parcelNotes';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { SupabaseError } from '../../../../../src/server/supabase';
+import { keptByOwner } from '../../../../../src/server/toVerify';
 import { servedOwnParcel } from '../../../../../src/server/usualPlace';
 import type { ApiAddPackageFileResponse, ApiPackageFile, ApiPackageRow } from '../../../../../src/generated/apiContract';
 
@@ -70,6 +73,7 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
   const ownerId = client.ownerId;
   const file = ownerId ? servedFile(added, ownerId) : null;
   if (!file) throw new HttpError(503, 'Files are not available');
+  await keptByOwner(requireService(context), requireUser(context).id, found);
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new HttpError(404, 'Package not found');
   const served = await servedOwnParcel(client, parcel, clientInputs(request));

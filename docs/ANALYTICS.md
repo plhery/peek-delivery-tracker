@@ -78,7 +78,10 @@ are virtual names, never real URLs.
   (`parcel-full`), the account's 200 MB (`account-full`) or the device's room (`device-full`)
   taken, a photo Peek can't read (`unreadable`), offline (`offline`), or any other failure
   (`failed`). A change of the note alone is not counted as a rename. What a forwarded email
-  said on the note, kept in it or removed. Never the words, the file names or the files.
+  said on the note, kept in it or removed. Never the words, the file names or the files. The note's
+  line on a parcel marked to verify counts `parcel-to-verify-shown` once as it shows for a parcel,
+  and `parcel-to-verify-acted` as its reader archives, restores or deletes that parcel from its page,
+  on the web and in both apps.
 - **Front door**: each notice or question that stops a lookup, once as it appears: no
   number found, an order number, a pickup code, a placeholder or phone number, a check digit, several numbers or
   carriers to choose from, a carrier asking for a postcode or link, an Amazon account, a

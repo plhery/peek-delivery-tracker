@@ -1386,6 +1386,7 @@
   "note.email.keep": "保存到我的备注",
   "note.email.remove": "移除",
   "note.email.failed": "无法更改，请重试。",
+  "note.email.toVerify": "Peek 不确定你邮件里的这个号码是不是运单号：如果一周内没有快递公司认出它，Peek 会将包裹归档。",
   "status.noHistory": "暂无物流记录",
   "status.likelyCarrier": "等待 {{carrier}} 的首次扫描",
   "status.inputNeeded": "需要收件邮编",

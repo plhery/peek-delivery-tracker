@@ -1386,6 +1386,7 @@
   "note.email.keep": "Zachowaj w mojej notatce",
   "note.email.remove": "Usuń",
   "note.email.failed": "Nie udało się zmienić. Spróbuj ponownie.",
+  "note.email.toVerify": "Peek nie ma pewności, czy ten kod z twojego e-maila to numer śledzenia: jeśli w ciągu tygodnia żaden przewoźnik go nie rozpozna, Peek zarchiwizuje przesyłkę.",
   "status.noHistory": "Brak historii śledzenia",
   "status.likelyCarrier": "Oczekiwanie na pierwszy skan przewoźnika {{carrier}}",
   "status.inputNeeded": "Wymagany kod pocztowy odbiorcy",

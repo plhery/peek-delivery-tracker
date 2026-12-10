@@ -74,6 +74,12 @@ describe("an account parcel's note", () => {
     expect('files' in plain).toBe(false);
   });
 
+  it('reads the mark on a parcel an email added from a doubtful code, and leaves it out once it has gone', () => {
+    expect(toParcel({ ...packageRow, to_verify: true }).toVerify).toBe(true);
+    expect('toVerify' in toParcel(packageRow)).toBe(false);
+    expect('toVerify' in toParcel({ ...packageRow, to_verify: false })).toBe(false);
+  });
+
   it('saves the words with the parcel’s PATCH, a blank note as null, and keeps the request alive as the page goes', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => json({ ...packageRow, note: 'Door code 4812' }));
     vi.stubGlobal('fetch', fetch);

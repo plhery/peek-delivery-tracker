@@ -1542,7 +1542,8 @@ the Supabase stack's network to reach the database.
   links were followed on after one named a parcel, by whether that added another (`inbound_email_next_link_total`),
   beside the mailing-tool links followed and those order confirmations held back (`inbound_email_redirect_link_total`),
   and the emails with a short or shapeless code by the doubt ladder's row (`inbound_email_short_code_total`), beside
-  what became of the parcels such a code added each week (`email_doubtful_parcel_total`).
+  what became of the parcels such a code added each week (`email_doubtful_parcel_total`) and, from Umami, how often
+  their page's line showed and was followed by an archive, a restore or a delete, on each platform.
 - `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
   they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
   format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the

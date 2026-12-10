@@ -436,7 +436,8 @@ extension View {
 
 // MARK: - The card
 
-/// The note on the parcel's page: "Your note", its pen, what the shop's email said, its words and its files.
+/// The note on the parcel's page: "Your note", its pen, the line on a code from an email no carrier has confirmed yet,
+/// what the shop's email said, its words and its files.
 struct ParcelNoteCard: View {
     let text: String
     let files: [PackageFile]
@@ -450,6 +451,8 @@ struct ParcelNoteCard: View {
     var keepsEmailNote = true
     /// Removes what the email said for good; `true` keeps it in the note first, in the same change.
     var changeEmailNote: ((_ keep: Bool) async throws -> Void)? = nil
+    /// An email added the parcel from a code no carrier has confirmed yet (`ParcelToVerify`): one line at the top says so.
+    var toVerify = false
 
     @EnvironmentObject private var localizer: Localizer
 
@@ -473,6 +476,9 @@ struct ParcelNoteCard: View {
                 // The pen keeps its 44 pt target without pushing the title down.
                 .padding(.vertical, -12)
                 .padding(.trailing, -12)
+            }
+            if toVerify {
+                ParcelToVerifyLine()
             }
             if let emailNote, let changeEmailNote, !emailNote.lines(localizer).isEmpty {
                 EmailNoteBlock(emailNote: emailNote, canKeep: keepsEmailNote, change: changeEmailNote)
@@ -504,6 +510,25 @@ struct ParcelNoteCard: View {
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.secondary.opacity(0.3)))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("parcel.note")
+    }
+}
+
+/// The line at the top of the note of a parcel an email added from a code no carrier has confirmed yet (the web's
+/// `note-verify`): the envelope and one sentence in footnote, secondary, which VoiceOver reads as one.
+struct ParcelToVerifyLine: View {
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: EmailNoteBlock.symbol).accessibilityHidden(true)
+            Text(localizer.text("note.email.toVerify"))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .font(.footnote)
+        .foregroundStyle(Brand.secondaryText)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("parcel.note.toVerify")
     }
 }
 

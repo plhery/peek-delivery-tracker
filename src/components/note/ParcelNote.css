@@ -20,6 +20,9 @@
 .note-email__actions .text-button { min-height: 40px; padding: 6px 0; color: var(--ink); font-size: 13px; font-weight: 650; }
 .note-email__actions .text-button:disabled { opacity: .5; }
 .note-email__failed { margin: 0 0 8px; color: var(--orange-text); font-size: 13px; }
+/* A code from an email no carrier has confirmed yet: one quiet line under its envelope, above what the email said. */
+.note-verify { display: flex; align-items: flex-start; gap: 6px; margin: 4px 8px 10px 0; color: var(--ink-soft); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.note-verify svg { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 2px; }
 
 .note-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .note-files--sheet { margin: 0; }

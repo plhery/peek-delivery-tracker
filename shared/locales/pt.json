@@ -1386,6 +1386,7 @@
   "note.email.keep": "Guardar na minha nota",
   "note.email.remove": "Remover",
   "note.email.failed": "Não foi possível alterar. Tenta novamente.",
+  "note.email.toVerify": "O Peek não tem a certeza de que este código do teu e-mail seja um número de seguimento: se nenhuma transportadora o reconhecer numa semana, o Peek arquiva a encomenda.",
   "status.noHistory": "Ainda sem histórico de seguimento",
   "status.likelyCarrier": "À espera do primeiro registo de {{carrier}}",
   "status.inputNeeded": "Código postal de entrega necessário",

@@ -1386,6 +1386,7 @@
   "note.email.keep": "In meine Notiz übernehmen",
   "note.email.remove": "Entfernen",
   "note.email.failed": "Konnte nicht geändert werden. Versuche es erneut.",
+  "note.email.toVerify": "Peek ist nicht sicher, ob dieser Code aus deiner E-Mail eine Sendungsnummer ist: Kennt ihn innerhalb einer Woche kein Paketdienst, archiviert Peek das Paket.",
   "status.noHistory": "Noch kein Sendungsverlauf",
   "status.likelyCarrier": "Warten auf den ersten Scan von {{carrier}}",
   "status.inputNeeded": "Postleitzahl der Lieferadresse erforderlich",

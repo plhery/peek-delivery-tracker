@@ -178,6 +178,11 @@ export interface Parcel {
   files?: ParcelFile[];
   /** What the shop's email said about the parcel, read by Peek's rules: shown apart from the note, to its owner alone. */
   emailNote?: EmailNote;
+  /**
+   * An email added the parcel from a code Peek isn't sure is a tracking number, and no carrier has confirmed it yet
+   * (`to_verify`): its page says so, to its owner alone, until the mark goes.
+   */
+  toVerify?: boolean;
 }
 
 /** What a forwarded email said about the one parcel it named: its items, and the codes and days it gave. */

@@ -322,6 +322,10 @@ export function ParcelDetail({
     ...(onRemoveEmailNote ? { removeEmailNote: async (note) => { await onRemoveEmailNote(parcel, note); } } : {}),
   } : null, [parcel, onSaveNote, onAddNoteFile, onRemoveNoteFile, onRereadNote, onRemoveEmailNote]);
   const noteFiles = useMemo(() => noteFilesOf(parcel.files), [parcel.files]);
+  // An email added the parcel from a code no carrier has confirmed yet: the note's card says so, counted once as it
+  // shows for the parcel, and again as its reader archives, restores or deletes it from here.
+  const toVerify = Boolean(parcel.toVerify && noteStore);
+  useEffect(() => { if (toVerify) trackAction('parcel-to-verify-shown'); }, [toVerify, parcel.id]);
   // The reader is asked whether the page is right, or who carries a parcel no carrier was found for: not about an
   // archived parcel, not before a first check, and not in the demo, whose parcels are stories.
   const feedbackNotes = useMemo(() => parcelFeedbackNotes(parcel.id), [parcel.id]);
@@ -433,6 +437,7 @@ export function ParcelDetail({
     setCheckError(null);
     try {
       await onRestore(parcel);
+      if (toVerify) trackAction('parcel-to-verify-acted');
     } catch (error) {
       setCheckError(userErrorMessage(error, t, 'detail.restoreFailed'));
       setRestoring(false);
@@ -445,6 +450,7 @@ export function ParcelDetail({
     setCheckError(null);
     try {
       await onArchive(parcel);
+      if (toVerify) trackAction('parcel-to-verify-acted');
     } catch (error) {
       setCheckError(userErrorMessage(error, t, 'detail.archiveFailed'));
       setArchiving(false);
@@ -457,6 +463,7 @@ export function ParcelDetail({
     setCheckError(null);
     try {
       await onDelete(parcel);
+      if (toVerify) trackAction('parcel-to-verify-acted');
     } catch (error) {
       setCheckError(userErrorMessage(error, t, 'detail.deleteFailed'));
       setDeleting(false);
@@ -796,6 +803,7 @@ export function ParcelDetail({
         text={parcel.note ?? ''}
         files={noteFiles}
         emailNote={noteStore.removeEmailNote ? parcel.emailNote : undefined}
+        toVerify={toVerify}
         store={noteStore}
         name={parcel.label || t('common.parcel')}
         editing={editingNote}

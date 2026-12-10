@@ -254,6 +254,31 @@ extension EmailNote {
     }
 }
 
+/// A parcel an email added from a code Peek isn't sure is a tracking number, while no carrier has confirmed it
+/// (`Parcel.toVerify`, served to its owner alone until the mark goes): one line at the top of its note's card says so
+/// (`ParcelToVerifyLine`, the web's `note-verify`). As the web counts it, the line counts once as it shows for a parcel
+/// (`parcel-to-verify-shown`), and again as its reader archives, restores or deletes the parcel from its page
+/// (`parcel-to-verify-acted`).
+enum ParcelToVerify {
+    static let shownEvent = "parcel-to-verify-shown"
+    static let actedEvent = "parcel-to-verify-acted"
+
+    /// Whether the parcel's page shows the line: while the mark lasts, on a page that shows what emails said.
+    static func shows(_ parcel: Parcel, takesEmailNote: Bool) -> Bool { takesEmailNote && parcel.toVerify == true }
+
+    /// Counts the line as it shows for `parcel`, once for each parcel: `counted` is the last one counted.
+    static func countShown(_ parcel: Parcel, counted: inout UUID?, count: (String) -> Void) {
+        guard counted != parcel.id else { return }
+        counted = parcel.id
+        count(shownEvent)
+    }
+
+    /// Counts the reader's archive, restore or delete of a parcel whose page showed the line, once it is done.
+    static func countActed(showing: Bool, count: (String) -> Void) {
+        if showing { count(actedEvent) }
+    }
+}
+
 private extension String {
     var trimmingTrailingWhitespace: String {
         var text = self

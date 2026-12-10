@@ -29,6 +29,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
@@ -73,7 +74,8 @@ import org.robolectric.annotation.GraphicsMode
  * A parcel's private note: its card on the page, its words made links and folded after four lines, the mark on its
  * card in the list; its sheet from the card's menu and the page's pen, saved, left as it was, failed, deleted with its
  * Undo; what is left to type, where a guest's note is kept; files going up, failing with their reason or kept for
- * another try, removed with their Undo, and no more than five; what the shop's email said, kept in the note or removed.
+ * another try, removed with their Undo, and no more than five; what the shop's email said, kept in the note or removed;
+ * the line on a code from an email no carrier has confirmed yet, and its counts.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -451,6 +453,147 @@ class ParcelNoteTest {
         showSaid(note = "Door code 1234", demo = true)
         assertTrue(exists(PARCEL_NOTE_CARD))
         assertFalse(exists(PARCEL_NOTE_EMAIL))
+    }
+
+    // A code from an email that no carrier has confirmed yet.
+
+    private val toVerifyLine = "Peek isn’t sure this code from your email is a tracking number: if no carrier knows it within a week, Peek archives it."
+
+    /** The gift's page, the gift marked to verify when `marked`, with what its email said when `said`. */
+    private fun showToVerify(marked: Boolean = true, said: Boolean = false, note: String? = null, guest: Boolean = false, demo: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        val emailNote = this.said.takeIf { said }
+        val parcels = DemoCards.parcels().map {
+            if (it.label.startsWith("Birthday gift")) it.copy(note = note, emailNote = emailNote, toVerify = true.takeIf { marked }) else it
+        }
+        val state = if (demo) AuthenticationState.Demo else reader
+        source = FakeDeliveries(parcels, state).apply {
+            isGuest = guest
+            prepare()
+        }
+        compose.waitsForMaps()
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = state, source = source, reduceMotion = false)
+            }
+        }
+        compose.waitForIdle()
+        openPage()
+        if (exists(PARCEL_NOTE_CARD)) node(PARCEL_NOTE_CARD).performScrollTo()
+    }
+
+    private fun shownCount(): Int = source.actions.count { it == TO_VERIFY_SHOWN }
+
+    private fun actedCount(): Int = source.actions.count { it == TO_VERIFY_ACTED }
+
+    private fun choose(item: ParcelMenuItem) {
+        node(PAGE_MENU_BUTTON).performClick()
+        settle()
+        node(menuItemTag(item)).performClick()
+        settle()
+    }
+
+    @Test
+    fun aMarkedParcelsPageSaysSoAtTheTopOfTheCardEvenWithoutANote() {
+        showToVerify()
+        assertTrue(exists(PARCEL_NOTE_CARD))
+        assertTrue(shows(PARCEL_NOTE_TO_VERIFY, toVerifyLine))
+        assertFalse(exists(PARCEL_NOTE_EMAIL))
+        assertFalse(exists(PARCEL_NOTE_TEXT))
+        // It doesn't make a note of its own: the list's card has no mark.
+        assertNull(noteMarkSymbol(parcel()))
+    }
+
+    @Test
+    fun theLineStandsAboveWhatTheEmailSaidAndTheReadersWords() {
+        showToVerify(said = true, note = "Door code 1234")
+        assertTrue(top(PARCEL_NOTE_EDIT) < top(PARCEL_NOTE_TO_VERIFY))
+        assertTrue(top(PARCEL_NOTE_TO_VERIFY) < top(PARCEL_NOTE_EMAIL))
+        assertTrue(top(PARCEL_NOTE_EMAIL) < top(PARCEL_NOTE_TEXT))
+    }
+
+    @Test
+    fun anUnmarkedParcelHasNoLineAndNothingCounted() {
+        showToVerify(marked = false)
+        assertFalse(exists(PARCEL_NOTE_TO_VERIFY))
+        assertFalse(exists(PARCEL_NOTE_CARD))
+        choose(ParcelMenuItem.Archive)
+        assertEquals(listOf(gift), source.archived)
+        assertEquals(0, shownCount())
+        assertEquals(0, actedCount())
+    }
+
+    @Test
+    fun aGuestsParcelShowsNoLine() {
+        showToVerify(guest = true)
+        assertFalse(exists(PARCEL_NOTE_TO_VERIFY))
+        assertEquals(0, shownCount())
+    }
+
+    @Test
+    fun theDemosParcelShowsNoLine() {
+        showToVerify(note = "Door code 1234", demo = true)
+        assertTrue(exists(PARCEL_NOTE_CARD))
+        assertFalse(exists(PARCEL_NOTE_TO_VERIFY))
+        assertEquals(0, shownCount())
+    }
+
+    @Test
+    fun theLineGoesWithTheMark() {
+        showToVerify(note = "Door code 1234")
+        assertTrue(exists(PARCEL_NOTE_TO_VERIFY))
+        compose.runOnUiThread { source.parcels.value = source.parcels.value.map { if (it.id == gift) it.copy(toVerify = null) else it } }
+        settle()
+        assertFalse(exists(PARCEL_NOTE_TO_VERIFY))
+        assertTrue(exists(PARCEL_NOTE_TEXT))
+    }
+
+    @Test
+    fun theLineIsCountedOnceAsItShowsForTheParcel() {
+        showToVerify()
+        assertEquals(1, shownCount())
+        // Another state of the parcel, or time passing, counts nothing more.
+        compose.runOnUiThread { source.parcels.value = source.parcels.value.map { if (it.id == gift) it.copy(note = "Door code 1234") else it } }
+        settle(5_000)
+        assertTrue(exists(PARCEL_NOTE_TO_VERIFY))
+        assertEquals(1, shownCount())
+        assertEquals(0, actedCount())
+    }
+
+    @Test
+    fun archivingAMarkedParcelFromItsPageCountsTheAction() {
+        showToVerify()
+        choose(ParcelMenuItem.Archive)
+        assertEquals(listOf(gift), source.archived)
+        assertEquals(1, actedCount())
+    }
+
+    @Test
+    fun restoringAMarkedParcelFromItsPageCountsTheAction() {
+        showToVerify()
+        compose.runOnUiThread { deliveries.choseOnPage(gift, ParcelMenuItem.Restore, parcel()) }
+        settle()
+        assertEquals(listOf(gift), source.restored)
+        assertEquals(1, actedCount())
+    }
+
+    @Test
+    fun deletingAMarkedParcelFromItsPageCountsTheActionOnceItIsDeleted() {
+        showToVerify()
+        source.failure = IOException("offline")
+        choose(ParcelMenuItem.Delete)
+        node(DELETE_CONFIRM).performClick()
+        settle()
+        assertEquals(emptyList<Any>(), source.deleted)
+        assertEquals(0, actedCount())
+        // Its alert closed, another try goes through.
+        compose.runOnUiThread { source.pageWork.dismiss(gift) }
+        settle()
+        source.failure = null
+        choose(ParcelMenuItem.Delete)
+        node(DELETE_CONFIRM).performClick()
+        settle()
+        assertEquals(listOf(gift), source.deleted)
+        assertEquals(1, actedCount())
     }
 
     // Deleting.

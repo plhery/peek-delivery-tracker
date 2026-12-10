@@ -72,6 +72,8 @@ struct ParcelDetailView: View {
     @State private var noteExisted = false
     /// A note's file shown by Quick Look.
     @State private var noteFile: URL?
+    /// The parcel whose line on a code from an email no carrier has confirmed was last counted as it showed.
+    @State private var toVerifyCounted: UUID?
 
     var body: some View {
         ZStack {
@@ -662,13 +664,20 @@ struct ParcelDetailView: View {
                 }
                 // The reader's own note, after what Peek AI, the pickup point and the carrier say.
                 // What a shop's email listed shows at its top, even with no note of the reader's: an account's parcels only.
+                // So does the line on a code from an email that no carrier has confirmed yet, counted once for the parcel.
                 let emailNote = takesNote(parcel) && store.takesEmailNote(parcel) ? parcel.emailNote : nil
-                if takesNote(parcel), note.shown(parcel) || emailNote != nil {
+                let toVerify = showsToVerify(parcel)
+                if takesNote(parcel), note.shown(parcel) || emailNote != nil || toVerify {
                     ParcelNoteCard(text: note.text(of: parcel), files: note.files(of: parcel), fileURL: store.noteFileURL,
                                    edit: { openNote(parcel) }, open: { openNoteFile($0, of: parcel) },
                                    remove: { note.removeFile($0, of: parcel, in: store) },
                                    emailNote: emailNote, keepsEmailNote: !note.hidesText,
-                                   changeEmailNote: { keep in try await changeEmailNote(of: parcel, keep: keep) })
+                                   changeEmailNote: { keep in try await changeEmailNote(of: parcel, keep: keep) },
+                                   toVerify: toVerify)
+                        .task(id: toVerify ? parcel.id : nil) {
+                            guard toVerify else { return }
+                            ParcelToVerify.countShown(parcel, counted: &toVerifyCounted) { DeliveryAnalytics.shared.action($0) }
+                        }
                 }
             })
             AnyView(Group {
@@ -1222,25 +1231,32 @@ struct ParcelDetailView: View {
         run { try await store.changeCarrier(parcel, carrier: carrier, trackingURL: nil, dpdPostcode: nil, dpdPostcodeCountry: nil) }
     }
 
-    /// The list reads out an archive with its Undo; a restore or a delete is read out here.
+    /// The list reads out an archive with its Undo; a restore or a delete is read out here. Each counts its parcel's line
+    /// on a code from an email no carrier has confirmed, where the page showed it.
     private func archive(_ parcel: Parcel) {
+        let toVerify = showsToVerify(parcel)
         run {
             try await store.archive(parcel)
+            ParcelToVerify.countActed(showing: toVerify) { DeliveryAnalytics.shared.action($0) }
             leave()
         }
     }
 
     private func restore(_ parcel: Parcel) {
+        let toVerify = showsToVerify(parcel)
         run {
             try await store.restore(parcel)
+            ParcelToVerify.countActed(showing: toVerify) { DeliveryAnalytics.shared.action($0) }
             leave()
             AccessibilityNotification.Announcement(localizer.text("app.restoredAnnouncement", ["name": spokenName(parcel)])).post()
         }
     }
 
     private func delete(_ parcel: Parcel) {
+        let toVerify = showsToVerify(parcel)
         run {
             try await store.permanentlyDelete(parcel)
+            ParcelToVerify.countActed(showing: toVerify) { DeliveryAnalytics.shared.action($0) }
             leave()
             AccessibilityNotification.Announcement(localizer.text("app.deletedToast", ["name": spokenName(parcel)])).post()
         }
@@ -1250,6 +1266,11 @@ struct ParcelDetailView: View {
 
     /// The parcel takes a private note here: a real one, of the account, the demo or this device's own lookups.
     private func takesNote(_ parcel: Parcel) -> Bool { sample == nil && store.takesNote(parcel) }
+
+    /// Its note's card says that an email added it from a code no carrier has confirmed yet: an account's parcels only.
+    private func showsToVerify(_ parcel: Parcel) -> Bool {
+        takesNote(parcel) && ParcelToVerify.shows(parcel, takesEmailNote: store.takesEmailNote(parcel))
+    }
 
     /// Removes what the shop's email said for good; kept, its lines go under the note's words in the same change.
     private func changeEmailNote(of parcel: Parcel, keep: Bool) async throws {

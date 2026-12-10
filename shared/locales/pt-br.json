@@ -1386,6 +1386,7 @@
   "note.email.keep": "Manter na minha anotação",
   "note.email.remove": "Remover",
   "note.email.failed": "Não foi possível alterar. Tente novamente.",
+  "note.email.toVerify": "O Peek não tem certeza de que este código do seu e-mail seja de rastreamento: se nenhuma transportadora o reconhecer em uma semana, o Peek arquiva a encomenda.",
   "status.noHistory": "Ainda sem histórico de rastreamento",
   "status.likelyCarrier": "Aguardando a primeira movimentação de {{carrier}}",
   "status.inputNeeded": "Falta o código postal de entrega",

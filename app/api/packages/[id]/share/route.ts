@@ -5,13 +5,17 @@ import {
   noContent,
   parseUuid,
   readJsonObject,
+  requireService,
+  requireUser,
   requireUserClient,
   type ApiContext,
   type RouteParameters,
 } from '../../../../../src/server/api';
 import { recordParcelShare } from '../../../../../src/server/metrics';
 import { SupabaseError, type ParcelShare } from '../../../../../src/server/supabase';
+import { keptByOwner } from '../../../../../src/server/toVerify';
 import { shareSwitches } from '../../../../../src/server/validation';
+import type { JsonObject } from '../../../../../src/server/types';
 import type { ApiParcelShareResponse } from '../../../../../src/generated/apiContract';
 
 interface PackageParameters extends RouteParameters {
@@ -28,12 +32,12 @@ export const runtime = 'nodejs';
  */
 async function ownParcel<Answer>(
   context: ApiContext<PackageParameters>,
-  request: (packageId: string) => Promise<Answer>,
+  request: (packageId: string, found: JsonObject) => Promise<Answer>,
 ): Promise<Answer> {
   const found = await requireUserClient(context).getPackage(parseUuid((await context.route.params).id, 'package id'));
   if (!found) throw new HttpError(404, 'Package not found');
   try {
-    return await request(String(found.id));
+    return await request(String(found.id), found);
   } catch (error) {
     if (error instanceof SupabaseError && error.status === 404) {
       throw new HttpError(404, 'Package not found', undefined, { cause: error });
@@ -55,12 +59,17 @@ export const GET = apiRoute<PackageParameters>(async (context) => {
 
 /**
  * Shares the parcel: makes its link when none is live, else changes what the
- * live one shows, including the gift message kept until delivery.
+ * live one shows, including the gift message kept until delivery. Sharing keeps
+ * a parcel an email added to verify (toVerify.ts).
  */
 export const PUT = apiRoute<PackageParameters>(async (context) => {
   const client = requireUserClient(context);
   const switches = shareSwitches(await readJsonObject(context.request), ['showNumber', 'gift'], true);
-  const share = await ownParcel(context, (packageId) => client.sharePackage(packageId, switches));
+  const share = await ownParcel(context, async (packageId, found) => {
+    const made = await client.sharePackage(packageId, switches);
+    await keptByOwner(requireService(context), requireUser(context).id, found);
+    return made;
+  });
   recordParcelShare('account', share.created ? 'started' : 'changed');
   return json(shown(share));
 }, { serviceRequired: true });

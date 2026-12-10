@@ -162,10 +162,14 @@ function EmailBlock({ emailNote, note, store }: { emailNote: EmailNote; note: No
   </section>;
 }
 
-/** The note on the parcel's page: "Your note", its pen, what the emails said, its words and its files. */
-function NoteCard({ note, emailNote, store, pen, onEdit, onPhoto, onPdf }: {
+/**
+ * The note on the parcel's page: "Your note", its pen, the line on a code from an email that no carrier has confirmed,
+ * what the emails said, its words and its files.
+ */
+function NoteCard({ note, emailNote, toVerify, store, pen, onEdit, onPhoto, onPdf }: {
   note: NoteController;
   emailNote?: EmailNote;
+  toVerify?: boolean;
   store: NoteStore;
   pen: RefObject<HTMLButtonElement | null>;
   onEdit: () => void;
@@ -179,6 +183,7 @@ function NoteCard({ note, emailNote, store, pen, onEdit, onPhoto, onPdf }: {
       <h2 className="note-card__title" id={title}>{t('note.title')}</h2>
       <button ref={pen} type="button" className="note-card__pen" aria-label={t('note.edit')} onClick={onEdit}><Glyph name="pencil" /></button>
     </div>
+    {toVerify && <p className="note-verify"><Icon name="mail" />{t('note.email.toVerify')}</p>}
     {emailNote && <EmailBlock emailNote={emailNote} note={note} store={store} />}
     {note.text.trim() && <NoteText text={note.text} />}
     {note.files.length > 0 && <div className="note-files">
@@ -467,11 +472,16 @@ function NoteFileViewer({ file, onClose, onRemove }: { file: NoteFile; onClose: 
  * A parcel's private note, where its page shows it: the card (when there is a note), its sheet, the full view of its
  * photos and the Undo of what was removed. Who keeps it is the store's business: the account, the demo or the browser.
  */
-export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.private', textOnly = false, editing, onEditing, fallbackFocus, onBusy }: {
+export function ParcelNote({ text, files, emailNote, toVerify = false, store, name, lock = 'note.private', textOnly = false, editing, onEditing, fallbackFocus, onBusy }: {
   text: string;
   files: readonly NoteFile[];
   /** What the shop's email said, shown at the top of the card while the store can remove it. */
   emailNote?: EmailNote;
+  /**
+   * An email added the parcel from a code no carrier has confirmed yet (`to_verify`): one line at the top of the card
+   * says so, even with no note, until the mark goes.
+   */
+  toVerify?: boolean;
   store: NoteStore;
   /** The parcel's name, over the sheet's title. */
   name: string;
@@ -535,7 +545,7 @@ export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.p
   }, [note]);
 
   return <>
-    {(note.shown || shownEmailNote) && <NoteCard note={note} emailNote={shownEmailNote} store={store} pen={pen}
+    {(note.shown || shownEmailNote || toVerify) && <NoteCard note={note} emailNote={shownEmailNote} toVerify={toVerify} store={store} pen={pen}
       onEdit={() => onEditing(true)} onPhoto={(file) => void openPhoto(file)} onPdf={openPdf} />}
     {editing && <NoteSheet
       note={note}

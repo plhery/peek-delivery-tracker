@@ -620,7 +620,7 @@ private const val COUNT_PAUSE = 900L
  * "Your note" on the parcel's page (the web's `NoteCard`): its title in footnote semibold and its pen, the words in
  * body with web and e-mail addresses made links, four lines and then More; then its files, 56 across with 10-point
  * corners, a photo opening full screen and a PDF in the phone's viewer. Bordered as the carrier's note is, 18-point
- * continuous corners. Nothing where the note, as shown, has no words and no files.
+ * continuous corners. Nothing where the note, as shown, has no words and no files, and nothing from an email shows.
  */
 @Composable
 internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
@@ -628,7 +628,17 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
     val shown = work.shown(parcel)
     // What the shop's emails said is an account's alone: never a guest's or the demo's.
     val emailNote = parcel.emailNote?.takeIf { !state.source.isDemo && !state.source.isGuest }
-    if (!shown.hasNote && emailNote == null) return
+    // So is the line on a code from an email no carrier has confirmed yet, counted once as it shows for the parcel, the
+    // page recreated included.
+    val toVerify = state.source.showsToVerify(parcel)
+    var toVerifyCounted by rememberSaveable(parcel.id) { mutableStateOf(false) }
+    LaunchedEffect(parcel.id, toVerify) {
+        if (toVerify && !toVerifyCounted) {
+            toVerifyCounted = true
+            state.source.action(TO_VERIFY_SHOWN)
+        }
+    }
+    if (!shown.hasNote && emailNote == null && !toVerify) return
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -663,6 +673,7 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
             }
         }
         Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (toVerify) ToVerifyLine()
             if (emailNote != null) EmailNoteBlock(state, parcel, emailNote)
             val text = shown.note?.trim().orEmpty()
             if (text.isNotEmpty()) NoteText(text)
@@ -687,6 +698,34 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
                 }
             }
         }
+    }
+}
+
+/**
+ * Whether the parcel's page says that an email added it from a code Peek isn't sure is a tracking number, while no
+ * carrier has confirmed it (`to_verify`, served to its owner alone until the mark goes): an account's parcels only. As
+ * the web counts it, the line counts once as it shows for a parcel ([TO_VERIFY_SHOWN]), and again as its reader archives,
+ * restores or deletes the parcel from its page ([TO_VERIFY_ACTED]).
+ */
+internal fun DeliveriesSource.showsToVerify(parcel: Parcel): Boolean = parcel.toVerify == true && !isDemo && !isGuest
+
+internal const val TO_VERIFY_SHOWN = "parcel-to-verify-shown"
+internal const val TO_VERIFY_ACTED = "parcel-to-verify-acted"
+
+/**
+ * The line at the top of the note of a parcel an email added from a code no carrier has confirmed yet (the web's
+ * `note-verify`): the envelope and one sentence in footnote, in the secondary grey, which TalkBack reads as one.
+ */
+@Composable
+private fun ToVerifyLine() {
+    val colors = PeekTheme.colors
+    val style = PeekTheme.type.footnote
+    Row(
+        Modifier.fillMaxWidth().testTag(PARCEL_NOTE_TO_VERIFY).semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        PeekSymbol("envelope", Modifier.alignByBaseline(), font = style, tint = colors.secondaryText)
+        Text(LocalLocalizer.current.text("note.email.toVerify"), Modifier.weight(1f).alignByBaseline(), color = colors.secondaryText, style = style.sfLines())
     }
 }
 
@@ -1714,6 +1753,7 @@ internal const val PARCEL_NOTE_CARD = "parcelNote.card"
 internal const val PARCEL_NOTE_EDIT = "parcelNote.edit"
 internal const val PARCEL_NOTE_TEXT = "parcelNote.text"
 internal const val PARCEL_NOTE_EMAIL = "parcelNote.email"
+internal const val PARCEL_NOTE_TO_VERIFY = "parcelNote.toVerify"
 internal const val PARCEL_NOTE_EMAIL_KEEP = "parcelNote.email.keep"
 internal const val PARCEL_NOTE_EMAIL_REMOVE = "parcelNote.email.remove"
 internal const val PARCEL_NOTE_EMAIL_FAILED = "parcelNote.email.failed"

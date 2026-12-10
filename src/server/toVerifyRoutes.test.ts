@@ -4,9 +4,11 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { DELETE as archive, PATCH as rename } from '../../app/api/packages/[id]/route';
 import { PATCH as changeCarrier } from '../../app/api/packages/[id]/carrier/route';
+import { POST as addFile } from '../../app/api/packages/[id]/files/route';
 import { PATCH as changeAlerts } from '../../app/api/packages/[id]/notifications/route';
 import { DELETE as deleteForever } from '../../app/api/packages/[id]/permanent/route';
 import { POST as restore } from '../../app/api/packages/[id]/restore/route';
+import { PUT as share } from '../../app/api/packages/[id]/share/route';
 import { SupabaseAuthenticator } from './auth';
 import * as metrics from './metrics';
 import * as observability from './observability';
@@ -60,6 +62,25 @@ it('clears the mark when its reader renames, mutes, picks a carrier for, archive
   expect((await call(archive, 'DELETE')).status).toBe(200);
   expect((await call(restore, 'POST', undefined, '/restore')).status).toBe(200);
   expect(cleared.mock.calls).toEqual(Array.from({ length: 5 }, () => [userId, packageId]));
+});
+
+it('clears the mark when its reader adds a file to the parcel or shares it, which keeps it from the upkeep too', async () => {
+  read(true);
+  const cleared = vi.spyOn(SupabaseServiceClient.prototype, 'clearToVerify').mockResolvedValue(true);
+  vi.spyOn(SupabaseUserClient.prototype, 'addPackageFile').mockResolvedValue({
+    id: '6f000000-0000-4000-a000-000000000004', name: 'Receipt.pdf', content_type: 'application/pdf', size: 27, created_at: '2026-12-01T08:00:00Z',
+  });
+  vi.spyOn(SupabaseUserClient.prototype, 'sharePackage').mockResolvedValue({
+    id: 'g8Rn3yJe2SuX', showNumber: false, gift: false, createdAt: '2026-12-01T08:00:00+00:00', created: true,
+  });
+  const added = await addFile(new NextRequest(`https://delivery.example/api/packages/${packageId}/files`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer synthetic-token', 'Content-Type': 'application/pdf', 'X-File-Name': 'Receipt.pdf' },
+    body: Buffer.from('%PDF-1.4\n% synthetic\n%%EOF\n', 'latin1'),
+  }), { params: Promise.resolve({ id: packageId }) });
+  expect(added.status).toBe(201);
+  expect((await call(share, 'PUT', { showNumber: false }, '/share')).status).toBe(200);
+  expect(cleared.mock.calls).toEqual([[userId, packageId], [userId, packageId]]);
 });
 
 it('asks nothing of a parcel without a mark, and keeps the reader\'s write when clearing fails', async () => {

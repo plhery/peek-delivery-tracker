@@ -87,8 +87,9 @@ it underlines the matches in a name in yellow, and a match in the note or a file
 its few words on one line under the name. What a shop's email listed about an account's parcel
 (`emailNote`) shows read-only at the top of its note card under "From your email", with Keep in
 my note (the note and `remove_email_note` in one `PATCH`) and Remove; Settings › Add parcels by
-email switches it. No share, gift, widget, Live Activity, notification, Siri answer or menu bar
-item carries the note or what the email said.
+email switches it. Above it, a parcel an email added from a code no carrier has confirmed yet
+(`toVerify`) says so in one line until the mark goes. No share, gift, widget, Live Activity,
+notification, Siri answer or menu bar item carries the note or what the email said.
 
 Text or a link dropped on the deliveries or on + opens Add with it, as a paste or the Share
 extension does. A drop with neither a tracking number nor a shop's order number in it is refused.

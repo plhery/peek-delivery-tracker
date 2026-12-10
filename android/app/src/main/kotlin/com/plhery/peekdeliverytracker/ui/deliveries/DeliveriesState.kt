@@ -2163,8 +2163,14 @@ internal class DeliveriesState(
         val parcel = menuParcel(pageId) ?: return
         leaveOnPage(pageId) {
             source.permanentlyDelete(parcel)
+            countToVerifyActed(parcel)
             announce("app.deletedToast", parcel)
         }
+    }
+
+    /** A parcel whose page said no carrier has confirmed its code yet, archived, restored or deleted from that page. */
+    private fun countToVerifyActed(parcel: Parcel) {
+        if (source.showsToVerify(parcel)) source.action(TO_VERIFY_ACTED)
     }
 
     /**
@@ -2315,9 +2321,13 @@ internal class DeliveriesState(
             ParcelMenuItem.Rename -> rename(parcel, pageId)
             ParcelMenuItem.AddNote, ParcelMenuItem.EditNote -> openNote(parcel, pageId)
             ParcelMenuItem.CopyTrackingNumber -> parcel.trackingNumbers.firstOrNull()?.let { copyOnPage(pageId, it) }
-            ParcelMenuItem.Archive -> leaveOnPage(pageId) { saveArchive(parcel) }
+            ParcelMenuItem.Archive -> leaveOnPage(pageId) {
+                saveArchive(parcel)
+                countToVerifyActed(parcel)
+            }
             ParcelMenuItem.Restore -> leaveOnPage(pageId) {
                 source.restore(parcel)
+                countToVerifyActed(parcel)
                 announce("app.restoredAnnouncement", parcel)
             }
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId)

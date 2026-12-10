@@ -233,6 +233,7 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
     ...(row.note ? { note: row.note } : {}),
     ...(row.files?.length ? { files: row.files.map(toParcelFile) } : {}),
     ...(row.email_note ? { emailNote: toEmailNote(row.email_note) } : {}),
+    ...(row.to_verify ? { toVerify: true } : {}),
     newsAt: row.news_at ?? undefined,
     seenAt: row.seen_at ?? undefined,
     notificationsMuted: row.notifications_muted,

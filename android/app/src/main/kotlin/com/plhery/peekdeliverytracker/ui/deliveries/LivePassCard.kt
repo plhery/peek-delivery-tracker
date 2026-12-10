@@ -416,7 +416,9 @@ internal fun LivePassCard(
                 if (roundOver) {
                     Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
                 }
-                val date = localizer.parcelCompletionDate(parcel, now) ?: localizer.parcelDeliveryWindow(parcel, now)
+                // A day Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.
+                val date = localizer.parcelCompletionDate(parcel, now)
+                    ?: localizer.parcelDeliveryWindow(parcel, now)?.let { localizer.carrierEstimate(parcel, it) }
                 if (date != null) {
                     Text(date, color = ink, style = type.caption.sfLines())
                 } else if (!roundOver) {

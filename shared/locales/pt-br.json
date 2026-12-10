@@ -683,7 +683,6 @@
   "parcel.byDate": "até {{date}}",
   "parcel.byTomorrow": "até amanhã",
   "parcel.expectedDay": "prevista {{date}}",
-  "parcel.carrierSaysDay": "{{carrier}} diz {{date}}",
   "parcel.wasExpected": "Estava prevista para {{date}}",
   "parcel.sender": "De {{sender}}",
   "parcel.pickedUpAt": "Retirada em {{place}}",

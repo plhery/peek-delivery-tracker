@@ -683,7 +683,6 @@
   "parcel.byDate": "до {{date}}",
   "parcel.byTomorrow": "до завтра",
   "parcel.expectedDay": "очікується {{date}}",
-  "parcel.carrierSaysDay": "{{carrier}}: доставка {{date}}",
   "parcel.wasExpected": "Доставку очікували {{date}}",
   "parcel.sender": "Відправник: {{sender}}",
   "parcel.pickedUpAt": "Отримана: {{place}}",

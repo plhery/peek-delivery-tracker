@@ -7,9 +7,13 @@ import java.time.Instant
 
 // From ParcelLinkSheet.swift, the words of a shared parcel's card. The sheet is the app's.
 
-/** Where a shared parcel waits and when it is expected, or the day it arrived. It is a line of its own, so it starts with a capital. */
+/**
+ * Where a shared parcel waits and when it is expected, or the day it arrived. It is a line of its own, so it starts with a capital.
+ * While Peek doubts the carrier's day, it says whose estimate it is, as the parcel's page does ([Localizer.carrierEstimate]).
+ */
 fun Localizer.sharedParcelDetail(parcel: Parcel, now: Instant = AppClock.now()): String? {
-    val line = listOfNotNull(parcel.pickupPlace, parcelCompletionDate(parcel, now) ?: parcelExpectedDay(parcel, now))
+    val doubted = if (doubtedEstimateCarrier(parcel) == null) null else parcelDeliveryEstimate(parcel, now)?.let { carrierEstimate(parcel, it) }
+    val line = listOfNotNull(parcel.pickupPlace, parcelCompletionDate(parcel, now) ?: doubted ?: parcelExpectedDay(parcel, now))
         .joinToString(" · ")
     val first = line.characterPrefix(1)
     return (first.uppercase(language.locale) + line.substring(first.length)).nonEmpty

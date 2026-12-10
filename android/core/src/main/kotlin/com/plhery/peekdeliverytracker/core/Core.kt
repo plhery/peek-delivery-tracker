@@ -728,16 +728,34 @@ class Localizer(
     }
 
     /**
+     * The carrier's name while it has only the label: its day often doesn't hold, so Peek doubts it. A list's line and a
+     * widget leave that day out ([parcelExpectedDay]); a line about the parcel alone, its page or a shared card, names
+     * whose estimate it is ([carrierEstimate]). None once the parcel moves, nor for a carrier not known yet.
+     */
+    fun doubtedEstimateCarrier(parcel: Parcel): String? {
+        if (parcel.currentStage !in setOf(null, TrackingStage.Pending, TrackingStage.Registered)) return null
+        if (parcel.displayedCarrier == CarrierId.Unknown) return null
+        return CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName
+    }
+
+    /**
+     * A day as a line about the parcel alone gives it: while Peek doubts the carrier's, whose estimate it is ("Swiss Post
+     * estimate: tomorrow – Mon 14 Dec"); else the day as it is.
+     */
+    fun carrierEstimate(parcel: Parcel, date: String): String {
+        val carrier = doubtedEstimateCarrier(parcel) ?: return date
+        return text("detail.carrierEstimate", mapOf("carrier" to carrier, "date" to date))
+    }
+
+    /**
      * The estimate as a list's line or a widget gives it, which says it is expected: "expected today". A bare day would
-     * read as the day the parcel came, as a delivered one's does. While the carrier has only the label, the day is its
-     * word, as such a day often doesn't hold: "Planzer says today".
+     * read as the day the parcel came, as a delivered one's does. None while the carrier has only the label, whose day
+     * often doesn't hold ([doubtedEstimateCarrier]): the line gives the stage alone.
      */
     fun parcelExpectedDay(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        if (doubtedEstimateCarrier(parcel) != null) return null
         val date = parcelDeliveryEstimate(parcel, now) ?: return null
-        val labelOnly = parcel.currentStage in setOf(null, TrackingStage.Pending, TrackingStage.Registered)
-        if (!labelOnly || parcel.displayedCarrier == CarrierId.Unknown) return text("parcel.expectedDay", mapOf("date" to date))
-        val carrier = CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName
-        return text("parcel.carrierSaysDay", mapOf("carrier" to carrier, "date" to date))
+        return text("parcel.expectedDay", mapOf("date" to date))
     }
 
     /** The estimate the parcel's page gives, with a window of days whole. */

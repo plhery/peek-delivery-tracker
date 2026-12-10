@@ -140,14 +140,13 @@ class ParcelsWidgetTest {
         assertEquals(listOf(LIST_FOUR_BY_THREE, LIST_LARGE), listOf(LIST_SMALL, LIST_MEDIUM, LIST_TWO_BY_FOUR, LIST_FOUR_BY_THREE, LIST_LARGE).filter { layout(it).lineRows })
 
         // Two cells across leave a row's line too little room for its stage and its day. The day it is expected stays,
-        // saying so and opening the line, where it fits; else the stage. One not handed over yet keeps its stage: none
-        // shows a bare day, which reads as the day a parcel came. Its day is the carrier's word: "Label created · GLS says
-        // Mon 30 Nov".
+        // saying so and opening the line, where it fits; else the stage: none shows a bare day, which reads as the day a
+        // parcel came. One not handed over yet gives its stage alone, as its carrier's day often doesn't hold.
         fun row(label: String) = sample.parcels.single { it.label == label }
         assertEquals("Expected tomorrow", narrowLine(row("Vintage vinyl records"), sample))
         assertFalse(narrowLine(row("Ceramic pour-over set"), sample).contains("xpected"))
-        assertTrue(row("Terracotta plant pots").listLine.startsWith("Label created · GLS says "))
-        assertFalse(narrowLine(row("Terracotta plant pots"), sample).contains("says"))
+        assertEquals("Label created", row("Terracotta plant pots").listLine)
+        assertEquals("Label created", narrowLine(row("Terracotta plant pots"), sample))
     }
 
     /**

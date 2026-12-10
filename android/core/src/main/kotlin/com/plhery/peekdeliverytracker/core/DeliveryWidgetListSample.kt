@@ -66,7 +66,8 @@ object DeliveryWidgetListSample {
             val key = sample.stage?.localizationKey ?: "status.unannounced"
             val status = localizer.text(key)
             val arrived = sample.delivered?.let { now.minus(it) }
-            val estimate = sample.day?.let { offset ->
+            // As the store words it: a parcel the carrier has only the label of gives no day, as such a day often doesn't hold.
+            val estimate = sample.day?.takeIf { sample.stage !in labelOnly }?.let { offset ->
                 val day = today.plusDays(offset)
                 val hours = sample.hours
                 val words = if (hours == null) {
@@ -75,9 +76,7 @@ object DeliveryWidgetListSample {
                     fun at(time: LocalTime) = day.atTime(time).atZone(zone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
                     localizer.deliveryEstimate(at(hours.first), at(hours.second), now)
                 }
-                // As the store words it: the day of a parcel the carrier has only the label of is the carrier's word.
-                if (sample.stage in labelOnly) localizer.text("parcel.carrierSaysDay", mapOf("carrier" to sample.carrier, "date" to words))
-                else localizer.text("parcel.expectedDay", mapOf("date" to words))
+                localizer.text("parcel.expectedDay", mapOf("date" to words))
             }
             val number = index + 1
             DeliveryWidgetParcel(
@@ -93,8 +92,7 @@ object DeliveryWidgetListSample {
                 section = section(sample).rawValue,
                 nextUp = sample.stage == TrackingStage.ReadyForPickup,
                 carrierId = sample.carrierId,
-                dayAlone = (estimate != null && sample.stage !in labelOnly
-                    && section(sample) != ParcelSectionKind.Attention).takeIf { it },
+                dayAlone = (estimate != null && section(sample) != ParcelSectionKind.Attention).takeIf { it },
             )
         }
         return DeliveryWidgetSnapshot(now, localizer.language.rawValue, parcels)

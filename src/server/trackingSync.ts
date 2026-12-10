@@ -1980,8 +1980,10 @@ export function detectSyncAnomalies(
   if (events.some((event) => datedAfterCheck(event.occurred_at, 'UTC', now))) {
     anomalies.add('future_event_timestamp');
   }
-  // Cainiao never dates AliExpress's announcement, so the check that sees it is the only time it can have.
-  if (events.some((event) => (
+  // Cainiao never dates AliExpress's announcement, so the check that sees it is the only time it can have. An answer
+  // that is the carrier's status alone (`summary_only`: GLS Hungary's overview, Amazon's order page) has no scan to date
+  // a stage change by design: the adapter has nothing to fix there.
+  if (result.summary_only !== true && events.some((event) => (
     isRecord(event.raw_data)
     && event.raw_data.observed_without_provider_timestamp === true
     && !(sourceCarrierId === 'aliexpress' && event.stage === 'registered')

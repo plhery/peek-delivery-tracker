@@ -209,7 +209,7 @@ another stage.
 | --- | --- |
 | `invalid_event_timestamp` | A provider timestamp couldn't be parsed |
 | `future_event_timestamp` | An event is over 1 h in the future, usually a local clock read in the wrong zone |
-| `observed_without_timestamp` | A synthetic observation was needed to change stage, except for AliExpress's announcement (`registered`), which Cainiao never dates |
+| `observed_without_timestamp` | A synthetic observation was needed to change stage, except for AliExpress's announcement (`registered`), which Cainiao never dates, and an answer that is the carrier's status without scans by design (`summary_only`) |
 | `terminal_stage_regression` | A check of a delivered or returned parcel read another stage (`exception` and a return after the delivery excepted). It is flagged whether the parcel keeps its stage, as it usually does, or takes the answer's: when the answer disputes a provider's delivery or reads the delivery's or return's own scans again in another stage ([ROUTING.md](ROUTING.md)) |
 | `delivered_status_conflict` | The provider says delivered but the chosen stage doesn't |
 | `early_stage_regression` | A scan only announcing or accepting the parcel came after a later stage, which was kept. Only the check that brings the scan flags it, not later checks that repeat it or answers that only lack the later scans. A delivery partner starting its leg after the handover, or the parcel's own carrier after another carrier's scans (a universal provider's rows of no named carrier count as another's), is no step back unless its own scans had passed that stage before its newest announcement or acceptance ([ROUTING.md](ROUTING.md)) |

@@ -10062,6 +10062,14 @@ describe('tracking anomaly detection', () => {
     expect(sighted('colis-prive', 'registered')).toContain('observed_without_timestamp');
   });
 
+  it('expects no time for a stage an answer without scans gives by design', () => {
+    const now = new Date('2026-08-31T12:00:00Z');
+    const observed = [{ occurred_at: now.toISOString(), stage: 'in_transit', raw_data: { observed_without_provider_timestamp: true } }];
+    const detect = (result: CarrierResult) => detectSyncAnomalies({ current_stage: 'registered' }, result, observed, 'gls-hu', 'in_transit', now);
+    expect(detect({ status: 'in_transit', events: [], summary_only: true })).not.toContain('observed_without_timestamp');
+    expect(detect({ status: 'in_transit', events: [] })).toContain('observed_without_timestamp');
+  });
+
   it('flags a scan two hours ahead, the mark of a local clock read as UTC, but not minor skew', () => {
     const now = new Date('2026-06-10T07:00:00Z');
     const ahead = (occurred_at: string) => detectSyncAnomalies({ current_stage: 'in_transit' },

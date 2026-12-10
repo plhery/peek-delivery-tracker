@@ -15,6 +15,7 @@ import { stampOrigin } from '../components/ParcelStamp';
 import { TrackingJournal } from '../components/TrackingJournal';
 import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFailureMessage, useI18n, type MessageKey } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
+import { useRoundOverShown } from '../lib/roundOverShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
@@ -25,7 +26,7 @@ import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
-import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate } from '../lib/parcelStatus';
+import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, followedReturn, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
@@ -258,10 +259,14 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const placeholder = numberToCheck(parcel.syncError);
   const number = parcel.trackingNumber ? formatTrackingNumber(parcel.trackingNumber, parcel.carrier)
     : numberHint ? maskedNumber(numberHint) : null;
-  const headline = wrapped ? t('share.gift.headline') : opened ? t('share.gift.here') : parcelHeadline(parcel, t);
+  const headline = wrapped ? t('share.gift.headline') : opened ? t('share.gift.here') : parcelHeadline(parcel, t, languageTag, now);
   // The page gives a window of days whole, where cards and previews give the day it ends. An estimate whose day passed in
   // the last week still says when the parcel was due, muted, on the page alone.
-  const passedDay = present ? null : parcelPassedEstimate(parcel, now);
+  // A delivery round that is over names its day in the headline, and the flag says no delivery was recorded: that is
+  // enough without the estimate it passed.
+  const roundOver = !present && parcelRoundOver(parcel, now);
+  useRoundOverShown(parcel.id, roundOver);
+  const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
   const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
     ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
   const offline = useOffline() || trouble?.kind === 'offline';

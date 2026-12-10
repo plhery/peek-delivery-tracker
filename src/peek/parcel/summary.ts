@@ -65,9 +65,9 @@ function estimateLine(parcel: ParcelWithEvents, estimate: string, wording: Wordi
   return open || nearby ? capitalized(text, languageTag) : t('detail.expected', { date: text });
 }
 
-/** The headline: the parcel's status. */
-export function parcelHeadline(parcel: ParcelWithEvents, t: Translate): string {
-  return parcelStatusLabel(parcel, t);
+/** The headline: the parcel's status, with the day of a delivery round that is over and recorded no delivery. */
+export function parcelHeadline(parcel: ParcelWithEvents, t: Translate, languageTag?: string, now = Date.now()): string {
+  return parcelStatusLabel(parcel, t, undefined, languageTag, now);
 }
 
 /**
@@ -209,7 +209,7 @@ export function parcelTabTitle({ parcel, name, checking, unseen = 0 }: {
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const when = current ? scanDate(current) : null;
   const deliveredToday = parcelStage(parcel) === 'delivered' && when?.timed && sameDay(when.date, new Date(now));
-  const status = deliveredToday ? t('link.title.delivered', { time: localizedClockTime(when.date, languageTag, use24HourTime) }) : parcelHeadline(parcel, t);
+  const status = deliveredToday ? t('link.title.delivered', { time: localizedClockTime(when.date, languageTag, use24HourTime) }) : parcelHeadline(parcel, t, languageTag, now);
   const estimate = shortEstimate(parcel, wording);
   const title = [name, status, estimate ?? app].filter(Boolean).join(' · ');
   return unseen > 0 ? `(${unseen}) ${title}` : title;
@@ -217,7 +217,7 @@ export function parcelTabTitle({ parcel, name, checking, unseen = 0 }: {
 
 /** The link preview's two lines: "Out for delivery · DHL" and "Today, 13:00–17:00. Follow it on Peek." */
 export function parcelPreviewText(parcel: ParcelWithEvents, carrierName: string, wording: Wording): { title: string; description: string; headline: string; detail: string | null } {
-  const headline = parcelHeadline(parcel, wording.t);
+  const headline = parcelHeadline(parcel, wording.t, wording.languageTag, wording.now);
   const detail = parcelDetail(parcel, wording, false);
   const follow = wording.t('link.preview.follow');
   return {

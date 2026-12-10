@@ -67,6 +67,10 @@ are virtual names, never real URLs.
   with what the session did next. Add's note that it doesn't recognize an ID of letters alone counts
   `add-unrecognized-shown` once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added,
   on the web and in both apps.
+  A parcel out for delivery on a round that is over ("Out for delivery yesterday", "No delivery
+  recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
+  shows it, on the web. The usage dashboard's "Out for delivery on a past day" table counts, per
+  platform, what the session did next: the carrier's link or help page, "never came", archive.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.

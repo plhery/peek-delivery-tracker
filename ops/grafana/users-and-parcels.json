@@ -6153,6 +6153,141 @@
           "show": false
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 89,
+      "title": "Delivery rounds with no delivery recorded",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 289,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 90,
+      "title": "Out for delivery on a past day: shown and what readers did next, per week",
+      "description": "A parcel whose newest scan is out for delivery on a round that is over with no scan since: its card and its page say \"Out for delivery on Fri 4 Dec\" (or \"yesterday\") and \"No delivery recorded yet\". Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and of those sessions, the share that went on, after it showed, to the carrier (its help link or its website), told Peek the parcel never came, or archived a parcel. The apps count it from their release after this panel. From Umami's parcel-round-over-shown, parcel-carrier-help, parcel-carrier-link, parcel-feedback-not-received and parcel-archive events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 290,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-round-over-shown', 'parcel-carrier-help', 'parcel-carrier-link', 'parcel-feedback-not-received', 'parcel-archive')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'parcel-round-over-shown'\n  group by platform, session_id\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels,\n    bool_or(e.event_name in ('parcel-carrier-help', 'parcel-carrier-link')) as carrier,\n    bool_or(e.event_name = 'parcel-feedback-not-received') as not_received,\n    bool_or(e.event_name = 'parcel-archive') as archived\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name <> 'parcel-round-over-shown' and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where carrier) / count(*), 1) as \"Then the carrier\",\n  round(100.0 * count(*) filter (where not_received) / count(*), 1) as \"Then never came\",\n  round(100.0 * count(*) filter (where archived) / count(*), 1) as \"Then archived\",\n  round(100.0 * count(*) filter (where carrier or not_received or archived) / count(*), 1) as \"Any of these\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then the carrier"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then never came"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then archived"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Any of these"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

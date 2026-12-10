@@ -22,7 +22,8 @@ import { ON_THE_WAY, useDeliveredHold } from '../../lib/deliveredHold';
 import type { CardList } from '../../lib/deliveredMove';
 import { carrierInfo, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
 import { useMarkNewUpdates } from '../../lib/newUpdate';
-import { labelDayCarrier, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { labelDayCarrier, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { noteSearchText } from '../../lib/parcelNote';
 import { parcelMatchesSearch } from '../../lib/parcelView';
@@ -108,6 +109,7 @@ const DOOR_CARDS: CardList = { card: '[data-parcel-link]', id: 'data-parcel-link
 function DeviceParcel({ recent, arrived = false, archived = false }: { recent: RecentParcel; arrived?: boolean; archived?: boolean }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const { parcel } = recent.snapshot;
+  useRoundOverShown(parcel.id, parcelRoundOver(parcel));
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
@@ -125,7 +127,7 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
       : when && <span className="door-parcel__when">{when}</span>}</span>
     <strong><CardName recent={recent} title={title} /></strong>
     <CardNoteMatch recent={recent} />
-    <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>
+    <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale, languageTag)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>
   </a>;
 }
 
@@ -148,6 +150,7 @@ const LEAD_FLOOR = 150;
 function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived?: boolean }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const now = useNow();
+  useRoundOverShown(recent.snapshot.parcel.id, parcelRoundOver(recent.snapshot.parcel, now));
   const beside = useMedia(BESIDE);
   const [time] = useState(() => new Date());
   const { parcel } = recent.snapshot;
@@ -177,7 +180,7 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
     </span>
     <span className="door-nextup__text">
       <span className="door-nextup__name"><CardName recent={recent} title={title} /></span>
-      <strong>{news.dot}{parcelHeadline(parcel, t)}</strong>
+      <strong>{news.dot}{parcelHeadline(parcel, t, languageTag, now)}</strong>
       {detail && <span className="door-nextup__detail">{detail}</span>}
       {peekAiWords && <PeekAiPhrase words={peekAiWords} className="door-nextup__ai" />}
     </span>

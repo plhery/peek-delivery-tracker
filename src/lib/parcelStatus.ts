@@ -1,5 +1,5 @@
 import { localizedCalendarDate, scanDate } from './format';
-import { estimateDay, localizedDeliveryDate, numberToCheck, type MessageKey, type Translate } from './messages';
+import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents } from '../types';
 import { currentEvent, stageMeta } from './stages';
 import { activeTrackingCarrierId, carrierInfo, displayedCarrierId, tracksAutomatically } from './carriers';
@@ -126,6 +126,8 @@ const ATTENTION_LABELS: Record<ParcelAttention, MessageKey> = {
  */
 export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string {
   const current = flag === 'stalled' ? currentEvent(parcel.events, parcel.returnHeld) : null;
+  // A round that is over names its day in the status line: the flag says only what is missing.
+  if (current?.stage === 'out_for_delivery') return t('attention.noDeliveryYet');
   const latest = current ? scanDate(current) : null;
   if (!latest) return t(ATTENTION_LABELS[flag]);
   return t('attention.stalledSince', { date: localizedCalendarDate(latest.date, languageTag, now) });
@@ -221,11 +223,29 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
 }
 
 /**
- * The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that carrier's
- * first scan.
+ * The day of a parcel's out-for-delivery scan once that round is over on the parcel's clock (`deliveryRoundEndsAt`)
+ * with no scan since, as the list's stalled flag reads it; none while the round lasts.
  */
-export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale?: string): string {
+export function roundOverDay(parcel: ParcelWithEvents, now = Date.now()): Date | null {
+  const current = currentEvent(parcel.events, parcel.returnHeld);
+  if (current?.stage !== 'out_for_delivery') return null;
+  const ends = Date.parse(parcel.deliveryRoundEndsAt ?? '');
+  return Number.isFinite(ends) && now >= ends ? scanDate(current)?.date ?? null : null;
+}
+
+/** Whether the status line names the day of a delivery round that is over (`roundOverDay`): "Out for delivery on Fri 4 Dec". */
+export function parcelRoundOver(parcel: ParcelWithEvents, now = Date.now()): boolean {
+  return parcelDisplayStatusKey(parcel) === 'stage.out_for_delivery' && roundOverDay(parcel, now) !== null;
+}
+
+/**
+ * The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that carrier's
+ * first scan, and the day of a delivery round that is over with no scan since, given the reader's language.
+ */
+export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale?: string, languageTag?: string, now = Date.now()): string {
   const key = parcelDisplayStatusKey(parcel);
+  const roundDay = key === 'stage.out_for_delivery' && languageTag ? roundOverDay(parcel, now) : null;
+  if (roundDay) return t('status.outForDeliveryOn', { when: localizedDatePhrase(localizedDeliveryDate(roundDay, t, languageTag!, now), t) });
   const named = key === 'status.waitingFor' ? awaitedCarrier(parcel) : key === 'status.likelyCarrier' ? likelyCarrier(parcel)?.carrier : null;
   return named ? t(key, { carrier: carrierInfo(named, locale).name }) : t(key);
 }

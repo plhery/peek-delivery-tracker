@@ -35,7 +35,7 @@ export function SharePreview({ parcel, name, showNumber, gift, early }: {
   // Handed from one carrier to another, or about to be, it carries both marks, as the page does.
   const deliveringId = known ? deliveringCarrierId(parcel) : null;
   const delivery = deliveringId ? carrierInfo(deliveringId, locale) : null;
-  const headline = wrapped ? t('share.gift.headline') : gift ? t('share.gift.here') : parcelHeadline(parcel, t);
+  const headline = wrapped ? t('share.gift.headline') : gift ? t('share.gift.here') : parcelHeadline(parcel, t, languageTag);
   const detail = wrapped ? giftArrival(parcel, wording) : (gift ? giftDelivered(parcel, wording) : null) ?? parcelDetail(parcel, wording);
   const number = showNumber ? formatTrackingNumber(parcel.trackingNumber, parcel.carrier) : maskedNumber(numberEnds(parcel.trackingNumber));
 

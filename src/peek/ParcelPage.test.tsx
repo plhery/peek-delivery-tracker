@@ -614,9 +614,9 @@ describe('ParcelPage stages and troubles', () => {
     cleanup();
 
     await shown(view(out, { deliveryRoundEndsAt: ago(1) }));
-    const day = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' }).formatToParts(new Date(ago(30)));
-    const part = (type: string) => day.find((entry) => entry.type === type)!.value;
-    expect(within(card()).getByText(`No tracking update since ${part('weekday')} ${part('day')} ${part('month')}`)).toBeVisible();
+    // Its flag says no delivery was recorded, not since when nothing came: the van left that day.
+    expect(within(card()).getByText('No delivery recorded yet')).toBeVisible();
+    expect(within(card()).queryByText(/^No tracking update since /)).toBeNull();
     // No in-transit reasons for a parcel already on the van: only the way to its carrier's support.
     const note = screen.getByRole('note');
     expect(note.querySelector('p')).toBeNull();
@@ -625,7 +625,7 @@ describe('ParcelPage stages and troubles', () => {
 
     // YunExpress has no help page: the line under the status stays, with no note.
     await shown(view(out, { carrier: 'yunexpress', trackingNumber: 'YT0000000000000001', deliveryRoundEndsAt: ago(1) }));
-    expect(within(card()).getByText(/^No tracking update since /)).toBeVisible();
+    expect(within(card()).getByText('No delivery recorded yet')).toBeVisible();
     expect(screen.queryByRole('note')).toBeNull();
   });
 

@@ -5,7 +5,8 @@ import { PeekAiPhrase, useParcelPeekAi } from '../../components/PeekAi';
 import { localizedExpectedDay, useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
-import { labelDayCarrier, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { labelDayCarrier, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { useRoundOverShown } from '../../lib/roundOverShown';
 import { peekAiCardWords } from '../../lib/peekAi';
 import { maskedNumber } from '../links';
 import { shortNumber } from '../lookup/DeviceParcels';
@@ -19,6 +20,7 @@ const LISTED = 3;
 function OtherParcel({ recent }: { recent: RecentParcel }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const { parcel, numberHint } = recent.snapshot;
+  useRoundOverShown(parcel.id, parcelRoundOver(parcel));
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
@@ -39,7 +41,7 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
     <CarrierTruck carrier={carrier} />
     <span>
       <strong>{recent.name ?? number}</strong>
-      <small>{[parcelStatusLabel(parcel, t, locale), stale ? t('link.frozen.label') : when].filter(Boolean).join(' · ')}
+      <small>{[parcelStatusLabel(parcel, t, locale, languageTag), stale ? t('link.frozen.label') : when].filter(Boolean).join(' · ')}
         {peekAiWords && <>{' · '}<PeekAiPhrase words={peekAiWords} /></>}</small>
     </span>
     <Icon name="chevron" />

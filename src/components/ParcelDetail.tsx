@@ -6,6 +6,7 @@ import { EstimatesNote } from './EstimatesNote';
 import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { SameParcelNotice } from './SameParcelNotice';
 import { trackAction } from '../lib/analytics';
+import { useRoundOverShown } from '../lib/roundOverShown';
 import { userErrorMessage } from '../lib/userMessages';
 import { Fragment, useEffect, useMemo, useState, useRef, type FormEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
@@ -49,6 +50,7 @@ import {
   parcelPassedEstimate,
   parcelDisplayStatus,
   parcelStatusLabel,
+  parcelRoundOver,
   shownCarrier,
   likelyCarrier,
   parcelHasCarrierUpdate,
@@ -251,11 +253,14 @@ export function ParcelDetail({
   // A carrier that could not be reached for a parcel with no scans yet: Peek keeps trying.
   const awaited = awaitedCarrier(parcel);
   const status = parcelDisplayStatus(parcel);
-  const statusLabel = parcelStatusLabel(parcel, t, locale);
+  const statusLabel = parcelStatusLabel(parcel, t, locale, languageTag);
+  const roundOver = parcelRoundOver(parcel);
+  useRoundOverShown(parcel.id, roundOver);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   const estimate = parcelDeliveryEstimate(parcel);
   // An estimate whose day passed in the last week still says when the parcel was due, muted, on this page alone.
-  const passedDay = completionDate ? null : parcelPassedEstimate(parcel);
+  // Not beside a delivery round that is over, which says the day and that no delivery was recorded.
+  const passedDay = completionDate || roundOver ? null : parcelPassedEstimate(parcel);
   // Each date in full on hovering it, on a desktop.
   const dateTitle = useDateTitle();
   const estimatedDays = estimate ? estimateDays(parcel.expectedDeliveryFrom, estimate) : null;
@@ -779,6 +784,7 @@ export function ParcelDetail({
           </p>
         )}
         <p className="detail__state">{statusLabel}</p>
+        {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
         {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}

@@ -245,3 +245,20 @@ describe('the tab’s title and the link preview', () => {
     expect(JSON.stringify(giftPreviewText(gift, german))).not.toMatch(/1234567899|private name|Example Shop|DHL/);
   });
 });
+
+describe('a delivery round that is over, in the tab and the link preview', () => {
+  // Out for delivery yesterday morning; that round ended at midnight.
+  const roundOver = () => parcel([['in_transit', at(1, 6)], ['out_for_delivery', at(1, 8, 30)]], { deliveryRoundEndsAt: at(2, 0) });
+
+  it('names the round\'s day, so a shared link does not still say out for delivery days later', () => {
+    expect(parcelTabTitle({ parcel: roundOver() }, wording)).toBe('Out for delivery yesterday · Peek');
+    expect(parcelPreviewText(roundOver(), 'Swiss Post', wording).title).toBe('Out for delivery yesterday · Swiss Post');
+    expect(parcelPreviewText(roundOver(), 'Swiss Post', { ...wording, now: new Date(2026, 9, 6, 12).getTime() }).headline).toMatch(/^Out for delivery on Thu 1 Oct/);
+    expect(parcelPreviewText(roundOver(), 'Swiss Post', german).headline).toBe('In Zustellung gestern');
+  });
+
+  it('says out for delivery while the round lasts', () => {
+    const today = parcel([['out_for_delivery', at(2, 8, 30)]], { deliveryRoundEndsAt: at(3, 0) });
+    expect(parcelTabTitle({ parcel: today }, wording)).toBe('Out for delivery · Peek');
+  });
+});

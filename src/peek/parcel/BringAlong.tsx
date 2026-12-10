@@ -31,7 +31,7 @@ function Row({ recent, checked, onChange }: { recent: RecentParcel; checked: boo
     <CarrierTruck carrier={carrier} />
     <span>
       <strong>{recent.name ?? (parcel.trackingNumber ? shortNumber(formatTrackingNumber(parcel.trackingNumber, parcel.carrier)) : carrier.name)}</strong>
-      <small>{[parcelHeadline(parcel, t), detail].filter(Boolean).join(' · ')}</small>
+      <small>{[parcelHeadline(parcel, t, languageTag), detail].filter(Boolean).join(' · ')}</small>
     </span>
   </label>;
 }

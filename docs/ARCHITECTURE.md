@@ -226,7 +226,8 @@ Key server modules:
     country), else on the clock of the carrier delivering it (the server serves that
     day's end as `delivery_round_ends_at`, `src/server/deliveryRound.ts`; three days later for a China Post round,
     whose relay leaves out the destination post's attempts, while the apps' widgets and Live Activities stop treating
-    it as out for delivery at the day's own end, `delivery_round_over_at`), is flagged with the day of its latest scan, links
+    it as out for delivery at the day's own end, `delivery_round_over_at`), is flagged with the day of its latest scan ("No tracking update since Mon 12 Oct"),
+    or, still out for delivery, as "No delivery recorded yet", links
     the help page of the carrier that has it, else of the one it is filed under (the catalog's
     `helpUrl`; no link when neither has one), and says so when that carrier's tracking leaves
     out the destination country (`hidesDestinationLeg`). After three weeks the note says to ask
@@ -235,7 +236,10 @@ Key server modules:
     label alone gets no such note: the card says the sender still has the parcel, or nothing when
     its carrier wrote the rest of its timeline ahead. An account's parcel and the iPhone and
     Android apps show the same, and their parcel page's ••• menu leads to the same help page
-    ("Contact … support") whenever there is one.
+    ("Contact … support") whenever there is one. From that same moment the web's status names the round's day
+    ("Out for delivery yesterday", "Out for delivery on Fri 4 Dec"), in its previews and tab titles too, and the
+    parcel's page says "No delivery recorded yet" in place of when the parcel was expected; the apps still say "Out
+    for delivery".
   - Opening a lookup's link queues a check once its cadence has come round, and the answer
     says so (`checkQueued`): the page reads again after 2 s, then more slowly up to 10 s, for a
     minute at most, so the check's result shows as it lands rather than 30 s later. The iPhone

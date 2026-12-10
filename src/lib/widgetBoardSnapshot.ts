@@ -74,6 +74,8 @@ function changeMoments(parcels: ParcelWithEvents[], now: number): number[] {
   ));
   const ends = parcels.flatMap((parcel) => [
     Date.parse(parcel.deliveryRoundOverAt ?? parcel.deliveryRoundEndsAt ?? ''),
+    // when a round that recorded no delivery starts naming its day
+    Date.parse(parcel.deliveryRoundEndsAt ?? ''),
     (parcelCompletionScan(parcel)?.date.getTime() ?? Number.NaN) + DELIVERED_STAYS,
   ]).filter((end) => Number.isFinite(end) && end > now && end < midnights[midnights.length - 1]);
   return [now, ...new Set([...midnights, ...ends])].sort((first, second) => first - second);
@@ -142,7 +144,7 @@ function shownParcel(parcel: ParcelWithEvents, section: SectionKind, wording: Wi
     id: parcel.id,
     carrier: carrierInfo(carrier.id, locale),
     name: parcel.label?.trim() || (carrier.id === 'unknown' ? t('common.parcel') : carrier.name),
-    status: [parcelStatusLabel(parcel, t, locale), pickupPlace].filter(Boolean).join(' · '),
+    status: [parcelStatusLabel(parcel, t, locale, languageTag, at), pickupPlace].filter(Boolean).join(' · '),
     day: expectedDay || completion || '',
     ai: ai ? t('peekAi.says', { words: peekAiCardWords(ai, expected ? estimate : null, { t, languageTag, use24HourTime, now: at }) }) : '',
     tone: section === 'attention' ? 'Warning' : 'Default',

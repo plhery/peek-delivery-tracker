@@ -5,7 +5,8 @@ import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n
 import { estimateDays, numberToCheck } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { awaitedCarrier, labelDayCarrier, localizedParcelCompletionDate, parcelCompletionScan, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel, shownCarrier } from '../lib/parcelStatus';
+import { awaitedCarrier, labelDayCarrier, localizedParcelCompletionDate, parcelCompletionScan, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier } from '../lib/parcelStatus';
+import { useRoundOverShown } from '../lib/roundOverShown';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent, isDelivered } from '../lib/stages';
 import { userErrorMessage } from '../lib/userMessages';
@@ -50,7 +51,8 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const labelCarrier = labelDayCarrier(parcel, locale);
   const expectedDay = expectedDelivery && (labelCarrier ? t('parcel.carrierSaysDay', { carrier: labelCarrier, date: expectedDelivery })
     : t('parcel.expectedDay', { date: expectedDelivery }));
-  const statusLabel = parcelStatusLabel(parcel, t, locale);
+  const statusLabel = parcelStatusLabel(parcel, t, locale, languageTag);
+  useRoundOverShown(parcel.id, parcelRoundOver(parcel));
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   // The date in full on hovering it, on a desktop.
   const dateTitle = useDateTitle();

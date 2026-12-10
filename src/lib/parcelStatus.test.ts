@@ -1,7 +1,8 @@
 import en from '../../shared/locales/en.json';
+import frMessages from '../../shared/locales/fr.json';
 import { describe, expect, it } from 'vitest';
 import type { ParcelWithEvents, SyncStatus } from '../types';
-import { parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelStatusLabel, shownCarrier } from './parcelStatus';
+import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelRoundOver, parcelStatusLabel, roundOverDay, shownCarrier } from './parcelStatus';
 import { carrierInfo } from './carriers';
 import { parcelAttention } from './parcelPriority';
 import { translateMessage } from './messages';
@@ -249,5 +250,49 @@ describe('relative completion dates', () => {
 
   it('does not show completion dates for active parcels', () => {
     expect(localizedParcelCompletionDate(parcel('ok', 'in_transit'), 'en-CH', (key) => en[key])).toBeNull();
+  });
+});
+
+describe('a delivery round that is over', () => {
+  const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
+  const fr = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('fr', key, values, frMessages);
+  // Out for delivery on Fri 4 Dec at 08:42 in Zürich; the round ends at that day's midnight there.
+  function onRound(): ParcelWithEvents {
+    return {
+      ...parcel('ok'),
+      deliveryRoundEndsAt: '2026-12-04T23:00:00Z',
+      events: [{ id: 'event-ofd', parcelId: 'package-1', stage: 'out_for_delivery', description: 'Out for delivery', occurredAt: '2026-12-04T07:42:00Z' }],
+    };
+  }
+  const during = Date.parse('2026-12-04T15:00:00Z');
+  const nextMorning = Date.parse('2026-12-05T08:00:00Z');
+  const later = Date.parse('2026-12-09T08:00:00Z');
+
+  it('names the round\'s day once it is over, with the stalled flag, and says nothing new while it lasts', () => {
+    expect(roundOverDay(onRound(), during)).toBeNull();
+    expect(parcelRoundOver(onRound(), during)).toBe(false);
+    expect(parcelStatusLabel(onRound(), t, 'en', 'en-GB', during)).toBe('Out for delivery');
+    expect(parcelAttention(onRound(), during)).toBeNull();
+
+    expect(parcelRoundOver(onRound(), nextMorning)).toBe(true);
+    expect(parcelStatusLabel(onRound(), t, 'en', 'en-GB', nextMorning)).toBe('Out for delivery yesterday');
+    expect(parcelStatusLabel(onRound(), t, 'en', 'en-GB', later)).toBe('Out for delivery on Fri 4 Dec');
+    expect(parcelStatusLabel(onRound(), fr, 'fr', 'fr-FR', later)).toMatch(/^Parti en livraison le ven\.? 4 déc/);
+    expect(parcelAttention(onRound(), later)).toBe('stalled');
+    expect(attentionLabel('stalled', onRound(), t, 'en-GB', later)).toBe('No delivery recorded yet');
+  });
+
+  it('keeps the bare status where no language is given, and for a scan after the round', () => {
+    expect(parcelStatusLabel(onRound(), t, 'en', undefined, later)).toBe('Out for delivery');
+    const delivered = onRound();
+    delivered.events = [...delivered.events, { id: 'event-done', parcelId: 'package-1', stage: 'delivered', description: 'Delivered', occurredAt: '2026-12-05T09:00:00Z' }];
+    expect(roundOverDay(delivered, later)).toBeNull();
+    expect(parcelStatusLabel(delivered, t, 'en', 'en-GB', later)).toBe('Delivered');
+  });
+
+  it('waits without the round\'s end from the server', () => {
+    const unknown = { ...onRound(), deliveryRoundEndsAt: undefined };
+    expect(roundOverDay(unknown, later)).toBeNull();
+    expect(parcelStatusLabel(unknown, t, 'en', 'en-GB', later)).toBe('Out for delivery');
   });
 });

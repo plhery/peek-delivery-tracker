@@ -215,7 +215,8 @@ export interface RoutingState extends JsonObject {
   partial_checked_at?: string;
   /**
    * The providers' last rounds beside the filed carrier's label alone or its partial answer: how many in a row
-   * added no scan (labelSpacing, partialSpacing), and the most scans the carrier and a provider held at the last one.
+   * added no scan (labelSpacing, partialSpacing), the most scans the carrier and a provider held at the last one,
+   * the carrier's partial answer they stood beside (`partialMark`), and the provider whose history the last one served.
    */
   label_rounds?: LabelRounds;
   /** The China Post preview whose fuller provider history was last fetched. The digest binds the lookup inputs and scraper rules too. */
@@ -470,7 +471,7 @@ const QUIET_AFTER = DAY;
  */
 const UNANSWERED_PROVIDER_WAITS = [45 * 60_000, 4 * HOUR, 12 * HOUR, DAY];
 const LABEL_SPACING = 6 * HOUR;
-interface LabelRounds { empty: number; carrier: number; providers: number }
+interface LabelRounds { empty: number; carrier: number; providers: number; answer?: string; served?: string }
 const scanCount = (result: CarrierResult): number => result.events?.length ?? 0;
 /**
  * How long the providers wait after their last round beside the carrier's label alone: LABEL_SPACING,
@@ -482,18 +483,34 @@ function labelSpacing(rounds: LabelRounds | undefined, carrierScans: number): nu
   return rounds.empty === 1 ? 12 * HOUR : DAY;
 }
 /**
- * How long the providers wait after their last round beside the carrier's partial answer that held no fuller
- * history: UNIVERSAL_SPACING_MS, an hour after a round that filled nothing and 6 h after a second. A scan the
- * carrier adds since brings UNIVERSAL_SPACING_MS back, as does its answer in another stage than the parcel's.
+ * How long the providers wait after their last round beside the carrier's partial answer, or beside its label once
+ * a provider's progress served the parcel: UNIVERSAL_SPACING_MS, an hour after a round that brought nothing new and
+ * 6 h after a second, whether the round served the parcel a provider's history or found none fuller. A scan the carrier
+ * adds since brings UNIVERSAL_SPACING_MS back, as does news in its partial answer (`partialNews`).
  */
 function partialSpacing(rounds: LabelRounds | undefined, carrierScans: number): number {
   if (!rounds || rounds.empty === 0 || carrierScans > rounds.carrier) return UNIVERSAL_SPACING_MS;
   return rounds.empty === 1 ? HOUR : 6 * HOUR;
 }
-/** The round just made, which no provider's progress served: `providers` is the most scans one held beside the label. */
-function labelRound(last: LabelRounds | undefined, carrier: number, providers: number): LabelRounds {
-  const added = carrier > (last?.carrier ?? carrier) || providers > (last?.providers ?? carrier);
-  return { empty: added ? 0 : Math.min(2, (last?.empty ?? 0) + 1), carrier, providers };
+/** The carrier's partial answer as the providers' rounds compare it: its stage and when it was updated. */
+const partialMark = (result: CarrierResult): string => `${resultStage(result) ?? ''}@${result.last_update ?? ''}`;
+/**
+ * Whether the carrier's partial answer says something the providers' last round did not stand beside: another stage or
+ * a later update. Before a round noted the answer, its stage other than the parcel's. A provider's history that serves
+ * the parcel can leave it in another stage than the carrier's summary for as long as neither changes, which is no news.
+ */
+function partialNews(rounds: LabelRounds | undefined, result: CarrierResult, parcelStage: unknown): boolean {
+  return rounds?.answer !== undefined ? rounds.answer !== partialMark(result) : resultStage(result) !== parcelStage;
+}
+/**
+ * The round just made: `providers` is the most scans one held beside the carrier's answer, the history that served the
+ * parcel's included, `answer` the carrier's partial answer (`partialMark`) and `served` the provider that served it.
+ */
+function labelRound(last: LabelRounds | undefined, carrier: number, providers: number, answer?: string, served?: string): LabelRounds {
+  const added = carrier > (last?.carrier ?? carrier) || providers > (last?.providers ?? carrier)
+    || (answer !== undefined && last?.answer !== undefined && answer !== last.answer);
+  return { empty: added ? 0 : Math.min(2, (last?.empty ?? 0) + 1), carrier, providers,
+    ...(answer !== undefined ? { answer } : {}), ...(served ? { served } : {}) };
 }
 /** When an answer first listed the parcel: its earliest dated scan or update, else when the parcel was added. 0 when nothing dates it. */
 function listedSince(value: RoutedResult, addedAt: unknown): number {
@@ -1762,12 +1779,26 @@ export class TrackingRouter {
       const label = filed && filed.sourceCarrierId === declared && !filed.earlierResult && !hasRoutingProgress(filed.result)
         && since > 0 && now().getTime() - since >= LABEL_WAIT && !heldBackBy()[declared]?.length;
       // Providers are asked for the rest at their own cadence, and on the next check after one held it.
+      const rounds = state.label_rounds;
+      // The last round served the parcel a provider's history: it stands while the parcel shows it (or the carrier's
+      // newer summary). Once the parcel shows another source's, the providers are asked at once.
+      const served = rounds?.served !== undefined && sources.includes(rounds.served as UniversalSource)
+        && (typeof metadata.tracking_provider !== 'string' || metadata.tracking_provider === rounds.served);
+      const waited = rounds?.served !== undefined && !served ? Infinity : sinceChecked;
       if (filed && isPartialAnswer(filed.result)) {
-        const spacing = resultStage(filed.result) === parcel.current_stage
-          ? partialSpacing(state.label_rounds, scanCount(filed.result)) : UNIVERSAL_SPACING_MS;
-        if (sinceChecked >= spacing) partialDirect = { value: filed, carrier: primary };
-      } else if (filed && label && sinceChecked >= labelSpacing(state.label_rounds, scanCount(filed.result))) {
+        const spacing = partialNews(rounds, filed.result, parcel.current_stage)
+          ? UNIVERSAL_SPACING_MS : partialSpacing(rounds, scanCount(filed.result));
+        // A manual refresh asks for the rest at once beside a provider's history, as the holds below.
+        if (waited >= spacing || (served && !scheduled)) partialDirect = { value: filed, carrier: primary };
+      } else if (filed && label && (waited >= (served ? partialSpacing : labelSpacing)(rounds, scanCount(filed.result))
+        || (served && !scheduled))) {
         partialDirect = { value: filed, carrier: primary, label: true };
+      }
+      // Until the providers' turn, a scheduled check keeps the history they served beside the carrier's same answer.
+      if (value && !partialDirect && filed && served && scheduled && !changed && universalNumber === number
+        && (isPartialAnswer(filed.result) || label)) {
+        state.direct_retry_at = undefined;
+        return persistResult({ ...filed, preserveHistory: true }, primary);
       }
       if (value && !partialDirect) return persistResult(value, primary);
     }
@@ -2679,8 +2710,17 @@ export class TrackingRouter {
       const summary = localDirectFallback?.value.result.summary_only === true && opensBrowser(localDirectFallback.carrier);
       if (partialDirect || summary || (copied && !again) || unmoved) state.direct_retry_at = undefined;
       else if (localDirectFallback || !state.direct_retry_at) state.direct_retry_at = iso(now().getTime() + 6 * HOUR);
-      delete state.partial_checked_at;
-      delete state.label_rounds;
+      // A history served beside the carrier's partial answer or label is a round too: one that brings nothing new, the
+      // carrier's answer and the providers' history as they were, makes the next wait (partialSpacing), while the
+      // parcel keeps that history.
+      if (partialDirect && !withoutProgress && universalNumber === number) {
+        state.partial_checked_at = now().toISOString();
+        state.label_rounds = labelRound(state.label_rounds, scanCount(partialDirect.value.result), fullest,
+          partialDirect.label ? undefined : partialMark(partialDirect.value.result), chosen);
+      } else {
+        delete state.partial_checked_at;
+        delete state.label_rounds;
+      }
       state.last_probe_at ??= now().toISOString();
       state.discovery_cursor = 0;
       // The carrier answered too: only its clock, a partial answer or its label alone sent the result elsewhere, so links stay with it.
@@ -2747,7 +2787,8 @@ export class TrackingRouter {
         state.partial_checked_at = iso(Math.min(now().getTime(), missed - labelSpacing(state.label_rounds, scanCount(partialDirect.value.result))));
       } else {
         state.partial_checked_at = now().toISOString();
-        state.label_rounds = labelRound(state.label_rounds, scanCount(partialDirect.value.result), fullest);
+        state.label_rounds = labelRound(state.label_rounds, scanCount(partialDirect.value.result), fullest,
+          partialDirect.label ? undefined : partialMark(partialDirect.value.result));
       }
       return persistResult(partialDirect.value, partialDirect.carrier);
     }

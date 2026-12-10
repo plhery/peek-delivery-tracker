@@ -462,7 +462,7 @@ not behind it, as the scraper's `fillPartialAnswer` decides. That history then t
 carrier's facts it lacks, such as the estimate. A status without scans dated at or before a stored
 scan that shows its stage or a further one says nothing new: the sync writes no row for it and the
 saved stage stays (Swiss Post's summary of a delivery round reads in transit, and dated at the round's
-own scan it would take the parcel back). The carrier is still asked first on every check. While no provider holds more, the providers are asked again an hour after a round that filled nothing and 6 h after a second (`routing.label_rounds`); a scan the carrier adds, or its answer in another stage than the parcel's, brings their 15 min back.
+own scan it would take the parcel back). The carrier is still asked first on every check. The providers are asked again an hour after a round that brought nothing new and 6 h after a second (`routing.label_rounds`): a round in which no provider held more, or the one whose history the parcel shows held the same. A scan the carrier or a provider adds, or a change in the carrier's answer (its stage or its update time), brings their 15 min back. Until their turn, a scheduled check keeps the provider's history beside the carrier's same answer; a manual refresh asks them at once.
 
 The same holds for the filed carrier's own answer with the parcel's label alone, nothing past
 registration, once its earliest scan, else the day the parcel was added, is two days old: a
@@ -471,6 +471,8 @@ providers follow the legs before. Only a provider's progress replaces that answe
 has any, the providers are asked again 6 h after a round in which the carrier or a provider
 added a scan, 12 h after a round that added none and a day after a second such round
 (`routing.label_rounds`), each within its own backoff (a day for a number it does not know).
+Once a provider's progress serves the parcel, they are asked as beside a partial answer: 15 min
+after a round with news, an hour after one with nothing new, 6 h after a second.
 A round makes two lookups, not one to each provider: the provider the number's shape puts first
 and the one serving the parcel come first, then ParcelsApp and 17TRACK, whose history most often
 brought news beside a label. Another stands in only for one of these the check can't ask (its
@@ -549,7 +551,7 @@ and providers scan parcels across every time zone.
 | Out for delivery on an earlier day (the carrier's newest scan, on its clock), not expected today | hourly, whoever waits for it, until the carrier scans it again; opening a link checks it as one on screen |
 | Someone waiting for it otherwise: an alert on, or a read in the last hour (direct adapter) | hourly around the clock; manual refresh still allowed |
 | A universal provider alone answers for it (its carrier's own adapter did not answer beside it) | hourly, whoever waits for it; every 3 h once its newest scan is a day old; out for delivery today, every 15 min |
-| A universal provider answers beside the carrier's own partial answer, label or local clocks | the carrier's cadence; the providers every 15 min at most, every 3 h once its newest scan is a day old and the carrier's answer stays the same (below) |
+| A universal provider answers beside the carrier's own partial answer, label or local clocks | the carrier's cadence; the providers every 15 min at most, an hour after a round that brought nothing new and 6 h after a second, every 3 h once its newest scan is a day old and the carrier's answer stays the same (below) |
 | PostNL | every 30 min, also after a failure and out for delivery |
 | A carrier whose catalog entry sets a refresh limit (`tracking.refresh`): after a handoff, the one it went to; else the stricter of the carrier filed and an earlier leg that answered last, as a check may ask both | no more often than its interval, counted from the run of its last check, out for delivery and on a manual refresh too: a refresh within it asks nothing; when it sets a shorter interval out for delivery (`outForDeliveryMinutes`: Poste Italiane's 10 minutes beside its 30), that one holds for a parcel out for delivery today; when it also sets a wait after a failure, that wait follows a failed check, counted the same way |
 | Registered or accepted, no new event for 12 h (from when it was added) | hourly around the clock; manual refresh still allowed |

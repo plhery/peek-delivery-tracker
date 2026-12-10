@@ -3042,11 +3042,12 @@ describe('persistent tracking routing', () => {
       expect(result).toMatchObject({ sourceCarrierId: 'ups', result: { summary_only: true, routing: { partial_checked_at: time.toISOString() } } });
       expect(result.result).not.toHaveProperty('tracking_provider');
       expect(universal).toHaveBeenCalledTimes(2);
-      const soon = setup(new Date('2026-09-10T12:10:00Z'));
+      // A round that filled nothing: an hour, the carrier's answer the same.
+      const soon = setup(new Date('2026-09-10T12:59:00Z'));
       soon.direct.mockResolvedValue(summary());
       expect(await soon.router.fetch(ups({ carrier_data: { routing: result.result.routing } }), false)).toMatchObject({ sourceCarrierId: 'ups' });
       expect(soon.universal).not.toHaveBeenCalled();
-      const later = setup(new Date('2026-09-10T12:15:00Z'));
+      const later = setup(new Date('2026-09-10T13:00:00Z'));
       later.direct.mockResolvedValue(summary());
       later.universal.mockResolvedValue(fuller());
       expect((await later.router.fetch(ups({ carrier_data: { routing: result.result.routing } }), false)).result)
@@ -3075,6 +3076,63 @@ describe('persistent tracking routing', () => {
       const delivering: RoutedResult = { ...summary(), result: { ...summary().result, status: 'out_for_delivery', current_stage: 'out_for_delivery' } };
       expect(await asks('2026-09-10T19:14:00Z', delivering)).toBe(false);
       expect(await asks('2026-09-10T19:15:00Z', delivering)).toBe(true);
+    });
+
+    it('backs off from a provider whose history it serves beside the same answer, keeping that history meanwhile', async () => {
+      fixedPlan('Ship24');
+      let filed = ups({ current_stage: 'in_transit' });
+      let events = fuller().events!;
+      // A scheduled check at `at`: whether it asked the provider, and what it served.
+      const check = async (at: string, answer = summary(), scheduled = true) => {
+        const next = setup(new Date(at));
+        next.direct.mockResolvedValue(answer);
+        next.universal.mockResolvedValue({ ...fuller(), events });
+        const result = await next.router.fetch(filed, scheduled);
+        filed = { ...filed, carrier_data: { routing: result.result.routing,
+          ...(typeof result.result.tracking_provider === 'string' ? { tracking_provider: result.result.tracking_provider } : {}) } };
+        expect(next.direct).toHaveBeenCalledOnce();
+        return { asked: next.universal.mock.calls.length > 0, result };
+      };
+      expect((await check('2026-09-10T12:00:00Z')).result.result).toMatchObject({ tracking_provider: 'Ship24', carrier_answered: true });
+      // Until the providers' turn, the carrier's same answer keeps the history they served.
+      const kept = await check('2026-09-10T12:14:00Z');
+      expect(kept.asked).toBe(false);
+      expect(kept.result).toMatchObject({ sourceCarrierId: 'ups', preserveHistory: true });
+      // The same history again: nothing new, an hour; once more, 6 h.
+      expect((await check('2026-09-10T12:15:00Z')).asked).toBe(true);
+      expect((await check('2026-09-10T13:14:00Z')).asked).toBe(false);
+      expect((await check('2026-09-10T13:15:00Z')).asked).toBe(true);
+      expect((await check('2026-09-10T19:14:00Z')).asked).toBe(false);
+      expect((await check('2026-09-10T19:15:00Z')).asked).toBe(true);
+      // A manual refresh asks at once.
+      expect((await check('2026-09-10T19:20:00Z', summary(), false)).asked).toBe(true);
+      // A scan the provider adds brings its spacing back.
+      events = [{ time: '2026-09-10T19:00:00Z', description: 'Arrived at facility', stage: 'in_transit' }, ...events];
+      expect((await check('2026-09-11T01:20:00Z')).asked).toBe(true);
+      expect((await check('2026-09-11T01:35:00Z')).asked).toBe(true);
+      expect((await check('2026-09-11T02:34:00Z')).asked).toBe(false);
+      // So does news in the carrier's answer.
+      const update = { ...summary(), result: { ...summary().result, last_update: '2026-09-11T02:00:00Z' } };
+      expect((await check('2026-09-11T02:35:00Z', update)).asked).toBe(true);
+    });
+
+    it('takes the carrier\'s summary in another stage than the provider\'s history it serves as no news while neither changes', async () => {
+      fixedPlan('Ship24');
+      // The carrier handed the parcel on: its summary stays at the handover while the provider follows the partner.
+      const handover = (): RoutedResult => ({ ...summary(), result: { ...summary().result, status: 'pending', current_stage: 'accepted' } });
+      let filed = ups({ current_stage: 'in_transit' });
+      const asks = async (at: string) => {
+        const next = setup(new Date(at));
+        next.direct.mockResolvedValue(handover());
+        next.universal.mockResolvedValue(fuller());
+        const result = await next.router.fetch(filed, true);
+        filed = { ...filed, carrier_data: { routing: result.result.routing, tracking_provider: 'Ship24' } };
+        return next.universal.mock.calls.length > 0;
+      };
+      expect(await asks('2026-09-10T12:00:00Z')).toBe(true);
+      expect(await asks('2026-09-10T12:15:00Z')).toBe(true);
+      expect(await asks('2026-09-10T12:30:00Z')).toBe(false);
+      expect(await asks('2026-09-10T13:15:00Z')).toBe(true);
     });
 
     it('stands when a provider is rate limited after a recent check', async () => {
@@ -3115,8 +3173,8 @@ describe('persistent tracking routing', () => {
       expect(result.sourceCarrierId).toBe('unknown');
       expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', carrier_answered: true, carrier_label_alone: true,
         current_stage: 'customs', expected_delivery: '2026-09-15' });
-      expect(routingOf(result)).toMatchObject({ preferred_provider: 'ParcelsApp', confirmed_carrier: 'ups' });
-      expect(routingOf(result).partial_checked_at).toBeUndefined();
+      expect(routingOf(result)).toMatchObject({ preferred_provider: 'ParcelsApp', confirmed_carrier: 'ups',
+        partial_checked_at: time.toISOString(), label_rounds: { empty: 0, served: 'ParcelsApp' } });
       // The carrier stays first on every check, its label beside the provider's progress.
       expect(routingOf(result).direct_retry_at).toBeUndefined();
       expect(universal).toHaveBeenCalledOnce();

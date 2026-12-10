@@ -3886,6 +3886,42 @@ describe('persistent tracking routing', () => {
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
     });
   });
+  describe('a universal\'s delivery a month before the carrier\'s own first scan', () => {
+    // The number's earlier parcel: delivered in early August, while the carrier first scanned this parcel in October.
+    const own = { provider_event_id: 'happy-post:label', occurred_at: '2026-10-05T10:00:00Z', stage: 'registered', description: 'Label created' };
+    const earlier = (stage = 'delivered'): CarrierResult => ({ status: stage === 'delivered' ? 'delivered' : 'pending',
+      current_stage: stage, last_update: '2026-08-03T14:00:00Z', reported_carriers: ['Happy-Post'],
+      events: [{ time: '2026-08-01T09:00:00Z', description: 'Accepted', stage: 'accepted' }, { time: '2026-08-03T14:00:00Z', description: 'Step', stage }] });
+    const filed = (row: JsonObject) => parcel({ carrier: 'happy-post', tracking_number: '12345678901', created_at: '2026-10-06T00:00:00Z',
+      current_stage: 'registered', [STORED_EVENT_IDENTITIES]: [row] });
+
+    it('is another parcel even when it names the carrier, and the next provider is asked', async () => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const { router, direct, universal } = setup();
+      direct.mockRejectedValue(new NoHistoryError('Happy-Post'));
+      universal.mockResolvedValueOnce(earlier());
+      universal.mockResolvedValueOnce(history());
+      const result = await router.fetch(filed(own), false);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['ParcelsApp', '17TRACK']);
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+    });
+
+    it.each([
+      ['a history that only starts early, as a label waiting for the parcel', own, 'in_transit'],
+      ['a delivery within the month before the carrier\'s first scan', { ...own, occurred_at: '2026-08-30T10:00:00Z' }, 'delivered'],
+      ['a delivery beside a stage a check saw without the carrier\'s time', { ...own, observed_without_provider_timestamp: true }, 'delivered'],
+      ['a delivery beside a scan another source wrote', { ...own, provider_event_id: 'unknown:label' }, 'delivered'],
+    ])('serves %s', async (_label, row, stage) => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const { router, direct, universal } = setup();
+      direct.mockRejectedValue(new NoHistoryError('Happy-Post'));
+      universal.mockResolvedValueOnce(earlier(stage));
+      const result = await router.fetch(filed(row), false);
+      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', current_stage: stage });
+      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
+    });
+  });
   describe('the filed carrier\'s own answer for a reused number', () => {
     // Happy-Post's tracker dates its steps on wall clocks in no zone; the number and steps are invented.
     const filed = parcel({ carrier: 'happy-post', tracking_number: '12345678', created_at: '2026-09-01T00:00:00Z' });

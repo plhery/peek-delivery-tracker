@@ -823,9 +823,24 @@ function deliveryBehindOwnScans(result: CarrierResult, carrier: string, stored: 
     && BEFORE_DELIVERY.has(String(row.stage ?? '')) && millis(row.occurred_at) > delivered + DAY);
 }
 /**
+ * Whether an answer that reached a delivery or return ended a month before the carrier's own first stored
+ * scan: a parcel is not delivered or returned before its carrier first scans it, whatever carrier the answer
+ * names, so it is the reused number's earlier parcel (DPD Romania's, which ParcelsApp names as DPD Romania).
+ * A history that only starts early stands, as a seller's label that waits for the parcel, and the month leaves a
+ * provider's delivery that the carrier's scans contradict within weeks to the stage rules.
+ */
+function finishedBeforeOwnScans(result: CarrierResult, carrier: string, stored: unknown): boolean {
+  if (!finished(result) || !Array.isArray(stored)) return false;
+  const first = Math.min(...stored.filter(isRecord).filter((row) => String(row.provider_event_id ?? '').startsWith(`${carrier}:`)
+    && row.observed_without_provider_timestamp !== true).map((row) => millis(row.occurred_at)).filter((at) => at > 0));
+  const newest = newestScan([result]);
+  return Number.isFinite(first) && newest > 0 && newest < first - OTHER_CARRIER_GAP;
+}
+/**
  * Whether a universal history is the number's earlier parcel, not the one filed under this carrier
  * at this time. One that names no carrier is when the carrier's own stored scans moved on after its
- * delivery: the provider matched the number to another parcel.
+ * delivery: the provider matched the number to another parcel. Whatever it names, so is one that
+ * finished a month before the carrier's own first scan.
  */
 export function foreignHistory(result: CarrierResult, carrier: string, addedAt: unknown, number: string, stored?: unknown): boolean {
   if (oldLabel(addedAt, result)) return true;
@@ -834,6 +849,7 @@ export function foreignHistory(result: CarrierResult, carrier: string, addedAt: 
     return newest > 0 && newest < millis(addedAt) - SHORT_NUMBER_GAP;
   }
   if (carrier === 'unknown' || carrier === 'intl-post') return false;
+  if (finishedBeforeOwnScans(result, carrier, stored)) return true;
   const names = Array.isArray(result.reported_carriers)
     ? result.reported_carriers.filter((name): name is string => typeof name === 'string') : [];
   if (!names.length) return deliveryBehindOwnScans(result, carrier, stored);

@@ -30,9 +30,11 @@ export function trackingSupportContext(trackingNumber: string, configuredCarrier
     // offers only other carriers, the gap stays open even though the filed carrier tracked it: detection has its shape
     // to learn.
     // Six digits filed under no carrier are a pickup code, not a shape detection misses: the apps ask for the
-    // parcel's tracking number instead.
+    // parcel's tracking number instead. Nor is the token of the link that opens a parcel, an Amazon order's, which
+    // its carrier takes from that link rather than from a label.
     if (!detection.candidates.length) {
-      if (configuredCarrier !== 'unknown' || !isPickupCode(number)) reasons.push('unknown_shape');
+      const linkToken = CARRIER_DEFINITIONS[configuredCarrier as CarrierId]?.tracking.linkToken === true;
+      if (!linkToken && (configuredCarrier !== 'unknown' || !isPickupCode(number))) reasons.push('unknown_shape');
     } else if (answeredBy !== configuredCarrier || !offered(configuredCarrier)) reasons.push('ambiguous_shape');
   } else if (detection.carrier === 'intl-post' && answeredBy !== configuredCarrier) {
     // An S10 number detection leaves to international post is where it belongs once the carrier it is filed under

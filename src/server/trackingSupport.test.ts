@@ -111,6 +111,14 @@ describe('tracking support context', () => {
     expect(trackingSupportContext('2046170', 'unknown').reasons).not.toEqual([]);
   });
 
+  it('gives the token of an Amazon order\'s share link no unknown shape: the number comes from the link, not a label', () => {
+    const token = ['C0FFEE00', 'DEADBEEF', '0C0FFEE0', 'DEADBEEF'].join('');
+    expect(trackingSupportContext(token, 'amazon-order', 'amazon-order').reasons).toEqual([]);
+    expect(trackingSupportContext(token, 'amazon-order').reasons).not.toContain('unknown_shape');
+    // Filed under a carrier that prints its numbers, the same characters stay a shape detection misses.
+    expect(trackingSupportContext(token, 'ups').reasons).toContain('unknown_shape');
+  });
+
   it('records ambiguous numbers without treating a plausible selected carrier as a mismatch', () => {
     expect(trackingSupportContext('123456789012', 'fedex')).toMatchObject({
       detection_carrier: 'unknown', detection_confidence: 'low',

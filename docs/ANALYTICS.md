@@ -69,7 +69,7 @@ are virtual names, never real URLs.
   on the web and in both apps.
   A parcel out for delivery on a round that is over ("Out for delivery yesterday", "No delivery
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
-  shows it, on the web and on Android. The usage dashboard's "Out for delivery on a past day" table counts, per
+  shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per
   platform, what the session did next: the carrier's link or help page, "never came", archive.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.

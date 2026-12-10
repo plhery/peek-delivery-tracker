@@ -2022,6 +2022,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .opacity(appeared ? 1 : 0)
                 .accessibilityHint(localizer.text("detail.label"))
                 .accessibilityAddTraits(selected ? .isSelected : [])
+                .countsRoundOver(parcel)
         }
     }
 
@@ -2079,7 +2080,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 NewUpdateDot(shown: marked)
                 HStack(spacing: 5) {
                     if arrived { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
-                    let status = Text([localizer.parcelStatus(parcel), parcel.pickupPlace,
+                    let status = Text([localizer.parcelStatus(parcel, now: now), parcel.pickupPlace,
                                        localizer.parcelExpectedDay(parcel) ?? (arrived ? localizer.parcelCompletionDate(parcel) : nil)]
                         .compactMap { $0 }.joined(separator: " · "))
                     // Peek AI's own estimate beside the status, or under it where the line has no room.
@@ -2234,6 +2235,7 @@ private struct ExperimentalParcelPassCard: View {
                 .newUpdateSaidFirst(marked)
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .countsRoundOver(parcel)
         }
     }
 
@@ -2284,7 +2286,7 @@ private struct ExperimentalParcelPassCard: View {
                         NewUpdateDot(shown: marked)
                         HStack(spacing: 5) {
                             if parcel.isDelivered { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
-                            Text([localizer.parcelStatus(parcel), parcel.pickupPlace].compactMap { $0 }.joined(separator: " · "))
+                            Text([localizer.parcelStatus(parcel, now: now), parcel.pickupPlace].compactMap { $0 }.joined(separator: " · "))
                         }
                         .deliveredLine(arrived)
                     }
@@ -3487,4 +3489,15 @@ private struct PassportNewsInput: Equatable {
     let parcels: [Parcel]
     let scope: String?
     let loaded: Bool
+}
+
+extension View {
+    /// Counts a card or a parcel's page naming the day of a delivery round that is over, with no delivery recorded since
+    /// (`Parcel.roundOver`): once a day for each parcel (`RoundOverShown`), as the web and Android count their cards and
+    /// pages.
+    func countsRoundOver(_ parcel: Parcel) -> some View {
+        let roundOver = parcel.roundOver()
+        return onAppear { RoundOverShown.count(parcel.id, roundOver) }
+            .onChange(of: roundOver) { _, now in RoundOverShown.count(parcel.id, now) }
+    }
 }

@@ -1094,9 +1094,13 @@ final class Localizer: ObservableObject {
     }
 
     /// The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that
-    /// carrier's first scan.
-    func parcelStatus(_ parcel: Parcel) -> String {
+    /// carrier's first scan, and the day of a delivery round that is over with no scan since (`Parcel.roundOverDay`):
+    /// "Out for delivery yesterday", "Out for delivery on Fri 4 Dec".
+    func parcelStatus(_ parcel: Parcel, now: Date = Date()) -> String {
         let key = parcel.displayStatus.key
+        if key == TrackingStage.outForDelivery.localizationKey, let day = parcel.roundOverDay(now: now) {
+            return text("status.outForDeliveryOn", ["when": datePhrase(deliveryDate(day, now: now))])
+        }
         let named = key == "status.waitingFor" ? parcel.awaitedCarrier : key == "status.likelyCarrier" ? parcel.likelyCarrier : nil
         guard let named else { return text(key) }
         return text(key, ["carrier": CarrierCatalog.shared.info(for: named, language: language).displayName])
@@ -1105,7 +1109,13 @@ final class Localizer: ObservableObject {
     /// The status a widget's row gives the parcel at `now`: in transit again once the day of its round is over with no
     /// scan since (`Parcel.widgetStage`), else the list's.
     func widgetStatus(_ parcel: Parcel, now: Date = Date()) -> String {
-        parcel.widgetStage(now: now) == parcel.currentStage ? parcelStatus(parcel) : text(TrackingStage.inTransit.localizationKey)
+        parcel.widgetStage(now: now) == parcel.currentStage ? parcelStatus(parcel, now: now) : text(TrackingStage.inTransit.localizationKey)
+    }
+
+    /// A day as a sentence takes it, as the web's `localizedDatePhrase` does: "yesterday", "today" and "tomorrow" alone,
+    /// else "on Fri 4 Dec".
+    private func datePhrase(_ day: String) -> String {
+        [text("time.yesterday"), text("time.today"), text("time.tomorrow")].contains(day) ? day : text("parcel.onDate", ["date": day])
     }
 
     /// The estimate a card, a widget or a shared line gives: a window of days that has begun, by the day it ends.
@@ -1139,7 +1149,8 @@ final class Localizer: ObservableObject {
         if let date = parcelCompletionDate(parcel, now: now) ?? (frozen ? nil : parcelDeliveryWindow(parcel, now: now)) {
             return (date, false)
         }
-        guard !frozen, let passed = parcelPassedEstimate(parcel, now: now) else { return nil }
+        // Not beside a delivery round that is over, which names its day and says no delivery was recorded since.
+        guard !frozen, !parcel.roundOver(now: now), let passed = parcelPassedEstimate(parcel, now: now) else { return nil }
         return (passed, true)
     }
 

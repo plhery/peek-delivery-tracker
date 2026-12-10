@@ -511,6 +511,21 @@ extension Parcel {
         return deliveryRoundOverAt.flatMap(DateParser.date) ?? deliveryRoundEnd
     }
 
+    /// The day of the parcel's out-for-delivery scan once that round is over on the parcel's clock (`deliveryRoundEndsAt`)
+    /// with no scan since, as the stalled flag reads it; none while the round lasts, nor without the server's end of it,
+    /// as on the web and Android.
+    func roundOverDay(now: Date = Date()) -> Date? {
+        guard let event = currentEvent, event.stage == .outForDelivery,
+              let ends = deliveryRoundEndsAt.flatMap(DateParser.date), now >= ends else { return nil }
+        return event.displayDate
+    }
+
+    /// Whether the status line names the day of a delivery round that is over (`roundOverDay`): "Out for delivery on
+    /// Fri 4 Dec".
+    func roundOver(now: Date = Date()) -> Bool {
+        displayStatus.key == TrackingStage.outForDelivery.localizationKey && roundOverDay(now: now) != nil
+    }
+
     /// Whether the parcel is out for delivery on a round whose day has not ended (`deliveryRoundDayEnd`): the widgets put
     /// only such a parcel first, and a Live Activity follows only such a parcel. One out for delivery on a day gone by,
     /// with no scan since, is not on its way any more, though it is flagged for no update only once its round has ended.
@@ -753,6 +768,29 @@ enum GeneratedTrack {
     }
 }
 
+/// Counts `parcel-round-over-shown` as a card or a parcel's page names the day of a delivery round that is over with no
+/// delivery recorded (`Parcel.roundOver`): at most once a day for each parcel while the app runs, as the web counts it on
+/// a page load and Android while it runs.
+@MainActor
+enum RoundOverShown {
+    static let action = "parcel-round-over-shown"
+    private static var counted = Set<String>()
+
+    /// Whether the parcel's round-over status counts as shown at `now`: once each day on the device's calendar.
+    static func take(_ parcelID: UUID, now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        let day = calendar.dateComponents([.year, .month, .day], from: now)
+        return counted.insert("\(parcelID):\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)").inserted
+    }
+
+    /// Counts the parcel's round-over status as shown, if it shows and was not counted today.
+    static func count(_ parcelID: UUID, _ roundOver: Bool) {
+        if roundOver, take(parcelID) { DeliveryAnalytics.shared.action(action) }
+    }
+
+    /// Forgets what was counted, for tests.
+    static func reset() { counted.removeAll() }
+}
+
 enum ParcelAttention: String, Sendable {
     case syncError = "sync_error"
     case failedAttempt = "failed_attempt"
@@ -775,8 +813,11 @@ enum ParcelAttention: String, Sendable {
     var localizationKey: String { "attention.\(rawValue)" }
 
     /// What a card's flag says of `parcel`. One that went quiet names the day of its current scan ("No tracking update
-    /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days.
+    /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is
+    /// over, that no delivery was recorded yet.
     @MainActor func text(for parcel: Parcel, _ localizer: Localizer, now: Date = Date()) -> String {
+        // A round that is over names its day in the status line: the flag says only what is missing.
+        if self == .stalled, parcel.currentEvent?.stage == .outForDelivery { return localizer.text("attention.noDeliveryYet") }
         guard self == .stalled, let latest = parcel.currentEvent?.displayDate else { return localizer.text(localizationKey) }
         return localizer.text("attention.stalledSince", ["date": localizer.shortDate(latest, now: now)])
     }

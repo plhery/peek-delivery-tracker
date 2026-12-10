@@ -564,6 +564,12 @@ struct ParcelDetailView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(localizer.parcelStatus(parcel))
                             .font(.subheadline)
+                        // A round that is over names its day in the status, and says no delivery was recorded since, in place of
+                        // the estimate it passed (`parcelPageDate`).
+                        if parcel.roundOver() {
+                            Text(localizer.text("attention.noDeliveryYet")).font(.caption).foregroundStyle(Brand.secondaryText)
+                                .accessibilityIdentifier("parcel.roundOver")
+                        }
                         if let date = localizer.parcelPageDate(parcel, frozen: frozen) {
                             if date.passed {
                                 Text(date.text).font(.caption).foregroundStyle(Brand.secondaryText)
@@ -575,6 +581,7 @@ struct ParcelDetailView: View {
                     }
                     .foregroundStyle(branding.ink)
                     .fixedSize(horizontal: false, vertical: true)
+                    .countsRoundOver(parcel)
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
                     // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
                     if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {

@@ -2682,6 +2682,74 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(shared.attention(now: DateParser.date("2026-08-06T14:00:00Z")!), .stalled)
     }
 
+    /// As src/lib/parcelStatus.test.ts ("a delivery round that is over"): once the round is over with no scan since, the
+    /// status names its day, the flag says no delivery was recorded yet, and the page drops the day it was expected.
+    @MainActor
+    func testAParcelOutForDeliveryOnARoundThatIsOverNamesItsDay() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        // Out on Friday 4 December at 07:42Z, the round ending at 23:00Z.
+        var out = makeParcel(id: id, events: [event(id, .inTransit, "2026-12-03T18:00:00Z"), event(id, .outForDelivery, "2026-12-04T07:42:00Z")])
+        out.deliveryRoundEndsAt = "2026-12-04T23:00:00Z"
+        out.expectedDeliveryPassed = "2026-12-04"
+        let during = try XCTUnwrap(DateParser.date("2026-12-04T20:00:00Z"))
+        let nextMorning = try XCTUnwrap(DateParser.date("2026-12-05T08:00:00Z"))
+        let later = try XCTUnwrap(DateParser.date("2026-12-07T10:00:00Z"))
+
+        XCTAssertEqual(localizer.parcelStatus(out, now: during), "Out for delivery")
+        XCTAssertFalse(out.roundOver(now: during))
+        XCTAssertNotEqual(localizer.parcelStatus(out, now: try XCTUnwrap(DateParser.date("2026-12-04T23:00:00Z"))), "Out for delivery",
+                          "It switches when the round ends")
+        XCTAssertEqual(localizer.parcelStatus(out, now: nextMorning), "Out for delivery yesterday")
+        XCTAssertEqual(localizer.parcelStatus(out, now: later), "Out for delivery on Fri 4 Dec")
+        XCTAssertTrue(out.roundOver(now: later))
+        let flag = try XCTUnwrap(out.attention(now: later))
+        XCTAssertEqual(flag.text(for: out, localizer, now: later), "No delivery recorded yet")
+        // The page says no delivery was recorded instead of the day it was expected.
+        XCTAssertNil(localizer.parcelPageDate(out, frozen: false, now: nextMorning))
+        localizer.language = .de
+        XCTAssertEqual(localizer.parcelStatus(out, now: later), "In Zustellung am Fr 4. Dez")
+        localizer.language = .en
+
+        // Another stalled parcel keeps the day it went quiet.
+        let quiet = makeParcel(id: id, events: [event(id, .inTransit, "2026-12-01T10:00:00Z")])
+        XCTAssertEqual(quiet.attention(now: later), .stalled)
+        XCTAssertEqual(ParcelAttention.stalled.text(for: quiet, localizer, now: later), "No tracking update since Tue 1 Dec")
+
+        // Without the server's end of the round, the bare status, and the page keeps the day it was expected.
+        var bare = out
+        bare.deliveryRoundEndsAt = nil
+        XCTAssertEqual(localizer.parcelStatus(bare, now: later), "Out for delivery")
+        XCTAssertFalse(bare.roundOver(now: later))
+        XCTAssertEqual(localizer.parcelPageDate(bare, frozen: false, now: nextMorning)?.passed, true)
+
+        // Nothing once a delivered scan follows.
+        var delivered = out
+        delivered.trackingEvents.append(event(id, .delivered, "2026-12-05T09:00:00Z"))
+        XCTAssertEqual(localizer.parcelStatus(delivered, now: later), "Delivered")
+        XCTAssertFalse(delivered.roundOver(now: later))
+        XCTAssertNil(delivered.roundOverDay(now: later))
+    }
+
+    /// As src/lib/roundOverShown.ts: a card or a page showing a round that is over counts once a day for each parcel.
+    @MainActor
+    func testARoundThatIsOverCountsAsShownOnceADayForEachParcel() throws {
+        RoundOverShown.reset()
+        defer { RoundOverShown.reset() }
+        let calendar = Calendar(identifier: .gregorian)
+        let morning = try XCTUnwrap(DateParser.date("2026-12-05T08:00:00Z"))
+        let first = UUID()
+        XCTAssertTrue(RoundOverShown.take(first, now: morning, calendar: calendar))
+        XCTAssertFalse(RoundOverShown.take(first, now: morning.addingTimeInterval(3_600), calendar: calendar))
+        XCTAssertTrue(RoundOverShown.take(UUID(), now: morning, calendar: calendar))
+        XCTAssertTrue(RoundOverShown.take(first, now: morning.addingTimeInterval(86_400), calendar: calendar))
+        XCTAssertEqual(RoundOverShown.action, "parcel-round-over-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(RoundOverShown.action))
+    }
+
     /// A Live Activity follows a parcel out for delivery only while its round lasts: until `delivery_round_ends_at`, or
     /// without it until the end of the scan's day. One left out for delivery days ago gets none.
     func testALiveActivityFollowsAParcelOutForDeliveryOnlyUntilItsRoundIsOver() throws {

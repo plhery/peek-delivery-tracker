@@ -70,7 +70,7 @@ import org.junit.runner.RunWith
 
 /**
  * The passport at the larger text sizes (A-AX04, A-AX05) on this device's own window, as PassportView.swift lays it out:
- * the book lying open from a window 840 wide at any text size; the stamps four to a row, three from xxLarge and two at
+ * the book lying open from a window 760 wide, 920 at the accessibility sizes, and tall enough; the stamps four to a row, three from xxLarge and two at
  * the accessibility sizes; on the Numbers page the average and the fastest delivery side by side, each time on one line
  * shrinking to three quarters, and one over the other at the accessibility sizes, where the times wrap; the cover's
  * seal dropped at the accessibility sizes. Each test branches on the window it
@@ -96,12 +96,20 @@ class PassportLargeTextDeviceTest {
     @Volatile
     private var room: Dp? = null
 
+    /** Whether the window is as tall as the iPhone's regular height, 480 or more, as the root last measured it. */
+    @Volatile
+    private var tall = true
+
     /** The root in a box [width] wide at the window's leading edge, as tall as the window; the window's width in [room]. */
     @Composable
     private fun Narrowed(content: @Composable () -> Unit) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val measured = maxWidth
-            SideEffect { room = measured }
+            val height = maxHeight
+            SideEffect {
+                room = measured
+                tall = height >= 480.dp
+            }
             val given = width?.let { minOf(it, maxWidth) } ?: maxWidth
             Box(Modifier.align(Alignment.TopStart).width(given).fillMaxHeight()) { content() }
         }
@@ -145,31 +153,32 @@ class PassportLargeTextDeviceTest {
         useUnmergedTree = true,
     ).fetchSemanticsNodes().isNotEmpty()
 
-    /** A-AX05: at the largest text the book lies open in a window 840 wide or more, as at the default size. */
+    /** A-AX05: at the largest text the book lies open in a window 920 wide or more, two columns of 420 and their margins. */
     @Test
-    fun atTheLargestTextTheBookLiesOpenFromEightHundredFortyOfWindow() = opensFrom(scale = 2f)
+    fun atTheLargestTextTheBookLiesOpenFromNineHundredTwentyOfWindow() = opensFrom(scale = 2f, openBook = 920.dp)
 
-    /** A-AX05: at the default text the book lies open in a window 840 wide or more; one page shows in a narrower one. */
+    /** A-AX05: at the default text the book lies open in a window 760 wide or more; one page shows in a narrower one. */
     @Test
-    fun atTheDefaultTextTheBookLiesOpenFromEightHundredFortyOfWindow() = opensFrom(scale = 1f)
+    fun atTheDefaultTextTheBookLiesOpenFromSevenHundredSixtyOfWindow() = opensFrom(scale = 1f, openBook = 760.dp)
 
     /**
-     * The book at [scale], half a point either side of [OPEN_BOOK] where the window is wide enough to narrow to them,
-     * else at the window's own width: two pages exactly where the window is [OPEN_BOOK] wide or more.
+     * The book at [scale], half a point either side of [openBook] where the window is wide enough to narrow to them,
+     * else at the window's own width: two pages exactly where the window is [openBook] wide or more and [tall], as
+     * `PassportSpread.fits`.
      */
-    private fun opensFrom(scale: Float) {
+    private fun opensFrom(scale: Float, openBook: Dp) {
         showPassport(scale)
         val room = checkNotNull(room)
         val name = if (scale >= 2f) "large" else "default"
-        if (room >= OPEN_BOOK + 0.5.dp) {
-            narrowTo(OPEN_BOOK - 0.5.dp)
-            assertTrue("Half a point short of $OPEN_BOOK: one page", !open())
+        if (tall && room >= openBook + 0.5.dp) {
+            narrowTo(openBook - 0.5.dp)
+            assertTrue("Half a point short of $openBook: one page", !open())
             walk.shot("A-AX05-passport-$name-one-page", alsoDark = false)
-            narrowTo(OPEN_BOOK + 0.5.dp)
-            assertTrue("Half a point past $OPEN_BOOK: the book open", open())
+            narrowTo(openBook + 0.5.dp)
+            assertTrue("Half a point past $openBook: the book open", open())
             walk.shot("A-AX05-passport-$name-open")
         } else {
-            assertEquals("A window $room wide, the book open from $OPEN_BOOK", room >= OPEN_BOOK, open())
+            assertEquals("A window $room wide, tall $tall, the book open from $openBook", tall && room >= openBook, open())
             walk.shot("A-AX05-passport-$name-window")
         }
     }
@@ -315,8 +324,6 @@ class PassportLargeTextDeviceTest {
     private companion object {
         const val FOLDER = "passportlarge"
 
-        /** The window's width from which the book lies open, two pages side by side. */
-        val OPEN_BOOK = 840.dp
 
         /** A number's figure on the Numbers page: 24 from Title 2, medium, half a point tight. */
         const val NUMBER_SIZE = 24f

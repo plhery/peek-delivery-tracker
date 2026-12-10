@@ -338,7 +338,7 @@ internal fun CountryInk(code: String, number: Int?, day: String?, drop: InkDrop?
 
 /**
  * The Countries page: one ink stamp per country in the order they were reached, two to a row, three where the page is
- * [wide] (560 or more, or the book lying open), rows 22 apart and columns 12. Each is a button whose popover says when a
+ * [wide] (560 or more, or the book lying open), one and two at the accessibility text sizes, rows 22 apart and columns 12. Each is a button whose popover says when a
  * parcel first reached it. The ones new since the passport last opened ([dropping], in order) drop in once the page
  * shows, [lead] ms after it is turned to, the page making room for them first ([countriesRoom]). With no country yet, a
  * dashed ghost of a stamp over what will fill the page.
@@ -349,7 +349,7 @@ internal fun PassportCountries(state: PassportState, countries: List<CountryStam
         CountriesEmpty()
         return
     }
-    val columns = if (wide) 3 else 2
+    val columns = if (PeekTheme.dynamicTypeSize.isAccessibilitySize) (if (wide) 2 else 1) else (if (wide) 3 else 2)
     val places = countries.indices.filter { countries[it].code in dropping }
     val making = rememberMakingRoom(countriesRoom(places, countries.size, columns), places.firstOrNull() ?: -1, lead)
     StampGrid(columns, gap = 12.dp, rowGap = 22.dp, grows = making.room.grownFrom, grown = { making.grown }) {

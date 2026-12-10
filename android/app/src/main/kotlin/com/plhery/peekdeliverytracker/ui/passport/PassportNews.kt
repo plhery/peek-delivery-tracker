@@ -150,6 +150,8 @@ class PassportNewsState internal constructor(
     val loading: Boolean,
     val markSeen: () -> Unit,
     val openPassport: () -> Unit,
+    /** The lines on cards that have opened already, so a card scrolled back into view doesn't open its line again. */
+    internal val openedLines: MutableSet<String> = mutableSetOf(),
 ) {
     val book: PassportBook get() = news.book
 }
@@ -188,8 +190,9 @@ internal fun rememberPassportNews(source: DeliveriesSource, openPassport: () -> 
         if (loaded) news.catchUp?.let { source.passportSeen.store(scope, it) }
     }
     val open by rememberUpdatedState(openPassport)
+    val opened = remember(source, scope) { mutableSetOf<String>() }
     return remember(news, loaded, source, scope) {
-        PassportNewsState(news, !loaded, markSeen = { source.passportSeen.store(scope, news.earnedKeys) }, openPassport = { open() })
+        PassportNewsState(news, !loaded, markSeen = { source.passportSeen.store(scope, news.earnedKeys) }, openPassport = { open() }, opened)
     }
 }
 
@@ -198,7 +201,7 @@ internal fun rememberPassportNews(source: DeliveriesSource, openPassport: () -> 
  * button that opens the passport: the first one's mini seal (a country's code in a ring of its tone), "New stamp" or "3
  * new stamps" over their names joined by " · ", and a chevron; read as "<heading>: <names>". It opens under the card
  * ([tucked] of it under the card's foot) 150 ms after it shows, its words rising and its seal popping in after; under
- * Reduce Motion it fades in at its height.
+ * Reduce Motion it fades in at its height. A line that has opened once shows open when its card comes back into view.
  */
 @Composable
 internal fun NewStampLine(parcelId: UUID, ground: Color, modifier: Modifier = Modifier, tucked: Boolean = true) {
@@ -216,8 +219,11 @@ internal fun NewStampLine(parcelId: UUID, ground: Color, modifier: Modifier = Mo
         if (items.size == 1) localizer.text("passport.newStamp") else localizer.text("passport.newStamps", mapOf("count" to items.size))
     }
     val label = "$heading: ${names.joinToString(", ")}"
-    val clock = remember(reduceMotion) { Animatable(0f) }
-    LaunchedEffect(clock) { clock.animateTo(if (reduceMotion) 200f else LINE_END, tween(if (reduceMotion) 200 else LINE_END.toInt(), easing = LinearEasing)) }
+    val end = if (reduceMotion) 200f else LINE_END
+    val key = "$parcelId|${items.joinToString(",") { it.seenKey }}"
+    val opened = remember(key) { !state.openedLines.add(key) }
+    val clock = remember(reduceMotion) { Animatable(if (opened) end else 0f) }
+    LaunchedEffect(clock) { clock.animateTo(end, tween(if (reduceMotion) 200 else LINE_END.toInt(), easing = LinearEasing)) }
     val under = if (tucked) TUCK else 0.dp
     Box(
         modifier

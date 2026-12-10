@@ -713,6 +713,10 @@ class PassportTest {
         back()
         page(PassportPage.STAMPS)
         assertEquals(collapsed, value(stamp("first")))
+        // A stamp's value is its explanation alone, as on the iPhone: its label already says when it was earned.
+        tap(stamp("first"))
+        assertEquals("${text("passport.expansionState.expanded")}. ${text("passport.firstExplanation")}", value(stamp("first")))
+        back()
         page(PassportPage.NUMBERS)
         assertEquals(collapsed, value(PASSPORT_AVERAGE))
     }
@@ -768,9 +772,15 @@ class PassportTest {
 
     @Test
     fun theLayoutsByWindowAndFold() {
-        fun layout(windowWidth: Int, hinge: Pair<Int, Int>? = null) = passportLayout(windowWidth.dp, hinge, content = 1_000)
-        assertEquals(PassportLayout.Single, layout(839))
-        assertEquals(PassportLayout.Open, layout(840))
+        fun layout(windowWidth: Int, hinge: Pair<Int, Int>? = null, tall: Boolean = true, largeText: Boolean = false) =
+            passportLayout(windowWidth.dp, tall, largeText, hinge, content = 1_000)
+        // As the iPhone's PassportSpread.fits: two pages of 340 and their margins, 420 at the accessibility sizes.
+        assertEquals(PassportLayout.Single, layout(759))
+        assertEquals(PassportLayout.Open, layout(760))
+        assertEquals(PassportLayout.Single, layout(919, largeText = true))
+        assertEquals(PassportLayout.Open, layout(920, largeText = true))
+        // A window too short for the iPhone's regular height keeps one page, however wide.
+        assertEquals(PassportLayout.Single, layout(1_000, tall = false))
         // A fold standing half open: either side of it, whatever the width.
         assertEquals(PassportLayout.Fold(480, 40, 480), layout(400, hinge = 480 to 520))
         assertEquals(PassportLayout.Fold(480, 40, 480), layout(1_000, hinge = 480 to 520))

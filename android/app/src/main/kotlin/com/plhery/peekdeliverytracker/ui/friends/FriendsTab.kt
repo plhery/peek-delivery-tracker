@@ -497,7 +497,8 @@ private fun FriendsSignedOut(source: DeliveriesSource, top: Dp, bottom: Dp, star
             verticalArrangement = Arrangement.spacedBy(22.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Intro(localized("arrival.signInTitle"), FRIENDS_SIGN_IN) {
+            // The two stamps over a guest's intro, as the iPhone's signed-out tab; the sample pair is for a circle without a profile.
+            Intro(localized("arrival.signInTitle"), FRIENDS_SIGN_IN, art = { FriendsPostagePair(Modifier.padding(bottom = 12.dp)) }) {
                 if (source.session.value.unlockable) source.askToSignIn(UnlockReason.Friends) else source.showSignIn()
             }
         }
@@ -505,15 +506,15 @@ private fun FriendsSignedOut(source: DeliveriesSource, top: Dp, bottom: Dp, star
 }
 
 /**
- * The intro the signed-out tab and a circle without a profile share: the sample pair ([FriendsSample]), the title, the
- * summary and [action].
+ * The intro the signed-out tab and a circle without a profile share: [art] (the two stamps for a guest, the sample pair
+ * without a profile), the title, the summary and [action].
  */
 @Composable
-private fun Intro(title: String, tag: String, action: () -> Unit) {
+private fun Intro(title: String, tag: String, art: @Composable () -> Unit, action: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val size = if (PeekTheme.dynamicTypeSize.isAccessibilitySize) type.scaled(26f, IosTextStyle.Title) else 26f
-    FriendsSample(Modifier.padding(bottom = 12.dp))
+    art()
     Text(localized("friends.title"), color = colors.label, style = type.fixed(size, FontWeight.SemiBold).sfLines(), textAlign = TextAlign.Center)
     Text(localized("friends.introSideBySide"), color = colors.secondaryText, style = type.subheadline.sfLines(), textAlign = TextAlign.Center)
     ProminentButton(title, tag = tag, action = action)
@@ -703,7 +704,9 @@ private fun FriendsCircleView(source: DeliveriesSource, state: FriendsState, top
                             verticalArrangement = Arrangement.spacedBy(22.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Intro(localized("friends.join"), FRIENDS_JOIN) { state.open(FriendsPanel.Create, asForm) }
+                            Intro(localized("friends.join"), FRIENDS_JOIN, art = { FriendsSample(Modifier.padding(bottom = 4.dp)) }) {
+                                state.open(FriendsPanel.Create, asForm)
+                            }
                         }
                     }
                 } else if (error != null) {

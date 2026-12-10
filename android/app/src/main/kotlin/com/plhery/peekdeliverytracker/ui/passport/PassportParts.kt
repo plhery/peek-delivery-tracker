@@ -300,7 +300,7 @@ private fun Stamp(state: PassportState, stamp: StampProgress, press: Int?, lead:
             .heightIn(min = 96.dp)
             .popoverAnchor { anchor = it }
             .testTag("$PASSPORT_STAMP.${stamp.key}")
-            .passportButton(label, expansionValue(expanded, details, localizer), expansionHint(expanded, localizer)) {
+            .passportButton(label, expansionValue(expanded, explanation, localizer), expansionHint(expanded, localizer)) {
                 if (!expanded) state.source.action("stamp-open")
                 state.toggle(id)
             },

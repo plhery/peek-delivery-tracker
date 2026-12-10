@@ -416,7 +416,9 @@ private fun FriendCompare(friend: FriendCard, stats: FriendStats, book: Passport
                     )
                 }
                 Spacer(Modifier.height(14.dp))
-                StampGrid(if (window >= WIDE_WINDOW) 3 else 2, gap = 12.dp, rowGap = 22.dp) {
+                // As the reader's Countries page: one and two to a row at the accessibility text sizes.
+                val wide = window >= WIDE_WINDOW
+                StampGrid(if (size.isAccessibilitySize) (if (wide) 2 else 1) else (if (wide) 3 else 2), gap = 12.dp, rowGap = 22.dp) {
                     countries.forEachIndexed { at, (country, name) ->
                         key(country.code) { CompareCountry(country, name, rise(firsts.last() + at)) }
                     }

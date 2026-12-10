@@ -183,7 +183,7 @@ internal sealed interface PassportLayout {
     /** An upright fold standing half open: the cover before it, the pages after it, each its side's width. */
     data class Fold(val first: Int, val gap: Int, val second: Int) : PassportLayout
 
-    /** A window [OPEN_BOOK] wide or more: the book lies open under the cover, two pages side by side. */
+    /** A window wide and tall enough ([PassportSpread.fits]): the book lies open under the cover, two pages side by side. */
     data object Open : PassportLayout
 
     /** The cover over the pages, one in view, at most 480 wide and centred. */
@@ -192,12 +192,15 @@ internal sealed interface PassportLayout {
 
 /**
  * The layout the passport takes: the cover and the pages either side of an upright fold standing half open (`proxy.fold`,
- * as the first open reads it), else the book lying open where the window is [OPEN_BOOK] wide, else one page in view.
- * [hinge] is the fold's start and end in pixels from the content's left, [content] the content's width in pixels.
+ * as the first open reads it), else the book lying open where the window is regular both ways and wide enough for two
+ * pages, 760 or 920 at the accessibility text sizes ([PassportSpread.fits], as the iPhone's `wide`), else one page in
+ * view. [hinge] is the fold's start and end in pixels from the content's left, [content] the content's width in pixels.
  */
-internal fun passportLayout(windowWidth: Dp, hinge: Pair<Int, Int>?, content: Int): PassportLayout = when {
+internal fun passportLayout(
+    windowWidth: Dp, regularHeight: Boolean, largeText: Boolean, hinge: Pair<Int, Int>?, content: Int,
+): PassportLayout = when {
     hinge != null -> PassportLayout.Fold(max(0, hinge.first), max(0, hinge.second - hinge.first), max(0, content - hinge.second))
-    windowWidth >= OPEN_BOOK -> PassportLayout.Open
+    PassportSpread.fits(windowWidth.value.toDouble(), windowWidth >= REGULAR_WIDTH, regularHeight, largeText) -> PassportLayout.Open
     else -> PassportLayout.Single
 }
 
@@ -294,7 +297,7 @@ internal fun PassportTab(source: DeliveriesSource, visit: Int = 0) {
         val settingsAsForm = deliveries == DeliveriesArrangement.SideBySide
         val startPx = with(density) { start.roundToPx() }
         val contentPx = constraints.maxWidth - startPx - with(density) { end.roundToPx() }
-        val arrangement = passportLayout(maxWidth, hinge?.let { it.start - startPx to it.end - startPx }, contentPx)
+        val arrangement = passportLayout(maxWidth, regularHeight, largeText, hinge?.let { it.start - startPx to it.end - startPx }, contentPx)
         val open = arrangement == PassportLayout.Open
         val opened = shown.isEmpty()
         for (page in PassportPage.visible(state.page, open)) {
@@ -463,8 +466,6 @@ private val LABELS_SPACING = 14.dp
 private val SINGLE_WIDTH = PassportSpread.widest.dp
 private val OPEN_WIDTH = 880.dp
 
-/** The window width from which the book lies open. */
-private val OPEN_BOOK = 840.dp
 
 /** The labels' width from which a Countries page holds three to a row: a sheet of 560 or more. */
 private val WIDE_PAGE = 560.dp + 28.dp

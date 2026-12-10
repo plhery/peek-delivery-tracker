@@ -290,10 +290,8 @@ class FriendsTest {
         assertTrue(shows(text("friends.title")))
         assertTrue(shows(text("friends.introSideBySide")))
         assertEquals(listOf(text("arrival.signInTitle")), words(FRIENDS_SIGN_IN))
-        // The sample pair reads its caption and each passport's words, its seals drawn, not read.
-        val alex = "10 ${text("passport.delivered", mapOf("count" to 10)).lowercase()}\u00A0· ${text("friends.days", mapOf("count" to 6))}"
-        val mila = "12 ${text("passport.delivered", mapOf("count" to 12)).lowercase()}\u00A0· ${text("friends.days", mapOf("count" to 3))}"
-        assertEquals(listOf(text("friends.sampleTitle"), "Alex", alex, "Mila", mila), words(FRIENDS_SAMPLE))
+        // A guest's intro has the two stamps, which TalkBack doesn't read, not the sample pair.
+        assertFalse(exists(FRIENDS_SAMPLE))
         tap(FRIENDS_SIGN_IN)
         // Over the tab: what friends are, then what comes with the guest.
         assertEquals(UnlockReason.Friends, source.unlock.reason)
@@ -337,6 +335,10 @@ class FriendsTest {
     fun withoutAProfileTheIntroCreatesOneTrimmedWithItsDefaults() {
         show { snapshot = FriendFixtures.circle(emptyList(), profile = null) }
         assertFalse(exists(FRIENDS_SHARING))
+        // The sample pair reads its caption and each passport's words, its seals drawn, not read.
+        val alex = "10 ${text("passport.delivered", mapOf("count" to 10)).lowercase()}\u00A0· ${text("friends.days", mapOf("count" to 6))}"
+        val mila = "12 ${text("passport.delivered", mapOf("count" to 12)).lowercase()}\u00A0· ${text("friends.days", mapOf("count" to 3))}"
+        assertEquals(listOf(text("friends.sampleTitle"), "Alex", alex, "Mila", mila), words(FRIENDS_SAMPLE))
         assertEquals(listOf(text("friends.join")), words(FRIENDS_JOIN))
         tap(FRIENDS_JOIN)
         assertEquals(text("friends.join"), panel())

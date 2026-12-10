@@ -1567,6 +1567,15 @@ internal class DeliveriesState(
     /** Where the page's ••• stands in the window, which its menu and its delete question come out of. */
     var pageMenuButton: Rect by mutableStateOf(Rect.Zero)
 
+    /** The menu of a file of the page's note, open over the window from a long press on its tile ([NoteFileMenuRequest]). */
+    var noteFileMenu: NoteFileMenuRequest? by mutableStateOf(null)
+
+    /**
+     * "Add a note" chosen on a card: the parcel whose page opens, and whose note's sheet then opens over it
+     * (`ParcelNoteRequests.parcelID`).
+     */
+    var noteAsked: UUID? by mutableStateOf(null)
+
     /**
      * The page with `pageId` waits for a change it asked for to be saved (its `working`): its bell, refresh, switch and
      * Delete wait, and no other change of its starts ([PageWork]).
@@ -1594,7 +1603,7 @@ internal class DeliveriesState(
 
     /** What [modal] counts but a card's menu. */
     private val coveredBesidesMenu: Boolean
-        get() = pageMenu != null || deleting != null || renaming != null || actionError != null || pageError != null ||
+        get() = pageMenu != null || noteFileMenu != null || deleting != null || renaming != null || actionError != null || pageError != null ||
             mapCover != null || carrierEditor != null || carrierEditorClosing || deleteGoing || alerts != null || alertsClosing ||
             sharing != null || sharingClosing || noting != null || notingClosing || source.feedbacks.covering || feedbackSheetShown || peekAiShown || addition != null || additionClosing ||
             showingAccount
@@ -2451,7 +2460,12 @@ internal class DeliveriesState(
                 navigator.open(parcel.id)
             }
             ParcelMenuItem.Rename -> rename(parcel, pageId = null)
-            ParcelMenuItem.AddNote, ParcelMenuItem.EditNote -> openNote(parcel, pageId = null)
+            // The note's sheet opens over the parcel's page, where its card and its Undo are, as on the iPhone.
+            ParcelMenuItem.AddNote, ParcelMenuItem.EditNote -> {
+                returnFocus = null
+                noteAsked = parcel.id
+                navigator.open(parcel.id)
+            }
             ParcelMenuItem.Share -> openShare(ShareRequest(UUID.randomUUID(), parcel.id, pageId = null), parcel)
             ParcelMenuItem.ChangeCarrier ->
                 openCarrierEditor(CarrierEditorRequest(UUID.randomUUID(), parcel.id, pageId = null, initialCarrier = null), parcel)

@@ -1215,8 +1215,8 @@ internal val MENU_WIDTH = 250.dp
 internal val MENU_RADIUS = 24.dp
 internal val MENU_PADDING = 10.dp
 internal val MENU_MARGIN = 21.dp
-private val MENU_GAP = 21.dp
-private val PREVIEW_SIDE = 22.dp
+internal val MENU_GAP = 21.dp
+internal val PREVIEW_SIDE = 22.dp
 /** A row of one line: Android's 48 to tap, where the iPhone's rows are 42. */
 private val ROW_HEIGHT = 48.dp
 private val ROW_START = 26.dp
@@ -1275,7 +1275,7 @@ private val QUESTION_INSET = 14.dp
 /** From the foot of an alert's words that have a message to its buttons ([AlertWords]). */
 internal val ALERT_WORDS_GAP = 19.dp
 internal val MENU_SHADOW = swiftUiShadow(Color.Black.copy(alpha = 0.12f), radius = 24.dp, y = 8.dp)
-private val PREVIEW_SHADOW = swiftUiShadow(Color.Black.copy(alpha = 0.1f), radius = 16.dp, y = 6.dp)
+internal val PREVIEW_SHADOW = swiftUiShadow(Color.Black.copy(alpha = 0.1f), radius = 16.dp, y = 6.dp)
 
 const val CARD_MENU = "deliveries.cardMenu"
 const val CARD_MENU_PREVIEW = "deliveries.cardMenu.preview"

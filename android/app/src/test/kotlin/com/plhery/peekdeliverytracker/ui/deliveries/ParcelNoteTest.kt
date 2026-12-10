@@ -2,10 +2,13 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
@@ -17,6 +20,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -26,6 +30,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
@@ -72,10 +77,11 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * A parcel's private note: its card on the page, its words made links and folded after four lines, the mark on its
- * card in the list; its sheet from the card's menu and the page's pen, saved, left as it was, failed, deleted with its
- * Undo; what is left to type, where a guest's note is kept; files going up, failing with their reason or kept for
- * another try, removed with their Undo, and no more than five; what the shop's email said, kept in the note or removed;
- * the line on a code from an email no carrier has confirmed yet, and its counts.
+ * card in the list; its sheet from the card's menu over the parcel's page and from the page's pen, saved, left as it
+ * was, failed, deleted with its Undo; what is left to type, where a guest's note is kept; files going up, failing with
+ * their reason or kept for another try, removed from the sheet or from their tile's menu with their Undo, no more than
+ * five, and no more photos chosen than there is room for; what the shop's email said, kept in the note or removed; the
+ * line on a code from an email no carrier has confirmed yet, and its counts.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -101,8 +107,17 @@ class ParcelNoteTest {
         createdAt = "2026-11-20T10:00:00.000Z", url = NoteFileAddress.DEMO + "box-$index", expiresAt = NoteFileAddress.NEVER,
     )
 
-    /** The demo's parcels, the gift with `note` and `files`, in an account or as a guest. */
-    private fun show(note: String? = null, files: List<PackageFile>? = null, guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+    /**
+     * The demo's parcels, the gift with `note` and `files`, in an account or as a guest; the other apps asked through
+     * `registry` where it is given.
+     */
+    private fun show(
+        note: String? = null,
+        files: List<PackageFile>? = null,
+        guest: Boolean = false,
+        registry: ActivityResultRegistry? = null,
+        prepare: FakeDeliveries.() -> Unit = {},
+    ) {
         val parcels = DemoCards.parcels().map { if (it.label.startsWith("Birthday gift")) it.copy(note = note, files = files) else it }
         source = FakeDeliveries(parcels, reader).apply {
             isGuest = guest
@@ -110,7 +125,12 @@ class ParcelNoteTest {
         }
         compose.waitsForMaps()
         compose.setContent {
-            androidx.compose.runtime.CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+            val owner = registry?.let {
+                object : ActivityResultRegistryOwner {
+                    override val activityResultRegistry: ActivityResultRegistry = it
+                }
+            } ?: checkNotNull(LocalActivityResultRegistryOwner.current)
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner, LocalDeliveriesState provides { deliveries = it }) {
                 RootHost(state = reader, source = source, reduceMotion = false)
             }
         }
@@ -164,6 +184,13 @@ class ParcelNoteTest {
         compose.onNodeWithTag(PARCEL_LIST).performScrollToNode(cardNamed("Birthday gift"))
         compose.card("Birthday gift").performTouchInput { longClick() }
         compose.waitForIdle()
+    }
+
+    /** "Add a note" on the gift's card: its page opens, then the note's sheet over it. */
+    private fun addNoteFromCard() {
+        openMenu()
+        tap(menuItemTag(ParcelMenuItem.AddNote))
+        settle(2_000)
     }
 
     private fun type(text: String) {
@@ -226,14 +253,15 @@ class ParcelNoteTest {
     // The sheet.
 
     @Test
-    fun theCardsMenuAddsANoteThroughTheSheet() {
+    fun theCardsMenuAddsANoteOnItsPage() {
         show()
-        openMenu()
-        tap(menuItemTag(ParcelMenuItem.AddNote))
-        settle()
+        addNoteFromCard()
+        // The parcel's page opens, then the sheet over it, as on the iPhone.
+        assertEquals(gift, deliveries.navigator.navigation.shown)
         assertTrue(exists(PARCEL_NOTE_SHEET))
         assertEquals(gift, deliveries.noting?.parcelId)
-        assertNull(deliveries.noting?.pageId)
+        assertEquals(gift, deliveries.noting?.pageId)
+        assertNull(deliveries.noteAsked)
         assertTrue(shows(PARCEL_NOTE_LOCK, "Only you can see it"))
         assertFalse(exists(PARCEL_NOTE_DELETE))
         type("  Blue box, door code 1234  ")
@@ -243,6 +271,8 @@ class ParcelNoteTest {
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-note-save"))
         assertFalse(exists(PARCEL_NOTE_SHEET))
         assertNull(deliveries.noting)
+        // Its card on the page shows it.
+        assertTrue(shows(PARCEL_NOTE_TEXT, "Blue box, door code 1234"))
     }
 
     @Test
@@ -277,9 +307,7 @@ class ParcelNoteTest {
     @Test
     fun theCountShowsForTheLastHundredCharactersAndTheFieldStopsAtAThousand() {
         show()
-        openMenu()
-        tap(menuItemTag(ParcelMenuItem.AddNote))
-        settle()
+        addNoteFromCard()
         type("a".repeat(800))
         assertFalse(exists(PARCEL_NOTE_COUNT))
         type("a".repeat(950))
@@ -291,9 +319,7 @@ class ParcelNoteTest {
     @Test
     fun aGuestIsToldTheirNoteStaysOnThisDevice() {
         show(guest = true)
-        openMenu()
-        tap(menuItemTag(ParcelMenuItem.AddNote))
-        settle()
+        addNoteFromCard()
         assertTrue(shows(PARCEL_NOTE_LOCK, "Kept on this device only."))
     }
 
@@ -897,5 +923,94 @@ class ParcelNoteTest {
         assertEquals(listOf(gift to receipt.id), source.filesRemoved)
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-file-remove"))
         assertTrue(exists(PARCEL_NOTE_SHEET))
+    }
+
+    // A file's menu on the page, and TalkBack's Remove.
+
+    /** The gift's page, its note's file's menu open from a long press on its tile. */
+    private fun openFileMenu() {
+        openPage()
+        node(PARCEL_NOTE_CARD).performScrollTo()
+        node(PARCEL_NOTE_FILE).performTouchInput { longClick() }
+        settle()
+    }
+
+    @Test
+    fun aLongPressOnAFileOffersRemoveWhichTakesItOffWithItsUndo() {
+        show(note = "Door code 1234", files = listOf(receipt))
+        openFileMenu()
+        assertTrue(exists(PARCEL_NOTE_FILE_MENU))
+        assertTrue(exists(PARCEL_NOTE_FILE_PREVIEW))
+        assertTrue(compose.onAllNodes(hasTestTag(PARCEL_NOTE_FILE_REMOVE) and hasContentDescription("Remove")).fetchSemanticsNodes().isNotEmpty())
+        tap(PARCEL_NOTE_FILE_REMOVE)
+        settle()
+        assertFalse(exists(PARCEL_NOTE_FILE_MENU))
+        assertNull(deliveries.noteFileMenu)
+        assertEquals(0, count(PARCEL_NOTE_FILE))
+        assertTrue(toastSays("receipt removed"))
+        settle(6_500)
+        assertEquals(listOf(gift to receipt.id), source.filesRemoved)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-file-remove"))
+    }
+
+    @Test
+    fun aTapOutsideTheFilesMenuClosesItAndKeepsTheFile() {
+        show(note = "Door code 1234", files = listOf(receipt))
+        openFileMenu()
+        node(PARCEL_NOTE_FILE_MENU).performTouchInput { click(bottomLeft + Offset(4f, -4f)) }
+        settle()
+        assertFalse(exists(PARCEL_NOTE_FILE_MENU))
+        assertNull(deliveries.noteFileMenu)
+        assertEquals(1, count(PARCEL_NOTE_FILE))
+        settle(6_500)
+        assertEquals(emptyList<Any>(), source.filesRemoved)
+    }
+
+    @Test
+    fun talkBacksRemoveOnAFileTakesItOffWithItsUndo() {
+        show(note = "Door code 1234", files = listOf(receipt))
+        openPage()
+        node(PARCEL_NOTE_CARD).performScrollTo()
+        val actions = node(PARCEL_NOTE_FILE).fetchSemanticsNode().config[SemanticsActions.CustomActions]
+        compose.runOnUiThread { actions.single { it.label == "Remove" }.action() }
+        compose.waitForIdle()
+        assertEquals(0, count(PARCEL_NOTE_FILE))
+        assertTrue(toastSays("receipt removed"))
+        settle(6_500)
+        assertEquals(listOf(gift to receipt.id), source.filesRemoved)
+    }
+
+    // The photo picker.
+
+    /** The photo picker as the system is asked for it: the intent it would open. */
+    private class PickerRegistry(private val context: Context) : ActivityResultRegistry() {
+        var asked: Intent? = null
+
+        override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+            asked = contract.createIntent(context, input)
+        }
+    }
+
+    private fun pickPhotos(files: Int): Intent {
+        val picker = PickerRegistry(compose.activity)
+        show(note = "Door code 1234", files = (1..files).map(::photo), registry = picker)
+        openSheetOnPage()
+        tap(PARCEL_NOTE_ADD)
+        tap(PARCEL_NOTE_PHOTOS)
+        return checkNotNull(picker.asked) { "The photo picker wasn't asked" }
+    }
+
+    @Test
+    fun thePhotoPickerChoosesNoMoreThanTheNoteHasRoomFor() {
+        val asked = pickPhotos(files = 3)
+        assertEquals(MediaStore.ACTION_PICK_IMAGES, asked.action)
+        assertEquals(2, asked.getIntExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 0))
+    }
+
+    @Test
+    fun withRoomForOnePhotoThePickerChoosesOne() {
+        val asked = pickPhotos(files = 4)
+        assertEquals(MediaStore.ACTION_PICK_IMAGES, asked.action)
+        assertFalse(asked.hasExtra(MediaStore.EXTRA_PICK_IMAGES_MAX))
     }
 }

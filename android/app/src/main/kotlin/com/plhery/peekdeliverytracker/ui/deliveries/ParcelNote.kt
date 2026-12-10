@@ -3,12 +3,14 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -34,6 +36,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -127,6 +130,7 @@ import com.plhery.peekdeliverytracker.platform.NoteFileHandOut
 import com.plhery.peekdeliverytracker.platform.NoteFilePreparation
 import com.plhery.peekdeliverytracker.ui.KeptTyping
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
+import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.keptFocus
@@ -142,6 +146,33 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.toSize
+import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
+import com.plhery.peekdeliverytracker.ui.theme.GlassSurface
+import kotlin.math.roundToInt
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -692,19 +723,181 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
             if (text.isNotEmpty()) NoteText(text)
             val files = shown.files.orEmpty()
             if (files.isNotEmpty()) {
+                val remove = localizer.text("note.files.removeShort")
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (file in files) {
+                        var bounds by remember(file.id) { mutableStateOf(Rect.Zero) }
+                        // While its menu is open the tile is drawn only lifted, as iOS hides the view it lifts.
+                        val lifted = state.noteFileMenu?.fileId == file.id
                         NoteFileTile(
                             state, parcel, file, CARD_TILE,
                             Modifier
                                 .testTag(PARCEL_NOTE_FILE)
-                                .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = ContinuousRoundedShape(10.dp)) {
-                                    openNoteFile(scope, context, state, parcel, file, pageId)
-                                }
-                                .semantics { contentDescription = localizer.fileLabel(file) },
+                                .onGloballyPositioned { bounds = Rect(it.positionInWindow(), it.size.toSize()) }
+                                .graphicsLayer { alpha = if (lifted) 0f else 1f }
+                                // A long press opens its menu (`.contextMenu`), TalkBack's Remove taking it off at once.
+                                .combinedClickable(
+                                    interactionSource = null, indication = PlainPress, role = Role.Button,
+                                    onLongClick = {
+                                        if (!state.modal) state.noteFileMenu = NoteFileMenuRequest(pageId, file.id, bounds)
+                                    },
+                                ) { openNoteFile(scope, context, state, parcel, file, pageId) }
+                                .semantics {
+                                    contentDescription = localizer.fileLabel(file)
+                                    customActions = listOf(
+                                        CustomAccessibilityAction(remove) {
+                                            work.removeFile(state.source, parcel, file, pageId)
+                                            true
+                                        },
+                                    )
+                                },
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * The file of the page's note whose menu is open (its tile's `.contextMenu`): the page, the file, and where its tile
+ * stood in the window, which the menu lifts it from.
+ */
+@Immutable
+internal class NoteFileMenuRequest(val pageId: UUID, val fileId: UUID, val bounds: Rect)
+
+/**
+ * The menu of a file of the page's note, over the whole window where the tab shell draws it ([GlassOverlayLayer]), over
+ * the page otherwise. Nothing while none is open.
+ */
+@Composable
+internal fun NoteFileMenuHost(state: DeliveriesState) {
+    val request = state.noteFileMenu
+    val host = LocalTabOverlay.current
+    val content: (@Composable () -> Unit)? = request?.let { { NoteFileMenuOverlay(state, it) } }
+    if (host == null) {
+        content?.invoke()
+        return
+    }
+    GlassOverlayLayer(host, PARCEL_NOTE_FILE_MENU, content)
+}
+
+/**
+ * A file's menu on the page's note (the tile's `.contextMenu`): the screen dims, the tile lifts from its place, and
+ * Remove stands beside it on glass, in red with its trash. Remove takes the file off the note at once, with the note's
+ * Undo ([ParcelNoteWork.removeFile]); a tap outside or the back closes the menu. It goes with its page, and with its
+ * file, removed meanwhile. TalkBack reaches only the menu, from Remove, and goes back to the page as it closes.
+ */
+@Composable
+private fun NoteFileMenuOverlay(state: DeliveriesState, request: NoteFileMenuRequest) {
+    val localizer = LocalLocalizer.current
+    val density = LocalDensity.current
+    val notes = state.source.notes
+    val parcel = state.liveMenuParcel(request.pageId)
+    val file = parcel?.let { notes.shown(it).files?.firstOrNull { file -> file.id == request.fileId } }
+    val gone = file == null || state.navigator.navigation.shown != request.pageId
+    LaunchedEffect(gone) { if (gone) state.noteFileMenu = null }
+    if (parcel == null || file == null || gone) return
+    val menu = rememberMenuPresence(request) { state.noteFileMenu = null }
+    val shown = menu.shown
+    val remove = localizer.text("note.files.removeShort")
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .testTag(PARCEL_NOTE_FILE_MENU)
+            .pointerInput(request) { detectTapGestures { menu.close() } },
+    ) {
+        val windowWidth = constraints.maxWidth.toFloat()
+        val windowHeight = constraints.maxHeight.toFloat()
+        val insets = WindowInsets.safeDrawing
+        val direction = LocalLayoutDirection.current
+        var origin by remember { mutableStateOf(Offset.Zero) }
+        var menuHeight by remember(request) { mutableIntStateOf(0) }
+        val tile = request.bounds.translate(-origin)
+        val safe = with(density) {
+            Rect(
+                insets.getLeft(this, direction).toFloat(), insets.getTop(this).toFloat(),
+                windowWidth - insets.getRight(this, direction), windowHeight - insets.getBottom(this),
+            )
+        }
+        val side = with(density) { PREVIEW_SIDE.toPx() }
+        val menuWidth = plainMenuWidth(listOf(remove), room = safe.width - 2 * side)
+        val placement = with(density) {
+            cardMenuPlacement(tile, menuWidth, menuHeight.toFloat(), safe, margin = MENU_MARGIN.toPx(), gap = MENU_GAP.toPx(), side = side)
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { origin = it.positionInWindow() }
+                .graphicsLayer { alpha = shown.value }
+                .background(DIM),
+        )
+        // The tile, lifted from its place to the menu's side.
+        NoteFileTile(
+            state, parcel, file, CARD_TILE,
+            Modifier
+                .layout { measurable, _ ->
+                    val placeable = measurable.measure(Constraints.fixed(tile.width.roundToInt(), tile.height.roundToInt()))
+                    layout(placeable.width, placeable.height) { placeable.place(tile.left.roundToInt(), tile.top.roundToInt()) }
+                }
+                .graphicsLayer {
+                    val t = shown.value
+                    val scale = 1 + (placement.scale - 1) * t
+                    scaleX = scale
+                    scaleY = scale
+                    translationX = (placement.card.center.x - tile.center.x) * t
+                    translationY = (placement.card.center.y - tile.center.y) * t
+                }
+                .dropShadow(ContinuousRoundedShape(TILE_RADIUS), PREVIEW_SHADOW)
+                .clearAndSetSemantics { testTag = PARCEL_NOTE_FILE_PREVIEW },
+        )
+        GlassSurface(
+            ContinuousRoundedShape(MENU_RADIUS),
+            Modifier
+                .layout { measurable, _ ->
+                    val width = menuWidth.roundToInt()
+                    val placeable = measurable.measure(Constraints(width, width, 0, placement.menu.height.roundToInt()))
+                    layout(placeable.width, placeable.height) {
+                        placeable.place(placement.menu.left.roundToInt(), placement.menu.top.roundToInt())
+                    }
+                }
+                .growingMenu(
+                    menu,
+                    when (placement.side) {
+                        MenuSide.Below -> TransformOrigin(0.5f, 0f)
+                        MenuSide.Above -> TransformOrigin(0.5f, 1f)
+                        MenuSide.Right -> TransformOrigin(0f, 0f)
+                        MenuSide.Left -> TransformOrigin(1f, 0f)
+                    },
+                )
+                .pointerInput(Unit) { detectTapGestures { } }
+                .semantics { paneTitle = localizer.fileLabel(file) }
+                .dropShadow(ContinuousRoundedShape(MENU_RADIUS), MENU_SHADOW),
+            dim = DIM.alpha,
+        ) {
+            Column(
+                Modifier
+                    .verticalScroll(rememberScrollState())
+                    .layout { measurable, constraints ->
+                        val placeable = measurable.measure(constraints)
+                        menuHeight = placeable.height
+                        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+                    }
+                    .padding(vertical = MENU_PADDING),
+            ) {
+                PlainMenuRow(
+                    remove, "trash", PARCEL_NOTE_FILE_REMOVE,
+                    onClick = {
+                        menu.close {
+                            // The file as the page has it then; gone meanwhile, nothing.
+                            val now = state.menuParcel(request.pageId) ?: return@close
+                            val removed = notes.shown(now).files?.firstOrNull { it.id == request.fileId } ?: return@close
+                            notes.removeFile(state.source, now, removed, request.pageId)
+                        }
+                    },
+                    ink = PeekTheme.colors.red,
+                    modifier = Modifier.accessibilityFocus(menu.first),
+                )
             }
         }
     }
@@ -766,7 +959,10 @@ private fun EmailNoteBlock(state: DeliveriesState, parcel: Parcel, emailNote: Em
                 PeekSymbol("envelope", font = title, tint = colors.secondaryText)
                 Text(localizer.text("note.email.title"), color = colors.secondaryText, style = title.sfLines())
             }
-            for (line in lines) Text(line, color = colors.label, style = type.subheadline.sfLines())
+            // Selectable, to copy a line of it (`.textSelection(.enabled)`).
+            SelectionContainer {
+                Column { for (line in lines) Text(line, color = colors.label, style = type.subheadline.sfLines()) }
+            }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             EmailNoteButton(localizer.text("note.email.keep"), PARCEL_NOTE_EMAIL_KEEP, enabled = !busy && !work.noteDeleting(parcel.id)) {
@@ -809,10 +1005,11 @@ private fun EmailNoteButton(title: String, tag: String, enabled: Boolean, action
 
 /**
  * The note's words (the web's `NoteText`): web and e-mail addresses made links in the ink, underlined; four lines and
- * then More, which shows them all and becomes Less. TalkBack hears More as "note.moreLabel".
+ * then More, which shows them all and becomes Less. TalkBack hears More as "note.moreLabel". A parcel's can be
+ * selected and copied where `selectable` (`.textSelection(.enabled)`), an order's not, as on the iPhone.
  */
 @Composable
-internal fun NoteText(text: String) {
+internal fun NoteText(text: String, selectable: Boolean = true) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -821,15 +1018,18 @@ internal fun NoteText(text: String) {
     val ink = colors.ink
     val words = remember(text, ink) { linked(text, ink) }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-            words,
-            Modifier.testTag(PARCEL_NOTE_TEXT),
-            color = colors.label,
-            style = type.body.sfLines(),
-            maxLines = if (open) Int.MAX_VALUE else NOTE_LINES,
-            overflow = TextOverflow.Ellipsis,
-            onTextLayout = { layout -> if (!open) long = layout.hasVisualOverflow },
-        )
+        // Its links still open with a tap.
+        Selectable(selectable) {
+            Text(
+                words,
+                Modifier.testTag(PARCEL_NOTE_TEXT),
+                color = colors.label,
+                style = type.body.sfLines(),
+                maxLines = if (open) Int.MAX_VALUE else NOTE_LINES,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = { layout -> if (!open) long = layout.hasVisualOverflow },
+            )
+        }
         if (long || open) {
             val label = localizer.text("note.moreLabel")
             Text(
@@ -844,6 +1044,12 @@ internal fun NoteText(text: String) {
             )
         }
     }
+}
+
+/** `content`, whose text can be selected and copied where `selectable`. */
+@Composable
+private fun Selectable(selectable: Boolean, content: @Composable () -> Unit) {
+    if (selectable) SelectionContainer(content = content) else content()
 }
 
 /** The note's text with its addresses as links ([notePieces]). */
@@ -867,7 +1073,7 @@ private fun linked(text: String, ink: Color): AnnotatedString = buildAnnotatedSt
 @Composable
 internal fun NoteFileTile(state: DeliveriesState, parcel: Parcel, file: PackageFile, side: Dp, modifier: Modifier = Modifier) {
     val colors = PeekTheme.colors
-    val shape = ContinuousRoundedShape(10.dp)
+    val shape = ContinuousRoundedShape(TILE_RADIUS)
     Box(
         modifier
             .size(side)
@@ -1475,7 +1681,25 @@ private fun ProblemLine(text: String, symbol: String, retry: (() -> Unit)? = nul
  * ([ActivityResultContracts.OpenMultipleDocuments], PDFs and photos).
  */
 @Stable
-private class NoteChoosers(val camera: (NoteSheetWork) -> Unit, val photos: (NoteSheetWork) -> Unit, val documents: (NoteSheetWork) -> Unit)
+private class NoteChoosers(val camera: (NoteSheetWork) -> Unit, val photos: (NoteSheetWork, room: Int) -> Unit, val documents: (NoteSheetWork) -> Unit)
+
+/**
+ * The photo picker, choosing no more photos than the note has room for (its input, `maxSelectionCount`): the
+ * one-photo picker where one more fits, as the system's picker chooses two at least once it takes several.
+ */
+private class PickPhotos : ActivityResultContract<Int, List<Uri>>() {
+    private val one = ActivityResultContracts.PickVisualMedia()
+    private val several = ActivityResultContracts.PickMultipleVisualMedia(ParcelNotes.FILES_PER_PARCEL)
+
+    override fun createIntent(context: Context, input: Int): Intent = if (input <= 1) {
+        one.createIntent(context, PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    } else {
+        several.createIntent(context, PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly, maxItems = input))
+    }
+
+    // One photo or several, the photos chosen are the intent's data and its clip data.
+    override fun parseResult(resultCode: Int, intent: Intent?): List<Uri> = several.parseResult(resultCode, intent)
+}
 
 /**
  * The note sheet's [NoteChoosers], waiting where the tab shell draws the sheet: a window made again draws them in its
@@ -1488,7 +1712,7 @@ private fun rememberNoteChoosers(state: DeliveriesState): NoteChoosers {
     fun returned(back: List<String>) {
         state.noteAway = state.noteAway?.copy(back = back)
     }
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(ParcelNotes.FILES_PER_PARCEL)) { uris ->
+    val photos = rememberLauncherForActivityResult(remember { PickPhotos() }) { uris ->
         returned(uris.map(Uri::toString))
     }
     val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> returned(uris.map(Uri::toString)) }
@@ -1525,7 +1749,7 @@ private fun rememberNoteChoosers(state: DeliveriesState): NoteChoosers {
                     permission.launch(Manifest.permission.CAMERA)
                 }
             },
-            photos = { sheet -> go(sheet, photos = true) { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } },
+            photos = { sheet, room -> go(sheet, photos = true) { photos.launch(room) } },
             documents = { sheet -> go(sheet) { documents.launch(ParcelNotes.pickerTypes.toTypedArray()) } },
         )
     }
@@ -1601,7 +1825,7 @@ private fun AddFiles(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parce
                 }
                 ChoiceRow(localizer.text("note.files.photos"), "photo.on.rectangle", PARCEL_NOTE_PHOTOS) {
                     sheet.choosing = false
-                    choosers.photos(sheet)
+                    choosers.photos(sheet, notes.room(parcel))
                 }
                 ChoiceRow(localizer.text("note.files.documents"), "doc", PARCEL_NOTE_DOCUMENTS) {
                     sheet.choosing = false
@@ -1834,6 +2058,9 @@ private fun ViewerAction(title: String, symbol: String, action: () -> Unit) {
 
 internal val NOTE_CARD_RADIUS = 18.dp
 private val CARD_TILE = 56.dp
+
+/** A file's tile's corners. */
+private val TILE_RADIUS = 10.dp
 private val SHEET_TILE = 72.dp
 private val NOTE_SHEET_WIDTH = 560.dp
 private val NOTE_SHEET_SIDE = 22.dp
@@ -1867,6 +2094,9 @@ internal const val PARCEL_NOTE_DOCUMENTS = "parcelNote.documents"
 internal const val PARCEL_NOTE_UPLOAD = "parcelNote.upload"
 internal const val PARCEL_NOTE_RETRY = "parcelNote.retry"
 internal const val PARCEL_NOTE_REMOVE = "parcelNote.remove"
+internal const val PARCEL_NOTE_FILE_MENU = "parcelNote.fileMenu"
+internal const val PARCEL_NOTE_FILE_PREVIEW = "parcelNote.fileMenu.preview"
+internal const val PARCEL_NOTE_FILE_REMOVE = "parcelNote.fileMenu.remove"
 internal const val PARCEL_NOTE_PROBLEM = "parcelNote.problem"
 internal const val PARCEL_NOTE_FAILED = "parcelNote.failed"
 internal const val PARCEL_NOTE_SAVE = "parcelNote.save"

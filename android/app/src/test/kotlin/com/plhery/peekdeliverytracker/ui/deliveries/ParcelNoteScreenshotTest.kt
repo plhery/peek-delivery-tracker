@@ -16,6 +16,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -52,7 +53,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * The demo's private note, on the record from Round Midnight Records, with the iPhone's bars: its card in the list with
  * the mark after its name, light and dark and at the largest Android text on a 360-wide phone; the card's menu; its
- * page with the note and its two files; its sheet, an account's and a guest's; the sheet once a file was too big
+ * page with the note and its two files, and a file's menu; its sheet, an account's and a guest's; the sheet once a file was too big
  * and another waits for a connection; the list searching a word of the note, its few words under the name; and what a
  * shop's email said at the top of an account's note.
  */
@@ -199,6 +200,21 @@ class ParcelNoteScreenshotTest {
 
     @Test
     fun thePageWithTheNoteAndItsFilesInDark() = page(dark = true)
+
+    /** A long press on the note's first file: the tile lifted over the dimmed page, and Remove under it in red. */
+    private fun fileMenu(dark: Boolean) {
+        show(dark = dark)
+        openThePage()
+        compose.onAllNodesWithTag(PARCEL_NOTE_FILE)[0].performTouchInput { longClick() }
+        settle()
+        compose.screenshot("note_file_menu_${theme(dark)}")
+    }
+
+    @Test
+    fun aFilesMenuOnThePage() = fileMenu(dark = false)
+
+    @Test
+    fun aFilesMenuOnThePageInDark() = fileMenu(dark = true)
 
     private fun sheet(dark: Boolean) {
         show(dark = dark)

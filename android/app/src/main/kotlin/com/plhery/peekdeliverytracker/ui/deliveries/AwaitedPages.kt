@@ -433,7 +433,7 @@ private fun OrderNoteCard(state: DeliveriesState, order: ParcelOrder, pageId: UU
             }
         }
         Box(Modifier.padding(end = 12.dp)) {
-            if (writing) OrderNoteEditor(state, order, pageId) else NoteText(note)
+            if (writing) OrderNoteEditor(state, order, pageId) else NoteText(note, selectable = false)
         }
     }
 }

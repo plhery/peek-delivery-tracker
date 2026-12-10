@@ -128,6 +128,7 @@ import com.plhery.peekdeliverytracker.ui.zoom.pageBarItem
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -189,6 +190,18 @@ internal fun ParcelPage(state: DeliveriesState, parcelId: UUID) {
     val backdrop = rememberMaterialBackdrop()
     PageKeys(state, parcelId, menuParcel)
     SeenWhileOpen(state, menuParcel, parcelId)
+    // "Add a note" chosen on its card: the sheet opens over the page once it has come in. Asked once, the request goes
+    // then, or with the page left before.
+    LaunchedEffect(state.noteAsked, menuParcel?.id) {
+        val asked = state.noteAsked ?: return@LaunchedEffect
+        if (menuParcel == null || (asked != parcelId && asked != menuParcel.id)) return@LaunchedEffect
+        try {
+            delay(NOTE_ASKED_DELAY_MS)
+        } finally {
+            state.noteAsked = null
+        }
+        state.noteOnPage(parcelId)
+    }
     Box(
         Modifier
             .fillMaxSize()
@@ -958,6 +971,9 @@ internal fun PageMenuGlass(
 
 /** How long a page made again waits for its room before it takes its place back. */
 private const val ROOM_MILLIS = 500L
+
+/** How long the page of a card's "Add a note" stands before the note's sheet rises over it, as on the iPhone. */
+private const val NOTE_ASKED_DELAY_MS = 450L
 
 internal val PAGE_SIDE = 16.dp
 internal val PAGE_TOP = 10.dp

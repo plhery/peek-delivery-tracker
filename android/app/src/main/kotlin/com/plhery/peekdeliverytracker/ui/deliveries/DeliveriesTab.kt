@@ -296,6 +296,8 @@ fun DeliveriesTab(
         }
         // The page's ••• menu, over the whole window where the tab shell draws it.
         PageMenuHost(state)
+        // The menu of a file of the page's note, over the whole window where the tab shell draws it.
+        NoteFileMenuHost(state)
         // The carrier editor, a page's or a card's, over the whole window where the tab shell draws it.
         CarrierEditorHost(state)
         // A parcel's alerts, over the whole window where the tab shell draws them.

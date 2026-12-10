@@ -8955,8 +8955,7 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express",
-      "acs-courier"
+      "dhl-express"
     ]
   },
   {
@@ -11336,8 +11335,7 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express",
-      "acs-courier"
+      "dhl-express"
     ]
   },
   {
@@ -11966,8 +11964,7 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express",
-      "acs-courier"
+      "dhl-express"
     ]
   },
   {
@@ -14320,7 +14317,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -14704,7 +14700,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -16349,7 +16344,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -16565,7 +16559,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -16780,7 +16773,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -18490,7 +18482,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -19707,7 +19698,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -20408,7 +20398,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -20564,7 +20553,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -21240,7 +21228,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -21688,7 +21675,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -25520,7 +25506,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -25928,7 +25913,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -26264,7 +26248,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -26559,7 +26542,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -28681,7 +28663,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -29055,7 +29036,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -29773,7 +29753,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -31072,10 +31051,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -31145,9 +31122,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -31200,9 +31174,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -31219,9 +31190,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -31238,9 +31206,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -31256,9 +31221,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -31285,7 +31247,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -31750,7 +31711,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -31955,7 +31915,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -33345,11 +33304,11 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "asked": [
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -33418,10 +33377,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -33522,7 +33479,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -33734,9 +33690,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -33753,9 +33706,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -33806,9 +33756,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -33954,14 +33901,14 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
-      "orlen-paczka",
-      "fan-courier"
+      "orlen-paczka"
     ]
   },
   {
@@ -33977,14 +33924,14 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
-      "orlen-paczka",
-      "fan-courier"
+      "orlen-paczka"
     ]
   },
   {
@@ -34001,14 +33948,14 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
-      "orlen-paczka",
-      "fan-courier"
+      "orlen-paczka"
     ]
   },
   {
@@ -34026,15 +33973,15 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
       "orlen-paczka",
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -34051,9 +33998,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -34071,15 +34015,15 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
       "orlen-paczka",
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -34097,15 +34041,15 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
       "orlen-paczka",
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -34179,14 +34123,14 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
-      "orlen-paczka",
-      "fan-courier"
+      "orlen-paczka"
     ]
   },
   {
@@ -34203,15 +34147,15 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
       "orlen-paczka",
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -34253,14 +34197,14 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
-      "orlen-paczka",
-      "fan-courier"
+      "orlen-paczka"
     ]
   },
   {
@@ -34285,14 +34229,14 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
+      "paquetexpress",
+      "ptt"
     ],
     "preferred": [
       "orlen-paczka"
     ],
     "asked": [
-      "orlen-paczka",
-      "fan-courier"
+      "orlen-paczka"
     ]
   },
   {
@@ -34309,9 +34253,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -34653,10 +34594,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -34672,10 +34611,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -34833,8 +34770,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -35126,7 +35062,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -35143,10 +35078,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -35437,7 +35370,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -35495,9 +35427,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -35513,9 +35442,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -35565,9 +35491,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -35617,8 +35540,7 @@
       "tforce-freight"
     ],
     "asked": [
-      "tforce-freight",
-      "fan-courier"
+      "tforce-freight"
     ]
   },
   {
@@ -35706,7 +35628,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -36383,7 +36304,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -36435,9 +36355,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -36750,10 +36667,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -36780,7 +36695,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -37153,9 +37067,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37250,9 +37161,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37306,7 +37214,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -37711,9 +37618,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37768,7 +37672,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -37832,9 +37735,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37851,9 +37751,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37911,9 +37808,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37929,9 +37823,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -37947,9 +37838,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -38012,9 +37900,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -38111,7 +37996,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -38230,7 +38114,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -38271,9 +38154,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -38303,8 +38183,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -38556,10 +38435,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -38689,9 +38566,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39078,9 +38952,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39215,7 +39086,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -39254,9 +39124,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39342,7 +39209,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -39558,9 +39424,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39633,9 +39496,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39697,7 +39557,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -39745,7 +39604,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -39810,9 +39668,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39829,9 +39684,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -39868,7 +39720,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -41095,10 +40946,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -41149,10 +40998,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -41199,10 +41046,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -41477,10 +41322,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -41608,10 +41451,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -41898,9 +41739,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -41917,9 +41755,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -41935,10 +41770,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -41968,10 +41801,8 @@
       "econt",
       "fan-courier",
       "ozon-logistics",
-      "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
+      "paquetexpress",
+      "ptt"
     ]
   },
   {
@@ -42128,9 +41959,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -42298,9 +42126,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -42317,9 +42142,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -42336,9 +42158,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -42355,9 +42174,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -42374,9 +42190,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -42489,7 +42302,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -42729,9 +42541,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -43044,8 +42853,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -43348,7 +43156,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -43471,7 +43278,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -43557,7 +43363,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -43920,8 +43725,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -44016,8 +43820,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -44108,7 +43911,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -44646,7 +44448,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -44824,7 +44625,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -44973,7 +44773,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -45038,7 +44837,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -45079,8 +44877,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -45872,8 +45669,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -45920,8 +45716,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -46353,8 +46148,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -46475,7 +46269,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -46496,8 +46289,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -46549,7 +46341,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -47040,7 +46831,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -47061,8 +46851,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -47142,8 +46931,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -47765,7 +47553,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -47955,8 +47742,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -47984,7 +47770,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -48033,7 +47818,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -48123,8 +47907,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -48145,8 +47928,7 @@
     ],
     "asked": [
       "ukrposhta",
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -48198,8 +47980,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -48266,8 +48047,7 @@
     ],
     "asked": [
       "ukrposhta",
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -48439,8 +48219,7 @@
     ],
     "asked": [
       "ukrposhta",
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -48973,7 +48752,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -49700,8 +49478,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -49954,8 +49731,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -50681,8 +50457,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -50702,8 +50477,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -50870,7 +50644,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -51131,8 +50904,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -51449,8 +51221,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -51498,8 +51269,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "imile",
-      "fan-courier"
+      "imile"
     ]
   },
   {
@@ -52094,9 +51864,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -52484,9 +52251,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -52624,7 +52388,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -52741,7 +52504,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -52786,9 +52548,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -53201,7 +52960,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -53724,9 +53482,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -54402,9 +54157,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -54441,7 +54193,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -54625,9 +54376,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -55060,7 +54808,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -55324,9 +55071,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -56487,7 +56231,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -57248,7 +56991,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -57266,9 +57008,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -58024,7 +57763,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -58101,7 +57839,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -58167,7 +57904,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -58295,7 +58031,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -58348,7 +58083,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -58376,7 +58110,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -58435,7 +58168,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -59307,7 +59039,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -59449,7 +59180,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -59742,9 +59472,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -59810,8 +59537,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -59858,7 +59584,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60472,7 +60197,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60500,7 +60224,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60618,7 +60341,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60677,7 +60399,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60705,7 +60426,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60733,7 +60453,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -60761,7 +60480,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -61302,9 +61020,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -62893,9 +62608,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -63051,7 +62763,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -63208,9 +62919,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -63419,9 +63127,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -63499,7 +63204,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -63563,7 +63267,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -63675,7 +63378,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -64227,7 +63929,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -66601,6 +66302,7 @@
       "fedex",
       "brt",
       "yunda",
+      "danniao",
       "ozon-logistics"
     ],
     "preferred": [
@@ -66634,7 +66336,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -67188,7 +66889,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -67394,6 +67094,7 @@
     "candidates": [
       "brt",
       "yunda",
+      "danniao",
       "ozon-logistics"
     ],
     "asked": [
@@ -67407,6 +67108,7 @@
     "candidates": [
       "brt",
       "yunda",
+      "danniao",
       "ozon-logistics"
     ],
     "asked": [
@@ -67420,6 +67122,7 @@
     "candidates": [
       "brt",
       "yunda",
+      "danniao",
       "ozon-logistics"
     ],
     "asked": [
@@ -67433,6 +67136,7 @@
     "candidates": [
       "brt",
       "yunda",
+      "danniao",
       "ozon-logistics"
     ],
     "asked": [
@@ -68201,7 +67905,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -68422,7 +68125,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -68971,7 +68673,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -69216,7 +68917,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -70148,7 +69848,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -70195,7 +69894,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -70297,7 +69995,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -70879,7 +70576,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -71063,7 +70759,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -71513,7 +71208,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -71649,7 +71343,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -71903,7 +71596,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -72014,7 +71706,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74213,7 +73904,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74241,7 +73931,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74269,7 +73958,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74297,7 +73985,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74325,7 +74012,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74553,9 +74239,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -74774,7 +74457,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74874,7 +74556,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -74922,9 +74603,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -74949,9 +74627,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -75103,9 +74778,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -75146,9 +74818,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -75202,7 +74871,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -75257,9 +74925,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -75473,7 +75138,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -75515,9 +75179,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -75623,7 +75284,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -75651,7 +75311,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -76395,7 +76054,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -76885,7 +76543,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -76957,9 +76614,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -77039,7 +76693,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -77172,7 +76825,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -77626,9 +77278,6 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
-    ],
-    "asked": [
-      "fan-courier"
     ]
   },
   {
@@ -77655,7 +77304,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -77791,8 +77439,7 @@
       "paquetexpress"
     ],
     "asked": [
-      "ukrposhta",
-      "fan-courier"
+      "ukrposhta"
     ]
   },
   {
@@ -78929,7 +78576,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -79014,7 +78660,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -79612,7 +79257,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -79707,7 +79351,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -79735,7 +79378,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -80415,7 +80057,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -80658,7 +80299,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -81016,7 +80656,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -81285,7 +80924,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -81871,7 +81509,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -84115,7 +83752,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -84924,7 +84560,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -85611,7 +85246,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -85937,7 +85571,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88033,7 +87666,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88061,7 +87693,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88165,7 +87796,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88193,7 +87823,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88274,7 +87903,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88755,7 +88383,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -88812,7 +88439,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -89445,7 +89071,6 @@
     ],
     "asked": [
       "dhl-express",
-      "acs-courier",
       "packeta"
     ]
   },
@@ -105855,6 +105480,17 @@
     ]
   },
   {
+    "input": "GMF99AA9ADA9EB9E99B999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce"
+    ],
+    "asked": [
+      "dhl-ecommerce"
+    ]
+  },
+  {
     "input": "GMGDC797353612",
     "carrier": "unknown",
     "confidence": "none",
@@ -105889,6 +105525,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "GP129999999997",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "speedaf"
+    ],
+    "asked": [
+      "speedaf"
+    ]
   },
   {
     "input": "GPEISP0000060731US",

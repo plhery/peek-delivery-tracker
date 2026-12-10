@@ -855,6 +855,10 @@
           "confidence": "low"
         },
         {
+          "pattern": "^GM[A-Z](?=[0-9A-Z]*\\d)[0-9A-Z]{17,36}$",
+          "confidence": "low"
+        },
+        {
           "pattern": "^[0-9]{16,17}$",
           "confidence": "low"
         },
@@ -7073,7 +7077,8 @@
           "pattern": "^\\d{10}$",
           "confidence": "low",
           "rawPattern": "^\\d{10}$",
-          "checksum": "mod7"
+          "checksum": "mod7",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://cyp.acscourier.net/en/quick-access/non-registered-users/track-and-trace/",
@@ -7798,7 +7803,8 @@
         },
         {
           "pattern": "^[2-57]\\d{12}$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://www.fancourier.ro/awb-tracking/",
@@ -8633,6 +8639,12 @@
         {
           "pattern": "^KP\\d{11}$",
           "confidence": "high"
+        },
+        {
+          "pattern": "^2\\d{12}$",
+          "confidence": "low",
+          "checksum": "gs1",
+          "servedCountryLookupsOnly": true
         },
         {
           "pattern": "^[A-Z]{2}\\d{9}TR$",
@@ -10375,7 +10387,8 @@
         },
         {
           "pattern": "^(?:01\\d{9}|\\d{12,13})$",
-          "confidence": "low"
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
         }
       ],
       "trackingSearchUrl": "https://www.paquetexpress.com.mx/rastreo",
@@ -17342,6 +17355,7 @@
         "KZ",
         "MU",
         "RE",
+        "GP",
         "MV",
         "TR",
         "CH",
@@ -17373,11 +17387,11 @@
       ],
       "detectionRules": [
         {
-          "pattern": "^(?:AE|CH|CV|EG|GH|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}$",
+          "pattern": "^(?:AE|CH|CV|EG|GH|GP|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}$",
           "confidence": "low"
         },
         {
-          "pattern": "^(?:AE|CH|CV|EG|GH|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}T$",
+          "pattern": "^(?:AE|CH|CV|EG|GH|GP|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}T$",
           "confidence": "high"
         },
         {
@@ -42695,6 +42709,7 @@
       "displayName": "SYD Express",
       "aliases": [
         "SYD",
+        "速邮达",
         "速邮达物流",
         "速郵達物流",
         "深圳市速邮达物流有限公司"
@@ -45571,6 +45586,7 @@
         "丹鸟",
         "丹鸟速递",
         "丹鸟快递",
+        "菜鸟速递",
         "浙江丹鸟物流科技有限公司"
       ],
       "countries": [
@@ -45581,7 +45597,8 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "danniao"
+        "adapter": "danniao",
+        "recognitionRank": 542
       },
       "trackingUrlTemplate": "https://www.danniao.com/?mailNoList={trackingNumber}",
       "linkRules": [
@@ -45595,7 +45612,13 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^6[12]\\d{13}$",
+          "confidence": "low",
+          "servedCountryLookupsOnly": true
+        }
+      ],
       "trackingSearchUrl": "https://www.danniao.com/"
     },
     "ddu-express": {
@@ -52498,7 +52521,8 @@
         "YXI International",
         "悦希国际物流",
         "悦希国际",
-        "悦希物流"
+        "悦希物流",
+        "YX Logistics"
       ],
       "countries": [
         "CN",
@@ -136342,6 +136366,3046 @@
       },
       "linkRules": [],
       "detectionRules": []
+    },
+    "africa-world-airlines": {
+      "displayName": "Africa World Airlines",
+      "aliases": [
+        "AWA",
+        "非洲世界航空"
+      ],
+      "countries": [
+        "GH"
+      ],
+      "color": "#e60000",
+      "selectable": true,
+      "timezone": "Africa/Accra",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.flyafricaworld.com/contact"
+    },
+    "air-cairo": {
+      "displayName": "Air Cairo",
+      "aliases": [
+        "开罗航空"
+      ],
+      "countries": [
+        "EG"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Africa/Cairo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "air-peace": {
+      "displayName": "Air Peace",
+      "aliases": [
+        "Air Peace Limited",
+        "和平航空"
+      ],
+      "countries": [
+        "NG"
+      ],
+      "color": "#004296",
+      "selectable": true,
+      "timezone": "Africa/Lagos",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://flyairpeace.com/help-and-contact/"
+    },
+    "aosutong": {
+      "displayName": "Aosutong",
+      "aliases": [
+        "澳速通",
+        "四川澳速通国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://jetexpressgroup.com/app.html?fn=track#/index"
+    },
+    "asky-airlines": {
+      "displayName": "ASKY Airlines",
+      "aliases": [
+        "ASKY",
+        "ASKY航空"
+      ],
+      "countries": [
+        "TG"
+      ],
+      "color": "#517842",
+      "selectable": true,
+      "timezone": "Africa/Lome",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "blazesoar": {
+      "displayName": "BLAZESOAR",
+      "aliases": [
+        "OSOO",
+        "BLAZESOAR INTERNATIONAL SUPPLY CHAIN LIMITED",
+        "熾騰國際供應鏈有限公司"
+      ],
+      "countries": [
+        "CN",
+        "SA",
+        "AE"
+      ],
+      "color": "#16b777",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "bmv": {
+      "displayName": "BMV",
+      "aliases": [
+        "Groupe BMV",
+        "BMV Groupe"
+      ],
+      "countries": [
+        "FR",
+        "DE"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Paris",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.groupebmv.com/contact/"
+    },
+    "corsair-cargo": {
+      "displayName": "Corsair Cargo",
+      "aliases": [
+        "Corsair",
+        "Corsair International"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "color": "#282b62",
+      "selectable": true,
+      "timezone": "Europe/Paris",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "dainifei": {
+      "displayName": "Dainifei",
+      "aliases": [
+        "袋你飞",
+        "上海袋数贸易有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "dominica-post": {
+      "displayName": "Dominica Post",
+      "aliases": [
+        "General Post Office Dominica"
+      ],
+      "countries": [
+        "DM"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "America/Dominica",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.dominica.gov.dm/government-directory"
+    },
+    "edi-jp": {
+      "displayName": "EDI",
+      "aliases": [
+        "EDI株式会社"
+      ],
+      "countries": [
+        "JP"
+      ],
+      "color": "#0033a0",
+      "selectable": true,
+      "timezone": "Asia/Tokyo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "fengchi-international": {
+      "displayName": "Fengchi International Logistics",
+      "aliases": [
+        "风驰国际物流",
+        "义乌市风驰国际货运代理有限公司",
+        "FCEX"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#db261c",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.fengchi.top/contact"
+    },
+    "fleetan": {
+      "displayName": "Fleetan",
+      "aliases": [
+        "飞坦数字物流",
+        "飞坦(深圳)数字物流科技有限公司"
+      ],
+      "countries": [
+        "CN",
+        "SA",
+        "AE"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.fleetan.com/#/tracking"
+    },
+    "flyegypt": {
+      "displayName": "flyEgypt",
+      "aliases": [
+        "埃及飞行航空"
+      ],
+      "countries": [
+        "EG"
+      ],
+      "color": "#00253e",
+      "selectable": true,
+      "timezone": "Africa/Cairo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://flyegypt.com/contactus"
+    },
+    "flying-fish-shipping": {
+      "displayName": "Flying Fish Shipping",
+      "aliases": [
+        "文鳐科技",
+        "文鳐供应链",
+        "上海文鳐供应链科技有限公司",
+        "FFL"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "flynas": {
+      "displayName": "flynas",
+      "aliases": [
+        "纳斯航空"
+      ],
+      "countries": [
+        "SA"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Riyadh",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "flywin-international": {
+      "displayName": "Flywin International",
+      "aliases": [
+        "凤盈国际",
+        "深圳凤盈国际"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1e4a8c",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://flywin-international.com/track",
+      "helpUrl": "https://flywin-international.com/contact"
+    },
+    "french-bee": {
+      "displayName": "French bee",
+      "aliases": [
+        "法国蜜蜂航空"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "color": "#13529f",
+      "selectable": true,
+      "timezone": "Europe/Paris",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.frenchbee.com/fr/contactez-nous"
+    },
+    "fzex": {
+      "displayName": "FZEX",
+      "aliases": [
+        "丰洲国际快递",
+        "丰洲国际物流",
+        "杭州丰洲货运代理有限公司",
+        "FZ56"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#037ef3",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.fzex.cc/about"
+    },
+    "gac": {
+      "displayName": "GAC",
+      "aliases": [
+        "Gulf Agency Company"
+      ],
+      "countries": [
+        "AE"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Dubai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "gallop": {
+      "displayName": "Gallop",
+      "aliases": [
+        "ТОО «Gallop»"
+      ],
+      "countries": [
+        "KZ"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Almaty",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gallop.kz/tracking",
+      "helpUrl": "https://gallop.kz/contacts"
+    },
+    "gangbao": {
+      "displayName": "Gangbao Supply Chain",
+      "aliases": [
+        "GBS港宝供应链",
+        "港宝国际物流",
+        "深圳港宝国际物流有限公司",
+        "GANGBAO Supplychain"
+      ],
+      "countries": [
+        "CN",
+        "KR"
+      ],
+      "color": "#ffce37",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "georgian-airways-cargo": {
+      "displayName": "Georgian Airways Cargo",
+      "aliases": [
+        "Georgian Airways",
+        "格鲁吉亚航空"
+      ],
+      "countries": [
+        "GE"
+      ],
+      "color": "#e92337",
+      "selectable": true,
+      "timezone": "Asia/Tbilisi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "gexin-international": {
+      "displayName": "Gexin International Logistics",
+      "aliases": [
+        "格新国际物流"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "gig-kr": {
+      "displayName": "G.I.G",
+      "aliases": [
+        "㈜지아이지",
+        "GIG"
+      ],
+      "countries": [
+        "KR"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "gosend": {
+      "displayName": "GoSend",
+      "aliases": [
+        "Gojek",
+        "PT GoTo Gojek Tokopedia Tbk"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "color": "#00880d",
+      "selectable": true,
+      "timezone": "Asia/Jakarta",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "greatsell": {
+      "displayName": "GreatSell",
+      "aliases": [
+        "大卖仓",
+        "GreatSell Fulfillment"
+      ],
+      "countries": [
+        "CN",
+        "US",
+        "CA",
+        "GB"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "gx-airlines": {
+      "displayName": "GX Airlines",
+      "aliases": [
+        "北部湾航空",
+        "广西北部湾航空有限责任公司",
+        "Beibu Gulf Airlines"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e60023",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "haijin-international": {
+      "displayName": "Haijin International Logistics",
+      "aliases": [
+        "Ocean king",
+        "海金国际物流",
+        "海金国际物流（厦门）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hjgjwl.com/"
+    },
+    "haotu-international": {
+      "displayName": "Haotu International Logistics",
+      "aliases": [
+        "皓途国际物流",
+        "义乌市皓途国际物流有限公司",
+        "HT"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0143d5",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.haotuguojiwuliu.com/p-contact.html"
+    },
+    "hengyun-supply-chain": {
+      "displayName": "Guangzhou Hengyun Supply Chain",
+      "aliases": [
+        "HYGJ",
+        "亨运",
+        "广州亨运供应链服务有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.hengyun8.com/contact.html"
+    },
+    "hong-kong-global-logistics": {
+      "displayName": "Hong Kong Global International Logistics",
+      "aliases": [
+        "Global Logistics",
+        "HONG KONG GLOBAL TNTERNATIONAL LOGISTICS LIMITED",
+        "香港环球国际物流有限公司",
+        "香港環球國際物流有限公司",
+        "香港环球国际快运有限公司"
+      ],
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "color": "#f7b500",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.huanqiuabc.com/cms",
+      "helpUrl": "https://www.huanqiuabc.com/cms/p/contact"
+    },
+    "hongfeng-supply-chain": {
+      "displayName": "Hong Feng International Supply Chain",
+      "aliases": [
+        "鸿风国际供应链",
+        "鸿风国际",
+        "鸿风国际供应链（深圳）有限公司",
+        "SHENG HONG International Logistics"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff9c25",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.shipshiping.com/#/tracking"
+    },
+    "hongshengda": {
+      "displayName": "Hongshengda International Freight",
+      "aliases": [
+        "hsd",
+        "鸿盛达",
+        "深圳鸿盛达国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.hsd-ex.com/contact.html"
+    },
+    "hongyue-supply-chain": {
+      "displayName": "Hongyue International Supply Chain",
+      "aliases": [
+        "HongYue",
+        "泓樾",
+        "广州市泓樾国际供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.hongyue66.com/contact.html"
+    },
+    "hst-groep": {
+      "displayName": "HST Groep",
+      "aliases": [
+        "HST Online",
+        "HST",
+        "HST Sea & Airfreight"
+      ],
+      "countries": [
+        "NL"
+      ],
+      "color": "#e42313",
+      "selectable": true,
+      "timezone": "Europe/Amsterdam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.hst.nl/contact/"
+    },
+    "huaren-scm": {
+      "displayName": "Huaren SCM",
+      "aliases": [
+        "Sino SCM",
+        "盛世华人",
+        "北京盛世华人供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.huaren-scm.com/lxwm.aspx"
+    },
+    "hyw-logistics": {
+      "displayName": "HYW Logistics",
+      "aliases": [
+        "SHHYW",
+        "弘耀旺",
+        "上海弘耀旺国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#b11f2e",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "icelandair-cargo": {
+      "displayName": "Icelandair Cargo",
+      "aliases": [
+        "Icelandair",
+        "冰岛航空"
+      ],
+      "countries": [
+        "IS"
+      ],
+      "color": "#001b71",
+      "selectable": true,
+      "timezone": "Atlantic/Reykjavik",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.icelandaircargo.is/en/about-us/our-team/"
+    },
+    "javit": {
+      "displayName": "Javit",
+      "aliases": [
+        "javit Argentina"
+      ],
+      "countries": [
+        "AR"
+      ],
+      "color": "#009bdb",
+      "selectable": true,
+      "timezone": "America/Argentina/Buenos_Aires",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://javit.com.ar/",
+      "helpUrl": "https://javit.com.ar/u/contact"
+    },
+    "jc-logistics": {
+      "displayName": "JC Logistics",
+      "aliases": [
+        "景昌进出口",
+        "景昌物流",
+        "深圳市景昌进出口有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.jc6688.cn/Index/about.html?type=2"
+    },
+    "jet-f": {
+      "displayName": "JET-F",
+      "aliases": [
+        "JET-F WORLDWIDE EXPRESS",
+        "捷豐國際物流",
+        "捷豐國際物流股份有限公司"
+      ],
+      "countries": [
+        "TW"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Taipei",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.jet-f.com/searchod/search",
+      "helpUrl": "https://www.jet-f.com/contactus"
+    },
+    "jiatong-international": {
+      "displayName": "Jiatong International",
+      "aliases": [
+        "JTGJ",
+        "嘉通国际",
+        "深圳市嘉通国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "jiean-international": {
+      "displayName": "Jiean International Logistics",
+      "aliases": [
+        "Jiean",
+        "捷岸国际物流",
+        "深圳捷岸国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#086de1",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.jieanguoji.com/lianxiwomen.html"
+    },
+    "jingle-express": {
+      "displayName": "Jingle Express",
+      "aliases": [
+        "JingLe Express",
+        "JINGLE EXPRESS"
+      ],
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "jusda": {
+      "displayName": "JUSDA",
+      "aliases": [
+        "准时达",
+        "准时达国际供应链",
+        "准时达国际供应链管理有限公司",
+        "Jusda International",
+        "JUSDA Global"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#fabf00",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.jusdaglobal.com/contact/"
+    },
+    "justin": {
+      "displayName": "Justin",
+      "aliases": [
+        "Justin x Silpo",
+        "Justin Ukraine"
+      ],
+      "countries": [
+        "UA"
+      ],
+      "color": "#304ffc",
+      "selectable": true,
+      "timezone": "Europe/Kyiv",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "kaimai-international": {
+      "displayName": "Kaimai International",
+      "aliases": [
+        "KMGJ",
+        "开麦国际",
+        "深圳市开麦国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#213780",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.kaimai56.com/index.php?catid=13"
+    },
+    "kaiqi-supply-chain": {
+      "displayName": "Kaiqi Supply Chain",
+      "aliases": [
+        "凯琦供应链",
+        "深圳市凯琦供应链管理有限公司",
+        "kqgyl"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0066ff",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.kqgyl.com/gykq/"
+    },
+    "kam-air-cargo": {
+      "displayName": "Kam Air Cargo",
+      "aliases": [
+        "Kam Air",
+        "卡姆航空"
+      ],
+      "countries": [
+        "AF"
+      ],
+      "color": "#f48220",
+      "selectable": true,
+      "timezone": "Asia/Kabul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.kamair.com/book-cargo/",
+      "helpUrl": "https://www.kamair.com/our-offices"
+    },
+    "kiitajat": {
+      "displayName": "Kiitäjät",
+      "aliases": [
+        "Kiitäjät Turku Oy",
+        "Kiitajat"
+      ],
+      "countries": [
+        "FI"
+      ],
+      "color": "#b3fd01",
+      "selectable": true,
+      "timezone": "Europe/Helsinki",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://kiitajat.fi/"
+    },
+    "kln": {
+      "displayName": "KLN",
+      "aliases": [
+        "KLN Logistics Group",
+        "Kerry Logistics Network",
+        "Kerry Logistics",
+        "嘉里物流",
+        "Kerry EAS Logistics"
+      ],
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "color": "#ed6d00",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.kln.com/en/contacts/"
+    },
+    "kpost": {
+      "displayName": "Kpost",
+      "aliases": [
+        "Kpost KW",
+        "Kpost Courier Co."
+      ],
+      "countries": [
+        "KW"
+      ],
+      "color": "#03173d",
+      "selectable": true,
+      "timezone": "Asia/Kuwait",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "kuailv-international": {
+      "displayName": "Kuailv International",
+      "aliases": [
+        "KLGJ",
+        "快驴国际",
+        "深圳市快驴国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#213780",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.klv56.com/index.php?catid=13"
+    },
+    "lantumeng": {
+      "displayName": "Lantumeng",
+      "aliases": [
+        "蓝图梦",
+        "广东蓝图梦跨境供应链有限公司"
+      ],
+      "countries": [
+        "CN",
+        "US"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.lantumeng.cn/Contact.aspx?ClassID=32"
+    },
+    "laparkan": {
+      "displayName": "Laparkan",
+      "aliases": [
+        "Laparkan Trading Limited",
+        "Laparkan Airways"
+      ],
+      "countries": [
+        "US",
+        "GY",
+        "JM",
+        "TT",
+        "BB",
+        "AG",
+        "SR",
+        "PA"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://acct.laparkan.com/mobileLPK/trkMobile/trkMobile?event=TRKMOBILE100",
+      "helpUrl": "https://laparkan.com/contact-us/"
+    },
+    "legx": {
+      "displayName": "LEGX",
+      "aliases": [
+        "LG EXPRESS",
+        "LUCEE GLOBAL EXPRESS",
+        "LEGX 全球速递",
+        "LGEX"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff6b00",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.lgexp.cn/tracking",
+      "helpUrl": "https://www.lgexp.cn/contact"
+    },
+    "lhd-logistics": {
+      "displayName": "LHD Logistics",
+      "aliases": [
+        "LHD International Logistics",
+        "LHD"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1a2d4e",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://lhdlogistics.com/contact/"
+    },
+    "linfox": {
+      "displayName": "Linfox",
+      "countries": [
+        "AU",
+        "NZ",
+        "TH",
+        "KH",
+        "HK",
+        "IN",
+        "ID",
+        "LA",
+        "MY",
+        "SG",
+        "VN"
+      ],
+      "color": "#be2228",
+      "selectable": true,
+      "timezone": "Australia/Melbourne",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.linfox.com/contact/"
+    },
+    "longxin-logistics": {
+      "displayName": "Longxin Logistics",
+      "aliases": [
+        "LONGXIN",
+        "龙信物流",
+        "龙信（广州）国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ef4136",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.longxingz.com/col.jsp?id=102"
+    },
+    "loong-air-cargo": {
+      "displayName": "Loong Air Cargo",
+      "aliases": [
+        "Loong Air",
+        "Loongair",
+        "长龙航空",
+        "浙江长龙航空股份有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4abfd1",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "mahang-international": {
+      "displayName": "Mahang International",
+      "aliases": [
+        "MHGJ",
+        "MHGJtencen",
+        "码航国际"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#31afdf",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.mahangguoji.com/Contact/contact.html"
+    },
+    "mai-cargo": {
+      "displayName": "MAI Cargo",
+      "aliases": [
+        "Myanmar Airways International",
+        "MAI",
+        "缅甸国际航空"
+      ],
+      "countries": [
+        "MM"
+      ],
+      "color": "#034ea2",
+      "selectable": true,
+      "timezone": "Asia/Yangon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "mandarin-airlines-cargo": {
+      "displayName": "Mandarin Airlines Cargo",
+      "aliases": [
+        "Mandarin Airlines",
+        "華信航空",
+        "华信航空",
+        "華信航空股份有限公司"
+      ],
+      "countries": [
+        "TW"
+      ],
+      "color": "#0054a4",
+      "selectable": true,
+      "timezone": "Asia/Taipei",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.mandarin-airlines.com/Content/%E5%9C%8B%E9%9A%9B%E8%B2%A8%E9%81%8B-2016100033-56",
+      "helpUrl": "https://www.mandarin-airlines.com/Content/%E8%81%AF%E7%B5%A1%E6%88%91%E5%80%91-2016100015-58"
+    },
+    "mbe-de": {
+      "displayName": "MBE Germany",
+      "aliases": [
+        "Mail Boxes Etc. Germany",
+        "MBE Deutschland",
+        "Mail Boxes Etc. Deutschland"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "color": "#e20613",
+      "selectable": true,
+      "timezone": "Europe/Berlin",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "mbe-fr": {
+      "displayName": "MBE France",
+      "aliases": [
+        "Mail Boxes Etc. France"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "color": "#e20613",
+      "selectable": true,
+      "timezone": "Europe/Paris",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "mea-cargo": {
+      "displayName": "MEA Cargo",
+      "aliases": [
+        "Middle East Airlines Cargo",
+        "Middle Eastern Airlines Cargo",
+        "Middle East Airlines – Air Liban",
+        "MEA"
+      ],
+      "countries": [
+        "LB"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Beirut",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "med-africa-logistics": {
+      "displayName": "Med Africa Logistics",
+      "countries": [
+        "MA"
+      ],
+      "color": "#e97118",
+      "selectable": true,
+      "timezone": "Africa/Casablanca",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://medafrica-log.com/contact-us/"
+    },
+    "messina-line": {
+      "displayName": "Messina Line",
+      "aliases": [
+        "Ignazio Messina & C.",
+        "Ignazio Messina & C. S.p.A.",
+        "MessinaLine"
+      ],
+      "countries": [
+        "IT"
+      ],
+      "color": "#e3051b",
+      "selectable": true,
+      "timezone": "Europe/Rome",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://messinaline.it/cntr-tracking/",
+      "helpUrl": "https://messinaline.it/contact/"
+    },
+    "mingrui-international": {
+      "displayName": "Mingrui International",
+      "aliases": [
+        "MRHY",
+        "明瑞国际",
+        "深圳市明瑞国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN",
+        "ZA"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "msc-air-cargo": {
+      "displayName": "MSC Air Cargo",
+      "countries": [
+        "CH"
+      ],
+      "color": "#a48b5f",
+      "selectable": true,
+      "timezone": "Europe/Zurich",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "my-freighter": {
+      "displayName": "My Freighter",
+      "aliases": [
+        "My Freighter Cargo",
+        "MFX"
+      ],
+      "countries": [
+        "UZ"
+      ],
+      "color": "#fc3c04",
+      "selectable": true,
+      "timezone": "Asia/Tashkent",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://myf.global/track_trace",
+      "helpUrl": "https://myf.global/contacts"
+    },
+    "namsung-shipping": {
+      "displayName": "Namsung Shipping",
+      "aliases": [
+        "Namsung",
+        "남성해운"
+      ],
+      "countries": [
+        "KR"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "netlogix": {
+      "displayName": "Netlogix",
+      "aliases": [
+        "Netlogix Group"
+      ],
+      "countries": [
+        "NZ",
+        "AU"
+      ],
+      "color": "#131c45",
+      "selectable": true,
+      "timezone": "Pacific/Auckland",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.netlogixgroup.com/contact-us"
+    },
+    "newbee": {
+      "displayName": "NEWBEE",
+      "aliases": [
+        "New Bee International Freight",
+        "新蜂国际货运",
+        "新蜂国际物流",
+        "新蜜蜂国际货运(广州)有限公司"
+      ],
+      "countries": [
+        "CN",
+        "US"
+      ],
+      "color": "#ff5e14",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "nice-express": {
+      "displayName": "Nice Express",
+      "aliases": [
+        "NICE",
+        "NICE AL MARRI EXPRESS CO, LLC"
+      ],
+      "countries": [
+        "CN",
+        "AE"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "nor-lines": {
+      "displayName": "Nor Lines",
+      "aliases": [
+        "Norlines",
+        "NOR Lines Norway AS"
+      ],
+      "countries": [
+        "NO"
+      ],
+      "color": "#d31e25",
+      "selectable": true,
+      "timezone": "Europe/Oslo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://norlines.no/sporing",
+      "helpUrl": "https://norlines.no/kundeservice"
+    },
+    "norse-atlantic-airways": {
+      "displayName": "Norse Atlantic Airways",
+      "aliases": [
+        "Norse Atlantic Cargo"
+      ],
+      "countries": [
+        "NO"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Oslo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "norwegian-cargo": {
+      "displayName": "Norwegian Cargo",
+      "aliases": [
+        "Norwegian Air Shuttle Cargo"
+      ],
+      "countries": [
+        "NO"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Oslo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "okay-airways-cargo": {
+      "displayName": "Okay Airways Cargo",
+      "aliases": [
+        "Okay Airways",
+        "奥凯航空",
+        "奥凯航空有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "omniehub": {
+      "displayName": "OmniEhub",
+      "aliases": [
+        "乘驿",
+        "乘驿科技（深圳）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#2ba0e8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "orcargo": {
+      "displayName": "ORCARGO",
+      "aliases": [
+        "ORCargo",
+        "DM Transport Solutions GmbH"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "color": "#21333e",
+      "selectable": true,
+      "timezone": "Europe/Berlin",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.orcargo.de/"
+    },
+    "pandago": {
+      "displayName": "pandago",
+      "aliases": [
+        "foodpanda pandago"
+      ],
+      "countries": [
+        "HK",
+        "PH"
+      ],
+      "color": "#d70f64",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "parcel-nl": {
+      "displayName": "Parcel.nl",
+      "aliases": [
+        "Parcel.nl B.V.",
+        "Parcel.nl Pakketdienst"
+      ],
+      "countries": [
+        "NL"
+      ],
+      "color": "#0387b4",
+      "selectable": true,
+      "timezone": "Europe/Amsterdam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.parcel.nl/",
+      "helpUrl": "https://www.parcel.nl/ParcelContact.htm"
+    },
+    "pegasus-cargo": {
+      "displayName": "Pegasus Cargo",
+      "aliases": [
+        "Pegasus Airlines",
+        "飞马航空"
+      ],
+      "countries": [
+        "TR"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Istanbul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "poomgo": {
+      "displayName": "Poomgo",
+      "aliases": [
+        "품고",
+        "Dohands Co., Ltd.",
+        "(주)두핸즈"
+      ],
+      "countries": [
+        "KR"
+      ],
+      "color": "#004bcc",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.poomgo.com/en"
+    },
+    "precision-air-cargo": {
+      "displayName": "Precision Air Cargo",
+      "aliases": [
+        "Precision Air",
+        "Precision Air Services",
+        "坦桑尼亚精密航空"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "raya-airways": {
+      "displayName": "Raya Airways",
+      "aliases": [
+        "拉亚航空"
+      ],
+      "countries": [
+        "MY"
+      ],
+      "color": "#fdb522",
+      "selectable": true,
+      "timezone": "Asia/Kuala_Lumpur",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.rayaairways.com/contact-us/"
+    },
+    "rich-mom": {
+      "displayName": "Rich Mom",
+      "aliases": [
+        "ริช มัม"
+      ],
+      "countries": [
+        "TH",
+        "US"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Bangkok",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "rixon-logistics": {
+      "displayName": "Rixon Logistics",
+      "aliases": [
+        "域迅物流",
+        "Rixon Logistics Ltd"
+      ],
+      "countries": [
+        "HK"
+      ],
+      "color": "#64b243",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.rixonhk.com/en/contact_us.html"
+    },
+    "royal-brunei-cargo": {
+      "displayName": "Royal Brunei Airlines Cargo",
+      "aliases": [
+        "Royal Brunei Airlines"
+      ],
+      "countries": [
+        "BN"
+      ],
+      "color": "#563c18",
+      "selectable": true,
+      "timezone": "Asia/Brunei",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.flyroyalbrunei.com/brunei/en/help-support/contact-us/"
+    },
+    "ruijie-logistics": {
+      "displayName": "Ruijie International Logistics",
+      "aliases": [
+        "FLS",
+        "rjexpress",
+        "睿捷国际物流",
+        "睿捷国际物流（广州）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4dba87",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sanmusha": {
+      "displayName": "Sanmusha",
+      "aliases": [
+        "SMS",
+        "三木沙",
+        "广东三木沙国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sas-cargo": {
+      "displayName": "SAS Cargo",
+      "aliases": [
+        "SAS Scandinavian Airlines Cargo",
+        "SAS Cargo Group"
+      ],
+      "countries": [
+        "DK",
+        "SE",
+        "NO"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Copenhagen",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sherpa": {
+      "displayName": "Sherpa",
+      "aliases": [
+        "Sherpa Express"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#0097a9",
+      "selectable": true,
+      "timezone": "Australia/Sydney",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.sherpa.net.au/contact"
+    },
+    "shopfans": {
+      "displayName": "Shopfans",
+      "aliases": [
+        "Шопфанс"
+      ],
+      "countries": [
+        "US",
+        "RU"
+      ],
+      "color": "#007ab1",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sichuan-airlines-cargo": {
+      "displayName": "Sichuan Airlines Cargo",
+      "aliases": [
+        "Sichuan Airlines",
+        "四川航空"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cargonest.sal-sichuanair.com/processTracking"
+    },
+    "signia-logistics": {
+      "displayName": "Signia Logistics",
+      "aliases": [
+        "Signia",
+        "SIGNIA LOGISTICS S.A.C.",
+        "Signia Soluciones Logísticas"
+      ],
+      "countries": [
+        "PE",
+        "EC"
+      ],
+      "color": "#0546b4",
+      "selectable": true,
+      "timezone": "America/Lima",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://signialogistics.com/contacto/"
+    },
+    "sinotrans": {
+      "displayName": "Sinotrans",
+      "aliases": [
+        "中国外运",
+        "中国外运股份有限公司",
+        "Sinotrans Limited"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sinotrans-south-china": {
+      "displayName": "Sinotrans South China",
+      "aliases": [
+        "Sinotrans South",
+        "中国外运华南",
+        "中国外运华南有限公司",
+        "湾区通"
+      ],
+      "countries": [
+        "CN",
+        "HK"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sira-logistics": {
+      "displayName": "Sira Logistics",
+      "aliases": [
+        "Sira"
+      ],
+      "countries": [
+        "NL"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Amsterdam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://siralogistics.nl/contact/"
+    },
+    "sitc": {
+      "displayName": "SITC",
+      "aliases": [
+        "SITC Shipping Lines",
+        "SITC Container Lines",
+        "海丰国际",
+        "海丰集运",
+        "SITC International Holdings Co., Ltd."
+      ],
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "color": "#0099cc",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ebusiness.sitcline.com/#/topMenu/cargoTrack"
+    },
+    "solomon-airlines-cargo": {
+      "displayName": "Solomon Airlines Cargo",
+      "aliases": [
+        "Solomon Airlines",
+        "所罗门航空"
+      ],
+      "countries": [
+        "SB"
+      ],
+      "color": "#212061",
+      "selectable": true,
+      "timezone": "Pacific/Guadalcanal",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.flysolomons.com/contact-us"
+    },
+    "somon-air-cargo": {
+      "displayName": "Somon Air Cargo",
+      "aliases": [
+        "Somon Air",
+        "Сомон Эйр",
+        "索蒙航空"
+      ],
+      "countries": [
+        "TJ"
+      ],
+      "color": "#ffaa00",
+      "selectable": true,
+      "timezone": "Asia/Dushanbe",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sparqle": {
+      "displayName": "Sparqle",
+      "aliases": [
+        "Sparqle B.V."
+      ],
+      "countries": [
+        "NL",
+        "BE",
+        "FR"
+      ],
+      "color": "#2d2a4c",
+      "selectable": true,
+      "timezone": "Europe/Amsterdam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.sparqle.com/"
+    },
+    "speed-dragon": {
+      "displayName": "Speed Dragon Global Supply Chain",
+      "aliases": [
+        "SDG",
+        "速龍全球供應鏈",
+        "速龍全球供應鏈有限公司",
+        "速龍全球供應鏈（深圳）有限公司",
+        "Speed Dragon Global Supply Chain株式会社"
+      ],
+      "countries": [
+        "HK",
+        "CN",
+        "JP"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "speed-logistics-global": {
+      "displayName": "Speed Logistics Global",
+      "aliases": [
+        "Speed Logistics",
+        "Speed Logistics Global Limited"
+      ],
+      "countries": [
+        "HK"
+      ],
+      "color": "#34495e",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://slghk.com/en/contact/"
+    },
+    "starlux-cargo": {
+      "displayName": "STARLUX Cargo",
+      "aliases": [
+        "STARLUX Airlines",
+        "星宇航空",
+        "STARLUX Airlines Co., Ltd."
+      ],
+      "countries": [
+        "TW"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Taipei",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "start-today": {
+      "displayName": "Start Today",
+      "aliases": [
+        "STL",
+        "스타트투데이",
+        "STL Co., Ltd."
+      ],
+      "countries": [
+        "KR"
+      ],
+      "color": "#1776ff",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "sterne": {
+      "displayName": "Groupe STERNE",
+      "aliases": [
+        "STERNE"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Europe/Paris",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.groupe-sterne.com/fr/nous-contacter/"
+    },
+    "sunclass-airlines-cargo": {
+      "displayName": "Sunclass Airlines Cargo",
+      "aliases": [
+        "Sunclass Airlines"
+      ],
+      "countries": [
+        "DK"
+      ],
+      "color": "#fe8c00",
+      "selectable": true,
+      "timezone": "Europe/Copenhagen",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "supernova-airlines": {
+      "displayName": "Supernova Airlines",
+      "aliases": [
+        "Supernova",
+        "Supernova Airlines Cargo"
+      ],
+      "countries": [
+        "UA"
+      ],
+      "color": "#da291c",
+      "selectable": true,
+      "timezone": "Europe/Kyiv",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://supernovaairlinestracking.awery.com/"
+    },
+    "suyoda": {
+      "displayName": "Suyoda",
+      "aliases": [
+        "速邮达",
+        "韩国韵达",
+        "운달코리아",
+        "Yunda Korea",
+        "青岛润亨丰国际贸易有限公司"
+      ],
+      "countries": [
+        "CN",
+        "KR"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "tamer-logistics": {
+      "displayName": "Tamer Logistics",
+      "aliases": [
+        "Tamer Group"
+      ],
+      "countries": [
+        "SA"
+      ],
+      "color": "#00774a",
+      "selectable": true,
+      "timezone": "Asia/Riyadh",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://tamerlogistics.com/contact-us/"
+    },
+    "tanais-express": {
+      "displayName": "Tanais Express",
+      "aliases": [
+        "Tanais",
+        "Танаис",
+        "АО «ТАНАИС»"
+      ],
+      "countries": [
+        "RU"
+      ],
+      "color": "#e67926",
+      "selectable": true,
+      "timezone": "Europe/Moscow",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://tanais.express/pages/contacts/"
+    },
+    "tianjin-airlines-cargo": {
+      "displayName": "Tianjin Airlines Cargo",
+      "aliases": [
+        "Tianjin Airlines",
+        "天津航空",
+        "天津航空有限责任公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "toplink": {
+      "displayName": "Toplink",
+      "aliases": [
+        "兔链国际",
+        "广州市兔链国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.gz-toplink.com/gzcx",
+      "helpUrl": "https://www.gz-toplink.com/lxwm"
+    },
+    "transligue": {
+      "displayName": "Transligue",
+      "aliases": [
+        "Transligue Transportes e Serviços",
+        "Transligue Transportes e Serviços LTDA"
+      ],
+      "countries": [
+        "BR"
+      ],
+      "color": "#e21717",
+      "selectable": true,
+      "timezone": "America/Sao_Paulo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.transligue.com.br/fale-conosco/"
+    },
+    "transportes-ambientales": {
+      "displayName": "Transportes Ambientales",
+      "aliases": [
+        "TANET",
+        "Transportes Ambientales SA",
+        "Transport Ambientales"
+      ],
+      "countries": [
+        "AR"
+      ],
+      "color": "#4e5f78",
+      "selectable": true,
+      "timezone": "America/Argentina/Buenos_Aires",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.tanet.com.ar/contacto.php"
+    },
+    "trinity-airways": {
+      "displayName": "Trinity Airways",
+      "aliases": [
+        "T'way Air",
+        "티웨이항공",
+        "트리니티항공",
+        "德威航空"
+      ],
+      "countries": [
+        "KR"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "tunisair-cargo": {
+      "displayName": "Tunisair Cargo",
+      "aliases": [
+        "Tunisair",
+        "突尼斯航空"
+      ],
+      "countries": [
+        "TN"
+      ],
+      "color": "#e4011c",
+      "selectable": true,
+      "timezone": "Africa/Tunis",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "tvs-supply-chain": {
+      "displayName": "TVS Supply Chain Solutions",
+      "aliases": [
+        "TVS SCS",
+        "TVS Supply Chain Solutions Limited"
+      ],
+      "countries": [
+        "IN",
+        "TH"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "uber": {
+      "displayName": "Uber",
+      "aliases": [
+        "Uber Courier",
+        "Uber Direct",
+        "Uber Connect",
+        "優快送"
+      ],
+      "countries": [
+        "US",
+        "TW"
+      ],
+      "color": "#000000",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "uni-air": {
+      "displayName": "UNI AIR",
+      "aliases": [
+        "立榮航空",
+        "立荣航空"
+      ],
+      "countries": [
+        "TW"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Taipei",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "unihom": {
+      "displayName": "UniHom",
+      "aliases": [
+        "壹家集运"
+      ],
+      "countries": [
+        "CN",
+        "NZ"
+      ],
+      "color": "#f10e0e",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.jiadaojy.cn/postdh.php",
+      "helpUrl": "https://www.jiadaojy.cn/about_us.php"
+    },
+    "uniserve": {
+      "displayName": "Uniserve",
+      "aliases": [
+        "Uniserve Netherlands",
+        "Uniserve Netherlands B.V.",
+        "OTX Logistics",
+        "OTX Logistics B.V.",
+        "Uniserve Group"
+      ],
+      "countries": [
+        "GB",
+        "NL"
+      ],
+      "color": "#da291c",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "unitedfly": {
+      "displayName": "UnitedFly",
+      "aliases": [
+        "LHJ",
+        "聯航捷國際物流",
+        "聯航捷國際物流有限公司",
+        "联航捷国际物流"
+      ],
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "color": "#ca5725",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hkunitedfly.com/track"
+    },
+    "urumqi-air": {
+      "displayName": "Urumqi Air",
+      "aliases": [
+        "乌鲁木齐航空",
+        "乌鲁木齐航空有限责任公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#da2129",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.urumqi-air.com/micro/main/article/63fc5681dd43861bd8413866"
+    },
+    "vox": {
+      "displayName": "VOX",
+      "aliases": [
+        "VOX SOLUCION EMPRESARIAL SRL"
+      ],
+      "countries": [
+        "AR"
+      ],
+      "color": "#3aff01",
+      "selectable": true,
+      "timezone": "America/Argentina/Buenos_Aires",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.vox.com.ar/contact.html"
+    },
+    "vpd": {
+      "displayName": "VPD",
+      "countries": [
+        "BE"
+      ],
+      "color": "#12284c",
+      "selectable": true,
+      "timezone": "Europe/Brussels",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.vpd.eu/contact"
+    },
+    "weaving-x": {
+      "displayName": "Weaving-X",
+      "aliases": [
+        "위빙-X",
+        "Jupiter Labs",
+        "주피터랩스",
+        "주피터랩스 주식회사",
+        "Jupiter Labs Co., Ltd."
+      ],
+      "countries": [
+        "KR",
+        "CN"
+      ],
+      "color": "#ee3b36",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.jupiterlabs.co.kr/contact"
+    },
+    "welight": {
+      "displayName": "Welight",
+      "aliases": [
+        "威来特",
+        "深圳威来特供应链管理有限公司"
+      ],
+      "countries": [
+        "CN",
+        "JP"
+      ],
+      "color": "#0067b8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=681891c381cc222490786c3a",
+      "helpUrl": "http://www.welight-exp.com/?pages_5/"
+    },
+    "west-air": {
+      "displayName": "West Air",
+      "aliases": [
+        "西部航空",
+        "中国西部航空",
+        "西部航空有限责任公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "western-air-express": {
+      "displayName": "Western Air Express",
+      "aliases": [
+        "Express Air Cargo"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "America/Boise",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://westernairexpress.com/contact/"
+    },
+    "whizzar": {
+      "displayName": "Whizzar",
+      "aliases": [
+        "QHD"
+      ],
+      "countries": [
+        "IT"
+      ],
+      "color": "#000000",
+      "selectable": true,
+      "timezone": "Europe/Rome",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "wuchang-international": {
+      "displayName": "Wuchang International Logistics",
+      "aliases": [
+        "WC",
+        "物畅国际",
+        "物畅国际物流（浙江）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://wuchangls.com/lxwm"
+    },
+    "x-eagle": {
+      "displayName": "X-Eagle",
+      "aliases": [
+        "老鹰跨境",
+        "深圳市老鹰跨境进出口有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1e50ae",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "xfn": {
+      "displayName": "XFN",
+      "aliases": [
+        "XFNGJ",
+        "小蜂鸟",
+        "小蜂鸟国际物流",
+        "深圳市小蜂鸟国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "xingyuan-supply-chain": {
+      "displayName": "Xingyuan Supply Chain",
+      "aliases": [
+        "xyexp",
+        "兴源供应链",
+        "深圳市兴源供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "yueyang-international": {
+      "displayName": "Yueyang International Logistics",
+      "aliases": [
+        "YYGJWL",
+        "跃洋",
+        "跃洋国际物流",
+        "广州跃洋国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "yunhengda": {
+      "displayName": "Yunhengda International Logistics",
+      "aliases": [
+        "运恒达国际物流",
+        "运恒达国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "yunshangfei": {
+      "displayName": "Yunshangfei",
+      "aliases": [
+        "YSFL",
+        "云尚飞",
+        "深圳市云尚飞供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "zeyu-supply-chain": {
+      "displayName": "Zeyu Supply Chain",
+      "aliases": [
+        "泽宇供应链",
+        "义乌市泽宇供应链管理有限公司",
+        "ZEYU",
+        "WDH"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#31afdf",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "zhengbo": {
+      "displayName": "Zhengbo",
+      "aliases": [
+        "ZB",
+        "正博",
+        "河南正博",
+        "河南正博电子商务有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "zhiwei-international": {
+      "displayName": "Zhiwei International",
+      "aliases": [
+        "ZW Cargo",
+        "智纬国际",
+        "深圳智纬国际供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#fe7e00",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "http://www.zwgji.com/?contact/"
+    },
+    "zhongou-chen": {
+      "displayName": "Zhongou Chen International Logistics",
+      "aliases": [
+        "SEAGULO-ZOC",
+        "ZOC",
+        "中鸥辰国际物流",
+        "广东中鸥辰国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "zhoubotong": {
+      "displayName": "Zhoubotong",
+      "aliases": [
+        "洲博通",
+        "洲博通物流",
+        "广东洲博通物流科技有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "zto-cloud-warehouse": {
+      "displayName": "ZTO Cloud Warehouse",
+      "aliases": [
+        "ZTOCCW",
+        "中通云仓",
+        "中通云仓科技",
+        "中通云仓科技有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://clp.ztocwst.com/getTraceNode"
+    },
+    "zuozhan-international": {
+      "displayName": "Zuozhan International",
+      "aliases": [
+        "ZuozhanEX",
+        "佐展国际"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4a5568",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": []
     }
   },
   "servers": [
@@ -145691,7 +148755,156 @@
           "worldwide-logistics",
           "yangcheng-international",
           "yibai-supply-chain",
-          "yusen-logistics"
+          "yusen-logistics",
+          "africa-world-airlines",
+          "air-cairo",
+          "air-peace",
+          "aosutong",
+          "asky-airlines",
+          "blazesoar",
+          "bmv",
+          "corsair-cargo",
+          "dainifei",
+          "dominica-post",
+          "edi-jp",
+          "fengchi-international",
+          "fleetan",
+          "flyegypt",
+          "flying-fish-shipping",
+          "flynas",
+          "flywin-international",
+          "french-bee",
+          "fzex",
+          "gac",
+          "gallop",
+          "gangbao",
+          "georgian-airways-cargo",
+          "gexin-international",
+          "gig-kr",
+          "gosend",
+          "greatsell",
+          "gx-airlines",
+          "haijin-international",
+          "haotu-international",
+          "hengyun-supply-chain",
+          "hong-kong-global-logistics",
+          "hongfeng-supply-chain",
+          "hongshengda",
+          "hongyue-supply-chain",
+          "hst-groep",
+          "huaren-scm",
+          "hyw-logistics",
+          "icelandair-cargo",
+          "javit",
+          "jc-logistics",
+          "jet-f",
+          "jiatong-international",
+          "jiean-international",
+          "jingle-express",
+          "jusda",
+          "justin",
+          "kaimai-international",
+          "kaiqi-supply-chain",
+          "kam-air-cargo",
+          "kiitajat",
+          "kln",
+          "kpost",
+          "kuailv-international",
+          "lantumeng",
+          "laparkan",
+          "legx",
+          "lhd-logistics",
+          "linfox",
+          "longxin-logistics",
+          "loong-air-cargo",
+          "mahang-international",
+          "mai-cargo",
+          "mandarin-airlines-cargo",
+          "mbe-de",
+          "mbe-fr",
+          "mea-cargo",
+          "med-africa-logistics",
+          "messina-line",
+          "mingrui-international",
+          "msc-air-cargo",
+          "my-freighter",
+          "namsung-shipping",
+          "netlogix",
+          "newbee",
+          "nice-express",
+          "nor-lines",
+          "norse-atlantic-airways",
+          "norwegian-cargo",
+          "okay-airways-cargo",
+          "omniehub",
+          "orcargo",
+          "pandago",
+          "parcel-nl",
+          "pegasus-cargo",
+          "poomgo",
+          "precision-air-cargo",
+          "raya-airways",
+          "rich-mom",
+          "rixon-logistics",
+          "royal-brunei-cargo",
+          "ruijie-logistics",
+          "sanmusha",
+          "sas-cargo",
+          "sherpa",
+          "shopfans",
+          "sichuan-airlines-cargo",
+          "signia-logistics",
+          "sinotrans",
+          "sinotrans-south-china",
+          "sira-logistics",
+          "sitc",
+          "solomon-airlines-cargo",
+          "somon-air-cargo",
+          "sparqle",
+          "speed-dragon",
+          "speed-logistics-global",
+          "starlux-cargo",
+          "start-today",
+          "sterne",
+          "sunclass-airlines-cargo",
+          "supernova-airlines",
+          "suyoda",
+          "tamer-logistics",
+          "tanais-express",
+          "tianjin-airlines-cargo",
+          "toplink",
+          "transligue",
+          "transportes-ambientales",
+          "trinity-airways",
+          "tunisair-cargo",
+          "tvs-supply-chain",
+          "uber",
+          "uni-air",
+          "unihom",
+          "uniserve",
+          "unitedfly",
+          "urumqi-air",
+          "vox",
+          "vpd",
+          "weaving-x",
+          "welight",
+          "west-air",
+          "western-air-express",
+          "whizzar",
+          "wuchang-international",
+          "x-eagle",
+          "xfn",
+          "xingyuan-supply-chain",
+          "yueyang-international",
+          "yunhengda",
+          "yunshangfei",
+          "zeyu-supply-chain",
+          "zhengbo",
+          "zhiwei-international",
+          "zhongou-chen",
+          "zhoubotong",
+          "zto-cloud-warehouse",
+          "zuozhan-international"
         ]
       },
       "Stage": {

@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 
 import android.Manifest
 import android.app.Activity
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -1012,5 +1013,43 @@ class ParcelNoteTest {
         val asked = pickPhotos(files = 4)
         assertEquals(MediaStore.ACTION_PICK_IMAGES, asked.action)
         assertFalse(asked.hasExtra(MediaStore.EXTRA_PICK_IMAGES_MAX))
+    }
+
+    /** The sheet takes pictures of any kind and PDFs dropped on it, as the iPhone's `.onDrop(of: [.image, .pdf])`. */
+    @Test
+    fun theSheetTakesDroppedPicturesAndPdfsAlone() {
+        assertTrue(takesNoteFile("image/jpeg"))
+        assertTrue(takesNoteFile("image/gif"))
+        assertTrue(takesNoteFile("application/pdf"))
+        assertFalse(takesNoteFile("text/plain"))
+        assertFalse(takesNoteFile("application/zip"))
+        val photo = Uri.parse("content://example.files/photo")
+        val slip = Uri.parse("content://example.files/slip")
+        val untyped = Uri.parse("content://example.files/untyped")
+        val archive = Uri.parse("content://example.files/archive")
+        val clip = ClipData("drop", arrayOf("image/jpeg", "application/pdf"), ClipData.Item(photo)).apply {
+            addItem(ClipData.Item(slip))
+            addItem(ClipData.Item("1Z999AA10123456784"))
+            addItem(ClipData.Item(archive))
+            addItem(ClipData.Item(untyped))
+        }
+        val types = mapOf(photo to "image/jpeg", slip to "application/pdf", archive to "application/zip")
+        // The untyped file stays out too: the drag holds both kinds, so its own can't be told.
+        assertEquals(listOf(photo to false, slip to true), droppedNoteFiles(clip) { types[it] })
+        val one = ClipData("drop", arrayOf("application/pdf"), ClipData.Item(untyped))
+        assertEquals(listOf(untyped to true), droppedNoteFiles(one) { null })
+    }
+
+    /** A drop's read access goes once each file the note had room for has been read, and at once where it had none. */
+    @Test
+    fun aDropsReadAccessGoesOnceItsFilesAreRead() {
+        var released = 0
+        val access = DropAccess(2) { released += 1 }
+        access.read()
+        assertEquals(0, released)
+        access.read()
+        assertEquals(1, released)
+        DropAccess(0) { released += 1 }
+        assertEquals(2, released)
     }
 }

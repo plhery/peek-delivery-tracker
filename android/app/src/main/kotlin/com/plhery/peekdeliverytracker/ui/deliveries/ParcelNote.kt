@@ -183,6 +183,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import android.content.ClipData
+import android.content.ClipDescription
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.draganddrop.dragAndDropTarget
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.draganddrop.DragAndDropEvent
+import androidx.compose.ui.draganddrop.DragAndDropTarget
+import androidx.compose.ui.draganddrop.mimeTypes
+import androidx.compose.ui.draganddrop.toAndroidDragEvent
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 
 /**
  * The note sheet open over the window (a page's `showingNote`, the list's `prompts.noting`), kept with the window by
@@ -285,6 +302,9 @@ internal class NoteSheetWork(val request: NoteRequest, opened: String, val opene
 
     /** The three ways to add a file show under its button. */
     var choosing: Boolean by mutableStateOf(false)
+
+    /** A drag of photos or PDFs is over the sheet ([noteDrop]), which says where to drop them. */
+    var dropping: Boolean by mutableStateOf(false)
 
     /** Whether the field took the focus as the sheet came up: a window made again leaves it to [keptFocus]. */
     var focusAsked: Boolean = false
@@ -1322,7 +1342,7 @@ internal fun ParcelNoteHost(state: DeliveriesState) {
  * guest's note is kept) with the characters left for the last 100, said to TalkBack once typing pauses; the files, each
  * opening as the card's do, and those on their way, each with its ✕ or its retry; the problems; "Add a photo or file", which opens to the camera,
  * the photos and the files; why the save failed; Save; and Delete where it opened on a note. A file removed says so
- * with its Undo at the sheet's foot.
+ * with its Undo at the sheet's foot. Photos and PDFs dragged from another app can be dropped anywhere on it ([noteDrop]).
  */
 @Composable
 private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parcel, choosers: NoteChoosers) {
@@ -1344,7 +1364,7 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
         state.announce(left)
     }
     val toast = notes.toast?.takeIf { it.kind == NoteToastKind.File && it.parcelId == parcel.id }
-    Box(Modifier.fillMaxSize().background(colors.sheet)) {
+    Box(Modifier.fillMaxSize().background(colors.sheet).noteDrop(state, sheet, parcel)) {
         KeyboardScrollColumn(Modifier.fillMaxSize(), bottom = bottom, dismissesKeyboard = true) {
             Column(
                 Modifier
@@ -1426,6 +1446,7 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
                     .widthIn(max = NOTE_TOAST_WIDTH),
             )
         }
+        if (sheet.dropping) NoteDropHint()
     }
 }
 
@@ -1800,6 +1821,132 @@ private fun named(upload: NoteFileUpload, name: String): NoteFileUpload =
     if (upload.type.isPdf) upload else NoteFileUpload(upload.bytes, noteFileName(name, upload.type), upload.type, upload.width, upload.height)
 
 /**
+ * Takes photos and PDFs dragged onto the sheet from another app (`.onDrop(of: [.image, .pdf])`), as those chosen from
+ * the photos or the files join the note: each keeps the name the app that gave it says, else "photo" or "PDF", as many as
+ * the note has room for, the rest said too many. While such a drag is over the sheet ([NoteSheetWork.dropping]), the
+ * sheet says where to drop it ([NoteDropHint]). Nothing is taken while the words are being saved. The drop's read access to what it
+ * holds is let go once each file taken has been read.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun Modifier.noteDrop(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parcel): Modifier {
+    val activity = LocalActivity.current
+    val context = LocalContext.current
+    val localizer = LocalLocalizer.current
+    val dropped by rememberUpdatedState(parcel)
+    val words by rememberUpdatedState(localizer)
+    val target = remember(state, sheet, activity, context) {
+        object : DragAndDropTarget {
+            override fun onEntered(event: DragAndDropEvent) {
+                sheet.dropping = true
+            }
+
+            override fun onExited(event: DragAndDropEvent) {
+                sheet.dropping = false
+            }
+
+            override fun onEnded(event: DragAndDropEvent) {
+                sheet.dropping = false
+            }
+
+            override fun onDrop(event: DragAndDropEvent): Boolean {
+                sheet.dropping = false
+                val drag = event.toAndroidDragEvent()
+                val clip = drag.clipData ?: return false
+                val permissions = activity?.requestDragAndDropPermissions(drag)
+                val files = droppedNoteFiles(clip) { context.contentResolver.getType(it) }
+                if (files.isEmpty()) {
+                    permissions?.release()
+                    return false
+                }
+                val source = state.source
+                val access = DropAccess(minOf(files.size, source.notes.room(dropped))) { permissions?.release() }
+                val picks = files.map { (uri, pdf) ->
+                    val fallback = words.text(if (pdf) "note.files.pdf" else "note.files.photo")
+                    NotePick(fallback, pdf) {
+                        try {
+                            NoteFilePreparation.prepare(context, uri).let { if (it.name.isBlank()) named(it, fallback) else it }
+                        } finally {
+                            access.read()
+                        }
+                    }
+                }
+                source.notes.add(source, dropped, picks)
+                return true
+            }
+        }
+    }
+    return dragAndDropTarget(shouldStartDragAndDrop = { event -> !sheet.saving && event.mimeTypes().any(::takesNoteFile) }, target = target)
+}
+
+/** Whether a file of `type` can join a note: any picture, which is turned away later if it isn't one a note takes, or a PDF. */
+internal fun takesNoteFile(type: String): Boolean = type.startsWith("image/") || type == PDF_TYPE
+
+/**
+ * The photos and PDFs [clip] holds, each with whether it is a PDF: by the type its app gives it ([typeOf]), else by the
+ * one picture or PDF type the drag says it holds. Text, and files of other kinds, stay out.
+ */
+internal fun droppedNoteFiles(clip: ClipData, typeOf: (Uri) -> String?): List<Pair<Uri, Boolean>> = (0 until clip.itemCount).mapNotNull { index ->
+    val uri = clip.getItemAt(index).uri ?: return@mapNotNull null
+    val type = runCatching { typeOf(uri) }.getOrNull() ?: clip.description.singleNoteType()
+    type?.takeIf(::takesNoteFile)?.let { uri to (it == PDF_TYPE) }
+}
+
+/** The one picture or PDF type a drag says it holds, for a file its app doesn't type. */
+private fun ClipDescription.singleNoteType(): String? =
+    (0 until mimeTypeCount).map(::getMimeType).filter(::takesNoteFile).distinct().singleOrNull()
+
+/**
+ * A drop's read access to the files it holds ([release] lets it go), kept until [left] of them, those the note had room
+ * for, have each been read, or failed to be.
+ */
+internal class DropAccess(private var left: Int, private val release: () -> Unit) {
+    init {
+        if (left <= 0) release()
+    }
+
+    @Synchronized
+    fun read() {
+        left -= 1
+        if (left == 0) release()
+    }
+}
+
+/**
+ * `dropHint`: a paperclip in title over "note.files.drop" in headline, 10 apart, in the ink, filling the sheet 12 in on
+ * the soft yellow at 92 %, its corners of 20 traced by a dashed line of ochre 2 wide (8 on, 6 off). TalkBack hears none
+ * of it, and touches go through it.
+ */
+@Composable
+private fun NoteDropHint() {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val ochre = colors.resolve(ExperimentalPalette.ochre)
+    val shape = ContinuousRoundedShape(20.dp)
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(12.dp)
+            .testTag(PARCEL_NOTE_DROP)
+            .clearAndSetSemantics {}
+            .background(colors.yellowSoft.copy(alpha = colors.yellowSoft.alpha * 0.92f), shape)
+            .drawWithContent {
+                drawContent()
+                val inset = 1.dp.toPx()
+                val outline = shape.createOutline(Size(size.width - 2 * inset, size.height - 2 * inset), layoutDirection, this)
+                translate(inset, inset) {
+                    drawOutline(outline, ochre, style = Stroke(width = 2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 6.dp.toPx()))))
+                }
+            },
+        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        PeekSymbol("paperclip", font = type.title, tint = colors.ink)
+        Text(LocalLocalizer.current.text("note.files.drop"), color = colors.ink, textAlign = TextAlign.Center, style = type.headline.sfLines())
+    }
+}
+
+/**
  * "Add a photo or file" with its paperclip, an outlined button 44 tall at least; it opens to the [NoteChoosers]:
  * taking a photo, where the phone has a camera, choosing photos and choosing a file. A note with no room says so
  * instead.
@@ -2088,6 +2235,7 @@ internal const val PARCEL_NOTE_FIELD = "parcelNote.field"
 internal const val PARCEL_NOTE_LOCK = "parcelNote.lock"
 internal const val PARCEL_NOTE_COUNT = "parcelNote.count"
 internal const val PARCEL_NOTE_ADD = "parcelNote.add"
+internal const val PARCEL_NOTE_DROP = "parcelNote.drop"
 internal const val PARCEL_NOTE_CAMERA = "parcelNote.camera"
 internal const val PARCEL_NOTE_PHOTOS = "parcelNote.photos"
 internal const val PARCEL_NOTE_DOCUMENTS = "parcelNote.documents"
@@ -2104,3 +2252,5 @@ internal const val PARCEL_NOTE_DELETE = "parcelNote.delete"
 internal const val PARCEL_NOTE_TOAST = "parcelNote.toast"
 internal const val PARCEL_NOTE_VIEWER = "parcelNote.viewer"
 internal const val LIST_NOTE_MARK = "list.noteMark"
+
+private const val PDF_TYPE = "application/pdf"

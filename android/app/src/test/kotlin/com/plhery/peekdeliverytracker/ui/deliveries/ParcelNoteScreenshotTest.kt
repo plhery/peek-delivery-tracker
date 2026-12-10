@@ -53,7 +53,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * The demo's private note, on the record from Round Midnight Records, with the iPhone's bars: its card in the list with
  * the mark after its name, light and dark and at the largest Android text on a 360-wide phone; the card's menu; its
- * page with the note and its two files, and a file's menu; its sheet, an account's and a guest's; the sheet once a file was too big
+ * page with the note and its two files, and a file's menu; its sheet, an account's and a guest's, and under a drag; the sheet once a file was too big
  * and another waits for a connection; the list searching a word of the note, its few words under the name; and what a
  * shop's email said at the top of an account's note.
  */
@@ -68,6 +68,7 @@ class ParcelNoteScreenshotTest {
 
     private lateinit var view: View
     private lateinit var source: FakeDeliveries
+    private lateinit var deliveries: DeliveriesState
 
     private val record get() = DemoCards.parcels().first { it.trackingNumber == DemoNote.PARCEL }
 
@@ -83,7 +84,7 @@ class ParcelNoteScreenshotTest {
         compose.setContent {
             view = LocalView.current
             val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalDeliveriesState provides { deliveries = it }) {
                 Box(Modifier.fillMaxSize().testTag(SHOT)) {
                     RootHost(state = session, dark = dark, reduceMotion = false, source = source)
                 }
@@ -227,6 +228,21 @@ class ParcelNoteScreenshotTest {
 
     @Test
     fun theSheetInDark() = sheet(dark = true)
+
+    /** A photo or PDF dragged over the sheet from another app: the sheet says where to drop it. */
+    private fun dropping(dark: Boolean) {
+        show(dark = dark)
+        openTheSheet()
+        compose.runOnUiThread { source.notes.sheet(deliveries.noting!!.id)!!.dropping = true }
+        settle()
+        compose.screenshot("note_sheet_drop_${theme(dark)}")
+    }
+
+    @Test
+    fun theSheetUnderADrag() = dropping(dark = false)
+
+    @Test
+    fun theSheetUnderADragInDark() = dropping(dark = true)
 
     /** A guest's sheet, which says the note stays on this phone until they sign in. */
     private fun guestSheet(dark: Boolean) {

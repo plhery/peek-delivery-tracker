@@ -170,7 +170,7 @@ class HapticsDeviceTest {
 
     /**
      * A-H02: `.sensoryFeedback(.success, trigger: postmarks)`: parcels delivered as the list is looked at are held, and
-     * 0.3 s after the hold starts its postmark lands with one success, CONFIRM: nothing at 250 ms, one by 350 ms, nothing
+     * 0.5 s after the hold starts its postmark lands with one success, CONFIRM: nothing at 450 ms, one by 550 ms, nothing
      * more as the cards fly to their places. Two parcels delivered together are one hold, one more another.
      */
     @Test
@@ -191,12 +191,12 @@ class HapticsDeviceTest {
             deliver(parcels)
             framesUntil(1.0) { holding() }
             val start = walk.now()
-            walk.advanceTo(start + 250)
+            walk.advanceTo(start + 450)
             walk.recompose()
             assertEquals(postmarks, walk.onUi { walk.deliveries.postmarks })
-            assertNone("A-H02-$hold-250ms")
+            assertNone("A-H02-$hold-450ms")
 
-            walk.advanceTo(start + 350)
+            walk.advanceTo(start + 550)
             walk.recompose()
             assertEquals(postmarks + 1, walk.onUi { walk.deliveries.postmarks })
             assertOne("A-H02-$hold-postmark", success())

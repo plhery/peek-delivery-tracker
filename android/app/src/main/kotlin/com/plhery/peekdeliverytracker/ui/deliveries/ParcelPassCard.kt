@@ -1,5 +1,9 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -151,6 +155,8 @@ fun ParcelPassCard(
     val status = listOfNotNull(
         localizer.parcelStatus(parcel), parcel.pickupPlace, localizer.text("link.frozen.label").takeIf { stale },
     ).joinToString(" · ")
+    // As the parcel arrives on its card, the status it showed fades out, then the delivered one fades in.
+    val line = deliveredLine(arrived, CardStatusLine(status, parcel.isDelivered))
     val ink = colors.resolve(identity.ink)
     // A long status runs over the start of the route's map, where it takes the ink that reads on its countries.
     val mapInk = rememberMapInk(identity)
@@ -238,22 +244,63 @@ fun ParcelPassCard(
                 if (carrierNotice != null) Text(carrierNotice, color = colors.secondaryText, style = type.caption.sfLines())
                 if (delivering != null) Text(delivering, color = colors.secondaryText, style = type.caption.sfLines())
                 if (showsStatus) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        NewUpdateDot(newUpdate, statusInk)
-                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                            if (parcel.isDelivered) {
-                                PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = statusInk)
+                    // The flag goes under the status, 5 and its own 4 below it as the lines are spaced, in one column
+                    // with it so that a card that lets its flag go as it arrives shrinks by all of that.
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            NewUpdateDot(newUpdate, statusInk)
+                            Row(
+                                Modifier.graphicsLayer { alpha = line.opacity() },
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (line.line.delivered) {
+                                    PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = statusInk)
+                                }
+                                Text(line.line.text, color = statusInk, style = type.caption.sfLines())
                             }
-                            Text(status, color = statusInk, style = type.caption.sfLines())
                         }
+                        LeavingFlag(flag, flagSymbol, calm = flag == outage, leaves = arrived && !reduceMotion)
                     }
+                } else {
+                    // Without its status, the card shows its flag.
+                    ParcelFlag(flag, flagSymbol, Modifier.padding(top = 4.dp), calm = flag == outage)
                 }
-                if (flag != null) ParcelFlag(flag, flagSymbol, Modifier.padding(top = 4.dp), calm = flag == outage)
             }
         }
         SelectedCardRing(selected, Radii.card, Modifier.matchParentSize())
     }
 }
+
+/** What a card's status line says, and whether it takes the delivered tick ([deliveredLine]). */
+private data class CardStatusLine(val text: String, val delivered: Boolean)
+
+/**
+ * The card's flag under its status line. One that `leaves`, on a card whose parcel has just arrived, fades as the card
+ * shrinks, so that the cards under it glide up rather than jump (`unflagged`); another comes and goes at once.
+ */
+@Composable
+private fun LeavingFlag(flag: String?, symbol: String, calm: Boolean, leaves: Boolean) {
+    // What it said, while it fades.
+    val said = remember { arrayOfNulls<FlagWords>(1) }
+    if (flag != null) said[0] = FlagWords(flag, symbol, calm)
+    if (!leaves) {
+        if (flag != null) ParcelFlag(flag, symbol, Modifier.padding(top = FLAG_GAP), calm = calm)
+        return
+    }
+    AnimatedVisibility(
+        visible = flag != null,
+        enter = EnterTransition.None,
+        exit = fadeOut(Motion.snappy(0.32)) + shrinkVertically(Motion.snappy(0.32), shrinkTowards = Alignment.Top),
+    ) {
+        said[0]?.let { ParcelFlag(it.text, it.symbol, Modifier.padding(top = FLAG_GAP), calm = it.calm) }
+    }
+}
+
+private class FlagWords(val text: String, val symbol: String, val calm: Boolean)
+
+/** The flag's room above it under the status line: the 5 between the card's lines and its own 4. */
+private val FLAG_GAP = 9.dp
 
 /**
  * A card drawn as a parcel's is, for what has no carrier yet (an order, a shop's wait): the parcel card's shape, colours

@@ -25,7 +25,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.AlignmentLine
@@ -134,6 +133,12 @@ fun NextDeliveryPass(
         label = "next up appearing",
     )
     val press by keyframeAnimator(1.0, arrived) { PeekKeyframes.deliveredNextUp }
+    // "Next up" goes as the line it stood over fades out (`.easeIn(duration: 0.1)`), at once as the card leaves the hold.
+    val nextUpOpacity = animateFloatAsState(
+        if (arrived) 0f else 1f,
+        if (arrived && !reduceMotion) Motion.easeIn(0.1) else snap(),
+        label = "next up leaving",
+    )
 
     val name = parcel.label.ifEmpty { localizer.text("common.parcel") }
     // While the reader's own list is searching, the name marks the match, and a match in the note shows its few words.
@@ -150,6 +155,9 @@ fun NextDeliveryPass(
         localizer.parcelExpectedDay(parcel, now) ?: if (arrived) localizer.parcelCompletionDate(parcel, now) else null,
     ).joinToString(" · ")
     val peekAiWords = localizer.parcelPeekAiWords(parcel, peekAi, now)
+    // As the parcel arrives on its card, the line it showed fades out, then the delivered one fades in: its status, its
+    // tick and Peek AI's words, but not the dot of a new update before them.
+    val line = deliveredLine(arrived, NextStatusLine(status, arrived, peekAiWords))
     // The carrier's site down for every parcel says so calmly, in place of the failed update.
     val outage = parcel.shownCarrierOutage?.let {
         localizer.text("attention.carrier_outage", mapOf("carrier" to identities.displayName(it.carrier, language)))
@@ -216,7 +224,7 @@ fun NextDeliveryPass(
                 Spacer(Modifier.weight(1f))
                 // A parcel that has arrived is nobody's next: the words keep their room and go. They keep to the top
                 // of the card, clear of the route drawn below them.
-                NextUpWords(nextUp, identity, language.locale, map = placed, Modifier.alpha(if (arrived) 0f else 1f))
+                NextUpWords(nextUp, identity, language.locale, map = placed, Modifier.graphicsLayer { alpha = nextUpOpacity.value })
             }
             Row(
                 Modifier.padding(top = if (placed) 101.dp else 19.dp, bottom = 15.dp),
@@ -243,20 +251,31 @@ fun NextDeliveryPass(
                 status = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         NewUpdateDot(newUpdate, ink)
-                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                            if (arrived) PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = ink)
-                            Text(status, color = ink, style = type.caption.sfLines())
+                        Row(
+                            Modifier.graphicsLayer { alpha = line.opacity() },
+                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (line.line.delivered) {
+                                PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = ink)
+                            }
+                            Text(line.line.status, color = ink, style = type.caption.sfLines())
                         }
                     }
                 },
-                dot = { Text(" · ", color = ink, style = type.caption.sfLines()) },
-                peekAi = peekAiWords?.let { words -> { PeekAiPhrase(words, ink, type.caption) } },
+                dot = { Text(" · ", Modifier.graphicsLayer { alpha = line.opacity() }, color = ink, style = type.caption.sfLines()) },
+                peekAi = line.line.peekAi?.let { words ->
+                    { PeekAiPhrase(words, ink, type.caption, Modifier.graphicsLayer { alpha = line.opacity() }) }
+                },
             )
             if (flag != null) ParcelFlag(flag, "arrow.clockwise", Modifier.padding(top = 8.dp), calm = outage != null)
         }
         SelectedCardRing(selected, Radii.nextUp, Modifier.matchParentSize())
     }
 }
+
+/** What the card's status line says: its status, whether it takes the delivered tick, and Peek AI's words. */
+private data class NextStatusLine(val status: String, val delivered: Boolean, val peekAi: String?)
 
 /**
  * The card's status, then Peek AI's words after a dot, on their first baseline, where the two fit on one line; else the

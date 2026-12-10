@@ -541,7 +541,11 @@ private const val SHOWN_SETTLE_MILLIS = 700L
 /** How long a parcel kept from its link waits to be revealed where the list was covered (`.milliseconds(500)`). */
 private const val LINK_REVEAL_WAIT = 500L
 
-private const val POSTMARK_MILLIS = 300L
+/**
+ * How long a hold waits for its buzz and paper: until the postmark has landed (`DeliveryPostageStamp`'s, done at
+ * 0.48 s).
+ */
+private const val POSTMARK_MILLIS = 500L
 
 /** How long a hold that began as the list came into view waits for its postmark (`delivered.late`). */
 private const val LATE_POSTMARK_MILLIS = 700L

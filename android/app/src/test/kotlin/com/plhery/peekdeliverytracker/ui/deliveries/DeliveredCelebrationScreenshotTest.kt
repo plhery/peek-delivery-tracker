@@ -121,16 +121,16 @@ class DeliveredCelebrationScreenshotTest {
     @Test
     fun theCardHeldWithItsPostmark() {
         deliver(dark = false, atOnce = true)
-        shot(900, "celebration_held_light")
+        shot(1_100, "celebration_held_light")
     }
 
     /**
-     * The paper 0.45 s after the check, the maps made at once: a card whose map came from another thread after the check
+     * The paper 0.65 s after the check, 0.15 s into its burst, the maps made at once: a card whose map came from another thread after the check
      * would still be fading it in, a frame further on or not as that thread was quick, which a slow runner showed.
      */
     private fun paper(dark: Boolean) {
         deliver(dark, atOnce = true)
-        shot(450, "celebration_paper_${theme(dark)}")
+        shot(650, "celebration_paper_${theme(dark)}")
     }
 
     @Test
@@ -147,7 +147,7 @@ class DeliveredCelebrationScreenshotTest {
     @Test
     fun theCardsMidFlight() {
         deliver(dark = false, atOnce = true)
-        advance(900)
+        advance(1_100)
         // The window draws the held cards, whose pictures fly: Robolectric draws it only when asked, as for a shot.
         compose.awaitFrame()
         // The flights set off once the list has laid out the cards they become.

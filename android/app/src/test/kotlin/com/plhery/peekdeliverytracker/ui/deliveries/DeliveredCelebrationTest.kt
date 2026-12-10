@@ -172,11 +172,11 @@ class DeliveredCelebrationTest {
         deliver()
 
         // The cards keep their places while the postmark lands.
-        advance(250)
+        advance(450)
         assertFalse(tapped())
         assertFalse(shows(DELIVERED_PAPER))
         assertEquals(nextTop, top("New trainers"), 0.5f)
-        // At 300 ms: one tap of success and one burst of paper, for both parcels.
+        // At 500 ms: one tap of success and one burst of paper, for both parcels.
         advance(100)
         assertTrue(tapped())
         assertEquals(1, bursts)
@@ -212,7 +212,7 @@ class DeliveredCelebrationTest {
         deliver(arrived + after.first { it.id == trainers.id })
 
         // Postmarked and read in its place, the card is the list's last on its way.
-        advance(400)
+        advance(600)
         assertTrue(shows(DELIVERED_PAPER))
         assertFalse(shows(ALL_ARRIVED))
         assertEquals(nextTop, top("New trainers"), 0.5f)
@@ -257,15 +257,16 @@ class DeliveredCelebrationTest {
         show()
         val nextTop = top("New trainers")
         deliver(trainers)
-        advance(500)
+        advance(600)
         assertEquals(1, bursts)
-        // The chocolate arrives as the trainers' card is read: both are held from now, and each postmark taps.
+        // The chocolate arrives as the trainers' card is read: both are held from now, past when the trainers' would
+        // have left, and each postmark taps.
         deliver(trainers.with("Belgian chocolate", after))
-        advance(500)
+        advance(600)
         assertFalse(shows(DELIVERED_FLIGHTS))
         assertEquals(nextTop, top("New trainers"), 0.5f)
         assertEquals(2, bursts)
-        advance(500)
+        advance(600)
         assertTrue(shows(DELIVERED_FLIGHTS))
 
         // A check during the flights that finds nothing more lets them land.
@@ -281,7 +282,7 @@ class DeliveredCelebrationTest {
         show()
         val nextTop = top("New trainers")
         deliver()
-        advance(1050)
+        advance(1250)
         assertTrue(shows(DELIVERED_FLIGHTS))
         // A narrower window: the cards are at their new places at once.
         windowWidth = 380.dp
@@ -291,7 +292,7 @@ class DeliveredCelebrationTest {
 
         // The next check delivers Moon lamp, and the tab is left mid-flight: back on it, each card shows once, at rest.
         deliver(demo[2])
-        advance(1050)
+        advance(1250)
         assertTrue(shows(DELIVERED_FLIGHTS))
         compose.onNodeWithContentDescription("Passport").performClick()
         advance(500)
@@ -308,7 +309,7 @@ class DeliveredCelebrationTest {
         show()
         val nextTop = top("New trainers")
         deliver()
-        advance(1050)
+        advance(1250)
         assertTrue(shows(DELIVERED_FLIGHTS))
         compose.card("Birthday gift").performClick()
         advance(1000)
@@ -341,7 +342,7 @@ class DeliveredCelebrationTest {
         show(recreation = recreation)
         val nextTop = top("New trainers")
         deliver()
-        advance(1050)
+        advance(1250)
         assertTrue(shows(DELIVERED_FLIGHTS))
         recreation.recreate()
         frame()
@@ -350,7 +351,7 @@ class DeliveredCelebrationTest {
 
         // The next check delivers Moon lamp, and the app goes to the background mid-flight: back, the cards are at rest.
         deliver(demo[2])
-        advance(1050)
+        advance(1250)
         assertTrue(shows(DELIVERED_FLIGHTS))
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         advance(100)
@@ -409,7 +410,7 @@ class DeliveredCelebrationTest {
         val listTop = list.getUnclippedBoundsInRoot().top.value
 
         deliver(before + records.dropLast(1) + arrived)
-        advance(350)
+        advance(550)
         // The paper comes out of the end of its card, as it shows.
         assertEquals(1, bursts)
         val origin = deliveries.paper!!.confetti.origin
@@ -434,7 +435,7 @@ class DeliveredCelebrationTest {
         show()
         val nextTop = top("New trainers")
         deliver()
-        advance(400)
+        advance(600)
         compose.card("New trainers").performSemanticsAction(SemanticsActions.OnLongClick)
         advance(100)
         compose.onNodeWithTag(CARD_MENU).assertExists()
@@ -455,7 +456,7 @@ class DeliveredCelebrationTest {
         show()
         usedTwoEarlierDays()
         deliver()
-        advance(1050)
+        advance(1250)
         assertTrue(shows(DELIVERED_FLIGHTS))
         assertEquals(emptyList<String>(), source.reviewCalls)
         advanceUntil(2) { !shows(DELIVERED_FLIGHTS) }
@@ -475,7 +476,7 @@ class DeliveredCelebrationTest {
         show()
         usedTwoEarlierDays()
         deliver()
-        advance(1050)
+        advance(1250)
         advanceUntil(2) { !shows(DELIVERED_FLIGHTS) }
         frame()
         assertEquals(listOf("prepare"), source.reviewCalls)
@@ -498,7 +499,7 @@ class DeliveredCelebrationTest {
         show()
         usedTwoEarlierDays()
         deliver()
-        advance(1050)
+        advance(1250)
         advanceUntil(2) { !shows(DELIVERED_FLIGHTS) }
         frame()
         assertEquals(listOf("prepare"), source.reviewCalls)
@@ -533,7 +534,7 @@ class DeliveredCelebrationTest {
         show(recreation = recreation)
         usedTwoEarlierDays()
         deliver()
-        advance(1050)
+        advance(1250)
         advanceUntil(2) { !shows(DELIVERED_FLIGHTS) }
         frame()
         assertEquals(listOf("prepare"), source.reviewCalls)

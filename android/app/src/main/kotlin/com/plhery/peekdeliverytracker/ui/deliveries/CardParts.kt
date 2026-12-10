@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -22,10 +23,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -275,6 +280,51 @@ fun ParcelFlag(text: String, symbol: String, modifier: Modifier = Modifier, calm
         PeekSymbol(symbol, font = type.style(IosTextStyle.Caption2, FontWeight.SemiBold), tint = tint)
         Text(text, color = tint, style = type.style(IosTextStyle.Caption, FontWeight.Medium).sfLines())
     }
+}
+
+/**
+ * `deliveredLine(_:)`: a card's status line as its parcel arrives on it. The line as it was fades out, then the
+ * delivered line fades in, 0.1 s each, so that the two never show over each other; as the card leaves the hold, or under
+ * Reduce Motion, the line simply changes. Gives what the line shows of `line`, what it shows now, and its opacity, read
+ * as it is drawn.
+ */
+@Composable
+internal fun <T> deliveredLine(arrived: Boolean, line: T): ShownLine<T> {
+    val reduceMotion = PeekTheme.reduceMotion
+    val fade = remember { DeliveredLineFade(line, arrived) }
+    // Read in every pass, so that the card is drawn again with its new line once the old one has faded out.
+    val fadingOut = fade.fadingOut
+    // The pass its parcel arrives in still shows the line as it was, which fades out first.
+    val arriving = arrived && !fade.arrived && !reduceMotion
+    val shown = if (arrived && (arriving || fadingOut)) fade.was else line
+    SideEffect {
+        if (arriving) fade.fadingOut = true
+        if (!fade.fadingOut) fade.was = line
+        fade.arrived = arrived
+    }
+    // Told at the pass it arrives in whether the line fades, rather than asked after it, which may come first.
+    LaunchedEffect(fade, arrived) {
+        if (!arriving) {
+            fade.fadingOut = false
+            fade.opacity.snapTo(1f)
+            return@LaunchedEffect
+        }
+        fade.fadingOut = true
+        fade.opacity.animateTo(0f, Motion.easeIn(0.1))
+        fade.fadingOut = false
+        fade.opacity.animateTo(1f, Motion.easeOut(0.1))
+    }
+    return ShownLine(shown) { if (arrived) fade.opacity.value else 1f }
+}
+
+/** What a card's status line shows, and its opacity as it is drawn ([deliveredLine]). */
+internal class ShownLine<T>(val line: T, val opacity: () -> Float)
+
+/** A status line's fade as its parcel arrives: the line it showed, whether that still fades out, and the opacity. */
+@Stable
+private class DeliveredLineFade<T>(var was: T, var arrived: Boolean) {
+    var fadingOut by mutableStateOf(false)
+    val opacity = Animatable(1f)
 }
 
 /**

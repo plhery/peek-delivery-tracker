@@ -50,6 +50,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -952,10 +953,15 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     val markNew by state.source.markNewUpdates.collectAsState()
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
-    val notice = if (!item.attention || arrived) {
+    // One just delivered keeps the flag it showed as it was until it lets it go, a moment later, so that the card's new
+    // height moves the cards under it rather than jumping them (`unflagged`); under Reduce Motion it goes at once.
+    var unflagged by remember(parcel.id) { mutableStateOf(arrived) }
+    LaunchedEffect(arrived) { unflagged = arrived }
+    val flagging = if (!arrived) shown else parcel.takeUnless { unflagged || PeekTheme.reduceMotion }
+    val notice = if (!item.attention || flagging == null) {
         null
     } else {
-        remember(shown, localizer, language) { shown.notice(now())?.label(shown, localizer, now()) }
+        remember(flagging, localizer, language) { flagging.notice(now())?.label(flagging, localizer, now()) }
     }
     val place = state.cardPlace(parcel.id)
     val onName = state.names(parcel.id)

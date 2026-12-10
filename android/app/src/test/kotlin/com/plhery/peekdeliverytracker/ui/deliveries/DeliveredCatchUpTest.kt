@@ -337,9 +337,9 @@ class DeliveredCatchUpTest {
     fun besideItsPageOnATabletADeliverySeenArrivingDoesntArriveAgain() {
         show()
         assertTrue(shows(PAGE_COLUMN))
-        // Seen arriving, it is held as a live one is: its postmark at 300 ms.
+        // Seen arriving, it is held as a live one is: its postmark at 500 ms.
         deliver()
-        advance(250)
+        advance(450)
         assertEquals(arrived, deliveries.hold.ids)
         assertFalse(deliveries.hold.late)
         assertEquals(0, bursts)

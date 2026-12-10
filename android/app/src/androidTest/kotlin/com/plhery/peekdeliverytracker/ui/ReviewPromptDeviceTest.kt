@@ -224,8 +224,8 @@ class ReviewPromptDeviceTest {
         /** Three frames either side of the ask, for the frame the wait started in. */
         const val SLACK_MILLIS = 48L
 
-        /** The postmark's 0.3 s and the card's 0.65 s of reading before it is let go, less a frame. */
-        const val POSTMARK_READ_MILLIS = 930L
+        /** The postmark's 0.5 s and the card's 0.65 s of reading before it is let go, less a frame. */
+        const val POSTMARK_READ_MILLIS = 1_130L
 
         /** Long enough for the card to be held, read and flown to its place. */
         const val LANDING_MILLIS = 10_000L

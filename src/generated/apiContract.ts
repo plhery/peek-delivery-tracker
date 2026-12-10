@@ -1585,7 +1585,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^X[MRUW]\\d{12}[0-9A-Z]$",
+        "pattern": "^(?:X[MRUW]|PC)\\d{12}[0-9A-Z]$",
         "confidence": "low"
       },
       {
@@ -31828,7 +31828,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bangkok",
     "tracking": {
       "mode": "automatic",
-      "adapter": "tp-logistics-th"
+      "adapter": "tp-logistics-th",
+      "recognitionRank": 111
     },
     "trackingUrlTemplate": "https://tptrack.info/ecom/dtrack.php?id={trackingNumber}&type=a1",
     "linkRules": [
@@ -41033,7 +41034,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Brisbane",
     "tracking": {
       "mode": "automatic",
-      "adapter": "fastgo"
+      "adapter": "fastgo",
+      "recognitionRank": 86
     },
     "trackingUrlTemplate": "https://www.fastgo.com.au/WaybillQuery/?from=bs&bill={trackingNumber}",
     "linkRules": [
@@ -41204,7 +41206,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "janco-express"
+      "adapter": "janco-express",
+      "recognitionRank": 92
     },
     "trackingUrlTemplate": "https://track.jancoexpress.com/cargotracking_xp/itxp/xpop/xpordertrack?as_order_no={trackingNumber}",
     "linkRules": [
@@ -49749,7 +49752,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "the-human-express"
+      "adapter": "the-human-express",
+      "recognitionRank": 108
     },
     "trackingUrlTemplate": "https://thehuman.express/trackings?trackings={trackingNumber}",
     "linkRules": [
@@ -50034,7 +50038,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "express-ru"
+      "adapter": "express-ru",
+      "recognitionRank": 84
     },
     "linkRules": [],
     "detectionRules": [
@@ -53967,7 +53972,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "dpdex"
+      "adapter": "dpdex",
+      "recognitionRank": 79
     },
     "linkRules": [
       {
@@ -62373,14 +62379,16 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "SA",
       "KW",
-      "AE"
+      "AE",
+      "ZA"
     ],
     "color": "#1f63ac",
     "selectable": true,
     "timezone": "Asia/Riyadh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "gfs-express"
+      "adapter": "gfs-express",
+      "recognitionRank": 241
     },
     "trackingUrlTemplate": "https://track.gfsxpress.com/#/track-order?trackingStr={trackingNumber}",
     "linkRules": [
@@ -62404,6 +62412,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^CGX\\d{8}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^GE\\d{13}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://track.gfsxpress.com/"
@@ -66907,7 +66919,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "hgd"
+      "adapter": "hgd",
+      "recognitionRank": 91
     },
     "linkRules": [
       {
@@ -77415,7 +77428,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "sutongst"
+      "adapter": "sutongst",
+      "recognitionRank": 96
     },
     "linkRules": [],
     "detectionRules": [
@@ -82153,7 +82167,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "rongding"
+      "adapter": "rongding",
+      "recognitionRank": 93
     },
     "linkRules": [],
     "detectionRules": [
@@ -82182,7 +82197,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "tengyun"
+      "adapter": "tengyun",
+      "recognitionRank": 98
     },
     "linkRules": [
       {
@@ -82221,7 +82237,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "tianzheng"
+      "adapter": "tianzheng",
+      "recognitionRank": 109
     },
     "trackingUrlTemplate": "https://zstz.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -82260,7 +82277,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "shengtu"
+      "adapter": "shengtu",
+      "recognitionRank": 94
     },
     "linkRules": [],
     "detectionRules": [
@@ -82286,7 +82304,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "szst"
+      "adapter": "szst",
+      "recognitionRank": 97
     },
     "linkRules": [],
     "detectionRules": [
@@ -82333,7 +82352,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "zhenna"
+      "adapter": "zhenna",
+      "recognitionRank": 113
     },
     "linkRules": [
       {

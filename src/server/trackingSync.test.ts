@@ -1048,7 +1048,7 @@ describe('status observation collection', () => {
   it('files a universal provider\'s copy of a direct carrier\'s scan under that carrier, read by its map', () => {
     // The key an unmapped observation of a carrier's wording carries.
     const carrierKey = (carrier: string, description: string) => collectStatusObservations([{ package_id: 'package-1',
-      stage: 'pending', description, provider_event_id: `${carrier}:key`, raw_data: { stage_source: 'none' } }], carrier)[0]?.observation_key;
+      stage: 'pending', description, provider_event_id: `${carrier}:key`, raw_data: { stage_source: 'wording:provider' } }], carrier)[0]?.observation_key;
     const parcel = { id: 'package-1', carrier: 'pitney-bowes' };
     const stored = [
       { provider_event_id: 'pitney-bowes:closed', stage: 'in_transit', description: 'Container Closed' },
@@ -1171,6 +1171,23 @@ describe('status observation collection', () => {
       ['delivery attempt finished,return to local logistics company warehouse.', 'in_transit'],
       ['fixture notice 12', 'failed_attempt'],
     ]);
+  });
+
+  it('counts a carrier’s scan its map stages that the scraper holds at pending without a source as mapped', () => {
+    const scan = (code: string, description: string, stage: string, stage_source = 'none') => ({
+      package_id: 'package-1', stage, description,
+      provider_event_id: `aliexpress:${code}:${stage}`, raw_data: { stage_source, provider_code: code },
+    });
+    // AliExpress's import clearance start filed before the flight leaves: its map reads the code as customs.
+    const filed = scan('CC_IM_START', 'Import customs clearance started', 'pending');
+    expect(collectStatusObservations([filed], 'aliexpress')).toEqual([]);
+    expect(collectMappedStatusKeys([filed], 'aliexpress')).toHaveLength(1);
+    // Held at pending by a wording rule, in another stage without a source, or a code no map stages: still unmapped.
+    for (const unmapped of [
+      scan('CC_IM_START', 'Import customs clearance started', 'pending', 'wording:provider'),
+      scan('CC_IM_START', 'Import customs clearance started', 'in_transit'),
+      scan('FIXTURE_CODE_12', 'Fixture notice 12', 'pending'),
+    ]) expect(collectStatusObservations([unmapped], 'aliexpress')).toHaveLength(1);
   });
 
   it('keys the wording a carrier map resolved in every scan that carried it', () => {

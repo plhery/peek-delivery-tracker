@@ -460,6 +460,9 @@ wording as registered.
 So does a carrier's scan the scraper serves with no source of its own as the scan before told
 again, such as iMile's attempt end after the failed attempt it ends, when the carrier's map gives
 its wording the stage it was served with.
+So does a carrier's scan its map stages past the announcement that the scraper holds at pending
+with no source of its own where it moves nothing, such as AliExpress's import clearance start filed before the flight
+leaves: no map change would read it otherwise.
 There is one row per carrier, provider code and normalized
 description. A code longer than the row's 100 characters keys the row whole and is stored as
 its start and a short hash of the whole code, so codes that start alike keep their own rows.
@@ -485,7 +488,8 @@ purpose as `ignored`, with the map's note and its version.
 Each server version also asks the scraper it runs about the 1,000 most recently seen open
 rows, once, a minute after it starts, with the support case replay above. A row the map
 stages closes as `mapped`, its note naming the stage, and the stage it was last seen with
-when that differs: the stored scans of finished parcels may then need a repair. A row the
+when that differs: the stored scans of finished parcels may then need a repair, unless the
+scraper held the scan at pending on purpose, as above. A row the
 map leaves unmapped on purpose closes as `ignored` with the map's note. Both record the
 version. The replay reads a shortened code as one no map lists; a check that maps the whole
 code closes its row. A row that version itself saw unmapped stays open, since its map covers

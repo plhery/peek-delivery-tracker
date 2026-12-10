@@ -245,6 +245,21 @@ export function sourceLeftToScanBefore(observation: JsonObject): boolean {
 }
 
 /**
+ * Whether a carrier's own scan the scraper holds at pending on purpose counts as mapped: one its carrier's map
+ * stages as a step past the announcement, served pending with no source of its own where it moves nothing, such as
+ * AliExpress's import clearance start filed before the flight leaves, or at the second of the delivering carrier's
+ * receipt. The map that stages its wording stands behind it; the scan's place among the parcel's scans keeps it from
+ * a step of its own, which no map change would read otherwise. A registration served pending stays for review.
+ */
+export function heldPending(observation: JsonObject): boolean {
+  if (observation.stage_source !== 'none' || observation.chosen_stage !== 'pending' || observation.carrier === UNIVERSAL_CARRIER) {
+    return false;
+  }
+  const answer = observedAnswer(observation);
+  return answer.kind === 'mapped' && !['pending', 'registered'].includes(answer.stage);
+}
+
+/**
  * Whether a scan is a registration told again after the parcel moved: the scraper serves a late
  * registration that repeats one from before the movement word for word as a notice on the stage the
  * parcel had, with no source of its own (`readLateRegistrations`). The map that reads its wording as
@@ -269,8 +284,12 @@ export function statusMapClosing(observation: JsonObject): Omit<StatusObservatio
   const answer = observedAnswer(observation);
   if (answer.kind === 'intentional_gap') return { resolution: 'ignored', note: answer.note.slice(0, 500) };
   if (answer.kind !== 'mapped') return null;
-  // A different stage from the sightings' says their stored scans may need a repair.
+  // A different stage from the sightings' says their stored scans may need a repair, unless the scraper held them at
+  // pending on purpose.
   const seen = typeof observation.chosen_stage === 'string' ? observation.chosen_stage : '';
+  if (heldPending(observation)) {
+    return { resolution: 'mapped', note: `The carrier status map gives it ${answer.stage}; the scraper holds it at pending where it moves nothing.` };
+  }
   return {
     resolution: 'mapped',
     note: seen && !sameReading(answer.stage, seen)

@@ -437,6 +437,15 @@ describe('review queue replay', () => {
     ]);
   });
 
+  it('names no repair when it closes a scan its map stages that the scraper holds at pending on purpose', () => {
+    const filed = { observation_key: 'f'.repeat(64), carrier: 'aliexpress', provider_code: 'CC_IM_START',
+      description_normalized: 'import customs clearance started', chosen_stage: 'pending', stage_source: 'none' };
+    expect(statusMapClosings([filed], { mapped: true })).toEqual([{ resolution: 'mapped',
+      note: 'The carrier status map gives it customs; the scraper holds it at pending where it moves nothing.', keys: ['f'.repeat(64)] }]);
+    expect(statusMapClosings([{ ...filed, stage_source: 'wording:provider' }], { mapped: true })).toEqual([{ resolution: 'mapped',
+      note: 'The carrier status map gives it customs; it was last seen as pending.', keys: ['f'.repeat(64)] }]);
+  });
+
   it('leaves the cases alone while another server replays them or once one did', async () => {
     for (const state of ['running', 'done'] as const) {
       const client = fakeClient([state]);

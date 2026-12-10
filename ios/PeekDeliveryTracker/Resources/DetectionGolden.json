@@ -92397,6 +92397,17 @@
     ]
   },
   {
+    "input": "APT5P00D99999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "aliexpress"
+    ],
+    "asked": [
+      "aliexpress"
+    ]
+  },
+  {
     "input": "APUDS01822451",
     "carrier": "united-delivery-service",
     "confidence": "high",
@@ -93289,6 +93300,17 @@
     ],
     "asked": [
       "dpd-de"
+    ]
+  },
+  {
+    "input": "B2C99999990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "pargo"
+    ],
+    "asked": [
+      "pargo"
     ]
   },
   {
@@ -95067,10 +95089,12 @@
     "confidence": "low",
     "candidates": [
       "paack",
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ],
     "asked": [
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ]
   },
   {
@@ -95079,10 +95103,12 @@
     "confidence": "low",
     "candidates": [
       "paack",
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ],
     "asked": [
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ]
   },
   {
@@ -95091,10 +95117,12 @@
     "confidence": "low",
     "candidates": [
       "paack",
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ],
     "asked": [
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ]
   },
   {
@@ -95103,10 +95131,12 @@
     "confidence": "low",
     "candidates": [
       "paack",
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ],
     "asked": [
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ]
   },
   {
@@ -95115,10 +95145,12 @@
     "confidence": "low",
     "candidates": [
       "paack",
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ],
     "asked": [
-      "ecoscooting"
+      "ecoscooting",
+      "cacesa"
     ]
   },
   {
@@ -106170,6 +106202,14 @@
   },
   {
     "input": "GZXH9999999980YQ",
+    "carrier": "xinghe-freight",
+    "confidence": "high",
+    "candidates": [
+      "xinghe-freight"
+    ]
+  },
+  {
+    "input": "GZXH9999999980YZ",
     "carrier": "xinghe-freight",
     "confidence": "high",
     "candidates": [
@@ -120156,6 +120196,17 @@
     ]
   },
   {
+    "input": "QWRTZP9LK99XVBNMQ",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "joom-logistics"
+    ],
+    "asked": [
+      "joom-logistics"
+    ]
+  },
+  {
     "input": "QYEAA1999999980YQ",
     "carrier": "unknown",
     "confidence": "low",
@@ -128662,13 +128713,18 @@
   },
   {
     "input": "UC931513415TW",
-    "carrier": "intl-post",
+    "carrier": "chunghwa-post",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "chronopost"
+      "chunghwa-post"
+    ]
+  },
+  {
+    "input": "UC999999987TW",
+    "carrier": "chunghwa-post",
+    "confidence": "high",
+    "candidates": [
+      "chunghwa-post"
     ]
   },
   {

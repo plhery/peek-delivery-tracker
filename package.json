@@ -80,7 +80,7 @@
     "serwist": "^9.5.15",
     "sharp": "0.35.5",
     "undici": "^8.12.3",
-    "universal-parcel-scraper": "0.1681.0-main.12119",
+    "universal-parcel-scraper": "0.1682.0-main.12129",
     "uqr": "0.1.3",
     "web-push": "^3.6.7"
   },

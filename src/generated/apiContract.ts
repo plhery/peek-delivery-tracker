@@ -383,6 +383,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^APT5P\\d{2}D\\d{8}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^\\d{3}[A-Z]\\d{8}[A-Z]$",
         "confidence": "low"
       },
@@ -2375,7 +2379,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
+        "pattern": "^(?![A-TV-Z][A-Z]\\d{9}GR$)(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ]|UC)\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?!(?:[CELR][A-Z]|P[EMX])\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![ACEGLPRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!Z[AC]\\d{9}IT$)(?![CELR][A-Z]\\d{9}TR$)(?![CELR][A-Z]\\d{9}CZ$)(?![CELR][A-Z]\\d{9}BG$)(?![CELR][A-Z]\\d{9}CY$)(?![CEHLMRS][A-Z]\\d{9}AR$)(?![CELR][A-Z]\\d{9}RO$)(?![CELR][A-Z]\\d{9}AM$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
         "confidence": "high",
         "checksum": "s10"
       }
@@ -10732,7 +10736,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "cacesa"
+      "adapter": "cacesa",
+      "recognitionRank": 654
     },
     "trackingUrlTemplate": "https://www.cacesa.com/en/tracking?busqueda={trackingNumber}",
     "linkRules": [
@@ -10746,7 +10751,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^C2\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{8}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.cacesa.com/en/tracking",
     "helpUrl": "https://www.cacesa.com/en/faqs"
   },
@@ -11867,7 +11878,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:[CELR][A-Z]|F[TZ])\\d{9}TW$",
+        "pattern": "^(?:[CELR][A-Z]|F[TZ]|UC)\\d{9}TW$",
         "confidence": "high",
         "checksum": "s10"
       },
@@ -21357,7 +21368,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Johannesburg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "pargo"
+      "adapter": "pargo",
+      "recognitionRank": 656
     },
     "linkRules": [
       {
@@ -21402,6 +21414,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^PAR\\d{10}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^B2C\\d{8}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingUrlTemplate": "https://track.pargo.co.za/?code={trackingNumber}",
@@ -35435,7 +35452,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^[A-Z]{6}\\d[A-Z]{2}\\d{3}[A-Z]{5}$",
+        "pattern": "^(?=[A-Z0-9]{17}$)[A-Z]{6}\\d[A-Z]{2}\\d{2,3}[A-Z]{5,6}$",
         "confidence": "low"
       }
     ],
@@ -36613,6 +36630,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^GZXH\\d{10}Y$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^GZXH\\d{10}Y[A-PR-Z]$",
         "confidence": "high"
       },
       {

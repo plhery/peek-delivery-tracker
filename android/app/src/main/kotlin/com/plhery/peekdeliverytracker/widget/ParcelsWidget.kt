@@ -8,10 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.SizeF
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceId
@@ -23,6 +19,7 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.compose
 import androidx.glance.appwidget.provideContent
 import com.plhery.peekdeliverytracker.core.AppClock
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.floor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +43,8 @@ class ParcelsWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val source = DeliveryWidgetSource.placed(context)
-        provideContent { ParcelsWidgetBody(source) }
+        val list = source.list(AppClock.now())
+        provideContent { ParcelsWidgetContent(list, LocalSize.current, source::read) }
     }
 
     /** The gallery's picture: the sample's parcels, never the reader's, in the reader's language. */
@@ -78,7 +76,9 @@ class ParcelsWidget : GlanceAppWidget() {
         /**
          * One at a time ([drawing]): the launcher's update and the app's reload can come at once, and Glance ends a
          * widget's [compose] with an exception when another for it starts. A widget removed meanwhile is left alone:
-         * Glance no longer takes its id.
+         * Glance no longer takes its id. A [compose] that fails is tried again ([retried]): Glance copies the layout
+         * it has composed while its next composition may already be changing it, and the copy then fails now and then
+         * (an index out of bounds, a null child), which would end the app.
          */
         suspend fun draw(context: Context, id: Int, options: Bundle) {
             val glanceId = try {
@@ -87,11 +87,28 @@ class ParcelsWidget : GlanceAppWidget() {
                 return
             }
             drawing.withLock {
-                AppWidgetManager.getInstance(context).updateAppWidget(id, ParcelsWidget().compose(context, glanceId, fitting(options)))
+                val views = retried { ParcelsWidget().compose(context, glanceId, fitting(options)) }
+                AppWidgetManager.getInstance(context).updateAppWidget(id, views)
             }
         }
 
         private val drawing = Mutex()
+
+        /** How many times a widget's [compose] is tried before its failure stands. */
+        private const val COMPOSE_TRIES = 3
+
+        /** `block`'s result, tried [tries] times while it fails, short of being cancelled; then its failure stands. */
+        internal suspend fun <T> retried(tries: Int = COMPOSE_TRIES, block: suspend () -> T): T {
+            repeat(tries - 1) {
+                try {
+                    return block()
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: RuntimeException) {
+                }
+            }
+            return block()
+        }
 
         /**
          * `options` with each size the launcher gives (and, where it gives none, its least and most width and height)
@@ -109,14 +126,6 @@ class ParcelsWidget : GlanceAppWidget() {
 
         private fun inside(dp: Float): Float = maxOf(floor(dp) - SLACK, 1f)
     }
-}
-
-/** What a placed list shows, at the size the launcher gives it, read again from the store at each reload. */
-@Composable
-internal fun ParcelsWidgetBody(source: DeliveryWidgetSource) {
-    val revision by DeliveryWidgetUpdates.revision.collectAsState()
-    val list = remember(revision) { source.list(AppClock.now()) }
-    ParcelsWidgetContent(list, LocalSize.current, source::read)
 }
 
 /**

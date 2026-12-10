@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.widget
 
 import android.app.AlarmManager
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -9,15 +10,14 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
-import android.widget.FrameLayout
+import android.util.SizeF
 import android.widget.TextView
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.glance.ExperimentalGlanceApi
-import androidx.glance.appwidget.runComposition
 import androidx.glance.appwidget.testing.unit.hasStartActivityClickAction
 import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
 import androidx.glance.testing.unit.hasAnyDescendant
@@ -44,8 +44,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import java.time.Duration
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -208,45 +207,44 @@ class DeliveryWidgetTest {
     }
 
     /**
-     * `WidgetCenter.reloadTimelines` (C-W01, A-W08): a widget being shown, its composition running, shows what the app
-     * published once the app reloads its own kind, and again when its alarm comes.
+     * `WidgetCenter.reloadTimelines` (C-W01, A-W08): a placed widget shows what the app published once the app reloads
+     * its own kind, and again when its alarm comes; another kind's reload leaves it as it was.
      */
-    @OptIn(ExperimentalGlanceApi::class)
     @Test
     fun widgetCenterAndTheAlarmReloadTheWidgets() = runBlocking<Unit> {
         val store = DeliveryWidgetSharedStore(PreferencesDefaults.appGroup(app, BuildSettings.configuration.appGroupIdentifier))
         fun publish(parcel: DeliveryWidgetParcel) = check(store.save(DeliveryWidgetSnapshot(CAPTURED, "en", listOf(parcel))))
-        publish(three[0])
-        val shown = Channel<List<String>>(Channel.UNLIMITED)
-        val session = launch {
-            ParcelsWidget().runComposition(app, sizes = listOf(IPHONE_SMALL)).collect { views ->
-                val host = FrameLayout(app)
-                host.addView(views.apply(app, host))
-                shown.send(viewsUnder(host).mapNotNull { (it as? TextView)?.text?.toString() })
-            }
-        }
+        val manager = AppWidgetManager.getInstance(app)
+        val widgets = shadowOf(manager)
+        val component = ComponentName(app, NextDeliveryWidgetReceiver::class.java)
+        widgets.addInstalledProvider(AppWidgetProviderInfo().apply { provider = component })
+        widgets.bindAppWidgetId(1, component)
+        manager.updateAppWidgetOptions(1, Bundle().apply { putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, arrayListOf(SizeF(IPHONE_SMALL.width.value, IPHONE_SMALL.height.value))) })
+        fun shown(): List<String> = widgets.getViewFor(1)?.let { view -> viewsUnder(view).mapNotNull { (it as? TextView)?.text?.toString() } }.orEmpty()
         suspend fun showing(label: String): List<List<String>> = withTimeout(10_000) {
-            val seen = mutableListOf<List<String>>()
-            while (seen.lastOrNull()?.contains(label) != true) seen += shown.receive()
+            val seen = mutableListOf(shown())
+            while (label !in seen.last()) {
+                shadowOf(Looper.getMainLooper()).idle()
+                delay(10)
+                shown().takeIf { it != seen.last() }?.let(seen::add)
+            }
             seen
         }
-        try {
-            showing("Belgian chocolate")
+        publish(three[0])
+        ParcelsWidget.draw(app)
+        assertTrue("Belgian chocolate" in shown())
 
-            // Another kind's reload leaves the widget as it was: it shows the next publication only once its own comes.
-            publish(three[1])
-            GlanceWidgetCenter(app).reloadTimelines("SomeOtherWidget")
-            publish(three[2])
-            GlanceWidgetCenter(app).reloadTimelines(DeliveryWidgetSharedStore.kind)
-            assertTrue(showing("Desk lamp").none { "Trail weekend kit" in it })
+        // Another kind's reload leaves the widget as it was: it shows the next publication only once its own comes.
+        publish(three[1])
+        GlanceWidgetCenter(app).reloadTimelines("SomeOtherWidget")
+        assertTrue("Belgian chocolate" in shown())
+        publish(three[2])
+        GlanceWidgetCenter(app).reloadTimelines(DeliveryWidgetSharedStore.kind)
+        assertTrue(showing("Desk lamp").none { "Trail weekend kit" in it })
 
-            publish(three[1])
-            app.sendBroadcast(Intent(app, NextDeliveryWidgetReceiver::class.java).setAction(DeliveryWidgetUpdates.REFRESH))
-            shadowOf(Looper.getMainLooper()).idle()
-            showing("Trail weekend kit")
-        } finally {
-            session.cancel()
-        }
+        publish(three[1])
+        app.sendBroadcast(Intent(app, NextDeliveryWidgetReceiver::class.java).setAction(DeliveryWidgetUpdates.REFRESH))
+        showing("Trail weekend kit")
     }
 
     /**

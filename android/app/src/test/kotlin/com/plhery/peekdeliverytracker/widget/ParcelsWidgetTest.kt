@@ -47,6 +47,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import java.time.Duration
 import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.ceil
 import kotlin.math.pow
 import kotlinx.coroutines.joinAll
@@ -890,6 +891,25 @@ class ParcelsWidgetTest {
         }
         assertEquals(List(4) { own }, stages(1.3f, 4, LIST_MEDIUM, null))
         assertEquals(List(4) { short }, stages(1.3f, 4, LIST_MEDIUM, true))
+    }
+
+    /**
+     * A widget's drawing that fails is tried again, as Glance's copy of what it composed fails now and then: up to three
+     * times, after which the failure stands; a cancelled one isn't tried again.
+     */
+    @Test
+    fun aFailedDrawingIsTriedAgain() = runBlocking {
+        var tries = 0
+        assertEquals("drawn", ParcelsWidget.retried { if (++tries < 3) throw NullPointerException("child") else "drawn" })
+        assertEquals(3, tries)
+        tries = 0
+        val failure = runCatching { ParcelsWidget.retried<String> { tries += 1; throw IndexOutOfBoundsException("Index 1 out of bounds for length 0") } }
+        assertTrue(failure.exceptionOrNull() is IndexOutOfBoundsException)
+        assertEquals(3, tries)
+        tries = 0
+        val cancelled = runCatching { ParcelsWidget.retried<String> { tries += 1; throw CancellationException("gone") } }
+        assertTrue(cancelled.exceptionOrNull() is CancellationException)
+        assertEquals(1, tries)
     }
 
     private fun fontScaled(scale: Float): Context = app.createConfigurationContext(

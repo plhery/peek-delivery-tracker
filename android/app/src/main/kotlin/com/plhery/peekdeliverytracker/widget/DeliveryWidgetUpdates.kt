@@ -36,10 +36,6 @@ import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -120,16 +116,12 @@ object DeliveryWidgetUpdates {
     const val PREVIEWS = "com.plhery.peekdeliverytracker.widget.PREVIEWS"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val revisionState = MutableStateFlow(0)
     private var previews: WidgetGalleryPreviews? = null
-
-    /** Bumped at each reload: a widget being shown reads the store again. */
-    val revision: StateFlow<Int> = revisionState.asStateFlow()
 
     /** Draws every widget again from the store, and sets the next refresh, once they are drawn. */
     suspend fun update(context: Context) {
         val app = context.applicationContext
-        invalidate(app)
+        reschedule(app)
         ParcelsWidget.draw(app)
     }
 
@@ -145,11 +137,10 @@ object DeliveryWidgetUpdates {
         }
     }
 
-    /** A widget shown reads the store again; and the next refresh. */
-    private suspend fun invalidate(context: Context) {
+    /** The next refresh, from what the store holds now. */
+    private suspend fun reschedule(context: Context) {
         val source = DeliveryWidgetSource.of(context)
         val placed = isPlaced(context)
-        revisionState.update { it + 1 }
         schedule(context, source.store, placed = placed)
     }
 

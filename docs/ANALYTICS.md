@@ -123,7 +123,8 @@ are virtual names, never real URLs.
 - **Parcel feedback**: an answer that a parcel's page is right or wrong, or naming the
   carrier of a parcel none was found for. Never the reasons, the words or the parcel. Its
   link to the carrier's claim page, under a delivered parcel that never came, counts
-  `parcel-carrier-claim-shown` as it shows and `parcel-carrier-claim` as it is followed.
+  `parcel-carrier-claim-shown` as it shows, once for each link on a visit (a note added beside it
+  leaves it standing), and `parcel-carrier-claim` as it is followed.
 - **Assistants**: the link to Peek Parcel Tracker in ChatGPT's plugin directory (`"event"` on
   a link in `shared/assistant-setups.json`) counts `chatgpt-listing-shown` as it shows (as
   ChatGPT's steps open in Settings, or as it comes into view on the page on connecting an

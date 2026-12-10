@@ -326,6 +326,8 @@ final class ParcelFeedbackModel: ObservableObject {
     private var given: Words?
     /// The reader's leave for a carrier's own page, and when the app left the screen for it.
     private var visit: (site: String, left: Date?)?
+    /// The claim page the next step linked to on this visit, counted once (`claimShown`).
+    private var claimCounted: URL?
 
     init(memory: ParcelFeedbackMemory = ParcelFeedbackMemory(), now: @escaping () -> Date = Date.init,
          report: @escaping @MainActor (String, DeliveryAnalytics.Outcome) -> Void = { DeliveryAnalytics.shared.action($0, $1) },
@@ -354,6 +356,7 @@ final class ParcelFeedbackModel: ObservableObject {
             word = nil
             visit = nil
             reviewDue = false
+            claimCounted = nil
         }
         if before?.subject != page?.subject || before?.question != page?.question {
             moment = start(page)
@@ -361,6 +364,15 @@ final class ParcelFeedbackModel: ObservableObject {
         } else if moment == .quiet, before?.scan != page?.scan {
             moment = .ask
         }
+    }
+
+    /// Whether the next step's link to the carrier's claim page comes up for the first time on this visit, to count
+    /// it (`parcel-carrier-claim-shown`), once for each link as on Android: the bubble is made again for each moment,
+    /// and the note added beside the link leaves it standing, not shown anew.
+    func claimShown(_ claim: URL) -> Bool {
+        guard claimCounted != claim else { return false }
+        claimCounted = claim
+        return true
     }
 
     /// Where the question starts: kept quiet about the scan its reader said was right.

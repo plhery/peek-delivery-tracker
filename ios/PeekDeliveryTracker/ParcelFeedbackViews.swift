@@ -164,7 +164,7 @@ struct ParcelFeedbackQuestionView: View {
                     if let help = step.help { helpLink(help) }
                     if let claim = step.claim {
                         helpLink(claim, key: "feedback.missing.claim", action: "parcel-carrier-claim")
-                            .onAppear { DeliveryAnalytics.shared.action("parcel-carrier-claim-shown") }
+                            .onAppear { if model.claimShown(claim.url) { DeliveryAnalytics.shared.action("parcel-carrier-claim-shown") } }
                     }
                     if model.moment == .missing { addNote } else { said("feedback.missing.noted") }
                 }

@@ -522,6 +522,31 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertEqual(sent.counted, ["parcel-feedback-not-received success"], "The note is the same answer")
     }
 
+    /// The claim page's link is counted once for each link on a visit: the note added beside it leaves it standing.
+    func testTheClaimLinkIsCountedOnceForEachLinkOnAVisit() async throws {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let sent = Sent()
+        let claim = try XCTUnwrap(URL(string: "https://claims.example/dhl"))
+        var asked = page(.parcel(UUID()))
+        asked.missing = ParcelFeedbackMissingStep(pageSaid: .delivered, carrier: "DHL", help: nil, claim: .init(name: "DHL", url: claim))
+        let model = visit(asked, sent, store, clock)
+        model.notQuite()
+        await model.notReceived()
+        XCTAssertTrue(model.claimShown(claim))
+        XCTAssertFalse(model.claimShown(claim), "Drawn again for the same link")
+        model.addNote()
+        let closed = await model.sendWords([], note: "Not in the mailbox.")
+        XCTAssertTrue(closed)
+        XCTAssertEqual(model.moment, .missingNoted)
+        XCTAssertFalse(model.claimShown(claim), "The note leaves the link standing")
+        // Another link is counted; another parcel's page starts over.
+        XCTAssertTrue(model.claimShown(try XCTUnwrap(URL(string: "https://claims.example/other"))))
+        model.show(page(.parcel(UUID())), through: sent.client)
+        XCTAssertTrue(model.claimShown(claim))
+    }
+
     func testIHaventReceivedItThatCouldNotBeSentGoesBackToTheReasons() async {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }

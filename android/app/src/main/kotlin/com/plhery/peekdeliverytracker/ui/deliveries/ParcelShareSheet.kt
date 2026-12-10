@@ -561,18 +561,27 @@ private fun Hairline() {
 }
 
 /**
- * `switchRow`: the symbol, 16 in the secondary grey 22 wide and 12 before the title in subheadline semibold, and what
- * it names (the parcel's name) in caption secondary on one line at the trailing end, at least 10 from the title, which
- * keeps its room first; at the accessibility sizes the title alone on its line, the value under it on two at most. The
- * switch at the trailing end, in the delivered green while on; 14 and 9 in, 50 tall at least. A tap on the switch
- * flips it (`flip`); TalkBack reads the row as one switch, its words and its state, as iOS's `Toggle` with its label.
- * A row without a symbol starts with its title.
+ * `switchRow`: the symbol, 16 in the secondary grey 22 wide and 12 before the title in subheadline semibold (or
+ * `titleWeight`), and what it names (the parcel's name) in caption secondary on one line at the trailing end, at least
+ * 10 from the title, which keeps its room first; at the accessibility sizes the title alone on its line, the value under
+ * it on two at most. The switch at the trailing end, in the delivered green while on; 14 and 9 in, 50 tall at least. A
+ * tap on the switch flips it (`flip`); TalkBack reads the row as one switch, its words and its state, as iOS's `Toggle`
+ * with its label. A row without a symbol starts with its title.
  */
 @Composable
-private fun ShareSwitch(tag: String, symbol: String?, title: String, value: String?, on: Boolean, enabled: Boolean, flip: (Boolean) -> Unit) {
+private fun ShareSwitch(
+    tag: String,
+    symbol: String?,
+    title: String,
+    value: String?,
+    on: Boolean,
+    enabled: Boolean,
+    titleWeight: FontWeight = FontWeight.SemiBold,
+    flip: (Boolean) -> Unit,
+) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val titleStyle = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines()
+    val titleStyle = type.style(IosTextStyle.Subheadline, titleWeight).sfLines()
     Row(
         Modifier
             .fillMaxWidth()
@@ -643,8 +652,8 @@ private fun GiftWords(work: ParcelShareSheetWork, words: ParcelShareWords) {
         Column(Modifier.padding(horizontal = 14.dp)) {
             WordsField(PARCEL_SHARE_NOTE, localizer.text(if (words.early) "share.gift.noteNow" else "share.gift.note"), work.noteField, GiftNoteKept, name = false, writing)
         }
-        // Right under the note it shows early; its own 14 in, as the switches above.
-        ShareSwitch(PARCEL_SHARE_EARLY, null, localizer.text("share.gift.early"), null, words.early, enabled = true) {
+        // Right under the note it shows early, its title in regular subheadline; its own 14 in, as the switches above.
+        ShareSwitch(PARCEL_SHARE_EARLY, null, localizer.text("share.gift.early"), null, words.early, enabled = true, titleWeight = FontWeight.Normal) {
             work.type(work.words.copy(early = it))
         }
         Column(Modifier.padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -889,8 +898,8 @@ private fun ShareWarning(text: String) {
  * ink; and the number as the link shows it, whole or masked, in monospaced caption 3 under. Pip 12 beside them, except
  * at the accessibility sizes ([ShareFigure]). 16 and 14 in, on lilac's surface for a gift or the carrier's, with
  * 18-point continuous corners. A gift on its way is the wrapped parcel, with no number and no name; its note and who
- * it is from show under the rest, in caption, where the sender shows them before delivery (`early`). TalkBack reads it
- * as one.
+ * it is from show 6 under the rest, in footnote, where the sender shows them before delivery (`early`). TalkBack reads
+ * it as one.
  */
 @Composable
 private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean, gift: Boolean, early: ParcelLinkWords? = null) {
@@ -963,9 +972,9 @@ private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean,
                 val note = early?.note
                 val from = early?.from
                 if (wrapped && (note != null || from != null)) {
-                    Column(Modifier.padding(top = 3.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        if (note != null) Text(note, color = colors.label, style = type.caption.sfLines())
-                        if (from != null) Text("— $from", color = colors.secondaryText, style = type.caption.sfLines())
+                    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        if (note != null) Text(note, color = colors.label, style = type.footnote.sfLines())
+                        if (from != null) Text("— $from", color = colors.secondaryText, style = type.footnote.sfLines())
                     }
                 }
             }

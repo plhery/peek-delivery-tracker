@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -73,6 +74,7 @@ import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
 import com.plhery.peekdeliverytracker.ui.arrival.unlockable
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
+import com.plhery.peekdeliverytracker.ui.deliveries.PeekAiSparkle
 import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
 import com.plhery.peekdeliverytracker.ui.deliveries.REGULAR_SPINNER
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
@@ -95,6 +97,7 @@ import com.plhery.peekdeliverytracker.ui.theme.AppearanceStore
 import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.GlassSurface
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
+import com.plhery.peekdeliverytracker.ui.theme.MaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
@@ -526,7 +529,8 @@ private fun SettingsRootPage(
                             detail = localized("settings.markNewUpdatesHint"),
                         )
                         SettingsDivider()
-                        // Peek AI's own estimates on cards, pages and widgets, kept the same way as the dot.
+                        // Peek AI's own estimates on cards, pages and widgets, kept the same way as the dot, its name after
+                        // its sparkle in the ink, 12 grown with subheadline, as the iPhone's `SettingsPeekAiRow`.
                         SettingsToggleRow(
                             showPeekAi,
                             {
@@ -535,6 +539,7 @@ private fun SettingsRootPage(
                             },
                             localized("peekAi.name"), SETTINGS_PEEK_AI,
                             detail = localized("settings.peekAiHint"),
+                            leading = { PeekAiSparkle(colors.ink, type.scaled(12f, IosTextStyle.Subheadline).dp) },
                         )
                     }
                     SettingsGroup {
@@ -691,9 +696,9 @@ private fun AccountDataPage(
 /**
  * A page pushed in Settings' stack: [title] inline in the bar with the stack's ‹ at its leading end, read by TalkBack as
  * the page it goes back to, "Settings" or [backLabel], and [trailing], if any, at its trailing end; what it holds
- * scrolls under the bar as Settings' does, 24 apart and 24 in, 520 wide at most, on the app's ground. While it isn't
- * [enabled] (`.disabled(working)`) nothing on it takes a tap. A page that stands alone in its sheet ([closes]) has
- * Close in the ‹'s place, as `.cancellationAction`.
+ * scrolls under the bar as Settings' does, 24 apart and [padding] in (24 on every side unless given), 520 wide at most,
+ * on the app's ground. While it isn't [enabled] (`.disabled(working)`) nothing on it takes a tap. A page that stands
+ * alone in its sheet ([closes]) has the ✕ ([SettingsClose]) in the ‹'s place, as `.cancellationAction`.
  */
 @Composable
 internal fun PushedPage(
@@ -705,6 +710,7 @@ internal fun PushedPage(
     enabled: Boolean = true,
     backLabel: String? = null,
     closes: Boolean = false,
+    padding: PaddingValues = PaddingValues(24.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = PeekTheme.colors
@@ -721,7 +727,7 @@ internal fun PushedPage(
                     .padding(top = barHeight + NAV_BAR_FOOT, bottom = sheetBottomInset())
                     .then(if (enabled) Modifier else Modifier.semantics { disabled() }.pointerInput(Unit) { swallowTaps() }),
             ) {
-                SettingsColumn(content)
+                SettingsColumn(padding, content)
             }
         }
         FormScrollEdge(barHeight) { scroll.value.toFloat() }
@@ -731,7 +737,7 @@ internal fun PushedPage(
                     title,
                     leading = {
                         if (closes) {
-                            BarButton(localized("common.close"), onBack, backdrop, FontWeight.Normal, backEnabled, SERVER_CLOSE)
+                            SettingsClose(backEnabled, onBack, localized("common.close"), backdrop)
                         } else {
                             SettingsBack(backEnabled, onBack, backLabel ?: localized("settings.title"))
                         }
@@ -785,12 +791,43 @@ private fun SettingsBack(enabled: Boolean, onBack: () -> Unit, label: String) {
     }
 }
 
-/** A page's ScrollView: what it holds 24 apart and 24 in, 520 wide at most, in the middle (`.frame(maxWidth: 520)`). */
+/**
+ * The ✕ of a page that stands alone in its sheet, as the iPhone's toolbar `Label("common.close", systemImage: "xmark")`
+ * draws it: the xmark in the ink on a glass circle, as the stack's ‹ ([SettingsBack]), at the weight of the carrier
+ * picker's ✕. TalkBack reads it as [label]. Off, in the tertiary grey, while the page works (`.disabled(switching)`).
+ */
 @Composable
-private fun SettingsColumn(content: @Composable ColumnScope.() -> Unit) {
+private fun SettingsClose(enabled: Boolean, onClose: () -> Unit, label: String, backdrop: MaterialBackdrop) {
+    val colors = PeekTheme.colors
+    GlassSurface(CapsuleShape, Modifier.size(BAR_ROW), backdrop = backdrop, behind = colors.sheet) {
+        Box(
+            Modifier
+                .size(BAR_ROW)
+                .testTag(SERVER_CLOSE)
+                .button(interactionSource = null, indication = PressStyle.tactile(0.94f), enabled = enabled, onClick = onClose)
+                .semantics {
+                    contentDescription = label
+                    role = Role.Button
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            PeekSymbol(
+                "xmark", font = PeekTheme.type.fixed(17f, FontWeight.Normal), scale = SymbolScale.Large,
+                tint = if (enabled) colors.ink else colors.tertiaryLabel,
+            )
+        }
+    }
+}
+
+/**
+ * A page's ScrollView: what it holds 24 apart and [padding] in (24 unless given), 520 wide at most, in the middle
+ * (`.frame(maxWidth: 520)`).
+ */
+@Composable
+private fun SettingsColumn(padding: PaddingValues = PaddingValues(24.dp), content: @Composable ColumnScope.() -> Unit) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         Column(
-            Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(24.dp),
+            Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(padding),
             verticalArrangement = Arrangement.spacedBy(24.dp),
             content = content,
         )

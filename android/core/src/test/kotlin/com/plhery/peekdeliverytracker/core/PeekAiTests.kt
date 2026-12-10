@@ -302,8 +302,14 @@ class PeekAiTests {
         assertEquals("Days, likeliest first: Thu 26, Wed 25, Fri 27, Tue 24. DPD’s date: Fri 27", english.peekAiStripSpoken(strip, "DPD"))
         val french = Localizer(AppLanguage.Fr)
         val spoken = french.peekAiStripSpoken(requireNotNull(french.peekAiStrip(noDate.copy(carrierDay = "2026-11-27"), now)), "DPD")
-        assertTrue(spoken, spoken.startsWith("${french.text("peekAi.sheet.daysByChance")}: "))
-        assertTrue(spoken, spoken.endsWith(". ${french.text("peekAi.sheet.carrierDate", mapOf("carrier" to "DPD"))}: ven 27"))
+        // French spaces its colon, and Chinese writes full-width marks without spaces.
+        assertTrue(spoken, spoken.startsWith("${french.text("peekAi.sheet.daysByChance")} : "))
+        assertTrue(spoken, spoken.endsWith(". ${french.text("peekAi.sheet.carrierDate", mapOf("carrier" to "DPD"))} : ven 27"))
+        val chinese = Localizer(AppLanguage.Zh)
+        val heard = chinese.peekAiStripSpoken(requireNotNull(chinese.peekAiStrip(noDate.copy(carrierDay = "2026-11-27"), now)), "DPD")
+        assertTrue(heard, heard.startsWith("${chinese.text("peekAi.sheet.daysByChance")}："))
+        assertTrue(heard, heard.contains("。${chinese.text("peekAi.sheet.carrierDate", mapOf("carrier" to "DPD"))}："))
+        assertFalse(heard, heard.contains(": ") || heard.contains(". "))
     }
 
     @Test

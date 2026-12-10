@@ -371,19 +371,26 @@ fun peekAiShades(cells: List<Pair<Double, Boolean>>): List<Int> {
 /**
  * The strip as TalkBack reads it, which its shades and ring show: the shaded cells still to come, likeliest first, then
  * the carrier's, "Days, likeliest first: Thu 26, Wed 25, Fri 27, Tue 24. DPD’s date: Fri 27", the cells listed as the
- * language lists units. Empty where it shows neither.
+ * language lists units, with the language's own colon and full stop, as the iPhone's. Empty where it shows neither.
  */
 fun Localizer.peekAiStripSpoken(strip: PeekAiStrip, carrier: String): String {
     fun named(cell: PeekAiCell) = listOf(cell.over, cell.main).filter { it.isNotEmpty() }.joinToString(" ")
     // A stable sort: cells as likely as each other keep their order in time.
     val ranked = strip.cells.filter { it.level > 0 }.sortedByDescending { it.chance }.map(::named)
     val ringed = strip.cells.firstOrNull { it.carrier }
+    // Chinese writes full-width marks without spaces, and French a space before its colon.
+    val (colon, stop) = when (language) {
+        AppLanguage.Zh -> "：" to "。"
+        AppLanguage.Fr -> "\u00A0: " to ". "
+        else -> ": " to ". "
+    }
     return listOfNotNull(
         ranked.takeIf { it.isNotEmpty() }?.let {
-            "${text(if (strip.kind == PeekAiStrip.Kind.Hours) "peekAi.sheet.hoursByChance" else "peekAi.sheet.daysByChance")}: ${Icu.unitLists.join(it, language.locale)}"
+            text(if (strip.kind == PeekAiStrip.Kind.Hours) "peekAi.sheet.hoursByChance" else "peekAi.sheet.daysByChance") + colon +
+                Icu.unitLists.join(it, language.locale)
         },
-        ringed?.let { "${text("peekAi.sheet.carrierDate", mapOf("carrier" to carrier))}: ${named(it)}" },
-    ).joinToString(". ")
+        ringed?.let { text("peekAi.sheet.carrierDate", mapOf("carrier" to carrier)) + colon + named(it) },
+    ).joinToString(stop)
 }
 
 /** The cells with their shades ([peekAiShades]). */

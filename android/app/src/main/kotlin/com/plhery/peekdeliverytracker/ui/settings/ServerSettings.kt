@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -269,6 +270,8 @@ internal fun ServerSettingsPage(chooser: ServerChooser, scroll: ScrollState, onC
         },
         enabled = !switching,
         closes = true,
+        // 20 at the sides, 8 over and 24 under, as the iPhone's sheet.
+        padding = PaddingValues(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 24.dp),
     ) {
         Column(
             Modifier.fillMaxWidth().then(if (reduceMotion) Modifier else Modifier.animateContentSize(Motion.snappy(0.25))),

@@ -149,11 +149,11 @@ internal fun SettingsDivider() {
 
 /**
  * `SettingsRow`: the [symbol] in 15 light in the secondary grey, 17 wide, 11 from the [title] in subheadline in the
- * ink, with its [badge], if any, 8 after it, or under it where they don't fit side by side; the [detail] under it in
- * caption secondary, then the [value] in caption at the trailing end and a chevron of 10 light, both in the opaque
- * secondary grey; 15 in and 54 tall at least where [padded]. At the accessibility sizes the value goes under the
- * title, a value of one word made smaller down to half rather than broken and ending in an ellipsis past that, and the
- * symbol gives its room to the words.
+ * ink, [leading], if any, 5 before the title on its line, and its [badge], if any, 8 after it, or under it where they
+ * don't fit side by side; the [detail] under it in caption secondary, then the [value] in caption at the trailing end
+ * and a chevron of 10 light, both in the opaque secondary grey; 15 in and 54 tall at least where [padded]. At the
+ * accessibility sizes the value goes under the title, a value of one word made smaller down to half rather than broken
+ * and ending in an ellipsis past that, and the symbol gives its room to the words.
  */
 @Composable
 internal fun SettingsRow(
@@ -165,10 +165,21 @@ internal fun SettingsRow(
     value: String? = null,
     chevron: Boolean = false,
     padded: Boolean = true,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val stacked = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    val titleLine = @Composable {
+        if (leading != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                leading()
+                Text(title, color = colors.ink, style = type.subheadline.sfLines())
+            }
+        } else {
+            Text(title, color = colors.ink, style = type.subheadline.sfLines())
+        }
+    }
     Row(
         modifier
             .fillMaxWidth()
@@ -188,11 +199,11 @@ internal fun SettingsRow(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(title, color = colors.ink, style = type.subheadline.sfLines())
+                    titleLine()
                     SettingsBadge(badge)
                 }
             } else {
-                Text(title, color = colors.ink, style = type.subheadline.sfLines())
+                titleLine()
             }
             if (stacked && !value.isNullOrEmpty()) {
                 val style = type.caption.sfLines().copy(color = colors.secondaryText)
@@ -242,7 +253,8 @@ internal fun SettingsButtonRow(
 
 /**
  * A `Toggle` labelled by an unpadded [SettingsRow], 15 in (`rowToggle()`, `.padding(15)`): the switch at the trailing end
- * in [settingsGreen] while on. TalkBack reads the row as one switch, its words and its state.
+ * in [settingsGreen] while on, and [leading], if any, 5 before the title. TalkBack reads the row as one switch, its words
+ * and its state.
  */
 @Composable
 internal fun SettingsToggleRow(
@@ -253,6 +265,7 @@ internal fun SettingsToggleRow(
     symbol: String? = null,
     detail: String? = null,
     enabled: Boolean = true,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     Row(
         Modifier
@@ -274,7 +287,7 @@ internal fun SettingsToggleRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.weight(1f)) { SettingsRow(title, symbol = symbol, detail = detail, padded = false) }
+        Box(Modifier.weight(1f)) { SettingsRow(title, symbol = symbol, detail = detail, padded = false, leading = leading) }
         Toggle(on, onChange, Modifier.clearAndSetSemantics {}, enabled = enabled, tint = PeekTheme.colors.resolve(settingsGreen))
     }
 }

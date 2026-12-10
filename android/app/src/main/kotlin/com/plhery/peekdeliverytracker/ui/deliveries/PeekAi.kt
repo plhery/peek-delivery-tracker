@@ -79,9 +79,12 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.core.PeekAiStrip
+import com.plhery.peekdeliverytracker.core.PipLabel
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PeekAi
 import com.plhery.peekdeliverytracker.core.displayedCarrier
+import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.parcelPeekAi
 import com.plhery.peekdeliverytracker.core.peekAiCarrierWord
 import com.plhery.peekdeliverytracker.core.peekAiChanges
@@ -149,11 +152,16 @@ private fun PeekAiIcon(data: String, tint: Color, size: Dp, modifier: Modifier =
     }
 }
 
+/** Peek AI's sparkle alone, `size` across in `tint`, as the iPhone's `PeekAiSparkle`: before its name in Settings. */
+@Composable
+internal fun PeekAiSparkle(tint: Color, size: Dp, modifier: Modifier = Modifier) = PeekAiIcon(SPARKLE, tint, size, modifier)
+
 /**
  * "✦ Peek AI" in a pill of `ink` at 14 %, the name in semibold a little smaller than `style`, then its `words` 4 after it
  * in `style` (`wordsWeight`), on the name's first baseline: Peek's, never the carrier's. Where `wraps`, the words wrap
- * beside the pill; else they stay on its line where they fit whole, and wrap under it where they don't, as the web's
- * `flex-wrap`. TalkBack reads the name and the words as one, or `label` in their place.
+ * beside the pill, and go 3 under it at the accessibility sizes, as the iPhone's card; else they stay on its line where
+ * they fit whole, and wrap under it where they don't, as the web's `flex-wrap`. TalkBack reads the name and the words as
+ * one, or `label` in their place.
  */
 @Composable
 internal fun PeekAiPhrase(
@@ -168,6 +176,8 @@ internal fun PeekAiPhrase(
     val localizer = LocalLocalizer.current
     val density = LocalDensity.current
     val sparkle = with(density) { style.fontSize.toDp() } * 0.95f
+    // At the largest text sizes the words go under the name, which leaves them too little room beside it.
+    val stacked = wraps && PeekTheme.dynamicTypeSize.isAccessibilitySize
     Layout(
         contents = listOf(
             {
@@ -191,19 +201,23 @@ internal fun PeekAiPhrase(
             { Text(words, color = ink, style = style.copy(fontWeight = wordsWeight).sfLines()) },
         ),
         modifier = if (label != null) modifier.clearAndSetSemantics { contentDescription = label } else modifier.semantics(mergeDescendants = true) {},
-        measurePolicy = remember(wraps) { PhraseLayout(wraps) },
+        measurePolicy = remember(wraps, stacked) { PhraseLayout(wraps, stacked) },
     )
 }
 
-/** [PeekAiPhrase]'s pill and words: on one line, on the first baseline, where they go there; else the words 1 under it. */
-private class PhraseLayout(private val wraps: Boolean) : MultiContentMeasurePolicy {
+/**
+ * [PeekAiPhrase]'s pill and words: on one line, on the first baseline, where they go there; else the words 1 under it,
+ * or 3 under it, always, where `stacked`.
+ */
+private class PhraseLayout(private val wraps: Boolean, private val stacked: Boolean) : MultiContentMeasurePolicy {
     override fun MeasureScope.measure(measurables: List<List<Measurable>>, constraints: Constraints): MeasureResult {
         val (pillMeasurable, wordsMeasurable) = measurables.map { it.single() }
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val pill = pillMeasurable.measure(loose)
         val room = if (constraints.hasBoundedWidth) (constraints.maxWidth - pill.width - GAP.roundToPx()).coerceAtLeast(0) else Constraints.Infinity
         // Beside: whole, or where they wrap, by words that each fit.
-        val beside = room >= wordsMeasurable.run { if (wraps) minIntrinsicWidth(Constraints.Infinity) else maxIntrinsicWidth(Constraints.Infinity) }
+        val beside = !stacked &&
+            room >= wordsMeasurable.run { if (wraps) minIntrinsicWidth(Constraints.Infinity) else maxIntrinsicWidth(Constraints.Infinity) }
         return if (beside) {
             val words = wordsMeasurable.measure(loose.copy(maxWidth = room))
             val pillBaseline = pill[FirstBaseline]
@@ -224,15 +238,17 @@ private class PhraseLayout(private val wraps: Boolean) : MultiContentMeasurePoli
         } else {
             val words = wordsMeasurable.measure(loose)
             val width = maxOf(pill.width, words.width).coerceIn(constraints.minWidth, constraints.maxWidth)
-            layout(width, (pill.height + LINE_GAP.roundToPx() + words.height).coerceAtLeast(constraints.minHeight)) {
+            val gap = lineGap.roundToPx()
+            layout(width, (pill.height + gap + words.height).coerceAtLeast(constraints.minHeight)) {
                 pill.place(0, 0)
-                words.place(0, pill.height + LINE_GAP.roundToPx())
+                words.place(0, pill.height + gap)
             }
         }
     }
 
     override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<List<IntrinsicMeasurable>>, height: Int): Int {
         val (pill, words) = measurables.map { it.single() }
+        if (stacked) return maxOf(pill.maxIntrinsicWidth(height), words.maxIntrinsicWidth(height))
         return pill.maxIntrinsicWidth(height) + GAP.roundToPx() + words.maxIntrinsicWidth(height)
     }
 
@@ -255,13 +271,18 @@ private class PhraseLayout(private val wraps: Boolean) : MultiContentMeasurePoli
         val (pill, words) = measurables.map { it.single() }
         val pillWidth = pill.maxIntrinsicWidth(Constraints.Infinity)
         val room = if (width == Constraints.Infinity) width else (width - pillWidth - GAP.roundToPx()).coerceAtLeast(0)
-        val beside = room >= if (wraps) words.minIntrinsicWidth(Constraints.Infinity) else words.maxIntrinsicWidth(Constraints.Infinity)
-        return if (beside) maxOf(pill.height(pillWidth), words.height(room)) else pill.height(pillWidth) + LINE_GAP.roundToPx() + words.height(width)
+        val beside = !stacked &&
+            room >= if (wraps) words.minIntrinsicWidth(Constraints.Infinity) else words.maxIntrinsicWidth(Constraints.Infinity)
+        return if (beside) maxOf(pill.height(pillWidth), words.height(room)) else pill.height(pillWidth) + lineGap.roundToPx() + words.height(width)
     }
+
+    /** The room between the pill and the words under it. */
+    private val lineGap get() = if (stacked) STACK_GAP else LINE_GAP
 
     private companion object {
         val GAP = 4.dp
         val LINE_GAP = 1.dp
+        val STACK_GAP = 3.dp
     }
 }
 
@@ -442,7 +463,7 @@ internal fun PeekAiSheet(parcel: Parcel, ai: PeekAi, carrier: String, shown: Boo
                 .widthIn(max = 560.dp)
                 .fillMaxWidth()
                 .padding(start = 22.dp, top = 26.dp, end = 22.dp, bottom = 18.dp + bottom),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -466,25 +487,33 @@ internal fun PeekAiSheet(parcel: Parcel, ai: PeekAi, carrier: String, shown: Boo
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(localizer.text("peekAi.sheet.caption"), Modifier.padding(horizontal = 2.dp), color = colors.secondaryText, style = type.subheadline.sfLines())
+                Text(localizer.text("peekAi.sheet.caption"), Modifier.padding(horizontal = 2.dp), color = colors.secondaryText, style = type.caption.sfLines())
                 if (identity != null) {
                     val ink = colors.resolve(identity.ink)
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .background(colors.resolve(identity.surface), ContinuousRoundedShape(20.dp))
-                            .padding(start = 16.dp, top = 14.dp, end = 14.dp, bottom = 14.dp)
+                            .background(colors.resolve(identity.surface), ContinuousRoundedShape(18.dp))
+                            .padding(horizontal = 16.dp, vertical = 14.dp)
                             .semantics(mergeDescendants = true) {},
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            CarrierFleetMark(identity, Modifier.padding(bottom = 2.dp))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            CarrierFleetMark(identity, Modifier.padding(bottom = 4.dp))
                             Text(localizer.peekAiHeading(ai, now), color = colors.label, style = type.style(IosTextStyle.Title3, FontWeight.SemiBold).sfLines())
-                            Text(localizer.peekAiCarrierWord(ai, carrier, estimate), color = ink, style = type.subheadline.sfLines())
+                            Text(
+                                localizer.peekAiCarrierWord(ai, carrier, estimate),
+                                color = ink,
+                                style = type.style(IosTextStyle.Footnote, FontWeight.Medium).sfLines(),
+                            )
                         }
-                        // At the accessibility sizes the words take the card's width.
-                        if (!PeekTheme.dynamicTypeSize.isAccessibilitySize) SmallPip(Modifier.width(64.dp))
+                        // At the accessibility sizes the words take the card's width. Pip wears the carrier's label once
+                        // it is known.
+                        if (!PeekTheme.dynamicTypeSize.isAccessibilitySize) {
+                            val known = parcel.carrier != CarrierId.Unknown || parcel.hasCarrierUpdate
+                            SmallPip(Modifier.width(78.dp), label = if (known) PipLabel(identity) else null)
+                        }
                     }
                 }
             }

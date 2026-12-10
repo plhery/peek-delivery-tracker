@@ -386,6 +386,23 @@ function toldAgain(copy: JsonObject, scan: JsonObject): boolean {
 }
 
 /**
+ * Whether a row served under another (`relayOf`) tells that row's scan in another language, only as progress a stage
+ * before it: within a minute, plainly in another language (`otherLanguages`), from a place not apart, in a routine
+ * stage before customs and before the upper row's, which tells no problem. Two carriers stage one scan apart:
+ * YunExpress reads DHL's loading onto the delivery van, which DHL calls out for delivery, as in transit. A row in a
+ * further stage, customs or a problem, says more and keeps its words, as one under a problem, which it may explain.
+ */
+function toldBelow(row: JsonObject, top: JsonObject): boolean {
+  const time = (one: JsonObject) => one.observed === true || scanDay(one) || clockDay(one) ? NaN : Date.parse(String(one.occurred_at));
+  const rank = (one: JsonObject) => EVENT_STAGE_ORDER.indexOf(String(one.stage));
+  return rank(row) >= 0 && rank(row) < EVENT_STAGE_ORDER.indexOf('customs') && rank(row) < rank(top)
+    && !['exception', 'failed_attempt', 'returned'].includes(String(top.stage))
+    && longWords(row).length > 0 && longWords(top).length > 0
+    && Math.abs(time(row) - time(top)) <= 60_000 && otherLanguages(row.description, top.description)
+    && !(placed(row) && placed(top) && placesApart(row, top) && !placeWithin(row, top) && !placeWithin(top, row));
+}
+
+/**
  * Whether a row names more of the place than another, every word of the other's included. A postcode or a number is
  * no more of the place for a reader: 4PX adds the ZIP code, its leading zero dropped, to SpeedX's town and state.
  */
@@ -839,11 +856,23 @@ function placedEvents(row: JsonObject): JsonObject {
     const other = under && told(under);
     return other && sameWords(own, other) && own.description !== other.description ? other : own;
   };
+  // A row under another that tells its scan in another language a stage before it (`toldBelow`) and the row above are
+  // served in the same words, so the step shows once: those of the one that reads in every language (a template), the
+  // upper row's when both or neither do.
+  const below = new Map<string, JsonObject>();
+  for (const [id, lead] of relays) {
+    const row = byId.get(id);
+    const top = byId.get(lead);
+    if (!row || !top || !toldBelow(row, top)) continue;
+    const words = servedTemplate(told(top)) || !servedTemplate(told(row)) ? told(top) : told(row);
+    below.set(id, words);
+    if (!below.has(lead)) below.set(lead, words);
+  }
   const handed = handedOverAcceptances(events, new Set([...relays.keys(), ...notices.keys(), ...repeats.keys()]));
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
     const staged = handed.has(String(event.id)) ? { ...event, stage: 'in_transit' } : event;
-    const words = wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
+    const words = below.get(String(event.id)) ?? wordedBy(event, relayOf ? byId.get(relayOf) : undefined);
     return served(words === event ? staged : { ...staged, description: words.description },
       relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)), words);
   };

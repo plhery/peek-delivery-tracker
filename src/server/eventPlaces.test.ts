@@ -898,7 +898,8 @@ describe('withEventPlaces', () => {
         // On top, as it alone names the place, it is served in the carrier's words too.
         scan('left', 'gofo-it', '2026-10-30T16:25:17+00:00', null, 'Il pacco ha lasciato il centro di smistamento'),
         scan('left-copy', 'topyou', '2026-10-30T16:25:17+00:00', 'Milano', 'Shipment is out for delivery'),
-        // Words in the copy's stage, or in the scan's, keep their own; the hand-over's row in transit is on top.
+        // Words in the copy's stage, or in the scan's, keep their own; the hand-over's row in transit is on top, and the
+        // acceptance under it, in another language a stage before, is served in its words: the step shows once.
         scan('sorted', 'gofo-it', '2026-10-31T06:49:14+00:00', 'Milano', 'Registrato presso il centro di smistamento'),
         scan('sorted-copy', 'topyou', '2026-10-31T06:49:00+00:00', null, 'In transit'),
         scan('handed', 'gofo-it', '2026-11-01T08:00:12+00:00', 'Milano', 'Presa in carico', 'accepted'),
@@ -918,7 +919,7 @@ describe('withEventPlaces', () => {
       ['left-copy', undefined, 'Il pacco ha lasciato il centro di smistamento'],
       ['sorted', undefined, 'Registrato presso il centro di smistamento'],
       ['sorted-copy', 'sorted', 'In transit'],
-      ['handed', 'handed-copy', 'Presa in carico'],
+      ['handed', 'handed-copy', 'Parcel handed to GOFO'],
       ['handed-copy', undefined, 'Parcel handed to GOFO'],
       ['cleared', undefined, 'Arrivato al centro'],
       ['cleared-copy', 'cleared', 'Customs clearance'],
@@ -1005,7 +1006,8 @@ describe('withEventPlaces', () => {
           'Die Sendung ist im Umschlagzentrum eingetroffen und wird für den Weitertransport vorbereitet'),
         scan('left', 'j-and-t-de', '2026-12-09T23:23:05+00:00', 'The shipment is dispatched from the transit center to the next destination'),
         scan('left-copy', 'yunexpress', '2026-12-09T23:23:05+00:00', 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt'),
-        // In another stage, the copy keeps its words and J&T's acceptance its own template, under the copy in transit.
+        // A stage apart, J&T's acceptance under the copy in transit tells the step once all the same, both rows in J&T's
+        // words, which read in every language.
         scan('picked', 'j-and-t-de', '2026-12-09T17:10:48+00:00',
           'The shipment has been successfully picked up and is being prepared for transportation', 'accepted'),
         scan('picked-copy', 'yunexpress', '2026-12-09T17:10:48+00:00',
@@ -1031,13 +1033,36 @@ describe('withEventPlaces', () => {
     expect(byId['left']!.template).toEqual({ id: 'departed_facility', language: 'en' });
     expect(byId['left-copy']).toMatchObject({ relay_of: 'left', description: byId['left']!.description, template: byId['left']!.template });
     expect(byId['picked']).toMatchObject({ relay_of: 'picked-copy', template: { id: 'picked_up', language: 'en' } });
-    expect(byId['picked-copy']).toMatchObject({ description: 'Die Sendung wurde erfolgreich abgeholt und wird derzeit für den Transport vorbereitet' });
-    expect(byId['picked-copy']).not.toHaveProperty('template');
+    expect(byId['picked-copy']).toMatchObject({ stage: 'in_transit', description: byId['picked']!.description,
+      template: { id: 'picked_up', language: 'en' } });
     expect(byId['depot-copy']).toMatchObject({ relay_of: 'depot', description: 'The shipment was sorted at the J&T depot' });
     expect(byId['land-copy']).toMatchObject({ relay_of: 'land', description: 'The shipment was sorted at the J&T depot' });
     expect(byId['far-copy']).toMatchObject({ relay_of: 'far',
       description: 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt' });
     expect(byId['far-copy']).not.toHaveProperty('template');
+  });
+
+  it('serves a copy a stage before the scan it tells in another language in that scan\'s words, but customs or under a problem', () => {
+    const scan = (id: string, source: string, occurredAt: string, description: string, stage = 'in_transit', location: string | null = null) => ({
+      ...event(id, location, occurredAt), stage, description, provider_event_id: `${source}:${id}`,
+    });
+    const row = {
+      id: 'parcel', carrier: 'yunexpress', carrier_data: { original_carrier: 'yunexpress', active_tracking_carrier: 'dhl' },
+      tracking_events: [
+        // YunExpress tells DHL's loading onto the delivery van, which DHL calls out for delivery, in English as in transit.
+        scan('van', 'dhl', '2026-12-10T07:59:07+00:00', 'Die Sendung wurde in das Zustellfahrzeug geladen', 'out_for_delivery'),
+        scan('van-copy', 'yunexpress', '2026-12-10T07:59:07+00:00', 'Parcel loaded onto the delivery vehicle', 'in_transit', 'Hamburg, DE'),
+        // A copy in customs says more than the scan in transit.
+        scan('import', 'dhl', '2026-12-08T09:10:11+00:00', 'Die Sendung ist im Zielland angekommen', 'in_transit'),
+        scan('import-copy', 'yunexpress', '2026-12-08T09:10:11+00:00', 'Import customs clearance started', 'customs'),
+      ],
+    };
+    const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    const byId = Object.fromEntries(served.map((one) => [one.id, one]));
+    expect(byId['van-copy']).toMatchObject({ relay_of: 'van', stage: 'in_transit', description: 'Die Sendung wurde in das Zustellfahrzeug geladen' });
+    expect(byId['van']).toMatchObject({ stage: 'out_for_delivery', description: 'Die Sendung wurde in das Zustellfahrzeug geladen' });
+    expect([byId['import'], byId['import-copy']].map((one) => one!.description))
+      .toEqual(['Die Sendung ist im Zielland angekommen', 'Import customs clearance started']);
   });
 
   it('serves an earlier carrier\'s copy in transit of the new carrier\'s acceptance at its second and place on top, in the new carrier\'s words', () => {
@@ -1053,7 +1078,7 @@ describe('withEventPlaces', () => {
         scan('accepted', 'gofo-fr', '2026-11-19T09:53:45+00:00', 'Lyon', 'Colis pris en charge au centre de tri', 'accepted'),
         scan('accepted-copy', 'yunexpress', '2026-11-19T09:53:45+00:00', 'Lyon', 'Arrived at the sorting centre'),
         // Naming no place, or on a minute's first second, the copy is on top all the same, in its own words: the stage
-        // wins.
+        // wins. GOFO's acceptance under it, in another language a stage before, is served in those words too.
         scan('taken', 'gofo-fr', '2026-11-20T08:10:12+00:00', 'Lyon', 'Colis pris en charge', 'accepted'),
         scan('taken-copy', 'yunexpress', '2026-11-20T08:10:12+00:00', null, 'Arrived at the sorting centre'),
         scan('kept', 'gofo-fr', '2026-11-21T08:10:00+00:00', 'Lyon', 'Colis reçu au dépôt', 'accepted'),
@@ -1066,9 +1091,9 @@ describe('withEventPlaces', () => {
       ['handed', undefined, 'Handed over to the last-mile carrier'],
       ['accepted', 'accepted-copy', 'Colis pris en charge au centre de tri'],
       ['accepted-copy', undefined, 'Colis pris en charge au centre de tri'],
-      ['taken', 'taken-copy', 'Colis pris en charge'],
+      ['taken', 'taken-copy', 'Arrived at the sorting centre'],
       ['taken-copy', undefined, 'Arrived at the sorting centre'],
-      ['kept', 'kept-copy', 'Colis reçu au dépôt'],
+      ['kept', 'kept-copy', 'Arrived at the sorting centre'],
       ['kept-copy', undefined, 'Arrived at the sorting centre'],
     ]);
     // The apps' headline: the hand-over, in transit, not the scan before it.

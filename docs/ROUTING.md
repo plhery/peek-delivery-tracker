@@ -1354,6 +1354,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
   acceptance at its second (not a minute's first) and place, both rows naming a place, is served in
   the acceptance's words (YunExpress tells GOFO France's acceptance at its sorting centre as an
   arrival there); other such copies keep their own words.
+  A row under another that tells its scan within a minute, plainly in another language, from a place
+  not apart, in a routine stage before customs and before the upper row's, which tells no problem, is
+  served in the same words as the row above, those of the one with a scan template when only one has
+  it, so the step shows once (YunExpress tells DHL's out-for-delivery scan in English as in transit).
+  A row under it in customs or a problem, or under a problem, keeps its words.
   A carrier's acceptance on a step of its own, its first scan past an announcement, after another
   named carrier's or a universal provider's scan in transit is served in transit: the hand-over on
   the way, as the scraper reads a provider's later acceptance, so the apps headline it rather than

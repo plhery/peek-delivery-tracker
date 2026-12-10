@@ -720,13 +720,16 @@ internal class DeliveriesState(
     var seeds: () -> ULong = { Random.nextLong().toULong() }
 
     /**
-     * The postmark landed: a tap, and paper for the parcels that have just arrived (`postmarks += 1`, `throwPaper()`).
-     * They have been shown delivered: not again, even should the list go out of view before their cards leave
-     * (`delivered.stamp()`, `OnTheWayRecord().forget(delivered.ids)`).
+     * The postmark landed: a tap, and paper for the parcels that have just arrived (`postmarks += 1`, `throwPaper()`),
+     * but for one that joins the hold while the first ones' paper still flies, which has its postmark alone
+     * ([DeliveredHold.celebrated]). They have been shown delivered: not again, even should the list go out of view
+     * before their cards leave (`delivered.stamp()`, `OnTheWayRecord().forget(delivered.ids)`).
      */
     fun postmark() {
-        postmarks++
-        throwPaper()
+        if (!hold.celebrated) {
+            postmarks++
+            throwPaper()
+        }
         hold = hold.stamp()
         source.onTheWay.forget(hold.ids)
     }

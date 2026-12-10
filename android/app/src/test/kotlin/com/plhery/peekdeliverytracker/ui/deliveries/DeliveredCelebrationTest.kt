@@ -259,13 +259,15 @@ class DeliveredCelebrationTest {
         deliver(trainers)
         advance(600)
         assertEquals(1, bursts)
+        assertEquals(1, deliveries.postmarks)
         // The chocolate arrives as the trainers' card is read: both are held from now, past when the trainers' would
-        // have left, and each postmark taps.
+        // have left, and its postmark lands without a second tap or burst cutting the first, as on the iPhone.
         deliver(trainers.with("Belgian chocolate", after))
         advance(600)
         assertFalse(shows(DELIVERED_FLIGHTS))
         assertEquals(nextTop, top("New trainers"), 0.5f)
-        assertEquals(2, bursts)
+        assertEquals(1, bursts)
+        assertEquals(1, deliveries.postmarks)
         advance(600)
         assertTrue(shows(DELIVERED_FLIGHTS))
 
@@ -274,7 +276,7 @@ class DeliveredCelebrationTest {
         deliver(after)
         advanceUntil(2) { !shows(DELIVERED_FLIGHTS) }
         assertLanded(nextTop)
-        assertEquals(2, bursts)
+        assertEquals(1, bursts)
     }
 
     @Test

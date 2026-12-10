@@ -1134,6 +1134,12 @@ class DeliveredHold private constructor(
     /** The held parcels the list has yet to show delivered: a hold cut short before then still has them to show. */
     val unstamped: Set<UUID> get() = ids - stamped
 
+    /**
+     * The hold's first postmarks have landed, with their buzz and paper: a parcel that arrives while they still fly has
+     * its own postmark and leaves with the others, without a second buzz or burst cutting the first.
+     */
+    val celebrated: Boolean get() = stamped.isNotEmpty()
+
     /** The postmark lands on every held card. */
     fun stamp(): DeliveredHold = if (stamped == ids) this else DeliveredHold(ids, shown, late, ids)
 

@@ -75,6 +75,41 @@ class ParcelLogicListTests {
     }
 
     @Test
+    fun aParcelArrivingWhileTheFirstPaperFliesJoinsTheHoldWithoutASecondBurst() {
+        val tea = UUID.randomUUID()
+        val lamp = UUID.randomUUID()
+        val earlier = DateParser.isoString(Instant.now().minusSeconds(7_200))
+        val lately = DateParser.isoString(Instant.now().minusSeconds(600))
+        val shown = listOf(
+            makeParcel(id = tea, events = listOf(event(tea, TrackingStage.OutForDelivery, earlier))),
+            makeParcel(id = lamp, events = listOf(event(lamp, TrackingStage.OutForDelivery, earlier))),
+        )
+        val first = shown.toMutableList()
+        first[0] = first[0].copy(trackingEvents = first[0].trackingEvents + event(tea, TrackingStage.Delivered, lately))
+        val second = first.toMutableList()
+        second[1] = second[1].copy(trackingEvents = second[1].trackingEvents + event(lamp, TrackingStage.Delivered, lately))
+
+        var hold = DeliveredHold().receive(shown = shown, next = first, watching = true)
+        // Until its postmark lands, a hold has had no buzz or paper: one that grows meanwhile still has one, for all.
+        assertFalse(hold.celebrated)
+        hold = hold.stamp()
+        assertTrue(hold.celebrated)
+
+        // The lamp arrives while the tea's paper flies: it is held with the tea and has its postmark still to land,
+        // but the hold has had its buzz and paper.
+        hold = hold.receive(shown = first, next = second, watching = true)
+        assertEquals(setOf(tea, lamp), hold.ids)
+        assertEquals(setOf(lamp), hold.unstamped)
+        assertTrue(hold.celebrated)
+        hold = hold.stamp()
+        assertTrue(hold.unstamped.isEmpty())
+
+        // Once the cards have left, the next arrival has its own.
+        hold = hold.release()
+        assertFalse(hold.celebrated)
+    }
+
+    @Test
     fun aDeliveryTheListDidNotSeeArrivesOnItTheNextTimeItIsInView() {
         val record = OnTheWayRecord(MemoryDefaults())
         val tea = UUID.randomUUID()

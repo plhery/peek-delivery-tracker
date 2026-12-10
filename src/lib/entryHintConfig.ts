@@ -16,16 +16,25 @@ import { ADDRESS_LANGUAGES, languagePath } from './locale';
  * - `device`: a visitor with parcels on this device. The first screen is
  *   theirs, so what a first visit shows waits out of sight.
  *
- * The mark is a hint for the stylesheet only. The page removes it once it
+ * At `/`, a saved sign-in also marks `entryFrame`: the deliveries are about to
+ * show, so their frame takes the landing's place (`EntryFrame`) rather than the
+ * splash the demo and the sign-in step get. Its value is the first letter or
+ * digit of the sign-in's email, or empty, and the stylesheet gets that initial
+ * as `--entry-initial` for the frame's avatar.
+ *
+ * The marks are hints for the stylesheet only. The page removes them once it
  * knows for itself (`useEntryHint`).
  */
 export type EntryHint = 'app' | 'account' | 'device';
 export const ENTRY_HINT_ATTRIBUTE = 'entry';
+export const ENTRY_FRAME_ATTRIBUTE = 'entryFrame';
+export const ENTRY_INITIAL_PROPERTY = '--entry-initial';
 /** The landing's own addresses, as the page's own routing names them: `/home`, and one per language. */
 export const ENTRY_HINT_LANDING_PATHS = ['/home', ...ADDRESS_LANGUAGES.map(languagePath)];
 const landingPaths = ENTRY_HINT_LANDING_PATHS.map((path) => path.slice(1)).join('|');
 /** The names the page's own stores use; this file has no React in it, so the server can read it too. */
 export const ENTRY_HINT_KEYS = { experience: 'sdt.web.experience.v1', deviceParcels: 'sdt.peek.parcels.v1' }; // gitleaks:allow -- public localStorage names
 
-// Runs before first paint, as a fixed text the page's security policy names by its hash. Only the known values reach the DOM.
-export const ENTRY_HINT_BOOTSTRAP = `try{var p=location.pathname,r=p==='/';if(r||/^\\/(?:${landingPaths})$/.test(p)){var s=localStorage,e=s.getItem('${ENTRY_HINT_KEYS.experience}'),h='',i,k;if(r&&(e==='demo'||sessionStorage.getItem('${ENTRY_HINT_KEYS.experience}')==='sign-in'||/[?&](code|error)=/.test(location.search)||/(access_token|error)=/.test(location.hash)))h='app';for(i=0;!h&&i<s.length;i++){k=s.key(i);if(/^sb-.+-auth-token$/.test(k)&&s.getItem(k)&&s.getItem(k+'.signed-out')!=='true')h=r?'app':'account'}if(!h){k=s.getItem('${ENTRY_HINT_KEYS.deviceParcels}');if(k&&k.charAt(0)==='['&&k.length>2)h='device'}if(h)document.documentElement.dataset.${ENTRY_HINT_ATTRIBUTE}=h}}catch(e){}`;
+// Runs before first paint, as a fixed text the page's security policy names by its hash. Only the known values reach the DOM,
+// and the initial: one letter or digit, which a CSS string can hold as it is.
+export const ENTRY_HINT_BOOTSTRAP = `try{var p=location.pathname,r=p==='/';if(r||/^\\/(?:${landingPaths})$/.test(p)){var s=localStorage,e=s.getItem('${ENTRY_HINT_KEYS.experience}'),h='',i,k,f,d=document.documentElement;if(r&&(e==='demo'||sessionStorage.getItem('${ENTRY_HINT_KEYS.experience}')==='sign-in'||/[?&](code|error)=/.test(location.search)||/(access_token|error)=/.test(location.hash)))h='app';for(i=0;!h&&i<s.length;i++){k=s.key(i);if(/^sb-.+-auth-token$/.test(k)&&s.getItem(k)&&s.getItem(k+'.signed-out')!=='true'){h=r?'app':'account';if(r){f='';try{f=JSON.parse(s.getItem(k)).user.email.trim().charAt(0).toUpperCase();if(!/^[\\p{L}\\p{N}]$/u.test(f))f=''}catch(x){f=''}}}}if(!h){k=s.getItem('${ENTRY_HINT_KEYS.deviceParcels}');if(k&&k.charAt(0)==='['&&k.length>2)h='device'}if(h){d.dataset.${ENTRY_HINT_ATTRIBUTE}=h;if(f!==void 0){d.dataset.${ENTRY_FRAME_ATTRIBUTE}=f;if(f)d.style.setProperty('${ENTRY_INITIAL_PROPERTY}','"'+f+'"')}}}}catch(e){}`;

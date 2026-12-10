@@ -4,8 +4,8 @@ import { renderToString } from 'react-dom/server';
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { RECENTS_STORAGE_KEY } from '../peek/recents';
-import { useEntryHint } from './entryHint';
-import { ENTRY_HINT_BOOTSTRAP, ENTRY_HINT_KEYS, ENTRY_HINT_LANDING_PATHS } from './entryHintConfig';
+import { useEntryFrame, useEntryHint } from './entryHint';
+import { ENTRY_HINT_BOOTSTRAP, ENTRY_HINT_KEYS, ENTRY_HINT_LANDING_PATHS, ENTRY_INITIAL_PROPERTY } from './entryHintConfig';
 import { EXPERIENCE_STORAGE_KEY, isLandingPath, LANDING_PATH } from './experience';
 
 const root = document.documentElement;
@@ -13,12 +13,24 @@ const root = document.documentElement;
 const bootstrap = () => { new Function(ENTRY_HINT_BOOTSTRAP)(); return root.dataset.entry; };
 const SESSION_KEY = 'sb-project-auth-token';
 
+const initial = () => root.style.getPropertyValue(ENTRY_INITIAL_PROPERTY);
+/** A saved sign-in as the Supabase client writes it, with what the frame reads from it. */
+const session = (email?: string) => JSON.stringify({ access_token: 'a', ...email === undefined ? {} : { user: { email } } });
+
 function Probe({ settled }: { settled: boolean }) {
   return <p>{useEntryHint(settled) ?? 'none'}</p>;
 }
 
-beforeEach(() => { localStorage.clear(); sessionStorage.clear(); delete root.dataset.entry; history.replaceState(null, '', '/'); });
-afterEach(() => { localStorage.clear(); sessionStorage.clear(); delete root.dataset.entry; history.replaceState(null, '', '/'); });
+function FrameProbe() {
+  return <p>{useEntryFrame() ? 'frame' : 'no frame'}</p>;
+}
+
+const forget = () => {
+  localStorage.clear(); sessionStorage.clear(); history.replaceState(null, '', '/');
+  delete root.dataset.entry; delete root.dataset.entryFrame; root.style.removeProperty(ENTRY_INITIAL_PROPERTY);
+};
+beforeEach(forget);
+afterEach(forget);
 
 describe('the entry hint script', () => {
   it('reads the names the page’s own stores write, and the landing’s addresses as the page routes them', () => {
@@ -41,6 +53,57 @@ describe('the entry hint script', () => {
     localStorage.clear();
     localStorage.setItem(`${SESSION_KEY}-code-verifier`, 'verifier');
     expect(bootstrap()).toBeUndefined();
+  });
+
+  it('marks the deliveries’ frame for a sign-in saved here, with its initial for the avatar', () => {
+    localStorage.setItem(SESSION_KEY, session(' owner@example.test'));
+    expect(bootstrap()).toBe('app');
+    expect(root.dataset.entryFrame).toBe('O');
+    expect(initial()).toBe('"O"');
+    forget();
+    localStorage.setItem(SESSION_KEY, session('élodie@example.test'));
+    bootstrap();
+    expect(root.dataset.entryFrame).toBe('É');
+    expect(initial()).toBe('"É"');
+    forget();
+    localStorage.setItem(SESSION_KEY, session('7@example.test'));
+    bootstrap();
+    expect(root.dataset.entryFrame).toBe('7');
+  });
+
+  it.each([
+    ['no user', session()],
+    ['a sign that is not a letter or digit', session('"}body{display:none}@example.test')],
+    ['a letter that grows when it is capitalised', session('ßeta@example.test')],
+    ['a session that is not JSON', 'opaque'],
+  ])('marks the frame without an initial for a sign-in with %s', (_, value) => {
+    localStorage.setItem(SESSION_KEY, value);
+    expect(bootstrap()).toBe('app');
+    expect(root.dataset.entryFrame).toBe('');
+    expect(initial()).toBe('');
+  });
+
+  it('keeps the splash for the demo, the sign-in step and a sign-in on its way back, and the landing elsewhere', () => {
+    localStorage.setItem(SESSION_KEY, session('owner@example.test'));
+    localStorage.setItem(EXPERIENCE_STORAGE_KEY, 'demo');
+    expect(bootstrap()).toBe('app');
+    expect(root.dataset.entryFrame).toBeUndefined();
+    forget();
+    localStorage.setItem(SESSION_KEY, session('owner@example.test'));
+    sessionStorage.setItem(EXPERIENCE_STORAGE_KEY, 'sign-in');
+    expect(bootstrap()).toBe('app');
+    expect(root.dataset.entryFrame).toBeUndefined();
+    forget();
+    localStorage.setItem(SESSION_KEY, session('owner@example.test'));
+    history.replaceState(null, '', '/?code=abc');
+    expect(bootstrap()).toBe('app');
+    expect(root.dataset.entryFrame).toBeUndefined();
+    forget();
+    localStorage.setItem(SESSION_KEY, session('owner@example.test'));
+    history.replaceState(null, '', '/home');
+    expect(bootstrap()).toBe('account');
+    expect(root.dataset.entryFrame).toBeUndefined();
+    expect(initial()).toBe('');
   });
 
   it('marks a sign-in on its way back from a provider or a link', () => {
@@ -133,6 +196,29 @@ describe('useEntryHint', () => {
     expect(root.dataset.entry).toBe('account');
     view.rerender(<Probe settled />);
     expect(root.dataset.entry).toBeUndefined();
+  });
+
+  it('removes the frame’s marks with the hint', () => {
+    root.dataset.entry = 'app';
+    root.dataset.entryFrame = 'O';
+    root.style.setProperty(ENTRY_INITIAL_PROPERTY, '"O"');
+    const view = render(<><Probe settled={false} /><FrameProbe /></>);
+    expect(screen.getByText('frame')).toBeInTheDocument();
+    expect(initial()).toBe('"O"');
+    view.rerender(<><Probe settled /><FrameProbe /></>);
+    expect(root.dataset.entryFrame).toBeUndefined();
+    expect(initial()).toBe('');
+  });
+
+  it('knows of no frame on the server, nor where nothing marked one', () => {
+    root.dataset.entry = 'app';
+    root.dataset.entryFrame = '';
+    expect(renderToString(<FrameProbe />)).toContain('no frame');
+    render(<FrameProbe />);
+    expect(screen.getByText('frame')).toBeInTheDocument();
+    forget();
+    render(<FrameProbe />);
+    expect(screen.getByText('no frame')).toBeInTheDocument();
   });
 
   it('removes a visitor’s mark as soon as the page is live, without waiting for anyone', () => {

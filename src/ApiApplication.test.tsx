@@ -1,6 +1,8 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiApplication } from './ApiApplication';
 import { CARRIER_HANDOFF_STORAGE_KEY, writeCarrierHandoff } from './lib/carrierHandoff';
@@ -543,6 +545,66 @@ describe('ApiApplication', () => {
     expect(document.documentElement.dataset.entry).toBeUndefined();
   });
 
+  it('draws the deliveries’ frame, greyed, for a sign-in saved here, until the deliveries are live', () => {
+    window.sessionStorage.removeItem('sdt.web.experience.v1');
+    window.dispatchEvent(new Event('storage'));
+    const root = document.documentElement;
+    root.dataset.entry = 'app';
+    root.dataset.entryFrame = 'O';
+    root.style.setProperty('--entry-initial', '"O"');
+    mocks.auth.status = 'loading';
+    const result = render(<ApiApplication />);
+    const frame = document.querySelector('.entry-frame')!;
+    expect(frame).not.toBeNull();
+    expect(document.querySelector('.auth-loading')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Where’s my parcel?' })).not.toBeInTheDocument();
+    // Assistive technology hears what the splash said; the rest is a picture where nothing works yet.
+    expect(screen.getByRole('status')).toHaveTextContent('Opening your parcels…');
+    expect(frame.querySelector('.app')).toHaveAttribute('aria-hidden', 'true');
+    expect(frame).toHaveTextContent('DeliveriesAdd parcelDeliveriesPassportFriends');
+    const buttons = [...frame.querySelectorAll('button')];
+    expect(buttons).toHaveLength(6);
+    for (const button of buttons) expect(button).toBeDisabled();
+    // Signed in: the deliveries take its place, and the marks have done their work.
+    mocks.auth.status = 'authenticated'; mocks.auth.user = USER;
+    result.rerender(<ApiApplication />);
+    expect(screen.getByText('owner@example.test')).toBeVisible();
+    expect(document.querySelector('.entry-frame')).toBeNull();
+    expect(root.dataset.entry).toBeUndefined();
+    expect(root.dataset.entryFrame).toBeUndefined();
+    expect(root.style.getPropertyValue('--entry-initial')).toBe('');
+  });
+
+  it('keeps the frame the server drew in place as the page comes alive', async () => {
+    window.sessionStorage.removeItem('sdt.web.experience.v1');
+    window.dispatchEvent(new Event('storage'));
+    mocks.auth.status = 'loading';
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(<ApiApplication />);
+    document.body.append(container);
+    const frame = container.querySelector('.entry-frame');
+    expect(frame).not.toBeNull();
+    expect(container.querySelector('.door')).not.toBeNull();
+    // What the script before the first paint marks on a browser holding a sign-in.
+    document.documentElement.dataset.entry = 'app';
+    document.documentElement.dataset.entryFrame = '';
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    let hydrated: ReturnType<typeof hydrateRoot>;
+    await act(async () => { hydrated = hydrateRoot(container, <ApiApplication />); });
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
+    // The same frame, alone: no landing to hide, no splash to swap in.
+    expect(container.querySelector('.entry-frame')).toBe(frame);
+    expect(container.querySelector('.door')).toBeNull();
+    expect(container.querySelector('.auth-loading')).toBeNull();
+    mocks.auth.status = 'anonymous';
+    await act(async () => { hydrated.render(<ApiApplication />); });
+    expect(container.querySelector('.entry-frame')).toBeNull();
+    expect(document.documentElement.dataset.entryFrame).toBeUndefined();
+    await act(async () => { hydrated.unmount(); });
+    container.remove();
+  });
+
   it('shows the landing after all when the sign-in the browser held turns out to be gone', () => {
     window.sessionStorage.removeItem('sdt.web.experience.v1');
     window.dispatchEvent(new Event('storage'));
@@ -553,6 +615,21 @@ describe('ApiApplication', () => {
     result.rerender(<ApiApplication />);
     expect(screen.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeVisible();
     expect(document.documentElement.dataset.entry).toBeUndefined();
+  });
+
+  it('shows the landing after all when the sign-in behind the frame turns out to be gone', () => {
+    window.sessionStorage.removeItem('sdt.web.experience.v1');
+    window.dispatchEvent(new Event('storage'));
+    document.documentElement.dataset.entry = 'app';
+    document.documentElement.dataset.entryFrame = '';
+    mocks.auth.status = 'loading';
+    const result = render(<ApiApplication />);
+    expect(document.querySelector('.entry-frame')).not.toBeNull();
+    mocks.auth.status = 'anonymous';
+    result.rerender(<ApiApplication />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeVisible();
+    expect(document.querySelector('.entry-frame')).toBeNull();
+    expect(document.documentElement.dataset.entryFrame).toBeUndefined();
   });
 
   it('wires account export, deletion, and privacy-clean sign-out', async () => {

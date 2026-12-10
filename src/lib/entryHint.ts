@@ -1,5 +1,5 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react';
-import { ENTRY_HINT_ATTRIBUTE, type EntryHint } from './entryHintConfig';
+import { ENTRY_FRAME_ATTRIBUTE, ENTRY_HINT_ATTRIBUTE, ENTRY_INITIAL_PROPERTY, type EntryHint } from './entryHintConfig';
 
 const never = () => () => undefined;
 const read = (): EntryHint | null => {
@@ -17,7 +17,18 @@ export function useEntryHint(settled: boolean): EntryHint | null {
   const hint = useSyncExternalStore(never, read, () => null);
   const live = useSyncExternalStore(never, () => true, () => false);
   useLayoutEffect(() => {
-    if (live && (settled || read() === 'device')) delete document.documentElement.dataset[ENTRY_HINT_ATTRIBUTE];
+    if (!live || !(settled || read() === 'device')) return;
+    const root = document.documentElement;
+    delete root.dataset[ENTRY_HINT_ATTRIBUTE];
+    delete root.dataset[ENTRY_FRAME_ATTRIBUTE];
+    root.style.removeProperty(ENTRY_INITIAL_PROPERTY);
   }, [live, settled]);
   return hint;
+}
+
+const readFrame = () => document.documentElement.dataset[ENTRY_FRAME_ATTRIBUTE] !== undefined;
+
+/** Whether the page was marked, before its first paint, as about to show a saved sign-in's deliveries: false on the server. */
+export function useEntryFrame(): boolean {
+  return useSyncExternalStore(never, readFrame, () => false);
 }

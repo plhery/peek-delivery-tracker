@@ -918,8 +918,11 @@ app installed, `/p/…` and `/i/…` open in the app.
 The server draws the landing at `/` for everyone, because a sign-in lives in the browser's
 storage. A script that runs before the first paint
 ([`entryHintConfig.ts`](../src/lib/entryHintConfig.ts)) marks a browser that holds a
-sign-in, or has the demo open, so it shows the splash instead until its own screen is
-ready. At `/home` and at a language's address the landing shows at once, and the script
+sign-in, or has the demo open, so it shows something else until its own screen is ready.
+For a saved sign-in that is the Deliveries frame ([`EntryFrame.tsx`](../src/peek/EntryFrame.tsx)):
+the app's header and tabs in the reader's language, greyed, with the account's initial
+from the saved sign-in, which stays in place until the deliveries draw. The demo, the
+sign-in step and a sign-in on its way back from a provider get the splash. At `/home` and at a language's address the landing shows at once, and the script
 only keeps "Sign in" out of sight for a browser that holds a sign-in. The map and the
 sample parcels of the landing load when their sections come near; a visitor with parcels
 on the device gets the map at once, for the routes on their cards.

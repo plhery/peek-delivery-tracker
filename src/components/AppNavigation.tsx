@@ -2,12 +2,13 @@ import { useLayoutEffect, useRef } from 'react';
 import { useI18n } from '../i18n';
 import { Icon } from './Icon';
 
-const TABS = [
+/** The app's tabs, which the frame a browser shows while its deliveries open draws too (`EntryFrame`). */
+export const APP_TABS = [
   { id: 'deliveries', icon: 'parcel', label: 'native.deliveries' },
   { id: 'passport', icon: 'passport', label: 'passport.title' },
   { id: 'friends', icon: 'friends', label: 'friends.title' },
 ] as const;
-export type AppTab = typeof TABS[number]['id'];
+export type AppTab = typeof APP_TABS[number]['id'];
 
 export function AppNavigation({ selected, onSelect, dotted }: { selected: AppTab; onSelect: (tab: AppTab) => void; /** A tab with news it has not shown yet. */ dotted?: AppTab | null }) {
   const { t } = useI18n();
@@ -86,7 +87,7 @@ export function AppNavigation({ selected, onSelect, dotted }: { selected: AppTab
 
   return <nav ref={navigation} className="app__navigation" aria-label={t('app.title')}>
     <span ref={selection} className="app__navigation-selection" aria-hidden="true" />
-    {TABS.map((tab) => <button key={tab.id} type="button" aria-current={selected === tab.id ? 'page' : undefined} onClick={() => onSelect(tab.id)}>
+    {APP_TABS.map((tab) => <button key={tab.id} type="button" aria-current={selected === tab.id ? 'page' : undefined} onClick={() => onSelect(tab.id)}>
       <Icon name={tab.icon} /><span>{t(tab.label)}</span>
       {dotted === tab.id && <><i className="app__navigation-dot" aria-hidden="true" /><span className="sr-only">{t('passport.new')}</span></>}
     </button>)}

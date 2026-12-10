@@ -19,8 +19,14 @@
 /* Before the page is live (src/lib/entryHintConfig.ts): a browser that holds a sign-in, or has the demo open, is not
    shown the landing it is about to leave; it sees what it saw while its parcels opened. */
 html[data-entry=app] .door { display: none; }
-.entry-splash { display: none; }
-html[data-entry=app] .entry-splash { display: grid; }
+.entry-splash, .entry-frame { display: none; }
+html[data-entry=app]:not([data-entry-frame]) .entry-splash { display: grid; }
+/* A sign-in saved here: the deliveries' frame (EntryFrame). Until it is live nothing in it works, so the + and the tabs
+   are greyed as the landing's sign-in button is, and the avatar has the initial read before the first paint. */
+html[data-entry=app][data-entry-frame] .entry-frame { display: block; }
+.entry-frame :is(.app__add-button, .app__navigation button, .delivery-refresh) { opacity: .48; }
+.entry-frame .account-trigger::before { content: var(--entry-initial); }
+html[data-entry-frame]:not([data-entry-frame=""]) .entry-frame .account-trigger svg { display: none; }
 /* At the landing's own address a browser that holds a sign-in is not asked to sign in while the page makes sure. */
 html[data-entry=account] :is(.door-signin, .door-settings) { visibility: hidden; }
 /* A visitor with parcels on this device gets them first: until they are in place, only the name stands. */

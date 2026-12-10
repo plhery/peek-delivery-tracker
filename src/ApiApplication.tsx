@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { accountCode } from './accountCode';
 import { useAuth } from './auth/AuthContext';
 import { ParcelIllustration } from './components/Icon';
-import { useEntryHint } from './lib/entryHint';
+import { useEntryFrame, useEntryHint } from './lib/entryHint';
+import { EntryFrame } from './peek/EntryFrame';
 import { useDemoAddress, useEntryExperience } from './lib/experience';
 import { useI18n } from './i18n';
 import { usePendingInvitation } from './lib/friendInvites';
@@ -40,6 +41,8 @@ export function ApiApplication({ invitationRoute = false, parcelLinkId = null, d
   const visitor = useVisitorSession(status === 'loading' ? 'checking' : 'visitor');
   // A browser that holds a sign-in says so before the first paint: it waits for its deliveries, not at the landing.
   const restoring = useEntryHint(status !== 'loading') === 'app';
+  // And when that sign-in is saved here, at `/`, its deliveries are next: their frame stands in for the splash.
+  const deliveriesNext = useEntryFrame();
   // On a parcel page a visitor signs in without leaving it; the ways to do so come from here.
   const visitorSession = useMemo<PeekSession>(() => ({
     ...visitor,
@@ -56,13 +59,19 @@ export function ApiApplication({ invitationRoute = false, parcelLinkId = null, d
     // sign-in, and so does a browser that holds none while it makes sure.
     // The landing's own address shows it to anyone at once, like a parcel's.
     const landing = landingFor(status === 'loading' && restoring);
+    // For the browser that does hold a sign-in: what it shows, in place of the landing, until the page is live. The
+    // stylesheet picks one by the marks made before the first paint: the deliveries' frame for a sign-in saved here, else
+    // the splash.
+    const entry = landing && !landingAddress && status === 'loading';
     if (status !== 'authenticated' && (linkId || landing)) {
       return <>
         <PeekRoot session={visitorSession} serverLinkId={parcelLinkId} />
-        {/* For the browser that does hold a sign-in: what it shows, in place of the landing, until the page is live. */}
-        {landing && !landingAddress && status === 'loading' && <div className="auth-loading entry-splash" aria-hidden="true"><ParcelIllustration /><span>{t('auth.loading')}</span></div>}
+        {entry && <div className="auth-loading entry-splash" aria-hidden="true"><ParcelIllustration /><span>{t('auth.loading')}</span></div>}
+        {entry && <EntryFrame key="entry-frame" />}
       </>;
     }
+    // Once the page is live and has read the marks, the frame stands alone: its key keeps the one the server drew in place.
+    if (status === 'loading' && restoring && deliveriesNext && !landingAddress && landingFor(false)) return <EntryFrame key="entry-frame" />;
     if (status === 'loading') return waiting;
   }
   if (!code) return waiting;

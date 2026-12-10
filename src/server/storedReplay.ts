@@ -358,7 +358,10 @@ function replayedStages(parcel: StoredParcel, source: string, ordered: StoredSca
     if (answer.kind === 'mapped') {
       // A scan its adapter staged from the scans around it keeps the stage of the scan before it with no source of
       // its own, as Chronopost's RB keeps a delivery round's or a pickup point's: the map's stage is not its. Pending
-      // is no stage kept: a scan an earlier release could not read, which the map now reads.
+      // is no stage kept: a scan an earlier release could not read, which the map now reads. A scan its adapter holds
+      // at pending where it moves nothing among the scans around it (AliExpress's import clearance start filed before
+      // the flight leaves) is stored so too, and reads as the map stages it with every release: only `--from` leaves
+      // it out, as it does the rows a check wrote from the parcel's other rows.
       const kept = scan.raw.stage_source === 'none' && declared !== null && declared !== 'pending' && (declared === previous || unordered(scan));
       if (answer.stage !== declared && !kept) [given, reason] = [{ stage: answer.stage, stage_source: 'carrier_map' }, 'mapped'];
     } else if (answer.kind === 'intentional_gap' && KEEPS_STAGE.test(answer.note)) {

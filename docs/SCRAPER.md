@@ -298,7 +298,9 @@ they are stored or otherwise than this release: the ones this release changes. C
 minute go whatever the earlier release reads: once a release leaves them out, no check stores them.
 `--sql` needs it:
 the replay reads each row alone, so a row a check wrote from the parcel's other rows, such as a
-USPS return leg, reads otherwise than stored with every release, and only `--from` leaves it out.
+USPS return leg or a scan its adapter holds at pending where it moves nothing (AliExpress's import
+clearance start filed before the flight leaves, which its map reads as customs), reads otherwise
+than stored with every release, and only `--from` leaves it out.
 `--from-app <commit>` reads with that release the app's code at a commit too: a change of Peek's
 own reading, such as a gap note it now reads as a notice, then shows as a release's changes do,
 with `--from` naming the release the app already serves.

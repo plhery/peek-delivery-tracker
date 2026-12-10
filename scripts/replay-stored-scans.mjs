@@ -68,7 +68,8 @@ async function earlierRelease(version, app) {
 const sources = option('--source')?.split(',') ?? null;
 const from = option('--from');
 // Rows are read one at a time, so a row a check wrote from the parcel's other rows (a USPS return
-// leg) reads otherwise than stored with every release: only `--from` leaves those out.
+// leg, a scan its adapter holds at pending where it moves nothing) reads otherwise than stored with
+// every release: only `--from` leaves those out.
 if (args.includes('--sql') && !from) {
   console.error('--sql needs --from <previous version>: without it the transaction would undo rows a check wrote from the parcel\'s other rows.');
   process.exit(1);

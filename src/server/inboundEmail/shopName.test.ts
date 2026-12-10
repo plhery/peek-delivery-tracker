@@ -71,6 +71,27 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Rufen Sie 0848123456 von Montag bis Freitag an.')).toBe('');
   });
 
+  it('reads no shop from a sender\'s reference or number, which a label names', () => {
+    expect(shopNamedIn('Livraison', 'Votre colis\nRéférence expéditeur\nExampleref\nDestinataire')).toBe('');
+    expect(shopNamedIn('Livraison', 'Réf. expéditeur : Exampleref')).toBe('');
+    expect(shopNamedIn('Livraison', "Numéro de l'expéditeur : Exampleref")).toBe('');
+    expect(shopNamedIn('Info', 'Referenz Absender: Exampleref')).toBe('');
+    expect(shopNamedIn('Livraison', 'Expéditeur\nExample Shop\nRéférence expéditeur\nExampleref')).toBe('Example Shop');
+  });
+
+  it('reads the shop between the parcel the text calls yours and its number', () => {
+    const notice = (line: string) => `Livraison de votre colis\nBonjour,\n${line}\nRéférence expéditeur\nExampleref`;
+    expect(shopNamedIn('Livraison de votre colis EXAMPLE SHOP', notice('Votre colis EXAMPLE SHOP n° 09912345678901 est en route !'), ['DPD']))
+      .toBe('Example Shop');
+    expect(shopNamedIn('Info', 'Il tuo pacco Example Shop n°09912345678901 è in viaggio.')).toBe('Example Shop');
+    // Before "Nr." or "number" stands the number's own name.
+    expect(shopNamedIn('Info', 'Ihre Sendung Waybill Nr. 09912345678901 ist unterwegs.')).toBe('');
+    expect(shopNamedIn('Info', 'Your shipment Example Shop number 09912345678901 is on its way.')).toBe('');
+    expect(shopNamedIn('Livraison', notice('Votre colis DPD n° 09912345678901 est en route !'), ['DPD'])).toBe('');
+    expect(shopNamedIn('Livraison', notice('Votre colis est arrivé. Commande n° 09912345678901'))).toBe('');
+    expect(shopNamedIn('Info', 'Votre colis avec le n° 09912345678901 arrive demain.')).toBe('');
+  });
+
   it('reads the shipper a post\'s notice labels, in bold too, and no place a sentence ships from', () => {
     const notice = (line: string) => `Expected delivery\nTracking Number: 9400100000000000000000\n\n${line}\n\n*Expected Delivery On*`;
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: *EXAMPLE SHOP*'))).toBe('Example Shop');

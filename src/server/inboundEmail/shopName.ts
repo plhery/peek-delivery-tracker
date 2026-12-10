@@ -28,8 +28,18 @@ const YOUR_PARCEL = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?!\s)
 const YOUR_PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** "1234567890 von X wurde zugestellt": the shop right after the parcel's number. */
 const NUMBER_FROM = new RegExp(String.raw`\d{6,}\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/**
+ * "Votre colis X n° 12345678901234 est en route": the shop between the parcel and its number sign. Only "n°": before
+ * "Nr." or "number" stands the number's own name ("Ihre Sendung Waybill Nr.").
+ */
+const YOUR_PARCEL_NUMBER = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}}?)`
+  + String.raw`\s+n[°º]\s*\p{N}`, 'giu');
+/** Words before a sender's label that make it a code's, not a name's: "Référence expéditeur", "N° de l'expéditeur". */
+const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|refer[eê]ncia|riferimento|referentie|num[eé]ro|n[°º]|nr\.?|nummer|number`
+  + String.raw`|code|codice|c[oó]digo|compte|konto|account|id`;
 /** "Absender: X", "vom Auftraggeber X". */
-const SENDER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LABELS})\s*:?\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+const SENDER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?<!(?<![\p{L}])(?:${CODE_WORDS})\s+(?:(?:de|du|des|del|do|da|van\s+de)\s+)?(?:l['’])?)`
+  + String.raw`(?:${SENDER_LABELS})\s*:?\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /**
  * "Package Shipped from: X", as a post's notice labels the shipper its label names. Only with "package" and the colon:
  * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
@@ -292,6 +302,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(PARCEL_FROM, title),
     () => named(YOUR_PARCEL, title, true),
     () => named(YOUR_PARCEL_FROM, body),
+    () => named(YOUR_PARCEL_NUMBER, body, true),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
     () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),

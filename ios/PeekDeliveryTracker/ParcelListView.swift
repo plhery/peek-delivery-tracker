@@ -1220,6 +1220,9 @@ private struct DeliveryListView: View {
             Button { searchFocused = false; showingFilters = true } label: {
                 Image(systemName: "line.3.horizontal.decrease")
                     .font(.body.weight(.regular))
+                    // The tools keep to their 44-point squares: past the first accessibility size their symbols would
+                    // spill out of them, over each other and the edge.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .overlay(alignment: .topTrailing) {
                         if filtered {
                             Circle().fill(ExperimentalPalette.transit).frame(width: 6, height: 6)
@@ -1245,6 +1248,7 @@ private struct DeliveryListView: View {
             } label: {
                 Image(systemName: "magnifyingglass")
                     .font(.body.weight(.regular))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .frame(width: 44, height: 44)
                     .background(showingSearch || searched ? Brand.ink.opacity(0.06) : .clear, in: Circle())
             }
@@ -1260,6 +1264,7 @@ private struct DeliveryListView: View {
                 } label: {
                     Image(systemName: "arrow.clockwise")
                         .font(.body.weight(.regular))
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         .symbolEffect(.rotate, isActive: store.refreshing && !reduceMotion)
                         .symbolEffect(.pulse, isActive: store.refreshing && reduceMotion)
                         .frame(width: 44, height: 44)

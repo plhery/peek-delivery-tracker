@@ -2024,6 +2024,7 @@ struct ParcelJournal: View {
     @EnvironmentObject private var localizer: Localizer
     @ObservedObject private var catalog = CarrierCatalog.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showingFullJourney = true
     /// Whether the steps behind the line that says they're only predictions are shown: not until the reader asks.
     @State private var showingPredictions = false
@@ -2055,10 +2056,18 @@ struct ParcelJournal: View {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { showingFullJourney.toggle() }
             } label: {
                 HStack(spacing: 12) {
-                    Text(localizer.text("timeline.label")).font(.subheadline.weight(.semibold))
-                    Spacer(minLength: 4)
-                    Text(localizer.text(eventCount == 1 ? "detail.updateCount.one" : "detail.updateCount.many", ["count": eventCount]))
+                    let heading = Text(localizer.text("timeline.label")).font(.subheadline.weight(.semibold))
+                    let count = Text(localizer.text(eventCount == 1 ? "detail.updateCount.one" : "detail.updateCount.many", ["count": eventCount]))
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
+                    if typeSize.isAccessibilitySize {
+                        // At the largest text sizes the count goes under the heading, which would break mid-word beside it.
+                        VStack(alignment: .leading, spacing: 2) { heading; count }
+                        Spacer(minLength: 4)
+                    } else {
+                        heading
+                        Spacer(minLength: 4)
+                        count
+                    }
                     Image(systemName: showingFullJourney ? "chevron.up" : "chevron.down")
                         .font(.system(size: 10, weight: .regular)).foregroundStyle(Brand.secondaryText)
                         .accessibilityHidden(true)

@@ -82,6 +82,15 @@ class AnalyticsTests {
             configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Play,
         )
         assertEquals("email-added", opened["data"]!!.jsonObject.string("spot"))
+        // A file that did not join a note says why, in the iPhone's and the web's word.
+        val refused = DeliveryAnalytics.payload(
+            DeliveryAnalytics.Event(
+                "parcel", "parcel-file-add", DeliveryAnalytics.Outcome.Error, DeliveryAnalytics.Mode.Account,
+                reason = NoteFileProblem.TooBig.rawValue,
+            ),
+            configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Play,
+        )
+        assertEquals("too-big", refused["data"]!!.jsonObject.string("reason"))
         for ((platform, device) in listOf(
             DeliveryAnalytics.Platform.Android to "mobile",
             DeliveryAnalytics.Platform.AndroidTablet to "tablet",

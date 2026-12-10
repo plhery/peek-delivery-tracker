@@ -97,9 +97,10 @@ fun Parcel.hidingNote(ids: Set<UUID>, text: Boolean): Parcel =
 
 val PackageFileType.isPdf: Boolean get() = this == PackageFileType.ApplicationPdf
 
-/** Why a file could not join a note, each said in one plain line (`note.files.*`). */
-enum class NoteFileProblem {
-    TooBig, Type, ParcelFull, AccountFull, DeviceFull, Unreadable, Offline, Failed;
+/** Why a file could not join a note, each said in one plain line (`note.files.*`), and sent with `parcel-file-add`. */
+enum class NoteFileProblem(val rawValue: String) {
+    TooBig("too-big"), Type("type"), ParcelFull("parcel-full"), AccountFull("account-full"), DeviceFull("device-full"),
+    Unreadable("unreadable"), Offline("offline"), Failed("failed");
 
     /** Problems a second try may get past. */
     val retriable: Boolean get() = this == Failed || this == Offline

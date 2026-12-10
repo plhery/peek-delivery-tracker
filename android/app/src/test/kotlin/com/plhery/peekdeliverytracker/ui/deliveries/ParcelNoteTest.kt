@@ -173,6 +173,8 @@ class ParcelNoteTest {
 
     private fun outcomes(name: String): List<DeliveryAnalytics.Outcome?> = source.actions.indices.filter { source.actions[it] == name }.map { source.outcomes[it] }
 
+    private fun reasons(name: String): List<String?> = source.actions.indices.filter { source.actions[it] == name }.map { source.reasons[it] }
+
     /**
      * Chooses the photos `names`, each read and its tile's picture made as this returns: the picture is made off the
      * main thread, which waitForIdle doesn't wait for, and the tile is given its size as the file then goes up.
@@ -813,7 +815,8 @@ class ParcelNoteTest {
         assertEquals("Leave it with the neighbour", editable(PARCEL_NOTE_FIELD))
         compose.waitUntil(10_000) { source.filesAdded.isNotEmpty() && source.notes.uploads(gift).isEmpty() }
         assertEquals(gift, source.filesAdded.single().first)
-        assertTrue(source.filesAdded.single().second, source.filesAdded.single().second.startsWith("IMG_"))
+        // Named as the iPhone names a photo taken.
+        assertEquals("Photo.jpg", source.filesAdded.single().second)
         // The camera's photo goes once it has been read.
         assertEquals(emptyList<String>(), folder.list().orEmpty().toList())
     }
@@ -833,6 +836,7 @@ class ParcelNoteTest {
         assertEquals(0, count(PARCEL_NOTE_UPLOAD) + count(PARCEL_NOTE_RETRY))
         assertTrue(shows(PARCEL_NOTE_PROBLEM, "Files can be up to 10 MB."))
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Error), outcomes("parcel-file-add"))
+        assertEquals(listOf<String?>("too-big"), reasons("parcel-file-add"))
     }
 
     @Test
@@ -863,6 +867,7 @@ class ParcelNoteTest {
         settle()
         assertEquals(listOf(gift to "a.jpg"), source.filesAdded)
         assertTrue(shows(PARCEL_NOTE_PROBLEM, "A parcel holds up to 5 photos or files."))
+        assertEquals(listOf("parcel-full"), reasons("parcel-file-add").filterNotNull())
         // With no room left, the button says so too.
         tap(PARCEL_NOTE_ADD)
         assertFalse(exists(PARCEL_NOTE_PHOTOS))

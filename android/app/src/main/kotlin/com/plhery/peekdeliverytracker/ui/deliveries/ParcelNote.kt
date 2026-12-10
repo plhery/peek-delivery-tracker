@@ -60,6 +60,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -118,6 +120,7 @@ import com.plhery.peekdeliverytracker.core.isPdf
 import com.plhery.peekdeliverytracker.core.keptIn
 import com.plhery.peekdeliverytracker.core.lines
 import com.plhery.peekdeliverytracker.core.megabytes
+import com.plhery.peekdeliverytracker.core.noteFileName
 import com.plhery.peekdeliverytracker.core.noteFileProblem
 import com.plhery.peekdeliverytracker.core.notePieces
 import com.plhery.peekdeliverytracker.platform.NoteFileHandOut
@@ -142,6 +145,7 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -167,9 +171,10 @@ internal data class NoteRequest(val id: UUID, val parcelId: UUID, val pageId: UU
 
 /**
  * A note sheet whose person has gone to the camera, the photos or the files: its request, the words typed, whether it
- * opened on a note, the file the camera writes to, and what came [back] (the camera's file, or the photos and files
- * chosen), null until something did. The system may end Peek while another app is in front, so it is kept past the
- * process ([saver]); back from that app, the sheet opens again on these words and what came back joins the note.
+ * opened on a note, the file the camera writes to, whether it went to the [photos], and what came [back] (the camera's
+ * file, or the photos and files chosen), null until something did. The system may end Peek while another app is in
+ * front, so it is kept past the process ([saver]); back from that app, the sheet opens again on these words and what
+ * came back joins the note.
  */
 @Immutable
 internal data class NoteAway(
@@ -178,12 +183,13 @@ internal data class NoteAway(
     val openedWithNote: Boolean,
     val camera: String? = null,
     val back: List<String>? = null,
+    val photos: Boolean = false,
 ) {
     companion object {
         val saver: Saver<MutableState<NoteAway?>, Any> = listSaver(
             save = { state ->
                 val away = state.value ?: return@listSaver emptyList()
-                listOf(away.request.saved, away.text, away.openedWithNote, away.camera, away.back?.joinToString("\n"))
+                listOf(away.request.saved, away.text, away.openedWithNote, away.camera, away.back?.joinToString("\n"), away.photos)
             },
             restore = { saved ->
                 mutableStateOf(
@@ -193,6 +199,7 @@ internal data class NoteAway(
                         NoteAway(
                             NoteRequest.from(saved[0] as String), saved[1] as String, saved[2] as Boolean, saved[3] as String?,
                             (saved[4] as String?)?.split("\n")?.filter { it.isNotEmpty() },
+                            saved.getOrNull(5) as Boolean? ?: false,
                         )
                     },
                 )
@@ -247,6 +254,9 @@ internal class NoteSheetWork(val request: NoteRequest, opened: String, val opene
 
     /** The three ways to add a file show under its button. */
     var choosing: Boolean by mutableStateOf(false)
+
+    /** Whether the field took the focus as the sheet came up: a window made again leaves it to [keptFocus]. */
+    var focusAsked: Boolean = false
 
     /** What is typed, cut to the limit as it comes, and the last save's failure forgotten once the words change. */
     val typing: InputTransformation = KeptTyping(ParcelNotes::clip).then(
@@ -428,7 +438,7 @@ class ParcelNoteWork(
 
     /** Says the note holds as many files as it can, for a chooser that would add none. */
     internal fun refuseFull(source: DeliveriesSource, parcelId: UUID) {
-        source.action("parcel-file-add", DeliveryAnalytics.Outcome.Error)
+        source.action("parcel-file-add", DeliveryAnalytics.Outcome.Error, NoteFileProblem.ParcelFull.rawValue)
         lineList.removeAll { it.parcelId == parcelId && it.problem == NoteFileProblem.ParcelFull }
         lineList += NoteLine(++serial, parcelId, NoteFileProblem.ParcelFull, "", null)
     }
@@ -489,7 +499,7 @@ class ParcelNoteWork(
     private fun fail(source: DeliveriesSource, key: Int, error: Exception) {
         val upload = uploadList.firstOrNull { it.key == key } ?: return
         val problem = noteFileProblem(error)
-        source.action("parcel-file-add", DeliveryAnalytics.Outcome.Error)
+        source.action("parcel-file-add", DeliveryAnalytics.Outcome.Error, problem.rawValue)
         val size = (error as? NoteFileError)?.size ?: upload.size
         // A file another try may get through stays in the row with its retry; any other never joined the note.
         if (!problem.retriable) {
@@ -613,6 +623,7 @@ internal data class NoteViewing(val parcelId: UUID, val fileId: UUID, val pageId
 private const val TILE_PIXELS = 240
 private const val VIEWER_PIXELS = 2_560
 private const val COUNT_PAUSE = 900L
+private const val FOCUS_PAUSE = 350L
 
 // MARK: - The card on the page
 
@@ -644,6 +655,8 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
     val type = PeekTheme.type
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    // The email block shows where the emails said something it has a line for, as the iPhone's does.
+    val emailLines = remember(emailNote, localizer) { emailNote?.lines(localizer).orEmpty() }
     Column(
         Modifier
             .fillMaxWidth()
@@ -674,7 +687,7 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
         }
         Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (toVerify) ToVerifyLine()
-            if (emailNote != null) EmailNoteBlock(state, parcel, emailNote)
+            if (emailNote != null && emailLines.isNotEmpty()) EmailNoteBlock(state, parcel, emailNote)
             val text = shown.note?.trim().orEmpty()
             if (text.isNotEmpty()) NoteText(text)
             val files = shown.files.orEmpty()
@@ -686,11 +699,7 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
                             Modifier
                                 .testTag(PARCEL_NOTE_FILE)
                                 .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = ContinuousRoundedShape(10.dp)) {
-                                    if (file.contentType.isPdf) {
-                                        scope.launch { openPdf(context, state, parcel, file) }
-                                    } else {
-                                        work.viewing = NoteViewing(parcel.id, file.id, pageId)
-                                    }
+                                    openNoteFile(scope, context, state, parcel, file, pageId)
                                 }
                                 .semantics { contentDescription = localizer.fileLabel(file) },
                         )
@@ -872,8 +881,8 @@ internal fun NoteFileTile(state: DeliveriesState, parcel: Parcel, file: PackageF
             file.url == DemoNote.BOX -> DemoBox(side)
             else -> {
                 val picture = rememberNotePicture(state, parcel, file, thumbnail = true)
-                if (picture != null) {
-                    Image(picture, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                if (picture is NotePicture.Read) {
+                    Image(picture.image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 } else {
                     PeekSymbol("photo.on.rectangle", font = PeekTheme.type.fixed(side.value * 0.32f), tint = colors.secondaryText)
                 }
@@ -882,26 +891,40 @@ internal fun NoteFileTile(state: DeliveriesState, parcel: Parcel, file: PackageF
     }
 }
 
-/** A photo's picture, its thumbnail or the photo itself: read once for the process, null until read or where it can't be. */
+/** A photo's picture as it is read ([rememberNotePicture]): on its way, read, or not read. */
+private sealed interface NotePicture {
+    data object Loading : NotePicture
+
+    class Read(val image: ImageBitmap) : NotePicture
+
+    /** Not read: [error] says why, null where the file has gone. */
+    class Failed(val error: Throwable?) : NotePicture
+}
+
+/** A photo's picture, its thumbnail or the photo itself: read once for the process, or why it can't be. */
 @Composable
-private fun rememberNotePicture(state: DeliveriesState, parcel: Parcel, file: PackageFile, thumbnail: Boolean): ImageBitmap? {
+private fun rememberNotePicture(state: DeliveriesState, parcel: Parcel, file: PackageFile, thumbnail: Boolean): NotePicture {
     val work = state.source.notes
     val key = "${file.id}:${if (thumbnail) "thumb" else "full"}"
-    val picture by produceState(work.pictures.get(key), key) {
-        if (value != null) return@produceState
-        val read = try {
-            state.source.noteFileBytes(parcel, file, thumbnail)?.let { bytes ->
+    val picture by produceState<NotePicture>(work.pictures.get(key)?.let { NotePicture.Read(it) } ?: NotePicture.Loading, key) {
+        if (value is NotePicture.Read) return@produceState
+        value = try {
+            val bytes = state.source.noteFileBytes(parcel, file, thumbnail)
+            val read = bytes?.let { data ->
                 withContext(Dispatchers.Default) {
-                    NoteFilePreparation.picture(bytes, if (thumbnail) TILE_PIXELS else VIEWER_PIXELS)?.asImageBitmap()
+                    NoteFilePreparation.picture(data, if (thumbnail) TILE_PIXELS else VIEWER_PIXELS)?.asImageBitmap()
                 }
+            }
+            when {
+                read != null -> NotePicture.Read(read).also { work.pictures.put(key, read) }
+                bytes == null -> NotePicture.Failed(null)
+                else -> NotePicture.Failed(NoteFileError(NoteFileProblem.Unreadable))
             }
         } catch (error: CancellationException) {
             throw error
-        } catch (_: Exception) {
-            null
+        } catch (error: Exception) {
+            NotePicture.Failed(error)
         }
-        if (read != null) work.pictures.put(key, read)
-        value = read
     }
     return picture
 }
@@ -937,17 +960,30 @@ private fun DemoBox(side: Dp) {
     }
 }
 
-/** Opens a PDF in the phone's viewer, through the app's FileProvider; one the phone can't open is offered to share. */
+/**
+ * Opens a PDF in the phone's viewer, through the app's FileProvider; one the phone can't open is offered to share. One
+ * that can't be read says why in the alert (`actionError`), as the iPhone's does; one gone meanwhile opens nothing.
+ */
 private suspend fun openPdf(context: Context, state: DeliveriesState, parcel: Parcel, file: PackageFile) {
-    val bytes = try {
-        state.source.noteFileBytes(parcel, file, thumbnail = false)
+    val uri = try {
+        val bytes = state.source.noteFileBytes(parcel, file, thumbnail = false) ?: return
+        NoteFileHandOut.write(context, file.name, bytes)
     } catch (error: CancellationException) {
         throw error
-    } catch (_: Exception) {
-        null
-    } ?: return
-    val uri = NoteFileHandOut.write(context, file.name, bytes)
+    } catch (error: Exception) {
+        state.actionError = state.source.errorMessage(error)
+        return
+    }
     if (!NoteFileHandOut.view(context, uri, file.contentType.rawValue)) NoteFileHandOut.share(context, uri, file.contentType.rawValue, file.name)
+}
+
+/** Opens one of the note's files: a photo full screen ([NoteViewing]), from the page `pageId` if one; a PDF in the phone's viewer. */
+private fun openNoteFile(scope: CoroutineScope, context: Context, state: DeliveriesState, parcel: Parcel, file: PackageFile, pageId: UUID?) {
+    if (file.contentType.isPdf) {
+        scope.launch { openPdf(context, state, parcel, file) }
+    } else {
+        state.source.notes.viewing = NoteViewing(parcel.id, file.id, pageId)
+    }
 }
 
 // MARK: - The list's mark
@@ -1009,6 +1045,7 @@ internal fun ParcelNoteHost(state: DeliveriesState) {
     val request = state.noting
     val notes = state.source.notes
     val context = LocalContext.current
+    val photo = LocalLocalizer.current.text("note.files.photo")
     val choosers = rememberNoteChoosers(state)
     // Back from the camera or a chooser, what came back joins the note: on the sheet as it was, or on the sheet made
     // again once its parcel is back, where the system ended Peek meanwhile.
@@ -1018,7 +1055,7 @@ internal fun ParcelNoteHost(state: DeliveriesState) {
         val back = trip.back ?: return@LaunchedEffect
         val sheet = notes.sheet(trip.request.id)?.takeIf { request?.id == trip.request.id } ?: state.reopenNote(trip) ?: return@LaunchedEffect
         state.noteAway = null
-        addBack(state, context, sheet, trip.camera, back)
+        addBack(state, context, sheet, trip, back, photo)
     }
     val unshown = request?.pageId != null && request.pageId != state.navigator.navigation.shown
     val work = request?.let { notes.sheet(it.id) }
@@ -1076,8 +1113,8 @@ internal fun ParcelNoteHost(state: DeliveriesState) {
 /**
  * The sheet's body, 22 in from the sides, 560 wide at most: the parcel's name over "Your note" with its ✕; the field,
  * five lines at least, its placeholder, its words cut at 1,000 characters; the lock line ("note.private", or where a
- * guest's note is kept) with the characters left for the last 100, said to TalkBack once typing pauses; the files and
- * those on their way, each with its ✕ or its retry; the problems; "Add a photo or file", which opens to the camera,
+ * guest's note is kept) with the characters left for the last 100, said to TalkBack once typing pauses; the files, each
+ * opening as the card's do, and those on their way, each with its ✕ or its retry; the problems; "Add a photo or file", which opens to the camera,
  * the photos and the files; why the save failed; Save; and Delete where it opened on a note. A file removed says so
  * with its Undo at the sheet's foot.
  */
@@ -1088,6 +1125,8 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
     val type = PeekTheme.type
     val source = state.source
     val notes = source.notes
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val shown = notes.shown(parcel)
     val bottom = sheetBottomInset()
     val name = parcel.label.ifEmpty { localizer.text("common.parcel") }
@@ -1113,14 +1152,26 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
             ) {
                 NoteSheetHeader(name, sheet.saving) { state.closeNote() }
                 NoteField(sheet, name)
-                LockLine(localizer.text(if (source.isGuest) "note.guestApp" else "note.private"), left)
+                LockLine(
+                    if (source.isGuest) "iphone" else "lock",
+                    localizer.text(if (source.isGuest) "note.guestApp" else "note.private"),
+                    left,
+                    full = ParcelNotes.length(sheet.text) >= ParcelNotes.MAX_LENGTH,
+                )
                 val files = shown.files.orEmpty()
                 val uploads = notes.uploads(parcel.id)
                 if (files.isNotEmpty() || uploads.isNotEmpty()) {
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         for (file in files) {
                             Box {
-                                NoteFileTile(state, parcel, file, SHEET_TILE, Modifier.semantics { contentDescription = localizer.fileLabel(file) })
+                                NoteFileTile(
+                                    state, parcel, file, SHEET_TILE,
+                                    Modifier
+                                        .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = ContinuousRoundedShape(10.dp)) {
+                                            openNoteFile(scope, context, state, parcel, file, sheet.request.pageId)
+                                        }
+                                        .semantics { contentDescription = localizer.fileLabel(file) },
+                                )
                                 RemoveBadge(localizer.text("note.files.remove", mapOf("name" to fileTitle(file.name)))) {
                                     notes.removeFile(source, parcel, file, sheet.request.pageId)
                                 }
@@ -1136,14 +1187,7 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
                 }
                 ProblemLines(state, parcel, uploads)
                 AddFiles(state, sheet, parcel, choosers)
-                if (sheet.failed) {
-                    Text(
-                        localizer.text("note.failed"),
-                        Modifier.testTag(PARCEL_NOTE_FAILED).semantics { liveRegion = LiveRegionMode.Polite },
-                        color = colors.warning,
-                        style = type.footnote.sfLines(),
-                    )
-                }
+                if (sheet.failed) SaveFailure()
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     SaveButton(sheet.saving) { notes.save(source, sheet, parcel) }
                     if (sheet.openedWithNote) {
@@ -1214,7 +1258,8 @@ private fun NoteSheetHeader(name: String, saving: Boolean, close: () -> Unit) {
 
 /**
  * The note's field: body on the paper, five lines tall at least and growing to twelve, 14 and 12 in, with 14-point
- * continuous corners and a line in the accent while it has the focus. TalkBack names it "note.fieldNamed".
+ * continuous corners and a line in the accent while it has the focus. TalkBack names it "note.fieldNamed". It takes
+ * the focus 350 ms after the sheet comes up, the keyboard with it and the cursor after the last word, as the iPhone's.
  */
 @Composable
 private fun NoteField(sheet: NoteSheetWork, name: String) {
@@ -1225,11 +1270,19 @@ private fun NoteField(sheet: NoteSheetWork, name: String) {
     val label = localizer.text("note.fieldNamed", mapOf("name" to name))
     val placeholder = localizer.text("note.placeholder")
     val shape = ContinuousRoundedShape(14.dp)
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(sheet) {
+        if (sheet.focusAsked) return@LaunchedEffect
+        delay(FOCUS_PAUSE)
+        sheet.focusAsked = true
+        focus.requestFocus()
+    }
     BasicTextField(
         sheet.textField,
         Modifier
             .fillMaxWidth()
             .testTag(PARCEL_NOTE_FIELD)
+            .focusRequester(focus)
             .keptFocus(PARCEL_NOTE_FIELD)
             .onFocusChanged { focused = it.isFocused }
             .semantics { contentDescription = label },
@@ -1252,22 +1305,47 @@ private fun NoteField(sheet: NoteSheetWork, name: String) {
     )
 }
 
-/** The lock and who can see the note, in footnote secondary; the characters left at the trailing end for the last 100. */
+/**
+ * The lock, or the phone for a guest's note kept on it ([symbol]), and who can see the note, in footnote secondary; the
+ * characters left at the trailing end for the last 100, in the warning colour once none are ([full]).
+ */
 @Composable
-private fun LockLine(text: String, left: String?) {
+private fun LockLine(symbol: String, text: String, left: String?, full: Boolean) {
     val colors = PeekTheme.colors
     val style = PeekTheme.type.footnote
     Row(Modifier.testTag(PARCEL_NOTE_LOCK), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PeekSymbol("lock", Modifier.alignByBaseline(), font = style, tint = colors.secondaryText)
+        PeekSymbol(symbol, Modifier.alignByBaseline(), font = style, tint = colors.secondaryText)
         Text(text, Modifier.weight(1f).alignByBaseline(), color = colors.secondaryText, style = style.sfLines())
         if (left != null) {
             Text(
                 left,
                 Modifier.alignByBaseline().testTag(PARCEL_NOTE_COUNT),
-                color = colors.secondaryText,
+                color = if (full) colors.warning else colors.secondaryText,
                 style = style.sfLines(),
             )
         }
+    }
+}
+
+/**
+ * Why the save failed (the iPhone's `failure`): exclamationmark.circle 8 before "note.failed" in footnote, in the
+ * warning colour, 12 in on its soft colour at 60 % with 12-point corners. TalkBack hears it as it comes.
+ */
+@Composable
+private fun SaveFailure() {
+    val colors = PeekTheme.colors
+    val style = PeekTheme.type.footnote
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag(PARCEL_NOTE_FAILED)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+            .background(colors.warningSoft.copy(alpha = colors.warningSoft.alpha * 0.6f), ContinuousRoundedShape(12.dp))
+            .padding(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        PeekSymbol("exclamationmark.circle", Modifier.alignByBaseline(), font = style, tint = colors.warning)
+        Text(LocalLocalizer.current.text("note.failed"), Modifier.weight(1f).alignByBaseline(), color = colors.warning, style = style.sfLines())
     }
 }
 
@@ -1420,8 +1498,8 @@ private fun rememberNoteChoosers(state: DeliveriesState): NoteChoosers {
         returned(if (taken) listOf(path) else emptyList())
     }
     // Where no app takes it (the camera app turned off, or a work profile's policy), nothing opens or stays.
-    fun go(sheet: NoteSheetWork, cameraFile: File? = null, launch: () -> Unit) {
-        state.noteAway = NoteAway(sheet.request, sheet.text, sheet.openedWithNote, cameraFile?.path)
+    fun go(sheet: NoteSheetWork, cameraFile: File? = null, photos: Boolean = false, launch: () -> Unit) {
+        state.noteAway = NoteAway(sheet.request, sheet.text, sheet.openedWithNote, cameraFile?.path, photos = photos)
         try {
             launch()
         } catch (_: ActivityNotFoundException) {
@@ -1447,19 +1525,21 @@ private fun rememberNoteChoosers(state: DeliveriesState): NoteChoosers {
                     permission.launch(Manifest.permission.CAMERA)
                 }
             },
-            photos = { sheet -> go(sheet) { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } },
+            photos = { sheet -> go(sheet, photos = true) { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } },
             documents = { sheet -> go(sheet) { documents.launch(ParcelNotes.pickerTypes.toTypedArray()) } },
         )
     }
 }
 
 /**
- * What came back to `sheet` joins its note: the photo the camera wrote to `camera`, read and then deleted, or the
- * photos and files chosen. A parcel gone meanwhile takes nothing, and the camera's photo goes.
+ * What came back to `sheet` from its [trip] joins its note: the photo the camera wrote, read and then deleted, or the
+ * photos and files chosen. A photo taken or chosen from the photos is named `photo` ("note.files.photo"), as the
+ * iPhone names it; a file chosen keeps its own name. A parcel gone meanwhile takes nothing, and the camera's photo goes.
  */
-private fun addBack(state: DeliveriesState, context: Context, sheet: NoteSheetWork, camera: String?, back: List<String>) {
+private fun addBack(state: DeliveriesState, context: Context, sheet: NoteSheetWork, trip: NoteAway, back: List<String>, photo: String) {
     if (back.isEmpty()) return
     val source = state.source
+    val camera = trip.camera
     val parcel = state.notedParcel(sheet.request, sheet, source.parcels.value)
     if (parcel == null) {
         camera?.let { File(it).delete() }
@@ -1467,16 +1547,20 @@ private fun addBack(state: DeliveriesState, context: Context, sheet: NoteSheetWo
     }
     val picks = if (camera != null) {
         val file = File(camera)
-        val name = NoteFileHandOut.cameraName()
         listOf(
-            NotePick(name, pdf = false) {
+            NotePick(photo, pdf = false) {
                 withContext(Dispatchers.IO) {
                     val bytes = file.readBytes()
                     file.delete()
-                    NoteFilePreparation.prepare(bytes, name, "image/jpeg")
+                    NoteFilePreparation.prepare(bytes, photo, "image/jpeg")
                 }
             },
         )
+    } else if (trip.photos) {
+        back.map { address ->
+            val uri = address.toUri()
+            NotePick(photo, pdf = false) { named(NoteFilePreparation.prepare(context, uri), photo) }
+        }
     } else {
         back.map { address ->
             val uri = address.toUri()
@@ -1486,6 +1570,10 @@ private fun addBack(state: DeliveriesState, context: Context, sheet: NoteSheetWo
     }
     source.notes.add(source, parcel, picks)
 }
+
+/** `upload` named `name`, with the extension its kind takes; a PDF keeps its own name. */
+private fun named(upload: NoteFileUpload, name: String): NoteFileUpload =
+    if (upload.type.isPdf) upload else NoteFileUpload(upload.bytes, noteFileName(name, upload.type), upload.type, upload.width, upload.height)
 
 /**
  * "Add a photo or file" with its paperclip, an outlined button 44 tall at least; it opens to the [NoteChoosers]:
@@ -1656,15 +1744,22 @@ private fun NoteViewer(state: DeliveriesState, parcel: Parcel, file: PackageFile
     val scope = rememberCoroutineScope()
     val notes = state.source.notes
     val picture = rememberNotePicture(state, parcel, file, thumbnail = false)
+    val demo = file.url == DemoNote.BOX
+    // A photo that can't be read closes the viewer and says why in the alert (`actionError`), as the iPhone opens no
+    // Quick Look on one; one gone meanwhile just closes it.
+    LaunchedEffect(picture) {
+        val failed = picture as? NotePicture.Failed ?: return@LaunchedEffect
+        if (demo || notes.viewing?.fileId != file.id) return@LaunchedEffect
+        notes.viewing = null
+        failed.error?.let { state.actionError = state.source.errorMessage(it) }
+    }
     val white = Color.White
     Box(Modifier.fillMaxSize().background(Color.Black).testTag(PARCEL_NOTE_VIEWER)) {
         Box(Modifier.fillMaxSize().safeDrawingPadding().padding(top = 64.dp, bottom = 84.dp), contentAlignment = Alignment.Center) {
-            if (picture != null) {
-                Image(picture, fileTitle(file.name), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-            } else if (file.url == DemoNote.BOX) {
-                Box(Modifier.fillMaxWidth().padding(24.dp).heightIn(min = 240.dp)) { DemoBox(240.dp) }
-            } else {
-                ActivityIndicator(tint = white)
+            when {
+                picture is NotePicture.Read -> Image(picture.image, fileTitle(file.name), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                demo -> Box(Modifier.fillMaxWidth().padding(24.dp).heightIn(min = 240.dp)) { DemoBox(240.dp) }
+                picture == NotePicture.Loading -> ActivityIndicator(tint = white)
             }
         }
         Column(Modifier.fillMaxWidth().safeDrawingPadding()) {

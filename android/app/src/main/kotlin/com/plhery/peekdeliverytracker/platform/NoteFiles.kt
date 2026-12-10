@@ -25,9 +25,6 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -171,9 +168,6 @@ internal object NoteFileHandOut {
         val file = File(own, "${UUID.randomUUID()}.jpg")
         return file to uri(context, file)
     }
-
-    /** The camera's photo's name: when it was taken, as the phone's camera names its own. */
-    fun cameraName(now: LocalDateTime = LocalDateTime.ofInstant(AppClock.now(), ZoneId.systemDefault())): String = "IMG_${now.format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"))}.jpg"
 
     /** Whether the phone has a camera to take a photo with. */
     fun hasCamera(context: Context): Boolean = context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)

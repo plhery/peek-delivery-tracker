@@ -156,10 +156,11 @@ class FakeDeliveries(
     /** What the pages wait for, for this process: a window made again finds it as it was. */
     override val pageWork = PageWork()
 
-    /** The screens and actions counted, in their order, and the outcome each action was counted with. */
+    /** The screens and actions counted, in their order, and the outcome and reason each action was counted with. */
     val views = mutableListOf<String>()
     val actions = mutableListOf<String>()
     val outcomes = mutableListOf<DeliveryAnalytics.Outcome?>()
+    val reasons = mutableListOf<String?>()
 
     /** Each screen counted is told here too, as the app tells the tabs' and the list's to one analytics. */
     var onView: (String) -> Unit = {}
@@ -738,9 +739,10 @@ class FakeDeliveries(
         onView(screen)
     }
 
-    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?) {
+    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?, reason: String?) {
         actions += name
         outcomes += outcome
+        reasons += reason
     }
 
     override val version = "1.0"

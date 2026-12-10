@@ -179,6 +179,8 @@ class DeliveryAnalytics(
         val mode: Mode,
         /** Where it happened, in one fixed word: the kind of notification opened ([PushKind]). */
         val spot: String? = null,
+        /** Why it failed, in one fixed word, such as a file that did not join a note ([NoteFileProblem]). */
+        val reason: String? = null,
     )
 
     private var configuration: Configuration? = null
@@ -243,9 +245,9 @@ class DeliveryAnalytics(
         enqueue(Event(screen, null, null, this.mode))
     }
 
-    fun action(name: String, outcome: Outcome? = null, spot: String? = null) {
+    fun action(name: String, outcome: Outcome? = null, spot: String? = null, reason: String? = null) {
         if (catalog?.actions?.any { it.equalsCanonically(name) } != true) return
-        enqueue(Event(screen, name, outcome, mode, spot))
+        enqueue(Event(screen, name, outcome, mode, spot, reason))
     }
 
     private fun enqueue(event: Event) {
@@ -334,6 +336,7 @@ class DeliveryAnalytics(
             )
             event.outcome?.let { properties["outcome"] = JsonPrimitive(it.rawValue) }
             event.spot?.let { properties["spot"] = JsonPrimitive(it) }
+            event.reason?.let { properties["reason"] = JsonPrimitive(it) }
             val result = linkedMapOf<String, JsonElement>(
                 "website" to JsonPrimitive(configuration.androidWebsite), "hostname" to JsonPrimitive(configuration.hostname),
                 "url" to JsonPrimitive("/${event.screen}"), "title" to JsonPrimitive(event.screen),

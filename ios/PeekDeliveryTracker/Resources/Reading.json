@@ -732,7 +732,8 @@
         "dhl-ecommerce-pl",
         "dhl-ecommerce-uk",
         "dhl-express",
-        "dhl-freight"
+        "dhl-freight",
+        "dhl-supply-chain"
       ],
       "dpd": [
         "dpd",
@@ -1920,6 +1921,7 @@
     "basic-shipping",
     "bcs-courier",
     "bee-line-delivery-service",
+    "bee-win",
     "beexprss",
     "beijie-international",
     "beiran-supply-chain",
@@ -2171,6 +2173,7 @@
     "couriersplease",
     "courierwala-express",
     "courrier-slr",
+    "cpost-international",
     "cps-lastmile",
     "cpszy",
     "credifin",
@@ -2925,6 +2928,7 @@
     "jinhang-international",
     "jinhong-shipping",
     "jinlan-global",
+    "jinlian-international",
     "jinshida",
     "jintaida",
     "jintaida-group",
@@ -4110,6 +4114,7 @@
     "weida-international",
     "weijie",
     "weitong-logistics",
+    "weixu-international",
     "welivery",
     "wensuyi",
     "wepost",

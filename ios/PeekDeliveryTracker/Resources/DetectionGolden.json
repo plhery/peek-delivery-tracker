@@ -30393,6 +30393,14 @@
     ]
   },
   {
+    "input": "1ST08280080856",
+    "carrier": "first-line",
+    "confidence": "high",
+    "candidates": [
+      "first-line"
+    ]
+  },
+  {
     "input": "1ST18386987903",
     "carrier": "first-line",
     "confidence": "high",
@@ -131563,6 +131571,19 @@
     "confidence": "high",
     "candidates": [
       "xyl-ships"
+    ]
+  },
+  {
+    "input": "XM9AAAA999999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fermopoint",
+      "yusuda"
+    ],
+    "asked": [
+      "fermopoint",
+      "yusuda"
     ]
   },
   {

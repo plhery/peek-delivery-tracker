@@ -426,13 +426,14 @@ class HapticsDeviceTest {
             Triple("average", PassportPage.NUMBERS, PASSPORT_AVERAGE), Triple("personal-best", PassportPage.NUMBERS, PASSPORT_PERSONAL_BEST),
         )
         var tapped = 0
+        // In the merged tree: the pages beside the open one are composed too, but cleared from it, as TalkBack meets them.
         items.forEachIndexed { index, (name, page, tag) ->
-            if (!walk.exists(tag)) {
+            if (!walk.reaches(tag)) {
                 passportTap("$PASSPORT_PAGE_LABEL.$page")
                 walk.settle()
                 assertNone("A-H08-page-$page")
             }
-            if (!walk.exists(tag)) return@forEachIndexed
+            if (!walk.reaches(tag)) return@forEachIndexed
             tapped += 1
             passportTap(tag)
             compose.waitUntil(LONG_MILLIS) { walk.exists(PASSPORT_POPOVER) }
@@ -516,7 +517,9 @@ class HapticsDeviceTest {
         walk.show(emptyList())
         tapTab(PeekTab.Friends)
         compose.waitUntil(LONG_MILLIS) { walk.exists(friendCardTag(FriendFixtures.di.id)) }
-        compose.onNodeWithTag(friendCardTag(FriendFixtures.di.id)).performScrollTo().performClick()
+        // Clear of the tab bar first: on a small phone the scroll leaves Di's card under it, where a finger opens nothing.
+        compose.reveal(friendCardTag(FriendFixtures.di.id))
+        compose.onNodeWithTag(friendCardTag(FriendFixtures.di.id)).performClick()
         compose.waitUntil(LONG_MILLIS) { walk.exists(FRIENDS_PAGE_BACK) }
         walk.settle()
         vibrations.mark()

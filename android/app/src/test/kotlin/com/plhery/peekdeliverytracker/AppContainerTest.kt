@@ -51,9 +51,11 @@ import com.plhery.peekdeliverytracker.platform.PreferencesDefaults
 import com.plhery.peekdeliverytracker.platform.PushTokens
 import com.plhery.peekdeliverytracker.ui.deliveries.ContainerDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.ContainerParcelLinks
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import java.security.Security
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.isActive
@@ -73,6 +75,8 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -189,6 +193,33 @@ class AppContainerTest {
             fail("Expected a second start to be refused")
         } catch (_: IllegalStateException) {
         }
+    }
+
+    /**
+     * The catalog read beside the stores (PeekApplication's) is the one they install, with its carriers' liveries made
+     * before they publish it where the brand data was decoded beside them too, so the first window has them in the frame
+     * it hears of the catalog.
+     */
+    @Test
+    fun theCatalogReadBesideTheStoresIsInstalledWithItsLiveries() {
+        runBlocking { CarrierIdentities.prefetch(this) }
+        val stored = CarrierCatalog.stored(CarrierCatalog.cacheFile(context.cacheDir, configuration().storageSuffix))
+        val app = container()
+        app.start(process.lifecycle, CompletableDeferred(stored))
+        idleUntil("the catalog") { app.catalog.value != null }
+        val catalog = app.catalog.value!!
+        assertSame(CarrierCatalog(stored).definitions, catalog.definitions)
+        assertNotNull(CarrierIdentities.loaded(catalog))
+    }
+
+    /** One read from another server's cache, which a switch leaves behind, isn't theirs: they read their own. */
+    @Test
+    fun aCatalogReadForAnotherServerIsReadAgain() {
+        val elsewhere = CarrierCatalog.stored(CarrierCatalog.cacheFile(context.cacheDir, "-elsewhere.example"))
+        val app = container()
+        app.start(process.lifecycle, CompletableDeferred(elsewhere))
+        idleUntil("the catalog") { app.catalog.value != null }
+        assertNotSame(CarrierCatalog(elsewhere).definitions, app.catalog.value!!.definitions)
     }
 
     @Test

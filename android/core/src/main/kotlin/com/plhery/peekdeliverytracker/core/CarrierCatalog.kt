@@ -66,7 +66,7 @@ class CarrierCatalog private constructor(
         fun header(name: String): String? = headers.entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
     }
 
-    private class Initial(
+    internal class Initial(
         val definitions: Map<CarrierId, CarrierDefinition>,
         val etag: String?,
         val guidePages: Boolean,
@@ -86,9 +86,18 @@ class CarrierCatalog private constructor(
 
     private class CatalogException : Exception("Invalid carrier catalog")
 
+    /**
+     * What a catalog starts from ([stored]): the one a refresh cached in [file], or the bundled one where it holds none.
+     * Reading it is the slow part of making a catalog, a few megabytes of JSON, which the app starts before it has the
+     * catalog's loader.
+     */
+    class Stored internal constructor(val file: File?, internal val initial: Initial)
+
     /** The bundled catalog, which links no guide, or the one cached by a refresh in `cacheFile`. */
-    constructor(cacheFile: File? = null, loader: Loader? = null) :
-        this(cachedContract(cacheFile) ?: Initial(bundledDefinitions(), null, guidePages = false), cacheFile, loader)
+    constructor(cacheFile: File? = null, loader: Loader? = null) : this(stored(cacheFile), loader)
+
+    /** The catalog `stored` read, which keeps its refreshes in the same file. */
+    constructor(stored: Stored, loader: Loader? = null) : this(stored.initial, stored.file, loader)
 
     /** A catalog read from `data`, with its `guidePages`; throws when it is not one. */
     constructor(data: ByteArray, cacheFile: File? = null, loader: Loader? = null) :
@@ -1637,6 +1646,10 @@ class CarrierCatalog private constructor(
          * [AppConfiguration.storageSuffix]. */
         fun cacheFile(cachesDirectory: File, suffix: String = ""): File =
             File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v9$suffix.json")
+
+        /** Reads the catalog a refresh cached in `cacheFile`, or the bundled one where it holds none. */
+        fun stored(cacheFile: File?): Stored =
+            Stored(cacheFile, cachedContract(cacheFile) ?: Initial(bundledDefinitions(), null, guidePages = false))
 
         /** Carriers the detect route asks at once. */
         const val maximumRecognitions = 5

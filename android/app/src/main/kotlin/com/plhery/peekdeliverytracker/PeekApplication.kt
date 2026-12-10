@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.work.Configuration
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.FriendInvitationLink
 import com.plhery.peekdeliverytracker.core.LinkDeliveries
 import com.plhery.peekdeliverytracker.core.Localizer
@@ -34,6 +35,7 @@ import java.io.FileNotFoundException
 import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.async
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -164,12 +166,15 @@ open class PeekApplication : Application(), Configuration.Provider {
         if (making) return
         making = true
         MainScope().launch {
-            // The carriers' brand data and every language's copy are decoded beside the stores rather than after them:
-            // the first window waits for them all, and starting the stores names the notifications' channels in that copy.
+            // The carriers' brand data, every language's copy and the carrier catalog are read beside the stores rather
+            // than after them: the first window waits for them all, and starting the stores names the notifications'
+            // channels in that copy.
             CarrierIdentities.prefetch(this)
             launch(Dispatchers.Default) { Localizer(AppLanguage.En).text("") }
+            val suffix = BuildSettings.configuration.storageSuffix
+            val catalog = async(Dispatchers.Default) { CarrierCatalog.stored(CarrierCatalog.cacheFile(cacheDir, suffix)) }
             val container = makeStores(this@PeekApplication)
-            container.start(foreground.lifecycle)
+            container.start(foreground.lifecycle, catalog)
             waitingLink?.let(container.links::open)
             waitingLink = null
             waitingInvitation?.let(container.invitation::open)

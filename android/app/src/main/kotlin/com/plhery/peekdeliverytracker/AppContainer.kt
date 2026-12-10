@@ -102,9 +102,11 @@ import com.plhery.peekdeliverytracker.ui.deliveries.AccountInvitationVisit
 import com.plhery.peekdeliverytracker.ui.deliveries.LaunchPreviews
 import com.plhery.peekdeliverytracker.ui.deliveries.ParcelLinkSheetState
 import com.plhery.peekdeliverytracker.ui.draw.MapTextWidths
+import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.widget.GlanceWidgetCenter
 import com.plhery.peekdeliverytracker.widget.WidgetCardPictures
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -494,16 +496,18 @@ class AppContainer(
     }
 
     /**
-     * Reads the carrier catalog off the main thread and installs it, then starts what RootView's tasks start: the
-     * session's bootstrap, the catalog's refresh, the parcels of each identity, the browser check's preparation and the
-     * sign-in emails' language. Once.
+     * Reads the carrier catalog off the main thread, or takes the one `stored` read beside the stores, and installs it
+     * with its carriers' liveries where the brand data has been decoded by then, never waiting for it, so the first
+     * window has them from the frame it hears of the catalog; then starts what RootView's tasks start: the session's
+     * bootstrap, the catalog's refresh, the parcels of each identity, the browser check's preparation and the sign-in
+     * emails' language. Once.
      *
      * `lifecycle` is the app's windows' ([AppForeground]), whose start and stop are the app coming to the front and
      * leaving it (`scenePhase`): a dialog, the share sheet, a permission prompt or a window beside it in split screen
      * covers the app without stopping it, a rotation or a foldable opened makes the window again without a stop, and the
      * share card, the iPhone's extension, neither starts nor stops it.
      */
-    fun start(lifecycle: Lifecycle) {
+    fun start(lifecycle: Lifecycle, stored: Deferred<CarrierCatalog.Stored>? = null) {
         check(!started) { "The app's stores start once." }
         started = true
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) sceneActive(false)
@@ -522,7 +526,9 @@ class AppContainer(
         }
         scope.launch {
             val catalog = withContext(Dispatchers.Default) {
-                CarrierCatalog(CarrierCatalog.cacheFile(context.cacheDir, suffix), CarrierCatalogLoader(transport))
+                val file = CarrierCatalog.cacheFile(context.cacheDir, suffix)
+                val read = stored?.await()?.takeIf { it.file == file } ?: CarrierCatalog.stored(file)
+                CarrierCatalog(read, CarrierCatalogLoader(transport)).also { CarrierIdentities.madeIfDecoded(it) }
             }
             CarrierCatalog.install(catalog)
             catalogState.value = catalog

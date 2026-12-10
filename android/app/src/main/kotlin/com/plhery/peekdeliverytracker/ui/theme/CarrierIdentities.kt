@@ -48,9 +48,20 @@ class CarrierIdentities internal constructor(val catalog: CarrierCatalog) {
 
         private class Made(val definitions: Map<CarrierId, CarrierDefinition>, val identities: CarrierIdentities)
 
-        /** Where the brand data is decoded: the IO dispatcher, or a test's, which may take as long as a slow phone. */
+        /**
+         * Where the brand data is decoded: the IO dispatcher, or a test's, which may take as long as a slow phone and
+         * has decoded nothing yet.
+         */
         @VisibleForTesting
         internal var decoding: CoroutineContext = Dispatchers.IO
+            set(value) {
+                field = value
+                decoded = false
+            }
+
+        /** Whether the brand data has been decoded on [decoding] ([prefetch], [load]). */
+        @Volatile
+        private var decoded = false
 
         /**
          * The identities made already for `catalog` as it stands, or null. A window made again (a rotation, a change of
@@ -66,7 +77,20 @@ class CarrierIdentities internal constructor(val catalog: CarrierCatalog) {
          * their catalog then come at once rather than after the decode, which the launch window would wait for.
          */
         fun prefetch(scope: CoroutineScope) {
-            scope.launch(decoding) { CarrierBrandAssets.shared }
+            scope.launch(decoding) {
+                CarrierBrandAssets.shared
+                decoded = true
+            }
+        }
+
+        /**
+         * The identities of `catalog` as it stands, made now if the brand data has been decoded already, which this
+         * never waits for; null otherwise, when [load] makes them. AppContainer makes them as it reads its catalog, so
+         * the first window has them from the frame it hears of it ([rememberCarrierIdentities]).
+         */
+        fun madeIfDecoded(catalog: CarrierCatalog): CarrierIdentities? {
+            val definitions = catalog.definitions
+            return loaded(catalog, definitions) ?: if (decoded) CarrierIdentities(catalog).also { last = Made(definitions, it) } else null
         }
 
         /**
@@ -76,6 +100,7 @@ class CarrierIdentities internal constructor(val catalog: CarrierCatalog) {
         suspend fun load(catalog: CarrierCatalog, definitions: Map<CarrierId, CarrierDefinition> = catalog.definitions): CarrierIdentities =
             loaded(catalog, definitions) ?: withContext(decoding) {
                 CarrierBrandAssets.shared
+                decoded = true
                 CarrierIdentities(catalog)
             }.also { last = Made(definitions, it) }
     }
@@ -86,7 +111,8 @@ val LocalCarrierIdentities = staticCompositionLocalOf<CarrierIdentities?> { null
 
 /**
  * The identities of the app's catalog (AppContainer's, null until it is read), made again as it refreshes; null until
- * there is a catalog and Brand.json has been read, which a window made again finds done.
+ * there is a catalog and Brand.json has been read. Those made already are there from the first frame with the catalog,
+ * as AppContainer makes them before it publishes its catalog, and a window made again finds them.
  */
 @Composable
 fun rememberCarrierIdentities(catalog: CarrierCatalog?): CarrierIdentities? {
@@ -94,7 +120,7 @@ fun rememberCarrierIdentities(catalog: CarrierCatalog?): CarrierIdentities? {
         if (catalog == null) return@produceState
         catalog.definitionsFlow.collect { value = CarrierIdentities.load(catalog, it) }
     }
-    return identities
+    return identities ?: catalog?.let { CarrierIdentities.loaded(it) }
 }
 
 /**

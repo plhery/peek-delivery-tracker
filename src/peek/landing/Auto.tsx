@@ -96,15 +96,15 @@ function ChatPicture() {
  * One way a parcel reaches the list by itself: the words first, under a drawing on a phone and over a picture of it on
  * a wide screen. `part` is the name it is counted under.
  */
-function Way({ part, picture, icon, title, tag, body, link }: {
-  part: LandingPart; picture: ReactNode; icon: ReactNode; title: string; tag: string; body: string; link: { href: string; label: string } | null;
+function Way({ part, picture, icon, title, body, link }: {
+  part: LandingPart; picture: ReactNode; icon: ReactNode; title: string; body: string; link: { href: string; label: string } | null;
 }) {
   const card = useRef<HTMLElement>(null);
   const rise = useRise(card);
   useShown(card, part);
   return <article ref={card} className="landing-auto__card landing-rise" data-rise={rise}>
     <span className="landing-benefits__icon landing-auto__icon" aria-hidden="true">{icon}</span>
-    <h3>{title}<em className="landing-beta">{tag}</em></h3>
+    <h3>{title}</h3>
     <p>{body}</p>
     {link && <a href={link.href} onClick={() => followed(part)}>{link.label}</a>}
     {/* Nothing in the picture is pressed, and the words over it say what it shows. */}
@@ -130,9 +130,9 @@ export function Auto() {
       <p>{t(email && assistants ? 'landing.auto.body' : email ? 'landing.auto.bodyEmail' : 'landing.auto.bodyAssistant')}</p>
     </div>
     <div className="landing-auto__cards" data-alone={!(email && assistants) || undefined}>
-      {email && <Way part="auto-email" picture={<MailPicture />} icon={<Icon name="mail" />} title={t('landing.auto.email.title')} tag={t('inbox.experimental')}
+      {email && <Way part="auto-email" picture={<MailPicture />} icon={<Icon name="mail" />} title={t('landing.auto.email.title')}
         body={t('landing.auto.email.body')} link={guide ? { href: guide, label: t('landing.auto.email.more') } : null} />}
-      {assistants && <Way part="auto-assistant" picture={<ChatPicture />} icon={<PeekAiSparkle />} title={t('landing.auto.assistant.title')} tag={t('assistants.experimental')}
+      {assistants && <Way part="auto-assistant" picture={<ChatPicture />} icon={<PeekAiSparkle />} title={t('landing.auto.assistant.title')}
         body={t('landing.auto.assistant.body')} link={{ href: assistantsPath(locale), label: t('landing.auto.assistant.more') }} />}
     </div>
   </section>;

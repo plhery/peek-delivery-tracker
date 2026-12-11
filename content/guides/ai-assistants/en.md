@@ -4,10 +4,10 @@ description: Connect Peek to ChatGPT, Claude or Gemini and ask where your parcel
 slug: track-parcels-chatgpt-claude-gemini
 picture: Pip, the parcel with a face, leaning out of a chat window on a laptop, where a question about this week's parcels gets a short list in reply.
 published: 2026-11-19
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
-You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (on any plan, Free and Go too, iPhone and Android apps included), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it. Peek labels the feature "Beta", so it may still change.
+You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (on any plan, Free and Go too, iPhone and Android apps included), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it.
 
 ## Can ChatGPT, Claude or Gemini track my parcels?
 
@@ -142,7 +142,7 @@ More cases are under "If something goes wrong" on [Peek's assistants page](https
 :::sources
 - [Peek: Connect Peek to Claude, ChatGPT or Gemini](https://peektracker.com/assistants) – who can, each assistant's steps, what to ask, what Peek shares, troubleshooting
 - [Peek on GitHub: each assistant's setup](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – steps and menu names, signing in before the last step
-- [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – plans and places, permissions, Beta, troubleshooting
+- [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – plans and places, permissions, troubleshooting
 - [Peek on GitHub: the assistants' tools](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – what an assistant can list, add and edit, no delete, Amazon
 - [ChatGPT: Meet dots](https://learn.chatgpt.com/docs/dots) – a dot's own browser in the cloud and its sign-in request
 - [Peek on GitHub: the consent screen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – tick boxes, Allow, recent sign-in

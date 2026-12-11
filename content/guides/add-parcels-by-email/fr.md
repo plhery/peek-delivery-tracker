@@ -4,12 +4,12 @@ description: Transfère un e-mail d'expédition à ton adresse Peek et Peek ajou
 slug: suivre-colis-depuis-e-mail
 picture: Une enveloppe glisse d'une boîte de réception vers une liste de colis sur un téléphone, et Pip, le colis avec un visage, fait coucou en haut de la liste.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Transfère l'e-mail d'expédition à ta propre adresse e-mail Peek, et Peek ajoute le colis à tes livraisons. Tu trouves cette adresse dans « Réglages » → « Livraisons » → « Ajouter des colis par e-mail », et tu peux transférer un e-mail à la main ou laisser ta messagerie transférer d'elle-même les e-mails d'expédition.
 
-Il faut un compte Peek : les invités, qui suivent des colis sans compte, n'ont pas d'adresse. Et Peek marque la fonction « Bêta » : selon ses propres mots, elle « peut rater un colis et peut encore changer ».
+Il faut un compte Peek : les invités, qui suivent des colis sans compte, n'ont pas d'adresse.
 
 :::steps
 - Ouvre « Ajouter des colis par e-mail » | Si tu es connecté sur le site ou dans l'app iPhone, iPad ou Android, le bouton rond de ton compte, avec ton initiale, ouvre « Réglages » : sous « Livraisons », choisis « Ajouter des colis par e-mail ». Sur Mac, c'est un onglet de la fenêtre « Réglages » de Peek (⌘,).
@@ -95,7 +95,7 @@ Sélectionne « Désactiver » en bas de la page « Ajouter des colis par e-mail
 :::sources
 - [Peek : avis de confidentialité (en anglais)](https://peektracker.com/privacy.html) – ce que Peek garde des e-mails transférés, combien de temps, la relecture dans la journée, le code postal de livraison, et le rôle d'Anthropic
 - [Peek : la page « Ajouter des colis par e-mail »](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – l'adresse, les derniers e-mails, le transfert automatique, les interrupteurs
-- [Peek : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – Bêta, chaque libellé, les résultats, les notes sur Yahoo et Proton
+- [Peek : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – chaque libellé, les résultats, les notes sur Yahoo et Proton
 - [Peek : messageries et mots du filtre](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – messageries, langues, la recherche Gmail sans les mots qui disent « livré »
 - [Peek : réception d'un e-mail transféré](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – tout expéditeur, pas de doublons, colis déjà livrés, anciennes adresses, seulement les liens des autres e-mails
 - [Peek : pages de suivi des boutiques](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – les liens parcelLab, l'attente de la boutique pendant 14 jours

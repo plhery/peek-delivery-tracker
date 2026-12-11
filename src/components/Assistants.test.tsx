@@ -48,9 +48,9 @@ describe('assistants in Settings', () => {
     const user = userEvent.setup();
     render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
-    await user.click(await screen.findByRole('button', { name: /^Assistants ?Beta$/ }));
-    expect(screen.getByRole('heading', { name: 'Assistants Beta' })).toBeInTheDocument();
-    expect(screen.getByText(/This feature is in beta, and it may still change\./)).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: /^Assistants$/ }));
+    expect(screen.getByRole('heading', { name: 'Assistants' })).toBeInTheDocument();
+    expect(screen.queryByText(/This feature is in beta/)).not.toBeInTheDocument();
     // The public page on connecting an assistant says the same and more, in a tab of its own.
     const how = screen.getByRole('link', { name: 'How it works' });
     expect(how).toHaveAttribute('href', '/assistants');
@@ -81,7 +81,7 @@ describe('assistants in Settings', () => {
     const user = userEvent.setup();
     render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
-    await user.click(await screen.findByRole('button', { name: /^Assistants ?Beta$/ }));
+    await user.click(await screen.findByRole('button', { name: /^Assistants$/ }));
     const notify = screen.getByRole('switch', { name: 'Notify me when an assistant adds a parcel' });
     expect(notify).toHaveAttribute('aria-checked', 'true');
     await user.click(notify);

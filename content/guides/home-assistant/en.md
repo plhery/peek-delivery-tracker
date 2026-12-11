@@ -4,7 +4,7 @@ description: Peek's Home Assistant integration brings your parcels in as sensors
 slug: track-parcels-home-assistant
 picture: A tablet on a kitchen wall showing a home dashboard, with a list of parcels, a small delivery calendar, and Pip, the parcel with a face, smiling from one of the cards.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-12-11
 ---
 
 To track your parcels in Home Assistant, install Peek for Home Assistant: it brings your [Peek](/) parcel list in as sensors, a deliveries calendar, a dashboard card and a tool for Assist. You need a free Peek account and Home Assistant 2026.11 or later, where you search for Peek in the Marketplace; on 2026.10, you search for it in HACS.
@@ -30,7 +30,7 @@ Home Assistant reads Peek every 30 minutes, every 10 minutes on a day a parcel i
 - **A Peek account.** Setting up opens Peek to sign in, with a six-digit code Peek emails you, or with Google or Apple where the screen offers it. Your first sign-in creates the account; a guest can't connect Home Assistant.
 - **Nothing else.** Peek is free, and there's no client id, secret or Application Credentials to type. One Peek account can be connected to each Home Assistant.
 
-The integration connects the way assistants do, and Peek's connections for assistants are in beta. If Peek says "Peek can’t connect assistants to this account yet.", the integration can't be set up yet.
+The integration connects the way assistants do. If Peek says "Peek can’t connect assistants to this account yet.", the integration can't be set up yet.
 
 ## How do I install the Peek integration?
 
@@ -103,7 +103,7 @@ To remove it, delete Peek in "Settings › Devices & services": Home Assistant g
 - [Home Assistant on GitHub: the Marketplace's catalogue](https://github.com/home-assistant/core/blob/dev/homeassistant/components/marketplace/const.py) – the Marketplace uses HACS's default list, hacs/default
 - [Peek: Connect Peek to Claude, ChatGPT or Gemini](https://peektracker.com/assistants) – Home Assistant's steps on Peek's page, 2026.11 or later
 - [Peek on GitHub: each assistant's setup](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – Home Assistant's menu names
-- [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – version, steps, account, beta, what Home Assistant may do
+- [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – version, steps, account, what Home Assistant may do
 - [Peek on GitHub: Settings, Assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – connected assistants, Disconnect
 - [Peek: Help](https://peektracker.com/support.html) – signing in with a six-digit code
 - [Peek on GitHub: Terms](https://github.com/plhery/peek-delivery-tracker/blob/main/TERMS.md) – free, no fees or subscription

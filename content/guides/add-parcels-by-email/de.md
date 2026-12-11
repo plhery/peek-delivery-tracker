@@ -4,12 +4,12 @@ description: Leite eine Versandmail an deine eigene Peek-Adresse weiter, und Pee
 slug: versandmail-weiterleiten-paket-verfolgen
 picture: Ein Briefumschlag gleitet aus einem Posteingang in eine Paketliste auf einem Handy, und Pip, das Paket mit Gesicht, winkt oben aus der Liste.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Leite die Versandmail an deine eigene Peek-E-Mail-Adresse weiter, und Peek fügt das Paket deinen Sendungen hinzu. Die Adresse findest du unter „Einstellungen“ → „Sendungen“ → „Pakete per E-Mail hinzufügen“, und du kannst eine einzelne E-Mail von Hand weiterleiten oder dein Mailprogramm Versandmails von selbst weiterleiten lassen.
 
-Dafür brauchst du ein Peek-Konto: Gäste, die Pakete ohne Konto verfolgen, bekommen keine Adresse. Außerdem kennzeichnet Peek die Funktion mit „Beta“ und schreibt selbst: „Sie kann ein Paket übersehen und sich noch ändern.“
+Dafür brauchst du ein Peek-Konto: Gäste, die Pakete ohne Konto verfolgen, bekommen keine Adresse.
 
 :::steps
 - Öffne „Pakete per E-Mail hinzufügen“ | Wenn du auf der Website oder in der App für iPhone, iPad oder Android angemeldet bist, öffnet der runde Konto-Knopf mit deinem Anfangsbuchstaben die „Einstellungen“: Wähle unter „Sendungen“ den Eintrag „Pakete per E-Mail hinzufügen“. Auf dem Mac ist es ein Tab in Peeks Fenster „Einstellungen“ (⌘,).
@@ -95,7 +95,7 @@ Wähle unten in „Pakete per E-Mail hinzufügen“ den Knopf „Ausschalten“:
 :::sources
 - [Peek: Datenschutzhinweis (auf Englisch)](https://peektracker.com/privacy.html) – was Peek von weitergeleiteten E-Mails speichert, wie lange, das erneute Lesen innerhalb eines Tages, die Postleitzahl der Lieferadresse, und welche Rolle Anthropic spielt
 - [Peek: die Seite „Pakete per E-Mail hinzufügen“](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – die Adresse, letzte E-Mails, automatisches Weiterleiten, die Schalter
-- [Peek: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – Beta, alle Beschriftungen, die Ergebnisse, die Hinweise zu Yahoo und Proton
+- [Peek: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – alle Beschriftungen, die Ergebnisse, die Hinweise zu Yahoo und Proton
 - [Peek: E-Mail-Dienste und Filterwörter](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – Dienste, Sprachen, die Gmail-Suche ohne Wörter für „zugestellt“
 - [Peek: eine weitergeleitete E-Mail empfangen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – jeder Absender, nichts doppelt, zugestellte Pakete, alte Adressen, nur die Links bei anderen E-Mails
 - [Peek: Tracking-Seiten von Shops](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – Links von parcelLab, 14 Tage auf den Shop warten

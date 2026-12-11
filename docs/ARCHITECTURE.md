@@ -722,8 +722,8 @@ Key server modules:
     day, read or not, counted before the email is parsed. `inbound_mailboxes` and the kept
     emails are service-role only.
 - **Assistants**: an account the server opens it to (`ASSISTANT_ACCOUNTS`) can connect an
-  assistant (Claude, ChatGPT, Gemini, any MCP client); Settings marks it beta and
-  leads to the public page at `/assistants`. Every
+  assistant (Claude, ChatGPT, Gemini, any MCP client); Settings leads to the public
+  page at `/assistants`. Every
   other account gets 404 from `/api/account/assistants`, so Settings shows no row; with no
   list, `/mcp`, `/oauth/*` and their `.well-known` documents are not there.
   - Peek is the OAuth 2.1 authorization server of its own MCP endpoint, `/mcp`, with the

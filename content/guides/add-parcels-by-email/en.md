@@ -4,12 +4,12 @@ description: Forward a shipping email to your own Peek address and Peek adds the
 slug: add-parcels-by-email
 picture: An envelope sliding out of an inbox into a list of parcels on a phone, with Pip, the parcel with a face, waving from the top of the list.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Forward the shipping email to your own Peek email address, and Peek adds the parcel to your deliveries. You find that address under "Settings" → "Deliveries" → "Add parcels by email", and you can forward one email by hand or have your mail app forward shipping emails by itself.
 
-It needs a Peek account: guests, who follow parcels without one, don't get an address. And Peek marks the feature "Beta": in its own words, it "can miss a parcel, and it may still change."
+It needs a Peek account: guests, who follow parcels without one, don't get an address.
 
 :::steps
 - Open "Add parcels by email" | Signed in on the website or in the iPhone, iPad or Android app, the round account button with your initial opens "Settings": under "Deliveries", choose "Add parcels by email". On a Mac, it's a tab of Peek's Settings window (⌘,).
@@ -95,7 +95,7 @@ Select "Turn off" at the bottom of "Add parcels by email": it deletes your addre
 :::sources
 - [Peek: Privacy notice](https://peektracker.com/privacy.html) – what Peek keeps from forwarded emails, for how long, reading one again within a day, the delivery postcode, and Anthropic's part
 - [Peek: the Add parcels by email page](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – the address, recent emails, automatic forwarding, the switches
-- [Peek: English copy](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – Beta, every label, the results, the Yahoo and Proton notes
+- [Peek: English copy](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – every label, the results, the Yahoo and Proton notes
 - [Peek: mail services and filter words](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – services, languages, the Gmail search without "delivered" words
 - [Peek: receiving a forwarded email](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – any sender, no duplicates, delivered emails, old addresses, links alone for other emails
 - [Peek: shop tracking pages](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – parcelLab links, waiting for the shop for 14 days

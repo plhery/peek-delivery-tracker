@@ -4,7 +4,7 @@ description: Integracja Peek dla Home Assistant pokazuje twoje przesyłki jako c
 slug: sledzenie-przesylek-home-assistant
 picture: Tablet na ścianie w kuchni z pulpitem domu: lista przesyłek, mały kalendarz dostaw i Pip, paczka z buzią, uśmiechnięty na jednej z kart.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-12-11
 ---
 
 Żeby śledzić przesyłki w Home Assistant, zainstaluj Peek for Home Assistant: integracja przenosi twoją listę przesyłek z [Peek](/) do Home Assistant jako czujniki, kalendarz dostaw, kartę na pulpit i narzędzie dla Assist. Potrzebujesz darmowego konta Peek i Home Assistant 2026.11 lub nowszego, gdzie wyszukujesz Peek w Marketplace; w wersji 2026.10 wyszukujesz go w HACS.
@@ -30,7 +30,7 @@ Home Assistant odczytuje dane z Peek co 30 minut, co 10 minut w dniu, w którym 
 - **Konta Peek.** Konfiguracja otwiera logowanie do Peek: sześciocyfrowym kodem, który Peek wysyła ci e-mailem, albo przez Google lub Apple, jeśli ekran to proponuje. Pierwsze logowanie tworzy konto; gość nie może połączyć Home Assistant.
 - **Niczego więcej.** Peek jest darmowy i nie trzeba wpisywać żadnego identyfikatora klienta, sekretu ani „Application Credentials”. Z każdym Home Assistant można połączyć jedno konto Peek.
 
-Integracja łączy się tak samo jak asystenci, a połączenia Peek dla asystentów są w wersji beta. Jeśli Peek wyświetli komunikat „Peek nie może jeszcze łączyć asystentów z tym kontem.”, integracji nie da się jeszcze skonfigurować.
+Integracja łączy się tak samo jak asystenci. Jeśli Peek wyświetli komunikat „Peek nie może jeszcze łączyć asystentów z tym kontem.”, integracji nie da się jeszcze skonfigurować.
 
 ## Jak zainstalować integrację Peek?
 
@@ -103,7 +103,7 @@ Aby ją usunąć, skasuj Peek w „Settings › Devices & services”: Home Assi
 - [Home Assistant na GitHubie: katalog Marketplace](https://github.com/home-assistant/core/blob/dev/homeassistant/components/marketplace/const.py) – Marketplace korzysta z domyślnej listy HACS, hacs/default
 - [Peek: Połącz Peek z Claude, ChatGPT lub Gemini](https://peektracker.com/pl/assistants) – kroki dla Home Assistant na stronie Peek, 2026.11 lub nowszy
 - [Peek na GitHubie: konfiguracja każdego asystenta](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – nazwy menu Home Assistant
-- [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – wersja, kroki, konto, beta, co może Home Assistant
+- [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – wersja, kroki, konto, co może Home Assistant
 - [Peek na GitHubie: Ustawienia, Asystenci](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – połączeni asystenci, Odłącz
 - [Peek: Help](https://peektracker.com/support.html) – logowanie sześciocyfrowym kodem
 - [Peek na GitHubie: Terms](https://github.com/plhery/peek-delivery-tracker/blob/main/TERMS.md) – za darmo, bez opłat i abonamentu

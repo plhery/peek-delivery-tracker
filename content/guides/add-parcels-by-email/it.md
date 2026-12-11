@@ -4,12 +4,12 @@ description: Inoltra un'e-mail di spedizione al tuo indirizzo Peek e Peek aggiun
 slug: tracciare-pacchi-dalle-email
 picture: Una busta scivola fuori da una casella di posta in un elenco di pacchi su un telefono, e Pip, il pacco con la faccia, saluta dalla cima dell'elenco.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Inoltra l'e-mail di spedizione al tuo indirizzo e-mail Peek personale e Peek aggiunge il pacco alle tue consegne. L'indirizzo lo trovi in «Impostazioni» → «Consegne» → «Aggiungi pacchi via e-mail», e puoi inoltrare un'e-mail a mano oppure lasciare che la tua app di posta inoltri da sola le e-mail di spedizione.
 
-Serve un account Peek: gli ospiti, che seguono i pacchi senza account, non ricevono un indirizzo. E Peek indica la funzione come «Beta»: con parole sue, «può non rilevare un pacco e potrebbe ancora cambiare».
+Serve un account Peek: gli ospiti, che seguono i pacchi senza account, non ricevono un indirizzo.
 
 :::steps
 - Apri «Aggiungi pacchi via e-mail» | Se hai effettuato l'accesso sul sito o nell'app per iPhone, iPad o Android, il pulsante rotondo dell'account con la tua iniziale apre «Impostazioni»: in «Consegne», scegli «Aggiungi pacchi via e-mail». Su Mac è una scheda della finestra «Impostazioni» di Peek (⌘,).
@@ -95,7 +95,7 @@ Seleziona «Disattiva» in fondo alla pagina «Aggiungi pacchi via e-mail»: eli
 :::sources
 - [Peek: informativa sulla privacy (in inglese)](https://peektracker.com/privacy.html) – cosa conserva Peek delle e-mail inoltrate, per quanto tempo, la rilettura entro un giorno, il codice postale di consegna, e il ruolo di Anthropic
 - [Peek: la pagina «Aggiungi pacchi via e-mail»](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – l'indirizzo, le ultime e-mail, l'inoltro automatico, gli interruttori
-- [Peek: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – Beta, tutte le etichette, i risultati, le note su Yahoo e Proton
+- [Peek: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – tutte le etichette, i risultati, le note su Yahoo e Proton
 - [Peek: servizi di posta e parole del filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – servizi, lingue, la ricerca di Gmail senza le parole per «consegnato»
 - [Peek: ricezione di un'e-mail inoltrata](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – qualsiasi mittente, niente doppioni, pacchi consegnati, vecchi indirizzi, solo i link delle altre e-mail
 - [Peek: pagine di tracciamento dei negozi](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – i link di parcelLab, l'attesa del negozio per 14 giorni

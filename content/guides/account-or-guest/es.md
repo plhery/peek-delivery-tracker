@@ -4,7 +4,7 @@ description: Sigue un paquete en Peek sin cuenta ni contraseña. Mira qué se qu
 slug: seguir-paquetes-sin-cuenta
 picture: Pip, el paquete con cara, saluda desde la pantalla de un móvil, con un portátil y una tableta al lado y una puerta abierta entre ellos.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 No necesitas cuenta para seguir un paquete en [Peek](/): búscalo, síguelo, activa sus notificaciones y compártelo, sin dirección de correo ni contraseña. Inicia sesión cuando quieras tener tus paquetes juntos en la web, el iPhone, el iPad, el Mac y Android, o los extras que añade una cuenta, como los correos de entrega y añadir paquetes por correo.
@@ -18,7 +18,7 @@ Esto es todo lo que cambia al iniciar sesión:
 | Cuántos paquetes | 100 en la lista de un navegador | 50 activos y 500 en total |
 | Paquetes nuevos al día | En la web, unas pocas búsquedas al día por cada red, y luego «No quedan búsquedas por hoy» | Un cupo diario para añadir paquetes |
 | [Notificaciones](guide:parcel-notifications) | En la web, «Notificarme» en la página de un paquete y luego, si quieres, todos los paquetes de ese navegador. En las apps, Ajustes › «Notificaciones» elige las novedades de cada paquete del dispositivo, y la campana de un paquete apaga las suyas | Ajustes › «Notificaciones» cubre todos los paquetes y puede avisarte por correo cuando llega uno |
-| [Añadir paquetes por correo](guide:add-parcels-by-email), [asistentes de IA](guide:ai-assistants) | No se ofrecen | Ajustes › «Añadir paquetes por correo» (Beta); «Asistentes» (Beta), solo en la web |
+| [Añadir paquetes por correo](guide:add-parcels-by-email), [asistentes de IA](guide:ai-assistants) | No se ofrecen | Ajustes › «Añadir paquetes por correo»; «Asistentes», solo en la web |
 | [Pasaporte y Amigos](guide:delivery-passport) | Web: sin pestañas, pero un paquete entregado que viene del extranjero ofrece «Empezar un pasaporte». Apps: las dos pestañas; Pasaporte cuenta los paquetes de ese dispositivo y Amigos te pide iniciar sesión | Las dos pestañas, en la web y en todas las apps |
 | Ajustes | Web: el botón del engranaje «Ajustes» contiene «Preferencias», con «Idioma» en la página de un paquete; en la página principal, el idioma está en el menú al pie de la página. Apps: «Entregas» (con «Notificaciones»), «Preferencias» y «En este dispositivo» | «Entregas», «Preferencias» (con «Idioma») y «Cuenta y datos». En la web, solo «Punto en los paquetes actualizados» y «Peek IA» te siguen a tus otros dispositivos |
 | Tus datos | «Olvidarlo ahora» en la página de un paquete u «Olvidar todos»; las apps también tienen «Descargar mis datos» | «Descargar mis datos», «Cerrar sesión», «Eliminar cuenta» |

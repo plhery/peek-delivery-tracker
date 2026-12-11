@@ -4,12 +4,12 @@ description: Reenvía un correo de envío a tu propia dirección de Peek y Peek 
 slug: seguimiento-paquetes-por-correo
 picture: Un sobre sale de una bandeja de entrada y entra en una lista de paquetes en un móvil, y Pip, el paquete con cara, saluda desde lo alto de la lista.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Reenvía el correo de envío a tu propia dirección de correo de Peek, y Peek añade el paquete a tus entregas. Esa dirección está en «Ajustes» → «Entregas» → «Añadir paquetes por correo», y puedes reenviar un correo a mano o hacer que tu app de correo reenvíe sola los correos de envío.
 
-Necesitas una cuenta de Peek: los invitados, que siguen paquetes sin cuenta, no tienen dirección. Además, Peek marca la función como «Beta»: en sus propias palabras, «se le puede escapar un paquete y aún puede cambiar».
+Necesitas una cuenta de Peek: los invitados, que siguen paquetes sin cuenta, no tienen dirección.
 
 :::steps
 - Abre «Añadir paquetes por correo» | Con la sesión iniciada en la web o en la app de iPhone, iPad o Android, el botón redondo de la cuenta, con tu inicial, abre «Ajustes»: en «Entregas», elige «Añadir paquetes por correo». En un Mac, es una pestaña de la ventana de ajustes de Peek (⌘,).
@@ -95,7 +95,7 @@ Selecciona «Desactivar», al final de «Añadir paquetes por correo»: borra tu
 :::sources
 - [Peek: aviso de privacidad (en inglés)](https://peektracker.com/privacy.html) – lo que Peek guarda de los correos reenviados, durante cuánto tiempo, volver a leer uno en el plazo de un día, el código postal de entrega y el papel de Anthropic
 - [Peek en GitHub: la página «Añadir paquetes por correo»](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – la dirección, los últimos correos, el reenvío automático, los interruptores
-- [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – Beta, cada etiqueta, los resultados, las notas sobre Yahoo y Proton
+- [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – cada etiqueta, los resultados, las notas sobre Yahoo y Proton
 - [Peek en GitHub: servicios de correo y palabras del filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – servicios, idiomas, la búsqueda de Gmail sin palabras de «entregado»
 - [Peek en GitHub: recepción de un correo reenviado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – cualquier remitente, sin duplicados, correos de entrega, direcciones antiguas, solo los enlaces de otros correos
 - [Peek en GitHub: páginas de seguimiento de tiendas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – enlaces de parcelLab, esperar a la tienda durante 14 días

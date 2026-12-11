@@ -31,9 +31,6 @@
 .landing-window__tabs li > span { overflow: hidden; text-overflow: ellipsis; }
 .landing-window__tabs svg { flex: none; width: 13px; height: 13px; }
 .landing-window__page { flex: 1; min-width: 0; padding: 18px; }
-/* "Beta", beside a way's name. */
-.landing-beta { display: inline-flex; align-items: center; height: 18px; margin-inline-start: 8px; padding: 0 7px; border-radius: 999px; background: var(--control); color: var(--ink-soft); font-size: 10.5px; font-style: normal; font-weight: 600; letter-spacing: .02em; vertical-align: middle; }
-
 /* A shipping email open in the reader's webmail, and the notification that Peek added its parcel. */
 .landing-mail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .landing-mail__head { display: flex; align-items: center; gap: 10px; min-width: 0; }

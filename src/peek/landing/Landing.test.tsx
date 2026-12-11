@@ -152,7 +152,7 @@ describe('Landing', () => {
       'Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Do I have to paste every number?', 'Following more than one?', 'Who’s behind Peek?',
     ]);
     expect(auto()).toHaveTextContent('Not with an account: forward the shipping email, or leave it to your assistant.');
-    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Forward the shipping emailBeta', 'Ask Claude, ChatGPT or GeminiBeta']);
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini']);
     expect(within(auto()).getByText(/Peek never connects to your mailbox\.$/)).toBeVisible();
     expect(within(auto()).getByRole('link', { name: 'How it works' })).toHaveAttribute('href', expect.stringMatching(/^\/guides\/[a-z-]+$/));
     expect(within(auto()).getByRole('link', { name: 'Connect an assistant' })).toHaveAttribute('href', '/assistants');
@@ -180,7 +180,7 @@ describe('Landing', () => {
     email.unmount();
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, assistantsForAll: true }) });
     expect(auto()).toHaveTextContent('Not with an account: your assistant can add them for you.');
-    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Ask Claude, ChatGPT or GeminiBeta']);
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Ask Claude, ChatGPT or Gemini']);
   });
 
   it('says nothing of an email or an assistant that only some accounts have', () => {

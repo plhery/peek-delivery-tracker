@@ -4,10 +4,10 @@ description: Połącz Peek z ChatGPT, Claude lub Gemini i pytaj, gdzie są twoje
 slug: sledzenie-przesylek-chatgpt-claude-gemini
 picture: Pip, paczka z buzią, wychyla się z okna czatu na laptopie, a na pytanie o przesyłki z tego tygodnia przychodzi tam krótka lista.
 published: 2026-11-19
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
-Swoje przesyłki możesz śledzić w Claude, ChatGPT lub Gemini, jeśli połączysz je z [Peek](/), darmowym trackerem przesyłek: asystent może ci wtedy powiedzieć, gdzie są twoje przesyłki, i dodać numery śledzenia, które mu podasz. Potrzebujesz konta Peek, a o tym, kto może z tego korzystać, decyduje każdy asystent: Claude w każdym planie, ChatGPT na chatgpt.com i w jego aplikacjach (w każdym planie, również Free i Go, także w aplikacjach na iPhone’a i Androida), w przypadku Gemini po angielsku (w USA dorośli z osobistym kontem Google, w innych krajach przez jego „Developer Mode”), a w przypadku OpenClaw ten, kto go uruchamia. Peek oznacza tę funkcję jako „Beta”, więc może się ona jeszcze zmienić.
+Swoje przesyłki możesz śledzić w Claude, ChatGPT lub Gemini, jeśli połączysz je z [Peek](/), darmowym trackerem przesyłek: asystent może ci wtedy powiedzieć, gdzie są twoje przesyłki, i dodać numery śledzenia, które mu podasz. Potrzebujesz konta Peek, a o tym, kto może z tego korzystać, decyduje każdy asystent: Claude w każdym planie, ChatGPT na chatgpt.com i w jego aplikacjach (w każdym planie, również Free i Go, także w aplikacjach na iPhone’a i Androida), w przypadku Gemini po angielsku (w USA dorośli z osobistym kontem Google, w innych krajach przez jego „Developer Mode”), a w przypadku OpenClaw ten, kto go uruchamia.
 
 ## Czy ChatGPT, Claude albo Gemini mogą śledzić moje przesyłki?
 
@@ -142,7 +142,7 @@ Więcej przypadków znajdziesz w części „Gdy coś nie działa” na [stronie
 :::sources
 - [Peek: Połącz Peek z Claude, ChatGPT lub Gemini](https://peektracker.com/pl/assistants) – kto może, kroki dla każdego asystenta, o co go poprosić, co Peek udostępnia, gdy coś nie działa
 - [Peek na GitHubie: konfiguracja każdego asystenta](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – kroki i nazwy menu, logowanie przed ostatnim krokiem
-- [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – plany i miejsca, uprawnienia, Beta, gdy coś nie działa
+- [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – plany i miejsca, uprawnienia, gdy coś nie działa
 - [Peek na GitHubie: narzędzia asystentów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – co asystent może wyświetlać, dodawać i edytować, brak usuwania, Amazon
 - [ChatGPT: Meet dots (po angielsku)](https://learn.chatgpt.com/docs/dots) – własna przeglądarka dota w chmurze i jego prośba o zalogowanie
 - [Peek na GitHubie: ekran zgody](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – pola wyboru, Zezwól, niedawne logowanie

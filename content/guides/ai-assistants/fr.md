@@ -4,10 +4,10 @@ description: Connecte Peek à ChatGPT, Claude ou Gemini pour savoir où sont tes
 slug: suivre-colis-chatgpt-claude-gemini
 picture: Pip, le colis avec un visage, se penche hors d'une fenêtre de discussion sur un ordinateur portable, où une question sur les colis de la semaine reçoit une courte liste en réponse.
 published: 2026-11-19
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
-Tu peux suivre tes colis dans Claude, ChatGPT ou Gemini en les connectant à [Peek](/), un suivi de colis gratuit : l'assistant peut alors te dire où sont tes colis et ajouter les numéros de suivi que tu lui donnes. Il te faut un compte Peek, et chaque assistant décide qui y a droit : Claude avec n'importe quelle offre, ChatGPT sur chatgpt.com et dans ses apps (avec n'importe quelle offre, Free et Go compris, apps iPhone et Android comprises), Gemini en anglais (aux États-Unis pour les adultes avec un compte Google personnel, ailleurs via son « Developer Mode »), et OpenClaw pour qui le fait tourner. Peek marque la fonction « Bêta » : elle peut donc encore changer.
+Tu peux suivre tes colis dans Claude, ChatGPT ou Gemini en les connectant à [Peek](/), un suivi de colis gratuit : l'assistant peut alors te dire où sont tes colis et ajouter les numéros de suivi que tu lui donnes. Il te faut un compte Peek, et chaque assistant décide qui y a droit : Claude avec n'importe quelle offre, ChatGPT sur chatgpt.com et dans ses apps (avec n'importe quelle offre, Free et Go compris, apps iPhone et Android comprises), Gemini en anglais (aux États-Unis pour les adultes avec un compte Google personnel, ailleurs via son « Developer Mode »), et OpenClaw pour qui le fait tourner.
 
 ## ChatGPT, Claude ou Gemini peuvent-ils suivre mes colis ?
 
@@ -142,7 +142,7 @@ D'autres cas sont décrits sous « En cas de problème » sur [la page de Peek c
 :::sources
 - [Peek : Connecter Peek à Claude, ChatGPT ou Gemini](https://peektracker.com/fr/assistants) – qui peut, les étapes de chaque assistant, quoi lui demander, ce que Peek partage, en cas de problème
 - [Peek sur GitHub : la configuration de chaque assistant](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – étapes et noms des menus, connexion avant la dernière étape
-- [Peek sur GitHub : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – offres et lieux, autorisations, Bêta, en cas de problème
+- [Peek sur GitHub : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – offres et lieux, autorisations, en cas de problème
 - [Peek sur GitHub : les outils des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – ce qu'un assistant peut lister, ajouter et modifier, pas de suppression, Amazon
 - [ChatGPT : Meet dots (en anglais)](https://learn.chatgpt.com/docs/dots) – le navigateur d'un dot dans le cloud et sa demande de connexion
 - [Peek sur GitHub : l'écran d'autorisation](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – cases à cocher, Autoriser, connexion récente

@@ -4,7 +4,7 @@ description: Suis un colis sur Peek sans compte ni mot de passe. Ce qui reste su
 slug: suivi-colis-sans-compte
 picture: Pip, le colis avec un visage, fait coucou depuis l'écran d'un téléphone, à côté d'un ordinateur portable et d'une tablette, avec une porte ouverte entre eux.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Pas besoin de compte pour suivre un colis sur [Peek](/) : recherche-le, suis-le, active ses notifications et partage-le, sans adresse e-mail ni mot de passe. Connecte-toi quand tu veux retrouver tes colis ensemble sur le site, sur iPhone, iPad, Mac et Android, ou pour les extras d'un compte, comme les e-mails de livraison et l'ajout de colis par e-mail.
@@ -18,7 +18,7 @@ Voici tout ce qui change quand tu te connectes :
 | Combien de colis | 100 dans la liste d'un navigateur | 50 actifs et 500 en tout |
 | Nouveaux colis par jour | Sur le site, quelques recherches par jour pour chaque réseau, puis « Plus de recherches pour aujourd’hui » | Un quota quotidien pour ajouter des colis |
 | [Notifications](guide:parcel-notifications) | Sur le site, « Préviens-moi » sur la page d'un colis, puis, si tu veux, chaque colis de ce navigateur. Dans les apps, Réglages › « Notifications » choisit les mises à jour de chaque colis de l'appareil, et la cloche d'un colis coupe les siennes | Réglages › « Notifications » couvre tous les colis, et peut t'envoyer un e-mail quand l'un d'eux arrive |
-| [Ajouter des colis par e-mail](guide:add-parcels-by-email), [assistants IA](guide:ai-assistants) | Pas proposé | Réglages › « Ajouter des colis par e-mail » (Bêta) ; « Assistants » (Bêta), sur le site seulement |
+| [Ajouter des colis par e-mail](guide:add-parcels-by-email), [assistants IA](guide:ai-assistants) | Pas proposé | Réglages › « Ajouter des colis par e-mail » ; « Assistants », sur le site seulement |
 | [Passeport et Amis](guide:delivery-passport) | Site : pas d'onglets, mais un colis livré venu de l'étranger propose « Commencer un passeport ». Apps : les deux onglets ; Passeport compte les colis de cet appareil, Amis te demande de te connecter | Les deux onglets, sur le site et dans chaque app |
 | Réglages | Site : le bouton engrenage « Réglages » contient « Préférences », avec « Langue » sur la page d'un colis ; sur la page d'accueil, la langue est dans le menu en bas de page. Apps : « Livraisons » (avec « Notifications »), « Préférences » et « Sur cet appareil » | « Livraisons », « Préférences » (avec « Langue ») et « Compte et données ». Sur le site, seuls « Point sur les colis mis à jour » et « Peek IA » te suivent sur tes autres appareils |
 | Tes données | « L’oublier maintenant » sur la page d'un colis ou « Tout oublier » ; les apps ont aussi « Télécharger mes données » | « Télécharger mes données », « Se déconnecter », « Supprimer le compte » |

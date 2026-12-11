@@ -58,7 +58,7 @@ describe('the page on connecting an assistant', () => {
     const html = renderToStaticMarkup(await AssistantsRoute({ locale: 'en' }));
     const words = text(html);
     expect(html).toContain(`<h1>${en['assistants.page.title']}</h1>`);
-    expect(words).toContain(en['assistants.experimental']);
+    expect(words).not.toContain(en['assistants.experimental']);
     // The address assistants connect to, on the canonical origin, whatever host the page was asked on.
     expect(html).toContain('<code>https://peektracker.com/mcp</code>');
     // Peek's own server isn't a self-hosted one.

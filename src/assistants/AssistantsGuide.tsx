@@ -44,7 +44,7 @@ export function AssistantsGuide({ t, mcpUrl, guide, privacy = null, help = null 
   const heading = (id: keyof typeof SECTIONS) => <h2 id={id}>{t(SECTIONS[id])}</h2>;
   return <article className="guide assistants-guide">
     <header className="guide__header">
-      <p className="guide__crumb">{t('assistants.row')}<span className="guide__badge">{t('assistants.experimental')}</span></p>
+      <p className="guide__crumb">{t('assistants.row')}</p>
       <h1>{t('assistants.page.title')}</h1>
     </header>
     <div className="guide-body guide-lead"><p>{t('assistants.intro')}</p></div>

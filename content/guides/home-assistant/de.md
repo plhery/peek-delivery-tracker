@@ -4,7 +4,7 @@ description: Peeks Integration bringt deine Pakete als Sensoren, Lieferkalender 
 slug: pakete-verfolgen-home-assistant
 picture: Ein Tablet an einer Küchenwand zeigt ein Dashboard fürs Zuhause, mit einer Paketliste, einem kleinen Lieferkalender und Pip, dem Paket mit Gesicht, das aus einer der Karten lächelt.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-12-11
 ---
 
 Um deine Pakete in Home Assistant zu verfolgen, installiere Peek für Home Assistant: Die Integration holt deine Paketliste aus [Peek](/) in Home Assistant, in Form von Sensoren, einem Lieferkalender, einer Dashboard-Karte und einem Werkzeug für Assist. Du brauchst ein kostenloses Peek-Konto und Home Assistant 2026.11 oder neuer, wo du im Marketplace nach Peek suchst; unter 2026.10 suchst du in HACS danach.
@@ -30,7 +30,7 @@ Home Assistant fragt Peek alle 30 Minuten ab, alle 10 Minuten an einem Tag, an d
 - **Ein Peek-Konto.** Beim Einrichten öffnet sich Peek zur Anmeldung, mit einem sechsstelligen Code, den Peek dir mailt, oder mit Google oder Apple, wo der Bildschirm das anbietet. Bei deiner ersten Anmeldung wird das Konto angelegt; als Gast kannst du Home Assistant nicht verbinden.
 - **Sonst nichts.** Peek ist kostenlos, und du musst weder eine Client-ID noch ein Secret noch Application Credentials eintippen. Mit jedem Home Assistant lässt sich nur ein Peek-Konto verbinden.
 
-Die Integration verbindet sich wie die Assistenten, und Peeks Verbindungen für Assistenten sind in der Betaphase. Meldet Peek „Peek kann mit diesem Konto noch keine Assistenten verbinden.“, lässt sich die Integration noch nicht einrichten.
+Die Integration verbindet sich wie die Assistenten. Meldet Peek „Peek kann mit diesem Konto noch keine Assistenten verbinden.“, lässt sich die Integration noch nicht einrichten.
 
 ## Wie installiere ich die Peek-Integration?
 
@@ -103,7 +103,7 @@ Zum Entfernen löschst du Peek unter „Settings › Devices & services“: Home
 - [Home Assistant auf GitHub: Katalog des Marketplace](https://github.com/home-assistant/core/blob/dev/homeassistant/components/marketplace/const.py) – der Marketplace nutzt die Standardliste von HACS, hacs/default
 - [Peek: Peek mit Claude, ChatGPT oder Gemini verbinden](https://peektracker.com/de/assistants) – die Schritte für Home Assistant auf Peeks Seite, 2026.11 oder neuer
 - [Peek auf GitHub: Einrichtung der einzelnen Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – die Menünamen von Home Assistant
-- [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – Version, Schritte, Konto, Beta, was Home Assistant darf
+- [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – Version, Schritte, Konto, was Home Assistant darf
 - [Peek auf GitHub: Einstellungen, Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – verbundene Assistenten, Trennen
 - [Peek: Hilfe (auf Englisch)](https://peektracker.com/support.html) – Anmeldung mit einem sechsstelligen Code
 - [Peek auf GitHub: Nutzungsbedingungen (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/TERMS.md) – kostenlos, keine Gebühren, kein Abo

@@ -4,12 +4,12 @@ description: Przekaż e-mail o wysyłce na swój własny adres Peek, a Peek doda
 slug: sledzenie-przesylek-z-e-maila
 picture: Koperta wysuwa się ze skrzynki odbiorczej prosto na listę przesyłek w telefonie, a Pip, paczka z buzią, macha ze szczytu listy.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Przekaż e-mail o wysyłce na swój własny adres e-mail w Peek, a Peek doda przesyłkę do twoich dostaw. Ten adres znajdziesz w menu „Ustawienia” → „Dostawy” → „Dodawaj przesyłki e-mailem”. Możesz przekazać jeden e-mail ręcznie albo ustawić aplikację pocztową tak, żeby sama przekazywała e-maile o wysyłce.
 
-Potrzebujesz konta Peek: goście, którzy śledzą przesyłki bez konta, nie dostają adresu. Peek oznacza też tę funkcję jako „Beta” i, jak sam pisze, „może pominąć przesyłkę i może się jeszcze zmienić”.
+Potrzebujesz konta Peek: goście, którzy śledzą przesyłki bez konta, nie dostają adresu.
 
 :::steps
 - Otwórz „Dodawaj przesyłki e-mailem” | Po zalogowaniu na stronie albo w aplikacji na iPhone’a, iPada lub Androida okrągły przycisk konta z twoim inicjałem otwiera „Ustawienia”: w sekcji „Dostawy” wybierz „Dodawaj przesyłki e-mailem”. Na Macu to karta w oknie ustawień Peek (⌘,).
@@ -95,7 +95,7 @@ Wybierz „Wyłącz” na dole strony „Dodawaj przesyłki e-mailem”: to usuw
 :::sources
 - [Peek: Privacy notice](https://peektracker.com/privacy.html) – co Peek przechowuje z przekazanych e-maili, jak długo, ponowne czytanie w ciągu doby, kod pocztowy doręczenia i jaką rolę ma Anthropic
 - [Peek na GitHubie: strona „Dodawaj przesyłki e-mailem”](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – adres, ostatnie e-maile, automatyczne przekazywanie, przełączniki
-- [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – Beta, wszystkie etykiety, wyniki, uwagi o Yahoo i Proton
+- [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – wszystkie etykiety, wyniki, uwagi o Yahoo i Proton
 - [Peek na GitHubie: poczty i słowa do filtra](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – usługi, języki, wyszukiwanie dla Gmaila bez słów typu „doręczona”
 - [Peek na GitHubie: odbiór przekazanego e-maila](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – dowolny nadawca, bez duplikatów, e-maile o doręczeniu, stare adresy, same linki z innych e-maili
 - [Peek na GitHubie: strony śledzenia sklepów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – linki parcelLab, czekanie na sklep przez 14 dni

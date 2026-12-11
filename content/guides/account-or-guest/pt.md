@@ -4,7 +4,7 @@ description: Segue uma encomenda no Peek sem conta nem palavra-passe. Vê o que 
 slug: seguir-encomendas-sem-conta
 picture: O Pip, a encomenda com cara, acena do ecrã de um telemóvel, com um portátil e um tablet ao lado e uma porta aberta entre eles.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Não precisas de conta para seguir uma encomenda no [Peek](/): pesquisa-a, segue-a, ativa as notificações dela e partilha-a, sem endereço de e-mail nem palavra-passe. Inicia sessão quando quiseres ter as tuas encomendas juntas no site, no iPhone, no iPad, no Mac e no Android, ou os extras que uma conta acrescenta, como os e-mails de entrega e adicionar encomendas por e-mail.
@@ -18,7 +18,7 @@ Isto é tudo o que muda quando inicias sessão:
 | Quantas encomendas | 100 na lista de um navegador | 50 ativas e 500 no total |
 | Encomendas novas por dia | No site, algumas pesquisas por dia para cada rede, e depois «Já não há pesquisas por hoje» | Um limite diário para adicionar encomendas |
 | [Notificações](guide:parcel-notifications) | No site, «Notificar-me» na página de uma encomenda e depois, se quiseres, todas as encomendas desse navegador. Nas apps, Definições › «Notificações» escolhe as atualizações de cada encomenda do dispositivo, e o sino de uma encomenda desliga as dela | Definições › «Notificações» cobre todas as encomendas e pode enviar-te um e-mail quando uma chega |
-| [Adicionar encomendas por e-mail](guide:add-parcels-by-email), [assistentes de IA](guide:ai-assistants) | Não disponíveis | Definições › «Adicionar encomendas por e-mail» (Beta); «Assistentes» (Beta), só no site |
+| [Adicionar encomendas por e-mail](guide:add-parcels-by-email), [assistentes de IA](guide:ai-assistants) | Não disponíveis | Definições › «Adicionar encomendas por e-mail»; «Assistentes», só no site |
 | [Passaporte e Amigos](guide:delivery-passport) | Site: sem separadores, mas uma encomenda entregue vinda do estrangeiro oferece «Começar um passaporte». Apps: os dois separadores; o Passaporte conta as encomendas desse dispositivo e o separador Amigos pede-te que inicies sessão | Os dois separadores, no site e em todas as apps |
 | Definições | Site: o botão da roda dentada «Definições» tem «Preferências», com «Idioma» na página de uma encomenda; na página inicial, o idioma está no menu do rodapé. Apps: «Entregas» (com «Notificações»), «Preferências» e «Neste dispositivo» | «Entregas», «Preferências» (com «Idioma») e «Conta e dados». No site, só «Ponto nas encomendas atualizadas» e «Peek IA» te acompanham nos outros dispositivos |
 | Os teus dados | «Esquecer agora» na página de uma encomenda ou «Esquecer todas»; as apps também têm «Transferir os meus dados» | «Transferir os meus dados», «Terminar sessão», «Eliminar conta» |

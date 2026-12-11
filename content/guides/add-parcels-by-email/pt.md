@@ -4,12 +4,12 @@ description: Reencaminha um e-mail de envio para o teu próprio endereço Peek e
 slug: seguir-encomendas-por-email
 picture: Um envelope sai de uma caixa de entrada e entra numa lista de encomendas num telemóvel, e o Pip, a encomenda com cara, acena do topo da lista.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Reencaminha o e-mail de envio para o teu próprio endereço de e-mail Peek, e o Peek adiciona a encomenda às tuas entregas. Encontras esse endereço em «Definições» → «Entregas» → «Adicionar encomendas por e-mail», e podes reencaminhar um e-mail à mão ou pôr a tua app de e-mail a reencaminhar sozinha os e-mails de envio.
 
-Precisas de uma conta Peek: os convidados, que seguem encomendas sem conta, não recebem endereço. Além disso, o Peek marca a funcionalidade como «Beta»: nas suas próprias palavras, «pode deixar escapar uma encomenda e ainda pode mudar».
+Precisas de uma conta Peek: os convidados, que seguem encomendas sem conta, não recebem endereço.
 
 :::steps
 - Abre «Adicionar encomendas por e-mail» | Com sessão iniciada no site ou na app para iPhone, iPad ou Android, o botão redondo da conta, com a tua inicial, abre «Definições»: em «Entregas», escolhe «Adicionar encomendas por e-mail». Num Mac, é um separador da janela de definições do Peek (⌘,).
@@ -95,7 +95,7 @@ Seleciona «Desativar», no fundo de «Adicionar encomendas por e-mail»: apaga 
 :::sources
 - [Peek: Privacy notice (em inglês)](https://peektracker.com/privacy.html) – o que o Peek guarda dos e-mails reencaminhados, durante quanto tempo, a nova leitura no prazo de um dia, o código postal de entrega e o papel da Anthropic
 - [Peek no GitHub: a página «Adicionar encomendas por e-mail»](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – o endereço, os últimos e-mails, o reencaminhamento automático, os interruptores
-- [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – Beta, cada etiqueta, os resultados, as notas sobre o Yahoo e o Proton
+- [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – cada etiqueta, os resultados, as notas sobre o Yahoo e o Proton
 - [Peek no GitHub: serviços de e-mail e palavras do filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – serviços, línguas, a pesquisa do Gmail sem palavras de «entregue»
 - [Peek no GitHub: receção de um e-mail reencaminhado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – qualquer remetente, sem duplicados, e-mails de entrega, endereços antigos, só as ligações nos outros e-mails
 - [Peek no GitHub: páginas de seguimento das lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – ligações do parcelLab, esperar pela loja durante 14 dias

@@ -4,7 +4,7 @@ description: L'integrazione Peek porta i pacchi in Home Assistant come sensori, 
 slug: tracciare-pacchi-home-assistant
 picture: Un tablet su una parete della cucina mostra una dashboard di casa, con un elenco di pacchi, un piccolo calendario delle consegne e Pip, il pacco con la faccia, che sorride da una delle schede.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-12-11
 ---
 
 Per tracciare i tuoi pacchi in Home Assistant, installa Peek per Home Assistant: l'integrazione porta il tuo elenco di pacchi di [Peek](/) in Home Assistant sotto forma di sensori, di un calendario delle consegne, di una scheda per la dashboard e di uno strumento per Assist. Ti servono un account Peek gratuito e Home Assistant 2026.11 o successivo, dove cerchi Peek nel Marketplace; con la versione 2026.10, lo cerchi in HACS.
@@ -30,7 +30,7 @@ Home Assistant interroga Peek ogni 30 minuti, ogni 10 minuti in un giorno in cui
 - **Un account Peek.** La configurazione apre Peek per farti accedere, con un codice di sei cifre che Peek ti manda per e-mail, oppure con Google o Apple dove la schermata lo propone. Il tuo primo accesso crea l'account; un ospite non può collegare Home Assistant.
 - **Nient'altro.** Peek è gratuito, e non c'è nessun client id, secret o Application Credentials da digitare. A ogni Home Assistant si può collegare un solo account Peek.
 
-L'integrazione si collega come fanno gli assistenti, e i collegamenti di Peek per gli assistenti sono in beta. Se Peek dice «Peek non può ancora collegare assistenti a questo account.», l'integrazione non si può ancora configurare.
+L'integrazione si collega come fanno gli assistenti. Se Peek dice «Peek non può ancora collegare assistenti a questo account.», l'integrazione non si può ancora configurare.
 
 ## Come installo l'integrazione Peek?
 
@@ -103,7 +103,7 @@ Per rimuoverla, elimina Peek in «Settings › Devices & services»: Home Assist
 - [Home Assistant su GitHub: il catalogo del Marketplace](https://github.com/home-assistant/core/blob/dev/homeassistant/components/marketplace/const.py) – il Marketplace usa l'elenco predefinito di HACS, hacs/default
 - [Peek: Collegare Peek a Claude, ChatGPT o Gemini](https://peektracker.com/it/assistants) – i passaggi per Home Assistant sulla pagina di Peek, 2026.11 o successivo
 - [Peek su GitHub: la configurazione di ogni assistente](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – i nomi dei menu di Home Assistant
-- [Peek su GitHub: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – versione, passaggi, account, Beta, cosa può fare Home Assistant
+- [Peek su GitHub: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – versione, passaggi, account, cosa può fare Home Assistant
 - [Peek su GitHub: Impostazioni, Assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – assistenti collegati, Scollega
 - [Peek: aiuto (in inglese)](https://peektracker.com/support.html) – accesso con un codice di sei cifre
 - [Peek su GitHub: condizioni d'uso (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/TERMS.md) – gratuito, senza costi né abbonamento

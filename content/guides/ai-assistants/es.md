@@ -4,10 +4,10 @@ description: Conecta Peek a ChatGPT, Claude o Gemini y pregúntale dónde están
 slug: seguimiento-paquetes-chatgpt-claude-gemini
 picture: Pip, el paquete con cara, asomado a la ventana de un chat en un portátil, donde una pregunta sobre los paquetes de esta semana recibe una lista corta como respuesta.
 published: 2026-11-19
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
-Puedes seguir tus paquetes en Claude, ChatGPT o Gemini si los conectas a [Peek](/), un localizador de paquetes gratuito: el asistente podrá decirte dónde están tus paquetes y añadir los números de seguimiento que le des. Necesitas una cuenta de Peek, y cada asistente decide quién puede: Claude con cualquier plan, ChatGPT en chatgpt.com y en sus apps (con cualquier plan, también Free y Go, apps de iPhone y Android incluidas), Gemini en inglés (en EE. UU. para adultos con una cuenta de Google personal, en otros países a través de su «Developer Mode»), y OpenClaw para quien lo ejecuta. Peek marca la función como «Beta», así que aún puede cambiar.
+Puedes seguir tus paquetes en Claude, ChatGPT o Gemini si los conectas a [Peek](/), un localizador de paquetes gratuito: el asistente podrá decirte dónde están tus paquetes y añadir los números de seguimiento que le des. Necesitas una cuenta de Peek, y cada asistente decide quién puede: Claude con cualquier plan, ChatGPT en chatgpt.com y en sus apps (con cualquier plan, también Free y Go, apps de iPhone y Android incluidas), Gemini en inglés (en EE. UU. para adultos con una cuenta de Google personal, en otros países a través de su «Developer Mode»), y OpenClaw para quien lo ejecuta.
 
 ## ¿Puede ChatGPT, Claude o Gemini seguir mis paquetes?
 
@@ -142,7 +142,7 @@ Hay más casos en «Si algo falla», en la [página de asistentes de Peek](https
 :::sources
 - [Peek: Conectar Peek a Claude, ChatGPT o Gemini](https://peektracker.com/es/assistants) – quién puede, los pasos de cada asistente, qué pedirle, qué comparte Peek, si algo falla
 - [Peek en GitHub: la configuración de cada asistente](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – pasos y nombres de los menús, iniciar sesión antes del último paso
-- [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – planes y lugares, permisos, Beta, si algo falla
+- [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – planes y lugares, permisos, si algo falla
 - [Peek en GitHub: las herramientas de los asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – lo que un asistente puede ver, añadir y editar, sin borrar, Amazon
 - [ChatGPT: Meet dots (en inglés)](https://learn.chatgpt.com/docs/dots) – el navegador propio de un dot en la nube y su solicitud de inicio de sesión
 - [Peek en GitHub: la pantalla de consentimiento](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – casillas, Permitir, inicio de sesión reciente

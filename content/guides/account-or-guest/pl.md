@@ -4,7 +4,7 @@ description: Śledź przesyłkę w Peeku bez konta i bez hasła. Zobacz, co zost
 slug: sledzenie-przesylek-bez-konta
 picture: Pip, przesyłka z buzią, macha z ekranu telefonu, obok stoją laptop i tablet, a między nimi otwarte drzwi.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Nie potrzebujesz konta, żeby śledzić przesyłkę w [Peeku](/): wyszukaj ją, śledź, włącz jej powiadomienia i udostępnij, bez adresu e-mail i bez hasła. Zaloguj się, gdy chcesz mieć swoje przesyłki razem na stronie internetowej, iPhonie, iPadzie, Macu i Androidzie, albo dodatki, które daje konto, np. e-maile o doręczeniu i dodawanie przesyłek e-mailem.
@@ -18,7 +18,7 @@ Oto wszystko, co zmienia się po zalogowaniu:
 | Ile przesyłek | 100 na liście w przeglądarce | 50 aktywnych i 500 łącznie |
 | Nowe przesyłki dziennie | Na stronie internetowej kilka wyszukiwań dziennie na każdą sieć, potem „Na dziś nie ma już wyszukiwań” | Dzienny limit dodawania przesyłek |
 | [Powiadomienia](guide:parcel-notifications) | Na stronie internetowej „Powiadom mnie” na stronie przesyłki, a potem, jeśli chcesz, wszystkie przesyłki w tej przeglądarce. W aplikacjach Ustawienia › „Powiadomienia” ustalają, jakie aktualizacje dostaje każda przesyłka na urządzeniu, a dzwonek przesyłki wyłącza jej własne | Ustawienia › „Powiadomienia” obejmują wszystkie przesyłki i mogą wysłać ci e-maila, gdy któraś dotrze |
-| [Dodawanie przesyłek e-mailem](guide:add-parcels-by-email), [asystenci AI](guide:ai-assistants) | Niedostępne | Ustawienia › „Dodawaj przesyłki e-mailem” (Beta); „Asystenci” (Beta), tylko na stronie internetowej |
+| [Dodawanie przesyłek e-mailem](guide:add-parcels-by-email), [asystenci AI](guide:ai-assistants) | Niedostępne | Ustawienia › „Dodawaj przesyłki e-mailem”; „Asystenci”, tylko na stronie internetowej |
 | [Paszport i Znajomi](guide:delivery-passport) | Strona internetowa: bez tych zakładek, ale doręczona przesyłka z zagranicy proponuje „Załóż paszport”. Aplikacje: obie zakładki; Paszport liczy przesyłki na tym urządzeniu, a Znajomi proszą o zalogowanie | Obie zakładki, na stronie internetowej i we wszystkich aplikacjach |
 | Ustawienia | Strona internetowa: przycisk z kołem zębatym „Ustawienia” zawiera „Preferencje”, z pozycją „Język” na stronie przesyłki; na stronie głównej język wybiera się w menu na dole strony. Aplikacje: „Dostawy” (z pozycją „Powiadomienia”), „Preferencje” i „Na tym urządzeniu” | „Dostawy”, „Preferencje” (z pozycją „Język”) i „Konto i dane”. Na stronie internetowej tylko „Kropka przy zaktualizowanych przesyłkach” i „Peek AI” przechodzą na twoje inne urządzenia |
 | Twoje dane | „Zapomnij teraz” na stronie przesyłki albo „Zapomnij o wszystkich”; aplikacje mają też „Pobierz moje dane” | „Pobierz moje dane”, „Wyloguj się”, „Usuń konto” |

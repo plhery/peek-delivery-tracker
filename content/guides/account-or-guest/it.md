@@ -4,7 +4,7 @@ description: Traccia un pacco su Peek senza account e senza password. Cosa resta
 slug: tracking-pacchi-senza-account
 picture: Pip, il pacco con la faccia, saluta dallo schermo di un telefono, con accanto un portatile e un tablet e una porta aperta tra loro.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Per tracciare un pacco su [Peek](/) non serve un account: cercalo, seguilo, attiva le sue notifiche e condividilo, senza indirizzo e-mail e senza password. Accedi quando vuoi tenere insieme i tuoi pacchi sul sito, su iPhone, iPad, Mac e Android, o per gli extra di un account, come le e-mail di consegna e l'aggiunta di pacchi via email.
@@ -18,7 +18,7 @@ Ecco tutto ciò che cambia quando accedi:
 | Quanti pacchi | 100 nella lista di un browser | 50 attivi e 500 in tutto |
 | Nuovi pacchi al giorno | Sul sito, alcune ricerche al giorno per ogni rete, poi «Ricerche finite per oggi» | Una quota giornaliera per aggiungere pacchi |
 | [Notifiche](guide:parcel-notifications) | Sul sito, «Avvisami» sulla pagina di un pacco, poi, se vuoi, ogni pacco di quel browser. Nelle app, Impostazioni › «Notifiche» sceglie gli aggiornamenti di ogni pacco del dispositivo, e la campanella di un pacco spegne i suoi | Impostazioni › «Notifiche» vale per tutti i pacchi, e può mandarti un'e-mail quando ne arriva uno |
-| [Aggiungere pacchi via email](guide:add-parcels-by-email), [assistenti IA](guide:ai-assistants) | Non disponibile | Impostazioni › «Aggiungi pacchi via e-mail» (Beta); «Assistenti» (Beta), solo sul sito |
+| [Aggiungere pacchi via email](guide:add-parcels-by-email), [assistenti IA](guide:ai-assistants) | Non disponibile | Impostazioni › «Aggiungi pacchi via e-mail»; «Assistenti», solo sul sito |
 | [Passaporto e Amici](guide:delivery-passport) | Sito: nessuna scheda, ma un pacco consegnato dall'estero propone «Inizia un passaporto». App: entrambe le schede; il Passaporto conta i pacchi su quel dispositivo, Amici ti chiede di accedere | Entrambe le schede, sul sito e in ogni app |
 | Impostazioni | Sito: il pulsante a ingranaggio «Impostazioni» contiene «Preferenze», con «Lingua» sulla pagina di un pacco; nella pagina iniziale, la lingua è nel menu in fondo alla pagina. App: «Consegne» (con «Notifiche»), «Preferenze» e «Su questo dispositivo» | «Consegne», «Preferenze» (con «Lingua») e «Account e dati». Sul sito, solo «Puntino sui pacchi aggiornati» e «Peek IA» ti seguono sugli altri dispositivi |
 | I tuoi dati | «Dimenticalo ora» sulla pagina di un pacco o «Dimentica tutti»; le app hanno anche «Scarica i miei dati» | «Scarica i miei dati», «Esci», «Elimina account» |

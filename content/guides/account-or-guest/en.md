@@ -4,7 +4,7 @@ description: Track a parcel on Peek with no account and no password. See what st
 slug: track-parcels-without-account
 picture: Pip, the parcel with a face, waving from a phone screen, with a laptop and a tablet beside it and an open door between them.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 You don't need an account to track a parcel on [Peek](/): look it up, follow it, turn on its notifications and share it, with no email address and no password. Sign in when you want your parcels kept together on the website, iPhone, iPad, Mac and Android, or the extras an account adds, such as delivery emails and adding parcels by email.
@@ -18,7 +18,7 @@ Here is everything that changes when you sign in:
 | How many parcels | 100 in a browser's list | 50 active and 500 in all |
 | New parcels a day | On the website, a few lookups a day for each network, then "No lookups left for today" | A daily allowance for adding parcels |
 | [Notifications](guide:parcel-notifications) | On the website, "Notify me" on a parcel's page, then every parcel in that browser if you like. In the apps, Settings › "Notifications" sets which updates every parcel on the device gets, and a parcel's bell turns its own off | Settings › "Notifications" covers every parcel, and can email you when one arrives |
-| [Add parcels by email](guide:add-parcels-by-email), [AI assistants](guide:ai-assistants) | Not offered | Settings › "Add parcels by email" (Beta); "Assistants" (Beta), on the website only |
+| [Add parcels by email](guide:add-parcels-by-email), [AI assistants](guide:ai-assistants) | Not offered | Settings › "Add parcels by email"; "Assistants", on the website only |
 | [Passport and Friends](guide:delivery-passport) | Website: no tabs, but a delivered parcel from abroad offers "Start a passport". Apps: both tabs; Passport counts the parcels on that device, Friends asks you to sign in | Both tabs, on the website and in every app |
 | Settings | Website: the gear button "Settings" holds "Preferences", with "Language" on a parcel's page; on the front page, the language is in the menu at its foot. Apps: "Deliveries" (with "Notifications"), "Preferences" and "On this device" | "Deliveries", "Preferences" (with "Language") and "Account & data". On the website, only "Dot on updated parcels" and "Peek AI" follow you to your other devices |
 | Your data | "Forget it now" on a parcel's page or "Forget all"; the apps also have "Download my data" | "Download my data", "Sign out", "Delete account" |

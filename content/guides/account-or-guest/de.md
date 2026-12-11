@@ -4,7 +4,7 @@ description: Verfolge ein Paket mit Peek ohne Konto und Passwort. Was auf deinem
 slug: sendungsverfolgung-ohne-konto
 picture: Pip, das Paket mit Gesicht, winkt aus einem Handybildschirm, daneben ein Laptop und ein Tablet und zwischen ihnen eine offene Tür.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-11
 ---
 
 Um ein Paket mit [Peek](/) zu verfolgen, brauchst du kein Konto: Frag es ab, verfolge es, schalte seine Benachrichtigungen ein und teile es, ohne E-Mail-Adresse und ohne Passwort. Melde dich an, wenn du deine Pakete auf der Website, auf iPhone, iPad, Mac und Android beisammen haben willst, oder für die Extras eines Kontos, etwa Zustell-E-Mails und das Hinzufügen von Paketen per E-Mail.
@@ -18,7 +18,7 @@ Das alles ändert sich, wenn du dich anmeldest:
 | Wie viele Pakete | 100 in der Liste eines Browsers | 50 aktive und 500 insgesamt |
 | Neue Pakete pro Tag | Auf der Website ein paar Abfragen pro Tag und Netzwerk, dann „Für heute sind die Abfragen aufgebraucht“ | Ein Tageskontingent zum Hinzufügen von Paketen |
 | [Benachrichtigungen](guide:parcel-notifications) | Auf der Website „Sag mir Bescheid“ auf der Seite eines Pakets, danach auf Wunsch für jedes Paket in diesem Browser. In den Apps legt Einstellungen › „Mitteilungen“ fest, welche Aktualisierungen jedes Paket auf dem Gerät bekommt, und die Glocke eines Pakets schaltet seine eigenen ab | Einstellungen › „Mitteilungen“ gilt für jedes Paket und kann dir eine E-Mail schicken, wenn eines ankommt |
-| [Pakete per E-Mail hinzufügen](guide:add-parcels-by-email), [KI-Assistenten](guide:ai-assistants) | Nicht verfügbar | Einstellungen › „Pakete per E-Mail hinzufügen“ (Beta); „Assistenten“ (Beta), nur auf der Website |
+| [Pakete per E-Mail hinzufügen](guide:add-parcels-by-email), [KI-Assistenten](guide:ai-assistants) | Nicht verfügbar | Einstellungen › „Pakete per E-Mail hinzufügen“; „Assistenten“, nur auf der Website |
 | [Reisepass und Freunde](guide:delivery-passport) | Website: keine Tabs, aber ein zugestelltes Paket aus dem Ausland bietet „Reisepass starten“ an. Apps: beide Tabs; der Reisepass zählt die Pakete auf diesem Gerät, Freunde bittet dich, dich anzumelden | Beide Tabs, auf der Website und in jeder App |
 | Einstellungen | Website: Der Zahnrad-Knopf „Einstellungen“ enthält „Präferenzen“, mit „Sprache“ auf der Seite eines Pakets; auf der Startseite steht die Sprache im Menü ganz unten. Apps: „Sendungen“ (mit „Mitteilungen“), „Präferenzen“ und „Auf diesem Gerät“ | „Sendungen“, „Präferenzen“ (mit „Sprache“) und „Konto & Daten“. Auf der Website folgen dir nur „Punkt bei aktualisierten Paketen“ und „Peek AI“ auf deine anderen Geräte |
 | Deine Daten | „Jetzt vergessen“ auf der Seite eines Pakets oder „Alle vergessen“; die Apps haben auch „Meine Daten herunterladen“ | „Meine Daten herunterladen“, „Abmelden“, „Konto löschen“ |

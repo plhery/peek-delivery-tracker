@@ -40,6 +40,11 @@ export interface Site {
    * (`ACCOUNT_REMINDERS`). Absent, it can be closed at once, for good.
    */
   accountReminders?: boolean;
+  /**
+   * Whether the server offers Peek AI: a model is loaded, or the server hasn't yet heard from its database whether one is
+   * stored (src/server/peekAi.ts). Absent, Settings shows no Peek AI switch: a server that trained no model has none to show.
+   */
+  peekAi?: boolean;
   /** Where the code lives. */
   source: string;
   /** Whether the landing names its author and the other sites they make (`AUTHOR_LINKS`). */

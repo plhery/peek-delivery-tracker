@@ -9843,6 +9843,7 @@ data class InstanceResponse(
     val push: InstanceResponsePush,
     val parcelFeedback: Boolean? = null,
     val accountReminders: Boolean? = null,
+    val peekAi: Boolean? = null,
 )
 
 @Serializable

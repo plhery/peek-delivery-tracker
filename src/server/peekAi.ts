@@ -104,6 +104,8 @@ interface PeekAiState {
   /** The estimates served and not stored yet; `store` stores a batch of them. */
   estimates: PeekAiEstimate[];
   store?: (estimates: PeekAiEstimate[]) => Promise<number>;
+  /** Set while the server keeps the model and hasn't yet heard from the database whether one is stored. */
+  awaitingModel?: boolean;
 }
 
 /**
@@ -148,6 +150,15 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** The model Peek AI reads, or null while none is loaded. */
 export function peekAiBlob(): PeekAiBlob | null {
   return state.blob;
+}
+
+/**
+ * Whether the server offers Peek AI: a model is loaded, or the server keeps one and its database hasn't answered yet,
+ * so Peek's own site keeps its switches through a start. A server with no model, such as a self-hosted one that
+ * trained none, hides them (`peekAi` in the page's settings and in `/api/public/instance`).
+ */
+export function peekAiOffered(): boolean {
+  return state.blob !== null || state.awaitingModel === true;
 }
 
 /** Puts how a call turned out on the server's own cases in place. Tests use it; the server keeps it with `keepPeekAiModel`. */
@@ -220,6 +231,7 @@ export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, st
   if (store) state.store = store;
   const storing = store ? setInterval(() => void storeEstimates(store), storeEvery) : null;
   storing?.unref?.();
+  state.awaitingModel = true;
   const load = async () => {
     if (source.settlePeekAiEstimates) {
       try {
@@ -241,11 +253,14 @@ export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, st
     }
     try {
       const version = await source.latestPeekAiModelVersion();
-      if (version === null) return setPeekAiBlob(null);
-      if (state.blob?.version === version) return;
-      const blob = peekAiBlobFrom(await source.peekAiModel(version));
-      if (blob) setPeekAiBlob(blob);
-      else captureOperationalError(new Error('Stored Peek AI model is malformed'), { component: 'api', operation: 'load_peek_ai_model' });
+      if (version === null) setPeekAiBlob(null);
+      else if (state.blob?.version !== version) {
+        const blob = peekAiBlobFrom(await source.peekAiModel(version));
+        if (blob) setPeekAiBlob(blob);
+        else captureOperationalError(new Error('Stored Peek AI model is malformed'), { component: 'api', operation: 'load_peek_ai_model' });
+      }
+      // Only an answer settles it: while the database fails to give one, the switches stay.
+      state.awaitingModel = false;
     } catch (error) {
       captureOperationalError(error, { component: 'api', operation: 'load_peek_ai_model' });
     }
@@ -256,6 +271,7 @@ export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, st
   return () => {
     clearInterval(timer);
     if (storing) clearInterval(storing);
+    state.awaitingModel = false;
     if (note && state.note === note) delete state.note;
     if (store && state.store === store) {
       delete state.store;

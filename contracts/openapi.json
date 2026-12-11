@@ -150851,6 +150851,10 @@
           "accountReminders": {
             "type": "boolean",
             "description": "Whether the invitation to an account holds for a few visits before it can be closed and comes back a month after. An app on a server that leaves it out lets it be closed at once, for good."
+          },
+          "peekAi": {
+            "type": "boolean",
+            "description": "Whether the server offers Peek AI: a model is loaded, or the server has not yet heard from its database whether one is stored. An app on a server that says false hides Peek AI's switches; one that leaves it out, an older server, shows them as before."
           }
         }
       },

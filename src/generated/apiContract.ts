@@ -144633,6 +144633,7 @@ export interface ApiInstanceResponse {
 };
   "parcelFeedback"?: boolean;
   "accountReminders"?: boolean;
+  "peekAi"?: boolean;
 }
 
 export interface ApiInstanceAuth {

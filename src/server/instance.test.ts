@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import contract from '../../contracts/openapi.json';
 import { GET } from '../../app/api/public/instance/route';
 import { INSTANCE_API_VERSION, instanceDescription } from './instance';
+import { keepPeekAiModel } from './peekAi';
 import {
   CompositePushNotificationService,
   FcmPushNotificationService,
@@ -69,6 +70,7 @@ it('tells an app the sign-in the page offers and the apps the server sends alert
     push: { vapidPublicKey: vapid.publicKey, apnsBundleId: 'com.example.parcels', fcmProjectId: 'parcels-example' },
     parcelFeedback: false,
     accountReminders: false,
+    peekAi: false,
   });
   // Without OpenID Connect, and on a server with no sign-in and no alerts.
   expect(instanceDescription({ ...auth, oidc: undefined }, null, env({})).auth?.oidc).toBeNull();
@@ -79,6 +81,7 @@ it('tells an app the sign-in the page offers and the apps the server sends alert
     push: { vapidPublicKey: null, apnsBundleId: null, fcmProjectId: null },
     parcelFeedback: false,
     accountReminders: false,
+    peekAi: false,
   });
 });
 
@@ -86,6 +89,21 @@ it('tells an app whether a parcel asks if it got it right, and whether the invit
   expect(instanceDescription(null, null, env({ PARCEL_FEEDBACK: 'on' }))).toMatchObject({ parcelFeedback: true, accountReminders: false });
   expect(instanceDescription(null, null, env({ ACCOUNT_REMINDERS: 'on' }))).toMatchObject({ parcelFeedback: false, accountReminders: true });
   expect(instanceDescription(null, null, env({ PARCEL_FEEDBACK: 'yes', ACCOUNT_REMINDERS: 'off' }))).toMatchObject({ parcelFeedback: false, accountReminders: false });
+});
+
+it('tells an app whether the server offers Peek AI: only while a model is loaded, or not known yet', async () => {
+  // No model and no database to ask: none.
+  expect(instanceDescription(null, null, env({})).peekAi).toBe(false);
+  vi.useFakeTimers();
+  const latestPeekAiModelVersion = vi.fn(() => new Promise<string | null>(() => undefined));
+  const stop = keepPeekAiModel({ latestPeekAiModelVersion, peekAiModel: vi.fn() }, 1000);
+  // Its database hasn't answered yet: the switches stay through a start.
+  expect(instanceDescription(null, null, env({})).peekAi).toBe(true);
+  latestPeekAiModelVersion.mockImplementation(() => Promise.resolve(null));
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(instanceDescription(null, null, env({})).peekAi).toBe(false);
+  stop();
+  vi.useRealTimers();
 });
 
 it('answers without sign-in, with what the contract lists', async () => {

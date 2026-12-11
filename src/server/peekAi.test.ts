@@ -12,7 +12,7 @@ import { recordPeekAiServed } from './metrics';
 import { shownParcel } from './parcelFeedback';
 import { captureOperationalError } from './observability';
 import {
-  closedDays, keepPeekAiModel, peekAiBlob, peekAiBlobFrom, peekAiCall, peekAiFor, setPeekAiBlob, setPeekAiCallRecord, shortestRange, shownEstimate,
+  closedDays, keepPeekAiModel, peekAiBlob, peekAiBlobFrom, peekAiCall, peekAiFor, peekAiOffered, setPeekAiBlob, setPeekAiCallRecord, shortestRange, shownEstimate,
   type PeekAiBlob,
 } from './peekAi';
 import type { PeekAiTree } from './peekAiModel';
@@ -545,6 +545,37 @@ describe('the stored model', () => {
     source.latestPeekAiModelVersion.mockResolvedValue(null);
     await vi.advanceTimersByTimeAsync(1000);
     expect(peekAiBlob()).toBeNull();
+    stop();
+  });
+
+  it('offers Peek AI while a model is loaded, and until the database first answers, so the switches show through a start', async () => {
+    expect(peekAiOffered()).toBe(false);
+    const stored = blob();
+    const source = { latestPeekAiModelVersion: vi.fn().mockRejectedValue(new Error('down')), peekAiModel: vi.fn().mockResolvedValue(stored) };
+    vi.useFakeTimers();
+    const stop = keepPeekAiModel(source, 1000);
+    expect(peekAiOffered()).toBe(true);
+    await vi.advanceTimersByTimeAsync(0);
+    // No answer yet: the switches stay.
+    expect(peekAiOffered()).toBe(true);
+    source.latestPeekAiModelVersion.mockResolvedValue(stored.version);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(peekAiOffered()).toBe(true);
+    source.latestPeekAiModelVersion.mockResolvedValue(null);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(peekAiOffered()).toBe(false);
+    // A model a self-hoster trains and stores later brings them back within the hour.
+    source.latestPeekAiModelVersion.mockResolvedValue(stored.version);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(peekAiOffered()).toBe(true);
+    stop();
+  });
+
+  it('offers no Peek AI on a server whose database says no model is stored', async () => {
+    vi.useFakeTimers();
+    const stop = keepPeekAiModel({ latestPeekAiModelVersion: vi.fn().mockResolvedValue(null), peekAiModel: vi.fn() }, 1000);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(peekAiOffered()).toBe(false);
     stop();
   });
 

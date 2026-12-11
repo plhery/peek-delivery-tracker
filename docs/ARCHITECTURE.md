@@ -1151,7 +1151,10 @@ number, which no carrier tracks.
   and about how many in words, never the number: `parcels_about`, "thousands of parcels") and how sure. Each estimate ends at
   `ends_at`, a moment on the parcel's clock, and the apps drop it then, even on a screen left
   open and whatever the device's zone. Settings can switch it off: the device keeps the
-  choice, and an account's follows it to its other devices (`show_peek_ai`). Every estimate
+  choice, and an account's follows it to its other devices (`show_peek_ai`). A server with no
+  model, such as a self-hosted one that trained none, shows no Peek AI switch: the page's settings
+  and `/api/public/instance` carry `peekAi` while a model is loaded, and while the server hasn't
+  yet heard from its database at start, and the web and the apps show the switches only then. Every estimate
   served, whether or not an account hides it, is kept once a day for each parcel and call to be
   scored (`peek_ai_estimates`): the server stores them in batches each minute, off the request
   path, and adds each parcel's arrival every hour ([OBSERVABILITY.md](OBSERVABILITY.md)).

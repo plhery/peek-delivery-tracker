@@ -9,6 +9,7 @@ import { documentLanguage, manifestPath } from '../src/lib/locale';
 import { SiteProvider } from '../src/SiteContext';
 import { appStoreRating } from '../src/server/appStoreRating';
 import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';
+import { peekAiOffered } from '../src/server/peekAi';
 import { browserErrorReporting } from '../src/server/browserErrors';
 import { requestLocale, requestPageLanguage } from '../src/server/requestLocale';
 import { requestOrigin } from '../src/server/requestOrigin';
@@ -72,7 +73,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>
       {/* What the server's settings say about the site, such as whether the pages link the guides, which only the server knows. */}
-      <body><SiteProvider site={{ ...site, appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }) }}>{children}</SiteProvider></body>
+      <body><SiteProvider site={{ ...site, appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }), ...(peekAiOffered() ? { peekAi: true } : {}) }}>{children}</SiteProvider></body>
     </html>
   );
 }

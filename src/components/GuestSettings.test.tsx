@@ -5,6 +5,8 @@ import { I18nProvider } from '../i18n';
 import { APPEARANCE_STORAGE_KEY } from '../lib/appearance';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
 import { SHOW_PEEK_AI_STORAGE_KEY } from '../lib/peekAi';
+import { PLAIN_SITE } from '../lib/site';
+import { SiteProvider } from '../SiteContext';
 import { GuestSettings } from './GuestSettings';
 
 afterEach(() => {
@@ -17,7 +19,7 @@ describe('GuestSettings', () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
     const user = userEvent.setup();
-    render(<I18nProvider initialLocale="en"><GuestSettings /></I18nProvider>);
+    render(<SiteProvider site={{ ...PLAIN_SITE, peekAi: true }}><I18nProvider initialLocale="en"><GuestSettings /></I18nProvider></SiteProvider>);
     const trigger = screen.getByRole('button', { name: 'Settings' });
     expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
     await user.click(trigger);
@@ -54,6 +56,15 @@ describe('GuestSettings', () => {
 
     await user.click(within(sheet).getByRole('button', { name: 'Close' }));
     await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('shows no Peek AI switch on a server with no model', async () => {
+    const user = userEvent.setup();
+    render(<I18nProvider initialLocale="en"><GuestSettings /></I18nProvider>);
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    const sheet = screen.getByRole('dialog', { name: 'Settings' });
+    expect(within(sheet).queryByRole('switch', { name: 'Peek AI' })).not.toBeInTheDocument();
+    expect(within(sheet).getAllByRole('switch')).toEqual([within(sheet).getByRole('switch', { name: 'Dot on updated parcels' })]);
   });
 
   it('offers the language on a page whose footer has none, a parcel\'s', async () => {

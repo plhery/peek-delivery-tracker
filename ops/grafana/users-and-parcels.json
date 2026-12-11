@@ -6436,7 +6436,7 @@
     },
     {
       "type": "row",
-      "id": 92,
+      "id": 93,
       "title": "Timelines written in advance",
       "collapsed": false,
       "gridPos": {
@@ -6449,7 +6449,7 @@
     },
     {
       "type": "table",
-      "id": 91,
+      "id": 94,
       "title": "Written in advance: shown and what readers did next, per week",
       "description": "A parcel whose carrier writes its whole timeline in advance (Yusuda, Xinghe Freight, GZYL and others the parcel's answers name), with nothing confirmed past the order's registration: its card's flag or its page says \"Yusuda posts a pre-written timeline, not real scans\", and the page shows the carrier's pre-written steps open. Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and of those sessions, the share that went on, after it showed, to answer Peek's \"is this right?\" question (wrong or right), to the carrier (its help link or its website), told Peek the parcel never came, or archived a parcel. The apps count it from their release after this panel. From Umami's parcel-written-ahead-shown, parcel-feedback-wrong, parcel-feedback-right, parcel-carrier-help, parcel-carrier-link, parcel-feedback-not-received and parcel-archive events.",
       "datasource": {

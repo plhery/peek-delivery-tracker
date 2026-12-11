@@ -115,11 +115,31 @@ const LEADING_TITLES = /^(?:(?:Dipl\.-Ing|DI|MMag|Mag|Dr|Prof|Ing|Hr|Fr|Mr|Mrs|M
 const WEB_ADDRESS = /^(?:www\.)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,24})$/iu;
 
 /**
- * The name at the start of what follows "from": its capitalised words, and the small words between them, or the web
- * address that stands for the shop ("Your shipment from www.example-shop.com is on the way").
+ * A name that ends in "!", up to three words, the first capitalised ("Paket von Example mal! ist unterwegs"): a word
+ * that follows names right after it, in small letters, shows the "!" is the name's, not a sentence's end.
+ */
+const NAME_WITH_BANG = /^((?:[^\s!]+[^\S\n]+){0,2}[^\s!]+!)[^\S\n]+(\p{Ll}+)(?![\p{L}])/u;
+
+/** A name ending in "!" at the start of what follows "from", or nothing (NAME_WITH_BANG). */
+function nameWithBang(rest: string): string {
+  const found = NAME_WITH_BANG.exec(rest);
+  if (!found || !AFTER_NAME.has(found[2]!)) return '';
+  const words = found[1]!.split(/\s+/);
+  const inside = found[1]!.slice(0, -1);
+  return startsName(words[0]!) && !NAME_END.test(inside) && !/[.:]/.test(inside)
+    && !words.slice(1).some((word) => AFTER_NAME.has(word.replace(/!$/, '').toLowerCase())) ? found[1]! : '';
+}
+
+/**
+ * The name at the start of what follows "from": its capitalised words, and the small words between them, a name that
+ * ends in "!" (nameWithBang), or the web address that stands for the shop ("Your shipment from www.example-shop.com is
+ * on the way").
  */
 function nameAtStart(rest: string): string {
-  const all = rest.trim().replace(LEADING_TITLES, '').split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
+  const start = rest.trim().replace(LEADING_TITLES, '');
+  const bang = nameWithBang(start);
+  if (bang) return bang;
+  const all = start.split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
   const site = WEB_ADDRESS.exec(all[0] ?? '')?.[1];
   if (site) return site;
   const capitalised = all.length > 0 && startsName(all[0]!);

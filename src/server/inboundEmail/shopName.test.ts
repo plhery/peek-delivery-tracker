@@ -79,6 +79,16 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Livraison', 'Expéditeur\nExample Shop\nRéférence expéditeur\nExampleref')).toBe('Example Shop');
   });
 
+  it('keeps a name\'s own "!" when a word that follows names comes right after it, and ends a sentence there otherwise', () => {
+    expect(shopNamedIn('Deine Sendung von Komm vorbei! ist unterwegs', '')).toBe('Komm vorbei!');
+    expect(shopNamedIn('Info', 'Heute: Deine Sendung von Examplo! wird zugestellt')).toBe('Examplo!');
+    expect(shopNamedIn('Votre colis de Examplo! est en route', '')).toBe('Examplo!');
+    expect(shopNamedIn('Info', 'Dein Paket von Example kommt heute! Schau nach.')).toBe('Example');
+    expect(shopNamedIn('Info', 'Deine Sendung von Example! Wir sind unterwegs.')).toBe('Example');
+    expect(shopNamedIn('Info', 'Deine Sendung von Example ist da! ist bald bei dir')).toBe('Example');
+    expect(shopNamedIn('Info', 'Deine Sendung von heute! ist unterwegs')).toBe('');
+  });
+
   it('reads the shop right after the parcel the text calls yours, before what it does', () => {
     const post = ['La Poste / Colissimo', 'Colissimo'];
     expect(shopNamedIn('Votre colis arrive !', 'Bonjour,\nVotre colis Example est en chemin.\nIl sera livré demain.', post)).toBe('Example');

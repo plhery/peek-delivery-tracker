@@ -10,7 +10,7 @@ vi.mock('./runtime', () => ({ serviceClient: () => ({ trackingProviderIncidentOp
 let routing: typeof import('./trackingRouting');
 let browser: typeof import('./browserRecognition');
 const time = new Date('2026-09-10T12:00:00Z');
-// Synthetic 20 digits: the cheap phase names nz-post, the browser phase usps (minimum interval 30 min).
+// Synthetic 20 digits looked up from the United States: the browser phase names usps (minimum interval 30 min).
 const NUMBER = '92001901234567890123';
 
 beforeEach(async () => {
@@ -36,7 +36,7 @@ function router() {
     now: () => time,
   });
 }
-const parcel = { id: 'parcel', carrier: 'unknown', tracking_number: NUMBER };
+const parcel = { id: 'parcel', carrier: 'unknown', tracking_number: NUMBER, carrier_data: { lookup_country_hint: 'US' } };
 // Nothing knows the number, so the check is deferred; the state it leaves is what the parcel keeps.
 const leftState = (check: Promise<{ result: object }>) => check.then(value => (value.result as { routing?: unknown }).routing,
   (error: unknown) => { if (error instanceof routing.RoutingDeferred) return error.routing; throw error; });

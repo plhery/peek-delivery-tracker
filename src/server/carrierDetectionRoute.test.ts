@@ -434,7 +434,6 @@ it.each([
   ['1000000000000001', 'tnt'],
   // Correos Express is asked only when the GS1 check digit adds up.
   ['1000000000000007', 'correos-express'],
-  ['98765432109876543211', 'nz-post'],
   ['1000000000000000000001', 'austrian-post'],
 ])('recognizes newly supported %s shapes only through carrier answers', async (number, carrier) => {
   const candidates = recognitionAskedCarriers(number);

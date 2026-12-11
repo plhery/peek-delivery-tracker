@@ -10,7 +10,8 @@ import 'server-only';
  * subject that also says the parcel shipped, arrives today or the order was confirmed ("Shipped – delivered by DPD",
  * "Arriving today – delivered by DPD"). A subject that
  * says less than that is read as on its way: adding a delivered parcel costs less than missing one. A post's notice
- * may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …").
+ * may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …"), and a
+ * carrier may thank the reader for collecting it ("Thanks for collecting your parcel").
  *
  * Those other words are read in the language the subject says "delivered" in, and the pickup networks' names in any: a
  * shop called "Oficina" or "Collection" in a German subject is no pickup point.
@@ -31,7 +32,8 @@ interface Wording {
 
 const WORDINGS: Record<string, Wording> = {
   en: {
-    done: String.raw`delivered|delivery\s+(?:completed|successful)`,
+    // A parcel the reader collected is there too; "has been collected" alone may be a courier's collection from the sender.
+    done: String.raw`delivered|delivery\s+(?:completed|successful)|thanks?\s+(?:you\s+)?for\s+collecting|you(?:['’]ve|\s+have)\s+collected`,
     before: String.raw`will|would|shall|should|could|can|cannot|may|might|must|to|be|being|not|never|yet|soon|almost|\p{L}+n['’]t|expected|estimated|scheduled|get|gets|getting|want|wants|choose|how`,
     after: String.raw`in\s+\d+\p{L}*|within|between|before|by\s+\d+\p{L}*|tomorrow|next|free|fast|quickly|(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day`,
     pickup: String.raw`ready\s+to\s+collect|collection|post\s+office|depot`,

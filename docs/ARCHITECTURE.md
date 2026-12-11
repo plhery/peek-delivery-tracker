@@ -610,8 +610,8 @@ Key server modules:
     needs it.
   - An email whose subject says its parcel was delivered adds no parcel: it comes too late
     for following to help. Only the past counts, in the languages of the Gmail filter
-    (`inboundEmail/delivered.ts`): a delivery to come, one that failed and one to a pickup
-    point are read as on the way. Those words count in the language the subject says
+    (`inboundEmail/delivered.ts`), as does a carrier's thanks for collecting it: a delivery to
+    come, one that failed and one to a pickup point are read as on the way. Those words count in the language the subject says
     delivered in, and a pickup network's name (Packstation, Amazon Hub) in any, so a shop
     whose name is another language's word for a pickup point is just a name. A parcel it
     names that the account follows is named as above, and when a carrier sent the email,

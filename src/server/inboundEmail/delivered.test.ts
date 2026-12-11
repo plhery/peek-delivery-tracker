@@ -12,6 +12,9 @@ const DELIVERED: Record<string, string[]> = {
     'Your Example Shop parcel has been successfully delivered to your mailbox',
     'Fwd: Your shipment was delivered today',
     'Delivery completed: your Example Shop order',
+    'Thanks for collecting your Example parcel',
+    'FW: Thank you for collecting your parcel',
+    "You've collected your parcel from Example Store",
   ],
   de: [
     'Ihre Sendung wurde zugestellt',
@@ -105,6 +108,8 @@ const ON_ITS_WAY: Record<string, string[]> = {
     'Your order is expected to be delivered tomorrow',
     'Undelivered parcel: action required',
     'Your order has shipped – delivered by DPD',
+    'Your parcel has been collected by our courier',
+    'Your parcel is ready for collecting',
     'Order confirmed! Delivered Thursday',
     'Expected delivered today by 9pm',
     'Your parcel gets delivered today',

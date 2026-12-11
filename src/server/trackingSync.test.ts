@@ -4464,7 +4464,7 @@ describe('TrackingSyncService', () => {
       .toEqual([...unread, ...waited.slice(0, 13)]);
   });
 
-  it('queues the run again at once only when it checked every parcel it took and left lookups due', async () => {
+  it('queues the run again at once when it checked every parcel it took and left lookups due, or ran out of its time', async () => {
     vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
     const lookups = (count: number) => Array.from({ length: count }, (_, index) => ({ id: `lookup-${index + 1}`, user_id: null,
       one_off: true, carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: `TEST${index + 1}`,
@@ -4482,12 +4482,16 @@ describe('TrackingSyncService', () => {
       return await service.sync();
     };
     await expect(run(21)).resolves.toMatchObject({ checked: 20, lookups_left: true });
-    // None left, the run out of time, or given way to another check: the next run comes in its window.
-    await expect(run(20)).resolves.not.toHaveProperty('lookups_left');
-    await expect(run(21, { seconds: 20 })).resolves.toMatchObject({ checked: 12 });
+    await expect(run(21)).resolves.not.toHaveProperty('budget_left');
+    // Out of time with parcels it took left: queued again at once for those.
+    await expect(run(21, { seconds: 20 })).resolves.toMatchObject({ checked: 12, budget_left: true });
     await expect(run(21, { seconds: 20 })).resolves.not.toHaveProperty('lookups_left');
+    // None left, or given way to another check: the next run comes in its window, or behind that check.
+    await expect(run(20)).resolves.not.toHaveProperty('lookups_left');
+    await expect(run(20)).resolves.not.toHaveProperty('budget_left');
     await expect(run(21, { ahead: -5 })).resolves.toMatchObject({ checked: 1, gave_way: true });
     await expect(run(21, { ahead: -5 })).resolves.not.toHaveProperty('lookups_left');
+    await expect(run(21, { ahead: -5 })).resolves.not.toHaveProperty('budget_left');
   });
 
   it('asks once for the copies of a number in a run and keeps them on one route', async () => {
@@ -12194,7 +12198,7 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     await expect(checked(parcels, '2026-09-04T23:00:00Z')).resolves.toEqual(['a0', 'b0', 'a1', 'a2', 'a3', 'a4']);
   });
 
-  it('starts no check once a run has taken four minutes, and leaves the rest to the next run', async () => {
+  it('starts no check once a run has taken four minutes, and leaves the rest to the run queued again', async () => {
     let elapsed = 0;
     vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
     const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
@@ -12205,7 +12209,7 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockImplementation(async () => { elapsed += 2 * 60_000; return { status: 'in_transit' }; }) },
       null, () => new Date('2026-09-04T10:00:00Z'));
-    await expect(service.sync()).resolves.toMatchObject({ checked: 2 });
+    await expect(service.sync()).resolves.toMatchObject({ checked: 2, budget_left: true });
     expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['a', 'b']);
     expect(logged).toHaveBeenCalledWith('scheduled_sync_budget_reached', { checked: 2, left: 1 });
   });

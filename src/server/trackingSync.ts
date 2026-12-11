@@ -1284,6 +1284,8 @@ export interface SyncSummary extends JsonObject {
   gave_way?: true;
   /** A scheduled run checked every parcel it took and left lookups due beyond its share: it is queued again at once. */
   lookups_left?: true;
+  /** A scheduled run reached its 4 minutes with parcels it took left to check: it is queued again at once. */
+  budget_left?: true;
   /** The out-for-delivery checks a scheduled run started while a check queued ahead of it waited. */
   last_mile_first?: number;
   /**
@@ -2183,6 +2185,8 @@ export class TrackingSyncService {
       const running = new Set<Promise<void>>();
       // Whether the run starts no more checks, and why: shutdown, or a check that failed.
       let stopped = false;
+      // Whether the run reached its 4 minutes with parcels left to start.
+      let outOfTime = false;
       let shutdown = false;
       let failed: { error: unknown } | null = null;
       // The steps after a check, its merges and its news, one check's at a time.
@@ -2259,7 +2263,7 @@ export class TrackingSyncService {
           }
           if (performance.now() - started >= SCHEDULED_RUN_BUDGET_MS) {
             logOperationalEvent('scheduled_sync_budget_reached', { checked: summary.checked, left: waiting.length });
-            stopped = true;
+            stopped = outOfTime = true;
             break;
           }
           // An account's or a lookup's check queued meanwhile, such as a refresh, a new lookup or a link opened,
@@ -2297,10 +2301,12 @@ export class TrackingSyncService {
       }
       if (failed) throw (failed as { error: unknown }).error;
       if (shutdown) throw context.stopping!.reason;
-      // The worker would otherwise wait for the next window with lookups due: the run that checked
-      // every parcel it took is queued again at once (background.ts). It checked one at least, so
-      // the next run finds that one done and none goes round for ever.
+      // The worker would otherwise wait for the next window with parcels due: the run that checked
+      // every parcel it took and left lookups due, or ran out of its time with parcels it took left, is
+      // queued again at once (background.ts). It checked one at least, so the next run finds that one
+      // done and none goes round for ever.
       if (!stopped && oneOff.more && summary.checked > 0) summary.lookups_left = true;
+      if (outOfTime && summary.checked > 0) summary.budget_left = true;
       await this.linkConfirmedParcels();
       // A reader's check that stored an account parcel it has not merged yet sends the news once merged.
       if (unmerged.size === 0) await this.dispatchNotifications(summary, context.signal);

@@ -611,9 +611,9 @@ while another check, the run's or a reader's, has stored its parcel and not merg
 its parcels out for delivery today or expected today, as its own pacing may refuse the run's later
 lookups (Poste Italiane's searches an hour); every other parcel keeps its place. Lookups nobody follows are listed without their stored scans, which their cadence doesn't
 read: the run reads those of the ones it takes. A run starts no check after 4 minutes and ends once those under way
-end; the next run takes the parcels it left, which are still due.
-A run that checked every parcel it took and left more lookups due than its twenty (below) is queued again at once rather
-than in the next window, and does its upkeep at most once in 2 minutes. A fix written by hand on production waits for a
+end; it is queued again at once for the parcels it left, which are still due.
+So is a run that checked every parcel it took and left more lookups due than its twenty (below), rather
+than in the next window. A run queued again at once does its upkeep at most once in 2 minutes. A fix written by hand on production waits for a
 gap between runs: `private.hold_scheduled_runs('<the fix's name>')`, called every few seconds on its own, keeps the next
 scheduled run from being claimed until 60 seconds after its last call, 5 minutes after its first at most, and answers true
 once no run is under way; `private.release_scheduled_runs('<the fix's name>')` lets the runs go on at once. Other jobs

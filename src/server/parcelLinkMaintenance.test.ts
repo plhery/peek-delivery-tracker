@@ -236,11 +236,11 @@ it('does the upkeep on a scheduled run that gave way once the last is 10 minutes
   expect(usage).toHaveBeenCalledTimes(2);
 });
 
-it('queues a scheduled run that left lookups due again at once, and does the upkeep once in 2 minutes', async () => {
+it.each(['lookups_left', 'budget_left'] as const)('queues a scheduled run that says %s again at once, and does the upkeep once in 2 minutes', async (left) => {
   const { client, finish, sync, usage, worker } = scheduledRun();
   vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
   vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
-  sync.mockResolvedValue({ ...emptySyncSummary(), checked: 20, lookups_left: true });
+  sync.mockResolvedValue({ ...emptySyncSummary(), checked: 20, [left]: true });
   const claim = vi.mocked(client.claimSyncJob).mockReset()
     .mockResolvedValueOnce({ id: 'job', kind: 'scheduled' }).mockResolvedValueOnce({ id: 'again', kind: 'scheduled' })
     .mockResolvedValue(null);

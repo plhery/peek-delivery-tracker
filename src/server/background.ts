@@ -375,11 +375,11 @@ export class SyncJobWorker {
         summary = await this.service.sync({ ...context, trigger: 'scheduled' });
         signal.throwIfAborted();
         // A run that gave way to an account's or a lookup's check leaves this to the runs behind it, unless
-        // the last upkeep is GAVE_WAY_UPKEEP_MINUTES old. One queued again at once for the lookups it left
-        // does it at most once in a window of the runs every 2 minutes: the upkeep keeps their pace.
+        // the last upkeep is GAVE_WAY_UPKEEP_MINUTES old. One queued again at once for the lookups or the
+        // parcels it left does it at most once in a window of the runs every 2 minutes: the upkeep keeps their pace.
         const sinceUpkeep = Date.now() - this.#upkeptAt;
         if (summary.gave_way ? sinceUpkeep >= GAVE_WAY_UPKEEP_MINUTES * 60_000
-          : !summary.lookups_left || sinceUpkeep >= RUN_MINUTES * 60_000) {
+          : !(summary.lookups_left || summary.budget_left) || sinceUpkeep >= RUN_MINUTES * 60_000) {
           archived = await this.scheduledUpkeep(jobId, kind, signal);
           this.#upkeptAt = Date.now();
           this.state.lastAutoArchived = archived;
@@ -396,7 +396,7 @@ export class SyncJobWorker {
       this.state.lastSummary = result;
       this.state.lastError = null;
       logOperationalEvent('sync_job_completed', { job_id: jobId, kind, ...this.lane === 'readers' ? { lane: this.lane } : {}, ...result });
-      if (summary.gave_way || summary.lookups_left) await this.queueScheduledRunAgain();
+      if (summary.gave_way || summary.lookups_left || summary.budget_left) await this.queueScheduledRunAgain();
     } catch (error) {
       if (error instanceof WorkerShutdown || signal.reason instanceof WorkerShutdown) {
         // The replacement resumes the same persisted Sentry check-in. Shutdown
@@ -602,8 +602,8 @@ export class SyncJobWorker {
 
   /**
    * Queues a scheduled run that gave way again, behind the checks it gave way to and ahead of
-   * a release's re-checks, or one that left lookups due. Should that fail, the next window's run
-   * takes the parcels it left.
+   * a release's re-checks, or one that left lookups due or ran out of its time. Should that fail,
+   * the next window's run takes the parcels it left.
    */
   private async queueScheduledRunAgain(): Promise<void> {
     try {

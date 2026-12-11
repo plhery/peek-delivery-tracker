@@ -65,6 +65,7 @@ import com.plhery.peekdeliverytracker.core.api.AssistantConnection
 import com.plhery.peekdeliverytracker.core.assistants
 import com.plhery.peekdeliverytracker.core.assistantsGuideUrl
 import com.plhery.peekdeliverytracker.core.detail
+import com.plhery.peekdeliverytracker.core.selfHostedNote
 import com.plhery.peekdeliverytracker.platform.SitePage
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -189,15 +190,26 @@ private fun AddressGroup(state: AccountHost, address: String) {
 /**
  * "assistants.setup": each assistant's name with the one thing to do under it, its steps folded beneath, one open at a
  * time, then a note for any other assistant. A page in an assistant's directory that Peek counts is counted ([onAction])
- * as shown as its steps open, and as followed.
+ * as shown as its steps open, and as followed. A self-hosted server says so under the title, linking the guide to
+ * running one, and gives each assistant its own steps (`AssistantSetups.forServer`).
  */
 @Composable
 private fun Setups(address: String, onAction: (String) -> Unit) {
-    val setups = remember { AssistantSetups.bundled }
+    val localizer = LocalLocalizer.current
+    val language = LocalLanguage.current
+    val bundled = remember { AssistantSetups.bundled }
+    val setups = remember(bundled, address) { bundled.forServer(address) }
+    val selfHosted = remember(bundled, address) { bundled.selfHosted(address) }
+    val note = remember(localizer, language) { selfHostedNote(localizer) }
     // The assistant whose steps are open.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        SettingsGroup(localized("assistants.setup")) {
+        SettingsGroup(
+            localized("assistants.setup"),
+            note = if (!selfHosted) null else {
+                { SetupText(note, address, Modifier.padding(start = 2.dp).testTag(ASSISTANTS_SERVER), secondary = true) }
+            },
+        ) {
             setups.forEachIndexed { index, setup ->
                 if (index > 0) SettingsDivider()
                 SetupRow(setup, address, open == setup.name, onAction) { open = if (open == setup.name) null else setup.name }
@@ -450,6 +462,7 @@ internal const val ASSISTANTS_ADDRESS = "$ASSISTANTS_TAG.address"
 internal const val ASSISTANTS_COPY = "$ASSISTANTS_TAG.copy"
 internal const val ASSISTANTS_SETUP = "$ASSISTANTS_TAG.setup"
 internal const val ASSISTANTS_STEPS = "$ASSISTANTS_TAG.steps"
+internal const val ASSISTANTS_SERVER = "$ASSISTANTS_TAG.server"
 internal const val ASSISTANTS_NONE = "$ASSISTANTS_TAG.none"
 internal const val ASSISTANTS_DISCONNECT = "$ASSISTANTS_TAG.disconnect"
 internal const val ASSISTANTS_NOTIFY = "$ASSISTANTS_TAG.notify"

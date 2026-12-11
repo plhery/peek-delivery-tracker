@@ -272,6 +272,25 @@ class SettingsScreenshotTest {
     }
 
     /**
+     * The Assistants page of a self-hosted server: the note on it under the title, each assistant's one thing to do
+     * there, then Claude's steps to a custom connector and Home Assistant's, which start in configuration.yaml.
+     */
+    @Test
+    fun assistantsOnASelfHostedServer() {
+        show { assistantsClient.offer = AssistantsFixtures.offer(address = AssistantsFixtures.SELF_HOSTED) }
+        tap(SETTINGS_ASSISTANTS)
+        compose.onNodeWithTag("$ASSISTANTS_SETUP.Home Assistant").performScrollTo()
+        settle()
+        compose.screenshot("settings_assistants_selfhosted_light")
+        tap("$ASSISTANTS_SETUP.Claude")
+        compose.screenshot("settings_assistants_selfhosted_claude_light")
+        tap("$ASSISTANTS_SETUP.Home Assistant")
+        compose.onNodeWithTag("$ASSISTANTS_STEPS.Home Assistant").performScrollTo()
+        settle()
+        compose.screenshot("settings_assistants_selfhosted_homeassistant_light")
+    }
+
+    /**
      * The same in dark, then the foot: the two assistants connected with OAuth, each with Disconnect, and the switch for
      * the notification of each parcel they add.
      */

@@ -375,7 +375,7 @@ class TalkBackScreensTest {
                     "tracking numbers you give it.",
                 "How it works [button]",
                 "PEEK’S ADDRESS FOR ASSISTANTS [heading]",
-                "https://example.com/mcp",
+                "https://peektracker.com/mcp",
                 "Copy address [button]",
                 "ADD PEEK TO YOUR ASSISTANT [heading]",
                 "Claude, Add Peek Parcel Tracker from Claude’s connector directory. [button, selected]",
@@ -390,6 +390,37 @@ class TalkBackScreensTest {
                     "app (not in the phone apps; the Free plan allows one custom connector): open Customize › Connectors, select + Add, " +
                     "then Add custom connector. Name it Peek, paste the address above and select Continue. Keep the sign-in settings " +
                     "Claude finds: select Continue, then Add.",
+            ),
+        )
+    }
+
+    /** The same page on a self-hosted server: the note on it under the title, then each assistant's one thing to do there. */
+    @Test
+    fun theAssistantsPageOfASelfHostedServer() {
+        show(READER) { assistantsClient.offer = AssistantsFixtures.offer(address = AssistantsFixtures.SELF_HOSTED) }
+        compose.onNodeWithTag(ACCOUNT_BUTTON).performClick()
+        settle()
+        compose.onNodeWithTag(SETTINGS_ASSISTANTS).performScrollTo().performClick()
+        settle()
+        assertSpoken(
+            "the assistants page of a self-hosted server",
+            listOf(
+                "Drag handle",
+                "Settings [button]",
+                "Assistants [heading]",
+                "BETA",
+                "Connect Claude, ChatGPT, Gemini or another assistant to Peek: it can then tell you where your parcels are and add the " +
+                    "tracking numbers you give it.",
+                "How it works [button]",
+                "PEEK’S ADDRESS FOR ASSISTANTS [heading]",
+                "https://peek.example.com/mcp",
+                "Copy address [button]",
+                "ADD PEEK TO YOUR ASSISTANT [heading]",
+                "This is a self-hosted server: the steps below connect assistants to its own address, as the self-hosting guide explains.",
+                "Claude, Add the address above as a custom connector on claude.ai or in the Claude desktop app. [button]",
+                "ChatGPT, Peek’s ChatGPT plugin only connects to peektracker.com, so it isn’t available on a self-hosted server. [button]",
+                "Gemini, On gemini.google.com, add the address above as a custom app. [button]",
+                "OpenClaw, From a terminal, add the address above with openclaw mcp set, then sign in with openclaw mcp login. [button]",
             ),
         )
     }

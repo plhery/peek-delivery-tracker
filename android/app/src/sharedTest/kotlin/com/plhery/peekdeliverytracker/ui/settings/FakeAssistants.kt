@@ -43,9 +43,13 @@ class FakeAssistantsClient : AssistantsClient {
     }
 }
 
-/** Synthetic assistants and Peek's address for them, at the tests' fixed moment (2026-10-29 10:11 UTC). */
+/**
+ * Synthetic assistants and Peek's address for them, peektracker.com's, which Peek's listings connect to, or a
+ * self-hosted server's, at the tests' fixed moment (2026-10-29 10:11 UTC).
+ */
 object AssistantsFixtures {
-    const val ADDRESS = "https://example.com/mcp"
+    const val ADDRESS = "https://peektracker.com/mcp"
+    const val SELF_HOSTED = "https://peek.example.com/mcp"
 
     /** Connected with OAuth, used an hour ago: it sees and adds parcels. */
     val claude = AssistantConnection(
@@ -66,6 +70,6 @@ object AssistantsFixtures {
         scopes = listOf(AssistantScope.ParcelsRead), createdAt = "2026-10-01T08:00:00.000Z",
     )
 
-    fun offer(connections: List<AssistantConnection> = listOf(claude, chatGpt, token), notifyAdded: Boolean = true) =
-        AssistantsResponse(connections = connections, mcpUrl = ADDRESS, notifyAdded = notifyAdded)
+    fun offer(connections: List<AssistantConnection> = listOf(claude, chatGpt, token), notifyAdded: Boolean = true, address: String = ADDRESS) =
+        AssistantsResponse(connections = connections, mcpUrl = address, notifyAdded = notifyAdded)
 }

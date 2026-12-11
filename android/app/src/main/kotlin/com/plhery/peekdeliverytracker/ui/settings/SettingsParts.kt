@@ -88,13 +88,15 @@ internal val settingsGreen = Brand.color(light = "#688363", dark = "#97B084")
 
 /**
  * `SettingsGroup`: its [title], if any, in caption 2 medium, upper case, tracked 1, in the opaque secondary grey, 2 in,
- * with a [badge] beside it (caption 2 bold, upper case, tracked 0.4, ochre on its surface), read by TalkBack as one; 9
- * under it, the rows raised with 16-point corners and a hairline of the sheet's line at a quarter.
+ * with a [badge] beside it (caption 2 bold, upper case, tracked 0.4, ochre on its surface), read by TalkBack as one;
+ * then a [note] on the whole group, if any; 9 under each, the rows raised with 16-point corners and a hairline of the
+ * sheet's line at a quarter.
  */
 @Composable
 internal fun SettingsGroup(
     title: String? = null,
     badge: String? = null,
+    note: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = PeekTheme.colors
@@ -114,6 +116,7 @@ internal fun SettingsGroup(
                 if (badge != null) SettingsBadge(badge)
             }
         }
+        note?.invoke()
         val shape = ContinuousRoundedShape(16.dp)
         Column(
             Modifier

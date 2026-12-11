@@ -43,17 +43,24 @@ class AssistantsTests {
 
     private fun serving(response: HttpResponse) = RecordingTransport { response }
 
-    private fun setup(name: String) = AssistantSetups.bundled.first { it.name == name }
+    private fun setup(name: String) = AssistantSetups.bundled.setups.first { it.name == name }
 
     // The setups
 
+    /** The self-hosted note, as a setup's `lead` so the languages' test reads it. */
+    private fun selfHostedSetup(): AssistantSetup {
+        val note = selfHostedNote(Localizer(AppLanguage.En))
+        return AssistantSetup("Self-hosted", note, emptyList(), lead = note)
+    }
+
     @Test
     fun everySetupReadsInEveryLanguageWithItsNamesFilledIn() {
-        val setups = AssistantSetups.bundled
+        val setups = AssistantSetups.bundled.setups
         assertEquals(listOf("Claude", "ChatGPT", "Gemini", "OpenClaw", "Home Assistant"), setups.map { it.name })
         for (language in AppLanguage.entries) {
             val localizer = Localizer(language)
-            for (setup in setups) {
+            // Each setup as peektracker.com and a self-hosted server give it, and the note the latter opens with.
+            for (setup in setups + setups.mapNotNull { it.elsewhere } + selfHostedSetup()) {
                 assertNotNull(setup.name, setup.lead)
                 val lines = listOfNotNull(setup.lead, setup.who) + setup.stepsWithSignIn(localizer) + listOfNotNull(setup.fallback)
                 for (line in lines) {
@@ -135,7 +142,7 @@ class AssistantsTests {
     fun aLineOrALabelOfAKindThisVersionDoesntKnowDropsOut() {
         val setups = AssistantSetups.read(
             """
-            {"setups":[
+            {"directoryServer":42,"setups":[
               {"name":"Synthetic","who":["assistants.setup.gemini.who"],"steps":[
                 ["assistants.setup.claude.open",{"listing":{"text":"Listing","href":"javascript:alert(1)"},"connectors":{"image":"menu.png"},"plus":"+"}],
                 {"key":"assistants.setup.claude.add"},
@@ -148,7 +155,10 @@ class AssistantsTests {
             ],"future":{}}
             """.trimIndent(),
         )
-        val setup = setups.single()
+        // Without the listings' address, no server is taken for a self-hosted one.
+        assertNull(setups.directoryServer)
+        assertFalse(setups.selfHosted(address))
+        val setup = setups.setups.single()
         assertEquals("Synthetic", setup.name)
         assertNull(setup.fallback)
         assertNull(setup.lead)
@@ -157,8 +167,84 @@ class AssistantsTests {
         assertEquals(mapOf("plus" to SetupLabel.Name("+")), setup.steps[0].labels)
         val text = setup.steps[0].text(Localizer(AppLanguage.En), address)
         assertTrue(text, text.contains("{{listing}}") && text.contains("{{connectors}}") && !text.contains("{{plus}}"))
-        assertEquals(emptyList<AssistantSetup>(), AssistantSetups.read("[]"))
-        assertEquals(emptyList<AssistantSetup>(), AssistantSetups.read("""{"setups":{}}"""))
+        assertEquals(emptyList<AssistantSetup>(), AssistantSetups.read("[]").setups)
+        assertEquals(emptyList<AssistantSetup>(), AssistantSetups.read("""{"setups":{}}""").setups)
+    }
+
+    @Test
+    fun onPeektrackerComEachSetupIsTheListingsOneAndOnAnotherServerItsOwn() {
+        val setups = AssistantSetups.bundled
+        val directory = "https://peektracker.com/mcp"
+        assertEquals(directory, setups.directoryServer)
+        assertFalse(setups.selfHosted(directory))
+        assertEquals(setups.setups, setups.forServer(directory))
+
+        assertTrue(setups.selfHosted(address))
+        val elsewhere = setups.forServer(address)
+        assertEquals(listOf("Claude", "ChatGPT", "Gemini", "OpenClaw", "Home Assistant"), elsewhere.map { it.name })
+        // Gemini and OpenClaw connect to the address they are given wherever it is.
+        assertEquals(setups.setups.filter { it.name == "Gemini" || it.name == "OpenClaw" }, elsewhere.filter { it.name == "Gemini" || it.name == "OpenClaw" })
+        val localizer = Localizer(AppLanguage.En)
+        fun named(name: String) = elsewhere.first { it.name == name }
+        assertEquals(
+            listOf("assistants.setup.claude.server.open", "assistants.setup.claude.server.add", "assistants.setup.signIn", "assistants.setup.claude.use"),
+            named("Claude").stepsWithSignIn(localizer).map { it.key },
+        )
+        assertEquals(
+            "Add the address above as a custom connector on claude.ai or in the Claude desktop app.",
+            named("Claude").lead?.text(localizer, address),
+        )
+        // ChatGPT's plugin only connects to peektracker.com: no steps, and so no signing in.
+        assertEquals("assistants.setup.chatgpt.server.lead", named("ChatGPT").lead?.key)
+        assertEquals(emptyList<SetupLine>(), named("ChatGPT").stepsWithSignIn(localizer))
+        assertNull(named("ChatGPT").fallback)
+        assertEquals(emptyList<String>(), elsewhere.flatMap { it.listingEvents }.filter { it == "chatgpt-listing" })
+        // Home Assistant's integration is first told the server's own address, without "/mcp".
+        val homeAssistant = named("Home Assistant").stepsWithSignIn(localizer)
+        assertEquals(
+            listOf("assistants.setup.homeAssistant.server.config", "assistants.setup.homeAssistant.open", "assistants.setup.signIn", "assistants.setup.homeAssistant.use"),
+            homeAssistant.map { it.key },
+        )
+        assertEquals(
+            listOf(SetupPiece.Command("peek: {url: \"https://peek.example.test\"}"), SetupPiece.Name("configuration.yaml")),
+            homeAssistant[0].pieces(localizer, address).filter { it !is SetupPiece.Plain },
+        )
+    }
+
+    @Test
+    fun aSelfHostedServerSaysSoAndLinksTheGuideToRunningOne() {
+        val note = selfHostedNote(Localizer(AppLanguage.En))
+        assertEquals(
+            "This is a self-hosted server: the steps below connect assistants to its own address, as the self-hosting guide explains.",
+            note.text(Localizer(AppLanguage.En), address),
+        )
+        assertEquals(
+            listOf(SetupPiece.Link("self-hosting guide", "https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md")),
+            note.pieces(Localizer(AppLanguage.En), address).filterIsInstance<SetupPiece.Link>(),
+        )
+        val french = Localizer(AppLanguage.Fr)
+        val text = selfHostedNote(french).text(french, address)
+        assertTrue(text, text.startsWith("Ce serveur est auto-hébergé") && text.contains(french.text("assistants.server.guide")))
+    }
+
+    @Test
+    fun aSetupsElsewhereIsReadAsLenientlyAsTheSetupAndKeepsItsName() {
+        val setups = AssistantSetups.read(
+            """
+            {"directoryServer":"https://directory.example/mcp","setups":[
+              {"name":"Listed","lead":["assistants.setup.claude.lead"],"who":["assistants.setup.claude.who"],"steps":[["assistants.setup.claude.add"]],
+               "elsewhere":{"lead":["assistants.setup.chatgpt.server.lead"],"who":["assistants.setup.chatgpt.server.who"],"steps":[]}},
+              {"name":"Unreadable","who":["assistants.setup.gemini.who"],"steps":[],"elsewhere":{"steps":[["assistants.setup.gemini.use"]]}},
+              {"name":"Anywhere","who":["assistants.setup.gemini.who"],"steps":[["assistants.setup.gemini.use"]]}
+            ]}
+            """.trimIndent(),
+        )
+        val listed = setups.setups[0]
+        assertEquals(AssistantSetup("Listed", SetupLine("assistants.setup.chatgpt.server.who"), emptyList(), lead = SetupLine("assistants.setup.chatgpt.server.lead")), listed.elsewhere)
+        // An elsewhere without a `who` line drops out: the setup stands as it is.
+        assertNull(setups.setups[1].elsewhere)
+        assertEquals(setups.setups, setups.forServer("https://directory.example/mcp"))
+        assertEquals(listOf(listed.elsewhere, setups.setups[1], setups.setups[2]), setups.forServer("https://other.example/mcp"))
     }
 
     // The client

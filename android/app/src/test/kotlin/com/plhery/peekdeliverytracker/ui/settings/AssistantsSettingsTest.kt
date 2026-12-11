@@ -33,6 +33,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
 import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures.ADDRESS
+import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures.SELF_HOSTED
 import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures.chatGpt
 import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures.claude
 import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures.offer
@@ -160,6 +161,8 @@ class AssistantsSettingsTest {
         tap(SETTINGS_ASSISTANTS)
         assertTrue(shows(text("assistants.intro")))
         assertEquals(ADDRESS, words(ASSISTANTS_ADDRESS))
+        // peektracker.com is no self-hosted server.
+        assertFalse(exists(ASSISTANTS_SERVER))
         assertFalse(exists("$ASSISTANTS_STEPS.Claude"))
 
         tap("$ASSISTANTS_SETUP.Claude")
@@ -191,6 +194,45 @@ class AssistantsSettingsTest {
         settle()
         assertEquals(listOf("https://chatgpt.com/plugins/plugin_asdk_app_6b019aded04c81918fcf7fbdc5965c31"), opened)
         assertEquals(listOf("chatgpt-listing-shown", "chatgpt-listing-open"), listing())
+    }
+
+    /**
+     * A self-hosted server says so, linking the guide to running one, and gives each assistant steps to its own
+     * address: Claude's custom connector, no ChatGPT plugin, and Home Assistant's integration told the server's address.
+     */
+    @Test
+    fun aSelfHostedServerSaysSoAndGivesEachAssistantItsOwnSteps() {
+        show { assistantsClient.offer = offer(address = SELF_HOSTED) }
+        tap(SETTINGS_ASSISTANTS)
+        assertEquals(SELF_HOSTED, words(ASSISTANTS_ADDRESS))
+        assertTrue(exists(ASSISTANTS_SERVER))
+        compose.onNode(hasText("This is a self-hosted server", substring = true) and hasAnyAncestor(hasTestTag(ASSISTANTS_SERVER)))
+            .performScrollTo().performFirstLinkClick()
+        settle()
+        assertEquals(listOf("https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md"), opened)
+        // The note sits under the group's title, over its rows.
+        val note = node(ASSISTANTS_SERVER).fetchSemanticsNode().boundsInRoot
+        assertTrue(note.bottom <= node("$ASSISTANTS_SETUP.Claude").fetchSemanticsNode().boundsInRoot.top)
+
+        assertTrue(shows("Add the address above as a custom connector on claude.ai or in the Claude desktop app."))
+        tap("$ASSISTANTS_SETUP.Claude")
+        assertTrue(shows("Open Customize › Connectors, select + Add, then Add custom connector."))
+        assertFalse(shows("Select Connect."))
+        assertTrue(shows("Sign in to Peek when it asks, then select Allow."))
+
+        tap("$ASSISTANTS_SETUP.ChatGPT")
+        assertTrue(exists("$ASSISTANTS_STEPS.ChatGPT"))
+        assertTrue(shows(text("assistants.setup.chatgpt.server.who")))
+        assertFalse(shows("Sign in to Peek when it asks, then select Allow."))
+        assertEquals(emptyList<String>(), source.actions.filter { it.startsWith("chatgpt-listing") })
+
+        tap("$ASSISTANTS_SETUP.Home Assistant")
+        assertTrue(
+            shows(
+                "First add peek: {url: \"https://peek.example.com\"} to configuration.yaml and restart Home Assistant, so the " +
+                    "integration connects to this server.",
+            ),
+        )
     }
 
     @Test

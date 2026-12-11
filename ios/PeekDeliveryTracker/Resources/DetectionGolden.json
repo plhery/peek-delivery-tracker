@@ -6422,6 +6422,7 @@
     "candidates": [
       "dpd-de",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-pt",
@@ -6433,7 +6434,8 @@
     "asked": [
       "dpd-de",
       "dpd",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -7730,6 +7732,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -11169,6 +11172,7 @@
     "confidence": "low",
     "candidates": [
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -11178,7 +11182,8 @@
     "asked": [
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13330,6 +13335,7 @@
     "confidence": "low",
     "candidates": [
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13339,7 +13345,8 @@
     "asked": [
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13397,6 +13404,7 @@
     "candidates": [
       "dpd-pt",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13409,7 +13417,8 @@
       "dpd-pt",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13419,6 +13428,7 @@
     "candidates": [
       "dpd-pt",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13431,7 +13441,8 @@
       "dpd-pt",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13441,6 +13452,7 @@
     "candidates": [
       "dpd-pt",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13453,7 +13465,8 @@
       "dpd-pt",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13473,6 +13486,7 @@
     "candidates": [
       "dpd-pt",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13485,7 +13499,8 @@
       "dpd-pt",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13495,6 +13510,7 @@
     "candidates": [
       "dpd-pt",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13507,7 +13523,8 @@
       "dpd-pt",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -13553,6 +13570,7 @@
     "candidates": [
       "dpd-pt",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -13565,7 +13583,8 @@
       "dpd-pt",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -22571,6 +22590,7 @@
     "candidates": [
       "dpd-pl",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -22584,7 +22604,8 @@
       "dpd-pl",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -23033,6 +23054,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -24114,6 +24136,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -24917,6 +24940,7 @@
     "candidates": [
       "dpd-uk",
       "dpd",
+      "dpd-fr",
       "chronopost",
       "dpd-at",
       "dpd-de",
@@ -24929,7 +24953,8 @@
       "dpd-uk",
       "dpd",
       "dpd-de",
-      "chronopost"
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -25823,6 +25848,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -28607,6 +28633,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -29697,6 +29724,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -29708,6 +29736,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -29895,6 +29924,26 @@
       "dpd-nl",
       "dpd-de",
       "chronopost"
+    ]
+  },
+  {
+    "input": "19999999999999Y",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "chronopost",
+      "dpd-at",
+      "dpd-de",
+      "dpd-pt",
+      "dpd-uk"
+    ],
+    "asked": [
+      "dpd",
+      "dpd-de",
+      "chronopost",
+      "dpd-fr"
     ]
   },
   {
@@ -31183,6 +31232,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -32259,6 +32309,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -35627,6 +35678,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -38363,6 +38415,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -39480,6 +39533,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -39844,11 +39898,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
+      "correos-express",
       "tnt",
       "xcargo"
     ],
     "asked": [
       "tnt",
+      "correos-express",
       "dhl-ecommerce",
       "xcargo"
     ]
@@ -39973,6 +40029,23 @@
       "mondial-relay",
       "colisweb",
       "heppner"
+    ]
+  },
+  {
+    "input": "2612999999999990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "correos-express",
+      "tnt",
+      "xcargo"
+    ],
+    "asked": [
+      "tnt",
+      "correos-express",
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -41036,6 +41109,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -43477,6 +43551,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -52744,6 +52819,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -52875,6 +52951,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -54522,6 +54599,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -56045,6 +56123,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -57216,6 +57295,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -58765,6 +58845,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -61767,6 +61848,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -62055,6 +62137,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -63189,6 +63272,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -63266,6 +63350,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -63314,6 +63399,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -64181,6 +64267,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -64192,6 +64279,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -64614,6 +64702,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -66555,6 +66644,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -68897,6 +68987,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -69941,6 +70032,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -70651,6 +70743,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -73206,6 +73299,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -74151,6 +74245,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -77657,6 +77752,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -79498,6 +79594,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -80628,6 +80725,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -80994,6 +81092,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -84743,6 +84842,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -89818,6 +89918,7 @@
       "mondial-relay",
       "colisweb",
       "heppner",
+      "azul-cargo",
       "tforce-freight"
     ]
   },
@@ -90310,6 +90411,18 @@
       "mondial-relay",
       "colisweb",
       "heppner"
+    ]
+  },
+  {
+    "input": "99999992",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner",
+      "azul-cargo",
+      "tforce-freight"
     ]
   },
   {
@@ -98656,6 +98769,9 @@
     "confidence": "low",
     "candidates": [
       "intelcom"
+    ],
+    "asked": [
+      "intelcom"
     ]
   },
   {
@@ -98663,6 +98779,9 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "intelcom"
+    ],
+    "asked": [
       "intelcom"
     ]
   },
@@ -101610,7 +101729,8 @@
     ],
     "asked": [
       "bh-posta",
-      "chronopost"
+      "chronopost",
+      "poste-srpske"
     ]
   },
   {
@@ -107284,9 +107404,14 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "dhlink",
       "hgd"
     ],
+    "preferred": [
+      "dhlink"
+    ],
     "asked": [
+      "dhlink",
       "hgd"
     ]
   },
@@ -107295,9 +107420,14 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "dhlink",
       "hgd"
     ],
+    "preferred": [
+      "dhlink"
+    ],
     "asked": [
+      "dhlink",
       "hgd"
     ]
   },
@@ -109929,6 +110059,14 @@
     "confidence": "high",
     "candidates": [
       "jetspeed"
+    ]
+  },
+  {
+    "input": "JSEA9999999980YQ",
+    "carrier": "js-express",
+    "confidence": "high",
+    "candidates": [
+      "js-express"
     ]
   },
   {
@@ -121499,6 +121637,14 @@
     ]
   },
   {
+    "input": "RG945537301HR",
+    "carrier": "hrvatska-posta",
+    "confidence": "high",
+    "candidates": [
+      "hrvatska-posta"
+    ]
+  },
+  {
     "input": "RG961086013CN",
     "carrier": "china-post",
     "confidence": "high",
@@ -122683,7 +122829,8 @@
     ],
     "asked": [
       "bh-posta",
-      "chronopost"
+      "chronopost",
+      "poste-srpske"
     ]
   },
   {
@@ -123101,7 +123248,8 @@
     ],
     "asked": [
       "bh-posta",
-      "chronopost"
+      "chronopost",
+      "poste-srpske"
     ]
   },
   {
@@ -125760,6 +125908,14 @@
     "confidence": "high",
     "candidates": [
       "speedx"
+    ]
+  },
+  {
+    "input": "SPXLM99999998",
+    "carrier": "spx-br",
+    "confidence": "high",
+    "candidates": [
+      "spx-br"
     ]
   },
   {

@@ -1282,7 +1282,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "dpd-fr",
       "recognitionRank": 693,
-      "recognitionPattern": "^[01]\\d{13}$",
+      "recognitionPattern": "^[01]\\d{13}[A-Z]?$",
       "browserRecognitionRank": 700,
       "browserRecognitionPattern": "^(?:10\\d{12}|250\\d{13})$"
     },
@@ -1325,6 +1325,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^(?:[01]\\d{11,14}|250\\d{9,11})$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^[01]\\d{13}[A-Z]$",
+        "confidence": "low",
+        "checksum": "dpd"
       }
     ],
     "aliases": [
@@ -3010,6 +3015,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^\\d{16}$",
         "confidence": "low",
         "checksum": "gs1"
+      },
+      {
+        "pattern": "^2[67](?:0[1-9]|1[0-2])\\d{12}$",
+        "confidence": "low"
       },
       {
         "pattern": "^\\d{23}$",
@@ -6220,7 +6229,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "intelcom"
+      "adapter": "intelcom",
+      "recognitionRank": 578
     },
     "trackingUrlTemplate": "https://dragonflyshipping.ca/en/track-your-package/?tracking-id={trackingNumber}",
     "linkRules": [
@@ -11276,7 +11286,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Sao_Paulo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "azul-cargo"
+      "adapter": "azul-cargo",
+      "browserRecognitionRank": 125,
+      "browserRecognitionPattern": "^\\d{8}$"
     },
     "linkRules": [
       {
@@ -11301,7 +11313,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{8}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingUrlTemplate": "https://www.azullogistica.com.br/Rastreio/Rastrear?awb={trackingNumber}",
     "trackingSearchUrl": "https://www.azullogistica.com.br/Rastreio",
     "helpUrl": "https://www.azullogistica.com.br/Institucional/Contato"
@@ -16269,6 +16288,11 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       },
       {
+        "pattern": "^HGD[A-Z]{2}\\d{10}YQ$",
+        "confidence": "low",
+        "preferred": true
+      },
+      {
         "pattern": "^9C\\d{4}J\\d{6}$",
         "confidence": "low"
       },
@@ -19732,6 +19756,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^BR\\d{12}[0-9A-Z]SPXLM\\d{8}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^SPXLM\\d{8}$",
         "confidence": "high"
       }
     ],
@@ -24713,7 +24741,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^JSE[A-Z]{2}(?:\\d{9}|\\d{11})YQ$",
+        "pattern": "^JSE(?:[A-Z]{2}(?:\\d{9}|\\d{11})|[A-Z]\\d{10})YQ$",
         "confidence": "high"
       },
       {
@@ -56007,10 +56035,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Sarajevo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "poste-srpske",
+      "recognitionRank": 669
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{2}\\d{9}BA$",
+        "confidence": "low",
+        "checksum": "s10"
+      }
+    ],
     "trackingSearchUrl": "https://www.postesrpske.com/pracenje-posiljaka/",
     "helpUrl": "https://www.postesrpske.com/kontakt/"
   },

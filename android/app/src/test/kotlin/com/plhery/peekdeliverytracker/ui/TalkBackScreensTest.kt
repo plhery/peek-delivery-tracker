@@ -302,7 +302,7 @@ class TalkBackScreensTest {
                 "Settings [button]",
                 "Add parcels by email [heading]",
                 "BETA",
-                "Forward a shipping email to your Peek address and Peek adds the parcel. This feature is in beta: it can miss a parcel, and it may still change.",
+                "Forward a shipping email to your Peek address and Peek adds the parcel.",
                 "Read the whole guide [button]",
                 "YOUR ADDRESS [heading]",
                 "add+abcdefghijklmnop@in.example.com",
@@ -372,7 +372,7 @@ class TalkBackScreensTest {
                 "Assistants [heading]",
                 "BETA",
                 "Connect Claude, ChatGPT, Gemini or another assistant to Peek: it can then tell you where your parcels are and add the " +
-                    "tracking numbers you give it. This feature is in beta, and it may still change.",
+                    "tracking numbers you give it.",
                 "How it works [button]",
                 "PEEK’S ADDRESS FOR ASSISTANTS [heading]",
                 "https://example.com/mcp",
@@ -386,6 +386,10 @@ class TalkBackScreensTest {
                 "Select Connect.",
                 "Sign in to Peek when it asks, then select Allow.",
                 "In a chat, select + at the bottom left, then Connectors, and turn Peek on.",
+                "If Claude doesn’t list Peek Parcel Tracker, add Peek as a custom connector instead, on claude.ai or in the desktop " +
+                    "app (not in the phone apps; the Free plan allows one custom connector): open Customize › Connectors, select + Add, " +
+                    "then Add custom connector. Name it Peek, paste the address above and select Continue. Keep the sign-in settings " +
+                    "Claude finds: select Continue, then Add.",
             ),
         )
     }

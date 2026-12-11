@@ -44,7 +44,7 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertTrue(ParcelOrders.keepsOrder(keepsOrders: true, addingNumberTo: nil, input: ""))
         XCTAssertTrue(ParcelOrders.keepsOrder(keepsOrders: true, addingNumberTo: nil, input: "  \n"))
         XCTAssertFalse(ParcelOrders.keepsOrder(keepsOrders: true, addingNumberTo: nil, input: "TESTPARCEL123789"))
-        // A guest and the demo keep no orders: Add asks for a number as before.
+        // Where no order is kept (the demo, or a guest's iPhone with no room left), Add asks for a number as before.
         XCTAssertFalse(ParcelOrders.keepsOrder(keepsOrders: false, addingNumberTo: nil, input: ""))
         // Adding an order's number asks for the number.
         XCTAssertFalse(ParcelOrders.keepsOrder(keepsOrders: true, addingNumberTo: Self.order(Self.first, label: "Desk lamp"), input: ""))
@@ -55,7 +55,7 @@ final class ParcelOrderTests: XCTestCase {
     func testAddsButtonWaitsForANameOrANumberWhereANameAloneKeepsAnOrder() {
         let order = Self.order(Self.first, label: "Desk lamp")
         XCTAssertTrue(ParcelOrders.numberOptional(keepsOrders: true, addingNumberTo: nil))
-        XCTAssertFalse(ParcelOrders.numberOptional(keepsOrders: false, addingNumberTo: nil), "A guest or the demo")
+        XCTAssertFalse(ParcelOrders.numberOptional(keepsOrders: false, addingNumberTo: nil), "The demo, or no room left")
         XCTAssertFalse(ParcelOrders.numberOptional(keepsOrders: true, addingNumberTo: order), "Adding an order's number")
 
         func canAdd(keeps: Bool = true, adding: ParcelOrder? = nil, label: String, input: String, canSave: Bool) -> Bool {
@@ -66,7 +66,7 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertTrue(canAdd(label: "Desk lamp", input: "", canSave: false), "A name alone keeps an order")
         XCTAssertTrue(canAdd(label: "", input: "1Z999AA10123456784", canSave: true), "A number Add can save")
         XCTAssertFalse(canAdd(label: "Desk lamp", input: "204617", canSave: false), "A number typed must be one Add can save")
-        // A guest, the demo, and an order's number: the number is required.
+        // Where no order is kept, and for an order's number: the number is required.
         XCTAssertFalse(canAdd(keeps: false, label: "Desk lamp", input: "", canSave: false))
         XCTAssertFalse(canAdd(adding: order, label: "Desk lamp", input: "", canSave: false))
         XCTAssertTrue(canAdd(adding: order, label: "Desk lamp", input: "1Z999AA10123456784", canSave: true))
@@ -225,7 +225,7 @@ final class ParcelOrderTests: XCTestCase {
         // Signed out, there are none to ask for or keep.
         XCTAssertFalse(store.keepsOrders)
         await store.loadOrders()
-        do { try await store.keepOrder(label: "Rain jacket"); XCTFail("A guest keeps no orders") } catch {}
+        do { try await store.keepOrder(label: "Rain jacket"); XCTFail("Nobody is signed in or a guest yet") } catch {}
         XCTAssertTrue(requests.isEmpty)
 
         try await session.verifyCode(email: "test@example.test", code: "123456")

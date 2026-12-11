@@ -32,6 +32,11 @@ struct AnalyticsCatalog: Decodable {
            value.keys.contains("note") || value.keys.contains("remove_email_note"), value["label"] == nil {
             return nil
         }
+        // An order a guest kept on this iPhone, brought into the account on signing in, was counted as it was kept.
+        if method == "POST", path == "/api/orders", let body,
+           let value = try? JSONSerialization.jsonObject(with: body) as? [String: Any], value["from_device"] as? Bool == true {
+            return nil
+        }
         return operations.first { $0.method == method && path.range(of: $0.path, options: .regularExpression) != nil }?.event
     }
 }
@@ -354,7 +359,7 @@ struct AnalyticsLifecycleObserver: View {
         switch session.state {
         case .loading: return "welcome"
         // Nobody is signed in: the first screen, then the deliveries this iPhone follows itself.
-        case .welcome: return parcels.parcels.isEmpty ? "front-door" : "deliveries"
+        case .welcome: return parcels.parcels.isEmpty && parcels.orders.isEmpty ? "front-door" : "deliveries"
         case .signedOut, .unconfigured: return "sign-in"
         case .demo, .signedIn: return "deliveries"
         }

@@ -287,7 +287,9 @@ Key server modules:
     already has stays), and the order goes; a number the device already follows opens that parcel, which takes them the same
     way. Signing in offers the orders with the device's parcels and keeps each with
     `POST /api/orders` and `from_device`, counted as moved rather than kept, then drops the device's copy; one the account has no room for stays, to
-    be offered again. The demo keeps none.
+    be offered again. The demo keeps none. The iPhone, iPad and Mac apps keep a guest's orders the same way, in the app's
+    settings for its server (`DeviceOrders`, `ios/PeekDeliveryTracker/ParcelOrders.swift`): Add keeps one by its name
+    when no number is typed, and each start of an account brings them in as it brings the device's parcels.
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
     app, looked up at most 10 minutes earlier replaces that one when it has no scan yet and
     no name or archive date from the device: it was the number half typed, and its link is

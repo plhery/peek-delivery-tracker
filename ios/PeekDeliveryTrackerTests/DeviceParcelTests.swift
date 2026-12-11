@@ -4289,6 +4289,196 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertTrue(NoteFileProblem.offline.retriable)
         XCTAssertFalse(NoteFileProblem.accountFull.retriable)
     }
+
+    // MARK: - A guest's orders without a number
+
+    /// A guest keeps orders on this iPhone as an account keeps its own, named as the web's front door names one, and
+    /// changes, removes and numbers them here, never on the service. The number is the guest's lookup, whose parcel takes
+    /// the order's name and note; a number followed here already takes them the same way, keeping a note it has; a failed
+    /// lookup keeps the order. They take the device's room with its parcels, and Forget all forgets them.
+    func testAGuestKeepsChangesRemovesAndNumbersOrdersOnThisIPhone() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var asked: [String] = []
+        PostcodeTestURLProtocol.handler = { request in
+            asked.append("\(request.httpMethod ?? "GET") \(request.url?.path ?? "")")
+            return (404, Data())
+        }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let calls = Calls()
+        let parcelID = UUID()
+        let device = DeviceParcels(client: client(calls, lookup: PublicLookupResponse(link: link("22222222222A"), key: key, package: package(parcelID))),
+                                   storage: Memory())
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        XCTAssertTrue(store.keepsOrders)
+        try await store.keepOrder(label: "  Rain   jacket ")
+        try await store.keepOrder(label: "Desk lamp")
+        try await store.keepOrder(label: "Tent")
+        XCTAssertEqual(store.orders.map(\.label), ["Rain jacket", "Desk lamp", "Tent"])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), store.orders, "On this iPhone, oldest first")
+        XCTAssertEqual(DeviceOrders(suffix: "-other", defaults: defaults).load(), [], "Another server's are its own")
+        // A link, more than one line, a name too long for an account or no name keeps nothing.
+        for refused in ["https://shop.example/orders/1", "www.shop.example", "Rain\njacket", String(repeating: "a", count: 81), "  "] {
+            do { try await store.keepOrder(label: refused); XCTFail(refused) } catch {}
+        }
+        XCTAssertEqual(store.orders.count, 3)
+
+        let jacket = try XCTUnwrap(store.orders.first)
+        try await store.changeOrder(jacket.id, label: "Rain jacket, blue", note: "  Size M  ")
+        XCTAssertEqual(store.orders.first?.label, "Rain jacket, blue")
+        XCTAssertEqual(store.orders.first?.note, "Size M")
+        try await store.changeOrder(jacket.id, label: "Rain jacket, blue", note: " ")
+        XCTAssertNil(store.orders.first?.note, "A blank note deletes it")
+        do { try await store.changeOrder(jacket.id, label: "https://shop.example", note: nil); XCTFail("A link names no order") } catch {}
+        try await store.changeOrder(jacket.id, label: "Rain jacket, blue", note: "Size M")
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), store.orders)
+
+        let tent = store.orders[2]
+        await store.removeOrder(tent.id)
+        XCTAssertEqual(store.orders.map(\.label), ["Rain jacket, blue", "Desk lamp"])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load().map(\.label), ["Rain jacket, blue", "Desk lamp"])
+
+        // The number: the guest's lookup, whose parcel takes the order's name and note, and the order goes.
+        let parcel = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Rain jacket, blue", carrier: .dhl, trackingURL: nil,
+                                         dpdPostcode: nil, orderID: jacket.id)
+        XCTAssertEqual(parcel.id, parcelID)
+        XCTAssertEqual(parcel.label, "Rain jacket, blue")
+        XCTAssertEqual(parcel.note, "Size M")
+        XCTAssertEqual(store.orders.map(\.label), ["Desk lamp"])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load().map(\.label), ["Desk lamp"])
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("lookup") }, ["lookup TESTPARCEL123789 dhl"])
+
+        // A number followed here already: that parcel takes the order's name, keeps the note it has, with no lookup.
+        let lamp = try XCTUnwrap(store.orders.first)
+        try await store.changeOrder(lamp.id, label: "Desk lamp", note: "Nordic store")
+        let same = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl, trackingURL: nil,
+                                       dpdPostcode: nil, orderID: lamp.id)
+        XCTAssertEqual(same.id, parcelID)
+        XCTAssertEqual(same.label, "Desk lamp")
+        XCTAssertEqual(same.note, "Size M", "The note it has stays")
+        XCTAssertEqual(store.parcels.map(\.label), ["Desk lamp"])
+        XCTAssertEqual(store.orders, [])
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("lookup") }.count, 1)
+        // Without an order, the same number is still one followed already.
+        do {
+            _ = try await store.add(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, trackingURL: nil, dpdPostcode: nil)
+            XCTFail("Followed already")
+        } catch DeliveryAPIError.duplicateTracking(let id) { XCTAssertEqual(id, parcelID) }
+
+        // The device's room: a hundred parcels and orders in all, after which Add keeps no order.
+        DeviceOrders(defaults: defaults).save((1...99).map {
+            ParcelOrder(id: UUID(), label: "Order \($0)", createdAt: "2026-12-11T09:00:00Z")
+        })
+        await store.loadOrders()
+        XCTAssertEqual(store.orders.count, 99)
+        XCTAssertFalse(store.keepsOrders)
+        do { try await store.keepOrder(label: "One more"); XCTFail("No room") } catch {}
+        await store.removeOrder(store.orders[0].id)
+        XCTAssertTrue(store.keepsOrders)
+
+        // Forget all: the orders are this iPhone's alone.
+        await store.forgetDeviceParcels()
+        XCTAssertEqual(store.orders, [])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [])
+        XCTAssertFalse(asked.contains { $0.contains("/api/orders") }, "\(asked)")
+
+        // A lookup that fails keeps the order.
+        let kept = ParcelOrder(id: UUID(), label: "Sneakers", note: "Gift", createdAt: "2026-12-11T09:00:00Z")
+        DeviceOrders(defaults: defaults).save([kept])
+        let spent = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: client(calls), storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications())
+        spent.setDeliveryLiveActivitiesEnabled(false)
+        await spent.loadOrders()
+        do {
+            _ = try await spent.add(trackingNumber: "TESTPARCEL456789", label: "Sneakers", carrier: .dhl, trackingURL: nil, dpdPostcode: nil,
+                                    orderID: kept.id)
+            XCTFail("The lookups are spent")
+        } catch is DeviceLookupsSpent {}
+        XCTAssertEqual(spent.orders, [kept])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [kept])
+    }
+
+    /// Each start of an account brings the orders a guest kept on this iPhone into it, oldest first and as moved: one kept
+    /// leaves the device, one the account has no room for stays for a later start, and any other failure stops until
+    /// then. Moved, they are no new orders for the counts. Signing out leaves the account's on the service.
+    func testSigningInBringsTheOrdersKeptOnThisIPhoneIntoTheAccount() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        nonisolated(unsafe) var moved: [String] = []
+        nonisolated(unsafe) var answers: [String: Int] = ["Rain jacket": 201, "Desk lamp": 409, "Tent": 201]
+        PostcodeTestURLProtocol.handler = { request in
+            switch (request.httpMethod, request.url?.path) {
+            case ("POST", "/auth/v1/verify"): return (200, signedIn)
+            case ("POST", "/api/orders"):
+                let body = (try? JSONSerialization.jsonObject(with: PostcodeTestURLProtocol.body(of: request))) as? [String: Any] ?? [:]
+                let label = body["label"] as? String ?? "-"
+                moved.append("\(label) \(body["note"] as? String ?? "-") \(body["from_device"] as? Bool == true ? "from device" : "kept")")
+                let status = answers[label] ?? 500
+                let json = #"{"id":"\#(UUID().uuidString.lowercased())","label":"\#(label)","note":null,"created_at":"2026-12-11T09:00:00.000Z"}"#
+                return (status, Data(status == 201 ? json.utf8 : #"{"error":"No room"}"#.utf8))
+            default: return (404, Data())
+            }
+        }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let orders = DeviceOrders(defaults: defaults)
+        let kept = [ParcelOrder(id: UUID(), label: "Rain jacket", note: "Size M", createdAt: "2026-12-10T09:00:00Z"),
+                    ParcelOrder(id: UUID(), label: "Desk lamp", createdAt: "2026-12-10T10:00:00Z"),
+                    ParcelOrder(id: UUID(), label: "Tent", createdAt: "2026-12-10T11:00:00Z")]
+        orders.save(kept)
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: client(Calls()), storage: Memory()), deviceOrders: orders,
+                                deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+        await store.loadOrders()
+        XCTAssertEqual(store.orders, kept)
+
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        XCTAssertEqual(store.orders, [], "An account's orders are its own, read from the service")
+        await store.bringDeviceOrdersAlong()
+        XCTAssertEqual(moved, ["Rain jacket Size M from device", "Desk lamp - from device", "Tent - from device"])
+        XCTAssertEqual(orders.load(), [kept[1]], "The one the account had no room for stays")
+
+        // Any other failure stops until the next start.
+        answers = [:]
+        moved = []
+        orders.save(kept)
+        await store.bringDeviceOrdersAlong()
+        XCTAssertEqual(moved, ["Rain jacket Size M from device"])
+        XCTAssertEqual(orders.load(), kept)
+
+        // Moved, they are no new orders for the counts.
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertNil(catalog.event(path: "/api/orders", method: "POST",
+                                   body: try JSONEncoder.deliveryTracker.encode(ParcelOrderMove(label: "Tent", note: nil))))
+        XCTAssertEqual(catalog.event(path: "/api/orders", method: "POST", body: Data(#"{"label":"Tent"}"#.utf8)), "order-add")
+        XCTAssertEqual(catalog.event(path: "/api/orders", method: "POST", body: Data(#"{"label":"Tent","from_device":false}"#.utf8)), "order-add")
+
+        // Signed out, this iPhone shows its own orders again, and none of the account's.
+        session.forceSignOut()
+        XCTAssertEqual(store.orders, [])
+        session.showWelcome()
+        XCTAssertEqual(store.orders, kept)
+        XCTAssertTrue(store.keepsOrders)
+    }
 }
 
 private final class PostcodeTestSessionPersistence: SessionPersistence {

@@ -54,7 +54,8 @@ final class ParcelStore: ObservableObject {
     }
     /// The account's waits for shops to ship, under the parcels on their way (`ShopWaits.swift`).
     @Published private(set) var shopWaits = ShopWaitList()
-    /// The account's orders without a tracking number yet, after the waits for shops (`ParcelOrders.swift`).
+    /// The orders without a tracking number yet, after the waits for shops (`ParcelOrders.swift`): the account's, or
+    /// for a guest, this iPhone's own (`DeviceOrders`).
     @Published private(set) var orders: [ParcelOrder] = []
     @Published private(set) var loading = false
     @Published private(set) var refreshing = false
@@ -153,6 +154,8 @@ final class ParcelStore: ObservableObject {
     private let liveActivityRevocations: LiveActivityRevocations
     private let demo: DemoRepository
     private let device: DeviceParcels
+    /// A guest's orders without a number, kept on this iPhone for this server.
+    private let deviceOrders: DeviceOrders
     private let deviceNotifications: DeviceNotificationAccess
     private let demoShares = DemoParcelShares()
     private let shareNotes = ParcelShareNotes()
@@ -233,7 +236,7 @@ final class ParcelStore: ObservableObject {
     static let installationIDKey = "sdt.installationID.v1"
 
     init(configuration: AppConfiguration = .current, session: SessionStore, localizer: Localizer, transport: URLSession = .shared,
-         device: DeviceParcels? = nil, deviceNotifications: DeviceNotificationAccess = .system) {
+         device: DeviceParcels? = nil, deviceOrders: DeviceOrders? = nil, deviceNotifications: DeviceNotificationAccess = .system) {
         self.configuration = configuration
         self.deviceNotifications = deviceNotifications
         self.session = session
@@ -253,6 +256,7 @@ final class ParcelStore: ObservableObject {
         demo = DemoRepository()
         self.device = device ?? DeviceParcels(client: configuration.mode == .api ? .api(configuration: configuration, transport: transport) : nil,
                                               storage: DeviceParcelFiles(suffix: configuration.storageSuffix))
+        self.deviceOrders = deviceOrders ?? DeviceOrders(suffix: configuration.storageSuffix)
         deliveryLiveActivitiesEnabled = Self.offersLiveActivities && (deliveryWidgetStore?.liveActivitiesEnabled ?? true)
         deliveryLiveActivityRegistrationRemovalPending = !deliveryLiveActivitiesEnabled
         deliveryWidgetStore?.setLiveActivitiesEnabled(deliveryLiveActivitiesEnabled)
@@ -340,7 +344,7 @@ final class ParcelStore: ObservableObject {
         // Open on content: the saved list, or the demo box, instead of an empty frame.
         parcels = saved ?? (session.isDemo ? demo.list() : session.isGuest ? device.list() : [])
         shopWaits = .opening(demo: session.isDemo)
-        orders = []
+        orders = ordersOnDevice ? deviceOrders.load() : []
         listReadAt = saved != nil ? session.user.flatMap { cache.readAt(userID: $0.id) } : session.isGuest ? device.lastCheckedAt : nil
         undoParcel = nil
         leftOnDevice = nil
@@ -632,6 +636,7 @@ final class ParcelStore: ObservableObject {
                 if !parcels.isEmpty { parcels = [] }
                 return
             }
+            await loadOrders()
             await load()
             guard (try? session.checkGeneration(generation)) != nil else { return }
             beginDevicePolling()
@@ -639,7 +644,10 @@ final class ParcelStore: ObservableObject {
             await refreshNotificationState()
             return
         }
-        if !isDemo { await claimDeviceParcels() }
+        if !isDemo {
+            await claimDeviceParcels()
+            await bringDeviceOrdersAlong()
+        }
         guard (try? session.checkGeneration(generation)) != nil else { return }
         if !isDemo { Task { await loadShopWaits() }; Task { await loadOrders() } }
         await load(showSpinner: true)
@@ -727,20 +735,46 @@ final class ParcelStore: ObservableObject {
 
     // MARK: - Orders without a tracking number
 
-    /// Whether Add keeps an order with only a name, its number to come: an account's alone, not the demo's or a guest's.
-    var keepsOrders: Bool { session.user != nil && !isDemo }
+    /// Whether Add keeps an order with only a name, its number to come: an account's, and a guest's on this iPhone while
+    /// it has room for one beside its parcels; never the demo.
+    var keepsOrders: Bool {
+        keepsAccountOrders || (ordersOnDevice && device.count + orders.count < DeviceOrders.room)
+    }
 
-    /// Reads the account's orders; a failed read keeps those shown, for the next read to try again.
+    private var keepsAccountOrders: Bool { session.user != nil && !isDemo }
+
+    /// A guest's orders are this iPhone's own (`DeviceOrders`), counted as an account's are, in guest mode.
+    private var ordersOnDevice: Bool { isGuest && tracksWithoutAccount }
+
+    /// Reads the account's orders; a failed read keeps those shown, for the next read to try again. A guest's are read
+    /// from this iPhone.
     func loadOrders() async {
-        guard keepsOrders else { return }
+        if ordersOnDevice {
+            let kept = deviceOrders.load()
+            if orders != kept { orders = kept }
+            return
+        }
+        guard keepsAccountOrders else { return }
         let generation = session.generation
         guard let read = try? await api.orders(), generation == session.generation else { return }
         if orders != read { orders = read }
     }
 
-    /// Keeps an order named as Add's name field holds it: it shows on the list at once, after the others.
+    /// Keeps an order named as Add's name field holds it: it shows on the list at once, after the others. A guest's
+    /// stays on this iPhone, named as the web's front door names one; a name that is a link, or no room left, keeps
+    /// nothing.
     func keepOrder(label: String) async throws {
-        guard keepsOrders else { throw DeliveryAPIError.authenticationExpired }
+        if ordersOnDevice {
+            guard keepsOrders, let name = DeviceOrders.name(label) else {
+                DeliveryAnalytics.shared.action("order-add", .error)
+                throw DeliveryAPIError.invalidResponse
+            }
+            orders.append(ParcelOrder(id: UUID(), label: name, createdAt: Date().ISO8601Format()))
+            deviceOrders.save(orders)
+            DeliveryAnalytics.shared.action("order-add", .success)
+            return
+        }
+        guard keepsAccountOrders else { throw DeliveryAPIError.authenticationExpired }
         let generation = session.generation
         let kept = try await api.keepOrder(label: label.trimmingCharacters(in: .whitespacesAndNewlines))
         try session.checkGeneration(generation)
@@ -750,7 +784,18 @@ final class ParcelStore: ObservableObject {
 
     /// Renames an order and sets its note; a refusal is thrown for its card to say.
     func changeOrder(_ id: UUID, label: String, note: String?) async throws {
-        guard keepsOrders else { throw DeliveryAPIError.authenticationExpired }
+        if ordersOnDevice {
+            guard let index = orders.firstIndex(where: { $0.id == id }), let name = DeviceOrders.name(label) else {
+                DeliveryAnalytics.shared.action("order-edit", .error)
+                throw DeliveryAPIError.invalidResponse
+            }
+            orders[index].label = name
+            orders[index].note = DeviceOrders.note(note)
+            deviceOrders.save(orders)
+            DeliveryAnalytics.shared.action("order-edit", .success)
+            return
+        }
+        guard keepsAccountOrders else { throw DeliveryAPIError.authenticationExpired }
         let generation = session.generation
         let changed = try await api.changeOrder(id: id, label: label, note: note)
         try session.checkGeneration(generation)
@@ -758,8 +803,16 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Takes the order off the list at once, then tells the service. When it can't be told, the orders are read again.
+    /// A guest's is gone from this iPhone at once.
     func removeOrder(_ id: UUID) async {
-        guard keepsOrders, orders.contains(where: { $0.id == id }) else { return }
+        guard orders.contains(where: { $0.id == id }) else { return }
+        if ordersOnDevice {
+            orders.removeAll { $0.id == id }
+            deviceOrders.save(orders)
+            DeliveryAnalytics.shared.action("order-remove", .success)
+            return
+        }
+        guard keepsAccountOrders else { return }
         let generation = session.generation
         orders.removeAll { $0.id == id }
         do {
@@ -918,8 +971,19 @@ final class ParcelStore: ObservableObject {
         if isDemo {
             parcel = try demo.add(request)
         } else if isGuest {
-            parcel = try await device.add(request)
+            let order = orderID.flatMap { id in orders.first { $0.id == id } }
+            var added: Parcel
+            do {
+                added = try await device.add(request)
+            } catch DeliveryAPIError.duplicateTracking(let existing) where order != nil {
+                // An order's number this iPhone follows already: that parcel takes the order's place, as a lookup's would.
+                try session.checkGeneration(generation)
+                guard let followed = device.list().first(where: { $0.id == existing }) else { throw DeliveryAPIError.duplicateTracking(existing) }
+                added = followed
+            }
             try session.checkGeneration(generation)
+            if let order { added = numbered(added, from: order) }
+            parcel = added
             // A lookup can take others' places, such as the start of its number looked up a minute before.
             parcels = device.list()
             // Its carrier answers in a moment: ask again soon.
@@ -940,6 +1004,19 @@ final class ParcelStore: ObservableObject {
         try session.checkGeneration(generation)
         upsert(parcel)
         return parcel
+    }
+
+    /// The parcel a guest's order's number led to takes the order's name, and its note when it has none; the order goes.
+    private func numbered(_ parcel: Parcel, from order: ParcelOrder) -> Parcel {
+        var taken = (try? device.rename(id: parcel.id, label: order.label)) ?? parcel
+        if let note = order.note, taken.note?.nonEmpty == nil, device.takesNote(id: parcel.id) {
+            taken = (try? device.setNote(id: parcel.id, note: note)) ?? taken
+        }
+        mutationRevision += 1
+        orders.removeAll { $0.id == order.id }
+        deviceOrders.save(orders)
+        DeliveryAnalytics.shared.action("order-number", .success)
+        return taken
     }
 
     /// Keeps a parcel shared through a link in this account, under the name the link suggests.
@@ -1634,6 +1711,9 @@ final class ParcelStore: ObservableObject {
         guard isGuest else { return }
         let generation = session.generation
         defer { if generation == session.generation, isGuest { mutationRevision += 1; parcels = device.list() } }
+        // The orders are this iPhone's alone: nothing waits for the service.
+        orders = []
+        deviceOrders.save([])
         let answered = await device.forgetAll()
         undoParcel = nil
         if answered, generation == session.generation, isGuest { noteUp() }
@@ -2856,6 +2936,20 @@ final class ParcelStore: ObservableObject {
         if LeftOnDeviceMemory.isNews(full, for: user.id) { leftOnDevice = LeftOnDevice(count: full) }
         // The files of notes kept in the account go after them, those that waited since an earlier start too.
         if await sendKeptNoteFiles() > 0, generation == session.generation { await load() }
+    }
+
+    /// The orders a guest kept on this iPhone join the account, oldest first, each time its list starts, as the parcels
+    /// do (`claimDeviceParcels`). Each one kept leaves the device; one the account has no room for (409) stays here, for a
+    /// later start to bring; any other failure stops until then. They count as moved, never as orders kept.
+    func bringDeviceOrdersAlong() async {
+        guard session.user != nil, !isDemo else { return }
+        let generation = session.generation
+        for order in deviceOrders.load() {
+            guard let kept = try? await api.moveOrder(label: order.label, note: order.note) else { return }
+            // Kept, it leaves the device even if the account changed meanwhile: it is in the account it went to.
+            if kept { deviceOrders.save(deviceOrders.load().filter { $0.id != order.id }) }
+            guard generation == session.generation else { return }
+        }
     }
 
     private func monitorJobs(_ jobIDs: [UUID]) {

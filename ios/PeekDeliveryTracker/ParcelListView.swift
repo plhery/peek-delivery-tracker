@@ -57,7 +57,7 @@ struct ParcelListView: View {
                     .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .top).combined(with: .opacity)))
             }
         }
-        .onChange(of: FirstOpenPresence(guest: session.isGuest, empty: store.parcels.isEmpty, adding: adding), initial: true) { before, now in
+        .onChange(of: FirstOpenPresence(guest: session.isGuest, empty: store.parcels.isEmpty && store.orders.isEmpty, adding: adding), initial: true) { before, now in
             // It comes back when the last parcel is forgotten, at once on a launch. It leaves when the
             // first parcel is in, once the sheet that added it has closed: the list is then seen receiving it.
             let shows = now.guest && (now.empty || (now.adding && showsFirstOpen))

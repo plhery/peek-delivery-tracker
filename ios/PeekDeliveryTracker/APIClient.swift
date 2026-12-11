@@ -791,6 +791,14 @@ final class DeliveryAPIClient {
         try await request("/api/orders", method: "POST", body: CreateParcelOrderRequest(label: label, note: note))
     }
 
+    /// Brings an order a guest kept on this iPhone into the account (`from_device`): true once kept, false when the
+    /// account has no room for it (409).
+    func moveOrder(label: String, note: String?) async throws -> Bool {
+        let body = try JSONEncoder.deliveryTracker.encode(ParcelOrderMove(label: label, note: note))
+        let (_, response) = try await rawRequest("/api/orders", method: "POST", body: body, accepting: 409)
+        return response.statusCode != 409
+    }
+
     /// Renames an order and sets its note; no note deletes the one it had.
     func changeOrder(id: UUID, label: String, note: String?) async throws -> ParcelOrder {
         try await request("/api/orders/\(id.uuidString.lowercased())", method: "PATCH", body: ParcelOrderChange(label: label, note: note))

@@ -203,11 +203,12 @@ docker run -d --name peek --restart unless-stopped --env-file .env -p 3000:3000 
 ```
 
 The image turns on the API and email sign-in by default; `AUTH_*` runtime variables (or
-`NEXT_PUBLIC_AUTH_*` build arguments) change the sign-in methods, and `--build-arg
-NEXT_PUBLIC_SUPABASE_URL=…` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…` can still freeze
-public Supabase values at build time. `GET /health` answers 200 once the database answers
-and the worker runs, and `scripts/smoke-url.sh https://your-host` checks the site from
-outside.
+`NEXT_PUBLIC_AUTH_*` build arguments) change the sign-in methods. Public Supabase values
+built in with `--build-arg NEXT_PUBLIC_SUPABASE_URL=…` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…`
+are defaults: runtime variables of the same names replace them, and `SUPABASE_PUBLIC_URL` /
+`SUPABASE_PUBLISHABLE_KEY` are read only by an image built without them. `GET /health`
+answers 200 once the database answers and the worker runs, and `scripts/smoke-url.sh
+https://your-host` checks the site from outside.
 
 **Optional.** Notifications (Web Push, APNs, Firebase), the delivery email, adding
 parcels by email, assistants (MCP), usage analytics (Umami), Sentry, Turnstile, and

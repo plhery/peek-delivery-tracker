@@ -76,10 +76,8 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• A parcel still out for delivery after its round has ended now says which day it went out, such as “Out for delivery yesterday”, and that no delivery has been recorded yet.
-• When a parcel arrives while you’re watching, “Delivered” now fades in once the postmark lands, with the buzz and the confetti.
-• The map keeps showing the distance left through a few scans with no place, and no longer says a parcel still where it started is “1 km” away.
-• The steps to use Peek in ChatGPT now say it works on any ChatGPT plan, on chatgpt.com and in the ChatGPT apps.
-• On a self-hosted Peek server, the app now follows the server’s settings for asking about parcels and for inviting guests to make an account.
-• Peek now knows 491 more carriers, from local couriers to airline cargo lines and freight forwarders.
+• When a parcel has no scan yet beyond its label, your list no longer shows the carrier’s estimated date, and the parcel’s page says whose estimate it is, such as “Swiss Post estimate: tomorrow”.
+• Peek reads more pasted text: a number given after “Finland Post” or “Poste italienne” now goes to that carrier, and a JiaYou reference typed with the letter O after CAA reads it as a zero.
+• At the largest text sizes, the list’s filter, search and refresh buttons no longer run into each other, a parcel’s history no longer breaks “Tracking” mid-word, and the iPad’s welcome screen centres “Explore the demo”.
+• Peek now knows 249 more carriers.
 ```

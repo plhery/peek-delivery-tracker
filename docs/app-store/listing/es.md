@@ -74,10 +74,8 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Un paquete que sigue en reparto cuando ya ha terminado la ruta ahora indica el día en que salió, por ejemplo «Salió a reparto ayer», y que aún no consta la entrega.
-• Cuando llega un paquete mientras lo estás viendo, «Entregado» ahora aparece poco a poco en cuanto se estampa el matasellos, con la vibración y el confeti.
-• El mapa sigue mostrando la distancia restante durante algunos escaneos sin ubicación y ya no indica que un paquete todavía en su punto de origen esté a «1 km».
-• Los pasos para usar Peek en ChatGPT ahora indican que funciona con cualquier plan de ChatGPT, en chatgpt.com y en las apps de ChatGPT.
-• En un servidor de Peek autoalojado, la app ahora respeta los ajustes del servidor sobre si te pregunta por tus paquetes y si propone a los invitados que creen una cuenta.
-• Peek ahora conoce 491 transportistas más, desde mensajerías locales hasta transitarios y divisiones de carga de aerolíneas.
+• Cuando un paquete aún no tiene ningún escaneo aparte de la etiqueta, tu lista ya no muestra la fecha estimada del transportista y la página del paquete indica de quién es la estimación, por ejemplo «Estimación de Swiss Post: mañana».
+• Peek lee correctamente más texto pegado: un número que sigue a «Finland Post» o «Poste italienne» ahora se asigna a ese transportista, y en un número de JiaYou la letra O escrita después de CAA se lee como un cero.
+• Con los tamaños de texto más grandes, los botones de filtrar, buscar y actualizar de la lista ya no se solapan, en la página de un paquete el título «Historial de seguimiento» ya no se corta a mitad de palabra, y en la pantalla de bienvenida del iPad «Explorar la demo» aparece centrado.
+• Peek ahora conoce 249 transportistas más.
 ```

@@ -74,10 +74,8 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Un pacco ancora in consegna quando il giro del corriere è finito ora indica il giorno in cui è partito, per esempio «Partito per la consegna ieri», e che non è stata ancora registrata nessuna consegna.
-• Quando un pacco arriva sotto i tuoi occhi, «Consegnato» ora compare in dissolvenza appena si posa il timbro postale, con la vibrazione e i coriandoli.
-• La mappa continua a mostrare la distanza rimanente anche durante qualche scansione senza luogo e non dice più che un pacco ancora al punto di partenza si trovi a «1 km».
-• I passaggi per usare Peek in ChatGPT ora indicano che funziona con qualsiasi piano di ChatGPT, su chatgpt.com e nelle app di ChatGPT.
-• Su un server Peek self-hosted, l’app ora rispetta le impostazioni del server che stabiliscono se farti domande sui tuoi pacchi e se invitare gli ospiti a creare un account.
-• Peek ora conosce altri 491 corrieri, da quelli locali alle divisioni cargo delle compagnie aeree e agli spedizionieri.
+• Quando un pacco non ha ancora nessuna scansione oltre all’etichetta, la tua lista non mostra più la data stimata dal corriere e la pagina del pacco indica di chi è la stima, per esempio «Stima di Swiss Post: domani».
+• Peek legge correttamente più testo incollato: un numero che segue «Finland Post» o «Poste italienne» ora viene assegnato a quel corriere, e in un numero JiaYou la lettera O scritta dopo CAA viene letta come uno zero.
+• Con le dimensioni del testo più grandi, i pulsanti per filtrare, cercare e aggiornare la lista non si sovrappongono più, nella pagina di un pacco il titolo «Cronologia del tracciamento» non va più a capo a metà parola e nella schermata di benvenuto dell’iPad «Esplora la demo» è centrato.
+• Peek ora conosce 249 corrieri in più.
 ```

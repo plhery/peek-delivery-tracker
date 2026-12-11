@@ -74,10 +74,8 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Quando a volta do estafeta termina e a encomenda continua em distribuição, passa agora a mostrar o dia em que saiu, como «Saiu para distribuição ontem», e que ainda não há entrega registada.
-• Quando uma encomenda chega enquanto estás a ver, «Entregue» aparece agora aos poucos assim que o carimbo postal é aplicado, com a vibração e os confétis.
-• O mapa continua a mostrar a distância que falta durante algumas leituras sem local e já não diz que uma encomenda ainda no ponto de partida esteja a «1 km».
-• Os passos para usar o Peek no ChatGPT indicam agora que funciona com qualquer plano do ChatGPT, no chatgpt.com e nas apps do ChatGPT.
-• Num servidor Peek autoalojado, a app segue agora as definições do servidor que determinam se te faz perguntas sobre as tuas encomendas e se convida quem ainda não tem conta a criar uma.
-• O Peek conhece agora mais 491 transportadoras, de estafetas locais a transitários e divisões de carga de companhias aéreas.
+• Quando uma encomenda ainda não tem nenhuma leitura além da etiqueta, a tua lista já não mostra a data prevista pela transportadora, e a página da encomenda indica de quem é a estimativa, como «Estimativa de Swiss Post: amanhã».
+• O Peek lê corretamente mais texto colado: um número que vem a seguir a «Finland Post» ou «Poste italienne» é agora atribuído a essa transportadora, e num número da JiaYou a letra O escrita depois de CAA é lida como um zero.
+• Com os maiores tamanhos de texto, os botões de filtrar, pesquisar e atualizar da lista já não se sobrepõem, na página de uma encomenda o título «Histórico de seguimento» já não se parte a meio de uma palavra, e no ecrã de boas-vindas do iPad «Explorar a demonstração» aparece centrado.
+• O Peek conhece agora mais 249 transportadoras.
 ```

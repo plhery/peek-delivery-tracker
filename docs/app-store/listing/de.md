@@ -74,10 +74,8 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Ist ein Paket nach dem Ende der Zustelltour noch in Zustellung, zeigt es jetzt, an welchem Tag es auf Tour ging, etwa gestern, und dass noch keine Zustellung erfasst ist.
-• Kommt ein Paket an, während du zuschaust, wird „Zugestellt“ jetzt sanft eingeblendet, sobald der Poststempel aufsetzt – mit Vibration und Konfetti.
-• Die Karte zeigt die restliche Entfernung jetzt auch über ein paar Scans ohne Ort hinweg an und sagt nicht mehr, ein Paket, das noch am Ausgangsort liegt, sei „1 km“ entfernt.
-• In den Schritten, um Peek in ChatGPT zu nutzen, steht jetzt, dass es mit jedem ChatGPT-Tarif funktioniert, auf chatgpt.com und in den ChatGPT-Apps.
-• Auf einem selbst gehosteten Peek-Server richtet sich die App jetzt nach dessen Einstellungen dazu, ob sie dir Fragen zu deinen Paketen stellt und ob sie Gäste einlädt, ein Konto zu erstellen.
-• Peek kennt jetzt 491 weitere Paketdienste, von lokalen Kurierdiensten über Frachtsparten von Fluggesellschaften bis zu Speditionen.
+• Gibt es zu einem Paket außer dem Etikett noch keinen Scan, zeigt deine Liste nicht mehr das voraussichtliche Datum des Paketdienstes, und auf der Seite des Pakets steht, von wem die Schätzung stammt, etwa „Swiss Post schätzt: morgen“.
+• Peek liest mehr eingefügten Text richtig: Eine Nummer, die nach „Finland Post“ oder „Poste italienne“ steht, wird jetzt diesem Paketdienst zugeordnet, und ein nach CAA getipptes O in einer JiaYou-Nummer wird als Null gelesen.
+• Bei den größten Textgrößen überlappen sich die Schaltflächen zum Filtern, Suchen und Aktualisieren in der Liste nicht mehr, die Überschrift „Sendungsverlauf“ auf der Seite eines Pakets wird nicht mehr mitten im Wort umbrochen, und auf dem Willkommensbildschirm des iPad ist „Demo erkunden“ jetzt zentriert.
+• Peek kennt jetzt 249 weitere Paketdienste.
 ```

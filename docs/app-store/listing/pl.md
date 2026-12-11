@@ -74,10 +74,8 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Przesyłka, która po zakończeniu trasy kuriera wciąż jest w doręczeniu, pokazuje teraz, którego dnia wyjechała w trasę, na przykład „Wydana do doręczenia wczoraj”, oraz że doręczenia jeszcze nie odnotowano.
-• Kiedy przesyłka dotrze na twoich oczach, napis „Dostarczona” pojawia się teraz płynnie, gdy tylko opadnie stempel pocztowy, razem z wibracją i konfetti.
-• Mapa nadal pokazuje pozostałą odległość przez kilka skanów bez lokalizacji i nie twierdzi już, że przesyłka wciąż znajdująca się w miejscu nadania jest oddalona o „1 km”.
-• Instrukcja korzystania z Peek w ChatGPT podaje teraz, że działa on w każdym planie ChatGPT, na chatgpt.com i w aplikacjach ChatGPT.
-• Na własnym serwerze Peek aplikacja stosuje się teraz do ustawień tego serwera dotyczących zadawania ci pytań o przesyłki i zapraszania gości do założenia konta.
-• Peek zna teraz 491 kolejnych przewoźników, od lokalnych kurierów po spedytorów i działy cargo linii lotniczych.
+• Gdy przesyłka nie ma jeszcze żadnego skanu poza etykietą, lista nie pokazuje już przewidywanej daty podanej przez przewoźnika, a strona przesyłki podaje, czyja to prognoza, na przykład „Prognoza przewoźnika Swiss Post: jutro”.
+• Peek poprawnie odczytuje więcej wklejonego tekstu: numer podany po „Finland Post” lub „Poste italienne” jest teraz przypisywany do tego przewoźnika, a literę O wpisaną po CAA w numerze JiaYou Peek odczytuje jako zero.
+• Przy największych rozmiarach tekstu przyciski filtrowania, wyszukiwania i odświeżania na liście nie nachodzą już na siebie, nagłówek „Historia śledzenia” na stronie przesyłki nie łamie się już w połowie słowa, a na ekranie powitalnym iPada napis „Wypróbuj demo” jest wyśrodkowany.
+• Peek zna teraz 249 kolejnych przewoźników.
 ```

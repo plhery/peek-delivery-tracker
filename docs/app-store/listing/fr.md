@@ -76,10 +76,8 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Un colis encore en livraison une fois la tournée terminée indique désormais le jour où il est parti, par exemple « Parti en livraison hier », et qu’aucune livraison n’a encore été enregistrée.
-• Quand un colis arrive sous tes yeux, « Livré » apparaît désormais en fondu dès que le cachet de la poste se pose, avec la vibration et les confettis.
-• La carte continue d’afficher la distance restante pendant quelques scans sans lieu et n’indique plus « 1 km » pour un colis encore à son point de départ.
-• Les étapes pour utiliser Peek dans ChatGPT précisent maintenant qu’il fonctionne avec n’importe quelle offre ChatGPT, sur chatgpt.com et dans les applications ChatGPT.
-• Sur un serveur Peek auto-hébergé, l’app respecte désormais les réglages du serveur qui déterminent si elle te pose des questions sur tes colis et si elle propose aux invités de créer un compte.
-• Peek connaît désormais 491 transporteurs de plus, des coursiers locaux aux branches fret des compagnies aériennes en passant par les transitaires.
+• Quand un colis n’a encore aucun scan, seulement son étiquette, ta liste n’affiche plus la date estimée par le transporteur, et la page du colis indique de qui vient l’estimation, par exemple « Estimation Swiss Post : demain ».
+• Peek lit correctement plus de texte collé : un numéro placé après « Finland Post » ou « Poste italienne » est désormais attribué à ce transporteur, et un O tapé après CAA dans un numéro JiaYou est lu comme un zéro.
+• Avec les plus grandes tailles de texte, les boutons de filtre, de recherche et d’actualisation de la liste ne se chevauchent plus, sur la page d’un colis le titre « Historique du suivi » ne se coupe plus au milieu d’un mot, et « Explorer la démo » est désormais centré sur l’écran d’accueil de l’iPad.
+• Peek connaît désormais 249 transporteurs de plus.
 ```

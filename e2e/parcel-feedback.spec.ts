@@ -12,7 +12,7 @@ test.afterEach(async ({ page }) => { expect(errors.get(page)).toEqual([]); });
 
 const status = (page: Page) => page.getByRole('heading', { level: 1 });
 
-test('asks where the history ends whether the page is right, takes a reason and a note, and stands again on the next visit', async ({ page }) => {
+test('asks where the history ends whether the page is right, takes a reason and a note, and waits for the next update on the next visit', async ({ page }) => {
   const sent: string[] = [];
   page.on('request', (request) => { if (request.url().includes('/feedback')) sent.push(request.url()); });
   await track(page, '1ZDEMO202600000092');
@@ -35,10 +35,12 @@ test('asks where the history ends whether the page is right, takes a reason and 
   await expect(bubble).toBeInViewport();
   await expect(bubble.getByRole('button')).toHaveCount(0);
 
-  // Something may happen that its reader tells only later: the question stands on every visit.
+  // Answered: on the next visit the question waits for the parcel's next update, and a link opens it again.
   await page.reload();
   await expect(status(page)).toHaveText('In transit');
-  await expect(page.locator('.peekfb-bubble').getByText('Did I get this one right?')).toBeVisible();
+  await expect(page.locator('.peekfb-bubble')).toHaveCount(0);
+  await page.locator('.peekfb').getByRole('button', { name: 'Report a problem' }).click();
+  await expect(page.locator('.peekfb-bubble').getByText('What’s off?')).toBeVisible();
   // The demo's answer goes nowhere.
   expect(sent).toEqual([]);
 });

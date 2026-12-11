@@ -619,8 +619,10 @@ provider, with `why` they stay with it, followed parcels not checked for 24 h (a
 account's parcel with a scan, or a lookup with an alert or a link opened in 24 h; one whose check was queued in the last
 hour, as reopening a dormant lookup's link queues one, waits unlisted for it, and so does a delivered one that a hand fix
 reopened in the last hour with its old check, as the stored-scan replay does when it reads a delivery as a shop arrival,
-until the schedule checks it), such lookups not checked for 7 h, an hour
-past the 6 h of one nobody waits for (many at once: the worker can't keep up), and readers' answers that something is off. It
+until the schedule checks it), lookups behind schedule (every scheduled run of the last 30 minutes found a followed
+lookup due for over an hour: the worker can't keep up), such lookups not checked for 8 h, two hours past the 6 h of one
+nobody waits for (many carriers at once while the lookups are behind schedule: the worker's capacity, not those
+carriers), and readers' answers that something is off. It
 only reads, and shows a number as its shape (`MY + 10 digits + US`, from
 `private.tracking_number_pattern`). Free text can name a place, a shop or a person, so
 wording shows `…` for each word fewer than five stored wordings share and `#` for digits,
@@ -906,8 +908,10 @@ Key JSON events:
   and how many it `left`; its `sync_job_completed` line says `gave_way`. One that checked every
   parcel it took and left lookups due beyond its twenty says `lookups_left`, and is queued again
   at once. A scheduled run's line also says how many out-for-delivery checks it started while a
-  check queued ahead of it waited (`last_mile_first`), and `upkeep` when it did its upkeep
-  ([ROUTING.md](ROUTING.md) says when);
+  check queued ahead of it waited (`last_mile_first`), `upkeep` when it did its upkeep
+  ([ROUTING.md](ROUTING.md) says when), and the followed lookups it found due (`lookups_due`) with how long, in
+  seconds, the longest-waiting of them had been due (`lookup_overdue_s`), as its job's result keeps them for the
+  review's lookups behind schedule;
 - `sync_job_completed` (by `job_id`): the job's `SyncSummary` counts
   ([contracts/openapi.json](../contracts/openapi.json)), with what each push channel sent
   (`web`, `native` for the iPhone and Android apps, `live_activity`, `link_alert`) beside the

@@ -600,7 +600,7 @@ per account, each account's longest due, every 2 minutes. It lists every open pa
 as the database's API ends each answer at its row limit, and checks the parcels it takes the longest due
 first, accounts' and lookups' alike, an account's parcel as if it had come due 30 minutes earlier: when the worker
 falls behind by less than that, accounts' parcels wait for no lookup, and behind by more, every kind waits about as
-long past its cadence, accounts' parcels 30 minutes less. It checks three
+long past its cadence, accounts' parcels 30 minutes less. It checks four
 parcels at once, never two of one account, one number, one carrier (carriers on one adapter count as one; a parcel
 handed over, or whose earlier leg answered last, holds that carrier too) or one universal provider tracking them (for a parcel whose carrier has no adapter of its own and no provider named yet, the
 provider its plan asks first), so each keeps the pace of one check at a time: the run starts the first parcel in

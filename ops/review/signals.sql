@@ -557,17 +557,31 @@ where package.archived_at is null
 group by 1, 2, 3, 4
 order by parcels desc, kind, carrier;
 
-\echo '== Followed lookups not checked for 7 h to 24 h: an hour past the 6 h of one nobody waits for or one stuck at its'
+\echo '== Lookups behind schedule: every scheduled run of the last 30 minutes found a followed lookup due for over an hour,'
+\echo '   none expected. The runs can''t keep up: lookups of many carriers not checked for 8 h, below, are then the runs'''
+\echo '   capacity, not those carriers. Runs: the runs since; due: the lookups due when the latest started; waited_min: how'
+\echo '   long the longest-waiting of them had been due, at the latest run and at the run where it was shortest.'
+with runs as (
+  select job.started_at, (job.result->>'lookups_due')::int as due, (job.result->>'lookup_overdue_s')::int as overdue_s
+  from public.sync_jobs as job
+  where job.kind = 'scheduled' and job.started_at > now() - interval '30 minutes' and job.result ? 'lookup_overdue_s'
+)
+select 'lookup' as kind, count(*) as runs, (array_agg(due order by started_at desc))[1] as due,
+       (array_agg(overdue_s order by started_at desc))[1] / 60 as waited_min, min(overdue_s) / 60 as least_waited_min
+from runs
+having count(*) >= 3 and min(started_at) <= now() - interval '20 minutes' and min(overdue_s) > 3600;
+
+\echo '== Followed lookups not checked for 8 h to 24 h: two hours past the 6 h of one nobody waits for, or one stuck at its'
 \echo '   label, none expected (new: added in the window). A lookup with a scan, an alert or a link opened in 24 h; routing'
 \echo '   deferrals, a delivery postcode awaited, scans over 14 days old, a check queued in the last hour and a hand fix'
-\echo '   reopening the lookup in the last hour left out. Many at once: the runs'' lookups are full.'
+\echo '   reopening the lookup in the last hour left out. Many at once: the runs can''t keep up (Lookups behind schedule).'
 select package.carrier, package.sync_status,
        count(*) filter (where package.created_at >= :since and package.created_at < :upto) as new, count(*) as parcels,
        min(package.last_synced_at)::timestamp(0) as oldest_check
 from public.packages as package
 where package.one_off and package.archived_at is null
   and (package.current_stage not in ('pending', 'delivered', 'returned') or package.carrier_data->>'return_held' = 'true')
-  and package.last_synced_at < now() - interval '7 hours'
+  and package.last_synced_at < now() - interval '8 hours'
   and package.last_synced_at >= now() - interval '24 hours'
   and package.sync_status is distinct from 'unsupported'
   and not coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'next_check_at', 'timestamptz')

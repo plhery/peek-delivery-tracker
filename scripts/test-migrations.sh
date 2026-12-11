@@ -677,6 +677,27 @@ if [[ "$unchecked" != "2" ]]; then
   exit 1
 fi
 
+# Lookups behind schedule: listed when every scheduled run of the last 30 minutes, from 20 minutes back at least, found a
+# followed lookup due for over an hour; not once a run finds them on time.
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "
+  insert into public.sync_jobs (kind, state, started_at, completed_at, result)
+  select 'scheduled', 'succeeded', now() - minutes * interval '1 minute', now() - (minutes - 2) * interval '1 minute',
+    jsonb_build_object('checked', 20, 'lookups_due', 300 + minutes, 'lookup_overdue_s', 3700 + minutes)
+  from unnest(array[25, 15, 5]) as minutes"
+behind_section() {
+  psql "$database_url" -X -A -F '|' -v hours=1 -f "$repo_root/ops/review/signals.sql" \
+    | awk '/^== Lookups behind schedule/ { section = 1; next } /^== / { section = 0 } section' | awk '/^lookup\|/'
+}
+behind=$(behind_section)
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "
+  update public.sync_jobs set result = result || '{\"lookup_overdue_s\": 600}' where kind = 'scheduled' and result->>'lookups_due' = '305'"
+caught_up=$(behind_section)
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.sync_jobs where kind = 'scheduled' and result ? 'lookups_due'"
+if [[ "$behind" != "lookup|3|305|61|61" || -n "$caught_up" ]]; then
+  echo "lookups behind schedule: '$behind' (lookup|3|305|61|61), once a run caught up '$caught_up' (none)" >&2
+  exit 1
+fi
+
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/j_and_t_phone_digits.sql"
 

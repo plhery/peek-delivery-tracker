@@ -109,9 +109,9 @@ const MAX_PACKAGES_PER_OWNER_PER_SYNC = 5;
 const SCHEDULED_RUN_BUDGET_MS = 4 * 60_000;
 /**
  * A scheduled run checks this many parcels at once, no two sharing what checkKeys names. Each carrier and provider
- * still answers one check at a time; a third lane keeps a run well inside the 2 minutes between runs.
+ * still answers one check at a time; a fourth lane keeps the lookups due around midday near their cadence.
  */
-const SCHEDULED_RUN_LANES = 3;
+const SCHEDULED_RUN_LANES = 4;
 /**
  * Checks whose lookups are expected to open a browser that run at once, across the run's lanes and the readers'
  * (background.ts): two, all that ran at once before the readers had a lane.
@@ -1286,6 +1286,12 @@ export interface SyncSummary extends JsonObject {
   lookups_left?: true;
   /** The out-for-delivery checks a scheduled run started while a check queued ahead of it waited. */
   last_mile_first?: number;
+  /**
+   * The followed lookups a scheduled run found due when it started, and how long, in seconds, the longest-waiting of them
+   * had been due (scheduled_sync_due and scheduled_sync_overdue_seconds of kind lookup); unset when it could not list them.
+   */
+  lookups_due?: number;
+  lookup_overdue_s?: number;
 }
 
 /** Adds what a push dispatch did to the job's counts, each channel's sends beside the total. */
@@ -2153,6 +2159,10 @@ export class TrackingSyncService {
         ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC);
       const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, MAX_ONE_OFF_PACKAGES_PER_SYNC,
         late, context.signal);
+      if (oneOff.backlog) {
+        summary.lookups_due = oneOff.backlog.due;
+        summary.lookup_overdue_s = Math.round(oneOff.backlog.overdueMs / 1_000);
+      }
       const parcels = urgentFirst([...latestFirst([...shares.filter((parcel) => !rechecks.has(parcel)), ...oneOff.parcels], late),
         ...shares.filter((parcel) => rechecks.has(parcel)).slice(0, MAX_UNSEEN_RECHECKS_PER_SYNC)], now);
       // The run's out-for-delivery checks, due on the last mile's 2 or 5 minutes: a check queued ahead of
@@ -2507,7 +2517,7 @@ export class TrackingSyncService {
     limit: number,
     late: Map<string, number>,
     signal?: AbortSignal,
-  ): Promise<{ parcels: JsonObject[]; more: boolean }> {
+  ): Promise<{ parcels: JsonObject[]; more: boolean; backlog?: { due: number; overdueMs: number } }> {
     const list = (operation: string, read: () => Promise<JsonObject[]>) => this.readList(operation, read, failed, signal);
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
     const unfollowed = new Set(unfiled.filter((parcel) => !listed.has(String(parcel.id)) && unfollowedDue(parcel, now)));
@@ -2516,7 +2526,8 @@ export class TrackingSyncService {
     // read leaves its kind unknown, not empty; the unfollowed ones are those the followed list
     // leaves out, so they need both.
     const followedRead = !failed.has('list_one_off_packages');
-    recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, measureOverdue(followedNow, followedDue, now, this.#startedAt, late));
+    const overdue = measureOverdue(followedNow, followedDue, now, this.#startedAt, late);
+    recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, overdue);
     recordScheduledBacklog('unfollowed', followedRead && !failed.has('list_unfiled_one_off_packages') ? unfollowed.size : null,
       measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late));
     const due = latestFirst([...followedNow, ...unfollowed], late);
@@ -2526,11 +2537,13 @@ export class TrackingSyncService {
     const ids = taken.filter((parcel) => unfollowed.has(parcel)).map((parcel) => String(parcel.id));
     const read = new Map((ids.length ? await list('read_unfiled_one_off_packages', () => this.client.listSyncCandidates(ids)) : [])
       .map((parcel) => [String(parcel.id), parcel]));
-    return { more: due.length > limit, parcels: taken.flatMap((parcel) => {
+    const parcels = taken.flatMap((parcel) => {
       if (!unfollowed.has(parcel)) return [parcel];
       const current = read.get(String(parcel.id));
       return current && unfollowedDue(current, now) ? [current] : [];
-    }) };
+    });
+    return { more: due.length > limit, parcels,
+      ...followedRead ? { backlog: { due: followedNow.length, overdueMs: overdue } } : {} };
   }
 
   /** The one-off parcels oneOffPackages takes from, both lists read at once, with the ones that could not be read. */

@@ -787,7 +787,7 @@ See [OBSERVABILITY.md](OBSERVABILITY.md) for verification monitoring.
 - **Quotas** (enforced in the database): 50 active and 500 total parcels per account, each
   order kept without a number counting as an active parcel.
   Scheduled sync runs every 2 minutes around the clock and processes at most five due parcels per account
-  per run, and ten followed without an account. Treat changes to these limits as security-sensitive.
+  per run, and twenty followed without an account. Treat changes to these limits as security-sensitive.
 - **Queue**: `public.sync_jobs`, deduplicated. Finished jobs are kept for 30 days. Two more
   workers take readers' checks (a first check, a link opened, a refresh), one each, beside the scheduled
   run; while they run a job, its `locked_by` ends in `:readers`, and its `sync_job_completed`

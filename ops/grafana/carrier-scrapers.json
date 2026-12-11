@@ -2218,7 +2218,7 @@
           "type": "timeseries",
           "id": 76,
           "title": "Longest wait for a check",
-          "description": "How long the longest-waiting parcel the scheduled run found due had been due when the run started (due), and how long the oldest check queued for the sync worker had waited (queued), by account or lookup. A lookup due for hours is checked late. Unfollowed lookups, which can be days late, have the next panel. The carrier filter does not apply.",
+          "description": "How long the longest-waiting parcel the scheduled run found due had been due when the run started (due), and how long the oldest check queued for the sync worker had waited (queued), by account or lookup. A lookup due for hours is checked late; one due for over an hour (the dashed line) in every run for 30 minutes is the review's lookups behind schedule: the runs can't keep up. Unfollowed lookups, which can be days late, have the next panel. The carrier filter does not apply.",
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
           "gridPos": {"x": 6, "y": 135, "w": 6, "h": 8},
           "targets": [
@@ -2242,7 +2242,9 @@
               "unit": "s",
               "min": 0,
               "color": {"mode": "palette-classic"},
-              "custom": {"drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "axisSoftMin": 0}
+              "custom": {"drawStyle": "line", "lineWidth": 1, "fillOpacity": 10, "showPoints": "never", "axisSoftMin": 0,
+                "thresholdsStyle": {"mode": "dashed"}},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "transparent", "value": null}, {"color": "red", "value": 3600}]}
             },
             "overrides": []
           },

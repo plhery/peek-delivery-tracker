@@ -3803,7 +3803,7 @@ describe('TrackingSyncService', () => {
     expect(notifier.dispatch.mock.invocationCallOrder[0]).toBeGreaterThan(client.autoLinkPackages.mock.invocationCallOrder[1]!);
   });
 
-  describe('three checks at once', () => {
+  describe('four checks at once', () => {
     // A carrier whose answers the test gives, by carrier and number, and the lookups asked so far.
     const answers = () => {
       const pending = new Map<string, (result: CarrierResult) => void>();
@@ -3828,21 +3828,23 @@ describe('TrackingSyncService', () => {
     const three = () => [parcel('a', 'a', 'ctt', 'TEST0001'), parcel('b', 'b', 'la-poste', 'TEST0002'), parcel('c', 'c', 'gls-de', 'TEST0003')];
     const four = () => [...three(), parcel('e', 'e', 'swiss-post', 'TEST0005')];
     const fourLookups = ['ctt TEST0001', 'la-poste TEST0002', 'gls-de TEST0003', 'swiss-post TEST0005'];
+    const five = () => [...four(), parcel('f', 'f', 'bpost', 'TEST0006')];
+    const fiveLookups = [...fourLookups, 'bpost TEST0006'];
 
-    it('checks three parcels at once, and starts the next when one ends', async () => {
+    it('checks four parcels at once, and starts the next when one ends', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient(four());
+      const client = fakeClient(five());
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
-      await vi.waitFor(() => expect(asked).toHaveLength(3));
-      const fourth = fourLookups.filter((lookup) => !asked.includes(lookup));
-      expect(fourth).toHaveLength(1);
-      await pause();
-      expect(asked).toHaveLength(3);
-      await answer(asked[1]);
       await vi.waitFor(() => expect(asked).toHaveLength(4));
-      expect(asked[3]).toBe(fourth[0]);
-      for (const lookup of [asked[0], asked[2], asked[3]]) await answer(lookup);
-      await expect(running).resolves.toMatchObject({ checked: 4, updated: 4 });
+      const fifth = fiveLookups.filter((lookup) => !asked.includes(lookup));
+      expect(fifth).toHaveLength(1);
+      await pause();
+      expect(asked).toHaveLength(4);
+      await answer(asked[1]);
+      await vi.waitFor(() => expect(asked).toHaveLength(5));
+      expect(asked[4]).toBe(fifth[0]);
+      for (const lookup of [asked[0], asked[2], asked[3], asked[4]]) await answer(lookup);
+      await expect(running).resolves.toMatchObject({ checked: 5, updated: 5 });
     });
 
     it('checks no more than two parcels at once whose lookups open a browser', async () => {
@@ -3852,7 +3854,7 @@ describe('TrackingSyncService', () => {
       const client = fakeClient([browsing('a', 'ctt', 'TEST0001'), browsing('b', 'la-poste', 'TEST0002'),
         browsing('c', 'gls-de', 'TEST0003'), parcel('e', 'e', 'swiss-post', 'TEST0005')]);
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
-      // The third lane takes the next parcel whose lookups open none.
+      // A third lane takes the next parcel whose lookups open none; the fourth finds none left.
       await vi.waitFor(() => expect(asked).toHaveLength(3));
       expect([...asked].sort()).toEqual(['ctt TEST0001', 'la-poste TEST0002', 'swiss-post TEST0005']);
       await answer('swiss-post TEST0005');
@@ -3947,71 +3949,69 @@ describe('TrackingSyncService', () => {
 
     it('checks an out-for-delivery parcel in its place when no check waits ahead', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient([...four(), delivering('d')]);
+      const client = fakeClient([...five(), delivering('d')]);
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
-      await vi.waitFor(() => expect(asked).toHaveLength(3));
+      await vi.waitFor(() => expect(asked).toHaveLength(4));
       expect(asked).toContain('ctt TEST0001');
-      const fourth = fourLookups.filter((lookup) => !asked.includes(lookup));
+      const fifth = fiveLookups.filter((lookup) => !asked.includes(lookup));
       // While the parcel sharing its carrier is checked, the last parcel takes the lane that frees.
       const other = asked.find((lookup) => lookup !== 'ctt TEST0001')!;
       await answer(other);
-      await vi.waitFor(() => expect(asked).toHaveLength(4));
-      expect(asked[3]).toBe(fourth[0]);
-      await answer('ctt TEST0001');
       await vi.waitFor(() => expect(asked).toHaveLength(5));
-      expect(asked[4]).toBe('ctt TEST0004');
+      expect(asked[4]).toBe(fifth[0]);
+      await answer('ctt TEST0001');
+      await vi.waitFor(() => expect(asked).toHaveLength(6));
+      expect(asked[5]).toBe('ctt TEST0004');
       for (const lookup of asked.filter((lookup) => lookup !== other && lookup !== 'ctt TEST0001')) await answer(lookup);
       const summary = await running;
-      expect(summary).toMatchObject({ checked: 5 });
+      expect(summary).toMatchObject({ checked: 6 });
       expect(summary).not.toHaveProperty('last_mile_first');
     });
 
     it('at shutdown, starts no other check, sends the news of those under way and fails once they end', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient(four());
+      const client = fakeClient(five());
       const notifier = { dispatch: vi.fn().mockResolvedValue({ sent: 0, failed: 0, expired: 0 }) };
       const stopping = new AbortController();
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, notifier as never, at)
         .sync({ trigger: 'scheduled', stopping: stopping.signal });
       running.catch(() => undefined);
-      await vi.waitFor(() => expect(asked).toHaveLength(3));
+      await vi.waitFor(() => expect(asked).toHaveLength(4));
       stopping.abort(new WorkerShutdown());
       let settled = false;
       void running.catch(() => undefined).finally(() => { settled = true; });
       const started = [...asked];
-      await answer(started[0]);
-      await pause();
-      expect(settled).toBe(false);
-      await answer(started[1]);
-      await pause();
-      expect(settled).toBe(false);
-      await answer(started[2]);
+      for (const lookup of started.slice(0, 3)) {
+        await answer(lookup);
+        await pause();
+        expect(settled).toBe(false);
+      }
+      await answer(started[3]);
       await expect(running).rejects.toBeInstanceOf(WorkerShutdown);
-      expect(asked).toHaveLength(3);
-      expect(client.completeSyncAttempt).toHaveBeenCalledTimes(3);
-      expect(notifier.dispatch).toHaveBeenCalledTimes(3);
+      expect(asked).toHaveLength(4);
+      expect(client.completeSyncAttempt).toHaveBeenCalledTimes(4);
+      expect(notifier.dispatch).toHaveBeenCalledTimes(4);
     });
 
     it('fails the run once the other checks under way end, when one fails', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient(four());
+      const client = fakeClient(five());
       const lease = new AbortController();
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at)
         .sync({ trigger: 'scheduled', signal: lease.signal });
       let settled = false;
       void running.catch(() => undefined).finally(() => { settled = true; });
-      await vi.waitFor(() => expect(asked).toHaveLength(3));
+      await vi.waitFor(() => expect(asked).toHaveLength(4));
       const lost = new Error('lease lost');
       lease.abort(lost);
       const started = [...asked];
       await answer(started[0]);
       await pause();
-      expect(asked).toHaveLength(3);
+      expect(asked).toHaveLength(4);
       expect(settled).toBe(false);
-      await answer(started[1]);
-      await answer(started[2]);
+      for (const lookup of started.slice(1)) await answer(lookup);
       await expect(running).rejects.toBe(lost);
-      expect(asked).toHaveLength(3);
+      expect(asked).toHaveLength(4);
     });
   });
 
@@ -4339,7 +4339,7 @@ describe('TrackingSyncService', () => {
     const recorded = vi.spyOn(metrics, 'recordScheduledBacklog');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-09T10:12:00Z'));
-    await service.sync();
+    const summary = await service.sync();
     const [account, lookup, unfollowed] = recorded.mock.calls;
     expect(account.slice(0, 2)).toEqual(['account', 1]);
     expect(account[2]).toBeGreaterThan(61 * 60_000);
@@ -4347,6 +4347,8 @@ describe('TrackingSyncService', () => {
     expect(lookup.slice(0, 2)).toEqual(['lookup', 2]);
     expect(lookup[2]).toBeGreaterThan((4 * 60 + 23) * 60_000);
     expect(lookup[2]).toBeLessThanOrEqual((4 * 60 + 24) * 60_000);
+    // The run's job keeps the lookups' backlog, for the review's signal that the runs can't keep up.
+    expect(summary).toMatchObject({ lookups_due: 2, lookup_overdue_s: Math.round((lookup[2] ?? 0) / 1_000) });
     expect(unfollowed.slice(0, 2)).toEqual(['unfollowed', 1]);
     expect(unfollowed[2]).toBeGreaterThan((2 * 60 + 23) * 60_000);
     expect(unfollowed[2]).toBeLessThanOrEqual((2 * 60 + 24) * 60_000);
@@ -4378,7 +4380,9 @@ describe('TrackingSyncService', () => {
     const recorded = vi.spyOn(metrics, 'recordScheduledBacklog');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn() }, null, () => new Date('2026-09-09T10:12:00Z'));
-    await service.sync();
+    const summary = await service.sync();
+    expect(summary).not.toHaveProperty('lookups_due');
+    expect(summary).not.toHaveProperty('lookup_overdue_s');
     // The unfollowed ones are those the followed list leaves out: unknown too.
     expect(recorded.mock.calls.map(([kind, due]) => [kind, due])).toEqual([['account', 0], ['lookup', null], ['unfollowed', null]]);
     recorded.mockClear();

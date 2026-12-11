@@ -7297,7 +7297,10 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "cdek",
-      "recognitionRank": 440
+      "recognitionRank": 440,
+      "recognitionPattern": "^10\\d{9}$",
+      "browserRecognitionRank": 440,
+      "browserRecognitionPattern": "^AK\\d{9}$"
     },
     "linkRules": [
       {
@@ -7319,6 +7322,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^10\\d{9}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^AK\\d{9}$",
         "confidence": "low"
       }
     ],

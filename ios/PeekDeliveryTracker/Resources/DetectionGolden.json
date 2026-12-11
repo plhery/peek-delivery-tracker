@@ -91869,6 +91869,18 @@
     ]
   },
   {
+    "input": "AK000000009",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "cdek",
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it"
+    ]
+  },
+  {
     "input": "ALAEAEF000892617",
     "carrier": "unknown",
     "confidence": "none",

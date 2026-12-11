@@ -1707,6 +1707,15 @@ export class SupabaseServiceClient extends SupabaseClient {
       [['user_id', `eq.${userId}`], ['one_off', 'is.false'], ['archived_at', 'is.null']]);
   }
 
+  /** The account's checks an opening queued (openingChecks.ts) that are still queued or running, queued after `since`. */
+  async openingChecksUnderWay(userId: string, since: Date): Promise<{ packageId: string; jobId: string; since: string }[]> {
+    return rows(await this.request(`/rest/v1/sync_jobs?${query({
+      select: 'id,package_id,requested_at', user_id: `eq.${userId}`, reason: 'eq.opened', state: 'in.(queued,running)',
+      requested_at: `gt.${since.toISOString()}`, order: 'requested_at.desc', limit: '20',
+    })}`)).flatMap((row) => typeof row.id === 'string' && typeof row.package_id === 'string'
+      && typeof row.requested_at === 'string' ? [{ packageId: row.package_id, jobId: row.id, since: row.requested_at }] : []);
+  }
+
   /** When the account's apps last read its parcels (record_account_opened), or null if they never did. */
   async accountOpenedAt(userId: string): Promise<Date | null> {
     const row = rows(await this.request(`/rest/v1/account_activity?${query({

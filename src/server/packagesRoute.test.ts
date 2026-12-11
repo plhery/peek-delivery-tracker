@@ -5,6 +5,7 @@ import { forgetAppNotices } from './appNotices';
 import { SupabaseAuthenticator } from './auth';
 import * as observability from './observability';
 import { SupabaseClient, SupabaseError, SupabaseServiceClient, SupabaseUserClient } from './supabase';
+import { deliveryToday } from './trackingSync';
 
 // Synthetic identifiers only.
 const userId = '55000000-0000-4000-a000-000000000001';
@@ -34,6 +35,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
   // The account's apps were open a moment ago: the read brings no check forward.
   vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockResolvedValue(new Date());
+  vi.spyOn(SupabaseServiceClient.prototype, 'openingChecksUnderWay').mockResolvedValue([]);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -94,7 +96,6 @@ it('does not record a read from an app or page out of sight', async () => {
 });
 
 describe('opened after a while away', () => {
-  const today = new Date().toISOString().slice(0, 10);
   const open = (id: string, values: Record<string, unknown> = {}) => ({ id, user_id: userId, one_off: false, carrier: 'la-poste',
     tracking_number: 'TEST1234', created_at: new Date(Date.now() - 86_400_000).toISOString(), last_synced_at: new Date(Date.now() - 3_600_000).toISOString(),
     sync_status: 'ok', archived_at: null, current_stage: 'in_transit', expected_delivery: null, carrier_data: {}, ...values });
@@ -109,13 +110,33 @@ describe('opened after a while away', () => {
   it('gets the parcels expected today checked first, and says which checks to follow', async () => {
     const before = vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockResolvedValue(new Date(Date.now() - 3_600_000));
     const listed = vi.spyOn(SupabaseServiceClient.prototype, 'listOpenAccountPackages')
-      .mockResolvedValue([open(parcel.id), open(expectedId, { expected_delivery: today })]);
-    const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: jobId }, queued: true });
+      .mockResolvedValue([open(parcel.id), open(expectedId, { expected_delivery: deliveryToday(open(expectedId), new Date()) })]);
+    const requestedAt = new Date().toISOString();
+    const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob')
+      .mockResolvedValue({ row: { id: jobId, requested_at: requestedAt }, queued: true });
+    vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([parcel, { ...parcel, id: expectedId }]);
     const answer = await (await list()).json();
     expect(before).toHaveBeenCalledExactlyOnceWith(userId);
     expect(listed).toHaveBeenCalledExactlyOnceWith(userId);
     expect(queued).toHaveBeenCalledExactlyOnceWith({ userId, packageId: expectedId, reason: 'opened' });
     expect(answer.checking).toEqual([{ packageId: expectedId, jobId }]);
+    expect(answer.packages.map((row: { id: string; checking_since?: string }) => [row.id, row.checking_since]))
+      .toEqual([[parcel.id, undefined], [expectedId, requestedAt]]);
+  });
+
+  it('reports the checks an earlier opening queued on a read out of sight, without starting any', async () => {
+    const requestedAt = new Date(Date.now() - 20_000).toISOString();
+    const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'openingChecksUnderWay')
+      .mockResolvedValue([{ packageId: parcel.id, jobId, since: requestedAt }]);
+    const before = vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockClear();
+    const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockClear();
+    const answer = await (await list('?hidden=true')).json();
+    expect(underWay).toHaveBeenCalledExactlyOnceWith(userId, expect.any(Date));
+    expect(Date.now() - underWay.mock.calls[0]![1].getTime()).toBeGreaterThanOrEqual(600_000);
+    expect(answer.checking).toEqual([{ packageId: parcel.id, jobId }]);
+    expect(answer.packages[0].checking_since).toBe(requestedAt);
+    expect(before).not.toHaveBeenCalled();
+    expect(queued).not.toHaveBeenCalled();
   });
 
   it('brings no check forward while the apps were on screen, nor for a read out of sight', async () => {
@@ -136,6 +157,16 @@ describe('opened after a while away', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).not.toHaveProperty('checking');
     expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'packages', operation: 'queue_opening_checks' });
+  });
+
+  it('still lists the parcels when the checks under way cannot be read', async () => {
+    const failure = new SupabaseError('down');
+    vi.spyOn(SupabaseServiceClient.prototype, 'openingChecksUnderWay').mockRejectedValue(failure);
+    const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
+    const answer = await (await list('?hidden=true')).json();
+    expect(answer).not.toHaveProperty('checking');
+    expect(answer.packages[0]).not.toHaveProperty('checking_since');
+    expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'packages', operation: 'read_opening_checks' });
   });
 });
 

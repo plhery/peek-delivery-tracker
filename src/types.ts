@@ -124,6 +124,8 @@ export interface Parcel {
   lastSyncedAt?: string;
   /** When Peek last heard from the carrier (served `checked_at`), which the sync line shows; older servers send none. */
   checkedAt?: string;
+  /** Since when a check the reader waits for has been queued or running (served `checking_since`): the parcel shows it (parcelCheck.ts). */
+  checkingSince?: string;
   syncStatus: SyncStatus;
   syncError?: string;
   trackingUrl?: string;

@@ -149746,6 +149746,11 @@
             "format": "date-time",
             "description": "When Peek last heard from the parcel's carrier: the last check a source answered with something that counts, or last_synced_at when the parcel's routing records no answer; never later than last_synced_at, and absent while last_synced_at is null. The sync line (\"Last checked\", \"Updated\") reads it. last_synced_at says when Peek last asked, which every check moves, one no source answered included. Older servers leave it out: a client falls back to last_synced_at."
           },
+          "checking_since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Set while a check the reader is waiting for is queued or running: the one opening the apps queued for this parcel (the list's checking), only when its shown state is older than its on-screen cadence. When it was queued. Absent otherwise, so a parcel that isn't being re-checked reads as before. Once it clears, checked_at at or after it means a source answered; last_synced_at at or after it with checked_at before it means none did."
+          },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"
           },
@@ -150460,8 +150465,8 @@
           },
           "checking": {
             "type": "array",
-            "maxItems": 5,
-            "description": "Opened after more than 15 minutes out of sight, the account's apps get the parcels out for delivery or expected today that are due for a check checked first, at most five: each check this read queued, or found queued or under way. Follow each at GET /api/sync/jobs: while it runs the parcel's sync_status is syncing, and once it ends its last_synced_at has moved, unless a check under way stood in for it. Absent when there is none, and on a read with hidden=true.",
+            "maxItems": 20,
+            "description": "The checks the account's apps are waiting for: opened after more than 15 minutes out of sight, they get the parcels out for delivery or expected today that are due for a check checked first, at most five at a time. Each check this read queued, or that an earlier read queued and is still queued or running, on a read with hidden=true too, which starts none. Follow each at GET /api/sync/jobs; its parcel's checking_since is set until it ends. Absent when there is none.",
             "items": {
               "$ref": "#/components/schemas/OpeningCheck"
             }

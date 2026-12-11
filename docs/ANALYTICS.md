@@ -74,6 +74,10 @@ are virtual names, never real URLs.
   A parcel whose carrier writes its timeline in advance, with nothing confirmed past the order's registration
   ("Yusuda posts a pre-written timeline, not real scans"), counts `parcel-written-ahead-shown` the same way; the
   "Written in advance" table adds the "is this right?" answers to what the session did next.
+  A parcel checked with its carrier as the app opens (its status words shimmer) counts `parcel-checking-shown`
+  once per check as it shows, and once as it ends: `parcel-checking-news`, `parcel-checking-no-news`, or
+  `parcel-checking-no-answer` when the carrier didn't answer in time. The "Checking with the carrier on opening"
+  table counts them per platform and week.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device. An
   order a guest's device brings into the account on signing in is no new `order-add`.

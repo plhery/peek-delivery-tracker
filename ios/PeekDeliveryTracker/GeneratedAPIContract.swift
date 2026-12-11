@@ -9628,6 +9628,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var lastStatusText: String? = nil
     var lastSyncedAt: String? = nil
     var checkedAt: String? = nil
+    var checkingSince: String? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -9665,6 +9666,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case lastStatusText
         case lastSyncedAt
         case checkedAt
+        case checkingSince
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -11390,6 +11392,7 @@ extension Parcel {
         lastStatusText = try values.decodeIfPresent(String.self, forKey: .lastStatusText)
         lastSyncedAt = try values.decodeIfPresent(String.self, forKey: .lastSyncedAt)
         checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
+        checkingSince = try values.decodeIfPresent(String.self, forKey: .checkingSince)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)

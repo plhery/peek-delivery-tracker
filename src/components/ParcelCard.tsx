@@ -2,7 +2,8 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
-import { estimateDays, numberToCheck } from '../lib/messages';
+import { estimateDays, localizedRelativeTime, numberToCheck } from '../lib/messages';
+import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
 import { awaitedCarrier, listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly } from '../lib/parcelStatus';
@@ -51,6 +52,14 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   // As the card writes it: "expected today", never a bare day, which reads as the day a delivered parcel came.
   const expectedDay = expectedDelivery && t('parcel.expectedDay', { date: expectedDelivery });
   const statusLabel = parcelStatusLabel(parcel, t, locale, languageTag);
+  // Re-checked on opening, its stage and date shimmer and no word is added; a carrier that didn't answer leaves the
+  // check's age said.
+  const rechecking = useParcelCheck(parcel);
+  const sweeping = rechecking === 'checking' || rechecking === 'slow';
+  const sweep = sweeping ? ' check-sweep' : '';
+  const unanswered = rechecking === 'failed' && (parcel.checkedAt ?? parcel.lastSyncedAt)
+    ? t('check.checkedAgo', { age: localizedRelativeTime((parcel.checkedAt ?? parcel.lastSyncedAt)!, t, languageTag) }) : null;
+  const stageWords = sweeping ? <span className="check-sweep">{statusLabel}</span> : statusLabel;
   useRoundOverShown(parcel.id, parcelRoundOver(parcel));
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   // The date in full on hovering it, on a desktop.
@@ -150,13 +159,15 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
 
   // New since the parcel was last opened: a dot before the status line, which a screen reader hears first.
   const marked = useMarkNewUpdates() && hasNewUpdate(parcel);
-  const described = [statusAria, peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, deliveryLabel].filter(Boolean).join('. ');
+  const described = [statusAria, sweeping && t('check.aria', { carrier: carrier.name }), unanswered,
+    peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, deliveryLabel].filter(Boolean).join('. ');
   const placedLabel = hero && !arrived ? `${t('app.nextUp')}: ${described}` : described;
   const label = marked ? `${t('parcel.newUpdate')}. ${placedLabel}` : placedLabel;
   // Always there, so it fades and the words slide back as it clears.
   const mark = <i className="parcel-card__new" data-on={marked ? '' : undefined} aria-hidden="true" />;
 
   const check = current?.stage === 'delivered' && <Icon name="check" />;
+  useSweepInStep(button, sweeping);
 
   return <div ref={row} data-parcel-id={parcel.id} data-carrier={carrier.id} data-arrived={turned ? '' : arrived ? 'turning' : undefined} style={branding.style} className={`parcel-card-swipe${hero ? ' parcel-card-swipe--hero' : ''}`}>
     <div className="parcel-card-swipe__clip">
@@ -177,18 +188,18 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
           {noteMatch}
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
-          <span className="parcel-card__summary"><span className="parcel-card__state">{mark}{arrived && check}{statusLabel}</span>{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{(expectedDelivery || (arrived && completionDate)) && <><span aria-hidden="true">·</span><span className="parcel-card__eta" title={shownDateTitle}>{expectedDay || completionDate}</span></>}{peekAiWords && <><span aria-hidden="true">·</span><PeekAiPhrase words={peekAiWords} className="parcel-card__eta" /></>}</span>
+          <span className="parcel-card__summary"><span className="parcel-card__state">{mark}{arrived && check}{stageWords}</span>{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{(expectedDelivery || (arrived && completionDate)) && <><span aria-hidden="true">·</span><span className={`parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}</span></>}{peekAiWords && <><span aria-hidden="true">·</span><PeekAiPhrase words={peekAiWords} className="parcel-card__eta" /></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>
           {flagChip}
         </> : <>
           {placed && <CardRoute route={route} />}
           <span className="parcel-card__top"><CarrierMark carrier={carrier} />{peekAiWords
-            ? <span className="parcel-card__dates">{expectedDay && <span className="parcel-card__eta" title={estimateTitle}>{expectedDay}</span>}<PeekAiPhrase words={peekAiWords} /></span>
-            : (expectedDay || completionDate) && <span className={completionDate ? 'parcel-card__completion' : 'parcel-card__eta'} title={shownDateTitle}>{expectedDay || completionDate}</span>}</span>
+            ? <span className="parcel-card__dates">{expectedDay && <span className={`parcel-card__eta${sweep}`} title={estimateTitle}>{expectedDay}</span>}<PeekAiPhrase words={peekAiWords} /></span>
+            : (expectedDay || completionDate) && <span className={completionDate ? 'parcel-card__completion' : `parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}</span>}</span>
           <strong className="parcel-card__label">{shownName}</strong>
           {noteMatch}
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
-          {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{statusLabel}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}</span>}
+          {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{stageWords}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>}
           {flagChip}
         </>}
       </button>

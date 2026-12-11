@@ -82,6 +82,7 @@ import { pickupPoint } from '../lib/pickupPoint';
 import { importChargesLine } from '../lib/importCharges';
 import type { CardOrigin } from '../lib/cardTransition';
 import { useRefreshAnimation } from '../lib/useRefreshAnimation';
+import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import type { ApiAuth } from '../lib/apiClient';
 import type { GivenPostcode } from '../lib/postcodeMemory';
 import { createAccountFeedback, createAccountShare, demoAccountShare } from '../peek/links';
@@ -347,8 +348,13 @@ export function ParcelDetail({
   const sendFeedback = useMemo(() => apiAuth ? createAccountFeedback(apiAuth) : null, [apiAuth]);
   const moving = parcelHasCarrierUpdate(parcel);
   const showPeekAi = useShowPeekAi();
+  // Re-checked on opening: the stage and date shimmer, the history holds a place for the news, the page says so from
+  // 10 s, and Pip asks once the check has answered (parcelCheck.ts).
+  const rechecking = useParcelCheck(parcel);
+  const sweeping = rechecking === 'checking' || rechecking === 'slow';
+  const sweep = sweeping ? ' check-sweep' : '';
   const feedback = useParcelFeedback({
-    kind: !sendFeedback || parcel.archivedAt || !parcel.lastSyncedAt ? null
+    kind: !sendFeedback || parcel.archivedAt || !parcel.lastSyncedAt || sweeping ? null
       : parcel.carrier === 'unknown' && !moving ? 'unknown' : automaticTracking || moving ? 'found' : null,
     scan: scanIdentity(parcel),
     scanned: moving,
@@ -373,6 +379,7 @@ export function ParcelDetail({
     header: () => header.current,
     canPull: () => !editingCarrier && !confirmingDelete && !noteBusy,
   });
+  useSweepInStep(dialog, sweeping);
 
   function openMap() {
     if (!route) return;
@@ -793,14 +800,17 @@ export function ParcelDetail({
             </button>
           </p>
         )}
-        <p className="detail__state">{statusLabel}</p>
+        <p className={`detail__state${sweep}`}>{statusLabel}</p>
+        {rechecking === 'slow' && <p className="detail__check-line" aria-hidden="true">{t('check.still', { carrier: displayedCarrier.name })}</p>}
+        {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
+          { carrier: displayedCarrier.name })}</p>}
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
         {writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
         {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}
         {(completionDate || estimate) && (
-          <p className="detail__arrival" title={arrivalTitle}>
+          <p className={`detail__arrival${sweep}`} title={arrivalTitle}>
             {completionDate
               ? localizedDatePhrase(completionDate, t)
               // While the carrier has only the label, its day often doesn't hold: the page says whose estimate it is.
@@ -942,13 +952,14 @@ export function ParcelDetail({
         <section className="detail__timeline">
           <TrackingJournal events={parcel.events} planned={parcel.plannedEvents} written={parcel.writtenAheadEvents}
             writtenAheadBy={parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : undefined} planOpen={writtenOnly} syncing={status.syncing}
-            returnHeld={parcel.returnHeld} />
+            returnHeld={parcel.returnHeld} checkingWith={sweeping ? displayedCarrier.name : undefined} />
         </section>
       )}
 
       <div className="detail__sync">
         <div className="detail__freshness">
           <div className="detail__freshness-times">
+            {rechecking === 'failed' && <span className="detail__no-answer">{t('check.noAnswer', { carrier: displayedCarrier.name })}</span>}
             {parcel.nextCheckAt && !parcel.archivedAt && <span>{t('detail.nextCheckAfter', { date: dayAndTime(new Date(parcel.nextCheckAt).toLocaleDateString(languageTag), localizedClockTime(new Date(parcel.nextCheckAt), languageTag, use24HourTime), languageTag) })}</span>}
             {lastChecked && <span>{t('detail.lastChecked', { date: lastChecked })}</span>}
             {lastUpdate && <span>{t('detail.lastUpdate', { date: lastUpdate })}</span>}

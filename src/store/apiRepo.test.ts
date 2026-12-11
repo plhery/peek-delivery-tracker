@@ -794,6 +794,52 @@ describe('createApiRepo', () => {
     },
   );
 
+  it('follows the checks an opening brought forward every 2 s and reads the list again once they end', async () => {
+    const since = '2026-12-11T09:30:00.000Z';
+    const jobId = contractFixture.job.id;
+    let jobReads = 0;
+    const fetch = vi.fn(async (path: string) => {
+      if (path.startsWith('/api/sync/jobs?')) {
+        jobReads += 1;
+        return response({ jobs: [{ ...contractFixture.job, status: jobReads < 2 ? 'running' : 'succeeded' }] });
+      }
+      return response({ packages: [{ ...packageRow, checking_since: since }], checking: [{ packageId: packageRow.id, jobId }] });
+    });
+    vi.stubGlobal('fetch', fetch);
+    const repo = createApiRepo();
+    const onChange = vi.fn();
+    const unsubscribe = repo.subscribe!(onChange);
+    const [parcel] = await repo.list();
+    expect(parcel.checkingSince).toBe(since);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(fetch).toHaveBeenLastCalledWith(`/api/sync/jobs?ids=${jobId}`, expect.anything());
+    expect(onChange).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(jobReads).toBe(2);
+    unsubscribe();
+  });
+
+  it('stops following a check after 45 s, and forgets one under way in the saved list', async () => {
+    const fetch = vi.fn(async (path: string) => path.startsWith('/api/sync/jobs?')
+      ? response({ jobs: [{ ...contractFixture.job, status: 'running' }] })
+      : response({ packages: [{ ...packageRow, checking_since: '2026-12-11T09:30:00.000Z' }], checking: [{ packageId: packageRow.id, jobId: contractFixture.job.id }] }));
+    vi.stubGlobal('fetch', fetch);
+    const repo = createApiRepo();
+    const unsubscribe = repo.subscribe!(vi.fn());
+    await repo.list();
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(fetch.mock.calls.filter(([path]) => path.startsWith('/api/sync/jobs?')).length).toBeLessThanOrEqual(22);
+    const reads = fetch.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(fetch.mock.calls.length).toBe(reads);
+    unsubscribe();
+    const cached = createApiRepo().cachedList?.();
+    expect(cached).toHaveLength(1);
+    expect(cached![0].checkingSince).toBeUndefined();
+  });
+
   it('stops monitoring after unsubscribe and never publishes a late refresh', async () => {
     const fetch = vi.fn()
       .mockResolvedValueOnce(response({ package: packageRow, jobIds: [contractFixture.job.id] }))

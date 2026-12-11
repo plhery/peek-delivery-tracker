@@ -9656,6 +9656,7 @@ data class Parcel(
     @SerialName("last_status_text") val lastStatusText: String? = null,
     @SerialName("last_synced_at") val lastSyncedAt: String? = null,
     @SerialName("checked_at") val checkedAt: String? = null,
+    @SerialName("checking_since") val checkingSince: String? = null,
     @SerialName("sync_status") val syncStatus: SyncStatus,
     @SerialName("sync_error") val syncError: String? = null,
     @SerialName("tracking_url") val trackingUrl: String? = null,

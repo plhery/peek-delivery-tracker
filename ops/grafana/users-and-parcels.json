@@ -6584,6 +6584,109 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 96,
+      "title": "Checks on opening",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 319,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 95,
+      "title": "Checking with the carrier on opening: shown and how it ended, per week",
+      "description": "A parcel out for delivery or expected today whose last check is older than its usual rhythm is checked with its carrier as the reader opens the app: its status words shimmer on its card and page, its history gets a placeholder top row, and after 10 seconds the page says \"Still checking with DHL…\". Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in, checks shown (each parcel once per check), and how they ended: the carrier answered with news, answered with nothing new (or the check was dropped), or did not answer within 45 seconds (the card then says how long ago the parcel was last checked, the page \"DHL didn't answer just now.\"). The percentages are of the checks that ended. The apps count it from their release after this panel. From Umami's parcel-checking-shown, parcel-checking-news, parcel-checking-no-news and parcel-checking-no-answer events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 320,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-checking-shown', 'parcel-checking-news', 'parcel-checking-no-news', 'parcel-checking-no-answer')\n)\nselect date_trunc('week', created_at)::date as \"Week\", substr(platform, 3) as \"Platform\",\n  count(distinct session_id) filter (where event_name = 'parcel-checking-shown') as \"Sessions shown\",\n  count(*) filter (where event_name = 'parcel-checking-shown') as \"Checks shown\",\n  count(*) filter (where event_name = 'parcel-checking-news') as \"With news\",\n  count(*) filter (where event_name = 'parcel-checking-no-news') as \"No news\",\n  count(*) filter (where event_name = 'parcel-checking-no-answer') as \"No answer\",\n  round(100.0 * count(*) filter (where event_name = 'parcel-checking-news')\n    / nullif(count(*) filter (where event_name in ('parcel-checking-news', 'parcel-checking-no-news', 'parcel-checking-no-answer')), 0), 1) as \"News %\",\n  round(100.0 * count(*) filter (where event_name = 'parcel-checking-no-answer')\n    / nullif(count(*) filter (where event_name in ('parcel-checking-news', 'parcel-checking-no-news', 'parcel-checking-no-answer')), 0), 1) as \"No answer %\"\nfrom events\ngroup by 1, 2\norder by 1 desc, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "News %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No answer %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

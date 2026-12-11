@@ -151,6 +151,10 @@
 /* The nudge lines the flag up with the scan text above it. */
 .tracking-journal__flag { flex: none; margin-left: -1px; font-size: 12px; line-height: 1; }
 .tracking-journal .tracking-journal__relay { margin-top: 3px; font-size: 11px; color: var(--ink-soft); }
+/* While the carrier is asked, a placeholder tops today's scans: a bar for its time, its line sweeping. */
+.tracking-journal__events > li.tracking-journal__checking { align-items: center; }
+.tracking-journal__checking-bar { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--ink-soft) 18%, transparent); }
+.tracking-journal .tracking-journal__checking p { color: var(--ink-soft); }
 .tracking-journal .timeline-empty { margin-top: 12px; color: var(--ink-soft); }
 /* Steps the carrier's site shows that no scan confirms: one quiet line, and behind it the steps, greyed on dashed marks
    joined by a dashed rail, apart from the scans. */

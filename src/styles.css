@@ -126,6 +126,20 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) { .parcel-card__new { transition: opacity .3s ease, width .3s ease, margin-right .3s ease; } }
 .parcel-card__place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .parcel-card__top > .parcel-card__eta, .parcel-card__top > .parcel-card__completion { font-size: 11px; text-align: right; flex: 0 1 auto; max-width: 52%; }
+/* A parcel being checked with its carrier right now (useParcelCheck): a light sweeps across its status words, and no
+   word is added. Every sweep runs on one clock (useSweepInStep), so a list of them moves as one. With reduced motion the
+   words hold still, a shade lighter; in forced colours they stay as they are. */
+.check-sweep {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(100deg, color-mix(in srgb, currentColor 45%, transparent) 0 35%, currentColor 50%, color-mix(in srgb, currentColor 45%, transparent) 65% 100%) 150% 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  animation: check-sweep 1.8s linear infinite;
+}
+@keyframes check-sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .check-sweep { animation: none; background: none; -webkit-text-fill-color: color-mix(in srgb, currentColor 60%, transparent); } }
+@media (forced-colors: active) { .check-sweep { animation: none; background: none; -webkit-text-fill-color: currentColor; } }
+/* The carrier left a check unanswered: when the parcel was last checked, in the status line's own colour, dimmed. */
+.parcel-card__checked { color: color-mix(in srgb, var(--tone) 70%, transparent); white-space: nowrap; }
 .carrier-mark { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--carrier-brand); font-size: 12px; font-weight: 750; line-height: 1.2; }
 .carrier-mark__name { overflow-wrap: anywhere; }
 button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke: none; stroke-width: 0; overflow: visible; }
@@ -401,6 +415,8 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 .detail__refresh svg { width: 19px; height: 19px; stroke-width: 1.6; }
 .detail__sync-error, .detail__check-error, .detail__copy-error, .detail__title-error { font-size: 12px; color: var(--orange-text); margin: 12px 0 0; }
 .detail__check-notice { color: var(--tone); font-size: 12px; margin: 12px 0 0; }
+.detail__check-line { margin: 4px 0 0; color: var(--tone); font-size: 12px; }
+.detail__no-answer { color: var(--orange-text); }
 .detail__outage { margin: 12px 0 0; color: var(--ink-soft); font-size: 12px; }
 .detail__outage p { margin: 0; }
 .detail__outage-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); font-weight: 500; text-decoration: none; }

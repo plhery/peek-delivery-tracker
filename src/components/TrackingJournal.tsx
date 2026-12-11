@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useDateTitle } from '../lib/dateTitle';
 import { dayAndTime, localizedCalendarDate, localizedClockTime, scanDate, timeZoneName } from '../lib/format';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
@@ -25,10 +25,12 @@ const LISTED_DAYS = 3;
  * show at first, still greyed and apart from the scans: the page says under the
  * status that the carrier posts a pre-written timeline (`writtenAheadOnly`).
  */
-export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, planOpen = false, syncing = false, fold = false, returnHeld = false }: {
+export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, planOpen = false, syncing = false, fold = false, returnHeld = false, checkingWith }: {
   events: TrackingEvent[]; planned?: PlannedEvent[]; written?: PlannedEvent[]; writtenAheadBy?: string; planOpen?: boolean; syncing?: boolean; fold?: boolean;
   /** The server holds the parcel's return (`currentEvent`). */
   returnHeld?: boolean;
+  /** The carrier being asked right now (`useParcelCheck`): a placeholder row tops today's scans until it answers. */
+  checkingWith?: string;
 }) {
   const { languageTag, locale, t, use24HourTime } = useI18n();
   const dateTitle = useDateTitle();
@@ -72,8 +74,15 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
   const folded = fold && events.length > FOLD_FROM_EVENTS && days.length > OPEN_DAYS;
   const listed = folded && !oldestShown ? days.slice(0, OPEN_DAYS + LISTED_DAYS) : days;
   const oldest = days.slice(listed.length).reduce((count, [, group]) => count + group.events.length, 0);
+  const todayFirst = listed[0]?.[1].date ? sameDay(listed[0][1].date, now) : false;
+  // Screen readers hear the check from the page's status line; this row is only its picture.
+  const ghost = checkingWith && <li className="tracking-journal__checking" aria-hidden="true">
+    <span className="tracking-journal__checking-bar" />
+    <div><p className="check-sweep">{t('check.with', { carrier: checkingWith })}</p></div>
+  </li>;
 
-  const scans = (group: { events: TrackingEvent[] }) => <ol className="tracking-journal__events">
+  const scans = (group: { events: TrackingEvent[] }, top?: ReactNode) => <ol className="tracking-journal__events">
+    {top}
     {group.events.map(event => {
       const when = scanDate(event);
       const isCurrent = event.id === current?.id;
@@ -105,13 +114,17 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
       : writtenAheadBy && <p className="tracking-journal__predicted-note">{note}</p>}
     {!events.length ? <p className="timeline-empty">{t(syncing ? 'timeline.emptySyncing' : 'timeline.empty')}</p>
       : <ol className="tracking-journal__days" aria-label={t('timeline.label')}>
+        {ghost && !todayFirst && <li key="checking">
+          <h3>{t('time.today')}</h3>
+          <ol className="tracking-journal__events">{ghost}</ol>
+        </li>}
         {listed.map(([key, group], index) => <li key={key}>
           {folded && index >= OPEN_DAYS && index < OPEN_DAYS + LISTED_DAYS ? <details className="tracking-journal__day">
             <summary><h3 title={dateTitle(group.date && { date: group.date })}>{dayLabel(group.date, key)}</h3><span className="tracking-journal__count">{updates(group.events.length)}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5" /></svg></span></summary>
             {scans(group)}
           </details> : <>
             <h3 title={dateTitle(group.date && { date: group.date })}>{dayLabel(group.date, key)}</h3>
-            {scans(group)}
+            {scans(group, index === 0 && todayFirst ? ghost : undefined)}
           </>}
         </li>)}
       </ol>}

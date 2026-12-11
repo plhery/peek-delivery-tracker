@@ -5281,6 +5281,11 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10-serial"
       },
       {
+        "pattern": "^PH\\d{11}$",
+        "confidence": "low",
+        "checksum": "s10-serial"
+      },
+      {
         "pattern": "^98\\d{11}$",
         "confidence": "low",
         "servedCountriesOnly": true

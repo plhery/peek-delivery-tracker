@@ -118504,6 +118504,19 @@
     ]
   },
   {
+    "input": "PH19999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste",
+      "china-post"
+    ],
+    "asked": [
+      "china-post",
+      "la-poste"
+    ]
+  },
+  {
     "input": "PH2542959127193",
     "carrier": "unknown",
     "confidence": "low",

@@ -2525,7 +2525,7 @@
     },
     {
       "type": "timeseries",
-      "id": 95,
+      "id": 97,
       "title": "Parcels from Amazon's Share tracking links, weekly",
       "description": "Parcels added each UTC week from the link Amazon's app makes with Share tracking (the amazon-order carrier), which Peek follows without the reader's Amazon account. The refusal of an Amazon-delivered number, the Amazon orders guide and the forwarding page's Amazon line point readers to it. Parcels in accounts and lookups; those deleted since are not counted.",
       "datasource": {

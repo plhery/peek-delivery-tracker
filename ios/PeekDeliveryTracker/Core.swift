@@ -270,6 +270,10 @@ enum ServerSetting {
     static let choiceKey = "sdt.server.v1"
     /// Whether crashes on another server reach Peek's Sentry. It stays off until the reader turns it on.
     static let crashReportsKey = "sdt.server.crashReports"
+    /// The last answer of the server a build is made for, kept when that server isn't Peek's (`ownConfiguration`).
+    static let ownAnswerKey = "sdt.server.own.v1"
+    /// Peek's own site, whose app asks about parcels and reminds guests of accounts as its pages do.
+    static let peekHost = "peektracker.com"
 
     private static let chosen = OSAllocatedUnfairLock<AppConfiguration?>(initialState: nil)
 
@@ -277,7 +281,7 @@ enum ServerSetting {
     static var current: AppConfiguration {
         chosen.withLock { value in
             if let value { return value }
-            let read = configuration(.builtIn, choice: storedChoice())
+            let read = configuration(ownConfiguration(.builtIn), choice: storedChoice())
             value = read
             return read
         }
@@ -303,7 +307,7 @@ enum ServerSetting {
     /// Switches the app's configuration to a server: the stores made after this call work with it.
     static func use(_ choice: ServerChoice?) {
         save(choice)
-        let next = configuration(.builtIn, choice: choice)
+        let next = configuration(ownConfiguration(.builtIn), choice: choice)
         chosen.withLock { $0 = next }
     }
 
@@ -325,6 +329,40 @@ enum ServerSetting {
         // A switch made while the server answered wins.
         if fresh != choice, storedChoice(in: defaults) == choice { save(fresh, in: defaults) }
         return tooOld
+    }
+
+    /// Whether the build is made for Peek's own server, as the App Store's is, or for none (the demo).
+    static func isPeeks(_ builtIn: AppConfiguration) -> Bool {
+        builtIn.mode == .demo || builtIn.apiBaseURL.host?.lowercased() == peekHost
+    }
+
+    /// The build's own server as the app works with it. A build made for another server, such as a self-hoster's, asks
+    /// about parcels and reminds guests of accounts as that server last said (`recheckOwn`), as the app does on a server
+    /// chosen in Settings, and does neither until it has answered; Peek's own build keeps what it always did.
+    static func ownConfiguration(_ builtIn: AppConfiguration, defaults: UserDefaults = .standard) -> AppConfiguration {
+        if isPeeks(builtIn) { return builtIn }
+        let instance = ownAnswer(in: defaults, builtIn: builtIn)
+        var own = builtIn
+        own.asksParcelFeedback = instance?.parcelFeedback ?? false
+        own.remindsOfAccount = instance?.accountReminders ?? false
+        return own
+    }
+
+    /// What the build's own server last answered, unless the answer came from the server of an earlier build.
+    private static func ownAnswer(in defaults: UserDefaults, builtIn: AppConfiguration) -> InstanceResponse? {
+        guard let data = defaults.data(forKey: ownAnswerKey),
+              let kept = try? JSONDecoder().decode(ServerChoice.self, from: data),
+              isBuiltIn(kept.origin, builtIn) else { return nil }
+        return kept.instance
+    }
+
+    /// At launch on a build made for another server than Peek's, asks that server what it offers and keeps the answer
+    /// for the next launch (`ownConfiguration`); an unreachable server keeps the last one. Peek's own build asks nothing.
+    static func recheckOwn(session: URLSession = .shared, defaults: UserDefaults = .standard,
+                           builtIn: AppConfiguration = .builtIn) async {
+        guard !isPeeks(builtIn), case .success(let instance) = await ask(builtIn.apiBaseURL, session: session),
+              let data = try? JSONEncoder().encode(ServerChoice(origin: builtIn.apiBaseURL, instance: instance)) else { return }
+        defaults.set(data, forKey: ownAnswerKey)
     }
 
     /// Whether crashes reach Peek's Sentry: always on the build's own server, on another once the reader agreed.

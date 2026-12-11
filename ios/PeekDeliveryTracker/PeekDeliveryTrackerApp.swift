@@ -202,8 +202,15 @@ struct RootView: View {
                 parcels.refreshDeliverySurfaces()
             }
         }
-        // Another server is asked again what it offers; its answer counts from the next launch.
-        .task { serverTooOld = await ServerSetting.recheck() }
+        // Another server is asked again what it offers, and so is the build's own where it isn't Peek's; the answer
+        // counts from the next launch.
+        .task {
+            if AppConfiguration.current.storageSuffix.isEmpty {
+                await ServerSetting.recheckOwn()
+            } else {
+                serverTooOld = await ServerSetting.recheck()
+            }
+        }
         .alert(localizer.text("server.tooOld"), isPresented: $serverTooOld) {
             Button(localizer.text("common.close"), role: .cancel) {}
         }

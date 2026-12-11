@@ -716,6 +716,93 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertEqual(ServerSetting.storedChoice(in: defaults), switched)
     }
 
+    /// Peek's own build, and the demo, ask about parcels and remind guests of accounts as always, and ask their server
+    /// nothing at launch, whatever was kept.
+    func testPeeksOwnBuildAsksAndRemindsAsAlwaysAndAsksTheServerNothing() async throws {
+        let (defaults, suite) = try scratchDefaults()
+        defer { defaults.removePersistentDomain(forName: suite); ServerTestURLProtocol.handler = nil; ServerTestURLProtocol.requested = [] }
+        ServerTestURLProtocol.requested = []
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: builtIn)
+        XCTAssertEqual(ServerTestURLProtocol.requested, [], "Peek's own build asks nothing at launch")
+        XCTAssertNil(defaults.data(forKey: ServerSetting.ownAnswerKey))
+        XCTAssertTrue(ServerSetting.isPeeks(builtIn))
+        // Even with an answer kept that says otherwise.
+        var instance = try ServerSetting.instance(from: answer, status: 200).get()
+        instance.parcelFeedback = false
+        instance.accountReminders = false
+        defaults.set(try JSONEncoder().encode(ServerChoice(origin: builtIn.apiBaseURL, instance: instance)), forKey: ServerSetting.ownAnswerKey)
+        let own = ServerSetting.ownConfiguration(builtIn, defaults: defaults)
+        XCTAssertTrue(own.asksParcelFeedback)
+        XCTAssertTrue(own.remindsOfAccount)
+        XCTAssertEqual(own.apiBaseURL, builtIn.apiBaseURL)
+        XCTAssertEqual(own.storageSuffix, "")
+        // The demo, which has no server, keeps them too.
+        let demo = AppConfiguration(
+            mode: .demo, apiBaseURL: URL(string: "https://server.test")!, supabaseURL: nil, supabasePublishableKey: "",
+            googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: true, appGroupIdentifier: "group.example"
+        )
+        XCTAssertTrue(ServerSetting.ownConfiguration(demo, defaults: defaults).asksParcelFeedback)
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: demo)
+        XCTAssertEqual(ServerTestURLProtocol.requested, [])
+    }
+
+    /// A build made for another server, such as a self-hoster's, asks about parcels and reminds guests of accounts as
+    /// that server last said, and does neither until it has answered.
+    func testABuildMadeForAnotherServerFollowsWhatThatServerLastSaid() async throws {
+        let selfBuilt = AppConfiguration(
+            mode: .api, apiBaseURL: URL(string: "https://server.test")!, supabaseURL: URL(string: "https://supabase.server.test"),
+            supabasePublishableKey: "sb_publishable_self", googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: true,
+            appGroupIdentifier: "group.example"
+        )
+        let (defaults, suite) = try scratchDefaults()
+        defer { defaults.removePersistentDomain(forName: suite); ServerTestURLProtocol.handler = nil; ServerTestURLProtocol.requested = [] }
+        XCTAssertFalse(ServerSetting.isPeeks(selfBuilt))
+        let before = ServerSetting.ownConfiguration(selfBuilt, defaults: defaults)
+        XCTAssertFalse(before.asksParcelFeedback, "Nothing is asked until the server has answered")
+        XCTAssertFalse(before.remindsOfAccount)
+        XCTAssertEqual(before.apiBaseURL, selfBuilt.apiBaseURL)
+        XCTAssertEqual(before.supabasePublishableKey, selfBuilt.supabasePublishableKey)
+        XCTAssertEqual(before.storageSuffix, "", "The build's own server keeps its data where it was")
+
+        let saying = Data(String(decoding: answer, as: UTF8.self)
+            .replacingOccurrences(of: "\"name\":\"Parcels\",", with: "\"name\":\"Parcels\",\"parcelFeedback\":true,\"accountReminders\":true,").utf8)
+        ServerTestURLProtocol.handler = { request in
+            XCTAssertEqual(request.url?.absoluteString, "https://server.test/api/public/instance")
+            return (200, saying)
+        }
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: selfBuilt)
+        let asking = ServerSetting.ownConfiguration(selfBuilt, defaults: defaults)
+        XCTAssertTrue(asking.asksParcelFeedback)
+        XCTAssertTrue(asking.remindsOfAccount)
+
+        ServerTestURLProtocol.handler = { _ in (503, Data()) }
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: selfBuilt)
+        XCTAssertTrue(ServerSetting.ownConfiguration(selfBuilt, defaults: defaults).asksParcelFeedback, "An unreachable server keeps its last answer")
+
+        ServerTestURLProtocol.handler = { _ in (200, self.answer) }
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: selfBuilt)
+        let silent = ServerSetting.ownConfiguration(selfBuilt, defaults: defaults)
+        XCTAssertFalse(silent.asksParcelFeedback, "A server that leaves them out asks nothing")
+        XCTAssertFalse(silent.remindsOfAccount)
+
+        // An answer kept by a build made for another server doesn't count for this one.
+        ServerTestURLProtocol.handler = { _ in (200, saying) }
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: selfBuilt)
+        let rebuilt = AppConfiguration(
+            mode: .api, apiBaseURL: URL(string: "https://elsewhere.example")!, supabaseURL: nil, supabasePublishableKey: "",
+            googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: true, appGroupIdentifier: "group.example"
+        )
+        XCTAssertFalse(ServerSetting.ownConfiguration(rebuilt, defaults: defaults).asksParcelFeedback)
+        defaults.set(Data("{}".utf8), forKey: ServerSetting.ownAnswerKey)
+        XCTAssertFalse(ServerSetting.ownConfiguration(selfBuilt, defaults: defaults).asksParcelFeedback, "An unreadable answer is none")
+
+        // A server chosen in Settings still goes by its own answer, and none chosen keeps the build's own.
+        let chosen = ServerSetting.configuration(asking, choice: ServerChoice(origin: URL(string: "https://other.example")!,
+                                                                              instance: try ServerSetting.instance(from: answer, status: 200).get()))
+        XCTAssertFalse(chosen.asksParcelFeedback)
+        XCTAssertTrue(ServerSetting.configuration(asking, choice: nil).asksParcelFeedback)
+    }
+
     func testCrashesFromAnotherServerReachPeekOnlyOnceTheReaderAgrees() throws {
         let instance = try ServerSetting.instance(from: answer, status: 200).get()
         let other = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example")!, instance: instance))
@@ -814,6 +901,8 @@ final class ServerSettingTests: XCTestCase {
 
 private final class ServerTestURLProtocol: URLProtocol {
     nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, Data))?
+    /// Every address the transport was asked for, answered here or not.
+    nonisolated(unsafe) static var requested: [URL] = []
 
     static func transport() -> URLSession {
         let configuration = URLSessionConfiguration.ephemeral
@@ -821,7 +910,10 @@ private final class ServerTestURLProtocol: URLProtocol {
         return URLSession(configuration: configuration)
     }
 
-    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "server.test" }
+    override class func canInit(with request: URLRequest) -> Bool {
+        if let url = request.url, !requested.contains(url) { requested.append(url) }
+        return request.url?.host == "server.test"
+    }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
         let (status, data) = Self.handler?(request) ?? (500, Data())

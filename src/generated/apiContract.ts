@@ -71621,7 +71621,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^WLYK\\d{10}$",
+        "confidence": "high"
+      }
+    ],
     "trackingUrlTemplate": "http://www.wokexp.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://www.wokexp.cn:8082/trackIndex.htm"
   },

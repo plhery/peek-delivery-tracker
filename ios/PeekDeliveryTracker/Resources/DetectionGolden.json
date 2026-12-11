@@ -131145,6 +131145,22 @@
   },
   {
     "input": "WLYK0000082627",
+    "carrier": "wokexp",
+    "confidence": "high",
+    "candidates": [
+      "wokexp"
+    ]
+  },
+  {
+    "input": "WLYK9999999999",
+    "carrier": "wokexp",
+    "confidence": "high",
+    "candidates": [
+      "wokexp"
+    ]
+  },
+  {
+    "input": "WLYK99999999999",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []

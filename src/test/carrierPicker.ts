@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { SELECTABLE_CARRIERS } from '../lib/carriers';
+import type { CarrierId } from '../types';
 
 /** The open carrier picker. */
 export function carrierPicker(): HTMLElement {
@@ -23,6 +24,26 @@ export async function everyCarrierListed(picker = carrierPicker()): Promise<void
       if (letter.hasAttribute('data-letter')) for (const row of letter.children) if (row.getAttribute('role') === 'option') listed++;
     }
     if (listed < SELECTABLE_CARRIERS.length) throw new Error('The A to Z list is still filling in.');
+  }, { timeout: 15_000, interval: 1_000 });
+}
+
+/**
+ * Waits until the open picker draws `carrier`'s row in its A to Z list, and returns it. Like `everyCarrierListed`, a
+ * check reads the rows letter by letter and runs when the list changes and otherwise once a second: a selector checked
+ * every 50 ms walked every row drawn so far, and on a busy machine running coverage those walks took the time the
+ * batches needed to reach the row.
+ */
+export async function listedCarrierRow(picker: HTMLElement, carrier: CarrierId): Promise<HTMLElement> {
+  const list = picker.querySelector('[role="listbox"]');
+  if (!list) throw new Error('The picker shows no list.');
+  const id = `-all-${carrier}`;
+  return waitFor(() => {
+    for (const group of list.children) for (const letter of group.children) {
+      if (letter.hasAttribute('data-letter')) for (const row of letter.children) {
+        if (row.getAttribute('role') === 'option' && row.id.endsWith(id)) return row as HTMLElement;
+      }
+    }
+    throw new Error(`${carrier} is not listed yet.`);
   }, { timeout: 15_000, interval: 1_000 });
 }
 

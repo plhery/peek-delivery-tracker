@@ -1,8 +1,8 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { SELECTABLE_CARRIERS } from '../lib/carriers';
-import { everyCarrierListed } from '../test/carrierPicker';
+import { everyCarrierListed, listedCarrierRow } from '../test/carrierPicker';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 import { CarrierPickerSheet, type CarrierPickerSection } from './CarrierPickerSheet';
 
@@ -110,12 +110,8 @@ describe('carrier picker', () => {
     // Found while few rows are drawn: a role query walks every row, and the list fills in as the test goes on.
     const ciblex = within(within(picker).getByRole('group', { name: 'Fits this number' })).getByRole('option', { name: 'Ciblex' });
     const cancel = within(picker).getByRole('button', { name: 'Cancel' });
-    // DHL's row in the A to Z list, found by its id once drawn.
-    const dhl = await waitFor(() => {
-      const row = picker.querySelector('[data-letter] > [role="option"][id$="-all-dhl"]');
-      if (!row) throw new Error('DHL is not listed yet.');
-      return row;
-    }, { timeout: 15_000 });
+    // DHL's row in the A to Z list, about a fifth of the way down.
+    const dhl = await listedCarrierRow(picker, 'dhl');
     expect(dhl).toHaveAccessibleName('DHL');
     expect(dhl).toHaveAttribute('aria-selected', 'true');
     await user.click(ciblex);

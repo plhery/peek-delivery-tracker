@@ -15,7 +15,8 @@ import { packageLabel, packageNote } from './validation';
  * /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, and the order goes.
  * Only the server reads the table (parcel_orders). The app's session keeps and numbers them, and so do a Peek token
  * (a script's, or an integration's, on the same routes) and an assistant's tools; each is counted by where it came
- * from (recordParcelOrder).
+ * from (recordParcelOrder). A guest keeps its orders on its device, as it keeps its parcels, and signing in brings them
+ * here with `from_device`, counted as moved rather than kept.
  */
 
 const ORDER_COLUMNS = 'id,label,note,created_at';
@@ -60,6 +61,16 @@ export async function findOrder(service: SupabaseServiceClient, userId: string, 
   return titled.length === 1 ? titled[0]! : null;
 }
 
+/**
+ * Whether the order comes from a guest's device (`from_device`), brought into the account on signing in: the guest
+ * kept it there, so the account does not count it as kept again. The app's session alone sends it.
+ */
+function fromDevice(body: JsonObject): boolean {
+  const value = body.from_device;
+  if (value !== undefined && value !== null && typeof value !== 'boolean') throw new HttpError(400, 'from_device must be true or false');
+  return value === true;
+}
+
 /** Keeps an order for the account, with its title and an optional note, within the parcel limit. */
 export async function createOrder(
   service: SupabaseServiceClient,
@@ -69,6 +80,7 @@ export async function createOrder(
 ): Promise<ApiParcelOrder> {
   const label = orderLabel(body);
   const note = body.note === undefined ? null : packageNote(body.note);
+  const moved = (source === 'web' || source === 'app') && fromDevice(body);
   let created: unknown;
   try {
     created = await service.request('/rest/v1/rpc/create_account_order', {
@@ -86,7 +98,7 @@ export async function createOrder(
   }
   const [order] = orderRows(Array.isArray(created) ? created : [created]);
   if (!order) throw new SupabaseError('Supabase did not return the new order');
-  recordParcelOrder('kept', source);
+  recordParcelOrder(moved ? 'moved' : 'kept', source);
   return order;
 }
 

@@ -26,9 +26,14 @@ export async function listOrders(auth: ApiAuth, signal?: AbortSignal): Promise<A
   return (await answer<ApiParcelOrdersResponse>(await authenticatedFetch('/api/orders', auth, { signal }))).orders;
 }
 
-/** Keeps an order named `label`, with no number yet. */
-export async function keepOrder(label: string, auth: ApiAuth, note?: string): Promise<ApiParcelOrder> {
-  const response = await authenticatedFetch('/api/orders', auth, { method: 'POST', body: JSON.stringify({ label, ...(note ? { note } : {}) }) });
+/**
+ * Keeps an order named `label`, with no number yet. `fromDevice` says a guest kept it on this device and signing in
+ * brings it along: the server counts it as moved, not kept again.
+ */
+export async function keepOrder(label: string, auth: ApiAuth, note?: string, fromDevice = false): Promise<ApiParcelOrder> {
+  const response = await authenticatedFetch('/api/orders', auth, {
+    method: 'POST', body: JSON.stringify({ label, ...(note ? { note } : {}), ...(fromDevice ? { from_device: true } : {}) }),
+  });
   const order = await answer<ApiParcelOrder>(response);
   announceOrders();
   return order;

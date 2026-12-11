@@ -286,7 +286,7 @@ Key server modules:
     the door's lookup, whose parcel takes the order's name and its note (a note the parcel
     already has stays), and the order goes; a number the device already follows opens that parcel, which takes them the same
     way. Signing in offers the orders with the device's parcels and keeps each with
-    `POST /api/orders`, then drops the device's copy; one the account has no room for stays, to
+    `POST /api/orders` and `from_device`, counted as moved rather than kept, then drops the device's copy; one the account has no room for stays, to
     be offered again. The demo keeps none.
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
     app, looked up at most 10 minutes earlier replaces that one when it has no scan yet and

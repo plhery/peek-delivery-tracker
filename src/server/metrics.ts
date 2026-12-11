@@ -318,7 +318,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     parcelOrderTotal: new Counter({
       name: 'parcel_order_total',
-      help: 'Orders kept without a tracking number (kept) and numbers given to them later (numbered), by where it came from: web, app, api (a script or integration with a Peek token), assistant (a tool call) or email.',
+      help: 'Orders kept without a tracking number (kept), numbers given to them later (numbered) and orders a guest kept on its device brought into the account on signing in (moved), by where it came from: web, app, api (a script or integration with a Peek token), assistant (a tool call) or email.',
       labelNames: ['action', 'source'] as const,
       registers: [registry],
     }),
@@ -814,8 +814,12 @@ export function recordInboundEmailShortCode({ row, outcome, reason }: { row: str
 /** Where an order without a number, or the number it is given later, came from (parcelOrders.ts). */
 export type ParcelOrderSource = 'web' | 'app' | 'api' | 'assistant' | 'email';
 
-/** An order kept without a tracking number, or one given its number later, by where it came from. */
-export function recordParcelOrder(action: 'kept' | 'numbered', source: ParcelOrderSource): void {
+/**
+ * An order kept without a tracking number, one given its number later, or one a guest kept on its device brought into
+ * the account on signing in (`moved`), by where it came from. A guest's own keeps and numbers never reach the server:
+ * its analytics events count them.
+ */
+export function recordParcelOrder(action: 'kept' | 'numbered' | 'moved', source: ParcelOrderSource): void {
   count(runtime.parcelOrderTotal, 'parcel_order_total', { action, source });
 }
 

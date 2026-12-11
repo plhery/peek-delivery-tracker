@@ -154033,6 +154033,10 @@
           "note": {
             "type": "string",
             "maxLength": 1000
+          },
+          "from_device": {
+            "type": "boolean",
+            "description": "An order a guest kept on its device, brought into the account on signing in, as the web and the apps send it: counted as moved, not kept. A Peek token's is ignored."
           }
         }
       },

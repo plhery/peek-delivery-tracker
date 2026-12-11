@@ -3531,11 +3531,11 @@
     {
       "type": "timeseries",
       "id": 83,
-      "title": "Orders without a number: kept and numbered per day, by where",
-      "description": "Orders kept without a tracking number (kept, solid) and numbers given to them later (numbered, dashed), by where each came from (parcel_order_total): web or app with the app's session, api a script or an integration with a Peek token, assistant a tool call (keep_order, add_order_number), email a forwarded email. From Prometheus; the counters restart with each deploy.",
+      "title": "Orders without a number: kept and numbered per day, by account or guest and where",
+      "description": "Orders kept without a tracking number (kept, solid) and numbers given to them later (numbered, dashed), for accounts and for guests. Account: from the server's parcel_order_total, by where each came from: web or app with the app's session, api a script or an integration with a Peek token, assistant a tool call (keep_order, add_order_number), email a forwarded email; moved (dotted) counts the orders a guest kept on its device and brought into the account on signing in, already counted as the guest's. The counters restart with each deploy. Guest: the orders a guest keeps on its device and the numbers it gives them, which never reach the server, from the analytics events order-add and order-number in guest mode, by platform (web, iPhone, iPad and Mac, Android). Days are UTC.",
       "datasource": {
-        "type": "prometheus",
-        "uid": "${prometheus}"
+        "type": "datasource",
+        "uid": "-- Mixed --"
       },
       "gridPos": {
         "x": 0,
@@ -3551,8 +3551,19 @@
           },
           "refId": "A",
           "expr": "sum by (action, source) (increase(parcel_order_total[1d]))",
-          "legendFormat": "{{action}} from {{source}}",
+          "legendFormat": "account: {{action}} from {{source}}",
           "range": true
+        },
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "B",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, 'web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, 'iPhone'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, 'Android')\n)\nselect date_trunc('day', e.created_at) as time,\n  'guest: ' || case e.event_name when 'order-add' then 'kept' else 'numbered' end || ' on ' || s.platform as metric,\n  count(*) as value\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nwhere $__timeFilter(e.created_at)\n  and e.event_name in ('order-add', 'order-number')\n  and exists (select 1 from event_data d\n    where d.website_event_id = e.event_id and d.data_key = 'mode' and d.string_value = 'anonymous')\n  and exists (select 1 from event_data d\n    where d.website_event_id = e.event_id and d.data_key = 'outcome' and d.string_value = 'success')\ngroup by 1, 2\norder by 1"
         }
       ],
       "fieldConfig": {
@@ -3656,7 +3667,52 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": "numbered .*"
+              "options": "guest: .* on web"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8c564b"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "guest: .* on iPhone"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e377c2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "guest: .* on Android"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#bcbd22"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*numbered .*"
             },
             "properties": [
               {
@@ -3665,6 +3721,24 @@
                   "fill": "dash",
                   "dash": [
                     10,
+                    10
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "account: moved .*"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dot",
+                  "dash": [
+                    0,
                     10
                   ]
                 }

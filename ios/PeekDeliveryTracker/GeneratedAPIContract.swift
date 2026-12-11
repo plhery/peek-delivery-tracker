@@ -10928,6 +10928,7 @@ struct ParcelOrdersResponse: Codable, Equatable, Hashable, Sendable {
 struct CreateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
     var label: String
     var note: String? = nil
+    var fromDevice: Bool? = nil
 }
 
 struct UpdateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {

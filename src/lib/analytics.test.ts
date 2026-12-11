@@ -263,6 +263,10 @@ describe('action mapping shared with native', () => {
     expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"note":null}')).toBeUndefined();
     expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"remove_email_note":true}')).toBeUndefined();
     expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"note":"kept","remove_email_note":true}')).toBeUndefined();
+    // A guest's order signing in brings from the device was counted as the guest kept it.
+    expect(apiAnalyticsEvent('/api/orders', 'POST', '{"label":"Shoes"}')).toBe('order-add');
+    expect(apiAnalyticsEvent('/api/orders', 'POST', '{"label":"Shoes","from_device":false}')).toBe('order-add');
+    expect(apiAnalyticsEvent('/api/orders', 'POST', '{"label":"Shoes","from_device":true}')).toBeUndefined();
   });
 });
 

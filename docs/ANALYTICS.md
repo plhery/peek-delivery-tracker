@@ -72,7 +72,8 @@ are virtual names, never real URLs.
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per
   platform, what the session did next: the carrier's link or help page, "never came", archive.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
-  (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
+  (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device. An
+  order a guest's device brings into the account on signing in is no new `order-add`.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.
 - **Shop waits**: the page of a parcel a shop has yet to ship is a screen (`shop-wait`), and stopping
   its wait an action (`shop-wait-stop`). The requests that hold a shop's link are never counted.

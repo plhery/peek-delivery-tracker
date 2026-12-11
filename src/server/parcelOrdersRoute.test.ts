@@ -82,6 +82,26 @@ it('refuses an order without a title, and one past the parcel limit', async () =
   expect((await full.json()).error).toBe('Your delivery box has reached its parcel limit');
 });
 
+it('counts an order a guest brought from its device on signing in as moved, not kept', async () => {
+  const request = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(order);
+  const keep = (body: unknown) => POST(new NextRequest('https://delivery.example/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer order-test' },
+    body: JSON.stringify(body),
+  }), { params: Promise.resolve({}) });
+  expect((await keep({ label: 'Shoes', note: 'Size 42', from_device: true })).status).toBe(201);
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/create_account_order', {
+    method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: 'Size 42' },
+  });
+  expect((await keep({ label: 'Shoes', from_device: false })).status).toBe(201);
+  expect((await keep({ label: 'Shoes', from_device: null })).status).toBe(201);
+  expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['moved', 'web'], ['kept', 'web'], ['kept', 'web']]);
+  const refused = await keep({ label: 'Shoes', from_device: 'yes' });
+  expect(refused.status).toBe(400);
+  expect((await refused.json()).error).toBe('from_device must be true or false');
+  expect(request).toHaveBeenCalledTimes(3);
+});
+
 it('renames an order or changes its note, and says when the account has no such order', async () => {
   const request = vi.spyOn(SupabaseServiceClient.prototype, 'request')
     .mockResolvedValueOnce([{ ...order, label: 'Boots', note: null }])

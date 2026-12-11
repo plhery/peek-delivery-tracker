@@ -211,8 +211,8 @@ describe('BringAlong', () => {
     await user.click(within(sheet()).getByRole('button', { name: 'Add 4 parcels' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(mocks.fetch.mock.calls.map(([path, , init]) => [path, (init as RequestInit).method, JSON.parse((init as RequestInit).body as string)])).toEqual([
-      ['/api/orders', 'POST', { label: 'Running shoes', note: 'Size 42' }],
-      ['/api/orders', 'POST', { label: 'Desk lamp' }],
+      ['/api/orders', 'POST', { label: 'Running shoes', note: 'Size 42', from_device: true }],
+      ['/api/orders', 'POST', { label: 'Desk lamp', from_device: true }],
     ]);
     // What the account keeps leaves the device.
     expect(deviceOrders()).toEqual([]);

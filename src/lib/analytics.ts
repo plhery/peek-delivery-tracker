@@ -217,6 +217,14 @@ export function trackAction(name: string, outcome?: AnalyticsOutcome, spot?: Ana
   enqueue({ screen, mode, name, outcome, ...(spot ? { spot } : {}), ...(reason ? { reason } : {}) });
 }
 
+/** An order a guest kept on the device, brought into the account on signing in: it was counted as the guest kept it. */
+function movedOrder(body: unknown): boolean {
+  try {
+    const value: unknown = typeof body === 'string' ? JSON.parse(body) : body;
+    return Boolean(value && typeof value === 'object' && (value as Record<string, unknown>).from_device === true);
+  } catch { return false; }
+}
+
 /** A parcel's change that holds its note, or removes what its emails said, and not its name. */
 function noteAlone(body: unknown): boolean {
   try {
@@ -241,6 +249,7 @@ export function apiAnalyticsEvent(path: string, method = 'GET', body?: unknown):
   // A note saved or deleted, or what the emails said kept or removed, counts as such where it happens, never as a
   // rename.
   if (method === 'PATCH' && /^\/api\/packages\/[^/]+$/.test(pathname) && noteAlone(body)) return;
+  if (method === 'POST' && pathname === '/api/orders' && movedOrder(body)) return;
   return catalog.operations.find((rule) => rule.method === method && new RegExp(rule.path).test(pathname))?.event;
 }
 

@@ -145338,6 +145338,7 @@ export interface ApiParcelOrdersResponse {
 export interface ApiCreateParcelOrderRequest {
   "label": string;
   "note"?: string;
+  "from_device"?: boolean;
 }
 
 export interface ApiUpdateParcelOrderRequest {

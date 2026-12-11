@@ -10844,6 +10844,7 @@ data class ParcelOrdersResponse(
 data class CreateParcelOrderRequest(
     val label: String,
     val note: String? = null,
+    @SerialName("from_device") val fromDevice: Boolean? = null,
 )
 
 @Serializable

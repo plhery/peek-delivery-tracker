@@ -115,7 +115,7 @@ export async function bringOrdersAlong(orders: readonly DeviceOrder[], auth: Api
   const outcome: BroughtAlong = { brought: 0, refused: [] };
   for (const order of orders) {
     try {
-      await keepOrder(order.name, auth, order.note);
+      await keepOrder(order.name, auth, order.note, true);
     } catch (error) {
       if (!(error instanceof OrderRequestError && error.status === 409)) throw error;
       outcome.refused.push({ id: order.id, reason: 'quota' });

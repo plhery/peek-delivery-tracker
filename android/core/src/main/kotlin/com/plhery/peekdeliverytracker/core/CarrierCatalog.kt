@@ -1829,7 +1829,7 @@ class CarrierCatalog private constructor(
          * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]). A NO LIMIT shipment number,
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
-         * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
+         * and others) with its last two letters swapped, and five letters, ten digits and YO one with its Q typed as O; JD000030 and eighteen digits is a DHL licence plate typed
          * without the J its label prints before JD; a zero after OMG before thirteen digits is the letter O of an OMGO
          * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS, its A or its S gets it back; a letter O among a TopYou TYZR waybill's ten
@@ -1853,7 +1853,7 @@ class CarrierCatalog private constructor(
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
             val read = pastedTwice(typed) ?: typed
-            val compact = if (matches(read, "^[A-Z]{5}[0-9O]{10}QY$")) read.dropLast(2) + "YQ" else read
+            val compact = if (matches(read, "^[A-Z]{5}[0-9O]{10}(QY|YO)$")) read.dropLast(2) + "YQ" else read
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
             // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".

@@ -2977,6 +2977,8 @@ class CarrierCatalogTests {
         // Two typing slips: YQ typed as QY after five letters and ten digits, and a DHL licence plate without its J.
         assertEquals("JSEAA9999999999YQ", CarrierCatalog.normalize("jseaa 9999999999 qy"))
         assertEquals("JSEAA999999999QY", CarrierCatalog.normalize("JSEAA999999999QY"))
+        assertEquals("FARAA9999999999YQ", CarrierCatalog.normalize("faraa 9999999999 yo"))
+        assertEquals("FARAA999999999YO", CarrierCatalog.normalize("FARAA999999999YO"))
         assertEquals("JJD000030999999999999999999", CarrierCatalog.normalize("JD000030999999999999999999"))
         assertEquals("OMGO0000000999999", CarrierCatalog.normalize("omg0 0000 0009 99999"))
         assertEquals("OMG0000000099999", CarrierCatalog.normalize("OMG0000000099999"))

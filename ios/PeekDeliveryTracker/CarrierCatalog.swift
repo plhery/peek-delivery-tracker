@@ -2140,7 +2140,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Post label's whole linear barcode reads as its article ID (`australiaPostBarcodeArticleId`). A NO
     /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some
     /// typing slips read as the shared engine reads them: five letters, ten digits and QY is a waybill of five
-    /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped; JD000030 and
+    /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped, and five letters,
+    /// ten digits and YO one with its Q typed as O; JD000030 and
     /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a zero after OMG
     /// before thirteen digits is the letter O of an OMGO waybill; a letter O among a
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS, its A or its S gets it back;
@@ -2190,7 +2191,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             withTemplate: ""
         )
         let read = pastedTwice(typed) ?? typed
-        let compact = matches(read, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(read.dropLast(2)) + "YQ" : read
+        let compact = matches(read, pattern: "^[A-Z]{5}[0-9O]{10}(QY|YO)$") ? String(read.dropLast(2)) + "YQ" : read
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
         // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".

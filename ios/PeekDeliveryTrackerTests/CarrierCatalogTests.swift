@@ -3146,6 +3146,8 @@ extension CarrierCatalogTests {
         // Two typing slips: YQ typed as QY after five letters and ten digits, and a DHL licence plate without its J.
         XCTAssertEqual(CarrierCatalog.normalize("jseaa 9999999999 qy"), "JSEAA9999999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("JSEAA999999999QY"), "JSEAA999999999QY")
+        XCTAssertEqual(CarrierCatalog.normalize("faraa 9999999999 yo"), "FARAA9999999999YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("FARAA999999999YO"), "FARAA999999999YO")
         XCTAssertEqual(CarrierCatalog.normalize("JD000030999999999999999999"), "JJD000030999999999999999999")
         XCTAssertEqual(CarrierCatalog.normalize("omg0 0000 0009 99999"), "OMGO0000000999999")
         XCTAssertEqual(CarrierCatalog.normalize("OMG0000000099999"), "OMG0000000099999")

@@ -654,8 +654,10 @@ Key server modules:
     number the other holds, the email's number is that parcel, nothing is added, and the
     pair is kept for it (`numberPairs` in `parcelsFromText.ts`).
   - A value that holds the number of a parcel the account follows with the same carrier, ten
-    characters or more, finds that parcel too, and adds none: a my.dpd.de link holds DPD's
-    14-digit number between letters and a date (`followedNumbers` in `parcelsFromText.ts`).
+    characters or more, finds that parcel too, and adds none, and so does a number that a
+    followed parcel's longer value holds: a my.dpd.de link's value holds DPD's 14-digit number
+    between letters and a date, and a parcel added under that whole value is the one the
+    number names (`followedNumbers` in `parcelsFromText.ts`).
   - An email to the parcel's sender, as a marketplace or a parcel shop writes to a seller
     ("on its way to the buyer", "thanks for dropping off your parcel"), or as a shop or a
     carrier writes of a return the reader sends back ("your return has been received"), adds

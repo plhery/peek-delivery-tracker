@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { addParcelsFromText, parcelNumbersInText, trackingNumbersInText } from './parcelsFromText';
+import type { NumberInText } from '../peek/lookup/reading';
+import { addParcelsFromText, followedNumbers, parcelNumbersInText, trackingNumbersInText } from './parcelsFromText';
 import * as metrics from './metrics';
 import * as observability from './observability';
 import { SupabaseError, SupabaseServiceClient } from './supabase';
@@ -300,18 +301,58 @@ describe('a value that holds the number of a parcel the account follows', () => 
   const outcomes = (added: Awaited<ReturnType<typeof addParcelsFromText>>) =>
     added.map((addition) => [addition.carrier, addition.outcome, 'packageId' in addition ? addition.packageId : null]);
 
+  // The database finds a parcel under the number asked (accountTrackingNumbers), whichever way the link is read.
+  const followedAs = (number: string) => new Map([[number, 'kept']]);
+
   it('is that parcel, and adds none, for a my.dpd.de link', async () => {
-    const { service, create } = database([{ id: 'other', carrier: 'ups', trackingNumber: UPS }, { id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]);
+    const { service, create } = database([{ id: 'other', carrier: 'ups', trackingNumber: UPS }, { id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }],
+      followedAs(DPD));
     const added = await addParcelsFromText(service, 'user', `Track your parcel: ${MY_DPD}`, 'Example Shop', [], { twins: true });
     expect(outcomes(added)).toEqual([['dpd-de', 'known', 'kept']]);
     expect(create).not.toHaveBeenCalled();
   });
 
   it('is that parcel when the email says it was delivered, and adds nothing', async () => {
-    const { service, create } = database([{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]);
+    const { service, create } = database([{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }], followedAs(DPD));
     const added = await addParcelsFromText(service, 'user', `Delivered: ${MY_DPD}`, 'Example Shop', [], { addNew: false });
     expect(outcomes(added)).toEqual([['dpd-de', 'known', 'kept']]);
     expect(create).not.toHaveBeenCalled();
+  });
+
+  it('is the parcel the account added under the link\'s whole value, and adds none, delivered or not', async () => {
+    const whole = `ABC${DPD}20261130`;
+    for (const [text, options] of [[`Track your parcel: ${MY_DPD}`, { twins: true }], [`Delivered: ${MY_DPD}`, { addNew: false }]] as const) {
+      const { service, create } = database([{ id: 'kept', carrier: 'dpd-de', trackingNumber: whole }], followedAs(whole));
+      const added = await addParcelsFromText(service, 'user', text, 'Example Shop', [], options);
+      expect(outcomes(added)).toEqual([['dpd-de', 'known', 'kept']]);
+      expect(create).not.toHaveBeenCalled();
+      vi.restoreAllMocks();
+    }
+  });
+
+  const read = (normalized: string, carrier = 'dpd-de') => ({ normalized, match: { carrier, confidence: 'high' } }) as NumberInText;
+
+  it('takes a value for the parcel whose number it holds, or whose longer value holds it, with the same carrier', async () => {
+    const whole = `ABC${DPD}20261130`;
+    for (const [number, stored] of [[whole, DPD], [DPD, whole]]) {
+      const { service } = database([{ id: 'other', carrier: 'ups', trackingNumber: UPS }, { id: 'kept', carrier: 'dpd-de', trackingNumber: stored }]);
+      expect(await followedNumbers(service, 'user', [read(number)])).toEqual(new Map([[number, 'kept']]));
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('takes no value for a parcel of another carrier, or whose number is too short to be one', async () => {
+    const whole = `ABC${DPD}20261130`;
+    for (const [number, parcel] of [
+      [whole, { id: 'dpd', carrier: 'dpd', trackingNumber: DPD }],
+      [DPD, { id: 'dpd', carrier: 'dpd', trackingNumber: whole }],
+      [whole, { id: 'short', carrier: 'dpd-de', trackingNumber: DPD.slice(5) }],
+      [DPD.slice(5), { id: 'short', carrier: 'dpd-de', trackingNumber: whole }],
+    ] as const) {
+      const { service } = database([parcel]);
+      expect(await followedNumbers(service, 'user', [read(number)])).toEqual(new Map());
+      vi.restoreAllMocks();
+    }
   });
 
   it('is found by its own number in a plain link, without reading the account\'s parcels', async () => {

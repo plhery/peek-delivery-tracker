@@ -399,12 +399,17 @@ async function askPostcode(service: SupabaseServiceClient, parcel: JsonObject, c
 /** The shortest number of a parcel's that a longer value of a text's is taken to hold (followedNumbers, pairedNumbers). */
 const SHORTEST_HELD_NUMBER = 10;
 
+/** One value holds the other, the shorter of them a number of its own: a my.dpd.de link's value and DPD's number. */
+const holds = (longer: string, shorter: string) =>
+  shorter.length >= SHORTEST_HELD_NUMBER && shorter.length < longer.length && longer.includes(shorter);
+
 /**
  * Which of a text's numbers the account already follows, with its parcel's id: those it follows under them
- * (`accountTrackingNumbers`), and a longer value that holds the number of a parcel it follows with the same carrier,
- * as a my.dpd.de link holds DPD's 14-digit number between letters and a date. An open parcel is preferred, then the
- * newest. With a carrier's email's pairs (numberPairs), a number is also the parcel its pair's other value names
- * (pairedNumbers).
+ * (`accountTrackingNumbers`), and, with the same carrier, a longer value that holds the number of a parcel it follows
+ * or a number that a parcel's longer value holds, as a my.dpd.de link's value holds DPD's 14-digit number between
+ * letters and a date: a parcel added under that whole value is the one its number names. An open parcel is preferred,
+ * then the newest. With a carrier's email's pairs (numberPairs), a number is also the parcel its pair's other value
+ * names (pairedNumbers).
  */
 export async function followedNumbers(
   service: SupabaseServiceClient,
@@ -414,12 +419,12 @@ export async function followedNumbers(
 ): Promise<Map<string, string>> {
   const known = await service.accountTrackingNumbers(userId, numbers.map(({ normalized }) => normalized));
   const rest = numbers.filter(({ normalized, match }) =>
-    !known.has(normalized) && match.carrier !== 'unknown' && normalized.length > SHORTEST_HELD_NUMBER);
+    !known.has(normalized) && match.carrier !== 'unknown' && normalized.length >= SHORTEST_HELD_NUMBER);
   if (rest.length) {
     const parcels = await service.accountParcelNumbers(userId);
     for (const { normalized, match } of rest) {
       const held = parcels.find(({ carrier, trackingNumber }) => carrier === match.carrier
-        && trackingNumber.length >= SHORTEST_HELD_NUMBER && trackingNumber.length < normalized.length && normalized.includes(trackingNumber));
+        && (holds(normalized, trackingNumber) || holds(trackingNumber, normalized)));
       if (held) known.set(normalized, held.id);
     }
   }

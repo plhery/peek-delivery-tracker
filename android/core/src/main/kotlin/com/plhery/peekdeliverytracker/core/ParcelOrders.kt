@@ -1,16 +1,25 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import java.time.Instant
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 
 // The web's `useParcelOrders` and `parcelOrdersApi.ts`: an order the reader keeps before the shop sends its tracking
 // number, a name and a note. It is not a parcel: no carrier, sync, notification or widget sees it. Its number, added
-// through Add (`POST /api/orders/{id}/number`), turns it into a parcel with its name and note, and the order goes.
-// Only an account keeps orders: the demo and a guest's device have none.
+// through Add, turns it into a parcel with its name and note, and the order goes. An account keeps its orders on the
+// service (`POST /api/orders/{id}/number` gives one its number); a guest keeps them on this phone ([DeviceOrders]), and
+// its number is the guest's lookup like any other. The demo keeps none. The iPhone's are `ParcelOrders.swift` and
+// `DeviceOrders`, the web's guest orders `src/peek/deviceOrders.ts`.
 
 internal const val ORDERS = "/api/orders"
 
@@ -27,6 +36,12 @@ interface ParcelOrdersClient {
 
     /** Removes an order: one already gone counts as done. */
     suspend fun remove(id: UUID)
+
+    /**
+     * Brings an order a guest kept on this phone into the account (`from_device`, counted as moved, not kept): true once
+     * kept, false when the account has no room for it (409).
+     */
+    suspend fun move(label: String, note: String?): Boolean
 }
 
 /** The orders' requests through the app's API client. */
@@ -38,22 +53,129 @@ fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : Parcel
     override suspend fun change(id: UUID, label: String, note: String?) = changeOrder(id, label, note)
 
     override suspend fun remove(id: UUID) = removeOrder(id)
+
+    override suspend fun move(label: String, note: String?) = moveOrder(label, note)
+}
+
+/** Whose orders the list shows: an account's, kept on the service, or a guest's, kept on this phone ([DeviceOrders]). */
+sealed interface OrdersOwner {
+    data class Account(val id: UUID) : OrdersOwner
+
+    data object Device : OrdersOwner
 }
 
 /**
- * The orders the list shows, kept for the process: the signed-in account's as last read, none for anyone else. One the
- * reader removes goes at once; one whose number was added goes as its parcel comes ([numbered]).
+ * The orders a guest keeps on this phone, oldest first, beside the parcels it follows without an account: a name and a
+ * note each, in the app's preferences for this server and nowhere else, never sent to the public routes. They take the
+ * device's room with its parcels, a hundred in all, as on the web (`MAX_RECENTS`). Each start of an account brings
+ * them into it ([ParcelOrdersStore.bringAlong]). `suffix`: the server's [AppConfiguration.storageSuffix], as for the
+ * device's parcels.
  */
-class ParcelOrdersStore(private val client: ParcelOrdersClient) {
-    /** Whose orders were last shown (the account's user id), and the orders. */
-    data class Shown(val owner: UUID, val orders: List<ParcelOrder>)
+class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
+    private val key = "sdt.deviceOrders.v1$suffix"
+
+    @Serializable
+    private data class Row(val id: String, val name: String, val note: String? = null, val createdAt: String)
+
+    /** The orders kept, oldest first. One that can't be read, or has no name left, is left out. */
+    fun load(): List<ParcelOrder> {
+        val data = defaults.data(key) ?: return emptyList()
+        val rows = try {
+            json.parseToJsonElement(data.decodeToString()) as? JsonArray
+        } catch (_: Exception) {
+            null
+        } ?: return emptyList()
+        return rows.mapNotNull { element ->
+            val row = try {
+                json.decodeFromJsonElement(Row.serializer(), element)
+            } catch (_: Exception) {
+                return@mapNotNull null
+            }
+            val id = try {
+                UUID.fromString(row.id)
+            } catch (_: IllegalArgumentException) {
+                return@mapNotNull null
+            }
+            ParcelLinkWords.cleanName(row.name)?.let { ParcelOrder(id = id, label = it, note = note(row.note), createdAt = row.createdAt) }
+        }
+    }
+
+    /** Keeps [orders] as they are now; none removes the entry. Storage that can't be written keeps them for the session. */
+    fun save(orders: List<ParcelOrder>) {
+        if (orders.isEmpty()) {
+            defaults.removeObject(key)
+            return
+        }
+        val rows = orders.map { Row(it.id.toString().lowercase(), it.label, it.note, it.createdAt) }
+        defaults.set(json.encodeToString(ListSerializer(Row.serializer()), rows).encodeToByteArray(), key)
+    }
+
+    companion object {
+        /** The parcels and orders a device keeps in all. */
+        const val ROOM = 100
+
+        private val json = Json { ignoreUnknownKeys = true }
+
+        /**
+         * Words that can name an order, as the web's front door takes them (`orderName`): one line, short enough for a
+         * name, and not a link; then trimmed, without control characters and with single spaces. Null for anything else.
+         */
+        fun name(text: String): String? {
+            val typed = text.trimmingWhitespacesAndNewlines()
+            if (typed.isEmpty() || typed.any { it in NEWLINES } || typed.length > ParcelLinkWords.nameLimit) return null
+            if ("://" in typed || typed.lowercase().startsWith("www.")) return null
+            return ParcelLinkWords.cleanName(typed)
+        }
+
+        /** A note as an order keeps it: trimmed and at most 1,000 characters; a blank one is none. */
+        fun note(text: String?): String? = ParcelNotes.saved(text)
+
+        /** Swift's `Character.isNewline`. */
+        private const val NEWLINES = "\n\r\u000B\u000C\u0085\u2028\u2029"
+    }
+}
+
+/**
+ * The orders the list shows, kept for the process: the signed-in account's as last read, or a guest's on this phone
+ * ([device]; none in a build without a server), none for anyone else. One the reader removes goes at once; one whose
+ * number was added goes as its parcel comes ([numbered]). A guest's are counted here as the service counts an
+ * account's ([analytics]), in guest mode. [deviceParcels]: how many parcels this phone follows itself, which share the
+ * device's room with its orders.
+ */
+class ParcelOrdersStore(
+    private val client: ParcelOrdersClient,
+    private val device: DeviceOrders? = null,
+    private val deviceParcels: () -> Int = { 0 },
+    private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
+    private val now: () -> Instant = AppClock::now,
+) {
+    /** Whose orders were last shown, and the orders. */
+    data class Shown(val owner: OrdersOwner, val orders: List<ParcelOrder>)
 
     private val shownState = MutableStateFlow<Shown?>(null)
 
     val shownFlow: StateFlow<Shown?> = shownState.asStateFlow()
 
+    private val deviceState = MutableStateFlow(device?.load().orEmpty())
+
+    /** The orders a guest keeps on this phone, whoever is signed in: the first open and the screen counted look at them. */
+    val deviceFlow: StateFlow<List<ParcelOrder>> = deviceState.asStateFlow()
+
     /** The orders [owner] has, as last read or changed; none for anyone else. */
-    fun orders(owner: UUID?): List<ParcelOrder> = shownState.value.orders(owner)
+    fun orders(owner: OrdersOwner?): List<ParcelOrder> = shownState.value.orders(owner)
+
+    /**
+     * Whether Add keeps an order with only a name, its number to come: an account's, and a guest's on this phone while
+     * it has room for one beside its [parcels] and [orders]; never the demo's.
+     */
+    fun keepsOrders(owner: OrdersOwner?, parcels: Int = deviceParcels(), orders: Int = deviceState.value.size): Boolean = when (owner) {
+        is OrdersOwner.Account -> true
+        OrdersOwner.Device -> device != null && parcels + orders < DeviceOrders.ROOM
+        null -> false
+    }
+
+    /** The guest's order [id] on this phone, which a number added to it gives its name and note to. */
+    fun onDevice(id: UUID): ParcelOrder? = deviceState.value.firstOrNull { it.id == id }
 
     /** The orders the reader removed or numbered, which a read that began before the server forgot them doesn't bring back. */
     private val gone = mutableSetOf<UUID>()
@@ -64,17 +186,28 @@ class ParcelOrdersStore(private val client: ParcelOrdersClient) {
     /** Bumped as each read begins: one that answers after a newer one began is set aside. */
     private var reads = 0
 
-    /** The list shows [owner]'s orders, none until read; null for a guest or the demo. */
-    fun show(owner: UUID?) {
+    /** The list shows [owner]'s orders: an account's none until read, a guest's as this phone keeps them; null for the demo. */
+    fun show(owner: OrdersOwner?) {
         if (owner != null && shownState.value?.owner == owner) return
         generation += 1
         gone.clear()
-        shownState.value = owner?.let { Shown(it, emptyList()) }
+        shownState.value = when (owner) {
+            is OrdersOwner.Account -> Shown(owner, emptyList())
+            OrdersOwner.Device -> device?.let { Shown(owner, deviceState.value) }
+            null -> null
+        }
     }
 
-    /** Reads the account's orders, once the list shows them ([show]). A failure leaves what shows: the next read tries again. */
-    suspend fun read(owner: UUID?) {
+    /**
+     * Reads the account's orders, once the list shows them ([show]). A failure leaves what shows: the next read tries
+     * again. A guest's are read from this phone.
+     */
+    suspend fun read(owner: OrdersOwner?) {
         if (owner == null || shownState.value?.owner != owner) return
+        if (owner == OrdersOwner.Device) {
+            device?.let { setDevice(it.load(), save = false) }
+            return
+        }
         val started = generation
         val read = ++reads
         val next = try {
@@ -88,9 +221,23 @@ class ParcelOrdersStore(private val client: ParcelOrdersClient) {
         shownState.value = Shown(owner, next.filter { it.id !in gone })
     }
 
-    /** Keeps an order named [label] for [owner] (Add's "Add without a number"): its card joins the list at once. Throws where it can't. */
-    suspend fun keep(owner: UUID, label: String) {
+    /**
+     * Keeps an order named [label] for [owner] (Add's "Add without a number"): its card joins the list at once. Throws
+     * where it can't. A guest's stays on this phone, named as the web's front door names one; a name that is a link, or
+     * no room left, keeps nothing.
+     */
+    suspend fun keep(owner: OrdersOwner, label: String) {
         show(owner)
+        if (owner == OrdersOwner.Device) {
+            val name = DeviceOrders.name(label)
+            if (!keepsOrders(owner) || name == null) {
+                analytics("order-add", DeliveryAnalytics.Outcome.Error)
+                throw DeliveryApiError.InvalidResponse()
+            }
+            setDevice(deviceState.value + ParcelOrder(id = UUID.randomUUID(), label = name, createdAt = DateParser.isoString(now())))
+            analytics("order-add", DeliveryAnalytics.Outcome.Success)
+            return
+        }
         val started = generation
         val kept = client.keep(label)
         val shown = shownState.value
@@ -98,8 +245,21 @@ class ParcelOrdersStore(private val client: ParcelOrdersClient) {
         shownState.value = shown.copy(orders = shown.orders + kept)
     }
 
-    /** Renames [id] and sets its note: the card shows the server's answer. Throws where it can't, for the card to say. */
-    suspend fun change(owner: UUID, id: UUID, label: String, note: String?) {
+    /**
+     * Renames [id] and sets its note: the card shows the server's answer. Throws where it can't, for the card to say. A
+     * guest's changes on this phone at once.
+     */
+    suspend fun change(owner: OrdersOwner, id: UUID, label: String, note: String?) {
+        if (owner == OrdersOwner.Device) {
+            val name = DeviceOrders.name(label)
+            if (name == null || deviceState.value.none { it.id == id }) {
+                analytics("order-edit", DeliveryAnalytics.Outcome.Error)
+                throw DeliveryApiError.InvalidResponse()
+            }
+            setDevice(deviceState.value.map { if (it.id == id) it.copy(label = name, note = DeviceOrders.note(note)) else it })
+            analytics("order-edit", DeliveryAnalytics.Outcome.Success)
+            return
+        }
         val started = generation
         val changed = client.change(id, label, note)
         val shown = shownState.value
@@ -109,12 +269,17 @@ class ParcelOrdersStore(private val client: ParcelOrdersClient) {
 
     /**
      * Removes [id]: it leaves the list at once, then the server forgets it. If that fails, it comes back where it stood
-     * and the orders are read again.
+     * and the orders are read again. A guest's is gone from this phone at once.
      */
-    suspend fun remove(owner: UUID?, id: UUID) {
+    suspend fun remove(owner: OrdersOwner?, id: UUID) {
         val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return
         val index = shown.orders.indexOfFirst { it.id == id }
         if (index < 0) return
+        if (owner == OrdersOwner.Device) {
+            setDevice(deviceState.value.filterNot { it.id == id })
+            analytics("order-remove", DeliveryAnalytics.Outcome.Success)
+            return
+        }
         val order = shown.orders[index]
         gone += id
         shownState.value = shown.copy(orders = shown.orders.filterNot { it.id == id })
@@ -134,18 +299,76 @@ class ParcelOrdersStore(private val client: ParcelOrdersClient) {
         }
     }
 
-    /** [id] got its number and became a parcel: its card goes, and the account's orders are read again. */
-    suspend fun numbered(owner: UUID?, id: UUID) {
+    /**
+     * [id] got its number and became a parcel: its card goes, and the account's orders are read again. A guest's leaves
+     * this phone, counted as the service counts an account's, once.
+     */
+    suspend fun numbered(owner: OrdersOwner?, id: UUID) {
+        if (owner == OrdersOwner.Device) {
+            if (deviceState.value.none { it.id == id }) return
+            setDevice(deviceState.value.filterNot { it.id == id })
+            analytics("order-number", DeliveryAnalytics.Outcome.Success)
+            return
+        }
         val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return
         gone += id
         shownState.value = shown.copy(orders = shown.orders.filterNot { it.id == id })
         read(owner)
     }
+
+    /** Forget all on a guest's phone: its orders go with its parcels, with nothing for the service to hear. */
+    fun forgetDevice() {
+        setDevice(emptyList())
+    }
+
+    private val bringing = Mutex()
+
+    /**
+     * The orders a guest kept on this phone join [owner]'s account, oldest first, each time its list starts, as the
+     * parcels do: each one kept leaves the phone; one the account has no room for (409) stays here, for a later start to
+     * bring; any other failure stops until then. They count as moved, never as orders kept. The account's orders are
+     * read again once some have joined. [current]: whether [owner] is still the one signed in, checked after each.
+     */
+    suspend fun bringAlong(owner: OrdersOwner.Account, current: () -> Boolean = { true }) {
+        if (device == null) return
+        var moved = false
+        bringing.withLock {
+            for (order in deviceState.value.toList()) {
+                if (!current()) break
+                val kept = try {
+                    client.move(order.label, order.note)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    break
+                }
+                // Kept, it leaves the phone even if the account changed meanwhile: it is in the account it went to.
+                if (kept) {
+                    setDevice(deviceState.value.filterNot { it.id == order.id })
+                    moved = true
+                }
+            }
+        }
+        if (moved) read(owner)
+    }
+
+    /** The guest's orders are now [orders]: kept on this phone, and shown where the list shows a guest's. */
+    private fun setDevice(orders: List<ParcelOrder>, save: Boolean = true) {
+        if (save) device?.save(orders)
+        deviceState.value = orders
+        val shown = shownState.value
+        if (shown?.owner == OrdersOwner.Device && shown.orders != orders) shownState.value = shown.copy(orders = orders)
+    }
 }
 
 /** What [ParcelOrdersStore.Shown] holds for [owner]: none for anyone else. */
-fun ParcelOrdersStore.Shown?.orders(owner: UUID?): List<ParcelOrder> =
+fun ParcelOrdersStore.Shown?.orders(owner: OrdersOwner?): List<ParcelOrder> =
     this?.takeIf { owner != null && it.owner == owner }?.orders.orEmpty()
 
-/** Whose orders the list shows: a signed-in account's; none for the demo or a guest. */
-val AuthenticationState.ordersOwner: UUID? get() = (this as? AuthenticationState.SignedIn)?.user?.id
+/** Whose orders the list shows: a signed-in account's, or a guest's on this phone; none for the demo. */
+val AuthenticationState.ordersOwner: OrdersOwner?
+    get() = when (this) {
+        is AuthenticationState.SignedIn -> OrdersOwner.Account(user.id)
+        AuthenticationState.Welcome -> OrdersOwner.Device
+        else -> null
+    }

@@ -35,6 +35,8 @@ data class AnalyticsCatalog(
         }
         // A note saved or deleted counts as such where it happens, never as a rename.
         if (method == "PATCH" && packagePath.matches(path) && noteAlone(body)) return null
+        // An order a guest kept on this phone, brought into the account on signing in, was counted as it was kept.
+        if (method == "POST" && path == "/api/orders" && fromDevice(body)) return null
         // The operations hold only ASCII literals and `[^/]`, searched as a Swift string is, over its Characters.
         return operations.firstOrNull { it.method == method && CatalogExpressions.nativeMatches(path, it.path) }?.event
     }
@@ -46,6 +48,14 @@ data class AnalyticsCatalog(
         private fun noteAlone(body: ByteArray?): Boolean = try {
             val value = body?.let { Json.parseToJsonElement(it.decodeToString()) } as? kotlinx.serialization.json.JsonObject
             value != null && ("note" in value || "remove_email_note" in value) && "label" !in value
+        } catch (_: Exception) {
+            false
+        }
+
+        /** An order's keeping that brings one kept on this phone into the account (`from_device: true`). */
+        private fun fromDevice(body: ByteArray?): Boolean = try {
+            val value = body?.let { Json.parseToJsonElement(it.decodeToString()) } as? kotlinx.serialization.json.JsonObject
+            (value?.get("from_device") as? kotlinx.serialization.json.JsonPrimitive)?.content == "true"
         } catch (_: Exception) {
             false
         }

@@ -21,7 +21,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -74,9 +76,11 @@ class OrderCardsTest {
         parcels: List<Parcel> = parcels(),
         session: AuthenticationState = reader,
         orders: List<ParcelOrder> = listOf(shoes),
+        onPhone: List<ParcelOrder> = emptyList(),
     ) {
         source = FakeDeliveries(parcels, session)
         client.orders = orders
+        DeviceOrders(source.deviceOrderDefaults).save(onPhone)
         compose.setContent {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
                 RootHost(state = session, source = source, reduceMotion = true)
@@ -168,9 +172,9 @@ class OrderCardsTest {
     }
 
     @Test
-    fun aGuestHasNoOrders() {
-        show(session = AuthenticationState.Welcome)
-        assertFalse(keys().any { it.startsWith("order-") })
+    fun aGuestsOrdersAreTheOnesKeptOnThisPhone() {
+        show(session = AuthenticationState.Welcome, onPhone = listOf(lamp))
+        assertEquals(listOf(key(lamp)), keys().filter { it.startsWith("order-") })
         assertEquals(emptyList<String>(), client.requests)
     }
 
@@ -389,9 +393,46 @@ class OrderCardsTest {
         assertTrue(buttonReads(text("app.addParcel")))
     }
 
+    // A guest's orders, on this phone
+
     @Test
-    fun aGuestsAddStillNeedsANumber() {
-        show(session = AuthenticationState.Welcome, orders = emptyList())
+    fun aGuestKeepsAnOrderOnThisPhoneWithANameAlone() {
+        show(session = AuthenticationState.Welcome)
+        openAdd()
+        assertTrue(exists(ADD_TRACKING_OPTIONAL))
+        node(ADD_NAME).performTextReplacement("  Desk lamp ")
+        settle()
+        node(ADD_SAVE).assertIsEnabled().performClick()
+        settle()
+
+        assertNull(deliveries.addition)
+        val kept = DeviceOrders(source.deviceOrderDefaults).load().single()
+        assertEquals("Desk lamp", kept.label)
+        assertTrue(keys().toString(), key(kept) in keys())
+        assertEquals(DeliveryAnalytics.Outcome.Success, source.outcomes[source.actions.lastIndexOf("order-add")])
+        assertEquals(emptyList<String>(), client.requests)
+    }
+
+    @Test
+    fun aGuestsOrderGoesAsItsNumberComes() {
+        show(session = AuthenticationState.Welcome, onPhone = listOf(shoes))
+        openPage()
+        node(ORDER_PAGE_NUMBER).performTextReplacement("1Z999AA10123456784")
+        settle()
+        node(ORDER_PAGE_ADD).performClick()
+        settle()
+
+        assertEquals(shoes.id, source.additions.single().order)
+        assertFalse(keys().toString(), key(shoes) in keys())
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(source.deviceOrderDefaults).load())
+        assertEquals(1, source.actions.count { it == "order-number" })
+    }
+
+    @Test
+    fun aGuestsAddNeedsANumberOnceThePhoneHasNoRoom() {
+        val parcels = parcels()
+        val full = List(DeviceOrders.ROOM - parcels.size) { ParcelOrder(UUID(1, it.toLong()), "Order $it", createdAt = ParcelOrderFixtures.CREATED_AT) }
+        show(parcels = parcels, session = AuthenticationState.Welcome, onPhone = full)
         openAdd()
         assertFalse(exists(ADD_TRACKING_OPTIONAL))
         node(ADD_NAME).performTextReplacement("Desk lamp")

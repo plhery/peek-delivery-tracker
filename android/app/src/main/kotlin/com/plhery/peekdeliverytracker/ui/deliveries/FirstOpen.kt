@@ -216,13 +216,14 @@ internal fun rememberFirstOpen(launch: UUID): FirstOpen {
 internal val LocalFirstOpen = staticCompositionLocalOf<FirstOpen?> { null }
 
 /**
- * TabsView's `showsFirstOpen` for [session]: a guest with no parcels, or one whose first parcel Add is adding from it.
- * Kept with the window as it is composed ([FirstOpen.shown]).
+ * TabsView's `showsFirstOpen` for [session]: a guest with no parcels and no orders, or one whose first parcel Add is
+ * adding from it. Kept with the window as it is composed ([FirstOpen.shown]).
  */
 @Composable
 internal fun FirstOpen.covers(source: DeliveriesSource, session: AuthenticationState): Boolean {
     val parcels by source.parcels.collectAsState()
-    val shows = shows(guest = session == AuthenticationState.Welcome, empty = parcels.isEmpty())
+    val orders by source.parcelOrders.deviceFlow.collectAsState()
+    val shows = shows(guest = session == AuthenticationState.Welcome, empty = parcels.isEmpty() && orders.isEmpty())
     SideEffect { shown = shows }
     return shows
 }

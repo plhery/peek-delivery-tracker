@@ -13,6 +13,7 @@ import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
@@ -226,6 +227,11 @@ class ParcelStore(
     private val appNotices: AppNotices? = null,
     /** Where the files of notes kept on this phone are read and written, off the main thread. */
     private val noteFileContext: CoroutineContext = Dispatchers.IO,
+    /**
+     * The orders without a number: a guest's, kept on this phone, give a number added to them their name and note, go
+     * with Forget all, and join the account at each start of its list ([ParcelOrdersStore.bringAlong]).
+     */
+    private val orders: ParcelOrdersStore? = null,
 ) {
     sealed class RefreshStart {
         data object Queued : RefreshStart()
@@ -771,7 +777,11 @@ class ParcelStore(
             resumeDeviceAlerts()
             return
         }
-        if (!isDemo) claimDeviceParcels()
+        if (!isDemo) {
+            claimDeviceParcels()
+            if (!stillCurrent(generation)) return
+            session.user?.let { user -> orders?.bringAlong(OrdersOwner.Account(user.id)) { session.generation == generation } }
+        }
         if (!stillCurrent(generation)) return
         load(showSpinner = true)
         // The files of the notes brought along, and those that could not go last time, follow the list, which reads
@@ -889,7 +899,8 @@ class ParcelStore(
 
     /**
      * `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's.
-     * `order`: the account's order the number is for, which the parcel takes the place of ([ParcelOrdersStore]).
+     * `order`: the order the number is for, which the parcel takes the place of ([ParcelOrdersStore]): the account's,
+     * through the service; a guest's on this phone, whose name the parcel takes, and its note where it has none.
      * `carrierFrom`: who named the carrier, for a new add only, kept to count how often Peek does.
      * `asTyped`: an ID no carrier's rule recognises ([CarrierCatalog.readTrackingInput]) goes as typed, trimmed, its case
      * kept, as the web sends every number: the server reads its case.
@@ -923,8 +934,18 @@ class ParcelStore(
         if (isDemo) {
             parcel = demo.add(request)
         } else if (isGuest) {
-            parcel = device.add(request)
+            val taken = order?.let { orders?.onDevice(it) }
+            var added = try {
+                device.add(request)
+            } catch (error: DeliveryApiError.DuplicateTracking) {
+                // An order's number this phone follows already: that parcel takes the order's place, as a lookup's would.
+                if (taken == null) throw error
+                session.checkGeneration(generation)
+                device.list().firstOrNull { it.id == error.parcelId } ?: throw error
+            }
             session.checkGeneration(generation)
+            if (taken != null) added = numbered(added, taken)
+            parcel = added
             // The lookups it took the place of, such as the start of its number typed before, leave the list with it.
             parcels = device.list()
             // Its carrier answers in a moment: ask again soon.
@@ -940,6 +961,29 @@ class ParcelStore(
         session.checkGeneration(generation)
         upsert(parcel)
         return parcel
+    }
+
+    /**
+     * The parcel a guest's order's number led to takes the order's name, and its note when it has none and is this
+     * phone's own; the order goes.
+     */
+    private suspend fun numbered(parcel: Parcel, order: ParcelOrder): Parcel {
+        var taken = try {
+            device.rename(parcel.id, order.label)
+        } catch (_: Exception) {
+            parcel
+        }
+        val note = order.note
+        if (note != null && taken.note?.nonEmpty == null && device.takesNote(parcel.id)) {
+            taken = try {
+                device.setNote(parcel.id, note)
+            } catch (_: Exception) {
+                taken
+            }
+        }
+        mutationRevision += 1
+        orders?.numbered(OrdersOwner.Device, order.id)
+        return taken
     }
 
     /**
@@ -1609,6 +1653,8 @@ class ParcelStore(
     suspend fun forgetDeviceParcels() {
         if (!isGuest) return
         val generation = session.generation
+        // The orders are this phone's alone: nothing waits for the service.
+        orders?.forgetDevice()
         try {
             val answered = device.forgetAll()
             undoParcel = null

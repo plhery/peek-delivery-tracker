@@ -8,8 +8,8 @@ import kotlinx.coroutines.CompletableDeferred
 /**
  * Orders as a test sets them: each read answers [orders], or fails with [failure]; a keep waits for [keepHolding] when a
  * test holds it, then fails with [keepFailure], or adds an order named as asked; a change fails with [changeFailure] or
- * renames the order; a removal fails with [removeFailure] or takes the order out. [requests] notes what was asked, in
- * order. Nothing leaves the test.
+ * renames the order; a removal fails with [removeFailure] or takes the order out; an order brought from a guest's phone
+ * fails with [moveFailure] or joins. [requests] notes what was asked, in order. Nothing leaves the test.
  */
 class FakeParcelOrdersClient : ParcelOrdersClient {
     var orders: List<ParcelOrder> = emptyList()
@@ -18,6 +18,7 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
     var keepHolding: CompletableDeferred<Unit>? = null
     var changeFailure: Exception? = null
     var removeFailure: Exception? = null
+    var moveFailure: Exception? = null
     val requests = mutableListOf<String>()
 
     override suspend fun list(): List<ParcelOrder> {
@@ -47,6 +48,13 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
         requests += "remove $id"
         removeFailure?.let { throw it }
         orders = orders.filterNot { it.id == id }
+    }
+
+    override suspend fun move(label: String, note: String?): Boolean {
+        requests += "move $label"
+        moveFailure?.let { throw it }
+        orders = orders + ParcelOrder(id = UUID(0, 100L + orders.size), label = label, note = note, createdAt = ParcelOrderFixtures.CREATED_AT)
+        return true
     }
 }
 

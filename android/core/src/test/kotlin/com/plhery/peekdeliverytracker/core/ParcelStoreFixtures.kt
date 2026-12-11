@@ -126,6 +126,7 @@ internal fun testParcelStore(
     analytics: (String, DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
     now: () -> Instant = Instant::now,
     appNotices: AppNotices? = null,
+    orders: ParcelOrdersStore? = null,
 ): ParcelStore = ParcelStore(
     configuration = configuration,
     session = session,
@@ -152,5 +153,6 @@ internal fun testParcelStore(
     now = now,
     appNotices = appNotices,
     noteFileContext = scope.coroutineContext[ContinuationInterceptor] ?: Dispatchers.Default,
+    orders = orders,
 )
 

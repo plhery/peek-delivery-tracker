@@ -35,6 +35,7 @@ import com.plhery.peekdeliverytracker.core.api.ParcelLinkInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkKind
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkPostcodeRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.PublicLookupRequest
 import com.plhery.peekdeliverytracker.core.api.PublicLookupResponse
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
@@ -2199,10 +2200,109 @@ class DeviceParcelTests {
     private fun SigningIn.session(scope: CoroutineScope) =
         testSessionStore(postcodeConfiguration, scope, persistence = persistence, transport = transport, defaults = defaults)
 
-    private fun SigningIn.store(session: SessionStore, scope: CoroutineScope) = testParcelStore(
-        postcodeConfiguration, session, transport, scope, defaults, device = device, deviceNotifications = quietNotifications(),
+    private fun SigningIn.store(session: SessionStore, scope: CoroutineScope, orders: ParcelOrdersStore? = null) = testParcelStore(
+        postcodeConfiguration, session, transport, scope, defaults, device = device, deviceNotifications = quietNotifications(), orders = orders,
     ).apply {
         setDeliveryLiveActivitiesEnabled(false)
+    }
+
+    /** An account's orders as the service keeps them, and the orders a guest's phone brings into it. */
+    private class AccountOrders : ParcelOrdersClient {
+        val requests = mutableListOf<String>()
+        var orders = listOf<ParcelOrder>()
+
+        override suspend fun list(): List<ParcelOrder> = orders.also { requests += "list" }
+
+        override suspend fun keep(label: String): ParcelOrder = throw AssertionError("Unexpected keep $label")
+
+        override suspend fun change(id: UUID, label: String, note: String?): ParcelOrder = throw AssertionError("Unexpected change")
+
+        override suspend fun remove(id: UUID) = throw AssertionError("Unexpected remove")
+
+        override suspend fun move(label: String, note: String?): Boolean {
+            requests += "move $label"
+            orders = orders + ParcelOrder(UUID.randomUUID(), label, note, "2026-11-20T10:00:00.000Z")
+            return true
+        }
+    }
+
+    private val shoesOrder = ParcelOrder(UUID(0, 1), "Running shoes", "Size 42", "2026-10-28T09:00:00.000Z")
+    private val lampOrder = ParcelOrder(UUID(0, 2), "Desk lamp", null, "2026-10-28T10:00:00.000Z")
+
+    /**
+     * ParcelStoreTests.swift's guest orders: the number added to an order a guest keeps here becomes a parcel with the
+     * order's name and note, and the order goes, counted once. A number this phone follows already takes the order's
+     * place, keeping the note it has; one it can't find keeps the order. Forget all takes the orders left.
+     */
+    @Test
+    fun aGuestsOrderGivesItsNumberItsNameAndNoteAndForgetAllTakesTheRest() = runTest {
+        val defaults = MemoryDefaults()
+        DeviceOrders(defaults).save(listOf(shoesOrder, lampOrder))
+        val counted = mutableListOf<String>()
+        val account = AccountOrders()
+        val orders = ParcelOrdersStore(account, DeviceOrders(defaults), analytics = { event, outcome -> counted += "$event ${outcome?.rawValue}" })
+        val calls = Calls()
+        val found = PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(UUID.randomUUID()))
+        val transport = RecordingTransport { jsonResponse(404) }
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(
+            postcodeConfiguration, session, transport, backgroundScope, device = device(client(calls, lookup = found), Memory(), backgroundScope),
+            deviceNotifications = quietNotifications(), orders = orders,
+        )
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        val added = store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = shoesOrder.id)
+        assertEquals("Running shoes", added.label)
+        assertEquals("Size 42", added.note)
+        assertEquals(listOf(added), store.parcels)
+        assertEquals(listOf(lampOrder), DeviceOrders(defaults).load())
+        assertEquals(listOf("order-number success"), counted)
+
+        // The same number for the lamp: the parcel followed already takes its name, and keeps its note.
+        val again = store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = lampOrder.id)
+        assertEquals(added.id, again.id)
+        assertEquals("Desk lamp", again.label)
+        assertEquals("Size 42", again.note)
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
+        assertEquals(listOf("order-number success", "order-number success"), counted)
+
+        // Without an order, the same number is still the duplicate it was.
+        assertThrows {
+            store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null)
+        }
+
+        orders.keep(OrdersOwner.Device, "Phone case")
+        store.forgetDeviceParcels()
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
+        assertEquals(emptyList<ParcelOrder>(), orders.deviceFlow.value)
+        // None of it reached the account's orders.
+        assertEquals(emptyList<String>(), account.requests)
+    }
+
+    /** The orders a guest kept here join the account as its list starts, after its parcels; the demo's never. */
+    @Test
+    fun signingInBringsTheOrdersKeptHereIntoTheAccountAfterTheParcels() = runTest {
+        val phone = signingIn(listOf("22222222222A"), AccountRoom(5), backgroundScope)
+        DeviceOrders(phone.defaults).save(listOf(shoesOrder, lampOrder))
+        val account = AccountOrders()
+        val orders = ParcelOrdersStore(account, DeviceOrders(phone.defaults))
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope, orders)
+        runCurrent()
+        assertEquals(emptyList<String>(), account.requests)
+
+        session.verifyCode(email = "test@example.com", code = "123456")
+        val owner = session.state.ordersOwner
+        orders.show(owner)
+        store.start()
+
+        assertTrue(phone.transport.requests.any { it.path == "/api/packages/claim" })
+        assertEquals(listOf("move Running shoes", "move Desk lamp", "list"), account.requests)
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(phone.defaults).load())
+        assertEquals(listOf("Running shoes", "Desk lamp"), orders.orders(owner).map { it.label })
+        session.forceSignOut()
     }
 
     /**

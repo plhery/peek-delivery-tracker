@@ -54,7 +54,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 
 // The web's `OrderCards` and `useParcelOrders`: the orders the reader keeps before the shop sends a tracking number, a
-// card each after the shop waits, read with the list. An account's alone.
+// card each after the shop waits, read with the list. An account's, or a guest's kept on this phone.
 
 /** An order's card ([OrderCard]): its name and status, read as one button. */
 const val ORDER_CARD = "deliveries.order"
@@ -63,8 +63,9 @@ const val ORDER_CARD = "deliveries.order"
 const val ORDER_ADD_NUMBER = "deliveries.order.addNumber"
 
 /**
- * The orders the list shows for [session]: a signed-in account's, none for the demo or a guest. They are read as the
- * list opens and comes back to the foreground, and as a check of every parcel starts (a pull, the button).
+ * The orders the list shows for [session]: a signed-in account's, or a guest's on this phone; none for the demo. They
+ * are read as the list opens and comes back to the foreground, and as a check of every parcel starts (a pull, the
+ * button).
  */
 @Composable
 internal fun rememberParcelOrders(source: DeliveriesSource, session: AuthenticationState): List<ParcelOrder> {
@@ -83,7 +84,10 @@ internal fun rememberParcelOrders(source: DeliveriesSource, session: Authenticat
     return shown.orders(owner)
 }
 
-/** Add's "Add without a number": keeps an order named [label] for the account signed in; its card joins the list at once. */
+/**
+ * Add's "Add without a number": keeps an order named [label] for the account signed in, or on a guest's phone; its card
+ * joins the list at once.
+ */
 internal suspend fun DeliveriesSource.keepOrder(label: String) {
     val owner = session.value.ordersOwner ?: throw DeliveryApiError.AuthenticationExpired()
     parcelOrders.keep(owner, label)

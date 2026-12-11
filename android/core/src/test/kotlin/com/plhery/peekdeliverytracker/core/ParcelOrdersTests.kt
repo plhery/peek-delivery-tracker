@@ -155,9 +155,19 @@ class ParcelOrdersTests {
             removeFailure?.let { throw it }
             orders = orders.filterNot { it.id == id }
         }
+
+        /** Each order brought from the phone: kept (true), refused for room (false), or a failure thrown. */
+        var moving: (String) -> Boolean = { true }
+
+        override suspend fun move(label: String, note: String?): Boolean {
+            requests += "move $label${note?.let { " ($it)" } ?: ""}"
+            val kept = moving(label)
+            if (kept) orders = orders + ParcelOrder(UUID(0, 20L + orders.size), label, note, "2026-10-29T10:00:00.000Z")
+            return kept
+        }
     }
 
-    private val reader = UUID(0, 11)
+    private val reader = OrdersOwner.Account(UUID(0, 11))
     private val lamp = ParcelOrder(UUID.fromString("8d3f5c2b-1e4a-4f6b-9c7d-2a3b4c5d6e7f"), "Desk lamp", null, "2026-10-28T10:00:00.000Z")
 
     @Test
@@ -170,13 +180,17 @@ class ParcelOrdersTests {
         store.show(reader)
         store.read(reader)
         assertEquals(listOf(shoes), store.orders(reader))
-        assertEquals(emptyList<ParcelOrder>(), store.orders(UUID(0, 12)))
+        assertEquals(emptyList<ParcelOrder>(), store.orders(OrdersOwner.Account(UUID(0, 12))))
         assertEquals(emptyList<ParcelOrder>(), store.orders(null))
 
-        // A guest or the demo shows none, and asks for none.
+        // The demo shows none, and a build without a server keeps none for a guest; neither asks the service.
         store.show(null)
         store.read(null)
         assertEquals(emptyList<ParcelOrder>(), store.orders(reader))
+        store.show(OrdersOwner.Device)
+        store.read(OrdersOwner.Device)
+        assertEquals(emptyList<ParcelOrder>(), store.orders(OrdersOwner.Device))
+        assertEquals(false, store.keepsOrders(OrdersOwner.Device))
         assertEquals(listOf("list"), client.requests)
     }
 
@@ -245,9 +259,192 @@ class ParcelOrdersTests {
     }
 
     @Test
-    fun onlyAnAccountOwnsOrders() {
-        assertEquals(reader, AuthenticationState.SignedIn(AuthUser(reader)).ordersOwner)
+    fun anAccountAndAGuestOwnOrdersAndTheDemoNone() {
+        assertEquals(reader, AuthenticationState.SignedIn(AuthUser(reader.id)).ordersOwner)
+        assertEquals(OrdersOwner.Device, AuthenticationState.Welcome.ordersOwner)
         assertNull(AuthenticationState.Demo.ordersOwner)
-        assertNull(AuthenticationState.Welcome.ordersOwner)
+    }
+
+    // A guest's orders, on this phone (the iPhone's `DeviceOrders`, the web's `deviceOrders.ts`)
+
+    @Test
+    fun aGuestsOrderIsNamedAsTheWebsFrontDoorNamesOne() {
+        assertEquals("Running shoes", DeviceOrders.name("  Running   shoes "))
+        assertEquals("x".repeat(80), DeviceOrders.name("x".repeat(80)))
+        for (refused in listOf("", "   ", "Shoes\nfor Sam", "Shoes\u2028for Sam", "x".repeat(81), "https://shop.example/1", "shop://x", "www.shop.example", "WWW.Shop")) {
+            assertNull(refused, DeviceOrders.name(refused))
+        }
+        assertEquals("Size 42", DeviceOrders.note("  Size 42 \n"))
+        assertNull(DeviceOrders.note("  "))
+        assertNull(DeviceOrders.note(null))
+        assertEquals(1000, DeviceOrders.note("n".repeat(1200))!!.length)
+    }
+
+    @Test
+    fun aGuestsOrdersAreKeptForTheirServerAndARowThatCantBeReadIsLeftOut() {
+        val defaults = MemoryDefaults()
+        val orders = DeviceOrders(defaults, ".peek.example")
+        orders.save(listOf(shoes.copy(id = UUID.fromString(shoesId.uppercase())), lamp))
+        assertEquals(listOf(shoes, lamp), orders.load())
+        assertEquals(listOf("sdt.deviceOrders.v1.peek.example"), defaults.values.keys.toList())
+        assertTrue((defaults.values.values.single() as ByteArray).decodeToString().contains("\"id\":\"$shoesId\""))
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
+
+        defaults.set(
+            ("[" + listOf(
+                """{"id":"$shoesId","name":"  Running   shoes ","note":" Size 42 ","createdAt":"2026-10-28T09:00:00.000Z","later":1}""",
+                """{"id":"not-a-uuid","name":"Lamp","createdAt":"2026-10-28T10:00:00.000Z"}""",
+                """{"id":"${lamp.id}","name":"   ","createdAt":"2026-10-28T10:00:00.000Z"}""",
+                """{"name":"No id"}""",
+                "7",
+            ).joinToString(",") + "]").encodeToByteArray(),
+            "sdt.deviceOrders.v1",
+        )
+        assertEquals(listOf(shoes), DeviceOrders(defaults).load())
+        defaults.set("{".encodeToByteArray(), "sdt.deviceOrders.v1")
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
+
+        orders.save(emptyList())
+        assertTrue("sdt.deviceOrders.v1.peek.example" !in defaults.values)
+    }
+
+    private class Counted {
+        val events = mutableListOf<String>()
+        val count: (String, DeliveryAnalytics.Outcome?) -> Unit = { event, outcome -> events += "$event ${outcome?.name?.lowercase()}" }
+    }
+
+    @Test
+    fun aGuestKeepsChangesRemovesAndNumbersOrdersOnThisPhone() = runTest {
+        val defaults = MemoryDefaults()
+        val client = FakeClient()
+        val counted = Counted()
+        val store = ParcelOrdersStore(
+            client, DeviceOrders(defaults), analytics = counted.count, now = { java.time.Instant.parse("2026-10-29T10:00:00Z") },
+        )
+        val guest = OrdersOwner.Device
+        assertTrue(store.keepsOrders(guest))
+
+        store.keep(guest, "  Running   shoes ")
+        store.keep(guest, "Desk lamp")
+        val (kept, lampKept) = store.orders(guest)
+        assertEquals("Running shoes", kept.label)
+        assertEquals("2026-10-29T10:00:00Z", kept.createdAt)
+        assertEquals(listOf(kept, lampKept), DeviceOrders(defaults).load())
+        assertEquals(listOf(kept, lampKept), store.deviceFlow.value)
+
+        // A link is no name: nothing is kept.
+        val link = runCatching { store.keep(guest, "https://shop.example/order/1") }.exceptionOrNull()
+        assertTrue("$link", link is DeliveryApiError.InvalidResponse)
+        assertEquals(2, store.orders(guest).size)
+
+        store.change(guest, kept.id, "Trail shoes", "  Size 42 ")
+        assertEquals(kept.copy(label = "Trail shoes", note = "Size 42"), DeviceOrders(defaults).load().first())
+        val gone = runCatching { store.change(guest, UUID(0, 99), "Lamp", null) }.exceptionOrNull()
+        assertTrue("$gone", gone is DeliveryApiError.InvalidResponse)
+
+        store.remove(guest, lampKept.id)
+        assertEquals(listOf("Trail shoes"), store.orders(guest).map { it.label })
+
+        // Its number came: it goes once, counted once.
+        assertEquals(kept.copy(label = "Trail shoes", note = "Size 42"), store.onDevice(kept.id))
+        store.numbered(guest, kept.id)
+        store.numbered(guest, kept.id)
+        assertEquals(emptyList<ParcelOrder>(), store.orders(guest))
+        assertTrue(defaults.values.isEmpty())
+
+        assertEquals(
+            listOf("order-add success", "order-add success", "order-add error", "order-edit success", "order-edit error", "order-remove success", "order-number success"),
+            counted.events,
+        )
+        // None of it reaches the service.
+        assertEquals(emptyList<String>(), client.requests)
+    }
+
+    @Test
+    fun aGuestsOrdersShareTheDevicesRoomWithItsParcels() = runTest {
+        var parcels = 98
+        val counted = Counted()
+        val store = ParcelOrdersStore(FakeClient(), DeviceOrders(MemoryDefaults()), deviceParcels = { parcels }, analytics = counted.count)
+        store.keep(OrdersOwner.Device, "Running shoes")
+        assertTrue(store.keepsOrders(OrdersOwner.Device))
+        store.keep(OrdersOwner.Device, "Desk lamp")
+        assertEquals(false, store.keepsOrders(OrdersOwner.Device))
+
+        val full = runCatching { store.keep(OrdersOwner.Device, "Phone case") }.exceptionOrNull()
+        assertTrue("$full", full is DeliveryApiError.InvalidResponse)
+        assertEquals(2, store.deviceFlow.value.size)
+        assertEquals("order-add error", counted.events.last())
+
+        parcels = 97
+        assertTrue(store.keepsOrders(OrdersOwner.Device))
+        // An account's room is the server's to say.
+        assertTrue(store.keepsOrders(reader, parcels = 500, orders = 500))
+    }
+
+    @Test
+    fun forgetAllTakesAGuestsOrders() = runTest {
+        val defaults = MemoryDefaults()
+        val store = ParcelOrdersStore(FakeClient(), DeviceOrders(defaults))
+        store.show(OrdersOwner.Device)
+        store.keep(OrdersOwner.Device, "Running shoes")
+        store.forgetDevice()
+        assertEquals(emptyList<ParcelOrder>(), store.orders(OrdersOwner.Device))
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
+        assertTrue(defaults.values.isEmpty())
+    }
+
+    @Test
+    fun signingInBringsTheOrdersKeptOnThisPhoneIntoTheAccount() = runTest {
+        val defaults = MemoryDefaults()
+        DeviceOrders(defaults).save(listOf(shoes, lamp, shoes.copy(id = UUID(0, 5), label = "Phone case", note = null)))
+        val client = FakeClient()
+        val counted = Counted()
+        val store = ParcelOrdersStore(client, DeviceOrders(defaults), analytics = counted.count)
+        store.show(reader)
+
+        // The account has no room for the lamp: it stays here; the others join, oldest first, and the list reads them.
+        client.moving = { it != "Desk lamp" }
+        store.bringAlong(reader)
+        assertEquals(listOf("move Running shoes (Size 42)", "move Desk lamp", "move Phone case", "list"), client.requests)
+        assertEquals(listOf(lamp), DeviceOrders(defaults).load())
+        assertEquals(listOf("Running shoes", "Phone case"), store.orders(reader).map { it.label })
+        // The service counts them as moved, not kept.
+        assertEquals(emptyList<String>(), counted.events)
+
+        // A failure stops until the next start, and nothing moved reads nothing again.
+        client.requests.clear()
+        client.moving = { throw DeliveryApiError.ServiceFailed(503) }
+        store.bringAlong(reader)
+        assertEquals(listOf("move Desk lamp"), client.requests)
+        assertEquals(listOf(lamp), DeviceOrders(defaults).load())
+
+        // Signed out meanwhile: none goes to an account no longer here.
+        client.requests.clear()
+        client.moving = { true }
+        store.bringAlong(reader) { false }
+        assertEquals(emptyList<String>(), client.requests)
+
+        store.bringAlong(reader)
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
+        assertTrue(defaults.values.isEmpty())
+    }
+
+    @Test
+    fun anOrderBroughtAlongSaysItCameFromThePhoneAndARefusalIsNoFailure() = runTest {
+        val transport = serving(jsonResponse(201, shoesJson))
+        assertTrue(client(transport).moveOrder("Running shoes", "Size 42"))
+        val request = transport.requests.single()
+        assertEquals("POST https://peek.example/api/orders", "${request.method} ${request.url}")
+        assertEquals("""{"from_device":true,"label":"Running shoes","note":"Size 42"}""", request.text())
+
+        assertEquals(false, client(serving(jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}"""))).moveOrder("Lamp", null))
+        val failed = runCatching { client(serving(jsonResponse(500))).moveOrder("Lamp", null) }.exceptionOrNull()
+        assertTrue("$failed", failed is DeliveryApiError.ServiceFailed)
+
+        // Counted as it was kept on the phone, never again as it joins.
+        val catalog = AnalyticsCatalog.bundled!!
+        assertNull(catalog.event("/api/orders", "POST", """{"label":"Lamp","from_device":true}""".toByteArray()))
+        assertEquals("order-add", catalog.event("/api/orders", "POST", """{"label":"Lamp","from_device":false}""".toByteArray()))
+        assertEquals("order-add", catalog.event("/api/orders", "POST", """{"label":"Lamp"}""".toByteArray()))
     }
 }

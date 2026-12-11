@@ -910,6 +910,9 @@ class DeviceParcels(
     /** The parcel's note, kept on this phone alone; null deletes it. */
     fun setNote(id: UUID, note: String?): Parcel = update(id) { it.copy(note = note) }
 
+    /** Whether the parcel keeps a note here: this phone's own, not one followed through someone else's link. */
+    fun takesNote(id: UUID): Boolean = entries.firstOrNull { it.parcel.id == id }?.let { !it.isViewer } ?: false
+
     /** Keeps a file with the parcel's note on this phone, or says why it can't ([NoteFileError]). */
     fun addFile(id: UUID, upload: NoteFileUpload): Parcel {
         val entry = entries.firstOrNull { it.parcel.id == id } ?: throw DeliveryApiError.ParcelMissing()

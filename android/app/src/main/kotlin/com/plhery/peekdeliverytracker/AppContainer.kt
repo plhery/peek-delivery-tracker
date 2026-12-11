@@ -44,6 +44,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryLiveActivities
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSharedStore
 import com.plhery.peekdeliverytracker.core.DemoRepository
 import com.plhery.peekdeliverytracker.core.DeviceNoteFiles
+import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.DeviceParcelClient
 import com.plhery.peekdeliverytracker.core.DeviceParcelFiles
 import com.plhery.peekdeliverytracker.core.DeviceParcels
@@ -333,6 +334,17 @@ class AppContainer(
         analytics = analytics::action, notices = appNotices,
     )
 
+    /**
+     * The list's orders without a tracking number yet: the account's, or a guest's on this phone, for this server, which
+     * share the device's room with the parcels it follows.
+     */
+    val parcelOrders = ParcelOrdersStore(
+        api.parcelOrdersClient(),
+        device = if (configuration.mode == AppConfiguration.Mode.Api) DeviceOrders(defaults, suffix) else null,
+        deviceParcels = { parcels.followedHere },
+        analytics = analytics::action,
+    )
+
     val parcels: ParcelStore = run {
         val region = Device::region
         val deviceParcels = DeviceParcels(
@@ -376,6 +388,7 @@ class AppContainer(
             analytics = analytics::action,
             importCharges = importCharges,
             appNotices = appNotices,
+            orders = parcelOrders,
         )
     }
 
@@ -409,9 +422,6 @@ class AppContainer(
 
     /** The list's waits for shops that haven't shipped yet: the demo's one, or the account's. */
     val shopWaits = ShopWaitsStore(api.shopWaitsClient())
-
-    /** The list's orders without a tracking number yet: the account's. */
-    val parcelOrders = ParcelOrdersStore(api.parcelOrdersClient())
 
     /**
      * What the shop links in a text name, as Add reads a shop's tracking-page link: the account's request signed in,
@@ -624,7 +634,11 @@ class AppContainer(
         analyticsObserver.appeared()
         scope.launch {
             combine(
-                session.stateFlow, parcels.parcelsFlow.map { it.isEmpty() }.distinctUntilChanged(), links.routeFlow, invitation.presentingFlow,
+                session.stateFlow,
+                // A guest's orders without a number are on the list too.
+                combine(parcels.parcelsFlow, parcelOrders.deviceFlow) { listed, orders -> listed.isEmpty() && orders.isEmpty() }.distinctUntilChanged(),
+                links.routeFlow,
+                invitation.presentingFlow,
             ) { state, empty, route, presenting ->
                 Triple(AnalyticsLifecycleObserver.screen(presenting, state, hasParcels = !empty), analyticsMode(), route != null)
             }.distinctUntilChanged().collect { (screen, mode, linkOpen) ->

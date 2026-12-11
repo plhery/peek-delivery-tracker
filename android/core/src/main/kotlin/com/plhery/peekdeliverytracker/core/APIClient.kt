@@ -477,6 +477,15 @@ class DeliveryApiClient(
     suspend fun keepOrder(label: String): ParcelOrder =
         request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), CreateParcelOrderRequest(label = label)))
 
+    /**
+     * Brings an order a guest kept on this phone into the account (`from_device`, which the server counts as moved and
+     * the analytics leave out): true once kept, false when the account has no room for it (409).
+     */
+    suspend fun moveOrder(label: String, note: String?): Boolean {
+        val body = encode(CreateParcelOrderRequest.serializer(), CreateParcelOrderRequest(label = label, note = note, fromDevice = true))
+        return rawRequest(ORDERS, "POST", body, missing = 409).statusCode != 409
+    }
+
     /** Renames an order and sets its note: an empty one, which the server takes as none, where [note] is null. */
     suspend fun changeOrder(id: UUID, label: String, note: String?): ParcelOrder = request(
         "$ORDERS/${id.toString().lowercase()}", ParcelOrder.serializer(), "PATCH",

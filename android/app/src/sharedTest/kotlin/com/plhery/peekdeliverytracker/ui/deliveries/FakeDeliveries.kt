@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.FriendInvitationStore
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.FriendsActivityStore
@@ -786,9 +787,19 @@ class FakeDeliveries(
     var demoShopWait: (() -> ShopWait)? = null
     override val shopWaits by lazy { ShopWaitsStore(shopWaitsClient, demo = { demoShopWait?.invoke() }) }
 
-    /** The account's orders, none until a test sets [FakeParcelOrdersClient.orders]. */
+    /**
+     * The account's orders, none until a test sets [FakeParcelOrdersClient.orders]; a guest's are kept in
+     * [deviceOrderDefaults], none until a test saves some there, and counted as the app counts them.
+     */
     val parcelOrdersClient = FakeParcelOrdersClient()
-    override val parcelOrders by lazy { ParcelOrdersStore(parcelOrdersClient) }
+    val deviceOrderDefaults: UserDefaults = MemoryDefaults()
+    override val parcelOrders by lazy {
+        ParcelOrdersStore(
+            parcelOrdersClient, DeviceOrders(deviceOrderDefaults),
+            deviceParcels = { if (this.session.value == AuthenticationState.Welcome) this.parcels.value.size else 0 },
+            analytics = { name, outcome -> action(name, outcome, null) },
+        )
+    }
 
     /** No notice until a test hears one ([AppNotices.heard]); the ones hidden are kept in memory. */
     val appNoticeDefaults: UserDefaults = MemoryDefaults()

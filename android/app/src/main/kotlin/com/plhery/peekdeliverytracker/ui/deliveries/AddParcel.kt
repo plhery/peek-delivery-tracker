@@ -166,6 +166,7 @@ import com.plhery.peekdeliverytracker.core.ShopLinkNotice
 import com.plhery.peekdeliverytracker.core.ShopLinkReading
 import com.plhery.peekdeliverytracker.core.ShopTrackingLinks
 import com.plhery.peekdeliverytracker.core.notice
+import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.shopLinkQuery
 import com.plhery.peekdeliverytracker.core.waitWords
 import com.plhery.peekdeliverytracker.core.TrackingInputMatch
@@ -622,10 +623,13 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     // pauses, at once where a paste, a scan, a share or a fill put it there; once per links, through a window made
     // again. A parcel fills the number in, with its carrier; else Add says why, and offers to wait signed in.
     val signedIn = session is AuthenticationState.SignedIn
-    // With no number at all, an account keeps the order by its name until the shop sends one (the web's `keepingOrder`);
-    // not where Add gives an order its number.
+    // With no number at all, an account, or a guest on this phone while it has room, keeps the order by its name until
+    // the shop sends one (the web's `keepingOrder`); not where Add gives an order its number.
     // Both fields are then optional, and Add is off only while both are empty.
-    val optionalNumber = signedIn && !demo && request.order == null
+    val listed by source.parcels.collectAsState()
+    val ordersHere by source.parcelOrders.deviceFlow.collectAsState()
+    val optionalNumber = !demo && request.order == null &&
+        source.parcelOrders.keepsOrders(session.ordersOwner, parcels = listed.size, orders = ordersHere.size)
     val keepingOrder = optionalNumber && form.trackingInput.isBlank()
     actions.keepingOrder = keepingOrder
     val shopLinkQuery = addition.shopLinkQuery

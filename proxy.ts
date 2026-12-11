@@ -126,7 +126,7 @@ export const config = {
       // Nor are the map's tiles, the trucks' liveries and the Windows widget's template and pictures, which are kept like
       // the scripts, nor the guides' pictures, nor what assistants call from their servers, nor the client documents Peek
       // reads back from its own address.
-      source: '/((?!api|health|_next/static|_next/image|icons|widgets|atlas|liveries|guide-pictures|sw\\.js|push-sw\\.js|og(?:-[a-z]{2}(?:-[a-z]{2})?)?\\.png|favicon\\.ico|robots\\.txt|llms\\.txt|sitemap\\.xml|[0-9a-f]{32}\\.txt|\\.well-known/(?:apple-app-site-association|assetlinks\\.json|oauth-|openai-apps-challenge)|mcp|oauth/(?:token|register|revoke|clients/)|email/example).*)',
+      source: '/((?!api|health|_next/static|_next/image|icons|widgets|atlas|liveries|guide-pictures|sw\\.js|push-sw\\.js|og(?:-[a-z]{2}(?:-[a-z]{2})?)?\\.png|favicon\\.ico|robots\\.txt|llms\\.txt|sitemap\\.xml|[0-9a-f]{32}\\.txt|\\.well-known/(?:apple-app-site-association|assetlinks\\.json|windows-app-web-link|oauth-|openai-apps-challenge)|mcp|oauth/(?:token|register|revoke|clients/)|email/example).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

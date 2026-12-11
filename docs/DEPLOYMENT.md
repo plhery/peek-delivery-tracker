@@ -204,6 +204,12 @@ signs it with on Google Play and the upload key that signs the fdroid build in P
 repository. Without both it answers 404. Which links open is the app's manifest's to say.
 Google's servers fetch it like Apple's, so the same rule about edge protection applies.
 
+**Links that open in the Windows app.** `/.well-known/windows-app-web-link` lets Windows open
+parcel links and invitations (`/p/…`, `/i/…`, `/invite`) in the Microsoft Store app whose
+package family name `WINDOWS_APP_PACKAGE_FAMILY_NAME` gives, as Partner Center's Product
+identity shows it. The package claims the host ([docs/microsoft-store](microsoft-store/README.md));
+the file says which links. Without it the file answers 404.
+
 - Expose port `3000` behind HTTPS.
 - `GET /health` returns `{"ok": true}` when the database answers within 2.5 s and the
   worker has polled or renewed a job in the last 120 s. Otherwise it returns 503, with

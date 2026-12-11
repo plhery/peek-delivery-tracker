@@ -14,13 +14,18 @@ package is needed only for a new name, icon or identity.
    `Package/Identity/Publisher` (the publisher id, `CN=…`) and
    `Package/Properties/PublisherDisplayName`.
    Peek's are `plhery.PeekPackageDeliveryTracker`, `CN=ADCFBE62-B20A-4DF5-82B2-F22F2B8C341A` and
-   `plhery`; its Store ID is `9MWQCVHZZBLQ`.
+   `plhery`; its Store ID is `9MWQCVHZZBLQ`, its package family name
+   `plhery.PeekPackageDeliveryTracker_1f6gag3gpa3k6`.
 3. On PWABuilder, enter `https://peektracker.com`, Package for stores → Windows, give those three
    values and a version higher than the last one sent, keep Enable Widgets ticked, and download
    the zip. PWABuilder reads the live manifest for the widget, so package after the deploy that
    changed it.
 4. Upload its `.msixbundle` and `.classic.appxbundle` to the submission's Packages; the Store
    signs them.
+
+The package claims `peektracker.com` for its links, and Windows opens those that
+`/.well-known/windows-app-web-link` names in the app: parcel links and invitations. The server
+writes the file from `WINDOWS_APP_PACKAGE_FAMILY_NAME` ([DEPLOYMENT.md](../DEPLOYMENT.md)).
 
 ## Listing
 

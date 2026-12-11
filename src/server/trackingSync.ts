@@ -109,9 +109,9 @@ const MAX_PACKAGES_PER_OWNER_PER_SYNC = 5;
 const SCHEDULED_RUN_BUDGET_MS = 4 * 60_000;
 /**
  * A scheduled run checks this many parcels at once, no two sharing what checkKeys names. Each carrier and provider
- * still answers one check at a time; a fourth lane keeps the lookups due around midday near their cadence.
+ * still answers one check at a time; a third lane keeps a run well inside the 2 minutes between runs.
  */
-const SCHEDULED_RUN_LANES = 4;
+const SCHEDULED_RUN_LANES = 3;
 /**
  * Checks whose lookups are expected to open a browser that run at once, across the run's lanes and the readers'
  * (background.ts): two, all that ran at once before the readers had a lane.

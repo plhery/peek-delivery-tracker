@@ -34,6 +34,12 @@ const NUMBER_FROM = new RegExp(String.raw`\d{6,}\s+(?:${FROM_WORDS})\s+(?!\s)(.{
  */
 const YOUR_PARCEL_NUMBER = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}}?)`
   + String.raw`\s+n[°º]\s*\p{N}`, 'giu');
+/**
+ * "Votre colis Example est en chemin": the shop right after the parcel the text calls yours, before what the parcel
+ * does. No digit between them: "Your shipment number 123 is on its way" names nobody.
+ */
+const YOUR_PARCEL_DOES = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?!\s)([^\d\n]{1,${MOST_NAME_LENGTH}}?)`
+  + String.raw`\s+(?:est|sera|a|n['’]a|arrive|arrivera|is|was|will|has|ist|wird|wurde|kommt|hat|è|sarà|ha|está|será|foi|wordt|komt)(?![\p{L}])`, 'giu');
 /** Words before a sender's label that make it a code's, not a name's: "Référence expéditeur", "N° de l'expéditeur". */
 const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|refer[eê]ncia|riferimento|referentie|num[eé]ro|n[°º]|nr\.?|nummer|number`
   + String.raw`|code|codice|c[oó]digo|compte|konto|account|id`;
@@ -303,6 +309,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(YOUR_PARCEL, title, true),
     () => named(YOUR_PARCEL_FROM, body),
     () => named(YOUR_PARCEL_NUMBER, body, true),
+    () => named(YOUR_PARCEL_DOES, body, true),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
     () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),

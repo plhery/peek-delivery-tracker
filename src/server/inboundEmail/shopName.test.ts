@@ -79,6 +79,17 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Livraison', 'Expéditeur\nExample Shop\nRéférence expéditeur\nExampleref')).toBe('Example Shop');
   });
 
+  it('reads the shop right after the parcel the text calls yours, before what it does', () => {
+    const post = ['La Poste / Colissimo', 'Colissimo'];
+    expect(shopNamedIn('Votre colis arrive !', 'Bonjour,\nVotre colis Example est en chemin.\nIl sera livré demain.', post)).toBe('Example');
+    expect(shopNamedIn('Info', "Votre colis Example Shop n'a pas pu être livré.", post)).toBe('Example Shop');
+    expect(shopNamedIn('Info', 'Your parcel Example Shop is on its way.')).toBe('Example Shop');
+    expect(shopNamedIn('Votre colis arrive !', 'Votre colis Colissimo est en chemin.', post)).toBe('');
+    expect(shopNamedIn('Info', 'Votre colis est en chemin et sera livré demain.', post)).toBe('');
+    expect(shopNamedIn('Info', 'Votre colis numéro 09912345678901 est en chemin.', post)).toBe('');
+    expect(shopNamedIn('Info', 'VOTRE COLIS EST EN ROUTE ET SERA LIVRÉ DEMAIN', post)).toBe('');
+  });
+
   it('reads the shop between the parcel the text calls yours and its number', () => {
     const notice = (line: string) => `Livraison de votre colis\nBonjour,\n${line}\nRéférence expéditeur\nExampleref`;
     expect(shopNamedIn('Livraison de votre colis EXAMPLE SHOP', notice('Votre colis EXAMPLE SHOP n° 09912345678901 est en route !'), ['DPD']))

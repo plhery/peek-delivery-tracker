@@ -24,18 +24,20 @@ export const DELETE = apiRoute<PackageParameters>(async (context) => {
   const { id } = await context.route.params;
   const client = requireUserClient(context);
   const found = await client.getPackage(parseUuid(id, 'package id'));
+  if (!found) throw new HttpError(404, 'Package not found');
+  const age = Date.now() - Date.parse(String(found.created_at ?? ''));
+  const soon = age >= 0 && age < SOON_MS;
+  // Its stage is read before it goes, and only when it is logged: the package shape getPackage reads leaves it out.
+  const stage = soon ? await client.packageStage(String(found.id)).catch(() => null) : null;
   // A parcel merged into another still answers to its old id: delete the one found.
-  if (!found || !await client.deletePackage(String(found.id))) {
-    throw new HttpError(404, 'Package not found');
-  }
+  if (!await client.deletePackage(String(found.id))) throw new HttpError(404, 'Package not found');
   // A parcel an email added from a doubtful code (toVerify.ts) its reader deleted before any scan confirmed it.
   if (found.to_verify === true) recordEmailDoubtfulParcel('reader_deleted');
   // The email checks pair it with the email that added it, if one did; no number is logged.
-  const age = Date.now() - Date.parse(String(found.created_at ?? ''));
-  if (age >= 0 && age < SOON_MS) {
+  if (soon) {
     logOperationalEvent('parcel_deleted_soon', {
       user_id: requireUser(context).id, package_id: String(found.id), minutes: Math.round(age / 60_000),
-      carrier: String(found.carrier ?? 'unknown'), stage: String(found.current_stage ?? 'unknown'),
+      carrier: String(found.carrier ?? 'unknown'), stage: stage ?? 'unknown',
     });
   }
   return json({ ok: true });

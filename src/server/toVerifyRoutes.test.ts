@@ -50,6 +50,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseUserClient.prototype, 'restorePackage').mockResolvedValue(undefined);
   vi.spyOn(SupabaseUserClient.prototype, 'changePackageCarrier').mockResolvedValue(true);
   vi.spyOn(SupabaseUserClient.prototype, 'deletePackage').mockResolvedValue(true);
+  vi.spyOn(SupabaseUserClient.prototype, 'packageStage').mockResolvedValue('pending');
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -108,12 +109,16 @@ it('logs a parcel deleted within a day of its add, without its number, for the e
   const logged = vi.spyOn(observability, 'logOperationalEvent');
   const deletedSoon = () => logged.mock.calls.filter(([event]) => event === 'parcel_deleted_soon').map(([, fields]) => fields);
   const added = (hoursAgo: number) => vi.spyOn(SupabaseUserClient.prototype, 'getPackage')
-    .mockResolvedValue({ ...parcel, current_stage: 'pending', created_at: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() });
+    .mockResolvedValue({ ...parcel, created_at: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() });
+  // The package shape getPackage reads has no current_stage: the stage is read on its own, before the delete.
+  const stage = vi.spyOn(SupabaseUserClient.prototype, 'packageStage').mockResolvedValue('in_transit');
   added(2);
   expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
-  expect(deletedSoon()).toEqual([{ user_id: userId, package_id: packageId, minutes: 120, carrier: 'dhl-express', stage: 'pending' }]);
+  expect(deletedSoon()).toEqual([{ user_id: userId, package_id: packageId, minutes: 120, carrier: 'dhl-express', stage: 'in_transit' }]);
+  expect(stage).toHaveBeenCalledExactlyOnceWith(packageId);
   added(30);
   expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
   expect(deletedSoon()).toHaveLength(1);
+  expect(stage).toHaveBeenCalledOnce();
   expect(JSON.stringify(logged.mock.calls)).not.toContain(parcel.tracking_number);
 });

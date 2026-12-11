@@ -616,6 +616,12 @@ export class SupabaseClient {
     })}`))[0] ?? null;
   }
 
+  /** A parcel's stored stage, read on its own: the API's package shape does not carry it. */
+  async packageStage(packageId: string): Promise<string | null> {
+    const row = rows(await this.request(`/rest/v1/packages?${query({ select: 'current_stage', id: `eq.${packageId}`, limit: '1' })}`))[0];
+    return typeof row?.current_stage === 'string' ? row.current_stage : null;
+  }
+
   async getPackageByTrackingNumber(trackingNumber: string): Promise<JsonObject | null> {
     const params: Array<[string, string]> = [
       ['select', this.packageSelect()],

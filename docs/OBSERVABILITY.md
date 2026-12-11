@@ -1038,7 +1038,7 @@ Key JSON events:
   `delivery_email_finish_failed` when an ending could not be recorded: that email stays
   claimed and is not sent again.
 - `parcel_deleted_soon` (by `package_id`): its owner deleted a parcel for good within a day of adding it, with
-  `user_id`, `minutes` since the add, `carrier` and `stage`, never its number. The email checks pair it with a kept
+  `user_id`, `minutes` since the add, `carrier` and its stored `stage` (read just before the delete), never its number. The email checks pair it with a kept
   email that came just before the add: a parcel an email added wrongly.
   `delivery_email_card_failed` (warning, with `error_type`) when the map card could not be
   drawn: the email goes out without its picture.

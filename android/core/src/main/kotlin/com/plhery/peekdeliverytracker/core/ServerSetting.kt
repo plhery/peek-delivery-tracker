@@ -39,6 +39,12 @@ object ServerSetting {
     /** Whether crashes on another server reach Peek's Sentry. It stays off until the reader turns it on. */
     const val CRASH_REPORTS_KEY = "sdt.server.crashReports"
 
+    /** The last answer of the server a build is made for, kept when that server isn't Peek's ([ownConfiguration]). */
+    const val OWN_ANSWER_KEY = "sdt.server.own.v1"
+
+    /** Peek's own site, whose app asks about parcels and reminds guests of accounts as its pages do. */
+    const val PEEK_HOST = "peektracker.com"
+
     enum class Failure(val messageKey: String) {
         Unreachable("server.unreachable"),
         NotPeek("server.notPeek"),
@@ -170,6 +176,46 @@ object ServerSetting {
         // A switch made while the server answered wins.
         if (fresh != choice && storedChoice(defaults, builtIn) == choice) save(fresh, defaults, builtIn)
         return tooOld
+    }
+
+    /** Whether the build is made for Peek's own server, as the stores' builds are, or for none (the demo). */
+    fun isPeeks(builtIn: AppConfiguration): Boolean =
+        builtIn.mode == AppConfiguration.Mode.Demo || Url.parse(builtIn.apiBaseUrl)?.host?.lowercase() == PEEK_HOST
+
+    /**
+     * The build's own server as the app works with it. A build made for another server, such as a self-hoster's, asks
+     * about parcels and reminds guests of accounts as that server last said ([recheckOwn]), as the app does on a server
+     * chosen in Settings, and does neither until it has answered; Peek's own build keeps what it always did.
+     */
+    fun ownConfiguration(builtIn: AppConfiguration, defaults: UserDefaults): AppConfiguration {
+        if (isPeeks(builtIn)) return builtIn
+        val instance = ownAnswer(defaults, builtIn)
+        return builtIn.copy(
+            asksParcelFeedback = instance?.parcelFeedback ?: false,
+            remindsOfAccount = instance?.accountReminders ?: false,
+        )
+    }
+
+    /** What the build's own server last answered, unless the answer came from the server of an earlier build. */
+    private fun ownAnswer(defaults: UserDefaults, builtIn: AppConfiguration): InstanceResponse? {
+        val data = defaults.data(OWN_ANSWER_KEY) ?: return null
+        val kept = try {
+            ApiJson.decodeFromString(ServerChoice.serializer(), data.decodeToString())
+        } catch (_: Exception) {
+            return null
+        }
+        return kept.instance.takeIf { isBuiltIn(kept.origin, builtIn) }
+    }
+
+    /**
+     * At launch on a build made for another server than Peek's, asks that server what it offers and keeps the answer
+     * for the next launch ([ownConfiguration]); an unreachable server keeps the last one. Peek's own build asks nothing.
+     */
+    suspend fun recheckOwn(transport: HttpTransport, defaults: UserDefaults, builtIn: AppConfiguration) {
+        if (isPeeks(builtIn)) return
+        val answer = ask(builtIn.apiBaseUrl, transport) as? ServerAnswer.Offers ?: return
+        val kept = ServerChoice(builtIn.apiBaseUrl, answer.instance)
+        defaults.set(ApiJson.encodeToString(ServerChoice.serializer(), kept).encodeToByteArray(), forKey = OWN_ANSWER_KEY)
     }
 
     /** Whether crashes reach Peek's Sentry: always on the build's own server, on another once the reader agreed. */

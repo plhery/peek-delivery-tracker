@@ -149,6 +149,9 @@ The Android app reads it the same way and signs in the same ways, through the sa
 through a UnifiedPush app such as ntfy or the inbox it checks about every 15 minutes; Google
 Play's build uses Firebase instead on a server holding the Firebase project it is built with, and
 on any other a reader can turn on notifications through Peek's relay, in Server or Delivery updates.
+An Android app built for a server other than peektracker.com (`SDT_API_BASE_URL`) asks it at each
+launch too, and follows its `PARCEL_FEEDBACK` and `ACCOUNT_REMINDERS` from the next launch, both
+off until it has answered; the iPhone, iPad and Mac apps built so keep both on.
 
 A server with APNs or FCM also relays alerts to its own apps when they are set to another server
 (`POST /api/public/relay`). The app registers its token with the VAPID key of the server it uses and

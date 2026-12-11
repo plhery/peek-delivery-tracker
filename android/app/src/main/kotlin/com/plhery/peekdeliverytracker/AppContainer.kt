@@ -594,9 +594,12 @@ class AppContainer(
             context.unregisterReceiver(zoneChanged)
         }
         analytics()
-        // Another server is asked again what it offers; its answer counts from the next launch.
+        // Another server is asked again what it offers, and so is the build's own where it isn't Peek's; the answer
+        // counts from the next launch.
         if (suffix.isNotEmpty()) {
             scope.launch { if (ServerSetting.recheck(transport, defaults, BuildSettings.builtIn)) serverTooOldState.value = true }
+        } else if (configuration.mode == AppConfiguration.Mode.Api) {
+            scope.launch { ServerSetting.recheckOwn(transport, defaults, BuildSettings.builtIn) }
         }
     }
 

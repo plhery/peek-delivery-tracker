@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -169,6 +170,73 @@ class ServerSettingTests {
         }
         ServerSetting.recheck(transport, defaults, builtIn)
         assertEquals(switched, ServerSetting.storedChoice(defaults, builtIn))
+    }
+
+    @Test
+    fun peeksOwnBuildAsksAndRemindsAsAlwaysAndAsksTheServerNothing() = runBlocking {
+        val defaults = MemoryDefaults()
+        val transport = HttpTransport { throw AssertionError("Peek's own build asks nothing at launch: ${it.url}") }
+        ServerSetting.recheckOwn(transport, defaults, builtIn)
+        assertFalse(defaults.hasObject(ServerSetting.OWN_ANSWER_KEY))
+        assertTrue(ServerSetting.isPeeks(builtIn))
+        // Even with an answer kept that says otherwise.
+        val silent = ServerChoice("https://peektracker.com", instance().copy(parcelFeedback = false, accountReminders = false))
+        defaults.set(ApiJson.encodeToString(ServerChoice.serializer(), silent).encodeToByteArray(), forKey = ServerSetting.OWN_ANSWER_KEY)
+        assertEquals(builtIn, ServerSetting.ownConfiguration(builtIn, defaults))
+        // The demo, which has no server, keeps them too.
+        val demo = builtIn.copy(mode = AppConfiguration.Mode.Demo, apiBaseUrl = "https://parcels.example")
+        assertEquals(demo, ServerSetting.ownConfiguration(demo, MemoryDefaults()))
+        ServerSetting.recheckOwn(transport, defaults, demo)
+    }
+
+    @Test
+    fun aBuildMadeForAnotherServerFollowsWhatThatServerLastSaid() = runBlocking {
+        val selfBuilt = builtIn.copy(apiBaseUrl = "https://parcels.example", linkHosts = emptyList())
+        val defaults = MemoryDefaults()
+        assertFalse(ServerSetting.isPeeks(selfBuilt))
+        val before = ServerSetting.ownConfiguration(selfBuilt, defaults)
+        assertFalse("Nothing is asked until the server has answered", before.asksParcelFeedback)
+        assertFalse(before.remindsOfAccount)
+        assertEquals("Only those two change", selfBuilt, before.copy(asksParcelFeedback = true, remindsOfAccount = true))
+
+        val saying = answer.replace("\"name\":\"Parcels\",", "\"name\":\"Parcels\",\"parcelFeedback\":true,\"accountReminders\":true,").encodeToByteArray()
+        var handler: (HttpRequest) -> HttpResponse = { request ->
+            assertEquals("https://parcels.example/api/public/instance", request.url)
+            assertFalse(request.handlesCookies)
+            HttpResponse(200, body = saying)
+        }
+        val transport = HttpTransport { handler(it) }
+        ServerSetting.recheckOwn(transport, defaults, selfBuilt)
+        val asking = ServerSetting.ownConfiguration(selfBuilt, defaults)
+        assertTrue(asking.asksParcelFeedback)
+        assertTrue(asking.remindsOfAccount)
+        assertEquals("The build's own server keeps its data where it was", "", asking.storageSuffix)
+
+        handler = { HttpResponse(503) }
+        ServerSetting.recheckOwn(transport, defaults, selfBuilt)
+        assertTrue("An unreachable server keeps its last answer", ServerSetting.ownConfiguration(selfBuilt, defaults).asksParcelFeedback)
+        handler = { throw java.io.IOException("offline") }
+        ServerSetting.recheckOwn(transport, defaults, selfBuilt)
+        assertTrue(ServerSetting.ownConfiguration(selfBuilt, defaults).remindsOfAccount)
+
+        handler = { HttpResponse(200, body = answer.encodeToByteArray()) }
+        ServerSetting.recheckOwn(transport, defaults, selfBuilt)
+        val silent = ServerSetting.ownConfiguration(selfBuilt, defaults)
+        assertFalse("A server that leaves them out asks nothing", silent.asksParcelFeedback)
+        assertFalse(silent.remindsOfAccount)
+
+        // An answer kept by a build made for another server doesn't count for this one.
+        handler = { HttpResponse(200, body = saying) }
+        ServerSetting.recheckOwn(transport, defaults, selfBuilt)
+        val rebuilt = selfBuilt.copy(apiBaseUrl = "https://elsewhere.example")
+        assertFalse(ServerSetting.ownConfiguration(rebuilt, defaults).asksParcelFeedback)
+        defaults.set("{}".encodeToByteArray(), forKey = ServerSetting.OWN_ANSWER_KEY)
+        assertFalse("An unreadable answer is none", ServerSetting.ownConfiguration(selfBuilt, defaults).asksParcelFeedback)
+
+        // A server chosen in Settings still goes by its own answer.
+        val chosen = ServerSetting.configuration(asking, ServerChoice("https://other.example", instance()))
+        assertFalse(chosen.asksParcelFeedback)
+        assertEquals(asking, ServerSetting.configuration(asking, null))
     }
 
     @Test

@@ -139,15 +139,18 @@ object BuildSettings {
      */
     val configuration: AppConfiguration get() = chosen ?: builtIn
 
-    /** Reads the server chosen on this device ([ServerSetting.storedChoice]), before anything asks a server. */
+    /**
+     * Reads the server chosen on this device ([ServerSetting.storedChoice]), or what the build's own server last said
+     * where it isn't Peek's ([ServerSetting.ownConfiguration]), before anything asks a server.
+     */
     fun load(defaults: UserDefaults) {
-        chosen = ServerSetting.configuration(builtIn, ServerSetting.storedChoice(defaults, builtIn))
+        chosen = ServerSetting.configuration(ServerSetting.ownConfiguration(builtIn, defaults), ServerSetting.storedChoice(defaults, builtIn))
     }
 
     /** Keeps a choice for the next launch and switches to it: the stores made after this call work with that server. */
     fun use(choice: ServerChoice?, defaults: UserDefaults) {
         ServerSetting.save(choice, defaults, builtIn)
-        chosen = ServerSetting.configuration(builtIn, choice)
+        chosen = ServerSetting.configuration(ServerSetting.ownConfiguration(builtIn, defaults), choice)
     }
 }
 

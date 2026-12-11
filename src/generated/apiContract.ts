@@ -7305,6 +7305,15 @@ export const CARRIER_CAPABILITIES = {
           "my.cdek.ru"
         ],
         "path": "^/lkfl/order/([^/?#]+)/?$"
+      },
+      {
+        "domains": [
+          "www.cdek.ru"
+        ],
+        "pathPattern": "^/[a-z]{2}/tracking/?$",
+        "params": [
+          "order_id"
+        ]
       }
     ],
     "detectionRules": [
@@ -80464,7 +80473,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HW\\d{10}SZ$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://hwyx.kingtrans.net/WebTrack"
   },
   "jkj-express": {

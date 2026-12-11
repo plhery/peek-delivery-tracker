@@ -107890,6 +107890,20 @@
     ]
   },
   {
+    "input": "HW9999999990SZ",
+    "carrier": "huawei-yinxiang",
+    "confidence": "high",
+    "candidates": [
+      "huawei-yinxiang"
+    ]
+  },
+  {
+    "input": "HW99999999990SZ",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "HY000000301953TD",
     "carrier": "unknown",
     "confidence": "none",

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useSyncExternalStore, type RefObject } from 'react';
 import { trackAction } from './analytics';
 import type { ParcelWithEvents } from '../types';
+import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_SHOW_AFTER_MS, CHECK_SLOW_AFTER_MS } from './parcelCheckTimes';
 
 /**
  * What a parcel shows while the check an opening of the apps brought forward runs (the server's `checking_since`,
@@ -10,14 +11,7 @@ import type { ParcelWithEvents } from '../types';
  */
 export type ParcelCheck = 'none' | 'checking' | 'slow' | 'failed';
 
-/** A check that starts while the reader looks shows only after this, so a quick one never flashes. */
-export const CHECK_SHOW_AFTER_MS = 300;
-/** Once shown, the mark stays at least this long, so it never blinks. */
-export const CHECK_MIN_SHOWN_MS = 800;
-/** From then the page says it is still checking. */
-export const CHECK_SLOW_AFTER_MS = 10_000;
-/** The page stops waiting then, and says the carrier didn't answer. */
-export const CHECK_GIVE_UP_MS = 45_000;
+export { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_SHOW_AFTER_MS, CHECK_SLOW_AFTER_MS } from './parcelCheckTimes';
 /** A mark older than the server keeps one (openingChecks.ts) is a stale copy: nothing shows for it. */
 const STALE_MS = 10 * 60_000;
 

@@ -1,5 +1,5 @@
 import { storedPostcodeCountry } from '../lib/postcodeStored';
-import { CHECK_GIVE_UP_MS } from '../lib/parcelCheck';
+import { CHECK_GIVE_UP_MS } from '../lib/parcelCheckTimes';
 import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';

@@ -121,7 +121,7 @@ const BROWSER_CHECKS = 2;
  * One-off parcels have no owner: a scheduled run checks this many of them, all together, the
  * longest due first. A run that checks them all and leaves more due is queued again at once.
  */
-const MAX_ONE_OFF_PACKAGES_PER_SYNC = 20;
+export const MAX_ONE_OFF_PACKAGES_PER_SYNC = 40;
 /**
  * A scheduled run checks the parcels it takes the longest due first, an account's as if it had come
  * due this much earlier: when the worker falls behind by less than this, the accounts' parcels wait

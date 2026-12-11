@@ -28,6 +28,7 @@ import {
   isOpenedParcelSyncDue,
   isTrackingSyncDue,
   isUnannouncedTrackingError,
+  MAX_ONE_OFF_PACKAGES_PER_SYNC,
   providerEventId,
   restagedNews,
   resultHasUpdate,
@@ -71,6 +72,8 @@ afterEach(() => vi.restoreAllMocks());
 
 // A parcel's hour opens at a minute its number gives: on the hour for this one, at :48 for TEST1234.
 const ON_THE_HOUR = 'TEST0067';
+// How many lookups a scheduled run takes.
+const LOOKUPS = MAX_ONE_OFF_PACKAGES_PER_SYNC;
 
 describe('dedicated carrier dispatch', () => {
   it('dispatches Royal Mail through its dedicated registry adapter', async () => {
@@ -4235,7 +4238,7 @@ describe('TrackingSyncService', () => {
     expect(client.completeSyncAttempt.mock.calls[0][1]).not.toMatchObject({ outcome: 'interrupted' });
   });
 
-  it('follows one-off parcels opened in the last 24 hours, twenty a run around the clock, the longest due first', async () => {
+  it('follows one-off parcels opened in the last 24 hours, as many a run around the clock, the longest due first', async () => {
     const due = { carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: 'TEST1234',
       last_synced_at: '2026-09-09T09:00:00Z', sync_status: 'ok' };
     const owned = [
@@ -4246,9 +4249,9 @@ describe('TrackingSyncService', () => {
     // In the order the database returns them: the least recently checked first.
     const oneOffs = [
       ...Array.from({ length: 6 }, (_, index) => ({ ...due, id: `one-off-${index + 1}`, user_id: null, one_off: true })),
-      // Checked within the current ten-minute window: not due, and not counted against the twenty.
+      // Checked within the current ten-minute window: not due, and not counted against the run's share.
       { ...due, id: 'one-off-fresh', user_id: null, one_off: true, last_synced_at: '2026-09-09T10:10:30Z' },
-      ...Array.from({ length: 18 }, (_, index) => ({ ...due, id: `one-off-${index + 7}`, user_id: null, one_off: true })),
+      ...Array.from({ length: LOOKUPS - 2 }, (_, index) => ({ ...due, id: `one-off-${index + 7}`, user_id: null, one_off: true })),
     ];
     const client = fakeClient(owned);
     client.listFollowedOneOffPackages.mockResolvedValue(oneOffs);
@@ -4256,20 +4259,20 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
     // Four are left due: the run is queued again at once.
-    await expect(service.sync()).resolves.toMatchObject({ checked: 23, lookups_left: true });
+    await expect(service.sync()).resolves.toMatchObject({ checked: LOOKUPS + 3, lookups_left: true });
     expect(client.listFollowedOneOffPackages).toHaveBeenCalledExactlyOnceWith(new Date('2026-09-08T10:12:00Z'));
     expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual([
-      'a1', 'b1', 'legacy', ...Array.from({ length: 20 }, (_, index) => `one-off-${index + 1}`),
+      'a1', 'b1', 'legacy', ...Array.from({ length: LOOKUPS }, (_, index) => `one-off-${index + 1}`),
     ]);
     // The scheduled reconciliation is the account-wide one; it never names a parcel without an owner.
     expect(client.autoLinkPackages).toHaveBeenCalledExactlyOnceWith(undefined);
-    // At 01:00 in Zurich a run takes twenty as well. The fresh one is due again by then, but came
+    // At 01:00 in Zurich a run takes as many. The fresh one is due again by then, but came
     // due after the others.
     client.startSyncAttempt.mockClear();
     now.setTime(Date.parse('2026-09-09T23:00:00Z'));
     await service.sync();
     expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['a1', 'b1', 'legacy',
-      ...Array.from({ length: 20 }, (_, index) => `one-off-${index + 1}`)]);
+      ...Array.from({ length: LOOKUPS }, (_, index) => `one-off-${index + 1}`)]);
   });
 
   it('checks the longest due first, an account\'s parcel as if it had come due thirty minutes earlier', async () => {
@@ -4443,14 +4446,14 @@ describe('TrackingSyncService', () => {
     await expect(failing).rejects.toThrow('timeout');
   });
 
-  it('takes the twenty lookups due longest, whether someone waits for them or not', async () => {
+  it('takes the lookups due longest, as many as a run takes, whether someone waits for them or not', async () => {
     const due = { carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: 'TEST1234',
       sync_status: 'ok', user_id: null, one_off: true };
     // In the order the database returns them: the least recently checked first. Nobody has
     // read the first seven for hours, so they are due every 6 hours, since 05:48.
     const unread = Array.from({ length: 7 }, (_, index) => `unread-${index + 1}`);
     // Due every 10 minutes, since 09:50.
-    const waited = Array.from({ length: 24 }, (_, index) => `alerted-${index + 1}`);
+    const waited = Array.from({ length: LOOKUPS + 4 }, (_, index) => `alerted-${index + 1}`);
     const client = fakeClient([]);
     client.listFollowedOneOffPackages.mockResolvedValue([
       ...waited.map((id) => ({ ...due, id, last_synced_at: '2026-09-10T09:40:00Z' })),
@@ -4459,9 +4462,9 @@ describe('TrackingSyncService', () => {
     client.listUnwatchedPackageIds.mockResolvedValue(unread);
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date('2026-09-10T10:00:00Z'));
-    await expect(service.sync()).resolves.toMatchObject({ checked: 20, lookups_left: true });
+    await expect(service.sync()).resolves.toMatchObject({ checked: LOOKUPS, lookups_left: true });
     expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id))
-      .toEqual([...unread, ...waited.slice(0, 13)]);
+      .toEqual([...unread, ...waited.slice(0, LOOKUPS - unread.length)]);
   });
 
   it('queues the run again at once when it checked every parcel it took and left lookups due, or ran out of its time', async () => {
@@ -4481,17 +4484,17 @@ describe('TrackingSyncService', () => {
         null, () => new Date('2026-09-10T10:00:00Z'));
       return await service.sync();
     };
-    await expect(run(21)).resolves.toMatchObject({ checked: 20, lookups_left: true });
-    await expect(run(21)).resolves.not.toHaveProperty('budget_left');
+    await expect(run(LOOKUPS + 1)).resolves.toMatchObject({ checked: LOOKUPS, lookups_left: true });
+    await expect(run(LOOKUPS + 1)).resolves.not.toHaveProperty('budget_left');
     // Out of time with parcels it took left: queued again at once for those.
-    await expect(run(21, { seconds: 20 })).resolves.toMatchObject({ checked: 12, budget_left: true });
-    await expect(run(21, { seconds: 20 })).resolves.not.toHaveProperty('lookups_left');
+    await expect(run(LOOKUPS + 1, { seconds: 20 })).resolves.toMatchObject({ checked: 12, budget_left: true });
+    await expect(run(LOOKUPS + 1, { seconds: 20 })).resolves.not.toHaveProperty('lookups_left');
     // None left, or given way to another check: the next run comes in its window, or behind that check.
-    await expect(run(20)).resolves.not.toHaveProperty('lookups_left');
-    await expect(run(20)).resolves.not.toHaveProperty('budget_left');
-    await expect(run(21, { ahead: -5 })).resolves.toMatchObject({ checked: 1, gave_way: true });
-    await expect(run(21, { ahead: -5 })).resolves.not.toHaveProperty('lookups_left');
-    await expect(run(21, { ahead: -5 })).resolves.not.toHaveProperty('budget_left');
+    await expect(run(LOOKUPS)).resolves.not.toHaveProperty('lookups_left');
+    await expect(run(LOOKUPS)).resolves.not.toHaveProperty('budget_left');
+    await expect(run(LOOKUPS + 1, { ahead: -5 })).resolves.toMatchObject({ checked: 1, gave_way: true });
+    await expect(run(LOOKUPS + 1, { ahead: -5 })).resolves.not.toHaveProperty('lookups_left');
+    await expect(run(LOOKUPS + 1, { ahead: -5 })).resolves.not.toHaveProperty('budget_left');
   });
 
   it('asks once for the copies of a number in a run and keeps them on one route', async () => {

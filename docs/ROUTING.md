@@ -761,7 +761,7 @@ check at its cadence, daily rather than weekly after 7 days, since someone is lo
 past its hourly checks unseen, alert on or not, or the daily check of one with an alert on,
 contacts one universal provider at most, picked as for an account's recheck (below). One whose links nobody opened in the last hour and that has no alert
 on is checked every 6 hours, as an account's parcel nobody waits for is (above): nobody reads it, and a number no
-carrier is known for asks every provider in turn. A scheduled run takes at most twenty lookups, the longest due, whether someone waits
+carrier is known for asks every provider in turn. A scheduled run takes at most `MAX_ONE_OFF_PACKAGES_PER_SYNC` lookups (`src/server/trackingSync.ts`), the longest due, whether someone waits
 for them or not, and checks them in its order (above). Their own checks queue behind every account's
 own check and go ahead of the scheduled run (above). A delivered or returned one is not checked, but for a
 delivery only a provider reported and a return read lately (above).

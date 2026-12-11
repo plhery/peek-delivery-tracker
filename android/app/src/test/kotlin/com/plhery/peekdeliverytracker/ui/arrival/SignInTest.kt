@@ -478,6 +478,48 @@ class SignInTest {
         assertEquals(listOf("sign-in-google" to Outcome.Started, "sign-in-google" to Outcome.Error), events.takeLast(2))
     }
 
+    /**
+     * Apple's button, under Google's and as tall: as another way in it keeps the form behind its option, says where it
+     * is while the browser shows the auth service's Apple page, and the code that comes back signs in.
+     */
+    @Test
+    fun appleSignsInThroughTheBrowserUnderGoogle() {
+        val urls = mutableListOf<String>()
+        val answer = CompletableDeferred<String>()
+        show(signInConfiguration(google = true, apple = true), web = { url, _ ->
+            urls += url
+            answer.await()
+        })
+        val google = compose.onNodeWithTag(GOOGLE_TAG).getBoundsInRoot()
+        val apple = compose.onNodeWithTag(APPLE_TAG).assert(hasText(text("auth.apple"))).getBoundsInRoot()
+        assertTrue("Apple's under Google's: $google, $apple", apple.top >= google.bottom)
+        assertEquals(google.bottom - google.top, apple.bottom - apple.top)
+        assertFalse(exists(EMAIL_FIELD))
+        compose.onNodeWithTag(APPLE_TAG).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag(APPLE_TAG).assert(hasText(text("auth.appleOpening"))).assertIsNotEnabled()
+        compose.onNodeWithTag(GOOGLE_TAG).assertIsNotEnabled()
+        compose.onNodeWithTag(EMAIL_OPTION).assertIsNotEnabled()
+        assertTrue(urls.single(), urls.single().startsWith("https://auth.example.test/auth/v1/authorize?provider=apple&"))
+        answer.complete("peekdeliverytracker://auth-callback?code=c1")
+        compose.waitForIdle()
+        assertEquals(READER_EMAIL, (session.state as AuthenticationState.SignedIn).user.email)
+        assertTrue(exists(TAB_BAR))
+        assertEquals(
+            listOf("sign-in-apple" to Outcome.Started, "sign-in-complete" to Outcome.Success, "sign-in-apple" to Outcome.Success),
+            events.filter { it.first.startsWith("sign-in") },
+        )
+    }
+
+    /** Apple alone is another way in too: the form waits behind its option. */
+    @Test
+    fun appleAloneKeepsTheFormBehindItsOption() {
+        show(signInConfiguration(apple = true))
+        compose.onNodeWithTag(APPLE_TAG).assert(hasText(text("auth.apple"))).assertIsEnabled()
+        assertFalse(exists(EMAIL_FIELD))
+        assertTrue(exists(EMAIL_OPTION))
+    }
+
     /** An OIDC failure with only the generic message names its provider; the stand-in's failure says its own. */
     @Test
     fun theOidcProvidersFailureNamesIt() {

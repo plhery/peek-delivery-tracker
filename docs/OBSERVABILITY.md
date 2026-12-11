@@ -1510,7 +1510,7 @@ as the alert sync does.
 ## Usage dashboard
 
 [ops/grafana/users-and-parcels.json](../ops/grafana/users-and-parcels.json) shows the
-accounts, how many open their deliveries, the guests, and the parcels added and being tracked,
+accounts, their sign-ins by platform and way in (Apple, Google, email code) from Umami, how many open their deliveries, the guests, and the parcels added and being tracked,
 by UTC day. It reads the database's `metrics` schema through a PostgreSQL data source that
 connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, networks,
 assistants' tool calls, orders kept without a number and numbers given to them later by where each came from, and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup

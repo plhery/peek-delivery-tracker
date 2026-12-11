@@ -177,7 +177,7 @@ Set `GOTRUE_SITE_URL` and `GOTRUE_URI_ALLOW_LIST`, restart Auth, and check that
 
 ## Sign in with Apple
 
-Implemented on web and iOS, off until configured. It needs a paid Apple Developer
+Implemented on web, iOS and Android, off until configured. It needs a paid Apple Developer
 membership, because a Personal Team can't enable the capability.
 
 1. Enable **Sign in with Apple** on the app ID `com.plhery.PeekDeliveryTracker` (or yours).
@@ -203,9 +203,15 @@ membership, because a Personal Team can't enable the capability.
    - iOS: set `SDT_APPLE_AUTH_ENABLED = YES` in `Local.xcconfig`, and sign with the paid
      team and a profile that includes `com.apple.developer.applesignin`. The Personal Team
      script turns Apple sign-in off.
+   - Android: the same `SDT_APPLE_AUTH_ENABLED = YES` in the release's xcconfig, Google
+     Play's and F-Droid's alike. It needs the web's Services ID (step 4) and
+     `peekdeliverytracker://auth-callback` among Auth's allowed redirects, as Google does.
 
 The web uses Supabase OAuth with PKCE. iOS uses the native sheet (email scope only) and
-exchanges the identity token plus the original nonce with Supabase. Pending friend
+exchanges the identity token plus the original nonce with Supabase. Android has no sheet:
+it opens the same Supabase OAuth as the web, with PKCE, in a Custom Tab that returns to
+`peekdeliverytracker://auth-callback`. Apple gives one user ID to every app and Services ID
+of a team, so an Apple Account reaches the same Peek account on all three. Pending friend
 invitations survive the redirect.
 
 Production's web client secret lasts 180 days. A daily job on the host checks it with
@@ -213,10 +219,12 @@ Apple and, 30 days before it expires, signs a new one with the key in the app se
 environment and recreates `supabase-auth`. Grafana alerts 14 days before it expires or as
 soon as Apple refuses it ([OBSERVABILITY.md](OBSERVABILITY.md)).
 
-Both platforms show Google first, then Apple, at the same height, corner radius and title
+Every platform shows Google first, then Apple, at the same height, corner radius and title
 size. iOS uses Apple's own button and sizes Google's title to match it. The web draws a
 custom Apple button with Apple's proportions: the title is 43% of the button's height (less
-on a screen too narrow for it on one line), and the logo is the one Apple's web button uses. Google's "G" is its official artwork, in
+on a screen too narrow for it on one line), and the logo is the one Apple's web button uses.
+Android draws the same: black with white words in light, white with black ones in dark, and
+that logo. Google's "G" is its official artwork, in
 `public/icons/` and the iPhone asset catalog.
 
 Apple asks apps to revoke its tokens when an account is deleted. Before the iPhone app
@@ -234,7 +242,8 @@ APPLE_SIGN_IN_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY
 APPLE_SIGN_IN_CLIENT_ID=com.plhery.PeekDeliveryTracker
 ```
 
-An account deleted on the web isn't revoked with Apple: Supabase doesn't keep Apple's tokens.
+An account deleted on the web or on Android isn't revoked with Apple: Supabase doesn't keep
+Apple's tokens.
 
 ## Sessions
 

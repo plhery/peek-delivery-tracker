@@ -203,6 +203,75 @@ class AuthenticationTests {
         assertNull(session.user)
     }
 
+    /** Android's stand-in: no Apple sheet, which a sign-in with Apple never asks. */
+    private val noAppleSheet = object : AppleSignInAuthorizing {
+        override suspend fun credential(nonce: String): AppleSignInCredential = throw AssertionError("Unexpected Apple sheet")
+
+        override val available: Boolean get() = false
+    }
+
+    /**
+     * Android's own: without Apple's sheet, Apple signs in as Google does, through the auth service's page in the
+     * browser, the website's way, and counts its start and end as the iPhone's sheet does.
+     */
+    @Test
+    fun withoutApplesSheetAppleSignsInThroughTheBrowserAsTheWebsiteDoes() = runTest {
+        val opened = mutableListOf<String>()
+        val web = WebAuthenticating { url, scheme ->
+            opened += "$url $scheme"
+            "peekdeliverytracker://auth-callback?code=c1"
+        }
+        val events = mutableListOf<String>()
+        val transport = RecordingTransport { jsonResponse(200, sessionAnswer) }
+        val session = store(
+            transport, apple = noAppleSheet, web = web,
+            analytics = { event, outcome -> events += listOfNotNull(event, outcome?.name).joinToString(" ") },
+        )
+        session.signInWithApple()
+        assertEquals(
+            listOf(
+                "https://auth.example.test/auth/v1/authorize?provider=apple&redirect_to=peekdeliverytracker://auth-callback" +
+                    "&code_challenge=kLfxiTSrox_ke7yPyjvQYBZ97Vxt2KfwU9deyoPONcI&code_challenge_method=s256 peekdeliverytracker",
+            ),
+            opened,
+        )
+        val request = transport.requests.single()
+        assertEquals("https://auth.example.test/auth/v1/token?grant_type=pkce", request.url)
+        assertEquals(json("""{"auth_code":"c1","code_verifier":"$verifier0To47"}"""), request.jsonBody())
+        assertEquals(UUID.fromString(userId), session.user?.id)
+        assertEquals(listOf("sign-in-apple Started", "sign-in-complete Success", "sign-in-apple Success"), events)
+    }
+
+    @Test
+    fun anAppleSignInClosedInTheBrowserCountsNoEndAndOneRefusedCountsAnError() = runTest {
+        val events = mutableListOf<String>()
+        val analytics = { event: String, outcome: DeliveryAnalytics.Outcome? -> events += listOfNotNull(event, outcome?.name).joinToString(" ") }
+        val closed = store(
+            RecordingTransport { throw AssertionError("Unexpected request") }, apple = noAppleSheet,
+            web = { _, _ -> throw AuthenticationError.OauthCancelled() }, analytics = analytics,
+        )
+        try {
+            closed.signInWithApple()
+            fail("Expected the cancellation")
+        } catch (_: AuthenticationError.OauthCancelled) {
+        }
+        assertNull(closed.user)
+        assertEquals(listOf("sign-in-apple Started"), events)
+
+        events.clear()
+        val refused = store(
+            RecordingTransport { jsonResponse(400, """{"error":"invalid_grant","error_description":"Bad code"}""") }, apple = noAppleSheet,
+            web = { _, _ -> "peekdeliverytracker://auth-callback?code=c1" }, analytics = analytics,
+        )
+        try {
+            refused.signInWithApple()
+            fail("Expected the refusal")
+        } catch (_: AuthenticationError) {
+        }
+        assertNull(refused.user)
+        assertEquals(listOf("sign-in-apple Started", "sign-in-apple Error"), events)
+    }
+
     @Test
     fun authAddressesResolveAgainstTheSupabaseAddressAsFoundationDoes() {
         val expected = mapOf(
@@ -238,7 +307,12 @@ class AuthenticationTests {
                 "&code_challenge=a%26b%3Dc&code_challenge_method=s256",
             OAuthFlow.authorizationUrl(baseUrl = "https://auth.example.test?x=1", provider = "google", codeChallenge = "a&b=c"),
         )
-        for (provider in listOf("custom:a b", "custom:BAD", "")) {
+        assertEquals(
+            "https://auth.example.test/auth/v1/authorize?provider=apple&redirect_to=peekdeliverytracker://auth-callback" +
+                "&code_challenge=abc&code_challenge_method=s256",
+            OAuthFlow.authorizationUrl(baseUrl = "https://auth.example.test", provider = "apple", codeChallenge = "abc"),
+        )
+        for (provider in listOf("custom:a b", "custom:BAD", "", "Apple", "github")) {
             assertNull(provider, OAuthFlow.authorizationUrl(baseUrl = "https://auth.example.test", provider = provider, codeChallenge = "abc"))
         }
         val codes = mapOf(

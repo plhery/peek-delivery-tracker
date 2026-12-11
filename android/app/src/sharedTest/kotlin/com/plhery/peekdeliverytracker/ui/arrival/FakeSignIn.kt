@@ -22,16 +22,22 @@ const val READER_CODE = "123456"
 
 /**
  * The app's configuration for the sign-in tests: a made-up auth service (`https://auth.example.test`) and key, with
- * email codes on, and Google and an OIDC provider where a test asks; [configured] false is the debug build's, with no
- * service, where sign-in is unavailable.
+ * email codes on, and Google, Apple and an OIDC provider where a test asks; [configured] false is the debug build's, with
+ * no service, where sign-in is unavailable.
  */
-fun signInConfiguration(configured: Boolean = true, google: Boolean = false, oidc: Boolean = false, email: Boolean = true) = AppConfiguration(
+fun signInConfiguration(
+    configured: Boolean = true,
+    google: Boolean = false,
+    oidc: Boolean = false,
+    email: Boolean = true,
+    apple: Boolean = false,
+) = AppConfiguration(
     mode = AppConfiguration.Mode.Api,
     apiBaseUrl = "https://peek.example.test/",
     supabaseUrl = if (configured) "https://auth.example.test" else null,
     supabasePublishableKey = if (configured) "synthetic-publishable-key" else "",
     googleAuthEnabled = google,
-    appleAuthEnabled = false,
+    appleAuthEnabled = apple,
     emailOtpEnabled = email,
     appGroupIdentifier = "group.test.peek",
     oidcProvider = if (oidc) "custom:example-sso" else "",

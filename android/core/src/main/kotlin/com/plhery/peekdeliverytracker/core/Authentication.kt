@@ -38,7 +38,8 @@ import kotlinx.serialization.json.putJsonObject
 
 // Authentication.swift. The platform's parts are the app's: the Keychain is a `SessionPersistence`,
 // ASWebAuthenticationSession a `WebAuthenticating` (Auth Tabs, Custom Tabs) and ASAuthorizationController an
-// `AppleSignInAuthorizing` (Apple's web sign-in); URLSession is the `HttpTransport` every client shares.
+// `AppleSignInAuthorizing`, which Android doesn't have: it signs in with Apple on the web
+// (`SessionStore.signInWithApple`); URLSession is the `HttpTransport` every client shares.
 
 @Serializable
 data class AuthUser(
@@ -239,28 +240,16 @@ class AppleSignInCredential(
  * `AuthenticationError.OauthCancelled` when the person cancels, `AuthenticationError.InvalidResponse` for an answer
  * without an identity token or while another request is under way, and Apple's own error otherwise.
  *
- * Android has no Apple sign-in of its own: the app implements it with Apple's web sign-in in a Custom Tab, at
- * `https://appleid.apple.com/auth/authorize` with `response_type=code id_token`, `scope=email`,
- * `response_mode=form_post`, `nonce` as given, a `state` of its own to check, the Services ID as `client_id` and an
- * https `redirect_uri` registered with it. The answer is the `code` and `id_token` the browser posts to that address;
- * the user ID is the `sub` of the identity token's payload. What the server needs for it, none of which it has yet:
- * - The Services ID with its return address in Apple's developer account, and a page at that address that takes
- *   Apple's form post and hands `code`, `id_token` and `state` back to the app through a verified https App Link
- *   (`autoVerify`), never the app's custom scheme, which any app may claim: the identity token carries the person's
- *   email and Apple user ID.
- * - The Services ID among the Apple provider's client IDs in Supabase Auth beside the bundle ID, so that the
- *   `id_token` grant SessionStore makes takes a token whose audience is the Services ID.
- * - For account deletion, a code from the web sign-in redeemed as the Services ID with the same `redirect_uri`:
- *   src/server/appleSignIn.ts redeems every code as the bundle ID (`APPLE_SIGN_IN_CLIENT_ID`), which Apple refuses for
- *   it.
+ * Android has no such sheet: an `AppleSignInAuthorizing` that isn't [available] signs in through the auth service's web
+ * sign-in instead (`SessionStore.signInWithApple`).
  */
 fun interface AppleSignInAuthorizing {
     suspend fun credential(nonce: String): AppleSignInCredential
 
     /**
-     * Whether this phone can sign in with Apple at all: not with the app's stand-in, until Apple's web sign-in lands.
-     * Without it, an account that uses Apple is deleted without Apple's code, whose revocation the server then skips,
-     * rather than not at all.
+     * Whether this phone has Apple's sheet: not Android's stand-in. Without it, sign-in goes through the web, and an
+     * account that uses Apple is deleted without Apple's code, whose revocation the server then skips, as on the
+     * website.
      */
     val available: Boolean get() = true
 }
@@ -503,6 +492,7 @@ class SessionStore(
 
     suspend fun signInWithApple() {
         if (!configuration.authenticationConfigured || !configuration.appleAuthEnabled) throw AuthenticationError.NotConfigured()
+        if (!appleSignIn.available) return signInWithAppleOnTheWeb()
         val generation = generation
         val nonce = randomVerifier()
         analytics("sign-in-apple", DeliveryAnalytics.Outcome.Started)
@@ -520,6 +510,25 @@ class SessionStore(
             analytics("sign-in-apple", DeliveryAnalytics.Outcome.Error)
             throw error
         }
+    }
+
+    /**
+     * Sign in with Apple without Apple's sheet, Android's way: the auth service's web sign-in in a Custom Tab, as the
+     * website signs in ([signInWithOAuth]). The auth service asks Apple as the website's Services ID, of the same team
+     * as the iPhone app, so an Apple Account opens the same Peek account on Android, the iPhone and the web. A cancel
+     * counts neither a success nor an error, as the sheet's.
+     */
+    private suspend fun signInWithAppleOnTheWeb() {
+        analytics("sign-in-apple", DeliveryAnalytics.Outcome.Started)
+        try {
+            signInWithOAuth(provider = "apple")
+        } catch (cancelled: AuthenticationError.OauthCancelled) {
+            throw cancelled
+        } catch (error: Exception) {
+            analytics("sign-in-apple", DeliveryAnalytics.Outcome.Error)
+            throw error
+        }
+        analytics("sign-in-apple", DeliveryAnalytics.Outcome.Success)
     }
 
     /**

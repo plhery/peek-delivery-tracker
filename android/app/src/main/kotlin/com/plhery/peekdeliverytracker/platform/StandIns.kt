@@ -8,9 +8,8 @@ import com.plhery.peekdeliverytracker.core.AuthenticationError
 // nothing at all. Each names the milestone that replaces it.
 
 /**
- * Sign in with Apple cannot start, until Apple's web sign-in has its Services ID and the server's return page
- * (NEEDS-USER "Sign in with Apple on Android"). Not [available], so an account that uses Apple is deleted without
- * Apple's code rather than never.
+ * Android has no Apple sheet: not [available], so Sign in with Apple goes through the website's sign-in in the browser
+ * (SessionStore.signInWithApple), and an account that uses Apple is deleted without Apple's code, as on the website.
  */
 object NoAppleSignIn : AppleSignInAuthorizing {
     override suspend fun credential(nonce: String): AppleSignInCredential = throw AuthenticationError.InvalidResponse()

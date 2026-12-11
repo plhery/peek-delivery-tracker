@@ -363,8 +363,12 @@ object OAuthFlow {
     fun validCustomProvider(identifier: String): Boolean =
         identifier.characterCount <= 50 && customProvider.containsMatchIn(identifier)
 
+    /**
+     * The auth service's sign-in page for `provider`: Google, Apple (Android's own Apple sign-in, the website's) or an
+     * OIDC provider set up as `custom:…`; null for any other.
+     */
     fun authorizationUrl(baseUrl: String, provider: String, codeChallenge: String): String? {
-        if (provider != "google" && !validCustomProvider(provider)) return null
+        if (provider != "google" && provider != "apple" && !validCustomProvider(provider)) return null
         val components = UrlComponents.parse(baseUrl.appendingPath("auth/v1/authorize")) ?: return null
         components.queryItems = listOf(
             UrlComponents.QueryItem("provider", provider),

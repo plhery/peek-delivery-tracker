@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -58,6 +59,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.addOutline
@@ -580,7 +582,7 @@ internal fun LanguageMenu(menus: SheetMenus) {
 }
 
 /**
- * `methods`: Google's and the OIDC provider's buttons where they are set up (Apple's never on Android), then the email
+ * `methods`: Google's, Apple's and the OIDC provider's buttons where they are set up, then the email
  * form, or, among other ways in, "Sign in with email", which opens it in one layout animation (`.easeOut(duration:
  * 0.2)`, none under Reduce Motion): the option fades out where it stood as the form, under a rule with "or" in it,
  * rises into place fading in, and the room they take grows from the option's to the form's, so nothing under them
@@ -597,7 +599,7 @@ private fun Methods(
     val type = PeekTheme.type
     val reduceMotion = PeekTheme.reduceMotion
     val configuration = session.configuration
-    val social = configuration.googleAuthEnabled || configuration.oidcAuthEnabled
+    val social = configuration.googleAuthEnabled || configuration.appleAuthEnabled || configuration.oidcAuthEnabled
     val formVisible = configuration.emailOtpEnabled && (!social || form.emailExpanded)
     val spacing = if (invited) 12.dp else 9.dp
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing)) {
@@ -612,6 +614,10 @@ private fun Methods(
                 )
                 if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER)
             }
+        }
+        if (configuration.appleAuthEnabled) {
+            val active = form.activeProvider == APPLE
+            AppleButton(active, enabled = !form.working, onClick = { run(APPLE, {}) { session.signInWithApple() } })
         }
         if (configuration.oidcAuthEnabled) {
             val active = form.activeProvider == OIDC
@@ -880,6 +886,41 @@ private fun MethodButton(tag: String, enabled: Boolean, onClick: () -> Unit, con
     ) { content() }
 }
 
+/**
+ * Apple's button, which Android has none of: the iPhone's `ASAuthorizationAppleIDButton` (`.continue`), as the website
+ * draws it, the size of Google's above it. Black with white words in light, white with black ones in dark, Apple's
+ * logo before "Continue with Apple" ("Opening Apple…" with a spinner once tapped).
+ */
+@Composable
+private fun AppleButton(active: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val dark = PeekTheme.colors.dark
+    val background = if (dark) Color.White else Color.Black
+    val ink = if (dark) Color.Black else Color.White
+    val shape = ContinuousRoundedShape(13.dp)
+    val style = PeekTheme.type.fixed(18f, FontWeight.Medium).sfLines()
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag(APPLE_TAG)
+            .button(interactionSource = null, indication = PressStyle.Tactile, enabled = enabled, role = Role.Button, onClick = onClick)
+            .heightIn(min = 48.dp)
+            .background(background, shape)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(
+            painterResource(R.drawable.apple_logo), contentDescription = null, Modifier.height(17.dp).aspectRatio(15f / 19f),
+            colorFilter = ColorFilter.tint(ink),
+        )
+        Text(
+            localized(if (active) "auth.appleOpening" else "auth.apple"), color = ink, style = style, maxLines = 1, softWrap = false,
+            overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, 0.7f),
+        )
+        if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER, tint = ink)
+    }
+}
+
 /** The rule between the other ways in and the email form: hairlines of the secondary grey at 35 % either side of "or". */
 @Composable
 private fun OrRule() {
@@ -1094,6 +1135,7 @@ private const val PLACEHOLDER_SHRINK = 0.25f
 internal fun languageTag(language: AppLanguage) = "$LANGUAGE_MENU.${language.rawValue}"
 
 private const val GOOGLE = "google"
+private const val APPLE = "apple"
 private const val OIDC = "oidc"
 /** The sign-in's column at its widest, the unlock sheet's too. */
 internal val SIGN_IN_COLUMN: Dp = 520.dp
@@ -1108,12 +1150,13 @@ private val SMALL_SPINNER: Dp = 16.dp
 private val LABEL_SPACING: Dp = 8.dp
 
 /**
- * The test tags: the iPhone's accessibility identifiers where it sets them (`auth.card`, `auth.google`, `auth.oidc`,
- * `auth.demo`); the others in the app's own style, which no copy key takes.
+ * The test tags: the iPhone's accessibility identifiers where it sets them (`auth.card`, `auth.google`, `auth.apple`,
+ * `auth.oidc`, `auth.demo`); the others in the app's own style, which no copy key takes.
  */
 internal const val SIGN_IN = "signIn"
 internal const val AUTH_CARD = "auth.card"
 internal const val GOOGLE_TAG = "auth.google"
+internal const val APPLE_TAG = "auth.apple"
 internal const val OIDC_TAG = "auth.oidc"
 internal const val AUTH_DEMO = "auth.demo"
 internal const val AUTH_SERVER = "auth.server"

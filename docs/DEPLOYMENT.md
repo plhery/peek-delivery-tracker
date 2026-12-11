@@ -438,6 +438,15 @@ client to Peek. Without the setting, nothing in the app mentions it. [ARCHITECTU
   those are on. The Home Assistant integration signs in as
   `<origin>/oauth/clients/home-assistant.json`, on any origin, a development server's
   included.
+- **Self-hosted**: Peek's listings in Claude's and ChatGPT's directories, and its Home
+  Assistant integration by default, connect to `directoryServer` in
+  [assistant-setups.json](../shared/assistant-setups.json), peektracker.com. Where `<origin>/mcp`
+  is another address, Settings and `/assistants` say the server is self-hosted, link this page,
+  and show each such setup's `elsewhere` instead: Claude adds the address as a custom connector;
+  ChatGPT can't connect, as only a Business, Enterprise or Edu workspace's admins add a custom
+  MCP server, on the web; Home Assistant first gets `peek: {url: "<origin>"}` in its
+  `configuration.yaml`, which the integration signs in to. Gemini and OpenClaw take the address
+  anywhere.
 
 ## The site's name, apps and documents
 

@@ -22,7 +22,7 @@ const script: ApiAssistantConnection = {
   id: '6c000000-0000-4000-a000-0000000000b1', kind: 'personal', name: 'Home script', redirectHost: null,
   scopes: ['parcels:read'], createdAt: '2026-11-03T10:00:00.000Z', lastUsedAt: null,
 };
-const offer = (connections: ApiAssistantConnection[], notifyAdded = true): ApiAssistantsResponse => ({ connections, mcpUrl: 'https://peek.example/mcp', notifyAdded });
+const offer = (connections: ApiAssistantConnection[], notifyAdded = true, mcpUrl = 'https://peektracker.com/mcp'): ApiAssistantsResponse => ({ connections, mcpUrl, notifyAdded });
 
 afterEach(() => { vi.clearAllMocks(); });
 
@@ -55,9 +55,9 @@ describe('assistants in Settings', () => {
     const how = screen.getByRole('link', { name: 'How it works' });
     expect(how).toHaveAttribute('href', '/assistants');
     expect(how).toHaveAttribute('target', '_blank');
-    expect(screen.getByText('https://peek.example/mcp')).toBeInTheDocument();
+    expect(screen.getByText('https://peektracker.com/mcp')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Copy address' }));
-    expect(copy).toHaveBeenCalledWith('https://peek.example/mcp');
+    expect(copy).toHaveBeenCalledWith('https://peektracker.com/mcp');
     expect(screen.getByText('claude.example · Sees and adds parcels · not used yet')).toBeInTheDocument();
     expect(screen.getByText('chatgpt.example · Sees, adds, edits and archives parcels · not used yet')).toBeInTheDocument();
     // Personal tokens have no screen: none is listed, and none can be made.
@@ -140,7 +140,7 @@ describe('assistants in Settings', () => {
     const openClaw = named('OpenClaw');
     expect(Array.from(openClaw?.querySelectorAll('li') ?? []).map((step) => step.textContent)).toEqual([
       'Add Peek to OpenClaw with openclaw mcp set peek '
-      + '\'{"url":"https://peek.example/mcp","transport":"streamable-http","auth":"oauth"}\'.',
+      + '\'{"url":"https://peektracker.com/mcp","transport":"streamable-http","auth":"oauth"}\'.',
       'Run openclaw mcp login peek and open the link it prints.',
       'Sign in to Peek when it asks, then select Allow.',
       'Then ask your agent about your parcels.',
@@ -191,5 +191,45 @@ describe('assistants in Settings', () => {
     expect(mocks.track.mock.calls.filter(([name]) => String(name).startsWith('chatgpt-listing'))).toEqual([['chatgpt-listing-shown']]);
     fireEvent.click(listing);
     expect(mocks.track).toHaveBeenLastCalledWith('chatgpt-listing-open');
+  });
+
+  it('on a self-hosted server, says so and connects each assistant to its own address, or says it can’t, counting no listing', async () => {
+    const user = userEvent.setup();
+    render(<AssistantsPage apiAuth={apiAuth} offer={offer([], true, 'https://peek.example/mcp')} onChange={vi.fn()} />);
+    const setup = screen.getByRole('region', { name: 'Add Peek to your assistant' });
+    expect(setup.querySelector('.add-by-email__note')).toHaveTextContent(
+      'This is a self-hosted server: the steps below connect assistants to its own address, as the self-hosting guide explains.',
+    );
+    expect(within(setup).getByRole('link', { name: 'self-hosting guide' }))
+      .toHaveAttribute('href', 'https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md');
+    const rows = Array.from(setup.querySelectorAll('details'));
+    const named = (name: string) => rows.find((details) => details.querySelector('.assistants__head > span')?.textContent === name)!;
+    expect(rows.map((details) => details.querySelector('.assistants__lead')?.textContent)).toEqual([
+      'Add the address above as a custom connector on claude.ai or in the Claude desktop app.',
+      'Peek’s ChatGPT plugin only connects to peektracker.com, so it isn’t available on a self-hosted server.',
+      'On gemini.google.com, add the address above as a custom app.',
+      'From a terminal, add the address above with openclaw mcp set, then sign in with openclaw mcp login.',
+      'Install the Peek integration from Settings › Marketplace.',
+    ]);
+    expect(Array.from(named('Claude').querySelectorAll('li')).map((step) => step.textContent)).toEqual([
+      'Open Customize › Connectors, select + Add, then Add custom connector.',
+      'Name it Peek, paste the address above and select Continue, then keep the sign-in settings Claude finds and select Continue and Add.',
+      'Sign in to Peek when it asks, then select Allow.',
+      'In a chat, select + at the bottom left, then Connectors, and turn Peek on.',
+    ]);
+    expect(named('Claude').querySelector('.assistants__fallback')).toBeNull();
+    const chatgpt = named('ChatGPT');
+    expect(chatgpt.querySelector('.assistants__who')).toHaveTextContent(
+      'In a Business, Enterprise or Edu workspace, an admin can still add the address above at chatgpt.com as a custom MCP server.',
+    );
+    expect(chatgpt.querySelector('ol')).toBeNull();
+    expect(Array.from(named('Home Assistant').querySelectorAll('li')).map((step) => step.textContent)[0]).toBe(
+      'First add peek: {url: "https://peek.example"} to configuration.yaml and restart Home Assistant, so the integration connects to this server.',
+    );
+    // No listing is linked, so none is counted.
+    expect(within(setup).queryByRole('link', { name: 'Peek Parcel Tracker' })).toBeNull();
+    await user.click(within(chatgpt).getByText('ChatGPT'));
+    expect(chatgpt).toHaveAttribute('open');
+    expect(mocks.track).not.toHaveBeenCalled();
   });
 });

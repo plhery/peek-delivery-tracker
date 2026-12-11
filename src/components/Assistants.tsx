@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { assistantsPath } from '../assistants/paths';
-import { ASSISTANT_SETUPS, countedListings, setupSteps, SetupText } from '../assistants/setups';
+import { assistantSetups, countedListings, selfHosted, setupSteps, SetupText } from '../assistants/setups';
 import type { ApiAssistantConnection, ApiAssistantScope, ApiAssistantsResponse } from '../generated/apiContract';
 import { useI18n } from '../i18n';
+import { useSite } from '../SiteContext';
 import type { ApiAuth } from '../lib/apiClient';
 import { trackAction } from '../lib/analytics';
 import { readAssistants, revokeAssistant, setAssistantsNotify } from '../lib/assistants';
 import { localizedRelativeTime, type MessageKey, type Translate } from '../lib/messages';
+import { selfHostingGuide } from '../lib/source';
 import { userErrorMessage } from '../lib/userMessages';
+import { Filled } from './Filled';
 import { Icon } from './Icon';
 import { PipPerch } from './PipPerch';
 
@@ -16,14 +19,18 @@ import { PipPerch } from './PipPerch';
  * what to do where they don't apply; then a line for any other assistant. Signing in to Peek is the step before the
  * last: the assistant asks for it when the connector is added or first used. A command to type holds `address`, Peek's
  * address for assistants. A page in an assistant's directory that Peek counts is counted as shown as its steps open,
- * and as followed.
+ * and as followed. A self-hosted server says so first, with the page on running one, and gives its own steps.
  */
 function Setups({ address }: { address: string }) {
   const { t } = useI18n();
+  const { source } = useSite();
   const follow = (event: string) => trackAction(`${event}-open`);
   return <section className="settings-group" aria-labelledby="assistants-setup"><h3 className="settings-group__title" id="assistants-setup">{t('assistants.setup')}</h3>
+    {selfHosted(address) && <p className="add-by-email__note">
+      <Filled text={t('assistants.server')} pieces={{ guide: <a href={selfHostingGuide(source)} target="_blank" rel="noopener noreferrer">{t('assistants.server.guide')}</a> }} />
+    </p>}
     <div className="settings-box">
-      {ASSISTANT_SETUPS.map((setup) => {
+      {assistantSetups(address).map((setup) => {
         const { name, lead, who, steps, fallback } = setup;
         const lines = setupSteps(t, steps);
         const listings = countedListings(setup);
@@ -35,7 +42,7 @@ function Setups({ address }: { address: string }) {
           </summary>
           <div className="assistants__setup-body">
             <p className="assistants__who"><SetupText text={t(who[0])} labels={who[1]} address={address} onFollow={follow} /></p>
-            <ol className="add-by-email__steps">{lines.map(([key, labels]) => <li key={key}><SetupText text={t(key)} labels={labels} address={address} onFollow={follow} /></li>)}</ol>
+            {lines.length > 0 && <ol className="add-by-email__steps">{lines.map(([key, labels]) => <li key={key}><SetupText text={t(key)} labels={labels} address={address} onFollow={follow} /></li>)}</ol>}
             {fallback && <p className="assistants__who assistants__fallback"><SetupText text={t(fallback[0])} labels={fallback[1]} address={address} onFollow={follow} /></p>}
           </div>
         </details>;

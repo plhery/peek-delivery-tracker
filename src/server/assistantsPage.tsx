@@ -7,6 +7,7 @@ import { assistantsAddresses, assistantsAlternates } from '../assistants/paths';
 import { GuideFrame } from '../guides/GuideFrame';
 import { GuideCard } from '../guides/GuideIndex';
 import { documentLanguage, guideLanguage, type Locale } from '../lib/locale';
+import { selfHostingGuide } from '../lib/source';
 import { assistantsConfigured } from './assistants/settings';
 import { guideWords, languageNames, pageMetadata } from './guidePages';
 import { guide, guideLinks } from './guides';
@@ -38,7 +39,7 @@ export async function AssistantsRoute({ locale }: { locale: Locale }) {
   const site = siteSettings();
   const related = site.guidePages ? guideLinks(language).filter((link) => ASSISTANT_GUIDES.includes(link.id)) : [];
   return <GuideFrame locale={locale} t={t} addresses={assistantsAddresses()} languageNames={languageNames()} screen={`assistants/${locale}`} site={site}>
-    <AssistantsGuide t={t} mcpUrl={settings.resource} privacy={site.privacy} help={site.legalPages ? '/support.html' : null} />
+    <AssistantsGuide t={t} mcpUrl={settings.resource} guide={selfHostingGuide(site.source)} privacy={site.privacy} help={site.legalPages ? '/support.html' : null} />
     {related.length > 0 && <nav className="guide-more" aria-labelledby="guide-more">
       <h2 id="guide-more">{t('guides.more')}</h2>
       <ul className="guide-cards" lang={language === locale ? undefined : documentLanguage(language)}>

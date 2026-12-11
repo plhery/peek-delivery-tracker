@@ -1,4 +1,5 @@
 {
+  "directoryServer": "https://peektracker.com/mcp",
   "setups": [
     {
       "name": "Claude",
@@ -19,7 +20,16 @@
         "custom": "Add custom connector",
         "continue": "Continue",
         "add": "Add"
-      }]
+      }],
+      "elsewhere": {
+        "lead": ["assistants.setup.claude.server.lead"],
+        "who": ["assistants.setup.claude.server.who"],
+        "steps": [
+          ["assistants.setup.claude.server.open", { "connectors": "Customize › Connectors", "new": "+ Add", "custom": "Add custom connector" }],
+          ["assistants.setup.claude.server.add", { "continue": "Continue", "add": "Add" }],
+          ["assistants.setup.claude.use", { "plus": "+", "connectors": "Connectors" }]
+        ]
+      }
     },
     {
       "name": "ChatGPT",
@@ -36,7 +46,12 @@
         }],
         ["assistants.setup.chatgpt.add", { "install": "Install plugin", "connect": "Connect" }],
         ["assistants.setup.chatgpt.use"]
-      ]
+      ],
+      "elsewhere": {
+        "lead": ["assistants.setup.chatgpt.server.lead"],
+        "who": ["assistants.setup.chatgpt.server.who"],
+        "steps": []
+      }
     },
     {
       "name": "Gemini",
@@ -88,7 +103,23 @@
           "add": "Add"
         }],
         ["assistants.setup.homeAssistant.use", { "addCard": "Add card", "byCard": "By card", "card": "Peek parcels" }]
-      ]
+      ],
+      "elsewhere": {
+        "lead": ["assistants.setup.homeAssistant.lead", { "marketplace": "Settings › Marketplace" }],
+        "who": ["assistants.setup.homeAssistant.who"],
+        "steps": [
+          ["assistants.setup.homeAssistant.server.config", { "config": { "command": "peek: {url: \"{{origin}}\"}" }, "file": "configuration.yaml" }],
+          ["assistants.setup.homeAssistant.open", {
+            "marketplace": "Settings › Marketplace",
+            "install": "Install",
+            "setUp": "Set up",
+            "link": "Add from link",
+            "repository": "https://github.com/plhery/peek-ha",
+            "add": "Add"
+          }],
+          ["assistants.setup.homeAssistant.use", { "addCard": "Add card", "byCard": "By card", "card": "Peek parcels" }]
+        ]
+      }
     }
   ]
 }

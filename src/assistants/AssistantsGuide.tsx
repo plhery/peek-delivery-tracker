@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Filled } from '../components/Filled';
 import type { MessageKey, Translate } from '../lib/messages';
-import { ASSISTANT_SETUPS, setupSteps, SetupText } from './setups';
+import { assistantSetups, selfHosted, setupSteps, SetupText } from './setups';
 
 /** The page's sections in order, each at an address of its own that stays the same in every language. */
 const SECTIONS = {
@@ -27,11 +27,14 @@ const TROUBLES: ReadonlyArray<readonly [problem: MessageKey, answer: MessageKey]
 /**
  * How to connect an assistant to Peek, for anyone: what it can do, the address to give it, each assistant's steps as
  * Settings gives them, what to ask it, what Peek shares, how to disconnect it and what to do when something goes wrong.
- * `mcpUrl` is the address assistants connect to, on the site's canonical origin.
+ * `mcpUrl` is the address assistants connect to, on the site's canonical origin. A self-hosted server says so, with its
+ * own steps, and links `guide`, the code's page on running it.
  */
-export function AssistantsGuide({ t, mcpUrl, privacy = null, help = null }: {
+export function AssistantsGuide({ t, mcpUrl, guide, privacy = null, help = null }: {
   t: Translate;
   mcpUrl: string;
+  /** The page on self-hosting, in the source the site links. */
+  guide: string;
   /** The privacy notice, which says what is kept about each assistant, where the site links one. */
   privacy?: string | null;
   /** The help page, which says how to reach the site's operator, where the site serves one. */
@@ -65,11 +68,12 @@ export function AssistantsGuide({ t, mcpUrl, privacy = null, help = null }: {
         <p>{t('assistants.page.account')}</p>
 
         {heading('setup')}
-        {ASSISTANT_SETUPS.map(({ name, lead, who, steps, fallback }) => <Fragment key={name}>
+        {selfHosted(mcpUrl) && <p><Filled text={t('assistants.server')} pieces={{ guide: <a href={guide}>{t('assistants.server.guide')}</a> }} /></p>}
+        {assistantSetups(mcpUrl).map(({ name, lead, who, steps, fallback }) => <Fragment key={name}>
           <h3 translate="no">{name}</h3>
           <p><strong><SetupText text={t(lead[0])} labels={lead[1]} address={mcpUrl} /></strong></p>
           <p><SetupText text={t(who[0])} labels={who[1]} address={mcpUrl} /></p>
-          <ol>{setupSteps(t, steps).map(([key, labels]) => <li key={key}><SetupText text={t(key)} labels={labels} address={mcpUrl} /></li>)}</ol>
+          {steps.length > 0 && <ol>{setupSteps(t, steps).map(([key, labels]) => <li key={key}><SetupText text={t(key)} labels={labels} address={mcpUrl} /></li>)}</ol>}
           {fallback && <p><SetupText text={t(fallback[0])} labels={fallback[1]} address={mcpUrl} /></p>}
         </Fragment>)}
         <p>{t('assistants.how')}</p>

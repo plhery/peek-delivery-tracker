@@ -54,18 +54,21 @@ describe('the page on connecting an assistant', () => {
   });
 
   it('gives the address to add, each assistant’s steps, what to ask, what Peek shares and what to do when it goes wrong', async () => {
+    vi.stubEnv('CANONICAL_ORIGIN', 'https://peektracker.com');
     const html = renderToStaticMarkup(await AssistantsRoute({ locale: 'en' }));
     const words = text(html);
     expect(html).toContain(`<h1>${en['assistants.page.title']}</h1>`);
     expect(words).toContain(en['assistants.experimental']);
     // The address assistants connect to, on the canonical origin, whatever host the page was asked on.
-    expect(html).toContain('<code>https://peek.example.test/mcp</code>');
+    expect(html).toContain('<code>https://peektracker.com/mcp</code>');
+    // Peek's own server isn't a self-hosted one.
+    expect(words).not.toContain('self-hosted');
     for (const name of ['Claude', 'ChatGPT', 'Gemini', 'OpenClaw', 'Home Assistant']) expect(html).toContain(`<h3 translate="no">${name}</h3>`);
     expect(words).toContain('Sign in to Peek when it asks, then select Allow.');
     // OpenClaw's commands are code, and the one that saves Peek holds the address on the canonical origin.
     expect(html).toContain('<code class="assistants__command" translate="no">openclaw mcp login peek --callback-url</code>');
     expect(words).toContain(
-      'Add Peek to OpenClaw with openclaw mcp set peek \'{"url":"https://peek.example.test/mcp","transport":"streamable-http","auth":"oauth"}\'.',
+      'Add Peek to OpenClaw with openclaw mcp set peek \'{"url":"https://peektracker.com/mcp","transport":"streamable-http","auth":"oauth"}\'.',
     );
     expect(html).toContain('<a class="add-by-email__ui" href="https://claude.ai/directory/peek-parcel-tracker" target="_blank" rel="noopener noreferrer" translate="no">Peek Parcel Tracker</a>');
     // ChatGPT's steps start from Peek's listing in its plugin directory.
@@ -89,6 +92,28 @@ describe('the page on connecting an assistant', () => {
     for (const locale of SUPPORTED_LOCALES) expect(html).toContain(`href="${assistantsPath(locale)}"`);
   });
 
+  it('on a self-hosted server, says so and connects each assistant to its own address, or says it can’t', async () => {
+    const html = renderToStaticMarkup(await AssistantsRoute({ locale: 'en' }));
+    const words = text(html);
+    expect(words).toContain('This is a self-hosted server: the steps below connect assistants to its own address, as the self-hosting guide explains.');
+    expect(html).toContain('<a href="https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md">self-hosting guide</a>');
+    // No listing in a directory, which connects to peektracker.com.
+    expect(html).not.toContain('https://claude.ai/directory/');
+    expect(html).not.toContain('https://chatgpt.com/plugins/');
+    expect(words).not.toContain('Peek Parcel Tracker');
+    // Claude takes the server's address as a custom connector.
+    expect(words).toContain('Add the address above as a custom connector on claude.ai or in the Claude desktop app.');
+    expect(words).toContain('Open Customize › Connectors, select + Add, then Add custom connector.');
+    // ChatGPT can't, outside a workspace's admins: no steps.
+    const chatgpt = html.slice(html.indexOf('<h3 translate="no">ChatGPT</h3>'), html.indexOf('<h3 translate="no">Gemini</h3>'));
+    expect(text(chatgpt)).toContain('Peek’s ChatGPT plugin only connects to peektracker.com, so it isn’t available on a self-hosted server.');
+    expect(chatgpt).not.toContain('<ol>');
+    // Home Assistant's integration is pointed at the server first.
+    expect(words).toContain('First add peek: {url: "https://peek.example.test"} to configuration.yaml and restart Home Assistant, so the integration connects to this server.');
+    // Gemini and OpenClaw take the address as they do anywhere.
+    expect(words).toContain('Add Peek to OpenClaw with openclaw mcp set peek \'{"url":"https://peek.example.test/mcp"');
+  });
+
   it('leads to the guides on assistants and to every guide only on a site that serves them', async () => {
     const guides = (html: string) => [...html.matchAll(/href="([^"]*\/(?:guides|carriers)(?:\/[^"]*)?)"/g)].map(([, href]) => href);
     vi.stubEnv('GUIDE_PAGES', 'on');
@@ -99,11 +124,14 @@ describe('the page on connecting an assistant', () => {
     expect(html).not.toContain(en['guides.more']);
   });
 
-  it('fills every name it shows, in every language', async () => {
-    for (const locale of SUPPORTED_LOCALES) {
-      const html = renderToStaticMarkup(await AssistantsRoute({ locale }));
-      expect(html, locale).not.toMatch(/\{\{|\}\}/);
-      expect(html, locale).toContain('https://peek.example.test/mcp');
+  it('fills every name it shows, in every language, on Peek’s server and on a self-hosted one', async () => {
+    for (const origin of ['https://peektracker.com', 'https://peek.example.test']) {
+      vi.stubEnv('CANONICAL_ORIGIN', origin);
+      for (const locale of SUPPORTED_LOCALES) {
+        const html = renderToStaticMarkup(await AssistantsRoute({ locale }));
+        expect(html, `${origin} ${locale}`).not.toMatch(/\{\{|\}\}/);
+        expect(html, `${origin} ${locale}`).toContain(`${origin}/mcp`);
+      }
     }
   });
 });

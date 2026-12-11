@@ -2154,9 +2154,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Straightship Canada waybill, STRCA and thirteen digits with a Luhn check digit, typed with a letter S
     /// after it reads without the S; a 1 or a 0 typed for the second letter of a Juxi Express waybill's
     /// line, JXC, two letters, ten digits and YQ, is the letter I or O; a 0 typed for the second letter
-    /// of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O; and JTDE and thirteen
+    /// of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O; JTDE and thirteen
     /// digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that run typed
-    /// twice, read with one zero fewer when that holds its check digit. A number of ten characters or more
+    /// twice, read with one zero fewer when that holds its check digit; and a Packlink reference's two letters,
+    /// year and COM or PRO with eleven digits opening with four zeros is such a reference with a zero of that
+    /// run typed twice, read with one zero fewer. A number of ten characters or more
     /// pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
     /// (`hasCheckedShape`). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1
     /// and sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One
@@ -2269,6 +2271,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if matches(compact, pattern: "^JTDE[0-9]{2}000[0-9]{8}$") {
             let waybill = String(compact.prefix(6)) + String(compact.dropFirst(7))
             if isValidJAndTGermanyNumber(waybill) { return waybill }
+        }
+        if matches(compact, pattern: "^[A-Z]{2}20[0-9]{2}(COM|PRO)0000[0-9]{7}$") {
+            return String(compact.prefix(9)) + String(compact.dropFirst(10))
         }
         if matches(compact, pattern: "^1Z[0-9A-Z]{16}$"), compact.contains("O"), !isValidUpsTrackingNumber(compact) {
             let zeros = compact.replacingOccurrences(of: "O", with: "0")

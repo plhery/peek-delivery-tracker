@@ -1839,8 +1839,10 @@ class CarrierCatalog private constructor(
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
          * letter of a Juxi Express waybill's line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0
          * typed for the second letter of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O;
-         * and JTDE and thirteen digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that
-         * run typed twice, read with one zero fewer when that holds its check digit. A number of ten characters or
+         * JTDE and thirteen digits whose third to fifth are 0 is a J&T Express Germany waybill with a zero of that
+         * run typed twice, read with one zero fewer when that holds its check digit; and a Packlink reference's two
+         * letters, year and COM or PRO with eleven digits opening with four zeros is such a reference with a zero of
+         * that run typed twice, read with one zero fewer. A number of ten characters or
          * more pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
          * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
          * sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One AD0 number,
@@ -1915,6 +1917,7 @@ class CarrierCatalog private constructor(
                 val waybill = compact.substring(0, 6) + compact.substring(7)
                 if (isValidJAndTGermanyNumber(waybill)) return waybill
             }
+            if (matches(compact, "^[A-Z]{2}20[0-9]{2}(COM|PRO)0000[0-9]{7}$")) return compact.substring(0, 9) + compact.substring(10)
             if (matches(compact, "^1Z[0-9A-Z]{16}$") && 'O' in compact && !isValidUpsTrackingNumber(compact)) {
                 val zeros = compact.replace('O', '0')
                 if (isValidUpsTrackingNumber(zeros)) return zeros

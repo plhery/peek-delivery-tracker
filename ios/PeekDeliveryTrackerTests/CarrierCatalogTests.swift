@@ -3200,6 +3200,11 @@ extension CarrierCatalogTests {
         for typed in ["JTDE1000007312984", "JTDE1200107312985", "JTDE0123456789012", "JTDE1000073129855"] {
             XCTAssertEqual(CarrierCatalog.normalize(typed), typed)
         }
+        XCTAssertEqual(CarrierCatalog.normalize("es2026pro 00003 999999"), "ES2026PRO0003999999")
+        XCTAssertEqual(CarrierCatalog.normalize("DE2019PRO00000999999"), "DE2019PRO0000999999")
+        for typed in ["ES2026PRO00039999999", "ES2026PRO0003999999", "ES2026PRO000009999999", "ES1926PRO00000999999"] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), typed)
+        }
         // A letter O in a UPS 1Z number reads as a zero when only the zero holds the check digit; no other letter does.
         XCTAssertEqual(CarrierCatalog.normalize("1z 9o9 999 01 2345 678 5"), "1Z9099990123456785")
         XCTAssertEqual(CarrierCatalog.normalize("1Z999AA1O123456784"), "1Z999AA10123456784")

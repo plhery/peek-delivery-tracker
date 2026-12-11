@@ -2503,6 +2503,16 @@ class CarrierCatalogTests {
     }
 
     @Test
+    fun aCarrierHasAWebsiteWithATrackingPageASearchPageOrAHelpPage() {
+        assertTrue(catalog.hasWebsite(CarrierId.SwissPost))
+        // Dachser has a help page alone.
+        assertNull(catalog.info(CarrierId("dachser")).trackingUrlTemplate)
+        assertTrue(catalog.hasWebsite(CarrierId("dachser")))
+        // The catalog gives KTD no page at all.
+        assertFalse(catalog.hasWebsite(CarrierId("ktd")))
+    }
+
+    @Test
     fun aQuietParcelLinksItsCarriersHelpAndSaysWhatItsTrackingLeavesOut() {
         var parcel = parcel("100000000000000001", "Parcel", CarrierId.SpringGDS, "2026-09-07T13:00:00Z")
         // PostNL's tracker names no carrier abroad for Spring's 18-digit numbers.

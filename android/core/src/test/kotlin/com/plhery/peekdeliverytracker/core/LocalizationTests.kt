@@ -56,6 +56,35 @@ class LocalizationTests {
     }
 
     @Test
+    fun noFailureSendsTheReaderToTheWebsiteOfACarrierWithoutAPage() {
+        val localizer = Localizer(AppLanguage.En)
+        val twins = mapOf(
+            "carrier:schema" to "detail.trackingUnavailableNoWebsite",
+            "HTTP 403 private diagnostic" to "detail.trackingUnavailableNoWebsite",
+            "carrier:challenge" to "tracking.failure.challengeNoWebsite",
+            "carrier:input_required" to "tracking.failure.inputNoWebsite",
+            "carrier:invalid_input" to "tracking.failure.inputNoWebsite",
+        )
+        for (language in AppLanguage.entries) {
+            localizer.language = language
+            for ((code, key) in twins) {
+                assertEquals("$language $code", localizer.text(key), localizer.trackingFailureMessage(code, website = false))
+                assertNotEquals("$language $code", localizer.trackingFailureMessage(code), localizer.trackingFailureMessage(code, website = false))
+            }
+            // The others never mention the website, and stay as they are.
+            for (code in listOf("carrier:several_parcels", "carrier:not_found", "carrier:rate_limited")) {
+                assertEquals("$language $code", localizer.trackingFailureMessage(code), localizer.trackingFailureMessage(code, website = false))
+            }
+        }
+        localizer.language = AppLanguage.En
+        assertEquals(
+            "More information is needed to check this shipment. Update its tracking details.",
+            localizer.trackingFailureMessage("carrier:input_required", website = false),
+        )
+        assertFalse(localizer.trackingFailureMessage("carrier:challenge", website = false).contains("website"))
+    }
+
+    @Test
     fun deliveryWindowRejectsInvalidOrReversedStarts() {
         val localizer = Localizer(AppLanguage.En)
         val now = assertNotNull(DateParser.deliveryDate("2026-09-09"))

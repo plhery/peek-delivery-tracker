@@ -1312,6 +1312,13 @@ class CarrierCatalog private constructor(
         return null
     }
 
+    /**
+     * Whether the catalog gives the carrier a page to send a reader to: its tracking page, its page for typing a number
+     * in, or its help page (`carrierHasWebsite`). Without one, no message tells the reader to check the carrier's website.
+     */
+    fun hasWebsite(carrier: CarrierId): Boolean =
+        info(carrier).let { it.trackingUrlTemplate != null || it.trackingSearchUrl != null || it.helpUrl != null }
+
     /** The carrier's own help page, in the reader's language. None when it has no page of its own. */
     fun helpUrl(carrier: CarrierId, language: AppLanguage): String? =
         info(carrier, language).helpUrl?.let { localizedUrl(it, carrier, language) }

@@ -938,6 +938,20 @@ class PassNotesTest {
         )
     }
 
+    /** A carrier the catalog gives no page: no failure sends the reader to its website. */
+    @Test
+    fun aFailedCheckOfACarrierWithoutAPageDoesntSendTheReaderToItsWebsite() {
+        val ktd = CarrierId("ktd")
+        assertFalse(CarrierCatalog.shared.hasWebsite(ktd))
+        show(demo("Kind of Blue") { it.copy(carrier = ktd, carrierData = null).failing("carrier:challenge") })
+        open(id("Kind of Blue"))
+        compose.onNodeWithTag(PAGE_SYNC_ERROR).performScrollTo()
+        assertEquals(listOf("Automatic tracking is temporarily blocked. Peek will try again later."), texts(node(PAGE_SYNC_ERROR)))
+        compose.runOnUiThread { source.parcels.value = demo("Kind of Blue") { it.copy(carrier = ktd, carrierData = null).failing("carrier:schema") } }
+        settle()
+        assertEquals(listOf("The carrier’s latest update is unavailable. Peek will try again automatically."), texts(node(PAGE_SYNC_ERROR)))
+    }
+
     @Test
     fun aParcelWithNoScansWhoseCarrierCouldNotBeReachedSaysPeekKeepsTryingAndOffersNothing() {
         val vinyl = id("Kind of Blue")

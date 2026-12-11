@@ -402,7 +402,7 @@ internal fun TrackingNotes(
     Text(
         claiming?.let { localizer.text("detail.refusedNumberLooksLike", mapOf("carrier" to identities.displayName(it, language))) }
             ?: awaited?.let { localizer.text("detail.waitingForCarrier", mapOf("carrier" to identities.displayName(it, language))) }
-            ?: localizer.trackingFailureMessage(error),
+            ?: localizer.trackingFailureMessage(error, website = catalog.hasWebsite(active)),
         Modifier.testTag(PAGE_SYNC_ERROR),
         color = colors.warning,
         style = type.footnote.sfLines(),

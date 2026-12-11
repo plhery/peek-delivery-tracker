@@ -450,9 +450,15 @@ class Localizer(
         return eventDescription(description)
     }
 
-    fun trackingFailureMessage(error: String): String {
+    /**
+     * Why a parcel's check failed, from the service's stable code alone: diagnostics never reach the reader. [website] is
+     * false for a carrier the catalog gives no page ([CarrierCatalog.hasWebsite]): no message then sends the reader to
+     * its website.
+     */
+    fun trackingFailureMessage(error: String, website: Boolean = true): String {
         val kind = if (error.hasCharacterPrefix("carrier:")) error.removePrefix("carrier:") else ""
-        return text(trackingMessages.failures[canonical(kind)] ?: "detail.trackingUnavailable")
+        val key = trackingMessages.failures[canonical(kind)] ?: "detail.trackingUnavailable"
+        return text(if (website) key else NO_WEBSITE_FAILURES[key] ?: key)
     }
 
     /**
@@ -1360,3 +1366,10 @@ private fun JsonElement.withSerialNames(descriptor: SerialDescriptor, key: (Stri
         throw SerializationException("Expected ${descriptor.serialName}, found a string.")
     else -> this
 }
+
+/** The failures' copy for a carrier the catalog gives no page (`NO_WEBSITE_FAILURES`): none sends the reader to its website. */
+private val NO_WEBSITE_FAILURES = mapOf(
+    "detail.trackingUnavailable" to "detail.trackingUnavailableNoWebsite",
+    "tracking.failure.challenge" to "tracking.failure.challengeNoWebsite",
+    "tracking.failure.input" to "tracking.failure.inputNoWebsite",
+)

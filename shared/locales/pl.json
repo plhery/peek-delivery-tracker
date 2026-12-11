@@ -23,6 +23,7 @@
   "add.amazonShippingConfirmed": "Publiczne śledzenie jest dostępne w Amazon Shipping. Peek będzie aktualizować informacje o tej dostawie.",
   "add.amazonCheckUnavailable": "Nie udało się teraz sprawdzić Amazon Shipping. Spróbuj ponownie lub śledź dostawę na swoim koncie Amazon.",
   "add.amazonGuide": "Paczki z Amazona da się śledzić: zobacz, jak znaleźć numer",
+  "add.amazonShare": "W aplikacji Amazon otwórz śledzenie paczki, udostępnij je i wybierz Peek albo wklej link w Peek.",
   "add.amazonRetry": "Sprawdź ponownie",
   "add.openAmazonOrders": "Otwórz moje zamówienia Amazon",
   "add.autoSync": "Peek będzie automatycznie sprawdzać aktualizacje u przewoźnika {{carrier}}.",

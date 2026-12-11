@@ -4,7 +4,7 @@ description: How to track your Amazon shipment: where to find Delivery By and yo
 slug: amazon-order-tracking
 picture: A phone showing an order's progress, two vans passing a parcel between them, and Pip watching.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 To track your Amazon shipment, open **Returns & Orders** (in the app, **Your Orders**) and select **Track package**: Amazon shows the carrier after "Delivery By" and the Tracking ID beneath it, distinct from your 17-digit order number. Copy that Tracking ID into [Peek](/) to follow your Amazon parcel alongside all your other deliveries across every Amazon site; "Shipped with Amazon" orders (`TBA` and 12 digits in the US, or a country code and 10 digits) sometimes track only inside your Amazon account.
@@ -39,7 +39,7 @@ On other Amazon sites, the same buttons are called:
 ### No tracking number?
 
 - **A new order.** The number usually appears once the carrier has the parcel.
-- **Amazon delivers it itself.** The order may say "Shipped with Amazon" and show no number, or Amazon's own: two letters for the country and 10 digits, such as `UK1234567890`, or in the US `TBA` and 12 digits. Paste it into Peek anyway: Peek follows it if Amazon tracks it publicly, and tells you if only your Amazon account does.
+- **Amazon delivers it itself.** The order may say "Shipped with Amazon" and show no number, or Amazon's own: two letters for the country and 10 digits, such as `UK1234567890`, or in the US `TBA` and 12 digits. Paste it into Peek anyway: Peek follows it if Amazon tracks it publicly, and tells you if only your Amazon account does. In Amazon's app, you can also open the parcel's tracking, tap Share tracking and pick Peek, or paste the link into Peek: Peek then follows it without your account.
 - **The order number,** three groups of digits such as `123-1234567-1234567`, is never a tracking number.
 
 ## Can ChatGPT or Claude do it for me?

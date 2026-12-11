@@ -641,6 +641,8 @@ export function AddParcelSheet({
                   {(shippingConfirmed || requiresCarrierConfirmation || !tracksAutomatically(carrier.id)) && (
                     <p className="add-parcel-carrier__hint">{carrierHint}</p>
                   )}
+                  {/* Amazon's app shares a parcel it delivers itself as a link Peek follows without the account. */}
+                  {accountRequired && <p className="add-parcel-carrier__hint">{t('add.amazonShare')}</p>}
                   {unrecognizedNotice && <p className="add-parcel-carrier__hint" role="status">{t('add.unrecognized')}</p>}
                   {knownElsewhere && (
                     <div>

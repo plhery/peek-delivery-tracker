@@ -4,7 +4,7 @@ description: Amazon-Sendungsnummer finden unter „Meine Bestellungen“ und „
 slug: amazon-sendungsverfolgung
 picture: Ein Handy zeigt den Fortschritt einer Bestellung, zwei Lieferwagen reichen sich ein Paket weiter, und Pip schaut zu.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in deinem Konto unter „Meine Bestellungen“ und dann „Sendung verfolgen“ – direkt unter dem Namen des Paketdiensts. Die 17-stellige Bestellnummer ist keine Sendungsnummer. Kopier die Sendungsnummer einfach in [Peek](/), um dein Paket neben allen anderen zu verfolgen; liefert Amazon selbst (Amazon Logistics), zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern.
@@ -39,7 +39,7 @@ Auf anderen Amazon-Seiten heißen dieselben Buttons so:
 ### Warum sehe ich keine Sendungsnummer bei Amazon?
 
 - **Eine neue Bestellung.** Die Nummer erscheint meist, sobald der Paketdienst das Paket hat.
-- **Amazon liefert selbst.** Dann zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern, etwa `DE1234567890`. Füg sie trotzdem in Peek ein: Peek verfolgt sie, wenn Amazons öffentliche Sendungsverfolgung sie kennt, und sagt dir, wenn nur dein Amazon-Konto sie zeigt.
+- **Amazon liefert selbst.** Dann zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern, etwa `DE1234567890`. Füg sie trotzdem in Peek ein: Peek verfolgt sie, wenn Amazons öffentliche Sendungsverfolgung sie kennt, und sagt dir, wenn nur dein Amazon-Konto sie zeigt. In der Amazon-App kannst du auch die Sendungsverfolgung öffnen, sie teilen und Peek wählen oder den Link in Peek einfügen: Peek verfolgt das Paket dann ohne dein Konto.
 - **Die Bestellnummer,** drei Zifferngruppen wie `123-1234567-1234567`, ist nie eine Sendungsnummer.
 
 ## Können Claude oder ChatGPT meine Amazon-Sendungsnummern finden?

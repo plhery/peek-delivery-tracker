@@ -4,7 +4,7 @@ description: Qual é a transportadora da tua encomenda da Amazon em Portugal (Am
 slug: seguimento-encomenda-amazon
 picture: Um telemóvel mostra o progresso de uma encomenda, duas carrinhas passam uma encomenda de uma para a outra e o Pip observa.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 Em Portugal compras na Amazon.es: para saberes qual é a transportadora da tua encomenda Amazon (como a CTT Express ou a própria Amazon) e o número de seguimento, abre «Mis pedidos» («Os meus pedidos») e clica em «Localiza tu paquete» («Acompanhar embalagem»). Copia o número para o [Peek](/) e segues a encomenda ao lado de todas as outras — funciona da mesma maneira em todos os sites da Amazon.
@@ -43,7 +43,7 @@ Os mesmos botões, na Amazon.es e noutros sites da Amazon:
 ### Sem número de seguimento?
 
 - **Um pedido recente.** O número costuma aparecer quando a transportadora já tem a encomenda.
-- **A própria Amazon entrega.** O pedido pode não mostrar número nenhum, ou um da Amazon: duas letras do país e 10 algarismos, como `PT1234567890`. Cola-o na mesma no Peek: o Peek segue-o se a Amazon o mostrar no seguimento público, e avisa-te se só a tua conta Amazon o mostra.
+- **A própria Amazon entrega.** O pedido pode não mostrar número nenhum, ou um da Amazon: duas letras do país e 10 algarismos, como `PT1234567890`. Cola-o na mesma no Peek: o Peek segue-o se a Amazon o mostrar no seguimento público, e avisa-te se só a tua conta Amazon o mostra. Na app da Amazon também podes abrir o seguimento da encomenda, partilhá-lo e escolher o Peek, ou colar a ligação no Peek: o Peek segue-a então sem a tua conta.
 - **O número de pedido,** três grupos de algarismos como `123-1234567-1234567`, nunca é um número de seguimento.
 
 ## O Claude ou o ChatGPT podem fazê-lo por mim?

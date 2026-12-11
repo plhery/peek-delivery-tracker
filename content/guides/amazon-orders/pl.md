@@ -4,7 +4,7 @@ description: Gdzie znaleźć numer śledzenia paczki na Amazon.pl („Moje zamó
 slug: sledzenie-zamowienia-amazon
 picture: Telefon pokazuje postęp zamówienia, dwie furgonetki przekazują sobie paczkę, a Pip się przygląda.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 Aby sprawdzić numer śledzenia i przewoźnika paczki z **Amazon.pl**, otwórz „Moje zamówienia” i kliknij „Śledź przesyłkę” obok konkretnej przesyłki — nazwa firmy kurierskiej i numer pojawiają się pod spodem (e-maile z Amazona zwykle go nie zawierają). Skopiuj numer do [Peek](/), aby śledzić paczkę razem z innymi zamówieniami z dowolnej wersji sklepu Amazon, albo pozwól Claude lub ChatGPT na komputerze zaimportować paczki za ciebie.
@@ -39,7 +39,7 @@ Na innych stronach Amazona te same przyciski nazywają się tak:
 ### Dlaczego brakuje numeru śledzenia w zamówieniu Amazon?
 
 - **Nowe zamówienie.** Numer zwykle pojawia się, gdy przewoźnik ma już paczkę.
-- **Amazon dostarcza sam.** Zamówienie może nie pokazywać żadnego numeru albo numer Amazona: dwie litery kraju i 10 cyfr, np. `PL1234567890`. Mimo to wklej go do Peek: Peek będzie go śledzić, jeśli Amazon pokazuje go w publicznym śledzeniu, a jeśli widać go tylko na twoim koncie Amazon, Peek ci o tym powie.
+- **Amazon dostarcza sam.** Zamówienie może nie pokazywać żadnego numeru albo numer Amazona: dwie litery kraju i 10 cyfr, np. `PL1234567890`. Mimo to wklej go do Peek: Peek będzie go śledzić, jeśli Amazon pokazuje go w publicznym śledzeniu, a jeśli widać go tylko na twoim koncie Amazon, Peek ci o tym powie. W aplikacji Amazon możesz też otworzyć śledzenie paczki, udostępnić je i wybrać Peek albo wkleić link do Peek: Peek śledzi wtedy paczkę bez twojego konta.
 - **Numer zamówienia,** trzy grupy cyfr, np. `123-1234567-1234567`, nigdy nie jest numerem śledzenia.
 
 ## Czy Claude albo ChatGPT mogą zaimportować moje paczki z Amazona?

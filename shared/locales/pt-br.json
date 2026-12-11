@@ -23,6 +23,7 @@
   "add.amazonShippingConfirmed": "A Amazon Shipping oferece rastreamento público. O Peek vai manter esta entrega atualizada.",
   "add.amazonCheckUnavailable": "O Peek não conseguiu consultar a Amazon Shipping agora. Tente novamente ou acompanhe esta entrega na sua conta da Amazon.",
   "add.amazonGuide": "Dá para rastrear encomendas da Amazon: veja como achar o código",
+  "add.amazonShare": "No app da Amazon, abra o rastreamento do pacote, compartilhe e escolha o Peek, ou cole o link no Peek.",
   "add.amazonRetry": "Verificar de novo",
   "add.openAmazonOrders": "Abrir meus pedidos da Amazon",
   "add.autoSync": "O Peek vai buscar as atualizações de {{carrier}} automaticamente.",

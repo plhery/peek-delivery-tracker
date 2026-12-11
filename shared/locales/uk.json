@@ -23,6 +23,7 @@
   "add.amazonShippingConfirmed": "Для Amazon Shipping доступне публічне відстеження. Peek стежитиме за оновленнями цієї доставки.",
   "add.amazonCheckUnavailable": "Peek не зміг зараз перевірити Amazon Shipping. Спробуйте ще раз або стежте за доставкою у своєму акаунті Amazon.",
   "add.amazonGuide": "Посилки Amazon можна відстежувати: як знайти номер (англійською)",
+  "add.amazonShare": "У застосунку Amazon відкрийте відстеження посилки, поділіться ним і виберіть Peek або вставте посилання в Peek.",
   "add.amazonRetry": "Перевірити ще раз",
   "add.openAmazonOrders": "Відкрити мої замовлення Amazon",
   "add.autoSync": "Peek автоматично перевірятиме оновлення в {{carrier}}.",

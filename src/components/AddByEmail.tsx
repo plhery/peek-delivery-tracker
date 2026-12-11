@@ -265,7 +265,10 @@ export function AddByEmailPage({ apiAuth, email, offer, onChange, onBusy }: {
           </li>)}
         </ul> : <div className="settings-box"><PipEmpty>{t('inbox.empty')}</PipEmpty></div>}
         {recent.some(({ result, account, waiting }) => result === 'none' && !account && !waiting) && <p className="add-by-email__note">{t('inbox.noNumber')}</p>}
-        {recent.some(({ result, account }) => result === 'none' && account === 'Amazon') && <GuideLink locale={locale} id="amazon-orders">{t('add.amazonGuide')}</GuideLink>}
+        {recent.some(({ result, account }) => result === 'none' && account === 'Amazon') && <>
+          <p className="add-by-email__note">{t('add.amazonShare')}</p>
+          <GuideLink locale={locale} id="amazon-orders">{t('add.amazonGuide')}</GuideLink>
+        </>}
         {inbox.usedToday * 2 >= offer.dailyLimit && <p className="add-by-email__note">{t('inbox.usage', { used: inbox.usedToday, limit: offer.dailyLimit })}</p>}
       </section>
       <details className="settings-box add-by-email__auto" open={Boolean(inbox.confirmation) || undefined}>

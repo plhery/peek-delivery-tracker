@@ -4,7 +4,7 @@ description: Dónde encontrar el número de seguimiento de Amazon en Mis pedidos
 slug: seguimiento-pedido-amazon
 picture: Un móvil muestra el avance de un pedido, dos furgonetas se pasan un paquete y Pip lo observa.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 El número de seguimiento de Amazon no viene en el correo del pedido: entra en tu cuenta, abre **Mis pedidos** y pulsa **Localiza tu paquete** para ver el transportista y su número de seguimiento justo debajo. El número de pedido de 17 cifras no sirve para rastrear. Copia el número de seguimiento en [Peek](/) para verlo junto a todos tus demás envíos; si reparte Amazon Logistics, puede llevar un código propio de dos letras de país y 10 cifras.
@@ -39,7 +39,7 @@ En otras webs de Amazon, los mismos botones se llaman así:
 ### ¿Por qué no aparece el número de seguimiento en Amazon?
 
 - **Un pedido reciente.** El número suele aparecer cuando el transportista ya tiene el paquete.
-- **Lo entrega Amazon.** El pedido puede no mostrar ningún número, o uno de Amazon: dos letras del país y 10 cifras, como `ES1234567890`. Pégalo igualmente en Peek: Peek lo sigue si Amazon lo muestra en su seguimiento público, y te avisa si solo lo muestra tu cuenta de Amazon.
+- **Lo entrega Amazon.** El pedido puede no mostrar ningún número, o uno de Amazon: dos letras del país y 10 cifras, como `ES1234567890`. Pégalo igualmente en Peek: Peek lo sigue si Amazon lo muestra en su seguimiento público, y te avisa si solo lo muestra tu cuenta de Amazon. En la app de Amazon también puedes abrir el seguimiento del paquete, compartirlo y elegir Peek, o pegar el enlace en Peek: Peek lo sigue entonces sin tu cuenta.
 - **El número de pedido,** tres grupos de cifras como `123-1234567-1234567`, nunca es un número de seguimiento.
 
 ## ¿Pueden Claude o ChatGPT importar mis paquetes de Amazon?

@@ -4,7 +4,7 @@ description: Suivi de commande Amazon : où trouver le transporteur et le numér
 slug: suivi-commande-amazon
 picture: Un téléphone affiche l'avancée d'une commande, deux camionnettes se passent un colis, et Pip regarde.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 Pour le suivi d'une commande Amazon, ouvre **Vos commandes** puis **Suivre le colis** : Amazon y affiche le transporteur et le numéro de suivi de chaque colis, distinct du numéro de commande à 17 chiffres. Copie ce numéro dans [Peek](/) pour suivre ton colis Amazon avec tous les autres, sur tous les sites Amazon ; si Amazon livre lui-même (Amazon Logistics), le suivi reste parfois réservé à ton compte Amazon.
@@ -39,7 +39,7 @@ Sur les autres sites Amazon, les mêmes boutons s'appellent :
 ### Pas de numéro de suivi ?
 
 - **Une commande récente.** Le numéro apparaît en général quand le transporteur a le colis.
-- **Amazon le livre lui-même.** La commande peut n'afficher aucun numéro, ou un numéro d'Amazon : deux lettres pour le pays et 10 chiffres, comme `FR1234567890`. Colle-le quand même dans Peek : Peek le suit si le suivi public d'Amazon le connaît, et te dit si seul ton compte Amazon le montre.
+- **Amazon le livre lui-même.** La commande peut n'afficher aucun numéro, ou un numéro d'Amazon : deux lettres pour le pays et 10 chiffres, comme `FR1234567890`. Colle-le quand même dans Peek : Peek le suit si le suivi public d'Amazon le connaît, et te dit si seul ton compte Amazon le montre. Dans l'app Amazon, tu peux aussi ouvrir le suivi du colis, le partager et choisir Peek, ou coller le lien dans Peek : Peek le suit alors sans ton compte.
 - **Le numéro de commande,** trois groupes de chiffres comme `123-1234567-1234567`, n'est jamais un numéro de suivi.
 
 ## Claude ou ChatGPT peuvent-ils le faire pour moi ?

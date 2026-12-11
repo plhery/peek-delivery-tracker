@@ -678,7 +678,9 @@ Key server modules:
     a shop that shows its numbers only in the reader's account with it (Amazon, on every
     store's domain, by its sender's name: `inboundEmail/accountShop.ts`) names that shop
     (`account`), and Settings says the number is in that account, with Amazon's guide in the
-    reader's language for an Amazon email. A shop is added there once
+    reader's language for an Amazon email and a line on sharing the parcel from Amazon's app,
+    whose Share tracking link Peek follows without the account (the web's Amazon refusals say
+    the same). A shop is added there once
     the email log shows its emails ending without a number while they link to its order page.
   - Each parcel an email adds starts unseen, so the list marks it new once it has a scan
     (`parcels_added_by_email`: its `seen_at` is the epoch, which its first answer keeps and

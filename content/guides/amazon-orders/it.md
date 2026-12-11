@@ -4,7 +4,7 @@ description: Dove Amazon mostra il corriere e il numero di tracciamento del tuo 
 slug: tracciamento-ordine-amazon
 picture: Un telefono mostra l'avanzamento di un ordine, due furgoni si passano un pacco e Pip guarda.
 published: 2026-10-16
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 Amazon mostra il corriere e il numero di tracciamento di ogni pacco in I miei ordini, poi Traccia il mio pacco. Copia il numero in [Peek](/) e segui il pacco insieme a tutti gli altri. Funziona allo stesso modo su ogni sito Amazon.
@@ -39,7 +39,7 @@ Sugli altri siti Amazon, gli stessi pulsanti si chiamano così:
 ### Nessun numero di tracciamento?
 
 - **Un ordine recente.** Di solito il numero compare quando il corriere ha il pacco.
-- **Lo consegna Amazon.** L'ordine può non mostrare alcun numero, oppure uno di Amazon: due lettere per il Paese e 10 cifre, come `IT1234567890`. Incollalo comunque in Peek: Peek lo segue se il tracciamento pubblico di Amazon lo conosce, e ti dice se lo mostra solo il tuo account Amazon.
+- **Lo consegna Amazon.** L'ordine può non mostrare alcun numero, oppure uno di Amazon: due lettere per il Paese e 10 cifre, come `IT1234567890`. Incollalo comunque in Peek: Peek lo segue se il tracciamento pubblico di Amazon lo conosce, e ti dice se lo mostra solo il tuo account Amazon. Nell'app Amazon puoi anche aprire il tracciamento del pacco, condividerlo e scegliere Peek, oppure incollare il link in Peek: Peek lo segue così senza il tuo account.
 - **Il numero d'ordine,** tre gruppi di cifre come `123-1234567-1234567`, non è mai un numero di tracciamento.
 
 ## Claude o ChatGPT possono farlo al posto mio?

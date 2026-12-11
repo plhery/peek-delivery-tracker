@@ -416,6 +416,7 @@ describe('FrontDoor', () => {
     const { user, field } = door();
     await user.type(field, 'TBA123476789012{Enter}');
     expect(await screen.findByText('Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.')).toBeVisible();
+    expect(screen.getByText('In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.')).toBeVisible();
     expect(screen.getByRole('link', { name: /Amazon parcels can be tracked/ })).toHaveAttribute('href', '/guides/amazon-order-tracking');
     expect(mocks.lookup).not.toHaveBeenCalled();
     // Amazon Shipping tracks this one publicly.

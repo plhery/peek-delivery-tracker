@@ -293,6 +293,8 @@ describe('Amazon Logistics account-only tracking', () => {
       render(<AddParcelSheet onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={number} />, { wrapper: servingGuides });
       expect(screen.getByText('Amazon Logistics')).toBeInTheDocument();
       expect(screen.getByText(/Amazon Logistics deliveries are usually tracked in Your Orders on Amazon/)).toBeInTheDocument();
+      // Amazon's app shares the parcel as a link Peek follows without the account.
+      expect(screen.getByText('In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Open my Amazon orders' }))
         .toHaveAttribute('href', 'https://www.amazon.fr/gp/your-account/order-history');
       expect(screen.getByRole('link', { name: /Amazon parcels can be tracked/ })).toHaveAttribute('href', '/guides/amazon-order-tracking');

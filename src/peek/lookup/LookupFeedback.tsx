@@ -214,6 +214,8 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
 
     {(found.account === 'required' || found.account === 'unavailable') && <DoorNote icon="receipt" tone="warm" urgent={state.raised}>
       <p>{t(found.account === 'required' ? 'add.amazonAccount' : 'add.amazonCheckUnavailable')}</p>
+      {/* Amazon's app shares a parcel it delivers itself as a link Peek follows without the account. */}
+      {found.account === 'required' && <p>{t('add.amazonShare')}</p>}
       {found.account === 'unavailable' && <button type="button" className="door-note__action" onClick={() => send({ type: 'recheck' })}>{t('add.amazonRetry')}</button>}
       <a className="door-note__action" href={amazonOrdersUrl(found.normalized)} target="_blank" rel="noopener noreferrer">{t('add.openAmazonOrders')}<Icon name="arrow" /></a>
       {found.account === 'required' && <AmazonGuideLink />}

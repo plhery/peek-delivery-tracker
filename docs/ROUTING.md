@@ -618,7 +618,7 @@ gap between runs: `private.hold_scheduled_runs('<the fix's name>')`, called ever
 scheduled run from being claimed until 60 seconds after its last call, 5 minutes after its first at most, and answers true
 once no run is under way; `private.release_scheduled_runs('<the fix's name>')` lets the runs go on at once. Other jobs
 are claimed meanwhile.
-Readers' checks, a new parcel's or lookup's first check, a link opened and a refresh, have a lane of their own beside
+Readers' checks, a new parcel's or lookup's first check, a link or the account's apps opened and a refresh, have a lane of their own beside
 the run, which takes them as they are queued, two at once (`claim_reader_sync_job`); `SYNC_READER_LANE=off` switches it
 off ([DEPLOYMENT.md](DEPLOYMENT.md)). Such a check holds what the run's checks hold and waits for any check under way that
 holds the same, and the run starts no check that needs what a waiting one needs. A check of a number another check is
@@ -673,6 +673,13 @@ out for delivery or expected today; any other parcel someone waits for is checke
 ([`waiting_package_ids`](../supabase/migrations/20261117171000_waiting_parcels.sql), read in
 pages as the unwatched ones are; a parcel neither list holds, or every parcel when the list
 cannot be read, keeps the cadence of one on screen). Opening a link counts as on screen.
+Opened after more than 15 minutes out of sight, the account's apps get the checks the schedule then owes their parcels
+out for delivery today or expected today brought forward, at most five, those out for delivery first: the read that
+records the opening queues them, and the readers' lane takes them at once rather than leave them to the next run, behind
+the parcels due before them ([openingChecks.ts](../src/server/openingChecks.ts)). Each asks as the scheduled check
+would, is dropped when the schedule would not check the parcel now, and counts for the run as made 2 minutes later, at
+the run's own next check, so no carrier is asked more often. The read's `checking` names each check for the apps to
+follow. A parcel at any other stage changes over hours, and the next run takes it.
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
 due, once its last check is 2 minutes old and its carrier's spacing allows.
 

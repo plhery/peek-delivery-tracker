@@ -9749,10 +9749,22 @@ struct AppNotice: Codable, Equatable, Hashable, Sendable, Identifiable {
 struct PackageListResponse: Codable, Equatable, Hashable, Sendable {
     var packages: [Parcel]
     var notice: AppNotice? = nil
+    var checking: [OpeningCheck]? = nil
 
     private enum CodingKeys: String, CodingKey {
         case packages
         case notice
+        case checking
+    }
+}
+
+struct OpeningCheck: Codable, Equatable, Hashable, Sendable {
+    var packageID: UUID
+    var jobID: UUID
+
+    private enum CodingKeys: String, CodingKey {
+        case packageID = "packageId"
+        case jobID = "jobId"
     }
 }
 
@@ -11419,6 +11431,7 @@ extension PackageListResponse {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         packages = try values.decode([Parcel].self, forKey: .packages)
         notice = try? values.decodeIfPresent(AppNotice.self, forKey: .notice)
+        checking = try values.decodeIfPresent([OpeningCheck].self, forKey: .checking)
     }
 }
 

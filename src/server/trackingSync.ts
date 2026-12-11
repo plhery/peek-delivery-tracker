@@ -55,9 +55,11 @@ import { CheckHolds, type CheckHold } from './checkHolds';
 import { clockDay, datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
+  askedFor,
   askedForCheck,
   OvertakenTrackingSync,
   providerFailureSummary,
+  scheduledCheck,
   SupersededTrackingSync,
   TrackingSyncAudit,
   WorkerShutdown,
@@ -147,6 +149,13 @@ const WATCHED_AFTER_OPEN_MS = 60 * 60 * 1_000;
  * were last read: an open page reads at least every 10 minutes, and the read is recorded at most every 5.
  */
 const ON_SCREEN_MS = 15 * 60_000;
+/**
+ * How much later a check an opening of the account's apps brought forward counts as made: the 2 minutes between
+ * scheduled runs, so it stands in for the next run's check and for no later one.
+ */
+const OPENING_CHECK_CREDIT_MS = 2 * 60_000;
+/** How long the scheduled run remembers such a check: past a day, every cadence has come round since. */
+const BROUGHT_FORWARD_KEPT_MS = 24 * 60 * 60 * 1_000;
 const VALID_STAGES = new Set<string>(STAGES);
 /**
  * A parcel out for delivery is checked this often while its carrier's
@@ -797,14 +806,44 @@ function deliveringToday(parcel: JsonObject, now: Date): boolean {
  */
 export function urgentFirst(parcels: JsonObject[], now: Date): JsonObject[] {
   const carrier = (parcel: JsonObject) => pacedBy(parcel)!;
-  const urgent = (parcel: JsonObject) => (parcel.current_stage === 'out_for_delivery' && deliveringToday(parcel, now))
-    || expectedToday(parcel, now);
+  const urgent = (parcel: JsonObject) => urgentToday(parcel, now);
   const queues = new Map<string, JsonObject[]>();
   for (const parcel of parcels.filter((parcel) => refreshLimit(parcel) !== undefined)) {
     queues.set(carrier(parcel), [...queues.get(carrier(parcel)) ?? [], parcel]);
   }
   for (const [key, queue] of queues) queues.set(key, [...queue.filter(urgent), ...queue.filter((parcel) => !urgent(parcel))]);
   return parcels.map((parcel) => refreshLimit(parcel) !== undefined ? queues.get(carrier(parcel))!.shift()! : parcel);
+}
+
+/** Whether the parcel is out for delivery today (`deliveringToday`) or expected today: its news may come any minute. */
+function urgentToday(parcel: JsonObject, now: Date): boolean {
+  return (parcel.current_stage === 'out_for_delivery' && deliveringToday(parcel, now)) || expectedToday(parcel, now);
+}
+
+/** Whether an account whose apps last read its parcels at `openedAt` still has them on screen (ON_SCREEN_MS). */
+export function accountOnScreen(openedAt: Date | null, now: Date): boolean {
+  return openedAt !== null && now.getTime() - openedAt.getTime() < ON_SCREEN_MS;
+}
+
+/**
+ * Whether the schedule checks an account's parcel now that its apps are open: due as one on screen, which the next run
+ * would check. A check the opening queues (openingChecks.ts) brings that one forward, and never asks more often.
+ */
+export function isAccountOpenedSyncDue(parcel: JsonObject, now: Date): boolean {
+  return parcel.archived_at == null && isScheduledTrackingSyncDue(parcel, now, { waiting: 'on_screen' });
+}
+
+/**
+ * The account's parcels whose scheduled check an opening of its apps brings forward, at most `limit`: those out for
+ * delivery today, then those expected today, each the longest unchecked first, that the schedule checks now that
+ * they are on screen. A parcel at any other stage changes over hours, and the next run takes it.
+ */
+export function openingChecks(parcels: readonly JsonObject[], now: Date, limit = MAX_PACKAGES_PER_OWNER_PER_SYNC): JsonObject[] {
+  const checked = (parcel: JsonObject) => Date.parse(String(parcel.last_synced_at ?? '')) || 0;
+  const delivering = (parcel: JsonObject) => parcel.current_stage === 'out_for_delivery' && deliveringToday(parcel, now) ? 0 : 1;
+  return parcels.filter((parcel) => urgentToday(parcel, now) && isAccountOpenedSyncDue(parcel, now))
+    .sort((left, right) => delivering(left) - delivering(right) || checked(left) - checked(right))
+    .slice(0, limit);
 }
 
 /** What a check holds of the number it asks about (checkKeys). */
@@ -2110,6 +2149,11 @@ export class TrackingSyncService {
   /** The dispatch under way: the next one waits for it, rather than finding the dispatch lease taken and sending nothing. */
   #dispatching: Promise<void> = Promise.resolve();
   /**
+   * The scheduled checks an opening of the account's apps brought forward (`onSchedule`), by parcel id: when each began
+   * and ended. Each stands in for the next run's check of the parcel (scheduledAs).
+   */
+  readonly #broughtForward = new Map<string, { from: number; to: number }>();
+  /**
    * Whether readers' checks (READER_SYNC_REASONS) run beside the scheduled run, in a lane of their own (background.ts),
    * rather than between its runs: the run then gives way only to the other checks.
    */
@@ -2143,7 +2187,8 @@ export class TrackingSyncService {
         this.client.listActivePackages().then(async (active) => ({ active, shared: await this.sharedAlertPackages(active, context.signal) })),
         this.readOneOffPackages(now, context.signal),
       ]);
-      const schedule = (oneOff: boolean, unfollowed = false) => (parcel: JsonObject, at: Date) => scheduledSyncDue(parcel, at, {
+      for (const [id, check] of this.#broughtForward) if (now.getTime() - check.to > BROUGHT_FORWARD_KEPT_MS) this.#broughtForward.delete(id);
+      const schedule = (oneOff: boolean, unfollowed = false) => (parcel: JsonObject, at: Date) => scheduledSyncDue(this.scheduledAs(parcel), at, {
         unwatched: unwatched.has(String(parcel.id)), oneOff, unfollowed, sharedAlerts: shared.has(String(parcel.id)),
         waiting: waitedFor.get(String(parcel.id)),
       });
@@ -2341,12 +2386,17 @@ export class TrackingSyncService {
     context.signal?.throwIfAborted();
     const summary = emptySyncSummary();
     const id = String(parcel.id);
-    // A link read queued this check because one was due. A check of the parcel under way when the
-    // link was read, such as the scheduled run's, may have checked it meanwhile, which stands in for it.
+    // A link read queued this check because one was due, or the account's apps opened because the schedule checks
+    // the parcel now that it is on screen: that check, brought forward, asks as the schedule would. A check of the
+    // parcel under way meanwhile, such as the scheduled run's, may have checked it, which stands in for it.
     if (context.trigger === 'opened') {
       const current = await this.client.getPackage(id);
-      if (!current || !isOpenedParcelSyncDue(current, this.now())) return summary;
+      const account = typeof current?.user_id === 'string' && current.one_off !== true;
+      if (!current || !(account ? isAccountOpenedSyncDue(current, this.now()) : isOpenedParcelSyncDue(current, this.now()))) {
+        return summary;
+      }
       parcel = current;
+      if (account) context = { ...context, onSchedule: true };
     }
     const userId = typeof parcel.user_id === 'string' ? parcel.user_id : null;
     // Manual refreshes share the persisted cooldown with scheduled checks.
@@ -2359,7 +2409,7 @@ export class TrackingSyncService {
     const lookups = joined && !same && joined.lookups ? joined.lookups : this.readerLane ? new SharedLookups([parcel]) : undefined;
     // Without a check, the merge below still holds the account.
     const hold: CheckHold = {
-      parcelId: id, keys: due ? checkKeys(parcel, !askedForCheck(context.trigger)) : userId ? [`account:${userId}`] : [],
+      parcelId: id, keys: due ? checkKeys(parcel, !askedFor(context)) : userId ? [`account:${userId}`] : [],
       browser: due && this.opensBrowser(parcel), lookups,
     };
     const release = await this.#holds.acquire(hold, context.signal);
@@ -2368,7 +2418,10 @@ export class TrackingSyncService {
       const prior = same ? joined?.completed : undefined;
       if (due && !(prior && prior.generation === parcel.tracking_generation && prior.carrier === parcel.carrier && prior.postcode === parcel.dpd_postcode)) {
         summary.checked = 1;
-        const outcome = await this.syncOne(checked, context, lookups, () => { if (userId) this.#unmerged.add(checked); });
+        const from = this.now().getTime();
+        // A check that fails has still asked, and stored when it did.
+        const outcome = await this.syncOne(checked, context, lookups, () => { if (userId) this.#unmerged.add(checked); })
+          .finally(() => { if (context.onSchedule) this.#broughtForward.set(id, { from, to: this.now().getTime() }); });
         if (outcome === 'updated' || outcome === 'unchanged') {
           hold.completed = { generation: parcel.tracking_generation, carrier: parcel.carrier, postcode: parcel.dpd_postcode };
         }
@@ -2382,6 +2435,18 @@ export class TrackingSyncService {
     // An account parcel another check has stored and not merged yet: that check sends the news once merged.
     if (this.#unmerged.size === 0) await this.dispatchNotifications(summary, context.signal);
     return summary;
+  }
+
+  /**
+   * The parcel as the scheduled run reads its cadence: a check an opening of the account's apps brought forward, the
+   * parcel's last, counts as made a run later (OPENING_CHECK_CREDIT_MS), when the next run would have made it. A check
+   * the opening moved into the window before the run's would otherwise add the run's own in the next.
+   */
+  private scheduledAs(parcel: JsonObject): JsonObject {
+    const early = this.#broughtForward.get(String(parcel.id));
+    const checked = Date.parse(String(parcel.last_synced_at ?? ''));
+    return early && checked >= early.from && checked <= early.to
+      ? { ...parcel, last_synced_at: new Date(checked + OPENING_CHECK_CREDIT_MS).toISOString() } : parcel;
   }
 
   /** Whether the parcel's check is expected to open a browser: its last lookup did, or its carrier has nothing else. */
@@ -3009,7 +3074,7 @@ export class TrackingSyncService {
         askedAt: (carrier: string, asked: string) => Math.max(routerAsked(carrier, asked), probeAsked(carrier, asked)) };
       // A check nobody asked for of a number nobody has answered, an account's for a day or a lookup's
       // that left the schedule, contacts one provider at most.
-      const sparse = !askedForCheck(context.trigger)
+      const sparse = !askedFor(context)
         && (unseenRecheckDue(subject, now) !== undefined || sparseLookupRecheck(subject, now));
       const unseen = unseenFor(subject, now);
       // What the providers had for each carrier's parcels orders them: read hourly, and no check waits for the read.
@@ -3018,8 +3083,8 @@ export class TrackingSyncService {
       try {
         fetched = await audit.observeFetch(async () => this.adapter.fetchUniversal && carrierId !== 'amazon-shipping'
           ? await new TrackingRouter({
-            direct: (candidate, carrier) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedForCheck(context.trigger), lookupCountry, keep),
-            handoff: (candidate, carrier, origin) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedForCheck(context.trigger),
+            direct: (candidate, carrier) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context), lookupCountry, keep),
+            handoff: (candidate, carrier, origin) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context),
               lookupCountry, keep, origin),
             universal: (source, number, timeout, postcode, timezone, carrier) => once(universalLookupKey(source, number, postcode, timezone, carrier),
               () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier)),
@@ -3028,7 +3093,7 @@ export class TrackingSyncService {
             health: this.client, now: this.now, refusals: providerRefusals, misses: providerMisses, observed: observedCoverage,
             askedElsewhere: probeAsked, onAsk: (carrier: string) => { routerAsks.set(carrier, this.now().getTime()); },
             // Only a scheduled check leaves a carrier resting from a spell of refusals: a release's re-check reads it.
-            ...(context.trigger === 'scheduled' ? { restsUntil: (carrier: string) => {
+            ...(scheduledCheck(context) ? { restsUntil: (carrier: string) => {
               const end = carrierRests.until(carrier, this.now().getTime());
               if (end) audit.noteRested(carrier);
               return end;
@@ -3049,8 +3114,8 @@ export class TrackingSyncService {
             enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
             enableTrack123: true,
             providers: process.env.TRACKING_UNIVERSAL_PROVIDERS,
-          }).fetch(subject, !askedForCheck(context.trigger), context.signal, addition, sparse)
-          : await this.fetchResult(subject, carrierId, checks, askedForCheck(context.trigger), lookupCountry, keep));
+          }).fetch(subject, !askedFor(context), context.signal, addition, sparse)
+          : await this.fetchResult(subject, carrierId, checks, askedFor(context), lookupCountry, keep));
       } catch (error) {
         if (carrierId === 'amazon-shipping' && error instanceof CarrierError && error.reason === 'history_expired') {
           audit.skip('normalize', 'history_expired');

@@ -33,6 +33,16 @@ export type SyncReason = Exclude<SyncTrigger, 'scheduled' | 'package'>;
 export function askedForCheck(trigger: SyncTrigger): boolean {
   return trigger !== 'scheduled' && trigger !== 'release';
 }
+
+/** Whether the check asks as someone's asked-for check does (askedForCheck): not one the schedule brought forward. */
+export function askedFor(context: Pick<SyncRunContext, 'trigger' | 'onSchedule'>): boolean {
+  return askedForCheck(context.trigger) && context.onSchedule !== true;
+}
+
+/** Whether the check is the schedule's own: the scheduled run's, or one an opening of the account's apps brought forward. */
+export function scheduledCheck(context: Pick<SyncRunContext, 'trigger' | 'onSchedule'>): boolean {
+  return context.trigger === 'scheduled' || context.onSchedule === true;
+}
 export type SyncStep =
   | 'selected'
   | 'fetch'
@@ -69,6 +79,11 @@ export interface SyncRunContext {
   /** Shutdown asks a scheduled run to stop before its next check and hand its job back. */
   stopping?: AbortSignal;
   trigger: SyncTrigger;
+  /**
+   * The schedule's check of an account's parcel, which the account's apps opened brought forward (openingChecks.ts):
+   * its trigger is `opened`, and it asks as the scheduled run's check would have.
+   */
+  onSchedule?: boolean;
 }
 
 /**
@@ -552,7 +567,7 @@ export class TrackingSyncAudit {
         await this.client.recordTrackingRoutingSignals(this.attemptId, this.packageId, this.trackingNumber, [...this.#signals.values()]);
       });
     }
-    if (this.context.trigger === 'scheduled' && !this.context.signal?.aborted && completion.evaluateHealth !== false
+    if (scheduledCheck(this.context) && !this.context.signal?.aborted && completion.evaluateHealth !== false
       && ['updated', 'unchanged', 'waiting', 'error'].includes(completion.outcome)) {
       // A carrier whose own lookup answered normally, repeating the thin answer of the parcel's previous
       // scheduled check, works: it withdrew scans it had shown, and only it can add them back. Like a

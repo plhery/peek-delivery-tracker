@@ -1699,6 +1699,24 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * The account's open parcels, unarchived, in the shape of listActivePackages without the stored rows: those an
+   * opening of its apps may bring a check forward for (openingChecks.ts), whose check reads the parcel again whole.
+   */
+  async listOpenAccountPackages(userId: string): Promise<JsonObject[]> {
+    return await this.activePackages(ACTIVE_PACKAGE_SELECT,
+      [['user_id', `eq.${userId}`], ['one_off', 'is.false'], ['archived_at', 'is.null']]);
+  }
+
+  /** When the account's apps last read its parcels (record_account_opened), or null if they never did. */
+  async accountOpenedAt(userId: string): Promise<Date | null> {
+    const row = rows(await this.request(`/rest/v1/account_activity?${query({
+      select: 'last_opened_at', user_id: `eq.${userId}`, limit: '1',
+    })}`))[0];
+    const at = Date.parse(String(row?.last_opened_at ?? ''));
+    return Number.isFinite(at) ? new Date(at) : null;
+  }
+
+  /**
    * The open one-off parcels with a link opened since `openedSince` or with
    * an alert on, the least recently checked first, in the shape of
    * listActivePackages.

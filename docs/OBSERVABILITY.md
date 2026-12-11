@@ -116,7 +116,8 @@ headed browser trial" row compares the edge's refusals by window.
 All tables and views here are service-role only.
 
 - `tracking_sync_attempts`: one row per check. It holds its `trigger`: `added` for a parcel
-  added or a lookup, `refresh`, `opened` for a link read, `changed` for a carrier or input
+  added or a lookup, `refresh`, `opened` for a link read or the account's apps opened (the scheduled check an opening
+  brought forward, [ROUTING.md](ROUTING.md)), `changed` for a carrier or input
   changed, `scheduled`, `release` for a scraper release's re-check, and `package` for a check
   someone asked for before checks named their reason. It also holds
   the configured and actual carrier, job and package, previous and selected stage, the expected day the parcel had when

@@ -9736,6 +9736,13 @@ data class AppNotice(
 data class PackageListResponse(
     val packages: List<Parcel>,
     @Serializable(with = LenientAppNoticeSerializer::class) val notice: AppNotice? = null,
+    val checking: List<OpeningCheck>? = null,
+)
+
+@Serializable
+data class OpeningCheck(
+    val packageId: UUID,
+    val jobId: UUID,
 )
 
 @Serializable

@@ -144537,6 +144537,12 @@ export interface ApiAppNotice {
 export interface ApiPackageListResponse {
   "packages": Array<ApiPackageRow>;
   "notice"?: ApiAppNotice;
+  "checking"?: Array<ApiOpeningCheck>;
+}
+
+export interface ApiOpeningCheck {
+  "packageId": string;
+  "jobId": string;
 }
 
 export interface ApiCreatePackageResponse {

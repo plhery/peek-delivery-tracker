@@ -150438,6 +150438,33 @@
           "notice": {
             "$ref": "#/components/schemas/AppNotice",
             "description": "A notice for the app the request comes from (X-Peek-App), when one is aimed at it. Absent otherwise."
+          },
+          "checking": {
+            "type": "array",
+            "maxItems": 5,
+            "description": "Opened after more than 15 minutes out of sight, the account's apps get the parcels out for delivery or expected today that are due for a check checked first, at most five: each check this read queued, or found queued or under way. Follow each at GET /api/sync/jobs: while it runs the parcel's sync_status is syncing, and once it ends its last_synced_at has moved, unless a check under way stood in for it. Absent when there is none, and on a read with hidden=true.",
+            "items": {
+              "$ref": "#/components/schemas/OpeningCheck"
+            }
+          }
+        }
+      },
+      "OpeningCheck": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "packageId",
+          "jobId"
+        ],
+        "properties": {
+          "packageId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The check's sync job, at GET /api/sync/jobs."
           }
         }
       },

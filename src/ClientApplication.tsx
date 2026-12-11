@@ -70,7 +70,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   doorCode.useEarly();
   catalogCode.useEarly();
   demoLinksCode.useEarly();
-  const { legalPages } = useSite();
+  const { legalPages, auth } = useSite();
   const guidesAlong = useCallback((locale: Locale) => guideLinksFor(initialGuides, locale), [initialGuides]);
 
   useEffect(() => {
@@ -100,7 +100,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
       <AlertLanguage />
       <AppearanceProvider>
       {isDemoBuild ? <DemoApplication invitationRoute={invitationRoute} parcelLinkId={parcelLinkId} demoRoute={demoRoute} landingRoute={landingRoute} /> : (
-        <AuthProvider config={authConfig}>
+        <AuthProvider config={auth ?? authConfig}>
           <ApiApplication invitationRoute={invitationRoute} parcelLinkId={parcelLinkId} demoRoute={demoRoute} landingRoute={landingRoute} deliveryEmails={deliveryEmails} />
         </AuthProvider>
       )}

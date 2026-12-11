@@ -14,6 +14,7 @@ import {
   parcelFeedbackOn,
   privacyAddress,
   siteAlternateNames,
+  siteAuth,
   siteName,
   siteSettings,
   siteUserAgent,
@@ -142,6 +143,68 @@ describe('each setting', () => {
   it('names the server to other services by the site and its canonical origin', () => {
     expect(siteUserAgent(env({ SITE_NAME: 'Colis', CANONICAL_ORIGIN: 'https://colis.example' }))).toBe('Colis (https://colis.example)');
     expect(siteUserAgent(env({ SITE_NAME: 'Colis' }))).toBe('Colis');
+  });
+
+  it('reads sign-in settings from the server environment and lets them override what the build wrote in', () => {
+    expect(siteAuth(env({}))).toBeNull();
+    expect(siteSettings(env({
+      SUPABASE_URL: 'http://supabase.internal:8000',
+      SUPABASE_PUBLIC_URL: 'https://supabase.example.com/',
+      SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
+      AUTH_GOOGLE_ENABLED: 'true',
+      AUTH_APPLE_ENABLED: 'false',
+      AUTH_EMAIL_OTP_ENABLED: 'false',
+      AUTH_OIDC_PROVIDER: 'custom:authentik',
+      AUTH_OIDC_NAME: 'Authentik',
+    })).auth).toEqual({
+      url: 'https://supabase.example.com',
+      publishableKey: 'sb_publishable_example',
+      googleEnabled: true,
+      appleEnabled: false,
+      emailOtpEnabled: false,
+      oidc: { provider: 'custom:authentik', name: 'Authentik' },
+    });
+
+    // Server-only SUPABASE_URL never leaks to the page; a generic build needs SUPABASE_PUBLIC_URL
+    // or runtime NEXT_PUBLIC_SUPABASE_URL alongside SUPABASE_PUBLISHABLE_KEY / SUPABASE_ANON_KEY.
+    expect(siteAuth(env({
+      SUPABASE_URL: 'http://api-gw:8000',
+      SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
+    }))).toBeNull();
+    expect(siteAuth(env({
+      SUPABASE_URL: 'http://api-gw:8000',
+      NEXT_PUBLIC_SUPABASE_URL: 'https://supabase.example.com/',
+      SUPABASE_ANON_KEY: 'anon-key',
+    }))).toEqual({
+      url: 'https://supabase.example.com',
+      publishableKey: 'anon-key',
+      googleEnabled: false,
+      appleEnabled: false,
+      emailOtpEnabled: true,
+      oidc: null,
+    });
+
+    // When the build already holds a public Supabase origin and key, a server-only SUPABASE_URL or a
+    // migration SUPABASE_PUBLIC_URL does not overwrite them, while runtime AUTH_* flags still take effect.
+    const built = {
+      url: 'https://built.example.com',
+      publishableKey: 'sb_built',
+      googleEnabled: true,
+      appleEnabled: true,
+      emailOtpEnabled: true,
+      oidc: { provider: 'custom:company' as const, name: 'Company' },
+    };
+    expect(siteAuth(env({
+      SUPABASE_URL: 'http://supabase.internal:8000',
+      SUPABASE_PUBLIC_URL: 'https://old.example.com',
+      SUPABASE_PUBLISHABLE_KEY: 'sb_runtime',
+    }), built)).toEqual(built);
+    expect(siteAuth(env({
+      AUTH_APPLE_ENABLED: 'false',
+      AUTH_OIDC_PROVIDER: '',
+      AUTH_OIDC_NAME: '',
+    }), built)).toEqual({ ...built, appleEnabled: false, oidc: null });
+    expect(siteAuth(env({ AUTH_OIDC_PROVIDER: 'custom:authentik' }), built)).toBeNull();
   });
 });
 

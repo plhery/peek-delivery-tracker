@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '../src/styles.css';
-import { authConfigFromEnvironment } from '../src/auth/authConfig';
 import { APPEARANCE_BOOTSTRAP } from '../src/lib/appearanceConfig';
 import { smartAppBanner } from '../src/lib/appStore';
 import { ENTRY_HINT_BOOTSTRAP } from '../src/lib/entryHintConfig';
@@ -55,17 +54,14 @@ export const viewport: Viewport = {
   themeColor: '#F4F5F1',
 };
 
-// A returning account refreshes its sign-in there first; open the connection while the page loads.
-const authOrigin = authConfigFromEnvironment({
-  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
-  supabasePublishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-})?.url;
-
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // Where the page's scripts report their errors. A page keeps it with the scripts it loaded, so
   // a page open across a deploy still names the release its scripts belong to.
   const errorReports = browserErrorReporting();
   const rating = appStoreRating();
+  // A returning account refreshes its sign-in there first; open the connection while the page loads.
+  const site = siteSettings();
+  const authOrigin = site.auth?.url;
   return (
     <html lang={documentLanguage(await requestPageLanguage())} suppressHydrationWarning>
       <head>
@@ -76,7 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>
       {/* What the server's settings say about the site, such as whether the pages link the guides, which only the server knows. */}
-      <body><SiteProvider site={{ ...siteSettings(), appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }) }}>{children}</SiteProvider></body>
+      <body><SiteProvider site={{ ...site, appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }) }}>{children}</SiteProvider></body>
     </html>
   );
 }

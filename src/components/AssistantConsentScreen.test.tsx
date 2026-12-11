@@ -7,10 +7,18 @@ import { ApiAuthenticationError, ApiRecentSignInError } from '../lib/apiClient';
 import { AssistantRequestError, answerAssistantConsent } from '../lib/assistants';
 import { PENDING_CONSENT_STORAGE_KEY } from '../lib/pendingConsent';
 import { noteSignInAgain, SIGN_IN_AGAIN_STORAGE_KEY } from '../lib/signInAgain';
+import { PLAIN_SITE } from '../lib/site';
+import { SiteProvider } from '../SiteContext';
 import { AssistantConsentScreen, type ConsentRequest } from './AssistantConsentScreen';
 
-const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown> }));
-vi.mock('../auth/AuthContext', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => mocks.auth }));
+const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown>, config: undefined as unknown }));
+vi.mock('../auth/AuthContext', () => ({
+  AuthProvider: ({ config, children }: { config: unknown; children: unknown }) => {
+    mocks.config = config;
+    return children;
+  },
+  useAuth: () => mocks.auth,
+}));
 vi.mock('../lib/assistants', async (original) => ({
   ...await original<typeof import('../lib/assistants')>(), answerAssistantConsent: vi.fn(),
 }));
@@ -38,6 +46,7 @@ const note = () => JSON.parse(window.sessionStorage.getItem(SIGN_IN_AGAIN_STORAG
 beforeEach(() => {
   window.history.replaceState(null, '', `/oauth/authorize?${QUERY}`);
   vi.stubGlobal('location', { ...window.location, assign });
+  mocks.config = undefined;
 });
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -47,6 +56,20 @@ afterEach(() => {
 });
 
 describe('the page where an assistant asks to connect', () => {
+  it('uses the sign-in settings handed down by SiteProvider', () => {
+    signedIn();
+    const runtimeAuth = {
+      url: 'https://supabase.example.com',
+      publishableKey: 'sb_publishable_example',
+      googleEnabled: false,
+      appleEnabled: false,
+      emailOtpEnabled: false,
+      oidc: { provider: 'custom:authentik' as const, name: 'Authentik' },
+    };
+    render(<SiteProvider site={{ ...PLAIN_SITE, auth: runtimeAuth }}><AssistantConsentScreen request={null} query="" busy /></SiteProvider>);
+    expect(mocks.config).toEqual(runtimeAuth);
+  });
+
   it('asks to try again when opened too often from one network', () => {
     signedIn();
     render(<AssistantConsentScreen request={null} query="" busy />);

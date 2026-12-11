@@ -1,4 +1,7 @@
 import 'server-only';
+import type { AuthConfig } from '../auth/AuthContext';
+import { authConfigFromEnvironment } from '../auth/authConfig';
+import { siteAuthConfig } from '../auth/siteAuth';
 import type { AndroidApp } from '../lib/androidTest';
 import type { AppStoreApp } from '../lib/appStore';
 import { PLAIN_SITE, type Site } from '../lib/site';
@@ -145,9 +148,52 @@ export function siteUserAgent(env: NodeJS.ProcessEnv = process.env): string {
   return origin ? `${siteName(env)} (${origin})` : siteName(env);
 }
 
+function firstSet(...values: Array<string | undefined>): string | undefined {
+  return values.find((value) => value !== undefined && value.trim() !== '');
+}
+
+/**
+ * The site's sign-in settings for the pages and `GET /api/public/instance`: read from the server's environment
+ * (`SUPABASE_PUBLIC_URL` or runtime `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `AUTH_*`), with any
+ * `NEXT_PUBLIC_*` values built into the image as defaults. Never falls back to `SUPABASE_URL`, which is often a
+ * server-internal address. Null when neither sets both a valid Supabase origin and a publishable key.
+ */
+export function siteAuth(
+  env: NodeJS.ProcessEnv = process.env,
+  built: AuthConfig | null = env === process.env ? siteAuthConfig : null,
+): AuthConfig | null {
+  const hasRuntimeOidc = [
+    env.AUTH_OIDC_PROVIDER,
+    env.AUTH_OIDC_NAME,
+    env.NEXT_PUBLIC_AUTH_OIDC_PROVIDER,
+    env.NEXT_PUBLIC_AUTH_OIDC_NAME,
+  ].some((value) => value !== undefined);
+  return authConfigFromEnvironment({
+    supabaseUrl: built
+      ? firstSet(env.NEXT_PUBLIC_SUPABASE_URL, built.url)
+      : firstSet(env.SUPABASE_PUBLIC_URL, env.NEXT_PUBLIC_SUPABASE_URL),
+    supabasePublishableKey: built
+      ? firstSet(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, built.publishableKey)
+      : firstSet(env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_ANON_KEY, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
+    googleEnabled: firstSet(env.AUTH_GOOGLE_ENABLED, env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED)
+      ?? (built ? String(built.googleEnabled) : undefined),
+    appleEnabled: firstSet(env.AUTH_APPLE_ENABLED, env.NEXT_PUBLIC_AUTH_APPLE_ENABLED)
+      ?? (built ? String(built.appleEnabled) : undefined),
+    emailOtpEnabled: firstSet(env.AUTH_EMAIL_OTP_ENABLED, env.NEXT_PUBLIC_AUTH_EMAIL_OTP_ENABLED)
+      ?? (built ? String(built.emailOtpEnabled) : undefined),
+    oidcProvider: hasRuntimeOidc
+      ? firstSet(env.AUTH_OIDC_PROVIDER, env.NEXT_PUBLIC_AUTH_OIDC_PROVIDER)
+      : built?.oidc?.provider,
+    oidcName: hasRuntimeOidc
+      ? firstSet(env.AUTH_OIDC_NAME, env.NEXT_PUBLIC_AUTH_OIDC_NAME)
+      : built?.oidc?.name,
+  });
+}
+
 /** Everything above that the pages read too, for `SiteProvider`. */
 export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
   const assistants = assistantsConfigured(env);
+  const auth = siteAuth(env);
   return {
     name: siteName(env),
     guidePages: guidePagesOn(env),
@@ -158,6 +204,7 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     author: authorLinksOn(env),
     legalPages: legalPagesOn(env),
     privacy: privacyAddress(env),
+    ...(auth ? { auth } : {}),
     ...(assistants ? { assistants: true } : {}),
     // The landing offers what any visitor who signs in gets, not what a few listed accounts try out.
     ...(assistants?.accounts.everyone ? { assistantsForAll: true } : {}),

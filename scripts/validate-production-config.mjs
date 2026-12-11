@@ -42,13 +42,28 @@ function booleanValue(environment, key) {
   return value === 'true';
 }
 
+const DEFAULT_PROVIDERS = {
+  NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: false,
+  NEXT_PUBLIC_AUTH_APPLE_ENABLED: false,
+  NEXT_PUBLIC_AUTH_EMAIL_OTP_ENABLED: true,
+};
+
 /** Validate values that Next.js freezes into a production browser bundle. */
 export function validateProductionConfig(environment = process.env) {
-  const supabaseUrl = publicOrigin(environment);
-  requiredValue(environment, 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
+  const hasSupabaseUrl = Boolean(environment.NEXT_PUBLIC_SUPABASE_URL?.trim());
+  const hasPublishableKey = Boolean(environment.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim());
+  let supabaseUrl = null;
+  if (hasSupabaseUrl || hasPublishableKey) {
+    supabaseUrl = publicOrigin(environment);
+    requiredValue(environment, 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY');
+  }
   const providers = Object.fromEntries(
-    [...BOOLEAN_VARIABLES, 'NEXT_PUBLIC_AUTH_APPLE_ENABLED'].map((key) => [key,
-      key === 'NEXT_PUBLIC_AUTH_APPLE_ENABLED' && environment[key] == null ? false : booleanValue(environment, key)]),
+    [...BOOLEAN_VARIABLES, 'NEXT_PUBLIC_AUTH_APPLE_ENABLED'].map((key) => [
+      key,
+      (key === 'NEXT_PUBLIC_AUTH_APPLE_ENABLED' || supabaseUrl === null) && environment[key] == null
+        ? DEFAULT_PROVIDERS[key]
+        : booleanValue(environment, key),
+    ]),
   );
   const oidcProvider = environment.NEXT_PUBLIC_AUTH_OIDC_PROVIDER?.trim() ?? '';
   const oidcName = environment.NEXT_PUBLIC_AUTH_OIDC_NAME?.trim() ?? '';

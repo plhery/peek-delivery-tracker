@@ -13,6 +13,7 @@ import { isReviewAccount } from '../lib/reviewAccount';
 import { dropSignInAgain, noteSignInAgain, takeSignInAgain } from '../lib/signInAgain';
 import { useTabTitle } from '../lib/tabTitle';
 import type { SignInMethods } from '../peek/session';
+import { useSite } from '../SiteContext';
 import { PeekLockup } from './PeekMark';
 import { SignInAgain } from './SignInAgain';
 import { SignInScreen } from './SignInScreen';
@@ -57,9 +58,10 @@ export function AssistantConsentScreen({ initialLocale, initialMessages, request
    */
   reviewAccount?: string | null;
 }) {
+  const { auth } = useSite();
   return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
     <AppearanceProvider>
-      <AuthProvider config={siteAuthConfig}><Consent request={request} query={query} busy={busy} reviewAccount={reviewAccount} /></AuthProvider>
+      <AuthProvider config={auth ?? siteAuthConfig}><Consent request={request} query={query} busy={busy} reviewAccount={reviewAccount} /></AuthProvider>
     </AppearanceProvider>
   </I18nProvider>;
 }

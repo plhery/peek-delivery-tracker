@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { siteAuth } from './siteSettings';
 import { SupabaseServiceClient } from './supabase';
 
 interface ServiceRuntime {
@@ -30,12 +31,15 @@ function validHttpOrigin(value: string): string | null {
 }
 
 /**
- * The Supabase origin a page may connect to: the one built into its scripts. A page served by an earlier build
- * brings that build's policy with it, so a move to another Supabase host needs no second origin here.
+ * The Supabase origins a page may connect to: the one built into its scripts, or the public one resolved by
+ * `siteAuth()` (`SUPABASE_PUBLIC_URL` or runtime `NEXT_PUBLIC_SUPABASE_URL`) when the image has none built in.
+ * Never exposes the server-only `SUPABASE_URL`.
  */
-export function pageSupabaseOrigins(): string[] {
+export function pageSupabaseOrigins(env: NodeJS.ProcessEnv = process.env): string[] {
   const built = validHttpOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? '');
-  return built ? [built] : [];
+  const runtimePublic = validHttpOrigin(env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? '');
+  const configured = validHttpOrigin(siteAuth(env)?.url ?? '');
+  return [...new Set([built, runtimePublic, configured].filter((origin): origin is string => origin !== null))];
 }
 
 export function authConfiguration(): { url: string; publishableKey: string } | null {

@@ -92,13 +92,24 @@ describe('server runtime configuration', () => {
     expect(deliveryServiceConfigured()).toBe(false);
   });
 
-  it('lets pages reach only the Supabase built into them, never the address inside the server', () => {
+  it('lets pages reach the built-in or runtime public Supabase origin, never the address inside the server', () => {
     process.env.SUPABASE_URL = 'http://supabase.internal:8000/';
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://auth.example.com/';
     expect(pageSupabaseOrigins()).toEqual(['https://auth.example.com']);
 
     delete process.env.NEXT_PUBLIC_SUPABASE_URL;
     expect(pageSupabaseOrigins()).toEqual([]);
+
+    expect(pageSupabaseOrigins({
+      SUPABASE_URL: 'http://supabase.internal:8000/',
+      SUPABASE_PUBLISHABLE_KEY: 'public-key',
+    } as unknown as NodeJS.ProcessEnv)).toEqual([]);
+
+    expect(pageSupabaseOrigins({
+      SUPABASE_URL: 'http://supabase.internal:8000/',
+      SUPABASE_PUBLIC_URL: 'https://auth.example.com/',
+      SUPABASE_PUBLISHABLE_KEY: 'public-key',
+    } as unknown as NodeJS.ProcessEnv)).toEqual(['https://auth.example.com']);
   });
 
   it('normalizes valid origins and reuses the service client', () => {

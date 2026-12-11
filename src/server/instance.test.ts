@@ -105,6 +105,28 @@ it('answers without sign-in, with what the contract lists', async () => {
   expect(contract.paths['/api/public/instance'].get.security).toEqual([]);
 });
 
+it('answers runtime sign-in settings on a generic image built without NEXT_PUBLIC_SUPABASE_URL', async () => {
+  siteAuth.siteAuthConfig = null;
+  vi.stubEnv('SUPABASE_URL', 'http://supabase.internal:8000');
+  vi.stubEnv('SUPABASE_PUBLIC_URL', 'https://auth.example.com');
+  vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'sb_runtime_example');
+  vi.stubEnv('AUTH_EMAIL_OTP_ENABLED', 'false');
+  vi.stubEnv('AUTH_OIDC_PROVIDER', 'custom:authentik');
+  vi.stubEnv('AUTH_OIDC_NAME', 'Authentik');
+  const response = await ask('198.51.100.41');
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({
+    auth: {
+      supabaseUrl: 'https://auth.example.com',
+      publishableKey: 'sb_runtime_example',
+      email: false,
+      google: false,
+      apple: false,
+      oidc: { provider: 'custom:authentik', name: 'Authentik' },
+    },
+  });
+});
+
 it('limits how often one network asks', async () => {
   const answers = [];
   for (let count = 0; count < 61; count += 1) answers.push((await ask('203.0.113.77')).status);

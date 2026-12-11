@@ -1,0 +1,5 @@
+If drawing the home-screen widget fails, Peek tries again instead of closing.
+A parcel out for delivery on a round that is over names the day in its status: “Out for delivery yesterday” or “Out for delivery on Fri 4 Dec”.
+When Peek doubts a carrier’s delivery estimate, the list leaves it out and the parcel’s page labels it as the carrier’s own.
+You can drag photos and PDFs into a note from another app, and a long press on a file in the note offers Remove.
+Peek opens faster.

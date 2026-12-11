@@ -8,6 +8,7 @@ import { SameParcelNotice } from './SameParcelNotice';
 import { trackAction } from '../lib/analytics';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { userErrorMessage } from '../lib/userMessages';
+import { carrierHasWebsite } from '../lib/carrierWebsite';
 import { Fragment, useEffect, useMemo, useState, useRef, type FormEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -901,7 +902,7 @@ export function ParcelDetail({
           <div className="detail__sync-error" role="status">
             <p>{claimingCarrier ? t('detail.refusedNumberLooksLike', { carrier: carrierInfo(claimingCarrier, locale).name })
               : awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })
-                : trackingFailureMessage(parcel.syncError, t)}</p>
+                : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel)))}</p>
             {(parcel.syncError === 'carrier:input_required' || parcel.syncError === 'carrier:invalid_input') && carrier.id === parcel.carrier
               && carrierRequirements(parcel.carrier, parcel.trackingNumber).length > 0 && (
               <button type="button" className="button button--secondary" onClick={() => setEditingCarrier(true)}>{t('detail.updateTrackingDetails')}</button>

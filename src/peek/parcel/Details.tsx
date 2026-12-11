@@ -11,6 +11,7 @@ import { numberToCheck, type Translate } from '../../lib/messages';
 import { trackAction } from '../../lib/analytics';
 import { importChargesLine } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
+import { carrierHasWebsite } from '../../lib/carrierWebsite';
 import {
   activeTrackingCarrierId,
   carrierInfo,
@@ -226,7 +227,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage }: {
     // A number to check says so on the card. A carrier that could not be reached yet for a parcel with no scans is asked again.
     const awaited = awaitedCarrier(parcel);
     notes.push({ id: 'sync', icon: <Glyph name="info" />,
-      body: awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name }) : trackingFailureMessage(parcel.syncError, t) });
+      body: awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })
+        : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel))) });
   }
   // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
   const quiet = flag === 'stalled' && !awaitingHandover(parcel.events) ? quietNote(parcel, carrier, t, locale) : null;

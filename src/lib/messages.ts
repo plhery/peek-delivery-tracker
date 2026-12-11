@@ -192,11 +192,22 @@ export function numberToCheck(error: string | null | undefined): boolean {
   return error === PLACEHOLDER_NUMBER || error === REFUSED_NUMBER || stoppedWaiting(error);
 }
 
-/** Only stable service codes select specific copy; diagnostics never reach the UI. */
-export function trackingFailureMessage(error: string | undefined, t: Translate): string {
+/** The failures' copy for a carrier the catalog gives no page: none sends the reader to its website. */
+const NO_WEBSITE_FAILURES: Readonly<Record<string, MessageKey>> = {
+  'detail.trackingUnavailable': 'detail.trackingUnavailableNoWebsite',
+  'tracking.failure.challenge': 'tracking.failure.challengeNoWebsite',
+  'tracking.failure.input': 'tracking.failure.inputNoWebsite',
+};
+
+/**
+ * Only stable service codes select specific copy; diagnostics never reach the UI. `website` is false for a carrier the
+ * catalog gives no page (carrierHasWebsite).
+ */
+export function trackingFailureMessage(error: string | undefined, t: Translate, website = true): string {
   const kind = error?.startsWith('carrier:') ? error.slice('carrier:'.length) : '';
   const messages: Record<string, string> = trackingMessages.failures;
-  return t((Object.hasOwn(messages, kind) ? messages[kind] : 'detail.trackingUnavailable') as MessageKey);
+  const key = Object.hasOwn(messages, kind) ? messages[kind] : 'detail.trackingUnavailable';
+  return t((website ? key : NO_WEBSITE_FAILURES[key] ?? key) as MessageKey);
 }
 
 /** The local day an estimate falls on, at midnight: a date's own, or a time's on this device's clock. */

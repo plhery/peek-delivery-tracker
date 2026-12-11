@@ -86,6 +86,15 @@ describe('localization', () => {
       expect(localizedEventDescription('toString', t)).toBe('toString');
       expect(trackingFailureMessage('HTTP 403 internal diagnostic', t)).toBe(t('detail.trackingUnavailable'));
       expect(trackingFailureMessage('carrier:new_kind', t)).toBe(t('detail.trackingUnavailable'));
+      // A carrier the catalog gives no page: no failure sends the reader to its website.
+      expect(trackingFailureMessage('carrier:new_kind', t, false)).toBe(t('detail.trackingUnavailableNoWebsite'));
+      expect(trackingFailureMessage('carrier:schema', t, false)).toBe(t('detail.trackingUnavailableNoWebsite'));
+      expect(trackingFailureMessage('carrier:challenge', t, false)).toBe(t('tracking.failure.challengeNoWebsite'));
+      expect(trackingFailureMessage('carrier:input_required', t, false)).toBe(t('tracking.failure.inputNoWebsite'));
+      expect(trackingFailureMessage('carrier:rate_limited', t, false)).toBe(t('tracking.failure.rateLimited'));
+      for (const key of ['detail.trackingUnavailable', 'tracking.failure.challenge', 'tracking.failure.input'] as const) {
+        expect(t(`${key}NoWebsite`)).not.toBe(t(key));
+      }
     }
     expect(localizedEventDescription('Shipment exception', key => translate('fr', key))).toBe('Problème avec le colis');
   });

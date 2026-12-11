@@ -110,31 +110,41 @@ describe('shipment details', () => {
     expect(screen.queryByText(/whole route in advance|only predictions/)).not.toBeInTheDocument();
   });
 
-  it('folds a delivery the carrier wrote in advance, before any real scan, among the predictions, and the parcel stays undelivered', () => {
+  it('shows a delivery the carrier wrote in advance, before any real scan, among the open predictions, and the parcel stays undelivered', () => {
     const name = carrierInfo('gzyl', 'en').name;
     show({ carrier: 'gzyl', syncStatus: 'waiting', writtenAheadBy: 'gzyl', writtenAheadEvents: [
       { stage: 'in_transit', description: 'Departed the origin facility', occurredAt: '2026-09-11T01:00:00Z' },
       { stage: 'delivered', description: 'Delivered', occurredAt: '2026-09-14T07:00:00Z' },
     ] });
     expect(screen.queryByText(/Nothing confirms/i)).not.toBeInTheDocument();
+    // Nothing confirmed past the order: the carrier's steps show at first, still apart from the scans.
     const predicted = document.querySelector<HTMLDetailsElement>('.tracking-journal__predicted')!;
-    expect(predicted).not.toHaveAttribute('open');
+    expect(predicted).toHaveAttribute('open');
     expect([...predicted.querySelectorAll('li p')].map(line => line.textContent)).toEqual(['Delivered', 'Departed the origin facility']);
     // The status, the date beside it and the count read the scans alone: there are none.
     expect(document.querySelector('.detail__state')).toHaveTextContent(`Waiting for ${name}`);
     expect(document.querySelector('.detail__state')).not.toHaveTextContent(/Delivered/);
     expect(screen.queryByText(/^Delivered (on|today|yesterday)/)).not.toBeInTheDocument();
     expect(screen.getByText('0 updates')).toBeInTheDocument();
-    // Under the status: the carrier's site shows estimates, and the seller is who to ask, GZYL having no help page.
-    expect(screen.getByText(`${name} shows estimates rather than real scans. If you have any questions, contact the seller.`))
-      .toHaveClass('detail__handover');
+    // Under the status: the carrier posts a pre-written timeline, and the seller is who to ask, GZYL having no help page.
+    expect(screen.getByText(`${name} posts a pre-written timeline, not real scans`)).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText('If you have any questions, contact the seller.')).toHaveClass('detail__handover');
   });
 
   it('links the carrier that shows estimates to its help page, beside the seller', () => {
-    show({ carrier: 'jetspeed', writtenAheadBy: 'jetspeed', writtenAheadEvents: [
+    const written: Partial<ParcelWithEvents> = { carrier: 'jetspeed', writtenAheadBy: 'jetspeed', writtenAheadEvents: [
       { stage: 'delivered', description: 'Delivered', occurredAt: '2026-09-14T07:00:00Z' },
-    ] });
-    const note = document.querySelector('.detail__handover')!;
+    ] };
+    // Nothing confirmed past the order: the line above says the timeline is pre-written, the note only who to ask.
+    const view = show(written);
+    let note = document.querySelector('.detail__handover')!;
+    expect(note).toHaveTextContent(/^If you have any questions, contact the seller or JETSPEED\.$/);
+    expect(within(note as HTMLElement).getByRole('link', { name: 'JETSPEED' }))
+      .toHaveAttribute('href', 'https://www.jetspeed-express.com/cms/c/contactus');
+    view.unmount();
+
+    show({ ...written, events: [{ id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'Arrived at the sorting centre', occurredAt: '2026-09-12T07:00:00Z' }] });
+    note = document.querySelector('.detail__handover')!;
     expect(note).toHaveTextContent('JETSPEED shows estimates rather than real scans. If you have any questions, contact the seller or JETSPEED.');
     expect(within(note as HTMLElement).getByRole('link', { name: 'JETSPEED' }))
       .toHaveAttribute('href', 'https://www.jetspeed-express.com/cms/c/contactus');

@@ -5,8 +5,9 @@ import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n
 import { estimateDays, numberToCheck } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { awaitedCarrier, listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier } from '../lib/parcelStatus';
+import { awaitedCarrier, listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly } from '../lib/parcelStatus';
 import { useRoundOverShown } from '../lib/roundOverShown';
+import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent, isDelivered } from '../lib/stages';
 import { userErrorMessage } from '../lib/userMessages';
@@ -78,6 +79,8 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const flag = (notice && !carrierIssue && !outage ? notice : null) ?? outage
     ?? (parcel.syncStatus === 'error' && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
   const flagIcon = notice && actionNeeded ? <Glyph name="warning" /> : <Icon name={parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock'} />;
+  // Counted when the chip says the carrier posts a pre-written timeline, not while the carrier's site down takes its place.
+  useWrittenAheadShown(parcel.id, !!flag && flag === notice && writtenAheadOnly(parcel) && notice === writtenAheadLine(parcel, t));
   // Delivered where it stands, the card lets go of the flag it showed: the flag fades as the card shrinks to its new
   // height, so that the cards under it glide up.
   const turned = arrived && isDelivered(parcel.events);

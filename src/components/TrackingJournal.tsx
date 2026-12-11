@@ -21,10 +21,12 @@ const LISTED_DAYS = 3;
  * they're only predictions and keeps them folded behind it, apart from the
  * scans. For a carrier that writes its route ahead (`writtenAheadBy`, its name),
  * the line names it and says its site lists the whole route in advance, delivery
- * included, and it shows even with no step to list.
+ * included, and it shows even with no step to list. With `planOpen`, the steps
+ * show at first, still greyed and apart from the scans: the page says under the
+ * status that the carrier posts a pre-written timeline (`writtenAheadOnly`).
  */
-export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, syncing = false, fold = false, returnHeld = false }: {
-  events: TrackingEvent[]; planned?: PlannedEvent[]; written?: PlannedEvent[]; writtenAheadBy?: string; syncing?: boolean; fold?: boolean;
+export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, planOpen = false, syncing = false, fold = false, returnHeld = false }: {
+  events: TrackingEvent[]; planned?: PlannedEvent[]; written?: PlannedEvent[]; writtenAheadBy?: string; planOpen?: boolean; syncing?: boolean; fold?: boolean;
   /** The server holds the parcel's return (`currentEvent`). */
   returnHeld?: boolean;
 }) {
@@ -99,7 +101,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
 
   return <details className={use24HourTime ? 'tracking-journal' : 'tracking-journal tracking-journal--am-pm'} open>
     <summary><span>{t('timeline.label')}</span><span className="tracking-journal__count">{updates(events.length)}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg></span></summary>
-    {predicted.length > 0 ? <PredictedSteps steps={predicted} note={note} />
+    {predicted.length > 0 ? <PredictedSteps steps={predicted} note={note} open={planOpen} />
       : writtenAheadBy && <p className="tracking-journal__predicted-note">{note}</p>}
     {!events.length ? <p className="timeline-empty">{t(syncing ? 'timeline.emptySyncing' : 'timeline.empty')}</p>
       : <ol className="tracking-journal__days" aria-label={t('timeline.label')}>
@@ -147,8 +149,9 @@ export function plannedAhead(step: Pick<PlannedEvent, 'occurredAt' | 'day' | 'ex
  * The steps the carrier's site shows that no scan confirms, behind one line (`note`) that says they're only predictions:
  * opened, they list newest first, greyed, each on a dashed mark instead of a time, with the day it was predicted for,
  * or, once that day has passed, the day it was written in advance for. They are no scans and count as no update.
+ * `open` shows them at first.
  */
-function PredictedSteps({ steps, note }: { steps: PlannedEvent[]; note: string }) {
+function PredictedSteps({ steps, note, open }: { steps: PlannedEvent[]; note: string; open: boolean }) {
   const { languageTag, t, use24HourTime } = useI18n();
   const dateTitle = useDateTitle();
   const now = new Date();
@@ -163,7 +166,7 @@ function PredictedSteps({ steps, note }: { steps: PlannedEvent[]; note: string }
       { when: timed ? dayAndTime(day, localizedClockTime(date, languageTag, use24HourTime), languageTag) : day });
   };
   const newestFirst = [...steps].sort((a, b) => (scanDate(b)?.date.getTime() ?? 0) - (scanDate(a)?.date.getTime() ?? 0));
-  return <details className="tracking-journal__predicted">
+  return <details className="tracking-journal__predicted" open={open}>
     <summary><span className="tracking-journal__predicted-note">{note}</span>{' '}
       <span className="tracking-journal__predicted-show">{t('timeline.predicted.show')}</span>
       <span className="tracking-journal__predicted-hide">{t('timeline.predicted.hide')}</span></summary>

@@ -7,6 +7,7 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { SameParcelNotice } from './SameParcelNotice';
 import { trackAction } from '../lib/analytics';
 import { useRoundOverShown } from '../lib/roundOverShown';
+import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
 import { carrierHasWebsite } from '../lib/carrierWebsite';
 import { Fragment, useEffect, useMemo, useState, useRef, type FormEvent, type PointerEvent } from 'react';
@@ -58,6 +59,8 @@ import {
   likelyCarrier,
   parcelHasCarrierUpdate,
   providerRequestText,
+  writtenAheadLine,
+  writtenAheadOnly,
 } from '../lib/parcelStatus';
 import { awaitingHandover, currentEvent, heldReturn } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
@@ -206,8 +209,12 @@ export function ParcelDetail({
   // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
   // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and the
   // seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek keeps
-  // following it.
-  const stageNote = !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
+  // following it. With nothing confirmed past the order's registration, a line says the timeline is pre-written, and the
+  // note only who to ask once that timeline holds the delivery.
+  const writtenOnly = writtenAheadOnly(parcel);
+  useWrittenAheadShown(parcel.id, writtenOnly);
+  const stageNote = writtenOnly ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
+    : !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
     ? <EstimatesNote carrier={parcel.writtenAheadBy!} />
     : !parcel.archivedAt && awaitingHandover(parcel.events)
     ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayedCarrier.name }))
@@ -788,6 +795,7 @@ export function ParcelDetail({
         )}
         <p className="detail__state">{statusLabel}</p>
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
+        {writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
         {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}
@@ -933,7 +941,7 @@ export function ParcelDetail({
       {(automaticTracking || parcelHasCarrierUpdate(parcel)) && (
         <section className="detail__timeline">
           <TrackingJournal events={parcel.events} planned={parcel.plannedEvents} written={parcel.writtenAheadEvents}
-            writtenAheadBy={parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : undefined} syncing={status.syncing}
+            writtenAheadBy={parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : undefined} planOpen={writtenOnly} syncing={status.syncing}
             returnHeld={parcel.returnHeld} />
         </section>
       )}

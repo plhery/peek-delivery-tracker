@@ -121,10 +121,28 @@ const ATTENTION_LABELS: Record<ParcelAttention, MessageKey> = {
 };
 
 /**
+ * The carrier writes the parcel's whole timeline in advance (`writtenAheadBy`) and nothing past the order's registration
+ * is confirmed: the stage stays registered, or waiting without the registration, and one line says why
+ * (`writtenAheadLine`), on the card in place of the flag's words and on the page under the status, where the history
+ * shows the carrier's pre-written steps open. Open parcels only.
+ */
+export function writtenAheadOnly(parcel: ParcelWithEvents): boolean {
+  const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
+  return !!parcel.writtenAheadBy && !parcel.archivedAt && (stage === undefined || stage === 'pending' || stage === 'registered');
+}
+
+/** "Yusuda posts a pre-written timeline, not real scans", naming the carrier that wrote it. */
+export function writtenAheadLine(parcel: ParcelWithEvents, t: Translate): string {
+  return t('attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
+}
+
+/**
  * What a parcel's flag says. One that went quiet names the day of its latest scan, so a parcel silent for a month
  * doesn't read as four days.
  */
 export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string {
+  // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: the flag says why.
+  if ((flag === 'stalled' || flag === 'not_announced') && writtenAheadOnly(parcel)) return writtenAheadLine(parcel, t);
   const current = flag === 'stalled' ? currentEvent(parcel.events, parcel.returnHeld) : null;
   // A round that is over names its day in the status line: the flag says only what is missing.
   if (current?.stage === 'out_for_delivery') return t('attention.noDeliveryYet');

@@ -2,7 +2,7 @@ import { act, cleanup, render, screen, waitFor, within } from '@testing-library/
 import { carrierPages } from 'universal-parcel-scraper/pages';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testParcel, testView } from '../test/parcelLinks';
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { I18nProvider } from '../i18n';
@@ -17,6 +17,7 @@ import { archiveRecent, forgetAllRecents, freezeRecent, MAX_RECENTS, recentFor, 
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
+import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
 // catalog gives them.
@@ -51,6 +52,7 @@ const freshness = () => document.querySelector<HTMLElement>('.peekp-fresh')!;
 const clipboard = (writeText: (text: string) => Promise<void>) => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
 
 beforeEach(() => {
+  resetWrittenAheadShown();
   mocks.read.mockReset();
   mocks.forget.mockReset().mockResolvedValue(undefined);
   mocks.addPostcode.mockReset();
@@ -366,11 +368,39 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText(/go quiet on long flights/)).toBeNull();
   });
 
-  it('keeps the card quiet for a label whose carrier wrote the rest of its timeline ahead, and says so in the history', async () => {
+  it('says once on the card that the carrier posts a pre-written timeline, for a label whose carrier wrote the rest ahead, and says so in the history', async () => {
     await shown(view([scan('registered', 140)], { carrier: 'gzyl', writtenAheadBy: 'gzyl' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toBeVisible();
     expect(screen.queryByText(/written in advance|hasn’t handed it|hasn’t scanned the parcel yet|go quiet on long flights/)).toBeNull();
     expect(screen.getByText(`${carrierInfo('gzyl', 'en').name}’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.`))
       .toBeVisible();
+  });
+
+  it('shows the steps the carrier wrote in advance open while nothing past the label is confirmed, the line above who to ask', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    await shown(view([scan('registered', 30)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
+      { stage: 'in_transit', description: 'Departed from the origin hub', occurredAt: ago(20) },
+      { stage: 'delivered', description: 'Delivered', occurredAt: ago(5) },
+    ] }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
+    // Not flagged yet: the line is a note on the card.
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toHaveClass('peekp-card__note');
+    // The timeline holds the delivery: the seller is who to ask, GZYL having no help page; the line said the rest.
+    expect(screen.queryByText(/shows estimates rather than real scans/)).toBeNull();
+    expect(within(card()).getByText('If you have any questions, contact the seller.')).toHaveClass('peekp-card__note');
+    const predicted = document.querySelector<HTMLDetailsElement>('.tracking-journal__predicted')!;
+    expect(predicted).toHaveAttribute('open');
+    expect([...predicted.querySelectorAll('li p')].map(line => line.textContent)).toEqual(['Delivered', 'Departed from the origin hub']);
+    expect(screen.getByText('1 update')).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-written-ahead-shown')).toHaveLength(1);
+  });
+
+  it('shows the carrier’s outage on the card’s flag and the pre-written line as a note while its site is down', async () => {
+    await shown(view([scan('registered', 140)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', carrierOutage: { carrier: 'gzyl', since: ago(3) } }));
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s tracking is having problems`)).toBeVisible();
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toHaveClass('peekp-card__note');
   });
 
   it('folds the steps the carrier wrote in advance whose time has passed behind the predictions line, and stays in transit', async () => {

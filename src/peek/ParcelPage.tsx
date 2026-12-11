@@ -16,6 +16,7 @@ import { TrackingJournal } from '../components/TrackingJournal';
 import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFailureMessage, useI18n, type MessageKey } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
 import { useRoundOverShown } from '../lib/roundOverShown';
+import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
@@ -26,7 +27,7 @@ import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
-import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver } from '../lib/parcelStatus';
+import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, followedReturn, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
@@ -284,6 +285,12 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? parcel.carrierOutage : undefined;
   const outageFlag = outage && !scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'
     ? t('attention.carrier_outage', { carrier: carrierInfo(outage.carrier, locale).name }) : null;
+  // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: the card's flag
+  // says so when the parcel is flagged and the carrier's site is up, a note on the card otherwise, and the history shows
+  // the pre-written steps open.
+  const writtenOnly = carrierKnown && !placeholder && !present && !wrapped && writtenAheadOnly(parcel);
+  const flagSaysWritten = writtenOnly && !outageFlag && (flag === 'stalled' || flag === 'not_announced');
+  useWrittenAheadShown(parcel.id, writtenOnly);
 
   const afterwards = journeyEndedBefore(parcel, now);
   // Later, a phone's card has no map: the page winds down.
@@ -319,7 +326,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
     // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
     // keeps following it.
-    checking ? null : !wrapped && writtenDelivery(parcel, stage)
+    writtenOnly && !flagSaysWritten ? writtenAheadLine(parcel, t) : null,
+    writtenOnly ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
+      : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
       : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
@@ -653,7 +662,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         <ShipmentFacts parcel={parcel} stage={stage} />
         {carrierKnown && (automatic || moving) && <section className="peekp-journal">
           <TrackingJournal events={wrapped ? collapseGiftRows(parcel.events) : parcel.events} planned={wrapped ? undefined : parcel.plannedEvents}
-            written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} syncing={checking} fold />
+            written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly} syncing={checking} fold />
         </section>}
         {!final && !frozen && freshness.kind !== 'live' && <FreshnessLine freshness={freshness} busy={refreshing} onCheck={() => void check()} />}
         <FeedbackQuestion feedback={feedback} />

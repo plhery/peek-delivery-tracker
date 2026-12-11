@@ -2,7 +2,7 @@ import en from '../../shared/locales/en.json';
 import frMessages from '../../shared/locales/fr.json';
 import { describe, expect, it } from 'vitest';
 import type { ParcelWithEvents, SyncStatus } from '../types';
-import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelRoundOver, parcelStatusLabel, roundOverDay, shownCarrier } from './parcelStatus';
+import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelRoundOver, parcelStatusLabel, roundOverDay, shownCarrier, writtenAheadOnly } from './parcelStatus';
 import { carrierInfo } from './carriers';
 import { parcelAttention } from './parcelPriority';
 import { translateMessage } from './messages';
@@ -294,5 +294,34 @@ describe('a delivery round that is over', () => {
     const unknown = { ...onRound(), deliveryRoundEndsAt: undefined };
     expect(roundOverDay(unknown, later)).toBeNull();
     expect(parcelStatusLabel(unknown, t, 'en', 'en-GB', later)).toBe('Out for delivery');
+  });
+});
+
+describe('a timeline its carrier wrote in advance', () => {
+  const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
+  const now = Date.parse('2026-12-11T08:00:00Z');
+  // Yusuda's order entry on Thu 19 Nov, its whole script written ahead behind it.
+  function scripted(stage: 'registered' | 'in_transit' = 'registered'): ParcelWithEvents {
+    return {
+      ...parcel('ok'), carrier: 'yusuda', writtenAheadBy: 'yusuda', createdAt: '2026-11-19T06:00:00Z',
+      events: [{ id: 'event-entry', parcelId: 'package-1', stage, description: 'Order information received', occurredAt: '2026-11-19T06:36:00Z' }],
+    };
+  }
+
+  it('says the carrier posts a pre-written timeline in place of the flag, with nothing past the registration', () => {
+    expect(writtenAheadOnly(scripted())).toBe(true);
+    expect(parcelAttention(scripted(), now)).toBe('stalled');
+    expect(attentionLabel('stalled', scripted(), t, 'en-GB', now)).toBe('Yusuda posts a pre-written timeline, not real scans');
+    // Waiting for its registration, it says the same.
+    const waiting = { ...scripted(), events: [], syncStatus: 'waiting' as const };
+    expect(writtenAheadOnly(waiting)).toBe(true);
+    expect(attentionLabel('not_announced', waiting, t, 'en-GB', now)).toBe('Yusuda posts a pre-written timeline, not real scans');
+  });
+
+  it('says nothing once a scan takes the parcel further, once archived, or for another carrier', () => {
+    expect(writtenAheadOnly(scripted('in_transit'))).toBe(false);
+    expect(attentionLabel('stalled', scripted('in_transit'), t, 'en-GB', now)).toBe('No tracking update since Thu 19 Nov');
+    expect(writtenAheadOnly({ ...scripted(), archivedAt: '2026-12-10T08:00:00Z' })).toBe(false);
+    expect(writtenAheadOnly({ ...scripted(), writtenAheadBy: undefined })).toBe(false);
   });
 });

@@ -71,6 +71,9 @@ are virtual names, never real URLs.
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per
   platform, what the session did next: the carrier's link or help page, "never came", archive.
+  A parcel whose carrier writes its timeline in advance, with nothing confirmed past the order's registration
+  ("Yusuda posts a pre-written timeline, not real scans"), counts `parcel-written-ahead-shown` the same way; the
+  "Written in advance" table adds the "is this right?" answers to what the session did next.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device. An
   order a guest's device brings into the account on signing in is no new `order-add`.

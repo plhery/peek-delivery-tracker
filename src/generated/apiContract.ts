@@ -3614,7 +3614,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{20}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^\\d{22}$",
@@ -4466,7 +4467,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{20}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^\\d{16}[A-Z]{3}\\d{3}[A-Z]{2}$",
@@ -6120,6 +6122,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^\\d{14}[0-9A-Z]$",
         "confidence": "low",
         "checksum": "dpd",
+        "servedCountryLookupsOnly": true
+      },
+      {
+        "pattern": "^\\d{10}$",
+        "confidence": "low",
         "servedCountryLookupsOnly": true
       }
     ],
@@ -61280,10 +61287,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Santiago",
     "tracking": {
       "mode": "automatic",
-      "adapter": "latam-cargo"
+      "adapter": "latam-cargo",
+      "recognitionRank": 122
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^957\\d{7}[0-6]$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.latamcargo.com/en/trackshipment",
     "helpUrl": "https://www.latamcargo.com/en/customercare"
   },
@@ -84453,7 +84467,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^EQT[A-Z]{2}\\d{10}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://17post.kingtrans.cn/WebTrack"
   },
   "aoying-international": {

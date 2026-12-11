@@ -6009,7 +6009,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "my.dpd.de"
         ],
-        "query": "(?:^|&)parcelno=MPS(\\d{14})\\d{8}(?=&|$)"
+        "query": "(?:^|&)parcelno=[A-Z][A-Z0-9][A-Z](\\d{14})\\d{8}(?=&|$)"
       },
       {
         "domains": [
@@ -128653,7 +128653,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^JYM\\d{11,12}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.jym56.cn/web/trackQuery.html",
     "helpUrl": "https://www.jym56.cn/web/contact.html"
   },

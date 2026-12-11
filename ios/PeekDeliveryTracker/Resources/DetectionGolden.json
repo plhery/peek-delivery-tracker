@@ -110725,6 +110725,28 @@
     ]
   },
   {
+    "input": "JYM99999999993",
+    "carrier": "jym-express",
+    "confidence": "high",
+    "candidates": [
+      "jym-express"
+    ]
+  },
+  {
+    "input": "JYM999999999993",
+    "carrier": "jym-express",
+    "confidence": "high",
+    "candidates": [
+      "jym-express"
+    ]
+  },
+  {
+    "input": "JYM9999999999993",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "JYT2026117575CN",
     "carrier": "jytwl",
     "confidence": "high",

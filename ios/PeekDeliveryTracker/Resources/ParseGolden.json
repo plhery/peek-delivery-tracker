@@ -1152,7 +1152,7 @@
 {"input":"https://my.dhlecommerce.nl/home/tracktrace/JVGL01234567890123456789?lang=nl-NL","trackingNumber":"JVGL01234567890123456789","carrier":"dhl-ecommerce-nl","confidence":"high","candidates":["dhl-ecommerce-nl"],"source":"link"},
 {"input":"https://my.dhlecommerce.nl/home/tracktrace/MDP9ZZZZZZZ/1234AB","trackingNumber":"MDP9ZZZZZZZ","carrier":"dhl-ecommerce-nl","confidence":"high","candidates":["dhl-ecommerce-nl"],"source":"link"},
 {"input":"https://my.dpd.de/redirect.aspx?action=1&parcelno=01000000000001","trackingNumber":"01000000000001","carrier":"dpd-de","confidence":"high","candidates":["dpd-de"],"source":"link"},
-{"input":"https://my.dpd.de/redirect.aspx?action=1&parcelno=ABC0100000000000120261130","trackingNumber":"ABC0100000000000120261130","carrier":"dpd-de","confidence":"high","candidates":["dpd-de"],"source":"link"},
+{"input":"https://my.dpd.de/redirect.aspx?action=1&parcelno=ABC0100000000000120261130","trackingNumber":"01000000000001","carrier":"dpd-de","confidence":"high","candidates":["dpd-de"],"source":"link"},
 {"input":"https://my.dpd.de/redirect.aspx?action=1&parcelno=MP0100000000000120261130","trackingNumber":"MP0100000000000120261130","carrier":"dpd-de","confidence":"high","candidates":["dpd-de"],"source":"link"},
 {"input":"https://my.dpd.de/redirect.aspx?action=1&parcelno=MPS010000000000012026113","trackingNumber":"MPS010000000000012026113","carrier":"dpd-de","confidence":"high","candidates":["dpd-de"],"source":"link"},
 {"input":"https://my.dpd.de/redirect.aspx?action=1&parcelno=MPS0100000000000120261130&locale=de_DE&utm_source=email","trackingNumber":"01000000000001","carrier":"dpd-de","confidence":"high","candidates":["dpd-de"],"source":"link"},

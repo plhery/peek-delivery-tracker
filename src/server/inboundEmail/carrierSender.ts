@@ -4,10 +4,11 @@ import { CARRIER_DEFINITIONS } from 'universal-parcel-scraper';
 import type { CarrierId } from '../../types';
 
 /**
- * Second-level labels a country's domains are registered under: "example.co.uk" is one site, not "co.uk"'s, and
- * "example.gob.mx" one of Mexico's government sites, not the government's.
+ * Second-level labels a country's domains are registered under: "example.co.uk" is one site, not "co.uk"'s,
+ * "example.gob.mx" one of Mexico's government sites, not the government's, and "example.app.br" or "example.log.br"
+ * one of Brazil's apps or carriers, not every app's.
  */
-const SECOND_LEVELS = new Set(['co', 'com', 'org', 'net', 'gov', 'gob', 'go', 'gouv', 'ac', 'edu', 'or', 'ne']);
+const SECOND_LEVELS = new Set(['co', 'com', 'org', 'net', 'gov', 'gob', 'go', 'gouv', 'ac', 'edu', 'or', 'ne', 'app', 'log']);
 /**
  * Shops that also deliver. The catalogue lists their delivery arm on their own domain, but their emails are a
  * shop's: they name the shop's parcels, carried by anyone.
@@ -15,6 +16,12 @@ const SECOND_LEVELS = new Set(['co', 'com', 'org', 'net', 'gov', 'gob', 'go', 'g
 const SHOPS = new Set(['amazon', 'ebay', 'aliexpress', 'allegro', 'ozon', 'wildberries', 'shopee', 'lazada', 'mercadolibre', 'mercadolivre', 'temu', 'shein']);
 /** A name short enough to be another company's in another country is not taken across endings. */
 const SHORTEST_SHARED_NAME = 3;
+/**
+ * Words a carrier's site is named after that other companies' sites are too: "courier.gr" is one carrier's, but a
+ * notification service's "courier.com" or an app's "app.link" is nobody's. They name a carrier on their own domain only.
+ */
+const COMMON_NAMES = new Set(['app', 'log', 'courier', 'logistics', 'parcel', 'express', 'post', 'track', 'tracking',
+  'delivery', 'cargo', 'mail', 'shop']);
 /**
  * Sites that show other companies' pages under their own name: a carrier's page there is not its own site. Paxi's
  * tracking page is on Firebase's web.app, which "web.de" would otherwise share a name with.
@@ -91,7 +98,7 @@ export function carriersOfAddress(address: string): readonly CarrierId[] {
   const known = carrierSites();
   const exact = known.byDomain.get(found.domain);
   if (exact) return exact;
-  const named = found.name.length >= SHORTEST_SHARED_NAME ? known.byName.get(found.name) ?? [] : [];
+  const named = found.name.length >= SHORTEST_SHARED_NAME && !COMMON_NAMES.has(found.name) ? known.byName.get(found.name) ?? [] : [];
   return known.domains.get(found.name)?.size === 1 || new Set(named.map((carrier) => carrier.split('-')[0])).size === 1 ? named : [];
 }
 

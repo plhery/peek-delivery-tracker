@@ -620,8 +620,8 @@ Key server modules:
     though it reads as the seller's.
   - A carrier's own email is read with what its sender says. The sender is a carrier when
     its domain is one of the carrier's sites in the catalogue, or has that site's name under
-    another country's ending when the name is one company's, not a word several posts use
-    (`inboundEmail/carrierSender.ts`); a shop that also delivers stays a shop, and so does a
+    another country's ending when the name is one company's, not a word several posts or
+    other sites use ("courier", "app") (`inboundEmail/carrierSender.ts`); a shop that also delivers stays a shop, and so does a
     person writing from free mail on a carrier's domain or name ("yandex.ru", "skynet.be").
     A page on a hosting platform is not a carrier's site. An email from another domain is the
     carrier's when its sender goes by one of the carrier's names, written however, and every

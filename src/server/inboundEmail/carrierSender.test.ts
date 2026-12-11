@@ -67,6 +67,13 @@ describe('the carriers an email address writes for', () => {
     expect(carriersOfAddress('info@hacienda.gob.mx')).toEqual([]);
   });
 
+  it('takes a common word a carrier\'s site is named after for that carrier on its own domain only', () => {
+    expect(carriersOfAddress('noreply@courier.gr')).toEqual(['courier-center']);
+    expect(carriersOfAddress('noreply@notifications.courier.com')).toEqual([]);
+    expect(carriersOfAddress('noreply@onlog.app.br')).toEqual(['onlog-express']);
+    expect(carriersOfAddress('noreply@example.app.br')).toEqual([]);
+  });
+
   it('names the carriers as their emails do', () => {
     expect(carrierNames(['dhl-express'])).toContain('DHL Express');
   });
@@ -76,6 +83,9 @@ describe('the carriers a link leads to the site of', () => {
   it('names the carrier of its host, and none for a shop', () => {
     expect(carriersOfLink('https://www.airmee.com/en/parcel/X7K2P9')).toEqual(['airmee']);
     expect(carriersOfLink('https://shop.example/track/X7K2P9')).toEqual([]);
+    // An app's deep link, "shop.app.link", is no carrier's, though a carrier's site is under Brazil's "app.br".
+    expect(carriersOfLink('https://shop-example.app.link/AbCdEfGh')).toEqual([]);
+    expect(carriersOfLink('https://onlog.app.br/rastreio/AA4829175036')).toEqual(['onlog-express']);
     expect(carriersOfLink('not a link')).toEqual([]);
   });
 });

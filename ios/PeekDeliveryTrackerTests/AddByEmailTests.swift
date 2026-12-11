@@ -713,6 +713,69 @@ final class AssistantsTests: XCTestCase {
         XCTAssertEqual(claude.listingEvents, [])
     }
 
+    /// Every key a setup shows, in order, to compare setups.
+    private func keys(_ setup: AssistantSetup) -> [String] {
+        ([setup.lead].compactMap { $0 } + [setup.who] + setup.steps + [setup.fallback].compactMap { $0 }).map(\.key)
+    }
+
+    func testPeeksOwnServerShowsEverySetupAsBefore() {
+        XCTAssertEqual(AssistantSetup.directoryServer, "https://peektracker.com/mcp")
+        XCTAssertFalse(AssistantSetup.selfHosted("https://peektracker.com/mcp"))
+        let own = AssistantSetup.setups(for: "https://peektracker.com/mcp")
+        XCTAssertEqual(own.map(\.name), AssistantSetup.bundled.map(\.name))
+        XCTAssertEqual(own.map(keys), AssistantSetup.bundled.map(keys))
+        XCTAssertEqual(own.flatMap(\.listingEvents), AssistantSetup.bundled.flatMap(\.listingEvents))
+    }
+
+    func testASelfHostedServerGivesEachSetupItsOwnLines() throws {
+        XCTAssertTrue(AssistantSetup.selfHosted(address))
+        let setups = AssistantSetup.setups(for: address)
+        let localizer = Localizer()
+        let original = localizer.language
+        defer { localizer.language = original }
+        localizer.language = .en
+        XCTAssertEqual(setups.map(\.name), ["Claude", "ChatGPT", "Gemini", "OpenClaw", "Home Assistant"])
+        let named = Dictionary(uniqueKeysWithValues: setups.map { ($0.name, $0) })
+        let claude = try XCTUnwrap(named["Claude"])
+        XCTAssertEqual(claude.lead?.key, "assistants.setup.claude.server.lead")
+        XCTAssertEqual(claude.stepsWithSignIn(localizer).map(\.key), [
+            "assistants.setup.claude.server.open", "assistants.setup.claude.server.add", "assistants.setup.signIn", "assistants.setup.claude.use",
+        ])
+        // ChatGPT's plugin only reaches peektracker.com: no steps, and no sign-in step.
+        let chatGPT = try XCTUnwrap(named["ChatGPT"])
+        XCTAssertEqual(chatGPT.lead?.key, "assistants.setup.chatgpt.server.lead")
+        XCTAssertEqual(chatGPT.stepsWithSignIn(localizer).map(\.key), [])
+        // Gemini and OpenClaw take the address anywhere.
+        for name in ["Gemini", "OpenClaw"] {
+            XCTAssertEqual(keys(try XCTUnwrap(named[name])), keys(try XCTUnwrap(AssistantSetup.bundled.first { $0.name == name })), name)
+        }
+        // Home Assistant's integration is told the server's own address.
+        let homeAssistant = try XCTUnwrap(named["Home Assistant"])
+        let config = homeAssistant.steps[0].text(localizer, address: address)
+        let code = config.runs.filter { $0.inlinePresentationIntent == .code }.map { String(config[$0.range].characters) }
+        XCTAssertEqual(code, [#"peek: {url: "https://peek.example.test"}"#])
+        // Nothing there is a listing Peek counts.
+        XCTAssertEqual(setups.flatMap(\.listingEvents), [])
+
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            for setup in setups {
+                let lines = (setup.lead.map { [$0] } ?? []) + [setup.who] + setup.stepsWithSignIn(localizer) + (setup.fallback.map { [$0] } ?? [])
+                for line in lines {
+                    let text = String(line.text(localizer, address: address).characters)
+                    XCTAssertFalse(text.contains("{{"), "\(language.rawValue): \(line.key)")
+                    XCTAssertNotEqual(text, line.key, "\(language.rawValue): \(line.key)")
+                }
+            }
+            let server = AssistantSetup.Line(key: "assistants.server", labels: [
+                "guide": .link(text: localizer.text("assistants.server.guide"), url: AssistantSetup.selfHostingGuide, event: nil),
+            ]).text(localizer, address: address)
+            XCTAssertFalse(String(server.characters).contains("{{"), language.rawValue)
+            XCTAssertTrue(server.runs.contains { $0.link == AssistantSetup.selfHostingGuide }, language.rawValue)
+        }
+        XCTAssertEqual(AssistantSetup.selfHostingGuide.absoluteString, "https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md")
+    }
+
     func testAConnectionThisAppCantReadDropsOut() throws {
         let data = Data("""
         {"mcpUrl":"\(address)","connections":[

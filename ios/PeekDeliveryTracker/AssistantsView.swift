@@ -15,7 +15,6 @@ struct AssistantsPage: View {
     @State private var showingGuide = false
     /// The notification's choice while it is saved.
     @State private var notifyChoice: Bool?
-    private let setups = AssistantSetup.bundled
 
     var body: some View {
         ScrollView {
@@ -93,11 +92,18 @@ struct AssistantsPage: View {
     }
 
     /// Each assistant's name with the one thing to do under it, its steps folded beneath, then a line for any other
-    /// assistant.
+    /// assistant. A self-hosted server says so first, with the page on running one, and gives its own steps.
     private func steps(_ address: String) -> some View {
         VStack(alignment: .leading, spacing: 9) {
+            if AssistantSetup.selfHosted(address) {
+                line(AssistantSetup.Line(key: "assistants.server", labels: [
+                    "guide": .link(text: localizer.text("assistants.server.guide"), url: AssistantSetup.selfHostingGuide, event: nil),
+                ]), address: address, secondary: true)
+                .padding(.horizontal, 2)
+                .accessibilityIdentifier("assistants.server")
+            }
             SettingsGroup(title: localizer.text("assistants.setup")) {
-                ForEach(Array(setups.enumerated()), id: \.element.id) { index, setup in
+                ForEach(Array(AssistantSetup.setups(for: address).enumerated()), id: \.element.id) { index, setup in
                     if index > 0 { settingsDivider }
                     setupRow(setup, address: address)
                 }

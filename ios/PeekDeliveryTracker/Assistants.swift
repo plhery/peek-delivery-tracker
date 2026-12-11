@@ -47,7 +47,10 @@ extension AssistantConnection {
 }
 
 /// How to add Peek to each assistant, from `shared/assistant-setups.json`, which the website and Android read too: each
-/// line is a copy key and the assistant's own names its `{{…}}` stand for, in English as its help pages give them.
+/// line is a copy key and the assistant's own names its `{{…}}` stand for, in English as its help pages give them. A
+/// setup that connects to peektracker.com, through Peek's listing in the assistant's directory or its Home Assistant
+/// integration, says what to do instead on a self-hosted server (`elsewhere`); one without steps there says it can't
+/// connect.
 struct AssistantSetup: Decodable, Identifiable, Sendable {
     let name: String
     /// The one thing to do, shown under the name.
@@ -57,12 +60,23 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
     let steps: [Line]
     /// What to do where the steps don't apply.
     let fallback: Line?
+    /// The lines in their place on a self-hosted server.
+    var elsewhere: Lines? = nil
 
     var id: String { name }
 
+    /// What a setup says on a self-hosted server.
+    struct Lines: Decodable, Sendable {
+        let lead: Line?
+        let who: Line
+        let steps: [Line]
+        let fallback: Line?
+    }
+
     /// The steps with signing in to Peek as the one before the last: the assistant asks for it when the connector is
-    /// added or first used.
+    /// added or first used. A setup without steps has none.
     @MainActor func stepsWithSignIn(_ localizer: Localizer) -> [Line] {
+        if steps.isEmpty { return [] }
         let signIn = Line(key: "assistants.setup.signIn", labels: ["allow": .name(localizer.text("assistants.consent.allow"))])
         return steps.dropLast() + [signIn] + steps.suffix(1)
     }
@@ -85,7 +99,8 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
         }
 
         /// The line in the reader's language, with the assistant's menus and buttons in bold, its own pages as links
-        /// and commands as code, `{{address}}` in them being Peek's address for assistants.
+        /// and commands as code, `{{address}}` in them being Peek's address for assistants and `{{origin}}` the
+        /// server's own.
         @MainActor func text(_ localizer: Localizer, address: String) -> AttributedString {
             let source = localizer.text(key)
             var result = AttributedString()
@@ -159,21 +174,53 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
                 text.underlineStyle = .single
                 return text
             case .command(let command):
-                var text = AttributedString(command.replacingOccurrences(of: "{{address}}", with: address))
+                var text = AttributedString(command.replacingOccurrences(of: "{{address}}", with: address)
+                    .replacingOccurrences(of: "{{origin}}", with: AssistantSetup.serverOrigin(address)))
                 text.inlinePresentationIntent = .code
                 return text
             }
         }
     }
 
-    private struct File: Decodable { let setups: [AssistantSetup] }
+    private struct File: Decodable {
+        let directoryServer: String?
+        let setups: [AssistantSetup]
+    }
+
+    private static let file: File? = {
+        guard let url = Bundle.main.url(forResource: "AssistantSetups", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(File.self, from: data)
+    }()
 
     /// The setups the app bundles, or none if the file can't be read.
-    static let bundled: [AssistantSetup] = {
-        guard let url = Bundle.main.url(forResource: "AssistantSetups", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return [] }
-        return (try? JSONDecoder().decode(File.self, from: data).setups) ?? []
-    }()
+    static let bundled: [AssistantSetup] = file?.setups ?? []
+
+    /// The address Peek's listings in the assistants' directories and its Home Assistant integration connect to.
+    static let directoryServer = file?.directoryServer ?? "https://peektracker.com/mcp"
+
+    /// Whether assistants connect to `address` some other way than through Peek's listings: a self-hosted server's.
+    static func selfHosted(_ address: String, directoryServer: String = directoryServer) -> Bool {
+        address != directoryServer
+    }
+
+    /// The setups as they apply to the server at `address`: on a self-hosted one, each setup's `elsewhere`.
+    static func setups(for address: String, from setups: [AssistantSetup] = bundled,
+                       directoryServer: String = directoryServer) -> [AssistantSetup] {
+        guard selfHosted(address, directoryServer: directoryServer) else { return setups }
+        return setups.map { setup in
+            guard let lines = setup.elsewhere else { return setup }
+            return AssistantSetup(name: setup.name, lead: lines.lead, who: lines.who, steps: lines.steps, fallback: lines.fallback)
+        }
+    }
+
+    /// The server's own address, which `address`, its address for assistants, is on.
+    static func serverOrigin(_ address: String) -> String {
+        address.hasSuffix("/mcp") ? String(address.dropLast(4)) : address
+    }
+
+    /// The page on running Peek on a server of one's own, assistants included.
+    static let selfHostingGuide = AppConfiguration.sourceURL.appending(path: "blob/main/docs/DEPLOYMENT.md")
 }
 
 /// The account's assistants, and Disconnect. The row shows only once the server says assistants may connect to the

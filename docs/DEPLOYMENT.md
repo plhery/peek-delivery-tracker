@@ -446,7 +446,8 @@ client to Peek. Without the setting, nothing in the app mentions it. [ARCHITECTU
 - **Self-hosted**: Peek's listings in Claude's and ChatGPT's directories, and its Home
   Assistant integration by default, connect to `directoryServer` in
   [assistant-setups.json](../shared/assistant-setups.json), peektracker.com. Where `<origin>/mcp`
-  is another address, Settings and `/assistants` say the server is self-hosted, link this page,
+  is another address, Settings (the website's, and the iPhone, iPad and Mac apps') and
+  `/assistants` say the server is self-hosted, link this page,
   and show each such setup's `elsewhere` instead: Claude adds the address as a custom connector;
   ChatGPT can't connect, as only a Business, Enterprise or Edu workspace's admins add a custom
   MCP server, on the web; Home Assistant first gets `peek: {url: "<origin>"}` in its

@@ -88,7 +88,14 @@ const TYPED_SLIPS = [
   'WNBAA12345O7890YQ', 'BR1234567890O2A', 'R0123456785AT', 'P0123456785AT', 'RAO23456782IR', 'RAO23456789IR',
   'RAO23456782IRRAO23456782IR',
 ];
-const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS];
+// Synthetic DPD shipment ids, which DPD Germany reads as the parcel number inside: typed, spaced, pasted twice, on a leap
+// day, and the near misses (a day that isn't one, another century, another prefix, a digit more) it leaves as they are.
+const DPD_SHIPMENT_IDS = [
+  'B2C0999999999998020261208', 'b2c 09999999999980 20261208', 'MPS0999999999998020260229', 'EXP0999999999998020280229',
+  'MPS0999999999998019991208', 'ABC0999999999998020261208', 'EXP09999999999980202612081',
+  `B2C0999999999998020261208${' '.repeat(20)}B2C0999999999998020261208`,
+];
+const NUMBER_INPUTS = [...HYPHENATED_INPUTS, ...TYPED_SLIPS, ...DPD_SHIPMENT_IDS];
 // A carrier's name as the scraper looks it up.
 const nameKey = carrierNameKey;
 

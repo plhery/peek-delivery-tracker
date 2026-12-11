@@ -637,6 +637,11 @@ describe('input validation', () => {
       .trackingNumber).toBe('24-61-7035');
     expect(newPackageValues({ trackingNumber: '24-61-7035', label: '', carrier: 'seino', trackingUrl: '', dpdPostcode: '' })
       .trackingNumber).toBe('24617035');
+    // A DPD Germany shipment id pasted by hand is stored as the 14-digit parcel number inside it, as the email path reads it.
+    for (const trackingNumber of ['B2C0999999999998020261208', 'b2c0999999999998020261208', '09999999999980']) {
+      expect(newPackageValues({ trackingNumber, label: '', carrier: 'dpd-de', trackingUrl: '', dpdPostcode: '' })
+        .trackingNumber).toBe('09999999999980');
+    }
     // The add reads a number as detection does: a label's bracketed SSCC is the twenty digits behind the brackets.
     expect(newPackageValues({ trackingNumber: '(00) 3 4043438 1234567890', label: '', carrier: 'unknown', trackingUrl: '', dpdPostcode: '' })
       .trackingNumber).toBe('00340434381234567890');

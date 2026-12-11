@@ -830,7 +830,10 @@ The sheets send the number as typed (`typedNumber`) beside the normalized one: a
 the parcel and the answer keep the normalized number, except a reference whose tracker needs its hyphens, saved under its
 carrier: a Tiui folio, a JRS Express airbill and branch code, an IQ Fulfillment, ZMC Express or Pošta bez hranic reference
 and a NextSLS forwarder's client reference (the scraper's `carrierTrackingNumber`, which the database's
-`private.carrier_tracking_number` and the apps' `CarrierCatalog.carrierTrackingNumber` repeat). When Add names a
+`private.carrier_tracking_number` and the apps' `CarrierCatalog.carrierTrackingNumber` repeat). A DPD Germany shipment
+id typed or pasted in Add, `MPS`, `EXP` or `B2C`, the parcel number and its shipping day, is saved as the fourteen-digit
+parcel number it holds, as email intake reads it: the server and the apps read it with the same function, and the
+database receives the parcel number. When Add names a
 carrier whose tracker reads an id's letter case, which the normalized number loses (7 Hours Express, Trusk), and gives
 no link, the link its page opens is built from the id as typed (the scraper's `capabilityUrlFromTyped`); a carrier
 changed on a saved parcel gets none, as only the normalized number is kept. While checking, they show a general progress indicator; only the server's answer names

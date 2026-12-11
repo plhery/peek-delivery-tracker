@@ -3241,7 +3241,8 @@ extension CarrierCatalogTests {
     }
 
     /// Every carrier of the catalog keeps the hyphens the scraper's `carrierTrackingNumber` keeps, and no other: the
-    /// numbers it gives for hyphenated inputs (CarrierNumbers.json, generated from the installed scraper) replay here.
+    /// numbers it gives for hyphenated inputs, typing slips and DPD shipment ids (CarrierNumbers.json, generated from
+    /// the installed scraper) replay here.
     func testCarrierNumbersMatchTheScraper() throws {
         struct Vectors: Decodable { let normalized: [String: String]; let kept: [String: [String: String]] }
         let numbers = try JSONDecoder().decode(Vectors.self, from: Data(contentsOf: XCTUnwrap(

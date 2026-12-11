@@ -1983,11 +1983,10 @@ class CarrierCatalog private constructor(
          * digits joined by hyphens; a JRS Express reference, an airbill and its branch code; an IQ Fulfillment or ZMC
          * Express reference, letters and digits in parts joined by hyphens; a Pošta bez hranic package number, the
          * client's id, a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker.
-         * Mirrors `carrierTrackingNumber` in the shared engine, and its tests replay the engine's answers
-         * (CarrierNumbers.json). */
+         * A DPD Germany shipment id reads as the fourteen-digit parcel number it holds. Mirrors `carrierTrackingNumber`
+         * in the shared engine, and its tests replay the engine's answers (CarrierNumbers.json). */
         fun carrierTrackingNumber(raw: String, carrier: CarrierId): String {
-            if (raw.length > 64) return normalize(raw)
-            val kept = when (carrier.rawValue) {
+            val kept = if (raw.length > 64) null else when (carrier.rawValue) {
                 "tiui" -> tiuiFolio(raw)
                 "jrs-express" -> jrsReference(raw)
                 "iqfulfillment" -> partedReference(raw, dashes = false)
@@ -1996,7 +1995,16 @@ class CarrierCatalog private constructor(
                 in nextSlsCarriers -> nextSlsReference(raw)
                 else -> null
             }
-            return kept ?: normalize(raw)
+            val number = kept ?: normalize(raw)
+            return if (carrier.rawValue == "dpd-de") dpdShipmentParcel(number) ?: number else number
+        }
+
+        /** The parcel number in a DPD shipment id: `MPS`, `EXP` or `B2C`, the parcel's fourteen digits and its
+         * shipping day as `yyyyMMdd`, as DPD's shipment service returns it. The scraper's `dpdShipmentParcel`. */
+        private fun dpdShipmentParcel(number: String): String? {
+            if (!matches(number, "^(?:MPS|EXP|B2C)[0-9]{14}20[0-9]{6}$")) return null
+            val day = isCalendarDay(number.substring(17, 21).toInt(), number.substring(21, 23).toInt(), number.substring(23, 25).toInt())
+            return if (day) number.substring(3, 17) else null
         }
 
         /** JavaScript's `raw.replace(/\s/g, '')`. */

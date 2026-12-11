@@ -2342,21 +2342,36 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// trackers need their hyphens, since the digits alone do not give them back: a Tiui folio, three groups of digits
     /// joined by hyphens; a JRS Express reference, an airbill and its branch code; an IQ Fulfillment or ZMC Express
     /// reference, letters and digits in parts joined by hyphens; a Pošta bez hranic package number, the client's id,
-    /// a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker. Mirrors
-    /// `carrierTrackingNumber` in the shared engine, and its tests replay the engine's answers (CarrierNumbers.json).
+    /// a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker. A DPD Germany
+    /// shipment id reads as the fourteen-digit parcel number it holds. Mirrors `carrierTrackingNumber` in the shared
+    /// engine, and its tests replay the engine's answers (CarrierNumbers.json).
     static func carrierTrackingNumber(_ raw: String, carrier: CarrierID) -> String {
-        guard raw.utf16.count <= 64 else { return normalize(raw) }
-        let kept: String?
+        let number = keptReference(raw, carrier: carrier) ?? normalize(raw)
+        return carrier.rawValue == "dpd-de" ? dpdShipmentParcel(number) ?? number : number
+    }
+
+    /// The reference a carrier's tracker needs with its hyphens, if the number is one.
+    private static func keptReference(_ raw: String, carrier: CarrierID) -> String? {
+        guard raw.utf16.count <= 64 else { return nil }
         switch carrier.rawValue {
-        case "tiui": kept = tiuiFolio(raw)
-        case "jrs-express": kept = jrsReference(raw)
-        case "iqfulfillment": kept = partedReference(raw, dashes: false)
-        case "zmc-express": kept = partedReference(raw, dashes: true)
-        case "posta-bez-hranic": kept = postaBezHranicReference(raw)
-        case let id where nextSlsCarriers.contains(id): kept = nextSlsReference(raw)
-        default: kept = nil
+        case "tiui": return tiuiFolio(raw)
+        case "jrs-express": return jrsReference(raw)
+        case "iqfulfillment": return partedReference(raw, dashes: false)
+        case "zmc-express": return partedReference(raw, dashes: true)
+        case "posta-bez-hranic": return postaBezHranicReference(raw)
+        case let id where nextSlsCarriers.contains(id): return nextSlsReference(raw)
+        default: return nil
         }
-        return kept ?? normalize(raw)
+    }
+
+    /// The parcel number in a DPD shipment id: `MPS`, `EXP` or `B2C`, the parcel's fourteen digits and its shipping
+    /// day as `yyyyMMdd`, as DPD's shipment service returns it. The scraper's `dpdShipmentParcel`.
+    private static func dpdShipmentParcel(_ number: String) -> String? {
+        guard matches(number, pattern: "^(?:MPS|EXP|B2C)[0-9]{14}20[0-9]{6}$") else { return nil }
+        let characters = Array(number)
+        func value(_ range: Range<Int>) -> Int { Int(String(characters[range])) ?? 0 }
+        return isCalendarDay(year: value(17..<21), month: value(21..<23), day: value(23..<25))
+            ? String(characters[3..<17]) : nil
     }
 
     /// JavaScript's `raw.replace(/\s/g, '')`.

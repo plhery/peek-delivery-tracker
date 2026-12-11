@@ -3092,7 +3092,8 @@ class CarrierCatalogTests {
     }
 
     /** Every carrier of the catalog keeps the hyphens the scraper's `carrierTrackingNumber` keeps, and no other: the
-     * numbers it gives for hyphenated inputs (CarrierNumbers.json, generated from the installed scraper) replay here. */
+     * numbers it gives for hyphenated inputs, typing slips and DPD shipment ids (CarrierNumbers.json, generated from
+     * the installed scraper) replay here. */
     @Test
     fun carrierNumbersMatchTheScraper() {
         val file = Json.parseToJsonElement(SharedResources.text("CarrierNumbers.json")).jsonObject

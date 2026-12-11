@@ -9,6 +9,8 @@ import { trackAction } from '../../lib/analytics';
 import {
   asksOnReturn,
   feedbackReasons,
+  heldBack,
+  sameUpdate,
   type FeedbackNotes,
   type FeedbackPage,
   type MissingStep,
@@ -25,16 +27,17 @@ import { Toast } from './Toast';
  * the page asks once more on the way back from the carrier's own site. For a
  * parcel no carrier was found for, a row asks whether the carrier's site
  * shows it. Both stand on every visit, for what the reader tells only later,
- * except Pip's once its reader said he got it right: until the next scan only
- * a way to report a problem stays. An answer is given in place; a sheet takes
+ * except Pip's once its reader answered him: he waits for the parcel's next
+ * update, and the reader opens him again from the page's menu, or from a
+ * link in his place on a page without one. An answer is given in place; a sheet takes
  * the words. A reader who hasn't received the parcel is given the next step:
  * who to ask, in the words that fit what the page says.
  */
 export interface FeedbackSubject {
   /** A carrier answers for the parcel, or none was found. Null asks nothing. */
   kind: 'found' | 'unknown' | null;
-  /** What the page ends on (`scanIdentity`). */
-  scan: string;
+  /** What the page shows of the parcel (`updateIdentity`): an answer holds the question back until it changes. */
+  update: string;
   /** The carrier's name, for the line that says what an answer carries. */
   carrier: string;
   /** The carrier has scanned the parcel; until then the reasons leave out a wrong time or place. */
@@ -51,10 +54,10 @@ export interface FeedbackSubject {
 }
 
 /**
- * `quiet`: its reader said this scan is right, and only a way to report a problem stands. `missing`: its reader hasn't
- * received the parcel and is shown the next step, until a note follows (`missing-noted`).
+ * `held`: its reader answered about what the page shows, and the question waits for the next update (`heldBack`).
+ * `missing`: its reader hasn't received the parcel and is shown the next step, until a note follows (`missing-noted`).
  */
-type Moment = 'ask' | 'quiet' | 'reasons' | 'sent' | 'noted' | 'missing' | 'missing-noted' | 'right' | 'early' | 'named';
+type Moment = 'ask' | 'held' | 'reasons' | 'sent' | 'noted' | 'missing' | 'missing-noted' | 'right' | 'early' | 'named';
 type Open =
   | { sheet: 'wrong'; id: string; reasons: readonly ApiParcelFeedbackReason[]; asked: 'page' | 'back' }
   | { sheet: 'missing'; id: string; page: FeedbackPage }
@@ -97,6 +100,8 @@ export interface ParcelFeedbackState {
   /** The next step for a reader who hasn't received the parcel, when that is offered. */
   missing?: MissingStep;
   moment: Moment;
+  /** The question is held back by an answer; `reopen` brings it back. */
+  held: boolean;
   open: Open | null;
   word: Word | null;
   /** Where the standing question stands on the page: what a sheet hands the focus back to. */
@@ -105,6 +110,8 @@ export interface ParcelFeedbackState {
   visited(site: string): void;
   right(asked: 'page' | 'back'): void;
   notQuite(): void;
+  /** The reader opens the held-back question by choice, at what is off. */
+  reopen(): void;
   pick(reason: ApiParcelFeedbackReason): void;
   /** The reader hasn't received the parcel. */
   notReceived(): void;
@@ -117,17 +124,19 @@ export interface ParcelFeedbackState {
   close(): void;
 }
 
-export function useParcelFeedback({ kind: subject, scan, carrier, scanned = true, estimated = false, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
+export function useParcelFeedback({ kind: subject, update, carrier, scanned = true, estimated = false, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
   const { locale } = useI18n();
   // A site that doesn't keep answers (`PARCEL_FEEDBACK`) asks nothing: no question, no question on the way back.
   const kind = useSite().parcelFeedback ? subject : null;
-  // Said right about the scan the page ends on: the question keeps quiet until the next one.
-  const quiet = useMemo(() => kind === 'found' && notes.read().right === scan, [kind, notes, scan]);
-  const start: Moment = quiet ? 'quiet' : 'ask';
-  const [flow, setFlow] = useState<{ notes: FeedbackNotes; scan: string; kind: FeedbackSubject['kind']; moment: Moment }>({ notes, kind, scan, moment: start });
-  // Another parcel, or a carrier found while the page was open, starts over; a new scan brings the question back.
-  const moment = flow.notes === notes && flow.kind === kind && flow.scan === scan && !(flow.moment === 'quiet' && !quiet) ? flow.moment : start;
-  const go = (next: Moment) => setFlow({ notes, kind, scan, moment: next });
+  // Answered about what the page shows: the question waits for the parcel's next update.
+  const held = useMemo(() => kind === 'found' && heldBack(notes.read(), update), [kind, notes, update]);
+  const start: Moment = held ? 'held' : 'ask';
+  const [flow, setFlow] = useState<{ notes: FeedbackNotes; update: string; kind: FeedbackSubject['kind']; moment: Moment }>({ notes, kind, update, moment: start });
+  // Another parcel, or a carrier found while the page was open, starts over; a new update brings the question back.
+  const moment = flow.notes === notes && flow.kind === kind && sameUpdate(flow.update, update) && !(flow.moment === 'held' && !held) ? flow.moment : start;
+  const go = (next: Moment) => setFlow({ notes, kind, update, moment: next });
+  // Counted as the page opens on it, once for each update.
+  useEffect(() => { if (start === 'held') trackAction('parcel-feedback-held'); }, [start, notes, update]);
   const [open, setOpen] = useState<Open | null>(null);
   const [word, setWord] = useState<Word | null>(null);
   // The answer given in place, for the note that may follow it.
@@ -137,14 +146,13 @@ export function useParcelFeedback({ kind: subject, scan, carrier, scanned = true
   // hands the focus back to, and the page would jump to its first control instead.
   const after = useRef<Moment | null>(null);
 
-  const remember = (answeredFor: string, right: boolean) =>
-    notes.write({ ...notes.read(), at: new Date().toISOString(), scan: answeredFor, right: right ? answeredFor : undefined });
+  const remember = () => notes.write({ ...notes.read(), at: new Date().toISOString(), scan: update });
 
   async function deliver(feedback: ParcelFeedback, first = true): Promise<boolean> {
     try {
       await send({ ...feedback, app: 'web', locale });
       if (first) trackAction(ACTIONS[feedback.answer], 'success');
-      remember(scan, feedback.answer === 'right');
+      remember();
       return true;
     } catch {
       if (first) trackAction(ACTIONS[feedback.answer], 'error');
@@ -171,13 +179,13 @@ export function useParcelFeedback({ kind: subject, scan, carrier, scanned = true
       }
       if (visit.left === null) return;
       away.current = null;
-      if (!askable || Date.now() - visit.left < AWAY_MS || !asksOnReturn(notes.read(), scan)) return;
-      notes.write({ ...notes.read(), back: scan });
+      if (!askable || Date.now() - visit.left < AWAY_MS || !asksOnReturn(notes.read(), update)) return;
+      notes.write({ ...notes.read(), back: update });
       setWord({ say: 'back', site: visit.site });
     };
     document.addEventListener('visibilitychange', seen);
     return () => document.removeEventListener('visibilitychange', seen);
-  }, [askable, notes, scan]);
+  }, [askable, notes, update]);
 
   return {
     kind,
@@ -185,6 +193,7 @@ export function useParcelFeedback({ kind: subject, scan, carrier, scanned = true
     reasons: feedbackReasons(scanned, estimated),
     missing,
     moment,
+    held: moment === 'held',
     open,
     word,
     place,
@@ -201,6 +210,10 @@ export function useParcelFeedback({ kind: subject, scan, carrier, scanned = true
       });
     },
     notQuite: () => go('reasons'),
+    reopen() {
+      trackAction('parcel-feedback-reopen');
+      go('reasons');
+    },
     pick(reason) {
       const id = crypto.randomUUID();
       given.current = { sheet: 'wrong', id, reasons: [reason], asked: 'page' };
@@ -313,7 +326,7 @@ const HAPPY: readonly Moment[] = ['right', 'sent', 'noted'];
  * The first time the question is in view, Pip hops up and what he says opens from beside him; the row rises.
  * Until then it waits out of sight, so nothing is seen to vanish and come back.
  */
-function useArrival(stand: RefObject<HTMLDivElement | null>, kind: ParcelFeedbackState['kind'], quiet: boolean) {
+function useArrival(stand: RefObject<HTMLDivElement | null>, kind: ParcelFeedbackState['kind'], held: boolean) {
   useLayoutEffect(() => {
     const element = stand.current;
     if (!element?.animate || still()) return;
@@ -348,17 +361,20 @@ function useArrival(stand: RefObject<HTMLDivElement | null>, kind: ParcelFeedbac
       watch.disconnect();
       for (const move of moves) move.cancel();
     };
-  }, [stand, kind, quiet]);
+  }, [stand, kind, held]);
 }
 
-/** The standing question, where the history ends: Pip's for a parcel a carrier answers for, a row for one none was found for. */
-export function FeedbackQuestion({ feedback }: { feedback: ParcelFeedbackState }) {
+/**
+ * The standing question, where the history ends: Pip's for a parcel a carrier answers for, a row for one none was found
+ * for. Held back by an answer, it leaves nothing on a page whose menu opens it again (`menu`), and a link to report a
+ * problem on one without.
+ */
+export function FeedbackQuestion({ feedback, menu = false }: { feedback: ParcelFeedbackState; menu?: boolean }) {
   const { t } = useI18n();
-  const { kind, moment, place } = feedback;
-  const quiet = moment === 'quiet';
+  const { kind, moment, place, held } = feedback;
   const stand = useRef<HTMLDivElement>(null);
   // Pip comes when he is asked for, as he does when the page opens on him.
-  useArrival(stand, kind, quiet);
+  useArrival(stand, kind, held);
   // What is said after an answer comes in; what the page opened on was simply there.
   const [opened, setOpened] = useState<Moment | null>(moment);
   if (opened !== null && moment !== opened) setOpened(null);
@@ -372,7 +388,7 @@ export function FeedbackQuestion({ feedback }: { feedback: ParcelFeedbackState }
     const watch = new ResizeObserver(() => { height.current = element.offsetHeight; });
     watch.observe(element);
     return () => watch.disconnect();
-  }, [place, kind, quiet]);
+  }, [place, kind, held]);
 
   // An answer replaces the buttons it was given with: the bubble or the row grows or shrinks to it from where it
   // stood, the focus stays where the reader was, and what follows is in view. The focus and the scroll wait for a
@@ -380,7 +396,7 @@ export function FeedbackQuestion({ feedback }: { feedback: ParcelFeedbackState }
   const answered = useRef(moment);
   useLayoutEffect(() => {
     const element = place.current;
-    if (answered.current === moment || answered.current === 'quiet' || !element) return;
+    if (answered.current === moment || answered.current === 'held' || !element) return;
     const [from, to] = [height.current, element.offsetHeight];
     if (from && from !== to && element.animate && !still()) element.animate({ height: [`${from}px`, `${to}px`] }, { duration: 420, easing: SETTLE });
   }, [moment, place]);
@@ -407,10 +423,10 @@ export function FeedbackQuestion({ feedback }: { feedback: ParcelFeedbackState }
       </div>
     </div>;
   }
-  if (quiet) {
-    return <div ref={stand} className="peekfb">
+  if (held) {
+    return menu ? null : <div ref={stand} className="peekfb">
       <div ref={place} className="peekfb-quiet" tabIndex={-1}>
-        <button type="button" className="peekfb-report" onClick={feedback.notQuite}>{t('feedback.report')}</button>
+        <button type="button" className="peekfb-report" onClick={feedback.reopen}>{t('feedback.report')}</button>
       </div>
     </div>;
   }

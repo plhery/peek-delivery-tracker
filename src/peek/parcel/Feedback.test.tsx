@@ -20,21 +20,23 @@ function memoryNotes(initial: FeedbackMemory = {}): FeedbackNotes & { memory: Fe
   return notes;
 }
 
-function Page(subject: FeedbackSubject) {
+/** A parcel's page; `menu`, one with a menu that opens the question again once an answer holds it back. */
+function Page({ menu, ...subject }: FeedbackSubject & { menu?: boolean }) {
   const feedback = useParcelFeedback(subject);
   return <>
     <button type="button" onClick={() => feedback.visited('UPS')}>Open the UPS website</button>
-    <FeedbackQuestion feedback={feedback} />
+    {menu && feedback.held && <button type="button" onClick={feedback.reopen}>Menu: Report a problem</button>}
+    <FeedbackQuestion feedback={feedback} menu={menu} />
     <FeedbackOverlays feedback={feedback} />
   </>;
 }
 
-/** The page on Peek's own site, which asks; `onPeek` false, on a site that keeps no answers. */
-function open(values: Partial<FeedbackSubject> = {}, onPeek = true) {
+/** The page on Peek's own site, which asks; `onPeek` false, on a site that keeps no answers; `menu`, a page with a menu. */
+function open({ menu, ...values }: Partial<FeedbackSubject> & { menu?: boolean } = {}, onPeek = true) {
   const send = vi.fn<(feedback: ApiParcelFeedbackRequest) => Promise<void>>(async () => undefined);
   const notes = memoryNotes();
-  const subject: FeedbackSubject = { kind: 'found', scan: SCAN, carrier: 'UPS', notes, send, ...values };
-  const view = (onPeek ? renderOnPeek : render)(<Page {...subject} />);
+  const subject: FeedbackSubject = { kind: 'found', update: SCAN, carrier: 'UPS', notes, send, ...values };
+  const view = (onPeek ? renderOnPeek : render)(<Page {...subject} menu={menu} />);
   return { send: vi.mocked(subject.send), notes: subject.notes as ReturnType<typeof memoryNotes>, subject, ...view };
 }
 
@@ -73,7 +75,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     // The answer replaced the buttons: the focus stays on the question.
     expect(bubble()).toHaveFocus();
     expect(send).toHaveBeenCalledExactlyOnceWith({ id: expect.stringMatching(UUID), answer: 'right', asked: 'page', app: 'web', locale: 'en' });
-    await waitFor(() => expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN, right: SCAN }));
+    await waitFor(() => expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN }));
     expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-right', 'success');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -125,7 +127,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const id = send.mock.calls[0][0].id;
     await waitFor(() => expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-not-received', 'success'));
     // Not a yes: the question stands on the next visit.
-    expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN, right: undefined });
+    expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN });
 
     await user.click(within(bubble()).getByRole('button', { name: 'Add details' }));
     const sheet = screen.getByRole('dialog', { name: 'Add details' });
@@ -145,7 +147,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const user = userEvent.setup();
     const missing: FeedbackSubject['missing'] = { page: 'delivered', carrier: 'Colis Privé',
       claimants: [{ id: 'no-such-carrier', name: 'Nobody' }, { id: 'colis-prive', name: 'Colis Privé' }] };
-    const subject: FeedbackSubject = { kind: 'found', scan: SCAN, carrier: 'Colis Privé', notes: memoryNotes(), send: vi.fn(async () => undefined), missing };
+    const subject: FeedbackSubject = { kind: 'found', update: SCAN, carrier: 'Colis Privé', notes: memoryNotes(), send: vi.fn(async () => undefined), missing };
     const served = renderOnPeek(<GuidePagesProvider on><Page {...subject} /></GuidePagesProvider>);
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
@@ -159,7 +161,8 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     served.unmount();
     mocks.track.mockClear();
 
-    renderOnPeek(<GuidePagesProvider on={false}><Page {...subject} /></GuidePagesProvider>);
+    // Another browser: this one's answer holds its question back.
+    renderOnPeek(<GuidePagesProvider on={false}><Page {...subject} notes={memoryNotes()} /></GuidePagesProvider>);
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'I haven’t received it' }));
     await act(async () => { await import('../../generated/carrierClaims'); });
@@ -273,17 +276,28 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     expect(within(sheet).getByText('1 character left')).toBeVisible();
   });
 
-  it('stands on every visit after something was said to be off, for a reader who has more to say', () => {
-    open({ notes: memoryNotes({ at: hoursAgo(1), scan: SCAN }) });
-    expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
+  it('waits for the next update once answered, and opens again at what is off from the page’s menu', async () => {
+    const user = userEvent.setup();
+    const { send } = open({ menu: true, notes: memoryNotes({ at: hoursAgo(1), scan: SCAN }) });
+    expect(document.querySelector('.peekfb')).toBeNull();
+    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-held');
+    await user.click(screen.getByRole('button', { name: 'Menu: Report a problem' }));
+    expect(mocks.track).toHaveBeenLastCalledWith('parcel-feedback-reopen');
+    expect(within(bubble()).getByText('What’s off?')).toBeVisible();
+    expect(bubble()).toHaveFocus();
+    expect(screen.queryByRole('button', { name: 'Menu: Report a problem' })).toBeNull();
+    await user.click(within(bubble()).getByRole('button', { name: 'Wrong status' }));
+    expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ answer: 'wrong', reasons: ['status'], asked: 'page' }));
   });
 
-  it('keeps quiet on a later visit about a scan said to be right, with a way to report a problem', async () => {
+  it('keeps a way to report a problem in its place on a page without a menu', async () => {
     const user = userEvent.setup();
-    const { send } = open({ notes: memoryNotes({ at: hoursAgo(30), scan: SCAN, right: SCAN }) });
+    const { send } = open({ notes: memoryNotes({ at: hoursAgo(30), scan: SCAN }) });
     expect(bubble()).toBeNull();
     expect(screen.queryByText('Did I get this one right?')).toBeNull();
+    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-held');
     await user.click(screen.getByRole('button', { name: 'Report a problem' }));
+    expect(mocks.track).toHaveBeenLastCalledWith('parcel-feedback-reopen');
     expect(within(bubble()).getByText('What’s off?')).toBeVisible();
     expect(bubble()).toHaveFocus();
     expect(screen.queryByRole('button', { name: 'Report a problem' })).toBeNull();
@@ -295,28 +309,34 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const { subject, rerender } = open();
     await userEvent.setup().click(within(bubble()).getByRole('button', { name: 'Yes' }));
     expect(within(bubble()).getByRole('status')).toHaveTextContent('Good to know, thanks!');
-    rerender(<Page {...subject} scan="new-scan" />);
+    rerender(<Page {...subject} update="new-scan" />);
     expect(within(bubble()).getByRole('button', { name: 'Yes' })).toBeVisible();
   });
 
   it('asks again once there is a new scan, on a later visit or while the page is open', () => {
-    const later = open({ scan: '4:2026-10-09T09:00:00.000Z', notes: memoryNotes({ at: hoursAgo(30), scan: SCAN, right: SCAN }) });
+    const later = open({ update: '4:2026-10-09T09:00:00.000Z', notes: memoryNotes({ at: hoursAgo(30), scan: SCAN }) });
     expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
     later.unmount();
-    const { subject, rerender } = open({ notes: memoryNotes({ at: hoursAgo(30), scan: SCAN, right: SCAN }) });
+    const { subject, rerender } = open({ notes: memoryNotes({ at: hoursAgo(30), scan: SCAN }) });
     expect(screen.getByRole('button', { name: 'Report a problem' })).toBeVisible();
-    rerender(<Page {...subject} scan="4:2026-10-09T09:00:00.000Z" />);
+    rerender(<Page {...subject} update="4:2026-10-09T09:00:00.000Z" />);
     expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
   });
 
-  it('forgets a yes once something is said to be off, so the next visit asks again', async () => {
+  it('holds back after any answer, a no as a yes, until the next update', async () => {
     const user = userEvent.setup();
-    const first = open({ notes: memoryNotes({ at: hoursAgo(30), scan: SCAN, right: SCAN }) });
-    await user.click(screen.getByRole('button', { name: 'Report a problem' }));
+    const first = open();
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'Missing steps' }));
     await waitFor(() => expect(first.notes.memory).toEqual({ at: expect.any(String), scan: SCAN }));
+    // The thanks stay for as long as the page is open.
+    expect(within(bubble()).getByRole('status')).toHaveTextContent('Thanks');
     first.unmount();
-    open({ notes: first.notes });
+    const again = open({ notes: first.notes });
+    expect(bubble()).toBeNull();
+    expect(screen.getByRole('button', { name: 'Report a problem' })).toBeVisible();
+    again.unmount();
+    open({ notes: first.notes, update: '4:2026-10-09T09:00:00.000Z' });
     expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
   });
 
@@ -372,7 +392,7 @@ describe('the question on the way back from the carrier’s site', () => {
     expect(screen.getByText('Thanks, good to know.')).toBeVisible();
     expect(within(bubble()).getByRole('status')).toHaveTextContent('Good to know, thanks!');
     expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ answer: 'right', asked: 'back' }));
-    await waitFor(() => expect(notes.memory).toEqual({ back: SCAN, at: expect.any(String), scan: SCAN, right: SCAN }));
+    await waitFor(() => expect(notes.memory).toEqual({ back: SCAN, at: expect.any(String), scan: SCAN }));
     // Another visit to the carrier asks nothing more.
     await leaveAndReturn(user);
     expect(screen.queryByText('Does UPS say the same?')).toBeNull();
@@ -455,7 +475,7 @@ describe('the question on the way back from the carrier’s site', () => {
 describe('the question about a parcel no carrier was found for', () => {
   it('asks in a row whether the carrier’s site shows it, and takes who carries it in a sheet', async () => {
     const user = userEvent.setup();
-    const { send, notes } = open({ kind: 'unknown', scan: 'none', carrier: 'Unknown carrier' });
+    const { send, notes } = open({ kind: 'unknown', update: 'none', carrier: 'Unknown carrier' });
     expect(bubble()).toBeNull();
     expect(within(row()).getByText('Does the carrier’s own site show it?')).toBeVisible();
     await user.click(within(row()).getByRole('button', { name: 'Yes' }));
@@ -478,7 +498,7 @@ describe('the question about a parcel no carrier was found for', () => {
   it('sends a page alone, and keeps the sheet open when it could not be sent', async () => {
     const user = userEvent.setup();
     const send = vi.fn<(feedback: ApiParcelFeedbackRequest) => Promise<void>>().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
-    open({ kind: 'unknown', scan: 'none', send });
+    open({ kind: 'unknown', update: 'none', send });
     await user.click(within(row()).getByRole('button', { name: 'Yes' }));
     const sheet = screen.getByRole('dialog', { name: 'Who’s carrying it?' });
     await user.type(within(sheet).getByLabelText('Its tracking page, if you have the link'), 'https://zephyr.example.test/t/1');
@@ -493,7 +513,7 @@ describe('the question about a parcel no carrier was found for', () => {
 
   it('takes “not yet” without sending or keeping anything, and asks again on the next visit', async () => {
     const user = userEvent.setup();
-    const { send, notes, unmount } = open({ kind: 'unknown', scan: 'none' });
+    const { send, notes, unmount } = open({ kind: 'unknown', update: 'none' });
     await user.click(within(row()).getByRole('button', { name: 'Not yet' }));
     expect(within(row()).getByRole('status')).toHaveTextContent('Then it’s early days. Peek keeps asking.');
     expect(row()).toHaveFocus();
@@ -501,7 +521,7 @@ describe('the question about a parcel no carrier was found for', () => {
     expect(mocks.track).not.toHaveBeenCalled();
     expect(notes.memory).toEqual({});
     unmount();
-    open({ kind: 'unknown', scan: 'none', notes });
+    open({ kind: 'unknown', update: 'none', notes });
     expect(within(row()).getByText('Does the carrier’s own site show it?')).toBeVisible();
   });
 });

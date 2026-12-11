@@ -60,14 +60,14 @@ describe('the question on a parcel’s page', () => {
     expect(fresh.compareDocumentPosition(bubble()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await user.click(within(bubble()!).getByRole('button', { name: 'Yes' }));
     expect(mocks.feedback).toHaveBeenCalledExactlyOnceWith(LINK_ID, expect.objectContaining({ answer: 'right', asked: 'page', app: 'web', locale: 'en' }), OWNER_KEY);
-    await waitFor(() => expect(linkNote(LINK_ID).feedback).toMatchObject({ scan: `3:${journey[2].occurredAt}`, right: `3:${journey[2].occurredAt}` }));
+    await waitFor(() => expect(linkNote(LINK_ID).feedback?.scan?.startsWith(`3:${journey[2].occurredAt}|`)).toBe(true));
   });
 
-  it('keeps quiet about the same history on the next visit after a yes, and asks again after a new scan', async () => {
+  it('keeps quiet about the same history on the next visit after an answer, with a way to report a problem, and asks again after a new scan', async () => {
     const user = userEvent.setup();
     const first = await open(view());
     await user.click(within(bubble()!).getByRole('button', { name: 'Yes' }));
-    await waitFor(() => expect(linkNote(LINK_ID).feedback).toMatchObject({ right: `3:${journey[2].occurredAt}` }));
+    await waitFor(() => expect(linkNote(LINK_ID).feedback?.at).toBeDefined());
     first.unmount();
     const again = await open(view());
     expect(bubble()).toBeNull();

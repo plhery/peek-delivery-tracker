@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 describe('the question in the detail of an account’s parcel', () => {
-  it('is Pip’s below the page, sends the answer as the account, and stands again on the next visit', async () => {
+  it('is Pip’s below the page, sends the answer as the account, and waits for the next update, opened again from the menu', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetch);
     const user = userEvent.setup();
@@ -43,12 +43,16 @@ describe('the question in the detail of an account’s parcel', () => {
     expect(new Headers(init!.headers).get('Authorization')).toBe('Bearer token');
     expect(JSON.parse(String(init!.body))).toEqual({ id: expect.any(String), answer: 'wrong', reasons: ['time_place'], asked: 'page', app: 'web', locale: 'en' });
     await waitFor(() => expect(JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY)!)).toEqual({
-      'package-1': { at: expect.any(String), scan: '2:2026-10-01T10:00:00.000Z' },
+      'package-1': { at: expect.any(String), scan: '2:2026-10-01T10:00:00.000Z|in_transit|' },
     }));
     first.unmount();
-    // Something may happen that its reader tells only later.
+    // Answered about what the page shows: nothing stands below it, and the menu opens the question again.
     open();
-    expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible();
+    expect(document.querySelector('.peekfb')).toBeNull();
+    await user.click(screen.getByLabelText('Parcel actions'));
+    await user.click(screen.getByRole('button', { name: 'Report a problem' }));
+    expect(within(bubble()!).getByText('What’s off?')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Report a problem' })).toBeNull();
   });
 
   it('asks who carries a parcel no carrier was found for', async () => {

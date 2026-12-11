@@ -9,6 +9,7 @@ import {
   type CarrierInfo,
 } from '../../lib/carriers';
 import type { Locale } from '../../lib/locale';
+import { expectedDeliveryDay } from '../../lib/parcelPriority';
 import { currentEvent } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
 import type { FeedbackMemory } from './feedbackMemory';
@@ -16,10 +17,9 @@ import type { FeedbackMemory } from './feedbackMemory';
 /**
  * What a reader says of a parcel: that what is shown is right, what is off,
  * that it hasn't come, or who carries a parcel no carrier was found for. The question stands on
- * the page whenever there is something to judge, until its reader says it is
- * right: then only a way to report a problem stays, until the next scan. The
- * one asked on the way back from the carrier's site keeps quiet about what was
- * answered.
+ * the page whenever there is something to judge, until its reader answers it: then it waits
+ * for the parcel's next update (`sameUpdate`), and the reader opens it again only by choice.
+ * The one asked on the way back from the carrier's site keeps quiet about what was answered.
  */
 
 /** An answer as the page words it; sending adds the app and the language. */
@@ -87,12 +87,40 @@ export function scanIdentity(parcel: Pick<ParcelWithEvents, 'events' | 'returnHe
 }
 
 /**
- * Whether the question is asked on the way back from the carrier's site: once per scan, not about a scan already
+ * What the parcel's page tells its reader, for the question to know when something is new: the scan it ends on, that
+ * scan's stage, and the day its carrier expects it (`scan|stage|day`). Peek AI's estimate is left out, as it moves
+ * with the clock rather than with the carrier.
+ */
+export function updateIdentity(parcel: Pick<ParcelWithEvents, 'events' | 'returnHeld' | 'expectedDelivery'>): string {
+  const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage ?? '';
+  return [scanIdentity(parcel), stage, expectedDeliveryDay(parcel.expectedDelivery) ?? ''].join('|');
+}
+
+/**
+ * Whether the page still shows the update remembered: the same scan and stage, and no other day named. A day the
+ * carrier stops naming, as a check drops a passed one, is no update; one remembered as a scan alone, from before
+ * stages and days were remembered, is matched on its scan.
+ */
+export function sameUpdate(remembered: string | undefined, update: string): boolean {
+  if (remembered === undefined) return false;
+  const [scan, stage, day] = update.split('|');
+  if (!remembered.includes('|')) return remembered === scan;
+  const [wasScan, wasStage, wasDay] = remembered.split('|');
+  return wasScan === scan && wasStage === stage && (!day || day === wasDay);
+}
+
+/** Its reader answered about the update the page shows: the question waits for the next one. */
+export function heldBack(memory: FeedbackMemory, update: string): boolean {
+  return !!memory.at && sameUpdate(memory.scan, update);
+}
+
+/**
+ * Whether the question is asked on the way back from the carrier's site: once per update, not about one already
  * answered for, and not within a day of an answer.
  */
-export function asksOnReturn(memory: FeedbackMemory, scan: string, now = Date.now()): boolean {
-  if (memory.back === scan) return false;
-  return !memory.at || (memory.scan !== scan && !(now - Date.parse(memory.at) < QUIET_MS));
+export function asksOnReturn(memory: FeedbackMemory, update: string, now = Date.now()): boolean {
+  if (sameUpdate(memory.back, update)) return false;
+  return !memory.at || (!sameUpdate(memory.scan, update) && !(now - Date.parse(memory.at) < QUIET_MS));
 }
 
 export { feedbackMemory, type FeedbackMemory, type FeedbackNotes } from './feedbackMemory';

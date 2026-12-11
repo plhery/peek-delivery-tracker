@@ -3,11 +3,9 @@
 export interface FeedbackMemory {
   /** When the reader last answered. */
   at?: string;
-  /** The scan the page ended on then. */
+  /** What the page showed then (`updateIdentity`). */
   scan?: string;
-  /** The scan its reader last said was right; any other answer since forgets it. */
-  right?: string;
-  /** The scan the question was asked about on the way back from the carrier's site. */
+  /** What the page showed when the question was asked on the way back from the carrier's site. */
   back?: string;
 }
 
@@ -17,6 +15,9 @@ export interface FeedbackNotes {
   write(memory: FeedbackMemory): void;
 }
 
+/** Longer than any update the page names. */
+const UPDATE_LIMIT = 120;
+
 function text(value: unknown, limit: number): string | undefined {
   return typeof value === 'string' && value.length <= limit ? value : undefined;
 }
@@ -24,11 +25,11 @@ function text(value: unknown, limit: number): string | undefined {
 /** A stored memory, read back: anything else is no memory. */
 export function feedbackMemory(value: unknown): FeedbackMemory | null {
   if (!value || typeof value !== 'object') return null;
-  const { at, scan, right, back } = value as Record<string, unknown>;
+  const { at, scan, back } = value as Record<string, unknown>;
   const answered = text(at, 40);
   const kept: FeedbackMemory = {
-    ...(answered && Number.isFinite(Date.parse(answered)) ? { at: answered, scan: text(scan, 80) ?? '', ...(text(right, 80) ? { right: text(right, 80) } : {}) } : {}),
-    ...(text(back, 80) ? { back: text(back, 80) } : {}),
+    ...(answered && Number.isFinite(Date.parse(answered)) ? { at: answered, scan: text(scan, UPDATE_LIMIT) ?? '' } : {}),
+    ...(text(back, UPDATE_LIMIT) ? { back: text(back, UPDATE_LIMIT) } : {}),
   };
   return kept.at || kept.back ? kept : null;
 }

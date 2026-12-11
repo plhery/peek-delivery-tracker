@@ -89,7 +89,7 @@ import { createAccountFeedback, createAccountShare, demoAccountShare } from '../
 import { nonTrackingNote, nonTrackingShape } from '../peek/lookup/reading';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from '../peek/parcel/Feedback';
 import { carrierHelp, NoteCard, quietNote } from '../peek/parcel/Details';
-import { missingStep, scanIdentity } from '../peek/parcel/feedbackModel';
+import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
 import { AccountShareSheet } from '../peek/parcel/ShareSheet';
@@ -356,7 +356,7 @@ export function ParcelDetail({
   const feedback = useParcelFeedback({
     kind: !sendFeedback || parcel.archivedAt || !parcel.lastSyncedAt || sweeping ? null
       : parcel.carrier === 'unknown' && !moving ? 'unknown' : automaticTracking || moving ? 'found' : null,
-    scan: scanIdentity(parcel),
+    update: updateIdentity(parcel),
     scanned: moving,
     estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
     missing: missingStep(parcel, current?.stage, displayedCarrier, locale),
@@ -633,6 +633,11 @@ export function ParcelDetail({
               if (actionsMenu.current) actionsMenu.current.open = false;
               trackAction('parcel-carrier-help');
             }}>{t('detail.contactCarrier', { carrier: help.name })}</a>}
+            {/* The question its reader answered waits for the next update: here it can be opened again. */}
+            {feedback.held && <button type="button" onClick={() => {
+              if (actionsMenu.current) actionsMenu.current.open = false;
+              feedback.reopen();
+            }}>{t('feedback.report')}</button>}
             {!parcel.archivedAt && (
               <button
                 type="button"
@@ -980,7 +985,7 @@ export function ParcelDetail({
         </div>
       </div>
 
-      <FeedbackQuestion feedback={feedback} />
+      <FeedbackQuestion feedback={feedback} menu />
 
       {parcel.archivedAt && (
         <footer className="detail__footer detail__footer--archived">

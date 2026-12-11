@@ -92,6 +92,18 @@
         "multi": false
       },
       {
+        "name": "umami",
+        "label": "Umami data source",
+        "type": "datasource",
+        "query": "grafana-postgresql-datasource",
+        "current": {},
+        "hide": 0,
+        "refresh": 1,
+        "regex": "/Umami/",
+        "includeAll": false,
+        "multi": false
+      },
+      {
         "name": "carrier",
         "label": "Carrier",
         "type": "query",
@@ -1629,7 +1641,7 @@
       "title": "Answers not good, and Peek's to fix, weekly",
       "description": "Each UTC week from Monday, by parcel: of the parcels whose readers judged the page (right, wrong or found elsewhere), those with an answer that wasn't good (wrong or found elsewhere), and those whose answer was closed with the outcome ours, Peek's to fix. An answer has an outcome only once it is closed, and those closed before outcomes were kept have none: the dashed line is the share of the not good answers that have one.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 98, "w": 24, "h": 7},
+      "gridPos": {"x": 0, "y": 98, "w": 16, "h": 7},
       "timeFrom": "90d",
       "targets": [
         {
@@ -1672,6 +1684,57 @@
               {"id": "color", "value": {"mode": "fixed", "fixedColor": "#898781"}},
               {"id": "custom.lineWidth", "value": 1},
               {"id": "custom.lineStyle", "value": {"fill": "dash", "dash": [6, 4]}}
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "none"}
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 108,
+      "title": "Question held back after an answer, daily",
+      "description": "Each UTC day, on the web and in the apps: how often a parcel's page opened without the \"is this right?\" question because its reader had already answered about what the page shows, with no new scan, stage or delivery day since (\"Held back\"), and how often a reader opened it again by choice, from the account page's menu or the link left in its place on a link's page (\"Opened again\"). From the analytics events (Umami), not the answers table.",
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "${umami}"},
+      "gridPos": {"x": 16, "y": 98, "w": 8, "h": 7},
+      "targets": [
+        {
+          "datasource": {"type": "grafana-postgresql-datasource", "uid": "${umami}"},
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_trunc('day', e.created_at) as time,\n  count(*) filter (where e.event_name = 'parcel-feedback-held') as \"Held back\",\n  count(*) filter (where e.event_name = 'parcel-feedback-reopen') as \"Opened again\"\nfrom website_event e\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.website_id in ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, 'ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid)\n  and e.event_name in ('parcel-feedback-held', 'parcel-feedback-reopen')\ngroup by 1\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "barAlignment": 1
+          },
+          "color": {"mode": "fixed", "fixedColor": "#3987e5"}
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "Opened again"},
+            "properties": [
+              {"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}},
+              {"id": "custom.drawStyle", "value": "line"},
+              {"id": "custom.lineWidth", "value": 2},
+              {"id": "custom.fillOpacity", "value": 0},
+              {"id": "custom.showPoints", "value": "always"}
             ]
           }
         ]

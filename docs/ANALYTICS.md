@@ -129,7 +129,11 @@ are virtual names, never real URLs.
   own browser has no way to it, a tap on "Open in Safari" (`started`, then `error` if the
   page is still in sight a moment later) and copying the link for Safari.
 - **Parcel feedback**: an answer that a parcel's page is right or wrong, or naming the
-  carrier of a parcel none was found for. Never the reasons, the words or the parcel. Its
+  carrier of a parcel none was found for. Never the reasons, the words or the parcel. A page
+  that opens with the question held back by an earlier answer counts `parcel-feedback-held`,
+  once for each update it shows, and the reader opening it again by choice (the menu, or the
+  link in its place) counts `parcel-feedback-reopen`; the carrier dashboard's "Question held
+  back after an answer" panel, beside the answers, shows both by day. Its
   link to the carrier's claim page, under a delivered parcel that never came, counts
   `parcel-carrier-claim-shown` as it shows, once for each link on a visit (a note added beside it
   leaves it standing), and `parcel-carrier-claim` as it is followed.

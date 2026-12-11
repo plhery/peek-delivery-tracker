@@ -40,7 +40,7 @@ import { deliveryCalendar, deliverySlot, downloadCalendar } from './parcel/calen
 import { CardBell, LinkCard } from './parcel/Card';
 import { carrierLinks, FreshnessLine, Notes, NumberSection, ShipmentFacts } from './parcel/Details';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from './parcel/Feedback';
-import { missingStep, scanIdentity } from './parcel/feedbackModel';
+import { missingStep, updateIdentity } from './parcel/feedbackModel';
 import { linkFeedbackNotes } from './parcel/feedbackNotes';
 import { ForgetDialog, ForgetFooter, forgetParcel, removeSharedParcel } from './parcel/Forget';
 import { GiftNote, GiftSurprise } from './parcel/Gift';
@@ -568,7 +568,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const feedback = useParcelFeedback({
     kind: sample || present || checking || catchingUp || offline || afterwards || placeholder || frozen ? null
       : !carrierKnown ? 'unknown' : automatic || moving ? 'found' : null,
-    scan: scanIdentity(parcel),
+    update: updateIdentity(parcel),
     scanned: moving,
     estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
     missing: missingStep(parcel, stage, displayed, locale),

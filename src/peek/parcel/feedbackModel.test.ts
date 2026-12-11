@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, testParcel } from '../../test/parcelLinks';
 import { forgetAllLinkNotes, forgetLinkNote, linkNote, noteLink } from '../deviceNotes';
 import { carrierInfo } from '../../lib/carriers';
-import { asksOnReturn, feedbackMemory, missingStep, scanIdentity } from './feedbackModel';
+import { asksOnReturn, feedbackMemory, heldBack, missingStep, sameUpdate, scanIdentity, updateIdentity } from './feedbackModel';
 import { FEEDBACK_STORAGE_KEY, linkFeedbackNotes, parcelFeedbackNotes } from './feedbackNotes';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
@@ -21,6 +21,31 @@ describe('when a parcel’s question is asked', () => {
     expect(scanIdentity({ events: [] })).toBe('none');
   });
 
+  it('names what the page shows by its scan, that scan’s stage and the day its carrier names', () => {
+    const parcel = testParcel();
+    const stage = parcel.events.at(-1)!.stage;
+    expect(updateIdentity(parcel)).toBe(`2:2026-10-01T10:00:00.000Z|${stage}|`);
+    expect(updateIdentity({ ...parcel, expectedDelivery: '2026-10-03 13:00–15:00' })).toBe(`2:2026-10-01T10:00:00.000Z|${stage}|2026-10-03`);
+    expect(updateIdentity({ events: [] })).toBe('none||');
+  });
+
+  it('holds the question back until a new scan, stage or day named, not for a day no longer named', () => {
+    const was = '3:2026-12-08T14:48:56.000Z|in_transit|2026-12-10';
+    expect(sameUpdate(was, was)).toBe(true);
+    expect(sameUpdate(was, '3:2026-12-08T14:48:56.000Z|in_transit|')).toBe(true);
+    expect(sameUpdate(was, '4:2026-12-12T08:00:00.000Z|in_transit|2026-12-10')).toBe(false);
+    expect(sameUpdate(was, '3:2026-12-08T14:48:56.000Z|out_for_delivery|2026-12-10')).toBe(false);
+    expect(sameUpdate(was, '3:2026-12-08T14:48:56.000Z|in_transit|2026-12-15')).toBe(false);
+    expect(sameUpdate('3:2026-12-08T14:48:56.000Z|in_transit|', '3:2026-12-08T14:48:56.000Z|in_transit|2026-12-15')).toBe(false);
+    // Remembered as a scan alone, before stages and days were.
+    expect(sameUpdate('3:2026-12-08T14:48:56.000Z', was)).toBe(true);
+    expect(sameUpdate('2:2026-12-07T10:00:00.000Z', was)).toBe(false);
+    expect(sameUpdate(undefined, was)).toBe(false);
+    expect(heldBack({ at: hoursAgo(1), scan: was }, was)).toBe(true);
+    expect(heldBack({ back: was }, was)).toBe(false);
+    expect(heldBack({}, was)).toBe(false);
+  });
+
   it('asks on the way back once per scan, never about a scan answered for, and not within a day of an answer', () => {
     expect(asksOnReturn({}, 'a', NOW)).toBe(true);
     expect(asksOnReturn({ back: 'a' }, 'a', NOW)).toBe(false);
@@ -37,13 +62,11 @@ describe('when a parcel’s question is asked', () => {
     expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', back: 'b', more: 1 })).toEqual({ at: hoursAgo(1), scan: 'a', back: 'b' });
     expect(feedbackMemory({ at: hoursAgo(1) })).toEqual({ at: hoursAgo(1), scan: '' });
     expect(feedbackMemory({ back: 'b' })).toEqual({ back: 'b' });
-    // A yes is kept with the answer it was.
-    expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', right: 'a' })).toEqual({ at: hoursAgo(1), scan: 'a', right: 'a' });
-    expect(feedbackMemory({ right: 'a', back: 'b' })).toEqual({ back: 'b' });
-    expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', right: 7 })).toEqual({ at: hoursAgo(1), scan: 'a' });
+    // What an earlier version kept of a yes is let go: any answer holds the question back now.
+    expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', right: 'a' })).toEqual({ at: hoursAgo(1), scan: 'a' });
     // A time that is none, or words too long to be this page's, are dropped.
     expect(feedbackMemory({ at: 'yesterday', scan: 'a' })).toBeNull();
-    expect(feedbackMemory({ at: hoursAgo(1), scan: 'x'.repeat(81) })).toEqual({ at: hoursAgo(1), scan: '' });
+    expect(feedbackMemory({ at: hoursAgo(1), scan: 'x'.repeat(121) })).toEqual({ at: hoursAgo(1), scan: '' });
     expect(feedbackMemory({ back: 7 })).toBeNull();
     expect(feedbackMemory('answered')).toBeNull();
     expect(feedbackMemory(null)).toBeNull();

@@ -118931,15 +118931,19 @@
   },
   {
     "input": "PGHU4014372",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "pasha-hawaii",
+    "confidence": "high",
+    "candidates": [
+      "pasha-hawaii"
+    ]
   },
   {
     "input": "PGHU4016122",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "pasha-hawaii",
+    "confidence": "high",
+    "candidates": [
+      "pasha-hawaii"
+    ]
   },
   {
     "input": "PH00ZZ0000000010100000W",

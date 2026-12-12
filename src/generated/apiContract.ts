@@ -28370,6 +28370,13 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "AWB"
         ]
+      },
+      {
+        "domains": [
+          "e-seller.sagawa-exp.co.jp"
+        ],
+        "pathPattern": "^/Track/Result$",
+        "query": "^(?=(?:.*&)?mode=9(?:&|$))(?:.*&)?ids=(\\d{12})(?=&|$)"
       }
     ],
     "detectionRules": [],
@@ -34610,6 +34617,7 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "YFHEX",
     "aliases": [
       "YFH",
+      "YFH Express",
       "YFHEX Logistics",
       "原飞航",
       "原飛航物流",
@@ -70497,7 +70505,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "pasha-hawaii"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^PGHU\\d{7}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.pashahawaii.com/tracking/container-tracking"
   },
   "seaboard-marine": {

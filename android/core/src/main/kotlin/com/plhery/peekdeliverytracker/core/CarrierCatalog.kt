@@ -1852,7 +1852,7 @@ class CarrierCatalog private constructor(
          * that run typed twice, read with one zero fewer. A number of ten characters or
          * more pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
          * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
-         * sixteen digits), after JRT or GFUS and GFCA, and among the digits of a JRT number, an Allegro One AD0 number,
+         * sixteen digits), after JRT or GFUS and GFCA, after the C of an Evri UK C00HHA barcode, and among the digits of a JRT number, an Allegro One AD0 number,
          * a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX Brazil BR number;
          * a zero typed for a JS Express waybill's second letter reads as the letter O. A letter O in a UPS 1Z number
          * reads as a zero when the number fails its check digit as typed and holds it with the zero. In the S10 shape,
@@ -1880,6 +1880,8 @@ class CarrierCatalog private constructor(
                 return "JRT" + compact.substring(3, 13).replace('O', '0') + "MM"
             }
             if (matches(compact, "^GF(?:US|CA)O[0-9]{13}$")) return compact.substring(0, 4) + "0" + compact.substring(5)
+            // A letter O typed after the C of an Evri UK barcode (C00HHA and ten digits) is one of its zeros.
+            if (matches(compact, "^C[0O]{2}HHA[0-9]{10}$") && 'O' in compact.substring(1, 3)) return "C00" + compact.substring(3)
             // A letter O typed after CAA in a JiaYou reference (JY or GV, two digits, CAA0, a letter and nine digits) is its zero.
             if (matches(compact, "^(?:JY|GV)[0-9]{2}CAAO[A-Z][0-9]{9}$")) return compact.substring(0, 7) + "0" + compact.substring(8)
             if (matches(compact, "^OMG0[0-9]{13}$")) return "OMGO" + compact.substring(4)

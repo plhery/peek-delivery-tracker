@@ -3152,6 +3152,12 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("omg0 0000 0009 99999"), "OMGO0000000999999")
         XCTAssertEqual(CarrierCatalog.normalize("OMG0000000099999"), "OMG0000000099999")
         XCTAssertEqual(CarrierCatalog.normalize("OMG10000000999999"), "OMG10000000999999")
+        // A letter O typed after the C of an Evri UK C00HHA barcode is a zero; anywhere else it stays as typed.
+        XCTAssertEqual(CarrierCatalog.normalize("cooHHA9999990001"), "C00HHA9999990001")
+        XCTAssertEqual(CarrierCatalog.normalize("CO0 HHA 9999990001"), "C00HHA9999990001")
+        XCTAssertEqual(CarrierCatalog.normalize("C0OHHA9999990001"), "C00HHA9999990001")
+        XCTAssertEqual(CarrierCatalog.normalize("COOHHB9999990001"), "COOHHB9999990001")
+        XCTAssertEqual(CarrierCatalog.normalize("COOHHA999999000"), "COOHHA999999000")
         // A letter O typed after CAA in a JiaYou reference is its zero; anywhere else it stays as typed.
         XCTAssertEqual(CarrierCatalog.normalize("jy99 caaod 999990001"), "JY99CAA0D999990001")
         XCTAssertEqual(CarrierCatalog.normalize("GV99CAAOU999990001"), "GV99CAA0U999990001")

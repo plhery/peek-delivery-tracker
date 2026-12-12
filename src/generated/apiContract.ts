@@ -3074,7 +3074,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "seur",
       "recognitionRank": 870,
-      "recognitionPattern": "^(?:\\d{14}|\\d{21,22}|REC\\d{12})$"
+      "recognitionPattern": "^(?:\\d{14}|\\d{21,22}|REC\\d{12}|00100909\\d{21})$"
     },
     "linkRules": [
       {
@@ -3108,6 +3108,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^REC\\d{12}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^00100909\\d{7}20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d$",
         "confidence": "low"
       }
     ],
@@ -27942,7 +27946,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pickupp"
     },
     "trackingUrlTemplate": "https://hk.pickupp.io/en/tracking?orderNumber={trackingNumber}",
     "linkRules": [
@@ -33680,6 +33684,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JXC(?:YI|ZO|US|ZI)\\d{10}YQ$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^JXO[A-Z]{2}\\d{10}YQ$",
+        "confidence": "low"
       }
     ]
   },

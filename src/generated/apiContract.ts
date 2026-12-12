@@ -10904,6 +10904,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^(?!MX\\d{10}$)(?:[A-Z]{2}|\\d[A-Z])\\d{10}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^U90\\d{9}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.aramex.com.au/tools/track/",

@@ -21304,7 +21304,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jakarta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ncs-courier"
     },
     "trackingUrlTemplate": "https://ncskurir.com/ncskurir/track?awb={trackingNumber}",
     "linkRules": [
@@ -21313,7 +21313,7 @@ export const CARRIER_CAPABILITIES = {
           "ncskurir.com",
           "www.ncskurir.com"
         ],
-        "pathPattern": "^/ncskurir/track/?$",
+        "pathPattern": "^/ncskurir/(?:track|cardTrack)/?$",
         "params": [
           "awb"
         ]
@@ -39663,7 +39663,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Melbourne",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "amalgamated-distribution"
     },
     "trackingUrlTemplate": "https://online.amaldist.com.au/track/?item={trackingNumber}",
     "linkRules": [

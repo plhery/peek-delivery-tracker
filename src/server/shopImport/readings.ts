@@ -1,0 +1,157 @@
+import 'server-only';
+
+import { createHash } from 'node:crypto';
+import type { ApiStage } from '../../generated/apiContract';
+import { HttpError } from '../api';
+import { isRecord, type JsonObject } from '../types';
+import type { ShopRules } from './rules';
+
+/**
+ * What the phone read on a shop's page for one parcel it added from that shop (`POST /api/packages/:id/shop-reading`),
+ * and how it meets what Peek's server follows itself (docs/ARCHITECTURE.md, Import from shops; served.ts serves it):
+ *
+ * - a parcel only the phone can follow (Amazon's own delivery without a link): its updates are the parcel's scans, and
+ *   the reading sets its stage, status line and expected day;
+ * - a parcel the server follows from a link with no places (Amazon's share link): its check keeps the stage, status
+ *   line and expected day, and the phone's updates are kept beside its rows (`packages.shop_updates`) and shown in
+ *   their place when the parcel is served (`withShopReading`), so they notify nothing and the check never meets them;
+ * - a parcel the server follows from a carrier's number: the carrier gives the scans, and a reading is refused.
+ */
+
+/** Updates a reading keeps, the newest. */
+export const MOST_SHOP_UPDATES = 50;
+/** How old a reading may be when it arrives: an app that read offline posts it on its next connection. */
+const OLDEST_READING_MS = 24 * 60 * 60 * 1000;
+const LATEST_READING_MS = 5 * 60 * 1000;
+const STAGES: ReadonlySet<string> = new Set<ApiStage>(['pending', 'registered', 'accepted', 'in_transit', 'out_for_delivery',
+  'delivered', 'customs', 'failed_attempt', 'ready_for_pickup', 'returned', 'exception']);
+const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const CODE = /^[A-Z0-9_]{1,64}$/;
+
+export interface ShopUpdate {
+  /** `shop:<shop>:<hash>`: the same update read again keeps its id. */
+  id: string;
+  at: string;
+  occurred_at: string;
+  stage: ApiStage;
+  text: string;
+  place: string | null;
+  /** When Peek first had the update: kept from one reading to the next, so an update read again is no news. */
+  seen_at?: string;
+}
+
+export interface ShopReading {
+  site: string;
+  rulesVersion: string;
+  readAt: string;
+  stage: ApiStage | null;
+  statusText: string | null;
+  expectedDelivery: string | null | undefined;
+  updates: ShopUpdate[];
+}
+
+function text(value: unknown, name: string, most: number): string | null {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string') throw new HttpError(400, `${name} must be text`);
+  const trimmed = value.replace(/\s+/g, ' ').trim();
+  if (codePoints(trimmed) > most) throw new HttpError(400, `${name} can be at most ${most} characters`);
+  return trimmed || null;
+}
+
+function codePoints(value: string): number {
+  return [...value].length;
+}
+
+function stageOf(rules: ShopRules, stage: unknown, code: unknown): ApiStage | null {
+  if (stage !== undefined && stage !== null) {
+    if (typeof stage !== 'string' || !STAGES.has(stage)) throw new HttpError(400, 'stage must be one of Peek\'s stages');
+    return stage as ApiStage;
+  }
+  if (code === undefined || code === null) return null;
+  if (typeof code !== 'string' || !CODE.test(code)) throw new HttpError(400, 'code must be the page\'s code');
+  return rules.codes[code] ?? null;
+}
+
+/** An update's id: its site, its minute and its words, so a later read of the same update finds it. */
+function updateId(shop: string, site: string, occurredAt: string, words: string): string {
+  const hash = createHash('sha256').update(JSON.stringify([site, occurredAt.slice(0, 16), words.toLocaleLowerCase('en-US')])).digest('hex');
+  return `shop:${shop}:${hash.slice(0, 32)}`;
+}
+
+/** Reads a reading's body for a parcel of `site`; anything malformed is a 400. */
+export function readShopReading(body: JsonObject, rules: ShopRules, site: string, now = new Date()): ShopReading {
+  if (body.site !== site) throw new HttpError(400, 'site must be the site the parcel came from');
+  const rulesVersion = text(body.rulesVersion, 'rulesVersion', 40);
+  if (!rulesVersion) throw new HttpError(400, 'Send rulesVersion');
+  let readAt = now.toISOString();
+  if (body.readAt !== undefined) {
+    if (typeof body.readAt !== 'string' || !DATE_TIME.test(body.readAt)) throw new HttpError(400, 'readAt must be a date and time');
+    const at = Date.parse(body.readAt);
+    if (!(at > now.getTime() - OLDEST_READING_MS && at < now.getTime() + LATEST_READING_MS)) {
+      throw new HttpError(400, 'readAt must be within the last day');
+    }
+    readAt = new Date(Math.min(at, now.getTime())).toISOString();
+  }
+  const status = body.status === undefined || body.status === null ? {} : body.status;
+  if (!isRecord(status)) throw new HttpError(400, 'status must be an object');
+  let expectedDelivery: string | null | undefined;
+  if (body.expectedDelivery === null) expectedDelivery = null;
+  else if (body.expectedDelivery !== undefined) {
+    if (typeof body.expectedDelivery !== 'string' || !(DAY.test(body.expectedDelivery) || DATE_TIME.test(body.expectedDelivery))
+      || !Number.isFinite(Date.parse(body.expectedDelivery))) {
+      throw new HttpError(400, 'expectedDelivery must be a day or a date and time');
+    }
+    expectedDelivery = body.expectedDelivery;
+  }
+  const sent = body.updates ?? [];
+  if (!Array.isArray(sent)) throw new HttpError(400, 'updates must be a list');
+  if (sent.length > MOST_SHOP_UPDATES) throw new HttpError(400, `Send at most ${MOST_SHOP_UPDATES} updates`);
+  const byId = new Map<string, ShopUpdate>();
+  for (const entry of sent) {
+    if (!isRecord(entry)) throw new HttpError(400, 'Each update must be an object');
+    if (typeof entry.at !== 'string' || !DATE_TIME.test(entry.at) || !Number.isFinite(Date.parse(entry.at))) {
+      throw new HttpError(400, 'Each update needs its date and time, with its offset');
+    }
+    const words = text(entry.text, 'An update\'s text', 200);
+    if (!words) throw new HttpError(400, 'Each update needs its text');
+    const occurredAt = new Date(Date.parse(entry.at)).toISOString();
+    const id = updateId(rules.shop, site, occurredAt, words);
+    byId.set(id, {
+      id, at: entry.at, occurred_at: occurredAt, text: words,
+      stage: stageOf(rules, entry.stage, entry.code) ?? 'in_transit',
+      place: text(entry.place, 'An update\'s place', 120),
+    });
+  }
+  const updates = [...byId.values()].sort((a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at));
+  const newest = updates.at(-1);
+  return {
+    site, rulesVersion, readAt, updates, expectedDelivery,
+    stage: stageOf(rules, status.stage, status.code) ?? newest?.stage ?? null,
+    statusText: text(status.text, 'status.text', 200) ?? newest?.text ?? null,
+  };
+}
+
+/** The rows a reading writes on a parcel only the phone follows, as tracking_events stores them. */
+export function shopEventRows(reading: ShopReading): JsonObject[] {
+  return reading.updates.map((update) => ({
+    provider_event_id: update.id,
+    stage: update.stage,
+    description: update.text,
+    location: update.place,
+    occurred_at: update.occurred_at,
+    raw_data: { source: 'shop', site: reading.site, time: update.at },
+  }));
+}
+
+/**
+ * A reading's updates as a parcel the server follows keeps them (`packages.shop_updates`): each with when Peek first
+ * had it, from the updates kept before (`stored`) or the reading's time for a new one.
+ */
+export function keptShopUpdates(reading: ShopReading, stored: unknown): ShopUpdate[] {
+  const seen = new Map<string, string>();
+  for (const update of Array.isArray(stored) ? stored.filter(isRecord) : []) {
+    if (typeof update.id === 'string' && typeof update.seen_at === 'string') seen.set(update.id, update.seen_at);
+  }
+  return reading.updates.map((update) => ({ ...update, seen_at: seen.get(update.id) ?? reading.readAt }));
+}

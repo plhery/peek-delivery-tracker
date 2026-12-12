@@ -9647,6 +9647,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var emailMuted: Bool? = nil
     var newsAt: String? = nil
     var seenAt: String? = nil
+    var shop: ParcelShop? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -9685,6 +9686,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case emailMuted
         case newsAt
         case seenAt
+        case shop
     }
 }
 
@@ -9791,6 +9793,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
     var lookupCountryHint: String? = nil
     var addedBy: CreatePackageRequestAddedBy? = nil
     var carrierFrom: CreatePackageRequestCarrierFrom? = nil
+    var shopSite: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case trackingNumber
@@ -9803,6 +9806,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
         case lookupCountryHint
         case addedBy
         case carrierFrom
+        case shopSite
     }
 }
 
@@ -10959,6 +10963,64 @@ struct OrderNumberTokenResponse: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+struct ShopImportSite: Codable, Equatable, Hashable, Sendable {
+    var site: String
+    var hosts: [String]
+    var enabled: Bool
+    var reason: String? = nil
+}
+
+struct ShopImportRules: Codable, Equatable, Hashable, Sendable {
+    var shop: String
+    var name: String
+    var schema: Int
+    var version: String
+    var enabled: Bool
+    var reason: String? = nil
+    var paths: ShopImportRulesPaths? = nil
+    var codes: [String: TrackingStage]
+    var sites: [ShopImportSite]
+}
+
+struct ShopImportResponse: Codable, Equatable, Hashable, Sendable {
+    var schema: Int
+    var shops: [ShopImportRules]
+}
+
+struct ShopReadingUpdate: Codable, Equatable, Hashable, Sendable {
+    var at: String
+    var text: String
+    var place: String? = nil
+    var code: String? = nil
+    var stage: TrackingStage? = nil
+}
+
+struct ShopReadingRequest: Codable, Equatable, Hashable, Sendable {
+    var site: String
+    var rulesVersion: String
+    var readAt: String? = nil
+    var status: ShopReadingRequestStatus? = nil
+    var expectedDelivery: String? = nil
+    var updates: [ShopReadingUpdate]? = nil
+}
+
+struct ShopReadResultRequest: Codable, Equatable, Hashable, Sendable {
+    var site: String
+    var outcome: ShopReadResultRequestOutcome
+}
+
+struct ShopReadResultResponse: Codable, Equatable, Hashable, Sendable {
+    var parcels: Int
+}
+
+enum ShopPause: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case signedOut = "signed_out"
+    case check
+    case disconnected
+
+    var id: String { rawValue }
+}
+
 enum CarrierDetectionResponseAmazonShippingStatus: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case available
     case expired
@@ -11075,6 +11137,12 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+struct ParcelShop: Codable, Equatable, Hashable, Sendable {
+    var site: String
+    var readAt: String? = nil
+    var paused: ShopPause? = nil
+}
+
 struct EmailNoteItemsItem: Codable, Equatable, Hashable, Sendable {
     var name: String
     var quantity: Int
@@ -11084,6 +11152,7 @@ struct EmailNoteItemsItem: Codable, Equatable, Hashable, Sendable {
 enum CreatePackageRequestAddedBy: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case hand
     case scan
+    case shop
 
     var id: String { rawValue }
 }
@@ -11118,6 +11187,7 @@ enum ErrorResponseCode: String, Codable, CaseIterable, Hashable, Sendable, Ident
     case fileType = "file_type"
     case parcelFilesFull = "parcel_files_full"
     case accountFilesFull = "account_files_full"
+    case shopPaused = "shop_paused"
 
     var id: String { rawValue }
 }
@@ -11287,6 +11357,32 @@ enum ShopLinkParcelConfidence: String, Codable, CaseIterable, Hashable, Sendable
     var id: String { rawValue }
 }
 
+struct ShopImportRulesPaths: Codable, Equatable, Hashable, Sendable {
+    var signIn: [String]
+    var checks: [String]
+    var orders: String
+    var track: String
+    var share: String
+}
+
+struct ShopReadingRequestStatus: Codable, Equatable, Hashable, Sendable {
+    var code: String? = nil
+    var stage: TrackingStage? = nil
+    var text: String? = nil
+}
+
+enum ShopReadResultRequestOutcome: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case read
+    case nothing
+    case notUnderstood = "not_understood"
+    case signedOut = "signed_out"
+    case check
+    case disconnected
+    case failed
+
+    var id: String { rawValue }
+}
+
 enum CarrierDetectionInputSuggestedField: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case dpdPostcode
     case phoneDigits
@@ -11411,6 +11507,7 @@ extension Parcel {
         emailMuted = try values.decodeIfPresent(Bool.self, forKey: .emailMuted)
         newsAt = try values.decodeIfPresent(String.self, forKey: .newsAt)
         seenAt = try values.decodeIfPresent(String.self, forKey: .seenAt)
+        shop = try values.decodeIfPresent(ParcelShop.self, forKey: .shop)
     }
 }
 

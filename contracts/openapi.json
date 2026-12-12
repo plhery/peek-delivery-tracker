@@ -144055,6 +144055,148 @@
           }
         ]
       }
+    },
+    "/api/account/shop-import": {
+      "get": {
+        "operationId": "getShopImport",
+        "description": "The shops an app can import parcels from, each site with its own sign-in, enabled or paused, and the rules the app reads their pages with. With schema, an app that reads another format of the rules gets no shop. An ETag: sent back as If-None-Match, an unchanged answer is a 304. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "parameters": [
+          {
+            "name": "schema",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The rules format the app reads."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The shops",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopImportResponse"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged since the ETag sent"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/account/shop-import/reads": {
+      "post": {
+        "operationId": "reportShopRead",
+        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopReadResultRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The parcels changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopReadResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/packages/{packageId}/shop-reading": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/PackageId"
+        }
+      ],
+      "post": {
+        "operationId": "postShopReading",
+        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). The updates of a parcel only the phone follows notify as scans do; those beside the link's notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopReadingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The parcel as served",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "package"
+                  ],
+                  "properties": {
+                    "package": {
+                      "$ref": "#/components/schemas/PackageRow"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -150239,6 +150381,41 @@
             "type": "string",
             "format": "date-time",
             "description": "When the account last opened the parcel on any device (POST /api/packages/{packageId}/seen), or when the parcel started as seen: at its first answer, or as it joined the account."
+          },
+          "shop": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "site",
+              "read_at",
+              "paused"
+            ],
+            "description": "Present on a parcel an app added from a shop (Import from shops).",
+            "properties": {
+              "site": {
+                "type": "string",
+                "description": "The shop's site it came from, such as amazon.fr."
+              },
+              "read_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "When a phone last read its page; null before the first reading."
+              },
+              "paused": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ShopPause"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Null while the phone reads the site."
+              }
+            }
           }
         }
       },
@@ -150561,9 +150738,10 @@
             "type": "string",
             "enum": [
               "hand",
-              "scan"
+              "scan",
+              "shop"
             ],
-            "description": "How the number came in: typed or pasted (hand, the default), or read by the app's camera (scan). Kept with the parcel to count how parcels are added; never shown."
+            "description": "How the number came in: typed or pasted (hand, the default), read by the app's camera (scan), or imported by the app from a shop's site (shop, with shopSite; only for an account Import from shops is open to, 404 otherwise). Kept with the parcel to count how parcels are added; never shown."
           },
           "carrierFrom": {
             "type": "string",
@@ -150574,6 +150752,11 @@
               "none"
             ],
             "description": "Who named the carrier sent with the number: its format as Add read it (format), Add's check of the carriers, or the carrier that check said wants a postcode or a phone's digits (recognized), the reader by hand (reader), or nobody (none: the carrier is unknown). Kept with the parcel to count how often Peek names the carrier; never shown, and left out it says nothing."
+          },
+          "shopSite": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "With addedBy shop: the shop's site the parcel was read on, such as amazon.fr, as GET /api/account/shop-import lists it. 400 for a site it doesn't list, 409 with code shop_paused while that site is paused. A parcel from a shop may be Amazon's own delivery without a link, which Peek's server can't follow: the app then reads its updates (POST /api/packages/{packageId}/shop-reading)."
           }
         }
       },
@@ -150783,9 +150966,10 @@
               "file_too_big",
               "file_type",
               "parcel_files_full",
-              "account_files_full"
+              "account_files_full",
+              "shop_paused"
             ],
-            "description": "Present on a 401 when the action needs a sign-in from the last ten minutes. The session still stands: signing in again lets the action through. On a file added to a parcel's note: `file_too_big` (413, over 10 MB), `file_type` (415, not a photo or PDF), `parcel_files_full` (409, the parcel has 5), `account_files_full` (409, the account's 200 MB are used)."
+            "description": "Present on a 401 when the action needs a sign-in from the last ten minutes. The session still stands: signing in again lets the action through. On a file added to a parcel's note: `file_too_big` (413, over 10 MB), `file_type` (415, not a photo or PDF), `parcel_files_full` (409, the parcel has 5), `account_files_full` (409, the account's 200 MB are used). On Import from shops: `shop_paused` (409), import from that shop or site is paused."
           }
         }
       },
@@ -154133,6 +154317,285 @@
             "format": "uuid"
           }
         }
+      },
+      "ShopImportSite": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "site",
+          "hosts",
+          "enabled"
+        ],
+        "properties": {
+          "site": {
+            "type": "string",
+            "description": "The site, such as amazon.fr: each has its own sign-in."
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The hosts its pages are on."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "False: the apps offer no connection to the site and read none of its pages."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why it is off: unchecked (no one checked Peek reads it yet) or paused (the kill switch)."
+          }
+        }
+      },
+      "ShopImportRules": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "shop",
+          "name",
+          "schema",
+          "version",
+          "enabled",
+          "codes",
+          "sites"
+        ],
+        "description": "How the apps read one shop's pages: data only. Apps ignore fields they don't know.",
+        "properties": {
+          "shop": {
+            "type": "string",
+            "description": "The shop's id, such as amazon."
+          },
+          "name": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "integer",
+            "description": "The format of these rules."
+          },
+          "version": {
+            "type": "string",
+            "description": "Changes with every edit of the rules; the apps send it with each reading."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "False: the shop is paused on every site."
+          },
+          "reason": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "signIn",
+              "checks",
+              "orders",
+              "track",
+              "share"
+            ],
+            "description": "The paths of the shop's pages the apps open or recognise, the same on each of its sites.",
+            "properties": {
+              "signIn": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Sign-in pages: the site is signed out."
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The site's own checks (a code, a puzzle): the reader answers them, never the app."
+              },
+              "orders": {
+                "type": "string",
+                "description": "The orders list."
+              },
+              "track": {
+                "type": "string",
+                "description": "A delivery's tracking page."
+              },
+              "share": {
+                "type": "string",
+                "description": "A delivery's share link."
+              }
+            }
+          },
+          "codes": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Stage"
+            },
+            "description": "The page-state codes the shop's pages carry, and the stage each gives a parcel."
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopImportSite"
+            }
+          }
+        }
+      },
+      "ShopImportResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "shops"
+        ],
+        "properties": {
+          "schema": {
+            "type": "integer"
+          },
+          "shops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopImportRules"
+            }
+          }
+        }
+      },
+      "ShopReadingUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "text"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it happened, with the offset the page gives."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 120
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]{1,64}$",
+            "description": "The page's state code; the rules' codes give its stage."
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage"
+          }
+        }
+      },
+      "ShopReadingRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site",
+          "rulesVersion"
+        ],
+        "properties": {
+          "site": {
+            "type": "string",
+            "description": "The site the parcel came from."
+          },
+          "rulesVersion": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "The version of the rules the page was read with."
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the page was read, within the last day; the moment it arrives otherwise."
+          },
+          "status": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z0-9_]{1,64}$"
+              },
+              "stage": {
+                "$ref": "#/components/schemas/Stage"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "description": "The page's headline status; the newest update's when left out."
+          },
+          "expectedDelivery": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The day (YYYY-MM-DD) or time the page expects it; null when the page shows none; left out to keep the stored one."
+          },
+          "updates": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/ShopReadingUpdate"
+            },
+            "description": "The page's updates list, the same update read again keeping its place."
+          }
+        }
+      },
+      "ShopReadResultRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site",
+          "outcome"
+        ],
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "read",
+              "nothing",
+              "not_understood",
+              "signed_out",
+              "check",
+              "disconnected",
+              "failed"
+            ],
+            "description": "How the read ended: read (parcels read), nothing (no parcel on the page), not_understood (the page didn't match the rules), signed_out, check (the site asks a check the reader answers), disconnected (the reader disconnected the site), failed (anything else)."
+          }
+        }
+      },
+      "ShopReadResultResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parcels"
+        ],
+        "properties": {
+          "parcels": {
+            "type": "integer",
+            "description": "How many of the account's parcels from the site changed between paused and read."
+          }
+        }
+      },
+      "ShopPause": {
+        "type": "string",
+        "enum": [
+          "signed_out",
+          "check",
+          "disconnected"
+        ],
+        "description": "Why the phone stopped reading a shop's site, until the reader signs in again, answers the site's check or connects it again."
       }
     }
   }

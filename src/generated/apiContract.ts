@@ -144508,6 +144508,11 @@ export interface ApiPackageRow {
   "email_muted"?: boolean;
   "news_at"?: string;
   "seen_at"?: string;
+  "shop"?: {
+  "site": string;
+  "read_at": string | null;
+  "paused": ApiShopPause | null;
+};
 }
 
 export interface ApiPackageFile {
@@ -144579,8 +144584,9 @@ export interface ApiCreatePackageRequest {
   "dpdPostcodeCountry"?: string;
   "phoneDigits"?: string;
   "lookupCountryHint"?: string;
-  "addedBy"?: "hand" | "scan";
+  "addedBy"?: "hand" | "scan" | "shop";
   "carrierFrom"?: "format" | "recognized" | "reader" | "none";
+  "shopSite"?: string;
 }
 
 export interface ApiRenamePackageRequest {
@@ -144634,7 +144640,7 @@ export interface ApiErrorResponse {
   "error": string;
   "packageId"?: string;
   "scope"?: "daily";
-  "code"?: "recent_sign_in" | "file_too_big" | "file_type" | "parcel_files_full" | "account_files_full";
+  "code"?: "recent_sign_in" | "file_too_big" | "file_type" | "parcel_files_full" | "account_files_full" | "shop_paused";
 }
 
 export interface ApiPushConfigResponse {
@@ -145383,3 +145389,65 @@ export interface ApiUpdateParcelOrderRequest {
 export interface ApiOrderNumberTokenResponse {
   "packageId": string;
 }
+
+export interface ApiShopImportSite {
+  "site": string;
+  "hosts": Array<string>;
+  "enabled": boolean;
+  "reason"?: string;
+}
+
+export interface ApiShopImportRules {
+  "shop": string;
+  "name": string;
+  "schema": number;
+  "version": string;
+  "enabled": boolean;
+  "reason"?: string;
+  "paths"?: {
+  "signIn": Array<string>;
+  "checks": Array<string>;
+  "orders": string;
+  "track": string;
+  "share": string;
+};
+  "codes": Record<string, ApiStage>;
+  "sites": Array<ApiShopImportSite>;
+}
+
+export interface ApiShopImportResponse {
+  "schema": number;
+  "shops": Array<ApiShopImportRules>;
+}
+
+export interface ApiShopReadingUpdate {
+  "at": string;
+  "text": string;
+  "place"?: string | null;
+  "code"?: string;
+  "stage"?: ApiStage;
+}
+
+export interface ApiShopReadingRequest {
+  "site": string;
+  "rulesVersion": string;
+  "readAt"?: string;
+  "status"?: {
+  "code"?: string;
+  "stage"?: ApiStage;
+  "text"?: string;
+};
+  "expectedDelivery"?: string | null;
+  "updates"?: Array<ApiShopReadingUpdate>;
+}
+
+export interface ApiShopReadResultRequest {
+  "site": string;
+  "outcome": "read" | "nothing" | "not_understood" | "signed_out" | "check" | "disconnected" | "failed";
+}
+
+export interface ApiShopReadResultResponse {
+  "parcels": number;
+}
+
+export type ApiShopPause = "signed_out" | "check" | "disconnected";

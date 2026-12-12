@@ -3,12 +3,12 @@ import type { CarrierNamedBy } from './carrierNamedBy';
 import { captureOperationalError } from './observability';
 import type { SupabaseServiceClient } from './supabase';
 
-const BY = ['hand', 'scan', 'email', 'link', 'lookup'] as const;
+const BY = ['hand', 'scan', 'email', 'link', 'lookup', 'shop'] as const;
 
 /**
  * How a parcel came into its account (`packages.added_by`): typed or pasted (`hand`), an app's camera (`scan`), an
- * email to the account's address, an assistant (and which kind), a link someone shared (`link`), or a lookup the
- * device made without an account, kept at sign-in (`lookup`).
+ * email to the account's address, an assistant (and which kind), a link someone shared (`link`), a lookup the
+ * device made without an account, kept at sign-in (`lookup`), or an app's import from a shop (`shop`, shopImport).
  */
 export type AddedBy =
   | { by: typeof BY[number] }

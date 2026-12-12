@@ -6752,6 +6752,165 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 98,
+      "title": "Import from shops",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 329,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 99,
+      "title": "Import from shops: shown and parcels added, per day, by platform",
+      "description": "Import from shops, open only to the accounts SHOP_IMPORT_ACCOUNTS lists: the apps read the reader's orders on a shop's site, signed in on the phone, and add the parcels picked. Shown: the times an app or the web asked for the shops it can import from (shop_import_settings_total), which it does as it shows the import. Added: parcels added from a shop (shop_import_parcels_added_total), by who follows them: the server from Amazon's share link, the phone alone (Amazon's own delivery without a link) or the carrier. Per day and platform. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 330,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (platform) (increase(shop_import_settings_total[1d]))",
+          "legendFormat": "shown {{platform}}",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum by (platform, follow) (increase(shop_import_parcels_added_total[1d]))",
+          "legendFormat": "added {{platform}} {{follow}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 100,
+      "title": "Import from shops: the phone's reads and readings, per day",
+      "description": "How the phone's reads of a shop's site ended, per site (shop_import_reads_total): read, nothing to read, a page the rules did not understand, signed out, a check of the site's for the reader, disconnected or failed. Readings sent for one parcel and how the server took them (shop_import_readings_total): stored, refused because its carrier follows it, its site paused, or no such parcel. A rise in not_understood says the site changed its pages: pause it (SHOP_IMPORT_PAUSED) and fix the rules. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 330,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (site, outcome) (increase(shop_import_reads_total[1d]))",
+          "legendFormat": "read {{site}} {{outcome}}",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum by (follow, outcome) (increase(shop_import_readings_total[1d]))",
+          "legendFormat": "reading {{follow}} {{outcome}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
     }
   ]
 }

@@ -9675,6 +9675,7 @@ data class Parcel(
     @SerialName("email_muted") val emailMuted: Boolean? = null,
     @SerialName("news_at") val newsAt: String? = null,
     @SerialName("seen_at") val seenAt: String? = null,
+    val shop: ParcelShop? = null,
 )
 
 @Serializable
@@ -9764,6 +9765,7 @@ data class CreatePackageRequest(
     val lookupCountryHint: String? = null,
     val addedBy: CreatePackageRequestAddedBy? = null,
     val carrierFrom: CreatePackageRequestCarrierFrom? = null,
+    val shopSite: String? = null,
 )
 
 @Serializable
@@ -10868,6 +10870,75 @@ data class OrderNumberTokenResponse(
 )
 
 @Serializable
+data class ShopImportSite(
+    val site: String,
+    val hosts: List<String>,
+    val enabled: Boolean,
+    val reason: String? = null,
+)
+
+@Serializable
+data class ShopImportRules(
+    val shop: String,
+    val name: String,
+    val schema: Int,
+    val version: String,
+    val enabled: Boolean,
+    val reason: String? = null,
+    val paths: ShopImportRulesPaths? = null,
+    val codes: Map<String, TrackingStage>,
+    val sites: List<ShopImportSite>,
+)
+
+@Serializable
+data class ShopImportResponse(
+    val schema: Int,
+    val shops: List<ShopImportRules>,
+)
+
+@Serializable
+data class ShopReadingUpdate(
+    val at: String,
+    val text: String,
+    val place: String? = null,
+    val code: String? = null,
+    val stage: TrackingStage? = null,
+)
+
+@Serializable
+data class ShopReadingRequest(
+    val site: String,
+    val rulesVersion: String,
+    val readAt: String? = null,
+    val status: ShopReadingRequestStatus? = null,
+    val expectedDelivery: String? = null,
+    val updates: List<ShopReadingUpdate>? = null,
+)
+
+@Serializable
+data class ShopReadResultRequest(
+    val site: String,
+    val outcome: ShopReadResultRequestOutcome,
+)
+
+@Serializable
+data class ShopReadResultResponse(
+    val parcels: Int,
+)
+
+@Serializable
+enum class ShopPause(val rawValue: String) {
+    @SerialName("signed_out") SignedOut("signed_out"),
+    @SerialName("check") Check("check"),
+    @SerialName("disconnected") Disconnected("disconnected"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopPause? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
 enum class CarrierDetectionResponseAmazonShippingStatus(val rawValue: String) {
     @SerialName("available") Available("available"),
     @SerialName("expired") Expired("expired"),
@@ -10959,6 +11030,13 @@ data class CarrierData(
 )
 
 @Serializable
+data class ParcelShop(
+    val site: String,
+    @SerialName("read_at") val readAt: String? = null,
+    val paused: ShopPause? = null,
+)
+
+@Serializable
 data class EmailNoteItemsItem(
     val name: String,
     val quantity: Int,
@@ -10969,6 +11047,7 @@ data class EmailNoteItemsItem(
 enum class CreatePackageRequestAddedBy(val rawValue: String) {
     @SerialName("hand") Hand("hand"),
     @SerialName("scan") Scan("scan"),
+    @SerialName("shop") Shop("shop"),
     ;
 
     companion object {
@@ -11019,6 +11098,7 @@ enum class ErrorResponseCode(val rawValue: String) {
     @SerialName("file_type") FileType("file_type"),
     @SerialName("parcel_files_full") ParcelFilesFull("parcel_files_full"),
     @SerialName("account_files_full") AccountFilesFull("account_files_full"),
+    @SerialName("shop_paused") ShopPaused("shop_paused"),
     ;
 
     companion object {
@@ -11246,6 +11326,38 @@ enum class ShopLinkParcelConfidence(val rawValue: String) {
 
     companion object {
         fun fromRawValue(rawValue: String): ShopLinkParcelConfidence? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+data class ShopImportRulesPaths(
+    val signIn: List<String>,
+    val checks: List<String>,
+    val orders: String,
+    val track: String,
+    val share: String,
+)
+
+@Serializable
+data class ShopReadingRequestStatus(
+    val code: String? = null,
+    val stage: TrackingStage? = null,
+    val text: String? = null,
+)
+
+@Serializable
+enum class ShopReadResultRequestOutcome(val rawValue: String) {
+    @SerialName("read") Read("read"),
+    @SerialName("nothing") Nothing("nothing"),
+    @SerialName("not_understood") NotUnderstood("not_understood"),
+    @SerialName("signed_out") SignedOut("signed_out"),
+    @SerialName("check") Check("check"),
+    @SerialName("disconnected") Disconnected("disconnected"),
+    @SerialName("failed") Failed("failed"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopReadResultRequestOutcome? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
 

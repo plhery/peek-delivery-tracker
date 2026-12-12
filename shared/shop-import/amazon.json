@@ -1,0 +1,36 @@
+{
+  "shop": "amazon",
+  "name": "Amazon",
+  "schema": 1,
+  "version": "2026-12-12.1",
+  "enabled": true,
+  "paths": {
+    "signIn": ["/ap/signin"],
+    "checks": ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],
+    "orders": "/gp/css/order-history",
+    "track": "/progress-tracker/package",
+    "share": "/progress-tracker/package/share"
+  },
+  "codes": {
+    "ORDER_PLACED": "registered",
+    "SHIPPING_SOON": "registered",
+    "SHIPPED": "in_transit",
+    "IN_TRANSIT": "in_transit",
+    "OUT_FOR_DELIVERY": "out_for_delivery",
+    "DELIVERED": "delivered",
+    "PICKED_UP": "delivered",
+    "RETURNING": "exception",
+    "REFUSED_BY_CUSTOMER": "exception",
+    "LOST": "exception"
+  },
+  "sites": [
+    { "site": "amazon.fr", "hosts": ["www.amazon.fr", "amazon.fr"], "enabled": true },
+    { "site": "amazon.de", "hosts": ["www.amazon.de", "amazon.de"], "enabled": false, "reason": "unchecked" },
+    { "site": "amazon.es", "hosts": ["www.amazon.es", "amazon.es"], "enabled": false, "reason": "unchecked" },
+    { "site": "amazon.it", "hosts": ["www.amazon.it", "amazon.it"], "enabled": false, "reason": "unchecked" },
+    { "site": "amazon.com.be", "hosts": ["www.amazon.com.be", "amazon.com.be"], "enabled": false, "reason": "unchecked" },
+    { "site": "amazon.nl", "hosts": ["www.amazon.nl", "amazon.nl"], "enabled": false, "reason": "unchecked" },
+    { "site": "amazon.co.uk", "hosts": ["www.amazon.co.uk", "amazon.co.uk"], "enabled": false, "reason": "unchecked" },
+    { "site": "amazon.com", "hosts": ["www.amazon.com", "amazon.com"], "enabled": false, "reason": "unchecked" }
+  ]
+}

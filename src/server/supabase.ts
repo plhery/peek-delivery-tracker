@@ -45,6 +45,11 @@ const PACKAGE_COLUMNS = [
   'notifications_muted',
   'email_muted',
   'seen_at',
+  // A parcel an app imported from a shop (shopImport/readings.ts), served as `shop`.
+  'shop_site',
+  'shop_read_at',
+  'shop_paused',
+  'shop_updates',
 ].join(',');
 /**
  * The package shape the API returns once eventPlaces.ts has served it. A
@@ -68,7 +73,7 @@ const PASSPORT_PACKAGE_SELECT = `id,user_id,tracking_number,carrier,carrier_data
  * The columns the schedule reads, `one_off` among them: a lookup without an account leaves the
  * schedule once nobody has answered for its number (unseenLookup.ts).
  */
-const ACTIVE_PACKAGE_SELECT = 'id,user_id,one_off,tracking_number,label,carrier,current_stage,last_status_text,tracking_url,dpd_postcode,phone_digits,created_at,last_synced_at,sync_status,sync_error,expected_delivery,carrier_data,tracking_generation,sync_revision,archived_at';
+const ACTIVE_PACKAGE_SELECT = 'id,user_id,one_off,tracking_number,label,carrier,current_stage,last_status_text,tracking_url,dpd_postcode,phone_digits,created_at,last_synced_at,sync_status,sync_error,expected_delivery,carrier_data,tracking_generation,sync_revision,archived_at,shop_site';
 /**
  * Where the sync loaders put each stored event's identity, instant, stage and
  * wording, so a reworded scan can update its row in place and another source's
@@ -1597,6 +1602,39 @@ export class SupabaseServiceClient extends SupabaseClient {
       body: columns,
       prefer: 'return=minimal',
     });
+  }
+
+  /** Files a parcel the account has just added from a shop under the shop's site, which its readings must name (shopImport). */
+  async markShopParcel(userId: string, packageId: string, site: string): Promise<void> {
+    await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}` })}`, {
+      method: 'PATCH',
+      body: { shop_site: site },
+      prefer: 'return=minimal',
+    });
+  }
+
+  /**
+   * Stores what the phone read for one of the account's parcels from `site` (apply_shop_reading): rows and summary for a
+   * parcel only the phone follows, updates kept apart for one the server follows. False when the account has no such
+   * parcel from that site.
+   */
+  async applyShopReading(userId: string, packageId: string, site: string, reading: {
+    readAt: string; values: JsonObject; events: JsonObject[]; updates: JsonObject[] | null;
+  }): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/apply_shop_reading', {
+      method: 'POST',
+      body: {
+        p_user_id: userId, p_package_id: packageId, p_site: site, p_read_at: reading.readAt,
+        p_values: reading.values, p_events: reading.events, p_updates: reading.updates,
+      },
+    }) === true;
+  }
+
+  /** Says why the phone stopped reading the account's `site` on its parcels still out (null: it reads again); how many changed. */
+  async pauseShopSite(userId: string, site: string, paused: 'signed_out' | 'check' | 'disconnected' | null): Promise<number> {
+    return Number(await this.request('/rest/v1/rpc/pause_shop_site', {
+      method: 'POST', body: { p_user_id: userId, p_site: site, p_paused: paused },
+    }) ?? 0);
   }
 
   /** Marks a parcel the account has just added to verify until `until`, with what its first answer is checked against (toVerify.ts). */

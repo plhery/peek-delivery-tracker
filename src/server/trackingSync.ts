@@ -3009,7 +3009,9 @@ export class TrackingSyncService {
         await audit.step('persist_package', async () => {
           await persist({
             sync_status: 'unsupported',
-            sync_error: accountRequired ? amazonAccountMessage() : 'Automatic updates are unavailable for this carrier. Change the carrier or check the tracking link.',
+            // A parcel an app added from the shop is followed by that app's readings (shopImport): no error to show.
+            sync_error: accountRequired && typeof parcel.shop_site === 'string' && parcel.shop_site ? null
+              : accountRequired ? amazonAccountMessage() : 'Automatic updates are unavailable for this carrier. Change the carrier or check the tracking link.',
             last_synced_at: null,
           });
         });

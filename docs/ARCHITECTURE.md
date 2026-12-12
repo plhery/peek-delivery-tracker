@@ -727,6 +727,29 @@ Key server modules:
     tracking link is not counted. Each address takes `INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY` emails a UTC
     day, read or not, counted before the email is parsed. `inbound_mailboxes` and the kept
     emails are service-role only.
+- **Import from shops**: an account the server opens it to (`SHOP_IMPORT_ACCOUNTS`,
+  `SHOP_IMPORT_PERCENT`) can let the iPhone and Android apps read its orders on a shop's site,
+  signed in on the phone, and add the parcels it picks; Amazon first. Every other account
+  gets 404 from its routes, so the apps show nothing of it. The server never signs in to a
+  shop and keeps nothing of the reader's shop session.
+  - The apps read the pages with rules the server serves (`GET /api/account/shop-import`,
+    from `shared/shop-import/`): data, never code, with a format number, a version and an
+    ETag. Each site (amazon.fr, amazon.de…) has its own sign-in and its own switch;
+    `SHOP_IMPORT_PAUSED` pauses a shop or site without a commit.
+  - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
+    carrier when it has a carrier's number, by the server when it is Amazon's share link
+    (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own
+    deliveries: its readings (`POST /api/packages/{id}/shop-reading`) are its scans, status
+    and expected day, and notify as scans do. A share link carries no places, so the
+    phone's updates of a parcel the server follows are kept beside its rows
+    (`packages.shop_updates`, never in `tracking_events`, so they notify nothing) and served
+    among them, each in place of a row a check saw in the same step without a time of its
+    own ([served.ts](../src/server/shopImport/served.ts)). The server's own fields stay
+    the server's: a reading never changes them.
+  - A phone signed out of the site, meeting the site's check or disconnected from it marks
+    the account's parcels from that site still out as paused (`shop.paused` on the row,
+    `POST /api/account/shop-import/reads`), so every device says their updates stopped; the
+    server keeps following what it can. The next read clears it.
 - **Assistants**: an account the server opens it to (`ASSISTANT_ACCOUNTS`) can connect an
   assistant (Claude, ChatGPT, Gemini, any MCP client); Settings leads to the public
   page at `/assistants`. Every

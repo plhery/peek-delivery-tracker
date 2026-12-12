@@ -460,6 +460,21 @@ client to Peek. Without the setting, nothing in the app mentions it. [ARCHITECTU
   `configuration.yaml`, which the integration signs in to. Gemini and OpenClaw take the address
   anywhere.
 
+## Import from shops
+
+Optional, and off for every account by default. An account it is open to can let the
+iPhone and Android apps read its orders on a shop's site, signed in on the phone, and add
+the parcels it picks; Amazon first. [ARCHITECTURE.md](ARCHITECTURE.md) has how.
+
+- `SHOP_IMPORT_ACCOUNTS` lists the accounts it is open to, by id (an email works too), or
+  `*`; `SHOP_IMPORT_PERCENT` (0 to 100) opens it to that share of the other accounts, by a
+  hash of their id, so an account stays in as the share grows. Widen it in that order: the
+  list, then the share, then `*`.
+- `SHOP_IMPORT_PAUSED` pauses shops or sites (`amazon`, `amazon.de`) at the next restart,
+  without a commit: the apps stop reading them and adding from them. The rules files
+  (`shared/shop-import/`) hold each site's own switch, changed by a commit.
+- A malformed value stops the server at startup.
+
 ## The site's name, apps and documents
 
 The server reads what the site says about itself from its environment at each request, so

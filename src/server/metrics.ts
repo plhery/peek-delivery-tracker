@@ -81,6 +81,10 @@ interface PrometheusRuntime {
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
+  shopImportSettingsTotal: Counter<'platform'>;
+  shopImportAddedTotal: Counter<'shop' | 'follow' | 'platform'>;
+  shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome'>;
+  shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform'>;
   emailDoubtfulParcelTotal: Counter<'event'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
@@ -314,6 +318,30 @@ function createRuntime(): PrometheusRuntime {
       name: 'inbound_email_short_code_total',
       help: 'Emails read whose one tracking or parcel label stands before a code today\'s reading leaves unread, by the doubt ladder\'s row (0 a veto, 1 the carrier\'s own link carries it, 3 a tracking label in a shipping email, 5 nothing anchors it), outcome (added, would_add, refused) and reason (the veto, or what decided the row).',
       labelNames: ['row', 'outcome', 'reason'] as const,
+      registers: [registry],
+    }),
+    shopImportSettingsTotal: new Counter({
+      name: 'shop_import_settings_total',
+      help: 'Import from shops: its settings served to an account it is open to (GET /api/account/shop-import), by platform (apple, android, web).',
+      labelNames: ['platform'] as const,
+      registers: [registry],
+    }),
+    shopImportAddedTotal: new Counter({
+      name: 'shop_import_parcels_added_total',
+      help: 'Import from shops: parcels an app added from a shop, by shop, who follows them (server from a link, carrier from its number, phone for one only the phone can read) and platform.',
+      labelNames: ['shop', 'follow', 'platform'] as const,
+      registers: [registry],
+    }),
+    shopImportReadingTotal: new Counter({
+      name: 'shop_import_readings_total',
+      help: 'Import from shops: what the phone read for one of its parcels (POST /api/packages/:id/shop-reading), by shop, site, who follows the parcel and outcome (stored, paused, carrier: refused for a parcel its carrier follows, not_found).',
+      labelNames: ['shop', 'site', 'follow', 'outcome'] as const,
+      registers: [registry],
+    }),
+    shopImportReadTotal: new Counter({
+      name: 'shop_import_reads_total',
+      help: 'Import from shops: how each read of a shop\'s site ended on the phone (POST /api/account/shop-import/reads), by shop, site, outcome and platform.',
+      labelNames: ['shop', 'site', 'outcome', 'platform'] as const,
       registers: [registry],
     }),
     parcelOrderTotal: new Counter({
@@ -821,6 +849,26 @@ export type ParcelOrderSource = 'web' | 'app' | 'api' | 'assistant' | 'email';
  */
 export function recordParcelOrder(action: 'kept' | 'numbered' | 'moved', source: ParcelOrderSource): void {
   count(runtime.parcelOrderTotal, 'parcel_order_total', { action, source });
+}
+
+/** Import from shops (shopImport): its settings served to an account it is open to. */
+export function recordShopImportSettings(platform: string): void {
+  count(runtime.shopImportSettingsTotal, 'shop_import_settings_total', { platform });
+}
+
+/** Import from shops: a parcel an app added from a shop, and who follows it. */
+export function recordShopImportAdded(shop: string, follow: string, platform: string): void {
+  count(runtime.shopImportAddedTotal, 'shop_import_parcels_added_total', { shop, follow, platform });
+}
+
+/** Import from shops: a reading the phone posted for one of its parcels, and what became of it. */
+export function recordShopImportReading(shop: string, site: string, follow: string, outcome: 'stored' | 'paused' | 'carrier' | 'not_found'): void {
+  count(runtime.shopImportReadingTotal, 'shop_import_readings_total', { shop, site, follow, outcome });
+}
+
+/** Import from shops: how a read of a shop's site ended on the phone. */
+export function recordShopImportRead(shop: string, site: string, outcome: string, platform: string): void {
+  count(runtime.shopImportReadTotal, 'shop_import_reads_total', { shop, site, outcome, platform });
 }
 
 /** What became of a parcel an email added from a doubtful code (toVerify.ts). */

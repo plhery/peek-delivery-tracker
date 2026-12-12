@@ -14,6 +14,7 @@ import { nativeAttestSettings } from './src/server/nativeVerification';
 import { appleSignInConfiguration } from './src/server/appleSignIn';
 import { inboundEmailSettings } from './src/server/inboundEmail/settings';
 import { assistantSettings } from './src/server/assistants/settings';
+import { shopImportSettings } from './src/server/shopImport/settings';
 import { reportProviderSetting } from './src/server/providerPolicy';
 
 // A malformed host setting must stop the deployment, not send visitors elsewhere.
@@ -22,6 +23,8 @@ siteHosts();
 emailSettings();
 inboundEmailSettings();
 assistantSettings();
+// And a malformed Import from shops setting would open it to no one, or to the wrong accounts.
+shopImportSettings();
 turnstileSettings();
 nativeAttestSettings();
 appleSignInConfiguration();

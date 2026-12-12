@@ -76,8 +76,11 @@ function postcodeCountry(carrier: CarrierId, trackingNumber: string, postcode: s
 /**
  * `country`: the reader's (lookupCountry), where a mobile number as dialled there is refused. `typed`: false for the
  * number a parcel is saved under, which has lost the letter case it was typed in (packageCarrierValues).
+ * `amazonAccount`: an Amazon-delivered number is kept, for a parcel an app imported from the reader's Amazon account,
+ * which the phone follows (shopImport/readings.ts); anywhere else it is refused with the guide to the order's carrier.
  */
-export function newPackageValues(payload: JsonObject, country: string | null = null, typed = true): NewPackageValues {
+export function newPackageValues(payload: JsonObject, country: string | null = null, typed = true,
+  { amazonAccount = false }: { amazonAccount?: boolean } = {}): NewPackageValues {
   const rawTracking = payload.trackingNumber ?? '';
   const rawLabel = payload.label ?? '';
   const rawCarrier = payload.carrier ?? 'unknown';
@@ -118,7 +121,7 @@ export function newPackageValues(payload: JsonObject, country: string | null = n
   let carrier = rawCarrier;
   if (!VALID_CARRIERS.has(carrier)) throw new HttpError(400, 'Choose a supported carrier');
   if (carrier === 'amazon-shipping' && !isAmazonTrackingNumber(trackingNumber)) throw new HttpError(400, 'Invalid Amazon tracking number');
-  if (requiresAmazonAccount(carrier, trackingNumber)) throw new HttpError(400, amazonAccountMessage());
+  if (!amazonAccount && requiresAmazonAccount(carrier, trackingNumber)) throw new HttpError(400, amazonAccountMessage());
   if (/^44\d{16}$/.test(trackingNumber)) carrier = 'quickpac';
   // A carrier whose tracker reads the id's letter case, which the number checked above loses (7 Hours Express, Trusk),
   // is asked about an id given without its link through the link its page opens, built from the id as typed.

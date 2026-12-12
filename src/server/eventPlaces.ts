@@ -22,6 +22,7 @@ import { checkedAt } from './checkedAt';
 import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
+import { withShopReading } from './shopImport/served';
 import { isRecord, type JsonObject } from './types';
 
 let reported = false;
@@ -297,7 +298,7 @@ export function withoutPlaceholderAnswers(row: JsonObject): JsonObject {
 
 /** A stored package row with its events' sources left out, every row kept: the account's export. */
 export function withoutEventSources(row: JsonObject): JsonObject {
-  row = withoutServiceData(row);
+  row = withoutServiceData(withShopReading(row));
   if (!Array.isArray(row.tracking_events)) return row;
   return {
     ...row,
@@ -618,9 +619,12 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
  * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
  * the parcel is addressed to (`destination: true`, `destination_place`, destinationPlace.ts), which no one else reads.
+ * A parcel an app added from a shop says so (`shop`) and shows the updates the phone read beside the server's
+ * (shopImport/served.ts).
  */
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false }:
   { peekAi?: boolean; destination?: boolean } = {}): JsonObject {
+  row = withShopReading(row);
   const shown = shownEvents(row);
   const placed = placedEvents(row);
   const news = newsAt(shown, storedAsCopies(row), shownUnder(placed));

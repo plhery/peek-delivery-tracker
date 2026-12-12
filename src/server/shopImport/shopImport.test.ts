@@ -1,0 +1,177 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { HttpError } from '../api';
+import { SettingError } from '../settingError';
+import { keptShopUpdates, MOST_SHOP_UPDATES, readShopReading, shopEventRows } from './readings';
+import { checkShopRules, SHOP_RULES, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop } from './rules';
+import { shopFollow, withShopReading } from './served';
+import { shopImportConfigured, shopImportOpenTo, shopImportSettings } from './settings';
+
+// Synthetic account ids, made-up numbers and words only.
+const listed = '5c000000-0000-4000-a000-000000000001';
+const other = '5c000000-0000-4000-a000-000000000002';
+const amazon = SHOP_RULES.find((rules) => rules.shop === 'amazon')!;
+const now = new Date('2026-12-12T10:00:00.000Z');
+
+function env(values: Record<string, string>): NodeJS.ProcessEnv {
+  return values as NodeJS.ProcessEnv;
+}
+
+function status(run: () => unknown): number | null {
+  try {
+    run();
+    return null;
+  } catch (error) {
+    return error instanceof HttpError ? error.status : -1;
+  }
+}
+
+describe('the settings', () => {
+  it('open it to no one by default, to listed accounts, or to a share of the others by their id', () => {
+    expect(shopImportSettings(env({}))).toBeNull();
+    const settings = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed }))!;
+    expect(shopImportOpenTo(settings, { id: listed })).toBe(true);
+    expect(shopImportOpenTo(settings, { id: other })).toBe(false);
+    const everyone = shopImportSettings(env({ SHOP_IMPORT_PERCENT: '100' }))!;
+    expect(shopImportOpenTo(everyone, { id: other })).toBe(true);
+    const none = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PERCENT: '0' }))!;
+    expect(shopImportOpenTo(none, { id: other })).toBe(false);
+    // A share keeps the accounts it had as it grows.
+    const ids = Array.from({ length: 200 }, (_, index) => `5c000000-0000-4000-a000-${String(index).padStart(12, '0')}`);
+    const at10 = ids.filter((id) => shopImportOpenTo(shopImportSettings(env({ SHOP_IMPORT_PERCENT: '10' }))!, { id }));
+    const at50 = ids.filter((id) => shopImportOpenTo(shopImportSettings(env({ SHOP_IMPORT_PERCENT: '50' }))!, { id }));
+    expect(at10.length).toBeGreaterThan(0);
+    expect(at10.every((id) => at50.includes(id))).toBe(true);
+    expect(at50.length).toBeLessThan(ids.length);
+  });
+
+  it('stop the deployment when malformed, and open it to no one while serving', () => {
+    for (const values of [{ SHOP_IMPORT_PERCENT: '101' } as Record<string, string>, { SHOP_IMPORT_PERCENT: 'half' }, { SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon fr' }]) {
+      expect(() => shopImportSettings(env(values))).toThrow(SettingError);
+      expect(shopImportConfigured(env(values))).toBeNull();
+    }
+    expect([...shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: ' Amazon.DE ,amazon' }))!.paused]).toEqual(['amazon.de', 'amazon']);
+  });
+});
+
+describe('the rules', () => {
+  it('are data in the shape the apps read, every file of them', () => {
+    const folder = join(__dirname, '../../../shared/shop-import');
+    const files = readdirSync(folder).filter((name) => name.endsWith('.json'));
+    expect(files.length).toBe(SHOP_RULES.length);
+    for (const name of files) expect(() => checkShopRules(JSON.parse(readFileSync(join(folder, name), 'utf8')))).not.toThrow();
+    expect(() => checkShopRules({ ...amazon, codes: { SHIPPED: 'flying' } })).toThrow('codes');
+    expect(() => checkShopRules({ ...amazon, sites: [{ site: 'amazon.fr', hosts: ['www.amazon.fr'], enabled: false }] })).toThrow('says why');
+    expect(() => checkShopRules({ ...amazon, sites: [...amazon.sites, amazon.sites[0]] })).toThrow('twice');
+  });
+
+  it('give each Amazon site its own entry, amazon.fr alone on until the others are checked', () => {
+    expect(amazon.sites.filter((site) => site.enabled).map((site) => site.site)).toEqual(['amazon.fr']);
+    expect(siteShop('amazon.de')?.shop).toBe('amazon');
+    expect(siteShop('amazon.example')).toBeNull();
+    expect(amazon.codes.OUT_FOR_DELIVERY).toBe('out_for_delivery');
+  });
+
+  it('pause a shop or one site from the setting, which changes their tag', () => {
+    const open = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed }))!;
+    const site = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon.fr' }))!;
+    const shop = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon' }))!;
+    expect(shopSiteEnabled(open, 'amazon', 'amazon.fr')).toBe(true);
+    expect(shopSiteEnabled(open, 'amazon', 'amazon.de')).toBe(false);
+    expect(shopSiteEnabled(site, 'amazon', 'amazon.fr')).toBe(false);
+    expect(shopSiteEnabled(shop, 'amazon', 'amazon.fr')).toBe(false);
+    expect(servedShopRules(site)[0]!.sites.find((entry) => entry.site === 'amazon.fr')).toMatchObject({ enabled: false, reason: 'paused' });
+    expect(servedShopRules(shop)[0]).toMatchObject({ enabled: false, reason: 'paused' });
+    expect(shopRulesTag(servedShopRules(open))).toBe(shopRulesTag(servedShopRules(open)));
+    expect(shopRulesTag(servedShopRules(site))).not.toBe(shopRulesTag(servedShopRules(open)));
+  });
+});
+
+describe('a reading', () => {
+  const update = (at: string, text: string, more: Record<string, unknown> = {}) => ({ at, text, ...more });
+
+  it('takes the page\'s updates once each, in order, with their stage from the page\'s code', () => {
+    const reading = readShopReading({
+      site: 'amazon.fr', rulesVersion: amazon.version, readAt: '2026-12-12T09:59:00.000Z',
+      updates: [
+        update('2026-12-11T18:00:00+01:00', 'Out for delivery', { code: 'OUT_FOR_DELIVERY', place: 'Example Town' }),
+        update('2026-12-10T08:00:00+01:00', 'Shipped', { code: 'SHIPPED' }),
+        update('2026-12-11T18:00:30+01:00', '  out  for delivery ', { code: 'OUT_FOR_DELIVERY' }),
+      ],
+      expectedDelivery: '2026-12-12',
+    }, amazon, 'amazon.fr', now);
+    expect(reading.updates.map((entry) => [entry.stage, entry.text, entry.place])).toEqual([
+      ['in_transit', 'Shipped', null],
+      ['out_for_delivery', 'out for delivery', null],
+    ]);
+    expect(reading).toMatchObject({ stage: 'out_for_delivery', statusText: 'out for delivery', expectedDelivery: '2026-12-12', readAt: '2026-12-12T09:59:00.000Z' });
+    expect(reading.updates[0]!.id).toMatch(/^shop:amazon:[0-9a-f]{32}$/);
+    expect(shopEventRows(reading)[1]).toMatchObject({ provider_event_id: reading.updates[1]!.id, stage: 'out_for_delivery', occurred_at: '2026-12-11T17:00:30.000Z',
+      raw_data: { source: 'shop', site: 'amazon.fr', time: '2026-12-11T18:00:30+01:00' } });
+  });
+
+  it('is refused when it is not the parcel\'s site, has no rules version, is old or malformed', () => {
+    const base = { site: 'amazon.fr', rulesVersion: amazon.version };
+    expect(status(() => readShopReading({ ...base, site: 'amazon.de' }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ site: 'amazon.fr' }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, readAt: '2026-12-10T10:00:00Z' }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, updates: [update('2026-12-11T18:00:00', 'No offset')] }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, updates: [update('2026-12-11T18:00:00Z', '')] }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, updates: [update('2026-12-11T18:00:00Z', 'Moved', { stage: 'teleported' })] }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, expectedDelivery: 'tomorrow' }, amazon, 'amazon.fr', now))).toBe(400);
+    const many = Array.from({ length: MOST_SHOP_UPDATES + 1 }, (_, index) => update(`2026-12-${String(1 + (index % 9)).padStart(2, '0')}T10:${String(index % 60).padStart(2, '0')}:00Z`, `Step ${index}`));
+    expect(status(() => readShopReading({ ...base, updates: many }, amazon, 'amazon.fr', now))).toBe(400);
+    // Without anything, it says the page was read: nothing more.
+    expect(readShopReading(base, amazon, 'amazon.fr', now)).toMatchObject({ stage: null, statusText: null, expectedDelivery: undefined, updates: [] });
+    expect(readShopReading({ ...base, expectedDelivery: null }, amazon, 'amazon.fr', now).expectedDelivery).toBeNull();
+  });
+
+  it('keeps when Peek first had each update, from one reading to the next', () => {
+    const first = readShopReading({ site: 'amazon.fr', rulesVersion: amazon.version, readAt: '2026-12-11T09:00:00Z',
+      updates: [update('2026-12-10T08:00:00Z', 'Shipped')] }, amazon, 'amazon.fr', new Date('2026-12-11T10:00:00Z'));
+    const kept = keptShopUpdates(first, null);
+    expect(kept[0]!.seen_at).toBe('2026-12-11T09:00:00.000Z');
+    const second = readShopReading({ site: 'amazon.fr', rulesVersion: amazon.version, readAt: '2026-12-12T09:00:00Z',
+      updates: [update('2026-12-10T08:00:00Z', 'Shipped'), update('2026-12-12T07:00:00Z', 'Arriving today')] }, amazon, 'amazon.fr', now);
+    expect(keptShopUpdates(second, kept).map((entry) => entry.seen_at)).toEqual(['2026-12-11T09:00:00.000Z', '2026-12-12T09:00:00.000Z']);
+  });
+});
+
+describe('a parcel from a shop, as served', () => {
+  const id = '5c000000-0000-4000-a000-0000000000aa';
+  const shared = { id, carrier: 'amazon-order', tracking_number: 'AMZORDERTEST1' };
+
+  it('is followed by its carrier, by the server from Amazon\'s link, or by the phone alone', () => {
+    expect(shopFollow({ carrier: 'amazon-order', tracking_number: 'X' })).toBe('server');
+    expect(shopFollow({ carrier: 'amazon-logistics', tracking_number: 'TBA730194826553' })).toBe('phone');
+    expect(shopFollow({ carrier: 'colissimo', tracking_number: '6A12345678901' })).toBe('carrier');
+  });
+
+  it('says its site and whether reading is paused, and other parcels are served as they are', () => {
+    expect(withShopReading({ id, tracking_events: [] })).toEqual({ id, tracking_events: [] });
+    expect(withShopReading({ id, shop_site: null, shop_read_at: null, shop_paused: null, shop_updates: null })).toEqual({ id });
+    expect(withShopReading({ id, shop_site: 'amazon.fr', shop_read_at: null, shop_paused: 'signed_out', shop_updates: null }))
+      .toEqual({ id, shop: { site: 'amazon.fr', read_at: null, paused: 'signed_out' } });
+  });
+
+  it('shows the phone\'s updates among the link\'s rows, in place of a row seen at a check in the same step', () => {
+    const update = { id: 'shop:amazon:00112233445566778899aabbccddeeff', at: '2026-12-11T18:00:00+01:00', occurred_at: '2026-12-11T17:00:00.000Z',
+      stage: 'out_for_delivery', text: 'Out for delivery', place: 'Example Town', seen_at: '2026-12-11T17:30:00.000Z' };
+    const seen = { id: '5c000000-0000-4000-a000-0000000000b1', stage: 'out_for_delivery', description: 'Out for delivery', location: null,
+      occurred_at: '2026-12-11T19:00:00.000Z', observed: true };
+    const timed = { id: '5c000000-0000-4000-a000-0000000000b2', stage: 'in_transit', description: 'Shipped', location: null,
+      occurred_at: '2026-12-10T08:00:00.000Z' };
+    const served = withShopReading({ ...shared, tracking_events: [timed, seen], shop_site: 'amazon.fr', shop_read_at: '2026-12-12T09:00:00.000Z',
+      shop_paused: null, shop_updates: [update] });
+    const events = served.tracking_events as Array<Record<string, unknown>>;
+    expect(events.map((event) => event.description)).toEqual(['Shipped', 'Out for delivery']);
+    expect(events[1]).toMatchObject({ package_id: id, location: 'Example Town', stored_at: update.seen_at, provider_event_id: update.id, time: update.at });
+    expect(events[1]!.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(withShopReading({ ...shared, tracking_events: [], shop_site: 'amazon.fr', shop_updates: [update] }).tracking_events)
+      .toEqual([expect.objectContaining({ id: events[1]!.id })]);
+    // A parcel the phone follows has its updates among its stored rows already.
+    expect(withShopReading({ id, carrier: 'amazon-logistics', tracking_number: 'TBA730194826553', tracking_events: [timed], shop_site: 'amazon.fr',
+      shop_updates: [update] }).tracking_events).toEqual([timed]);
+  });
+});

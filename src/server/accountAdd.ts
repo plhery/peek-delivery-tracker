@@ -7,12 +7,15 @@ import { claimAccountTracking } from './accountTrackingBudget';
 import { HttpError, json, readJsonBody, requireService, requireUser, requireUserClient, type ApiContext } from './api';
 import { replaceHalfTyped } from './halfTypedParcels';
 import { lookupCountry, rememberLookupCountry } from './lookupCountry';
-import { recordParcelOrder } from './metrics';
-import { checkAccountRequest } from './nativeVerification';
+import { recordParcelOrder, recordShopImportAdded } from './metrics';
+import { appPlatform, checkAccountRequest } from './nativeVerification';
 import { sessionSource } from './parcelOrders';
 import { queueFirstCheck } from './parcelsFromText';
 import { reviewDemoCarrier } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
+import { addedFromShop } from './shopImport/access';
+import { shopFollow } from './shopImport/served';
+import { siteShop } from './shopImport/rules';
 import { clientInputs } from './suggestedInputs';
 import { SupabaseError } from './supabase';
 import { servedOwnParcel } from './usualPlace';
@@ -27,7 +30,10 @@ import { newPackageValues } from './validation';
 export async function addAccountParcel(context: ApiContext, orderId?: string): Promise<Response> {
   const { raw, value: body } = await readJsonBody(context.request);
   const country = lookupCountry(context.request, body.lookupCountryHint);
-  const values = newPackageValues(body, country);
+  // A parcel an app imported from a shop: its site, for an account the import is open to (shopImport).
+  const shopSite = body.addedBy === 'shop' ? addedFromShop(requireUser(context), body.shopSite) : null;
+  if (shopSite === null && body.shopSite !== undefined) throw new HttpError(400, 'shopSite goes with addedBy shop');
+  const values = newPackageValues(body, country, true, { amazonAccount: shopSite !== null });
   await checkAccountRequest(context.request, requireService(context), raw, 'account_lookup');
   const userId = requireUser(context).id;
   // A review demo number is filed under its scenario's carrier, costs no allowance and is never checked (reviewDemo.ts).
@@ -70,9 +76,15 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     throw error;
   }
   if (orderId) recordParcelOrder('numbered', sessionSource(context.request));
-  // An app says when its camera read the number; anything else was typed or pasted. Add says who named the carrier. A
-  // number no carrier's rule recognises is counted by how it was filed.
-  await noteAddedBy(service, userId, packageId, { by: body.addedBy === 'scan' ? 'scan' : 'hand' },
+  // A shop's parcel is filed under its site before anything else, as its readings must name it.
+  if (shopSite) {
+    await service.markShopParcel(userId, packageId, shopSite);
+    recordShopImportAdded(siteShop(shopSite)?.shop ?? 'unknown', shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }),
+      appPlatform(context.request) ?? 'web');
+  }
+  // An app says when its camera read the number, or that it imported it from a shop; anything else was typed or
+  // pasted. Add says who named the carrier. A number no carrier's rule recognises is counted by how it was filed.
+  await noteAddedBy(service, userId, packageId, { by: shopSite ? 'shop' : body.addedBy === 'scan' ? 'scan' : 'hand' },
     demo ? null : carrierNamedBy(body.carrierFrom, values.carrier),
     !demo && unrecognizedTrackingNumber(String(body.trackingNumber)) ? values.carrier === 'unknown' ? 'automatic' : 'picked' : null);
   const parcel = await client.getPackage(packageId);

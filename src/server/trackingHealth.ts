@@ -1,6 +1,6 @@
 import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { CarrierError, IndeterminateError, NoHistoryError, UpstreamHttpError } from 'universal-parcel-scraper';
+import { CarrierError, IndeterminateError, NoHistoryError, TransportError, UpstreamHttpError } from 'universal-parcel-scraper';
 import type { LookupRecord, StepRecord } from 'universal-parcel-scraper/node';
 import { HANDED_OFF_REASONS, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, sharedQuotaRefusal } from './trackingFailure';
 import { proxyTunnelStatus } from './trackingProxy';
@@ -33,18 +33,21 @@ const answered = new Set(['ok', 'not_found', 'input_required']);
 const CARRIER_DOWN_REASONS: ReadonlySet<string> = new Set(['carrier_unavailable', 'maintenance_page']);
 
 /**
- * A provider's answer that it has nothing for the number yet, which the scraper raises as inconclusive with a reason:
- * Track718 still fetching the carrier's history (`lookup_pending`), or turning lookups away while it is busy
- * (`provider_busy`). Both are ordinary while a parcel is new; counted as failures, a run of them alone could open a
- * Track718 incident. So is Ordertracker left while it reads the carriers (`still_reading`), which a check someone
- * waits for does to every number Ordertracker does not hold yet. The sample keeps the reason.
+ * A provider's answer that it has nothing for the number yet, with a reason: Track718 or 17TRACK still fetching the
+ * carrier's history (`lookup_pending`; 17TRACK's code 100, which the scraper raises as a transport error), or Track718
+ * turning lookups away while it is busy (`provider_busy`). Both are ordinary while a parcel is new; counted as failures,
+ * a run of them alone could open a Track718 incident, and 17TRACK's for the parcels of three carriers whose own
+ * tracking was down opened a 17TRACK incident that their own incidents already told. So is Ordertracker left while it
+ * reads the carriers (`still_reading`), which a check someone waits for does to every number Ordertracker does not
+ * hold yet. The sample keeps the reason.
  */
 const NOT_READY: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ['Track718', new Set(['lookup_pending', 'provider_busy'])], ['Ordertracker', new Set(['still_reading'])]]);
+  ['Track718', new Set(['lookup_pending', 'provider_busy'])], ['17TRACK', new Set(['lookup_pending'])],
+  ['Ordertracker', new Set(['still_reading'])]]);
 function notReady(error: unknown): boolean {
   for (let current = error, depth = 0; current instanceof Error && depth < 8; depth++, current = current.cause) {
     if (current instanceof CarrierError) {
-      return current instanceof IndeterminateError && !(current instanceof NoHistoryError)
+      return (current instanceof IndeterminateError || current instanceof TransportError) && !(current instanceof NoHistoryError)
         && !!NOT_READY.get(current.provider)?.has(current.reason ?? '');
     }
   }

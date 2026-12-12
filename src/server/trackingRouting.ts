@@ -2455,6 +2455,10 @@ export class TrackingRouter {
       let behindBlock = false;
       // Left while it reads the carriers for the number: neither an answer nor a failure.
       let left = false;
+      // Still fetching the carrier's history for the number when the call ended (17TRACK's code 100, Track718's
+      // unfinished Juxi read): the parcel waits as after a failure, the provider does not rest. Counted as its failure,
+      // the pending lookups of three carriers whose own tracking was down rested 17TRACK an hour at a time, for every parcel.
+      let pending = false;
       try {
         const answer = await (reused ?? this.options.universal(source, universalNumber,
           Math.max(1, Math.min(visit === 'patient' ? universalSourcePatience(source) : universalSourceBudget(source),
@@ -2481,6 +2485,7 @@ export class TrackingRouter {
       } catch (caught) {
         // A provider that refuses this server's guest lookups is asked less for a while (providerPolicy.ts).
         if (token !== null && carrierErrorReason(caught) === 'guest_refused') providerRefusedGuest(source);
+        pending = carrierErrorReason(caught) === 'lookup_pending';
         // The provider reads the carriers on after the call (Ordertracker) and has its answer for the next ask: it
         // keeps no failure and no rest. The check comes back after the other providers, or the next check does.
         const readsFor = stillReadingMs(caught);
@@ -2539,8 +2544,8 @@ export class TrackingRouter {
             report('provider_input_lookup', source, step);
           }
           // An answer about this number, a refusal included, ends the provider's run of failures, like not-found. A number
-          // behind its block, or one it is still reading, is no answer: it keeps that run as it is.
-          const end = behindBlock || left ? 'unanswered'
+          // behind its block, or one it is still reading or fetching, is no answer: it keeps that run as it is.
+          const end = behindBlock || left || pending ? 'unanswered'
             : kind === 'no_history' || kind === 'input_required' || kind === 'invalid_input' ? 'not_found' : kind;
           try { await this.options.health.finishTrackingProvider(source, token, end, retryAfterMs, performance.now() - before); }
           catch { report('health_store_unavailable', source, 'transport'); }

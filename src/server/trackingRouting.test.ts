@@ -2378,6 +2378,19 @@ describe('persistent tracking routing', () => {
       expect(routing.next_check_at).toBe('2026-09-10T12:15:00.000Z');
     });
   });
+  it("leaves a provider still fetching the carrier's history unrested, and the parcel waiting as after a failure", async () => {
+    fixedPlan('17TRACK', 'ParcelsApp');
+    const { router, health, universal } = setup();
+    universal.mockRejectedValueOnce(new TransportError('17TRACK', '17TRACK lookup pending (code 100)', { reason: 'lookup_pending' }))
+      .mockRejectedValueOnce(new TransportError('ParcelsApp', 'down'));
+    const deferred = await router.fetch(parcel(), false).catch((error: unknown) => error);
+    expect(deferred).toBeInstanceOf(RoutingDeferred);
+    const ends = health.finishTrackingProvider.mock.calls.map(([source, , kind]) => [source, kind]);
+    // Its run of failures stays as it was; ParcelsApp's transport failure still counts toward its own.
+    expect(ends).toEqual([['17TRACK', 'unanswered'], ['ParcelsApp', 'transport']]);
+    expect((deferred as RoutingDeferred).routing.failures).toHaveProperty('17TRACK');
+  });
+
   describe('a provider left while it reads the carriers', () => {
     // Ordertracker's failure when its call ends before its read does, with the time the read still takes.
     const reads = (ms = 32_000) => new IndeterminateError('Ordertracker', 'Ordertracker is still reading the carriers for the number',

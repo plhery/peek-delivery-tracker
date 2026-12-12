@@ -1601,7 +1601,10 @@ which parcel the carrier answered for. A link shows it only where it shows the p
   checked again once the first of them has a lookup, 15 minutes later at the earliest;
 - cooldowns: 429 → at least 15 min, or the wait the provider's answer names, verification → 1 h, other failures → 1 min to 1 h
   (exponential). A parcel's own wait for the provider, which doubles with its failures, sets
-  no cooldown;
+  no cooldown. A provider still fetching the carrier's history when its call ends
+  (`lookup_pending`: 17TRACK's code 100, Track718's unfinished read) is spaced as after an
+  answer and keeps its run of failures as it is: its parcel waits as after a failure, but a
+  carrier whose own tracking is down no longer rests the provider for every other parcel;
 - not-found, `no_history` and a refused number (`invalid_input`) are per-parcel and never
   open a global cooldown, except from a provider refusing this server
   ([providerRefusals.ts](../src/server/providerRefusals.ts)). When the provider a number was

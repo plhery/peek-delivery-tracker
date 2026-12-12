@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ChallengeError, IndeterminateError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError, UpstreamHttpError } from 'universal-parcel-scraper';
+import { ChallengeError, IndeterminateError, NoHistoryError, NotFoundError, RateLimitedError, SchemaError, TransportError, UpstreamHttpError } from 'universal-parcel-scraper';
 import { TrackingCaptureError, type LookupRecord } from 'universal-parcel-scraper/node';
 import { confirmationLookup, healthMessage, healthStepRecorder, observeTrackingHealth, proxyAccountRefusal, type HealthSample } from './trackingHealth';
 import { TrackingSyncAudit } from './trackingAudit';
@@ -171,6 +171,28 @@ describe('tracking health evidence', () => {
       [new RateLimitedError('Track718')],
     ] as const) {
       expect(await sample(error, carrier), error.message).toEqual([expect.objectContaining({ healthy: false })]);
+    }
+  });
+
+  it("counts 17TRACK still fetching the carrier's history as an answer, and its lookup unavailable as a failure", async () => {
+    const sample = async (error: Error) => {
+      const samples = new Map<string, HealthSample>();
+      await observeTrackingHealth(samples, async () => {
+        healthStepRecorder.lookup({ carrier: '17TRACK', finalStep: 'trawl', outcome: 'transport', errorType: 'SeventeenTrackLookupError',
+          durationMs: 900, attempts: 1, error });
+      });
+      return [...samples.values()];
+    };
+    // Its shipment code 100, which the scraper raises as a transport error with the reason.
+    expect(await sample(new TransportError('17TRACK', '17TRACK lookup pending (code 100)', { reason: 'lookup_pending' }))).toEqual([
+      expect.objectContaining({ kind: 'provider', subject: '17TRACK', healthy: true,
+        details: expect.objectContaining({ category: 'not_found', reason: 'lookup_pending' }) }),
+    ]);
+    for (const error of [
+      new TransportError('17TRACK', '17TRACK lookup unavailable (code 500)', { reason: 'lookup_unavailable' }),
+      new TransportError('Ship24', 'Ship24 lookup pending', { reason: 'lookup_pending' }),
+    ]) {
+      expect(await sample(error), error.message).toEqual([expect.objectContaining({ healthy: false })]);
     }
   });
 

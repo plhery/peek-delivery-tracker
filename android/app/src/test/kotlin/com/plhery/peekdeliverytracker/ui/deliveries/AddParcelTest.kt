@@ -1431,6 +1431,7 @@ class AddParcelTest {
         node(ADD_HINT).assertTextEquals(text("add.amazonShippingConfirmed"))
     }
 
+    /** Amazon's orders, how to share the parcel from Amazon's app, and the guide; no Add. */
     @Test
     fun anAmazonNumberOnlyAnAccountFollowsOffersItsOrdersAndNoAdd() {
         val number = "FR4829173650"
@@ -1439,6 +1440,7 @@ class AddParcelTest {
         type(number)
         settle()
         assertTrue(exists(ADD_AMAZON_ORDERS))
+        node(ADD_AMAZON_SHARE).assertTextEquals(text("add.amazonShare"))
         assertTrue(exists(ADD_AMAZON_GUIDE))
         node(ADD_SAVE).assertIsNotEnabled()
     }
@@ -1454,10 +1456,12 @@ class AddParcelTest {
         assertTrue(exists(ADD_ORDER))
         assertTrue(exists(ADD_AMAZON_ORDERS))
         assertFalse(exists(ADD_AMAZON_GUIDE))
+        assertFalse("An order number isn't a parcel Amazon's app shares", exists(ADD_AMAZON_SHARE))
 
         type(number)
         settle()
         assertTrue(exists(ADD_AMAZON_ORDERS))
+        assertTrue(exists(ADD_AMAZON_SHARE))
         assertFalse(exists(ADD_AMAZON_GUIDE))
         node(ADD_SAVE).assertIsNotEnabled()
     }

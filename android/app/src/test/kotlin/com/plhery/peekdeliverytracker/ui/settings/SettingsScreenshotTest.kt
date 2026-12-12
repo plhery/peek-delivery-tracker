@@ -30,6 +30,8 @@ import com.plhery.peekdeliverytracker.core.NotificationPreset
 import com.plhery.peekdeliverytracker.core.ServerAnswer
 import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.ServerSetting
+import com.plhery.peekdeliverytracker.core.api.AddByEmailEntry
+import com.plhery.peekdeliverytracker.core.api.AddByEmailResult
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
 import com.plhery.peekdeliverytracker.core.api.InstanceResponsePush
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
@@ -371,6 +373,17 @@ class SettingsScreenshotTest {
         show(dark = true) { addByEmailClient.offer = inboxOffer() }
         tap(SETTINGS_ADD_BY_EMAIL)
         compose.screenshot("settings_inbox_dark")
+    }
+
+    /** An Amazon email that held no number: how to share the parcel from Amazon's app, then the Amazon guide. */
+    @Test
+    fun addByEmailAmazonsEmail() {
+        val amazon = AddByEmailEntry(at = "2026-10-29T09:58:00.000Z", sender = "Amazon.fr", result = AddByEmailResult.None, added = 0, account = "Amazon")
+        show { addByEmailClient.offer = AddByEmailFixtures.offer(AddByEmailFixtures.mailbox(recent = listOf(amazon) + AddByEmailFixtures.recent.take(1))) }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        compose.onNodeWithTag(ADD_BY_EMAIL_AMAZON_GUIDE).performScrollTo()
+        settle()
+        compose.screenshot("settings_inbox_amazon_light")
     }
 
     /** Gmail's confirmation come in: the steps open on Gmail, scrolled down to its link and code, then the filter. */

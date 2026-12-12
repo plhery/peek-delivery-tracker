@@ -1437,6 +1437,10 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
             NumberChoice(state, addition, actions)
         }
         addition.hint(localizer)?.let { Text(it, Modifier.testTag(ADD_HINT), color = colors.secondaryText, style = type.caption.sfLines()) }
+        // Amazon's app shares a parcel it delivers itself as a link Peek follows without the account.
+        if (addition.accountRequired) {
+            Text(localized("add.amazonShare"), Modifier.testTag(ADD_AMAZON_SHARE), color = colors.secondaryText, style = type.caption.sfLines())
+        }
         // An ID no carrier's rule recognises is added all the same: under automatic detection the line says so once the
         // number settles, and the picker stays one tap away. TalkBack reads it with the notes under the field.
         if (addition.unrecognizedNotice) {
@@ -2413,6 +2417,7 @@ internal const val ADD_SUGGESTION = "addParcel.suggestion"
 internal const val ADD_AS_TYPED = "addParcel.asTyped"
 internal const val ADD_AMAZON_ORDERS = "addParcel.amazonOrders"
 internal const val ADD_AMAZON_GUIDE = "addParcel.amazonGuide"
+internal const val ADD_AMAZON_SHARE = "addParcel.amazonShare"
 internal const val ADD_AMAZON_UNAVAILABLE = "addParcel.amazonUnavailable"
 internal const val ADD_AMAZON_RETRY = "addParcel.amazonRetry"
 internal const val ADD_USE_CARRIER = "addParcel.useCarrier"

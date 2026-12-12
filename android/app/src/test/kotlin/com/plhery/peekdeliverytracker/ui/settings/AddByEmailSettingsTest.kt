@@ -281,6 +281,7 @@ class AddByEmailSettingsTest {
         tap(SETTINGS_ADD_BY_EMAIL)
         assertTrue(shows("Example Books"))
         assertTrue(shows(text("inbox.noNumber")))
+        assertFalse(shows(text("add.amazonShare")))
     }
 
     @Test
@@ -291,7 +292,8 @@ class AddByEmailSettingsTest {
         assertTrue(shows("Amazon.it"))
         assertTrue(shows(localizer.text("inbox.result.account", mapOf("shop" to "Amazon"))))
         assertFalse(shows(text("inbox.noNumber")))
-        // The bundled catalog says nothing of the guides: the row alone says where the number is.
+        // How to share it from Amazon's app; the bundled catalog says nothing of the guides, so no guide.
+        assertTrue(shows(text("add.amazonShare")))
         assertFalse(exists(ADD_BY_EMAIL_AMAZON_GUIDE))
     }
 

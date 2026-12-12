@@ -256,8 +256,9 @@ private fun share(context: Context, text: String) {
 
 /**
  * "inbox.recent": the last emails, each its own row, then 9 under them in caption secondary why some shops' emails add
- * nothing, where one did, the Amazon guide where an email's number is only in the Amazon account and the server serves
- * its guides ([guidePages]), and how many emails it read today, once half the day's allowance is used.
+ * nothing, where one did, where an email's number is only in the Amazon account how to share the parcel from Amazon's
+ * app and the Amazon guide, where the server serves its guides ([guidePages]), and how many emails it read today, once
+ * half the day's allowance is used.
  */
 @Composable
 private fun RecentEmails(inbox: AddByEmail, offer: AddByEmailResponse, linkBaseUrl: String) {
@@ -273,11 +274,14 @@ private fun RecentEmails(inbox: AddByEmail, offer: AddByEmailResponse, linkBaseU
             }
         }
         if (emails.any { it.heldNoNumberUnexplained }) Note(localized("inbox.noNumber"))
-        if (guides && emails.any { it.heldNumberInAmazonAccount }) {
-            StepLink(
-                CarrierCatalog.amazonGuideUrl(linkBaseUrl, LocalLanguage.current), "add.amazonGuide",
-                Modifier.testTag(ADD_BY_EMAIL_AMAZON_GUIDE),
-            )
+        if (emails.any { it.heldNumberInAmazonAccount }) {
+            Note(localized("add.amazonShare"))
+            if (guides) {
+                StepLink(
+                    CarrierCatalog.amazonGuideUrl(linkBaseUrl, LocalLanguage.current), "add.amazonGuide",
+                    Modifier.testTag(ADD_BY_EMAIL_AMAZON_GUIDE),
+                )
+            }
         }
         if (offer.showsUsage) Note(localizer.text("inbox.usage", mapOf("used" to inbox.usedToday, "limit" to offer.dailyLimit)))
     }

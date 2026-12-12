@@ -134,6 +134,7 @@ import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
+import com.plhery.peekdeliverytracker.core.writtenAheadOnly
 import com.plhery.peekdeliverytracker.core.writtenDelivery
 import com.plhery.peekdeliverytracker.platform.Device
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -670,7 +671,8 @@ private fun LinkShared(
                     // A gift's recipient usually pays them at the door.
                     localizer.importCharges(parcel)?.let { SharedImportCharges(it, asksForNumber = parcel.trackingNumber.isEmpty()) }
                     if (identities.catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate) {
-                        ParcelJournal(parcel, tint)
+                        // While the card says the carrier posts a pre-written timeline, its steps show at first.
+                        ParcelJournal(parcel, tint, planOpen = gift != ParcelLinkGift.Own && parcel.writtenAheadOnly)
                     }
                     if (feedback != null) {
                         ParcelFeedbackQuestion(
@@ -983,6 +985,8 @@ private fun SharedParcelCard(
     val secondary = colors.secondaryText
     val uriHandler = LocalUriHandler.current
     val placed = parcel.hasMappedPlace
+    val writtenAhead = parcel.writtenAheadBy?.takeIf { !gift && parcel.writtenAheadOnly }
+    WrittenAheadCounted(parcel.id, writtenAhead != null) { source.action(it) }
     val arrived = !placed && parcel.currentStage == TrackingStage.Delivered && !large
     val label = if (parcel.carrier != CarrierId.Unknown || parcel.hasCarrierUpdate) {
         PipLabel(identity, numberHint?.masked ?: CarrierCatalog.format(parcel.trackingNumber, parcel.carrier))
@@ -1107,8 +1111,16 @@ private fun SharedParcelCard(
                     if (!gift && parcel.scheduledDelivery) {
                         EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
                     }
+                    // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: that it
+                    // is pre-written, and then only who to ask.
+                    writtenAhead?.let {
+                        Text(
+                            localizer.writtenAheadLine(it), Modifier.testTag(LINK_WRITTEN_AHEAD),
+                            color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
+                        )
+                    }
                     parcel.writtenAheadBy?.takeIf { !gift && parcel.writtenDelivery }?.let { writer ->
-                        EstimatesNote(writer, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
+                        EstimatesNote(writer, color = secondary, style = type.caption.sfLines(), textAlign = textAlign, askOnly = writtenAhead != null)
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
                     if (!gift && parcel.heldReturn) {
@@ -1589,6 +1601,7 @@ const val LINK_BOX = "parcelLink.box"
 const val LINK_PIP = "parcelLink.pip"
 const val LINK_OUTAGE = "parcelLink.outage"
 const val LINK_OUTAGE_PAGE = "parcelLink.outagePage"
+const val LINK_WRITTEN_AHEAD = "parcelLink.writtenAhead"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_ADD = "parcelLink.add"

@@ -1641,6 +1641,59 @@ class ParcelLogicTests {
         assertEquals(english.text("attention.customs"), ParcelAttention.Customs.label(stalled, english, now))
     }
 
+    // As src/lib/parcelStatus.test.ts: a carrier that wrote the whole timeline ahead, nothing confirmed past the registration.
+    @Test
+    fun aPreWrittenTimelineIsSaidOnTheFlagWhileNothingPastTheRegistrationIsConfirmed() {
+        val zone = ZoneId.systemDefault()
+        val now = ZonedDateTime.of(2026, 12, 11, 12, 0, 0, 0, zone).toInstant()
+        val id = UUID.randomUUID()
+        val english = Localizer(AppLanguage.En)
+        val label = makeParcel(id, events = listOf(event(id, TrackingStage.Registered, "2026-11-20T09:30:00Z")))
+            .copy(carrier = CarrierId.Yusuda, writtenAheadBy = CarrierId.Yusuda)
+        assertTrue(label.writtenAheadOnly)
+        assertEquals(ParcelAttention.Stalled, label.attention(now))
+        assertEquals("Yusuda posts a pre-written timeline, not real scans", ParcelAttention.Stalled.label(label, english, now))
+        assertEquals("Yusuda posts a pre-written timeline, not real scans", ParcelAttention.NotAnnounced.label(label, english, now))
+        assertTrue(label.flagSaysWrittenAhead(ParcelAttention.Stalled))
+        assertTrue(label.flagSaysWrittenAhead(ParcelAttention.NotAnnounced))
+        // Waiting without the registration, or with no scan at all, holds too.
+        assertTrue(label.copy(trackingEvents = listOf(event(id, TrackingStage.Pending, "2026-11-20T09:30:00Z"))).writtenAheadOnly)
+        assertTrue(label.copy(trackingEvents = emptyList()).writtenAheadOnly)
+        // Any other flag keeps its words, and the carrier's site down takes the flag's place.
+        assertEquals(english.text("attention.customs"), ParcelAttention.Customs.label(label, english, now))
+        assertFalse(label.flagSaysWrittenAhead(ParcelAttention.Customs))
+        assertFalse(label.flagSaysWrittenAhead(null))
+        assertFalse(label.copy(carrierOutage = CarrierOutage(CarrierId.Yusuda, since = "2026-12-11T10:00:00Z")).flagSaysWrittenAhead(ParcelAttention.Stalled))
+        // A scan past the registration, an archived parcel, or a carrier that writes nothing ahead: the flag says as before.
+        val moving = label.copy(trackingEvents = label.trackingEvents + event(id, TrackingStage.InTransit, "2026-11-25T09:30:00Z"))
+        assertFalse(moving.writtenAheadOnly)
+        assertTrue(ParcelAttention.Stalled.label(moving, english, now).startsWith("No tracking update since"))
+        assertFalse(label.copy(archivedAt = "2026-12-01T12:00:00Z").writtenAheadOnly)
+        assertFalse(label.copy(writtenAheadBy = null).writtenAheadOnly)
+        assertEquals("No tracking update since Fri 20 Nov", ParcelAttention.Stalled.label(label.copy(writtenAheadBy = null), english, now))
+        // Named in the reader's language from the catalog.
+        assertTrue(english.writtenAheadLine(CarrierId.XingheFreight).startsWith("Xinghe"))
+    }
+
+    /** The pre-written timeline's line counts once a day for each parcel, on the phone's calendar. */
+    @Test
+    fun aPreWrittenTimelineCountsOnceADay() {
+        WrittenAheadShown.reset()
+        val zone = ZoneId.of("Europe/Paris")
+        val first = UUID.randomUUID()
+        val morning = java.time.LocalDate.of(2026, 12, 11).atTime(9, 0).atZone(zone).toInstant()
+        assertEquals("parcel-written-ahead-shown", WrittenAheadShown.action)
+        assertTrue(WrittenAheadShown.take(first, morning, zone))
+        assertFalse(WrittenAheadShown.take(first, morning.plusSeconds(10 * 3_600), zone))
+        assertTrue(WrittenAheadShown.take(UUID.randomUUID(), morning, zone))
+        assertTrue(WrittenAheadShown.take(first, morning.plusSeconds(86_400), zone))
+        // Apart from the round-over count.
+        RoundOverShown.reset()
+        assertTrue(RoundOverShown.take(first, morning, zone))
+        RoundOverShown.reset()
+        WrittenAheadShown.reset()
+    }
+
     // As src/peek/ParcelPage.test.tsx: three weeks after the current scan, the quiet note says to ask the seller.
     @Test
     fun theQuietNoteSaysToAskTheSellerFrom21DaysAfterTheCurrentScan() {

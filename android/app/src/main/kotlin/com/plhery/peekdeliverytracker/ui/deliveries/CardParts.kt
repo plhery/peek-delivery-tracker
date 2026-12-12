@@ -407,20 +407,21 @@ private class RailStep(var current: Int)
 
 /**
  * Under the status of a parcel whose carrier shows steps it never scanned (`scheduledDelivery`, `writtenDelivery`): they
- * are estimates, and the seller or the carrier is who to ask, its name a link to its own help page when it has one.
+ * are estimates, and the seller or the carrier is who to ask, its name a link to its own help page when it has one. With
+ * `askOnly`, only who to ask, when a line above already says the steps are no real scans ([Localizer.writtenAheadLine]).
  */
 @Composable
-fun EstimatesNote(carrier: CarrierId, color: Color, style: TextStyle, textAlign: TextAlign? = null) {
+fun EstimatesNote(carrier: CarrierId, color: Color, style: TextStyle, textAlign: TextAlign? = null, askOnly: Boolean = false) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val identities = LocalCarrierIdentities.current ?: return
     val name = identities.displayName(carrier, language)
     val url = identities.catalog.helpUrl(carrier, language)
     val text = if (url == null) {
-        AnnotatedString(localizer.text("parcel.estimates", mapOf("carrier" to name)))
+        AnnotatedString(localizer.text(if (askOnly) "parcel.estimatesAsk" else "parcel.estimates", mapOf("carrier" to name)))
     } else {
         buildAnnotatedString {
-            localizer.text("parcel.estimatesHelp", mapOf("carrier" to name)).split("{{help}}").forEachIndexed { index, part ->
+            localizer.text(if (askOnly) "parcel.estimatesAskHelp" else "parcel.estimatesHelp", mapOf("carrier" to name)).split("{{help}}").forEachIndexed { index, part ->
                 if (index > 0) {
                     withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = color, textDecoration = TextDecoration.Underline)))) {
                         append(name)

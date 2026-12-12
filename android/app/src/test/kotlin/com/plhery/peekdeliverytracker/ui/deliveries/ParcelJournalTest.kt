@@ -83,12 +83,15 @@ class ParcelJournalTest {
 
     private var started = false
 
+    /** Whether the page says the carrier posts a pre-written timeline, which a test may change once it shows. */
+    private var planOpen by mutableStateOf(false)
+
     /** The journal of [shown] on the page's paper, tinted with [tint]. */
     private fun content(reduceMotion: Boolean, fontScale: Float = 1f): @Composable () -> Unit = {
         CardHost(reduceMotion = reduceMotion, fontScale = fontScale) {
             secondary = PeekTheme.colors.secondaryText
             Box(Modifier.background(PeekTheme.colors.paper).padding(18.dp)) {
-                ParcelJournal(shown, tint, Modifier.testTag(PAGE_JOURNAL))
+                ParcelJournal(shown, tint, Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen)
             }
         }
     }
@@ -325,6 +328,29 @@ class ParcelJournalTest {
         assertTrue(textExists(zoneLine))
         // And closed again.
         compose.onNodeWithTag(JOURNAL_PREDICTED).performClick()
+        compose.waitForIdle()
+        assertTrue(predictedRows().isEmpty())
+        assertEquals("$predictedNote Show them", lineWords())
+    }
+
+    // As src/components/TrackingJournal.test.tsx: while the page says the timeline is pre-written, its steps show at first.
+    @Test
+    fun whileThePageSaysTheTimelineIsPreWrittenItsStepsShowAtFirstAndFoldAgainOnceItStops() {
+        val label = scan(1, "2026-10-20T12:30:00Z", "The sender created a shipping label", TrackingStage.Registered)
+        planOpen = true
+        show(parcel(listOf(label)).copy(carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = wroteAhead))
+        assertEquals("$predictedNote Hide them", lineWords())
+        assertEquals(2, predictedRows().size)
+        assertEquals(secondary, color("Delivered"))
+        // The reader can still hide them.
+        compose.onNodeWithTag(JOURNAL_PREDICTED).performClick()
+        compose.waitForIdle()
+        assertTrue(predictedRows().isEmpty())
+        compose.onNodeWithTag(JOURNAL_PREDICTED).performClick()
+        compose.waitForIdle()
+        assertEquals(2, predictedRows().size)
+        // A scan takes the parcel past its registration: they fold again.
+        planOpen = false
         compose.waitForIdle()
         assertTrue(predictedRows().isEmpty())
         assertEquals("$predictedNote Show them", lineWords())

@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -140,6 +141,13 @@ class ParcelPassCardScreenshotTest {
     @Test
     fun arrivedLight() = shot("card_arrived_light", arrived = true) { DemoCards.parcel("Coffee beans") }
 
+    /** Card 674: its carrier wrote the whole timeline ahead and confirmed only the label; the flag says it is pre-written. */
+    @Test
+    fun writtenAheadLight() = shot("card_written_ahead_light", noticed = true) { preWritten() }
+
+    @Test
+    fun writtenAheadDark() = shot("card_written_ahead_dark", dark = true, noticed = true) { preWritten() }
+
     @Test
     fun selectedLight() = shot("card_selected_light", selected = true) { DemoCards.parcel("Belgian chocolate") }
 
@@ -162,6 +170,12 @@ class ParcelPassCardScreenshotTest {
         vinyl.copy(
             trackingEvents = vinyl.trackingEvents.map { it.copy(occurredAt = DateParser.isoString(DateParser.date(it.occurredAt)!!.minus(Duration.ofDays(5)))) },
         )
+    }
+
+    /** The vinyl at its label five days ago, carried by Yusuda, which writes the whole timeline in advance. */
+    private fun preWritten(): Parcel = stalled().let { vinyl ->
+        val label = vinyl.trackingEvents.minBy { it.occurredAt }.copy(stage = TrackingStage.Registered, description = "Electronic information received")
+        vinyl.copy(carrier = CarrierId.Yusuda, writtenAheadBy = CarrierId.Yusuda, trackingEvents = listOf(label))
     }
 
     /** `noticed`: in the list's attention section, where the card says what the parcel needs. */

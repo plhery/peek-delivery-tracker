@@ -63,6 +63,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.WorldAtlas
+import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -721,43 +722,70 @@ class LivePassTest {
         assertFalse(exists(PAGE_QUIET))
     }
 
-    @Test
-    fun aLabelWhoseCarrierWroteTheRestAheadSaysOnlyWhereToLook() {
-        val parcels = quietParcels().map { parcel ->
-            if (!parcel.label.startsWith("Cat tree")) {
-                parcel
-            } else {
-                parcel.copy(trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) }, writtenAheadBy = CarrierId.Gzyl)
-            }
+    /** The demo list with Cat tree at its label, its carrier GZYL, which writes the whole timeline ahead, with `written`. */
+    private fun preWritten(written: List<PlannedTrackingEvent>? = null): List<Parcel> = quietParcels().map { parcel ->
+        if (!parcel.label.startsWith("Cat tree")) {
+            parcel
+        } else {
+            parcel.copy(
+                trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
+                writtenAheadBy = CarrierId.Gzyl,
+                writtenAheadEvents = written,
+            )
         }
-        show(parcels = parcels)
+    }
+
+    // As src/components/ParcelCard.test.tsx and ParcelDetail.writtenAhead.test.tsx.
+    @Test
+    fun aLabelWhoseCarrierWroteTheRestAheadSaysItIsPreWrittenOnItsCardAndItsPageCountedOnce() {
+        WrittenAheadShown.reset()
+        show(parcels = preWritten())
+        // The card's flag says it, in place of how long the parcel has been quiet.
+        assertEquals(1, compose.onAllNodes(hasText("GZYL posts a pre-written timeline, not real scans"), useUnmergedTree = true).fetchSemanticsNodes().size)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-written-ahead-shown" })
         open("Cat tree")
-        // Only the history's line, that the carrier's site lists the whole route in advance.
+        // Under the status, then the history's line, that the carrier's site lists the whole route in advance.
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a pre-written timeline, not real scans")
         assertTrue(textExists("GZYL’s site lists the whole route in advance, delivery included. Those steps aren’t real scans."))
         assertFalse(textExists("Written in advance for"))
         assertFalse(textExists("hasn’t handed it"))
         assertFalse(textExists("ask the seller"))
+        assertFalse(textExists("contact the seller"))
         assertFalse(exists(PAGE_QUIET))
+        // Counted once that day for the parcel, its card and its page together.
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-written-ahead-shown" })
+        WrittenAheadShown.reset()
+    }
+
+    @Test
+    fun aPreWrittenDeliveryUnderTheLineSaysOnlyWhoToAskAndItsStepsShowOpen() {
+        val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-01T07:00:00Z")
+        // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
+        show(parcels = preWritten(listOf(written)), identities = helpPageIdentities(CarrierId.Gzyl.rawValue to null))
+        open("Cat tree")
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL posts a pre-written timeline, not real scans")
+        assertTrue(textExists("If you have any questions, contact the seller."))
+        assertFalse(textExists("GZYL shows estimates rather than real scans"))
+        // The step it wrote shows at first, greyed apart from the scans.
+        assertTrue(textExists("Written in advance for"))
     }
 
     @Test
     fun aDeliveryTheCarrierWroteAheadSaysToAskTheSeller() {
         val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-01T07:00:00Z")
+        // Past the order's registration: the written steps are estimates, folded in the history.
         val parcels = quietParcels().map { parcel ->
-            if (!parcel.label.startsWith("Cat tree")) {
-                parcel
-            } else {
-                parcel.copy(
-                    trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
-                    writtenAheadBy = CarrierId.Gzyl,
-                    writtenAheadEvents = listOf(written),
-                )
-            }
+            if (!parcel.label.startsWith("Cat tree")) parcel else parcel.copy(writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = listOf(written))
         }
         // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
         show(parcels = parcels, identities = helpPageIdentities(CarrierId.Gzyl.rawValue to null))
         open("Cat tree")
         assertTrue(textExists("GZYL shows estimates rather than real scans. If you have any questions, contact the seller."))
+        assertFalse(exists(PAGE_WRITTEN_AHEAD))
+        assertFalse(textExists("pre-written"))
+        assertFalse(textExists("Written in advance for"))
     }
 
     @Test

@@ -95,6 +95,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.shipmentFacts
 import com.plhery.peekdeliverytracker.core.waitingAt
+import com.plhery.peekdeliverytracker.core.writtenAheadOnly
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -429,6 +430,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
         RoundOverCounted(state, parcel)
+        WrittenAheadCounted(parcel.id, parcel.writtenAheadOnly && !state.source.isFrozen(parcel)) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
         PickupPoint(state, parcel)
@@ -627,16 +629,17 @@ private fun PassAndHistory(columns: Boolean, modifier: Modifier, content: @Compo
 @Composable
 private fun PageHistory(state: DeliveriesState, parcel: Parcel, pageId: UUID, history: Boolean, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(STACK_SPACING)) {
-        if (history) Journal(parcel)
+        // While the page says the carrier posts a pre-written timeline, its steps show at first.
+        if (history) Journal(parcel, planOpen = parcel.writtenAheadOnly && !state.source.isFrozen(parcel))
         SyncStatus(state, parcel, pageId)
     }
 }
 
-/** The tracking history ([ParcelJournal]) in its carrier's ink. */
+/** The tracking history ([ParcelJournal]) in its carrier's ink, its predicted steps shown at first with `planOpen`. */
 @Composable
-private fun Journal(parcel: Parcel) {
+private fun Journal(parcel: Parcel, planOpen: Boolean) {
     val identity = shownCarrierIdentity(parcel, LocalLocalizer.current, LocalLanguage.current) ?: return
-    ParcelJournal(parcel, PeekTheme.colors.resolve(identity.ink), Modifier.testTag(PAGE_JOURNAL))
+    ParcelJournal(parcel, PeekTheme.colors.resolve(identity.ink), Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen)
 }
 
 /**

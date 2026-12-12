@@ -32,6 +32,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -228,6 +229,25 @@ class PassNotesScreenshotTest {
     fun aTimelineWrittenAhead() = pass("pass_written_ahead_light") {
         DemoCards.parcel("Moon lamp").copy(carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl)
     }
+
+    /** Moon lamp at its label, carried by Yusuda, which wrote the whole timeline ahead, its delivery among the steps. */
+    private fun preWritten(lamp: Parcel): Parcel {
+        val label = lamp.trackingEvents.minBy { it.occurredAt }.copy(stage = TrackingStage.Registered, description = "Electronic information received")
+        fun step(description: String, stage: TrackingStage, days: Long) =
+            PlannedTrackingEvent(description = description, stage = stage, occurredAt = DateParser.isoString(CAPTURED.minus(Duration.ofDays(days))))
+        return lamp.copy(
+            carrier = CarrierId.Yusuda, writtenAheadBy = CarrierId.Yusuda, trackingEvents = listOf(label),
+            writtenAheadEvents = listOf(step("Departed the origin facility", TrackingStage.InTransit, 3), step("Delivered", TrackingStage.Delivered, 1)),
+        )
+    }
+
+    /** Card 674: nothing past the label confirmed, the line under the status says the timeline is pre-written, then who to ask. */
+    @Test
+    fun aTimelineWrittenAheadOnly() = pass("pass_written_ahead_only_light") { preWritten(DemoCards.parcel("Moon lamp")) }
+
+    /** And its history shows the steps it wrote at first, greyed apart from the label. */
+    @Test
+    fun aTimelineWrittenAheadOnlyInTheHistory() = page("page_written_ahead_only_light", demo("Moon lamp", ::preWritten), "Moon lamp", PAGE_JOURNAL)
 
     // The facts.
 

@@ -610,11 +610,20 @@ fun Parcel.roundOver(now: Instant = AppClock.now()): Boolean =
  * delivery recorded ([Parcel.roundOver]): at most once a day for each parcel while the app runs, as the web counts it
  * on a page load (`useRoundOverShown`).
  */
-object RoundOverShown {
-    const val ACTION = "parcel-round-over-shown"
+object RoundOverShown : ShownOnceADay("parcel-round-over-shown")
+
+/**
+ * Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
+ * not real scans ([writtenAheadOnly]): at most once a day for each parcel while the app runs, as the web counts it on a
+ * page load (`useWrittenAheadShown`).
+ */
+object WrittenAheadShown : ShownOnceADay("parcel-written-ahead-shown")
+
+/** A line counted as shown (`action`) at most once a day for each parcel while the app runs. */
+open class ShownOnceADay(val action: String) {
     private val counted = mutableSetOf<String>()
 
-    /** Whether the parcel's round-over status counts as shown at `now`: once each day on the phone's calendar. */
+    /** Whether the parcel's line counts as shown at `now`: once each day on the phone's calendar. */
     @Synchronized
     fun take(parcelId: UUID, now: Instant = AppClock.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
         counted.add("$parcelId:${now.atZone(zone).toLocalDate()}")
@@ -691,6 +700,23 @@ val Parcel.scheduledDelivery: Boolean
 val Parcel.writtenDelivery: Boolean
     get() = writtenAheadBy != null && currentStage != TrackingStage.Delivered && currentStage != TrackingStage.Returned &&
         writtenAheadEvents.orEmpty().any { it.stage == TrackingStage.Delivered }
+
+/**
+ * Whether the carrier writes the parcel's whole timeline in advance (`writtenAheadBy`) and nothing past the order's
+ * registration is confirmed (`writtenAheadOnly`): the stage stays registered, or waiting without the registration, and
+ * one line says why ([Localizer.writtenAheadLine]), on the card in place of the stalled or not-announced flag's words and
+ * on the page under the status, where the history shows the carrier's pre-written steps open. Open parcels only.
+ */
+val Parcel.writtenAheadOnly: Boolean
+    get() = writtenAheadBy != null && !isArchived &&
+        currentStage.let { it == null || it == TrackingStage.Pending || it == TrackingStage.Registered }
+
+/**
+ * Whether a card's flag `flag` says the carrier posts a pre-written timeline ([writtenAheadOnly]): flagged stalled or not
+ * announced, while the carrier's site is up, whose outage chip takes its place.
+ */
+fun Parcel.flagSaysWrittenAhead(flag: ParcelAttention?): Boolean =
+    (flag == ParcelAttention.Stalled || flag == ParcelAttention.NotAnnounced) && writtenAheadOnly && shownCarrierOutage == null
 
 /** A parcel this long without a scan may be lost: its quiet note says to ask the seller. */
 private const val LONG_QUIET_SECONDS = 21 * 86_400
@@ -922,9 +948,12 @@ enum class ParcelAttention(val rawValue: String) {
     /**
      * What `parcel`'s flag says (`attentionLabel`). One that went quiet names the day of its current scan as a short
      * date ([Localizer.shortDate]): "No tracking update since Mon 12 Oct", so a parcel silent for a month doesn't read
-     * as four days; one out for delivery on a round that is over, that no delivery was recorded yet.
+     * as four days; one out for delivery on a round that is over, that no delivery was recorded yet; one whose carrier
+     * wrote its whole timeline ahead, with nothing confirmed past the registration, that it is pre-written ([writtenAheadOnly]).
      */
     fun label(parcel: Parcel, localizer: Localizer, now: Instant = AppClock.now()): String {
+        // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: the flag says why.
+        if ((this == Stalled || this == NotAnnounced) && parcel.writtenAheadOnly) parcel.writtenAheadBy?.let { return localizer.writtenAheadLine(it) }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if (this == Stalled && parcel.currentEvent?.stage == TrackingStage.OutForDelivery) return localizer.text("attention.noDeliveryYet")
         val latest = if (this == Stalled) parcel.currentEvent?.displayDate else null

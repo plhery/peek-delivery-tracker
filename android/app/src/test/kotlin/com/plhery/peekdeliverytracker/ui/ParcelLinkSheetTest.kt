@@ -22,6 +22,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -56,6 +57,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
+import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
 import com.plhery.peekdeliverytracker.core.api.GiftWords
@@ -89,6 +91,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
 import com.plhery.peekdeliverytracker.ui.deliveries.GlassOverlayLayer
 import com.plhery.peekdeliverytracker.ui.deliveries.INLINE_TOAST
 import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_PREDICTED
+import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_PREDICTED_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_TOGGLE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ADD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ALREADY
@@ -111,6 +114,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SIGN_IN
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SURPRISE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_TRY_AGAIN
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_WRITTEN_AHEAD
 import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_STATUSES
@@ -1020,6 +1024,33 @@ class ParcelLinkSheetTest {
         check(exists(JOURNAL_TOGGLE))
         assertFalse(exists(JOURNAL_PREDICTED))
         assertFalse(shows(text("timeline.predicted.note")))
+    }
+
+    // As src/peek/ParcelPage.test.tsx: a carrier that wrote the whole timeline ahead, nothing confirmed past the label.
+    @Test
+    fun aLinkWhoseCarrierWroteTheWholeTimelineAheadSaysItIsPreWrittenAndShowsItsStepsCountedOnce() {
+        WrittenAheadShown.reset()
+        val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-28T07:00:00Z")
+        fun PublicParcelResponse.preWritten() = copy(
+            parcel = parcel.copy(
+                trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
+                writtenAheadBy = CarrierId.Yusuda, writtenAheadEvents = listOf(written),
+            ),
+        )
+        show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().preWritten() else LinkFixtures.viewer().preWritten() } })
+        open()
+        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda posts a pre-written timeline, not real scans")
+        // Only who to ask under it, and the step it wrote shows at first.
+        assertTrue(shows("If you have any questions, contact the seller"))
+        assertFalse(shows("shows estimates rather than real scans"))
+        assertTrue(exists(JOURNAL_PREDICTED_ROW))
+        assertEquals(1, links.actions.count { it == "parcel-written-ahead-shown" })
+        // A gift on its way says nothing of it.
+        open(giftId)
+        check(exists(LINK_SURPRISE))
+        assertFalse(exists(LINK_WRITTEN_AHEAD))
+        assertFalse(shows("pre-written"))
+        WrittenAheadShown.reset()
     }
 
     @Test

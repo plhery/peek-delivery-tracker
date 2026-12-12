@@ -727,6 +727,10 @@ class Localizer(
     fun widgetStatus(parcel: Parcel, now: Instant = AppClock.now()): String =
         if (parcel.widgetStage(now) == parcel.currentStage) parcelStatus(parcel, now) else text(TrackingStage.InTransit.localizationKey)
 
+    /** "Yusuda posts a pre-written timeline, not real scans", naming `carrier`, which wrote it ([writtenAheadOnly]). */
+    fun writtenAheadLine(carrier: CarrierId): String =
+        text("attention.writtenAhead", mapOf("carrier" to CarrierCatalog.shared.info(carrier, language).displayName))
+
     /** The estimate a card, a widget or a shared line gives: a window of days that has begun, by the day it ends. */
     fun parcelDeliveryEstimate(parcel: Parcel, now: Instant = AppClock.now()): String? {
         val value = shownEstimate(parcel, now) ?: return null

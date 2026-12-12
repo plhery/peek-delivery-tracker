@@ -99,7 +99,9 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.RoundOverShown
+import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.flagSaysWrittenAhead
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
@@ -967,6 +969,10 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     } else {
         remember(flagging, localizer, language) { flagging.notice(now())?.label(flagging, localizer, now()) }
     }
+    // Counted when the flag says the carrier posts a pre-written timeline, not while the carrier's site down takes its place.
+    WrittenAheadCounted(parcel.id, item.attention && !state.source.isFrozen(parcel) && parcel.flagSaysWrittenAhead(parcel.notice(now()))) {
+        state.source.action(it)
+    }
     val place = state.cardPlace(parcel.id)
     val onName = state.names(parcel.id)
     ArrivalCelebration(state, parcel.id, place) {
@@ -1023,6 +1029,8 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             val notice = if (item.kind != ParcelSectionKind.Attention) null else remember(parcel, localizer, language) {
                 parcel.notice(now())?.label(parcel, localizer, now())
             }
+            val flagged = item.kind == ParcelSectionKind.Attention && !state.source.isFrozen(parcel)
+            WrittenAheadCounted(parcel.id, flagged && parcel.flagSaysWrittenAhead(parcel.notice(now()))) { state.source.action(it) }
             // An archived parcel found here isn't archived again by a swipe; its menu restores it.
             ArrivalCelebration(state, parcel.id) {
                 SwipeableCard(state, parcel, Radii.card, shadow = false, swipes = !parcel.isArchived) { moved, open, tap, menu, archive ->
@@ -1171,7 +1179,20 @@ internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
     val now = LocalNow.current
     val roundOver = parcel.roundOver(now())
     LaunchedEffect(parcel.id, roundOver) {
-        if (roundOver && RoundOverShown.take(parcel.id, now())) state.source.action(RoundOverShown.ACTION)
+        if (roundOver && RoundOverShown.take(parcel.id, now())) state.source.action(RoundOverShown.action)
+    }
+}
+
+/**
+ * Counts a card's flag or a parcel's page saying the carrier posts a pre-written timeline, not real scans, while `shown`
+ * ([com.plhery.peekdeliverytracker.core.writtenAheadOnly]): once a day for each parcel ([WrittenAheadShown]), as the web
+ * counts its card and its page.
+ */
+@Composable
+internal fun WrittenAheadCounted(parcelId: UUID, shown: Boolean, action: (String) -> Unit) {
+    val now = LocalNow.current
+    LaunchedEffect(parcelId, shown) {
+        if (shown && WrittenAheadShown.take(parcelId, now())) action(WrittenAheadShown.action)
     }
 }
 

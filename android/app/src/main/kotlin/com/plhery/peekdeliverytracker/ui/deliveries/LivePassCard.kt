@@ -90,6 +90,7 @@ import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
+import com.plhery.peekdeliverytracker.core.writtenAheadOnly
 import com.plhery.peekdeliverytracker.core.writtenDelivery
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -409,12 +410,18 @@ internal fun LivePassCard(
                     Modifier.testTag(PAGE_PHONE_DIGITS_MORE),
                 ) { onEditCarrier(null, it) }
             }
+            val writtenAhead = parcel.writtenAheadBy?.takeIf { parcel.writtenAheadOnly && !frozen }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(localizer.parcelStatus(parcel, now), color = ink, style = type.subheadline.sfLines())
                 // A round that is over, named in the status: that no delivery was recorded since, muted, instead of a passed day.
                 val roundOver = parcel.roundOver(now)
                 if (roundOver) {
                     Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
+                }
+                // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: that
+                // it is pre-written, muted.
+                writtenAhead?.let {
+                    Text(localizer.writtenAheadLine(it), Modifier.testTag(PAGE_WRITTEN_AHEAD), color = secondary, style = type.caption.sfLines())
                 }
                 // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A day
                 // Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.
@@ -440,12 +447,12 @@ internal fun LivePassCard(
                 )
             }
             // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates,
-            // and the seller or the carrier is who to ask.
+            // and the seller or the carrier is who to ask; only who to ask under the line that says the timeline is pre-written.
             if (parcel.scheduledDelivery) {
                 EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines())
             }
             parcel.writtenAheadBy?.takeIf { !parcel.isArchived && !frozen && parcel.writtenDelivery }?.let { writer ->
-                EstimatesNote(writer, color = secondary, style = type.caption.sfLines())
+                EstimatesNote(writer, color = secondary, style = type.caption.sfLines(), askOnly = writtenAhead != null)
             }
             // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
             if (!parcel.isArchived && !frozen && parcel.heldReturn) {

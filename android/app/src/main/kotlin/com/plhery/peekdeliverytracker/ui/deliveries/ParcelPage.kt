@@ -78,6 +78,7 @@ import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ParcelAttention
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
@@ -360,8 +361,9 @@ private fun PageScroll(state: DeliveriesState, parcel: Parcel, pageId: UUID, fee
                 LiveParcelPass(state, parcel, pageId, divided = !columns, Modifier.fillMaxWidth())
                 PageHistory(state, parcel, pageId, history, Modifier.fillMaxWidth())
             }
-            // Below the paper, on the ground it lies on, 8 in from its sides and no wider than 608.
-            if (feedback != null) {
+            // Below the paper, on the ground it lies on, 8 in from its sides and no wider than 608. It waits while the
+            // carrier is checked on opening, for what the check brings.
+            if (feedback != null && !state.source.parcelCheck(parcel).sweeping) {
                 ParcelFeedbackQuestion(
                     feedback, { viewport[0] }, Modifier.widthIn(max = FEEDBACK_WIDTH).padding(horizontal = FEEDBACK_SIDE), menu = true,
                     onHelp = { state.source.action("parcel-carrier-help") },
@@ -486,7 +488,7 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
         onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) }, onRename = { state.renameOnPage(pageId, it) },
         onShare = { state.shareOnPage(pageId, it) },
         onTrackSuggested = { state.trackSuggested(it, parcel.label) }, sameParcel = sameParcel,
-        onPromptShown = { state.source.action(it) },
+        onPromptShown = { state.source.action(it) }, check = state.source.parcelCheck(parcel),
     )
 }
 
@@ -630,16 +632,21 @@ private fun PassAndHistory(columns: Boolean, modifier: Modifier, content: @Compo
 private fun PageHistory(state: DeliveriesState, parcel: Parcel, pageId: UUID, history: Boolean, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(STACK_SPACING)) {
         // While the page says the carrier posts a pre-written timeline, its steps show at first.
-        if (history) Journal(parcel, planOpen = parcel.writtenAheadOnly && !state.source.isFrozen(parcel))
+        if (history) Journal(parcel, planOpen = parcel.writtenAheadOnly && !state.source.isFrozen(parcel), state.source.parcelCheck(parcel).sweeping)
         SyncStatus(state, parcel, pageId)
     }
 }
 
-/** The tracking history ([ParcelJournal]) in its carrier's ink, its predicted steps shown at first with `planOpen`. */
+/**
+ * The tracking history ([ParcelJournal]) in its carrier's ink, its predicted steps shown at first with `planOpen`, and a
+ * row for the news while its carrier is `checking` on opening.
+ */
 @Composable
-private fun Journal(parcel: Parcel, planOpen: Boolean) {
-    val identity = shownCarrierIdentity(parcel, LocalLocalizer.current, LocalLanguage.current) ?: return
-    ParcelJournal(parcel, PeekTheme.colors.resolve(identity.ink), Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen)
+private fun Journal(parcel: Parcel, planOpen: Boolean, checking: Boolean) {
+    val language = LocalLanguage.current
+    val identity = shownCarrierIdentity(parcel, LocalLocalizer.current, language) ?: return
+    val carrier = if (checking) CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName else null
+    ParcelJournal(parcel, PeekTheme.colors.resolve(identity.ink), Modifier.testTag(PAGE_JOURNAL), planOpen = planOpen, checkingWith = carrier)
 }
 
 /**
@@ -654,10 +661,14 @@ private fun SyncStatus(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val identity = shownCarrierIdentity(parcel, LocalLocalizer.current, LocalLanguage.current) ?: return
     val refreshes = state.sample(pageId) == null && !parcel.isArchived &&
         CarrierCatalog.shared.tracksAutomatically(parcel.activeTrackingCarrier)
+    val language = LocalLanguage.current
+    val noAnswer = if (state.source.parcelCheck(parcel) != ParcelCheck.Failed) null else LocalLocalizer.current.text(
+        "check.noAnswer", mapOf("carrier" to CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName),
+    )
     SyncLine(
         parcel, PeekTheme.colors.resolve(identity.ink), working = state.pageWorking(pageId),
         onRefresh = if (refreshes) ({ state.refreshOnPage(pageId, parcel) }) else null,
-        Modifier.testTag(PAGE_SYNC_LINE),
+        Modifier.testTag(PAGE_SYNC_LINE), noAnswer = noAnswer,
     )
 }
 
@@ -1012,6 +1023,8 @@ const val PAGE_BACK = "parcelPage.back"
 const val PAGE_MENU_BUTTON = "parcelPage.menuButton"
 const val PAGE_MENU = "parcelPage.menu"
 const val PAGE_PASS = "parcelPage.pass"
+const val PAGE_STATUS = "parcelPage.status"
+const val PAGE_STILL_CHECKING = "parcelPage.stillChecking"
 const val PAGE_MARKS = "parcelPage.marks"
 const val PAGE_GLOBE = "parcelPage.globe"
 const val PAGE_SHARE = "parcelPage.share"

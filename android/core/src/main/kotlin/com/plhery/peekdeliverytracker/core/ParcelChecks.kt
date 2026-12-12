@@ -1,0 +1,175 @@
+package com.plhery.peekdeliverytracker.core
+
+import com.plhery.peekdeliverytracker.core.api.Parcel
+import java.time.Duration
+import java.time.Instant
+import java.util.UUID
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * What a parcel shows while the check an opening of the apps brought forward runs (the list's `checking_since`,
+ * docs/ROUTING.md): its words shimmer ([Checking]), the page says it is still at it from 10 s ([Slow]), and a carrier
+ * that didn't answer leaves the check's age said ([Failed]). A parcel with no check under way shows [None], as it
+ * always has.
+ */
+enum class ParcelCheck {
+    None, Checking, Slow, Failed;
+
+    /** Its words shimmer. */
+    val sweeping: Boolean get() = this == Checking || this == Slow
+}
+
+/**
+ * The checks the account's list reads name, as the web follows them (`parcelCheck.ts`): each shows at once on the first
+ * read that has it, or [SHOW_AFTER] later when the parcel was already on screen without it, stays at least [MIN_SHOWN],
+ * turns [ParcelCheck.Slow] after [SLOW_AFTER], and gives up as unanswered after [GIVE_UP]. When the list's read no
+ * longer marks it, the parcel's `checked_at` says whether a source answered: news when its `news_at` moved. A carrier
+ * that didn't answer stays said until a later read has another `checked_at`.
+ *
+ * [count] hears each check once as it shows (`parcel-checking-shown`) and once as it ends: `parcel-checking-news`,
+ * `-no-news` or `-no-answer`. A check that ends before it shows counts nothing. Called on the store's thread.
+ */
+class ParcelChecks(private val count: (event: String) -> Unit = {}) {
+    private enum class Outcome(val event: String) { News("parcel-checking-news"), NoNews("parcel-checking-no-news"), NoAnswer("parcel-checking-no-answer") }
+
+    private class Watch(
+        /** The server's `checking_since`. */
+        val since: String,
+        val start: Instant,
+        /** When the mark shows. */
+        val show: Instant,
+        /** What the parcel said when the check started, to tell news from none once it ends. */
+        val checkedAt: String?,
+        val newsAt: String?,
+    ) {
+        var ended: Instant? = null
+        var outcome: Outcome? = null
+        var shownCounted = false
+        var endCounted = false
+    }
+
+    private val watches = HashMap<UUID, Watch>()
+
+    /** Parcels read without a check under way: a check that starts later starts while the reader looks. */
+    private val known = HashSet<UUID>()
+
+    private val statesState = MutableStateFlow<Map<UUID, ParcelCheck>>(emptyMap())
+
+    /** Each parcel's mark other than [ParcelCheck.None], as of the last [observe] or [tick]. */
+    val states: StateFlow<Map<UUID, ParcelCheck>> = statesState.asStateFlow()
+
+    /**
+     * Takes in what a read of the account's list says, then [tick]s: the next moment a mark changes, or null. Only the
+     * list carries `checking_since`: a parcel read on its own, or a saved list, says nothing of a check.
+     */
+    fun observe(parcels: List<Parcel>, now: Instant): Instant? {
+        for (parcel in parcels) observe(parcel, now)
+        return tick(now)
+    }
+
+    private fun observe(parcel: Parcel, now: Instant) {
+        val since = parcel.checkingSince?.takeIf { value ->
+            DateParser.date(value)?.let { Duration.between(it, now) < STALE } == true
+        }
+        val watch = watches[parcel.id]
+        if (since != null && watch?.since != since) {
+            watches[parcel.id] = Watch(
+                since, DateParser.date(since)!!, if (parcel.id in known) now.plus(SHOW_AFTER) else now, parcel.checkedAt, parcel.newsAt,
+            )
+        } else if (since == null && watch != null && watch.ended == null) {
+            // Cleared: a source answered once checked_at reaches the check, none did when only last_synced_at does. A
+            // check the server dropped, the parcel being fresh by then, moved neither.
+            watch.ended = now
+            watch.outcome = when {
+                reaches(parcel.checkedAt, watch.start) -> if (parcel.newsAt != watch.newsAt) Outcome.News else Outcome.NoNews
+                reaches(parcel.lastSyncedAt, watch.start) -> Outcome.NoAnswer
+                else -> Outcome.NoNews
+            }
+        } else if (since == null && watch?.outcome == Outcome.NoAnswer && parcel.checkedAt != watch.checkedAt) {
+            // A later check heard from the carrier: the parcel reads as before.
+            watches.remove(parcel.id)
+        }
+        if (since == null) known += parcel.id
+    }
+
+    private fun reaches(value: String?, start: Instant): Boolean = value?.let(DateParser::date)?.let { it >= start } == true
+
+    /** The parcel's mark at [now]: a pure reading of what [observe] took in. */
+    fun state(id: UUID, now: Instant): ParcelCheck {
+        val watch = watches[id] ?: return ParcelCheck.None
+        if (now < watch.show) return ParcelCheck.None
+        val ended = watch.ended ?: watch.show.plus(GIVE_UP).takeIf { now >= it }
+        val outcome = watch.outcome ?: if (ended != null) Outcome.NoAnswer else null
+        val failed = if (outcome == Outcome.NoAnswer) ParcelCheck.Failed else ParcelCheck.None
+        // Ended before it showed: nothing showed, unless nobody answered.
+        if (ended != null && ended < watch.show) return failed
+        if (ended == null) return if (Duration.between(watch.show, now) >= SLOW_AFTER) ParcelCheck.Slow else ParcelCheck.Checking
+        if (Duration.between(watch.show, now) < MIN_SHOWN) return ParcelCheck.Checking
+        return failed
+    }
+
+    /**
+     * Gives up on the checks [GIVE_UP] has passed, counts what showed and ended, forgets the checks that have nothing
+     * left to show, and sets [states]. Returns the next moment a mark changes, for the next tick, or null.
+     */
+    fun tick(now: Instant): Instant? {
+        var next: Instant? = null
+        val iterator = watches.entries.iterator()
+        while (iterator.hasNext()) {
+            val watch = iterator.next().value
+            if (watch.ended == null && now >= watch.show.plus(GIVE_UP)) {
+                watch.ended = watch.show.plus(GIVE_UP)
+                watch.outcome = Outcome.NoAnswer
+            }
+            val showed = now >= watch.show && watch.ended.let { it == null || it >= watch.show }
+            if (showed && !watch.shownCounted) {
+                watch.shownCounted = true
+                count("parcel-checking-shown")
+            }
+            val outcome = watch.outcome
+            if (watch.ended != null && outcome != null && watch.shownCounted && !watch.endCounted) {
+                watch.endCounted = true
+                count(outcome.event)
+            }
+            // A check that ended with an answer, or never showed, leaves nothing behind once its last moment has passed.
+            if (watch.ended != null && outcome != Outcome.NoAnswer && now >= watch.show.plus(MIN_SHOWN)) {
+                iterator.remove()
+                continue
+            }
+            for (moment in listOf(watch.show, watch.show.plus(MIN_SHOWN), watch.show.plus(SLOW_AFTER), watch.show.plus(GIVE_UP))) {
+                if (moment > now && (next == null || moment < next)) next = moment
+            }
+        }
+        statesState.value = watches.keys.mapNotNull { id -> state(id, now).takeIf { it != ParcelCheck.None }?.let { id to it } }.toMap()
+        return next
+    }
+
+    /** Forgets every check, as the account changes. */
+    fun forget() {
+        watches.clear()
+        known.clear()
+        statesState.value = emptyMap()
+    }
+
+    companion object {
+        /** A check that starts while the reader looks shows only after this, so a quick one never flashes. */
+        val SHOW_AFTER: Duration = Duration.ofMillis(300)
+
+        /** Once shown, the mark stays at least this long, so it never blinks. */
+        val MIN_SHOWN: Duration = Duration.ofMillis(800)
+
+        /** From then the page says it is still checking. */
+        val SLOW_AFTER: Duration = Duration.ofSeconds(10)
+
+        /** Then the app stops waiting, and says the carrier didn't answer. */
+        val GIVE_UP: Duration = Duration.ofSeconds(45)
+
+        /** How often the store asks after the checks it follows. */
+        val POLL: Duration = Duration.ofSeconds(2)
+
+        /** A mark older than the server keeps one is a stale copy: nothing shows for it. */
+        private val STALE: Duration = Duration.ofMinutes(10)
+    }
+}

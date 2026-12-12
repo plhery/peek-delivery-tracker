@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
@@ -19,6 +20,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
@@ -34,7 +36,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * A parcel's page's frame on the iPhone the captures were taken on (440 × 956 points at three pixels to the point), in
  * the demo at the captures' moment: Birthday gift's page at rest over the list, light and dark and in Russian and
- * Chinese, its ••• menu open without and with a keyboard, its rename alert light and dark, at an accessibility text
+ * Chinese, still checking with its carrier light and dark and once its carrier didn't answer, its ••• menu open without and with a keyboard, its rename alert light and dark, at an accessibility text
  * size and under Reduce Transparency light and dark, its delete question light and dark, the list's error alert light and dark, the page of a parcel gone, and the
  * page beside the list on a tablet on its side, the history beside the pass. Then a guest's page of a parcel Peek forgot, and
  * Peek AI's sheet light and dark, with the hours light and dark, and on a tablet. The page dragged down, under its bar, is
@@ -130,6 +132,35 @@ class ParcelPageScreenshotTest {
         show(language = AppLanguage.Zh)
         open(AppLanguage.Zh)
         compose.screenshot("page_zh")
+    }
+
+    /**
+     * Birthday gift's page while its opening still checks with Chronopost after 10 s, the band of the shimmer halfway
+     * across the status and the date: the wait said under them, and the history led by the check's row under a heading
+     * of today's.
+     */
+    @Test
+    fun thePageStillCheckingWithTheCarrier() {
+        show { checks = mapOf(DemoCards.parcel("Birthday gift").id to ParcelCheck.Slow) }
+        open()
+        compose.screenshot("page_checking_light")
+    }
+
+    @Test
+    fun thePageStillCheckingWithTheCarrierInDark() {
+        show(dark = true) { checks = mapOf(DemoCards.parcel("Birthday gift").id to ParcelCheck.Slow) }
+        open()
+        compose.screenshot("page_checking_dark")
+    }
+
+    /** Birthday gift's page once Chronopost didn't answer the check, scrolled to its freshness line, which says so first. */
+    @Test
+    fun thePageWhoseCarrierDidNotAnswer() {
+        show { checks = mapOf(DemoCards.parcel("Birthday gift").id to ParcelCheck.Failed) }
+        open()
+        compose.onNodeWithTag(PAGE_SYNC_LINE).performScrollTo()
+        compose.waitForIdle()
+        compose.screenshot("page_no_answer_light")
     }
 
     @Test

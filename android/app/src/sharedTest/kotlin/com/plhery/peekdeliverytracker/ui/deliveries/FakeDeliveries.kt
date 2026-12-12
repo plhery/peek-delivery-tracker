@@ -13,6 +13,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.TurnstilePresenter
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -615,6 +616,11 @@ class FakeDeliveries(
     var frozen: Set<UUID> by mutableStateOf(emptySet())
 
     override fun isFrozen(parcel: Parcel): Boolean = parcel.id in frozen
+
+    /** What each parcel shows of a check its opening brought forward (`store.parcelChecksFlow`), none by default. */
+    var checks: Map<UUID, ParcelCheck> by mutableStateOf(emptyMap())
+
+    override fun parcelCheck(parcel: Parcel): ParcelCheck = checks[parcel.id] ?: ParcelCheck.None
 
     /** The parcels followed without an account whose lookup had a postcode. */
     var postcodesGiven: Set<UUID> = emptySet()

@@ -39,6 +39,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryListLayout
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelOrganizer
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.PassportBook
@@ -85,7 +86,7 @@ class DeliveryListScreenshotTest {
 
     /**
      * The demo's list as the captures show it, or `parcels` in `session`, its stores as `prepare` leaves them;
-     * `statusBarHidden` as the window hides it in a phone's landscape.
+     * `statusBarHidden` as the window hides it in a phone's landscape. Under Reduce Motion unless `reduceMotion` is off.
      */
     private fun show(
         language: AppLanguage = AppLanguage.En,
@@ -95,6 +96,7 @@ class DeliveryListScreenshotTest {
         session: AuthenticationState = AuthenticationState.Demo,
         bars: Bars = Bars(),
         statusBarHidden: Boolean = false,
+        reduceMotion: Boolean = true,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
         val source = FakeDeliveries(parcels, session).apply(prepare)
@@ -105,7 +107,7 @@ class DeliveryListScreenshotTest {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalStatusBarHidden provides statusBarHidden) {
                 Box(Modifier.fillMaxSize().testTag(SHOT)) {
-                    RootHost(state = session, language = language, dark = dark, source = source)
+                    RootHost(state = session, language = language, dark = dark, reduceMotion = reduceMotion, source = source)
                 }
             }
         }
@@ -192,6 +194,24 @@ class DeliveryListScreenshotTest {
     fun theTopOfTheListInTwiceTheText() {
         show(fontScale = 2f)
         compose.screenshot("list_top_text2")
+    }
+
+    /**
+     * The top of the list as its opening asks the carriers again, the band of their shimmer halfway: Next up and Birthday
+     * gift checking, Belgian chocolate still at it, and Trail weekend kit's carrier didn't answer, the age of its last
+     * answer after its status.
+     */
+    @Test
+    fun theTopOfTheListCheckingWithTheCarriers() {
+        show(reduceMotion = false) {
+            checks = mapOf(
+                DemoCards.parcel("New trainers").id to ParcelCheck.Checking,
+                DemoCards.parcel("Birthday gift").id to ParcelCheck.Checking,
+                DemoCards.parcel("Belgian chocolate").id to ParcelCheck.Slow,
+                DemoCards.parcel("Trail weekend kit").id to ParcelCheck.Failed,
+            )
+        }
+        compose.screenshot("list_checking_light")
     }
 
     @Test

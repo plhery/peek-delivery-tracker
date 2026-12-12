@@ -42,22 +42,26 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
  * centred on them, the refresh where `onRefresh` is given ([RefreshButton]), waiting while `working`. The refresh keeps
  * its 26 and the lines wrap in what is left, as SwiftUI sizes the fixed button first, at the largest text or in a
  * narrow column. Nothing where there is nothing to say, so the page leaves no gap for it. TalkBack reads the lines
- * before the refresh, as VoiceOver reads them in the order they are written.
+ * before the refresh, as VoiceOver reads them in the order they are written. `noAnswer`, that the carrier didn't answer
+ * the check on opening ([com.plhery.peekdeliverytracker.core.ParcelCheck.Failed]), comes first, in the warning orange.
  */
 @Composable
-internal fun SyncLine(parcel: Parcel, tint: Color, working: Boolean, onRefresh: (() -> Unit)?, modifier: Modifier = Modifier) {
+internal fun SyncLine(
+    parcel: Parcel, tint: Color, working: Boolean, onRefresh: (() -> Unit)?, modifier: Modifier = Modifier, noAnswer: String? = null,
+) {
     val localizer = LocalLocalizer.current
     LocalUse24HourTime.current
     val now = LocalNow.current()
     val next = parcel.carrierData?.routing?.nextCheckAt?.let(DateParser::date)?.takeUnless { parcel.isArchived }
     val checked = parcel.answeredAt
     val update = parcel.currentEvent?.takeIf { it.stage != TrackingStage.Pending }
-    if (next == null && checked == null && update == null && onRefresh == null) return
+    if (noAnswer == null && next == null && checked == null && update == null && onRefresh == null) return
     val type = PeekTheme.type
     val secondary = PeekTheme.colors.secondaryText
     val medium = type.style(IosTextStyle.Caption, FontWeight.Medium).sfLines()
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f, fill = false).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            if (noAnswer != null) Text(noAnswer, Modifier.testTag(SYNC_NO_ANSWER), color = PeekTheme.colors.warning, style = medium)
             if (next != null) {
                 Text(
                     localizer.text("detail.nextCheckAfter", mapOf("date" to localizer.abbreviatedDateTime(next))),
@@ -110,3 +114,4 @@ private val REFRESH_SIDE = 26.dp
 /** The test tags of the page's sync line and its refresh. */
 const val PAGE_SYNC_LINE = "parcelPage.syncLine"
 const val PAGE_REFRESH = "parcelPage.refresh"
+const val SYNC_NO_ANSWER = "parcelPage.noAnswer"

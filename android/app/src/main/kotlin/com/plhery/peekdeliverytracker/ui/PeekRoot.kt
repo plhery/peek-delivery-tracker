@@ -118,6 +118,7 @@ fun PeekRoot(container: AppContainer, inbox: DeliveriesInbox? = null) {
     val chooser = remember(container, app) { app?.takeIf { Store.choosesServer }?.let { ContainerServerChooser(it, container) } }
     val tooOld by container.serverTooOld.collectAsState()
     LaunchedEffect(source) { container.parcels.frozenFlow.collect { source.frozen = it } }
+    LaunchedEffect(source) { container.parcels.parcelChecksFlow.collect { source.checks = it } }
     CompositionLocalProvider(LocalArrivalMotion provides container.motion, LocalServerChooser provides chooser) {
         PeekRoot(
             state, container.localizer, container.session, onView = { container.analytics.view(it) }, inbox = inbox, browserCheck = container.turnstile,

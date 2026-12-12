@@ -50,7 +50,7 @@ internal class ParcelCache(private val files: ParcelCacheFiles, private val queu
     fun save(parcels: List<Parcel>, userId: UUID) {
         queue.execute {
             try {
-                files.write(userId, encoder.encode(format, parcels))
+                files.write(userId, encoder.encode(format, parcels.map(::withoutCheck)))
             } catch (_: Exception) {
                 remove(userId)
             }
@@ -67,7 +67,7 @@ internal class ParcelCache(private val files: ParcelCacheFiles, private val queu
             }
             data?.let {
                 try {
-                    decodeSwiftKeys(format, it)
+                    decodeSwiftKeys(format, it).map(::withoutCheck)
                 } catch (_: Exception) {
                     null
                 }
@@ -87,6 +87,9 @@ internal class ParcelCache(private val files: ParcelCacheFiles, private val queu
     fun delete(userId: UUID) {
         queue.execute { remove(userId) }
     }
+
+    /** A check under way when the list was saved is long over: the saved list shows none ([ParcelChecks]). */
+    private fun withoutCheck(parcel: Parcel): Parcel = if (parcel.checkingSince == null) parcel else parcel.copy(checkingSince = null)
 
     /** Notes that the list was read from the server at `at`, on the saved list's own file: it goes with it. */
     fun markRead(userId: UUID, at: Instant) {

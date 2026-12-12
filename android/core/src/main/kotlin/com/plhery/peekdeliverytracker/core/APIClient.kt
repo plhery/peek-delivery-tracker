@@ -438,12 +438,15 @@ class DeliveryApiClient(
     }
 
     /** The account's parcels, with the notice the server sets for this app ([AppNotices]). */
-    suspend fun listPackages(): List<Parcel> {
+    suspend fun listPackages(): List<Parcel> = readPackageList().packages
+
+    /** [listPackages], with the checks the account's opening brought forward (`checking`, [ParcelChecks]). */
+    suspend fun readPackageList(): PackageListResponse {
         val app = notices?.header
         val headers = if (app == null) emptyMap() else mapOf(AppNotices.HEADER_NAME to app)
         val response = decodeAnswer(PackageListResponse.serializer(), rawRequest("/api/packages?includeArchived=true", headers = headers).body)
         if (app != null) notices?.heard(response.notice)
-        return response.packages
+        return response
     }
 
     /** `typed`: the number as typed, which goes beside it when it differs ([typedTrackingNumber]). */
@@ -619,6 +622,13 @@ class DeliveryApiClient(
         val queued = request("/api/packages/${id.uuidString}/sync", QueueResponse.serializer(), "POST")
         session.checkGeneration(generation)
         waitForJobs(queued.jobIds)
+    }
+
+    /** Which of the jobs, at most twenty, are still queued or running: one the server no longer knows has ended. */
+    suspend fun runningJobs(jobIds: List<UUID>): Set<UUID> {
+        val query = jobIds.take(20).joinToString(",") { it.uuidString }
+        return request("/api/sync/jobs?ids=$query", SyncJobListResponse.serializer()).jobs
+            .filter { it.status == SyncJobStatus.Queued || it.status == SyncJobStatus.Running }.mapTo(HashSet()) { it.id }
     }
 
     /**

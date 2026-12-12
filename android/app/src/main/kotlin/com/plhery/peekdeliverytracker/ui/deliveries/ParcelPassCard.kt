@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.Brand
 import com.plhery.peekdeliverytracker.core.GradientColorSpace
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.currentEvent
@@ -45,6 +46,7 @@ import com.plhery.peekdeliverytracker.core.shownCarrierOutage
 import com.plhery.peekdeliverytracker.core.updateFailed
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
+import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.LocalUse24HourTime
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
@@ -81,7 +83,9 @@ import kotlin.math.roundToInt
  * reads "No longer updated" after its status in place of its date or its problem (`frozenOnTheWay`), as neither may
  * hold any more; delivered, it needs no mark. While `peekAi` is on, Peek AI's words ([PeekAiPhrase]) go under the
  * carrier's date, or in its place, and TalkBack reads them after the status; the card is drawn again where they can
- * change ([peekAiNow]). Nothing is drawn until the carriers' liveries are read.
+ * change ([peekAiNow]). While `check`, the check its opening brought forward, runs, the status and the date shimmer
+ * ([checkSweep]) and TalkBack hears it after the status; once its carrier didn't answer, the status says how old the
+ * parcel's last answer is, in the status's ink at 70 %. Nothing is drawn until the carriers' liveries are read.
  */
 @Composable
 fun ParcelPassCard(
@@ -99,6 +103,7 @@ fun ParcelPassCard(
     newUpdate: Boolean = false,
     frozen: Boolean = false,
     peekAi: Boolean = false,
+    check: ParcelCheck = ParcelCheck.None,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -106,6 +111,8 @@ fun ParcelPassCard(
     val identity = shownCarrierIdentity(parcel, localizer, language) ?: return
     val identities = LocalCarrierIdentities.current ?: return
     val stage = parcel.currentStage
+    val sweeping = check.sweeping
+    val unanswered = checkedAgo(localizer, parcel, check, LocalNow.current())
     // A forgotten copy still on its way: its last answer stays, but not its estimate or its problem.
     val stale = frozen && stage?.isFinal != true
     // Drawn again where Peek AI's words can change.
@@ -177,6 +184,7 @@ fun ParcelPassCard(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate && showsStatus },
                     cardLabel(
                         identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), carrierNotice, delivering, status.takeIf { showsStatus },
+                        checkHeard(localizer, parcel, check, identities, language), unanswered?.takeIf { showsStatus },
                         peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
                     ),
                 ),
@@ -220,7 +228,7 @@ fun ParcelPassCard(
             CardHeader(
                 mark = { CarrierFleetMark(identity) },
                 dates = listOfNotNull(
-                    date?.let { @Composable { Text(it, color = ink, style = type.caption.sfLines()) } },
+                    date?.let { @Composable { Text(it, Modifier.checkSweep(sweeping), color = ink, style = type.caption.sfLines()) } },
                     peekAiWords?.let { @Composable { PeekAiPhrase(it, ink, type.caption) } },
                 ),
                 modifier = Modifier.padding(bottom = 3.dp),
@@ -257,7 +265,10 @@ fun ParcelPassCard(
                                 if (line.line.delivered) {
                                     PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = statusInk)
                                 }
-                                Text(line.line.text, color = statusInk, style = type.caption.sfLines())
+                                Text(
+                                    withCheckedAgo(line.line.text, unanswered, statusInk), Modifier.checkSweep(sweeping), color = statusInk,
+                                    style = type.caption.sfLines(),
+                                )
                             }
                         }
                         LeavingFlag(flag, flagSymbol, calm = flag == outage, leaves = arrived && !reduceMotion)

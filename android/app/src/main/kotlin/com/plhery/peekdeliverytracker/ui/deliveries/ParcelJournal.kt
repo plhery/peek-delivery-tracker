@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -116,9 +118,12 @@ import kotlinx.coroutines.delay
  * carrier posts a pre-written timeline ([com.plhery.peekdeliverytracker.core.writtenAheadOnly]). Where a scan or such a step shows a time of day, a line in caption2 in
  * the opaque secondary grey, 22 under the last row, says the times are the phone's and names its zone as the app
  * language names it all year ([Localizer.timeZoneName]).
+ *
+ * While its carrier is being checked on opening (`checkingWith`, the carrier's name), a row first under today's
+ * heading holds the news's place ([CheckingRow]), under a heading of its own when no scan is from today.
  */
 @Composable
-internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Modifier, planOpen: Boolean = false) {
+internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Modifier, planOpen: Boolean = false, checkingWith: String? = null) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -188,14 +193,20 @@ internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Mod
                         style = type.footnote.sfLines(),
                     )
                 }
-                for (day in days) {
+                // The check's row goes first under today's heading, or under one of its own.
+                val todayFirst = days.firstOrNull()?.start?.atZone(zone)?.toLocalDate() == today
+                if (checkingWith != null && days.isNotEmpty() && !todayFirst) {
+                    JournalHeading(localizer.text("time.today"), bottom = 13.dp)
+                    CheckingRow(checkingWith)
+                }
+                for ((index, day) in days.withIndex()) {
                     if (day.label.isEmpty()) {
                         // A scan without a date or a day: SwiftUI's empty text takes no room, its padding does.
                         Spacer(Modifier.height(22.dp + 13.dp))
                     } else {
                         JournalHeading(day.label, bottom = 13.dp, Modifier.testTag(JOURNAL_DAY))
                     }
-                    JournalDayRows(day, tint, currentId, syncing)
+                    JournalDayRows(day, tint, currentId, syncing, checkingWith?.takeIf { index == 0 && todayFirst })
                 }
                 // The times are the phone's, wherever the carrier scanned: one quiet line under the history says so.
                 if (entries.any { it.event.showsTime } || predicted.any { it.showsTime }) {
@@ -479,9 +490,36 @@ private fun JournalHeader(count: Int, full: Boolean, reduceMotion: Boolean, onTo
 
 /** A day's rows (`JournalEventRow`), 18 apart. */
 @Composable
-private fun JournalDayRows(day: JournalDay, tint: Color, currentId: UUID?, syncing: Boolean) {
+private fun JournalDayRows(day: JournalDay, tint: Color, currentId: UUID?, syncing: Boolean, checkingWith: String? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        if (checkingWith != null) CheckingRow(checkingWith)
         for (entry in day.entries) JournalEventRow(entry, tint, current = entry.id == currentId, syncing = syncing)
+    }
+}
+
+/**
+ * The place the news of a check on opening takes in the history, as the web draws it: in the time's column a bar 10
+ * high with round ends in the secondary grey at 18 %, then "Checking with DHL…" in footnote in the secondary grey,
+ * shimmering ([checkSweep]). TalkBack hears the check from the page's status line, not here.
+ */
+@Composable
+private fun CheckingRow(carrier: String) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val timeWidth = if (LocalUse24HourTime.current) TIME_WIDTH else TIME_WIDTH_WITH_PERIOD
+    val bar = colors.secondaryText.copy(alpha = colors.secondaryText.alpha * 0.18f)
+    Row(
+        Modifier.fillMaxWidth().testTag(JOURNAL_CHECKING).clearAndSetSemantics {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(type.scaled(timeWidth, IosTextStyle.Caption2).dp).height(10.dp).background(bar, RoundedCornerShape(5.dp)))
+        Text(
+            LocalLocalizer.current.text("check.with", mapOf("carrier" to carrier)),
+            Modifier.weight(1f, fill = false).checkSweep(true),
+            color = colors.secondaryText,
+            style = type.footnote.sfLines(),
+        )
     }
 }
 
@@ -602,6 +640,7 @@ private const val TIME_WIDTH_WITH_PERIOD = 64f
 const val JOURNAL_TOGGLE = "journal.toggle"
 const val JOURNAL_DAY = "journal.day"
 const val JOURNAL_ROW = "journal.row"
+const val JOURNAL_CHECKING = "journal.checking"
 const val JOURNAL_PREDICTED = "journal.predicted"
 const val JOURNAL_PREDICTED_ROW = "journal.predicted.row"
 const val JOURNAL_TIME_ZONE = "journal.timeZone"

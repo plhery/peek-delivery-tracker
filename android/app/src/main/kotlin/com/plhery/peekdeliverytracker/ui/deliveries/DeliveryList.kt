@@ -936,6 +936,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
                 NextDeliveryPass(
                     shown, onOpen = open, modifier = moved, arrived = arrived, onName = onName, selected = selected, onLongClick = menu,
                     swipeAction = archive, onTap = tap, newUpdate = shown.marksNewUpdate(markNew), peekAi = peekAi,
+                    check = state.source.parcelCheck(parcel),
                 )
             }
         }
@@ -980,7 +981,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
             ParcelPassCard(
                 shown, notice = notice, onOpen = open, modifier = moved, arrived = arrived, onName = onName, selected = selected,
                 onLongClick = menu, swipeAction = archive, onTap = tap, newUpdate = shown.marksNewUpdate(markNew),
-                frozen = state.source.isFrozen(shown), peekAi = peekAi,
+                frozen = state.source.isFrozen(shown), peekAi = peekAi, check = state.source.parcelCheck(parcel),
             )
         }
     }
@@ -1021,7 +1022,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             SwipeableCard(state, parcel, Radii.nextUp, shadow = true) { moved, open, tap, menu, archive ->
                 NextDeliveryPass(
                     parcel, onOpen = open, modifier = moved, selected = selected, onLongClick = menu, swipeAction = archive, onTap = tap,
-                    newUpdate = newUpdate, peekAi = peekAi,
+                    newUpdate = newUpdate, peekAi = peekAi, check = state.source.parcelCheck(parcel),
                 )
             }
         }
@@ -1037,6 +1038,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
                     ParcelPassCard(
                         parcel, notice = notice, onOpen = open, modifier = moved, selected = selected, onLongClick = menu, swipeAction = archive,
                         onTap = tap, newUpdate = newUpdate, frozen = state.source.isFrozen(parcel), peekAi = peekAi,
+                        check = state.source.parcelCheck(parcel),
                     )
                 }
             }

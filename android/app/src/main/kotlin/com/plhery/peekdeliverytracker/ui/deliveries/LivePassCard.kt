@@ -42,13 +42,16 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -59,6 +62,7 @@ import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NonTrackingShape
 import com.plhery.peekdeliverytracker.core.ParcelAttention
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.Rect
 import com.plhery.peekdeliverytracker.core.WorldAtlas
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
@@ -162,6 +166,10 @@ internal class PassBell(
  * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
  * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests,
  * `sameParcel` the answers about one parcel under two numbers, and `onPromptShown` counts a note counted as it shows.
+ *
+ * `check`, the check its opening brought forward: while it runs the status and its date shimmer ([checkSweep]), and
+ * from 10 s "Still checking with DHL…" goes under the status, in the carrier's ink, which TalkBack skips. TalkBack
+ * hears the check, its slowness or the carrier's silence on the status itself, as it changes.
  */
 @Composable
 internal fun LivePassCard(
@@ -182,6 +190,7 @@ internal fun LivePassCard(
     onTrackSuggested: ((number: String) -> Unit)? = null,
     sameParcel: SameParcelAnswers? = null,
     onPromptShown: ((action: String) -> Unit)? = null,
+    check: ParcelCheck = ParcelCheck.None,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -412,7 +421,32 @@ internal fun LivePassCard(
             }
             val writtenAhead = parcel.writtenAheadBy?.takeIf { parcel.writtenAheadOnly && !frozen }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(localizer.parcelStatus(parcel, now), color = ink, style = type.subheadline.sfLines())
+                val carrier = identities.displayName(parcel.displayedCarrier, language)
+                val heard = when (check) {
+                    ParcelCheck.None -> null
+                    ParcelCheck.Checking -> "check.with"
+                    ParcelCheck.Slow -> "check.still"
+                    ParcelCheck.Failed -> "check.noAnswer"
+                }?.let { localizer.text(it, mapOf("carrier" to carrier)) }
+                Text(
+                    localizer.parcelStatus(parcel, now),
+                    Modifier
+                        .checkSweep(check.sweeping)
+                        .then(
+                            if (heard == null) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite; stateDescription = heard },
+                        )
+                        .testTag(PAGE_STATUS),
+                    color = ink,
+                    style = type.subheadline.sfLines(),
+                )
+                if (check == ParcelCheck.Slow) {
+                    Text(
+                        localizer.text("check.still", mapOf("carrier" to carrier)),
+                        Modifier.testTag(PAGE_STILL_CHECKING).clearAndSetSemantics {},
+                        color = ink,
+                        style = type.caption.sfLines(),
+                    )
+                }
                 // A round that is over, named in the status: that no delivery was recorded since, muted, instead of a passed day.
                 val roundOver = parcel.roundOver(now)
                 if (roundOver) {
@@ -428,7 +462,7 @@ internal fun LivePassCard(
                 val date = localizer.parcelCompletionDate(parcel, now)
                     ?: if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)?.let { localizer.carrierEstimate(parcel, it) }
                 if (date != null) {
-                    Text(date, color = ink, style = type.caption.sfLines())
+                    Text(date, Modifier.checkSweep(check.sweeping), color = ink, style = type.caption.sfLines())
                 } else if (!roundOver && !frozen) {
                     // A day the carrier expected that has passed: when it was, muted, for a week.
                     localizer.parcelPassedEstimate(parcel, now)?.let {

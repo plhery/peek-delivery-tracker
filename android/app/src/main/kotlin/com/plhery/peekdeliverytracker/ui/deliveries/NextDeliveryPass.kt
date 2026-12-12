@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.EdgeInsets
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
@@ -49,6 +50,7 @@ import com.plhery.peekdeliverytracker.core.shownCarrierOutage
 import com.plhery.peekdeliverytracker.core.updateFailed
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
+import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.LocalUse24HourTime
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
@@ -91,6 +93,8 @@ import com.plhery.peekdeliverytracker.ui.theme.shownCarrierIdentity
  * - `newUpdate`: a scan the reader hasn't seen (#72), a [NewUpdateDot] first on the status line, read first by TalkBack.
  * - `peekAi`: Peek AI on, whose words ([PeekAiPhrase]) follow the status, after a dot, or under it where they don't fit;
  *   the card is drawn again where they can change ([peekAiNow]).
+ * - `check`: the check its opening brought forward. While it runs the status line shimmers ([checkSweep]) and TalkBack
+ *   hears it after the status; once its carrier didn't answer, the line says how old the parcel's last answer is.
  *
  * It fades in as it first shows, and its map once drawn, neither under Reduce Motion. Nothing is drawn until the
  * carriers' liveries are read.
@@ -109,12 +113,14 @@ fun NextDeliveryPass(
     onTap: () -> Unit = onOpen,
     newUpdate: Boolean = false,
     peekAi: Boolean = false,
+    check: ParcelCheck = ParcelCheck.None,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     LocalUse24HourTime.current
     val identity = shownCarrierIdentity(parcel, localizer, language) ?: return
     val identities = LocalCarrierIdentities.current ?: return
+    val unanswered = checkedAgo(localizer, parcel, check, LocalNow.current())
     // Drawn again where Peek AI's words can change.
     val now = peekAiNow(parcel, peekAi)
     val colors = PeekTheme.colors
@@ -175,7 +181,7 @@ fun NextDeliveryPass(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate },
                     cardLabel(
                         identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), notice, delivering, status,
-                        peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
+                        checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
                     ),
                 ),
                 hint = localizer.text("detail.label"),
@@ -259,7 +265,10 @@ fun NextDeliveryPass(
                             if (line.line.delivered) {
                                 PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = ink)
                             }
-                            Text(line.line.status, color = ink, style = type.caption.sfLines())
+                            Text(
+                                withCheckedAgo(line.line.status, unanswered, ink), Modifier.checkSweep(check.sweeping), color = ink,
+                                style = type.caption.sfLines(),
+                            )
                         }
                     }
                 },

@@ -38,6 +38,7 @@ import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.OnTheWayRecord
 import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackMemory
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
@@ -323,6 +324,12 @@ interface DeliveriesSource {
      * service.
      */
     fun isFrozen(parcel: Parcel): Boolean
+
+    /**
+     * `store.parcelChecksFlow`: what the parcel shows while the check an opening brought forward runs, its words
+     * shimmering, or after its carrier didn't answer ([ParcelCheck]).
+     */
+    fun parcelCheck(parcel: Parcel): ParcelCheck = ParcelCheck.None
 
     /**
      * `store.postcodeGiven(for:)`: whether the lookup behind a parcel followed without an account had a postcode, which
@@ -725,6 +732,11 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         frozen // Read for Compose; the store answers, as the copy above may be a moment behind it.
         return container.parcels.isFrozen(parcel)
     }
+
+    /** The store's [ParcelStore.parcelChecksFlow] as PeekRoot follows it, so what reads [parcelCheck] is drawn again. */
+    var checks: Map<UUID, ParcelCheck> by mutableStateOf(container.parcels.parcelChecksFlow.value)
+
+    override fun parcelCheck(parcel: Parcel): ParcelCheck = checks[parcel.id] ?: ParcelCheck.None
 
     override fun postcodeGiven(parcel: Parcel): Boolean = container.parcels.postcodeGiven(parcel)
 

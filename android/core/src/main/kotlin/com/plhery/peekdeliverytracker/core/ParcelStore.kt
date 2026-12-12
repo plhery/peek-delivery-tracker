@@ -371,6 +371,12 @@ class ParcelStore(
      */
     val frozenFlow: StateFlow<Set<UUID>> = frozenState.asStateFlow()
 
+    /**
+     * What each of the account's parcels shows while a check its opening brought forward runs ([ParcelChecks]): only
+     * those that show something.
+     */
+    val parcelChecksFlow: StateFlow<Map<UUID, ParcelCheck>> get() = checks.states
+
     /** `objectWillChange`, for what no flow publishes: the postcodes this phone suggests. */
     val objectWillChange = PassthroughSignal()
 
@@ -523,6 +529,12 @@ class ParcelStore(
     private var jobMonitoringTask: Job? = null
     private var refreshTask: Job? = null
 
+    /** The checks an opening brought forward, each followed until when, and the read that follows them ([followChecks]). */
+    private val followedChecks = LinkedHashMap<UUID, Instant>()
+    private var checkFollowTask: Job? = null
+    private var checkTickTask: Job? = null
+    private val checks = ParcelChecks { analytics(it, null) }
+
     /** While the server is down: how many quiet retries ran, the next one, and whether `/maintenance.json` was asked. */
     private var downRetries = 0
     private var downRetryTask: Job? = null
@@ -609,6 +621,12 @@ class ParcelStore(
         jobMonitoringTask = null
         refreshTask?.cancel()
         refreshTask = null
+        checkFollowTask?.cancel()
+        checkFollowTask = null
+        checkTickTask?.cancel()
+        checkTickTask = null
+        followedChecks.clear()
+        checks.forget()
         noteUp()
         appNotices?.heard(null)
         pendingMutations.clear()
@@ -643,6 +661,8 @@ class ParcelStore(
         // Open on content: the saved list, or the demo box, instead of an empty frame.
         parcels = saved ?: if (session.isDemo) demo.list() else if (showsDeviceList) device.list() else emptyList()
         listReadAt = if (saved != null) session.user?.let { cache.readAt(it.id) } else if (session.isGuest) device.lastCheckedAt else null
+        // On screen without a check, its parcels show one the first read brings a moment later.
+        saved?.let(::observeChecks)
         undoParcel = null
         leftOnDevice = null
         loading = session.isAuthenticated && parcels.isEmpty()
@@ -849,6 +869,7 @@ class ParcelStore(
             holdingDeliverySurfaces = false
             showingSavedParcels = false
             val next = seenAsHere(read)
+            observeChecks(read)
             val changed = next != parcels
             if (changed) {
                 parcels = next
@@ -885,6 +906,7 @@ class ParcelStore(
             }
             val cached = if (parcels.isEmpty() && ownerId != null) cache.load(ownerId) else null
             if (cached != null) {
+                observeChecks(cached)
                 parcels = cached
                 listReadAt = ownerId?.let { cache.readAt(it) }
                 usingCachedData = true
@@ -2246,7 +2268,58 @@ class ParcelStore(
 
     private suspend fun list(): List<Parcel> {
         if (isDemo) return demo.list()
-        return api.listPackages()
+        val read = api.readPackageList()
+        read.checking?.takeIf { it.isNotEmpty() }?.let { checking -> followChecks(checking.map { it.jobId }) }
+        return read.packages
+    }
+
+    /** Takes in what a read of the account's list says of its checks ([ParcelChecks]), and waits for their next moment. */
+    private fun observeChecks(read: List<Parcel>) {
+        scheduleCheckTick(checks.observe(read, now()))
+    }
+
+    private fun scheduleCheckTick(next: Instant?) {
+        checkTickTask?.cancel()
+        checkTickTask = next?.let { moment ->
+            scope.launch {
+                delay(maxOf(0L, moment.toEpochMilli() - now().toEpochMilli()).milliseconds)
+                checkTickTask = null
+                scheduleCheckTick(checks.tick(now()))
+            }
+        }
+    }
+
+    /**
+     * Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for at most
+     * 45 s, and reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
+     * than at the next poll. Several that end together come in one read. An error stops it: the next poll settles them.
+     */
+    private fun followChecks(jobIds: List<UUID>) {
+        val until = now().plus(ParcelChecks.GIVE_UP)
+        for (jobId in jobIds) followedChecks.putIfAbsent(jobId, until)
+        if (checkFollowTask != null || followedChecks.isEmpty()) return
+        val generation = session.generation
+        checkFollowTask = scope.launch {
+            try {
+                while (followedChecks.isNotEmpty()) {
+                    delay(ParcelChecks.POLL.toMillis().milliseconds)
+                    val current = now()
+                    followedChecks.entries.removeAll { it.value <= current }
+                    val ids = followedChecks.keys.take(20)
+                    if (ids.isEmpty()) break
+                    val running = api.runningJobs(ids)
+                    if (!stillCurrent(generation)) return@launch
+                    val ended = ids.filter { it !in running }
+                    followedChecks.keys.removeAll(ended.toSet())
+                    if (ended.isNotEmpty()) loadAccountParcels(showSpinner = false)
+                }
+            } catch (error: Exception) {
+                if (error is CancellationException || !stillCurrent(generation)) return@launch
+                followedChecks.clear()
+            }
+            // A follow a sign-out cancelled leaves the next one's handle alone.
+            if (stillCurrent(generation)) checkFollowTask = null
+        }
     }
 
     private fun upsert(parcel: Parcel) {

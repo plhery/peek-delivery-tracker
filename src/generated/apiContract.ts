@@ -417,7 +417,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "aliases": [
       "Cainiao",
-      "AliExpress"
+      "AliExpress",
+      "Cainiao Heavy Parcel Line",
+      "Cainiao Super Economy"
     ],
     "countries": [
       "CN"
@@ -587,7 +589,8 @@ export const CARRIER_CAPABILITIES = {
       "G3 Worldwide Mail",
       "PostNL International Mail",
       "NL Post",
-      "Spring Global Delivery Solutions"
+      "Spring Global Delivery Solutions",
+      "PostNL International 3S"
     ],
     "countries": [
       "NL"
@@ -884,7 +887,8 @@ export const CARRIER_CAPABILITIES = {
       "DHL Global Mail",
       "DHL eCommerce Global Mail",
       "DHL eCommerce Asia",
-      "DHL eCommerce US"
+      "DHL eCommerce US",
+      "DHL eCommerce Europe (eConnect)"
     ],
     "countries": [
       "DE",
@@ -940,7 +944,12 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "United Parcel Service",
       "UPS Mail Innovations",
-      "Mail Innovations"
+      "Mail Innovations",
+      "Kiala",
+      "Kiala (UPS)",
+      "UPS Air Freight",
+      "联合包裹航空公司",
+      "UPS Airlines"
     ],
     "trackingSearchUrl": "https://www.ups.com/track",
     "helpUrl": "https://www.ups.com/gb/en/support/contact-us"
@@ -976,7 +985,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "aliases": [
       "AMZL",
-      "Amazon Logistik"
+      "Amazon Logistik",
+      "Qexpress"
     ],
     "countries": [
       "FR",
@@ -1036,7 +1046,8 @@ export const CARRIER_CAPABILITIES = {
       "Shipping with Amazon",
       "SWA",
       "Amazon Swiship",
-      "Swiship"
+      "Swiship",
+      "Amazon FBA Swiship"
     ],
     "countries": [
       "FR",
@@ -1138,7 +1149,9 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://www.fedex.com/en-ch/tracking.html",
     "helpUrl": "https://www.fedex.com/customer-support/en-ch",
     "aliases": [
-      "FedEx SmartPost"
+      "FedEx SmartPost",
+      "FedEx France",
+      "FedEx UK"
     ]
   },
   "gls-ch": {
@@ -1789,7 +1802,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://espace-client.geodis.com/services/destinataires/",
     "aliases": [
-      "France Express"
+      "France Express",
+      "GEODIS Distribution & Express"
     ]
   },
   "colisweb": {
@@ -2109,7 +2123,8 @@ export const CARRIER_CAPABILITIES = {
       "Globegistics",
       "Globegistics Inc.",
       "Broad Reach",
-      "BroadReach"
+      "BroadReach",
+      "wnDirect USA"
     ],
     "countries": [
       "FR",
@@ -2537,7 +2552,13 @@ export const CARRIER_CAPABILITIES = {
       "GB"
     ],
     "trackingSearchUrl": "https://www.royalmail.com/portal/rm/track",
-    "helpUrl": "https://help.royalmail.com/personal/s/article/My-tracking-message-looks-wrong"
+    "helpUrl": "https://help.royalmail.com/personal/s/article/My-tracking-message-looks-wrong",
+    "aliases": [
+      "Royal Mail 1st Class",
+      "Royal Mail 2nd Class",
+      "Royal Mail Tracked 24",
+      "Royal Mail Tracked 48"
+    ]
   },
   "parcelforce": {
     "displayName": "Parcelforce Worldwide",
@@ -2670,7 +2691,9 @@ export const CARRIER_CAPABILITIES = {
       "Paczkomaty",
       "InPost Easy",
       "InPost UK",
-      "Yodel"
+      "Yodel",
+      "InPost International",
+      "Yodel International"
     ],
     "countries": [
       "PL",
@@ -2781,7 +2804,10 @@ export const CARRIER_CAPABILITIES = {
       "BE"
     ],
     "trackingSearchUrl": "https://track.bpost.cloud/",
-    "helpUrl": "https://www.bpost.be/nl/faq/mijn-pakje-lijkt-ergens-vast-te-zitten-het-beweegt-al-een-tijdje-niet-meer-op-track-trace"
+    "helpUrl": "https://www.bpost.be/nl/faq/mijn-pakje-lijkt-ergens-vast-te-zitten-het-beweegt-al-een-tijdje-niet-meer-op-track-trace",
+    "aliases": [
+      "Belgium Post - Bpost"
+    ]
   },
   "austrian-post": {
     "displayName": "Austrian Post",
@@ -2903,7 +2929,9 @@ export const CARRIER_CAPABILITIES = {
       "PostNord Norway",
       "PostNord AS",
       "PostNord Finland",
-      "PostNord Oy"
+      "PostNord Oy",
+      "PostNord (FI)",
+      "PostNord (NO)"
     ],
     "helpUrl": "https://www.postnord.se/kundservice-faq/"
   },
@@ -3154,7 +3182,10 @@ export const CARRIER_CAPABILITIES = {
       "AD"
     ],
     "trackingSearchUrl": "https://www.nacex.es/irSeguimiento.do",
-    "helpUrl": "https://www.nacex.es/irContactenosContacto.do"
+    "helpUrl": "https://www.nacex.es/irContactenosContacto.do",
+    "aliases": [
+      "NACEX Spain"
+    ]
   },
   "ctt": {
     "displayName": "CTT Portugal",
@@ -3357,7 +3388,8 @@ export const CARRIER_CAPABILITIES = {
       "Kipoint",
       "Punto Poste",
       "Poste Delivery Business",
-      "Poste Delivery Express"
+      "Poste Delivery Express",
+      "Poste Italiane Paccocelere"
     ],
     "countries": [
       "IT"
@@ -3569,7 +3601,11 @@ export const CARRIER_CAPABILITIES = {
       "UA"
     ],
     "trackingSearchUrl": "https://track.ukrposhta.ua/en/",
-    "helpUrl": "https://www.ukrposhta.ua/en/kontakt-tsentr"
+    "helpUrl": "https://www.ukrposhta.ua/en/kontakt-tsentr",
+    "aliases": [
+      "EMS Ukraine",
+      "Ukraine EMS"
+    ]
   },
   "usps": {
     "displayName": "USPS",
@@ -3647,7 +3683,10 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "https://tools.usps.com/tracking/{trackingNumber}",
     "aliases": [
       "United States Postal Service",
-      "U.S. Postal Service"
+      "U.S. Postal Service",
+      "US Mail Service",
+      "USPS Informed Visibility",
+      "USPS Tracking Plus"
     ],
     "countries": [
       "US"
@@ -4002,7 +4041,9 @@ export const CARRIER_CAPABILITIES = {
       "FDM Logistics",
       "Freight Distribution Management",
       "Landmark Global Australia",
-      "Landmark Global – Australia"
+      "Landmark Global – Australia",
+      "IMX Distribution Group",
+      "IMX Mail"
     ],
     "helpUrl": "https://landmarkglobal.com/customer-support/"
   },
@@ -4437,7 +4478,12 @@ export const CARRIER_CAPABILITIES = {
       "IN"
     ],
     "trackingSearchUrl": "https://www.delhivery.com/tracking",
-    "helpUrl": "https://www.delhivery.com/support"
+    "helpUrl": "https://www.delhivery.com/support",
+    "aliases": [
+      "Spoton",
+      "SPOTON Logistics",
+      "SPOTON Logistics Pvt Ltd"
+    ]
   },
   "nz-post": {
     "displayName": "NZ Post",
@@ -4523,7 +4569,11 @@ export const CARRIER_CAPABILITIES = {
       "SG"
     ],
     "trackingSearchUrl": "https://www.singpost.com/track-items",
-    "helpUrl": "https://www.singpost.com/support"
+    "helpUrl": "https://www.singpost.com/support",
+    "aliases": [
+      "Singapore Speedpost",
+      "Speedpost - Singapore Post"
+    ]
   },
   "japan-post": {
     "displayName": "Japan Post",
@@ -5019,7 +5069,10 @@ export const CARRIER_CAPABILITIES = {
       "IN"
     ],
     "trackingSearchUrl": "https://www.dtdc.com/track-your-shipment/",
-    "helpUrl": "https://www.dtdc.com/customer-care/"
+    "helpUrl": "https://www.dtdc.com/customer-care/",
+    "aliases": [
+      "Dotzot"
+    ]
   },
   "australia-post": {
     "displayName": "Australia Post",
@@ -5235,7 +5288,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.ninjavan.co/en-my/tracking",
     "aliases": [
-      "Ninja Xpress"
+      "Ninja Xpress",
+      "Ninja Van Indonesia",
+      "Ninja Van Philippines"
     ],
     "helpUrl": "https://www.ninjavan.co/en-my/support/consignee-support"
   },
@@ -5299,7 +5354,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.ems.com.cn/mailtracking/you_jian_cha_xun.html",
     "aliases": [
-      "China EMS"
+      "China EMS",
+      "China Post Air Mail",
+      "China Post Air Parcel",
+      "China Post EMS",
+      "China Post Small Packet Plus"
     ],
     "helpUrl": "https://english.chinapost.com.cn/en/category/1408/3925-1.htm"
   },
@@ -5611,7 +5670,8 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.tnt.com/express/en_gb/site/support.html",
     "aliases": [
       "TNT Netherlands",
-      "TNT NL"
+      "TNT NL",
+      "TNT France"
     ]
   },
   "correos-spain": {
@@ -5806,7 +5866,11 @@ export const CARRIER_CAPABILITIES = {
       "VN"
     ],
     "trackingSearchUrl": "https://www.jtexpress.ph/track-and-trace",
-    "helpUrl": "https://www.jtexpress.ph/contact-us"
+    "helpUrl": "https://www.jtexpress.ph/contact-us",
+    "aliases": [
+      "J&T Express Vietnam",
+      "J&T Express (VN)"
+    ]
   },
   "ems": {
     "displayName": "EMS",
@@ -6647,7 +6711,8 @@ export const CARRIER_CAPABILITIES = {
       "DHL eCommerce Benelux",
       "DHL Parcel (NL)",
       "DHL eCommerce Belgium",
-      "DHL Parcel Belgium"
+      "DHL Parcel Belgium",
+      "Red je Pakketje"
     ],
     "countries": [
       "NL",
@@ -6810,7 +6875,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "DPD Poland",
     "aliases": [
       "DPD Polska",
-      "Masterlink Express"
+      "Masterlink Express",
+      "Siodemka"
     ],
     "countries": [
       "PL"
@@ -7242,7 +7308,9 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "BoxNow",
       "Box Now",
-      "BOX NOW Cyprus"
+      "BOX NOW Cyprus",
+      "BoxNow Bulgaria",
+      "BoxNow Croatia"
     ],
     "countries": [
       "GR",
@@ -7537,7 +7605,8 @@ export const CARRIER_CAPABILITIES = {
       "Schenker",
       "DSV Road",
       "DSV Schenker",
-      "DB Schenker Logistics"
+      "DB Schenker Logistics",
+      "DSV Futurewave"
     ],
     "countries": [
       "DK",
@@ -7951,7 +8020,8 @@ export const CARRIER_CAPABILITIES = {
       "GlobalTrans Toledo",
       "GLS Spain (National)",
       "GLS (PT)",
-      "GLS Portugal (National)"
+      "GLS Portugal (National)",
+      "ASM (GLS Spain)"
     ],
     "countries": [
       "ES",
@@ -8768,7 +8838,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Почта России",
       "Pochta Rossii",
-      "Russia Post"
+      "Russia Post",
+      "EMS Russia"
     ],
     "countries": [
       "RU"
@@ -11025,7 +11096,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Grupo Logístico Andreani",
       "Andreani Logística",
-      "Correo Andreani"
+      "Correo Andreani",
+      "Andreani Br"
     ],
     "countries": [
       "AR",
@@ -11807,7 +11879,8 @@ export const CARRIER_CAPABILITIES = {
       "CEVA",
       "CEVA Trak",
       "CEVA Home Delivery",
-      "GEFCO"
+      "GEFCO",
+      "Bolloré Logistics"
     ],
     "countries": [
       "FR",
@@ -12027,7 +12100,8 @@ export const CARRIER_CAPABILITIES = {
       "CJ Korea Express",
       "CJ Daehan Tongun",
       "CJ GLS",
-      "대한통운"
+      "대한통운",
+      "Doortodoor"
     ],
     "countries": [
       "KR"
@@ -14244,7 +14318,8 @@ export const CARRIER_CAPABILITIES = {
       "ТК ПЭК",
       "Первая экспедиционная компания",
       "Easyway PEK",
-      "ПЭК: EASYWAY"
+      "ПЭК: EASYWAY",
+      "Easy Way"
     ],
     "countries": [
       "RU",
@@ -15538,7 +15613,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "SPEEDEX",
       "Speedex Courier",
-      "SPEEDEX A.E."
+      "SPEEDEX A.E.",
+      "SPEEDEX Greece"
     ],
     "countries": [
       "GR"
@@ -17786,7 +17862,8 @@ export const CARRIER_CAPABILITIES = {
       "Buffalo International",
       "Buffaloex",
       "Buffalo Express",
-      "Buffalo Logistics"
+      "Buffalo Logistics",
+      "BUFFALO (ZA)"
     ],
     "countries": [
       "ZA",
@@ -25757,7 +25834,9 @@ export const CARRIER_CAPABILITIES = {
       "Pitney Bowes Global Ecommerce",
       "Pitney Bowes Expedited Parcel Service",
       "eBay Global Shipping Program",
-      "PBI"
+      "PBI",
+      "Newgistics",
+      "USPS Flats (Pitney Bowes)"
     ],
     "countries": [
       "GB",
@@ -29565,7 +29644,8 @@ export const CARRIER_CAPABILITIES = {
       "CST Corriere Espresso",
       "CST Italia Scarl",
       "BDM Network",
-      "BDM Corriere Espresso"
+      "BDM Corriere Espresso",
+      "BDMnet"
     ],
     "countries": [
       "IT"
@@ -29597,7 +29677,8 @@ export const CARRIER_CAPABILITIES = {
       "ProCarrier",
       "PRO Carrier",
       "Pro-Carrier",
-      "Pro Carrier Limited"
+      "Pro Carrier Limited",
+      "Pro Carrier Returns"
     ],
     "countries": [
       "GB"
@@ -31450,7 +31531,8 @@ export const CARRIER_CAPABILITIES = {
       "Overseas Courier Service",
       "OCS Worldwide",
       "OCS Japan",
-      "OCS Middle East"
+      "OCS Middle East",
+      "OCS Express"
     ],
     "countries": [
       "JP"
@@ -32271,7 +32353,8 @@ export const CARRIER_CAPABILITIES = {
   "dpex": {
     "displayName": "DPEX Worldwide",
     "aliases": [
-      "DPEX"
+      "DPEX",
+      "DPEX China"
     ],
     "countries": [
       "SG",
@@ -33406,7 +33489,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "ShiprocketX",
       "Shiprocket X",
-      "Shiprocket Cross Border"
+      "Shiprocket Cross Border",
+      "Pickrr"
     ],
     "countries": [
       "IN"
@@ -33818,7 +33902,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "ZTO International",
     "aliases": [
       "中通国际",
-      "ZTO Global"
+      "ZTO Global",
+      "ZTO Asia"
     ],
     "countries": [
       "CN",
@@ -44389,7 +44474,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "百千诚物流",
       "百千诚",
-      "BQC"
+      "BQC",
+      "BQC Express"
     ],
     "countries": [
       "CN",
@@ -44435,7 +44521,8 @@ export const CARRIER_CAPABILITIES = {
       "中铁快运",
       "中铁快运股份有限公司",
       "ZTKY",
-      "China Railway Express Co., Ltd."
+      "China Railway Express Co., Ltd.",
+      "CRE"
     ],
     "countries": [
       "CN"
@@ -46375,7 +46462,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Vatican Post",
       "Poste Vaticane e Filatelia",
-      "Servizio Poste e Filatelia"
+      "Servizio Poste e Filatelia",
+      "Vatican City Post"
     ],
     "countries": [
       "VA"
@@ -47480,7 +47568,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "昊通国际物流",
       "深圳昊通国际物流有限公司",
-      "OOPSTON (昊通国际物流)"
+      "OOPSTON (昊通国际物流)",
+      "OOPSTON"
     ],
     "countries": [
       "CN"
@@ -48895,7 +48984,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "ANC Australian National Couriers",
     "aliases": [
       "Australian National Couriers",
-      "Fleets Flyers Pty. Limited"
+      "Fleets Flyers Pty. Limited",
+      "ANC / Fleets Flyers PTY LTD"
     ],
     "countries": [
       "AU"
@@ -53068,7 +53158,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "WMG",
     "aliases": [
       "WMG Group",
-      "WMG Pte Ltd"
+      "WMG Pte Ltd",
+      "WMG Delivery"
     ],
     "countries": [
       "SG"
@@ -61280,7 +61371,9 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "LATAM Cargo Brasil",
       "LAN Cargo",
-      "TAM Cargo"
+      "TAM Cargo",
+      "巴拉圭天马航空",
+      "巴西南美航空"
     ],
     "countries": [
       "BR",
@@ -61765,7 +61858,12 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://ar.treggo.co/tracking/",
-    "helpUrl": "https://ar.treggo.co/preguntas.html"
+    "helpUrl": "https://ar.treggo.co/preguntas.html",
+    "aliases": [
+      "TREGGO (Argentina)",
+      "TREGGO (Colombia)",
+      "TREGGO (Uruguay)"
+    ]
   },
   "tupaq": {
     "displayName": "Tupaq Courier",
@@ -66482,7 +66580,9 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Dongjin Shipping Co., Ltd.",
       "Dong Jin Shipping",
-      "동진상선"
+      "동진상선",
+      "东进商船",
+      "DJS"
     ],
     "countries": [
       "KR"
@@ -66736,7 +66836,12 @@ export const CARRIER_CAPABILITIES = {
       "Evergreen Marine",
       "Evergreen Marine Corporation",
       "EGLV",
-      "長榮海運"
+      "長榮海運",
+      "意邮",
+      "Lloyd Triestino",
+      "Italia Marittima",
+      "英商荣发海运",
+      "Hatsu Marine"
     ],
     "countries": [
       "TW"
@@ -67911,7 +68016,9 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "SM Line Corporation",
       "SMLM",
-      "에스엠상선"
+      "에스엠상선",
+      "森罗商船",
+      "SML"
     ],
     "countries": [
       "KR"
@@ -68002,7 +68109,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "THAI Cargo",
     "aliases": [
       "Thai Airways Cargo",
-      "Thai Airways International Cargo"
+      "Thai Airways International Cargo",
+      "泰国微笑航空",
+      "Thai Smile"
     ],
     "countries": [
       "TH"
@@ -68273,7 +68382,8 @@ export const CARRIER_CAPABILITIES = {
       "星邮",
       "上海星邮供应链有限公司",
       "Shanghai Xingyou Supply Chain",
-      "XYEX"
+      "XYEX",
+      "XYGYL"
     ],
     "countries": [
       "CN"
@@ -68585,7 +68695,13 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Maersk",
     "aliases": [
       "Maersk Line",
-      "A.P. Moller - Maersk"
+      "A.P. Moller - Maersk",
+      "Safmarine",
+      "汉堡南美",
+      "Hamburg Süd",
+      "HBS",
+      "穆勒",
+      "MCC Transport"
     ],
     "color": "#42b0d5",
     "selectable": true,
@@ -68696,7 +68812,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Swire Shipping",
     "aliases": [
       "Swire",
-      "The China Navigation Company"
+      "The China Navigation Company",
+      "太古轮船有限公司"
     ],
     "color": "#1e4f98",
     "selectable": true,
@@ -69140,7 +69257,16 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hapag-Lloyd",
     "aliases": [
       "Hapag Lloyd",
-      "HLAG"
+      "HLAG",
+      "尼罗河航运",
+      "NileDutch",
+      "NDS",
+      "莱克斯",
+      "Lykes Lines",
+      "LYK",
+      "阿拉伯轮船",
+      "UASC",
+      "United Arab Shipping Company"
     ],
     "countries": [
       "DE"
@@ -69203,7 +69329,8 @@ export const CARRIER_CAPABILITIES = {
   "airasia-cargo": {
     "displayName": "AirAsia Cargo",
     "aliases": [
-      "Air Asia Cargo"
+      "Air Asia Cargo",
+      "AirAsia Red Cargo"
     ],
     "countries": [
       "MY",
@@ -69249,7 +69376,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Copa Airlines Cargo",
     "aliases": [
       "Copa Cargo",
-      "COPA Airlines Cargo"
+      "COPA Airlines Cargo",
+      "哥伦比亚巴拿马航空"
     ],
     "countries": [
       "PA"
@@ -70312,7 +70440,8 @@ export const CARRIER_CAPABILITIES = {
       "China United Lines",
       "CULines",
       "中联航运",
-      "CULU"
+      "CULU",
+      "CUL"
     ],
     "color": "#006979",
     "selectable": true,
@@ -70492,7 +70621,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Pasha Hawaii",
     "aliases": [
       "Pasha Hawaii Transport Lines",
-      "PGHU"
+      "PGHU",
+      "帕夏夏威夷航运"
     ],
     "countries": [
       "US"
@@ -75229,7 +75359,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Alaska Air Cargo",
     "aliases": [
       "Alaska Airlines Cargo",
-      "Hawaiian Air Cargo"
+      "Hawaiian Air Cargo",
+      "夏威夷航空",
+      "Hawaiian Airlines"
     ],
     "countries": [
       "US",
@@ -81987,7 +82119,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "TDE",
       "通达供应链",
-      "深圳市通达供应链有限公司"
+      "深圳市通达供应链有限公司",
+      "TDE TongDa"
     ],
     "countries": [
       "CN"
@@ -82325,7 +82458,8 @@ export const CARRIER_CAPABILITIES = {
       "许昌腾云",
       "许昌腾云供应链",
       "腾云供应链",
-      "许昌腾云供应链服务有限公司"
+      "许昌腾云供应链服务有限公司",
+      "HNTY"
     ],
     "countries": [
       "CN"
@@ -91176,7 +91310,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "上海徽派达国际货运代理有限公司",
       "徽派达国际货运代理",
-      "徽派达"
+      "徽派达",
+      "Huipaidaexp"
     ],
     "countries": [
       "CN"
@@ -93943,7 +94078,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "ADL Delivery",
     "aliases": [
       "ADL Final Mile",
-      "Advantage Delivery & Logistics"
+      "Advantage Delivery & Logistics",
+      "Sonic Transportation & Logistics"
     ],
     "countries": [
       "US"
@@ -112099,7 +112235,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Yueyang International Supply Chain",
     "aliases": [
       "越洋国际供应链",
-      "越洋国际供应链管理有限公司"
+      "越洋国际供应链管理有限公司",
+      "YUEYGJ"
     ],
     "countries": [
       "CN"
@@ -113128,7 +113265,8 @@ export const CARRIER_CAPABILITIES = {
   "diyi-supply-chain": {
     "displayName": "Diyi Supply Chain",
     "aliases": [
-      "递亿供应链"
+      "递亿供应链",
+      "DYLogistics"
     ],
     "countries": [
       "CN"
@@ -113372,7 +113510,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jienuoda International Freight",
     "aliases": [
       "捷诺达",
-      "深圳市捷诺达国际货运代理有限公司"
+      "深圳市捷诺达国际货运代理有限公司",
+      "JNDX"
     ],
     "countries": [
       "CN"
@@ -113923,7 +114062,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Xieshida International Logistics",
     "aliases": [
       "深圳市携世达国际物流有限公司",
-      "携世达"
+      "携世达",
+      "Xsata"
     ],
     "countries": [
       "CN"
@@ -114024,7 +114164,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Yaoyuan Supply Chain",
     "aliases": [
       "耀远",
-      "浙江耀远供应链管理有限公司"
+      "浙江耀远供应链管理有限公司",
+      "YYGJ"
     ],
     "countries": [
       "CN"
@@ -115117,7 +115258,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Libao Tongxu",
     "aliases": [
       "利葆通旭",
-      "莆田市利葆通旭供应链有限公司"
+      "莆田市利葆通旭供应链有限公司",
+      "LIB"
     ],
     "countries": [
       "CN"
@@ -115148,7 +115290,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Ousu International",
     "aliases": [
       "欧速国际物流",
-      "莆田市欧速国际物流服务有限公司"
+      "莆田市欧速国际物流服务有限公司",
+      "OSWL"
     ],
     "countries": [
       "CN"
@@ -119245,7 +119388,8 @@ export const CARRIER_CAPABILITIES = {
   "la-poste-congo": {
     "displayName": "La Poste Congo",
     "aliases": [
-      "Société des Postes et de l'Épargne du Congo"
+      "Société des Postes et de l'Épargne du Congo",
+      "Congo-Brazzaville Post"
     ],
     "countries": [
       "CG"
@@ -119369,7 +119513,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Federated States of Micronesia Postal Services",
       "FSM Post",
-      "Micronesia Post"
+      "Micronesia Post",
+      "Federated States of Micronesia Post"
     ],
     "countries": [
       "FM"
@@ -119451,7 +119596,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Office Congolais des Postes et Télécommunications",
       "Société Congolaise des Postes et Télécommunications",
-      "La Poste RDC"
+      "La Poste RDC",
+      "Congo-Kinshasa Post"
     ],
     "countries": [
       "CD"
@@ -119513,7 +119659,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "St Helena Post Office",
     "aliases": [
       "St Helena's Post Office",
-      "St Helena Postal Service"
+      "St Helena Postal Service",
+      "Saint Helena GB Post"
     ],
     "countries": [
       "SH"
@@ -119577,7 +119724,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Sierra Leone Postal Services",
       "Sierra Leone Postal Services Limited",
-      "SALPOST EMS"
+      "SALPOST EMS",
+      "Sierra Leone Post"
     ],
     "countries": [
       "SL"
@@ -119596,7 +119744,9 @@ export const CARRIER_CAPABILITIES = {
   "socapost": {
     "displayName": "SOCAPOST",
     "aliases": [
-      "Société Centrafricaine des Postes"
+      "Société Centrafricaine des Postes",
+      "Central African Republic Post",
+      "La Poste Centrafricaine"
     ],
     "countries": [
       "CF"
@@ -119635,7 +119785,8 @@ export const CARRIER_CAPABILITIES = {
   "somali-post": {
     "displayName": "Somali Post",
     "aliases": [
-      "Somali National Postal Service"
+      "Somali National Postal Service",
+      "Somalia Post"
     ],
     "countries": [
       "SO"
@@ -120176,7 +120327,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "ビックロジサービス",
       "株式会社ビックロジサービス",
-      "Bic Logi Service"
+      "Bic Logi Service",
+      "Bic Logistics Service"
     ],
     "countries": [
       "JP"
@@ -124940,7 +125092,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Avianca Cargo",
     "aliases": [
       "Avianca Airlines Cargo",
-      "Tampa Cargo"
+      "Tampa Cargo",
+      "Avianca Cargo - TACA Airlines Cargo"
     ],
     "countries": [
       "CO"
@@ -125663,7 +125816,8 @@ export const CARRIER_CAPABILITIES = {
       "中国南方航空",
       "CSN Cargo",
       "南航货运",
-      "China Southern Cargo"
+      "China Southern Cargo",
+      "China Southern Air Logistics"
     ],
     "countries": [
       "CN"
@@ -125811,7 +125965,9 @@ export const CARRIER_CAPABILITIES = {
       "CMA CGM Group",
       "CMA CGM Air Cargo",
       "达飞",
-      "达飞航空"
+      "达飞航空",
+      "达贸轮船",
+      "Delmas"
     ],
     "countries": [
       "FR"
@@ -126233,7 +126389,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "DIDADI LOGISTICS TECH",
       "嘀嗒嘀",
-      "嘀嗒嘀物流科技有限公司"
+      "嘀嗒嘀物流科技有限公司",
+      "DIDADI Logistics"
     ],
     "countries": [
       "CN"
@@ -128161,7 +128318,8 @@ export const CARRIER_CAPABILITIES = {
   "ita-airways-cargo": {
     "displayName": "ITA Airways Cargo",
     "aliases": [
-      "ITA Cargo"
+      "ITA Cargo",
+      "Alitalia Cargo"
     ],
     "countries": [
       "IT"
@@ -128971,7 +129129,8 @@ export const CARRIER_CAPABILITIES = {
   "kuwait-airways-cargo": {
     "displayName": "Kuwait Airways Cargo",
     "aliases": [
-      "Kuwait Airways"
+      "Kuwait Airways",
+      "科威特航空公司"
     ],
     "countries": [
       "KW"
@@ -129635,7 +129794,10 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.mbwcourier.ca/package-tracking",
-    "helpUrl": "https://www.mbwcourier.ca/contact"
+    "helpUrl": "https://www.mbwcourier.ca/contact",
+    "aliases": [
+      "MBW Courier Inc."
+    ]
   },
   "mctrans": {
     "displayName": "MCTrans",
@@ -131661,7 +131823,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "SpiceXpress",
     "aliases": [
       "SpiceXpress and Logistics Private Limited",
-      "SpiceJet Cargo"
+      "SpiceJet Cargo",
+      "香料航空",
+      "SpiceJet"
     ],
     "countries": [
       "IN"
@@ -133190,7 +133354,8 @@ export const CARRIER_CAPABILITIES = {
       "Xiamen Air Cargo",
       "Xiamenair Cargo",
       "厦航货运",
-      "厦门航空"
+      "厦门航空",
+      "厦门航空公司"
     ],
     "countries": [
       "CN"
@@ -134269,7 +134434,8 @@ export const CARRIER_CAPABILITIES = {
       "ZYGJ",
       "ZhenYun",
       "振韵",
-      "深圳市振韵国际货运代理有限公司"
+      "深圳市振韵国际货运代理有限公司",
+      "振韵国际"
     ],
     "countries": [
       "CN"
@@ -134535,7 +134701,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "ZYL",
       "ZYL中國",
-      "ZYL中国"
+      "ZYL中国",
+      "XZHTECH"
     ],
     "countries": [
       "AU",
@@ -134584,7 +134751,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Turkish Airlines Cargo",
       "THY Cargo",
-      "TK Cargo"
+      "TK Cargo",
+      "土耳其航空"
     ],
     "countries": [
       "TR"
@@ -134930,7 +135098,8 @@ export const CARRIER_CAPABILITIES = {
   "air-serbia": {
     "displayName": "Air Serbia",
     "aliases": [
-      "Air Serbia Cargo"
+      "Air Serbia Cargo",
+      "塞尔维亚航空"
     ],
     "countries": [
       "RS"
@@ -135219,7 +135388,10 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "aliases": [
+      "Brouwer Transport en Logistiek B.V."
+    ]
   },
   "buge-logistics": {
     "displayName": "BUGE Logistics",
@@ -135309,7 +135481,8 @@ export const CARRIER_CAPABILITIES = {
   "caribbean-airlines-cargo": {
     "displayName": "Caribbean Airlines Cargo",
     "aliases": [
-      "Caribbean Airlines"
+      "Caribbean Airlines",
+      "加勒比航空"
     ],
     "countries": [
       "TT"
@@ -135564,7 +135737,10 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "aliases": [
+      "以色列航空公司"
+    ]
   },
   "els": {
     "displayName": "ELS",
@@ -136175,7 +136351,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Sinoair",
     "aliases": [
       "SINOEX",
-      "SINOTRANS EXPRESS"
+      "SINOTRANS EXPRESS",
+      "Sinoair Sinotrans"
     ],
     "countries": [
       "CN"
@@ -136471,7 +136648,8 @@ export const CARRIER_CAPABILITIES = {
   "yusen-logistics": {
     "displayName": "Yusen Logistics",
     "aliases": [
-      "Yusen"
+      "Yusen",
+      "日邮物流"
     ],
     "countries": [
       "JP"
@@ -136630,7 +136808,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Corsair Cargo",
     "aliases": [
       "Corsair",
-      "Corsair International"
+      "Corsair International",
+      "科西嘉国际航空"
     ],
     "countries": [
       "FR"
@@ -137531,7 +137710,8 @@ export const CARRIER_CAPABILITIES = {
       "Kerry Logistics Network",
       "Kerry Logistics",
       "嘉里物流",
-      "Kerry EAS Logistics"
+      "Kerry EAS Logistics",
+      "KEAS"
     ],
     "countries": [
       "HK",
@@ -137856,7 +138036,8 @@ export const CARRIER_CAPABILITIES = {
       "Middle East Airlines Cargo",
       "Middle Eastern Airlines Cargo",
       "Middle East Airlines – Air Liban",
-      "MEA"
+      "MEA",
+      "中东航空"
     ],
     "countries": [
       "LB"
@@ -137892,7 +138073,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Ignazio Messina & C.",
       "Ignazio Messina & C. S.p.A.",
-      "MessinaLine"
+      "MessinaLine",
+      "麦希纳航运"
     ],
     "countries": [
       "IT"
@@ -137970,7 +138152,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Namsung Shipping",
     "aliases": [
       "Namsung",
-      "남성해운"
+      "남성해운",
+      "南星",
+      "NSS"
     ],
     "countries": [
       "KR"
@@ -138071,7 +138255,8 @@ export const CARRIER_CAPABILITIES = {
   "norse-atlantic-airways": {
     "displayName": "Norse Atlantic Airways",
     "aliases": [
-      "Norse Atlantic Cargo"
+      "Norse Atlantic Cargo",
+      "Norse Cargo"
     ],
     "countries": [
       "NO"
@@ -138385,7 +138570,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "SAS Cargo",
     "aliases": [
       "SAS Scandinavian Airlines Cargo",
-      "SAS Cargo Group"
+      "SAS Cargo Group",
+      "北欧航空"
     ],
     "countries": [
       "DK",
@@ -138424,7 +138610,8 @@ export const CARRIER_CAPABILITIES = {
   "shopfans": {
     "displayName": "Shopfans",
     "aliases": [
-      "Шопфанс"
+      "Шопфанс",
+      "ShopfansRU LLC"
     ],
     "countries": [
       "US",
@@ -138550,7 +138737,8 @@ export const CARRIER_CAPABILITIES = {
       "SITC Container Lines",
       "海丰国际",
       "海丰集运",
-      "SITC International Holdings Co., Ltd."
+      "SITC International Holdings Co., Ltd.",
+      "新海丰"
     ],
     "countries": [
       "HK",
@@ -139265,7 +139453,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "X-Eagle",
     "aliases": [
       "老鹰跨境",
-      "深圳市老鹰跨境进出口有限公司"
+      "深圳市老鹰跨境进出口有限公司",
+      "Eagle Cross Border"
     ],
     "countries": [
       "CN"
@@ -139553,6 +139742,12723 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [],
     "trackingSearchUrl": "https://www.tritonexpress.co.za/triton-online/quick-track",
     "helpUrl": "https://www.tritonexpress.co.za/contact"
+  },
+  "168-express": {
+    "displayName": "168 Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "1express": {
+    "displayName": "1Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "1sd": {
+    "displayName": "1SD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "1tong": {
+    "displayName": "1TONG Express",
+    "aliases": [
+      "1TONG"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "2uex": {
+    "displayName": "2uex",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "3dada": {
+    "displayName": "3DADA",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "4cus": {
+    "displayName": "4CUS",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "4pl-lab": {
+    "displayName": "4PL Lab",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "5string-solutions": {
+    "displayName": "5String Solutions",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "6zex": {
+    "displayName": "6ZEX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "a-plus-express": {
+    "displayName": "A Plus Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "a-tiempo-cargo": {
+    "displayName": "A Tiempo Cargo",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "acs-logstic": {
+    "displayName": "ACS Logstic",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "adapost": {
+    "displayName": "AdaPost",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "adsone": {
+    "displayName": "ADSOne",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aeroflash": {
+    "displayName": "Aeroflash",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "aerotrans": {
+    "displayName": "Aerotrans",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aersure": {
+    "displayName": "Aersure",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "aft": {
+    "displayName": "AFT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "afterhaul": {
+    "displayName": "AfterHaul",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aiasl": {
+    "displayName": "AIASL",
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aiduk": {
+    "displayName": "Aiduk Transportation",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "air-bus-logistics": {
+    "displayName": "Air Bus Logistics",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "airterra": {
+    "displayName": "AirTerra",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aituoba": {
+    "displayName": "Aituoba",
+    "aliases": [
+      "AITUO"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aj-logistics": {
+    "displayName": "AJ Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "albatros-logistics": {
+    "displayName": "Albatros Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "alf-mensajeria": {
+    "displayName": "ALF Mensajería",
+    "countries": [
+      "MX"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Mexico_City",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "alfatrex": {
+    "displayName": "Alfatrex",
+    "countries": [
+      "ID"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Jakarta",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "alfred24": {
+    "displayName": "Alfred24",
+    "aliases": [
+      "Afred 24"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "amsma": {
+    "displayName": "Amsma Group",
+    "aliases": [
+      "Amsma"
+    ],
+    "countries": [
+      "CN",
+      "NL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "anda": {
+    "displayName": "Anda",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ant-eparcel": {
+    "displayName": "Ant eParcel",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "antigua-barbuda-post": {
+    "displayName": "Antigua and Barbuda Post",
+    "countries": [
+      "AG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Antigua",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "antong-logistics": {
+    "displayName": "Antong Logistics",
+    "aliases": [
+      "安通物流",
+      "ATL",
+      "Antong Holdings"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "antron-express": {
+    "displayName": "Antron Express",
+    "aliases": [
+      "ANT Express",
+      "Antron"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "anxl": {
+    "displayName": "ANXL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aode-supply-chain": {
+    "displayName": "Aode Supply Chain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aos": {
+    "displayName": "AOS",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aotsd": {
+    "displayName": "Aotsd",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "apex-motor-express": {
+    "displayName": "Apex Motor Express",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "aprche": {
+    "displayName": "Aprche",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "argents-express-group": {
+    "displayName": "Argents Express Group",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "armour-transportation": {
+    "displayName": "Armour Transportation Systems",
+    "aliases": [
+      "Armour"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "artlog-express": {
+    "displayName": "Artlog Express",
+    "aliases": [
+      "ART Logistics"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "arvato": {
+    "displayName": "Arvato",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ascension-post": {
+    "displayName": "Ascension Post",
+    "countries": [
+      "SH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Atlantic/St_Helena",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "astra-international": {
+    "displayName": "Astra International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "astrack": {
+    "displayName": "Astrack",
+    "countries": [
+      "AZ"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Baku",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "atainters": {
+    "displayName": "ATA",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "atb-ca": {
+    "displayName": "ATB",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "atlantis-air-link": {
+    "displayName": "Atlantis Air-Link",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "atx": {
+    "displayName": "ATX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "audbio": {
+    "displayName": "AUDBIO Oversized Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "australian-regional-xpress": {
+    "displayName": "Australian Regional Xpress",
+    "aliases": [
+      "Australian Regional Xpress Pty Ltd",
+      "ARX",
+      "Australian Regional Express"
+    ],
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "axfba": {
+    "displayName": "AX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ayt": {
+    "displayName": "AYT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bab": {
+    "displayName": "BAB International",
+    "aliases": [
+      "BAB",
+      "BAB Kingtrans"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "beckygo": {
+    "displayName": "Beckygo",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bee-express": {
+    "displayName": "Bee Express",
+    "countries": [
+      "TH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Bangkok",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "best-way-parcel": {
+    "displayName": "Best Way Parcel",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "beteng": {
+    "displayName": "Beteng Logistics",
+    "aliases": [
+      "Beteng",
+      "百腾物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bex-canada": {
+    "displayName": "Bex Canada",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bf-lg": {
+    "displayName": "BF-LG",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "biocair": {
+    "displayName": "BioCair",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "bj-panda": {
+    "displayName": "BJ Panda",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bjl": {
+    "displayName": "BJL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "black-arrow-express": {
+    "displayName": "Black Arrow Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "blink-last-mile": {
+    "displayName": "Blink",
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "blue-buck": {
+    "displayName": "Blue Buck",
+    "aliases": [
+      "BlueBuc"
+    ],
+    "countries": [
+      "CN",
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bomi": {
+    "displayName": "Bomi",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "bond-us": {
+    "displayName": "Bond",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "borderfree": {
+    "displayName": "Borderfree",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "borderless-360": {
+    "displayName": "Borderless 360",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "boyaca-delivery": {
+    "displayName": "Boyacá Delivery",
+    "countries": [
+      "ES",
+      "CO"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "br1-express": {
+    "displayName": "BR1 Express",
+    "aliases": [
+      "BR1"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "brazil-shipping": {
+    "displayName": "Brazil Shipping",
+    "aliases": [
+      "巴西海运"
+    ],
+    "countries": [
+      "BR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "bringly": {
+    "displayName": "Bringly",
+    "aliases": [
+      "Bringly.nl"
+    ],
+    "countries": [
+      "NL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Amsterdam",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "broadway-logistics": {
+    "displayName": "Broadway",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "brokers-worldwide": {
+    "displayName": "Brokers Worldwide",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "btmx": {
+    "displayName": "BTMX",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "buylogic": {
+    "displayName": "Buylogic",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "bvi-post": {
+    "displayName": "BVI Post",
+    "countries": [
+      "VG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Tortola",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "bz-cn": {
+    "displayName": "BZ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "c2i-logistic": {
+    "displayName": "C2I Logistic",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cacc": {
+    "displayName": "CACC",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cago": {
+    "displayName": "Cago",
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "capital-transport": {
+    "displayName": "Capital Transport",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "captain-express": {
+    "displayName": "Captain Express International",
+    "aliases": [
+      "CPEX"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "caribou": {
+    "displayName": "Caribou",
+    "countries": [
+      "TH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Bangkok",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cc-logistics": {
+    "displayName": "CC Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cdecls": {
+    "displayName": "CDECLS",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cdyt": {
+    "displayName": "CDYT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cello-square": {
+    "displayName": "Cello Square",
+    "countries": [
+      "KR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "central-transit": {
+    "displayName": "Central Transit",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cfl-logistics": {
+    "displayName": "CFL Logistics",
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cfl-multimodal": {
+    "displayName": "CFL Multimodal",
+    "countries": [
+      "LU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Luxembourg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "chaoyue-logistics": {
+    "displayName": "Chaoyue International Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cheer": {
+    "displayName": "Cheer",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "chengtong": {
+    "displayName": "Chengtong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "chgj": {
+    "displayName": "CHGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "chienventure": {
+    "displayName": "Chienventure",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "china-courier": {
+    "displayName": "China Courier",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "china-express": {
+    "displayName": "China Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "china-logistics": {
+    "displayName": "China Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "china-russia56": {
+    "displayName": "China Russia56",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "choice-logistics": {
+    "displayName": "Choice Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cht": {
+    "displayName": "CHT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "chuangyu-logistics": {
+    "displayName": "Chuangyu Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "chunstech": {
+    "displayName": "Chunstech",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cj-century": {
+    "displayName": "CJ Century",
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ckb": {
+    "displayName": "CKB",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "cla": {
+    "displayName": "CLA",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "clicklink": {
+    "displayName": "ClickLink",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "cmk": {
+    "displayName": "CMK",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cn-logistics": {
+    "displayName": "CN Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "cn-wang-tong": {
+    "displayName": "CN Wang Tong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cnilink": {
+    "displayName": "Cnilink",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "comet-tech": {
+    "displayName": "Comet Tech",
+    "aliases": [
+      "彗吉科技"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "commonline-express": {
+    "displayName": "Commonline Express",
+    "aliases": [
+      "Commonline"
+    ],
+    "countries": [
+      "LK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Colombo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "compass-ca": {
+    "displayName": "Compass",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "compass-express": {
+    "displayName": "Compass Express",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "concise": {
+    "displayName": "Concise",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "connectco": {
+    "displayName": "ConnectCo",
+    "countries": [
+      "LK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Colombo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "consero": {
+    "displayName": "Consero",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "correios-guine-bissau": {
+    "displayName": "Correios da Guiné-Bissau",
+    "aliases": [
+      "Guinea-Bissau Post"
+    ],
+    "countries": [
+      "GW"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Bissau",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "cowin-logistics": {
+    "displayName": "Cowin Logistics",
+    "aliases": [
+      "Cowin"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cr-russia": {
+    "displayName": "CR-Russia",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cred": {
+    "displayName": "CRED",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "crl-express": {
+    "displayName": "CRL Express",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "croshot": {
+    "displayName": "Croshot",
+    "countries": [
+      "KR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "cryopdp": {
+    "displayName": "CryoPDP",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "cy-cn": {
+    "displayName": "CY",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "czrs": {
+    "displayName": "CZRS",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dachen": {
+    "displayName": "Dachen",
+    "aliases": [
+      "SZDC"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "daesin": {
+    "displayName": "Daesin",
+    "aliases": [
+      "Daeshin"
+    ],
+    "countries": [
+      "KR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "darwynn-driver": {
+    "displayName": "Darwynn Driver",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dbf": {
+    "displayName": "DBF",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "decnlh": {
+    "displayName": "DECNLH",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "delcart": {
+    "displayName": "Delcart",
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "deliver-it": {
+    "displayName": "Deliver-iT",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "deliver-your-parcel": {
+    "displayName": "Deliver Your Parcel",
+    "countries": [
+      "ZA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Johannesburg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "delivo": {
+    "displayName": "Delivo",
+    "countries": [
+      "GE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Tbilisi",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "deltafille": {
+    "displayName": "Deltafille",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "derider-courier": {
+    "displayName": "Derider Courier",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dexiang-international": {
+    "displayName": "Dexiang International",
+    "aliases": [
+      "德祥国际"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "dfglobalex": {
+    "displayName": "DFGlobalEx",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dh-city-express": {
+    "displayName": "DH City Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "dh-cn": {
+    "displayName": "DH",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dht-express": {
+    "displayName": "DHT Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "directlog": {
+    "displayName": "Directlog",
+    "aliases": [
+      "Americanas Entrega"
+    ],
+    "countries": [
+      "BR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dk-cn": {
+    "displayName": "DK",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dlvd": {
+    "displayName": "DLVD",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dm-fulfillment": {
+    "displayName": "DM Fulfillment",
+    "aliases": [
+      "DMF"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dml-express": {
+    "displayName": "DML Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dmm-network": {
+    "displayName": "DMM Network",
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dnl-express": {
+    "displayName": "DNL Express",
+    "aliases": [
+      "GetGive"
+    ],
+    "countries": [
+      "AE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Dubai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "doddle": {
+    "displayName": "Doddle",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dole-ocean-cargo": {
+    "displayName": "Dole Ocean Cargo",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "domino-mx": {
+    "displayName": "Domino",
+    "countries": [
+      "MX"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Mexico_City",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "domodedovo-cargo": {
+    "displayName": "Domodedovo Cargo",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dorje": {
+    "displayName": "Dorje",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dpexpress": {
+    "displayName": "DPExpress",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dtd-express": {
+    "displayName": "DTD Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "duotu-supply-chain": {
+    "displayName": "Duotu Supply Chain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "dywl": {
+    "displayName": "DYWL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "e-bond": {
+    "displayName": "E-Bond",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "e-commerce-kz": {
+    "displayName": "E-commerce KZ",
+    "countries": [
+      "CN",
+      "KZ"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "e-courier-mds": {
+    "displayName": "e-courier (MDS)",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "eaa": {
+    "displayName": "EAA",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "earlyex": {
+    "displayName": "Earlyex",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "easipass": {
+    "displayName": "Easipass",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "easydel": {
+    "displayName": "EasyDel",
+    "countries": [
+      "IE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Dublin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "easyseller": {
+    "displayName": "EasySeller",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "easyshipsping": {
+    "displayName": "EasyShipsping",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ebaza": {
+    "displayName": "Ebaza",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ec-post": {
+    "displayName": "EC Post",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "echain": {
+    "displayName": "EChain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "echeers": {
+    "displayName": "Echeers",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ecoutier": {
+    "displayName": "eCoutier",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ecsc": {
+    "displayName": "ECSC",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "edatong": {
+    "displayName": "Edatong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "edeliver": {
+    "displayName": "eDeliver",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "efex": {
+    "displayName": "eFEX",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "egoint": {
+    "displayName": "Egoint",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "elinex": {
+    "displayName": "Elinex",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ensenda": {
+    "displayName": "Ensenda",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "entrego": {
+    "displayName": "Entrego",
+    "countries": [
+      "PH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ep-box": {
+    "displayName": "EP-Box",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "eps-globe": {
+    "displayName": "EPS Globe",
+    "aliases": [
+      "EPP"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "equatorial-guinea-post": {
+    "displayName": "Equatorial Guinea Post",
+    "countries": [
+      "GQ"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Malabo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "escbest": {
+    "displayName": "Escbest",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ese-cn": {
+    "displayName": "ESE",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "esnad-express": {
+    "displayName": "Esnad Express",
+    "aliases": [
+      "Esnad"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Riyadh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "euk": {
+    "displayName": "EUK",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "europacket": {
+    "displayName": "Europacket+",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "exeldirect": {
+    "displayName": "ExelDirect",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "express-courier-international": {
+    "displayName": "Express Courier International",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "express-courier-limited": {
+    "displayName": "Express Courier",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "express-one-si": {
+    "displayName": "Express One Slovenia",
+    "aliases": [
+      "Express One (SI)"
+    ],
+    "countries": [
+      "SI"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Ljubljana",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "expresso-sao-miguel": {
+    "displayName": "Expresso São Miguel",
+    "countries": [
+      "BR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fairsenden": {
+    "displayName": "fairsenden",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fan-sheng": {
+    "displayName": "Fan Sheng",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fanno": {
+    "displayName": "Fanno",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fast-horse-express": {
+    "displayName": "Fast Horse Express",
+    "aliases": [
+      "Fast Horse Express (AU)",
+      "Fast Horse Australia",
+      "Fast Horse Express (NZ)",
+      "Fast Horse NZ",
+      "Fast Horse New Zealand",
+      "Fast Horse Express (US)",
+      "Fast Horse United States",
+      "Fast House (US)"
+    ],
+    "countries": [
+      "AU",
+      "NZ",
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fastlinkagexpress": {
+    "displayName": "Fastlinkagexpress",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fastrak-services": {
+    "displayName": "Fastrak Services",
+    "countries": [
+      "TH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Bangkok",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fastway-ie": {
+    "displayName": "Fastway Ireland",
+    "aliases": [
+      "Fastway (IE)"
+    ],
+    "countries": [
+      "IE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Dublin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "faxu-il": {
+    "displayName": "Faxu IL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fd-express": {
+    "displayName": "FD Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fds-express": {
+    "displayName": "FDS Express",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "feiya-feiya": {
+    "displayName": "Feiya Feiya",
+    "aliases": [
+      "飞呀飞呀"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "fengji-global": {
+    "displayName": "Fengji Global",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fengniao-supply-chain": {
+    "displayName": "Fengniao Supply Chain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fetchr": {
+    "displayName": "Fetchr",
+    "countries": [
+      "AE",
+      "SA",
+      "EG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Dubai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ff-logistics": {
+    "displayName": "FF Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fizzpa": {
+    "displayName": "Fizzpa",
+    "aliases": [
+      "فيزبا"
+    ],
+    "countries": [
+      "SA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Riyadh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "flash-express-my": {
+    "displayName": "Flash Express Malaysia",
+    "aliases": [
+      "Flash Express MY"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "flywayex": {
+    "displayName": "Flywayex",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fonsen-logistics": {
+    "displayName": "Fonsen Logistics",
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "forex-cargo-ca": {
+    "displayName": "Forex Cargo Canada",
+    "aliases": [
+      "Forex Cargo Canada (Edmonton)"
+    ],
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "frayun": {
+    "displayName": "Frayun",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "freaky-quick-logistics": {
+    "displayName": "Freaky Quick Logistics",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fs-cn": {
+    "displayName": "FS",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fsd-cn": {
+    "displayName": "FSD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "fulfilla": {
+    "displayName": "Fulfilla",
+    "countries": [
+      "GI"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Gibraltar",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "g-billion": {
+    "displayName": "G-Billion",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gabon-poste": {
+    "displayName": "Gabon Poste",
+    "countries": [
+      "GA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Libreville",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "gate-link-logistics": {
+    "displayName": "Gate Link Logistics",
+    "countries": [
+      "NL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Amsterdam",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gba-services": {
+    "displayName": "GBA Services",
+    "aliases": [
+      "GBA Services Ltd"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gct-cn": {
+    "displayName": "GCT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gct-k56": {
+    "displayName": "GCT K56",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "gdpharm-logistics": {
+    "displayName": "GDPharm Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "genka-express": {
+    "displayName": "Genka Express",
+    "countries": [
+      "MX"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Mexico_City",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gfs-deliver": {
+    "displayName": "GFS Deliver",
+    "aliases": [
+      "GFS Seeker"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "giant-express": {
+    "displayName": "Giant Express",
+    "countries": [
+      "CN",
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gimen": {
+    "displayName": "Gimen",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "giraf": {
+    "displayName": "Giraf",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "go2-logistics": {
+    "displayName": "GO2 Logistics",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gobopost": {
+    "displayName": "Gobopost",
+    "aliases": [
+      "GSPL"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gofly": {
+    "displayName": "Gofly",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gofor-industries": {
+    "displayName": "GoFor Industries",
+    "countries": [
+      "CA",
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "goi": {
+    "displayName": "GOI",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "golden-way": {
+    "displayName": "Golden Way",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "grab": {
+    "displayName": "Grab",
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "granful": {
+    "displayName": "Granful",
+    "aliases": [
+      "Granful Solutions Ltd"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "grastin": {
+    "displayName": "Grastin",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "great-master-aggregation": {
+    "displayName": "Great Master Aggregation International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "greenbox": {
+    "displayName": "GreenBox",
+    "countries": [
+      "JP"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Tokyo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "greenroad-logistics": {
+    "displayName": "Greenroad Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "greyhound-package-express": {
+    "displayName": "Greyhound Package Express",
+    "aliases": [
+      "Greyhound"
+    ],
+    "countries": [
+      "US",
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gsl-express": {
+    "displayName": "GSL Express",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gt-xpress": {
+    "displayName": "GT Xpress",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gts-express": {
+    "displayName": "GTS Express",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gtt-express": {
+    "displayName": "GTT Express",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "guangchi-express": {
+    "displayName": "GuangChi Express",
+    "aliases": [
+      "GCLG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "guangzhou-onegoal": {
+    "displayName": "Guangzhou Onegoal International Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "guangzhou-yingda": {
+    "displayName": "Guangzhou Yingda",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "guangzhou-zhengwu": {
+    "displayName": "Guangzhou Zhengwu International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "guexp": {
+    "displayName": "Guexp",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "guinea-post": {
+    "displayName": "Guinea Post",
+    "countries": [
+      "GN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Conakry",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "guoo-logistics": {
+    "displayName": "GUOO Logistics",
+    "aliases": [
+      "GUOO"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gx-cn": {
+    "displayName": "GX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gyl": {
+    "displayName": "GYL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "gzzd": {
+    "displayName": "GZZD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "h-onlylink": {
+    "displayName": "H Onlylink",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "han-sea": {
+    "displayName": "Han-Sea",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hangbang": {
+    "displayName": "HangBang",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hangcheng-supply-chain": {
+    "displayName": "Hangcheng Supply Chain",
+    "aliases": [
+      "Hangcheng"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hanxuan-express": {
+    "displayName": "Hanxuan International Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "hce": {
+    "displayName": "HCE",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hebang-international": {
+    "displayName": "HeBang International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hero-express": {
+    "displayName": "Hero Express",
+    "aliases": [
+      "Superhero Express"
+    ],
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hge": {
+    "displayName": "HGE",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hhsd": {
+    "displayName": "HHSD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hivewms": {
+    "displayName": "HiveWMS",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hkdgj": {
+    "displayName": "HKDGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hmcp": {
+    "displayName": "HMCP",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hmus": {
+    "displayName": "HMUS",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hn-lidi": {
+    "displayName": "HN Lidi",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "hongbong": {
+    "displayName": "HongBong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hope-trans": {
+    "displayName": "Hope Trans",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hoyang-express": {
+    "displayName": "Hoyang Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hp-logistics": {
+    "displayName": "HP Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hpwl": {
+    "displayName": "HPWL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hq-global": {
+    "displayName": "HQ Global",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "htc-ex": {
+    "displayName": "HTC EX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "htdk": {
+    "displayName": "HTDK",
+    "aliases": [
+      "HTDK (Shanghai)"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hth": {
+    "displayName": "HTH",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "htxyj": {
+    "displayName": "HTXYJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "huanei": {
+    "displayName": "Huanei",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "huantong": {
+    "displayName": "HuanTong",
+    "aliases": [
+      "YFHT",
+      "htkjwl"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "huaruitong": {
+    "displayName": "Huaruitong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hui-logistics": {
+    "displayName": "Hui Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "huijuxing": {
+    "displayName": "Huijuxing Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "huisenky": {
+    "displayName": "HuiSenKy",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "huodull": {
+    "displayName": "Huodull",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hy-logistics": {
+    "displayName": "HY Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hyzt": {
+    "displayName": "HYZT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "hzwl": {
+    "displayName": "HZWL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "i-dika": {
+    "displayName": "i-dika",
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "i-parcel": {
+    "displayName": "i-parcel",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ib-venture": {
+    "displayName": "IB Venture",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ids-logistics": {
+    "displayName": "IDS Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "igca-express": {
+    "displayName": "IGCA Express",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "iline": {
+    "displayName": "Iline",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ils-cn": {
+    "displayName": "ILS",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "indonesia-logistics": {
+    "displayName": "Indonesia Logistics",
+    "countries": [
+      "ID"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Jakarta",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "infinite-fulfillment": {
+    "displayName": "Infinite Fulfillment",
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "intercontinental-cargo-movers": {
+    "displayName": "Intercontinental Cargo Movers",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "interlet": {
+    "displayName": "Interlet",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "intersmarttrans": {
+    "displayName": "Intersmarttrans & Solutions",
+    "aliases": [
+      "Intersmarttrans & Solutions SL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "iqs": {
+    "displayName": "IQS",
+    "countries": [
+      "SA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Riyadh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ivoy": {
+    "displayName": "iVoy",
+    "countries": [
+      "MX"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Mexico_City",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "j-and-t-cargo-my": {
+    "displayName": "J&T Cargo Malaysia",
+    "aliases": [
+      "J&T Cargo (MY)"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "j-and-t-international": {
+    "displayName": "J&T International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jam-express": {
+    "displayName": "Jam Express",
+    "countries": [
+      "PH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jcsuda": {
+    "displayName": "Jcsuda",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jdpplus": {
+    "displayName": "Jdpplus",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jeny": {
+    "displayName": "Jeny",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jet-ship": {
+    "displayName": "Jet Ship",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "jfp-express": {
+    "displayName": "JFP Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jhta": {
+    "displayName": "JHTA",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiabeida": {
+    "displayName": "Jiabeida",
+    "aliases": [
+      "JBD"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiaji": {
+    "displayName": "Jiaji",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jianbu": {
+    "displayName": "Jianbu",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiayi-express": {
+    "displayName": "Jiayi Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jieborne": {
+    "displayName": "Jieborne",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiehang-international": {
+    "displayName": "Jiehang International",
+    "aliases": [
+      "JiehangGuoJi"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiemation": {
+    "displayName": "Jiemation",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jimai": {
+    "displayName": "JiMai",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jinhuang-supply-chain": {
+    "displayName": "Jinhuang Supply Chain",
+    "aliases": [
+      "锦凰供应链"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "jinsung": {
+    "displayName": "Jinsung",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "jiuye-supply-chain": {
+    "displayName": "Jiuye Supply Chain",
+    "aliases": [
+      "Jiuyescm"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiuzeyuan": {
+    "displayName": "Jiuzeyuan",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jiuzhou-logistics": {
+    "displayName": "Jiuzhou Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jkbd": {
+    "displayName": "JKBD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jl-cn": {
+    "displayName": "JL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jlh": {
+    "displayName": "JLH",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jnd": {
+    "displayName": "JND",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "joying-box": {
+    "displayName": "Joying Box",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jpd-global": {
+    "displayName": "JPD Global",
+    "aliases": [
+      "JPD Global Pty Ltd"
+    ],
+    "countries": [
+      "AU",
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jqgj": {
+    "displayName": "JQGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jrmt": {
+    "displayName": "JRMT",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "js-international": {
+    "displayName": "JS International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jsdzj": {
+    "displayName": "JSDZJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jumstc": {
+    "displayName": "Jumstc",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "junteng-international": {
+    "displayName": "Junteng International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jx-express": {
+    "displayName": "JX Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jxsf": {
+    "displayName": "JXSF",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jxyd": {
+    "displayName": "JXYD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jykj": {
+    "displayName": "JYKJ",
+    "aliases": [
+      "MYWL"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jywlcn": {
+    "displayName": "JYWLCN",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "jzdd": {
+    "displayName": "JZDD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "k-mestu": {
+    "displayName": "K-mestu",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "k1-express-jm": {
+    "displayName": "K1 Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ka-jie": {
+    "displayName": "Ka Jie",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kaha-express": {
+    "displayName": "Kaha Express",
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kaixuanjia": {
+    "displayName": "Kaixuanjia",
+    "aliases": [
+      "凯旋嘉供应链"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kangaroo-worldwide-express": {
+    "displayName": "Kangaroo Worldwide Express",
+    "aliases": [
+      "Kangaroo MY"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kawa": {
+    "displayName": "Kawa",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kckex": {
+    "displayName": "KCKEX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kec": {
+    "displayName": "KEC",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "kedaex": {
+    "displayName": "KedaEX",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kerry-express-vn": {
+    "displayName": "Kerry Express Vietnam",
+    "aliases": [
+      "Kerry Express (Vietnam) Co Ltd"
+    ],
+    "countries": [
+      "VN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kerry-indev": {
+    "displayName": "Kerry Indev Courier",
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kerry-tec": {
+    "displayName": "Kerry Tec",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "keythus": {
+    "displayName": "Keythus",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "king-kerry": {
+    "displayName": "King Kerry",
+    "aliases": [
+      "金开宇国际物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kingruns": {
+    "displayName": "Kingruns",
+    "countries": [
+      "TR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Istanbul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kjk-express": {
+    "displayName": "KJK Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "klg-europe": {
+    "displayName": "KLG Europe",
+    "aliases": [
+      "KLG Europe Venlo BV"
+    ],
+    "countries": [
+      "NL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Amsterdam",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "kong-lok-express": {
+    "displayName": "Kong Lok Express",
+    "aliases": [
+      "港乐速邮"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "koorier": {
+    "displayName": "Koorier",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kpk": {
+    "displayName": "KPK",
+    "aliases": [
+      "凯尔凯"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kq-cn": {
+    "displayName": "KQ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kunyi": {
+    "displayName": "KunYi",
+    "aliases": [
+      "鲲一"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "kurume-unso": {
+    "displayName": "Kurume Unso",
+    "aliases": [
+      "久留米運送株式会社",
+      "久留米運送"
+    ],
+    "countries": [
+      "JP"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Tokyo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lastmilenexus": {
+    "displayName": "LastMileNexus",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lazada-elogistics": {
+    "displayName": "Lazada eLogistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lbex": {
+    "displayName": "Lbex",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lct-do-brasil": {
+    "displayName": "LCT do Brasil",
+    "countries": [
+      "BR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lenton-group": {
+    "displayName": "Lenton Group",
+    "aliases": [
+      "Lenton Group (DPD)"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lex-express-cn": {
+    "displayName": "LEX Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "lhg": {
+    "displayName": "LHG",
+    "aliases": [
+      "深圳联赫国际物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "liefergruen": {
+    "displayName": "Liefergrün",
+    "aliases": [
+      "Liefergruen"
+    ],
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "liefery": {
+    "displayName": "Liefery",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lightboat": {
+    "displayName": "Lightboat",
+    "aliases": [
+      "GZWL"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lineas-aereas-azteca-cargo": {
+    "displayName": "Líneas Aéreas Azteca Cargo",
+    "aliases": [
+      "Líneas Aéreas Azteca"
+    ],
+    "countries": [
+      "MX"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Mexico_City",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "linex": {
+    "displayName": "Linex",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lingjing": {
+    "displayName": "Lingjing",
+    "aliases": [
+      "Express LJ",
+      "灵境"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lingsong": {
+    "displayName": "LingSong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "link-road": {
+    "displayName": "Link Road",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "linked-see": {
+    "displayName": "Linked-see",
+    "aliases": [
+      "灵犀物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lionbay": {
+    "displayName": "LionBay",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "livrapide": {
+    "displayName": "Livrapide",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "lmsy": {
+    "displayName": "LMSY",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "logistika-my": {
+    "displayName": "Logistika",
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "logwin": {
+    "displayName": "Logwin Logistics",
+    "countries": [
+      "LU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Luxembourg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "longyida": {
+    "displayName": "Longyida International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lubang56": {
+    "displayName": "LuBang56",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "luben": {
+    "displayName": "Luben",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "luckinpost": {
+    "displayName": "Luckinpost",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lxd": {
+    "displayName": "LXD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "lxwms": {
+    "displayName": "LXWMS",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "m-trust": {
+    "displayName": "M-Trust",
+    "aliases": [
+      "MXE",
+      "上海淼信"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "maergo": {
+    "displayName": "Maergo",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "mainway-logistics": {
+    "displayName": "Mainway Logistics",
+    "aliases": [
+      "Mainway"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mantianxing": {
+    "displayName": "Mantianxing",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "maroon-freight": {
+    "displayName": "Maroon Freight",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mars-global": {
+    "displayName": "Mars Global",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "marshall-islands-post": {
+    "displayName": "Marshall Islands Post",
+    "countries": [
+      "MH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Pacific/Majuro",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "maxcellents": {
+    "displayName": "Maxcellents",
+    "aliases": [
+      "Maxcellents Pte Ltd"
+    ],
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "maxeed-express": {
+    "displayName": "Maxeed Express",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "maxi-post-china": {
+    "displayName": "Maxi Post China",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "maxipost": {
+    "displayName": "MaxiPost",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mcgyl": {
+    "displayName": "MCGYL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "md-express": {
+    "displayName": "MD Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "megasave": {
+    "displayName": "Megasave",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "mei-tai": {
+    "displayName": "Mei Tai",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "meibida": {
+    "displayName": "Meibida",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mercury-americas": {
+    "displayName": "Mercury Americas",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "meyer-logistics": {
+    "displayName": "Meyer Logistics",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mglobal-logistics": {
+    "displayName": "MGlobal Logistics",
+    "aliases": [
+      "PT MGLOBAL LOGISTICS INDONESIA",
+      "Mglobal"
+    ],
+    "countries": [
+      "ID"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Jakarta",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mia-cn": {
+    "displayName": "MIA",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "milkman": {
+    "displayName": "Milkman",
+    "aliases": [
+      "Milkman Technologies"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "miuson": {
+    "displayName": "Miuson",
+    "aliases": [
+      "Miuson International",
+      "Miuson - Miao International Logistics",
+      "深圳淼信"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mkd": {
+    "displayName": "MKD",
+    "aliases": [
+      "美卡多物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mm-logi": {
+    "displayName": "MM-logi",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "monotetrad": {
+    "displayName": "Monotetrad",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "monsotrack": {
+    "displayName": "Monsotrack",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mountain-valley-express": {
+    "displayName": "Mountain Valley Express",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "movex": {
+    "displayName": "MOVex",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "movianto": {
+    "displayName": "Movianto",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ms-exp": {
+    "displayName": "MS-exp",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mstd": {
+    "displayName": "MSTD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "multrans": {
+    "displayName": "Multrans Logistics",
+    "countries": [
+      "VN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "my-austrian-post": {
+    "displayName": "My Austrian Post",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "myd": {
+    "displayName": "MYD",
+    "aliases": [
+      "满壹滴"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mylogicon": {
+    "displayName": "MyLogicon",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "myloop": {
+    "displayName": "Myloop",
+    "aliases": [
+      "速锐"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "mypostonline": {
+    "displayName": "Mypostonline",
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "naeko-logistics": {
+    "displayName": "Naeko Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "national-logistics-services-ca": {
+    "displayName": "National Logistics Services",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "national-sameday": {
+    "displayName": "National Sameday",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "nationwide-express-my": {
+    "displayName": "Nationwide Express",
+    "aliases": [
+      "Nationwide MY"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "nauru-post": {
+    "displayName": "Nauru Post",
+    "countries": [
+      "NR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Pacific/Nauru",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "needtail": {
+    "displayName": "Needtail Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "new-asia": {
+    "displayName": "New Asia",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "newegg-express": {
+    "displayName": "Newegg Express",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "nightline": {
+    "displayName": "Nightline",
+    "countries": [
+      "IE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Dublin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "noel": {
+    "displayName": "Noel",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "north-korea-post": {
+    "displayName": "North Korea Post",
+    "aliases": [
+      "Korea, North Post"
+    ],
+    "countries": [
+      "KP"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Pyongyang",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ns-logistics-vn": {
+    "displayName": "NS Logistics Vietnam",
+    "countries": [
+      "VN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "nyt-supply-chain": {
+    "displayName": "NYT Supply Chain Logistics",
+    "aliases": [
+      "NYT SUPPLY CHAIN LOGISTICS Co.,LTD"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "olive": {
+    "displayName": "Olive",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "omest": {
+    "displayName": "Omest",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "omni2": {
+    "displayName": "Omni2",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "one-minute-express": {
+    "displayName": "One Minute Express",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "onetouch-tech": {
+    "displayName": "Onetouch Tech",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ouguan-supply-chain": {
+    "displayName": "Ouguan Supply Chain",
+    "aliases": [
+      "Oguan Supply Chain"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "oujie": {
+    "displayName": "Oujie",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ouyou-international": {
+    "displayName": "Ouyou International",
+    "aliases": [
+      "Ouyou Internationality"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "overland-west": {
+    "displayName": "Overland West",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "p2p-delivery": {
+    "displayName": "P2P Delivery",
+    "aliases": [
+      "P2P Delivery Ltd"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "paktrac": {
+    "displayName": "PakTrac",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "paladin-parcel": {
+    "displayName": "Paladin Parcel",
+    "countries": [
+      "ZA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Johannesburg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "palestine-post": {
+    "displayName": "Palestine Post",
+    "countries": [
+      "PS"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hebron",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pallpost": {
+    "displayName": "PallPost",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pandion": {
+    "displayName": "Pandion",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "papa": {
+    "displayName": "Papa",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "parca-logistics": {
+    "displayName": "Parca Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "parcel-delivery-network": {
+    "displayName": "Parcel Delivery Network",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "parcel-express-sg": {
+    "displayName": "Parcel Express",
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "parcel4u": {
+    "displayName": "Parcel4U",
+    "aliases": [
+      "Parcel4U Xlogics"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "parcelpal": {
+    "displayName": "ParcelPal",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "payo": {
+    "displayName": "Payo",
+    "countries": [
+      "PH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "paypal-package": {
+    "displayName": "PayPal Package",
+    "aliases": [
+      "PPBYB"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pca-au": {
+    "displayName": "PCA",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pcwl": {
+    "displayName": "PCWL",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "penghai": {
+    "displayName": "Penghai",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "peri-logistics": {
+    "displayName": "Peri Logistics",
+    "countries": [
+      "CL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Santiago",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pgl-cn": {
+    "displayName": "PGL",
+    "aliases": [
+      "Paifeigu"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pgsscm": {
+    "displayName": "PGSSCM",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "phse": {
+    "displayName": "PHSE",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "pingda-express": {
+    "displayName": "Pingda Express",
+    "aliases": [
+      "Pingdaguoji"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pkd-express": {
+    "displayName": "PKD Express",
+    "aliases": [
+      "Paikeda"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "plg-futar": {
+    "displayName": "PLG Futár",
+    "countries": [
+      "HU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Budapest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "polaris-express": {
+    "displayName": "Polaris Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "post-fiji": {
+    "displayName": "Post Fiji",
+    "aliases": [
+      "Fiji Post"
+    ],
+    "countries": [
+      "FJ"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Pacific/Fiji",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "printway-express": {
+    "displayName": "Printway Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "psd-express": {
+    "displayName": "PSD Express",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "pse": {
+    "displayName": "PSE",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "ptyt": {
+    "displayName": "PTYT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "puermantuo": {
+    "displayName": "Puermantuo",
+    "aliases": [
+      "普尔满拖"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "py-express": {
+    "displayName": "PY Express",
+    "aliases": [
+      "Pai You Express"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qc56": {
+    "displayName": "QC56",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qfkd-express": {
+    "displayName": "QFKD Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qfl-express": {
+    "displayName": "QFL Express",
+    "aliases": [
+      "QFL Expres",
+      "QFL"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qianan-supply-chain": {
+    "displayName": "Qianan Supply Chain",
+    "aliases": [
+      "千安供应链"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "qianyu": {
+    "displayName": "Qianyu",
+    "aliases": [
+      "WUYOUEXP"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qichen": {
+    "displayName": "Qichen",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qilida-supply-chain": {
+    "displayName": "Qilida Supply Chain",
+    "aliases": [
+      "QLD"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qiyue-logistics": {
+    "displayName": "Qiyue Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "quanchenhui": {
+    "displayName": "Quanchenhui",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "quick-dash": {
+    "displayName": "Quick Dash",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "quiet-platforms": {
+    "displayName": "Quiet Platforms",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "quiposte": {
+    "displayName": "QuiPoste",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qysc": {
+    "displayName": "QYSC",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "qzaj": {
+    "displayName": "QZAJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ransa": {
+    "displayName": "Ransa",
+    "countries": [
+      "PE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Lima",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rapido-bg": {
+    "displayName": "Rapido",
+    "countries": [
+      "BG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Sofia",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ravn-alaska-cargo": {
+    "displayName": "Ravn Alaska",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rebound": {
+    "displayName": "ReBOUND",
+    "aliases": [
+      "IntelligentReturns",
+      "ReBOUND - IntelligentReturns"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "redcloud": {
+    "displayName": "Redcloud",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "renrenex": {
+    "displayName": "Renrenex",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rocketparcel": {
+    "displayName": "Rocketparcel",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "romano-logistics": {
+    "displayName": "Romano Logistics",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "royal-international-in": {
+    "displayName": "Royal International",
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rpd2man": {
+    "displayName": "RPD2man",
+    "aliases": [
+      "RPD2man Deliveries"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rpm-us": {
+    "displayName": "RPM",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rthd": {
+    "displayName": "RTHD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ruilian": {
+    "displayName": "Ruilian",
+    "aliases": [
+      "锐联"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "runcheng": {
+    "displayName": "Runcheng",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "runteck": {
+    "displayName": "Cross Border Runteck",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "rzy-express": {
+    "displayName": "RZY Express",
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "safe-arrival": {
+    "displayName": "Safe Arrival",
+    "countries": [
+      "SA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Riyadh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "salamair-cargo": {
+    "displayName": "SalamAir Cargo",
+    "countries": [
+      "OM"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Muscat",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sana": {
+    "displayName": "Sana",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sangzhou": {
+    "displayName": "Sangzhou",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sanhe": {
+    "displayName": "SanHe",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sao-tome-and-principe-post": {
+    "displayName": "Sao Tome and Principe Post",
+    "countries": [
+      "ST"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Sao_Tome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "sapphire-box": {
+    "displayName": "Sapphire Box",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sassy": {
+    "displayName": "Sassy",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "sber-logistics": {
+    "displayName": "SberLogistics",
+    "aliases": [
+      "СберЛогистика",
+      "Shiptor"
+    ],
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sby-express": {
+    "displayName": "SBY Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sc-logistics": {
+    "displayName": "SC Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sca-express": {
+    "displayName": "SCA Express",
+    "countries": [
+      "AU",
+      "VN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "scgj": {
+    "displayName": "SCGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "scm-paqueteria": {
+    "displayName": "SCM Paqueteria",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "scudex-express": {
+    "displayName": "Scudex Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "sdto": {
+    "displayName": "SDTO",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sealead": {
+    "displayName": "SeaLead",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sendit": {
+    "displayName": "SendIt",
+    "countries": [
+      "TH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Bangkok",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "senjietong": {
+    "displayName": "SenJieTong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sequel": {
+    "displayName": "Sequel",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "servidis": {
+    "displayName": "Servidis Online",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "seven-senders": {
+    "displayName": "Seven Senders",
+    "countries": [
+      "DE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "seychelles-post": {
+    "displayName": "Seychelles Post",
+    "countries": [
+      "SC"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Indian/Mahe",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sgt-it": {
+    "displayName": "SGT",
+    "aliases": [
+      "SGT Italy",
+      "Sgt It"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shang-qiao": {
+    "displayName": "Shang Qiao",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shangqi-international": {
+    "displayName": "Shangqi International Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shangtong-logistics": {
+    "displayName": "Shangtong Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "she-express": {
+    "displayName": "SHE Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "shenzhen-redbox": {
+    "displayName": "Shenzhen Redbox",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "sheremetyevo-cargo": {
+    "displayName": "Sheremetyevo Cargo",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shibida": {
+    "displayName": "Shibida",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shipby": {
+    "displayName": "Shipby",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shipgate": {
+    "displayName": "ShipGate",
+    "countries": [
+      "KR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shippie": {
+    "displayName": "Shippie",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shiquan-supply-chain": {
+    "displayName": "Shiquan International Supply Chain",
+    "aliases": [
+      "十圈国际供应链"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "sht": {
+    "displayName": "SHT",
+    "aliases": [
+      "CTECZ"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shun-chang-international": {
+    "displayName": "Shun Chang International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "shypmax": {
+    "displayName": "Shypmax",
+    "aliases": [
+      "Shypmax India"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sihai-inc": {
+    "displayName": "Sihai Inc",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "singapore-logistics": {
+    "displayName": "Singapore Logistics",
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "sislogica": {
+    "displayName": "Sislógica",
+    "countries": [
+      "BR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "skelton": {
+    "displayName": "Skelton",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "skygroup": {
+    "displayName": "Skygroup",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "smart-consign": {
+    "displayName": "Smart Consign",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "smart-post-global": {
+    "displayName": "SMART Post Global",
+    "countries": [
+      "GR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Athens",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "smartcat": {
+    "displayName": "Smartcat",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "smartr-logistics": {
+    "displayName": "Smartr Logistics",
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "smg-direct": {
+    "displayName": "SMG Direct",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "smile-cargo": {
+    "displayName": "Smile Cargo",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "smooth-couriers": {
+    "displayName": "Smooth Couriers",
+    "aliases": [
+      "Smooth"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sol-us": {
+    "displayName": "SOL",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "south-american-post": {
+    "displayName": "South American Post",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "south-ossetia-post": {
+    "displayName": "South Ossetia Post",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "south-sudan-post": {
+    "displayName": "South Sudan Post",
+    "countries": [
+      "SS"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Africa/Juba",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "space-express": {
+    "displayName": "Space Express",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "spaldex": {
+    "displayName": "Spaldex+",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "speed-couriers-gr": {
+    "displayName": "Speed Couriers",
+    "aliases": [
+      "Speedcouriers Gr"
+    ],
+    "countries": [
+      "GR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Athens",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "spes": {
+    "displayName": "SPES",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sprinter-hu": {
+    "displayName": "Sprinter",
+    "aliases": [
+      "PickPackPont"
+    ],
+    "countries": [
+      "HU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Budapest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "spsr": {
+    "displayName": "SPSR",
+    "countries": [
+      "RU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Moscow",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sqgj": {
+    "displayName": "SQGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sre-korea": {
+    "displayName": "SRE Korea",
+    "countries": [
+      "KR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "srt-transport": {
+    "displayName": "SRT Transport",
+    "countries": [
+      "DK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Copenhagen",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "stadt": {
+    "displayName": "STADT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "starlink-latin": {
+    "displayName": "Starlink Latin",
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "staron": {
+    "displayName": "Staron",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "startrans": {
+    "displayName": "Startrans",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sugouex": {
+    "displayName": "Sugouex",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sunjt": {
+    "displayName": "SunJT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "supai-express": {
+    "displayName": "SUPAI Express",
+    "aliases": [
+      "Supai"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "supcourier": {
+    "displayName": "SupCourier",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "superto": {
+    "displayName": "Superto",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "superton": {
+    "displayName": "SuperTon",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "suyuan": {
+    "displayName": "Suyuan",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "swift-logistics-id": {
+    "displayName": "Swift Logistics",
+    "countries": [
+      "ID"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Jakarta",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "swyft-logistics": {
+    "displayName": "Swyft Logistics",
+    "countries": [
+      "PK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Karachi",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sx-cn": {
+    "displayName": "SX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sx-express": {
+    "displayName": "SX Express",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sy-cn": {
+    "displayName": "SY",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sy-express": {
+    "displayName": "SY Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "syygj": {
+    "displayName": "SYYGJ",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "szlhk": {
+    "displayName": "SZLHK",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "szmy": {
+    "displayName": "SZMY",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "sztz": {
+    "displayName": "SZTZ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "szuem": {
+    "displayName": "Szuem",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "t-w-delivery": {
+    "displayName": "T&W Delivery",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "tajikistan-post": {
+    "displayName": "Tajikistan Post",
+    "countries": [
+      "TJ"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Dushanbe",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "tanex": {
+    "displayName": "Tanex",
+    "aliases": [
+      "江苏探路者国际物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "taqbin-my": {
+    "displayName": "TA-Q-BIN Malaysia",
+    "aliases": [
+      "Taqbin My"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tasco": {
+    "displayName": "Tasco",
+    "aliases": [
+      "Tasco Berhad"
+    ],
+    "countries": [
+      "MY"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tata-express": {
+    "displayName": "Tata Express",
+    "countries": [
+      "AE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Dubai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "td-express": {
+    "displayName": "TD Express",
+    "aliases": [
+      "Topdser",
+      "TD Express (Topdser)"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tfh": {
+    "displayName": "TFH",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "thunder-express-au": {
+    "displayName": "Thunder Express Australia",
+    "countries": [
+      "AU"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Australia/Sydney",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tiansheng-international": {
+    "displayName": "Tiansheng International",
+    "aliases": [
+      "天胜国际"
+    ],
+    "countries": [
+      "CN",
+      "TW"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tianzi": {
+    "displayName": "Tianzi",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tiktok-shipping": {
+    "displayName": "TikTok Shipping",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "tinghao": {
+    "displayName": "Tinghao",
+    "aliases": [
+      "tinghaowl"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tinzung": {
+    "displayName": "Tinzung",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tjgj": {
+    "displayName": "TJGJ",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "tnt-br": {
+    "displayName": "TNT Brazil",
+    "aliases": [
+      "TNT Brazil (Fedex)"
+    ],
+    "countries": [
+      "BR"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "to-c-logistics": {
+    "displayName": "TO C Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tongya": {
+    "displayName": "Tongya",
+    "aliases": [
+      "通亚",
+      "TAL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "top-ideal-express": {
+    "displayName": "Top Ideal Express",
+    "aliases": [
+      "Zhuozhi"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tophatter-express": {
+    "displayName": "Tophatter Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "toshi": {
+    "displayName": "Toshi",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "trans-kargo-internasional": {
+    "displayName": "Trans Kargo Internasional",
+    "aliases": [
+      "Trans Kargo"
+    ],
+    "countries": [
+      "ID"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Jakarta",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "transportify": {
+    "displayName": "Transportify",
+    "countries": [
+      "PH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "transrush": {
+    "displayName": "Transrush",
+    "aliases": [
+      "转运四方"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "transworld-supply-chain": {
+    "displayName": "Transworld Supply Chain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tresguerras": {
+    "displayName": "Tresguerras",
+    "countries": [
+      "MX"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Mexico_City",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tse": {
+    "displayName": "TSE",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tstexp": {
+    "displayName": "Tstexp",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ttk-delivery": {
+    "displayName": "TTK Delivery",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ttkd-express": {
+    "displayName": "TTKD Express",
+    "aliases": [
+      "天天快递"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tui-fly-belgium-cargo": {
+    "displayName": "TUI fly Belgium Cargo",
+    "countries": [
+      "BE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Brussels",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "typ-delivery": {
+    "displayName": "TYP",
+    "aliases": [
+      "TYP (To Your Place)",
+      "To Your Place"
+    ],
+    "countries": [
+      "IT"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "tzgj": {
+    "displayName": "TZGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ubon-express": {
+    "displayName": "UBon Express",
+    "aliases": [
+      "Ubonex"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "uc-express": {
+    "displayName": "UC Express",
+    "aliases": [
+      "优速快递"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ucs": {
+    "displayName": "UCS",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ueq": {
+    "displayName": "UEQ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "united-broker": {
+    "displayName": "United Broker",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "upd": {
+    "displayName": "UPD",
+    "countries": [
+      "UA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Kyiv",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "urb-it": {
+    "displayName": "Urb-it",
+    "countries": [
+      "SE"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Stockholm",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "urbanfox": {
+    "displayName": "UrbanFox",
+    "aliases": [
+      "UrbanFox (Courex)"
+    ],
+    "countries": [
+      "SG"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Singapore",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ustex": {
+    "displayName": "UstEx",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "uwl": {
+    "displayName": "UWL",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "uxtx": {
+    "displayName": "UXTX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "uz-warehouse-cis": {
+    "displayName": "UZ Warehouse CIS Line",
+    "aliases": [
+      "乌兹仓CIS线路"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "vgl": {
+    "displayName": "VGL",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "viewport": {
+    "displayName": "ViewPort",
+    "countries": [
+      "GB"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "viva-xpress": {
+    "displayName": "Viva Xpress",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "viwo": {
+    "displayName": "VIWO IoT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "vncpost": {
+    "displayName": "VNCPost",
+    "countries": [
+      "VN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "vova-logistics": {
+    "displayName": "Vova Logistics",
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wallaby-express": {
+    "displayName": "Wallaby Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wanyu-express": {
+    "displayName": "Wanyu Express",
+    "aliases": [
+      "Wanyu"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wanyu-yuntong": {
+    "displayName": "Wanyu Yuntong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wbd": {
+    "displayName": "WBD",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wcc": {
+    "displayName": "WCC",
+    "countries": [
+      "PK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Karachi",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "weijin-logistics": {
+    "displayName": "Wei Jin Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "weiku": {
+    "displayName": "Weiku",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "weisu": {
+    "displayName": "Weisu",
+    "aliases": [
+      "威速",
+      "WSL"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "weitu-logistics": {
+    "displayName": "Weitu Technology Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "west-bank-courier": {
+    "displayName": "West Bank",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "western-canada-express": {
+    "displayName": "Western Canada Express",
+    "countries": [
+      "CA"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/Toronto",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "westgate-global": {
+    "displayName": "Westgate Global",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wexsu": {
+    "displayName": "Wexsu",
+    "aliases": [
+      "Wei Xiang Su"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wineshipping": {
+    "displayName": "Wineshipping",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wiselution": {
+    "displayName": "Wiselution",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wmyc": {
+    "displayName": "WMYC",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "woo-young-logistics": {
+    "displayName": "Woo Young Logistics",
+    "aliases": [
+      "WOO YOUNG LOGISTICS CO.,LTD."
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "world2fly-cargo": {
+    "displayName": "World2Fly Cargo",
+    "aliases": [
+      "World2Fly"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "wsc": {
+    "displayName": "WSC",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wsgd-logistics": {
+    "displayName": "WSGD Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wuyou": {
+    "displayName": "Wuyou",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "wysd": {
+    "displayName": "WYSD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xbhgj": {
+    "displayName": "XBHGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xend-express": {
+    "displayName": "Xend Express",
+    "countries": [
+      "PH"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Manila",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xf-express": {
+    "displayName": "XF Express",
+    "aliases": [
+      "Sinfor"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xianghai": {
+    "displayName": "Xianghai",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xiangmei-zhongdayun": {
+    "displayName": "Xiangmei Zhongdayun",
+    "aliases": [
+      "向美&中达云"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "xiaoya": {
+    "displayName": "Xiaoya",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xinda": {
+    "displayName": "Xinda",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xingsu": {
+    "displayName": "Xingsu",
+    "aliases": [
+      "星速国际"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xinhong": {
+    "displayName": "XinHong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xinmiao-logistics": {
+    "displayName": "XinMiao Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xinqicheng": {
+    "displayName": "Xinqicheng",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xinyang-freight": {
+    "displayName": "XinYang Freight",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xiongbuy": {
+    "displayName": "Xiongbuy",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xiuyuantianxia": {
+    "displayName": "Xiuyuantianxia",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xlobo": {
+    "displayName": "Xlobo",
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xpresso": {
+    "displayName": "Xpresso",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "xru": {
+    "displayName": "XRU",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xuexpress": {
+    "displayName": "XuExpress",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xunhe": {
+    "displayName": "Xunhe",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xypost": {
+    "displayName": "XYPost",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "xzd": {
+    "displayName": "XZD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yan": {
+    "displayName": "YAN",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yanghai-international": {
+    "displayName": "Yanghai International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yaofei-express": {
+    "displayName": "Yaofei Express",
+    "aliases": [
+      "Yao Fei Kuai Di"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yaohong-international": {
+    "displayName": "Yaohong International",
+    "aliases": [
+      "Yaohongguoji"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yaresea": {
+    "displayName": "Yaresea",
+    "aliases": [
+      "YARESEA INTL LOG"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yc-logistics": {
+    "displayName": "YC Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ydm-express": {
+    "displayName": "YDM Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ydt": {
+    "displayName": "YDT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ydyt": {
+    "displayName": "YDYT",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "yechain": {
+    "displayName": "Yechain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yeeda": {
+    "displayName": "Yeeda",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yes-courier": {
+    "displayName": "Yes Courier",
+    "countries": [
+      "IN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Kolkata",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yf-logistics": {
+    "displayName": "YF Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yf518": {
+    "displayName": "YF518",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yfm": {
+    "displayName": "YFM",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yh-express": {
+    "displayName": "YH Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yida-logistics": {
+    "displayName": "Yida Logistics",
+    "aliases": [
+      "逸达物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "yidatong": {
+    "displayName": "Yidatong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yide-international-freight": {
+    "displayName": "Yide International Freight Forwarder",
+    "aliases": [
+      "YDS"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yifan-international": {
+    "displayName": "Yifan International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yigao": {
+    "displayName": "Yigao",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yimi-supply-chain": {
+    "displayName": "Yimi Supply Chain",
+    "aliases": [
+      "YIMI",
+      "Yi Mi Gong Ying Lian"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yishida": {
+    "displayName": "Yishida International Logistics",
+    "aliases": [
+      "YSD",
+      "Ali Business Logistics"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yiwu-jetta": {
+    "displayName": "Yiwu Jetta",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yiwu-jida-yuntong": {
+    "displayName": "Yiwu Jida Yuntong",
+    "aliases": [
+      "义乌集达运通"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "yixing-international": {
+    "displayName": "Yixing International",
+    "aliases": [
+      "Yixing International Logistics",
+      "奕星国际物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yjs": {
+    "displayName": "YJS",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yld-logistics": {
+    "displayName": "YLD Logistics",
+    "aliases": [
+      "YLD"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ylxd": {
+    "displayName": "YLXD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ymm-express": {
+    "displayName": "YMM Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "yne": {
+    "displayName": "YNE",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yongbang": {
+    "displayName": "Yongbang",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yotech": {
+    "displayName": "Yotech",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "youjiaus": {
+    "displayName": "Youjiaus",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "youmeiyutong": {
+    "displayName": "Youmeiyutong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "youwei": {
+    "displayName": "Youwei",
+    "aliases": [
+      "YWGJ"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yrc-freight": {
+    "displayName": "YRC Freight",
+    "aliases": [
+      "YRC"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ysk": {
+    "displayName": "YSK",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "ytkj": {
+    "displayName": "YTKJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yuanda": {
+    "displayName": "Yuanda",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "yuchi-international": {
+    "displayName": "Yuchi International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yuegejing": {
+    "displayName": "Yuegejing",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yujietong": {
+    "displayName": "Yujietong",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "yunda-asia": {
+    "displayName": "Yunda Express Asia",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yunda-tw": {
+    "displayName": "Yunda Express Taiwan",
+    "aliases": [
+      "YundaExpress (TW)"
+    ],
+    "countries": [
+      "TW"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Taipei",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yunhui": {
+    "displayName": "Yunhui Logistics",
+    "aliases": [
+      "YunHui",
+      "YunHui Express",
+      "Yunhuipost"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yunxi-technology": {
+    "displayName": "Yunxi Technology Logistics",
+    "aliases": [
+      "Yunxi"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yurica": {
+    "displayName": "Yurica",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yy-express": {
+    "displayName": "YY Express",
+    "aliases": [
+      "Yiyuan"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yy-international": {
+    "displayName": "YY International Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "yyt": {
+    "displayName": "YYT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zct-logistics": {
+    "displayName": "ZCT Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zeek2door": {
+    "displayName": "Zeek2Door",
+    "aliases": [
+      "Zeek"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zepto-express": {
+    "displayName": "Zepto Express",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "zfgj": {
+    "displayName": "ZFGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zgl": {
+    "displayName": "ZGL",
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "zhanmei": {
+    "displayName": "Zhanmei",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhdx": {
+    "displayName": "ZHDX",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhejiang-yibo": {
+    "displayName": "Zhejiang Yibo",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhigu-special-goods": {
+    "displayName": "Zhigu Special Goods",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhihui-logistics": {
+    "displayName": "Zhihui Logistics",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhilianda": {
+    "displayName": "Zhilianda",
+    "aliases": [
+      "智联达"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhmy": {
+    "displayName": "ZHMY",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhongao-logistics": {
+    "displayName": "Zhongao Logistics",
+    "aliases": [
+      "中澳物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "unknown"
+  },
+  "zhongshu-supply-chain": {
+    "displayName": "Zhongshu Supply Chain",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhongsu": {
+    "displayName": "Zhongsu",
+    "aliases": [
+      "ZSGJ"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhongxin-cn": {
+    "displayName": "Zhongxin",
+    "aliases": [
+      "PstZX"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhuoqing-logistics": {
+    "displayName": "Zhuoqing Logistics",
+    "aliases": [
+      "卓庆物流"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zhxt-express": {
+    "displayName": "ZHXT Express",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zidin": {
+    "displayName": "Zidin",
+    "aliases": [
+      "ZIDI"
+    ],
+    "countries": [
+      "HK"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zippex": {
+    "displayName": "Zippex",
+    "aliases": [
+      "Zippy"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zjs-express": {
+    "displayName": "ZJS Express",
+    "aliases": [
+      "ZJS International",
+      "宅急送"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zkgj": {
+    "displayName": "ZKGJ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zl-international": {
+    "displayName": "ZL International",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zoumabang": {
+    "displayName": "Zoumabang",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zt-cn": {
+    "displayName": "ZT",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zxg": {
+    "displayName": "ZXG",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zyd": {
+    "displayName": "ZYD",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zyex": {
+    "displayName": "ZYEX",
+    "aliases": [
+      "众优"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
+  },
+  "zyqq": {
+    "displayName": "ZYQQ",
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "noOfficialPage": "down"
   }
 } as const;
 
@@ -144269,7 +157175,792 @@ export const CARRIER_IDS = [
   "zhoubotong",
   "zto-cloud-warehouse",
   "zuozhan-international",
-  "triton-express"
+  "triton-express",
+  "168-express",
+  "1express",
+  "1sd",
+  "1tong",
+  "2uex",
+  "3dada",
+  "4cus",
+  "4pl-lab",
+  "5string-solutions",
+  "6zex",
+  "a-plus-express",
+  "a-tiempo-cargo",
+  "acs-logstic",
+  "adapost",
+  "adsone",
+  "aeroflash",
+  "aerotrans",
+  "aersure",
+  "aft",
+  "afterhaul",
+  "aiasl",
+  "aiduk",
+  "air-bus-logistics",
+  "airterra",
+  "aituoba",
+  "aj-logistics",
+  "albatros-logistics",
+  "alf-mensajeria",
+  "alfatrex",
+  "alfred24",
+  "amsma",
+  "anda",
+  "ant-eparcel",
+  "antigua-barbuda-post",
+  "antong-logistics",
+  "antron-express",
+  "anxl",
+  "aode-supply-chain",
+  "aos",
+  "aotsd",
+  "apex-motor-express",
+  "aprche",
+  "argents-express-group",
+  "armour-transportation",
+  "artlog-express",
+  "arvato",
+  "ascension-post",
+  "astra-international",
+  "astrack",
+  "atainters",
+  "atb-ca",
+  "atlantis-air-link",
+  "atx",
+  "audbio",
+  "australian-regional-xpress",
+  "axfba",
+  "ayt",
+  "bab",
+  "beckygo",
+  "bee-express",
+  "best-way-parcel",
+  "beteng",
+  "bex-canada",
+  "bf-lg",
+  "biocair",
+  "bj-panda",
+  "bjl",
+  "black-arrow-express",
+  "blink-last-mile",
+  "blue-buck",
+  "bomi",
+  "bond-us",
+  "borderfree",
+  "borderless-360",
+  "boyaca-delivery",
+  "br1-express",
+  "brazil-shipping",
+  "bringly",
+  "broadway-logistics",
+  "brokers-worldwide",
+  "btmx",
+  "buylogic",
+  "bvi-post",
+  "bz-cn",
+  "c2i-logistic",
+  "cacc",
+  "cago",
+  "capital-transport",
+  "captain-express",
+  "caribou",
+  "cc-logistics",
+  "cdecls",
+  "cdyt",
+  "cello-square",
+  "central-transit",
+  "cfl-logistics",
+  "cfl-multimodal",
+  "chaoyue-logistics",
+  "cheer",
+  "chengtong",
+  "chgj",
+  "chienventure",
+  "china-courier",
+  "china-express",
+  "china-logistics",
+  "china-russia56",
+  "choice-logistics",
+  "cht",
+  "chuangyu-logistics",
+  "chunstech",
+  "cj-century",
+  "ckb",
+  "cla",
+  "clicklink",
+  "cmk",
+  "cn-logistics",
+  "cn-wang-tong",
+  "cnilink",
+  "comet-tech",
+  "commonline-express",
+  "compass-ca",
+  "compass-express",
+  "concise",
+  "connectco",
+  "consero",
+  "correios-guine-bissau",
+  "cowin-logistics",
+  "cr-russia",
+  "cred",
+  "crl-express",
+  "croshot",
+  "cryopdp",
+  "cy-cn",
+  "czrs",
+  "dachen",
+  "daesin",
+  "darwynn-driver",
+  "dbf",
+  "decnlh",
+  "delcart",
+  "deliver-it",
+  "deliver-your-parcel",
+  "delivo",
+  "deltafille",
+  "derider-courier",
+  "dexiang-international",
+  "dfglobalex",
+  "dh-city-express",
+  "dh-cn",
+  "dht-express",
+  "directlog",
+  "dk-cn",
+  "dlvd",
+  "dm-fulfillment",
+  "dml-express",
+  "dmm-network",
+  "dnl-express",
+  "doddle",
+  "dole-ocean-cargo",
+  "domino-mx",
+  "domodedovo-cargo",
+  "dorje",
+  "dpexpress",
+  "dtd-express",
+  "duotu-supply-chain",
+  "dywl",
+  "e-bond",
+  "e-commerce-kz",
+  "e-courier-mds",
+  "eaa",
+  "earlyex",
+  "easipass",
+  "easydel",
+  "easyseller",
+  "easyshipsping",
+  "ebaza",
+  "ec-post",
+  "echain",
+  "echeers",
+  "ecoutier",
+  "ecsc",
+  "edatong",
+  "edeliver",
+  "efex",
+  "egoint",
+  "elinex",
+  "ensenda",
+  "entrego",
+  "ep-box",
+  "eps-globe",
+  "equatorial-guinea-post",
+  "escbest",
+  "ese-cn",
+  "esnad-express",
+  "euk",
+  "europacket",
+  "exeldirect",
+  "express-courier-international",
+  "express-courier-limited",
+  "express-one-si",
+  "expresso-sao-miguel",
+  "fairsenden",
+  "fan-sheng",
+  "fanno",
+  "fast-horse-express",
+  "fastlinkagexpress",
+  "fastrak-services",
+  "fastway-ie",
+  "faxu-il",
+  "fd-express",
+  "fds-express",
+  "feiya-feiya",
+  "fengji-global",
+  "fengniao-supply-chain",
+  "fetchr",
+  "ff-logistics",
+  "fizzpa",
+  "flash-express-my",
+  "flywayex",
+  "fonsen-logistics",
+  "forex-cargo-ca",
+  "frayun",
+  "freaky-quick-logistics",
+  "fs-cn",
+  "fsd-cn",
+  "fulfilla",
+  "g-billion",
+  "gabon-poste",
+  "gate-link-logistics",
+  "gba-services",
+  "gct-cn",
+  "gct-k56",
+  "gdpharm-logistics",
+  "genka-express",
+  "gfs-deliver",
+  "giant-express",
+  "gimen",
+  "giraf",
+  "go2-logistics",
+  "gobopost",
+  "gofly",
+  "gofor-industries",
+  "goi",
+  "golden-way",
+  "grab",
+  "granful",
+  "grastin",
+  "great-master-aggregation",
+  "greenbox",
+  "greenroad-logistics",
+  "greyhound-package-express",
+  "gsl-express",
+  "gt-xpress",
+  "gts-express",
+  "gtt-express",
+  "guangchi-express",
+  "guangzhou-onegoal",
+  "guangzhou-yingda",
+  "guangzhou-zhengwu",
+  "guexp",
+  "guinea-post",
+  "guoo-logistics",
+  "gx-cn",
+  "gyl",
+  "gzzd",
+  "h-onlylink",
+  "han-sea",
+  "hangbang",
+  "hangcheng-supply-chain",
+  "hanxuan-express",
+  "hce",
+  "hebang-international",
+  "hero-express",
+  "hge",
+  "hhsd",
+  "hivewms",
+  "hkdgj",
+  "hmcp",
+  "hmus",
+  "hn-lidi",
+  "hongbong",
+  "hope-trans",
+  "hoyang-express",
+  "hp-logistics",
+  "hpwl",
+  "hq-global",
+  "htc-ex",
+  "htdk",
+  "hth",
+  "htxyj",
+  "huanei",
+  "huantong",
+  "huaruitong",
+  "hui-logistics",
+  "huijuxing",
+  "huisenky",
+  "huodull",
+  "hy-logistics",
+  "hyzt",
+  "hzwl",
+  "i-dika",
+  "i-parcel",
+  "ib-venture",
+  "ids-logistics",
+  "igca-express",
+  "iline",
+  "ils-cn",
+  "indonesia-logistics",
+  "infinite-fulfillment",
+  "intercontinental-cargo-movers",
+  "interlet",
+  "intersmarttrans",
+  "iqs",
+  "ivoy",
+  "j-and-t-cargo-my",
+  "j-and-t-international",
+  "jam-express",
+  "jcsuda",
+  "jdpplus",
+  "jeny",
+  "jet-ship",
+  "jfp-express",
+  "jhta",
+  "jiabeida",
+  "jiaji",
+  "jianbu",
+  "jiayi-express",
+  "jieborne",
+  "jiehang-international",
+  "jiemation",
+  "jimai",
+  "jinhuang-supply-chain",
+  "jinsung",
+  "jiuye-supply-chain",
+  "jiuzeyuan",
+  "jiuzhou-logistics",
+  "jkbd",
+  "jl-cn",
+  "jlh",
+  "jnd",
+  "joying-box",
+  "jpd-global",
+  "jqgj",
+  "jrmt",
+  "js-international",
+  "jsdzj",
+  "jumstc",
+  "junteng-international",
+  "jx-express",
+  "jxsf",
+  "jxyd",
+  "jykj",
+  "jywlcn",
+  "jzdd",
+  "k-mestu",
+  "k1-express-jm",
+  "ka-jie",
+  "kaha-express",
+  "kaixuanjia",
+  "kangaroo-worldwide-express",
+  "kawa",
+  "kckex",
+  "kec",
+  "kedaex",
+  "kerry-express-vn",
+  "kerry-indev",
+  "kerry-tec",
+  "keythus",
+  "king-kerry",
+  "kingruns",
+  "kjk-express",
+  "klg-europe",
+  "kong-lok-express",
+  "koorier",
+  "kpk",
+  "kq-cn",
+  "kunyi",
+  "kurume-unso",
+  "lastmilenexus",
+  "lazada-elogistics",
+  "lbex",
+  "lct-do-brasil",
+  "lenton-group",
+  "lex-express-cn",
+  "lhg",
+  "liefergruen",
+  "liefery",
+  "lightboat",
+  "lineas-aereas-azteca-cargo",
+  "linex",
+  "lingjing",
+  "lingsong",
+  "link-road",
+  "linked-see",
+  "lionbay",
+  "livrapide",
+  "lmsy",
+  "logistika-my",
+  "logwin",
+  "longyida",
+  "lubang56",
+  "luben",
+  "luckinpost",
+  "lxd",
+  "lxwms",
+  "m-trust",
+  "maergo",
+  "mainway-logistics",
+  "mantianxing",
+  "maroon-freight",
+  "mars-global",
+  "marshall-islands-post",
+  "maxcellents",
+  "maxeed-express",
+  "maxi-post-china",
+  "maxipost",
+  "mcgyl",
+  "md-express",
+  "megasave",
+  "mei-tai",
+  "meibida",
+  "mercury-americas",
+  "meyer-logistics",
+  "mglobal-logistics",
+  "mia-cn",
+  "milkman",
+  "miuson",
+  "mkd",
+  "mm-logi",
+  "monotetrad",
+  "monsotrack",
+  "mountain-valley-express",
+  "movex",
+  "movianto",
+  "ms-exp",
+  "mstd",
+  "multrans",
+  "my-austrian-post",
+  "myd",
+  "mylogicon",
+  "myloop",
+  "mypostonline",
+  "naeko-logistics",
+  "national-logistics-services-ca",
+  "national-sameday",
+  "nationwide-express-my",
+  "nauru-post",
+  "needtail",
+  "new-asia",
+  "newegg-express",
+  "nightline",
+  "noel",
+  "north-korea-post",
+  "ns-logistics-vn",
+  "nyt-supply-chain",
+  "olive",
+  "omest",
+  "omni2",
+  "one-minute-express",
+  "onetouch-tech",
+  "ouguan-supply-chain",
+  "oujie",
+  "ouyou-international",
+  "overland-west",
+  "p2p-delivery",
+  "paktrac",
+  "paladin-parcel",
+  "palestine-post",
+  "pallpost",
+  "pandion",
+  "papa",
+  "parca-logistics",
+  "parcel-delivery-network",
+  "parcel-express-sg",
+  "parcel4u",
+  "parcelpal",
+  "payo",
+  "paypal-package",
+  "pca-au",
+  "pcwl",
+  "penghai",
+  "peri-logistics",
+  "pgl-cn",
+  "pgsscm",
+  "phse",
+  "pingda-express",
+  "pkd-express",
+  "plg-futar",
+  "polaris-express",
+  "post-fiji",
+  "printway-express",
+  "psd-express",
+  "pse",
+  "ptyt",
+  "puermantuo",
+  "py-express",
+  "qc56",
+  "qfkd-express",
+  "qfl-express",
+  "qianan-supply-chain",
+  "qianyu",
+  "qichen",
+  "qilida-supply-chain",
+  "qiyue-logistics",
+  "quanchenhui",
+  "quick-dash",
+  "quiet-platforms",
+  "quiposte",
+  "qysc",
+  "qzaj",
+  "ransa",
+  "rapido-bg",
+  "ravn-alaska-cargo",
+  "rebound",
+  "redcloud",
+  "renrenex",
+  "rocketparcel",
+  "romano-logistics",
+  "royal-international-in",
+  "rpd2man",
+  "rpm-us",
+  "rthd",
+  "ruilian",
+  "runcheng",
+  "runteck",
+  "rzy-express",
+  "safe-arrival",
+  "salamair-cargo",
+  "sana",
+  "sangzhou",
+  "sanhe",
+  "sao-tome-and-principe-post",
+  "sapphire-box",
+  "sassy",
+  "sber-logistics",
+  "sby-express",
+  "sc-logistics",
+  "sca-express",
+  "scgj",
+  "scm-paqueteria",
+  "scudex-express",
+  "sdto",
+  "sealead",
+  "sendit",
+  "senjietong",
+  "sequel",
+  "servidis",
+  "seven-senders",
+  "seychelles-post",
+  "sgt-it",
+  "shang-qiao",
+  "shangqi-international",
+  "shangtong-logistics",
+  "she-express",
+  "shenzhen-redbox",
+  "sheremetyevo-cargo",
+  "shibida",
+  "shipby",
+  "shipgate",
+  "shippie",
+  "shiquan-supply-chain",
+  "sht",
+  "shun-chang-international",
+  "shypmax",
+  "sihai-inc",
+  "singapore-logistics",
+  "sislogica",
+  "skelton",
+  "skygroup",
+  "smart-consign",
+  "smart-post-global",
+  "smartcat",
+  "smartr-logistics",
+  "smg-direct",
+  "smile-cargo",
+  "smooth-couriers",
+  "sol-us",
+  "south-american-post",
+  "south-ossetia-post",
+  "south-sudan-post",
+  "space-express",
+  "spaldex",
+  "speed-couriers-gr",
+  "spes",
+  "sprinter-hu",
+  "spsr",
+  "sqgj",
+  "sre-korea",
+  "srt-transport",
+  "stadt",
+  "starlink-latin",
+  "staron",
+  "startrans",
+  "sugouex",
+  "sunjt",
+  "supai-express",
+  "supcourier",
+  "superto",
+  "superton",
+  "suyuan",
+  "swift-logistics-id",
+  "swyft-logistics",
+  "sx-cn",
+  "sx-express",
+  "sy-cn",
+  "sy-express",
+  "syygj",
+  "szlhk",
+  "szmy",
+  "sztz",
+  "szuem",
+  "t-w-delivery",
+  "tajikistan-post",
+  "tanex",
+  "taqbin-my",
+  "tasco",
+  "tata-express",
+  "td-express",
+  "tfh",
+  "thunder-express-au",
+  "tiansheng-international",
+  "tianzi",
+  "tiktok-shipping",
+  "tinghao",
+  "tinzung",
+  "tjgj",
+  "tnt-br",
+  "to-c-logistics",
+  "tongya",
+  "top-ideal-express",
+  "tophatter-express",
+  "toshi",
+  "trans-kargo-internasional",
+  "transportify",
+  "transrush",
+  "transworld-supply-chain",
+  "tresguerras",
+  "tse",
+  "tstexp",
+  "ttk-delivery",
+  "ttkd-express",
+  "tui-fly-belgium-cargo",
+  "typ-delivery",
+  "tzgj",
+  "ubon-express",
+  "uc-express",
+  "ucs",
+  "ueq",
+  "united-broker",
+  "upd",
+  "urb-it",
+  "urbanfox",
+  "ustex",
+  "uwl",
+  "uxtx",
+  "uz-warehouse-cis",
+  "vgl",
+  "viewport",
+  "viva-xpress",
+  "viwo",
+  "vncpost",
+  "vova-logistics",
+  "wallaby-express",
+  "wanyu-express",
+  "wanyu-yuntong",
+  "wbd",
+  "wcc",
+  "weijin-logistics",
+  "weiku",
+  "weisu",
+  "weitu-logistics",
+  "west-bank-courier",
+  "western-canada-express",
+  "westgate-global",
+  "wexsu",
+  "wineshipping",
+  "wiselution",
+  "wmyc",
+  "woo-young-logistics",
+  "world2fly-cargo",
+  "wsc",
+  "wsgd-logistics",
+  "wuyou",
+  "wysd",
+  "xbhgj",
+  "xend-express",
+  "xf-express",
+  "xianghai",
+  "xiangmei-zhongdayun",
+  "xiaoya",
+  "xinda",
+  "xingsu",
+  "xinhong",
+  "xinmiao-logistics",
+  "xinqicheng",
+  "xinyang-freight",
+  "xiongbuy",
+  "xiuyuantianxia",
+  "xlobo",
+  "xpresso",
+  "xru",
+  "xuexpress",
+  "xunhe",
+  "xypost",
+  "xzd",
+  "yan",
+  "yanghai-international",
+  "yaofei-express",
+  "yaohong-international",
+  "yaresea",
+  "yc-logistics",
+  "ydm-express",
+  "ydt",
+  "ydyt",
+  "yechain",
+  "yeeda",
+  "yes-courier",
+  "yf-logistics",
+  "yf518",
+  "yfm",
+  "yh-express",
+  "yida-logistics",
+  "yidatong",
+  "yide-international-freight",
+  "yifan-international",
+  "yigao",
+  "yimi-supply-chain",
+  "yishida",
+  "yiwu-jetta",
+  "yiwu-jida-yuntong",
+  "yixing-international",
+  "yjs",
+  "yld-logistics",
+  "ylxd",
+  "ymm-express",
+  "yne",
+  "yongbang",
+  "yotech",
+  "youjiaus",
+  "youmeiyutong",
+  "youwei",
+  "yrc-freight",
+  "ysk",
+  "ytkj",
+  "yuanda",
+  "yuchi-international",
+  "yuegejing",
+  "yujietong",
+  "yunda-asia",
+  "yunda-tw",
+  "yunhui",
+  "yunxi-technology",
+  "yurica",
+  "yy-express",
+  "yy-international",
+  "yyt",
+  "zct-logistics",
+  "zeek2door",
+  "zepto-express",
+  "zfgj",
+  "zgl",
+  "zhanmei",
+  "zhdx",
+  "zhejiang-yibo",
+  "zhigu-special-goods",
+  "zhihui-logistics",
+  "zhilianda",
+  "zhmy",
+  "zhongao-logistics",
+  "zhongshu-supply-chain",
+  "zhongsu",
+  "zhongxin-cn",
+  "zhuoqing-logistics",
+  "zhxt-express",
+  "zidin",
+  "zippex",
+  "zjs-express",
+  "zkgj",
+  "zl-international",
+  "zoumabang",
+  "zt-cn",
+  "zxg",
+  "zyd",
+  "zyex",
+  "zyqq"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

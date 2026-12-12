@@ -4728,6 +4728,791 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let ztoCloudWarehouse = CarrierID(rawValue: "zto-cloud-warehouse")
     static let zuozhanInternational = CarrierID(rawValue: "zuozhan-international")
     static let tritonExpress = CarrierID(rawValue: "triton-express")
+    static let oneHundredSixtyEightExpress = CarrierID(rawValue: "168-express")
+    static let oneExpress = CarrierID(rawValue: "1express")
+    static let oneSd = CarrierID(rawValue: "1sd")
+    static let oneTong = CarrierID(rawValue: "1tong")
+    static let twoUex = CarrierID(rawValue: "2uex")
+    static let threeDada = CarrierID(rawValue: "3dada")
+    static let fourCus = CarrierID(rawValue: "4cus")
+    static let fourPlLab = CarrierID(rawValue: "4pl-lab")
+    static let fiveStringSolutions = CarrierID(rawValue: "5string-solutions")
+    static let sixZex = CarrierID(rawValue: "6zex")
+    static let aPlusExpress = CarrierID(rawValue: "a-plus-express")
+    static let aTiempoCargo = CarrierID(rawValue: "a-tiempo-cargo")
+    static let acsLogstic = CarrierID(rawValue: "acs-logstic")
+    static let adapost = CarrierID(rawValue: "adapost")
+    static let adsone = CarrierID(rawValue: "adsone")
+    static let aeroflash = CarrierID(rawValue: "aeroflash")
+    static let aerotrans = CarrierID(rawValue: "aerotrans")
+    static let aersure = CarrierID(rawValue: "aersure")
+    static let aft = CarrierID(rawValue: "aft")
+    static let afterhaul = CarrierID(rawValue: "afterhaul")
+    static let aiasl = CarrierID(rawValue: "aiasl")
+    static let aiduk = CarrierID(rawValue: "aiduk")
+    static let airBusLogistics = CarrierID(rawValue: "air-bus-logistics")
+    static let airterra = CarrierID(rawValue: "airterra")
+    static let aituoba = CarrierID(rawValue: "aituoba")
+    static let ajLogistics = CarrierID(rawValue: "aj-logistics")
+    static let albatrosLogistics = CarrierID(rawValue: "albatros-logistics")
+    static let alfMensajeria = CarrierID(rawValue: "alf-mensajeria")
+    static let alfatrex = CarrierID(rawValue: "alfatrex")
+    static let alfred24 = CarrierID(rawValue: "alfred24")
+    static let amsma = CarrierID(rawValue: "amsma")
+    static let anda = CarrierID(rawValue: "anda")
+    static let antEparcel = CarrierID(rawValue: "ant-eparcel")
+    static let antiguaBarbudaPost = CarrierID(rawValue: "antigua-barbuda-post")
+    static let antongLogistics = CarrierID(rawValue: "antong-logistics")
+    static let antronExpress = CarrierID(rawValue: "antron-express")
+    static let anxl = CarrierID(rawValue: "anxl")
+    static let aodeSupplyChain = CarrierID(rawValue: "aode-supply-chain")
+    static let aos = CarrierID(rawValue: "aos")
+    static let aotsd = CarrierID(rawValue: "aotsd")
+    static let apexMotorExpress = CarrierID(rawValue: "apex-motor-express")
+    static let aprche = CarrierID(rawValue: "aprche")
+    static let argentsExpressGroup = CarrierID(rawValue: "argents-express-group")
+    static let armourTransportation = CarrierID(rawValue: "armour-transportation")
+    static let artlogExpress = CarrierID(rawValue: "artlog-express")
+    static let arvato = CarrierID(rawValue: "arvato")
+    static let ascensionPost = CarrierID(rawValue: "ascension-post")
+    static let astraInternational = CarrierID(rawValue: "astra-international")
+    static let astrack = CarrierID(rawValue: "astrack")
+    static let atainters = CarrierID(rawValue: "atainters")
+    static let atbCa = CarrierID(rawValue: "atb-ca")
+    static let atlantisAirLink = CarrierID(rawValue: "atlantis-air-link")
+    static let atx = CarrierID(rawValue: "atx")
+    static let audbio = CarrierID(rawValue: "audbio")
+    static let australianRegionalXpress = CarrierID(rawValue: "australian-regional-xpress")
+    static let axfba = CarrierID(rawValue: "axfba")
+    static let ayt = CarrierID(rawValue: "ayt")
+    static let bab = CarrierID(rawValue: "bab")
+    static let beckygo = CarrierID(rawValue: "beckygo")
+    static let beeExpress = CarrierID(rawValue: "bee-express")
+    static let bestWayParcel = CarrierID(rawValue: "best-way-parcel")
+    static let beteng = CarrierID(rawValue: "beteng")
+    static let bexCanada = CarrierID(rawValue: "bex-canada")
+    static let bfLg = CarrierID(rawValue: "bf-lg")
+    static let biocair = CarrierID(rawValue: "biocair")
+    static let bjPanda = CarrierID(rawValue: "bj-panda")
+    static let bjl = CarrierID(rawValue: "bjl")
+    static let blackArrowExpress = CarrierID(rawValue: "black-arrow-express")
+    static let blinkLastMile = CarrierID(rawValue: "blink-last-mile")
+    static let blueBuck = CarrierID(rawValue: "blue-buck")
+    static let bomi = CarrierID(rawValue: "bomi")
+    static let bondUs = CarrierID(rawValue: "bond-us")
+    static let borderfree = CarrierID(rawValue: "borderfree")
+    static let borderless360 = CarrierID(rawValue: "borderless-360")
+    static let boyacaDelivery = CarrierID(rawValue: "boyaca-delivery")
+    static let br1Express = CarrierID(rawValue: "br1-express")
+    static let brazilShipping = CarrierID(rawValue: "brazil-shipping")
+    static let bringly = CarrierID(rawValue: "bringly")
+    static let broadwayLogistics = CarrierID(rawValue: "broadway-logistics")
+    static let brokersWorldwide = CarrierID(rawValue: "brokers-worldwide")
+    static let btmx = CarrierID(rawValue: "btmx")
+    static let buylogic = CarrierID(rawValue: "buylogic")
+    static let bviPost = CarrierID(rawValue: "bvi-post")
+    static let bzCn = CarrierID(rawValue: "bz-cn")
+    static let c2iLogistic = CarrierID(rawValue: "c2i-logistic")
+    static let cacc = CarrierID(rawValue: "cacc")
+    static let cago = CarrierID(rawValue: "cago")
+    static let capitalTransport = CarrierID(rawValue: "capital-transport")
+    static let captainExpress = CarrierID(rawValue: "captain-express")
+    static let caribou = CarrierID(rawValue: "caribou")
+    static let ccLogistics = CarrierID(rawValue: "cc-logistics")
+    static let cdecls = CarrierID(rawValue: "cdecls")
+    static let cdyt = CarrierID(rawValue: "cdyt")
+    static let celloSquare = CarrierID(rawValue: "cello-square")
+    static let centralTransit = CarrierID(rawValue: "central-transit")
+    static let cflLogistics = CarrierID(rawValue: "cfl-logistics")
+    static let cflMultimodal = CarrierID(rawValue: "cfl-multimodal")
+    static let chaoyueLogistics = CarrierID(rawValue: "chaoyue-logistics")
+    static let cheer = CarrierID(rawValue: "cheer")
+    static let chengtong = CarrierID(rawValue: "chengtong")
+    static let chgj = CarrierID(rawValue: "chgj")
+    static let chienventure = CarrierID(rawValue: "chienventure")
+    static let chinaCourier = CarrierID(rawValue: "china-courier")
+    static let chinaExpress = CarrierID(rawValue: "china-express")
+    static let chinaLogistics = CarrierID(rawValue: "china-logistics")
+    static let chinaRussia56 = CarrierID(rawValue: "china-russia56")
+    static let choiceLogistics = CarrierID(rawValue: "choice-logistics")
+    static let cht = CarrierID(rawValue: "cht")
+    static let chuangyuLogistics = CarrierID(rawValue: "chuangyu-logistics")
+    static let chunstech = CarrierID(rawValue: "chunstech")
+    static let cjCentury = CarrierID(rawValue: "cj-century")
+    static let ckb = CarrierID(rawValue: "ckb")
+    static let cla = CarrierID(rawValue: "cla")
+    static let clicklink = CarrierID(rawValue: "clicklink")
+    static let cmk = CarrierID(rawValue: "cmk")
+    static let cnLogistics = CarrierID(rawValue: "cn-logistics")
+    static let cnWangTong = CarrierID(rawValue: "cn-wang-tong")
+    static let cnilink = CarrierID(rawValue: "cnilink")
+    static let cometTech = CarrierID(rawValue: "comet-tech")
+    static let commonlineExpress = CarrierID(rawValue: "commonline-express")
+    static let compassCa = CarrierID(rawValue: "compass-ca")
+    static let compassExpress = CarrierID(rawValue: "compass-express")
+    static let concise = CarrierID(rawValue: "concise")
+    static let connectco = CarrierID(rawValue: "connectco")
+    static let consero = CarrierID(rawValue: "consero")
+    static let correiosGuineBissau = CarrierID(rawValue: "correios-guine-bissau")
+    static let cowinLogistics = CarrierID(rawValue: "cowin-logistics")
+    static let crRussia = CarrierID(rawValue: "cr-russia")
+    static let cred = CarrierID(rawValue: "cred")
+    static let crlExpress = CarrierID(rawValue: "crl-express")
+    static let croshot = CarrierID(rawValue: "croshot")
+    static let cryopdp = CarrierID(rawValue: "cryopdp")
+    static let cyCn = CarrierID(rawValue: "cy-cn")
+    static let czrs = CarrierID(rawValue: "czrs")
+    static let dachen = CarrierID(rawValue: "dachen")
+    static let daesin = CarrierID(rawValue: "daesin")
+    static let darwynnDriver = CarrierID(rawValue: "darwynn-driver")
+    static let dbf = CarrierID(rawValue: "dbf")
+    static let decnlh = CarrierID(rawValue: "decnlh")
+    static let delcart = CarrierID(rawValue: "delcart")
+    static let deliverIt = CarrierID(rawValue: "deliver-it")
+    static let deliverYourParcel = CarrierID(rawValue: "deliver-your-parcel")
+    static let delivo = CarrierID(rawValue: "delivo")
+    static let deltafille = CarrierID(rawValue: "deltafille")
+    static let deriderCourier = CarrierID(rawValue: "derider-courier")
+    static let dexiangInternational = CarrierID(rawValue: "dexiang-international")
+    static let dfglobalex = CarrierID(rawValue: "dfglobalex")
+    static let dhCityExpress = CarrierID(rawValue: "dh-city-express")
+    static let dhCn = CarrierID(rawValue: "dh-cn")
+    static let dhtExpress = CarrierID(rawValue: "dht-express")
+    static let directlog = CarrierID(rawValue: "directlog")
+    static let dkCn = CarrierID(rawValue: "dk-cn")
+    static let dlvd = CarrierID(rawValue: "dlvd")
+    static let dmFulfillment = CarrierID(rawValue: "dm-fulfillment")
+    static let dmlExpress = CarrierID(rawValue: "dml-express")
+    static let dmmNetwork = CarrierID(rawValue: "dmm-network")
+    static let dnlExpress = CarrierID(rawValue: "dnl-express")
+    static let doddle = CarrierID(rawValue: "doddle")
+    static let doleOceanCargo = CarrierID(rawValue: "dole-ocean-cargo")
+    static let dominoMx = CarrierID(rawValue: "domino-mx")
+    static let domodedovoCargo = CarrierID(rawValue: "domodedovo-cargo")
+    static let dorje = CarrierID(rawValue: "dorje")
+    static let dpexpress = CarrierID(rawValue: "dpexpress")
+    static let dtdExpress = CarrierID(rawValue: "dtd-express")
+    static let duotuSupplyChain = CarrierID(rawValue: "duotu-supply-chain")
+    static let dywl = CarrierID(rawValue: "dywl")
+    static let eBond = CarrierID(rawValue: "e-bond")
+    static let eCommerceKz = CarrierID(rawValue: "e-commerce-kz")
+    static let eCourierMds = CarrierID(rawValue: "e-courier-mds")
+    static let eaa = CarrierID(rawValue: "eaa")
+    static let earlyex = CarrierID(rawValue: "earlyex")
+    static let easipass = CarrierID(rawValue: "easipass")
+    static let easydel = CarrierID(rawValue: "easydel")
+    static let easyseller = CarrierID(rawValue: "easyseller")
+    static let easyshipsping = CarrierID(rawValue: "easyshipsping")
+    static let ebaza = CarrierID(rawValue: "ebaza")
+    static let ecPost = CarrierID(rawValue: "ec-post")
+    static let echain = CarrierID(rawValue: "echain")
+    static let echeers = CarrierID(rawValue: "echeers")
+    static let ecoutier = CarrierID(rawValue: "ecoutier")
+    static let ecsc = CarrierID(rawValue: "ecsc")
+    static let edatong = CarrierID(rawValue: "edatong")
+    static let edeliver = CarrierID(rawValue: "edeliver")
+    static let efex = CarrierID(rawValue: "efex")
+    static let egoint = CarrierID(rawValue: "egoint")
+    static let elinex = CarrierID(rawValue: "elinex")
+    static let ensenda = CarrierID(rawValue: "ensenda")
+    static let entrego = CarrierID(rawValue: "entrego")
+    static let epBox = CarrierID(rawValue: "ep-box")
+    static let epsGlobe = CarrierID(rawValue: "eps-globe")
+    static let equatorialGuineaPost = CarrierID(rawValue: "equatorial-guinea-post")
+    static let escbest = CarrierID(rawValue: "escbest")
+    static let eseCn = CarrierID(rawValue: "ese-cn")
+    static let esnadExpress = CarrierID(rawValue: "esnad-express")
+    static let euk = CarrierID(rawValue: "euk")
+    static let europacket = CarrierID(rawValue: "europacket")
+    static let exeldirect = CarrierID(rawValue: "exeldirect")
+    static let expressCourierInternational = CarrierID(rawValue: "express-courier-international")
+    static let expressCourierLimited = CarrierID(rawValue: "express-courier-limited")
+    static let expressOneSi = CarrierID(rawValue: "express-one-si")
+    static let expressoSaoMiguel = CarrierID(rawValue: "expresso-sao-miguel")
+    static let fairsenden = CarrierID(rawValue: "fairsenden")
+    static let fanSheng = CarrierID(rawValue: "fan-sheng")
+    static let fanno = CarrierID(rawValue: "fanno")
+    static let fastHorseExpress = CarrierID(rawValue: "fast-horse-express")
+    static let fastlinkagexpress = CarrierID(rawValue: "fastlinkagexpress")
+    static let fastrakServices = CarrierID(rawValue: "fastrak-services")
+    static let fastwayIe = CarrierID(rawValue: "fastway-ie")
+    static let faxuIl = CarrierID(rawValue: "faxu-il")
+    static let fdExpress = CarrierID(rawValue: "fd-express")
+    static let fdsExpress = CarrierID(rawValue: "fds-express")
+    static let feiyaFeiya = CarrierID(rawValue: "feiya-feiya")
+    static let fengjiGlobal = CarrierID(rawValue: "fengji-global")
+    static let fengniaoSupplyChain = CarrierID(rawValue: "fengniao-supply-chain")
+    static let fetchr = CarrierID(rawValue: "fetchr")
+    static let ffLogistics = CarrierID(rawValue: "ff-logistics")
+    static let fizzpa = CarrierID(rawValue: "fizzpa")
+    static let flashExpressMy = CarrierID(rawValue: "flash-express-my")
+    static let flywayex = CarrierID(rawValue: "flywayex")
+    static let fonsenLogistics = CarrierID(rawValue: "fonsen-logistics")
+    static let forexCargoCa = CarrierID(rawValue: "forex-cargo-ca")
+    static let frayun = CarrierID(rawValue: "frayun")
+    static let freakyQuickLogistics = CarrierID(rawValue: "freaky-quick-logistics")
+    static let fsCn = CarrierID(rawValue: "fs-cn")
+    static let fsdCn = CarrierID(rawValue: "fsd-cn")
+    static let fulfilla = CarrierID(rawValue: "fulfilla")
+    static let gBillion = CarrierID(rawValue: "g-billion")
+    static let gabonPoste = CarrierID(rawValue: "gabon-poste")
+    static let gateLinkLogistics = CarrierID(rawValue: "gate-link-logistics")
+    static let gbaServices = CarrierID(rawValue: "gba-services")
+    static let gctCn = CarrierID(rawValue: "gct-cn")
+    static let gctK56 = CarrierID(rawValue: "gct-k56")
+    static let gdpharmLogistics = CarrierID(rawValue: "gdpharm-logistics")
+    static let genkaExpress = CarrierID(rawValue: "genka-express")
+    static let gfsDeliver = CarrierID(rawValue: "gfs-deliver")
+    static let giantExpress = CarrierID(rawValue: "giant-express")
+    static let gimen = CarrierID(rawValue: "gimen")
+    static let giraf = CarrierID(rawValue: "giraf")
+    static let go2Logistics = CarrierID(rawValue: "go2-logistics")
+    static let gobopost = CarrierID(rawValue: "gobopost")
+    static let gofly = CarrierID(rawValue: "gofly")
+    static let goforIndustries = CarrierID(rawValue: "gofor-industries")
+    static let goi = CarrierID(rawValue: "goi")
+    static let goldenWay = CarrierID(rawValue: "golden-way")
+    static let grab = CarrierID(rawValue: "grab")
+    static let granful = CarrierID(rawValue: "granful")
+    static let grastin = CarrierID(rawValue: "grastin")
+    static let greatMasterAggregation = CarrierID(rawValue: "great-master-aggregation")
+    static let greenbox = CarrierID(rawValue: "greenbox")
+    static let greenroadLogistics = CarrierID(rawValue: "greenroad-logistics")
+    static let greyhoundPackageExpress = CarrierID(rawValue: "greyhound-package-express")
+    static let gslExpress = CarrierID(rawValue: "gsl-express")
+    static let gtXpress = CarrierID(rawValue: "gt-xpress")
+    static let gtsExpress = CarrierID(rawValue: "gts-express")
+    static let gttExpress = CarrierID(rawValue: "gtt-express")
+    static let guangchiExpress = CarrierID(rawValue: "guangchi-express")
+    static let guangzhouOnegoal = CarrierID(rawValue: "guangzhou-onegoal")
+    static let guangzhouYingda = CarrierID(rawValue: "guangzhou-yingda")
+    static let guangzhouZhengwu = CarrierID(rawValue: "guangzhou-zhengwu")
+    static let guexp = CarrierID(rawValue: "guexp")
+    static let guineaPost = CarrierID(rawValue: "guinea-post")
+    static let guooLogistics = CarrierID(rawValue: "guoo-logistics")
+    static let gxCn = CarrierID(rawValue: "gx-cn")
+    static let gyl = CarrierID(rawValue: "gyl")
+    static let gzzd = CarrierID(rawValue: "gzzd")
+    static let hOnlylink = CarrierID(rawValue: "h-onlylink")
+    static let hanSea = CarrierID(rawValue: "han-sea")
+    static let hangbang = CarrierID(rawValue: "hangbang")
+    static let hangchengSupplyChain = CarrierID(rawValue: "hangcheng-supply-chain")
+    static let hanxuanExpress = CarrierID(rawValue: "hanxuan-express")
+    static let hce = CarrierID(rawValue: "hce")
+    static let hebangInternational = CarrierID(rawValue: "hebang-international")
+    static let heroExpress = CarrierID(rawValue: "hero-express")
+    static let hge = CarrierID(rawValue: "hge")
+    static let hhsd = CarrierID(rawValue: "hhsd")
+    static let hivewms = CarrierID(rawValue: "hivewms")
+    static let hkdgj = CarrierID(rawValue: "hkdgj")
+    static let hmcp = CarrierID(rawValue: "hmcp")
+    static let hmus = CarrierID(rawValue: "hmus")
+    static let hnLidi = CarrierID(rawValue: "hn-lidi")
+    static let hongbong = CarrierID(rawValue: "hongbong")
+    static let hopeTrans = CarrierID(rawValue: "hope-trans")
+    static let hoyangExpress = CarrierID(rawValue: "hoyang-express")
+    static let hpLogistics = CarrierID(rawValue: "hp-logistics")
+    static let hpwl = CarrierID(rawValue: "hpwl")
+    static let hqGlobal = CarrierID(rawValue: "hq-global")
+    static let htcEx = CarrierID(rawValue: "htc-ex")
+    static let htdk = CarrierID(rawValue: "htdk")
+    static let hth = CarrierID(rawValue: "hth")
+    static let htxyj = CarrierID(rawValue: "htxyj")
+    static let huanei = CarrierID(rawValue: "huanei")
+    static let huantong = CarrierID(rawValue: "huantong")
+    static let huaruitong = CarrierID(rawValue: "huaruitong")
+    static let huiLogistics = CarrierID(rawValue: "hui-logistics")
+    static let huijuxing = CarrierID(rawValue: "huijuxing")
+    static let huisenky = CarrierID(rawValue: "huisenky")
+    static let huodull = CarrierID(rawValue: "huodull")
+    static let hyLogistics = CarrierID(rawValue: "hy-logistics")
+    static let hyzt = CarrierID(rawValue: "hyzt")
+    static let hzwl = CarrierID(rawValue: "hzwl")
+    static let iDika = CarrierID(rawValue: "i-dika")
+    static let iParcel = CarrierID(rawValue: "i-parcel")
+    static let ibVenture = CarrierID(rawValue: "ib-venture")
+    static let idsLogistics = CarrierID(rawValue: "ids-logistics")
+    static let igcaExpress = CarrierID(rawValue: "igca-express")
+    static let iline = CarrierID(rawValue: "iline")
+    static let ilsCn = CarrierID(rawValue: "ils-cn")
+    static let indonesiaLogistics = CarrierID(rawValue: "indonesia-logistics")
+    static let infiniteFulfillment = CarrierID(rawValue: "infinite-fulfillment")
+    static let intercontinentalCargoMovers = CarrierID(rawValue: "intercontinental-cargo-movers")
+    static let interlet = CarrierID(rawValue: "interlet")
+    static let intersmarttrans = CarrierID(rawValue: "intersmarttrans")
+    static let iqs = CarrierID(rawValue: "iqs")
+    static let ivoy = CarrierID(rawValue: "ivoy")
+    static let jAndTCargoMy = CarrierID(rawValue: "j-and-t-cargo-my")
+    static let jAndTInternational = CarrierID(rawValue: "j-and-t-international")
+    static let jamExpress = CarrierID(rawValue: "jam-express")
+    static let jcsuda = CarrierID(rawValue: "jcsuda")
+    static let jdpplus = CarrierID(rawValue: "jdpplus")
+    static let jeny = CarrierID(rawValue: "jeny")
+    static let jetShip = CarrierID(rawValue: "jet-ship")
+    static let jfpExpress = CarrierID(rawValue: "jfp-express")
+    static let jhta = CarrierID(rawValue: "jhta")
+    static let jiabeida = CarrierID(rawValue: "jiabeida")
+    static let jiaji = CarrierID(rawValue: "jiaji")
+    static let jianbu = CarrierID(rawValue: "jianbu")
+    static let jiayiExpress = CarrierID(rawValue: "jiayi-express")
+    static let jieborne = CarrierID(rawValue: "jieborne")
+    static let jiehangInternational = CarrierID(rawValue: "jiehang-international")
+    static let jiemation = CarrierID(rawValue: "jiemation")
+    static let jimai = CarrierID(rawValue: "jimai")
+    static let jinhuangSupplyChain = CarrierID(rawValue: "jinhuang-supply-chain")
+    static let jinsung = CarrierID(rawValue: "jinsung")
+    static let jiuyeSupplyChain = CarrierID(rawValue: "jiuye-supply-chain")
+    static let jiuzeyuan = CarrierID(rawValue: "jiuzeyuan")
+    static let jiuzhouLogistics = CarrierID(rawValue: "jiuzhou-logistics")
+    static let jkbd = CarrierID(rawValue: "jkbd")
+    static let jlCn = CarrierID(rawValue: "jl-cn")
+    static let jlh = CarrierID(rawValue: "jlh")
+    static let jnd = CarrierID(rawValue: "jnd")
+    static let joyingBox = CarrierID(rawValue: "joying-box")
+    static let jpdGlobal = CarrierID(rawValue: "jpd-global")
+    static let jqgj = CarrierID(rawValue: "jqgj")
+    static let jrmt = CarrierID(rawValue: "jrmt")
+    static let jsInternational = CarrierID(rawValue: "js-international")
+    static let jsdzj = CarrierID(rawValue: "jsdzj")
+    static let jumstc = CarrierID(rawValue: "jumstc")
+    static let juntengInternational = CarrierID(rawValue: "junteng-international")
+    static let jxExpress = CarrierID(rawValue: "jx-express")
+    static let jxsf = CarrierID(rawValue: "jxsf")
+    static let jxyd = CarrierID(rawValue: "jxyd")
+    static let jykj = CarrierID(rawValue: "jykj")
+    static let jywlcn = CarrierID(rawValue: "jywlcn")
+    static let jzdd = CarrierID(rawValue: "jzdd")
+    static let kMestu = CarrierID(rawValue: "k-mestu")
+    static let k1ExpressJm = CarrierID(rawValue: "k1-express-jm")
+    static let kaJie = CarrierID(rawValue: "ka-jie")
+    static let kahaExpress = CarrierID(rawValue: "kaha-express")
+    static let kaixuanjia = CarrierID(rawValue: "kaixuanjia")
+    static let kangarooWorldwideExpress = CarrierID(rawValue: "kangaroo-worldwide-express")
+    static let kawa = CarrierID(rawValue: "kawa")
+    static let kckex = CarrierID(rawValue: "kckex")
+    static let kec = CarrierID(rawValue: "kec")
+    static let kedaex = CarrierID(rawValue: "kedaex")
+    static let kerryExpressVn = CarrierID(rawValue: "kerry-express-vn")
+    static let kerryIndev = CarrierID(rawValue: "kerry-indev")
+    static let kerryTec = CarrierID(rawValue: "kerry-tec")
+    static let keythus = CarrierID(rawValue: "keythus")
+    static let kingKerry = CarrierID(rawValue: "king-kerry")
+    static let kingruns = CarrierID(rawValue: "kingruns")
+    static let kjkExpress = CarrierID(rawValue: "kjk-express")
+    static let klgEurope = CarrierID(rawValue: "klg-europe")
+    static let kongLokExpress = CarrierID(rawValue: "kong-lok-express")
+    static let koorier = CarrierID(rawValue: "koorier")
+    static let kpk = CarrierID(rawValue: "kpk")
+    static let kqCn = CarrierID(rawValue: "kq-cn")
+    static let kunyi = CarrierID(rawValue: "kunyi")
+    static let kurumeUnso = CarrierID(rawValue: "kurume-unso")
+    static let lastmilenexus = CarrierID(rawValue: "lastmilenexus")
+    static let lazadaElogistics = CarrierID(rawValue: "lazada-elogistics")
+    static let lbex = CarrierID(rawValue: "lbex")
+    static let lctDoBrasil = CarrierID(rawValue: "lct-do-brasil")
+    static let lentonGroup = CarrierID(rawValue: "lenton-group")
+    static let lexExpressCn = CarrierID(rawValue: "lex-express-cn")
+    static let lhg = CarrierID(rawValue: "lhg")
+    static let liefergruen = CarrierID(rawValue: "liefergruen")
+    static let liefery = CarrierID(rawValue: "liefery")
+    static let lightboat = CarrierID(rawValue: "lightboat")
+    static let lineasAereasAztecaCargo = CarrierID(rawValue: "lineas-aereas-azteca-cargo")
+    static let linex = CarrierID(rawValue: "linex")
+    static let lingjing = CarrierID(rawValue: "lingjing")
+    static let lingsong = CarrierID(rawValue: "lingsong")
+    static let linkRoad = CarrierID(rawValue: "link-road")
+    static let linkedSee = CarrierID(rawValue: "linked-see")
+    static let lionbay = CarrierID(rawValue: "lionbay")
+    static let livrapide = CarrierID(rawValue: "livrapide")
+    static let lmsy = CarrierID(rawValue: "lmsy")
+    static let logistikaMy = CarrierID(rawValue: "logistika-my")
+    static let logwin = CarrierID(rawValue: "logwin")
+    static let longyida = CarrierID(rawValue: "longyida")
+    static let lubang56 = CarrierID(rawValue: "lubang56")
+    static let luben = CarrierID(rawValue: "luben")
+    static let luckinpost = CarrierID(rawValue: "luckinpost")
+    static let lxd = CarrierID(rawValue: "lxd")
+    static let lxwms = CarrierID(rawValue: "lxwms")
+    static let mTrust = CarrierID(rawValue: "m-trust")
+    static let maergo = CarrierID(rawValue: "maergo")
+    static let mainwayLogistics = CarrierID(rawValue: "mainway-logistics")
+    static let mantianxing = CarrierID(rawValue: "mantianxing")
+    static let maroonFreight = CarrierID(rawValue: "maroon-freight")
+    static let marsGlobal = CarrierID(rawValue: "mars-global")
+    static let marshallIslandsPost = CarrierID(rawValue: "marshall-islands-post")
+    static let maxcellents = CarrierID(rawValue: "maxcellents")
+    static let maxeedExpress = CarrierID(rawValue: "maxeed-express")
+    static let maxiPostChina = CarrierID(rawValue: "maxi-post-china")
+    static let maxipost = CarrierID(rawValue: "maxipost")
+    static let mcgyl = CarrierID(rawValue: "mcgyl")
+    static let mdExpress = CarrierID(rawValue: "md-express")
+    static let megasave = CarrierID(rawValue: "megasave")
+    static let meiTai = CarrierID(rawValue: "mei-tai")
+    static let meibida = CarrierID(rawValue: "meibida")
+    static let mercuryAmericas = CarrierID(rawValue: "mercury-americas")
+    static let meyerLogistics = CarrierID(rawValue: "meyer-logistics")
+    static let mglobalLogistics = CarrierID(rawValue: "mglobal-logistics")
+    static let miaCn = CarrierID(rawValue: "mia-cn")
+    static let milkman = CarrierID(rawValue: "milkman")
+    static let miuson = CarrierID(rawValue: "miuson")
+    static let mkd = CarrierID(rawValue: "mkd")
+    static let mmLogi = CarrierID(rawValue: "mm-logi")
+    static let monotetrad = CarrierID(rawValue: "monotetrad")
+    static let monsotrack = CarrierID(rawValue: "monsotrack")
+    static let mountainValleyExpress = CarrierID(rawValue: "mountain-valley-express")
+    static let movex = CarrierID(rawValue: "movex")
+    static let movianto = CarrierID(rawValue: "movianto")
+    static let msExp = CarrierID(rawValue: "ms-exp")
+    static let mstd = CarrierID(rawValue: "mstd")
+    static let multrans = CarrierID(rawValue: "multrans")
+    static let myAustrianPost = CarrierID(rawValue: "my-austrian-post")
+    static let myd = CarrierID(rawValue: "myd")
+    static let mylogicon = CarrierID(rawValue: "mylogicon")
+    static let myloop = CarrierID(rawValue: "myloop")
+    static let mypostonline = CarrierID(rawValue: "mypostonline")
+    static let naekoLogistics = CarrierID(rawValue: "naeko-logistics")
+    static let nationalLogisticsServicesCa = CarrierID(rawValue: "national-logistics-services-ca")
+    static let nationalSameday = CarrierID(rawValue: "national-sameday")
+    static let nationwideExpressMy = CarrierID(rawValue: "nationwide-express-my")
+    static let nauruPost = CarrierID(rawValue: "nauru-post")
+    static let needtail = CarrierID(rawValue: "needtail")
+    static let newAsia = CarrierID(rawValue: "new-asia")
+    static let neweggExpress = CarrierID(rawValue: "newegg-express")
+    static let nightline = CarrierID(rawValue: "nightline")
+    static let noel = CarrierID(rawValue: "noel")
+    static let northKoreaPost = CarrierID(rawValue: "north-korea-post")
+    static let nsLogisticsVn = CarrierID(rawValue: "ns-logistics-vn")
+    static let nytSupplyChain = CarrierID(rawValue: "nyt-supply-chain")
+    static let olive = CarrierID(rawValue: "olive")
+    static let omest = CarrierID(rawValue: "omest")
+    static let omni2 = CarrierID(rawValue: "omni2")
+    static let oneMinuteExpress = CarrierID(rawValue: "one-minute-express")
+    static let onetouchTech = CarrierID(rawValue: "onetouch-tech")
+    static let ouguanSupplyChain = CarrierID(rawValue: "ouguan-supply-chain")
+    static let oujie = CarrierID(rawValue: "oujie")
+    static let ouyouInternational = CarrierID(rawValue: "ouyou-international")
+    static let overlandWest = CarrierID(rawValue: "overland-west")
+    static let p2pDelivery = CarrierID(rawValue: "p2p-delivery")
+    static let paktrac = CarrierID(rawValue: "paktrac")
+    static let paladinParcel = CarrierID(rawValue: "paladin-parcel")
+    static let palestinePost = CarrierID(rawValue: "palestine-post")
+    static let pallpost = CarrierID(rawValue: "pallpost")
+    static let pandion = CarrierID(rawValue: "pandion")
+    static let papa = CarrierID(rawValue: "papa")
+    static let parcaLogistics = CarrierID(rawValue: "parca-logistics")
+    static let parcelDeliveryNetwork = CarrierID(rawValue: "parcel-delivery-network")
+    static let parcelExpressSg = CarrierID(rawValue: "parcel-express-sg")
+    static let parcel4u = CarrierID(rawValue: "parcel4u")
+    static let parcelpal = CarrierID(rawValue: "parcelpal")
+    static let payo = CarrierID(rawValue: "payo")
+    static let paypalPackage = CarrierID(rawValue: "paypal-package")
+    static let pcaAu = CarrierID(rawValue: "pca-au")
+    static let pcwl = CarrierID(rawValue: "pcwl")
+    static let penghai = CarrierID(rawValue: "penghai")
+    static let periLogistics = CarrierID(rawValue: "peri-logistics")
+    static let pglCn = CarrierID(rawValue: "pgl-cn")
+    static let pgsscm = CarrierID(rawValue: "pgsscm")
+    static let phse = CarrierID(rawValue: "phse")
+    static let pingdaExpress = CarrierID(rawValue: "pingda-express")
+    static let pkdExpress = CarrierID(rawValue: "pkd-express")
+    static let plgFutar = CarrierID(rawValue: "plg-futar")
+    static let polarisExpress = CarrierID(rawValue: "polaris-express")
+    static let postFiji = CarrierID(rawValue: "post-fiji")
+    static let printwayExpress = CarrierID(rawValue: "printway-express")
+    static let psdExpress = CarrierID(rawValue: "psd-express")
+    static let pse = CarrierID(rawValue: "pse")
+    static let ptyt = CarrierID(rawValue: "ptyt")
+    static let puermantuo = CarrierID(rawValue: "puermantuo")
+    static let pyExpress = CarrierID(rawValue: "py-express")
+    static let qc56 = CarrierID(rawValue: "qc56")
+    static let qfkdExpress = CarrierID(rawValue: "qfkd-express")
+    static let qflExpress = CarrierID(rawValue: "qfl-express")
+    static let qiananSupplyChain = CarrierID(rawValue: "qianan-supply-chain")
+    static let qianyu = CarrierID(rawValue: "qianyu")
+    static let qichen = CarrierID(rawValue: "qichen")
+    static let qilidaSupplyChain = CarrierID(rawValue: "qilida-supply-chain")
+    static let qiyueLogistics = CarrierID(rawValue: "qiyue-logistics")
+    static let quanchenhui = CarrierID(rawValue: "quanchenhui")
+    static let quickDash = CarrierID(rawValue: "quick-dash")
+    static let quietPlatforms = CarrierID(rawValue: "quiet-platforms")
+    static let quiposte = CarrierID(rawValue: "quiposte")
+    static let qysc = CarrierID(rawValue: "qysc")
+    static let qzaj = CarrierID(rawValue: "qzaj")
+    static let ransa = CarrierID(rawValue: "ransa")
+    static let rapidoBg = CarrierID(rawValue: "rapido-bg")
+    static let ravnAlaskaCargo = CarrierID(rawValue: "ravn-alaska-cargo")
+    static let rebound = CarrierID(rawValue: "rebound")
+    static let redcloud = CarrierID(rawValue: "redcloud")
+    static let renrenex = CarrierID(rawValue: "renrenex")
+    static let rocketparcel = CarrierID(rawValue: "rocketparcel")
+    static let romanoLogistics = CarrierID(rawValue: "romano-logistics")
+    static let royalInternationalIn = CarrierID(rawValue: "royal-international-in")
+    static let rpd2man = CarrierID(rawValue: "rpd2man")
+    static let rpmUs = CarrierID(rawValue: "rpm-us")
+    static let rthd = CarrierID(rawValue: "rthd")
+    static let ruilian = CarrierID(rawValue: "ruilian")
+    static let runcheng = CarrierID(rawValue: "runcheng")
+    static let runteck = CarrierID(rawValue: "runteck")
+    static let rzyExpress = CarrierID(rawValue: "rzy-express")
+    static let safeArrival = CarrierID(rawValue: "safe-arrival")
+    static let salamairCargo = CarrierID(rawValue: "salamair-cargo")
+    static let sana = CarrierID(rawValue: "sana")
+    static let sangzhou = CarrierID(rawValue: "sangzhou")
+    static let sanhe = CarrierID(rawValue: "sanhe")
+    static let saoTomeAndPrincipePost = CarrierID(rawValue: "sao-tome-and-principe-post")
+    static let sapphireBox = CarrierID(rawValue: "sapphire-box")
+    static let sassy = CarrierID(rawValue: "sassy")
+    static let sberLogistics = CarrierID(rawValue: "sber-logistics")
+    static let sbyExpress = CarrierID(rawValue: "sby-express")
+    static let scLogistics = CarrierID(rawValue: "sc-logistics")
+    static let scaExpress = CarrierID(rawValue: "sca-express")
+    static let scgj = CarrierID(rawValue: "scgj")
+    static let scmPaqueteria = CarrierID(rawValue: "scm-paqueteria")
+    static let scudexExpress = CarrierID(rawValue: "scudex-express")
+    static let sdto = CarrierID(rawValue: "sdto")
+    static let sealead = CarrierID(rawValue: "sealead")
+    static let sendit = CarrierID(rawValue: "sendit")
+    static let senjietong = CarrierID(rawValue: "senjietong")
+    static let sequel = CarrierID(rawValue: "sequel")
+    static let servidis = CarrierID(rawValue: "servidis")
+    static let sevenSenders = CarrierID(rawValue: "seven-senders")
+    static let seychellesPost = CarrierID(rawValue: "seychelles-post")
+    static let sgtIt = CarrierID(rawValue: "sgt-it")
+    static let shangQiao = CarrierID(rawValue: "shang-qiao")
+    static let shangqiInternational = CarrierID(rawValue: "shangqi-international")
+    static let shangtongLogistics = CarrierID(rawValue: "shangtong-logistics")
+    static let sheExpress = CarrierID(rawValue: "she-express")
+    static let shenzhenRedbox = CarrierID(rawValue: "shenzhen-redbox")
+    static let sheremetyevoCargo = CarrierID(rawValue: "sheremetyevo-cargo")
+    static let shibida = CarrierID(rawValue: "shibida")
+    static let shipby = CarrierID(rawValue: "shipby")
+    static let shipgate = CarrierID(rawValue: "shipgate")
+    static let shippie = CarrierID(rawValue: "shippie")
+    static let shiquanSupplyChain = CarrierID(rawValue: "shiquan-supply-chain")
+    static let sht = CarrierID(rawValue: "sht")
+    static let shunChangInternational = CarrierID(rawValue: "shun-chang-international")
+    static let shypmax = CarrierID(rawValue: "shypmax")
+    static let sihaiInc = CarrierID(rawValue: "sihai-inc")
+    static let singaporeLogistics = CarrierID(rawValue: "singapore-logistics")
+    static let sislogica = CarrierID(rawValue: "sislogica")
+    static let skelton = CarrierID(rawValue: "skelton")
+    static let skygroup = CarrierID(rawValue: "skygroup")
+    static let smartConsign = CarrierID(rawValue: "smart-consign")
+    static let smartPostGlobal = CarrierID(rawValue: "smart-post-global")
+    static let smartcat = CarrierID(rawValue: "smartcat")
+    static let smartrLogistics = CarrierID(rawValue: "smartr-logistics")
+    static let smgDirect = CarrierID(rawValue: "smg-direct")
+    static let smileCargo = CarrierID(rawValue: "smile-cargo")
+    static let smoothCouriers = CarrierID(rawValue: "smooth-couriers")
+    static let solUs = CarrierID(rawValue: "sol-us")
+    static let southAmericanPost = CarrierID(rawValue: "south-american-post")
+    static let southOssetiaPost = CarrierID(rawValue: "south-ossetia-post")
+    static let southSudanPost = CarrierID(rawValue: "south-sudan-post")
+    static let spaceExpress = CarrierID(rawValue: "space-express")
+    static let spaldex = CarrierID(rawValue: "spaldex")
+    static let speedCouriersGr = CarrierID(rawValue: "speed-couriers-gr")
+    static let spes = CarrierID(rawValue: "spes")
+    static let sprinterHu = CarrierID(rawValue: "sprinter-hu")
+    static let spsr = CarrierID(rawValue: "spsr")
+    static let sqgj = CarrierID(rawValue: "sqgj")
+    static let sreKorea = CarrierID(rawValue: "sre-korea")
+    static let srtTransport = CarrierID(rawValue: "srt-transport")
+    static let stadt = CarrierID(rawValue: "stadt")
+    static let starlinkLatin = CarrierID(rawValue: "starlink-latin")
+    static let staron = CarrierID(rawValue: "staron")
+    static let startrans = CarrierID(rawValue: "startrans")
+    static let sugouex = CarrierID(rawValue: "sugouex")
+    static let sunjt = CarrierID(rawValue: "sunjt")
+    static let supaiExpress = CarrierID(rawValue: "supai-express")
+    static let supcourier = CarrierID(rawValue: "supcourier")
+    static let superto = CarrierID(rawValue: "superto")
+    static let superton = CarrierID(rawValue: "superton")
+    static let suyuan = CarrierID(rawValue: "suyuan")
+    static let swiftLogisticsID = CarrierID(rawValue: "swift-logistics-id")
+    static let swyftLogistics = CarrierID(rawValue: "swyft-logistics")
+    static let sxCn = CarrierID(rawValue: "sx-cn")
+    static let sxExpress = CarrierID(rawValue: "sx-express")
+    static let syCn = CarrierID(rawValue: "sy-cn")
+    static let syExpress = CarrierID(rawValue: "sy-express")
+    static let syygj = CarrierID(rawValue: "syygj")
+    static let szlhk = CarrierID(rawValue: "szlhk")
+    static let szmy = CarrierID(rawValue: "szmy")
+    static let sztz = CarrierID(rawValue: "sztz")
+    static let szuem = CarrierID(rawValue: "szuem")
+    static let tWDelivery = CarrierID(rawValue: "t-w-delivery")
+    static let tajikistanPost = CarrierID(rawValue: "tajikistan-post")
+    static let tanex = CarrierID(rawValue: "tanex")
+    static let taqbinMy = CarrierID(rawValue: "taqbin-my")
+    static let tasco = CarrierID(rawValue: "tasco")
+    static let tataExpress = CarrierID(rawValue: "tata-express")
+    static let tdExpress = CarrierID(rawValue: "td-express")
+    static let tfh = CarrierID(rawValue: "tfh")
+    static let thunderExpressAu = CarrierID(rawValue: "thunder-express-au")
+    static let tianshengInternational = CarrierID(rawValue: "tiansheng-international")
+    static let tianzi = CarrierID(rawValue: "tianzi")
+    static let tiktokShipping = CarrierID(rawValue: "tiktok-shipping")
+    static let tinghao = CarrierID(rawValue: "tinghao")
+    static let tinzung = CarrierID(rawValue: "tinzung")
+    static let tjgj = CarrierID(rawValue: "tjgj")
+    static let tntBr = CarrierID(rawValue: "tnt-br")
+    static let toCLogistics = CarrierID(rawValue: "to-c-logistics")
+    static let tongya = CarrierID(rawValue: "tongya")
+    static let topIdealExpress = CarrierID(rawValue: "top-ideal-express")
+    static let tophatterExpress = CarrierID(rawValue: "tophatter-express")
+    static let toshi = CarrierID(rawValue: "toshi")
+    static let transKargoInternasional = CarrierID(rawValue: "trans-kargo-internasional")
+    static let transportify = CarrierID(rawValue: "transportify")
+    static let transrush = CarrierID(rawValue: "transrush")
+    static let transworldSupplyChain = CarrierID(rawValue: "transworld-supply-chain")
+    static let tresguerras = CarrierID(rawValue: "tresguerras")
+    static let tse = CarrierID(rawValue: "tse")
+    static let tstexp = CarrierID(rawValue: "tstexp")
+    static let ttkDelivery = CarrierID(rawValue: "ttk-delivery")
+    static let ttkdExpress = CarrierID(rawValue: "ttkd-express")
+    static let tuiFlyBelgiumCargo = CarrierID(rawValue: "tui-fly-belgium-cargo")
+    static let typDelivery = CarrierID(rawValue: "typ-delivery")
+    static let tzgj = CarrierID(rawValue: "tzgj")
+    static let ubonExpress = CarrierID(rawValue: "ubon-express")
+    static let ucExpress = CarrierID(rawValue: "uc-express")
+    static let ucs = CarrierID(rawValue: "ucs")
+    static let ueq = CarrierID(rawValue: "ueq")
+    static let unitedBroker = CarrierID(rawValue: "united-broker")
+    static let upd = CarrierID(rawValue: "upd")
+    static let urbIt = CarrierID(rawValue: "urb-it")
+    static let urbanfox = CarrierID(rawValue: "urbanfox")
+    static let ustex = CarrierID(rawValue: "ustex")
+    static let uwl = CarrierID(rawValue: "uwl")
+    static let uxtx = CarrierID(rawValue: "uxtx")
+    static let uzWarehouseCis = CarrierID(rawValue: "uz-warehouse-cis")
+    static let vgl = CarrierID(rawValue: "vgl")
+    static let viewport = CarrierID(rawValue: "viewport")
+    static let vivaXpress = CarrierID(rawValue: "viva-xpress")
+    static let viwo = CarrierID(rawValue: "viwo")
+    static let vncpost = CarrierID(rawValue: "vncpost")
+    static let vovaLogistics = CarrierID(rawValue: "vova-logistics")
+    static let wallabyExpress = CarrierID(rawValue: "wallaby-express")
+    static let wanyuExpress = CarrierID(rawValue: "wanyu-express")
+    static let wanyuYuntong = CarrierID(rawValue: "wanyu-yuntong")
+    static let wbd = CarrierID(rawValue: "wbd")
+    static let wcc = CarrierID(rawValue: "wcc")
+    static let weijinLogistics = CarrierID(rawValue: "weijin-logistics")
+    static let weiku = CarrierID(rawValue: "weiku")
+    static let weisu = CarrierID(rawValue: "weisu")
+    static let weituLogistics = CarrierID(rawValue: "weitu-logistics")
+    static let westBankCourier = CarrierID(rawValue: "west-bank-courier")
+    static let westernCanadaExpress = CarrierID(rawValue: "western-canada-express")
+    static let westgateGlobal = CarrierID(rawValue: "westgate-global")
+    static let wexsu = CarrierID(rawValue: "wexsu")
+    static let wineshipping = CarrierID(rawValue: "wineshipping")
+    static let wiselution = CarrierID(rawValue: "wiselution")
+    static let wmyc = CarrierID(rawValue: "wmyc")
+    static let wooYoungLogistics = CarrierID(rawValue: "woo-young-logistics")
+    static let world2flyCargo = CarrierID(rawValue: "world2fly-cargo")
+    static let wsc = CarrierID(rawValue: "wsc")
+    static let wsgdLogistics = CarrierID(rawValue: "wsgd-logistics")
+    static let wuyou = CarrierID(rawValue: "wuyou")
+    static let wysd = CarrierID(rawValue: "wysd")
+    static let xbhgj = CarrierID(rawValue: "xbhgj")
+    static let xendExpress = CarrierID(rawValue: "xend-express")
+    static let xfExpress = CarrierID(rawValue: "xf-express")
+    static let xianghai = CarrierID(rawValue: "xianghai")
+    static let xiangmeiZhongdayun = CarrierID(rawValue: "xiangmei-zhongdayun")
+    static let xiaoya = CarrierID(rawValue: "xiaoya")
+    static let xinda = CarrierID(rawValue: "xinda")
+    static let xingsu = CarrierID(rawValue: "xingsu")
+    static let xinhong = CarrierID(rawValue: "xinhong")
+    static let xinmiaoLogistics = CarrierID(rawValue: "xinmiao-logistics")
+    static let xinqicheng = CarrierID(rawValue: "xinqicheng")
+    static let xinyangFreight = CarrierID(rawValue: "xinyang-freight")
+    static let xiongbuy = CarrierID(rawValue: "xiongbuy")
+    static let xiuyuantianxia = CarrierID(rawValue: "xiuyuantianxia")
+    static let xlobo = CarrierID(rawValue: "xlobo")
+    static let xpresso = CarrierID(rawValue: "xpresso")
+    static let xru = CarrierID(rawValue: "xru")
+    static let xuexpress = CarrierID(rawValue: "xuexpress")
+    static let xunhe = CarrierID(rawValue: "xunhe")
+    static let xypost = CarrierID(rawValue: "xypost")
+    static let xzd = CarrierID(rawValue: "xzd")
+    static let yan = CarrierID(rawValue: "yan")
+    static let yanghaiInternational = CarrierID(rawValue: "yanghai-international")
+    static let yaofeiExpress = CarrierID(rawValue: "yaofei-express")
+    static let yaohongInternational = CarrierID(rawValue: "yaohong-international")
+    static let yaresea = CarrierID(rawValue: "yaresea")
+    static let ycLogistics = CarrierID(rawValue: "yc-logistics")
+    static let ydmExpress = CarrierID(rawValue: "ydm-express")
+    static let ydt = CarrierID(rawValue: "ydt")
+    static let ydyt = CarrierID(rawValue: "ydyt")
+    static let yechain = CarrierID(rawValue: "yechain")
+    static let yeeda = CarrierID(rawValue: "yeeda")
+    static let yesCourier = CarrierID(rawValue: "yes-courier")
+    static let yfLogistics = CarrierID(rawValue: "yf-logistics")
+    static let yf518 = CarrierID(rawValue: "yf518")
+    static let yfm = CarrierID(rawValue: "yfm")
+    static let yhExpress = CarrierID(rawValue: "yh-express")
+    static let yidaLogistics = CarrierID(rawValue: "yida-logistics")
+    static let yidatong = CarrierID(rawValue: "yidatong")
+    static let yideInternationalFreight = CarrierID(rawValue: "yide-international-freight")
+    static let yifanInternational = CarrierID(rawValue: "yifan-international")
+    static let yigao = CarrierID(rawValue: "yigao")
+    static let yimiSupplyChain = CarrierID(rawValue: "yimi-supply-chain")
+    static let yishida = CarrierID(rawValue: "yishida")
+    static let yiwuJetta = CarrierID(rawValue: "yiwu-jetta")
+    static let yiwuJidaYuntong = CarrierID(rawValue: "yiwu-jida-yuntong")
+    static let yixingInternational = CarrierID(rawValue: "yixing-international")
+    static let yjs = CarrierID(rawValue: "yjs")
+    static let yldLogistics = CarrierID(rawValue: "yld-logistics")
+    static let ylxd = CarrierID(rawValue: "ylxd")
+    static let ymmExpress = CarrierID(rawValue: "ymm-express")
+    static let yne = CarrierID(rawValue: "yne")
+    static let yongbang = CarrierID(rawValue: "yongbang")
+    static let yotech = CarrierID(rawValue: "yotech")
+    static let youjiaus = CarrierID(rawValue: "youjiaus")
+    static let youmeiyutong = CarrierID(rawValue: "youmeiyutong")
+    static let youwei = CarrierID(rawValue: "youwei")
+    static let yrcFreight = CarrierID(rawValue: "yrc-freight")
+    static let ysk = CarrierID(rawValue: "ysk")
+    static let ytkj = CarrierID(rawValue: "ytkj")
+    static let yuanda = CarrierID(rawValue: "yuanda")
+    static let yuchiInternational = CarrierID(rawValue: "yuchi-international")
+    static let yuegejing = CarrierID(rawValue: "yuegejing")
+    static let yujietong = CarrierID(rawValue: "yujietong")
+    static let yundaAsia = CarrierID(rawValue: "yunda-asia")
+    static let yundaTw = CarrierID(rawValue: "yunda-tw")
+    static let yunhui = CarrierID(rawValue: "yunhui")
+    static let yunxiTechnology = CarrierID(rawValue: "yunxi-technology")
+    static let yurica = CarrierID(rawValue: "yurica")
+    static let yyExpress = CarrierID(rawValue: "yy-express")
+    static let yyInternational = CarrierID(rawValue: "yy-international")
+    static let yyt = CarrierID(rawValue: "yyt")
+    static let zctLogistics = CarrierID(rawValue: "zct-logistics")
+    static let zeek2door = CarrierID(rawValue: "zeek2door")
+    static let zeptoExpress = CarrierID(rawValue: "zepto-express")
+    static let zfgj = CarrierID(rawValue: "zfgj")
+    static let zgl = CarrierID(rawValue: "zgl")
+    static let zhanmei = CarrierID(rawValue: "zhanmei")
+    static let zhdx = CarrierID(rawValue: "zhdx")
+    static let zhejiangYibo = CarrierID(rawValue: "zhejiang-yibo")
+    static let zhiguSpecialGoods = CarrierID(rawValue: "zhigu-special-goods")
+    static let zhihuiLogistics = CarrierID(rawValue: "zhihui-logistics")
+    static let zhilianda = CarrierID(rawValue: "zhilianda")
+    static let zhmy = CarrierID(rawValue: "zhmy")
+    static let zhongaoLogistics = CarrierID(rawValue: "zhongao-logistics")
+    static let zhongshuSupplyChain = CarrierID(rawValue: "zhongshu-supply-chain")
+    static let zhongsu = CarrierID(rawValue: "zhongsu")
+    static let zhongxinCn = CarrierID(rawValue: "zhongxin-cn")
+    static let zhuoqingLogistics = CarrierID(rawValue: "zhuoqing-logistics")
+    static let zhxtExpress = CarrierID(rawValue: "zhxt-express")
+    static let zidin = CarrierID(rawValue: "zidin")
+    static let zippex = CarrierID(rawValue: "zippex")
+    static let zjsExpress = CarrierID(rawValue: "zjs-express")
+    static let zkgj = CarrierID(rawValue: "zkgj")
+    static let zlInternational = CarrierID(rawValue: "zl-international")
+    static let zoumabang = CarrierID(rawValue: "zoumabang")
+    static let ztCn = CarrierID(rawValue: "zt-cn")
+    static let zxg = CarrierID(rawValue: "zxg")
+    static let zyd = CarrierID(rawValue: "zyd")
+    static let zyex = CarrierID(rawValue: "zyex")
+    static let zyqq = CarrierID(rawValue: "zyqq")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -9388,6 +10173,791 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .ztoCloudWarehouse,
         .zuozhanInternational,
         .tritonExpress,
+        .oneHundredSixtyEightExpress,
+        .oneExpress,
+        .oneSd,
+        .oneTong,
+        .twoUex,
+        .threeDada,
+        .fourCus,
+        .fourPlLab,
+        .fiveStringSolutions,
+        .sixZex,
+        .aPlusExpress,
+        .aTiempoCargo,
+        .acsLogstic,
+        .adapost,
+        .adsone,
+        .aeroflash,
+        .aerotrans,
+        .aersure,
+        .aft,
+        .afterhaul,
+        .aiasl,
+        .aiduk,
+        .airBusLogistics,
+        .airterra,
+        .aituoba,
+        .ajLogistics,
+        .albatrosLogistics,
+        .alfMensajeria,
+        .alfatrex,
+        .alfred24,
+        .amsma,
+        .anda,
+        .antEparcel,
+        .antiguaBarbudaPost,
+        .antongLogistics,
+        .antronExpress,
+        .anxl,
+        .aodeSupplyChain,
+        .aos,
+        .aotsd,
+        .apexMotorExpress,
+        .aprche,
+        .argentsExpressGroup,
+        .armourTransportation,
+        .artlogExpress,
+        .arvato,
+        .ascensionPost,
+        .astraInternational,
+        .astrack,
+        .atainters,
+        .atbCa,
+        .atlantisAirLink,
+        .atx,
+        .audbio,
+        .australianRegionalXpress,
+        .axfba,
+        .ayt,
+        .bab,
+        .beckygo,
+        .beeExpress,
+        .bestWayParcel,
+        .beteng,
+        .bexCanada,
+        .bfLg,
+        .biocair,
+        .bjPanda,
+        .bjl,
+        .blackArrowExpress,
+        .blinkLastMile,
+        .blueBuck,
+        .bomi,
+        .bondUs,
+        .borderfree,
+        .borderless360,
+        .boyacaDelivery,
+        .br1Express,
+        .brazilShipping,
+        .bringly,
+        .broadwayLogistics,
+        .brokersWorldwide,
+        .btmx,
+        .buylogic,
+        .bviPost,
+        .bzCn,
+        .c2iLogistic,
+        .cacc,
+        .cago,
+        .capitalTransport,
+        .captainExpress,
+        .caribou,
+        .ccLogistics,
+        .cdecls,
+        .cdyt,
+        .celloSquare,
+        .centralTransit,
+        .cflLogistics,
+        .cflMultimodal,
+        .chaoyueLogistics,
+        .cheer,
+        .chengtong,
+        .chgj,
+        .chienventure,
+        .chinaCourier,
+        .chinaExpress,
+        .chinaLogistics,
+        .chinaRussia56,
+        .choiceLogistics,
+        .cht,
+        .chuangyuLogistics,
+        .chunstech,
+        .cjCentury,
+        .ckb,
+        .cla,
+        .clicklink,
+        .cmk,
+        .cnLogistics,
+        .cnWangTong,
+        .cnilink,
+        .cometTech,
+        .commonlineExpress,
+        .compassCa,
+        .compassExpress,
+        .concise,
+        .connectco,
+        .consero,
+        .correiosGuineBissau,
+        .cowinLogistics,
+        .crRussia,
+        .cred,
+        .crlExpress,
+        .croshot,
+        .cryopdp,
+        .cyCn,
+        .czrs,
+        .dachen,
+        .daesin,
+        .darwynnDriver,
+        .dbf,
+        .decnlh,
+        .delcart,
+        .deliverIt,
+        .deliverYourParcel,
+        .delivo,
+        .deltafille,
+        .deriderCourier,
+        .dexiangInternational,
+        .dfglobalex,
+        .dhCityExpress,
+        .dhCn,
+        .dhtExpress,
+        .directlog,
+        .dkCn,
+        .dlvd,
+        .dmFulfillment,
+        .dmlExpress,
+        .dmmNetwork,
+        .dnlExpress,
+        .doddle,
+        .doleOceanCargo,
+        .dominoMx,
+        .domodedovoCargo,
+        .dorje,
+        .dpexpress,
+        .dtdExpress,
+        .duotuSupplyChain,
+        .dywl,
+        .eBond,
+        .eCommerceKz,
+        .eCourierMds,
+        .eaa,
+        .earlyex,
+        .easipass,
+        .easydel,
+        .easyseller,
+        .easyshipsping,
+        .ebaza,
+        .ecPost,
+        .echain,
+        .echeers,
+        .ecoutier,
+        .ecsc,
+        .edatong,
+        .edeliver,
+        .efex,
+        .egoint,
+        .elinex,
+        .ensenda,
+        .entrego,
+        .epBox,
+        .epsGlobe,
+        .equatorialGuineaPost,
+        .escbest,
+        .eseCn,
+        .esnadExpress,
+        .euk,
+        .europacket,
+        .exeldirect,
+        .expressCourierInternational,
+        .expressCourierLimited,
+        .expressOneSi,
+        .expressoSaoMiguel,
+        .fairsenden,
+        .fanSheng,
+        .fanno,
+        .fastHorseExpress,
+        .fastlinkagexpress,
+        .fastrakServices,
+        .fastwayIe,
+        .faxuIl,
+        .fdExpress,
+        .fdsExpress,
+        .feiyaFeiya,
+        .fengjiGlobal,
+        .fengniaoSupplyChain,
+        .fetchr,
+        .ffLogistics,
+        .fizzpa,
+        .flashExpressMy,
+        .flywayex,
+        .fonsenLogistics,
+        .forexCargoCa,
+        .frayun,
+        .freakyQuickLogistics,
+        .fsCn,
+        .fsdCn,
+        .fulfilla,
+        .gBillion,
+        .gabonPoste,
+        .gateLinkLogistics,
+        .gbaServices,
+        .gctCn,
+        .gctK56,
+        .gdpharmLogistics,
+        .genkaExpress,
+        .gfsDeliver,
+        .giantExpress,
+        .gimen,
+        .giraf,
+        .go2Logistics,
+        .gobopost,
+        .gofly,
+        .goforIndustries,
+        .goi,
+        .goldenWay,
+        .grab,
+        .granful,
+        .grastin,
+        .greatMasterAggregation,
+        .greenbox,
+        .greenroadLogistics,
+        .greyhoundPackageExpress,
+        .gslExpress,
+        .gtXpress,
+        .gtsExpress,
+        .gttExpress,
+        .guangchiExpress,
+        .guangzhouOnegoal,
+        .guangzhouYingda,
+        .guangzhouZhengwu,
+        .guexp,
+        .guineaPost,
+        .guooLogistics,
+        .gxCn,
+        .gyl,
+        .gzzd,
+        .hOnlylink,
+        .hanSea,
+        .hangbang,
+        .hangchengSupplyChain,
+        .hanxuanExpress,
+        .hce,
+        .hebangInternational,
+        .heroExpress,
+        .hge,
+        .hhsd,
+        .hivewms,
+        .hkdgj,
+        .hmcp,
+        .hmus,
+        .hnLidi,
+        .hongbong,
+        .hopeTrans,
+        .hoyangExpress,
+        .hpLogistics,
+        .hpwl,
+        .hqGlobal,
+        .htcEx,
+        .htdk,
+        .hth,
+        .htxyj,
+        .huanei,
+        .huantong,
+        .huaruitong,
+        .huiLogistics,
+        .huijuxing,
+        .huisenky,
+        .huodull,
+        .hyLogistics,
+        .hyzt,
+        .hzwl,
+        .iDika,
+        .iParcel,
+        .ibVenture,
+        .idsLogistics,
+        .igcaExpress,
+        .iline,
+        .ilsCn,
+        .indonesiaLogistics,
+        .infiniteFulfillment,
+        .intercontinentalCargoMovers,
+        .interlet,
+        .intersmarttrans,
+        .iqs,
+        .ivoy,
+        .jAndTCargoMy,
+        .jAndTInternational,
+        .jamExpress,
+        .jcsuda,
+        .jdpplus,
+        .jeny,
+        .jetShip,
+        .jfpExpress,
+        .jhta,
+        .jiabeida,
+        .jiaji,
+        .jianbu,
+        .jiayiExpress,
+        .jieborne,
+        .jiehangInternational,
+        .jiemation,
+        .jimai,
+        .jinhuangSupplyChain,
+        .jinsung,
+        .jiuyeSupplyChain,
+        .jiuzeyuan,
+        .jiuzhouLogistics,
+        .jkbd,
+        .jlCn,
+        .jlh,
+        .jnd,
+        .joyingBox,
+        .jpdGlobal,
+        .jqgj,
+        .jrmt,
+        .jsInternational,
+        .jsdzj,
+        .jumstc,
+        .juntengInternational,
+        .jxExpress,
+        .jxsf,
+        .jxyd,
+        .jykj,
+        .jywlcn,
+        .jzdd,
+        .kMestu,
+        .k1ExpressJm,
+        .kaJie,
+        .kahaExpress,
+        .kaixuanjia,
+        .kangarooWorldwideExpress,
+        .kawa,
+        .kckex,
+        .kec,
+        .kedaex,
+        .kerryExpressVn,
+        .kerryIndev,
+        .kerryTec,
+        .keythus,
+        .kingKerry,
+        .kingruns,
+        .kjkExpress,
+        .klgEurope,
+        .kongLokExpress,
+        .koorier,
+        .kpk,
+        .kqCn,
+        .kunyi,
+        .kurumeUnso,
+        .lastmilenexus,
+        .lazadaElogistics,
+        .lbex,
+        .lctDoBrasil,
+        .lentonGroup,
+        .lexExpressCn,
+        .lhg,
+        .liefergruen,
+        .liefery,
+        .lightboat,
+        .lineasAereasAztecaCargo,
+        .linex,
+        .lingjing,
+        .lingsong,
+        .linkRoad,
+        .linkedSee,
+        .lionbay,
+        .livrapide,
+        .lmsy,
+        .logistikaMy,
+        .logwin,
+        .longyida,
+        .lubang56,
+        .luben,
+        .luckinpost,
+        .lxd,
+        .lxwms,
+        .mTrust,
+        .maergo,
+        .mainwayLogistics,
+        .mantianxing,
+        .maroonFreight,
+        .marsGlobal,
+        .marshallIslandsPost,
+        .maxcellents,
+        .maxeedExpress,
+        .maxiPostChina,
+        .maxipost,
+        .mcgyl,
+        .mdExpress,
+        .megasave,
+        .meiTai,
+        .meibida,
+        .mercuryAmericas,
+        .meyerLogistics,
+        .mglobalLogistics,
+        .miaCn,
+        .milkman,
+        .miuson,
+        .mkd,
+        .mmLogi,
+        .monotetrad,
+        .monsotrack,
+        .mountainValleyExpress,
+        .movex,
+        .movianto,
+        .msExp,
+        .mstd,
+        .multrans,
+        .myAustrianPost,
+        .myd,
+        .mylogicon,
+        .myloop,
+        .mypostonline,
+        .naekoLogistics,
+        .nationalLogisticsServicesCa,
+        .nationalSameday,
+        .nationwideExpressMy,
+        .nauruPost,
+        .needtail,
+        .newAsia,
+        .neweggExpress,
+        .nightline,
+        .noel,
+        .northKoreaPost,
+        .nsLogisticsVn,
+        .nytSupplyChain,
+        .olive,
+        .omest,
+        .omni2,
+        .oneMinuteExpress,
+        .onetouchTech,
+        .ouguanSupplyChain,
+        .oujie,
+        .ouyouInternational,
+        .overlandWest,
+        .p2pDelivery,
+        .paktrac,
+        .paladinParcel,
+        .palestinePost,
+        .pallpost,
+        .pandion,
+        .papa,
+        .parcaLogistics,
+        .parcelDeliveryNetwork,
+        .parcelExpressSg,
+        .parcel4u,
+        .parcelpal,
+        .payo,
+        .paypalPackage,
+        .pcaAu,
+        .pcwl,
+        .penghai,
+        .periLogistics,
+        .pglCn,
+        .pgsscm,
+        .phse,
+        .pingdaExpress,
+        .pkdExpress,
+        .plgFutar,
+        .polarisExpress,
+        .postFiji,
+        .printwayExpress,
+        .psdExpress,
+        .pse,
+        .ptyt,
+        .puermantuo,
+        .pyExpress,
+        .qc56,
+        .qfkdExpress,
+        .qflExpress,
+        .qiananSupplyChain,
+        .qianyu,
+        .qichen,
+        .qilidaSupplyChain,
+        .qiyueLogistics,
+        .quanchenhui,
+        .quickDash,
+        .quietPlatforms,
+        .quiposte,
+        .qysc,
+        .qzaj,
+        .ransa,
+        .rapidoBg,
+        .ravnAlaskaCargo,
+        .rebound,
+        .redcloud,
+        .renrenex,
+        .rocketparcel,
+        .romanoLogistics,
+        .royalInternationalIn,
+        .rpd2man,
+        .rpmUs,
+        .rthd,
+        .ruilian,
+        .runcheng,
+        .runteck,
+        .rzyExpress,
+        .safeArrival,
+        .salamairCargo,
+        .sana,
+        .sangzhou,
+        .sanhe,
+        .saoTomeAndPrincipePost,
+        .sapphireBox,
+        .sassy,
+        .sberLogistics,
+        .sbyExpress,
+        .scLogistics,
+        .scaExpress,
+        .scgj,
+        .scmPaqueteria,
+        .scudexExpress,
+        .sdto,
+        .sealead,
+        .sendit,
+        .senjietong,
+        .sequel,
+        .servidis,
+        .sevenSenders,
+        .seychellesPost,
+        .sgtIt,
+        .shangQiao,
+        .shangqiInternational,
+        .shangtongLogistics,
+        .sheExpress,
+        .shenzhenRedbox,
+        .sheremetyevoCargo,
+        .shibida,
+        .shipby,
+        .shipgate,
+        .shippie,
+        .shiquanSupplyChain,
+        .sht,
+        .shunChangInternational,
+        .shypmax,
+        .sihaiInc,
+        .singaporeLogistics,
+        .sislogica,
+        .skelton,
+        .skygroup,
+        .smartConsign,
+        .smartPostGlobal,
+        .smartcat,
+        .smartrLogistics,
+        .smgDirect,
+        .smileCargo,
+        .smoothCouriers,
+        .solUs,
+        .southAmericanPost,
+        .southOssetiaPost,
+        .southSudanPost,
+        .spaceExpress,
+        .spaldex,
+        .speedCouriersGr,
+        .spes,
+        .sprinterHu,
+        .spsr,
+        .sqgj,
+        .sreKorea,
+        .srtTransport,
+        .stadt,
+        .starlinkLatin,
+        .staron,
+        .startrans,
+        .sugouex,
+        .sunjt,
+        .supaiExpress,
+        .supcourier,
+        .superto,
+        .superton,
+        .suyuan,
+        .swiftLogisticsID,
+        .swyftLogistics,
+        .sxCn,
+        .sxExpress,
+        .syCn,
+        .syExpress,
+        .syygj,
+        .szlhk,
+        .szmy,
+        .sztz,
+        .szuem,
+        .tWDelivery,
+        .tajikistanPost,
+        .tanex,
+        .taqbinMy,
+        .tasco,
+        .tataExpress,
+        .tdExpress,
+        .tfh,
+        .thunderExpressAu,
+        .tianshengInternational,
+        .tianzi,
+        .tiktokShipping,
+        .tinghao,
+        .tinzung,
+        .tjgj,
+        .tntBr,
+        .toCLogistics,
+        .tongya,
+        .topIdealExpress,
+        .tophatterExpress,
+        .toshi,
+        .transKargoInternasional,
+        .transportify,
+        .transrush,
+        .transworldSupplyChain,
+        .tresguerras,
+        .tse,
+        .tstexp,
+        .ttkDelivery,
+        .ttkdExpress,
+        .tuiFlyBelgiumCargo,
+        .typDelivery,
+        .tzgj,
+        .ubonExpress,
+        .ucExpress,
+        .ucs,
+        .ueq,
+        .unitedBroker,
+        .upd,
+        .urbIt,
+        .urbanfox,
+        .ustex,
+        .uwl,
+        .uxtx,
+        .uzWarehouseCis,
+        .vgl,
+        .viewport,
+        .vivaXpress,
+        .viwo,
+        .vncpost,
+        .vovaLogistics,
+        .wallabyExpress,
+        .wanyuExpress,
+        .wanyuYuntong,
+        .wbd,
+        .wcc,
+        .weijinLogistics,
+        .weiku,
+        .weisu,
+        .weituLogistics,
+        .westBankCourier,
+        .westernCanadaExpress,
+        .westgateGlobal,
+        .wexsu,
+        .wineshipping,
+        .wiselution,
+        .wmyc,
+        .wooYoungLogistics,
+        .world2flyCargo,
+        .wsc,
+        .wsgdLogistics,
+        .wuyou,
+        .wysd,
+        .xbhgj,
+        .xendExpress,
+        .xfExpress,
+        .xianghai,
+        .xiangmeiZhongdayun,
+        .xiaoya,
+        .xinda,
+        .xingsu,
+        .xinhong,
+        .xinmiaoLogistics,
+        .xinqicheng,
+        .xinyangFreight,
+        .xiongbuy,
+        .xiuyuantianxia,
+        .xlobo,
+        .xpresso,
+        .xru,
+        .xuexpress,
+        .xunhe,
+        .xypost,
+        .xzd,
+        .yan,
+        .yanghaiInternational,
+        .yaofeiExpress,
+        .yaohongInternational,
+        .yaresea,
+        .ycLogistics,
+        .ydmExpress,
+        .ydt,
+        .ydyt,
+        .yechain,
+        .yeeda,
+        .yesCourier,
+        .yfLogistics,
+        .yf518,
+        .yfm,
+        .yhExpress,
+        .yidaLogistics,
+        .yidatong,
+        .yideInternationalFreight,
+        .yifanInternational,
+        .yigao,
+        .yimiSupplyChain,
+        .yishida,
+        .yiwuJetta,
+        .yiwuJidaYuntong,
+        .yixingInternational,
+        .yjs,
+        .yldLogistics,
+        .ylxd,
+        .ymmExpress,
+        .yne,
+        .yongbang,
+        .yotech,
+        .youjiaus,
+        .youmeiyutong,
+        .youwei,
+        .yrcFreight,
+        .ysk,
+        .ytkj,
+        .yuanda,
+        .yuchiInternational,
+        .yuegejing,
+        .yujietong,
+        .yundaAsia,
+        .yundaTw,
+        .yunhui,
+        .yunxiTechnology,
+        .yurica,
+        .yyExpress,
+        .yyInternational,
+        .yyt,
+        .zctLogistics,
+        .zeek2door,
+        .zeptoExpress,
+        .zfgj,
+        .zgl,
+        .zhanmei,
+        .zhdx,
+        .zhejiangYibo,
+        .zhiguSpecialGoods,
+        .zhihuiLogistics,
+        .zhilianda,
+        .zhmy,
+        .zhongaoLogistics,
+        .zhongshuSupplyChain,
+        .zhongsu,
+        .zhongxinCn,
+        .zhuoqingLogistics,
+        .zhxtExpress,
+        .zidin,
+        .zippex,
+        .zjsExpress,
+        .zkgj,
+        .zlInternational,
+        .zoumabang,
+        .ztCn,
+        .zxg,
+        .zyd,
+        .zyex,
+        .zyqq,
     ]
 
     init(from decoder: Decoder) throws {

@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -19,6 +21,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
 import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
@@ -57,8 +60,13 @@ class ParcelLinkScreenshotTest {
         dark: Boolean = false,
         iPad: Boolean = false,
         fontScale: Float = 1f,
+        /** A debug build's `sdt.debug.parcelFeedback`: the question under the history in that state. */
+        feedback: String? = null,
     ) {
-        val links = FakeParcelLinks(session = state).apply { read = { _, _ -> answer() } }
+        val links = FakeParcelLinks(session = state).apply {
+            read = { _, _ -> answer() }
+            feedbackPreview = feedback
+        }
         compose.waitsForMaps()
         compose.setContent {
             view = LocalView.current
@@ -114,6 +122,16 @@ class ParcelLinkScreenshotTest {
     fun withARouteAtTheLargestTextSize() {
         show({ LinkFixtures.routed() }, fontScale = 2f)
         compose.screenshot("link_route_phone_text_largest")
+    }
+
+    /** Answered on an earlier visit: a link to report a problem stands in the question's place, at the sheet's foot. */
+    @Test
+    fun itsQuestionHeldBackAfterAnAnswer() {
+        show({ LinkFixtures.routed() }, feedback = "held")
+        compose.onNodeWithTag(FEEDBACK_QUESTION).performScrollTo()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.screenshot("link_feedback_held_phone_light")
     }
 
     @Test

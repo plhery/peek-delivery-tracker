@@ -83,6 +83,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BUBBLE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REPORT
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORD
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORDS_SHEET
@@ -896,6 +897,37 @@ class ParcelLinkSheetTest {
         assertEquals(ParcelFeedbackAnswer.Right, request.answer)
         assertEquals(ParcelFeedbackRequestAsked.Page, request.asked)
         assertEquals(listOf(DeliveryAnalytics.Outcome.Success), counted("parcel-feedback-right"))
+    }
+
+    /**
+     * A link has no menu: once answered, whatever the answer, its question leaves a link to report a problem in its
+     * place until the parcel's next update, which opens it at what is off.
+     */
+    @Test
+    fun aLinkAnsweredOnLeavesALinkToReportAProblemInTheQuestionsPlace() {
+        show(FakeParcelLinks())
+        open()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
+        settle()
+        assertTrue("The thanks stay on this visit", says(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
+        assertFalse(exists(FEEDBACK_REPORT))
+        back()
+        check(!exists(LINK_CARD))
+        open()
+
+        compose.onNodeWithTag(FEEDBACK_QUESTION).performScrollTo()
+        settle()
+        assertFalse(exists(FEEDBACK_BUBBLE))
+        assertTrue(says(FEEDBACK_REPORT, "Report a problem"))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-held"))
+        tap(FEEDBACK_REPORT)
+        settle()
+        assertTrue(says(FEEDBACK_BUBBLE, "What’s off?"))
+        assertFalse(exists(FEEDBACK_REPORT))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-reopen"))
+        assertEquals("Nothing sent", 1, links.feedbackRequests.size)
     }
 
     @Test

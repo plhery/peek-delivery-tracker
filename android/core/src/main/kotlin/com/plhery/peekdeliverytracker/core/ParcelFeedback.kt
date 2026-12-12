@@ -63,6 +63,33 @@ enum class ParcelFeedbackQuestion {
 val Parcel.feedbackScan: String get() = currentEvent?.let { "${trackingEvents.size}:${it.occurredAt}" } ?: ""
 
 /**
+ * What the parcel's page tells its reader (`updateIdentity` on the web), for the question to know when something is
+ * new: the scan it ends on ([feedbackScan]), that scan's stage, and the day its carrier expects it (`scan|stage|day`).
+ * Peek AI's estimate is left out, as it moves with the clock rather than with the carrier.
+ */
+val Parcel.feedbackUpdate: String
+    get() = listOf(feedbackScan, currentEvent?.stage?.rawValue.orEmpty(), expectedDayPattern.find(expectedDelivery?.trim().orEmpty())?.groupValues?.get(1).orEmpty())
+        .joinToString("|")
+
+/** The `YYYY-MM-DD` a carrier's expected delivery starts with (`expectedDeliveryDay`). */
+private val expectedDayPattern = Regex("""^(\d{4}-\d{2}-\d{2})(?:$|[ T])""")
+
+/**
+ * Whether the page still shows the update remembered (`sameUpdate`): the same scan and stage, and no other day named. A
+ * day the carrier stops naming, as a check drops a passed one, is no update; one remembered as a scan alone, from
+ * before stages and days were remembered, is matched on its scan. The words compare as Swift's Strings do.
+ */
+fun sameFeedbackUpdate(remembered: String?, update: String): Boolean {
+    if (remembered == null) return false
+    val now = update.split('|')
+    if ('|' !in remembered) return remembered.equalsCanonically(now[0])
+    val was = remembered.split('|')
+    val day = now.getOrNull(2).orEmpty()
+    return was[0].equalsCanonically(now[0]) && was.getOrNull(1).orEmpty().equalsCanonically(now.getOrNull(1).orEmpty()) &&
+        (day.isEmpty() || day.equalsCanonically(was.getOrNull(2).orEmpty()))
+}
+
+/**
  * The next step for a reader who hasn't received the parcel (`missingStep` on the web): what the page says of it, sent
  * with the answer, the carrier the step names, the help page of the carrier that has the parcel, else of the one it is
  * filed under ([CarrierCatalog.helpLink]), and for a parcel a scan says delivered, the carrier's own page for a claim
@@ -135,58 +162,63 @@ sealed class ParcelFeedbackSubject {
 }
 
 /**
- * What this phone remembers of the question, one entry per parcel: when its reader last answered and about which
- * scan, the scan they last said was right, and the scan the way back from a carrier's site last asked about. The
- * question on the page stands on every visit, kept quiet while the page ends on the scan its reader said was right;
- * the way back asks about a scan once, and about a parcel at most once a day. Nothing of it leaves the device.
+ * What this phone remembers of the question, one entry per parcel: when its reader last answered and what the page
+ * showed then ([feedbackUpdate]), and what it showed when the way back from a carrier's site last asked. The question on
+ * the page stands on every visit until its reader answers it, whatever the answer, then waits for the parcel's next
+ * update; the way back asks about an update once, and about a parcel at most once a day. Nothing of it leaves the
+ * device.
  */
 class ParcelFeedbackMemory(private val defaults: UserDefaults, private val now: () -> Instant = AppClock::now) {
     /** `answeredAt` and `savedAt` are Swift's `Date` in JSON: seconds since 2001. */
     @Serializable
     private data class Entry(
         val answeredAt: Double? = null,
-        /** What the page ended on when its reader answered. */
+        /**
+         * What the page showed when its reader answered ([feedbackUpdate]); an older entry holds the scan alone. The
+         * `right` an older version wrote beside it is no longer read: any answer holds the question back.
+         */
         val scan: String? = null,
-        /** The scan its reader last said was right. Any other answer since forgets it; an older entry has none. */
-        val right: String? = null,
-        /** The scan the question was asked about on the way back. */
+        /** What the page showed when the question was asked on the way back. */
         val back: String? = null,
         val savedAt: Double,
     )
 
     /**
-     * Whether the way back may ask about this scan: once, not about a scan its reader answered for, and not within a
-     * day of an answer. Only another scan and a day together bring it back.
+     * Whether the way back may ask about this update ([sameFeedbackUpdate]): once, not about one its reader answered
+     * for, and not within a day of an answer. Only another update and a day together bring it back.
      */
-    fun asksOnReturn(subject: ParcelFeedbackSubject, scan: String): Boolean {
+    fun asksOnReturn(subject: ParcelFeedbackSubject, update: String): Boolean {
         val entry = read()[subject.memoryKey] ?: return true
-        if (entry.back?.equalsCanonically(scan) == true) return false
+        if (sameFeedbackUpdate(entry.back, update)) return false
         val answeredAt = entry.answeredAt ?: return true
-        if (entry.scan?.equalsCanonically(scan) == true) return false
-        // A clock set back must not keep a new scan from being asked about.
+        if (sameFeedbackUpdate(entry.scan, update)) return false
+        // A clock set back must not keep a new update from being asked about.
         val age = now().timeIntervalSinceReferenceDate - answeredAt
         return age < 0 || age >= quiet
     }
 
-    /** Whether its reader said this scan was right, and has said nothing else since. */
-    fun saidRight(subject: ParcelFeedbackSubject, scan: String): Boolean = read()[subject.memoryKey]?.right?.equalsCanonically(scan) == true
-
-    /** An answer about what the page ends on: a "Yes" (`right`), or anything else. */
-    fun rememberAnswer(subject: ParcelFeedbackSubject, scan: String, right: Boolean = false) {
-        update(subject) { it.copy(answeredAt = now().timeIntervalSinceReferenceDate, scan = scan, right = if (right) scan else null) }
+    /** Its reader answered about the update the page shows (`heldBack`): the question waits for the next one. */
+    fun heldBack(subject: ParcelFeedbackSubject, update: String): Boolean {
+        val entry = read()[subject.memoryKey] ?: return false
+        return entry.answeredAt != null && sameFeedbackUpdate(entry.scan, update)
     }
 
-    fun rememberAskedOnReturn(subject: ParcelFeedbackSubject, scan: String) {
-        update(subject) { it.copy(back = scan) }
+    /** An answer about what the page shows, whatever it says. */
+    fun rememberAnswer(subject: ParcelFeedbackSubject, update: String) {
+        change(subject) { it.copy(answeredAt = now().timeIntervalSinceReferenceDate, scan = update) }
+    }
+
+    fun rememberAskedOnReturn(subject: ParcelFeedbackSubject, update: String) {
+        change(subject) { it.copy(back = update) }
     }
 
     fun forgetAll() {
         defaults.removeObject(forKey = key)
     }
 
-    private fun update(subject: ParcelFeedbackSubject, change: (Entry) -> Entry) {
+    private fun change(subject: ParcelFeedbackSubject, edit: (Entry) -> Entry) {
         val entries = read().toMutableMap()
-        val entry = change(entries[subject.memoryKey] ?: Entry(savedAt = now().timeIntervalSinceReferenceDate))
+        val entry = edit(entries[subject.memoryKey] ?: Entry(savedAt = now().timeIntervalSinceReferenceDate))
         entries[subject.memoryKey] = entry.copy(savedAt = now().timeIntervalSinceReferenceDate)
         val kept = entries.entries.sortedByDescending { it.value.savedAt }.take(limit)
         defaults.set(JsonEncoder().encode(format, kept.associate { it.key to it.value }), forKey = key)
@@ -310,8 +342,11 @@ class ParcelFeedbackModel(
     private val scope: CoroutineScope,
     private val memory: ParcelFeedbackMemory,
     private val now: () -> Instant = AppClock::now,
-    /** `DeliveryAnalytics.action`: an answer counted under its name, with how it went. */
-    private val report: (String, DeliveryAnalytics.Outcome) -> Unit,
+    /**
+     * `DeliveryAnalytics.action`: an answer counted under its name, with how it went; the question held back or opened
+     * again, with no outcome.
+     */
+    private val report: (String, DeliveryAnalytics.Outcome?) -> Unit,
     private val review: ReviewPrompt,
     /**
      * The app an answer says it comes from, as the service counts it. The iPhone's say `ios` and the website's `web`,
@@ -325,10 +360,10 @@ class ParcelFeedbackModel(
         Ask,
 
         /**
-         * Its reader said on an earlier visit that what the page ends on is right: only a way to report a problem
-         * stands, until the next scan.
+         * Its reader answered about what the page shows, on an earlier visit: the question waits for the parcel's next
+         * update ([ParcelFeedbackMemory.heldBack]), and opens again only by choice ([reopen]).
          */
-        Quiet,
+        Held,
 
         /** "Not quite": the reasons are offered, nothing is sent yet. */
         Reasons,
@@ -357,8 +392,8 @@ class ParcelFeedbackModel(
     data class Page(
         val subject: ParcelFeedbackSubject,
         val question: ParcelFeedbackQuestion,
-        /** What the page ends on (`Parcel.feedbackScan`). */
-        val scan: String,
+        /** What the page shows of the parcel (`Parcel.feedbackUpdate`): an answer holds the question back until it changes. */
+        val update: String,
         /** The carrier's name, for the line that says what an answer carries. */
         val carrier: String,
         /** The language the page speaks, which an answer says too. */
@@ -378,12 +413,12 @@ class ParcelFeedbackModel(
             get() = offeredFeedbackReasons.filter { scanned || it != ParcelFeedbackReason.TimePlace }
 
         override fun equals(other: Any?): Boolean =
-            other is Page && subject == other.subject && question == other.question && scan.equalsCanonically(other.scan) &&
+            other is Page && subject == other.subject && question == other.question && update.equalsCanonically(other.update) &&
                 carrier.equalsCanonically(other.carrier) && language == other.language && untroubled == other.untroubled &&
                 scanned == other.scanned && missing == other.missing
 
         override fun hashCode(): Int =
-            listOf(subject, question, scan.canonicalHashCode(), carrier.canonicalHashCode(), language, untroubled, scanned, missing).hashCode()
+            listOf(subject, question, update.canonicalHashCode(), carrier.canonicalHashCode(), language, untroubled, scanned, missing).hashCode()
 
         companion object {
             /**
@@ -402,7 +437,7 @@ class ParcelFeedbackModel(
                 if (madeUp) return null
                 val question = ParcelFeedbackQuestion(parcel, showsHistory) ?: return null
                 return Page(
-                    subject, question, parcel.feedbackScan, carrier, language,
+                    subject, question, parcel.feedbackUpdate, carrier, language,
                     untroubled = parcel.untroubled(), scanned = parcel.hasCarrierUpdate,
                     missing = if (question == ParcelFeedbackQuestion.Found) ParcelFeedbackMissingStep.of(parcel, carrier, language) else null,
                 )
@@ -508,16 +543,19 @@ class ParcelFeedbackModel(
     private var given: Words? = null
     private var visit: Visit? = null
 
+    /** The update the page last showed the question held back on, counted once. */
+    private var heldCounted: String? = null
+
     /**
      * The question standing on the page, or nil while there is none to ask. It stands on every visit, for what its
-     * reader tells only later; Pip asks it until they say the scan the page ends on is right, then it keeps quiet until
-     * the next scan.
+     * reader tells only later; Pip asks it until they answer, whatever the answer, then it waits for the parcel's next
+     * update ([Moment.Held]).
      */
     val standing: ParcelFeedbackQuestion? get() = page?.question
 
     /**
      * Takes what the page shows now. Another parcel, or a carrier found while the page was open, starts over; a new
-     * scan brings back a question kept quiet.
+     * update brings back a question held back. A page that opens on it held back counts so, once for each update.
      */
     fun show(page: Page?, through: ParcelFeedbackClient?) {
         client = through
@@ -530,19 +568,24 @@ class ParcelFeedbackModel(
             word = null
             visit = null
             reviewDue = false
+            heldCounted = null
         }
         if (before?.subject != page?.subject || before?.question != page?.question) {
             moment = start(page)
             given = null
-        } else if (moment == Moment.Quiet && before != null && page != null && !before.scan.equalsCanonically(page.scan)) {
+        } else if (moment == Moment.Held && page != null && !memory.heldBack(page.subject, update = page.update)) {
             moment = Moment.Ask
+        }
+        if (moment == Moment.Held && page != null && heldCounted?.equalsCanonically(page.update) != true) {
+            heldCounted = page.update
+            report("parcel-feedback-held", null)
         }
     }
 
-    /** Where the question starts: kept quiet about the scan its reader said was right. */
+    /** Where the question starts: held back by an answer about what the page shows. */
     private fun start(page: Page?): Moment {
-        if (page == null || page.question != ParcelFeedbackQuestion.Found || !memory.saidRight(page.subject, scan = page.scan)) return Moment.Ask
-        return Moment.Quiet
+        if (page == null || page.question != ParcelFeedbackQuestion.Found || !memory.heldBack(page.subject, update = page.update)) return Moment.Ask
+        return Moment.Held
     }
 
     // On the way back
@@ -570,14 +613,14 @@ class ParcelFeedbackModel(
         this.visit = null
         val page = page ?: return
         if (page.question != ParcelFeedbackQuestion.Found || busy || words != null || namingCarrier ||
-            !(moment == Moment.Ask || moment == Moment.Quiet || moment == Moment.Reasons) ||
+            !(moment == Moment.Ask || moment == Moment.Held || moment == Moment.Reasons) ||
             now().timeIntervalSince(left) < away ||
-            !memory.asksOnReturn(page.subject, scan = page.scan)
+            !memory.asksOnReturn(page.subject, update = page.update)
         ) {
             return
         }
-        // Asked once about a scan, answered or not.
-        memory.rememberAskedOnReturn(page.subject, scan = page.scan)
+        // Asked once about an update, answered or not.
+        memory.rememberAskedOnReturn(page.subject, update = page.update)
         word = Word.Back(site = visit.site)
     }
 
@@ -605,10 +648,21 @@ class ParcelFeedbackModel(
         }
     }
 
-    /** "Not quite", or "Report a problem" while the question keeps quiet. */
+    /** "Not quite". */
     fun notQuite() {
-        if (moment != Moment.Ask && moment != Moment.Quiet) return
+        if (moment != Moment.Ask) return
         // Something is off: no rating is asked for today.
+        review.noteBadMoment(at = now())
+        moment = Moment.Reasons
+    }
+
+    /**
+     * "Report a problem", from the page's menu or the link left in the question's place: its reader opens the question
+     * held back by an answer, by choice, at what is off.
+     */
+    fun reopen() {
+        if (moment != Moment.Held) return
+        report("parcel-feedback-reopen", null)
         review.noteBadMoment(at = now())
         moment = Moment.Reasons
     }
@@ -754,7 +808,7 @@ class ParcelFeedbackModel(
             return false
         }
         if (counted) report(action, DeliveryAnalytics.Outcome.Success)
-        memory.rememberAnswer(page.subject, scan = page.scan, right = feedback.answer == ParcelFeedbackAnswer.Right)
+        memory.rememberAnswer(page.subject, update = page.update)
         // The reader found the page right: on a parcel with nothing wrong, the moment to ask for a rating.
         if (feedback.answer == ParcelFeedbackAnswer.Right && review.isDue(at = now(), calm = page.untroubled)) reviewDue = true
         return true
@@ -774,7 +828,7 @@ class ParcelFeedbackModel(
 
     /**
      * Puts the question in the state `ParcelFeedbackPreview` names, whatever was answered before (the iPhone's
-     * `-sdt.debug.parcelFeedback`): `quiet`, `reasons`, `right`, `sent`, `noted`, `missing`, `missingNoted`,
+     * `-sdt.debug.parcelFeedback`): `held` (or `quiet`), `reasons`, `right`, `sent`, `noted`, `missing`, `missingNoted`,
      * `early`, `named`, `back`, `backSent`, `failed`, `words`, `missingWords` or `carrier`; anything else asks. Debug builds only.
      */
     fun preview(variant: String) {
@@ -782,7 +836,7 @@ class ParcelFeedbackModel(
         val given = Words(id = UUID.randomUUID(), reasons = setOf(ParcelFeedbackReason.Steps), asked = ParcelFeedbackRequestAsked.Page)
         this.given = given
         when (variant) {
-            "quiet" -> moment = Moment.Quiet
+            "held", "quiet" -> moment = Moment.Held
             "reasons" -> moment = Moment.Reasons
             "right" -> moment = Moment.Right
             "sent" -> moment = Moment.Sent

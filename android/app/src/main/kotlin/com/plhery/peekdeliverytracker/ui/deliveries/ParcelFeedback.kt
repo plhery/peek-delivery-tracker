@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -52,6 +54,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -132,9 +135,11 @@ import com.plhery.peekdeliverytracker.core.labelKey
 import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.core.text
 import com.plhery.peekdeliverytracker.core.thanksKey
+import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.KeptTyping
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.NoSuggestions
+import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.SmallPip
@@ -270,12 +275,18 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
     /** The sheet stands at its large detent: dragged there, or opened fully to write (`detent`). */
     var large: Boolean by mutableStateOf(false)
 
+    /** Its reader has just opened the question held back ([reopen]): the page brings it into view and TalkBack to it. */
+    var reopening: Boolean by mutableStateOf(false)
+
     /** A sheet is open, as the page has heard last. */
     private var covered = false
 
     private val jobs = mutableListOf<Job>()
 
     val standing: ParcelFeedbackQuestion? get() = page?.question
+
+    /** Pip's question waits for the parcel's next update after its reader's answer ([Moment.Held]). */
+    val held: Boolean get() = standing == ParcelFeedbackQuestion.Found && moment == Moment.Held
 
     /** A sheet is open, the words' or the carrier's (`feedback.words != nil || feedback.namingCarrier`). */
     val open: Boolean get() = words != null || namingCarrier
@@ -383,6 +394,13 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
 
     fun notQuite() = answer { model.notQuite() }
 
+    /** "Report a problem", from the page's menu or the link left in the question's place. */
+    fun reopen() {
+        if (model.moment != Moment.Held) return
+        reopening = true
+        answer { model.reopen() }
+    }
+
     fun addNote() = answer { model.addNote() }
 
     fun wrongOnReturn() = answer { model.wrongOnReturn() }
@@ -429,15 +447,18 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
  * whose `viewport` is where it is seen (`onScrollVisibilityChange(threshold: 0.2)`), whatever the page's zoom as it
  * opens; at once under Reduce Motion; and keeps having come through the window made again. Each change of moment
  * settles with `spring(response: 0.42, dampingFraction: 0.86)`, or eases in and out over 0.2 s under Reduce Motion;
- * and each answer taken makes Pip hop, except under Reduce Motion. Once its reader said the scan the page ends on is
- * right, Pip's keeps quiet until the next scan: only a way to report a problem stands ([ReportProblem]), with nothing
- * to come in, and Pip comes in as it is taken.
+ * and each answer taken makes Pip hop, except under Reduce Motion. Once its reader has answered, whatever the answer,
+ * Pip's waits for the parcel's next update ([Moment.Held]): a page whose ••• menu opens it again ([menu]) shows nothing
+ * in its place, and one without shows only a way to report a problem ([ReportProblem]), with nothing to come in. Opened
+ * again, at what is off, it is brought into view and TalkBack goes to it, and Pip comes in.
  */
 @Composable
 internal fun ParcelFeedbackQuestion(
     work: ParcelFeedbackWork,
     viewport: () -> LayoutCoordinates?,
     modifier: Modifier = Modifier,
+    /** The page's ••• menu offers "Report a problem" while the question is held back, so nothing stands in its place. */
+    menu: Boolean = false,
     /** The carrier's help page is opened from the next step for a parcel that hasn't come (`parcel-carrier-help`). */
     onHelp: () -> Unit = {},
     /** The carrier's page for a claim or complaint is opened from it, for a parcel shown delivered (`parcel-carrier-claim`). */
@@ -446,6 +467,8 @@ internal fun ParcelFeedbackQuestion(
     onClaimShown: () -> Unit = {},
 ) {
     val standing = work.standing ?: return
+    val held = work.held
+    if (held && menu) return
     // Counted here rather than in the bubble, which is made again for each moment: the note added beside the link
     // leaves it standing, not shown anew.
     val claim = work.page?.missing?.claim?.url?.takeIf { work.moment == Moment.Missing || work.moment == Moment.MissingNoted }
@@ -463,11 +486,28 @@ internal fun ParcelFeedbackQuestion(
         val seen = whole.intersect(Rect(Offset.Zero, scroll.size.toSize()))
         if (whole.height > 0f && seen.height >= whole.height * ARRIVAL) arrived = true
     }
+    // Opened again by choice: in view, once laid out, with TalkBack on it.
+    val inView = remember { BringIntoViewRequester() }
+    val focus = remember { AccessibilityFocus() }
+    LaunchedEffect(work.reopening) {
+        if (!work.reopening) return@LaunchedEffect
+        // Cleared only once it is in view: clearing the key first would start this again and cancel the scroll.
+        try {
+            withFrameNanos {}
+            focus.request()
+            inView.bringIntoView()
+        } finally {
+            work.reopening = false
+        }
+    }
     when (standing) {
-        ParcelFeedbackQuestion.Found -> if (work.moment == Moment.Quiet) {
+        ParcelFeedbackQuestion.Found -> if (held) {
             ReportProblem(work, modifier.fillMaxWidth())
         } else {
-            PipQuestion(work, shown, hops, onHelp, onClaim, modifier.fillMaxWidth().then(arrival))
+            PipQuestion(
+                work, shown, hops, onHelp, onClaim,
+                modifier.fillMaxWidth().then(arrival).bringIntoViewRequester(inView).accessibilityFocus(focus),
+            )
         }
         ParcelFeedbackQuestion.Unknown -> UnknownCarrierRow(work, shown, modifier.fillMaxWidth().then(arrival))
     }
@@ -575,7 +615,7 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
                     }
                 }
                 Moment.Missing, Moment.MissingNoted -> NextStep(work, moment, onHelp, onClaim)
-                Moment.Ask, Moment.Quiet, Moment.Early, Moment.Named -> Beside({ Question(localizer.text("feedback.pip.question")) }) {
+                Moment.Ask, Moment.Held, Moment.Early, Moment.Named -> Beside({ Question(localizer.text("feedback.pip.question")) }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         FeedbackPill(localizer.text("feedback.yes"), FEEDBACK_YES) { work.right() }
                         FeedbackPill(localizer.text("feedback.notQuite"), FEEDBACK_NOT_QUITE) { work.notQuite() }
@@ -587,9 +627,9 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
 }
 
 /**
- * `report`: its reader said what the page ends on is right, so no Pip and no bubble, only "feedback.report" at the
+ * `report`: its reader has answered about what the page shows, so no Pip and no bubble, only "feedback.report" at the
  * leading side in footnote, in the secondary text and underlined in it at 45 %, 48 tall to the touch, a plain button.
- * It opens Pip's reasons as "Not quite" does.
+ * It opens Pip's reasons ([ParcelFeedbackWork.reopen]).
  */
 @Composable
 private fun ReportProblem(work: ParcelFeedbackWork, modifier: Modifier) {
@@ -600,7 +640,7 @@ private fun ReportProblem(work: ParcelFeedbackWork, modifier: Modifier) {
         Box(
             Modifier
                 .testTag(FEEDBACK_REPORT)
-                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = work::notQuite)
+                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = work::reopen)
                 .heightIn(min = 48.dp)
                 .padding(end = 6.dp),
             contentAlignment = Alignment.CenterStart,
@@ -653,7 +693,7 @@ private fun UnknownCarrierRow(work: ParcelFeedbackWork, shown: Boolean, modifier
             when (moment) {
                 Moment.Early -> Said(localizer.text("feedback.unknown.early"))
                 Moment.Named -> Said(localizer.text("feedback.unknown.sent"))
-                Moment.Ask, Moment.Quiet, Moment.Reasons, Moment.Right, Moment.Sent, Moment.Noted, Moment.Missing, Moment.MissingNoted ->
+                Moment.Ask, Moment.Held, Moment.Reasons, Moment.Right, Moment.Sent, Moment.Noted, Moment.Missing, Moment.MissingNoted ->
                     Beside({ Question(localizer.text("feedback.unknown.question")) }) {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             FeedbackPill(localizer.text("feedback.yes"), FEEDBACK_YES, onControl = true) { work.elsewhere() }

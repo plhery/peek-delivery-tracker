@@ -363,7 +363,7 @@ private fun PageScroll(state: DeliveriesState, parcel: Parcel, pageId: UUID, fee
             // Below the paper, on the ground it lies on, 8 in from its sides and no wider than 608.
             if (feedback != null) {
                 ParcelFeedbackQuestion(
-                    feedback, { viewport[0] }, Modifier.widthIn(max = FEEDBACK_WIDTH).padding(horizontal = FEEDBACK_SIDE),
+                    feedback, { viewport[0] }, Modifier.widthIn(max = FEEDBACK_WIDTH).padding(horizontal = FEEDBACK_SIDE), menu = true,
                     onHelp = { state.source.action("parcel-carrier-help") },
                     onClaim = { state.source.action("parcel-carrier-claim") },
                     onClaimShown = { state.source.action("parcel-carrier-claim-shown") },
@@ -881,10 +881,13 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
     if (parcel == null || gone) return
     // The carrier's help page, as the quiet note links it: the menu leads to its support only where there is one.
     val help = LocalCarrierIdentities.current?.catalog?.helpLink(parcel, LocalLanguage.current)
-    val items = remember(parcel, help != null) {
+    // The question its reader answered waits for the parcel's next update: here it can be opened again.
+    val feedback = state.source.feedbacks.of(request.pageId)
+    val report = feedback?.held == true
+    val items = remember(parcel, help != null, report) {
         ParcelMenuItem.menu(
             parcel, onCard = false, reader = state.source.viewerLink(parcel) != null, frozen = state.source.isFrozen(parcel),
-            help = help != null,
+            help = help != null, report = report,
         )
     }
     val shortcuts = keyboardConnected()
@@ -903,6 +906,8 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
                         // Where no app opens web pages: nothing, as with the iPhone's link.
                     }
                 }
+            } else if (item == ParcelMenuItem.ReportProblem) {
+                feedback?.reopen()
             } else {
                 state.menuParcel(request.pageId)?.let { state.choseOnPage(request.pageId, item, it) }
             }

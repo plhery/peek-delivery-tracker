@@ -30,7 +30,7 @@ val ParcelFeedbackModel.Moment.thanksKey: String?
         ParcelFeedbackModel.Moment.Early -> "feedback.unknown.early"
         ParcelFeedbackModel.Moment.Named -> "feedback.unknown.sent"
         // The next step is said by its own words ([text] of the step).
-        ParcelFeedbackModel.Moment.Ask, ParcelFeedbackModel.Moment.Quiet, ParcelFeedbackModel.Moment.Reasons,
+        ParcelFeedbackModel.Moment.Ask, ParcelFeedbackModel.Moment.Held, ParcelFeedbackModel.Moment.Reasons,
         ParcelFeedbackModel.Moment.Missing -> null
     }
 

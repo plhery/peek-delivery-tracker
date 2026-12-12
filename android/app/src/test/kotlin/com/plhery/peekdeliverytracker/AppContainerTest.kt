@@ -527,7 +527,7 @@ class AppContainerTest {
 
     /** The question a page asks about `subject`, as the page shows it, in the model's state to say "Yes". */
     private fun asked(subject: ParcelFeedbackSubject) =
-        ParcelFeedbackModel.Page(subject, ParcelFeedbackQuestion.Found, scan = "1:2026-10-02T08:00:00Z", carrier = "DHL", language = AppLanguage.En)
+        ParcelFeedbackModel.Page(subject, ParcelFeedbackQuestion.Found, update = "1:2026-10-02T08:00:00Z|in_transit|", carrier = "DHL", language = AppLanguage.En)
 
     /** Runs the page's "Yes" in the app's scope, as its button does, until the model has the service's answer. */
     private fun sayRight(app: AppContainer, model: ParcelFeedbackModel) {

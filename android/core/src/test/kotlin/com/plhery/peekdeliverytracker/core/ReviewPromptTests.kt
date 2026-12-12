@@ -428,7 +428,7 @@ class ReviewPromptTests {
 
     private fun page(question: ParcelFeedbackQuestion = ParcelFeedbackQuestion.Found, untroubled: Boolean = true): ParcelFeedbackModel.Page =
         ParcelFeedbackModel.Page(
-            ParcelFeedbackSubject.Parcel(UUID.randomUUID()), question, scan = "1:2026-10-02T08:00:00Z", carrier = "DHL", language = AppLanguage.En,
+            ParcelFeedbackSubject.Parcel(UUID.randomUUID()), question, update = "1:2026-10-02T08:00:00Z|in_transit|", carrier = "DHL", language = AppLanguage.En,
             untroubled = untroubled,
         )
 

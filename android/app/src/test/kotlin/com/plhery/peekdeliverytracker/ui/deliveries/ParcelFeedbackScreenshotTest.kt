@@ -25,6 +25,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
+import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -199,29 +200,57 @@ class ParcelFeedbackScreenshotTest {
         compose.screenshot("parcel_feedback_right_light")
     }
 
-    /** The page opened again after a "Yes" about the scan it still ends on. */
-    private fun quiet() {
+    /** The page opened again after a "Yes" about what it still shows: nothing stands under the history. */
+    private fun held() {
         tap(FEEDBACK_YES)
         compose.runOnUiThread { deliveries.navigator.pop(emptyList()) }
         settle()
         compose.runOnUiThread { deliveries.navigator.open(gift.id) }
         settle()
         toTheEnd()
-        check(work().moment == ParcelFeedbackModel.Moment.Quiet)
+        check(work().moment == ParcelFeedbackModel.Moment.Held)
+    }
+
+    /** Its ••• menu open, offering "Report a problem". */
+    private fun heldMenu() {
+        held()
+        compose.onNodeWithTag(PAGE_MENU_BUTTON).performClick()
+        settle()
     }
 
     @Test
-    fun keptQuietAfterAYes() {
+    fun heldBackAfterAnAnswer() {
         show()
-        quiet()
-        compose.screenshot("parcel_feedback_quiet_light")
+        held()
+        compose.screenshot("parcel_feedback_held_light")
     }
 
     @Test
-    fun keptQuietAfterAYesInDark() {
+    fun heldBackItsMenuReportsAProblem() {
+        show()
+        heldMenu()
+        compose.screenshot("parcel_feedback_held_menu_light")
+    }
+
+    @Test
+    fun heldBackItsMenuReportsAProblemInDark() {
         show(dark = true)
-        quiet()
-        compose.screenshot("parcel_feedback_quiet_dark")
+        heldMenu()
+        compose.screenshot("parcel_feedback_held_menu_dark")
+    }
+
+    /** "Report a problem" chosen from the top of the page: the question at what is off, brought into view. */
+    @Test
+    fun reportedFromTheMenu() {
+        show()
+        held()
+        compose.onNodeWithTag(PAGE_CONTENT).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+        settle()
+        compose.onNodeWithTag(PAGE_MENU_BUTTON).performClick()
+        settle()
+        compose.onNodeWithTag(menuItemTag(ParcelMenuItem.ReportProblem)).performClick()
+        settle()
+        compose.screenshot("parcel_feedback_reopened_light")
     }
 
     @Test

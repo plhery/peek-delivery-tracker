@@ -2351,8 +2351,8 @@ internal class DeliveriesState(
                 announce("app.restoredAnnouncement", parcel)
             }
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId)
-            // The menu opens the carrier's help page itself, with the browser at hand.
-            ParcelMenuItem.ContactCarrier -> Unit
+            // The menu opens the carrier's help page itself, with the browser at hand, and the page's question.
+            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem -> Unit
         }
     }
 
@@ -2478,8 +2478,8 @@ internal class DeliveriesState(
             ParcelMenuItem.Archive -> archive(parcel)
             ParcelMenuItem.Restore -> restore(parcel)
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId = null)
-            // Only the parcel's page offers its carrier's support.
-            ParcelMenuItem.ContactCarrier -> Unit
+            // Only the parcel's page offers its carrier's support, and its question.
+            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem -> Unit
         }
     }
 

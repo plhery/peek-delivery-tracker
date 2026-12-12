@@ -147,7 +147,7 @@ class FakeParcelLinks(
     override fun feedbackModel(): ParcelFeedbackModel = ParcelFeedbackModel(
         scope = scope, memory = ParcelFeedbackMemory(feedbackDefaults) { now }, now = { now },
         report = { name, outcome ->
-            outcomes[actions.size] = outcome
+            outcome?.let { outcomes[actions.size] = it }
             actions += name
         },
         review = ReviewPrompt(feedbackDefaults, version = "1.0", timeZone = { ZoneOffset.UTC }), app = ParcelFeedbackRequestApp.Android,

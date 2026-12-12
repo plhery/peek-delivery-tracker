@@ -20,7 +20,9 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -51,6 +53,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackPreview
+import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackAnswer
@@ -159,10 +162,16 @@ class ParcelFeedbackTest {
         settle()
     }
 
-    /** The page of `parcel`, scrolled to its question. */
+    /** The page of `parcel`, scrolled to its question while one stands. */
     private fun openQuestion(parcel: Parcel = gift) {
         open(parcel)
-        node(if (exists(FEEDBACK_QUESTION)) FEEDBACK_QUESTION else FEEDBACK_ROW).performScrollTo()
+        listOf(FEEDBACK_QUESTION, FEEDBACK_ROW).firstOrNull(::exists)?.let { node(it).performScrollTo() }
+        settle()
+    }
+
+    /** The page's ••• menu, open. */
+    private fun openMenu() {
+        node(PAGE_MENU_BUTTON).performClick()
         settle()
     }
 
@@ -1314,66 +1323,80 @@ class ParcelFeedbackTest {
         assertNull(source.feedbacks.of(gift.id))
         openQuestion()
         assertNotEquals(first, work())
-        // The Yes was said about the scan the page still ends on.
-        assertEquals(ParcelFeedbackModel.Moment.Quiet, work().moment)
-        assertTrue(shows(FEEDBACK_REPORT, "Report a problem"))
+        // The Yes was said about what the page still shows: the question waits, with nothing in its place.
+        assertEquals(ParcelFeedbackModel.Moment.Held, work().moment)
+        assertFalse(exists(FEEDBACK_QUESTION))
     }
 
-    // Said right on an earlier visit.
+    // Answered on an earlier visit.
 
     @Test
-    fun afterAYesThePageOpenedAgainKeepsQuietWithOnlyAWayToReportAProblem() {
+    fun afterAnAnswerThePageOpenedAgainShowsNothingAndItsMenuOpensTheQuestionAtWhatIsOff() {
         show()
         openQuestion()
         tap(FEEDBACK_YES)
         settle()
         assertTrue("The thanks stay on this visit", shows(FEEDBACK_BUBBLE, "Good to know, thanks!"))
         assertFalse(exists(FEEDBACK_REPORT))
+        assertEquals(emptyList<DeliveryAnalytics.Outcome?>(), counted("parcel-feedback-held"))
+        openMenu()
+        assertFalse("Not while its thanks stand", exists(menuItemTag(ParcelMenuItem.ReportProblem)))
+        back()
         back()
         openQuestion()
-        assertEquals(ParcelFeedbackModel.Moment.Quiet, work().moment)
-        assertFalse(exists(FEEDBACK_PIP))
-        assertFalse(exists(FEEDBACK_BUBBLE))
-        assertFalse(exists(FEEDBACK_YES))
-        assertFalse(exists(FEEDBACK_NOT_QUITE))
-        assertTrue(shows(FEEDBACK_REPORT, "Report a problem"))
-        // A button at the question's leading side, 48 tall to the touch.
-        assertEquals(Role.Button, node(FEEDBACK_REPORT).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Role))
-        val report = node(FEEDBACK_REPORT).getUnclippedBoundsInRoot()
-        val question = node(FEEDBACK_QUESTION).getUnclippedBoundsInRoot()
-        assertEquals(48f, (report.bottom - report.top).value, 0.5f)
-        assertEquals(question.left.value, report.left.value, 0.5f)
-        assertTrue("$report is narrower than the question $question", report.right < question.right)
 
-        // It offers Pip's reasons, as Not quite does, and sends nothing yet.
-        tap(FEEDBACK_REPORT)
+        // Nothing stands under the history: no Pip, no bubble, no link.
+        assertEquals(ParcelFeedbackModel.Moment.Held, work().moment)
+        assertFalse(exists(FEEDBACK_QUESTION))
+        assertFalse(exists(FEEDBACK_PIP))
+        assertFalse(exists(FEEDBACK_REPORT))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-held"))
+
+        // The menu opens it again from the page's top: after the carrier's support, before Archive.
+        node(PAGE_CONTENT).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
         settle()
+        openMenu()
+        val report = node(menuItemTag(ParcelMenuItem.ReportProblem))
+        report.assertContentDescriptionContains("Report a problem")
+        val top = report.getUnclippedBoundsInRoot().top
+        assertTrue(node(menuItemTag(ParcelMenuItem.ContactCarrier)).getUnclippedBoundsInRoot().top < top)
+        assertTrue(top < node(menuItemTag(ParcelMenuItem.Archive)).getUnclippedBoundsInRoot().top)
+        report.performClick()
+        settle()
+
+        // At what is off, brought into view, and nothing sent yet.
+        assertFalse(exists(PAGE_MENU))
         assertEquals(ParcelFeedbackModel.Moment.Reasons, work().moment)
+        node(FEEDBACK_BUBBLE).assertIsDisplayed()
         assertTrue(exists(FEEDBACK_PIP))
         assertTrue(shows(FEEDBACK_BUBBLE, "What’s off?"))
-        assertFalse(exists(FEEDBACK_REPORT))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-reopen"))
         assertEquals(1, source.feedbackRequests.size)
+        openMenu()
+        assertFalse("Open, it is no longer offered", exists(menuItemTag(ParcelMenuItem.ReportProblem)))
+        back()
         tap(FEEDBACK_REASON + ParcelFeedbackReason.Status.name)
         settle()
         assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
         assertEquals(ParcelFeedbackAnswer.Wrong, source.feedbackRequests.last().second.answer)
 
-        // Something was off: the next visit asks again.
+        // Any answer holds it back: the next visit shows nothing again.
         back()
         openQuestion()
-        assertEquals(ParcelFeedbackModel.Moment.Ask, work().moment)
-        assertTrue(shows(FEEDBACK_BUBBLE, "Did I get this one right?"))
+        assertEquals(ParcelFeedbackModel.Moment.Held, work().moment)
+        assertFalse(exists(FEEDBACK_QUESTION))
     }
 
     @Test
-    fun aNewScanWhileThePageKeepsQuietBringsPipsQuestionBack() {
+    fun aNewScanWhileTheQuestionIsHeldBackBringsPipsQuestionBack() {
         show()
         openQuestion()
         tap(FEEDBACK_YES)
         settle()
         back()
         openQuestion()
-        assertTrue(exists(FEEDBACK_REPORT))
+        assertEquals(ParcelFeedbackModel.Moment.Held, work().moment)
+        assertFalse(exists(FEEDBACK_QUESTION))
 
         val newest = gift.trackingEvents.maxOf { it.occurredAt }
         val scanned = TrackingEvent(

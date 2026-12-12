@@ -1535,7 +1535,10 @@ enum class ParcelMenuItem {
     Share, CopyTrackingNumber, ChangeCarrier, Archive, Restore, Delete,
 
     /** The help page of the parcel's carrier, as its quiet note links it; its title names the carrier. */
-    ContactCarrier;
+    ContactCarrier,
+
+    /** "Report a problem": the question under the page's history, held back by its reader's answer, opened again. */
+    ReportProblem;
 
     val titleKey: String
         get() = when (this) {
@@ -1550,6 +1553,7 @@ enum class ParcelMenuItem {
             Restore -> "detail.restore"
             Delete -> "detail.delete"
             ContactCarrier -> "detail.contactCarrier"
+            ReportProblem -> "feedback.report"
         }
 
     /** The values its title fills in: the name of the `carrier` whose support it leads to. */
@@ -1569,6 +1573,7 @@ enum class ParcelMenuItem {
             Restore -> "arrow.uturn.backward"
             Delete -> "trash"
             ContactCarrier -> "envelope"
+            ReportProblem -> "exclamationmark.circle"
         }
 
     companion object {
@@ -1579,7 +1584,8 @@ enum class ParcelMenuItem {
          * through its link: its page shares the link as it is, its carrier is not the reader's to change, and a
          * number the link hides cannot be copied. A `frozen` copy, which the service forgot, has no link left to
          * share and no carrier to change: only what this phone keeps of it changes. The page's menu also leads to
-         * the support of a carrier with a help page (`help`). The parcel's own note follows its name, on every parcel
+         * the support of a carrier with a help page (`help`), and opens again the question its reader answered while
+         * it waits for the parcel's next update (`report`). The parcel's own note follows its name, on every parcel
          * but one read through someone else's link that the service still keeps.
          */
         fun menu(
@@ -1588,6 +1594,7 @@ enum class ParcelMenuItem {
             reader: Boolean = false,
             frozen: Boolean = false,
             help: Boolean = false,
+            report: Boolean = false,
         ): List<List<ParcelMenuItem>> {
             val named = listOf(Rename) + (if (reader && !frozen) emptyList() else listOf(if (parcel.hasNote) EditNote else AddNote))
             val changes = if (reader || frozen) {
@@ -1596,7 +1603,11 @@ enum class ParcelMenuItem {
                 named + (if (onCard) listOf(Share) else emptyList()) + listOf(CopyTrackingNumber, ChangeCarrier)
             }
             return (if (onCard) listOf(listOf(Open)) else emptyList()) +
-                listOf(changes + (if (help) listOf(ContactCarrier) else emptyList()), listOf(if (parcel.isArchived) Restore else Archive), listOf(Delete))
+                listOf(
+                    changes + (if (help) listOf(ContactCarrier) else emptyList()) + (if (report) listOf(ReportProblem) else emptyList()),
+                    listOf(if (parcel.isArchived) Restore else Archive),
+                    listOf(Delete),
+                )
         }
     }
 }

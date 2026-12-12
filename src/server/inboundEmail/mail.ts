@@ -23,13 +23,13 @@ export interface InboundMail {
   /** The subject, the body as text, and the links of its HTML, one per line. */
   text: string;
   /**
-   * Its links to a carrier's site or a shop's tracking platform (`shopTrackingLink`: parcelLab's delivery-status.com),
-   * as `text` holds them: all that is read of an email whose subject names no shipping word.
+   * Its carrier links, shop tracking-page links and locally resolvable short links, as `text` holds them.
+   * These are all that is read of an email whose subject names no shipping word.
    */
   trackingLinks: string[];
   /**
    * Its mailing tool's click redirects whose words read like tracking ("Track your parcel"), when it has no link
-   * to a carrier's site or a shop's tracking platform of its own: Peek follows them to that link (`shopTrackingLink`).
+   * to a carrier's site or a shop's tracking platform of its own. Locally resolvable short links can coexist with them.
    */
   redirectLinks: ShopTrackingLink[];
   /** Gmail asking to confirm that it may forward to the address, with its code and link when they are there. */
@@ -374,16 +374,22 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   const links = [...words.keys()];
   const read: string[] = [];
   let room = LINKS_SHARE;
-  // A link to a carrier's site names the parcel's number, as a link to the shop's tracking page names its parcels
-  // (shopTrackingLink): those are read first, before the shop's other links.
-  const carriers = new Set(links.filter((link) => carrierLink(link) || shopTrackingLink(link)));
-  // A mailing tool's redirect, followed only for want of a link of the shop's or the carrier's own: following one counts
-  // as the reader's click.
-  const redirects = carriers.size ? [] : links
+  // Read known tracking links first. A redirect recognized without tracking words can resolve locally and leaves
+  // a separate mailing-tool link eligible for following.
+  const tracking = new Set<string>();
+  let hasDirectTrackingLink = false;
+  for (const link of links) {
+    const carrier = carrierLink(link);
+    const shop = carrier ? undefined : shopTrackingLink(link);
+    if (carrier || shop) tracking.add(link);
+    if (carrier || (shop && shop.platform !== 'redirect')) hasDirectTrackingLink = true;
+  }
+  const redirects = hasDirectTrackingLink ? [] : links
+    .filter((link) => !tracking.has(link))
     .map((link) => shopTrackingLink(link, words.get(link) ?? ''))
     .filter((link): link is ShopTrackingLink => link?.platform === 'redirect')
     .slice(0, MOST_SHOP_LINKS);
-  for (const link of [...carriers, ...links.filter((link) => !carriers.has(link))]) {
+  for (const link of [...tracking, ...links.filter((link) => !tracking.has(link))]) {
     if (link.length >= room) continue;
     read.push(link);
     room -= link.length + 1;
@@ -400,7 +406,7 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     origin: sender.address,
     subject,
     text,
-    trackingLinks: read.filter((link) => carriers.has(link)),
+    trackingLinks: read.filter((link) => tracking.has(link)),
     redirectLinks: redirects,
     confirmation: gmailConfirmation(email, body, links),
     byReader,

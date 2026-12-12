@@ -2144,7 +2144,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// ten digits and YO one with its Q typed as O; JD000030 and
     /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a zero after OMG
     /// before thirteen digits is the letter O of an OMGO waybill; a letter O among a
-    /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS, its A or its S gets it back;
+    /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS, its A or its S, or with ATMS
+    /// for AMTS, gets it back;
     /// a letter O among a TopYou TYZR waybill's ten digits is a zero, and a letter O before eight digits its two
     /// leading zeros;
     /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE
@@ -2226,6 +2227,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if matches(compact, pattern: "^AMT[0-9O]{9}FS$") {
             return "AMTS" + compact.dropFirst(3).prefix(9).replacingOccurrences(of: "O", with: "0") + "FS"
+        }
+        if matches(compact, pattern: "^ATMS[0-9O]{9}FS$") {
+            return "AMTS" + compact.dropFirst(4).prefix(9).replacingOccurrences(of: "O", with: "0") + "FS"
         }
         if matches(compact, pattern: "^TYZR[A-Z][0-9O]{10}YQ$") {
             let digits = compact.dropFirst(5).prefix(10)

@@ -48333,7 +48333,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hey-couriers"
     },
     "trackingUrlTemplate": "https://heycouriers.com.au/tracking.html?trackingNumber={trackingNumber}",
     "linkRules": [
@@ -49175,7 +49175,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "daiichi"
     },
     "linkRules": [],
     "detectionRules": [],

@@ -32965,6 +32965,22 @@
     ]
   },
   {
+    "input": "2025080400001",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "correos-chile",
+      "delhivery",
+      "yunda",
+      "korea-post",
+      "direct-freight-express",
+      "econt",
+      "fan-courier",
+      "ozon-logistics",
+      "paquetexpress"
+    ]
+  },
+  {
     "input": "2026-170-06012956",
     "carrier": "unknown",
     "confidence": "low",
@@ -52338,6 +52354,32 @@
   },
   {
     "input": "40142505491",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "blue-dart",
+      "japan-post",
+      "aramex",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "40151856673",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -93055,6 +93097,12 @@
     "candidates": []
   },
   {
+    "input": "ARP1000052447",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "AS0000437666",
     "carrier": "unknown",
     "confidence": "low",
@@ -108349,6 +108397,12 @@
     "asked": [
       "huiyu"
     ]
+  },
+  {
+    "input": "HYC34GY3434J",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "HYSLFTAO10260472",

@@ -2186,6 +2186,22 @@ describe('TrackingSyncService', () => {
       expect(after.expected_delivery).toBeNull();
     });
 
+    it('stays when the carrier the router swaps to repeats the filed carrier\'s scans, and goes when it lists another shipment\'s', async () => {
+      // A UPS-shaped number filed under DHL, which stops answering for it; UPS holds the number.
+      const swapped = async (ups: CarrierResult) => {
+        const check = parcel({ tracking_number: '1Z999AA10123456784' });
+        await check('2026-10-26T20:00:00Z', answer('in_transit', dated));
+        return check('2026-10-27T07:00:00Z', (id) => id === 'dhl' ? new Error('wrong carrier') : ups);
+      };
+      // UPS lists DHL's own scans at their instants, and one of its own: the same parcel.
+      const same = await swapped(answer('in_transit', {}, hub));
+      expect(same).toMatchObject({ carrier: 'ups', expected_delivery: '2026-10-29', carrier_data: { expected_delivery_from: '2026-10-28' } });
+      // Scans DHL never gave: another shipment, whose answer says nothing of DHL's day.
+      const other = await swapped({ status: 'in_transit', current_stage: 'in_transit', last_status_text: hub.description,
+        last_update: hub.time, events: [hub, { time: '2026-10-26T12:00:00Z', description: 'Picked up', stage: 'accepted' }] });
+      expect(other).toMatchObject({ carrier: 'ups', expected_delivery: null });
+    });
+
     it('keeps an estimate issued after a backfilled exception', async () => {
       const check = parcel();
       await check('2026-10-26T20:00:00Z', answer('in_transit', dated));

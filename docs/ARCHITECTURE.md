@@ -1337,10 +1337,12 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   zone its answer or the catalog gives, else its newest scan's offset, or after an earlier leg answered the offset or
   place of its own newest scan). It goes once the parcel is delivered,
   held or waiting to be collected, once a new scan tells of a failed attempt or a hold, and
-  when the router changes the carrier. A held parcel keeps a day its carrier named after every
+  when the router changes the carrier, unless the new carrier's answer repeats one of the old
+  carrier's scans at its time and stage. A held parcel keeps a day its carrier named after every
   scan of a failed attempt or hold it has. A handover keeps it (`src/server/trackingSync.ts`).
   A day that passed and goes this way is kept apart (`last_expected_delivery`) until the
-  carrier names a day again, the parcel arrives or goes back, or the router changes the carrier.
+  carrier names a day again, the parcel arrives or goes back, or the router changes the carrier
+  the same way.
 - A parcel's page says when the parcel was expected once that day has passed, muted ("Was
   expected Tue 17 Nov"), for up to seven days, while it is not delivered, returned, archived
   or waiting at a pickup point. The server keeps the rule and serves the day

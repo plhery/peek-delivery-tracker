@@ -128165,12 +128165,9 @@
   },
   {
     "input": "TGE9999999999999SH",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "suhu",
+    "confidence": "high",
     "candidates": [
-      "suhu"
-    ],
-    "asked": [
       "suhu"
     ]
   },

@@ -52851,7 +52851,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^TGE\\d{13}SH$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://www.suhusupplychain.com/"

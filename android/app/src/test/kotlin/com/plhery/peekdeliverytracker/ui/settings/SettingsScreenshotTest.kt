@@ -307,6 +307,47 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_assistants_connected_dark")
     }
 
+    /** An account the server opens Import from shops to: its row in the deliveries' group, marked Beta. */
+    @Test
+    fun anAccountThatMayImportFromShops() {
+        show { shopImportClient.offer = ShopImportFixtures.offer() }
+        compose.screenshot("settings_shop_import_row_light")
+    }
+
+    /**
+     * The shops page: when Peek reads the orders, Amazon to connect, the shops to come with one wished for; then
+     * Amazon's page before the sign-in, the background reading ticked.
+     */
+    @Test
+    fun importFromShops() {
+        show { shopImportClient.offer = ShopImportFixtures.offer() }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("temu"))
+        compose.screenshot("settings_shop_import_light")
+        tap(shopImportShopTag("amazon"))
+        compose.screenshot("settings_shop_import_amazon_light")
+        tap(SHOP_IMPORT_BACKGROUND)
+        compose.screenshot("settings_shop_import_amazon_ticked_light")
+    }
+
+    /** The same in dark, with two of Amazon's sites open, the reader's country's in the menu. */
+    @Test
+    fun importFromShopsInDark() {
+        show(dark = true) { shopImportClient.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = listOf("amazon.fr", "amazon.de"))) }
+        tap(SETTINGS_SHOP_IMPORT)
+        compose.screenshot("settings_shop_import_dark")
+        tap(shopImportShopTag("amazon"))
+        compose.screenshot("settings_shop_import_amazon_dark")
+    }
+
+    /** Amazon paused on its one open site while Peek fixes how it reads it: no Connect. */
+    @Test
+    fun importFromShopsPaused() {
+        show { shopImportClient.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = emptyList(), paused = listOf("amazon.fr"))) }
+        tap(SETTINGS_SHOP_IMPORT)
+        compose.screenshot("settings_shop_import_paused_light")
+    }
+
     /** At the largest text the rows stack their values under their titles and the appearances lose their miniatures. */
     @Test
     fun anAccountAtTheLargestText() {

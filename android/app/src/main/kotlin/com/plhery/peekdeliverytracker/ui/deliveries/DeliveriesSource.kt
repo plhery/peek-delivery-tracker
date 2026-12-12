@@ -17,6 +17,8 @@ import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.ShopImportStore
+import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.AuthenticationState
@@ -524,6 +526,15 @@ interface DeliveriesSource {
      */
     val assistants: AssistantsStore
 
+    /**
+     * Settings' Import from shops: whether the server opens it to the account signed in, and the rules it reads each
+     * shop with, kept for the process.
+     */
+    val shopImport: ShopImportStore
+
+    /** The shops Peek can't read yet that the reader said they'd use ("I'd use this"), on this device. */
+    val shopImportWishes: ShopImportWishes
+
     /** The list's waits for shops that haven't shipped yet (the web's `useShopWaits`), kept for the process. */
     val shopWaits: ShopWaitsStore
 
@@ -814,6 +825,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val addByEmail: AddByEmailStore get() = container.addByEmail
 
     override val assistants: AssistantsStore get() = container.assistants
+
+    override val shopImport: ShopImportStore get() = container.shopImport
+
+    override val shopImportWishes: ShopImportWishes get() = container.shopImportWishes
 
     override val shopWaits: ShopWaitsStore get() = container.shopWaits
 

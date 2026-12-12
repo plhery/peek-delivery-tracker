@@ -21,7 +21,10 @@ import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.ShopImportStore
+import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.assistantsClient
+import com.plhery.peekdeliverytracker.core.shopImportClient
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.parcelOrdersClient
@@ -419,6 +422,12 @@ class AppContainer(
 
     /** Settings' Assistants: Peek's address for assistants and the ones connected, where assistants may connect to the account. */
     val assistants = AssistantsStore(api.assistantsClient())
+
+    /** Settings' Import from shops: whether the server opens it to the account, and the rules it reads each shop with. */
+    val shopImport = ShopImportStore(api.shopImportClient())
+
+    /** The shops Peek can't read yet that the reader said they'd use, on this device. */
+    val shopImportWishes = ShopImportWishes(defaults)
 
     /** The list's waits for shops that haven't shipped yet: the demo's one, or the account's. */
     val shopWaits = ShopWaitsStore(api.shopWaitsClient())

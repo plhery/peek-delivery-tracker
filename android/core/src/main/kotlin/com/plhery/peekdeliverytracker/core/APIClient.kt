@@ -193,6 +193,9 @@ const val CLIENT_INPUTS = "phoneDigits"
 /** How long a note's file may take to go up, in seconds. */
 private const val UPLOAD_TIMEOUT = 120.0
 
+/** The request header that sends back an answer's ETag, so that an unchanged answer comes back as a bodiless 304. */
+private const val IF_NONE_MATCH = "If-None-Match"
+
 /** The server refused a note's file, with its status and the code that says why. */
 private class FileRefused(val status: Int, val code: ErrorResponseCode?) : Exception("The file was refused ($status)")
 
@@ -844,6 +847,20 @@ class DeliveryApiClient(
         rawRequest("$ASSISTANTS/${id.toString().lowercase()}", "DELETE", missing = 404)
     }
 
+    /**
+     * Import from shops' rules for the account ([ShopImportResponseReader]), in the format this version reads; [tag], the
+     * last answer's ETag, makes an unchanged answer a 304. The server answers 404 to an account it isn't open to.
+     */
+    suspend fun readShopImport(tag: String?): ShopImportAnswer {
+        val headers = if (tag == null) emptyMap() else mapOf(IF_NONE_MATCH to tag)
+        val response = rawRequest("$SHOP_IMPORT?schema=$SHOP_RULES_SCHEMA", missing = 404, headers = headers)
+        return when (response.statusCode) {
+            404 -> ShopImportAnswer.Closed
+            304 -> ShopImportAnswer.Unchanged
+            else -> ShopImportAnswer.Rules(decodeAnswer(ShopImportResponseReader, response.body), response.header("ETag"))
+        }
+    }
+
     /** The account's waits for shops that haven't shipped yet ([ShopWaitsResponseReader]). */
     suspend fun shopWaits(): List<ShopWait> = request(SHOP_WAITS, ShopWaitsResponseReader).shopWaits
 
@@ -927,7 +944,9 @@ class DeliveryApiClient(
             session.forceSignOut()
             throw DeliveryApiError.AuthenticationExpired()
         }
-        if (result.statusCode !in 200 until 300 && result.statusCode != missing) {
+        // A 304 answers a request that sent its last answer's tag: what it asked for hasn't changed.
+        val unchanged = result.statusCode == 304 && headers.containsKey(IF_NONE_MATCH)
+        if (result.statusCode !in 200 until 300 && result.statusCode != missing && !unchanged) {
             Maintenance.serverDown(result)?.let { throw it }
             // The plain JSONDecoder, as on the iPhone: the keys exactly as the contract names them.
             val error = try {

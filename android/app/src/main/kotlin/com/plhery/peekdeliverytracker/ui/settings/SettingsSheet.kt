@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.NotificationPreset
+import com.plhery.peekdeliverytracker.core.offeredSites
 import com.plhery.peekdeliverytracker.platform.CacheExportFiles
 import com.plhery.peekdeliverytracker.platform.PlayListing
 import com.plhery.peekdeliverytracker.platform.SitePage
@@ -154,6 +155,7 @@ internal fun AccountSheetHost(state: AccountHost) {
     val assistantsWorking by state.source.assistants.workingFlow.collectAsState()
     val nav = SettingsNav(
         pushed = rememberForLaunch<String?>(launch, null),
+        shop = rememberForLaunch<String?>(launch, null),
         alert = rememberForLaunch<String?>(launch, null),
         confirmation = rememberTextFieldStateForLaunch(launch),
         server = rememberForLaunch(launch, false),
@@ -167,7 +169,9 @@ internal fun AccountSheetHost(state: AccountHost) {
     val updates = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
     val inbox = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
     val assistants = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
-    val scrolls = remember(root, data, updates, inbox, assistants) { SettingsScrolls(root, data, updates, inbox, assistants) }
+    val shops = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
+    val shop = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
+    val scrolls = remember(root, data, updates, inbox, assistants, shops, shop) { SettingsScrolls(root, data, updates, inbox, assistants, shops, shop) }
     val chooser = LocalServerChooser.current
     val switching = chooser?.switching == true
     Sheet(
@@ -177,6 +181,7 @@ internal fun AccountSheetHost(state: AccountHost) {
         detents = listOf(SheetDetent.Large),
         onClosed = {
             nav.pushed.value = null
+            nav.shop.value = null
             nav.server.value = false
             nav.alert.value = null
             nav.confirmation.clearText()
@@ -203,11 +208,13 @@ internal fun AccountSheetHost(state: AccountHost) {
 }
 
 /**
- * What AccountView keeps through a window made again: the page pushed, the alert open and the address typed in it, and
- * whether Server's sheet stands over it; and where TalkBack goes back to as Server's sheet closes.
+ * What AccountView keeps through a window made again: the page pushed, the shop whose page stands over Import from
+ * shops, the alert open and the address typed in it, and whether Server's sheet stands over it; and where TalkBack goes
+ * back to as Server's sheet closes.
  */
 internal class SettingsNav(
     val pushed: MutableState<String?>,
+    val shop: MutableState<String?>,
     val alert: MutableState<String?>,
     val confirmation: TextFieldState,
     val server: MutableState<Boolean>,
@@ -220,16 +227,19 @@ private class SettingsScrolls(
     val updates: ScrollState,
     val inbox: ScrollState,
     val assistants: ScrollState,
+    val shops: ScrollState,
+    val shop: ScrollState,
 )
 
 /**
- * AccountView's `NavigationStack`: Settings, and the data page, Delivery updates, Add parcels by email or Assistants pushed over it,
+ * AccountView's `NavigationStack`: Settings, and the data page, Delivery updates, Add parcels by email, Assistants or
+ * Import from shops pushed over it,
  * coming in from the trailing side as Settings goes a third of the way out to the leading one, and back the same way
  * from the bar's ‹, the system's back (whose gesture it follows) or a drag from the leading edge; under Reduce Motion
  * one fades into the other. What it asked going well closes the sheet (`finish()`), and the export, once written, goes
  * to the share sheet. For an account, it reads whether the server offers it a forwarding address as it opens, and again
  * as the reader comes back to the app (`.onChange(of: scenePhase)`), and whether assistants may connect to it alongside
- * as it opens; a page goes back where its offer went.
+ * as it opens, as it reads which shops it may import from; a page goes back where its offer went.
  */
 @Composable
 private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsScrolls) {
@@ -249,11 +259,16 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val inboxOffered = account != null && offered?.account == account
     val assistantsOffer by source.assistants.offerFlow.collectAsState()
     val assistantsOffered = account != null && assistantsOffer?.account == account
-    // Read first, then the return's read again, which the read just begun makes wait. The assistants are read
-    // alongside, as Settings opens only.
+    val shopImportOffer by source.shopImport.offerFlow.collectAsState()
+    val shopImportOffered = account != null && shopImportOffer?.takeIf { it.account == account }?.value?.shops.orEmpty().any { it.offeredSites.isNotEmpty() }
+    // A shop's page stands over Import from shops, which takes the back while it is there.
+    val shopPushed = nav.shop.value != null
+    // Read first, then the return's read again, which the read just begun makes wait. The assistants and the shops are
+    // read alongside, as Settings opens only.
     LaunchedEffect(account) {
         if (account == null) return@LaunchedEffect
         launch { source.assistants.read(account) }
+        launch { source.shopImport.read(account) }
         source.addByEmail.read(account)
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { account?.let { scope.launch { source.addByEmail.readAgain(it) } } }
@@ -285,19 +300,31 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val rowFocus = remember { AccessibilityFocus() }
     val inboxFocus = remember { AccessibilityFocus() }
     val assistantsFocus = remember { AccessibilityFocus() }
+    val shopImportFocus = remember { AccessibilityFocus() }
     val pop = {
         val from = nav.pushed.value
         nav.pushed.value = null
+        nav.shop.value = null
         when (from) {
             PAGE_INBOX -> inboxFocus.request()
             PAGE_ASSISTANTS -> assistantsFocus.request()
+            PAGE_SHOP_IMPORT -> {
+                shopImportFocus.request()
+                source.view("account")
+            }
             else -> rowFocus.request()
         }
     }
     // The offer gone, for this account or another, its page goes too.
     LaunchedEffect(pushed, inboxOffered) { if (pushed == PAGE_INBOX && !inboxOffered) nav.pushed.value = null }
     LaunchedEffect(pushed, assistantsOffered) { if (pushed == PAGE_ASSISTANTS && !assistantsOffered) nav.pushed.value = null }
-    PredictiveBackHandler(enabled = pushed != null && !busy) { progress ->
+    LaunchedEffect(pushed, shopImportOffered) {
+        if (pushed == PAGE_SHOP_IMPORT && !shopImportOffered) {
+            nav.pushed.value = null
+            nav.shop.value = null
+        }
+    }
+    PredictiveBackHandler(enabled = pushed != null && !busy && !shopPushed) { progress ->
         try {
             progress.collect { if (!reduceMotion) push.snapTo(1f - it.progress) }
             pop()
@@ -317,7 +344,11 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
                     }
                     .then(if (covered) Modifier.clearAndSetSemantics {} else Modifier),
             ) {
-                SettingsRootPage(state, scrolls.root, working, rowFocus, inboxFocus, inboxOffered, assistantsFocus, assistantsOffered) {
+                SettingsRootPage(
+                    state, scrolls.root, working, rowFocus, inboxFocus, inboxOffered, assistantsFocus, assistantsOffered,
+                    shopImportFocus, shopImportOffered,
+                ) {
+                    if (it == PAGE_SHOP_IMPORT) source.view("shop-import")
                     nav.pushed.value = it
                 }
             }
@@ -326,12 +357,13 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
                 Box(
                     Modifier
                         .graphicsLayer { if (reduceMotion) alpha = push.value else translationX = (1f - push.value) * size.width }
-                        .edgeSwipeBack(enabled = !busy, push = push, onBack = pop),
+                        .edgeSwipeBack(enabled = !busy && !shopPushed, push = push, onBack = pop),
                 ) {
                     when (page) {
                         PAGE_DATA -> AccountDataPage(state, nav, scrolls.data, working, nav.serverFocus, onBack = pop)
                         PAGE_INBOX -> if (account != null) AddByEmailPage(state, account, scrolls.inbox, onBack = pop)
                         PAGE_ASSISTANTS -> if (account != null) AssistantsPage(state, account, scrolls.assistants, onBack = pop)
+                        PAGE_SHOP_IMPORT -> if (account != null) ShopImportPages(state, account, nav, scrolls.shops, scrolls.shop, onBack = pop)
                         else -> DeliveryUpdatesPage(state, scrolls.updates, onBack = pop)
                     }
                 }
@@ -354,7 +386,7 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
  * UIKit's interactive pop: a drag from the page's leading 20 takes it back toward the trailing side with the finger,
  * and it goes ([onBack]) where the release leaves it past half way or flicks it on, else it comes back.
  */
-private fun Modifier.edgeSwipeBack(enabled: Boolean, push: Animatable<Float, *>, onBack: () -> Unit): Modifier =
+internal fun Modifier.edgeSwipeBack(enabled: Boolean, push: Animatable<Float, *>, onBack: () -> Unit): Modifier =
     if (!enabled) this else pointerInput(push) {
         val edge = EDGE_WIDTH.toPx()
         kotlinx.coroutines.coroutineScope {
@@ -396,8 +428,9 @@ private fun Modifier.edgeSwipeBack(enabled: Boolean, push: Animatable<Float, *>,
  * AccountView's `page`: "settings.title" as a large title under the bar, which goes under it as the page scrolls and
  * comes back as the bar's inline title, Close at the bar's leading end, off while the data page waits; then the
  * profile (the account, or the way to one), the deliveries' updates (without an account, only on a phone with pushes),
- * Add parcels by email where the server offers it the account ([inboxOffered]) and Assistants where assistants may
- * connect to it ([assistantsOffered]), a group shown only with one of them, the
+ * Add parcels by email where the server offers it the account ([inboxOffered]), Assistants where assistants may
+ * connect to it ([assistantsOffered]) and Import from shops where the server offers it a shop to read
+ * ([shopImportOffered]), counted once as it shows, a group shown only with one of them, the
  * appearance, the language, the time format, the distance and weight units and the new-update dot, and
  * the data's row over the site's, 24 apart and 24 in, 520 wide at most, on the app's ground. It loads the
  * notifications' state as it opens (`.task`).
@@ -412,6 +445,8 @@ private fun SettingsRootPage(
     inboxOffered: Boolean,
     assistantsFocus: AccessibilityFocus,
     assistantsOffered: Boolean,
+    shopImportFocus: AccessibilityFocus,
+    shopImportOffered: Boolean,
     onPush: (String) -> Unit,
 ) {
     val source = state.source
@@ -475,7 +510,7 @@ private fun SettingsRootPage(
                     // needs pushes and a service to send them to the parcels followed here. Android has no Live
                     // Activities, the iPhone's row after them. The group shows only with a row in it.
                     val updates = (source.pushAvailable && (!guest || source.tracksWithoutAccount)) || (!guest && deliveryEmail != null)
-                    if (updates || inboxOffered || assistantsOffered) {
+                    if (updates || inboxOffered || assistantsOffered || shopImportOffered) {
                         SettingsGroup(localized("native.deliveries")) {
                             if (updates) {
                                 SettingsButtonRow(
@@ -500,6 +535,17 @@ private fun SettingsRootPage(
                                     SettingsButtonRow(
                                         localized("assistants.row"), SETTINGS_ASSISTANTS, { onPush(PAGE_ASSISTANTS) },
                                         symbol = "globe", chevron = true,
+                                    )
+                                }
+                            }
+                            // Only for an account the server lets import from a shop, which it may still call Beta.
+                            if (shopImportOffered) {
+                                LaunchedEffect(Unit) { source.action("shop-import-row-shown") }
+                                if (updates || inboxOffered || assistantsOffered) SettingsDivider()
+                                Box(Modifier.accessibilityFocus(shopImportFocus)) {
+                                    SettingsButtonRow(
+                                        localized("shopImport.title"), SETTINGS_SHOP_IMPORT, { onPush(PAGE_SHOP_IMPORT) },
+                                        symbol = "storefront", badge = localized("inbox.experimental"), chevron = true,
                                     )
                                 }
                             }
@@ -939,14 +985,15 @@ internal const val PAGE_DATA = "data"
 internal const val PAGE_UPDATES = "deliveryUpdates"
 internal const val PAGE_INBOX = "addByEmail"
 internal const val PAGE_ASSISTANTS = "assistants"
+internal const val PAGE_SHOP_IMPORT = "shopImport"
 private const val ALERT_FORGET = "forget"
 private const val ALERT_RESET = "reset"
 private const val ALERT_DELETE = "delete"
 
-private const val PUSH_DURATION = 0.5
-private const val FADE_DURATION = 0.35
+internal const val PUSH_DURATION = 0.5
+internal const val FADE_DURATION = 0.35
 /** How far Settings goes out as a page comes in, of its width, as UIKit's push moves the page under. */
-private const val PUSH_PARALLAX = 0.3f
+internal const val PUSH_PARALLAX = 0.3f
 /**
  * A NavigationStack's bar in a sheet stands a point lower than a sheet's own bar row (`SheetInsets.barTop`), and what
  * scrolls under it starts 10 under the bar, as UIKit's navigation bar insets its scroll view.
@@ -979,6 +1026,7 @@ internal const val SETTINGS_WORKING = "$SETTINGS_SHEET.working"
 internal const val SETTINGS_DELIVERY_UPDATES = "$SETTINGS_SHEET.deliveryUpdates"
 internal const val SETTINGS_ADD_BY_EMAIL = "$SETTINGS_SHEET.addByEmail"
 internal const val SETTINGS_ASSISTANTS = "$SETTINGS_SHEET.assistants"
+internal const val SETTINGS_SHOP_IMPORT = "$SETTINGS_SHEET.shopImport"
 internal const val SETTINGS_MARK_NEW_UPDATES = "$SETTINGS_SHEET.markNewUpdates"
 internal const val SETTINGS_PEEK_AI = "$SETTINGS_SHEET.peekAi"
 internal const val SETTINGS_ACCOUNT_DATA = "$SETTINGS_SHEET.accountData"

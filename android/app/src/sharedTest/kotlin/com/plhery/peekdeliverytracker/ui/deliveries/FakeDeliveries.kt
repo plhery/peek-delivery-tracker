@@ -23,6 +23,8 @@ import com.plhery.peekdeliverytracker.core.FriendInvitationStore
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.ShopImportStore
+import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
@@ -69,6 +71,7 @@ import com.plhery.peekdeliverytracker.ui.arrival.UnlockRequests
 import com.plhery.peekdeliverytracker.ui.friends.FakeFriendsClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeAddByEmailClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeAssistantsClient
+import com.plhery.peekdeliverytracker.ui.settings.FakeShopImportClient
 import java.io.File
 import java.time.Instant
 import java.time.ZoneOffset
@@ -117,6 +120,8 @@ class FakeDeliveries(
     val accountInvitationDefaults: UserDefaults = MemoryDefaults(),
     /** Where the passport keeps the stamps this device has shown, in memory: it outlasts a process too. */
     val passportDefaults: UserDefaults = MemoryDefaults(),
+    /** Where the shops the reader said they'd use are kept, in memory: it outlasts a process too. */
+    val shopImportDefaults: UserDefaults = MemoryDefaults(),
 ) : DeliveriesSource {
     override val parcels = MutableStateFlow(parcels)
     override val unlistedDeviceParcels = MutableStateFlow(0)
@@ -790,6 +795,11 @@ class FakeDeliveries(
     /** Assistants, which may connect to no account until a test sets [FakeAssistantsClient.offer]. */
     val assistantsClient = FakeAssistantsClient()
     override val assistants by lazy { AssistantsStore(assistantsClient) }
+
+    /** Import from shops, which the server opens to no account until a test sets [FakeShopImportClient.offer]. */
+    val shopImportClient = FakeShopImportClient()
+    override val shopImport by lazy { ShopImportStore(shopImportClient) }
+    override val shopImportWishes by lazy { ShopImportWishes(shopImportDefaults) }
 
     /** The shop waits, which an account has none of until a test sets [FakeShopWaitsClient.waits]; the demo's wait shows only when a test sets [demoShopWait]. */
     val shopWaitsClient = FakeShopWaitsClient()

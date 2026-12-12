@@ -436,7 +436,7 @@ internal fun SettingsWeightRow() {
  * the row keeps the semantics, which clear the picker's own.
  */
 @Composable
-private fun SettingsPickerRow(
+internal fun SettingsPickerRow(
     label: String,
     shown: String,
     options: List<MenuOption>,

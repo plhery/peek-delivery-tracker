@@ -6911,6 +6911,64 @@
           "sort": "none"
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 101,
+      "title": "Import from shops: Settings row, page and wishes, per week",
+      "description": "How often the apps show Import from shops and what readers do on it, each week (from Monday, UTC) and platform. Row shown: Settings opened with the row there, which only the accounts the server opens it to see. Page opened: the shops page's views. Connect pressed: a shop's Connect, which opens its page before the sign-in. Wishes: a shop Peek can't read yet marked “I’d use this”, once per shop on each device, and which shops. From Umami's shop-import screen and its shop-import-row-shown, shop-import-connect and shop-import-wish events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 338,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), seen as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.event_id, e.event_type, e.url_path, e.event_name\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at)\n    and ((e.event_type = 1 and e.url_path = '/shop-import')\n      or e.event_name in ('shop-import-row-shown', 'shop-import-connect', 'shop-import-wish'))\n), wished as (\n  select s.week, s.platform, d.string_value as shop\n  from seen s\n  join event_data d on d.website_event_id = s.event_id and d.data_key = 'reason'\n  where s.event_name = 'shop-import-wish'\n)\nselect c.week as \"Week\", substr(c.platform, 3) as \"Platform\",\n  count(*) filter (where c.event_name = 'shop-import-row-shown') as \"Row shown\",\n  count(*) filter (where c.event_type = 1) as \"Page opened\",\n  count(*) filter (where c.event_name = 'shop-import-connect') as \"Connect pressed\",\n  count(*) filter (where c.event_name = 'shop-import-wish') as \"Wishes\",\n  (select string_agg(w.shop || ' ' || w.n, ', ' order by w.n desc, w.shop)\n    from (select shop, count(*) as n from wished w where w.week = c.week and w.platform = c.platform group by shop) w) as \"Wished for\"\nfrom seen c\ngroup by c.week, c.platform\norder by c.week desc, c.platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

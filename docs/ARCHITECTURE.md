@@ -567,7 +567,8 @@ Key server modules:
     link's words read like tracking ("Sendung verfolgen", its text or an image's, or the words
     written before it in the text part): one at a time, at most three, within the same eight
     seconds, to the carrier's or the platform's link, which is never loaded. One that names a
-    parcel does not stop the next, as an email with two parcels links each. A redirect stops
+    parcel does not stop the next, as an email with two parcels links each. A locally resolvable
+    short link can coexist with a separate mailing-tool redirect in the same email. A redirect stops
     unasked at an address that reads like unsubscribing or managing mail. Following one counts
     as the reader's click, so a newsletter's, read for its links alone, are never followed, and
     none is kept as a wait. Nor are an order confirmation's ("Order #1001 confirmed", "Thank you

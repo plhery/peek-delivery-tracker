@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server';
+import { shopTrackingLink } from 'universal-parcel-scraper';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET as exportAccount } from '../../app/api/account/export/route';
 import { DELETE as closeInbox, GET as readInbox, PATCH as notifyInbox, POST as openInbox } from '../../app/api/account/inbox/route';
@@ -496,6 +497,38 @@ function account(options: { known?: string[]; allowance?: number; country?: stri
 }
 
 describe('an email to a forwarding address', () => {
+  describe('compact Airmee webhook replay', () => {
+    const airmeeLink = 'https://airm.ee/Qz-X2k_a';
+    const upsNumber = '1ZTESTAB0312345671';
+    const upsDestination = `https://www.ups.com/track?tracknum=${upsNumber}`;
+    const opaque = 'https://u1234567.ct.sendgrid.net/ls/click?upn=u001.synthetic';
+    const wrapped = (destination: string) => `https://0a1b2c.r.eu-west-1.awstrack.me/L0/${encodeURIComponent(destination)}/1/synthetic`;
+    // The pinned scraper may predate compact-link support. UPS must import with either scraper.
+    const airmee = shopTrackingLink(airmeeLink)?.platform === 'redirect' ? [['433F97', 'airmee']] : [];
+    const ups = [upsNumber, 'ups'];
+
+    it.each([
+      { name: 'compact Airmee alone', body: `See shipping details: ${airmeeLink}`, parcels: airmee, clicks: [] },
+      { name: 'click-only link alone', body: `Track your parcel: ${opaque}`, parcels: [ups], clicks: [opaque] },
+      { name: 'compact Airmee with an opaque click-only link', body: `See shipping details: ${airmeeLink}\nTrack your other parcel: ${opaque}`, parcels: [...airmee, ups], clicks: [opaque] },
+      { name: 'wrapped compact Airmee with an opaque click-only link', body: `See shipping details: ${wrapped(airmeeLink)}\nTrack your other parcel: ${opaque}`, parcels: [...airmee, ups], clicks: [opaque] },
+      { name: 'compact Airmee with a wrapper embedding its destination', body: `See shipping details: ${airmeeLink}\nTrack your other parcel: ${wrapped(upsDestination)}`, parcels: [...airmee, ups], clicks: [] },
+    ])('$name', async ({ name, body, parcels, clicks }) => {
+      const db = account();
+      const fetcher = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+        if (String(input) !== opaque) throw new Error('unexpected network request');
+        return new Response(null, { status: 302, headers: { location: upsDestination } });
+      });
+      const response = await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', body));
+      expect(response.status).toBe(202);
+      const imported = db.create.mock.calls.map(([, number, , carrier]) => [number, carrier]);
+      const requests = fetcher.mock.calls.map(([url, init]) => [String(url), init?.redirect]);
+      expect(imported, JSON.stringify({ name, record: db.record.mock.calls, requests })).toEqual(expect.arrayContaining(parcels));
+      expect(db.create).toHaveBeenCalledTimes(parcels.length);
+      expect(requests).toEqual(clicks.map((url) => [url, 'manual']));
+    });
+  });
+
   it('adds the numbers it names, labelled with the shop, and records what it did', async () => {
     const db = account();
     const response = await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Your parcels ${UPS} and ${DHL} are on their way.`));

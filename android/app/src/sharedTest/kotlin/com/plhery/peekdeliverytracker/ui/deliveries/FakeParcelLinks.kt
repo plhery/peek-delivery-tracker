@@ -74,6 +74,9 @@ class FakeParcelLinks(
     override fun setShowPeekAi(enabled: Boolean) {
         showPeekAi.value = enabled
     }
+
+    /** False for a server with no model, whose Peek AI switches don't show. */
+    override var offersPeekAi = true
     private val job = SupervisorJob()
     override val scope: CoroutineScope get() = CoroutineScope(job + Dispatchers.Main.immediate)
     override val sheet = ParcelLinkSheetState()

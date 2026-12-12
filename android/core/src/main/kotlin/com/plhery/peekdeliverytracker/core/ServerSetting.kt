@@ -134,6 +134,8 @@ object ServerSetting {
             // A server that leaves them out, older than them, asks nothing and reminds no one.
             asksParcelFeedback = choice.instance.parcelFeedback ?: false,
             remindsOfAccount = choice.instance.accountReminders ?: false,
+            // Only a server that says it has no model hides Peek AI's switches.
+            offersPeekAi = choice.instance.peekAi ?: true,
         )
     }
 
@@ -185,7 +187,8 @@ object ServerSetting {
     /**
      * The build's own server as the app works with it. A build made for another server, such as a self-hoster's, asks
      * about parcels and reminds guests of accounts as that server last said ([recheckOwn]), as the app does on a server
-     * chosen in Settings, and does neither until it has answered; Peek's own build keeps what it always did.
+     * chosen in Settings, and does neither until it has answered; it shows Peek AI's switches until that server says it
+     * has no model. Peek's own build keeps what it always did.
      */
     fun ownConfiguration(builtIn: AppConfiguration, defaults: UserDefaults): AppConfiguration {
         if (isPeeks(builtIn)) return builtIn
@@ -193,6 +196,7 @@ object ServerSetting {
         return builtIn.copy(
             asksParcelFeedback = instance?.parcelFeedback ?: false,
             remindsOfAccount = instance?.accountReminders ?: false,
+            offersPeekAi = instance?.peekAi ?: true,
         )
     }
 

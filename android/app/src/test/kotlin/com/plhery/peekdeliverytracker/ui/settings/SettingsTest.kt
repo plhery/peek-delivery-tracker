@@ -621,6 +621,16 @@ class SettingsTest {
         theDotAndPeekAiAreTheOnlySwitches()
     }
 
+    /** On a server that says it has no model, Peek AI's row is gone and the dot's is the page's only switch. */
+    @Test
+    fun aServerWithNoModelHasNoPeekAiSwitch() {
+        show { offersPeekAi = false }
+        open()
+        val switches = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).fetchSemanticsNodes()
+        assertEquals(listOf(SETTINGS_MARK_NEW_UPDATES), switches.map { it.config[SemanticsProperties.TestTag] })
+        assertFalse(exists(SETTINGS_PEEK_AI))
+    }
+
     private fun theDotAndPeekAiAreTheOnlySwitches() {
         open()
         val switches = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).fetchSemanticsNodes()

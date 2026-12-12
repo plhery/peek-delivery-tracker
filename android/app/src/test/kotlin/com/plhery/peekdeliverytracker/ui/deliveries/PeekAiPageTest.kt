@@ -72,8 +72,8 @@ class PeekAiPageTest {
     /** The app's clock, one function for the screens' life as `AppClock::now` is. */
     private var clock: Instant = CAPTURED
 
-    private fun show() {
-        source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo)
+    private fun show(prepare: FakeDeliveries.() -> Unit = {}) {
+        source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo).apply(prepare)
         compose.setContent { RootHost(state = AuthenticationState.Demo, source = source, reduceMotion = false, now = { clock }) }
         compose.waitForIdle()
     }
@@ -145,6 +145,18 @@ class PeekAiPageTest {
         settle()
         assertFalse(exists(PEEK_AI_SHEET))
         assertFalse(exists(PEEK_AI_CARD))
+    }
+
+    /** On a server that says it has no model, the sheet still says what Peek AI thinks, with no switch to hide it. */
+    @Test
+    fun aServerWithNoModelLeavesTheSheetWithoutItsSwitch() {
+        show { offersPeekAi = false }
+        open("Birthday gift")
+        compose.onNodeWithTag(PEEK_AI_INFO).performClick()
+        settle()
+        assertTrue(exists(PEEK_AI_SHEET))
+        assertTrue(shows(copy.peekAiReason(ai("Birthday gift"), carrier("Birthday gift"), CAPTURED)))
+        assertFalse(exists(PEEK_AI_SHOW))
     }
 
     /** The sheet stands over the page as the page's other sheets do: its keys and Escape rest under it until it has gone. */

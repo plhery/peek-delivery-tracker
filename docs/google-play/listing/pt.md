@@ -34,7 +34,7 @@ QUANDO CHEGA MESMO?
 As transportadoras dão uma data, ou nenhuma. O Peek IA acrescenta a sua própria estimativa quando tem uma pista forte: uma hora, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
 
 TENHO DE COLAR CADA NÚMERO?
-Com uma conta, não. Reencaminha o e-mail de envio para o teu endereço Peek e o Peek adiciona a encomenda, ou deixa isso com o Claude, o ChatGPT ou o Gemini. As duas opções estão em beta.
+Com uma conta, não. Reencaminha o e-mail de envio para o teu endereço Peek e o Peek adiciona a encomenda, ou deixa isso com o Claude, o ChatGPT ou o Gemini.
 
 SEGUES MAIS DO QUE UMA?
 Ficam todas numa só lista, com a próxima a chegar no topo, a viajar no seu mapa. Com uma conta, tens a mesma lista no teu telemóvel e na web, em peektracker.com.
@@ -57,4 +57,4 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas: nenhum se
 O Peek é independente das transportadoras que consulta e dos assistentes com que funciona. Os nomes deles pertencem aos respetivos titulares.
 ```
 
-(2430 characters)
+(2400 characters)

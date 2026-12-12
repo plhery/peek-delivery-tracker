@@ -34,7 +34,7 @@ Sí, con cuenta o sin ella. Inicia sesión para elegir cuánto te avisa Peek (ca
 Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 8 de cada 10 veces, o no dice nada.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
-Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga Claude, ChatGPT o Gemini. Las dos opciones están en beta.
+Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga Claude, ChatGPT o Gemini.
 
 ¿SIGUES MÁS DE UNO?
 Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu móvil y en la web, en peektracker.com.
@@ -57,4 +57,4 @@ Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio d
 Peek es independiente de los transportistas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2412 characters)
+(2380 characters)

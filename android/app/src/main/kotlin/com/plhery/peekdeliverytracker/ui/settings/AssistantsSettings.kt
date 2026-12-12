@@ -91,8 +91,8 @@ import kotlinx.coroutines.launch
 // accounts only.
 
 /**
- * The assistants' page, pushed in Settings for [account], as the website's: the "Beta" badge over the intro in
- * subheadline secondary and the link to the public page on connecting an assistant, which says the same and more; why
+ * The assistants' page, pushed in Settings for [account], as the website's: the intro in subheadline secondary and
+ * the link to the public page on connecting an assistant, which says the same and more; why
  * the last Disconnect failed, which TalkBack says; then, once the server answered, the address to give an assistant,
  * how to add Peek to each one, what to ask one, and the ones connected, each with Disconnect. A Disconnect runs in the
  * app's scope; while it waits, a spinner stands at the bar's trailing end, and neither the back, the sheet's close nor
@@ -123,7 +123,6 @@ internal fun AssistantsPage(state: AccountHost, account: UUID, scroll: ScrollSta
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SettingsBadge(localized("assistants.experimental"))
             Text(localized("assistants.intro"), color = colors.secondaryText, style = type.subheadline.sfLines())
             // A plain button of subheadline medium in the ink, 44 tall to the touch in the room of its line.
             Box(

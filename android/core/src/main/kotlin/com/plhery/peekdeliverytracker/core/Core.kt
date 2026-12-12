@@ -67,6 +67,11 @@ data class AppConfiguration(
      * Peek's own server, and on another that says so. Elsewhere it closes at once, for good.
      */
     val remindsOfAccount: Boolean = true,
+    /**
+     * Whether Peek AI's switches show, in Settings and in its sheet: on Peek's own server, and on another unless it says
+     * it has no model (`peekAi`), as a self-hosted server does; one older than the answer keeps them.
+     */
+    val offersPeekAi: Boolean = true,
 ) {
     enum class Mode { Demo, Api }
 

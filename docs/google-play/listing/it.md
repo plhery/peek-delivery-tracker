@@ -34,7 +34,7 @@ QUANDO ARRIVA DAVVERO?
 I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà. Ci prende almeno 8 volte su 10, altrimenti non dice niente.
 
 DEVO INCOLLARE OGNI NUMERO?
-Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare a Claude, ChatGPT o Gemini. Sono due funzioni in beta.
+Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare a Claude, ChatGPT o Gemini.
 
 NE SEGUI PIÙ DI UNO?
 Stanno tutti in una lista sola: in cima il prossimo ad arrivare, in viaggio sulla sua mappa. Con un account ritrovi la stessa lista sul tuo telefono e sul web, su peektracker.com.
@@ -57,4 +57,4 @@ Niente pubblicità e nessun dato venduto. Peek disegna da sé le sue mappe: ness
 Peek è indipendente dai corrieri che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.
 ```
 
-(2336 characters)
+(2309 characters)

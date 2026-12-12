@@ -34,7 +34,7 @@ WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 8 von 10 Fällen richtig oder sagt gar nichts.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto. Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini. Beides ist noch in der Betaphase.
+Nicht mit Konto. Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini.
 
 MEHR ALS EIN PAKET UNTERWEGS?
 Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem Smartphone und im Web unter peektracker.com.
@@ -57,4 +57,4 @@ Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sie
 Peek ist unabhängig von den Paketdiensten, deren Sendungsverfolgung die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
-(2623 characters)
+(2583 characters)

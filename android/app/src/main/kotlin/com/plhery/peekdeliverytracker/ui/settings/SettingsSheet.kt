@@ -397,7 +397,7 @@ private fun Modifier.edgeSwipeBack(enabled: Boolean, push: Animatable<Float, *>,
  * comes back as the bar's inline title, Close at the bar's leading end, off while the data page waits; then the
  * profile (the account, or the way to one), the deliveries' updates (without an account, only on a phone with pushes),
  * Add parcels by email where the server offers it the account ([inboxOffered]) and Assistants where assistants may
- * connect to it ([assistantsOffered]), each with its "Beta" badge, a group shown only with one of them, the
+ * connect to it ([assistantsOffered]), a group shown only with one of them, the
  * appearance, the language, the time format, the distance and weight units and the new-update dot, and
  * the data's row over the site's, 24 apart and 24 in, 520 wide at most, on the app's ground. It loads the
  * notifications' state as it opens (`.task`).
@@ -489,7 +489,7 @@ private fun SettingsRootPage(
                                 Box(Modifier.accessibilityFocus(inboxFocus)) {
                                     SettingsButtonRow(
                                         localized("inbox.row"), SETTINGS_ADD_BY_EMAIL, { onPush(PAGE_INBOX) },
-                                        symbol = "envelope", chevron = true, badge = localized("inbox.experimental"),
+                                        symbol = "envelope", chevron = true,
                                     )
                                 }
                             }
@@ -499,7 +499,7 @@ private fun SettingsRootPage(
                                 Box(Modifier.accessibilityFocus(assistantsFocus)) {
                                     SettingsButtonRow(
                                         localized("assistants.row"), SETTINGS_ASSISTANTS, { onPush(PAGE_ASSISTANTS) },
-                                        symbol = "globe", chevron = true, badge = localized("assistants.experimental"),
+                                        symbol = "globe", chevron = true,
                                     )
                                 }
                             }
@@ -528,19 +528,22 @@ private fun SettingsRootPage(
                             markNewUpdates, source::setMarkNewUpdates, localized("settings.markNewUpdates"), SETTINGS_MARK_NEW_UPDATES,
                             detail = localized("settings.markNewUpdatesHint"),
                         )
-                        SettingsDivider()
                         // Peek AI's own estimates on cards, pages and widgets, kept the same way as the dot, its name after
-                        // its sparkle in the ink, 12 grown with subheadline, as the iPhone's `SettingsPeekAiRow`.
-                        SettingsToggleRow(
-                            showPeekAi,
-                            {
-                                source.setShowPeekAi(it)
-                                source.action(if (it) "peek-ai-on" else "peek-ai-off")
-                            },
-                            localized("peekAi.name"), SETTINGS_PEEK_AI,
-                            detail = localized("settings.peekAiHint"),
-                            leading = { PeekAiSparkle(colors.ink, type.scaled(12f, IosTextStyle.Subheadline).dp) },
-                        )
+                        // its sparkle in the ink, 12 grown with subheadline, as the iPhone's `SettingsPeekAiRow`; not on a
+                        // server with no model, where it would switch nothing.
+                        if (source.offersPeekAi) {
+                            SettingsDivider()
+                            SettingsToggleRow(
+                                showPeekAi,
+                                {
+                                    source.setShowPeekAi(it)
+                                    source.action(if (it) "peek-ai-on" else "peek-ai-off")
+                                },
+                                localized("peekAi.name"), SETTINGS_PEEK_AI,
+                                detail = localized("settings.peekAiHint"),
+                                leading = { PeekAiSparkle(colors.ink, type.scaled(12f, IosTextStyle.Subheadline).dp) },
+                            )
+                        }
                     }
                     SettingsGroup {
                         Box(Modifier.accessibilityFocus(rowFocus)) {

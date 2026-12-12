@@ -308,6 +308,9 @@ interface DeliveriesSource {
     /** Switches Peek AI at once, then saves it with the account's preferences, if there is an account. */
     fun setShowPeekAi(enabled: Boolean)
 
+    /** `configuration.offersPeekAi`: Settings and Peek AI's sheet offer its switch, unless the server has no model. */
+    val offersPeekAi: Boolean get() = true
+
     /** The parcel's page is in front (#72): a parcel with news is seen now, here and on the account's other devices. */
     suspend fun markSeen(parcel: Parcel)
 
@@ -705,6 +708,7 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     }
 
     override val showPeekAi get() = container.parcels.showPeekAiFlow
+    override val offersPeekAi get() = container.configuration.offersPeekAi
 
     override fun setShowPeekAi(enabled: Boolean) {
         container.scope.launch { container.parcels.setShowPeekAi(enabled) }

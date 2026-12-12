@@ -252,7 +252,7 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_updates_dark")
     }
 
-    /** An account assistants may connect to: Assistants, with its "Beta" badge, in the deliveries' group. */
+    /** An account assistants may connect to: Assistants in the deliveries' group. */
     @Test
     fun anAccountAssistantsMayConnectTo() {
         show { assistantsClient.offer = AssistantsFixtures.offer() }
@@ -348,7 +348,7 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_tablet_landscape")
     }
 
-    /** An account the server offers a forwarding address: Add parcels by email under Delivery updates, with its badge. */
+    /** An account the server offers a forwarding address: Add parcels by email under Delivery updates. */
     @Test
     fun anAccountOfferedAddingByEmail() {
         show { addByEmailClient.offer = AddByEmailFixtures.offer(inbox = null) }

@@ -121,10 +121,9 @@ import kotlin.math.max
 // server offers some accounts only.
 
 /**
- * The forwarding address's page, pushed in Settings for [account]: the "Beta" badge over the intro in
- * subheadline secondary and its link to the whole guide, in the language the guides are read in, where the server
- * serves its guides ([guidePages]), then "inbox.start"
- * while the account has no address yet. Forwarding one email by hand is all
+ * The forwarding address's page, pushed in Settings for [account]: the intro in subheadline secondary and its link to
+ * the whole guide, in the language the guides are read in, where the server serves its guides ([guidePages]), then
+ * "inbox.start" while the account has no address yet. Forwarding one email by hand is all
  * it asks then: the address to copy or share, and what the last emails did, with what a few of them call for; then
  * whether each parcel an email adds is notified, and whether what an email says goes on its parcel's note, each on
  * unless switched off; having the mail service forward by itself,
@@ -168,7 +167,6 @@ internal fun AddByEmailPage(state: AccountHost, account: UUID, scroll: ScrollSta
         enabled = !working,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SettingsBadge(localized("inbox.experimental"))
             Text(localized("inbox.intro"), color = colors.secondaryText, style = type.subheadline.sfLines())
             if (guidePages()) {
                 StepLink(

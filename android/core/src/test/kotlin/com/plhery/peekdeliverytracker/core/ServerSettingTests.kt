@@ -107,6 +107,21 @@ class ServerSettingTests {
         assertTrue(own.remindsOfAccount)
     }
 
+    /** Peek AI's switches show on any server but one that says it has no model; an older server, which says nothing, keeps them. */
+    @Test
+    fun onlyAServerWithNoModelHidesPeekAisSwitches() {
+        assertTrue(builtIn.offersPeekAi)
+        val instance = instance()
+        assertNull(instance.peekAi)
+        assertTrue(ServerSetting.configuration(builtIn, ServerChoice("https://parcels.example", instance)).offersPeekAi)
+        val none = instance(answer.replace("\"name\":\"Parcels\",", "\"name\":\"Parcels\",\"peekAi\":false,"))
+        assertEquals(false, none.peekAi)
+        assertFalse(ServerSetting.configuration(builtIn, ServerChoice("https://parcels.example", none)).offersPeekAi)
+        assertTrue(ServerSetting.configuration(builtIn, ServerChoice("https://parcels.example", instance.copy(peekAi = true))).offersPeekAi)
+        // Peek's own server keeps them, whatever its answer says.
+        assertTrue(ServerSetting.configuration(builtIn, ServerChoice("https://peektracker.com", none)).offersPeekAi)
+    }
+
     @Test
     fun onlyAServerHoldingTheAppsFirebaseProjectNotifiesTheApp() {
         val instance = instance()
@@ -180,7 +195,7 @@ class ServerSettingTests {
         assertFalse(defaults.hasObject(ServerSetting.OWN_ANSWER_KEY))
         assertTrue(ServerSetting.isPeeks(builtIn))
         // Even with an answer kept that says otherwise.
-        val silent = ServerChoice("https://peektracker.com", instance().copy(parcelFeedback = false, accountReminders = false))
+        val silent = ServerChoice("https://peektracker.com", instance().copy(parcelFeedback = false, accountReminders = false, peekAi = false))
         defaults.set(ApiJson.encodeToString(ServerChoice.serializer(), silent).encodeToByteArray(), forKey = ServerSetting.OWN_ANSWER_KEY)
         assertEquals(builtIn, ServerSetting.ownConfiguration(builtIn, defaults))
         // The demo, which has no server, keeps them too.
@@ -197,6 +212,7 @@ class ServerSettingTests {
         val before = ServerSetting.ownConfiguration(selfBuilt, defaults)
         assertFalse("Nothing is asked until the server has answered", before.asksParcelFeedback)
         assertFalse(before.remindsOfAccount)
+        assertTrue("Peek AI's switches show until it has", before.offersPeekAi)
         assertEquals("Only those two change", selfBuilt, before.copy(asksParcelFeedback = true, remindsOfAccount = true))
 
         val saying = answer.replace("\"name\":\"Parcels\",", "\"name\":\"Parcels\",\"parcelFeedback\":true,\"accountReminders\":true,").encodeToByteArray()
@@ -224,6 +240,10 @@ class ServerSettingTests {
         val silent = ServerSetting.ownConfiguration(selfBuilt, defaults)
         assertFalse("A server that leaves them out asks nothing", silent.asksParcelFeedback)
         assertFalse(silent.remindsOfAccount)
+        assertTrue("and still shows Peek AI's switches", silent.offersPeekAi)
+        handler = { HttpResponse(200, body = answer.replace("\"name\":\"Parcels\",", "\"name\":\"Parcels\",\"peekAi\":false,").encodeToByteArray()) }
+        ServerSetting.recheckOwn(transport, defaults, selfBuilt)
+        assertFalse("A server with no model hides them", ServerSetting.ownConfiguration(selfBuilt, defaults).offersPeekAi)
 
         // An answer kept by a build made for another server doesn't count for this one.
         handler = { HttpResponse(200, body = saying) }

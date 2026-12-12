@@ -34,7 +34,7 @@ WHEN WILL IT REALLY ARRIVE?
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
 
 DO I HAVE TO PASTE EVERY NUMBER?
-Not with an account. Forward the shipping email to your Peek address and Peek adds the parcel, or leave it to Claude, ChatGPT or Gemini. Both are in beta.
+Not with an account. Forward the shipping email to your Peek address and Peek adds the parcel, or leave it to Claude, ChatGPT or Gemini.
 
 TRACKING MORE THAN ONE?
 Your parcels and orders share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com.
@@ -57,4 +57,4 @@ No ads, and no data sold. Peek draws its own maps, so no map service sees where 
 Peek is independent of the carriers it reads and the assistants it works with. Their names belong to their owners.
 ```
 
-(2225 characters)
+(2207 characters)

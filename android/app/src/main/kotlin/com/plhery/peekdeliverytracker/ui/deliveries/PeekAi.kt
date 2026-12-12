@@ -340,14 +340,17 @@ private fun peekAiClock(watching: Boolean, next: (Instant) -> Instant?): Instant
  */
 @Composable
 internal fun PeekAiPageCard(state: DeliveriesState, parcel: Parcel, modifier: Modifier = Modifier) =
-    PeekAiPageCard(parcel, state.source.showPeekAi, state.source::setShowPeekAi, state.source::action, "peekAi", modifier) {
+    PeekAiPageCard(
+        parcel, state.source.showPeekAi, state.source::setShowPeekAi, state.source::action, "peekAi", modifier,
+        offered = state.source.offersPeekAi,
+    ) {
         state.peekAiShown = it
     }
 
 /**
- * The same card on any page: Peek AI shown while `showPeekAi`, switched with `setShowPeekAi`, its opens and switches
- * counted with `action`, its sheet the window's layer `sheetId`, and `cover` told while the sheet covers the page, until
- * it has gone down.
+ * The same card on any page: Peek AI shown while `showPeekAi`, switched with `setShowPeekAi` where the server
+ * `offered` it, its opens and switches counted with `action`, its sheet the window's layer `sheetId`, and `cover` told
+ * while the sheet covers the page, until it has gone down.
  */
 @Composable
 internal fun PeekAiPageCard(
@@ -357,6 +360,7 @@ internal fun PeekAiPageCard(
     action: (String) -> Unit,
     sheetId: String,
     modifier: Modifier = Modifier,
+    offered: Boolean = true,
     cover: (Boolean) -> Unit = {},
 ) {
     val localizer = LocalLocalizer.current
@@ -430,7 +434,7 @@ internal fun PeekAiPageCard(
         lit = true,
     ) {
         if (sheet != null) {
-            PeekAiSheet(parcel, sheet, carrier, shown, now, onShow = { on ->
+            PeekAiSheet(parcel, sheet, carrier, shown, now, offered = offered, onShow = { on ->
                 setShowPeekAi(on)
                 action(if (on) "peek-ai-on" else "peek-ai-off")
             }, close = { open = false })
@@ -441,11 +445,14 @@ internal fun PeekAiPageCard(
 /**
  * Peek AI's sheet, as the alerts' ([ParcelAlertSwitches]): "Peek AI" with the close button; what it expects on a card in
  * the carrier's livery, the heading over the carrier's own word, with the parcel; the days or hours ([PeekAiStrip]); what
- * it goes by ([peekAiReason]) and how often it was right; the switch that shows it (`shown`, `onShow`); and what it is,
- * centred in caption. It is drawn at `now`, the page's time.
+ * it goes by ([peekAiReason]) and how often it was right; the switch that shows it (`shown`, `onShow`), unless the
+ * server has no model (`offered`); and what it is, centred in caption. It is drawn at `now`, the page's time.
  */
 @Composable
-internal fun PeekAiSheet(parcel: Parcel, ai: PeekAi, carrier: String, shown: Boolean, now: Instant, onShow: (Boolean) -> Unit, close: () -> Unit) {
+internal fun PeekAiSheet(
+    parcel: Parcel, ai: PeekAi, carrier: String, shown: Boolean, now: Instant, offered: Boolean = true, onShow: (Boolean) -> Unit,
+    close: () -> Unit,
+) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     LocalUse24HourTime.current
@@ -521,11 +528,13 @@ internal fun PeekAiSheet(parcel: Parcel, ai: PeekAi, carrier: String, shown: Boo
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 PeekAiFact(BULB, localizer.text("peekAi.sheet.why"), localizer.peekAiReason(ai, carrier, now))
                 PeekAiFact(CHART, localizer.text("peekAi.sheet.sure"), localizer.peekAiRecord(ai))
-                SwitchRow(
-                    PEEK_AI_SHOW, null, localizer.text("peekAi.sheet.show"), localizer.text("peekAi.sheet.showHint"), on = shown, enabled = true,
-                    icon = { PeekAiIcon(EYE, colors.secondaryText, 20.dp, line = true) },
-                    flip = onShow,
-                )
+                if (offered) {
+                    SwitchRow(
+                        PEEK_AI_SHOW, null, localizer.text("peekAi.sheet.show"), localizer.text("peekAi.sheet.showHint"), on = shown, enabled = true,
+                        icon = { PeekAiIcon(EYE, colors.secondaryText, 20.dp, line = true) },
+                        flip = onShow,
+                    )
+                }
             }
             Text(
                 localizer.text("peekAi.sheet.trained", mapOf("carrier" to carrier)),

@@ -464,6 +464,9 @@ class FakeDeliveries(
         showPeekAi.value = enabled
     }
 
+    /** False for a server with no model, whose Peek AI switches don't show. */
+    override var offersPeekAi = true
+
     /** The parcels the pages saw (#72), in order; each is seen at once, as the store marks it. */
     val seen = mutableListOf<UUID>()
 

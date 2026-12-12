@@ -58,6 +58,9 @@ interface ParcelLinkSource {
 
     fun setShowPeekAi(enabled: Boolean)
 
+    /** `configuration.offersPeekAi`: Peek AI's sheet offers its switch, unless the server has no model. */
+    val offersPeekAi: Boolean get() = true
+
     /** `parcels.keep(_:)`: the parcel kept in the account. */
     suspend fun keep(link: ParcelLinkRoute): ParcelLinkClaim
 
@@ -114,6 +117,7 @@ class ContainerParcelLinks(private val container: AppContainer) : ParcelLinkSour
     override val pushAvailable get() = container.notifications.available
 
     override val showPeekAi get() = container.parcels.showPeekAiFlow
+    override val offersPeekAi get() = container.configuration.offersPeekAi
 
     override fun setShowPeekAi(enabled: Boolean) {
         container.scope.launch { container.parcels.setShowPeekAi(enabled) }

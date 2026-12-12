@@ -141,10 +141,10 @@ class AddByEmailSettingsTest {
         .config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()?.ifEmpty { null }
 
     @Test
-    fun anAccountTheServerOffersAnAddressHasTheRowWithItsBadge() {
+    fun anAccountTheServerOffersAnAddressHasTheRowWithNoBetaBadge() {
         show { addByEmailClient.offer = offer(inbox = null) }
         assertTrue(exists(SETTINGS_ADD_BY_EMAIL))
-        assertTrue(shows(text("inbox.experimental").uppercase()))
+        assertFalse(shows(text("inbox.experimental").uppercase()))
         assertEquals(listOf("read"), source.addByEmailClient.requests)
         // Under Delivery updates.
         val updates = node(SETTINGS_DELIVERY_UPDATES).fetchSemanticsNode().boundsInRoot

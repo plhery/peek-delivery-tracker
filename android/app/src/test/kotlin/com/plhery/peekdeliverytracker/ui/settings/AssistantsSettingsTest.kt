@@ -121,10 +121,10 @@ class AssistantsSettingsTest {
     private fun toggled(tag: String): ToggleableState? = node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ToggleableState)
 
     @Test
-    fun anAccountAssistantsMayConnectToHasTheRowWithItsBadge() {
+    fun anAccountAssistantsMayConnectToHasTheRowWithNoBetaBadge() {
         show { assistantsClient.offer = offer() }
         assertTrue(exists(SETTINGS_ASSISTANTS))
-        assertTrue(shows(text("assistants.experimental").uppercase()))
+        assertFalse(shows(text("assistants.experimental").uppercase()))
         assertEquals(listOf("read"), source.assistantsClient.requests)
         // Read alongside the forwarding address, under Delivery updates.
         assertEquals(listOf("read"), source.addByEmailClient.requests)

@@ -301,7 +301,6 @@ class TalkBackScreensTest {
                 "Drag handle",
                 "Settings [button]",
                 "Add parcels by email [heading]",
-                "BETA",
                 "Forward a shipping email to your Peek address and Peek adds the parcel.",
                 "Read the whole guide [button]",
                 "YOUR ADDRESS [heading]",
@@ -370,7 +369,6 @@ class TalkBackScreensTest {
                 "Drag handle",
                 "Settings [button]",
                 "Assistants [heading]",
-                "BETA",
                 "Connect Claude, ChatGPT, Gemini or another assistant to Peek: it can then tell you where your parcels are and add the " +
                     "tracking numbers you give it.",
                 "How it works [button]",
@@ -408,7 +406,6 @@ class TalkBackScreensTest {
                 "Drag handle",
                 "Settings [button]",
                 "Assistants [heading]",
-                "BETA",
                 "Connect Claude, ChatGPT, Gemini or another assistant to Peek: it can then tell you where your parcels are and add the " +
                     "tracking numbers you give it.",
                 "How it works [button]",
@@ -421,6 +418,7 @@ class TalkBackScreensTest {
                 "ChatGPT, Peek’s ChatGPT plugin only connects to peektracker.com, so it isn’t available on a self-hosted server. [button]",
                 "Gemini, On gemini.google.com, add the address above as a custom app. [button]",
                 "OpenClaw, From a terminal, add the address above with openclaw mcp set, then sign in with openclaw mcp login. [button]",
+                "Home Assistant, Install the Peek integration from Settings › Marketplace. [button]",
             ),
         )
     }

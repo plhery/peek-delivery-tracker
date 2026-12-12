@@ -19661,7 +19661,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sbs-sokuhai"
     },
     "trackingUrlTemplate": "https://www.saqura-web.com/SBS_LTRC/KF_5020.aspx?IraNo={trackingNumber}",
     "linkRules": [
@@ -27988,7 +27988,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Singapore",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pickupp-sg"
     },
     "trackingUrlTemplate": "https://sg.pickupp.io/tracking/?orderNumber={trackingNumber}",
     "linkRules": [
@@ -53923,7 +53923,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Johannesburg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jlog"
     },
     "trackingUrlTemplate": "https://jlog.co.za/tracking/{trackingNumber}",
     "linkRules": [
@@ -152464,6 +152464,34 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "noOfficialPage": "down"
+  },
+  "qtrack": {
+    "displayName": "QTrack",
+    "aliases": [
+      "Qtrack",
+      "QTrack by AutoDS"
+    ],
+    "color": "#7f56d9",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "qtrack"
+    },
+    "trackingUrlTemplate": "https://qtrack.io/home/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "qtrack.io",
+          "www.qtrack.io"
+        ],
+        "path": "^/home/([^/?#]+)/?$",
+        "ownNumbersOnly": true
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://qtrack.io/home",
+    "helpUrl": "https://qtrack.io/contact"
   }
 } as const;
 
@@ -157965,7 +157993,8 @@ export const CARRIER_IDS = [
   "zxg",
   "zyd",
   "zyex",
-  "zyqq"
+  "zyqq",
+  "qtrack"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

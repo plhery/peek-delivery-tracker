@@ -10419,6 +10419,19 @@
     ]
   },
   {
+    "input": "0494180906273",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "correos-chile",
+      "yunda",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
+    ]
+  },
+  {
     "input": "0494191900650",
     "carrier": "unknown",
     "confidence": "low",
@@ -10914,7 +10927,33 @@
     ]
   },
   {
+    "input": "0518840515900",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "correos-chile",
+      "yunda",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
+    ]
+  },
+  {
     "input": "0518871701471",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "correos-chile",
+      "yunda",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
+    ]
+  },
+  {
+    "input": "0518880209632",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

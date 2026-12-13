@@ -51,9 +51,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Settings' "Assistants": its row only for an account the server lets assistants connect to (its 404 otherwise), the
- * address copied, each assistant's steps folded under its name, and the ones connected with OAuth, each with
- * Disconnect, one at a time with the back off meanwhile and why it failed.
+ * Settings' "Assistants": its row for every account from Settings' first frame, gone only where the server answers 404
+ * for it, and its page's spinner until the offer comes; the address copied, each assistant's steps folded under its
+ * name, and the ones connected with OAuth, each with Disconnect, one at a time with the back off meanwhile and why it
+ * failed.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -133,19 +134,102 @@ class AssistantsSettingsTest {
         assertTrue(row.top >= updates.bottom)
     }
 
-    /** The server answers 404 until the feature is set up and open to the account. */
+    /** A server not set up for assistants answers 404: no row. */
     @Test
-    fun withoutAnOfferThereIsNoRow() {
+    fun aServerNotSetUpForThemHasNoRow() {
         show()
         assertEquals(listOf("read"), source.assistantsClient.requests)
         assertFalse(exists(SETTINGS_ASSISTANTS))
         assertTrue(exists(SETTINGS_DELIVERY_UPDATES))
     }
 
+    /**
+     * The row is there before the server answers; its page shows the intro and a spinner where the address goes, without
+     * a read of its own while Settings' waits, then what that read brought.
+     */
     @Test
-    fun aFailedReadShowsNoRow() {
-        show { assistantsClient.failure = IOException("Offline") }
+    fun theRowShowsBeforeTheServerAnswersAndItsPageWaitsForTheOffer() {
+        show {
+            assistantsClient.offer = offer()
+            assistantsClient.reading = CompletableDeferred()
+        }
+        assertTrue(exists(SETTINGS_ASSISTANTS))
+        tap(SETTINGS_ASSISTANTS)
+        assertTrue(shows(text("assistants.intro")))
+        assertTrue(exists(ASSISTANTS_GUIDE))
+        assertTrue(exists(ASSISTANTS_LOADING))
+        assertFalse(exists(ASSISTANTS_ADDRESS))
+
+        compose.runOnUiThread { source.assistantsClient.reading!!.complete(Unit) }
+        settle()
+        assertFalse(exists(ASSISTANTS_LOADING))
+        assertEquals(ADDRESS, words(ASSISTANTS_ADDRESS))
+        assertEquals(listOf("read"), source.assistantsClient.requests)
+    }
+
+    /** A 404 coming in while the page waits for the offer takes the row away, and the page with it. */
+    @Test
+    fun a404ComingInTakesThePageBack() {
+        show { assistantsClient.reading = CompletableDeferred() }
+        tap(SETTINGS_ASSISTANTS)
+        assertTrue(exists(ASSISTANTS_LOADING))
+        compose.runOnUiThread { source.assistantsClient.reading!!.complete(Unit) }
+        settle()
+        assertFalse(exists(ASSISTANTS_LOADING))
         assertFalse(exists(SETTINGS_ASSISTANTS))
+        assertFalse(exists(SETTINGS_BACK))
+        assertTrue(deliveries.showingAccount)
+    }
+
+    /** Offline as Settings opens: the row stays, and opening it reads again, its spinner showing meanwhile. */
+    @Test
+    fun aFailedReadKeepsTheRowAndOpeningItReadsAgain() {
+        show { assistantsClient.failure = IOException("Offline") }
+        assertTrue(exists(SETTINGS_ASSISTANTS))
+        source.assistantsClient.failure = null
+        source.assistantsClient.offer = offer()
+        source.assistantsClient.reading = CompletableDeferred()
+        tap(SETTINGS_ASSISTANTS)
+        assertTrue(exists(ASSISTANTS_LOADING))
+        assertEquals(listOf("read", "read"), source.assistantsClient.requests)
+        compose.runOnUiThread { source.assistantsClient.reading!!.complete(Unit) }
+        settle()
+        assertEquals(ADDRESS, words(ASSISTANTS_ADDRESS))
+    }
+
+    /** The 404 one account got leaves another's row, which shows before its own read answers. */
+    @Test
+    fun anotherAccountKeepsItsRowAfterOnesNotFound() {
+        show()
+        assertFalse(exists(SETTINGS_ASSISTANTS))
+        source.assistantsClient.reading = CompletableDeferred()
+        compose.runOnUiThread { source.session.value = AuthenticationState.SignedIn(AuthUser(UUID(0, 8), email = "other@example.com")) }
+        settle()
+        assertTrue(exists(SETTINGS_ASSISTANTS))
+        assertEquals(listOf("read", "read"), source.assistantsClient.requests)
+    }
+
+    /** Both rows show at once, before either read answers, under Delivery updates and a divider apart. */
+    @Test
+    fun bothRowsShowBeforeEitherReadAnswers() {
+        show {
+            addByEmailClient.reading = CompletableDeferred()
+            assistantsClient.reading = CompletableDeferred()
+        }
+        val updates = node(SETTINGS_DELIVERY_UPDATES).fetchSemanticsNode().boundsInRoot
+        val inbox = node(SETTINGS_ADD_BY_EMAIL).fetchSemanticsNode().boundsInRoot
+        val assistants = node(SETTINGS_ASSISTANTS).fetchSemanticsNode().boundsInRoot
+        assertTrue(updates.bottom <= inbox.top && inbox.bottom <= assistants.top)
+    }
+
+    @Test
+    fun aGuestIsNeverOfferedOne() {
+        show(AuthenticationState.Welcome) {
+            isGuest = true
+            assistantsClient.offer = offer()
+        }
+        assertFalse(exists(SETTINGS_ASSISTANTS))
+        assertEquals(emptyList<String>(), source.assistantsClient.requests)
     }
 
     @Test

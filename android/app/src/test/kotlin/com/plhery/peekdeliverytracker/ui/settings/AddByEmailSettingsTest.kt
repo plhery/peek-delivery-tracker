@@ -61,10 +61,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Settings' "Add parcels by email": its row only for an account the server offers an address (the server's flag), the
- * intro's link to the whole guide, the address turned on, renewed after asking and turned off, one change at a time with the back off meanwhile and why it
- * failed, the address copied, the notification of each parcel an email adds switched, and the forwarding steps:
- * Gmail's while its confirmation waits, the filter's languages.
+ * Settings' "Add parcels by email": its row for every account from Settings' first frame, gone only where the server
+ * answers 404 for it, and its page's spinner until the offer comes; the intro's link to the whole guide, the address
+ * turned on, renewed after asking and turned off, one change at a time with the back off meanwhile and why it failed,
+ * the address copied, the notification of each parcel an email adds switched, and the forwarding steps: Gmail's while
+ * its confirmation waits, the filter's languages.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -152,19 +153,78 @@ class AddByEmailSettingsTest {
         assertTrue(row.top >= updates.bottom)
     }
 
-    /** The server answers 404 until the feature is set up and open to the account. */
+    /** A server not set up for adding by email answers 404: no row. */
     @Test
-    fun withoutAnOfferThereIsNoRow() {
+    fun aServerNotSetUpForItHasNoRow() {
         show()
         assertEquals(listOf("read"), source.addByEmailClient.requests)
         assertFalse(exists(SETTINGS_ADD_BY_EMAIL))
         assertTrue(exists(SETTINGS_DELIVERY_UPDATES))
     }
 
+    /**
+     * The row is there before the server answers; its page shows the intro and a spinner where the address goes, without
+     * a read of its own while Settings' waits, then what that read brought.
+     */
     @Test
-    fun aFailedReadShowsNoRow() {
-        show { addByEmailClient.failure = IOException("Offline") }
+    fun theRowShowsBeforeTheServerAnswersAndItsPageWaitsForTheOffer() {
+        show {
+            addByEmailClient.offer = offer(inbox = null)
+            addByEmailClient.reading = CompletableDeferred()
+        }
+        assertTrue(exists(SETTINGS_ADD_BY_EMAIL))
+        tap(SETTINGS_ADD_BY_EMAIL)
+        assertTrue(shows(text("inbox.intro")))
+        assertTrue(exists(ADD_BY_EMAIL_LOADING))
+        assertFalse(exists(ADD_BY_EMAIL_START))
+
+        compose.runOnUiThread { source.addByEmailClient.reading!!.complete(Unit) }
+        settle()
+        assertFalse(exists(ADD_BY_EMAIL_LOADING))
+        assertTrue(exists(ADD_BY_EMAIL_START))
+        assertEquals(listOf("read"), source.addByEmailClient.requests)
+    }
+
+    /** A 404 coming in while the page waits for the offer takes the row away, and the page with it. */
+    @Test
+    fun a404ComingInTakesThePageBack() {
+        show { addByEmailClient.reading = CompletableDeferred() }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        assertTrue(exists(ADD_BY_EMAIL_LOADING))
+        compose.runOnUiThread { source.addByEmailClient.reading!!.complete(Unit) }
+        settle()
+        assertFalse(exists(ADD_BY_EMAIL_LOADING))
         assertFalse(exists(SETTINGS_ADD_BY_EMAIL))
+        assertFalse(exists(SETTINGS_BACK))
+        assertTrue(deliveries.showingAccount)
+    }
+
+    /** Offline as Settings opens: the row stays, and opening it reads again, its spinner showing meanwhile. */
+    @Test
+    fun aFailedReadKeepsTheRowAndOpeningItReadsAgain() {
+        show { addByEmailClient.failure = IOException("Offline") }
+        assertTrue(exists(SETTINGS_ADD_BY_EMAIL))
+        source.addByEmailClient.failure = null
+        source.addByEmailClient.offer = offer(inbox = null)
+        source.addByEmailClient.reading = CompletableDeferred()
+        tap(SETTINGS_ADD_BY_EMAIL)
+        assertTrue(exists(ADD_BY_EMAIL_LOADING))
+        assertEquals(listOf("read", "read"), source.addByEmailClient.requests)
+        compose.runOnUiThread { source.addByEmailClient.reading!!.complete(Unit) }
+        settle()
+        assertTrue(exists(ADD_BY_EMAIL_START))
+    }
+
+    /** The 404 one account got leaves another's row, which shows before its own read answers. */
+    @Test
+    fun anotherAccountKeepsItsRowAfterOnesNotFound() {
+        show()
+        assertFalse(exists(SETTINGS_ADD_BY_EMAIL))
+        source.addByEmailClient.reading = CompletableDeferred()
+        compose.runOnUiThread { source.session.value = AuthenticationState.SignedIn(AuthUser(UUID(0, 8), email = "other@example.com")) }
+        settle()
+        assertTrue(exists(SETTINGS_ADD_BY_EMAIL))
+        assertEquals(listOf("read", "read"), source.addByEmailClient.requests)
     }
 
     @Test

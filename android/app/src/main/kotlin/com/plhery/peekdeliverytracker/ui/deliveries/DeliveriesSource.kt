@@ -519,14 +519,14 @@ interface DeliveriesSource {
     val invitation: FriendInvitationStore
 
     /**
-     * Settings' "Add parcels by email" (the web's `useAddByEmail`): whether the server offers the account signed in a
-     * forwarding address, and the address itself, kept for the process.
+     * Settings' "Add parcels by email" (the web's `useAddByEmail`): the forwarding address the server offers the account
+     * signed in, and whether it answered 404, not set up for it, kept for the process.
      */
     val addByEmail: AddByEmailStore
 
     /**
-     * Settings' Assistants (`AssistantsModel`): whether assistants may connect to the account signed in, Peek's address
-     * for them and the ones connected, with Disconnect, kept for the process.
+     * Settings' Assistants (`AssistantsModel`): Peek's address for assistants and the ones connected to the account
+     * signed in, with Disconnect, and whether the server answered 404, not set up for them, kept for the process.
      */
     val assistants: AssistantsStore
 

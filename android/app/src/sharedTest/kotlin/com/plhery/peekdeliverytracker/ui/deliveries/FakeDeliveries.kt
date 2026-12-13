@@ -800,11 +800,11 @@ class FakeDeliveries(
     }
     override val friendsActivity by lazy { FriendsActivityStore(friendsClient, signedIn = { this.session.value is AuthenticationState.SignedIn }) }
 
-    /** The forwarding address, which the server offers no account until a test sets [FakeAddByEmailClient.offer]. */
+    /** The forwarding address, on a server not set up for it (404) until a test sets [FakeAddByEmailClient.offer]. */
     val addByEmailClient = FakeAddByEmailClient()
     override val addByEmail by lazy { AddByEmailStore(addByEmailClient) }
 
-    /** Assistants, which may connect to no account until a test sets [FakeAssistantsClient.offer]. */
+    /** Assistants, on a server not set up for them (404) until a test sets [FakeAssistantsClient.offer]. */
     val assistantsClient = FakeAssistantsClient()
     override val assistants by lazy { AssistantsStore(assistantsClient) }
 

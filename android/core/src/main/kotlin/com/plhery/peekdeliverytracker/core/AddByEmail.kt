@@ -14,6 +14,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -22,14 +23,14 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.JsonTransformingSerializer
 
-// The web's src/lib/addByEmail.ts and AddByEmail.tsx's `useAddByEmail`: Settings' "Add parcels by email", which the
-// server opens to some accounts only.
+// The web's src/lib/addByEmail.ts and AddByEmail.tsx's `useAddByEmail`: Settings' "Add parcels by email", which every
+// account has where the server is set up for it.
 
 internal const val ADD_BY_EMAIL = "/api/account/inbox"
 
 /** The forwarding address's requests of `DeliveryApiClient`, for the account signed in: the app's client, or a test's fake. */
 interface AddByEmailClient {
-    /** The account's address and what its last emails did, or null when the server offers this account none (404). */
+    /** The account's address and what its last emails did, or null when the server, not set up for it, answers 404. */
     suspend fun read(): AddByEmailResponse?
 
     /** Makes the address, or with [renew] a new one in its place. */
@@ -150,22 +151,30 @@ data class AddByEmailOffer(val account: UUID, val value: AddByEmailResponse)
 
 /**
  * Settings' "Add parcels by email" for the account signed in (the web's `useAddByEmail` and AddByEmailPage's runs):
- * whether the server offers it a forwarding address, read as Settings opens and again as the reader comes back to the
- * app, where Gmail's confirmation may have come in meanwhile; and the address turned on, renewed and turned off, and
- * its notification switched.
+ * the forwarding address the server offers it, read as Settings opens and again as the reader comes back to the app,
+ * where Gmail's confirmation may have come in meanwhile; and the address turned on, renewed and turned off, and its
+ * notification switched.
  *
- * [offer] is null until a read found the server offering one: it answers 404 until the feature is set up and open to
- * the account, and Settings then shows no row. A read that fails leaves what was read before, and what was read for
- * one account never shows for another. A read that answers after a change began is set aside, as the change's answer
- * is newer. Used from the main thread.
+ * Settings shows every account the row from its first frame, before any read answers. The server answers 404 only
+ * where it isn't set up for adding by email at all: [unavailableFlow] then holds the account the read was for, and
+ * Settings shows it no row. [offer] is null until a read answers with one, which the page waits for. A read that fails
+ * leaves what was read before, the row included, and what was read for one account never applies to another. A read
+ * that answers after a change began is set aside, as the change's answer is newer. Used from the main thread.
  */
 class AddByEmailStore(private val client: AddByEmailClient, private val now: () -> Instant = AppClock::now) {
     private val offerState = MutableStateFlow<AddByEmailOffer?>(null)
+    private val unavailableState = MutableStateFlow<UUID?>(null)
+
+    /** The account the newest read is for, while it waits: the page waits for it before reading again. */
+    private val waitingState = MutableStateFlow<UUID?>(null)
 
     /** What was last read or changed, for the account it was read for. */
     val offerFlow: StateFlow<AddByEmailOffer?> = offerState.asStateFlow()
 
-    /** What the server offers [account], or null: Settings' row and page show only for it. */
+    /** The account the server last answered 404 for, as it isn't set up for adding by email: Settings shows it no row. */
+    val unavailableFlow: StateFlow<UUID?> = unavailableState.asStateFlow()
+
+    /** What the server offers [account], or null until a read answers: the page shows the address only from it. */
     fun offer(account: UUID?): AddByEmailResponse? = offerState.value?.takeIf { it.account == account }?.value
 
     /** Bumped as each change begins and ends: a read that saw it move is set aside. */
@@ -180,15 +189,28 @@ class AddByEmailStore(private val client: AddByEmailClient, private val now: () 
         val started = changes
         val read = ++reads
         readAt = now()
+        waitingState.value = account
         val value = try {
             client.read()
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
             return
+        } finally {
+            if (read == reads) waitingState.value = null
         }
         if (started != changes || read != reads) return
         offerState.value = value?.let { AddByEmailOffer(account, it) }
+        unavailableState.value = if (value == null) account else unavailableState.value?.takeIf { it != account }
+    }
+
+    /**
+     * The page opened before [account]'s offer came: waits for the read that may be bringing it, then reads again unless
+     * that one brought it, so that opening the page tries again after a read that failed.
+     */
+    suspend fun readIfMissing(account: UUID) {
+        waitingState.first { it != account }
+        if (offer(account) == null) read(account)
     }
 
     /**

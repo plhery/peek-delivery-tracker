@@ -311,12 +311,19 @@ class AddByEmailTests {
     private class FakeClient : AddByEmailClient {
         var answer: AddByEmailResponse? = null
         var failure: Exception? = null
+
+        /** Fails the next read alone. */
+        var failNext: Exception? = null
         var holding: CompletableDeferred<Unit>? = null
         val calls = mutableListOf<String>()
 
         override suspend fun read(): AddByEmailResponse? {
             calls += "read"
             holding?.await()
+            failNext?.let {
+                failNext = null
+                throw it
+            }
             failure?.let { throw it }
             return answer
         }
@@ -362,28 +369,107 @@ class AddByEmailTests {
         assertNull(store.offer(null))
     }
 
+    /** Settings shows the row before any answer: only a 404 for the account, the server not set up for it, hides it. */
     @Test
-    fun noOfferOrAFirstFailedReadHidesItAndALaterFailureKeepsWhatWasRead() = runTest {
+    fun theRowShowsUntilA404AndAFailedReadLeavesItAsItWas() = runTest {
         val client = FakeClient()
         val store = AddByEmailStore(client)
-        store.read(reader)
-        assertNull(store.offer(reader))
+        assertNull(store.unavailableFlow.value)
+
+        // Offline before any answer: the row stays, the page without an offer.
         client.failure = IOException("offline")
         store.read(reader)
+        assertNull(store.unavailableFlow.value)
         assertNull(store.offer(reader))
 
+        // The server's 404: the row goes, and a later failure leaves it gone.
+        client.failure = null
+        store.read(reader)
+        assertEquals(reader, store.unavailableFlow.value)
+        client.failure = DeliveryApiError.ServiceFailed(500)
+        store.read(reader)
+        assertEquals(reader, store.unavailableFlow.value)
+
+        // The server set up for it: the row comes back with the offer, which a failure keeps.
         client.failure = null
         client.answer = offered
         store.read(reader)
+        assertNull(store.unavailableFlow.value)
+        assertEquals(offered, store.offer(reader))
         client.failure = IOException("offline")
         store.read(reader)
+        assertNull(store.unavailableFlow.value)
         assertEquals(offered, store.offer(reader))
 
-        // The server stops offering it: the row goes.
+        // Its 404 again: the row and the offer go.
         client.failure = null
         client.answer = null
         store.read(reader)
+        assertEquals(reader, store.unavailableFlow.value)
         assertNull(store.offer(reader))
+    }
+
+    /** What was read for one account never applies to another: its 404 neither hides the other's row nor goes with it. */
+    @Test
+    fun a404ForOneAccountLeavesAnothersRow() = runTest {
+        val client = FakeClient()
+        val store = AddByEmailStore(client)
+        store.read(other)
+        assertEquals(other, store.unavailableFlow.value)
+        assertNull(store.offer(reader))
+
+        client.answer = offered
+        store.read(reader)
+        assertEquals(offered, store.offer(reader))
+        assertEquals(other, store.unavailableFlow.value)
+        client.answer = null
+        store.read(reader)
+        assertEquals(reader, store.unavailableFlow.value)
+    }
+
+    /** The page opened without an offer reads one, and none once it has it: another account's offer is not its own. */
+    @Test
+    fun thePageReadsWhereNoOfferWasRead() = runTest {
+        val client = FakeClient().apply { answer = offered }
+        val store = AddByEmailStore(client)
+        store.readIfMissing(reader)
+        assertEquals(offered, store.offer(reader))
+        store.readIfMissing(reader)
+        assertEquals(listOf("read"), client.calls)
+        store.readIfMissing(other)
+        assertEquals(listOf("read", "read"), client.calls)
+    }
+
+    /** The page opened while Settings' read waits: it waits too, and reads again only if that read failed. */
+    @Test
+    fun thePageWaitsForTheReadUnderWayAndReadsAgainOnlyIfItFailed() = runTest {
+        val client = FakeClient().apply { answer = offered }
+        val store = AddByEmailStore(client)
+        client.holding = CompletableDeferred()
+        val reading = async { store.read(reader) }
+        runCurrent()
+        val page = async { store.readIfMissing(reader) }
+        runCurrent()
+        assertEquals(listOf("read"), client.calls)
+        client.holding?.complete(Unit)
+        reading.await()
+        page.await()
+        assertEquals(listOf("read"), client.calls)
+        assertEquals(offered, store.offer(reader))
+
+        val again = AddByEmailStore(client)
+        client.calls.clear()
+        client.holding = CompletableDeferred()
+        client.failNext = IOException("offline")
+        val failing = async { again.read(reader) }
+        runCurrent()
+        val retry = async { again.readIfMissing(reader) }
+        runCurrent()
+        client.holding?.complete(Unit)
+        failing.await()
+        retry.await()
+        assertEquals(listOf("read", "read"), client.calls)
+        assertEquals(offered, again.offer(reader))
     }
 
     @Test

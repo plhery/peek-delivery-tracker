@@ -52,6 +52,7 @@ import com.plhery.peekdeliverytracker.ui.theme.AppearanceStore
 import android.os.Looper
 import java.time.Duration
 import java.util.UUID
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -66,9 +67,10 @@ import org.robolectric.Shadows.shadowOf
  * as a phone's bars, in light and dark: an account's, a guest's with parcels, the demo's, the data page an account's
  * and the demo's, also on a tablet, and Delivery updates an account's and the demo's; an account's at the largest text
  * and the demo's scrolled to its foot there; the iPad's form on a tablet both ways and the page sheet on an unfolded
- * foldable; the delete alert with the address typed and the demo's reset alert; Add parcels by email's row, its page
- * in light and dark, and Gmail's steps open on its confirmation; Server's sheet on Peek's server, with a server found,
- * one that couldn't be reached, and on another server, in light and dark; a read of a shop's orders, the packages to
+ * foldable; the delete alert with the address typed and the demo's reset alert; Add parcels by email's and Assistants'
+ * rows before the server answers and their pages waiting for the offer; Add parcels by email's row, its page in light
+ * and dark, and Gmail's steps open on its confirmation; Server's sheet on Peek's server, with a server found, one that
+ * couldn't be reached, and on another server, in light and dark; a read of a shop's orders, the packages to
  * pick from in light and dark, and a read with nothing to pick.
  */
 @RunWith(AndroidJUnit4::class)
@@ -466,6 +468,32 @@ class SettingsScreenshotTest {
     fun aTabletOnItsSide() {
         show(bars = Bars(top = 24, bottom = 24))
         compose.screenshot("settings_tablet_landscape")
+    }
+
+    /** An account before the server answers: Add parcels by email and Assistants under Delivery updates at once. */
+    @Test
+    fun anAccountBeforeTheServerAnswers() {
+        show {
+            addByEmailClient.reading = CompletableDeferred()
+            assistantsClient.reading = CompletableDeferred()
+        }
+        compose.screenshot("settings_inbox_assistants_rows_light")
+    }
+
+    /** AddByEmailPage opened before the offer came: the intro and the guide, then the spinner where the address goes. */
+    @Test
+    fun addByEmailBeforeItsOfferCame() {
+        show { addByEmailClient.reading = CompletableDeferred() }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        compose.screenshot("settings_inbox_loading_light")
+    }
+
+    /** The Assistants page opened before the offer came, in dark: the spinner in the secondary label. */
+    @Test
+    fun assistantsBeforeTheirOfferCameInDark() {
+        show(dark = true) { assistantsClient.reading = CompletableDeferred() }
+        tap(SETTINGS_ASSISTANTS)
+        compose.screenshot("settings_assistants_loading_dark")
     }
 
     /** An account the server offers a forwarding address: Add parcels by email under Delivery updates. */

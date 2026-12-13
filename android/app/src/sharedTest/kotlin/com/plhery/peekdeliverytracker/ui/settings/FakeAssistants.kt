@@ -9,15 +9,16 @@ import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 
 /**
- * Assistants as a test sets them: each read answers [offer] (null for a server that lets assistants connect to no
- * account, as its 404 reads), or fails with [failure]; a Disconnect waits for [revoking] when a test holds it, then
- * fails with [revokeFailure] if a test sets one, or takes the assistant out of [offer]; the notification's switch fails
- * with [notifyFailure] if a test sets one, or saves the choice in [offer]. [requests] notes what was asked, in order.
- * Nothing leaves the test.
+ * Assistants as a test sets them: each read waits for [reading] when a test holds it, then answers [offer] (null for a
+ * server not set up for assistants, as its 404 reads), or fails with [failure]; a Disconnect waits for [revoking] when a
+ * test holds it, then fails with [revokeFailure] if a test sets one, or takes the assistant out of [offer]; the
+ * notification's switch fails with [notifyFailure] if a test sets one, or saves the choice in [offer]. [requests] notes
+ * what was asked, in order. Nothing leaves the test.
  */
 class FakeAssistantsClient : AssistantsClient {
     var offer: AssistantsResponse? = null
     var failure: Exception? = null
+    var reading: CompletableDeferred<Unit>? = null
     var revokeFailure: Exception? = null
     var notifyFailure: Exception? = null
     var revoking: CompletableDeferred<Unit>? = null
@@ -25,6 +26,7 @@ class FakeAssistantsClient : AssistantsClient {
 
     override suspend fun read(): AssistantsResponse? {
         requests += "read"
+        reading?.await()
         failure?.let { throw it }
         return offer
     }

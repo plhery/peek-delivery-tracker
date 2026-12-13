@@ -802,7 +802,7 @@ class DeliveryApiClient(
 
     /**
      * The account's forwarding address for adding parcels by email ([AddByEmailResponseReader]), or null when the server
-     * offers this account none: it answers 404 until the feature is set up and open to the account.
+     * answers 404: it isn't set up for adding by email.
      */
     suspend fun readAddByEmail(): AddByEmailResponse? {
         val response = rawRequest(ADD_BY_EMAIL, missing = 404)
@@ -832,7 +832,7 @@ class DeliveryApiClient(
 
     /**
      * Peek's address for assistants and the ones connected to the account ([AssistantsResponseReader]), or null when
-     * assistants may connect to no account or not to this one: the server answers 404.
+     * the server answers 404: it isn't set up for assistants.
      */
     suspend fun readAssistants(): AssistantsResponse? {
         val response = rawRequest(ASSISTANTS, missing = 404)

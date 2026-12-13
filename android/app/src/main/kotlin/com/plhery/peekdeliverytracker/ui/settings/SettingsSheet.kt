@@ -237,9 +237,9 @@ private class SettingsScrolls(
  * coming in from the trailing side as Settings goes a third of the way out to the leading one, and back the same way
  * from the bar's ‹, the system's back (whose gesture it follows) or a drag from the leading edge; under Reduce Motion
  * one fades into the other. What it asked going well closes the sheet (`finish()`), and the export, once written, goes
- * to the share sheet. For an account, it reads whether the server offers it a forwarding address as it opens, and again
- * as the reader comes back to the app (`.onChange(of: scenePhase)`), and whether assistants may connect to it alongside
- * as it opens, as it reads which shops it may import from; a page goes back where its offer went.
+ * to the share sheet. For an account, it reads the forwarding address the server offers it as it opens, and again as
+ * the reader comes back to the app (`.onChange(of: scenePhase)`), and Peek's address for assistants alongside as it
+ * opens, as it reads which shops it may import from; a page goes back where its row went.
  */
 @Composable
 private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsScrolls) {
@@ -255,10 +255,12 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val scope = rememberCoroutineScope()
     val session by source.session.collectAsState()
     val account = (session as? AuthenticationState.SignedIn)?.user?.id
-    val offered by source.addByEmail.offerFlow.collectAsState()
-    val inboxOffered = account != null && offered?.account == account
-    val assistantsOffer by source.assistants.offerFlow.collectAsState()
-    val assistantsOffered = account != null && assistantsOffer?.account == account
+    // Add parcels by email and Assistants show for every account at once: only the server's 404 for the account, where
+    // it isn't set up for one of them, takes its row away.
+    val inboxUnavailable by source.addByEmail.unavailableFlow.collectAsState()
+    val inboxShown = account != null && inboxUnavailable != account
+    val assistantsUnavailable by source.assistants.unavailableFlow.collectAsState()
+    val assistantsShown = account != null && assistantsUnavailable != account
     val shopImportOffer by source.shopImport.offerFlow.collectAsState()
     val shopImportOffered = account != null && shopImportOffer?.takeIf { it.account == account }?.value?.shops.orEmpty().any { it.offeredSites.isNotEmpty() }
     // A shop's page stands over Import from shops, which takes the back while it is there.
@@ -315,9 +317,10 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
             else -> rowFocus.request()
         }
     }
-    // The offer gone, for this account or another, its page goes too.
-    LaunchedEffect(pushed, inboxOffered) { if (pushed == PAGE_INBOX && !inboxOffered) nav.pushed.value = null }
-    LaunchedEffect(pushed, assistantsOffered) { if (pushed == PAGE_ASSISTANTS && !assistantsOffered) nav.pushed.value = null }
+    // A page goes with its row: Add parcels by email's and Assistants' as the account signs out or the server answers 404
+    // for it, Import from shops' as its offer goes.
+    LaunchedEffect(pushed, inboxShown) { if (pushed == PAGE_INBOX && !inboxShown) nav.pushed.value = null }
+    LaunchedEffect(pushed, assistantsShown) { if (pushed == PAGE_ASSISTANTS && !assistantsShown) nav.pushed.value = null }
     LaunchedEffect(pushed, shopImportOffered) {
         if (pushed == PAGE_SHOP_IMPORT && !shopImportOffered) {
             nav.pushed.value = null
@@ -345,7 +348,7 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
                     .then(if (covered) Modifier.clearAndSetSemantics {} else Modifier),
             ) {
                 SettingsRootPage(
-                    state, scrolls.root, working, rowFocus, inboxFocus, inboxOffered, assistantsFocus, assistantsOffered,
+                    state, scrolls.root, working, rowFocus, inboxFocus, inboxShown, assistantsFocus, assistantsShown,
                     shopImportFocus, shopImportOffered,
                 ) {
                     if (it == PAGE_SHOP_IMPORT) source.view("shop-import")
@@ -428,8 +431,8 @@ internal fun Modifier.edgeSwipeBack(enabled: Boolean, push: Animatable<Float, *>
  * AccountView's `page`: "settings.title" as a large title under the bar, which goes under it as the page scrolls and
  * comes back as the bar's inline title, Close at the bar's leading end, off while the data page waits; then the
  * profile (the account, or the way to one), the deliveries' updates (without an account, only on a phone with pushes),
- * Add parcels by email where the server offers it the account ([inboxOffered]), Assistants where assistants may
- * connect to it ([assistantsOffered]) and Import from shops where the server offers it a shop to read
+ * Add parcels by email ([inboxShown]) and Assistants ([assistantsShown]) for an account from the first frame, unless
+ * the server answered 404 for it, and Import from shops where the server offers it a shop to read
  * ([shopImportOffered]), counted once as it shows, a group shown only with one of them, the
  * appearance, the language, the time format, the distance and weight units and the new-update dot, and
  * the data's row over the site's, 24 apart and 24 in, 520 wide at most, on the app's ground. It loads the
@@ -442,9 +445,9 @@ private fun SettingsRootPage(
     working: Boolean,
     rowFocus: AccessibilityFocus,
     inboxFocus: AccessibilityFocus,
-    inboxOffered: Boolean,
+    inboxShown: Boolean,
     assistantsFocus: AccessibilityFocus,
-    assistantsOffered: Boolean,
+    assistantsShown: Boolean,
     shopImportFocus: AccessibilityFocus,
     shopImportOffered: Boolean,
     onPush: (String) -> Unit,
@@ -510,7 +513,7 @@ private fun SettingsRootPage(
                     // needs pushes and a service to send them to the parcels followed here. Android has no Live
                     // Activities, the iPhone's row after them. The group shows only with a row in it.
                     val updates = (source.pushAvailable && (!guest || source.tracksWithoutAccount)) || (!guest && deliveryEmail != null)
-                    if (updates || inboxOffered || assistantsOffered || shopImportOffered) {
+                    if (updates || inboxShown || assistantsShown || shopImportOffered) {
                         SettingsGroup(localized("native.deliveries")) {
                             if (updates) {
                                 SettingsButtonRow(
@@ -518,8 +521,8 @@ private fun SettingsRootPage(
                                     symbol = "bell", value = summary, chevron = true,
                                 )
                             }
-                            // Only once the server offers the account a forwarding address.
-                            if (inboxOffered) {
+                            // From the first frame, before the read answers: the page waits for the address.
+                            if (inboxShown) {
                                 if (updates) SettingsDivider()
                                 Box(Modifier.accessibilityFocus(inboxFocus)) {
                                     SettingsButtonRow(
@@ -528,9 +531,9 @@ private fun SettingsRootPage(
                                     )
                                 }
                             }
-                            // Only once the server says assistants may connect to the account.
-                            if (assistantsOffered) {
-                                if (updates || inboxOffered) SettingsDivider()
+                            // The same for Assistants, whose page waits for Peek's address for assistants.
+                            if (assistantsShown) {
+                                if (updates || inboxShown) SettingsDivider()
                                 Box(Modifier.accessibilityFocus(assistantsFocus)) {
                                     SettingsButtonRow(
                                         localized("assistants.row"), SETTINGS_ASSISTANTS, { onPush(PAGE_ASSISTANTS) },
@@ -541,7 +544,7 @@ private fun SettingsRootPage(
                             // Only for an account the server lets import from a shop, which it may still call Beta.
                             if (shopImportOffered) {
                                 LaunchedEffect(Unit) { source.action("shop-import-row-shown") }
-                                if (updates || inboxOffered || assistantsOffered) SettingsDivider()
+                                if (updates || inboxShown || assistantsShown) SettingsDivider()
                                 Box(Modifier.accessibilityFocus(shopImportFocus)) {
                                     SettingsButtonRow(
                                         localized("shopImport.title"), SETTINGS_SHOP_IMPORT, { onPush(PAGE_SHOP_IMPORT) },

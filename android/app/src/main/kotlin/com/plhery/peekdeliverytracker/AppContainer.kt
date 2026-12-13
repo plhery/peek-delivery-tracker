@@ -421,10 +421,10 @@ class AppContainer(
         friends = friendsClient,
     )
 
-    /** Settings' "Add parcels by email": the account's forwarding address, where the server offers one. */
+    /** Settings' "Add parcels by email": the account's forwarding address, on a server set up for it. */
     val addByEmail = AddByEmailStore(api.addByEmailClient())
 
-    /** Settings' Assistants: Peek's address for assistants and the ones connected, where assistants may connect to the account. */
+    /** Settings' Assistants: Peek's address for assistants and the ones connected, on a server set up for them. */
     val assistants = AssistantsStore(api.assistantsClient())
 
     /** Import from shops' requests for the account signed in: the rules, Track pages read, and how each read went. */

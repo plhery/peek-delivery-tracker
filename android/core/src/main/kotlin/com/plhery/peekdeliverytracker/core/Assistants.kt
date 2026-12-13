@@ -11,19 +11,21 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.JsonTransformingSerializer
 
-// Assistants.swift: Settings › Assistants, as on the website. The server opens it to some accounts only.
+// Assistants.swift: Settings › Assistants, as on the website, which every account has where the server is set up
+// for it.
 
 internal const val ASSISTANTS = "/api/account/assistants"
 
 /** The assistants' requests of `DeliveryApiClient`, for the account signed in: the app's client, or a test's fake. */
 interface AssistantsClient {
-    /** Peek's address for assistants and the ones connected, or null when the server answers 404: none may connect to this account. */
+    /** Peek's address for assistants and the ones connected, or null when the server, not set up for them, answers 404. */
     suspend fun read(): AssistantsResponse?
 
     /** Disconnects an assistant; one already gone counts as done. */
@@ -286,21 +288,29 @@ fun selfHostedNote(localizer: Localizer, source: String = AppConfiguration.sourc
 data class AssistantsOffer(val account: UUID, val value: AssistantsResponse)
 
 /**
- * Settings' Assistants for the account signed in (`AssistantsModel`): whether assistants may connect to it, read as
- * Settings opens, and Disconnect.
+ * Settings' Assistants for the account signed in (`AssistantsModel`): Peek's address for assistants and the ones
+ * connected, read as Settings opens, and Disconnect.
  *
- * [offer] is null until a read found the server offering it: it answers 404 until the feature is set up and open to
- * the account, and Settings then shows no row. A read that fails leaves what was read before, which before any answer
- * is no row, and what was read for one account never shows for another. A read that answers after a Disconnect began
- * is set aside, as it would bring back what that took away. Used from the main thread.
+ * Settings shows every account the row from its first frame, before any read answers. The server answers 404 only
+ * where it isn't set up for assistants at all: [unavailableFlow] then holds the account the read was for, and Settings
+ * shows it no row. [offer] is null until a read answers with one, which the page waits for. A read that fails leaves
+ * what was read before, the row included, and what was read for one account never applies to another. A read that
+ * answers after a Disconnect began is set aside, as it would bring back what that took away. Used from the main thread.
  */
 class AssistantsStore(private val client: AssistantsClient) {
     private val offerState = MutableStateFlow<AssistantsOffer?>(null)
+    private val unavailableState = MutableStateFlow<UUID?>(null)
+
+    /** The account the newest read is for, while it waits: the page waits for it before reading again. */
+    private val waitingState = MutableStateFlow<UUID?>(null)
     private val workingState = MutableStateFlow(false)
     private val failureState = MutableStateFlow<Throwable?>(null)
 
     /** What was last read or changed, for the account it was read for. */
     val offerFlow: StateFlow<AssistantsOffer?> = offerState.asStateFlow()
+
+    /** The account the server last answered 404 for, as it isn't set up for assistants: Settings shows it no row. */
+    val unavailableFlow: StateFlow<UUID?> = unavailableState.asStateFlow()
 
     /** Whether a Disconnect waits for the server: no other can begin meanwhile. */
     val workingFlow: StateFlow<Boolean> = workingState.asStateFlow()
@@ -308,7 +318,7 @@ class AssistantsStore(private val client: AssistantsClient) {
     /** Why the last Disconnect failed, until the next one begins or Settings closes ([dismiss]). */
     val failureFlow: StateFlow<Throwable?> = failureState.asStateFlow()
 
-    /** What the server offers [account], or null: Settings' row and page show only for it. */
+    /** What the server offers [account], or null until a read answers: the page shows the address only from it. */
     fun offer(account: UUID?): AssistantsResponse? = offerState.value?.takeIf { it.account == account }?.value
 
     /** Bumped as each Disconnect begins and ends: a read that saw it move is set aside. */
@@ -321,15 +331,28 @@ class AssistantsStore(private val client: AssistantsClient) {
     suspend fun read(account: UUID) {
         val started = changes
         val read = ++reads
+        waitingState.value = account
         val value = try {
             client.read()
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
             return
+        } finally {
+            if (read == reads) waitingState.value = null
         }
         if (started != changes || read != reads) return
         offerState.value = value?.let { AssistantsOffer(account, it) }
+        unavailableState.value = if (value == null) account else unavailableState.value?.takeIf { it != account }
+    }
+
+    /**
+     * The page opened before [account]'s offer came: waits for the read that may be bringing it, then reads again unless
+     * that one brought it, so that opening the page tries again after a read that failed.
+     */
+    suspend fun readIfMissing(account: UUID) {
+        waitingState.first { it != account }
+        if (offer(account) == null) read(account)
     }
 
     /**

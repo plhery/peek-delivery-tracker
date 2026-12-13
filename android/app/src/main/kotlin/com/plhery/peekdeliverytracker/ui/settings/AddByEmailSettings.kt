@@ -117,20 +117,20 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.util.UUID
 import kotlin.math.max
 
-// AddByEmailView.swift's `AddByEmailPage` and the web's AddByEmail.tsx: Settings' "Add parcels by email", which the
-// server offers some accounts only.
+// AddByEmailView.swift's `AddByEmailPage` and the web's AddByEmail.tsx: Settings' "Add parcels by email", which every
+// account has where the server is set up for it.
 
 /**
  * The forwarding address's page, pushed in Settings for [account]: the intro in subheadline secondary and its link to
- * the whole guide, in the language the guides are read in, where the server serves its guides ([guidePages]), then
- * "inbox.start" while the account has no address yet. Forwarding one email by hand is all
- * it asks then: the address to copy or share, and what the last emails did, with what a few of them call for; then
- * whether each parcel an email adds is notified, and whether what an email says goes on its parcel's note, each on
- * unless switched off; having the mail service forward by itself,
- * with its steps ([ForwardingSteps]), stays folded away until wanted, or until Gmail's confirmation is waiting; last, a
- * new address, which asks first, and the address turned off. What it asks runs in the app's scope ([ADD_BY_EMAIL_PAGE]);
- * while it waits, a spinner stands at the bar's trailing end and nothing on the page, the back or the sheet's close can
- * be pressed. Why it failed shows under the intro, and TalkBack says it.
+ * the whole guide, in the language the guides are read in, where the server serves its guides ([guidePages]); a spinner
+ * where the rest goes until the server's answer comes, which the page reads itself if Settings' read brought none; then
+ * "inbox.start" while the account has no address yet. Forwarding one email by hand is all it asks then: the address to
+ * copy or share, and what the last emails did, with what a few of them call for; then whether each parcel an email adds
+ * is notified, and whether what an email says goes on its parcel's note, each on unless switched off; having the mail
+ * service forward by itself, with its steps ([ForwardingSteps]), stays folded away until wanted, or until Gmail's
+ * confirmation is waiting; last, a new address, which asks first, and the address turned off. What it asks runs in the
+ * app's scope ([ADD_BY_EMAIL_PAGE]); while it waits, a spinner stands at the bar's trailing end and nothing on the page,
+ * the back or the sheet's close can be pressed. Why it failed shows under the intro, and TalkBack says it.
  */
 @Composable
 internal fun AddByEmailPage(state: AccountHost, account: UUID, scroll: ScrollState, onBack: () -> Unit) {
@@ -181,12 +181,15 @@ internal fun AddByEmailPage(state: AccountHost, account: UUID, scroll: ScrollSta
                 color = colors.warning, style = type.subheadline.sfLines(),
             )
         }
-        if (offer != null && inbox == null) {
+        if (offer == null) {
+            LaunchedEffect(account) { store.readIfMissing(account) }
+            PageLoading(ADD_BY_EMAIL_LOADING)
+        } else if (inbox == null) {
             val focus = remember { AccessibilityFocus() }
             FirstParcelPrimaryButton(localized("inbox.start"), "envelope", false, ADD_BY_EMAIL_START, focus, Modifier.fillMaxWidth()) {
                 run { store.open(account) }
             }
-        } else if (offer != null && inbox != null) {
+        } else {
             // What was copied and the renewal asked about are the address's: a new one starts afresh.
             var copied by rememberSaveable(inbox.address) { mutableStateOf(false) }
             var confirmingRenew by rememberSaveable(inbox.address) { mutableStateOf(false) }
@@ -819,6 +822,7 @@ internal const val ADD_BY_EMAIL_ERROR = "$ADD_BY_EMAIL_TAG.error"
 internal const val ADD_BY_EMAIL_GUIDE = "$ADD_BY_EMAIL_TAG.guide"
 internal const val ADD_BY_EMAIL_AMAZON_GUIDE = "$ADD_BY_EMAIL_TAG.amazonGuide"
 internal const val ADD_BY_EMAIL_WORKING = "$ADD_BY_EMAIL_TAG.working"
+internal const val ADD_BY_EMAIL_LOADING = "$ADD_BY_EMAIL_TAG.loading"
 internal const val ADD_BY_EMAIL_FILTER = "$ADD_BY_EMAIL_TAG.filter"
 internal const val ADD_BY_EMAIL_FILTER_COPY = "$ADD_BY_EMAIL_FILTER.copy"
 internal const val ADD_BY_EMAIL_CONFIRMATION = "$ADD_BY_EMAIL_TAG.confirmation"

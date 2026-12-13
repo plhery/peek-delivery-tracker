@@ -87,16 +87,16 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.util.UUID
 import kotlinx.coroutines.launch
 
-// AssistantsView.swift's `AssistantsPage` and the website's Settings › Assistants, which the server opens to some
-// accounts only.
+// AssistantsView.swift's `AssistantsPage` and the website's Settings › Assistants, which every account has where the
+// server is set up for it.
 
 /**
  * The assistants' page, pushed in Settings for [account], as the website's: the intro in subheadline secondary and
- * the link to the public page on connecting an assistant, which says the same and more; why
- * the last Disconnect failed, which TalkBack says; then, once the server answered, the address to give an assistant,
- * how to add Peek to each one, what to ask one, and the ones connected, each with Disconnect. A Disconnect runs in the
- * app's scope; while it waits, a spinner stands at the bar's trailing end, and neither the back, the sheet's close nor
- * another Disconnect can be pressed.
+ * the link to the public page on connecting an assistant, which says the same and more; why the last Disconnect
+ * failed, which TalkBack says; then a spinner until the server's answer comes, which the page reads itself if Settings'
+ * read brought none, and once it came the address to give an assistant, how to add Peek to each one, what to ask one,
+ * and the ones connected, each with Disconnect. A Disconnect runs in the app's scope; while it waits, a spinner stands
+ * at the bar's trailing end, and neither the back, the sheet's close nor another Disconnect can be pressed.
  */
 @Composable
 internal fun AssistantsPage(state: AccountHost, account: UUID, scroll: ScrollState, onBack: () -> Unit) {
@@ -143,7 +143,10 @@ internal fun AssistantsPage(state: AccountHost, account: UUID, scroll: ScrollSta
                 color = colors.warning, style = type.subheadline.sfLines(),
             )
         }
-        if (offer != null) {
+        if (offer == null) {
+            LaunchedEffect(account) { store.readIfMissing(account) }
+            PageLoading(ASSISTANTS_LOADING)
+        } else {
             AddressGroup(state, offer.mcpUrl)
             Setups(offer.mcpUrl) { source.action(it) }
             Uses()
@@ -457,6 +460,7 @@ internal const val ASSISTANTS_TAG = "assistants"
 internal const val ASSISTANTS_GUIDE = "$ASSISTANTS_TAG.guide"
 internal const val ASSISTANTS_ERROR = "$ASSISTANTS_TAG.error"
 internal const val ASSISTANTS_WORKING = "$ASSISTANTS_TAG.working"
+internal const val ASSISTANTS_LOADING = "$ASSISTANTS_TAG.loading"
 internal const val ASSISTANTS_ADDRESS = "$ASSISTANTS_TAG.address"
 internal const val ASSISTANTS_COPY = "$ASSISTANTS_TAG.copy"
 internal const val ASSISTANTS_SETUP = "$ASSISTANTS_TAG.setup"

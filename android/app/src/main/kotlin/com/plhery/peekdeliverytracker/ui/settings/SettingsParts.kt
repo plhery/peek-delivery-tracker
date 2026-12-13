@@ -62,7 +62,9 @@ import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.deliveries.FirstParcelPrimaryButton
 import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
+import com.plhery.peekdeliverytracker.ui.deliveries.REGULAR_SPINNER
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
+import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.Toggle
 import com.plhery.peekdeliverytracker.ui.draw.stroke
@@ -655,11 +657,23 @@ internal fun SignInOffer(onSignIn: () -> Unit) {
     }
 }
 
+/**
+ * `ProgressView()` where a pushed page's content goes while the server's answer is on its way: the app's spinner at the
+ * regular size, in the secondary label, in the middle of a room [PAGE_LOADING] tall.
+ */
+@Composable
+internal fun PageLoading(tag: String) {
+    Box(Modifier.fillMaxWidth().heightIn(min = PAGE_LOADING).testTag(tag), contentAlignment = Alignment.Center) {
+        ActivityIndicator(size = REGULAR_SPINNER, tint = PeekTheme.colors.secondaryLabel)
+    }
+}
+
 internal fun appearanceTag(option: AppAppearance) = "$SETTINGS_APPEARANCE.${option.rawValue}"
 
 internal fun settingsLanguageTag(language: AppLanguage) = "$SETTINGS_LANGUAGE.${language.rawValue}"
 
 internal val ROW_PADDING = 15.dp
+private val PAGE_LOADING = 120.dp
 internal val ROW_HEIGHT = 54.dp
 /** The picker's room between its value and its chevrons. */
 private val PICKER_GAP = 4.dp

@@ -9,15 +9,16 @@ import com.plhery.peekdeliverytracker.core.api.ForwardingConfirmation
 import kotlinx.coroutines.CompletableDeferred
 
 /**
- * The forwarding address as a test sets it: each read answers [offer] (null for a server that offers the account none,
- * as its 404 reads), or fails with [failure]; turning on gives [opened], renewing [renewed], turning off leaves the
- * offer without an address, and switching the notification gives the address with it switched. A change waits for
- * [changing] when a test holds it, then fails with [changeFailure] if a test sets one. [requests] notes what was asked,
- * in order. Nothing leaves the test.
+ * The forwarding address as a test sets it: each read waits for [reading] when a test holds it, then answers [offer]
+ * (null for a server not set up for adding by email, as its 404 reads), or fails with [failure]; turning on gives
+ * [opened], renewing [renewed], turning off leaves the offer without an address, and switching the notification gives
+ * the address with it switched. A change waits for [changing] when a test holds it, then fails with [changeFailure] if a
+ * test sets one. [requests] notes what was asked, in order. Nothing leaves the test.
  */
 class FakeAddByEmailClient : AddByEmailClient {
     var offer: AddByEmailResponse? = null
     var failure: Exception? = null
+    var reading: CompletableDeferred<Unit>? = null
     var changeFailure: Exception? = null
     var changing: CompletableDeferred<Unit>? = null
     var opened: AddByEmail = AddByEmailFixtures.mailbox()
@@ -26,6 +27,7 @@ class FakeAddByEmailClient : AddByEmailClient {
 
     override suspend fun read(): AddByEmailResponse? {
         requests += "read"
+        reading?.await()
         failure?.let { throw it }
         return offer
     }

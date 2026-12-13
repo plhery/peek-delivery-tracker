@@ -127,7 +127,7 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const id = send.mock.calls[0][0].id;
     await waitFor(() => expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-not-received', 'success'));
     // Not a yes: the question stands on the next visit.
-    expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN });
+    expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN, contact: true });
 
     await user.click(within(bubble()).getByRole('button', { name: 'Add details' }));
     const sheet = screen.getByRole('dialog', { name: 'Add details' });
@@ -377,6 +377,107 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
     rerender(<Page {...subject} kind="unknown" />);
     expect(within(row()).getByText('Does the carrier’s own site show it?')).toBeVisible();
+  });
+});
+
+describe('the carrier to contact after an answer a delivery issue may lie behind', () => {
+  const contact = { carrier: 'UPS', href: 'https://ups.example/help' };
+  const shown = (name: string) => mocks.track.mock.calls.filter(([action]) => action === name).length;
+
+  it('names the carrier in Pip’s reply to a wrong status, beside the details, and counts the link shown and followed', async () => {
+    const user = userEvent.setup();
+    const { send, notes } = open({ contact });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Wrong status' }));
+    expect(within(bubble()).getByRole('status')).toHaveTextContent('Tell us where we’re wrong, or contact UPS if there’s a delivery issue.');
+    const link = within(bubble()).getByRole('link', { name: 'Contact UPS support' });
+    expect(link).toHaveAttribute('href', contact.href);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(shown('parcel-feedback-contact-reply-shown')).toBe(1);
+    await waitFor(() => expect(notes.memory).toEqual({ at: expect.any(String), scan: SCAN, contact: true }));
+    await user.click(link);
+    expect(mocks.track).toHaveBeenLastCalledWith('parcel-feedback-contact-reply');
+
+    // The details follow under the same answer; the carrier stays named, and the link is counted shown once.
+    await user.click(within(bubble()).getByRole('button', { name: 'Add details' }));
+    const sheet = screen.getByRole('dialog', { name: 'What’s off?' });
+    await user.type(within(sheet).getByLabelText('Anything to add? Optional'), 'Says delivered, it isn’t.');
+    await user.click(within(sheet).getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ reasons: ['status'], note: 'Says delivered, it isn’t.' }));
+    await waitFor(() => expect(within(bubble()).queryByRole('button', { name: 'Add details' })).toBeNull());
+    expect(within(bubble()).getByText('Thanks, noted.')).toBeVisible();
+    expect(within(bubble()).getByRole('link', { name: 'Contact UPS support' })).toBeVisible();
+    expect(shown('parcel-feedback-contact-reply-shown')).toBe(1);
+  });
+
+  it('names it after a wrong estimate too, and says nothing new after other reasons or without a support page', async () => {
+    const user = userEvent.setup();
+    const estimate = open({ contact, estimated: true });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Wrong estimate' }));
+    expect(within(bubble()).getByRole('link', { name: 'Contact UPS support' })).toBeVisible();
+    estimate.unmount();
+
+    const steps = open({ contact });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Missing steps' }));
+    expect(within(bubble()).getByRole('status')).toHaveTextContent('Thanks! I’ll look into it.');
+    expect(within(bubble()).queryByRole('link')).toBeNull();
+    await waitFor(() => expect(steps.notes.memory).toEqual({ at: expect.any(String), scan: SCAN }));
+    steps.unmount();
+
+    const none = open();
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    await user.click(within(bubble()).getByRole('button', { name: 'Wrong status' }));
+    expect(within(bubble()).getByRole('status')).toHaveTextContent('Thanks! I’ll look into it.');
+    expect(within(bubble()).queryByRole('link')).toBeNull();
+    // Still remembered: a support page found later is linked on the next visit.
+    await waitFor(() => expect(none.notes.memory).toEqual({ at: expect.any(String), scan: SCAN, contact: true }));
+    expect(shown('parcel-feedback-contact-reply-shown')).toBe(1);
+  });
+
+  it('says it quietly in Pip’s place on the next visit, without him, until the next update', async () => {
+    const user = userEvent.setup();
+    const issue = () => memoryNotes({ at: hoursAgo(1), scan: SCAN, contact: true });
+    const withMenu = open({ menu: true, contact, notes: issue() });
+    expect(bubble()).toBeNull();
+    const line = screen.getByRole('link', { name: 'Don’t hesitate to contact UPS in case of a delivery issue.' });
+    expect(line).toHaveAttribute('href', contact.href);
+    expect(line).toHaveAttribute('target', '_blank');
+    expect(document.querySelector('.peekfb')).not.toHaveTextContent('Report a problem');
+    expect(mocks.track.mock.calls.map(([action]) => action)).toEqual(['parcel-feedback-held', 'parcel-feedback-contact-line-shown']);
+    await user.click(line);
+    expect(mocks.track).toHaveBeenLastCalledWith('parcel-feedback-contact-line');
+    // Opened again by choice, the question takes its place.
+    await user.click(screen.getByRole('button', { name: 'Menu: Report a problem' }));
+    expect(within(bubble()).getByText('What’s off?')).toBeVisible();
+    expect(screen.queryByRole('link', { name: /^Don’t hesitate/ })).toBeNull();
+    withMenu.unmount();
+
+    // Without a menu, the way to report a problem stays beside it.
+    const linkPage = open({ contact, notes: issue() });
+    expect(screen.getByRole('link', { name: /^Don’t hesitate/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Report a problem' })).toBeVisible();
+    linkPage.unmount();
+
+    // The next update asks again.
+    open({ contact, update: '4:2026-10-09T09:00:00.000Z', notes: issue() });
+    expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
+    expect(screen.queryByRole('link', { name: /^Don’t hesitate/ })).toBeNull();
+  });
+
+  it('leaves the line out after other answers, without a support page, or where the page links the carrier’s help already', () => {
+    for (const subject of [
+      { contact, notes: memoryNotes({ at: hoursAgo(1), scan: SCAN }) },
+      { notes: memoryNotes({ at: hoursAgo(1), scan: SCAN, contact: true }) },
+      { contact, helpShown: true, notes: memoryNotes({ at: hoursAgo(1), scan: SCAN, contact: true }) },
+    ]) {
+      const page = open({ menu: true, ...subject });
+      expect(document.querySelector('.peekfb')).toBeNull();
+      page.unmount();
+    }
+    expect(mocks.track).not.toHaveBeenCalledWith('parcel-feedback-contact-line-shown');
   });
 });
 

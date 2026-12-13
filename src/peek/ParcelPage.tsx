@@ -39,7 +39,7 @@ import { Actions, type PingAction } from './parcel/Actions';
 import { AlertsSheet } from './parcel/AlertsSheet';
 import { deliveryCalendar, deliverySlot, downloadCalendar } from './parcel/calendar';
 import { CardBell, LinkCard } from './parcel/Card';
-import { carrierLinks, FreshnessLine, Notes, NumberSection, ShipmentFacts } from './parcel/Details';
+import { carrierHelp, carrierLinks, FreshnessLine, Notes, NumberSection, ShipmentFacts } from './parcel/Details';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from './parcel/Feedback';
 import { missingStep, updateIdentity } from './parcel/feedbackModel';
 import { linkFeedbackNotes } from './parcel/feedbackNotes';
@@ -572,6 +572,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // while the check opening the link queued is on its way, as the page may still show the parcel as it stood weeks ago.
   const feedbackNotes = useMemo(() => linkFeedbackNotes(linkId), [linkId]);
   const showPeekAi = useShowPeekAi();
+  const contactHelp = carrierKnown ? carrierHelp(parcel, displayed, locale) : null;
   const feedback = useParcelFeedback({
     kind: sample || present || checking || catchingUp || offline || afterwards || placeholder || frozen ? null
       : !carrierKnown ? 'unknown' : automatic || moving ? 'found' : null,
@@ -581,6 +582,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     missing: missingStep(parcel, stage, displayed, locale),
     carrier: displayed.name,
     busy: !!word || sharing || alerting || !!keepSheet || !!forgetting || mapOpen || addingPostcode,
+    // Where to ask the carrier, as the quiet note on a stalled parcel links it (`Notes`), and not twice.
+    contact: contactHelp && { carrier: contactHelp.name, href: contactHelp.href },
+    helpShown: carrierKnown && flag === 'stalled' && !awaitingHandover(parcel.events),
     notes: feedbackNotes,
     send: (answer) => sendLinkFeedback(linkId, answer, key),
   });

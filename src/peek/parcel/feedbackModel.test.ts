@@ -62,6 +62,10 @@ describe('when a parcel’s question is asked', () => {
     expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', back: 'b', more: 1 })).toEqual({ at: hoursAgo(1), scan: 'a', back: 'b' });
     expect(feedbackMemory({ at: hoursAgo(1) })).toEqual({ at: hoursAgo(1), scan: '' });
     expect(feedbackMemory({ back: 'b' })).toEqual({ back: 'b' });
+    // An answer a delivery issue may lie behind is kept with it, and only with an answer.
+    expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', contact: true })).toEqual({ at: hoursAgo(1), scan: 'a', contact: true });
+    expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', contact: 'yes' })).toEqual({ at: hoursAgo(1), scan: 'a' });
+    expect(feedbackMemory({ back: 'b', contact: true })).toEqual({ back: 'b' });
     // What an earlier version kept of a yes is let go: any answer holds the question back now.
     expect(feedbackMemory({ at: hoursAgo(1), scan: 'a', right: 'a' })).toEqual({ at: hoursAgo(1), scan: 'a' });
     // A time that is none, or words too long to be this page's, are dropped.

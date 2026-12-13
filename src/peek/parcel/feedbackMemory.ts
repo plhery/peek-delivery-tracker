@@ -5,6 +5,11 @@ export interface FeedbackMemory {
   at?: string;
   /** What the page showed then (`updateIdentity`). */
   scan?: string;
+  /**
+   * The answer was one a delivery issue may lie behind ("I haven't received it", a wrong status or estimate): until the
+   * next update, the question's place points to the carrier instead.
+   */
+  contact?: true;
   /** What the page showed when the question was asked on the way back from the carrier's site. */
   back?: string;
 }
@@ -25,10 +30,11 @@ function text(value: unknown, limit: number): string | undefined {
 /** A stored memory, read back: anything else is no memory. */
 export function feedbackMemory(value: unknown): FeedbackMemory | null {
   if (!value || typeof value !== 'object') return null;
-  const { at, scan, back } = value as Record<string, unknown>;
+  const { at, scan, back, contact } = value as Record<string, unknown>;
   const answered = text(at, 40);
   const kept: FeedbackMemory = {
-    ...(answered && Number.isFinite(Date.parse(answered)) ? { at: answered, scan: text(scan, UPDATE_LIMIT) ?? '' } : {}),
+    ...(answered && Number.isFinite(Date.parse(answered))
+      ? { at: answered, scan: text(scan, UPDATE_LIMIT) ?? '', ...(contact === true ? { contact: true as const } : {}) } : {}),
     ...(text(back, UPDATE_LIMIT) ? { back: text(back, UPDATE_LIMIT) } : {}),
   };
   return kept.at || kept.back ? kept : null;

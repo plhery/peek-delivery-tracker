@@ -362,6 +362,9 @@ export function ParcelDetail({
     missing: missingStep(parcel, current?.stage, displayedCarrier, locale),
     carrier: displayedCarrier.name,
     busy: sharing || alertsOpen || editingCarrier || confirmingDelete || mapOpen || noteBusy,
+    // The ••• menu's way to the carrier's support, which the quiet note on a stalled parcel links already.
+    contact: help && { carrier: help.name, href: help.href },
+    helpShown: !!quiet?.link,
     notes: feedbackNotes,
     send: async (answer) => { await sendFeedback?.(parcel.id, answer); },
   });

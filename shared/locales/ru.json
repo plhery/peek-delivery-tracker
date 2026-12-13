@@ -1429,6 +1429,8 @@
   "feedback.missing.note": "Что случилось?",
   "feedback.pip.sent": "Спасибо! Я разберусь.",
   "feedback.addNote": "Добавить подробности",
+  "feedback.contact.line": "Если с доставкой возникла проблема, не стесняйтесь связаться с {{carrier}}.",
+  "feedback.contact.reply": "Расскажите, где мы ошиблись, или свяжитесь с {{carrier}}, если возникла проблема с доставкой.",
   "feedback.note": "Хотите что-то добавить? Необязательно",
   "feedback.noteLeft.one": "Остался {{count}} символ",
   "feedback.noteLeft.few": "Осталось {{count}} символа",

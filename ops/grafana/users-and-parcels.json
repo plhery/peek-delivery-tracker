@@ -7033,6 +7033,93 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 103,
+      "title": "Carrier contact after an answer",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 347,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 104,
+      "title": "Carrier contact after an answer: shown and followed per week",
+      "description": "The link to the carrier's support page given to a reader who said a parcel's page was wrong, where the carrier has one: \"Pip's reply\", right after a wrong status or estimate, and \"Line\", the quiet line in the question's place on a later visit, after either answer or \"I haven't received it\", until the parcel's next update (none while the note on a stalled parcel links it already). How many sessions each showed in and how many followed it, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. Sessions shown counts each session once a week; followed of shown is the share of those that tapped it. The apps count both from their release after this panel. From Umami's parcel-feedback-contact-reply-shown, parcel-feedback-contact-reply, parcel-feedback-contact-line-shown and parcel-feedback-contact-line events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 348,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), places(shown, followed, place) as (values\n  ('parcel-feedback-contact-reply-shown', 'parcel-feedback-contact-reply', '1 Pip''s reply'),\n  ('parcel-feedback-contact-line-shown', 'parcel-feedback-contact-line', '2 Line')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, p.place, e.session_id,\n    bool_or(e.event_name = p.shown) as shown,\n    count(*) filter (where e.event_name = p.followed) as taps\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join places p on e.event_name in (p.shown, p.followed)\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-feedback-contact-reply-shown', 'parcel-feedback-contact-reply', 'parcel-feedback-contact-line-shown', 'parcel-feedback-contact-line')\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(place, 3) as \"Place\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where taps > 0) as \"Sessions that followed\",\n  round(100.0 * count(*) filter (where shown and taps > 0) / nullif(count(*) filter (where shown), 0), 1) as \"Followed of shown\",\n  sum(taps) as \"Taps\"\nfrom sessions\ngroup by week, platform, place\norder by week desc, platform, place"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Followed of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

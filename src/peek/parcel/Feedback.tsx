@@ -31,7 +31,10 @@ import { Toast } from './Toast';
  * update, and the reader opens him again from the page's menu, or from a
  * link in his place on a page without one. An answer is given in place; a sheet takes
  * the words. A reader who hasn't received the parcel is given the next step:
- * who to ask, in the words that fit what the page says.
+ * who to ask, in the words that fit what the page says. A wrong status or estimate
+ * may hide a delivery issue: Pip's reply names the carrier to contact, and so
+ * does a quiet line in his place until the next update, after either answer or
+ * "I haven't received it".
  */
 export interface FeedbackSubject {
   /** A carrier answers for the parcel, or none was found. Null asks nothing. */
@@ -48,6 +51,10 @@ export interface FeedbackSubject {
   missing?: MissingStep;
   /** Something else is said or asked over the page: the question on the way back waits for another visit. */
   busy?: boolean;
+  /** Where to contact the carrier about a delivery issue, as the page's "Contact … support" links it. Without it, nothing points there. */
+  contact?: CarrierContact | null;
+  /** The page already points to the carrier's help, in the note on a parcel gone quiet: the line in Pip's place is left out. */
+  helpShown?: boolean;
   /** This browser's memory of the question; the same object for as long as the parcel is the same. */
   notes: FeedbackNotes;
   send: SendParcelFeedback;
@@ -63,10 +70,16 @@ type Open =
   | { sheet: 'missing'; id: string; page: FeedbackPage }
   | { sheet: 'carrier' };
 type Word = { say: 'back'; site: string } | { say: 'back-right' | 'back-sent' | 'failed' };
+/** The carrier's help page, named as it is linked. */
+export interface CarrierContact { carrier: string; href: string }
 
 const ACTIONS = {
   right: 'parcel-feedback-right', wrong: 'parcel-feedback-wrong', found_elsewhere: 'parcel-feedback-carrier', not_received: 'parcel-feedback-not-received',
 } as const;
+/** What is off, said, may be a delivery issue rather than Peek's reading: the reply and the line after it name the carrier to contact. */
+const ISSUE_REASONS: readonly ApiParcelFeedbackReason[] = ['status', 'estimate'];
+const mayHideIssue = (feedback: ParcelFeedback) =>
+  feedback.answer === 'not_received' || (feedback.answer === 'wrong' && !!feedback.reasons?.some((reason) => ISSUE_REASONS.includes(reason)));
 const MISSING_KEYS: Record<FeedbackPage, MessageKey> = {
   delivered: 'feedback.missing.delivered',
   written_ahead: 'feedback.missing.writtenAhead',
@@ -102,6 +115,10 @@ export interface ParcelFeedbackState {
   moment: Moment;
   /** The question is held back by an answer; `reopen` brings it back. */
   held: boolean;
+  /** Held back after an answer that may hide a delivery issue: the carrier to contact, said quietly in Pip's place. */
+  contactLine: CarrierContact | null;
+  /** Pip's reply to a wrong status or estimate, just given: the carrier to contact beside the details. */
+  contactReply: CarrierContact | null;
   open: Open | null;
   word: Word | null;
   /** Where the standing question stands on the page: what a sheet hands the focus back to. */
@@ -124,12 +141,18 @@ export interface ParcelFeedbackState {
   close(): void;
 }
 
-export function useParcelFeedback({ kind: subject, update, carrier, scanned = true, estimated = false, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
+export function useParcelFeedback({
+  kind: subject, update, carrier, scanned = true, estimated = false, missing, busy = false, contact = null, helpShown = false, notes, send,
+}: FeedbackSubject): ParcelFeedbackState {
   const { locale } = useI18n();
   // A site that doesn't keep answers (`PARCEL_FEEDBACK`) asks nothing: no question, no question on the way back.
   const kind = useSite().parcelFeedback ? subject : null;
   // Answered about what the page shows: the question waits for the parcel's next update.
-  const held = useMemo(() => kind === 'found' && heldBack(notes.read(), update), [kind, notes, update]);
+  const [held, issue] = useMemo(() => {
+    const memory = notes.read();
+    const back = kind === 'found' && heldBack(memory, update);
+    return [back, back && !!memory.contact];
+  }, [kind, notes, update]);
   const start: Moment = held ? 'held' : 'ask';
   const [flow, setFlow] = useState<{ notes: FeedbackNotes; update: string; kind: FeedbackSubject['kind']; moment: Moment }>({ notes, kind, update, moment: start });
   // Another parcel, or a carrier found while the page was open, starts over; a new update brings the question back.
@@ -137,6 +160,12 @@ export function useParcelFeedback({ kind: subject, update, carrier, scanned = tr
   const go = (next: Moment) => setFlow({ notes, kind, update, moment: next });
   // Counted as the page opens on it, once for each update.
   useEffect(() => { if (start === 'held') trackAction('parcel-feedback-held'); }, [start, notes, update]);
+  // The line in Pip's place, counted as it shows, as its tap counts as followed.
+  const line = issue && !helpShown && contact ? contact : null;
+  const lineShown = start === 'held' && !!line;
+  useEffect(() => { if (lineShown) trackAction('parcel-feedback-contact-line-shown'); }, [lineShown, notes, update]);
+  // The reason picked in place was a wrong status or estimate: Pip's reply names the carrier.
+  const [reply, setReply] = useState(false);
   const [open, setOpen] = useState<Open | null>(null);
   const [word, setWord] = useState<Word | null>(null);
   // The answer given in place, for the note that may follow it.
@@ -146,13 +175,17 @@ export function useParcelFeedback({ kind: subject, update, carrier, scanned = tr
   // hands the focus back to, and the page would jump to its first control instead.
   const after = useRef<Moment | null>(null);
 
-  const remember = () => notes.write({ ...notes.read(), at: new Date().toISOString(), scan: update });
+  // What was answered about, and whether a delivery issue may lie behind it; the question asked on the way back stays known.
+  const remember = (feedback: ParcelFeedback) => {
+    const { back } = notes.read();
+    notes.write({ ...back ? { back } : {}, at: new Date().toISOString(), scan: update, ...mayHideIssue(feedback) ? { contact: true } : {} });
+  };
 
   async function deliver(feedback: ParcelFeedback, first = true): Promise<boolean> {
     try {
       await send({ ...feedback, app: 'web', locale });
       if (first) trackAction(ACTIONS[feedback.answer], 'success');
-      remember();
+      remember(feedback);
       return true;
     } catch {
       if (first) trackAction(ACTIONS[feedback.answer], 'error');
@@ -194,6 +227,8 @@ export function useParcelFeedback({ kind: subject, update, carrier, scanned = tr
     missing,
     moment,
     held: moment === 'held',
+    contactLine: moment === 'held' ? line : null,
+    contactReply: reply && contact && (moment === 'sent' || moment === 'noted') ? contact : null,
     open,
     word,
     place,
@@ -217,6 +252,9 @@ export function useParcelFeedback({ kind: subject, update, carrier, scanned = tr
     pick(reason) {
       const id = crypto.randomUUID();
       given.current = { sheet: 'wrong', id, reasons: [reason], asked: 'page' };
+      const named = ISSUE_REASONS.includes(reason) && !!contact;
+      setReply(named);
+      if (named) trackAction('parcel-feedback-contact-reply-shown');
       go('sent');
       void deliver({ id, answer: 'wrong', reasons: [reason], asked: 'page' }).then((sent) => {
         if (sent) return;
@@ -242,6 +280,7 @@ export function useParcelFeedback({ kind: subject, update, carrier, scanned = tr
       // The question at the edge of the screen leaves with its buttons: the sheet returns to the standing one.
       place.current?.focus({ preventScroll: true });
       setWord(null);
+      setReply(false);
       setOpen({ sheet: 'wrong', id: crypto.randomUUID(), reasons: [], asked: 'back' });
     },
     elsewhere: () => setOpen({ sheet: 'carrier' }),
@@ -311,6 +350,21 @@ function NextStep({ feedback }: { feedback: ParcelFeedbackState }) {
       {feedback.moment === 'missing'
         ? <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>
         : <Said>{t('feedback.missing.noted')}</Said>}
+    </span>
+  </>;
+}
+
+/** Pip's reply to a wrong status or estimate: where Peek may be wrong, a note says; a delivery issue, the carrier. */
+function ContactReply({ feedback, contact }: { feedback: ParcelFeedbackState; contact: CarrierContact }) {
+  const { t } = useI18n();
+  return <>
+    <p className="peekfb-next" role="status">{t('feedback.contact.reply', { carrier: contact.carrier })}</p>
+    <span className="peekfb-then">
+      {feedback.moment === 'sent'
+        ? <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>
+        : <Said>{t('feedback.missing.noted')}</Said>}
+      <a className="peekfb-help" href={contact.href} target="_blank" rel="noopener noreferrer"
+        onClick={() => trackAction('parcel-feedback-contact-reply')}><span>{t('detail.contactCarrier', { carrier: contact.carrier })}</span><Icon name="arrow" /></a>
     </span>
   </>;
 }
@@ -424,19 +478,24 @@ export function FeedbackQuestion({ feedback, menu = false }: { feedback: ParcelF
     </div>;
   }
   if (held) {
-    return menu ? null : <div ref={stand} className="peekfb">
+    // After an answer that may hide a delivery issue, the carrier to contact, quietly, without Pip.
+    const line = feedback.contactLine;
+    return menu && !line ? null : <div ref={stand} className="peekfb">
       <div ref={place} className="peekfb-quiet" tabIndex={-1}>
-        <button type="button" className="peekfb-report" onClick={feedback.reopen}>{t('feedback.report')}</button>
+        {line && <a className="peekfb-contact" href={line.href} target="_blank" rel="noopener noreferrer"
+          onClick={() => trackAction('parcel-feedback-contact-line')}><span>{t('feedback.contact.line', { carrier: line.carrier })}</span><Icon name="arrow" /></a>}
+        {!menu && <button type="button" className="peekfb-report" onClick={feedback.reopen}>{t('feedback.report')}</button>}
       </div>
     </div>;
   }
   return <div ref={stand} className="peekfb">
-    <div className="peekfb-pip" data-moment={moment} data-mood={HAPPY.includes(moment) ? 'happy' : undefined}>
+    <div className="peekfb-pip" data-moment={moment} data-mood={HAPPY.includes(moment) ? 'happy' : undefined} data-contact={feedback.contactReply ? '' : undefined}>
       <SmallPip />
       <div ref={place} className="peekfb-bubble" tabIndex={-1}>
         <div key={moment} className="peekfb-say" data-moved={moved}>
           {moment === 'right' ? <Said>{t('feedback.pip.right')}</Said>
             : moment === 'missing' || moment === 'missing-noted' ? <NextStep feedback={feedback} />
+            : feedback.contactReply ? <ContactReply feedback={feedback} contact={feedback.contactReply} />
             : moment === 'sent' || moment === 'noted' ? <>
               <Said>{t('feedback.pip.sent')}</Said>
               {moment === 'sent' && <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>}

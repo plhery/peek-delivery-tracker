@@ -1429,6 +1429,8 @@
   "feedback.missing.note": "O que aconteceu?",
   "feedback.pip.sent": "Obrigado! Vou ver isso.",
   "feedback.addNote": "Adicionar detalhes",
+  "feedback.contact.line": "Não hesites em contactar {{carrier}} se houver algum problema com a entrega.",
+  "feedback.contact.reply": "Diz-nos onde nos enganámos, ou contacta {{carrier}} se houver um problema com a entrega.",
   "feedback.note": "Algo a acrescentar? Opcional",
   "feedback.noteLeft.one": "Resta 1 carácter",
   "feedback.noteLeft.few": "Restam {{count}} caracteres",

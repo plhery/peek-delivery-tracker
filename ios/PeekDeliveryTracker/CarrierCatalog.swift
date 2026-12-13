@@ -2160,7 +2160,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// twice, read with one zero fewer when that holds its check digit; and a Packlink reference's two letters,
     /// year and COM or PRO with eleven digits opening with four zeros is such a reference with a zero of that
     /// run typed twice, read with one zero fewer. A number of ten characters or more
-    /// pasted twice, in a row or into itself, reads once, unless it repeats one character or a checked shape takes it whole
+    /// pasted twice, in a row or into itself when its own check digit holds, reads once, unless it repeats one character or a checked shape takes it whole
     /// (`hasCheckedShape`). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1
     /// and sixteen digits), after JRT or GFUS and GFCA, after the C of an Evri UK C00HHA barcode, and among the digits of a JRT number, an Allegro One
     /// AD0 number, a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX
@@ -2297,8 +2297,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice: in a row,
-    /// or into itself, its start before the whole number and its end after it. Not one character repeated, nor
-    /// what a checked shape takes whole.
+    /// or into itself, its start before the whole number and its end after it, when the number once has three
+    /// different characters or more and is a checked shape whose check digit holds. Not one character repeated,
+    /// nor what a checked shape takes whole.
     private static func pastedTwice(_ typed: String) -> String? {
         let characters = Array(typed)
         guard characters.count % 2 == 0, (20...80).contains(characters.count),
@@ -2307,6 +2308,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         for at in 0..<half {
             let once = characters[at..<(at + half)]
             guard (characters[..<at] + characters[(at + half)...]).elementsEqual(once) else { continue }
+            if at > 0, Set(once).count < 3 || !hasCheckedShape(String(once)) { continue }
             guard once.contains(where: { $0 != once.first }) else { return nil }
             return hasCheckedShape(typed) ? nil : String(once)
         }

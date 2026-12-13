@@ -1850,7 +1850,7 @@ class CarrierCatalog private constructor(
          * run typed twice, read with one zero fewer when that holds its check digit; and a Packlink reference's two
          * letters, year and COM or PRO with eleven digits opening with four zeros is such a reference with a zero of
          * that run typed twice, read with one zero fewer. A number of ten characters or
-         * more pasted twice, in a row or into itself, reads once, unless it repeats one character or a checked shape takes it whole
+         * more pasted twice, in a row or into itself when its own check digit holds, reads once, unless it repeats one character or a checked shape takes it whole
          * ([hasCheckedShape]). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1 and
          * sixteen digits), after JRT or GFUS and GFCA, after the C of an Evri UK C00HHA barcode, and among the digits of a JRT number, an Allegro One AD0 number,
          * a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX Brazil BR number;
@@ -1941,7 +1941,8 @@ class CarrierCatalog private constructor(
         }
 
         /** The number once, when [typed] is a number of ten to forty capitals and digits pasted twice: in a row, or
-         * into itself, its start before the whole number and its end after it. Not one character repeated, nor what a
+         * into itself, its start before the whole number and its end after it, when the number once has three different
+         * characters or more and is a checked shape whose check digit holds. Not one character repeated, nor what a
          * checked shape takes whole. */
         private fun pastedTwice(typed: String): String? {
             if (typed.length % 2 != 0 || typed.length !in 20..80 || !matches(typed, "^[A-Z0-9]+$")) return null
@@ -1949,6 +1950,7 @@ class CarrierCatalog private constructor(
             for (at in 0 until half) {
                 val once = typed.substring(at, at + half)
                 if (typed.substring(0, at) + typed.substring(at + half) != once) continue
+                if (at > 0 && (once.toSet().size < 3 || !hasCheckedShape(once))) continue
                 return if (once.all { it == once[0] } || hasCheckedShape(typed)) null else once
             }
             return null

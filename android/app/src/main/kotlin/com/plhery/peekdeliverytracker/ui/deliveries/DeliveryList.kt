@@ -100,6 +100,7 @@ import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.RoundOverShown
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.flagSaysWrittenAhead
@@ -108,6 +109,9 @@ import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
 import com.plhery.peekdeliverytracker.core.notice
 import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
+import com.plhery.peekdeliverytracker.core.reason
+import com.plhery.peekdeliverytracker.core.settledLast
+import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.platform.Store
@@ -685,7 +689,8 @@ private fun listEntries(
     for (parcel in layout.attention) first(cardKey("attention", parcel.id), "card", ListItem.OnTheWay(parcel, attention = true))
     for (parcel in layout.remaining) first(cardKey("remaining", parcel.id), "card", ListItem.OnTheWay(parcel, attention = false))
     if (!firstLoad) for (wait in shopWaits) first("shopWait-${wait.id}", "shopWait", ListItem.ShopWait(wait))
-    if (!firstLoad) for (order in orders) first("order-${order.id}", "order", ListItem.Order(order))
+    // Those its shop delivered or cancelled come last.
+    if (!firstLoad) for (order in orders.settledLast()) first("order-${order.id}", "order", ListItem.Order(order))
     // Someone following parcels without an account is offered one under them, once and quietly, outside a custom view,
     // unless they closed it a while ago ([AccountInvitationVisit]): outside the first group too, 24 under it.
     if (guest && parcels.isNotEmpty() && !custom && state.source.accountInvitation.stands) {
@@ -1139,7 +1144,19 @@ private fun SwipeableCard(
             onDispose { state.places.dropPicture(parcel.id, menu.picture) }
         }
     }
-    val open = remember(state, parcel.id) { { state.navigator.open(parcel.id) } }
+    // A card that says which shop its parcel came from ("From Amazon") is counted shown, once for each parcel while the
+    // app runs, and opened, by shop.
+    val shop = parcel.shownShop(parcel.label.ifEmpty { localizer.text("common.parcel") })?.reason
+    val shopReason by rememberUpdatedState(shop)
+    LaunchedEffect(parcel.id, shop) {
+        if (shop != null && ShopShown.take(ShopShown.LINE_SHOWN, parcel.id)) state.source.action(ShopShown.LINE_SHOWN, reason = shop)
+    }
+    val open = remember(state, parcel.id) {
+        {
+            shopReason?.let { state.source.action(ShopShown.LINE_OPEN, reason = it) }
+            state.navigator.open(parcel.id)
+        }
+    }
     if (!swipes) {
         card(menu.modifier.then(menu.target).zoomSource(parcel.id, state.zoom, cornerRadius, menu.focus), open, open, menu::open, null)
         return

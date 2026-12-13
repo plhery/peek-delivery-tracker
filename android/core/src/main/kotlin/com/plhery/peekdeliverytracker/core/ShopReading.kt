@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequestStatus
 import com.plhery.peekdeliverytracker.core.api.ShopReadingUpdate
@@ -52,7 +53,12 @@ data class ShopReaderOrder(
     val packages: List<ShopReaderPackage>? = null,
     /** An order with nothing to send (an e-book, a gift card). */
     val nothing: Boolean? = null,
-)
+    /** How far the shop has it, as an order stage (`preparing`), when its page says: Temu's do, Amazon's don't. */
+    val stage: String? = null,
+) {
+    /** [stage] as Peek's order stage; none when absent or not one of them. */
+    val orderStage: OrderStage? get() = OrderStage.entries.firstOrNull { it.rawValue == stage }
+}
 
 /** A package of an order, by its Track link, with the items and status line of its box. */
 @Serializable
@@ -163,6 +169,8 @@ data class ShopPickOrder(
     val placed: LocalDate?,
     val items: List<String>,
     val picks: List<ShopPick>,
+    /** How far the shop has it, when its page says. */
+    val stage: OrderStage? = null,
 ) {
     /** Whether it goes under Delivered: none of its packages is still to come. */
     val delivered: Boolean
@@ -224,7 +232,7 @@ fun shopPickList(
                 )
             }
         }
-        ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), picks)
+        ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), picks, order.orderStage)
     }.filter { it.picks.isNotEmpty() }
     return ShopPickList(made.filterNot { it.delivered }, made.filter { it.delivered })
 }

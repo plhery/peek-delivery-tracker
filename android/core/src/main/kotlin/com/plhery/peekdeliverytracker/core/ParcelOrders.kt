@@ -1,7 +1,9 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import java.time.Instant
+import java.time.LocalDate
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,8 +30,8 @@ interface ParcelOrdersClient {
     /** The account's orders, oldest first. */
     suspend fun list(): List<ParcelOrder>
 
-    /** Keeps an order named [label], with no number yet. */
-    suspend fun keep(label: String): ParcelOrder
+    /** Keeps an order named [label], with no number yet, from [shop] ([ShopOrder]) where one is known. */
+    suspend fun keep(label: String, shop: ShopOrder? = null): ParcelOrder
 
     /** Renames an order and sets its note; an empty or null note removes it. */
     suspend fun change(id: UUID, label: String, note: String?): ParcelOrder
@@ -48,7 +50,7 @@ interface ParcelOrdersClient {
 fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : ParcelOrdersClient {
     override suspend fun list() = orders()
 
-    override suspend fun keep(label: String) = keepOrder(label)
+    override suspend fun keep(label: String, shop: ShopOrder?) = keepOrder(label, shop?.name, shop?.orderedOn?.toString(), shop?.stage)
 
     override suspend fun change(id: UUID, label: String, note: String?) = changeOrder(id, label, note)
 
@@ -56,6 +58,12 @@ fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : Parcel
 
     override suspend fun move(label: String, note: String?) = moveOrder(label, note)
 }
+
+/**
+ * The shop an order is kept from, as Import from shops reads it: its [name] ("Amazon"), the day it was placed there, and
+ * how far the shop has it: the stage its orders page gives (Temu's), else ordered.
+ */
+data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val stage: OrderStage = OrderStage.Ordered)
 
 /** Whose orders the list shows: an account's, kept on the service, or a guest's, kept on this phone ([DeviceOrders]). */
 sealed interface OrdersOwner {
@@ -222,11 +230,12 @@ class ParcelOrdersStore(
     }
 
     /**
-     * Keeps an order named [label] for [owner] (Add's "Add without a number"), and answers it: its card joins the list at
-     * once. Throws where it can't. A guest's stays on this phone, named as the web's front door names one; a name that is a link, or
-     * no room left, keeps nothing.
+     * Keeps an order named [label] for [owner] (Add's "Add without a number", or Import from shops' order not shipped
+     * yet, from [shop]), and answers it: its card joins the list at once. Throws where it can't. A guest's stays on this
+     * phone, named as the web's front door names one, without its shop; a name that is a link, or no room left, keeps
+     * nothing.
      */
-    suspend fun keep(owner: OrdersOwner, label: String): ParcelOrder {
+    suspend fun keep(owner: OrdersOwner, label: String, shop: ShopOrder? = null): ParcelOrder {
         show(owner)
         if (owner == OrdersOwner.Device) {
             val name = DeviceOrders.name(label)
@@ -240,7 +249,7 @@ class ParcelOrdersStore(
             return order
         }
         val started = generation
-        val kept = client.keep(label)
+        val kept = client.keep(label, shop)
         val shown = shownState.value
         if (started != generation || shown == null || shown.orders.any { it.id == kept.id }) return kept
         shownState.value = shown.copy(orders = shown.orders + kept)

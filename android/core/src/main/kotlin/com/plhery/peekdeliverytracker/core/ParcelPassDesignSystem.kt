@@ -86,16 +86,19 @@ data class CarrierBrandAssets(
     val palettes: Map<String, Map<String, String>>,
     val decals: Map<String, String>,
     /**
-     * The shop platforms that hold an order before a carrier does, each with its colour and its truck's livery, drawn
-     * as a carrier is ([CarrierVisualIdentity.platform]).
+     * The shops, and the shops' tracking platforms, that hold an order before a carrier does, each with its colour, its
+     * truck's livery and the palette's properties it sets by hand, drawn as a carrier is ([CarrierVisualIdentity.platform]).
      */
     val platforms: Map<String, Platform> = emptyMap(),
     /** Read apart from the rest of Brand.json ([shared]). */
     @Transient val truck: Truck = Truck(emptyMap()),
 ) {
-    /** A shop platform's colour, which its livery is derived from as a carrier's is, and its truck's decal. */
+    /**
+     * A shop platform's colour, which its livery is derived from as a carrier's is, its truck's decal, and the properties
+     * it sets by hand ([palette], as a carrier's identity in [palettes]): Amazon wears Amazon Logistics' navy truck.
+     */
     @Serializable
-    data class Platform(val color: String, val decal: String)
+    data class Platform(val color: String, val decal: String, val palette: Map<String, String>? = null)
 
     /** How one property is mixed out of the carrier's catalog colour, then settled by [tone] if it has one. */
     @Serializable
@@ -345,14 +348,17 @@ class CarrierVisualIdentity private constructor(
         fun none(name: String): CarrierVisualIdentity = neutral(name)
 
         /**
-         * A shop platform (parcelLab) holds the order before a carrier does, and is drawn as one: its colour derived as a
-         * carrier's is, and its own truck, under [name]. A platform the brand data does not know is drawn as [none].
+         * A shop (Amazon) or a shop's tracking platform (parcelLab) holds the order before a carrier does, and is drawn as
+         * one: its colour derived as a carrier's is, but for the properties it sets by hand, and its own truck, under
+         * [name]. One the brand data does not know is drawn as [none].
          */
         fun platform(platform: String, name: String, assets: CarrierBrandAssets = CarrierBrandAssets.shared): CarrierVisualIdentity {
             val brand = assets.platforms[platform] ?: return neutral(name, assets)
-            return cache.getOrPut("platform|$platform|$name") {
-                CarrierVisualIdentity(platform, name, name, assets.derivation.map { derived(brand.color, it) }, brand.decal)
+            val build = {
+                val colors = assets.derivation.map { step -> brand.palette?.get(step.property) ?: derived(brand.color, step) }
+                CarrierVisualIdentity(platform, name, name, colors, brand.decal)
             }
+            return if (assets === CarrierBrandAssets.shared) cache.getOrPut("platform|$platform|$name", build) else build()
         }
 
         private fun neutral(name: String, assets: CarrierBrandAssets = CarrierBrandAssets.shared): CarrierVisualIdentity =

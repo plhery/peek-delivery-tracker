@@ -33,13 +33,21 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.ShopOrder
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.identity
+import com.plhery.peekdeliverytracker.core.orderStatus
+import com.plhery.peekdeliverytracker.core.orderedDay
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
+import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
+import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.AwaitedMark
+import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
@@ -61,6 +69,9 @@ const val ORDER_CARD = "deliveries.order"
 
 /** An order card's "Add number", which opens its page with the number's field focused. */
 const val ORDER_ADD_NUMBER = "deliveries.order.addNumber"
+
+/** The day an order was placed, in its card's date slot. */
+const val ORDER_ORDERED = "deliveries.order.ordered"
 
 /**
  * The orders the list shows for [session]: a signed-in account's, or a guest's on this phone; none for the demo. They
@@ -85,12 +96,12 @@ internal fun rememberParcelOrders(source: DeliveriesSource, session: Authenticat
 }
 
 /**
- * Add's "Add without a number": keeps an order named [label] for the account signed in, or on a guest's phone, and
- * answers it; its card joins the list at once.
+ * Add's "Add without a number", or Import from shops' order not shipped yet, from [shop]: keeps an order named [label]
+ * for the account signed in, or on a guest's phone, and answers it; its card joins the list at once.
  */
-internal suspend fun DeliveriesSource.keepOrder(label: String): ParcelOrder {
+internal suspend fun DeliveriesSource.keepOrder(label: String, shop: ShopOrder? = null): ParcelOrder {
     val owner = session.value.ordersOwner ?: throw DeliveryApiError.AuthenticationExpired()
-    return parcelOrders.keep(owner, label)
+    return parcelOrders.keep(owner, label, shop)
 }
 
 /** Removes the order [id]: its card goes at once, and comes back if the server can't forget it. */
@@ -99,32 +110,44 @@ internal fun DeliveriesSource.removeOrder(id: UUID) {
 }
 
 /**
- * An order without a tracking number yet, drawn as a parcel's card ([PlainPassCard]) in the colours of no carrier: the
- * awaited mark and "Order" where a carrier's mark stands, "+ Add number" in the date's slot, the name with its note's
- * mark, and "Waiting for a tracking number". Pressing the card opens the order's page; "Add number" opens it with the
- * number's field focused. No swipe, no menu. TalkBack reads the name and the status as one button, and "Add tracking
- * number" as a button of its own.
+ * An order without a tracking number yet, drawn as a parcel's card ([PlainPassCard]). One that names its shop wears the
+ * shop's colours and truck, as a parcel's card wears its carrier's ([orderIdentity]), neutral for a shop Peek doesn't
+ * know, with the day it was ordered where a parcel shows its date; one that names none has the awaited mark and "Order"
+ * where a carrier's mark stands, and "+ Add number" in the date's slot. Then the name with its note's mark, and where
+ * the order stands ([orderStatus]). Pressing the card opens the order's page; "Add number" opens it with the number's
+ * field focused. No swipe, no menu. TalkBack reads the shop, the name, the status and the day as one button, and "Add
+ * tracking number" as a button of its own. A shop's card is counted shown, once for each order while the app runs, and
+ * opened, by shop ([ShopShown]).
  */
 @Composable
 internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Modifier = Modifier) {
     val localizer = LocalLocalizer.current
-    val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val identity = orderIdentity(localizer.text("order.mark"))
-    val brand = colors.resolve(identity.brand)
+    val identity = orderIdentity(order, localizer.text("order.mark"))
+    val shop = order.fromShop
     val name = order.label
-    val status = localizer.text("order.status")
+    val status = localizer.orderStatus(order)
+    val ordered = localizer.orderedDay(order, LocalNow.current())?.let { localizer.text("order.ordered", mapOf("date" to it)) }
     val focus = remember { AccessibilityFocus() }
+    val reason = shop?.reason
+    LaunchedEffect(order.id, reason) {
+        if (reason != null && ShopShown.take(ShopShown.ORDER_SHOWN, order.id)) state.source.action(ShopShown.ORDER_SHOWN, reason = reason)
+    }
+    val open = { number: Boolean ->
+        if (reason != null) state.source.action(ShopShown.ORDER_OPEN, reason = reason)
+        state.openAwaited(order.id, focus, number = number)
+    }
     // Where "Add number" is drawn in the card, for its own button over the card's one element.
     var addFrame by remember { mutableStateOf<Rect?>(null) }
     val card = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val addWords = localizer.text("order.addNumber")
+    val adds = ordered == null && shop == null
     PlainPassCard(
         identity,
-        label = cardLabel(name, status),
+        label = cardLabel(shop?.name, name, status, ordered),
         name = name,
         status = status,
-        onOpen = { state.openAwaited(order.id, focus) },
+        onOpen = { open(false) },
         modifier = modifier
             .testTag(ORDER_CARD)
             .zoomSource(order.id, state.zoom, Radii.card, focus)
@@ -132,19 +155,29 @@ internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Mod
             .onPlaced { card[0] = it },
         noteSymbol = if (order.note.isNullOrBlank()) null else "note.text",
         selected = state.selectedCard == order.id,
-        mark = { AwaitedMark(identity, localizer.text("order.mark")) },
-        trailing = {
-            val style = type.style(IosTextStyle.Caption, FontWeight.Medium).sfLines()
-            Row(
-                Modifier.onGloballyPositioned { words -> card[0]?.takeIf { it.isAttached }?.let { addFrame = it.localBoundingBoxOf(words) } },
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                PeekSymbol("plus", font = type.style(IosTextStyle.Caption2, FontWeight.Medium), tint = brand)
-                Text(localizer.text("order.addShort"), color = brand, style = style)
+        mark = { OrderMark(order, identity) },
+        trailing = when {
+            ordered != null -> {
+                @Composable { Text(ordered, Modifier.testTag(ORDER_ORDERED), color = PeekTheme.colors.resolve(identity.ink), style = type.caption.sfLines()) }
             }
+            adds -> {
+                @Composable {
+                    val brand = PeekTheme.colors.resolve(identity.brand)
+                    val style = type.style(IosTextStyle.Caption, FontWeight.Medium).sfLines()
+                    Row(
+                        Modifier.onGloballyPositioned { words -> card[0]?.takeIf { it.isAttached }?.let { addFrame = it.localBoundingBoxOf(words) } },
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        PeekSymbol("plus", font = type.style(IosTextStyle.Caption2, FontWeight.Medium), tint = brand)
+                        Text(localizer.text("order.addShort"), color = brand, style = style)
+                    }
+                }
+            }
+            else -> null
         },
         over = {
+            if (!adds) return@PlainPassCard
             val frame = addFrame ?: return@PlainPassCard
             val density = LocalDensity.current
             val room = with(density) { ADD_ROOM.toPx() }
@@ -154,15 +187,24 @@ internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Mod
                     .offset { IntOffset((frame.left - room).roundToInt(), (frame.top - room).roundToInt()) }
                     .size(with(density) { (frame.width + 2 * room).toDp() }, with(density) { (frame.height + 2 * room).toDp() })
                     .testTag(ORDER_ADD_NUMBER)
-                    .button(interactionSource = null, indication = PlainPress, role = Role.Button) { state.openAwaited(order.id, focus, number = true) }
+                    .button(interactionSource = null, indication = PlainPress, role = Role.Button) { open(true) }
                     .semantics { contentDescription = addWords },
             )
         },
     )
 }
 
-/** An order's colours and truck: those of no carrier, under "Order" ([CarrierVisualIdentity.none]). */
-internal fun orderIdentity(mark: String): CarrierVisualIdentity = CarrierVisualIdentity.none(mark)
+/**
+ * An order's colours and truck: its shop's, as a carrier's card wears its carrier's ([CarrierVisualIdentity.platform]),
+ * else those of no carrier, under "Order" ([mark], [CarrierVisualIdentity.none]).
+ */
+internal fun orderIdentity(order: ParcelOrder, mark: String): CarrierVisualIdentity = order.fromShop?.identity() ?: CarrierVisualIdentity.none(mark)
+
+/** Where a carrier's mark stands on an order's card and page: its shop's truck and name, else a truck still to come. */
+@Composable
+internal fun OrderMark(order: ParcelOrder, identity: CarrierVisualIdentity) {
+    if (order.fromShop != null) CarrierFleetMark(identity) else AwaitedMark(identity, LocalLocalizer.current.text("order.mark"))
+}
 
 /** How far round "Add number" its button reaches. */
 private val ADD_ROOM = 10.dp

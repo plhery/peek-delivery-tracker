@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -35,6 +36,7 @@ import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
+import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.isArchived
@@ -156,6 +158,8 @@ fun ParcelPassCard(
     val nameMarks = listSearchMarks(parcel.label)
     val noteHit = listNoteMatch(parcel)
     val carrierNotice = automaticCarrierNotice(parcel)
+    // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
+    val shopLine = parcel.shownShop(name)?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
     val delivering = parcel.deliveringCarrier?.let {
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
     }
@@ -183,7 +187,7 @@ fun ParcelPassCard(
                 label = newUpdateLabel(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate && showsStatus },
                     cardLabel(
-                        identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), carrierNotice, delivering, status.takeIf { showsStatus },
+                        identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), shopLine, carrierNotice, delivering, status.takeIf { showsStatus },
                         checkHeard(localizer, parcel, check, identities, language), unanswered?.takeIf { showsStatus },
                         peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
                     ),
@@ -249,6 +253,7 @@ fun ParcelPassCard(
                     )
                     if (noteHit != null) NoteMatchLine(noteHit)
                 }
+                if (shopLine != null) Text(shopLine, Modifier.testTag(CARD_SHOP_LINE), color = colors.secondaryText, style = type.caption.sfLines())
                 if (carrierNotice != null) Text(carrierNotice, color = colors.secondaryText, style = type.caption.sfLines())
                 if (delivering != null) Text(delivering, color = colors.secondaryText, style = type.caption.sfLines())
                 if (showsStatus) {
@@ -282,6 +287,9 @@ fun ParcelPassCard(
         SelectedCardRing(selected, Radii.card, Modifier.matchParentSize())
     }
 }
+
+/** The line under a parcel card's name that says which shop it was bought from ("From Amazon"). */
+const val CARD_SHOP_LINE = "deliveries.card.shopLine"
 
 /** What a card's status line says, and whether it takes the delivered tick ([deliveredLine]). */
 private data class CardStatusLine(val text: String, val delivered: Boolean)

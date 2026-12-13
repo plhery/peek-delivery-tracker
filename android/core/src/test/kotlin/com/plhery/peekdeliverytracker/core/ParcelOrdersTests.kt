@@ -2,10 +2,15 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ShopId
+import java.time.LocalDate
 import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -64,6 +69,28 @@ class ParcelOrdersTests {
         // The parcel limit, as the server says it.
         val full = runCatching { client(serving(jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}"""))).keepOrder("Lamp") }.exceptionOrNull()
         assertTrue("$full", full is DeliveryApiError.Service)
+    }
+
+    @Test
+    fun anOrderFromAShopSendsTheShopTheDayAndTheStage() = runTest {
+        val transport = serving(jsonResponse(201, shoesJson))
+        val shop = ShopOrder("Amazon", LocalDate.of(2026, 10, 26), OrderStage.Preparing)
+        client(transport).parcelOrdersClient().keep("Running shoes", shop)
+
+        assertEquals(
+            Json.parseToJsonElement("""{"label":"Running shoes","shop":"Amazon","ordered_on":"2026-10-26","stage":"preparing"}"""),
+            Json.parseToJsonElement(transport.requests.single().text().orEmpty()),
+        )
+    }
+
+    @Test
+    fun anOrderWithItsShopReadsTheShopTheDayAndTheStage() = runTest {
+        val json = """{"id":"$shoesId","label":"Running shoes","created_at":"2026-10-28T09:00:00.000Z",""" +
+            """"from_shop":{"id":"amazon","name":"Amazon"},"ordered_on":"2026-10-26","stage":"shipped","stage_at":"2026-10-28T08:00:00.000Z"}"""
+        val order = client(serving(jsonResponse(200, """{"orders":[$json]}"""))).orders().single()
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), order.fromShop)
+        assertEquals("2026-10-26", order.orderedOn)
+        assertEquals(OrderStage.Shipped, order.stage)
     }
 
     @Test
@@ -137,7 +164,7 @@ class ParcelOrdersTests {
             return orders
         }
 
-        override suspend fun keep(label: String): ParcelOrder {
+        override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder {
             requests += "keep"
             val order = ParcelOrder(UUID(0, 9), label, null, "2026-10-29T10:00:00.000Z")
             orders = orders + order

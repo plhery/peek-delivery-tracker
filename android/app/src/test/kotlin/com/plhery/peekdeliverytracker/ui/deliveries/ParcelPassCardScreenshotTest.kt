@@ -4,6 +4,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
@@ -127,6 +129,13 @@ class ParcelPassCardScreenshotTest {
 
     @Test
     fun updateFailedDark() = shot("card_update_failed_dark", dark = true, noticed = true) { failed() }
+
+    /** Bought from a shop: "From Amazon" under its name. */
+    @Test
+    fun fromShopLight() = shot("card_from_shop_light") { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
+
+    @Test
+    fun fromShopDark() = shot("card_from_shop_dark", dark = true) { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
     @Test
     fun probableCarrierLight() = shot("card_probable_light") { DemoCards.probable() }

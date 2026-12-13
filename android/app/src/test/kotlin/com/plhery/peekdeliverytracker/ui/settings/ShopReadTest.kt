@@ -178,7 +178,7 @@ class ShopReadTest {
         assertEquals(TrackingStage.OutForDelivery, reading.status?.stage)
         assertEquals(listOf("Left the sorting centre"), reading.updates.orEmpty().map { it.text })
         // The notebook, not shipped yet, is kept as an order.
-        assertTrue("keep Paperback notebook" in source.parcelOrdersClient.requests)
+        assertTrue("keep Paperback notebook from Amazon 2026-12-09 ordered" in source.parcelOrdersClient.requests)
         assertFalse(exists(SHOP_READ))
         assertEquals(1, page.torn)
     }

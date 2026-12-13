@@ -2213,7 +2213,7 @@ class DeviceParcelTests {
 
         override suspend fun list(): List<ParcelOrder> = orders.also { requests += "list" }
 
-        override suspend fun keep(label: String): ParcelOrder = throw AssertionError("Unexpected keep $label")
+        override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder = throw AssertionError("Unexpected keep $label")
 
         override suspend fun change(id: UUID, label: String, note: String?): ParcelOrder = throw AssertionError("Unexpected change")
 

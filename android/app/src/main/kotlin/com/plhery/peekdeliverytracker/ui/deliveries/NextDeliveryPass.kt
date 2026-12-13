@@ -31,6 +31,7 @@ import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -43,6 +44,7 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
+import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
@@ -152,6 +154,8 @@ fun NextDeliveryPass(
     val noteHit = listNoteMatch(parcel)
     val nextUp = localizer.text("app.nextUp")
     val notice = automaticCarrierNotice(parcel)
+    // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
+    val shopLine = parcel.shownShop(name)?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
     val delivering = parcel.deliveringCarrier?.let {
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
     }
@@ -180,7 +184,7 @@ fun NextDeliveryPass(
                 label = newUpdateLabel(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate },
                     cardLabel(
-                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), notice, delivering, status,
+                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), shopLine, notice, delivering, status,
                         checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
                     ),
                 ),
@@ -251,6 +255,7 @@ fun NextDeliveryPass(
                 }
                 DeliveryPostageStamp(parcel, identity, appeared = appeared || decorative)
             }
+            if (shopLine != null) Text(shopLine, Modifier.testTag(CARD_SHOP_LINE), color = colors.secondaryText, style = type.caption.sfLines())
             if (notice != null) Text(notice, color = colors.secondaryText, style = type.caption.sfLines())
             if (delivering != null) Text(delivering, color = colors.secondaryText, style = type.caption.sfLines())
             StatusLine(

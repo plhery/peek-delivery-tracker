@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -14,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -29,7 +32,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Orders without a number and shop waits, light and dark: their cards among parcels, an order's page empty, with a
- * number typed and with its ••• menu open, a shop wait's page, and Add for an account, empty and with a name alone.
+ * number typed and with its ••• menu open, a shop wait's page, and Add for an account, empty and with a name alone;
+ * orders that name their shop, in its colours, and the page of one shipped.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,9 +55,9 @@ class AwaitedScreenshotTest {
         return all.filter { !it.isDelivered }.take(2) + all.first { it.isDelivered }
     }
 
-    private fun show(dark: Boolean) {
+    private fun show(dark: Boolean, orders: List<ParcelOrder> = listOf(shoes, lamp)) {
         val source = FakeDeliveries(parcels(), reader)
-        source.parcelOrdersClient.orders = listOf(shoes, lamp)
+        source.parcelOrdersClient.orders = orders
         source.shopWaitsClient.waits = listOf(coat)
         compose.setContent {
             Box(Modifier.fillMaxSize().testTag(SHOT)) {
@@ -125,6 +129,32 @@ class AwaitedScreenshotTest {
         click(SHOP_WAIT_CARD)
         compose.screenshot("awaited_wait_page_${theme(dark)}")
     }
+
+    private val shopOrders = listOf(ParcelOrderFixtures.poster, ParcelOrderFixtures.headphones, ParcelOrderFixtures.mug)
+
+    private fun shopList(dark: Boolean) {
+        show(dark, shopOrders)
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToKey("order-${ParcelOrderFixtures.poster.id}")
+        settle()
+        compose.screenshot("awaited_shop_list_${theme(dark)}")
+    }
+
+    @Test fun shopListLight() = shopList(false)
+
+    @Test fun shopListDark() = shopList(true)
+
+    private fun shopPage(dark: Boolean) {
+        show(dark, shopOrders)
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToKey("order-${ParcelOrderFixtures.headphones.id}")
+        settle()
+        compose.onNode(hasTestTag(ORDER_CARD) and hasContentDescription("Wireless headphones", substring = true)).performClick()
+        settle()
+        compose.screenshot("awaited_shop_order_page_${theme(dark)}")
+    }
+
+    @Test fun shopPageLight() = shopPage(false)
+
+    @Test fun shopPageDark() = shopPage(true)
 
     @Test fun waitPageLight() = waitPage(false)
 

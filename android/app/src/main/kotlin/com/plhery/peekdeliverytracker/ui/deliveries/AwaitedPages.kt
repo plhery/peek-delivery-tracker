@@ -62,10 +62,14 @@ import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopWait
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.isExpired
+import com.plhery.peekdeliverytracker.core.orderStatus
+import com.plhery.peekdeliverytracker.core.orderedDay
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.shopLinkQuery
+import com.plhery.peekdeliverytracker.core.trackedStage
 import com.plhery.peekdeliverytracker.core.waits
 import com.plhery.peekdeliverytracker.core.words
 import com.plhery.peekdeliverytracker.platform.Device
@@ -73,7 +77,6 @@ import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
-import com.plhery.peekdeliverytracker.ui.draw.AwaitedMark
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.litEdge
@@ -182,7 +185,8 @@ internal fun AwaitedPageScroll(state: DeliveriesState, page: AwaitedPage, pageId
 /**
  * The page's hero card, as a parcel's pass is drawn (18-point corners, 18 in, 16 apart) in [identity]'s colours: the
  * [mark], the [name] in Title2, pressed to rename where [onRename] is given, the [sender], the [status] in the ink with
- * [detail] soft under it, and the progress track with every step empty. No bell, share, map or refresh.
+ * [detail] soft under it, and the progress track up to [stage], every step empty without one. No bell, share, map or
+ * refresh.
  */
 @Composable
 private fun AwaitedHero(
@@ -192,6 +196,7 @@ private fun AwaitedHero(
     status: String,
     sender: String? = null,
     detail: String? = null,
+    stage: TrackingStage? = null,
     onRename: ((AccessibilityFocus) -> Unit)? = null,
 ) {
     val localizer = LocalLocalizer.current
@@ -233,32 +238,42 @@ private fun AwaitedHero(
             Text(status, color = ink, style = type.subheadline.sfLines())
             if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())
         }
-        JourneyRail(null, ink.copy(alpha = ink.alpha * 0.45f), compact = true, empty = true)
+        JourneyRail(stage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, empty = stage == null)
     }
 }
 
 /**
- * An order's page: its hero card ("Order", the name pressed to rename, "Waiting for a tracking number", an empty
- * track), the number's field where a parcel shows its number ([OrderNumberField]), a line, the note ([OrderNoteCard])
- * and, at the foot, when the order was added.
+ * An order's page: its hero card in its card's colours, with its mark and status ([OrderCard]), the name pressed to
+ * rename, and the track as far as its shop has it ([trackedStage]), the number's field where a parcel shows its number
+ * ([OrderNumberField]), a line, the note ([OrderNoteCard]) and, at the foot, the day it was ordered and when it was
+ * added.
  */
 @Composable
 private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: UUID) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val identity = orderIdentity(localizer.text("order.mark"))
+    val identity = orderIdentity(order, localizer.text("order.mark"))
     AwaitedHero(
         identity,
-        mark = { AwaitedMark(identity, localizer.text("order.mark")) },
+        mark = { OrderMark(order, identity) },
         name = order.label.ifEmpty { localizer.text("common.parcel") },
-        status = localizer.text("order.status"),
+        status = localizer.orderStatus(order),
+        stage = order.trackedStage,
         onRename = { focus -> state.renameOrderOnPage(pageId, focus) },
     )
     OrderNumberField(state, order, pageId)
     Box(Modifier.fillMaxWidth().height(1.dp / LocalDensity.current.density).background(colors.divider))
     OrderNoteCard(state, order, pageId)
     val now = LocalNow.current()
+    localizer.orderedDay(order, now)?.let { day ->
+        Text(
+            localizer.text("order.orderedOn", mapOf("date" to day)),
+            Modifier.padding(horizontal = 2.dp).testTag(ORDER_PAGE_ORDERED),
+            color = colors.secondaryText,
+            style = type.style(IosTextStyle.Caption, FontWeight.Medium).sfLines(),
+        )
+    }
     val added = DateParser.date(order.createdAt)?.let { localizer.shortDate(it, now) }
     if (added != null) {
         Text(
@@ -592,6 +607,7 @@ const val ORDER_PAGE_PASTE = "orderPage.paste"
 const val ORDER_PAGE_ADD = "orderPage.add"
 const val ORDER_PAGE_FAILURE = "orderPage.failure"
 const val ORDER_PAGE_ADDED = "orderPage.added"
+const val ORDER_PAGE_ORDERED = "orderPage.ordered"
 const val ORDER_NOTE_FIELD = "orderPage.noteField"
 const val ORDER_NOTE_SAVE = "orderPage.noteSave"
 const val ORDER_NOTE_CANCEL = "orderPage.noteCancel"

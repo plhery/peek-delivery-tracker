@@ -11,6 +11,7 @@ import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierResponse
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
 import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteAccountRequest
@@ -482,9 +483,14 @@ class DeliveryApiClient(
     /** The account's orders without a tracking number yet, oldest first ([ParcelOrdersStore]). */
     suspend fun orders(): List<ParcelOrder> = request(ORDERS, ParcelOrdersResponse.serializer()).orders
 
-    /** Keeps an order named [label], with no number yet. */
-    suspend fun keepOrder(label: String): ParcelOrder =
-        request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), CreateParcelOrderRequest(label = label)))
+    /**
+     * Keeps an order named [label], with no number yet: from the [shop] it names ("Amazon"), placed on [orderedOn]
+     * (`2026-12-08`) and at [stage] there, where known.
+     */
+    suspend fun keepOrder(label: String, shop: String? = null, orderedOn: String? = null, stage: OrderStage? = null): ParcelOrder {
+        val body = CreateParcelOrderRequest(label = label, shop = shop, orderedOn = orderedOn, stage = stage)
+        return request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), body))
+    }
 
     /**
      * Brings an order a guest kept on this phone into the account (`from_device`, which the server counts as moved and

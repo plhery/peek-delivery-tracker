@@ -3,6 +3,8 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.ui.screenshot
@@ -36,6 +38,10 @@ class NextDeliveryPassScreenshotTest {
     /** #72: a scan the reader hasn't seen, a dot first on the status line. */
     @Test
     fun newUpdateLight() = shot("nextup_new_light", newUpdate = true) { DemoCards.parcel("New trainers") }
+
+    /** Bought from a shop: "From Temu" under its name. */
+    @Test
+    fun fromShopLight() = shot("nextup_from_shop_light") { DemoCards.parcel("New trainers").copy(fromShop = FromShop(ShopId.Temu, "Temu")) }
 
     @Test
     fun routeGerman() = shot("nextup_route_de_light", AppLanguage.De) { DemoCards.parcel("New trainers", AppLanguage.De) }

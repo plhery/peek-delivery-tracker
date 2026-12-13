@@ -14,6 +14,8 @@ import com.plhery.peekdeliverytracker.core.ShopPickOrder
 import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
 import com.plhery.peekdeliverytracker.core.ShopReaderParcel
 import com.plhery.peekdeliverytracker.core.ShopImports
+import com.plhery.peekdeliverytracker.core.ShopOrder
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
@@ -312,7 +314,9 @@ internal class ShopRead(
         val name = label ?: shopLabel(pick, order, rules.name)
         val number = pick.number
         if (number == null) {
-            imports.order(account, site.site, pick.key, source.keepOrder(name).id)
+            // The order says which shop it is from, when it was placed and how far the shop has it, when its page says.
+            val shop = ShopOrder(rules.name, order.placed, order.stage ?: OrderStage.Ordered)
+            imports.order(account, site.site, pick.key, source.keepOrder(name, shop).id)
             return
         }
         val parcel = source.add(

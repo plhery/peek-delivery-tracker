@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.CarrierBrandAssets
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
@@ -19,7 +20,7 @@ class AwaitedCardsTest {
 
     @Test
     fun anOrderTakesNoCarriersColoursAndThePlainTruck() {
-        val order = orderIdentity("Order")
+        val order = orderIdentity(ParcelOrderFixtures.shoes, "Order")
         assertEquals("Order", order.name)
         assertEquals("default", order.decal)
         assertEquals(CarrierVisualIdentity.none("Order").colors, order.colors)
@@ -33,7 +34,24 @@ class AwaitedCardsTest {
         assertEquals("parcellab", wait.decal)
         assertEquals(CarrierVisualIdentity.platform("parcellab", "parcelLab").colors, wait.colors)
         // Not the neutral colours an order has.
-        assert(wait.colors != orderIdentity("Order").colors)
+        assert(wait.colors != orderIdentity(ParcelOrderFixtures.shoes, "Order").colors)
+    }
+
+    @Test
+    fun anAmazonOrderIsDrawnAsAnAmazonLogisticsParcel() {
+        val order = orderIdentity(ParcelOrderFixtures.headphones, "Order")
+        val logistics = CarrierVisualIdentity.of(CarrierId.AmazonLogistics, catalog, AppLanguage.En)
+        assertEquals("Amazon", order.name)
+        assertEquals(logistics.decal, order.decal)
+        assertEquals(logistics.colors, order.colors)
+    }
+
+    @Test
+    fun anOrderFromAShopPeekDoesNotKnowIsNeutralUnderTheShopsName() {
+        val order = orderIdentity(ParcelOrderFixtures.poster, "Order")
+        assertEquals("Corner Print Shop", order.name)
+        assertEquals("default", order.decal)
+        assertEquals(CarrierVisualIdentity.none("Order").colors, order.colors)
     }
 
     @Test

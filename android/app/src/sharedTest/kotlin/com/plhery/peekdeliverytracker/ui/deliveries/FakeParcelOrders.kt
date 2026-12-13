@@ -1,7 +1,11 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import com.plhery.peekdeliverytracker.core.ParcelOrdersClient
+import com.plhery.peekdeliverytracker.core.ShopOrder
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 
@@ -27,11 +31,15 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
         return orders
     }
 
-    override suspend fun keep(label: String): ParcelOrder {
-        requests += "keep $label"
+    override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder {
+        requests += "keep $label" + (shop?.let { " from ${it.name} ${it.orderedOn} ${it.stage.rawValue}" } ?: "")
         keepHolding?.await()
         keepFailure?.let { throw it }
-        val order = ParcelOrder(id = UUID(0, 100L + orders.size), label = label, createdAt = ParcelOrderFixtures.CREATED_AT)
+        val order = ParcelOrder(
+            id = UUID(0, 100L + orders.size), label = label, createdAt = ParcelOrderFixtures.CREATED_AT,
+            fromShop = shop?.let { FromShop(ShopId.fromRawValue(it.name.lowercase()), it.name) },
+            orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage,
+        )
         orders = orders + order
         return order
     }
@@ -67,4 +75,22 @@ object ParcelOrderFixtures {
 
     /** An order with a name alone. */
     val lamp = ParcelOrder(id = UUID.fromString("8d3f5c2b-1e4a-4f6b-9c7d-2a3b4c5d6e7f"), label = "Desk lamp", createdAt = CREATED_AT)
+
+    /** An order from Amazon, shipped without a number yet, placed two days before it was kept. */
+    val headphones = ParcelOrder(
+        id = UUID.fromString("9e4a6d3c-2f5b-4a7c-8d8e-3b4c5d6e7f80"), label = "Wireless headphones", createdAt = CREATED_AT,
+        fromShop = FromShop(ShopId.Amazon, "Amazon"), orderedOn = "2026-10-26", stage = OrderStage.Shipped,
+    )
+
+    /** An order from Temu, just placed. */
+    val mug = ParcelOrder(
+        id = UUID.fromString("af5b7e4d-3a6c-4b8d-9e9f-4c5d6e7f8091"), label = "Travel mug", createdAt = CREATED_AT,
+        fromShop = FromShop(ShopId.Temu, "Temu"), orderedOn = "2026-10-27", stage = OrderStage.Ordered,
+    )
+
+    /** An order from a shop Peek doesn't know, which the shop cancelled. */
+    val poster = ParcelOrder(
+        id = UUID.fromString("b06c8f5e-4b7d-4c9e-8fa0-5d6e7f8091a2"), label = "Gallery poster", createdAt = CREATED_AT,
+        fromShop = FromShop(null, "Corner Print Shop"), stage = OrderStage.Cancelled,
+    )
 }

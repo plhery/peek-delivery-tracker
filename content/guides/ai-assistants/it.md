@@ -4,7 +4,7 @@ description: Collega Peek a ChatGPT, Claude o Gemini e chiedigli dove sono i tuo
 slug: tracciare-pacchi-chatgpt-claude-gemini
 picture: Pip, il pacco con la faccia, si sporge da una finestra di chat su un portatile, dove a una domanda sui pacchi di questa settimana risponde una breve lista.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 Puoi tracciare i tuoi pacchi in Claude, ChatGPT o Gemini collegandoli a [Peek](/), un tracker di pacchi gratuito: l'assistente può poi dirti dove sono i tuoi pacchi e aggiungere i codici tracking che gli dai. Ti serve un account Peek, e ogni assistente decide chi può farlo: Claude con qualsiasi piano, ChatGPT su chatgpt.com e nelle sue app (con qualsiasi piano, anche Free e Go, app per iPhone e Android comprese), Gemini in inglese (negli Stati Uniti per i maggiorenni con un account Google personale, altrove tramite il suo «Developer Mode»), e OpenClaw per chi lo fa girare.
@@ -108,9 +108,9 @@ Non può mai eliminare un pacco: quello lo fai tu in Peek. Il resto lo decidi tu
 
 | Permesso sulla schermata di Peek | Cosa può fare poi l'assistente |
 | --- | --- |
-| «Vedere i tuoi pacchi: dove si trova ciascuno, quando è previsto, la sua cronologia, la tua nota e ciò che Peek ha tenuto delle tue e-mail» | Elencare i tuoi pacchi, e aprirne uno con le sue scansioni, la tua nota e ciò che Peek ha tenuto delle tue e-mail |
+| «Vedere i tuoi pacchi: dove si trova ciascuno, quando è previsto, la sua cronologia, la tua nota e ciò che Peek ha tenuto delle tue e-mail» | Elencare i tuoi pacchi e gli ordini non ancora spediti, aprirne uno con le sue scansioni, la tua nota e ciò che Peek ha tenuto delle tue e-mail, e chiedere subito notizie al corriere |
 | «Aggiungere pacchi dai numeri di tracciamento che gli dai» | Aggiungere pacchi |
-| «Cambiare il nome, il corriere o le notifiche dei tuoi pacchi, e archiviarli o ripristinarli» | Rinominare un pacco, cambiarne il corriere, disattivare o riattivare le sue notifiche o le e-mail di Peek, e archiviarlo o ripristinarlo |
+| «Cambiare il nome, la nota, il corriere o le notifiche dei tuoi pacchi, condividerli, e archiviarli o ripristinarli» | Rinominare un pacco o un ordine non ancora spedito, scriverne la nota e aggiungervi o togliervi foto e PDF, cambiarne il corriere, disattivare o riattivare le sue notifiche o le e-mail di Peek, condividerlo con un link, e archiviarlo o ripristinarlo |
 
 Togli la spunta a ciò che non vuoi; «Consenti» resta grigio finché non è spuntata almeno una casella. Se più tardi chiedi qualcosa che non hai permesso, all'assistente viene detto di collegare di nuovo Peek con quel permesso.
 

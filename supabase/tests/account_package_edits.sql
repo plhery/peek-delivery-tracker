@@ -78,6 +78,74 @@ end;
 $$;
 reset role;
 
+-- Sharing, for the owner only: a link made, changed, and stopped; another account's call finds no parcel.
+set local role service_role;
+do $$
+declare
+  parcel_id uuid := (select id from public.packages where tracking_number = 'XD000000000013');
+  made jsonb;
+  done boolean;
+begin
+  made := public.share_account_package('19000000-0000-0000-0000-000000000054', parcel_id, true, null, null);
+  if not (made->>'created')::boolean or not (made->>'show_number')::boolean or (made->>'gift')::boolean
+      or (select created_by from public.parcel_links where id = made->>'id') <> '19000000-0000-0000-0000-000000000054' then
+    raise exception 'The owner could not share the parcel';
+  end if;
+  made := public.share_account_package('19000000-0000-0000-0000-000000000054', parcel_id, null, true,
+    '{"name": null, "note": "Happy birthday", "from": "Sam"}'::jsonb);
+  if (made->>'created')::boolean or not (made->>'gift')::boolean or not (made->>'show_number')::boolean
+      or made->'gift_words'->>'note' <> 'Happy birthday' then
+    raise exception 'The owner could not wrap the link as a gift';
+  end if;
+  begin
+    perform public.share_account_package('19000000-0000-0000-0000-000000000055', parcel_id, true, null, null);
+    raise exception 'Another account shared the parcel';
+  exception when sqlstate 'P0002' then null;
+  end;
+  begin
+    perform public.stop_account_package_share('19000000-0000-0000-0000-000000000055', parcel_id);
+    raise exception 'Another account stopped the sharing';
+  exception when sqlstate 'P0002' then null;
+  end;
+  done := public.stop_account_package_share('19000000-0000-0000-0000-000000000054', parcel_id);
+  if not done or exists (select 1 from public.parcel_links where package_id = parcel_id and shared) then
+    raise exception 'The owner could not stop sharing';
+  end if;
+  done := public.stop_account_package_share('19000000-0000-0000-0000-000000000054', parcel_id);
+  if done then raise exception 'A parcel no longer shared was stopped again'; end if;
+  if auth.uid() is not null then raise exception 'The named account outlived the sharing'; end if;
+end;
+$$;
+
+-- A file, for the owner only, with the owner's checks: its type is read from its first bytes.
+do $$
+declare
+  parcel_id uuid := (select id from public.packages where tracking_number = 'XD000000000013');
+  added jsonb;
+begin
+  added := public.add_account_package_file('19000000-0000-0000-0000-000000000054', parcel_id, 'receipt.pdf', 'application/pdf',
+    encode('%PDF-1.4 fixture'::bytea, 'base64'));
+  if added->>'name' <> 'receipt.pdf' or (added->>'size')::integer <> 16
+      or (select user_id from public.package_files where id = (added->>'id')::uuid) <> '19000000-0000-0000-0000-000000000054' then
+    raise exception 'The owner could not add a file';
+  end if;
+  begin
+    perform public.add_account_package_file('19000000-0000-0000-0000-000000000055', parcel_id, 'mine.pdf', 'application/pdf',
+      encode('%PDF-1.4 fixture'::bytea, 'base64'));
+    raise exception 'Another account added a file';
+  exception when sqlstate 'P0002' then null;
+  end;
+  begin
+    perform public.add_account_package_file('19000000-0000-0000-0000-000000000054', parcel_id, 'photo.png', 'image/png',
+      encode('%PDF-1.4 fixture'::bytea, 'base64'));
+    raise exception 'A file not of its type was taken';
+  exception when sqlstate 'PF004' then null;
+  end;
+  if auth.uid() is not null then raise exception 'The named account outlived the file'; end if;
+end;
+$$;
+reset role;
+
 -- A restore counts against the active-parcel limit, as the owner's own restore does.
 insert into public.packages (user_id, tracking_number, carrier)
 select '19000000-0000-0000-0000-000000000054', 'XE' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 49) as n;
@@ -104,7 +172,13 @@ begin
       or has_function_privilege('authenticated', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE')
       or has_function_privilege('anon', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.set_account_package_note(uuid,uuid,text)', 'EXECUTE')
-      or has_function_privilege('anon', 'public.set_account_package_note(uuid,uuid,text)', 'EXECUTE') then
+      or has_function_privilege('anon', 'public.set_account_package_note(uuid,uuid,text)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.share_account_package(uuid,uuid,boolean,boolean,jsonb)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.share_account_package(uuid,uuid,boolean,boolean,jsonb)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.stop_account_package_share(uuid,uuid)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.stop_account_package_share(uuid,uuid)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.add_account_package_file(uuid,uuid,text,text,text,text,integer,integer)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.add_account_package_file(uuid,uuid,text,text,text,text,integer,integer)', 'EXECUTE') then
     raise exception 'A user can act for another account';
   end if;
 end;

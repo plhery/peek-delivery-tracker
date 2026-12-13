@@ -82,9 +82,10 @@ describe('a parcel\'s private note', () => {
       // A method's doc comment comes before it: the code is what counts.
       if (naming.test(line) && !/^\s*(?:\/\*\*|\*|\/\/)/.test(line)) methods.add(current);
     }
+    // deleteAccountPackageFile removes an assistant's pick for the token's account, and answers only its id.
     expect([...methods].sort()).toEqual([
-      '(imports)', 'getOwnedPackage', 'listAccountPackages', 'listAddedFromSession', 'packageEmailNote', 'packageFile', 'packageFileContent',
-      'packageSelect',
+      '(imports)', 'deleteAccountPackageFile', 'getOwnedPackage', 'listAccountPackages', 'listAddedFromSession', 'packageEmailNote',
+      'packageFile', 'packageFileContent', 'packageSelect',
     ]);
 
     // Only an assistant asks the service client for a parcel with its note.

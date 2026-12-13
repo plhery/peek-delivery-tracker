@@ -25,7 +25,9 @@ import { forgetAssistantEmails } from './assistants/access';
 import { newClientId, newSecret, pkceChallenge, secretDigest, type Scope } from './assistants/settings';
 import { serverName } from './assistants/tools';
 import { SupabaseAuthenticator } from './auth';
-import { recordAssistantToolCall, recordParcelOrder } from './metrics';
+import { HttpError } from './api';
+import { downloadedFile } from './assistants/noteFile';
+import { recordAssistantToolCall, recordParcelOrder, recordParcelShare } from './metrics';
 import { addParcelsFromText } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, type AssistantGrant, type AssistantTokenOwner } from './supabase';
 
@@ -33,7 +35,10 @@ vi.mock('./metrics', async (importOriginal) => ({
   ...await importOriginal<typeof import('./metrics')>(),
   recordAssistantToolCall: vi.fn(),
   recordParcelOrder: vi.fn(),
+  recordParcelShare: vi.fn(),
 }));
+// The file an assistant gives, as Peek would download it: the download itself is tested in noteFile.test.ts.
+vi.mock('./assistants/noteFile', () => ({ downloadedFile: vi.fn() }));
 vi.mock('./parcelsFromText', async (importOriginal) => ({
   ...await importOriginal<typeof import('./parcelsFromText')>(),
   addParcelsFromText: vi.fn(),
@@ -104,10 +109,17 @@ beforeEach(() => {
   vi.spyOn(service, 'accountTimeZone').mockResolvedValue(Intl.DateTimeFormat().resolvedOptions().timeZone);
   vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
   vi.spyOn(service, 'clearToVerify').mockResolvedValue(false);
+  // list_parcels lists the account's orders too: none unless a test keeps some with orders().
+  const request = service.request;
+  vi.spyOn(service, 'request').mockImplementation(async function (this: SupabaseServiceClient, path, init) {
+    return String(path).startsWith('/rest/v1/parcel_orders?') ? [] : request.call(this, path, init);
+  });
   peekAiSays.value = null;
   vi.mocked(addParcelsFromText).mockReset();
   vi.mocked(recordAssistantToolCall).mockClear();
   vi.mocked(recordParcelOrder).mockClear();
+  vi.mocked(recordParcelShare).mockClear();
+  vi.mocked(downloadedFile).mockReset();
   forgetAssistantEmails();
   owners.clear();
 });
@@ -190,10 +202,16 @@ function dayFromToday(days: number): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-/** The account's orders without a number, in a database that keeps each new one. */
+/** The account's orders without a number, in a database that keeps each new one and each change; another account has none. */
 function orders(...kept: Array<{ id: string; label: string; note: string | null; created_at: string }>) {
   return vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
-    if (String(path).startsWith('/rest/v1/parcel_orders?')) return kept;
+    if (String(path).startsWith('/rest/v1/parcel_orders?')) {
+      const params = new URLSearchParams(String(path).split('?')[1]);
+      if (params.get('user_id') !== `eq.${userId}`) return [];
+      if ((init as { method?: string } | undefined)?.method !== 'PATCH') return kept;
+      const order = kept.find(({ id }) => params.get('id') === `eq.${id}`);
+      return order ? [Object.assign(order, (init as { body: object }).body)] : [];
+    }
     if (path === '/rest/v1/rpc/create_account_order') {
       const body = (init as { body: { p_label: string; p_note: string | null } }).body;
       const order = { id: `7e000000-0000-4000-a000-00000000000${kept.length + 1}`, label: body.p_label, note: body.p_note, created_at: ADDED };
@@ -315,7 +333,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.3.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.4.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -349,12 +367,17 @@ describe('the MCP endpoint', () => {
       amazon_import_steps: write,
       rename_parcel: edit,
       set_parcel_note: edit,
+      add_parcel_file: edit,
+      remove_parcel_file: edit,
       change_carrier: edit,
       set_parcel_notifications: edit,
+      share_parcel: edit,
+      stop_sharing_parcel: edit,
       archive_parcel: edit,
       restore_parcel: edit,
       get_parcel: read,
       list_parcels: read,
+      check_parcel: read,
       find_carriers: read,
     };
     expect(await listed(reader)).toEqual(schemes);
@@ -368,14 +391,19 @@ describe('the MCP endpoint', () => {
       name: string; annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean };
     }>;
     expect(tools.map(({ name }) => name).sort()).toEqual([
-      'add_order_number', 'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'find_carriers', 'get_parcel',
-      'keep_order', 'list_parcels', 'rename_parcel', 'restore_parcel', 'set_parcel_note', 'set_parcel_notifications',
+      'add_order_number', 'add_parcel_file', 'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'check_parcel',
+      'find_carriers', 'get_parcel', 'keep_order', 'list_parcels', 'remove_parcel_file', 'rename_parcel', 'restore_parcel',
+      'set_parcel_note', 'set_parcel_notifications', 'share_parcel', 'stop_sharing_parcel',
     ]);
-    // A new name, note or carrier replaces the old one; nothing else is lost, and every call may be repeated.
+    // A new name, note or carrier replaces the old one, a file removed or a link stopped is gone; nothing else is lost,
+    // and every call may be repeated.
     expect(tools.filter(({ annotations }) => annotations?.destructiveHint !== false).map(({ name }) => name).sort())
-      .toEqual(['change_carrier', 'rename_parcel', 'set_parcel_note']);
+      .toEqual(['change_carrier', 'remove_parcel_file', 'rename_parcel', 'set_parcel_note', 'stop_sharing_parcel']);
     expect(tools.filter(({ annotations }) => annotations?.readOnlyHint).map(({ name }) => name).sort())
-      .toEqual(['amazon_import_steps', 'find_carriers', 'get_parcel', 'list_parcels']);
+      .toEqual(['amazon_import_steps', 'check_parcel', 'find_carriers', 'get_parcel', 'list_parcels']);
+    // A share is the one call that shows a parcel to people outside the account.
+    expect(tools.filter(({ annotations }) => (annotations as { openWorldHint?: boolean } | undefined)?.openWorldHint).map(({ name }) => name))
+      .toEqual(['share_parcel']);
     for (const { annotations } of tools) expect(annotations?.idempotentHint).toBe(true);
     expect(Object.keys(tokenApi).filter((name) => /^[A-Z]+$/.test(name))).toEqual(['GET']);
   });
@@ -536,9 +564,9 @@ describe('the MCP endpoint', () => {
     const noted = {
       ...stored(21, 'in_transit', { label: 'Synthetic boots' }),
       package_notes: { body: 'Return by Friday, size 42' },
-      package_files: [{ name: 'Receipt.jpg', content_type: 'image/jpeg', created_at: ago(3) }],
+      package_files: [{ id: '7f000000-0000-4000-a000-000000000021', name: 'Receipt.jpg', content_type: 'image/jpeg', size: 1_024, created_at: ago(3) }],
     };
-    const filed = { ...stored(22, 'in_transit'), package_notes: null, package_files: [{ name: 'Warranty card.pdf', content_type: 'application/pdf', created_at: ago(3) }] };
+    const filed = { ...stored(22, 'in_transit'), package_notes: null, package_files: [{ id: '7f000000-0000-4000-a000-000000000022', name: 'Warranty card.pdf', content_type: 'application/pdf', size: 2_048, created_at: ago(3) }] };
     const plain = { ...stored(23, 'in_transit'), package_notes: null, package_files: [] };
     const list = vi.spyOn(service, 'listAccountPackages').mockResolvedValue([noted, filed, plain]);
     const owned = vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id) => (id === noted.id ? noted : null));
@@ -560,7 +588,7 @@ describe('the MCP endpoint', () => {
     const read = await call(secret, 'get_parcel', { parcel: noted.id });
     expect(owned).toHaveBeenCalledWith(noted.id, userId, { note: true });
     expect(read.result!.structuredContent).toMatchObject({
-      id: noted.id, note: 'Return by Friday, size 42', files: [{ name: 'Receipt.jpg', type: 'image/jpeg' }],
+      id: noted.id, note: 'Return by Friday, size 42', files: [{ id: '7f000000-0000-4000-a000-000000000021', name: 'Receipt.jpg', type: 'image/jpeg', size: 1_024 }],
     });
     expect(JSON.stringify(read)).not.toMatch(/api\/files|package_notes|package_files/);
   });
@@ -1081,7 +1109,9 @@ describe('the MCP endpoint', () => {
     const edits = [
       ['archive_parcel', { parcel: UPS }], ['restore_parcel', { parcel: UPS }], ['rename_parcel', { parcel: UPS, name: 'Sofa' }],
       ['change_carrier', { parcel: UPS, carrier: 'dhl' }], ['set_parcel_notifications', { parcel: UPS, notifications: false }],
-      ['set_parcel_note', { parcel: UPS, note: 'Size 42' }],
+      ['set_parcel_note', { parcel: UPS, note: 'Size 42' }], ['add_parcel_file', { parcel: UPS, link: 'https://files.example/receipt.pdf' }],
+      ['remove_parcel_file', { parcel: UPS, file: 'receipt.pdf' }], ['share_parcel', { parcel: UPS }],
+      ['stop_sharing_parcel', { parcel: UPS }],
     ] as const;
     for (const era of ['legacy', 'modern'] as const) {
       for (const [name, args] of writes) {
@@ -1094,7 +1124,7 @@ describe('the MCP endpoint', () => {
       for (const [name, args] of edits) {
         expect((await call(reader, name, args, era)).result).toMatchObject({
           isError: true,
-          content: [{ type: 'text', text: expect.stringContaining('allow it to change their name, note, carrier or notifications') }],
+          content: [{ type: 'text', text: expect.stringContaining('allow it to change their name, note, carrier or notifications, share them') }],
           _meta: { 'mcp/www_authenticate': [challenge('This connection may not edit or archive parcels')] },
         });
       }
@@ -1111,7 +1141,7 @@ describe('the MCP endpoint', () => {
     expect(change).not.toHaveBeenCalled();
     expect(note).not.toHaveBeenCalled();
     const writer = connect(['parcels:write']);
-    for (const [name, args] of [['list_parcels', {}], ['get_parcel', { parcel: UPS }], ['find_carriers', { search: 'UPS' }]] as const) {
+    for (const [name, args] of [['list_parcels', {}], ['get_parcel', { parcel: UPS }], ['check_parcel', { parcel: UPS }], ['find_carriers', { search: 'UPS' }]] as const) {
       expect((await call(writer, name, args)).result).toMatchObject({
         isError: true,
         _meta: { 'mcp/www_authenticate': [challenge('This connection may not see parcels')] },
@@ -1219,8 +1249,9 @@ describe('the MCP endpoint', () => {
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
     expect(service.clearToVerify).toHaveBeenLastCalledWith(userId, parcel.id);
 
+    orders();
     expect((await call(otherAccount(), 'rename_parcel', { parcel: parcel.id, name: 'Mine' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
     });
     expect(update).toHaveBeenCalledTimes(3);
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
@@ -1248,8 +1279,9 @@ describe('the MCP endpoint', () => {
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
     expect(service.clearToVerify).toHaveBeenLastCalledWith(userId, parcel.id);
 
+    orders();
     expect((await call(otherAccount(), 'set_parcel_note', { parcel: parcel.id, note: 'Mine' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
     });
     // The database's own check answers as the app's does, and a parcel gone since is none.
     write.mockRejectedValueOnce(new SupabaseError('Notes can be at most 1,000 characters', 400, '22023'));
@@ -1262,6 +1294,233 @@ describe('the MCP endpoint', () => {
     });
     expect(write).toHaveBeenCalledTimes(5);
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
+  });
+
+  it('lists the orders without a number with the parcels on their way, and names one or writes its note', async () => {
+    const parcel = stored(8, 'in_transit', { trackingNumber: UPS });
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([parcel]);
+    ownParcel(parcel);
+    const request = orders({ ...SHOES });
+    const secret = connect(['parcels:read', 'parcels:edit']);
+
+    expect((await call(secret, 'list_parcels', {})).result!.structuredContent).toMatchObject({
+      total: 1, orders: [{ id: SHOES.id, title: SHOES.label, note: 'Size 42' }],
+    });
+    // A search finds an order by its title or its note; a list of parcels delivered or archived has none.
+    expect((await call(secret, 'list_parcels', { search: 'size 42' })).result!.structuredContent).toMatchObject({ total: 0, orders: [{ id: SHOES.id }] });
+    expect((await call(secret, 'list_parcels', { search: 'lamp' })).result!.structuredContent).not.toHaveProperty('orders');
+    expect((await call(secret, 'list_parcels', { status: 'delivered' })).result!.structuredContent).not.toHaveProperty('orders');
+
+    // No parcel answers to the order's id or title, so the order takes the change.
+    expect((await call(secret, 'rename_parcel', { parcel: SHOES.id, name: ' Boots ' })).result!.structuredContent)
+      .toEqual({ order: { id: SHOES.id, title: 'Boots', note: 'Size 42' } });
+    expect(request).toHaveBeenCalledWith(expect.stringMatching(/^\/rest\/v1\/parcel_orders\?.*user_id=eq\./), {
+      method: 'PATCH', body: { label: 'Boots' }, prefer: 'return=representation',
+    });
+    expect((await call(secret, 'set_parcel_note', { parcel: 'boots', note: 'Size 43' })).result!.structuredContent)
+      .toEqual({ order: { id: SHOES.id, title: 'Boots', note: 'Size 43' } });
+    expect((await call(secret, 'set_parcel_note', { parcel: SHOES.id, note: '  ' })).result!.structuredContent)
+      .toEqual({ order: { id: SHOES.id, title: 'Boots', note: null } });
+    expect((await call(secret, 'rename_parcel', { parcel: SHOES.id, name: '' })).result).toMatchObject({
+      isError: true, content: [{ text: 'An order needs a title' }],
+    });
+    expect((await call(otherAccount(), 'rename_parcel', { parcel: SHOES.id, name: 'Mine' })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+    });
+    expect(request.mock.calls.filter(([, init]) => (init as { method?: string } | undefined)?.method === 'PATCH')).toHaveLength(3);
+    // An order is no parcel: nothing marks it to verify.
+    expect(service.clearToVerify).not.toHaveBeenCalled();
+  });
+
+  it('checks the caller\'s own parcel now, as the app\'s refresh does, and answers once the check ends', async () => {
+    const parcel = stored(8, 'in_transit', { trackingNumber: UPS });
+    const owned = ownParcel(parcel);
+    const job = '8e000000-0000-4000-a000-000000000002';
+    const enqueue = vi.spyOn(service, 'enqueueSyncJob').mockResolvedValue({ row: { id: job }, queued: true } as Awaited<ReturnType<typeof service.enqueueSyncJob>>);
+    const jobs = vi.spyOn(service, 'getSyncJobs').mockResolvedValueOnce([{ id: job, state: 'running' }])
+      .mockResolvedValue([{ id: job, state: 'succeeded', result: { errors: 0 } }]);
+    const scanned = { ...parcel, tracking_events: [...parcel.tracking_events, {
+      id: `${parcel.id}-2`, package_id: parcel.id, stage: 'out_for_delivery', description: 'Out for delivery', location: 'Example Hub',
+      occurred_at: ago(0.5), provider_event_id: 'carrier:8:2',
+    }] };
+    owned.mockResolvedValueOnce(parcel).mockResolvedValueOnce(scanned);
+    const secret = connect(['parcels:read']);
+
+    expect((await call(secret, 'check_parcel', { parcel: UPS })).result!.structuredContent).toMatchObject({
+      id: parcel.id, status: 'out_for_delivery', check: 'done', news: true,
+    });
+    expect(enqueue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: parcel.id, reason: 'refresh' });
+    expect(jobs).toHaveBeenCalledTimes(2);
+    expect(jobs).toHaveBeenLastCalledWith([job], userId);
+
+    // A source that answered with an error fails the check, as the app reads it; the parcel stays as it was.
+    jobs.mockResolvedValue([{ id: job, state: 'succeeded', result: { errors: 1 } }]);
+    expect((await call(secret, 'check_parcel', { parcel: parcel.id })).result!.structuredContent).toMatchObject({ check: 'failed', news: false });
+    enqueue.mockRejectedValueOnce(new SupabaseError('The durable sync job could not be queued'));
+    expect((await call(secret, 'check_parcel', { parcel: parcel.id })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('could not start the check') }],
+    });
+    expect((await call(otherAccount(), 'check_parcel', { parcel: parcel.id })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+    });
+    expect(enqueue).toHaveBeenCalledTimes(3);
+  });
+
+  it('shares the caller\'s own parcel through one link, changes what it shows, wraps it as a gift, and stops it', async () => {
+    const parcel = stored(8, 'in_transit', { trackingNumber: UPS, label: 'Birthday lamp' });
+    ownParcel(parcel);
+    const LINK = 'AbCdEfGhJkMn';
+    let live: Record<string, unknown> | null = null;
+    const request = vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
+      const body = (init as { body: Record<string, unknown> }).body;
+      if (path === '/rest/v1/rpc/share_account_package') {
+        const created = !live;
+        live = {
+          id: LINK, created_at: ADDED,
+          show_number: body.p_show_number ?? live?.show_number ?? false, gift: body.p_gift ?? live?.gift ?? false,
+          gift_words: body.p_gift_words ?? live?.gift_words ?? null,
+        };
+        return { ...live, created };
+      }
+      if (path === '/rest/v1/rpc/stop_account_package_share') {
+        const stopped = live !== null;
+        live = null;
+        return stopped;
+      }
+      throw new Error(`Unexpected request ${String(path)}`);
+    });
+    const secret = connect(['parcels:edit']);
+    const share = async (args: Record<string, unknown>) => (await call(secret, 'share_parcel', { parcel: UPS, ...args })).result!;
+
+    const made = await share({});
+    expect(made.structuredContent).toEqual({
+      id: parcel.id, link: `https://peek.example/p/${LINK}`, showNumber: false, showName: false, gift: false, created: true,
+    });
+    expect(made.content![0]!.text).toContain(`Shared: https://peek.example/p/${LINK}`);
+    expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/share_account_package', { method: 'POST', body: {
+      p_user_id: userId, p_package_id: parcel.id, p_show_number: null, p_gift: null, p_gift_words: null,
+    } });
+    // The name rides in the link's address, as the share sheet puts it there; the database never keeps it.
+    expect((await share({ showNumber: true, showName: true })).structuredContent).toEqual({
+      id: parcel.id, link: `https://peek.example/p/${LINK}#n=Birthday%20lamp`, showNumber: true, showName: true, gift: false, created: false,
+    });
+
+    // A gift's note wraps the link, and its words are kept with it; what a later call leaves out stays.
+    expect((await share({ giftNote: ' Happy\nbirthday! ', giftFrom: 'Sam', showName: true })).structuredContent).toEqual({
+      id: parcel.id, link: `https://peek.example/p/${LINK}`, showNumber: true, showName: true, gift: true,
+      giftNote: 'Happy birthday!', giftFrom: 'Sam', giftNoteNow: false, created: false,
+    });
+    expect(request.mock.calls.slice(-2).map(([, init]) => (init as { body: Record<string, unknown> }).body)).toEqual([
+      { p_user_id: userId, p_package_id: parcel.id, p_show_number: null, p_gift: true, p_gift_words: null },
+      { p_user_id: userId, p_package_id: parcel.id, p_show_number: null, p_gift: null, p_gift_words: { name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam' } },
+    ]);
+    expect((await share({ giftNoteNow: true })).structuredContent).toMatchObject({ giftNote: 'Happy birthday!', giftFrom: 'Sam', giftNoteNow: true });
+    expect(live!.gift_words).toEqual({ name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam', early: true });
+    expect(await share({ gift: false, giftNote: 'Hi' })).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('gift link') }] });
+    expect(await share({ giftNote: 'x'.repeat(281) })).toMatchObject({ isError: true, content: [{ text: 'A gift\'s note can be at most 280 characters' }] });
+    expect((await call(otherAccount(), 'share_parcel', { parcel: parcel.id })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+    });
+
+    expect((await call(secret, 'stop_sharing_parcel', { parcel: UPS })).result!.structuredContent).toEqual({ id: parcel.id, stopped: true });
+    const again = await call(secret, 'stop_sharing_parcel', { parcel: parcel.id });
+    expect(again.result).toMatchObject({ structuredContent: { id: parcel.id, stopped: false }, content: [{ text: expect.stringContaining('was not shared') }] });
+    expect(vi.mocked(recordParcelShare).mock.calls).toEqual([
+      ['account', 'started'], ['account', 'changed'], ['account', 'changed'], ['account', 'changed'], ['account', 'stopped'],
+    ]);
+    // Sharing keeps a parcel an email added to verify, as the app's share does (toVerify.ts).
+    expect(service.clearToVerify).toHaveBeenCalledTimes(4);
+  });
+
+  it('adds a photo or PDF to the caller\'s own parcel\'s note, once, within its limits, and removes one', async () => {
+    const PDF = new TextEncoder().encode('%PDF-1.4 synthetic');
+    const FILE = '7f000000-0000-4000-a000-000000000001';
+    const parcel = { ...stored(8, 'in_transit', { trackingNumber: UPS }), package_files: [] as Array<Record<string, unknown>> };
+    ownParcel(parcel);
+    vi.mocked(downloadedFile).mockResolvedValue({ bytes: PDF, type: 'application/pdf', name: 'Receipt.pdf' });
+    const request = vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
+      if (path === '/rest/v1/rpc/add_account_package_file') {
+        const body = (init as { body: Record<string, unknown> }).body;
+        const file = { id: FILE, name: body.p_name, content_type: body.p_content_type, size: Buffer.from(String(body.p_content), 'base64').byteLength, created_at: ADDED };
+        parcel.package_files.push(file);
+        return file;
+      }
+      if (String(path).startsWith('/rest/v1/package_files?')) {
+        const params = new URLSearchParams(String(path).split('?')[1]);
+        const kept = parcel.package_files.filter((file) => params.get('id') !== `eq.${file.id}` || params.get('user_id') !== `eq.${userId}`);
+        const removed = parcel.package_files.length - kept.length;
+        parcel.package_files = kept;
+        return removed ? [{ id: FILE }] : [];
+      }
+      throw new Error(`Unexpected request ${String(path)}`);
+    });
+    const secret = connect(['parcels:read', 'parcels:edit']);
+    const given = { download_url: 'https://files.example/download/file_1', file_id: 'file_1', file_name: 'Receipt.pdf' };
+
+    const added = await call(secret, 'add_parcel_file', { parcel: UPS, file: given });
+    expect(added.result!.structuredContent).toEqual({
+      id: parcel.id, file: { id: FILE, name: 'Receipt.pdf', type: 'application/pdf', size: PDF.byteLength }, outcome: 'added',
+    });
+    expect(downloadedFile).toHaveBeenCalledExactlyOnceWith('https://files.example/download/file_1', 'Receipt.pdf');
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/add_account_package_file', { method: 'POST', timeoutMs: 60_000, body: {
+      p_user_id: userId, p_package_id: parcel.id, p_name: 'Receipt.pdf', p_content_type: 'application/pdf',
+      p_content: Buffer.from(PDF).toString('base64'), p_thumbnail: null, p_width: null, p_height: null,
+    } });
+    expect(service.clearToVerify).toHaveBeenCalledExactlyOnceWith(userId, parcel.id);
+    // The same file again, as a call repeated, is the one kept.
+    expect((await call(secret, 'add_parcel_file', { parcel: UPS, link: 'https://files.example/Receipt.pdf' })).result!.structuredContent)
+      .toMatchObject({ file: { id: FILE }, outcome: 'known' });
+    expect(request).toHaveBeenCalledOnce();
+    expect((await call(secret, 'get_parcel', { parcel: UPS })).result!.structuredContent).toMatchObject({
+      files: [{ id: FILE, name: 'Receipt.pdf', type: 'application/pdf', size: PDF.byteLength }],
+    });
+
+    for (const args of [{}, { file: given, link: 'https://files.example/Receipt.pdf' }]) {
+      expect((await call(secret, 'add_parcel_file', { parcel: UPS, ...args })).result).toMatchObject({
+        isError: true, content: [{ text: 'Give the photo or PDF either as file or as link.' }],
+      });
+    }
+    vi.mocked(downloadedFile).mockRejectedValueOnce(new HttpError(415, 'Peek takes photos (JPEG, PNG or WebP) and PDFs'));
+    expect((await call(secret, 'add_parcel_file', { parcel: UPS, link: 'https://files.example/photo.heic' })).result).toMatchObject({
+      isError: true, content: [{ text: 'Peek takes photos (JPEG, PNG or WebP) and PDFs' }],
+    });
+    vi.mocked(downloadedFile).mockResolvedValueOnce({ bytes: PDF, type: 'application/pdf', name: 'Invoice.pdf' });
+    request.mockRejectedValueOnce(new SupabaseError('The account\'s 200 MB for files are used', 400, 'PF002'));
+    expect((await call(secret, 'add_parcel_file', { parcel: UPS, link: 'https://files.example/Invoice.pdf' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('200 MB') }],
+    });
+    parcel.package_files.push(...Array.from({ length: 4 }, (_, index) => ({ ...parcel.package_files[0], id: `7f000000-0000-4000-a000-00000000001${index}`, name: `Page ${index}.pdf` })));
+    expect((await call(secret, 'add_parcel_file', { parcel: UPS, link: 'https://files.example/Invoice.pdf' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('up to 5 files') }],
+    });
+    parcel.package_files.splice(1);
+    expect(downloadedFile).toHaveBeenCalledTimes(4);
+
+    expect((await call(secret, 'remove_parcel_file', { parcel: UPS, file: 'Invoice.pdf' })).result).toMatchObject({
+      isError: true, content: [{ text: `No one file on this parcel's note is "Invoice.pdf". Its files: "Receipt.pdf" (${FILE}).` }],
+    });
+    expect((await call(otherAccount(), 'remove_parcel_file', { parcel: parcel.id, file: FILE })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+    });
+    expect((await call(secret, 'remove_parcel_file', { parcel: UPS, file: 'receipt.pdf' })).result!.structuredContent).toEqual({
+      id: parcel.id, removed: { id: FILE, name: 'Receipt.pdf', type: 'application/pdf', size: PDF.byteLength },
+    });
+    expect(request).toHaveBeenLastCalledWith(
+      `/rest/v1/package_files?id=eq.${FILE}&package_id=eq.${parcel.id}&user_id=eq.${userId}&select=id`,
+      { method: 'DELETE', prefer: 'return=representation' },
+    );
+    expect((await call(secret, 'remove_parcel_file', { parcel: UPS, file: FILE })).result).toMatchObject({
+      isError: true, content: [{ text: 'This parcel\'s note has no photo or PDF.' }],
+    });
+  });
+
+  it('takes a file shared in ChatGPT as the Apps SDK hands it', async () => {
+    const response = await mcp(connect(['parcels:edit']), 'tools/list');
+    const tools = (await rpc(response)).result!.tools! as Array<{ name: string; inputSchema: { properties: Record<string, { properties?: object; required?: string[] }> }; _meta?: Record<string, unknown> }>;
+    const tool = tools.find(({ name }) => name === 'add_parcel_file')!;
+    expect(tool._meta).toMatchObject({ 'openai/fileParams': ['file'] });
+    expect(Object.keys(tool.inputSchema.properties.file!.properties!).sort()).toEqual(['download_url', 'file_id', 'file_name', 'mime_type']);
+    expect(tool.inputSchema.properties.file!.required!.sort()).toEqual(['download_url', 'file_id']);
   });
 
   it('changes the carrier of the caller\'s own parcel and checks it again, as the edit sheet does', async () => {

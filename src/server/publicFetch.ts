@@ -41,14 +41,14 @@ export function publicLookup(lookup: AddressLookup = dns.lookup): LookupFunction
 
 let agent: Agent | undefined;
 
-/** The answer as it came, read no further than `MOST_BYTES`, at the address it came from. */
-function capped(response: Response, url: URL): Response {
+/** The answer as it came, read no further than `mostBytes`, at the address it came from. */
+function capped(response: Response, url: URL, mostBytes: number): Response {
   let read = 0;
   const body = response.body && !NO_BODY.has(response.status)
     ? response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
       transform(chunk, controller) {
         read += chunk.byteLength;
-        if (read > MOST_BYTES) controller.error(new RangeError('The answer is larger than a link’s page may be'));
+        if (read > mostBytes) controller.error(new RangeError('The answer is larger than a link’s page may be'));
         else controller.enqueue(chunk);
       },
     }))
@@ -61,11 +61,12 @@ function capped(response: Response, url: URL): Response {
 /**
  * A fetch that keeps to the public internet (see above), through `base` and `dispatcher` for tests. A request that
  * asks to follow redirects (the default) has them followed here, each checked; one that asks for `manual` gets the
- * redirect as it came.
+ * redirect as it came. `mostBytes` is what an answer may hold, for a fetch that reads more than a page, such as a file.
  */
 export function publicFetcher(
   base: typeof fetch = (input, init) => fetch(input, init),
   dispatcher?: Dispatcher,
+  { mostBytes = MOST_BYTES }: { mostBytes?: number } = {},
 ): typeof fetch {
   const fetcher = async (input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> => {
     let url = new URL(input instanceof Request ? input.url : input instanceof URL ? input.href : input);
@@ -75,7 +76,7 @@ export function publicFetcher(
       if (!publicLink(url)) throw new NonPublicAddressError('The link does not lead to a public host');
       const response = await base(url.href, { ...init, redirect: 'manual', dispatcher: through } as RequestInit);
       const location = response.headers.get('location');
-      if (!follow || response.status < 300 || response.status >= 400 || !location) return capped(response, url);
+      if (!follow || response.status < 300 || response.status >= 400 || !location) return capped(response, url, mostBytes);
       await response.body?.cancel().catch(() => undefined);
       if (redirects >= MOST_REDIRECTS) throw new TypeError('Too many redirects');
       url = new URL(location, url);

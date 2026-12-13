@@ -1613,7 +1613,7 @@
   "assistants.consent.can": "{{name}} will be able to:",
   "assistants.consent.read": "See your parcels: where each one is, when it’s expected, its history, your note and what Peek kept from your emails",
   "assistants.consent.write": "Add parcels from the tracking numbers you give it",
-  "assistants.consent.edit": "Change your parcels’ name, note, carrier or notifications, and archive or restore them",
+  "assistants.consent.edit": "Change your parcels’ name, note, carrier or notifications, share them, and archive or restore them",
   "assistants.consent.returns": "Peek then sends you back to {{host}}.",
   "assistants.consent.local": "Peek then sends you back to an app on this device ({{host}}). Allow it only if you just connected Peek from that app.",
   "assistants.consent.later": "You can disconnect it at any time in {{place}}.",

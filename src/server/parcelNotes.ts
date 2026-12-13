@@ -18,10 +18,10 @@ import { isRecord, type JsonObject } from './types';
  */
 export const NOTE_EMBED = 'package_notes(body),package_files(id,name,content_type,size,width,height,created_at),package_email_notes(note)';
 /**
- * What an assistant reads of a parcel's note: its text, the files' names and types, and what the emails said, which the
+ * What an assistant reads of a parcel's note: its text, the files' ids, names, types and sizes, and what the emails said, which the
  * service role reads whether removed or not, so `assistantNote` leaves a removed one out.
  */
-export const ASSISTANT_NOTE_EMBED = 'package_notes(body),package_files(name,content_type,created_at),package_email_notes(note,removed)';
+export const ASSISTANT_NOTE_EMBED = 'package_notes(body),package_files(id,name,content_type,size,created_at),package_email_notes(note,removed)';
 
 export const PACKAGE_FILE_TYPES: readonly ApiPackageFileType[] = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 export const MAX_NOTE_LENGTH = 1_000;
@@ -177,7 +177,7 @@ export interface AssistantEmailNote {
 /** What an assistant is told of a parcel's note, read with `ASSISTANT_NOTE_EMBED`. */
 export interface AssistantNote {
   note: string | null;
-  files: Array<{ name: string; type: ApiPackageFileType }>;
+  files: Array<{ id: string; name: string; type: ApiPackageFileType; size: number }>;
   emailNote: AssistantEmailNote | null;
 }
 
@@ -199,9 +199,10 @@ export function assistantNote(row: JsonObject): AssistantNote {
   return {
     note: noteText(row.package_notes),
     files: (Array.isArray(row.package_files) ? row.package_files.filter(isRecord) : [])
-      .filter((file) => typeof file.name === 'string' && PACKAGE_FILE_TYPES.includes(file.content_type as ApiPackageFileType))
+      .filter((file) => typeof file.id === 'string' && typeof file.name === 'string'
+        && PACKAGE_FILE_TYPES.includes(file.content_type as ApiPackageFileType))
       .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
-      .map((file) => ({ name: String(file.name), type: file.content_type as ApiPackageFileType })),
+      .map((file) => ({ id: String(file.id), name: String(file.name), type: file.content_type as ApiPackageFileType, size: Number(file.size) })),
     emailNote: assistantEmailNote(row.package_email_notes),
   };
 }

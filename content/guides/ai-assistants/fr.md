@@ -4,7 +4,7 @@ description: Connecte Peek à ChatGPT, Claude ou Gemini pour savoir où sont tes
 slug: suivre-colis-chatgpt-claude-gemini
 picture: Pip, le colis avec un visage, se penche hors d'une fenêtre de discussion sur un ordinateur portable, où une question sur les colis de la semaine reçoit une courte liste en réponse.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 Tu peux suivre tes colis dans Claude, ChatGPT ou Gemini en les connectant à [Peek](/), un suivi de colis gratuit : l'assistant peut alors te dire où sont tes colis et ajouter les numéros de suivi que tu lui donnes. Il te faut un compte Peek, et chaque assistant décide qui y a droit : Claude avec n'importe quelle offre, ChatGPT sur chatgpt.com et dans ses apps (avec n'importe quelle offre, Free et Go compris, apps iPhone et Android comprises), Gemini en anglais (aux États-Unis pour les adultes avec un compte Google personnel, ailleurs via son « Developer Mode »), et OpenClaw pour qui le fait tourner.
@@ -108,9 +108,9 @@ Il ne peut jamais supprimer un colis : ça, tu le fais dans Peek. Pour le reste,
 
 | Autorisation sur l'écran de Peek | Ce que l'assistant peut alors faire |
 | --- | --- |
-| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis, et en ouvrir un avec ses scans, ta note et ce que Peek a gardé de tes e-mails |
+| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis et les commandes pas encore expédiées, en ouvrir un avec ses scans, ta note et ce que Peek a gardé de tes e-mails, et demander tout de suite des nouvelles au transporteur |
 | « Ajouter des colis à partir des numéros de suivi que tu lui donnes » | Ajouter des colis |
-| « Changer le nom, le transporteur ou les notifications de tes colis, et les archiver ou les restaurer » | Renommer un colis, changer son transporteur, couper ou réactiver ses notifications ou les e-mails de Peek, et l'archiver ou le restaurer |
+| « Changer le nom, la note, le transporteur ou les notifications de tes colis, les partager, et les archiver ou les restaurer » | Renommer un colis ou une commande pas encore expédiée, écrire sa note et y ajouter ou en retirer des photos et des PDF, changer son transporteur, couper ou réactiver ses notifications ou les e-mails de Peek, le partager par un lien, et l'archiver ou le restaurer |
 
 Décoche ce que tu ne veux pas ; « Autoriser » reste grisé tant qu'aucune case n'est cochée. Si tu demandes plus tard quelque chose que tu n'as pas autorisé, l'assistant reçoit la consigne de connecter à nouveau Peek avec cette autorisation.
 

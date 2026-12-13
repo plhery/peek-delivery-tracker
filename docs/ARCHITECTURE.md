@@ -51,7 +51,8 @@ Key server modules:
 - `parcelOrders.ts` keeps an account's orders without a tracking number yet
   (`public.parcel_orders`, read by the server alone): a name and a note. An order is not a parcel,
   so nothing that reads parcels sees it: it is never checked, counted, announced, shared or
-  exported with them, and the apps read it from `/api/orders` alone. It counts against the
+  exported with them, the apps read it from `/api/orders` alone, and an assistant's
+  `list_parcels` lists it apart, as `orders`. It counts against the
   account's parcel limit. Its number, added at `/api/orders/{id}/number`, goes through Add's
   own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and
   a refused number keeps the order. A Peek token reaches the same routes (`assistants/tokenRoute.ts`),
@@ -800,10 +801,11 @@ Key server modules:
   - The consent page, `/oauth/authorize`, names the client, the host its metadata document
     comes from (or warns that a registered name can't be checked) and where the answer goes,
     and grants only what the owner allows: `parcels:read` (`list_parcels`, `get_parcel`,
-    `find_carriers`), `parcels:write` (`add_parcels`, `keep_order`, `add_order_number`,
+    `check_parcel`, `find_carriers`), `parcels:write` (`add_parcels`, `keep_order`, `add_order_number`,
     `amazon_import_steps`) and `parcels:edit`
-    (`rename_parcel`, `set_parcel_note`, `change_carrier`, `set_parcel_notifications`,
-    `archive_parcel`, `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit or
+    (`rename_parcel`, `set_parcel_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
+    `set_parcel_notifications`, `share_parcel`, `stop_sharing_parcel`, `archive_parcel`,
+    `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit, share or
     archive asks the owner for a new consent. It sends the browser nowhere before
     the owner answers: a request it can't take is shown as one. A request without `scope`
     asks for every scope; one whose `scope` names none of them gets `invalid_scope`. The
@@ -859,6 +861,21 @@ Key server modules:
     holds a postcode. A grant that may not read
     hears back only what it set. `find_carriers` searches the catalog as the carrier pickers do and lists
     the carriers a number's shape fits, with the inputs each asks for; it asks no carrier.
+  - `check_parcel` queues the check the app's refresh does and waits up to 20 seconds for it,
+    then answers the parcel, whether the check ended, failed (as the app reads a refresh that
+    one source answered with an error) or still runs, and whether a scan came. `share_parcel`
+    makes or changes the parcel's one link as the share sheet does (`share_account_package`
+    over `share_owned_package`): the number shown or not, the name in the link's fragment, or
+    wrapped as a gift with its note, sender and whether the note shows before delivery.
+    `stop_sharing_parcel` stops it (`stop_account_package_share`). `add_parcel_file` adds a
+    photo or PDF to the note from a link: the download link ChatGPT gives for a file shared in
+    the chat (`openai/fileParams`), or a public https link. Peek downloads it as it fetches
+    readers' links (`publicFetch.ts`), 10 MB at most within 20 seconds, types it by its first
+    bytes and keeps it as an upload (`parcelFiles.ts`, `add_account_package_file`), and the
+    same name and size again is the file kept. `remove_parcel_file` removes one by its id or
+    name. `get_parcel` gives each file's id, name, type and size, never its content.
+    `rename_parcel` and `set_parcel_note` change an order's title and note when no parcel
+    answers to the id or name given.
   - No tool deletes a parcel or an order: deleting for good is too easy for an assistant to get
     wrong, and archive and restore cover what it needs. The owner deletes one in Peek.
     `/api/parcels` only reads. `keep_order` keeps an order without a number once a title, and

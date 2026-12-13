@@ -2232,6 +2232,62 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
+  /**
+   * Shares the account's parcel with the owner's own function (share_owned_package): makes its link when none is live,
+   * else changes what the live one shows. Throws P0002 when the parcel is not the account's.
+   */
+  async shareAccountPackage(
+    userId: string,
+    packageId: string,
+    shown: { showNumber?: boolean; gift?: boolean; giftWords?: ParcelShare['giftWords'] },
+  ): Promise<ParcelShare & { created: boolean }> {
+    const result = await this.request('/rest/v1/rpc/share_account_package', {
+      method: 'POST',
+      body: {
+        p_user_id: userId, p_package_id: packageId,
+        p_show_number: shown.showNumber ?? null, p_gift: shown.gift ?? null, p_gift_words: shown.giftWords ?? null,
+      },
+    });
+    return { ...parcelShare(result), created: isRecord(result) && result.created === true };
+  }
+
+  /** Stops sharing the account's parcel (stop_owned_package_share); false when it was not shared. Throws P0002 as above. */
+  async stopAccountPackageShare(userId: string, packageId: string): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/stop_account_package_share', {
+      method: 'POST', body: { p_user_id: userId, p_package_id: packageId },
+    }) === true;
+  }
+
+  /**
+   * Adds a photo or PDF to the note on the account's parcel with the owner's own function (add_package_file), which
+   * keeps its limits: PF001 to PF004 as for the owner, P0002 when the parcel is not the account's.
+   */
+  async addAccountPackageFile(userId: string, packageId: string, file: NewPackageFile): Promise<JsonObject> {
+    const added = await this.request('/rest/v1/rpc/add_account_package_file', {
+      method: 'POST',
+      body: {
+        p_user_id: userId,
+        p_package_id: packageId,
+        p_name: file.name,
+        p_content_type: file.type,
+        p_content: Buffer.from(file.content).toString('base64'),
+        p_thumbnail: file.thumbnail ? Buffer.from(file.thumbnail).toString('base64') : null,
+        p_width: file.width,
+        p_height: file.height,
+      },
+      timeoutMs: 60_000,
+    });
+    if (!isRecord(added) || typeof added.id !== 'string') throw new SupabaseError('Supabase did not return the added file');
+    return added;
+  }
+
+  /** Deletes a file from the note on the account's parcel, its bytes with it; false when the parcel holds no such file. */
+  async deleteAccountPackageFile(userId: string, packageId: string, fileId: string): Promise<boolean> {
+    const params = query({ id: `eq.${fileId}`, package_id: `eq.${packageId}`, user_id: `eq.${userId}`, select: 'id' });
+    const deleted = await this.request(`/rest/v1/package_files?${params}`, { method: 'DELETE', prefer: 'return=representation' });
+    return Array.isArray(deleted) && deleted.length > 0;
+  }
+
   /** Stores a client that registered itself. */
   async registerAssistantClient(client: AssistantClient): Promise<void> {
     await this.request('/rest/v1/rpc/register_assistant_client', {

@@ -1613,7 +1613,7 @@
   "assistants.consent.can": "{{name}} będzie mógł:",
   "assistants.consent.read": "Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć, jej historię, twoją notatkę i to, co Peek zachował z twoich e-maili",
   "assistants.consent.write": "Dodawać przesyłki na podstawie numerów śledzenia, które mu podasz",
-  "assistants.consent.edit": "Zmieniać nazwę, notatkę, przewoźnika lub powiadomienia twoich przesyłek, archiwizować je i przywracać z archiwum",
+  "assistants.consent.edit": "Zmieniać nazwę, notatkę, przewoźnika lub powiadomienia twoich przesyłek, udostępniać je, archiwizować i przywracać z archiwum",
   "assistants.consent.returns": "Potem Peek przeniesie cię z powrotem na {{host}}.",
   "assistants.consent.local": "Potem Peek przeniesie cię z powrotem do aplikacji na tym urządzeniu ({{host}}). Zezwól tylko wtedy, gdy właśnie łączysz Peek z poziomu tej aplikacji.",
   "assistants.consent.later": "Możesz go w każdej chwili odłączyć tutaj: {{place}}.",

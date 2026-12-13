@@ -4,7 +4,7 @@ description: Verbinde Peek mit ChatGPT, Claude oder Gemini und frag, wo deine Pa
 slug: pakete-verfolgen-chatgpt-claude-gemini
 picture: Pip, das Paket mit Gesicht, lehnt sich aus einem Chatfenster auf einem Laptop, in dem eine Frage zu den Paketen dieser Woche mit einer kurzen Liste beantwortet wird.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 Du kannst deine Pakete in Claude, ChatGPT oder Gemini verfolgen, wenn du sie mit [Peek](/) verbindest, einem kostenlosen Paket-Tracker: Der Assistent kann dir dann sagen, wo deine Pakete sind, und die Sendungsnummern hinzufügen, die du ihm gibst. Du brauchst ein Peek-Konto, und wer es nutzen kann, legt jeder Assistent selbst fest: Claude mit jedem Tarif, ChatGPT auf chatgpt.com und in seinen Apps (mit jedem Tarif, auch Free und Go, auch in den Apps für iPhone und Android), Gemini auf Englisch (in den USA für Erwachsene mit einem privaten Google-Konto, anderswo über seinen „Developer Mode“) und OpenClaw für alle, die es selbst betreiben.
@@ -108,9 +108,9 @@ Löschen kann er nie ein Paket: Das machst du in Peek. Den Rest bestimmst du: We
 
 | Berechtigung auf Peeks Bildschirm | Was der Assistent dann tun kann |
 | --- | --- |
-| „Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat“ | Deine Pakete auflisten und eines mit seinen Scans, deiner Notiz und dem, was Peek aus deinen E-Mails behalten hat, öffnen |
+| „Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat“ | Deine Pakete und noch nicht verschickten Bestellungen auflisten, eines mit seinen Scans, deiner Notiz und dem, was Peek aus deinen E-Mails behalten hat, öffnen und den Paketdienst gleich nach Neuigkeiten fragen |
 | „Pakete aus den Sendungsnummern hinzufügen, die du ihm gibst“ | Pakete hinzufügen |
-| „Name, Paketdienst oder Mitteilungen deiner Pakete ändern und sie archivieren oder wiederherstellen“ | Ein Paket umbenennen, seinen Paketdienst ändern, seine Mitteilungen oder Peeks E-Mails aus- oder einschalten und es archivieren oder wiederherstellen |
+| „Name, Notiz, Paketdienst oder Mitteilungen deiner Pakete ändern, sie teilen, archivieren oder wiederherstellen“ | Ein Paket oder eine noch nicht verschickte Bestellung umbenennen, seine Notiz schreiben und Fotos oder PDFs daran anhängen oder entfernen, seinen Paketdienst ändern, seine Mitteilungen oder Peeks E-Mails aus- oder einschalten, es per Link teilen und es archivieren oder wiederherstellen |
 
 Nimm den Haken bei allem heraus, was du nicht willst; „Erlauben“ bleibt ausgegraut, bis mindestens ein Kästchen angehakt ist. Bittest du später um etwas, das du nicht erlaubt hast, wird der Assistent angewiesen, Peek mit dieser Berechtigung neu zu verbinden.
 

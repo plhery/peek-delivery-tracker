@@ -4,7 +4,7 @@ description: Conecta Peek a ChatGPT, Claude o Gemini y pregúntale dónde están
 slug: seguimiento-paquetes-chatgpt-claude-gemini
 picture: Pip, el paquete con cara, asomado a la ventana de un chat en un portátil, donde una pregunta sobre los paquetes de esta semana recibe una lista corta como respuesta.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 Puedes seguir tus paquetes en Claude, ChatGPT o Gemini si los conectas a [Peek](/), un localizador de paquetes gratuito: el asistente podrá decirte dónde están tus paquetes y añadir los números de seguimiento que le des. Necesitas una cuenta de Peek, y cada asistente decide quién puede: Claude con cualquier plan, ChatGPT en chatgpt.com y en sus apps (con cualquier plan, también Free y Go, apps de iPhone y Android incluidas), Gemini en inglés (en EE. UU. para adultos con una cuenta de Google personal, en otros países a través de su «Developer Mode»), y OpenClaw para quien lo ejecuta.
@@ -108,9 +108,9 @@ Nunca puede borrar un paquete: eso lo haces tú en Peek. Lo demás lo decides t�
 
 | Permiso en la pantalla de Peek | Lo que el asistente puede hacer entonces |
 | --- | --- |
-| «Ver tus paquetes: dónde está cada uno, cuándo está previsto, su historial, tu nota y lo que Peek guardó de tus correos» | Ver la lista de tus paquetes y abrir uno con sus escaneos, tu nota y lo que Peek guardó de tus correos |
+| «Ver tus paquetes: dónde está cada uno, cuándo está previsto, su historial, tu nota y lo que Peek guardó de tus correos» | Ver la lista de tus paquetes y de los pedidos aún sin enviar, abrir uno con sus escaneos, tu nota y lo que Peek guardó de tus correos, y pedir noticias al transportista al momento |
 | «Añadir paquetes a partir de los números de seguimiento que le des» | Añadir paquetes |
-| «Cambiar el nombre, el transportista o las notificaciones de tus paquetes, y archivarlos o restaurarlos» | Cambiar el nombre de un paquete o su transportista, desactivar o activar sus notificaciones o los correos de Peek, y archivarlo o restaurarlo |
+| «Cambiar el nombre, la nota, el transportista o las notificaciones de tus paquetes, compartirlos, y archivarlos o restaurarlos» | Cambiar el nombre de un paquete o de un pedido aún sin enviar, escribir su nota y añadirle o quitarle fotos y PDF, cambiar su transportista, desactivar o activar sus notificaciones o los correos de Peek, compartirlo con un enlace, y archivarlo o restaurarlo |
 
 Desmarca lo que no quieras; «Permitir» sigue en gris hasta que marques al menos una casilla. Si más adelante pides algo que no permitiste, al asistente se le indica que vuelva a conectar Peek con ese permiso.
 

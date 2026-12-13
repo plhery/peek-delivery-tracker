@@ -134,10 +134,13 @@ describe('the owner\'s parcel', () => {
 });
 
 describe('an assistant\'s parcel', () => {
-  it('reads the note\'s text and its files\' names and types, and whether there is any', () => {
+  it('reads the note\'s text and its files\' ids, names, types and sizes, and whether there is any', () => {
     expect(assistantNote(storedRow)).toEqual({
       note: 'Size 42, return by Friday',
-      files: [{ name: 'Receipt.jpg', type: 'image/jpeg' }, { name: 'Invoice.pdf', type: 'application/pdf' }],
+      files: [
+        { id: photoId, name: 'Receipt.jpg', type: 'image/jpeg', size: 1_024 },
+        { id: pdfId, name: 'Invoice.pdf', type: 'application/pdf', size: 2_048 },
+      ],
       emailNote: null,
     });
     expect(assistantNote({ package_notes: null, package_files: [] })).toEqual({ note: null, files: [], emailNote: null });

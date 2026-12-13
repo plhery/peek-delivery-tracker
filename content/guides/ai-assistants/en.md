@@ -4,7 +4,7 @@ description: Connect Peek to ChatGPT, Claude or Gemini and ask where your parcel
 slug: track-parcels-chatgpt-claude-gemini
 picture: Pip, the parcel with a face, leaning out of a chat window on a laptop, where a question about this week's parcels gets a short list in reply.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (on any plan, Free and Go too, iPhone and Android apps included), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it.
@@ -108,9 +108,9 @@ It can never delete a parcel: you do that in Peek. The rest is up to you: when y
 
 | Permission on Peek's screen | What the assistant can then do |
 | --- | --- |
-| "See your parcels: where each one is, when it’s expected, its history, your note and what Peek kept from your emails" | List your parcels, and open one with its scans, your note and what Peek kept from your emails |
+| "See your parcels: where each one is, when it’s expected, its history, your note and what Peek kept from your emails" | List your parcels and the orders not shipped yet, open one with its scans, your note and what Peek kept from your emails, and ask the carrier for news now |
 | "Add parcels from the tracking numbers you give it" | Add parcels |
-| "Change your parcels’ name, carrier or notifications, and archive or restore them" | Rename a parcel, change its carrier, turn its notifications or Peek's emails off or on, and archive or restore it |
+| "Change your parcels’ name, note, carrier or notifications, share them, and archive or restore them" | Rename a parcel or an order not shipped yet, write its note and add or remove its photos and PDFs, change its carrier, turn its notifications or Peek's emails off or on, share it through a link, and archive or restore it |
 
 Untick what you don't want; "Allow" stays greyed out until one box is ticked. If you later ask for something you didn't allow, the assistant is told to connect Peek again with that permission.
 

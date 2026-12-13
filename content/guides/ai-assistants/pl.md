@@ -4,7 +4,7 @@ description: Połącz Peek z ChatGPT, Claude lub Gemini i pytaj, gdzie są twoje
 slug: sledzenie-przesylek-chatgpt-claude-gemini
 picture: Pip, paczka z buzią, wychyla się z okna czatu na laptopie, a na pytanie o przesyłki z tego tygodnia przychodzi tam krótka lista.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 Swoje przesyłki możesz śledzić w Claude, ChatGPT lub Gemini, jeśli połączysz je z [Peek](/), darmowym trackerem przesyłek: asystent może ci wtedy powiedzieć, gdzie są twoje przesyłki, i dodać numery śledzenia, które mu podasz. Potrzebujesz konta Peek, a o tym, kto może z tego korzystać, decyduje każdy asystent: Claude w każdym planie, ChatGPT na chatgpt.com i w jego aplikacjach (w każdym planie, również Free i Go, także w aplikacjach na iPhone’a i Androida), w przypadku Gemini po angielsku (w USA dorośli z osobistym kontem Google, w innych krajach przez jego „Developer Mode”), a w przypadku OpenClaw ten, kto go uruchamia.
@@ -108,9 +108,9 @@ Nigdy nie może usunąć przesyłki: to robisz ty w Peek. Reszta zależy od cieb
 
 | Uprawnienie na ekranie Peek | Co asystent może wtedy robić |
 | --- | --- |
-| „Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć, jej historię, twoją notatkę i to, co Peek zachował z twoich e-maili” | Wyświetlać listę twoich przesyłek i otwierać pojedynczą przesyłkę z jej skanami, twoją notatką i tym, co Peek zachował z twoich e-maili |
+| „Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć, jej historię, twoją notatkę i to, co Peek zachował z twoich e-maili” | Wyświetlać listę twoich przesyłek i jeszcze niewysłanych zamówień, otwierać pojedynczą przesyłkę z jej skanami, twoją notatką i tym, co Peek zachował z twoich e-maili, i od razu pytać przewoźnika o nowe informacje |
 | „Dodawać przesyłki na podstawie numerów śledzenia, które mu podasz” | Dodawać przesyłki |
-| „Zmieniać nazwę, przewoźnika lub powiadomienia twoich przesyłek, archiwizować je i przywracać z archiwum” | Zmieniać nazwę lub przewoźnika przesyłki, wyłączać lub włączać jej powiadomienia albo e-maile od Peek, archiwizować ją i przywracać z archiwum |
+| „Zmieniać nazwę, notatkę, przewoźnika lub powiadomienia twoich przesyłek, udostępniać je, archiwizować i przywracać z archiwum” | Zmieniać nazwę przesyłki lub jeszcze niewysłanego zamówienia, pisać jej notatkę i dodawać do niej lub usuwać z niej zdjęcia i pliki PDF, zmieniać jej przewoźnika, wyłączać lub włączać jej powiadomienia albo e-maile od Peek, udostępniać ją linkiem, archiwizować ją i przywracać z archiwum |
 
 Odznacz to, czego nie chcesz; przycisk „Zezwól” pozostaje wyszarzony, dopóki nie zaznaczysz co najmniej jednego pola. Jeśli później poprosisz o coś, na co nie było zgody, asystent dostanie informację, że ma ponownie połączyć Peek z tym uprawnieniem.
 

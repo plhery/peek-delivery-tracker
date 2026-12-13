@@ -4,7 +4,7 @@ description: Liga o Peek ao ChatGPT, Claude ou Gemini e pergunta onde estão as 
 slug: seguir-encomendas-chatgpt-claude-gemini
 picture: O Pip, a encomenda com cara, a espreitar de uma janela de conversa num portátil, onde uma pergunta sobre as encomendas desta semana recebe uma lista curta como resposta.
 published: 2026-11-19
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 Podes seguir as tuas encomendas no Claude, no ChatGPT ou no Gemini se os ligares ao [Peek](/), um serviço gratuito de seguimento de encomendas: o assistente pode então dizer-te onde estão as tuas encomendas e adicionar os números de seguimento que lhe deres. Precisas de uma conta Peek, e cada assistente decide quem pode: o Claude em qualquer plano, o ChatGPT no chatgpt.com e nas suas apps (com qualquer plano, Free e Go incluídos, apps de iPhone e Android incluídas), o Gemini em inglês (nos EUA para adultos com uma conta Google pessoal, noutros países através do seu «Developer Mode»), e o OpenClaw para quem o executa.
@@ -108,9 +108,9 @@ Nunca pode apagar uma encomenda: isso fazes tu no Peek. O resto depende de ti: q
 
 | Permissão no ecrã do Peek | O que o assistente pode então fazer |
 | --- | --- |
-| «Ver as tuas encomendas: onde está cada uma, quando está prevista, o seu histórico, a tua nota e o que o Peek guardou dos teus e-mails» | Listar as tuas encomendas e abrir uma com as suas leituras, a tua nota e o que o Peek guardou dos teus e-mails |
+| «Ver as tuas encomendas: onde está cada uma, quando está prevista, o seu histórico, a tua nota e o que o Peek guardou dos teus e-mails» | Listar as tuas encomendas e os pedidos ainda por enviar, abrir uma com as suas leituras, a tua nota e o que o Peek guardou dos teus e-mails, e pedir já notícias à transportadora |
 | «Adicionar encomendas a partir dos números de seguimento que lhe deres» | Adicionar encomendas |
-| «Alterar o nome, a transportadora ou as notificações das tuas encomendas, e arquivá-las ou restaurá-las» | Mudar o nome de uma encomenda ou a sua transportadora, desligar ou ligar as notificações dela ou os e-mails do Peek, e arquivá-la ou restaurá-la |
+| «Alterar o nome, a nota, a transportadora ou as notificações das tuas encomendas, partilhá-las, e arquivá-las ou restaurá-las» | Mudar o nome de uma encomenda ou de um pedido ainda por enviar, escrever a sua nota e juntar-lhe ou tirar-lhe fotos e PDF, mudar a sua transportadora, desligar ou ligar as notificações dela ou os e-mails do Peek, partilhá-la por um link, e arquivá-la ou restaurá-la |
 
 Desmarca o que não quiseres; «Permitir» fica a cinzento até haver pelo menos uma caixa marcada. Se mais tarde pedires algo que não permitiste, o assistente recebe a indicação de ligar o Peek outra vez com essa permissão.
 

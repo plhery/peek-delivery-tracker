@@ -1,0 +1,39 @@
+name: Shop import
+description: A shop's page Peek doesn't read, or a shop to add to Import from shops.
+title: "[Shop]: "
+labels: [shop import]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out your order numbers, tracking numbers, name, address, email and links from your account, and screenshots of your orders. If Peek offered to send the page, masked, send it from the app: that is enough for us to see it. To write the fix yourself, with an AI agent, see [docs/SHOPS.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md).
+  - type: input
+    id: shop
+    attributes:
+      label: Shop and site
+      placeholder: Shein, fr.shein.com
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options:
+        - Signing in
+        - Orders
+        - A parcel's tracking page
+        - A shop Peek doesn't offer yet
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What Peek showed or missed, and what the shop's page shows instead, in words. Say if you sent the page from the app.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App and language
+      placeholder: Android, the shop's site shown in French

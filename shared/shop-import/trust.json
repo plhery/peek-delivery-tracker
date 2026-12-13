@@ -50,6 +50,12 @@
       "ebay.ie",
       "ebay.ca",
       "ebay.com.au"
+    ],
+    "shein": [
+      "shein.com",
+      "shein.co.uk",
+      "shein.se",
+      "shein.com.mx"
     ]
   }
 }

@@ -255,6 +255,12 @@ class ShopImportTests {
         assertEquals("amazon.com.be", amazon.likelySite(Locale("nl", "BE"))?.site)
         assertEquals("amazon.fr", amazon.likelySite(Locale.JAPAN)?.site)
         assertEquals("amazon.fr", amazon.likelySite(Locale("fr"))?.site)
+        // A country's site on its own subdomain is that country's, not the United States'.
+        val shein = rules(site("us.shein.com"), site("fr.shein.com"), site("shein.co.uk"))
+        assertEquals("fr.shein.com", shein.likelySite(Locale.FRANCE)?.site)
+        assertEquals("shein.co.uk", shein.likelySite(Locale.UK)?.site)
+        assertEquals("us.shein.com", shein.likelySite(Locale.US)?.site)
+        assertEquals("France", shopSiteCountryName("fr.shein.com", AppLanguage.En))
     }
 
     /**

@@ -794,9 +794,12 @@ Key server modules:
     phone page, `window.rawData`) is read from that JSON, never by running the script: the
     rules' `read.orders.state` names the list and each order's number, day, items, stage and
     packages, and a package it marks as a placeholder (what the warehouse is still preparing)
-    is none, so that order is kept as not shipped yet. Temu's and eBay's rules are served
-    with their sites off as `unchecked`, which no app offers, until their Track pages are read
-    on a shipped order with a tracking number.
+    is none, so that order is kept as not shipped yet. Temu's, eBay's and Shein's rules are
+    served with their sites off as `unchecked`, which no app offers, until their pages are
+    read on a shipped order with a tracking number ([SHOPS.md](SHOPS.md) says how to finish
+    one). Shein's sites share one phone host, `m.shein.com/<site>/`: a site's first host is
+    its computer's (`fr.shein.com`), which sends a phone there, and a site named that way is
+    its first label's country.
   - A shop whose script builds its pages after they load (AliExpress) is read again every half
     second until the reader understands the page (`understood`), up to the page's 30 seconds:
     an orders page once it shows a card or its empty list, a Track page once it shows one of

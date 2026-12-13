@@ -1,0 +1,261 @@
+{
+  "shop": "shein",
+  "name": "Shein",
+  "schema": 1,
+  "version": "2026-12-13.1",
+  "enabled": false,
+  "reason": "unchecked",
+  "paths": {
+    "signIn": [
+      "/user/login",
+      "/user/auth/login"
+    ],
+    "checks": [],
+    "orders": "/user/orders/list",
+    "track": "/orders/track",
+    "language": "^/(?!user/|orders/)[a-z]{2,4}(?=/)"
+  },
+  "codes": {},
+  "sites": [
+    {
+      "site": "fr.shein.com",
+      "hosts": [
+        "fr.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "fr-FR"
+      ],
+      "timeZone": "Europe/Paris",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "de.shein.com",
+      "hosts": [
+        "de.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "de-DE"
+      ],
+      "timeZone": "Europe/Berlin",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "it.shein.com",
+      "hosts": [
+        "it.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "it-IT"
+      ],
+      "timeZone": "Europe/Rome",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "es.shein.com",
+      "hosts": [
+        "es.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "es-ES"
+      ],
+      "timeZone": "Europe/Madrid",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "nl.shein.com",
+      "hosts": [
+        "nl.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "nl-NL"
+      ],
+      "timeZone": "Europe/Amsterdam",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "shein.co.uk",
+      "hosts": [
+        "www.shein.co.uk",
+        "m.shein.co.uk"
+      ],
+      "locales": [
+        "en-GB"
+      ],
+      "timeZone": "Europe/London",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "at.shein.com",
+      "hosts": [
+        "at.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "de-AT"
+      ],
+      "timeZone": "Europe/Vienna",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ch.shein.com",
+      "hosts": [
+        "ch.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "de-CH",
+        "fr-CH",
+        "it-CH",
+        "en-GB"
+      ],
+      "timeZone": "Europe/Zurich",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "shein.se",
+      "hosts": [
+        "www.shein.se",
+        "m.shein.se"
+      ],
+      "locales": [
+        "sv-SE"
+      ],
+      "timeZone": "Europe/Stockholm",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "pl.shein.com",
+      "hosts": [
+        "pl.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "pl-PL"
+      ],
+      "timeZone": "Europe/Warsaw",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "pt.shein.com",
+      "hosts": [
+        "pt.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "pt-PT"
+      ],
+      "timeZone": "Europe/Lisbon",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ro.shein.com",
+      "hosts": [
+        "ro.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "ro-RO"
+      ],
+      "timeZone": "Europe/Bucharest",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "us.shein.com",
+      "hosts": [
+        "us.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "en-US",
+        "es-US"
+      ],
+      "timeZone": "America/New_York",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ca.shein.com",
+      "hosts": [
+        "ca.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "timeZone": "America/Toronto",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "shein.com.mx",
+      "hosts": [
+        "www.shein.com.mx",
+        "m.shein.com.mx"
+      ],
+      "locales": [
+        "es-MX"
+      ],
+      "timeZone": "America/Mexico_City",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "br.shein.com",
+      "hosts": [
+        "br.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "pt-BR"
+      ],
+      "timeZone": "America/Sao_Paulo",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "au.shein.com",
+      "hosts": [
+        "au.shein.com",
+        "m.shein.com"
+      ],
+      "locales": [
+        "en-AU"
+      ],
+      "timeZone": "Australia/Sydney",
+      "enabled": false,
+      "reason": "unchecked"
+    }
+  ],
+  "read": {
+    "orders": {
+      "state": {
+        "script": "gbRawData",
+        "list": "order_list",
+        "order": "billno",
+        "placed": "addTime",
+        "placedUnit": "s",
+        "items": "orderGoodsList.*.product.goods_name"
+      },
+      "orderPattern": "[A-Z][A-Z0-9]{9,23}"
+    },
+    "track": {}
+  }
+}

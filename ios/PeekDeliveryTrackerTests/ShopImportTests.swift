@@ -215,6 +215,12 @@ final class ShopImportTests: XCTestCase {
         XCTAssertEqual(amazon.likelySite(locale: Locale(identifier: "nl_BE"))?.site, "amazon.com.be")
         XCTAssertEqual(amazon.likelySite(locale: Locale(identifier: "ja_JP"))?.site, "amazon.fr")
         XCTAssertEqual(amazon.likelySite(locale: Locale(identifier: "fr"))?.site, "amazon.fr")
+        // A country's site on its own subdomain is that country's, not the United States'.
+        let shein = rules(site("us.shein.com"), site("fr.shein.com"), site("shein.co.uk"))
+        XCTAssertEqual(shein.likelySite(locale: Locale(identifier: "fr_FR"))?.site, "fr.shein.com")
+        XCTAssertEqual(shein.likelySite(locale: Locale(identifier: "en_GB"))?.site, "shein.co.uk")
+        XCTAssertEqual(shein.likelySite(locale: Locale(identifier: "en_US"))?.site, "us.shein.com")
+        XCTAssertEqual(ShopImportRules.countryName("fr.shein.com", in: Locale(identifier: "en")), "France")
     }
 
     /// A long list of sites reads in order: the reader's country's first, then the others by their country's name in

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import aliexpress from '../../shared/shop-import/aliexpress.json';
 import amazon from '../../shared/shop-import/amazon.json';
 import ebay from '../../shared/shop-import/ebay.json';
+import shein from '../../shared/shop-import/shein.json';
 import temu from '../../shared/shop-import/temu.json';
 
 /**
@@ -649,5 +650,23 @@ describe('the shop reader on eBay', () => {
       .toMatchObject({ page: 'track', understood: false });
     expect(readEbay('<html><body><script>window.__APP_INITIAL_STATE__ = {"orderId":"12-00000-00001"};</script></body></html>', ebayTrack))
       .toMatchObject({ page: 'track', understood: true });
+  });
+});
+
+describe('the shop reader on Shein', () => {
+  const sheinPage = (name: string) => readFileSync(join(shared, 'fixtures', 'shein', name), 'utf8');
+  const readShein = (html: string, url: string) => reader(page(html), url, shein, 'ch.shein.com', now);
+
+  it('reads an empty orders page out of the object its script assigns, on the computer\'s address and the phone\'s', () => {
+    expect(readShein(sheinPage('orders-empty.html'), 'https://ch.shein.com/user/orders/list'))
+      .toMatchObject({ page: 'orders', understood: true, orders: [] });
+    expect(readShein(sheinPage('orders-empty.html'), 'https://m.shein.com/ch/user/orders/list?from=synthetic'))
+      .toMatchObject({ page: 'orders', understood: true, orders: [] });
+  });
+
+  it('knows its sign-in pages behind the site\'s path, and leaves other hosts alone', () => {
+    expect(readShein('<html><body></body></html>', 'https://m.shein.com/ch/user/login?redirection=synthetic').page).toBe('signIn');
+    expect(readShein('<html><body></body></html>', 'https://ch.shein.com/user/auth/login').page).toBe('signIn');
+    expect(readShein(sheinPage('orders-empty.html'), 'https://m.shein.co.uk/user/orders/list').page).toBe('other');
   });
 });

@@ -51,6 +51,9 @@ elsewhere, run `:app:testDebugUnitTest` instead of `:app:verifyRoborazziDebug` a
   there. The app [adopts its releases](docs/SCRAPER.md) by itself, and the maintainers write
   the migration a new carrier id or input needs, so a carrier needs no pull request here.
   Never edit the generated carrier catalog in the contract by hand.
+- **Shops** for Import from shops are rules, data in `shared/shop-import/`, written from the
+  real pages of an account signed in to the shop, usually with an AI agent: see
+  [docs/SHOPS.md](docs/SHOPS.md) for how, and for the open tasks.
 - **Privacy notice**: edit `PRIVACY.md`, then run `npm run privacy`. It writes
   `public/privacy.html`, the page both apps open.
 - **Terms of use**: edit `TERMS.md`, then run `npm run terms`. It writes `public/terms.html`.

@@ -234,9 +234,11 @@ extension ShopImportRules {
         return openSites.first { Self.siteCountry($0.site) == country } ?? openSites.first
     }
 
-    /// The country a shop's domain is for, as ISO 3166 writes it in lowercase: "com" is the United States', "uk" "gb".
+    /// The country a shop's domain is for, as ISO 3166 writes it in lowercase: its first label where it has two letters
+    /// and more labels follow (fr.shein.com, France's), else its last, where "com" is the United States', "uk" "gb".
     static func siteCountry(_ site: String) -> String {
-        let end = site.split(separator: ".").last.map(String.init) ?? site
+        let labels = site.split(separator: ".").map(String.init)
+        let end = labels.count > 2 && labels[0].count == 2 ? labels[0] : labels.last ?? site
         switch end {
         case "com": return "us"
         case "uk": return "gb"

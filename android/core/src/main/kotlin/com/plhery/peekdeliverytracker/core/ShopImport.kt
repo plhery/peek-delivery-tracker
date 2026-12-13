@@ -287,11 +287,17 @@ fun shopSiteCountryName(site: String, language: AppLanguage): String? {
     return TrackingLocation.countryName(code, language).takeIf { it != code }
 }
 
-/** The country a shop's domain is for, as ISO 3166 writes it in lowercase: "com" is the United States', "uk" "gb". */
-internal fun siteCountry(site: String): String = when (val end = site.substringAfterLast('.')) {
-    "com" -> "us"
-    "uk" -> "gb"
-    else -> end
+/**
+ * The country a shop's domain is for, as ISO 3166 writes it in lowercase: its first label where it has two letters and
+ * more labels follow (fr.shein.com, France's), else its last, where "com" is the United States', "uk" "gb".
+ */
+internal fun siteCountry(site: String): String {
+    val labels = site.split('.')
+    return when (val end = if (labels.size > 2 && labels[0].length == 2) labels[0] else labels.last()) {
+        "com" -> "us"
+        "uk" -> "gb"
+        else -> end
+    }
 }
 
 private const val PAUSED = "paused"

@@ -126,6 +126,15 @@ describe('the rules', () => {
     expect(siteShop('ebay.fr')?.shop).toBe('ebay');
   });
 
+  it('serve Shein off on each of its sites until an account with an order checks it, a country\'s site on its own address', () => {
+    const rules = SHOP_RULES.find((entry) => entry.shop === 'shein');
+
+    expect(rules).toMatchObject({ name: 'Shein', enabled: false, reason: 'unchecked' });
+    expect(rules?.sites.every((site) => !site.enabled && site.reason === 'unchecked')).toBe(true);
+    expect(rules?.sites.find((site) => site.site === 'fr.shein.com')?.hosts).toEqual(['fr.shein.com', 'm.shein.com']);
+    expect(siteShop('shein.co.uk')?.shop).toBe('shein');
+  });
+
   it('give each Amazon marketplace its own entry, every one of them on, still for the listed accounts only', () => {
     expect(amazon.sites.map((site) => site.site).sort()).toEqual([
       'amazon.ae', 'amazon.ca', 'amazon.co.jp', 'amazon.co.uk', 'amazon.co.za', 'amazon.com', 'amazon.com.au', 'amazon.com.be',

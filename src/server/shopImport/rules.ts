@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import aliexpress from '../../../shared/shop-import/aliexpress.json';
 import amazon from '../../../shared/shop-import/amazon.json';
 import ebay from '../../../shared/shop-import/ebay.json';
+import shein from '../../../shared/shop-import/shein.json';
 import signatures from '../../../shared/shop-import/signatures.json';
 import temu from '../../../shared/shop-import/temu.json';
 import type { ApiStage } from '../../generated/apiContract';
@@ -103,9 +104,11 @@ export function checkShopRules(rules: unknown): ShopRules {
 /**
  * Every shop's rules, as committed, in the order the apps list them. A site not checked yet on a real account is served
  * off with the reason `unchecked`, which the apps don't offer (Temu and eBay: their orders pages are read, their Track
- * pages wait for a shipped order with a tracking number).
+ * pages wait for a shipped order with a tracking number; Shein: its sites and sign-in are known, its pages with an order
+ * wait for one). docs/SHOPS.md says how to finish one.
  */
-export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(aliexpress), checkShopRules(temu), checkShopRules(ebay)];
+export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(aliexpress), checkShopRules(temu), checkShopRules(ebay),
+  checkShopRules(shein)];
 
 /** Each shop's signature over its committed file's compact JSON (signatures.json). */
 const SIGNATURES: Readonly<Record<string, string>> = signatures;

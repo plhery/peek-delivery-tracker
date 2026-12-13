@@ -42,7 +42,7 @@ QUAND ARRIVERA-T-IL VRAIMENT ?
 Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui. Il voit juste au moins 8 fois sur 10, ou il ne dit rien.
 
 FAUT-IL COLLER CHAQUE NUMÉRO ?
-Pas si tu as un compte : transfère l’e-mail d’expédition à ton adresse Peek et Peek ajoute le colis, ou laisse faire Claude, ChatGPT ou Gemini. Ces deux fonctions sont en bêta.
+Pas si tu as un compte : transfère l’e-mail d’expédition à ton adresse Peek et Peek ajoute le colis, ou laisse faire Claude, ChatGPT ou Gemini.
 
 TU EN SUIS PLUSIEURS ?
 Ils sont tous dans une seule liste, le prochain à arriver tout en haut, sur sa carte. Avec un compte, tu retrouves la même liste sur ton iPhone et sur le web, à l’adresse peektracker.com.

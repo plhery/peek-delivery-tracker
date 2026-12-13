@@ -91,6 +91,9 @@ struct AppConfiguration: Sendable {
     /// Whether a guest's invitation to an account holds for its first visits and comes back a month after it is closed:
     /// on Peek's own server, and on another that says so (`accountReminders`). Elsewhere it closes at once, for good.
     var remindsOfAccount = true
+    /// Whether Peek AI's switches show, in Settings and in its sheet: on Peek's own server, and on another unless it says
+    /// it has no model (`peekAi`), as a self-hosted server does; one older than the answer keeps them.
+    var offersPeekAi = true
 
     /// Whether the app gets the server's notifications: from the server itself, or through Peek's relay once the reader
     /// turned it on. Without them the app asks for no notifications and gives the server no token.
@@ -338,13 +341,16 @@ enum ServerSetting {
 
     /// The build's own server as the app works with it. A build made for another server, such as a self-hoster's, asks
     /// about parcels and reminds guests of accounts as that server last said (`recheckOwn`), as the app does on a server
-    /// chosen in Settings, and does neither until it has answered; Peek's own build keeps what it always did.
+    /// chosen in Settings, and does neither until it has answered; it shows Peek AI's switches until that server says it
+    /// has no model. Peek's own build keeps what it always did.
     static func ownConfiguration(_ builtIn: AppConfiguration, defaults: UserDefaults = .standard) -> AppConfiguration {
         if isPeeks(builtIn) { return builtIn }
         let instance = ownAnswer(in: defaults, builtIn: builtIn)
         var own = builtIn
         own.asksParcelFeedback = instance?.parcelFeedback ?? false
         own.remindsOfAccount = instance?.accountReminders ?? false
+        // Only a server that says it has no model hides Peek AI's switches.
+        own.offersPeekAi = instance?.peekAi ?? true
         return own
     }
 
@@ -397,7 +403,8 @@ enum ServerSetting {
             relayKey: sendsAppNotifications(choice.instance) ? nil : choice.instance.push.vapidPublicKey,
             // A server that leaves them out, older than them, asks nothing and reminds no one.
             asksParcelFeedback: choice.instance.parcelFeedback ?? false,
-            remindsOfAccount: choice.instance.accountReminders ?? false
+            remindsOfAccount: choice.instance.accountReminders ?? false,
+            offersPeekAi: choice.instance.peekAi ?? true
         )
     }
 

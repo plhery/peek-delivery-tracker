@@ -30,7 +30,7 @@ Scaricala dall'[App Store](https://apps.apple.com/app/id6823615370); su un compu
 | Cosa cerchi | Dove trovarlo |
 | --- | --- |
 | Notifiche | «Impostazioni» › «Consegne» › «Notifiche», con o senza account; vedi [le notifiche di consegna](guide:parcel-notifications) |
-| Aggiungere pacchi via e-mail | «Impostazioni» › «Consegne» › «Aggiungi pacchi via e-mail», con l'etichetta «Beta», con un account; vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email) |
+| Aggiungere pacchi via e-mail | «Impostazioni» › «Consegne» › «Aggiungi pacchi via e-mail», con un account; vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email) |
 | Modalità scura | «Impostazioni» › «Preferenze» › «Aspetto», poi «Scuro» |
 | Peek IA | «Impostazioni» › «Preferenze» › «Peek IA»; vedi [la stima di consegna di Peek IA](guide:peek-ai) |
 | Assistenti IA | Non nell'app: vedi [la guida agli assistenti](guide:ai-assistants) |

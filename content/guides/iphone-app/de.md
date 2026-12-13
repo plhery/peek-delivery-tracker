@@ -30,7 +30,7 @@ Du bekommst sie im [App Store](https://apps.apple.com/app/id6823615370); am Comp
 | Was du suchst | Wo es ist |
 | --- | --- |
 | Mitteilungen | „Einstellungen“ › „Sendungen“ › „Mitteilungen“, mit oder ohne Konto; siehe [Paketbenachrichtigungen](guide:parcel-notifications) |
-| Pakete per E-Mail hinzufügen | „Einstellungen“ › „Sendungen“ › „Pakete per E-Mail hinzufügen“, mit „Beta“ gekennzeichnet, mit Konto; siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email) |
+| Pakete per E-Mail hinzufügen | „Einstellungen“ › „Sendungen“ › „Pakete per E-Mail hinzufügen“, mit Konto; siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email) |
 | Dunkelmodus | „Einstellungen“ › „Präferenzen“ › „Darstellung“, dann „Dunkel“ |
 | Peek AI | „Einstellungen“ › „Präferenzen“ › „Peek AI“; siehe [die Lieferschätzung von Peek AI](guide:peek-ai) |
 | KI-Assistenten | Nicht in der App: siehe [den Ratgeber zu Assistenten](guide:ai-assistants) |

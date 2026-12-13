@@ -30,7 +30,7 @@ Pobierz ją z [App Store](https://apps.apple.com/app/id6823615370); na komputerz
 | Czego szukasz | Gdzie to jest |
 | --- | --- |
 | Powiadomienia | „Ustawienia” › „Dostawy” › „Powiadomienia”, z kontem lub bez; zobacz [powiadomienia o dostawie przesyłek](guide:parcel-notifications) |
-| Dodawanie przesyłek e-mailem | „Ustawienia” › „Dostawy” › „Dodawaj przesyłki e-mailem”, z oznaczeniem „Beta”, z kontem; zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email) |
+| Dodawanie przesyłek e-mailem | „Ustawienia” › „Dostawy” › „Dodawaj przesyłki e-mailem”, z kontem; zobacz [dodawanie przesyłek e-mailem](guide:add-parcels-by-email) |
 | Tryb ciemny | „Ustawienia” › „Preferencje” › „Wygląd”, a potem „Ciemny” |
 | Peek AI | „Ustawienia” › „Preferencje” › „Peek AI”; zobacz [prognozę dostawy Peek AI](guide:peek-ai) |
 | Asystenci AI | Nie ma ich w aplikacji: zobacz [poradnik o asystentach](guide:ai-assistants) |

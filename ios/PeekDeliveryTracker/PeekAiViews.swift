@@ -211,19 +211,22 @@ struct PeekAiSheet: View {
             VStack(spacing: 7) {
                 fact(symbol: "lightbulb", title: localizer.text("peekAi.sheet.why"), text: localizer.peekAiReason(ai, carrier: carrier, now: now))
                 fact(symbol: "chart.bar", title: localizer.text("peekAi.sheet.sure"), text: localizer.peekAiRecord(ai))
-                Toggle(isOn: Binding(get: { store.showPeekAi }, set: { shown in
-                    store.setShowPeekAi(shown)
-                    DeliveryAnalytics.shared.action(shown ? "peek-ai-on" : "peek-ai-off")
-                })) {
-                    row(symbol: "eye", title: localizer.text("peekAi.sheet.show"), text: localizer.text("peekAi.sheet.showHint"))
+                // Not on a server with no model, where it would switch nothing.
+                if store.configuration.offersPeekAi {
+                    Toggle(isOn: Binding(get: { store.showPeekAi }, set: { shown in
+                        store.setShowPeekAi(shown)
+                        DeliveryAnalytics.shared.action(shown ? "peek-ai-on" : "peek-ai-off")
+                    })) {
+                        row(symbol: "eye", title: localizer.text("peekAi.sheet.show"), text: localizer.text("peekAi.sheet.showHint"))
+                    }
+                    .rowToggle()
+                    .tint(ExperimentalPalette.delivered)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    .frame(minHeight: 60)
+                    .background(Brand.raised, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .accessibilityIdentifier("peekAi.show")
                 }
-                .rowToggle()
-                .tint(ExperimentalPalette.delivered)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .frame(minHeight: 60)
-                .background(Brand.raised, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .accessibilityIdentifier("peekAi.show")
             }
             Text(localizer.text("peekAi.sheet.trained", ["carrier": carrier]))
                 .font(.caption)

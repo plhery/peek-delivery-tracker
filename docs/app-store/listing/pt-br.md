@@ -40,7 +40,7 @@ QUANDO CHEGA DE VERDADE?
 As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
 
 TENHO QUE COLAR CADA CÓDIGO?
-Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o Claude, o ChatGPT ou o Gemini. Os dois recursos estão em beta.
+Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o Claude, o ChatGPT ou o Gemini.
 
 RASTREANDO MAIS DE UMA?
 Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu iPhone e na web, em peektracker.com.

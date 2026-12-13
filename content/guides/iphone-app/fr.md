@@ -30,7 +30,7 @@ Télécharge-la sur l'[App Store](https://apps.apple.com/app/id6823615370) ; sur
 | À trouver | Où aller |
 | --- | --- |
 | Notifications | « Réglages » › « Livraisons » › « Notifications », avec ou sans compte ; voir [les notifications de livraison](guide:parcel-notifications) |
-| Ajouter des colis par e-mail | « Réglages » › « Livraisons » › « Ajouter des colis par e-mail », marqué « Bêta », avec un compte ; voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email) |
+| Ajouter des colis par e-mail | « Réglages » › « Livraisons » › « Ajouter des colis par e-mail », avec un compte ; voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email) |
 | Mode sombre | « Réglages » › « Préférences » › « Apparence », puis « Sombre » |
 | Peek IA | « Réglages » › « Préférences » › « Peek IA » ; voir [l'estimation de Peek IA](guide:peek-ai) |
 | Assistants IA | Pas dans l'app : voir [le guide des assistants](guide:ai-assistants) |

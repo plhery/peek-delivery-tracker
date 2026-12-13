@@ -26,7 +26,6 @@ struct AddByEmailPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 10) {
-                    SettingsBadge(text: localizer.text("inbox.experimental"))
                     Text(localizer.text("inbox.intro"))
                         .font(.subheadline).foregroundStyle(Brand.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)

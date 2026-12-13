@@ -30,7 +30,7 @@ Descárgala del [App Store](https://apps.apple.com/app/id6823615370); en un orde
 | Para encontrar | Ve a |
 | --- | --- |
 | Notificaciones | «Ajustes» › «Entregas» › «Notificaciones», con o sin cuenta; mira [las notificaciones de entrega de paquetes](guide:parcel-notifications) |
-| Añadir paquetes por correo | «Ajustes» › «Entregas» › «Añadir paquetes por correo», con la etiqueta «Beta», con una cuenta; mira [cómo añadir paquetes por correo](guide:add-parcels-by-email) |
+| Añadir paquetes por correo | «Ajustes» › «Entregas» › «Añadir paquetes por correo», con una cuenta; mira [cómo añadir paquetes por correo](guide:add-parcels-by-email) |
 | Modo oscuro | «Ajustes» › «Preferencias» › «Apariencia» y luego «Oscuro» |
 | Peek IA | «Ajustes» › «Preferencias» › «Peek IA»; mira [la estimación de Peek IA](guide:peek-ai) |
 | Asistentes de IA | No están en la app: mira [la guía de los asistentes](guide:ai-assistants) |

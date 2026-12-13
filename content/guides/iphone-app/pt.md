@@ -30,7 +30,7 @@ As «Definições» abrem-se a partir do botão Conta, no canto superior direito
 | Para encontrar | Vai a |
 | --- | --- |
 | Notificações | «Definições» › «Entregas» › «Notificações», com ou sem conta; vê [as notificações de entrega de encomendas](guide:parcel-notifications) |
-| Adicionar encomendas por e-mail | «Definições» › «Entregas» › «Adicionar encomendas por e-mail», com a etiqueta «Beta», com uma conta; vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email) |
+| Adicionar encomendas por e-mail | «Definições» › «Entregas» › «Adicionar encomendas por e-mail», com uma conta; vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email) |
 | Modo escuro | «Definições» › «Preferências» › «Aspeto» e depois «Escuro» |
 | Peek IA | «Definições» › «Preferências» › «Peek IA»; vê [a estimativa do Peek IA](guide:peek-ai) |
 | Assistentes de IA | Não estão na app: vê [o guia dos assistentes](guide:ai-assistants) |

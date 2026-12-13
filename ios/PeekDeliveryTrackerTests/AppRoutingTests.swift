@@ -563,6 +563,23 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertTrue(own.remindsOfAccount)
     }
 
+    /// Peek AI's switches show on any server but one that says it has no model; an older server, which says nothing,
+    /// keeps them, and so does Peek's own server whatever its answer says.
+    func testOnlyAServerWithNoModelHidesPeekAisSwitches() throws {
+        XCTAssertTrue(builtIn.offersPeekAi)
+        var instance = try ServerSetting.instance(from: answer, status: 200).get()
+        XCTAssertNil(instance.peekAi)
+        let origin = URL(string: "https://parcels.example")!
+        XCTAssertTrue(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance)).offersPeekAi)
+        let none = try ServerSetting.instance(from: Data(String(decoding: answer, as: UTF8.self)
+            .replacingOccurrences(of: "\"name\":\"Parcels\",", with: "\"name\":\"Parcels\",\"peekAi\":false,").utf8), status: 200).get()
+        XCTAssertEqual(none.peekAi, false)
+        XCTAssertFalse(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: none)).offersPeekAi)
+        instance.peekAi = true
+        XCTAssertTrue(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance)).offersPeekAi)
+        XCTAssertTrue(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://peektracker.com")!, instance: none)).offersPeekAi)
+    }
+
     func testOnlyAServerHoldingTheAppsKeyNotifiesTheApp() throws {
         var instance = try ServerSetting.instance(from: answer, status: 200).get()
         XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))
@@ -760,6 +777,7 @@ final class ServerSettingTests: XCTestCase {
         let before = ServerSetting.ownConfiguration(selfBuilt, defaults: defaults)
         XCTAssertFalse(before.asksParcelFeedback, "Nothing is asked until the server has answered")
         XCTAssertFalse(before.remindsOfAccount)
+        XCTAssertTrue(before.offersPeekAi, "Peek AI's switches show until the server says it has no model")
         XCTAssertEqual(before.apiBaseURL, selfBuilt.apiBaseURL)
         XCTAssertEqual(before.supabasePublishableKey, selfBuilt.supabasePublishableKey)
         XCTAssertEqual(before.storageSuffix, "", "The build's own server keeps its data where it was")
@@ -784,6 +802,12 @@ final class ServerSettingTests: XCTestCase {
         let silent = ServerSetting.ownConfiguration(selfBuilt, defaults: defaults)
         XCTAssertFalse(silent.asksParcelFeedback, "A server that leaves them out asks nothing")
         XCTAssertFalse(silent.remindsOfAccount)
+        XCTAssertTrue(silent.offersPeekAi, "and still shows Peek AI's switches")
+
+        ServerTestURLProtocol.handler = { _ in (200, Data(String(decoding: self.answer, as: UTF8.self)
+            .replacingOccurrences(of: "\"name\":\"Parcels\",", with: "\"name\":\"Parcels\",\"peekAi\":false,").utf8)) }
+        await ServerSetting.recheckOwn(session: ServerTestURLProtocol.transport(), defaults: defaults, builtIn: selfBuilt)
+        XCTAssertFalse(ServerSetting.ownConfiguration(selfBuilt, defaults: defaults).offersPeekAi, "A server with no model hides them")
 
         // An answer kept by a build made for another server doesn't count for this one.
         ServerTestURLProtocol.handler = { _ in (200, saying) }

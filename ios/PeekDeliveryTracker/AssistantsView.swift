@@ -20,7 +20,6 @@ struct AssistantsPage: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 10) {
-                    SettingsBadge(text: localizer.text("assistants.experimental"))
                     Text(localizer.text("assistants.intro"))
                         .font(.subheadline).foregroundStyle(Brand.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)

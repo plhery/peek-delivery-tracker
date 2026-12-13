@@ -518,8 +518,7 @@ struct AccountView: View {
                                 NavigationLink {
                                     AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL)
                                 } label: {
-                                    SettingsRow(title: localizer.text("inbox.row"), symbol: "envelope",
-                                                badge: localizer.text("inbox.experimental"), chevron: true)
+                                    SettingsRow(title: localizer.text("inbox.row"), symbol: "envelope", chevron: true)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.addByEmail")
@@ -530,8 +529,7 @@ struct AccountView: View {
                                 NavigationLink {
                                     AssistantsPage(model: assistants)
                                 } label: {
-                                    SettingsRow(title: localizer.text("assistants.row"), symbol: "globe",
-                                                badge: localizer.text("assistants.experimental"), chevron: true)
+                                    SettingsRow(title: localizer.text("assistants.row"), symbol: "globe", chevron: true)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.assistants")
@@ -568,8 +566,11 @@ struct AccountView: View {
                         SettingsWeightRow()
                         settingsDivider
                         SettingsMarkNewUpdatesRow()
-                        settingsDivider
-                        SettingsPeekAiRow()
+                        // Not on a server with no model, where it would switch nothing.
+                        if store.configuration.offersPeekAi {
+                            settingsDivider
+                            SettingsPeekAiRow()
+                        }
                     }
                     SettingsGroup {
                         NavigationLink { accountPage } label: {
@@ -1340,6 +1341,7 @@ struct SettingsWindow: View {
 
 /// How Peek looks and speaks, then its place in the menu bar and at login.
 private struct GeneralSettings: View {
+    @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.defaultValue
     @AppStorage(MenuBarExtraSettings.shownKey) private var menuBarShown = true
@@ -1360,8 +1362,11 @@ private struct GeneralSettings: View {
                 SettingsWeightRow()
                 settingsDivider
                 SettingsMarkNewUpdatesRow()
-                settingsDivider
-                SettingsPeekAiRow()
+                // Not on a server with no model, where it would switch nothing.
+                if store.configuration.offersPeekAi {
+                    settingsDivider
+                    SettingsPeekAiRow()
+                }
             }
             SettingsGroup {
                 Toggle(isOn: $menuBarShown) {

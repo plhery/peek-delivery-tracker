@@ -30,7 +30,7 @@ Get it from the [App Store](https://apps.apple.com/app/id6823615370); on a compu
 | To find | Go to |
 | --- | --- |
 | Notifications | "Settings" › "Deliveries" › "Notifications", with or without an account; see [parcel delivery notifications](guide:parcel-notifications) |
-| Add parcels by email | "Settings" › "Deliveries" › "Add parcels by email", marked "Beta", with an account; see [adding parcels by email](guide:add-parcels-by-email) |
+| Add parcels by email | "Settings" › "Deliveries" › "Add parcels by email", with an account; see [adding parcels by email](guide:add-parcels-by-email) |
 | Dark mode | "Settings" › "Preferences" › "Appearance", then "Dark" |
 | Peek AI | "Settings" › "Preferences" › "Peek AI"; see [Peek AI's delivery estimate](guide:peek-ai) |
 | AI assistants | Not in the app: see [the assistants guide](guide:ai-assistants) |

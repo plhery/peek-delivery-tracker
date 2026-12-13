@@ -40,7 +40,7 @@ KIEDY NAPRAWDĘ DOTRZE?
 Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 8 razy na 10 albo nic nie mówi.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
-Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to Claude, ChatGPT lub Gemini. Obie funkcje są w wersji beta.
+Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to Claude, ChatGPT lub Gemini.
 
 ŚLEDZISZ WIĘCEJ NIŻ JEDNĄ?
 Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na iPhonie i w przeglądarce, pod adresem peektracker.com.

@@ -547,6 +547,13 @@ private struct SharedParcelCard: View {
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(identity.ink)
                     }
+                    // A carrier that writes the whole timeline ahead, with nothing confirmed past the order's registration.
+                    if !gift, parcel.writtenAheadOnly, let writer = parcel.writtenAheadBy {
+                        Text(localizer.writtenAheadLine(writer))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .accessibilityIdentifier("link.writtenAhead")
+                            .countsWrittenAhead(parcel, shown: true)
+                    }
                     let sender = parcel.carrierData?.senderName?.nonEmpty
                     let pickedUpAt = parcel.currentStage == .delivered ? PickupPoint(parcel.carrierData?.pickupPoint)?.name : nil
                     if sender != nil || pickedUpAt != nil || deliveryLine != nil {
@@ -571,8 +578,9 @@ private struct SharedParcelCard: View {
                         Text(catalog.estimatesNote(parcel.displayedCarrier, localizer: localizer))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
+                    // Under the line that says the timeline is pre-written, only who to ask.
                     if !gift, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
-                        Text(catalog.estimatesNote(writer, localizer: localizer))
+                        Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadOnly))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it.

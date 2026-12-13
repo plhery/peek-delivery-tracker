@@ -2241,6 +2241,9 @@ private struct ExperimentalParcelPassCard: View {
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
+                // Its flag says the carrier posts a pre-written timeline (not while the outage chip takes its place).
+                .countsWrittenAhead(parcel, shown: flag != nil && flag == notice && parcel.writtenAheadOnly
+                    && parcel.writtenAheadBy.map(localizer.writtenAheadLine) == notice)
         }
     }
 
@@ -3504,5 +3507,13 @@ extension View {
         let roundOver = parcel.roundOver()
         return onAppear { RoundOverShown.count(parcel.id, roundOver) }
             .onChange(of: roundOver) { _, now in RoundOverShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card's flag or a parcel's page saying the carrier posts a pre-written timeline, not real scans
+    /// (`Parcel.writtenAheadOnly`), while `shown`: once a day for each parcel (`WrittenAheadShown`), as the web and Android
+    /// count their cards and pages.
+    func countsWrittenAhead(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { WrittenAheadShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in WrittenAheadShown.count(parcel.id, now) }
     }
 }

@@ -573,6 +573,14 @@ extension Parcel {
             && (writtenAheadEvents ?? []).contains { $0.stage == .delivered }
     }
 
+    /// Whether the carrier writes the parcel's whole timeline in advance (`writtenAheadBy`) and nothing past the order's
+    /// registration is confirmed: the stage stays registered, or waiting without the registration, and one line says why
+    /// (`Localizer.writtenAheadLine`), on the card in place of the stalled or not-announced flag's words and on the page
+    /// under the status, where the history shows the carrier's pre-written steps open. Open parcels only.
+    var writtenAheadOnly: Bool {
+        writtenAheadBy != nil && !isArchived && [nil, .pending, .registered].contains(currentStage)
+    }
+
     /// What the history opens with when the carrier's site shows steps no scan confirms: those it planned whose time is
     /// still ahead (`plannedEvents`), and those it wrote in advance whose time has passed (`writtenAheadEvents`), newest
     /// first behind one line that says they're only predictions. A carrier that writes its route ahead (`writtenAheadBy`)
@@ -768,28 +776,38 @@ enum GeneratedTrack {
     }
 }
 
-/// Counts `parcel-round-over-shown` as a card or a parcel's page names the day of a delivery round that is over with no
-/// delivery recorded (`Parcel.roundOver`): at most once a day for each parcel while the app runs, as the web counts it on
-/// a page load and Android while it runs.
+/// A line counted as shown (`action`) at most once a day for each parcel while the app runs.
 @MainActor
-enum RoundOverShown {
-    static let action = "parcel-round-over-shown"
-    private static var counted = Set<String>()
+final class ShownOnceADay {
+    let action: String
+    private var counted = Set<String>()
 
-    /// Whether the parcel's round-over status counts as shown at `now`: once each day on the device's calendar.
-    static func take(_ parcelID: UUID, now: Date = Date(), calendar: Calendar = .current) -> Bool {
+    init(_ action: String) { self.action = action }
+
+    /// Whether the parcel's line counts as shown at `now`: once each day on the device's calendar.
+    func take(_ parcelID: UUID, now: Date = Date(), calendar: Calendar = .current) -> Bool {
         let day = calendar.dateComponents([.year, .month, .day], from: now)
         return counted.insert("\(parcelID):\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)").inserted
     }
 
-    /// Counts the parcel's round-over status as shown, if it shows and was not counted today.
-    static func count(_ parcelID: UUID, _ roundOver: Bool) {
-        if roundOver, take(parcelID) { DeliveryAnalytics.shared.action(action) }
+    /// Counts the parcel's line as shown, if it shows and was not counted today.
+    func count(_ parcelID: UUID, _ shown: Bool) {
+        if shown, take(parcelID) { DeliveryAnalytics.shared.action(action) }
     }
 
     /// Forgets what was counted, for tests.
-    static func reset() { counted.removeAll() }
+    func reset() { counted.removeAll() }
 }
+
+/// Counts `parcel-round-over-shown` as a card or a parcel's page names the day of a delivery round that is over with no
+/// delivery recorded (`Parcel.roundOver`): at most once a day for each parcel while the app runs, as the web counts it on
+/// a page load and Android while it runs.
+@MainActor let RoundOverShown = ShownOnceADay("parcel-round-over-shown")
+
+/// Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
+/// not real scans (`Parcel.writtenAheadOnly`): at most once a day for each parcel while the app runs, as the web counts
+/// it on a page load and Android while it runs.
+@MainActor let WrittenAheadShown = ShownOnceADay("parcel-written-ahead-shown")
 
 enum ParcelAttention: String, Sendable {
     case syncError = "sync_error"
@@ -814,8 +832,13 @@ enum ParcelAttention: String, Sendable {
 
     /// What a card's flag says of `parcel`. One that went quiet names the day of its current scan ("No tracking update
     /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is
-    /// over, that no delivery was recorded yet.
+    /// over, that no delivery was recorded yet; one whose carrier wrote its whole timeline ahead, with nothing confirmed
+    /// past the registration, that it is pre-written (`Parcel.writtenAheadOnly`).
     @MainActor func text(for parcel: Parcel, _ localizer: Localizer, now: Date = Date()) -> String {
+        // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: the flag says why.
+        if self == .stalled || self == .notAnnounced, parcel.writtenAheadOnly, let writer = parcel.writtenAheadBy {
+            return localizer.writtenAheadLine(writer)
+        }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if self == .stalled, parcel.currentEvent?.stage == .outForDelivery { return localizer.text("attention.noDeliveryYet") }
         guard self == .stalled, let latest = parcel.currentEvent?.displayDate else { return localizer.text(localizationKey) }

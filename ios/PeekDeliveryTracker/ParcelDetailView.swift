@@ -570,6 +570,12 @@ struct ParcelDetailView: View {
                             Text(localizer.text("attention.noDeliveryYet")).font(.caption).foregroundStyle(Brand.secondaryText)
                                 .accessibilityIdentifier("parcel.roundOver")
                         }
+                        // A carrier that writes the whole timeline ahead, with nothing confirmed past the order's registration.
+                        if !frozen, parcel.writtenAheadOnly, let writer = parcel.writtenAheadBy {
+                            Text(localizer.writtenAheadLine(writer)).font(.caption).foregroundStyle(Brand.secondaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("parcel.writtenAhead")
+                        }
                         if let date = localizer.parcelPageDate(parcel, frozen: frozen) {
                             if date.passed {
                                 Text(date.text).font(.caption).foregroundStyle(Brand.secondaryText)
@@ -582,6 +588,7 @@ struct ParcelDetailView: View {
                     .foregroundStyle(branding.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .countsRoundOver(parcel)
+                    .countsWrittenAhead(parcel, shown: !frozen && parcel.writtenAheadOnly)
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
                     // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
                     if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {
@@ -597,8 +604,9 @@ struct ParcelDetailView: View {
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                    // Under the line that says the timeline is pre-written, only who to ask.
                     if !parcel.isArchived, !frozen, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
-                        Text(catalog.estimatesNote(writer, localizer: localizer))
+                        Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadOnly))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("parcel.estimates")
@@ -2026,8 +2034,16 @@ struct ParcelJournal: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showingFullJourney = true
-    /// Whether the steps behind the line that says they're only predictions are shown: not until the reader asks.
-    @State private var showingPredictions = false
+    /// Whether the steps behind the line that says they're only predictions are shown: not until the reader asks, but
+    /// at first while the carrier's pre-written timeline is all there is (`Parcel.writtenAheadOnly`), until a scan takes
+    /// the parcel past its registration.
+    @State private var showingPredictions: Bool
+
+    init(parcel: Parcel, tint: Color) {
+        self.parcel = parcel
+        self.tint = tint
+        _showingPredictions = State(initialValue: parcel.writtenAheadOnly)
+    }
     /// When the journal last woke for a planned step whose time passed while it was open.
     @State private var plannedClock = Date()
 
@@ -2081,6 +2097,8 @@ struct ParcelJournal: View {
                 switch predicted {
                 case .steps(let steps):
                     PredictedSteps(steps: steps, note: predictedNote, open: $showingPredictions)
+                        // Once a scan takes the parcel past its registration, they fold again.
+                        .onChange(of: parcel.writtenAheadOnly) { _, written in showingPredictions = written }
                 case .note:
                     Text(predictedNote)
                         .font(.caption).foregroundStyle(Brand.secondaryText)

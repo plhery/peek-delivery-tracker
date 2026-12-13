@@ -1946,14 +1946,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// Under the status of a parcel whose carrier shows steps it never scanned (`scheduledDelivery`, `writtenDelivery`):
     /// they are estimates, and the seller or the carrier is who to ask, its name a link to its own help page when it has one.
-    @MainActor func estimatesNote(_ carrier: CarrierID, localizer: Localizer) -> AttributedString {
+    /// With `askOnly`, only who to ask, when a line above already says the steps are no real scans (`writtenAheadLine`).
+    @MainActor func estimatesNote(_ carrier: CarrierID, localizer: Localizer, askOnly: Bool = false) -> AttributedString {
         let definition = info(for: carrier, language: localizer.language)
         let name = definition.displayName
         guard let raw = definition.helpURL, let url = localizedURL(raw, carrier: carrier, language: localizer.language) else {
-            return AttributedString(localizer.text("parcel.estimates", ["carrier": name]))
+            return AttributedString(localizer.text(askOnly ? "parcel.estimatesAsk" : "parcel.estimates", ["carrier": name]))
         }
         var note = AttributedString()
-        for (index, part) in localizer.text("parcel.estimatesHelp", ["carrier": name]).components(separatedBy: "{{help}}").enumerated() {
+        let help = localizer.text(askOnly ? "parcel.estimatesAskHelp" : "parcel.estimatesHelp", ["carrier": name])
+        for (index, part) in help.components(separatedBy: "{{help}}").enumerated() {
             if index > 0 {
                 var link = AttributedString(name)
                 link.link = url

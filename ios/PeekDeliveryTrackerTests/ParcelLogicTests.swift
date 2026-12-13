@@ -2750,6 +2750,72 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(RoundOverShown.action))
     }
 
+    // As src/lib/parcelStatus.test.ts: a carrier that wrote the whole timeline ahead, nothing confirmed past the registration.
+    @MainActor
+    func testAPreWrittenTimelineIsSaidOnTheFlagWhileNothingPastTheRegistrationIsConfirmed() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2026-12-11T12:00:00Z"))
+        let id = UUID()
+        let yusuda = CarrierID(rawValue: "yusuda")
+        var label = makeParcel(id: id, events: [event(id, .registered, "2026-11-20T09:30:00Z")])
+        label.carrier = yusuda
+        label.writtenAheadBy = yusuda
+        XCTAssertTrue(label.writtenAheadOnly)
+        let line = "Yusuda posts a pre-written timeline, not real scans"
+        XCTAssertNotNil(label.notice(now: now))
+        XCTAssertEqual(label.notice(now: now)?.text(for: label, localizer, now: now), line)
+        XCTAssertEqual(ParcelAttention.stalled.text(for: label, localizer, now: now), line)
+        XCTAssertEqual(ParcelAttention.notAnnounced.text(for: label, localizer, now: now), line)
+        // Waiting without the registration, or with no scan at all, holds too.
+        var pending = label
+        pending.trackingEvents = [event(id, .pending, "2026-11-20T09:30:00Z")]
+        XCTAssertTrue(pending.writtenAheadOnly)
+        var bare = label
+        bare.trackingEvents = []
+        XCTAssertTrue(bare.writtenAheadOnly)
+        // Any other flag keeps its words.
+        XCTAssertEqual(ParcelAttention.customs.text(for: label, localizer, now: now), localizer.text("attention.customs"))
+        // A scan past the registration, an archived parcel, or a carrier that writes nothing ahead: the flag says as before.
+        var moving = label
+        moving.trackingEvents.append(event(id, .inTransit, "2026-11-25T09:30:00Z"))
+        XCTAssertFalse(moving.writtenAheadOnly)
+        XCTAssertTrue(ParcelAttention.stalled.text(for: moving, localizer, now: now).hasPrefix("No tracking update since"))
+        var archived = label
+        archived.archivedAt = "2026-12-01T12:00:00Z"
+        XCTAssertFalse(archived.writtenAheadOnly)
+        var plain = label
+        plain.writtenAheadBy = nil
+        XCTAssertFalse(plain.writtenAheadOnly)
+        XCTAssertEqual(ParcelAttention.stalled.text(for: plain, localizer, now: now), "No tracking update since Fri 20 Nov")
+        // Named in the reader's language from the catalog.
+        XCTAssertTrue(localizer.writtenAheadLine(CarrierID(rawValue: "xinghe-freight")).hasPrefix("Xinghe"))
+        // Under it, once the written timeline holds the delivery, the note says only who to ask.
+        let ask = String(CarrierCatalog.shared.estimatesNote(yusuda, localizer: localizer, askOnly: true).characters)
+        XCTAssertTrue(ask.hasPrefix("If you have any questions, contact the seller"), ask)
+        XCTAssertFalse(ask.contains("{{"), ask)
+    }
+
+    /// The pre-written timeline's line counts once a day for each parcel, apart from the round-over count.
+    @MainActor
+    func testAPreWrittenTimelineCountsAsShownOnceADayForEachParcel() throws {
+        WrittenAheadShown.reset()
+        RoundOverShown.reset()
+        defer { WrittenAheadShown.reset(); RoundOverShown.reset() }
+        let calendar = Calendar(identifier: .gregorian)
+        let morning = try XCTUnwrap(DateParser.date("2026-12-11T08:00:00Z"))
+        let first = UUID()
+        XCTAssertEqual(WrittenAheadShown.action, "parcel-written-ahead-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(WrittenAheadShown.action))
+        XCTAssertTrue(WrittenAheadShown.take(first, now: morning, calendar: calendar))
+        XCTAssertFalse(WrittenAheadShown.take(first, now: morning.addingTimeInterval(3_600), calendar: calendar))
+        XCTAssertTrue(WrittenAheadShown.take(UUID(), now: morning, calendar: calendar))
+        XCTAssertTrue(WrittenAheadShown.take(first, now: morning.addingTimeInterval(86_400), calendar: calendar))
+        XCTAssertTrue(RoundOverShown.take(first, now: morning, calendar: calendar))
+    }
+
     /// A Live Activity follows a parcel out for delivery only while its round lasts: until `delivery_round_ends_at`, or
     /// without it until the end of the scan's day. One left out for delivery days ago gets none.
     func testALiveActivityFollowsAParcelOutForDeliveryOnlyUntilItsRoundIsOver() throws {

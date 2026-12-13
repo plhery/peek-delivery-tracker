@@ -866,6 +866,11 @@ final class Localizer: ObservableObject {
         return eventDescription(description)
     }
 
+    /// "Yusuda posts a pre-written timeline, not real scans", naming `carrier`, which wrote it (`Parcel.writtenAheadOnly`).
+    func writtenAheadLine(_ carrier: CarrierID) -> String {
+        text("attention.writtenAhead", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName])
+    }
+
     /// Why a parcel's check failed, from the service's stable code alone: diagnostics never reach the reader. `website` is
     /// false for a carrier the catalog gives no page (`CarrierCatalog.hasWebsite`): no message then sends the reader to
     /// its website.

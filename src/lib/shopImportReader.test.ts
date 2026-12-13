@@ -9,7 +9,7 @@ import temu from '../../shared/shop-import/temu.json';
  * The shop reader the apps run in a shop's web view (shared/shop-import/reader.js), with each shop's rules, on pages
  * written by hand with made-up orders (shared/shop-import/fixtures/<shop>). Nothing here comes from a real account.
  */
-type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number) => Record<string, unknown>;
+type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number, options?: { sample?: boolean }) => Record<string, unknown>;
 
 const shared = join(__dirname, '..', '..', 'shared', 'shop-import');
 const reader = runInThisContext(readFileSync(join(shared, 'reader.js'), 'utf8')) as Reader;
@@ -40,6 +40,50 @@ function updatesPage(lang: string, zone: string, days: [string, [string, string]
 type Parcel = { updates: { at: string; text: string; stage?: string }[]; carrier: string | null };
 const parcelOf = (html: string, site: string, at = now) => read(html, track.replace('amazon.fr', site), at, amazon, site).parcel as Parcel;
 const times = (html: string, site: string, at = now) => parcelOf(html, site, at).updates.map(({ at: when }) => when);
+
+type Census = {
+  page: string; host: string | null; path: string | null; language: string | null; width: number | null; elements: number;
+  fingerprint: string; selectors: { rule: string; selector: string; count: number }[]; links: { path: string; params: string[]; count: number }[];
+};
+
+const fold = (word: string) => word.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/** The words a masked page may keep: the names of months and days in `tags`, today and yesterday, and the rules' own. */
+function keptWords(tags: string[]): Set<string> {
+  const words = new Set<string>();
+  const add = (text: string) => (text.match(/\p{L}[\p{L}\p{M}]*/gu) ?? []).forEach((word) => words.add(fold(word)));
+  for (const tag of tags) {
+    for (let index = 0; index < 12; index++) {
+      for (const month of ['long', 'short'] as const) {
+        add(new Intl.DateTimeFormat(tag, { month, timeZone: 'UTC' }).format(Date.UTC(2021, index, 15)));
+        add(new Intl.DateTimeFormat(tag, { month, day: 'numeric', timeZone: 'UTC' }).format(Date.UTC(2021, index, 15)));
+      }
+    }
+    for (let day = 0; day < 7; day++) {
+      for (const weekday of ['long', 'short'] as const) add(new Intl.DateTimeFormat(tag, { weekday, timeZone: 'UTC' }).format(Date.UTC(2021, 0, 3 + day)));
+    }
+    const relative = new Intl.RelativeTimeFormat(tag, { numeric: 'auto' });
+    add(relative.format(0, 'day'));
+    add(relative.format(-1, 'day'));
+  }
+  add(amazon.name);
+  Object.values(amazon.read.track.updateStages).flat().forEach(add);
+  return words;
+}
+
+/** Each word of a page's text and of the attributes people read (alt, title, labels, values). */
+function wordsOf(doc: Document): string[] {
+  const texts: string[] = [doc.title];
+  const walker = doc.createTreeWalker(doc.documentElement, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const parent = node.parentNode?.nodeName.toLowerCase();
+    if (parent !== 'script' && parent !== 'style') texts.push(node.nodeValue ?? '');
+  }
+  for (const element of doc.querySelectorAll('[alt], [title], [aria-label], [placeholder], [value]')) {
+    for (const name of ['alt', 'title', 'aria-label', 'placeholder', 'value']) texts.push(element.getAttribute(name) ?? '');
+  }
+  return texts.flatMap((text) => text.match(/\p{L}[\p{L}\p{M}]*/gu) ?? []);
+}
 
 describe('the shop reader on Amazon', () => {
   it('reads the orders page: each order\'s number, day and items, and a package per Track link with its box\'s items', () => {
@@ -320,6 +364,103 @@ describe('the shop reader on Amazon', () => {
 
   it('reads nothing but the page kind with rules that have no read section', () => {
     expect(read(fixture('orders.html'), orders, now, { ...amazon, read: undefined })).toMatchObject({ page: 'orders', understood: false, orders: [] });
+  });
+
+  it('sends what a page it didn\'t understand is made of, in counts and shapes, without its words', () => {
+    // The shop renamed its order cards and Track links: the reader finds no order on the orders page.
+    const changed = fixture('orders.html').replaceAll('order-card', 'yo-card').replaceAll('track-package-button', 'yo-track')
+      .replaceAll('progress-tracker/package', 'yo/suivi').replaceAll('ship-track', 'yo-suivi');
+    const answer = read(changed, 'https://www.amazon.fr/-/fr/your-orders/orders?timeFilter=months-3&ref_=synthetic');
+    const census = answer.census as Census;
+
+    expect(answer).toMatchObject({ page: 'orders', understood: false, orders: [] });
+    expect(census).toMatchObject({ page: 'orders', host: null, path: '/your-orders/orders', language: 'fr-FR', width: null });
+    expect(census.fingerprint).toMatch(/^[0-9a-f]{8}$/);
+    expect(census.elements).toBe(page(changed).getElementsByTagName('*').length);
+    expect(census.selectors).toContainEqual({ rule: 'orders.card', selector: '.order-card', count: 0 });
+    expect(census.selectors).toContainEqual({ rule: 'orders.items', selector: '.yohtmlc-product-title', count: 4 });
+    expect(census.selectors.filter(({ rule }) => rule === 'orders.links').map(({ count }) => count)).toEqual([0, 0, 0, 0]);
+    expect(census.selectors).toContainEqual({ rule: 'track.updates.row', selector: '#tracking-events-container .a-spacing-large', count: 0 });
+    // Its links to the site: a part of a path the rules don't name is a star, and its parameters are only named.
+    expect(census.links[0]).toEqual({ path: '/dp/*', params: [], count: 6 });
+    expect(census.links).toContainEqual({ path: '/yo/*/*', params: ['_encoding', 'itemId', 'orderId', 'packageIndex', 'shipmentId'], count: 1 });
+    expect(census.links).toContainEqual({ path: '/your-orders/orders', params: ['startIndex', 'timeFilter'], count: 1 });
+    const text = JSON.stringify(census);
+    for (const word of ['Bouilloire', 'Lampe', '402-', 'SynthShip', 'synthitem', 'B0SYNTH', 'example.com', 'Ailleurs']) expect(text).not.toContain(word);
+
+    // The same page with other orders has the same fingerprint; a page made otherwise has another.
+    const other = read(changed.replaceAll('402-0000000-000000', '171-1234567-765432'), orders).census as Census;
+    expect(other.fingerprint).toBe(census.fingerprint);
+    expect((read(fixture('orders.html').replace('order-card', 'yo-new-card'), track).census as Census).fingerprint).not.toBe(census.fingerprint);
+    // Off the site: only the host it is on.
+    expect(read(fixture('orders.html'), 'https://www.amazon.de/your-orders/orders').census)
+      .toMatchObject({ page: 'other', host: 'www.amazon.de', path: null, selectors: [], links: [] });
+    // A page it understood has none.
+    expect(read(fixture('orders.html'), orders)).not.toHaveProperty('census');
+    expect(read(fixture('signin.html'), orders)).not.toHaveProperty('census');
+  });
+
+  it('masks a page a reader chose to send, and answers its layout with what the rules find and no word of theirs', () => {
+    const pages: [string, string][] = [
+      ['orders.html', orders], ['orders-mobile.html', orders.replace('.fr/', '.fr/-/en/')], ['orders-empty.html', orders],
+      ['orders-empty-mobile.html', orders], ['track-amazon.html', track], ['track-ups.html', track], ['track-not-shipped.html', track],
+    ];
+    const kept = keptWords(['fr-FR', 'en-GB']);
+    for (const [name, url] of pages) {
+      const doc = page(fixture(name));
+      const before = reader(page(fixture(name)), url, amazon, 'amazon.fr', now);
+      const answer = reader(doc, url, amazon, 'amazon.fr', now, { sample: true });
+      const sample = answer.sample as { layout: string; cut: boolean };
+      const layout = page(sample.layout);
+
+      expect(sample.cut, name).toBe(false);
+      // The reader reads the layout as it read the page: same kind, same answer as far as the page's layout holds it,
+      // and each of the rules' selectors finds as many elements in it.
+      const again = reader(layout, url, amazon, 'amazon.fr', now, { sample: true });
+      expect(again.page, name).toBe(before.page);
+      expect(again.understood, name).toBe(before.understood);
+      expect((again.census as Census).selectors, name).toEqual((answer.census as Census).selectors);
+      // No word of the page is left in it, nor in the page itself, but for the names of months and days and the rules' own.
+      for (const [where, words] of [['layout', wordsOf(layout)], ['page', wordsOf(doc)]] as const) {
+        const left = words.filter((word) => !/^[xX]+$/.test(word) && !kept.has(fold(word)));
+        expect(left, `${name}: ${where}`).toEqual([]);
+      }
+      expect(sample.layout, name).not.toMatch(/402-|D01-|[Ss]ynth|example\.com|data:/);
+      for (const image of doc.querySelectorAll('img')) expect(image.style.filter, name).toBe('brightness(0) invert(0.84)');
+    }
+  });
+
+  it('keeps the page state\'s codes, locale and time zone in a masked Track page, and its links to the site by their shape', () => {
+    const answer = reader(page(fixture('track-amazon.html')), track, amazon, 'amazon.fr', now, { sample: true });
+    const layout = page((answer.sample as { layout: string }).layout);
+    const script = layout.querySelector("script[type='a-state']");
+    const state = JSON.parse(script?.textContent ?? '') as Record<string, unknown>;
+
+    expect(JSON.parse(script?.getAttribute('data-a-state') ?? '')).toEqual({ key: 'page-state' });
+    expect(state).toMatchObject({ orderId: '000-0000000-0000000', timezone: 'Europe/Paris' });
+    expect(Object.values(state)).toContain('DELIVERED');
+    const orderLinks = reader(page(fixture('orders.html')), orders, amazon, 'amazon.fr', now, { sample: true });
+    const links = [...page((orderLinks.sample as { layout: string }).layout).querySelectorAll('a[href]')].map((link) => link.getAttribute('href'));
+    expect(links).toContain('https://www.amazon.fr/progress-tracker/package?orderId=000-0000000-0000000&shipmentId=XxxxxXxxx00&packageIndex=0');
+    expect(links).toContain('https://elsewhere.invalid/progress-tracker/package');
+    expect(links).toContain('https://www.amazon.fr/dp/*');
+  });
+
+  it('masks nothing on a page with a password field, a check or a page off the site', () => {
+    for (const [name, url] of [['signin.html', orders], ['orders.html', 'https://www.amazon.fr/ap/cvf/request'], ['orders.html', 'https://www.amazon.de/your-orders/orders']]) {
+      const doc = page(fixture(name));
+      const text = doc.body.textContent;
+      expect(reader(doc, url, amazon, 'amazon.fr', now, { sample: true }).sample, `${name} ${url}`).toBeNull();
+      expect(doc.body.textContent).toBe(text);
+    }
+  });
+
+  it('greys a masked page\'s background pictures in a window', () => {
+    document.documentElement.innerHTML = '<head></head><body><div class="tile" style="background-image: url(https://example.com/p.jpg)">Lampe</div></body>';
+    reader(document, orders, amazon, 'amazon.fr', now, { sample: true });
+    const tile = document.querySelector<HTMLElement>('.tile');
+    expect(tile?.style.backgroundImage).toBe('none');
+    expect(tile?.textContent).toBe('Xxxxx');
   });
 
   it('holds only selectors and patterns that work', () => {

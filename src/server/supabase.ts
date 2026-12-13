@@ -1656,6 +1656,25 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) ?? 0);
   }
 
+  /** Counts a read that ended on a shop's page the reader didn't understand, with the page's newest census. */
+  async recordShopPageCensus(census: JsonObject): Promise<void> {
+    await this.request('/rest/v1/rpc/record_shop_page_census', { method: 'POST', body: { p_census: census } });
+  }
+
+  /** Keeps a masked page a reader sent; `full` when 200 came in the last day, and nothing is kept. */
+  async recordShopPageSample(sample: JsonObject): Promise<'stored' | 'full'> {
+    const result = await this.request('/rest/v1/rpc/record_shop_page_sample', { method: 'POST', body: { p_sample: sample } });
+    if (result !== 'stored' && result !== 'full') throw new SupabaseError('Supabase did not record the shop page');
+    return result;
+  }
+
+  /** Deletes shop page census rows older than 90 days and samples older than 30. Answers how many of each. */
+  async forgetOldShopPages(): Promise<{ census: number; samples: number }> {
+    const result = await this.request('/rest/v1/rpc/forget_old_shop_pages', { method: 'POST', body: {} });
+    const value = result && typeof result === 'object' ? result as Record<string, unknown> : {};
+    return { census: Number(value.census ?? 0), samples: Number(value.samples ?? 0) };
+  }
+
   /** Marks a parcel the account has just added to verify until `until`, with what its first answer is checked against (toVerify.ts). */
   async markToVerify(userId: string, packageId: string, until: string, context: JsonObject): Promise<void> {
     await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}` })}`, {

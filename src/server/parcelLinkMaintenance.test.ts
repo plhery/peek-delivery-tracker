@@ -18,6 +18,7 @@ function scheduledRun() {
   vi.spyOn(client, 'archiveDeliveredBefore').mockResolvedValue(0);
   vi.spyOn(client, 'maintainSyncAudit').mockResolvedValue({ abandoned: 0, purged: 0 });
   const feedback = vi.spyOn(client, 'forgetOldParcelFeedback').mockResolvedValue(0);
+  const shopPages = vi.spyOn(client, 'forgetOldShopPages').mockResolvedValue({ census: 0, samples: 0 });
   const review = vi.spyOn(client, 'forgetUnfollowedTrackingReview').mockResolvedValue({ cases: 0, signals: 0 });
   const inbox = vi.spyOn(client, 'forgetExpiredPushInbox').mockResolvedValue(0);
   const mail = vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);
@@ -28,7 +29,7 @@ function scheduledRun() {
   const redetections = vi.spyOn(service, 'queueRedetections').mockResolvedValue(0);
   const state: BackgroundState = { workerHeartbeat: null, lastScheduledSync: null, nextScheduledSync: null,
     lastSummary: null, lastError: null, lastAutoArchived: 0 };
-  return { client, feedback, finish, inbox, mail, putAway, redetections, review, state, sync, usage, worker: new SyncJobWorker(service, state) };
+  return { client, feedback, finish, inbox, mail, putAway, redetections, review, shopPages, state, sync, usage, worker: new SyncJobWorker(service, state) };
 }
 
 it('forgets expired lookups, stopped links and finished alerts, and refreshes the usage gauges, after each scheduled sync', async () => {
@@ -329,6 +330,36 @@ it('finishes the scheduled sync when deleting forwarded emails fails, and report
   worker.stop();
   expect(report).toHaveBeenCalledExactlyOnceWith(failure, expect.objectContaining({ component: 'inbound-email', operation: 'maintenance' }));
   expect(logged).toHaveBeenCalledWith('inbound_mail_maintenance_failed', { error_type: 'SupabaseError' }, 'error');
+  expect(finish).toHaveBeenCalledExactlyOnceWith('job', worker.workerId, { result: expect.anything() });
+  expect(state.lastError).toBeNull();
+});
+
+it('deletes the census of shop pages after 90 days and the pages sent after 30, after each scheduled sync', async () => {
+  const { client, shopPages, worker } = scheduledRun();
+  vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
+  vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
+  shopPages.mockResolvedValue({ census: 4, samples: 1 });
+  const logged = vi.spyOn(monitoring, 'logOperationalEvent');
+  worker.start();
+  await vi.advanceTimersByTimeAsync(1);
+  worker.stop();
+  expect(shopPages).toHaveBeenCalledOnce();
+  expect(logged).toHaveBeenCalledWith('shop_pages_forgotten', { census: 4, samples: 1 });
+});
+
+it('finishes the scheduled sync when deleting old shop pages fails, and reports it', async () => {
+  const { client, finish, shopPages, state, worker } = scheduledRun();
+  vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
+  vi.spyOn(client, 'publicLookupUsageSummary').mockResolvedValue({ buckets: 0, p50: 0, p90: 0, max: 0, detection: { buckets: 0, p50: 0, p90: 0, max: 0 } });
+  const failure = new SupabaseError('database down', 503);
+  shopPages.mockRejectedValue(failure);
+  const logged = vi.spyOn(monitoring, 'logOperationalEvent');
+  const report = vi.spyOn(monitoring, 'captureOperationalError').mockReturnValue(null);
+  worker.start();
+  await vi.advanceTimersByTimeAsync(1);
+  worker.stop();
+  expect(report).toHaveBeenCalledExactlyOnceWith(failure, expect.objectContaining({ component: 'shop-pages', operation: 'maintenance' }));
+  expect(logged).toHaveBeenCalledWith('shop_pages_maintenance_failed', { error_type: 'SupabaseError' }, 'error');
   expect(finish).toHaveBeenCalledExactlyOnceWith('job', worker.workerId, { result: expect.anything() });
   expect(state.lastError).toBeNull();
 });

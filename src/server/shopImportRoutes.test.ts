@@ -2,9 +2,11 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET as readRules } from '../../app/api/account/shop-import/route';
 import { POST as reportRead } from '../../app/api/account/shop-import/reads/route';
+import { POST as sendPage } from '../../app/api/account/shop-import/samples/route';
 import { POST as addParcel } from '../../app/api/packages/route';
 import { POST as postReading } from '../../app/api/packages/[id]/shop-reading/route';
 import contract from '../../contracts/openapi.json';
+import amazon from '../../shared/shop-import/amazon.json';
 import { SupabaseAuthenticator } from './auth';
 import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
 
@@ -68,6 +70,82 @@ describe('Import from shops', () => {
     expect(pause.mock.calls).toEqual([[userId, 'amazon.fr', 'signed_out'], [userId, 'amazon.fr', null]]);
     expect((await report({ site: 'shop.example', outcome: 'read' })).status).toBe(400);
     expect((await report({ site: 'amazon.fr', outcome: 'gone' })).status).toBe(400);
+  });
+
+  describe('a page the reader didn\'t understand', () => {
+    const census = {
+      page: 'orders', host: null, path: '/your-orders/orders', language: 'fr-FR', width: 430, elements: 812, fingerprint: '0a1b2c3d',
+      selectors: [{ rule: 'orders.card', selector: '.order-card', count: 0 }, { rule: 'orders.links', selector: 'span.track-package-button a', count: 0 },
+        { rule: 'orders.box', selector: '.delivery-box', count: 4 }],
+      links: [{ path: '/dp/*', params: [], count: 6 }, { path: '/gp/your-account/*', params: ['orderID', 'ref_'], count: 2 }],
+    };
+    const iphone = { 'user-agent': 'PeekDeliveryTracker/412 CFNetwork/3860.100.1 Darwin/25.0.0' };
+
+    it('keeps the census a failed read brings, without the account, and logs the rules that found nothing', async () => {
+      const kept = vi.spyOn(SupabaseServiceClient.prototype, 'recordShopPageCensus').mockResolvedValue(undefined);
+      const log = vi.mocked(console.log);
+      const report = (body: unknown) => reportRead(request('/api/account/shop-import/reads', 'POST', body, iphone), none);
+
+      expect((await report({ site: 'amazon.fr', outcome: 'not_understood', rulesVersion: amazon.version, census })).status).toBe(200);
+      expect(kept).toHaveBeenCalledExactlyOnceWith({
+        shop: 'amazon', site: 'amazon.fr', platform: 'apple', app_build: '412', outcome: 'not_understood', page: 'orders',
+        path: '/your-orders/orders', fingerprint: '0a1b2c3d', rules_version: amazon.version, census,
+      });
+      expect(JSON.stringify(kept.mock.calls)).not.toContain(userId);
+      expect(log.mock.calls.map(([line]) => String(line)).find((line) => line.includes('shop_import_census'))).toContain('orders.card,orders.links');
+      // Only with a read that failed or didn't understand its page, and only counts and shapes.
+      kept.mockClear();
+      vi.spyOn(SupabaseServiceClient.prototype, 'pauseShopSite').mockResolvedValue(0);
+      expect((await report({ site: 'amazon.fr', outcome: 'read', census })).status).toBe(200);
+      expect((await report({ site: 'amazon.fr', outcome: 'failed', census: { ...census, fingerprint: 'Jean Exemple' } })).status).toBe(200);
+      expect(kept).not.toHaveBeenCalled();
+      await report({ site: 'amazon.fr', outcome: 'failed', census: { ...census, path: '/Jean Exemple/', links: [{ path: '/a b', params: [], count: 1 }] } });
+      expect(kept.mock.calls[0]![0]).toMatchObject({ path: '', census: { path: null, links: [] } });
+      // A census the database refuses still counts the read.
+      kept.mockRejectedValue(new Error('down'));
+      expect((await report({ site: 'amazon.fr', outcome: 'failed', census })).status).toBe(200);
+    });
+
+    it('takes a masked page a reader sends, with its picture, for a shop whose rules ask for pages', async () => {
+      const kept = vi.spyOn(SupabaseServiceClient.prototype, 'recordShopPageSample').mockResolvedValue('stored');
+      const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]).toString('base64');
+      // Six pages an hour from an account: each case here comes from an account of its own.
+      const accounts = Array.from({ length: 20 }, (_, index) => `5d000000-0000-4000-a000-0000000001${String(index).padStart(2, '0')}`);
+      vi.stubEnv('SHOP_IMPORT_ACCOUNTS', accounts.join(','));
+      let next = 0;
+      const send = (body: Record<string, unknown>, account = accounts[next++]!) => {
+        vi.mocked(SupabaseAuthenticator.prototype.validate).mockResolvedValue({ id: account, email: null, authenticatedAt: null, sessionId: null });
+        return sendPage(request('/api/account/shop-import/samples', 'POST', { site: 'amazon.fr', why: 'not_understood', rulesVersion: amazon.version,
+          census, layout: '<!doctype html><html><body>Xxxxx</body></html>', screenshot: jpeg, ...body }, iphone), none);
+      };
+
+      const answer = await send({});
+      expect(answer.status).toBe(200);
+      expect(await answer.json()).toEqual({ kept: true });
+      expect(kept).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+        shop: 'amazon', site: 'amazon.fr', platform: 'apple', why: 'not_understood', page: 'orders', layout_cut: false, screenshot: jpeg,
+      }));
+      expect(JSON.stringify(kept.mock.calls)).not.toContain(accounts[0]);
+      expect((await send({ screenshot: undefined, why: 'missing' })).status).toBe(200);
+      const statuses = [];
+      for (let index = 0; index < 7; index++) statuses.push((await send({}, accounts[19])).status);
+      expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+      for (const wrong of [{ why: 'curious' }, { census: undefined }, { layout: '' }, { screenshot: 'not a picture' },
+        { screenshot: Buffer.from('GIF89a').toString('base64') }, { site: 'shop.example' }]) {
+        expect((await send(wrong)).status, JSON.stringify(wrong)).toBe(400);
+      }
+      kept.mockResolvedValue('full');
+      expect(await (await send({})).json()).toEqual({ kept: false });
+      const rules = amazon as { samples?: boolean };
+      rules.samples = false;
+      try {
+        expect((await send({})).status).toBe(409);
+      } finally {
+        rules.samples = true;
+      }
+      vi.stubEnv('SHOP_IMPORT_ACCOUNTS', '5d000000-0000-4000-a000-000000000009');
+      expect((await send({})).status).toBe(404);
+    });
   });
 
   describe('a parcel added from a shop', () => {

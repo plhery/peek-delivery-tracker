@@ -419,6 +419,37 @@ on that day, near when a day off at most, as
 beside it; the usage dashboard counts how often that day is shown and Peek AI's sheet opened after it. On the web, a reader may answer
 that the estimate was wrong (`estimate`): the answer keeps Peek AI's call in `shown.peek_ai`.
 
+## Shop pages the reader didn't understand
+
+Import from shops' reports of reads that failed or didn't understand the page carry the page's
+census ([ARCHITECTURE.md](ARCHITECTURE.md)): counts and shapes, never its words. `shop_page_census`
+keeps one row a day for each site, platform, build, outcome, page, path shape, fingerprint and
+rules version, with the newest census and the number of reads; `shop_page_samples` keeps the
+masked pages readers chose to send. Both are service-role only, name no account, device or
+address, and are deleted by the scheduled sync's maintenance pass, census rows after 90 days and
+samples after 30. A selector the rules use that finds nothing on a page is the first place to
+look:
+
+```sql
+select day, site, platform, app_build, outcome, page, path, fingerprint, rules_version, reads,
+       (select string_agg(s->>'rule' || ' ' || (s->>'selector'), ', ')
+          from jsonb_array_elements(census->'selectors') s where (s->>'count')::int = 0) as empty
+from public.shop_page_census
+where day > current_date - 7
+order by reads desc;
+```
+
+A sample's layout opens in a browser, and the reader's tests can read it as they read the
+fixtures: it is the page as the reader saw it, with the same elements, attributes and link
+shapes. Save the newest open one's layout and picture:
+
+```sh
+psql "$DATABASE_URL" -Atc "select layout from public.shop_page_samples where reviewed_at is null order by created_at desc limit 1" > sample.html
+psql "$DATABASE_URL" -Atc "select encode(screenshot, 'base64') from public.shop_page_samples where reviewed_at is null order by created_at desc limit 1" | base64 -d > sample.jpg
+```
+
+Then mark it with `reviewed_at` and a `review_note` saying what it showed.
+
 ## DPD app sessions
 
 DPD Germany and DPD Switzerland read through a session of DPD's app service, which takes
@@ -1033,6 +1064,13 @@ Key JSON events:
   `parcel_feedback_total` counts it. The reader's words stay in the table.
   `parcel_feedback_forgotten` says how many old `answers` a maintenance pass deleted, and
   `parcel_feedback_maintenance_failed` that it could not run.
+- `shop_import_census`: a shop's read that failed or didn't understand the page, with the page's census as
+  the reader counted it (`page`, `host` when off the site, `path` shape, `language`, `width`, `elements`,
+  `fingerprint`), the rules whose every selector found nothing (`empty_rules`), the `site`, `platform`,
+  `app_build`, `rules_version` and `outcome`; `shop_import_census_failed` when the table didn't take it.
+  `shop_import_sample`: a masked page a reader sent, `why`, its `path` and `fingerprint`, its size and
+  the `outcome` (`stored`, or `full` past the day's 200). `shop_pages_forgotten` says how many old `census`
+  rows and `samples` a maintenance pass deleted, and `shop_pages_maintenance_failed` that it could not run.
 - `tracking_review_forgotten`: how many support `cases` and routing `signals` of numbers no
   parcel follows a maintenance pass deleted. `tracking_review_maintenance_failed` when it
   could not run.
@@ -1404,6 +1442,7 @@ own refusal. The dashboard's failure panels leave both out.
 | `shop_import_parcels_added_total` (shop, site, follow, platform) | Parcels added from a shop's site, by who follows them: `server` (Amazon's share link), `phone` (Amazon's own delivery without a link, read by the phone) or `carrier` |
 | `shop_import_reads_total` (shop, site, outcome, platform) | How the phone's reads of a shop's site ended: `read`, `nothing`, `not_understood` (the rules didn't match the page), `signed_out`, `check`, `disconnected`, `failed` |
 | `shop_import_readings_total` (shop, site, follow, outcome) | Readings for one parcel (`POST /api/packages/{id}/shop-reading`): `stored`, `carrier` (its carrier follows it), `paused` or `not_found` |
+| `shop_import_samples_total` (shop, site, why, platform, outcome) | Masked pages readers sent (`POST /api/account/shop-import/samples`), by why: `failed`, `not_understood` or `missing` (the reader saw something missing from the pick list); `stored`, or `full` past the day's 200 |
 | `parcel_order_total` (action, source) | An account's orders kept without a tracking number (`kept`), numbers given to them later (`numbered`) and orders a guest kept on its device brought in on signing in (`moved`, sent with `from_device`), by where each came from: `web` or `app` with the app's session (an app as its user-agent names it), `api` a script or an integration with a Peek token, `assistant` a tool call, `email` a forwarded email. A guest's own keeps and numbers stay on its device and count as the analytics events `order-add` and `order-number` in guest mode; the usage dashboard's "Orders without a number" panel shows both, account and guest |
 | `parcel_forgotten_total` (kind, reason) | Forgotten links and parcels (`kind`): `asked` by their owner, `expired`, or `stopped` 30 days ago |
 | `parcel_share_total` (kind, change) | Sharing `started`, `changed` (what the link shows) or `stopped`, through a `lookup`'s link or an `account`'s |
@@ -1540,7 +1579,7 @@ connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, ne
 assistants' tool calls, orders kept without a number and numbers given to them later by where each came from, and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
 statuses mean, to its claim page and to its support after a reader's answer, and to Peek's listing in ChatGPT's plugin directory, shown and followed on each platform, the landing's parts, by how
-many sessions each was shown to and how many followed its link, notifications opened, by kind, the pages that reloaded for code a deploy replaced, the share of Android users by store, Google Play's build or F-Droid's, and the computer app: its offer shown, its install prompt and Microsoft Store link used, by place, the app icon menu's tasks, the installed web app's readers from the Microsoft Store beside the others, the Windows widget placed, shown and used, the day Peek AI finds likeliest, shown and its sheet opened, and Import from shops' Settings row, page, Connect, the sign-ins opened, the checks they met, the sites connected, the pick lists shown and Add pressed, the parcel list's line of new packages shown and its Review tapped, and the shops wished for, then the shop's own screen, its Read now, its sites to add, Sign in again, the sites disconnected and the orders a read numbered, and the orders and parcels that name their shop, their cards shown and opened by shop, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+many sessions each was shown to and how many followed its link, notifications opened, by kind, the pages that reloaded for code a deploy replaced, the share of Android users by store, Google Play's build or F-Droid's, and the computer app: its offer shown, its install prompt and Microsoft Store link used, by place, the app icon menu's tasks, the installed web app's readers from the Microsoft Store beside the others, the Windows widget placed, shown and used, the day Peek AI finds likeliest, shown and its sheet opened, and Import from shops' Settings row, page, Connect, the sign-ins opened, the checks they met, the sites connected, the pick lists shown and Add pressed, the parcel list's line of new packages shown and its Review tapped, and the shops wished for, then the shop's own screen, its Read now, its sites to add, Sign in again, the sites disconnected, the orders a read numbered, and the offers to send a page Peek couldn't read, their preview opened and the pages sent, and the orders and parcels that name their shop, their cards shown and opened by shop, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins

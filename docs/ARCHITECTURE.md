@@ -839,6 +839,26 @@ Key server modules:
     the account's parcels from that site still out as paused (`shop.paused` on the row,
     `POST /api/account/shop-import/reads`), so every device says their updates stopped; the
     server keeps following what it can. The next read clears it.
+  - A page the reader didn't understand tells how it is built, never what it says: the
+    reader's answer then carries a census (the page kind, the path with every segment the
+    rules don't name as `*`, the language, the width, the number of elements, a fingerprint
+    of its ids and classes, how many elements each of the rules' selectors finds, and the
+    shapes of its links), and the read's report (`POST /api/account/shop-import/reads`)
+    passes it on. The server keeps it without the account (`shop_page_census`, one row a
+    day for each site, platform, build, outcome, page, path, fingerprint and rules version,
+    with a count of reads, at most 5,000 rows a day, 90 days).
+  - Where the rules allow it (`samples`), the reader can send the page itself, masked, when
+    they choose to: the reader run with `{sample: true}` turns every letter of the page's
+    text, its labels and its form values into x and every digit into 0 (month and weekday
+    names, the shop's name and the rules' update words stay), turns pictures grey, drops
+    background images, shapes link paths and numbers the same way, and gives the page's
+    layout (its elements with ids, classes and the attributes the rules' selectors name)
+    and its data scripts with their values masked; the app's picture of the page is taken
+    after that. It refuses a sign-in or check page, a page off the site and a page with a
+    password field. The masked layout reads with the same rules as the page it came from,
+    so a page Peek can't read can be tested again. `POST /api/account/shop-import/samples`
+    keeps the layout and picture without the account (`shop_page_samples`, 6 an hour for
+    an account, 200 a day, 30 days).
 - **Assistants**: where the site has a canonical origin and `ASSISTANTS` is not `off`, every
   account can connect an assistant (Claude, ChatGPT, Gemini, any MCP client); Settings
   shows the row from the start and leads to the public page at `/assistants`. Elsewhere

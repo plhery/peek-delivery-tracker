@@ -113,6 +113,10 @@ function ratePolicy(method: string, pathname: string): {
   if (method === 'POST' && /^\/api\/packages\/[^/]+\/files$/.test(pathname)) {
     return { bucket: 'files', limit: 20, window: 60 };
   }
+  // A page a reader sends is a few megabytes, kept for a month.
+  if (method === 'POST' && pathname === '/api/account/shop-import/samples') {
+    return { bucket: 'shop-samples', limit: 6, window: 3600 };
+  }
   if (method === 'GET' || method === 'HEAD') {
     return { bucket: 'read', limit: 240, window: 60 };
   }

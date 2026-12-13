@@ -89,6 +89,7 @@ interface PrometheusRuntime {
   shopImportAddedTotal: Counter<'shop' | 'site' | 'follow' | 'platform'>;
   shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome'>;
   shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform'>;
+  shopImportSampleTotal: Counter<'shop' | 'site' | 'why' | 'platform' | 'outcome'>;
   emailDoubtfulParcelTotal: Counter<'event'>;
   providerInputTotal: Counter<'provider' | 'step'>;
   checksumRejectionTotal: Counter<'carrier' | 'rule'>;
@@ -370,6 +371,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'shop_import_reads_total',
       help: 'Import from shops: how each read of a shop\'s site ended on the phone (POST /api/account/shop-import/reads), by shop, site, outcome and platform.',
       labelNames: ['shop', 'site', 'outcome', 'platform'] as const,
+      registers: [registry],
+    }),
+    shopImportSampleTotal: new Counter({
+      name: 'shop_import_samples_total',
+      help: 'Import from shops: the masked pages readers sent (POST /api/account/shop-import/samples), by shop, site, why (failed, not_understood, missing), platform and outcome (stored, full).',
+      labelNames: ['shop', 'site', 'why', 'platform', 'outcome'] as const,
       registers: [registry],
     }),
     parcelOrderTotal: new Counter({
@@ -937,6 +944,11 @@ export function recordShopImportReading(shop: string, site: string, follow: stri
 /** Import from shops: how a read of a shop's site ended on the phone. */
 export function recordShopImportRead(shop: string, site: string, outcome: string, platform: string): void {
   count(runtime.shopImportReadTotal, 'shop_import_reads_total', { shop, site, outcome, platform });
+}
+
+/** Import from shops: a masked page a reader sent, kept or refused with the day's samples in. */
+export function recordShopPageSample(shop: string, site: string, why: string, platform: string, outcome: 'stored' | 'full'): void {
+  count(runtime.shopImportSampleTotal, 'shop_import_samples_total', { shop, site, why, platform, outcome });
 }
 
 /** What became of a parcel an email added from a doubtful code (toVerify.ts). */

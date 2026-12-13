@@ -12703,6 +12703,7 @@ data class ShopImportRules(
     val schema: Int,
     val version: String,
     val enabled: Boolean,
+    val samples: Boolean? = null,
     val reason: String? = null,
     val paths: ShopImportRulesPaths? = null,
     val codes: Map<String, TrackingStage>,
@@ -12739,11 +12740,42 @@ data class ShopReadingRequest(
 data class ShopReadResultRequest(
     val site: String,
     val outcome: ShopReadResultRequestOutcome,
+    val rulesVersion: String? = null,
+    val census: ShopPageCensus? = null,
 )
 
 @Serializable
 data class ShopReadResultResponse(
     val parcels: Int,
+)
+
+@Serializable
+data class ShopPageCensus(
+    val page: ShopPageCensusPage,
+    val host: String? = null,
+    val path: String? = null,
+    val language: String? = null,
+    val width: Int? = null,
+    val elements: Int,
+    val fingerprint: String,
+    val selectors: List<ShopPageCensusSelectorsItem>,
+    val links: List<ShopPageCensusLinksItem>,
+)
+
+@Serializable
+data class ShopPageSampleRequest(
+    val site: String,
+    val why: ShopPageSampleRequestWhy,
+    val rulesVersion: String? = null,
+    val census: ShopPageCensus,
+    val layout: String,
+    val layoutCut: Boolean? = null,
+    val screenshot: String? = null,
+)
+
+@Serializable
+data class ShopPageSampleResponse(
+    val kept: Boolean,
 )
 
 @Serializable
@@ -13185,6 +13217,44 @@ enum class ShopReadResultRequestOutcome(val rawValue: String) {
 
     companion object {
         fun fromRawValue(rawValue: String): ShopReadResultRequestOutcome? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class ShopPageCensusPage(val rawValue: String) {
+    @SerialName("orders") Orders("orders"),
+    @SerialName("track") Track("track"),
+    @SerialName("other") Other("other"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopPageCensusPage? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+data class ShopPageCensusSelectorsItem(
+    val rule: String,
+    val selector: String,
+    val count: Int,
+)
+
+@Serializable
+data class ShopPageCensusLinksItem(
+    val path: String,
+    val params: List<String>,
+    val count: Int,
+)
+
+@Serializable
+enum class ShopPageSampleRequestWhy(val rawValue: String) {
+    @SerialName("failed") Failed("failed"),
+    @SerialName("not_understood") NotUnderstood("not_understood"),
+    @SerialName("missing") Missing("missing"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopPageSampleRequestWhy? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
 

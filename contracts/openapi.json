@@ -159385,7 +159385,7 @@
     "/api/account/shop-import/reads": {
       "post": {
         "operationId": "reportShopRead",
-        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. A read that failed or didn't understand its page may bring the census of its last page (`census`), kept without the account. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -159417,6 +159417,52 @@
             "$ref": "#/components/responses/ApiError"
           },
           "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/account/shop-import/samples": {
+      "post": {
+        "operationId": "sendShopPage",
+        "description": "A page of a shop's site a reader chose to send, masked on the phone by the reader: its layout, a picture of it and its census, kept 30 days without the account, device or address. At most 6 an hour per account. 409 when the shop's rules don't ask for pages (`samples`). 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopPageSampleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Whether it was kept",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopPageSampleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "413": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
             "$ref": "#/components/responses/ApiError"
           }
         }
@@ -170696,6 +170742,10 @@
             "type": "boolean",
             "description": "False: the shop is paused on every site."
           },
+          "samples": {
+            "type": "boolean",
+            "description": "True: the apps offer a reader to send a page of the shop they can't read, masked (`POST /api/account/shop-import/samples`)."
+          },
           "reason": {
             "type": "string"
           },
@@ -170909,6 +170959,15 @@
               "failed"
             ],
             "description": "How the read ended: read (parcels read), nothing (no parcel on the page), not_understood (the page didn't match the rules), signed_out, check (the site asks a check the reader answers), disconnected (the reader disconnected the site), failed (anything else)."
+          },
+          "rulesVersion": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "The version of the rules the page was read with."
+          },
+          "census": {
+            "$ref": "#/components/schemas/ShopPageCensus",
+            "description": "What the last page of a read that failed or didn't understand its page is made of, as the reader answers it; kept without the account."
           }
         }
       },
@@ -170922,6 +170981,189 @@
           "parcels": {
             "type": "integer",
             "description": "How many of the account's parcels from the site changed between paused and read."
+          }
+        }
+      },
+      "ShopPageCensus": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "What a shop's page is made of, as the apps' reader counts it (shared/shop-import/reader.js): counts and shapes, without the page's words.",
+        "required": [
+          "page",
+          "host",
+          "path",
+          "language",
+          "width",
+          "elements",
+          "fingerprint",
+          "selectors",
+          "links"
+        ],
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "orders",
+              "track",
+              "other"
+            ],
+            "description": "The kind of page the reader took it for."
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The host of a page off the site; null on the site."
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300,
+            "description": "The path's shape on the site: the parts the rules name and short ones, every other part `*`."
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The page's language tag."
+          },
+          "width": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The width of the web view, in CSS pixels."
+          },
+          "elements": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many elements the page has."
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}$",
+            "description": "A hash of the page's ids and class names without their numbers: pages made the same way share it."
+          },
+          "selectors": {
+            "type": "array",
+            "maxItems": 120,
+            "description": "How many elements each of the rules' selectors finds.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rule",
+                "selector",
+                "count"
+              ],
+              "properties": {
+                "rule": {
+                  "type": "string",
+                  "description": "The rule it is from, such as orders.card."
+                },
+                "selector": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "links": {
+            "type": "array",
+            "maxItems": 40,
+            "description": "The page's links to the site, grouped by path shape and parameter names, the most common first.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "params",
+                "count"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "params": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "ShopPageSampleRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site",
+          "why",
+          "census",
+          "layout"
+        ],
+        "properties": {
+          "site": {
+            "type": "string",
+            "description": "The site the page is on."
+          },
+          "why": {
+            "type": "string",
+            "enum": [
+              "failed",
+              "not_understood",
+              "missing"
+            ],
+            "description": "Why the reader sent it: the read failed, the reader didn't understand the page, or the reader saw a parcel missing."
+          },
+          "rulesVersion": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "census": {
+            "$ref": "#/components/schemas/ShopPageCensus"
+          },
+          "layout": {
+            "type": "string",
+            "maxLength": 1000000,
+            "description": "The masked page as the reader answers it in sample mode (`sample.layout`): its elements and the attributes it keeps, every word and number turned into its shape."
+          },
+          "layoutCut": {
+            "type": "boolean",
+            "description": "The reader cut the layout of a longer page (`sample.cut`)."
+          },
+          "screenshot": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "contentMediaType": "image/jpeg",
+            "description": "A JPEG of the masked page as the phone showed it, at most 2 MB."
+          }
+        }
+      },
+      "ShopPageSampleResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kept"
+        ],
+        "properties": {
+          "kept": {
+            "type": "boolean",
+            "description": "False when the day's pages were already in; nothing was kept."
           }
         }
       },

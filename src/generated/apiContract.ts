@@ -161588,6 +161588,7 @@ export interface ApiShopImportRules {
   "schema": number;
   "version": string;
   "enabled": boolean;
+  "samples"?: boolean;
   "reason"?: string;
   "paths"?: {
   "signIn": Array<string>;
@@ -161634,10 +161635,46 @@ export interface ApiShopReadingRequest {
 export interface ApiShopReadResultRequest {
   "site": string;
   "outcome": "read" | "nothing" | "not_understood" | "signed_out" | "check" | "disconnected" | "failed";
+  "rulesVersion"?: string;
+  "census"?: ApiShopPageCensus;
 }
 
 export interface ApiShopReadResultResponse {
   "parcels": number;
+}
+
+export interface ApiShopPageCensus {
+  "page": "orders" | "track" | "other";
+  "host": string | null;
+  "path": string | null;
+  "language": string | null;
+  "width": number | null;
+  "elements": number;
+  "fingerprint": string;
+  "selectors": Array<{
+  "rule": string;
+  "selector": string;
+  "count": number;
+}>;
+  "links": Array<{
+  "path": string;
+  "params": Array<string>;
+  "count": number;
+}>;
+}
+
+export interface ApiShopPageSampleRequest {
+  "site": string;
+  "why": "failed" | "not_understood" | "missing";
+  "rulesVersion"?: string;
+  "census": ApiShopPageCensus;
+  "layout": string;
+  "layoutCut"?: boolean;
+  "screenshot"?: string;
+}
+
+export interface ApiShopPageSampleResponse {
+  "kept": boolean;
 }
 
 export type ApiShopPause = "signed_out" | "check" | "disconnected";

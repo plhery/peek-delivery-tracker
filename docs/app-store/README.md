@@ -48,7 +48,8 @@ and [PRIVACY.md](../../PRIVACY.md). Nothing is used for tracking.
   country hint and postcode) and Product Interaction (when the apps last loaded the
   parcels). What Umami collects of both is not linked.
 - Not linked to the user, for app functionality: Crash Data (the app's crash reports,
-  [OBSERVABILITY.md](../OBSERVABILITY.md)).
+  [OBSERVABILITY.md](../OBSERVABILITY.md)) and Other Diagnostic Data (what a shop's page the app
+  couldn't read is made of, and the masked page a reader chose to send).
 
 ## App Review
 

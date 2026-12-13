@@ -68,6 +68,7 @@ export function checkShopRules(rules: unknown): ShopRules {
   if (value.schema !== SHOP_RULES_SCHEMA) fail(`schema must be ${SHOP_RULES_SCHEMA}`);
   if (typeof value.version !== 'string' || !/^\d{4}-\d{2}-\d{2}\.\d+$/.test(value.version)) fail('version must be a date and a serial');
   if (typeof value.enabled !== 'boolean') fail('enabled must be true or false');
+  if (value.samples !== undefined && typeof value.samples !== 'boolean') fail('samples must be true or false');
   const codes = value.codes;
   if (!codes || typeof codes !== 'object' || Object.values(codes).some((stage) => typeof stage !== 'string' || !STAGES.has(stage))) {
     fail('codes must map each code to a stage');

@@ -12783,6 +12783,7 @@ struct ShopImportRules: Codable, Equatable, Hashable, Sendable {
     var schema: Int
     var version: String
     var enabled: Bool
+    var samples: Bool? = nil
     var reason: String? = nil
     var paths: ShopImportRulesPaths? = nil
     var codes: [String: TrackingStage]
@@ -12815,10 +12816,38 @@ struct ShopReadingRequest: Codable, Equatable, Hashable, Sendable {
 struct ShopReadResultRequest: Codable, Equatable, Hashable, Sendable {
     var site: String
     var outcome: ShopReadResultRequestOutcome
+    var rulesVersion: String? = nil
+    var census: ShopPageCensus? = nil
 }
 
 struct ShopReadResultResponse: Codable, Equatable, Hashable, Sendable {
     var parcels: Int
+}
+
+struct ShopPageCensus: Codable, Equatable, Hashable, Sendable {
+    var page: ShopPageCensusPage
+    var host: String? = nil
+    var path: String? = nil
+    var language: String? = nil
+    var width: Int? = nil
+    var elements: Int
+    var fingerprint: String
+    var selectors: [ShopPageCensusSelectorsItem]
+    var links: [ShopPageCensusLinksItem]
+}
+
+struct ShopPageSampleRequest: Codable, Equatable, Hashable, Sendable {
+    var site: String
+    var why: ShopPageSampleRequestWhy
+    var rulesVersion: String? = nil
+    var census: ShopPageCensus
+    var layout: String
+    var layoutCut: Bool? = nil
+    var screenshot: String? = nil
+}
+
+struct ShopPageSampleResponse: Codable, Equatable, Hashable, Sendable {
+    var kept: Bool
 }
 
 enum ShopPause: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
@@ -13193,6 +13222,34 @@ enum ShopReadResultRequestOutcome: String, Codable, CaseIterable, Hashable, Send
     case check
     case disconnected
     case failed
+
+    var id: String { rawValue }
+}
+
+enum ShopPageCensusPage: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case orders
+    case track
+    case other
+
+    var id: String { rawValue }
+}
+
+struct ShopPageCensusSelectorsItem: Codable, Equatable, Hashable, Sendable {
+    var rule: String
+    var selector: String
+    var count: Int
+}
+
+struct ShopPageCensusLinksItem: Codable, Equatable, Hashable, Sendable {
+    var path: String
+    var params: [String]
+    var count: Int
+}
+
+enum ShopPageSampleRequestWhy: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case failed
+    case notUnderstood = "not_understood"
+    case missing
 
     var id: String { rawValue }
 }

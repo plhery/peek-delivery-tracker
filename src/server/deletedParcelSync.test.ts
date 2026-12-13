@@ -148,6 +148,7 @@ describe('a lease lost with the parcel intact', () => {
     vi.spyOn(client, 'maintainSyncAudit').mockResolvedValue({ abandoned: 0, purged: 0 });
     vi.spyOn(client, 'forgetExpiredParcelLinks').mockResolvedValue({ links: 0, packages: 0, stopped: 0, alerts: 0 });
     vi.spyOn(client, 'forgetOldParcelFeedback').mockResolvedValue(0);
+    vi.spyOn(client, 'forgetOldShopPages').mockResolvedValue({ census: 0, samples: 0 });
     vi.spyOn(client, 'forgetUnfollowedTrackingReview').mockResolvedValue({ cases: 0, signals: 0 });
     vi.spyOn(client, 'forgetExpiredPushInbox').mockResolvedValue(0);
     vi.spyOn(client, 'forgetOldInboundMail').mockResolvedValue(0);

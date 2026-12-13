@@ -500,6 +500,26 @@ Your browser, or the iPhone or Android app, remembers that you answered, so
 coming back from the carrier's site does not ask again about the same update.
 That stays on the device.
 
+## A shop's page Peek couldn't read
+
+When the app reads your orders on a shop's site you connected and doesn't
+understand a page, it tells the service what the page is made of: the kind of
+page, the shape of its address without the parts that change, its language and
+width, how many elements it has, a short code computed from the names its
+layout uses, how many elements each of Peek's rules for the shop finds, and its
+links grouped by the shape of their address. None of the page's words, numbers
+or links are in it. It is stored without your account, with the site, the app
+and its version, counted per day, and deleted after 90 days.
+
+When the app couldn't read a page, or you find a parcel missing from what it
+found, it can offer to send the page. Before anything is sent, the app turns
+every word and number on the page into its shape (x for a letter, 0 for a
+digit), but for the names of days and months and a few of the shop's own words,
+greys its pictures, and shows you the picture it would send. Only if you choose
+Send does the service receive that picture and the masked page's layout,
+stored without your account, with the site and the app, and deleted after 30
+days. A page with a password field is never sent.
+
 ## Friends is optional
 
 Friends uses a nickname you choose, separate from your sign-in profile. There

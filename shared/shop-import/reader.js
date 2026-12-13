@@ -5,11 +5,16 @@
  * rules are data (selectors, query parameter names, JSON paths, regular expressions and words); this file is the only
  * code, and it ships inside the apps. It never reads a form field, and reads nothing on a page with a password field.
  *
- * Called as `(<this file>)(document, location.href, rules, site, Date.now())`. It uses nothing from the page's
- * scripts, so the same file runs in the iPhone app's content world, Android's WebView and the tests' jsdom.
+ * Called as `(<this file>)(document, location.href, rules, site, Date.now(), options)`. It uses nothing from the
+ * page's scripts, so the same file runs in the iPhone app's content world, Android's WebView and the tests' jsdom.
+ *
+ * An answer that didn't understand its page carries the page's `census`: what the page is made of, in counts and
+ * shapes, without its words. `{ sample: true }` in `options`, for a reader who chose to send the page, masks the page
+ * in place (every word and number turns into its shape, pictures turn grey) and answers its layout as `sample`, or
+ * `sample: null` on a page with a password field, a check or a page off the site.
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- the apps evaluate this file as an expression.
-(function peekShopReader(doc, url, rules, siteName, now) {
+(function peekShopReader(doc, url, rules, siteName, now, options) {
   'use strict';
 
   var SCHEMA = 1;
@@ -18,8 +23,12 @@
   var MOST_PACKAGE_ITEMS = 10;
   var MOST_UPDATES = 50;
   var DAY_MS = 24 * 60 * 60 * 1000;
+  var MOST_CENSUS_SELECTORS = 120;
+  var MOST_CENSUS_LINKS = 40;
+  var MOST_SAMPLE = 800000;
 
   rules = rules || {};
+  options = options || {};
   var read = rules.read || {};
   var paths = rules.paths || {};
   var site = (rules.sites || []).filter(function (entry) { return entry.site === siteName; })[0] || {};
@@ -938,6 +947,357 @@
     return { page: 'track', understood: state !== null, parcel: parcel };
   }
 
+  // A page the reader didn't understand: what it is made of, in counts and shapes, so a shop's change shows without
+  // anyone sending the page. No word of the page goes in it.
+
+  /** A text's shape: each letter x (X for a capital) and each digit 0. */
+  function shapeOf(text) {
+    return String(text).replace(/\p{M}/gu, '').replace(/\p{L}|\p{N}/gu, function (char) {
+      return /\p{N}/u.test(char) ? '0' : /[\p{Lu}\p{Lt}]/u.test(char) ? 'X' : 'x';
+    });
+  }
+
+  /** Each selector of the rules, with the rule it is from: `{ rule: 'orders.card', entry }`. */
+  var SELECTOR_RULES = [
+    ['orders', ['card', 'links', 'box', 'items', 'status', 'placed', 'next', 'list']],
+    ['track', ['state', 'promise', 'number', 'carrier']],
+    ['track.updates', ['day', 'row', 'time', 'text', 'place']],
+  ];
+  var ruleSelectors = [];
+  SELECTOR_RULES.forEach(function (group) {
+    var section = at(read, group[0]) || {};
+    group[1].forEach(function (key) {
+      list(section[key]).forEach(function (entry) {
+        if (typeof css(entry) === 'string' && css(entry)) ruleSelectors.push({ rule: group[0] + '.' + key, entry: entry });
+      });
+    });
+  });
+
+  /** The parts of the site's paths the rules name, in their paths and their selectors' links (`your-orders`). */
+  var pathWords = Object.create(null);
+  Object.keys(paths).filter(function (key) { return key !== 'language'; }).map(function (key) { return paths[key]; })
+    .concat([(read.orders || {}).trackPaths, (read.orders || {}).skipPaths, ((read.orders || {}).overview || {}).paths])
+    .concat(ruleSelectors.map(function (found) {
+      var links = [];
+      var pattern = /\[\s*href\s*[*^$|~]?=\s*['"]?([^'"\]]+)/g;
+      var match;
+      while ((match = pattern.exec(css(found.entry))) !== null) links.push(match[1]);
+      return links;
+    }))
+    .forEach(function (entries) {
+      list(entries).forEach(function (entry) {
+        String(entry).split('/').forEach(function (part) {
+          if (part) pathWords[part] = true;
+        });
+      });
+    });
+
+  /** An address's path with the parts the rules name and short ones (`gp`, `dp`); every other part is `*`. */
+  function pathShape(target) {
+    return pathOf(target).split('/').map(function (part) {
+      return !part || pathWords[part] || /^[a-z]{1,3}$/.test(part) ? part : '*';
+    }).join('/');
+  }
+
+  function paramNames(target) {
+    var names = [];
+    target.searchParams.forEach(function (value, name) {
+      if (/^[A-Za-z_][\w.-]{0,39}$/.test(name) && names.indexOf(name) < 0) names.push(name);
+    });
+    return names.sort();
+  }
+
+  /** Each of the rules' selectors, with the rule it is from and how many elements it finds. */
+  function selectorsOf() {
+    return ruleSelectors.slice(0, MOST_CENSUS_SELECTORS).map(function (found) {
+      return { rule: found.rule, selector: css(found.entry), count: select(doc, found.entry).length };
+    });
+  }
+
+  /** A hash of the page's ids and class names, each once and without their numbers: how the page is made. */
+  function fingerprintOf() {
+    var names = Object.create(null);
+    select(doc, '[id], [class]').forEach(function (element) {
+      var id = element.getAttribute('id');
+      if (id) names['#' + id.replace(/\d+/g, '0')] = true;
+      String(element.getAttribute('class') || '').split(/\s+/).forEach(function (name) {
+        if (name) names['.' + name.replace(/\d+/g, '0')] = true;
+      });
+    });
+    var text = Object.keys(names).sort().join(' ');
+    var hash = 0x811c9dc5;
+    for (var index = 0; index < text.length; index++) hash = Math.imul(hash ^ text.charCodeAt(index), 0x01000193) >>> 0;
+    return ('0000000' + hash.toString(16)).slice(-8);
+  }
+
+  /** The page's links to the site, grouped by their path's shape and their parameters' names, the most common first. */
+  function linksOf() {
+    var groups = Object.create(null);
+    select(doc, 'a[href]').forEach(function (link) {
+      var target = onSite(link.getAttribute('href'));
+      if (!target) return;
+      var shape = pathShape(target);
+      var names = paramNames(target);
+      var key = shape + '?' + names.join('&');
+      if (!groups[key]) groups[key] = { key: key, entry: { path: shape, params: names, count: 0 } };
+      groups[key].entry.count += 1;
+    });
+    return Object.keys(groups).map(function (key) { return groups[key]; }).sort(function (a, b) {
+      return b.entry.count - a.entry.count || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+    }).slice(0, MOST_CENSUS_LINKS).map(function (group) { return group.entry; });
+  }
+
+  function census(page) {
+    var view = doc.defaultView;
+    var lang = doc.documentElement ? doc.documentElement.getAttribute('lang') : null;
+    var onIt = Boolean(here && onSite(here.href));
+    return {
+      page: page,
+      host: here && !onIt ? clean(here.hostname, 120) : null,
+      path: onIt ? pathShape(here) : null,
+      language: typeof lang === 'string' && /^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{1,8}){0,3}$/.test(lang) ? lang : null,
+      width: view && typeof view.innerWidth === 'number' && isFinite(view.innerWidth) ? Math.round(view.innerWidth) : null,
+      elements: doc.getElementsByTagName('*').length,
+      fingerprint: fingerprintOf(),
+      selectors: onIt ? selectorsOf() : [],
+      links: onIt ? linksOf() : [],
+    };
+  }
+
+  // A page a reader chose to send, masked in place: the picture the app then takes of it shows the page's layout with
+  // no word, number or picture of theirs, and `sample` holds that layout, by the names the shop's markup uses.
+
+  /** The words a masked page keeps: its languages' names of months and days, the shop's name, the rules' words. */
+  function keptWords(state) {
+    var kept = Object.create(null);
+    var add = function (text) {
+      (String(text || '').match(/\p{L}[\p{L}\p{M}]*/gu) || []).forEach(function (word) { kept[fold(word)] = true; });
+    };
+    var tags = locales(state);
+    formsOf(tags).months.forEach(function (entry) { add(entry.name); });
+    tags.forEach(function (tag) {
+      ['long', 'short'].forEach(function (width) {
+        try {
+          var format = new Intl.DateTimeFormat(tag, { weekday: width, timeZone: 'UTC' });
+          for (var day = 0; day < 7; day++) add(format.format(new Date(Date.UTC(2021, 0, 3 + day))));
+        } catch {
+          // An engine without the language keeps its months only.
+        }
+      });
+    });
+    relativeDays(tags).forEach(function (entry) { add(entry.word); });
+    add(rules.name);
+    var stages = (read.track || {}).updateStages || {};
+    Object.keys(stages).forEach(function (stage) { list(stages[stage]).forEach(add); });
+    return kept;
+  }
+
+  function masked(text, kept) {
+    return String(text).replace(/\p{L}[\p{L}\p{M}]*|\p{N}+/gu, function (word) {
+      return /^\p{L}/u.test(word) && kept[fold(word)] ? word : shapeOf(word);
+    });
+  }
+
+  /** The document and the shadow roots open under it. */
+  function roots() {
+    var found = [doc];
+    for (var index = 0; index < found.length; index++) {
+      select(found[index], '*').forEach(function (element) {
+        if (element.shadowRoot) found.push(element.shadowRoot);
+      });
+    }
+    return found;
+  }
+
+  var TEXT_ATTRIBUTES = ['alt', 'title', 'aria-label', 'aria-valuetext', 'placeholder', 'value'];
+  var GREY = 'brightness(0) invert(0.84)';
+
+  function mask(root, kept) {
+    var walker = doc.createTreeWalker(root, 4);
+    var texts = [];
+    for (var node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node);
+    texts.forEach(function (text) {
+      var parent = text.parentNode ? text.parentNode.nodeName.toLowerCase() : '';
+      if (parent !== 'script' && parent !== 'style') text.nodeValue = masked(text.nodeValue, kept);
+    });
+    select(root, TEXT_ATTRIBUTES.map(function (name) { return '[' + name + ']'; }).join(',')).forEach(function (element) {
+      TEXT_ATTRIBUTES.forEach(function (name) {
+        var value = element.getAttribute(name);
+        if (value) element.setAttribute(name, masked(value, kept));
+      });
+    });
+    select(root, 'input, textarea').forEach(function (field) {
+      try {
+        if (field.type !== 'file' && typeof field.value === 'string' && field.value) field.value = masked(field.value, kept);
+      } catch {
+        // A field that won't take a value shows its masked attribute.
+      }
+    });
+    // Each picture a grey box of its size: its pixels black, then grey.
+    select(root, 'img, picture, svg, video, canvas, iframe, object, embed, input[type="image"]').forEach(function (element) {
+      if (!element.style) return;
+      element.style.setProperty('background', '#000', 'important');
+      element.style.setProperty('filter', GREY, 'important');
+    });
+    var view = doc.defaultView;
+    if (!view || !view.getComputedStyle) return;
+    select(root, '*').forEach(function (element) {
+      var image = element.style ? view.getComputedStyle(element).backgroundImage : null;
+      if (image && image.indexOf('url(') >= 0) element.style.setProperty('background-image', 'none', 'important');
+    });
+  }
+
+  /** A code the page's state uses (`IN_TRANSIT`), a locale or a time zone: kept as it is in the masked state. */
+  function keptCode(text) {
+    return Object.prototype.hasOwnProperty.call(rules.codes || {}, text) || list((read.track || {}).none).indexOf(text) >= 0
+      || /^[A-Z]+(?:_[A-Z]+)+$/.test(text) || /^[a-z]{2,3}[-_][A-Z]{2}$/.test(text)
+      || (/^[A-Z][A-Za-z]+\/[A-Za-z_/+-]{2,40}$/.test(text) && validZone(text));
+  }
+
+  /** A name the page's code uses (`page-state`, `orderId`): letters first, fewer than three digits. */
+  function codeName(text) {
+    return /^[A-Za-z_$][\w$.-]{0,60}$/.test(text) && (text.match(/\d/g) || []).length < 3;
+  }
+
+  /**
+   * Data a page's script holds (a Track page's state) with its keys and codes, every other string a shape and every
+   * number 0; with `names`, the data a script's attribute holds, whose strings are its code's names.
+   */
+  function maskedData(value, depth, names) {
+    if (value === null || typeof value === 'boolean') return value;
+    if (typeof value === 'number') return 0;
+    if (typeof value === 'string') return keptCode(value) || (names && codeName(value)) ? value : shapeOf(value).slice(0, 200);
+    if (depth >= 30 || typeof value !== 'object') return null;
+    if (Array.isArray(value)) return value.slice(0, 50).map(function (entry) { return maskedData(entry, depth + 1, names); });
+    var copy = Object.create(null);
+    Object.keys(value).slice(0, 200).forEach(function (key) {
+      copy[codeName(key) ? key : shapeOf(key).slice(0, 60)] = maskedData(value[key], depth + 1, names);
+    });
+    return copy;
+  }
+
+  function parsed(text) {
+    try {
+      return { value: JSON.parse(text) };
+    } catch {
+      return null;
+    }
+  }
+
+  /** The attributes the rules' selectors and places name, beside those every page's layout is told by. */
+  var KEPT_ATTRIBUTES = ['id', 'class', 'role', 'type', 'name', 'lang', 'dir', 'for', 'hidden', 'disabled', 'checked',
+    'selected', 'colspan', 'rowspan', 'data-component', 'data-testid'];
+  ruleSelectors.forEach(function (found) {
+    var pattern = /\[\s*([A-Za-z_:][-\w:.]*)/g;
+    var match;
+    while ((match = pattern.exec(css(found.entry))) !== null) {
+      if (KEPT_ATTRIBUTES.indexOf(match[1].toLowerCase()) < 0) KEPT_ATTRIBUTES.push(match[1].toLowerCase());
+    }
+    var attr = typeof found.entry.attr === 'string' ? found.entry.attr.toLowerCase() : null;
+    if (attr && KEPT_ATTRIBUTES.indexOf(attr) < 0) KEPT_ATTRIBUTES.push(attr);
+  });
+
+  /** A link as the masked page keeps it: its path's shape, and on the site each parameter's shape. */
+  function hrefShape(value) {
+    var text = String(value || '').trim();
+    var target = address(text);
+    if (!text || text.charAt(0) === '#' || !target || !/^https?:$/.test(target.protocol)) return '#';
+    // Another site's link: only its path's shape, on a host that is none.
+    if (!onSite(target.href)) return 'https://elsewhere.invalid' + pathShape(target);
+    var query = [];
+    target.searchParams.forEach(function (parameter, name) {
+      if (query.length < 20) {
+        query.push(encodeURIComponent(/^[A-Za-z_][\w.-]{0,39}$/.test(name) ? name : shapeOf(name).slice(0, 40))
+          + '=' + encodeURIComponent(shapeOf(parameter).slice(0, 40)));
+      }
+    });
+    return target.origin + pathShape(target) + (query.length ? '?' + query.join('&') : '');
+  }
+
+  /** A name the markup gives (an id, a class): a run of letters and digits with three digits or more is its shape. */
+  function nameShape(value) {
+    return String(value).replace(/[A-Za-z0-9]+/g, function (run) {
+      return (run.match(/\d/g) || []).length >= 3 ? shapeOf(run) : run;
+    });
+  }
+
+  var VOID = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/;
+  var LEFT_OUT = /^(?:script|style|noscript|template|link|meta|base|head)$/;
+  var EMPTIED = /^(?:svg|math|iframe|object|canvas|video|audio)$/;
+
+  function escaped(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /**
+   * The masked page's layout, at most MOST_SAMPLE long: its elements with the attributes it keeps, their masked text,
+   * and its scripts that hold data (a Track page's state), masked; no other script, style or head.
+   */
+  function layoutOf(kept) {
+    var parts = [];
+    var size = 0;
+    var cut = false;
+    var push = function (text) {
+      parts.push(text);
+      size += text.length;
+    };
+    var attributes = function (element, data) {
+      var text = '';
+      Array.prototype.slice.call(element.attributes).forEach(function (attribute) {
+        var name = attribute.name.toLowerCase();
+        var json = data && /^data-/.test(name) ? parsed(attribute.value) : null;
+        var value;
+        if (json) value = JSON.stringify(maskedData(json.value, 0, true));
+        else if (name === 'href') value = hrefShape(attribute.value);
+        else if (TEXT_ATTRIBUTES.indexOf(name) >= 0) value = masked(attribute.value, kept);
+        else if (KEPT_ATTRIBUTES.indexOf(name) >= 0) {
+          value = nameShape(attribute.value);
+          if (!/^[\w\s:.,/#=+-]{0,200}$/.test(value)) value = masked(value, kept);
+        } else return;
+        text += ' ' + name + '="' + escaped(value) + '"';
+      });
+      return text;
+    };
+    var visit = function (node, depth) {
+      if (size > MOST_SAMPLE) {
+        cut = true;
+        return;
+      }
+      if (node.nodeType === 3) {
+        push(escaped(masked(node.nodeValue, kept)));
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var tag = node.nodeName.toLowerCase();
+      var type = tag === 'script' ? String(node.getAttribute('type') || '').toLowerCase() : '';
+      var data = type && !/javascript|ecmascript|module|jscript/.test(type) ? parsed(node.textContent || '') : null;
+      if (!/^[a-z][a-z0-9-]*$/.test(tag) || (!data && LEFT_OUT.test(tag))) return;
+      push('<' + tag + attributes(node, data !== null) + '>');
+      if (VOID.test(tag)) return;
+      if (data) push(JSON.stringify(maskedData(data.value, 0, false)).replace(/</g, '\\u003c'));
+      else if (!EMPTIED.test(tag) && depth < 200) {
+        for (var child = node.firstChild; child; child = child.nextSibling) visit(child, depth + 1);
+      }
+      push('</' + tag + '>');
+    };
+    var html = doc.documentElement;
+    push('<!doctype html><html' + (html ? attributes(html, false) : '') + '><head><meta charset="utf-8"><title>'
+      + escaped(masked(doc.title || '', kept)) + '</title></head>');
+    if (doc.body) visit(doc.body, 0);
+    if (doc.head) select(doc.head, 'script').forEach(function (script) { visit(script, 0); });
+    push('</html>');
+    return { layout: parts.join(''), cut: cut };
+  }
+
+  function sample(answer) {
+    if (answer.page === 'signIn' || answer.page === 'check' || !here || !onSite(here.href) || doc.querySelector('input[type="password"]')) {
+      return null;
+    }
+    var kept = keptWords(pageState());
+    roots().forEach(function (root) { mask(root, kept); });
+    return layoutOf(kept);
+  }
+
   var answer;
   var path = pathOf(here);
   if (doc.querySelector('input[type="password"]') || list(paths.signIn).some(function (prefix) { return under(path, prefix); })) {
@@ -955,5 +1315,7 @@
   }
   answer.schema = SCHEMA;
   answer.rules = rules.version || null;
+  if (answer.understood !== true || options.sample === true) answer.census = census(answer.page);
+  if (options.sample === true) answer.sample = sample(answer);
   return answer;
 })

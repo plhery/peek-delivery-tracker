@@ -2,8 +2,9 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-13.6",
+  "version": "2026-12-13.7",
   "enabled": true,
+  "samples": true,
   "paths": {
     "signIn": ["/ap/signin"],
     "checks": ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],

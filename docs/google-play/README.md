@@ -28,7 +28,9 @@ emphasis, rankings, prices or other companies' names. Play has no keywords.
 The App Store's privacy answers ([docs/app-store](../app-store/README.md)) in Play's terms. The app's crash reports
 ([OBSERVABILITY.md](../OBSERVABILITY.md)) are Crash logs, under App info and performance: collected, not shared, kept
 rather than processed ephemerally, required, for app functionality and analytics, which Play's definition says covers
-diagnosing crashes. F-Droid's build sends none.
+diagnosing crashes. F-Droid's build sends none. What a shop's page the app couldn't read is made of, and the masked
+page a reader chose to send, are Other app performance data, under App info and performance: collected, not shared,
+optional, for app functionality.
 
 ## Graphics
 

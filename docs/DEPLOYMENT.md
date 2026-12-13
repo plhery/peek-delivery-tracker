@@ -479,7 +479,8 @@ the parcels it picks; Amazon first. [ARCHITECTURE.md](ARCHITECTURE.md) has how.
   list, then the share, then `*`.
 - `SHOP_IMPORT_PAUSED` pauses shops or sites (`amazon`, `amazon.de`) at the next restart,
   without a commit: the apps stop reading them and adding from them. The rules files
-  (`shared/shop-import/`) hold each site's own switch, changed by a commit.
+  (`shared/shop-import/`) hold each site's own switch, and the shop's `samples`, whether the
+  apps offer to send a page Peek couldn't read, changed by a commit.
 - A malformed value stops the server at startup.
 
 ## The site's name, apps and documents

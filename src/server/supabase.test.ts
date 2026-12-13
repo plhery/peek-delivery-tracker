@@ -683,6 +683,23 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls[3]).toEqual(['/rest/v1/rpc/forget_old_parcel_feedback', { method: 'POST', body: {} }]);
   });
 
+  it('counts a shop page the reader didn\'t understand, keeps a page sent and deletes old ones, through functions', async () => {
+    const client = service();
+    const census = { shop: 'amazon', site: 'amazon.fr', page: 'orders', fingerprint: '0a1b2c3d' };
+    const request = vi.spyOn(client, 'request')
+      .mockResolvedValueOnce(null).mockResolvedValueOnce('stored').mockResolvedValueOnce('full').mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ census: 4, samples: 1 }).mockResolvedValueOnce(null);
+    await expect(client.recordShopPageCensus(census)).resolves.toBeUndefined();
+    await expect(client.recordShopPageSample(census)).resolves.toBe('stored');
+    await expect(client.recordShopPageSample(census)).resolves.toBe('full');
+    await expect(client.recordShopPageSample(census)).rejects.toThrow('shop page');
+    await expect(client.forgetOldShopPages()).resolves.toEqual({ census: 4, samples: 1 });
+    await expect(client.forgetOldShopPages()).resolves.toEqual({ census: 0, samples: 0 });
+    expect(request.mock.calls[0]).toEqual(['/rest/v1/rpc/record_shop_page_census', { method: 'POST', body: { p_census: census } }]);
+    expect(request.mock.calls[1]).toEqual(['/rest/v1/rpc/record_shop_page_sample', { method: 'POST', body: { p_sample: census } }]);
+    expect(request.mock.calls[4]).toEqual(['/rest/v1/rpc/forget_old_shop_pages', { method: 'POST', body: {} }]);
+  });
+
   it('reads the parcels an account follows under some numbers, and keeps an email\'s twin numbers, through functions', async () => {
     const client = service();
     const owner = '5b000000-0000-4000-a000-000000000001';

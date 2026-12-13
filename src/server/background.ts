@@ -520,6 +520,21 @@ export class SyncJobWorker {
       });
     }
     try {
+      // What phones sent of shops' pages: a census after 90 days, a page a reader sent after 30.
+      const forgotten = await this.service.client.forgetOldShopPages();
+      if (forgotten.census > 0 || forgotten.samples > 0) logOperationalEvent('shop_pages_forgotten', forgotten);
+    } catch (maintenanceError) {
+      logOperationalEvent('shop_pages_maintenance_failed', {
+        error_type: errorType(maintenanceError),
+      }, 'error');
+      captureOperationalError(maintenanceError, {
+        component: 'shop-pages',
+        operation: 'maintenance',
+        jobId,
+        trigger: kind,
+      });
+    }
+    try {
       // A notice waits a day in the Android app's inbox; what no phone came for goes here too.
       const forgotten = await this.service.client.forgetExpiredPushInbox();
       if (forgotten > 0) logOperationalEvent('push_inbox_forgotten', { notices: forgotten });

@@ -119,10 +119,13 @@ struct AddByEmailPage: View {
                     }
                 }
                 if emails.contains(where: \.heldNoNumberUnexplained) { note(localizer.text("inbox.noNumber")) }
-                if emails.contains(where: \.heldNumberInAmazonAccount),
-                   let guide = catalog.amazonGuideURL(base: linkBase, language: localizer.language) {
-                    OutLink(url: guide, key: "add.amazonGuide")
-                        .accessibilityIdentifier("addByEmail.amazonGuide")
+                // A number only in the Amazon account: how to share the parcel from Amazon's app, then the guide.
+                if emails.contains(where: \.heldNumberInAmazonAccount) {
+                    note(localizer.text("add.amazonShare"))
+                    if let guide = catalog.amazonGuideURL(base: linkBase, language: localizer.language) {
+                        OutLink(url: guide, key: "add.amazonGuide")
+                            .accessibilityIdentifier("addByEmail.amazonGuide")
+                    }
                 }
                 if offer.showsUsage {
                     note(localizer.text("inbox.usage", ["used": inbox.usedToday, "limit": offer.dailyLimit]))

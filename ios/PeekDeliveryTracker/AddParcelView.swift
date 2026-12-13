@@ -592,6 +592,7 @@ struct AddParcelView: View {
                     .font(.caption)
                     .foregroundStyle(Brand.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
+                if !shippingConfirmed, catalog.requiresAmazonAccount(resolvedCarrier) { amazonShareNote }
             }
             // An ID no carrier's rule recognises is added all the same: under automatic detection the line says so once
             // the number settles, and the picker stays one tap away. VoiceOver reads it with the notes under the field.
@@ -643,6 +644,16 @@ struct AddParcelView: View {
             }
         }
         .foregroundStyle(Brand.ink)
+    }
+
+    /// Under each refusal of a number Amazon delivers itself: Amazon's app shares the parcel as a link Peek follows
+    /// without the account.
+    private var amazonShareNote: some View {
+        Text(localizer.text("add.amazonShare"))
+            .font(.caption)
+            .foregroundStyle(Brand.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("add.amazonShare")
     }
 
     /// Amazon's parcels can be tracked: the guide shows where an order's carrier and tracking number are, in Safari,
@@ -998,6 +1009,8 @@ struct AddParcelView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
+            // The service's refusal of a number Amazon delivers itself (add.amazonAccount): its share line follows.
+            if message == localizer.text("add.amazonAccount") { amazonShareNote }
             if let duplicateParcelID {
                 Button(localizer.text("add.openExisting")) {
                     dismiss()

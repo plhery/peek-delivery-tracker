@@ -1,0 +1,12 @@
+From: Temu <transaction@order.temu.com>
+To: add+k4m2q7x9r3t5w8y2@in.example.com
+Subject: Your Temu order has shipped
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your package is on its way
+
+Order ID: PO-211-00000000000000000
+
+Carrier: UPS
+Tracking number: 1Z999AA10123456784

@@ -91,6 +91,9 @@ are virtual names, never real URLs.
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device. An
   order a guest's device brings into the account on signing in is no new `order-add`.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.
+  An order that names its shop counts its card shown (`shop-order-shown`, once per order and page load or launch)
+  and opened (`shop-order-open`), and a parcel card's line naming its shop counts the same (`shop-line-shown`,
+  `shop-line-open`), each by shop (`reason`: a shop Peek knows, else `other`).
 - **Shop waits**: the page of a parcel a shop has yet to ship is a screen (`shop-wait`), and stopping
   its wait an action (`shop-wait-stop`). The requests that hold a shop's link are never counted.
 - **Notes**: a parcel's private note saved or deleted, and a photo or PDF added or removed, in

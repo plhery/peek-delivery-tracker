@@ -16,6 +16,8 @@
 .order-card__add { pointer-events: auto; position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 4px; margin: -8px -8px -8px 0; padding: 8px; border-radius: 10px; background: none; color: var(--carrier-brand); font-size: 12px; font-weight: 550; line-height: 1.4; outline-offset: -2px; transition: background .2s; }
 .order-card__add svg { width: 12px; height: 12px; stroke-width: 2; }
 @media (hover: hover) { .order-card__add:hover { background: color-mix(in srgb, var(--carrier-brand) 12%, transparent); } }
+/* An order's shop names the day it was ordered there, as a parcel's card its date. */
+.order-card__ordered { flex: 0 1 auto; max-width: 52%; font-size: 11px; line-height: 1.4; text-align: right; color: var(--tone); }
 
 /* The page's tracking number: a field that takes it, with its one action inside. */
 .detail--postcard .detail__information.order-number { padding: 16px 0 18px; }

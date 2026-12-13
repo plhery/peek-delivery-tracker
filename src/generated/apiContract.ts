@@ -160675,6 +160675,7 @@ export interface ApiPackageRow {
   "read_at": string | null;
   "paused": ApiShopPause | null;
 };
+  "from_shop"?: ApiFromShop;
 }
 
 export interface ApiPackageFile {
@@ -161443,6 +161444,7 @@ export interface ApiTokenParcel {
   "lastUpdate": ApiTokenParcelUpdate | null;
   "pickupPoint": string | null;
   "sender": string | null;
+  "shop"?: string;
   "archived": boolean;
   "addedAt": string;
   "hasNote"?: boolean;
@@ -161528,11 +161530,24 @@ export interface ApiShopWaitsResponse {
   "shop_waits": Array<ApiShopWait>;
 }
 
+export type ApiShopId = "amazon" | "temu" | "aliexpress" | "shein" | "ebay" | "vinted";
+
+export interface ApiFromShop {
+  "id": ApiShopId | null;
+  "name": string;
+}
+
+export type ApiOrderStage = "ordered" | "preparing" | "shipped" | "out_for_delivery" | "delivered" | "cancelled";
+
 export interface ApiParcelOrder {
   "id": string;
   "label": string;
   "note": string | null;
   "created_at": string;
+  "from_shop"?: ApiFromShop;
+  "ordered_on"?: string;
+  "stage"?: ApiOrderStage;
+  "stage_at"?: string;
 }
 
 export interface ApiParcelOrdersResponse {
@@ -161542,12 +161557,18 @@ export interface ApiParcelOrdersResponse {
 export interface ApiCreateParcelOrderRequest {
   "label": string;
   "note"?: string;
+  "shop"?: string;
+  "ordered_on"?: string;
+  "stage"?: ApiOrderStage;
   "from_device"?: boolean;
 }
 
 export interface ApiUpdateParcelOrderRequest {
   "label"?: string;
   "note"?: string | null;
+  "shop"?: string | null;
+  "ordered_on"?: string | null;
+  "stage"?: ApiOrderStage | null;
 }
 
 export interface ApiOrderNumberTokenResponse {

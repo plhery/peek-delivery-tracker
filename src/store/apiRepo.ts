@@ -197,6 +197,7 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
     likelyCarrier: row.carrier_data?.routing?.likely_carrier ?? undefined,
     writtenAheadBy: row.written_ahead_by ?? undefined,
     senderName: row.carrier_data?.sender_name?.trim() || undefined,
+    ...(row.from_shop ? { fromShop: row.from_shop } : {}),
     expectedDeliveryFrom: row.carrier_data?.expected_delivery_from ?? undefined,
     pickupPoint: row.carrier_data?.pickup_point?.trim() || undefined,
     receiverName: row.carrier_data?.receiver_name?.trim() || undefined,

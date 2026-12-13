@@ -52,7 +52,7 @@ describe('a sender named under any ending', () => {
 // a sender's entry (shared/email-senders.json) or one of the doubt ladder's rows and vetoes, and says how it is read.
 const GOLDEN_DIRECTORY = new URL('../fixtures/golden-emails/', import.meta.url);
 interface Golden {
-  /** The sender's entry it backs, or the ladder's row and reason. */
+  /** The sender's entry it backs, the ladder's row and reason, or the known shop it is marked with (receive.ts). */
   backs: string;
   /** How it is read: ignored unread, or for its numbers. */
   read: 'ignored' | 'read';
@@ -72,6 +72,7 @@ const GOLDEN: Record<string, Golden> = {
   'code-beside-carrier-number.eml': { backs: 'veto other_read', read: 'read', numbers: ['1Z999AA10123456784'], ladder: '0 refused other_read' },
   'several-codes.eml': { backs: 'veto several', read: 'read', numbers: [], ladder: '0 refused several' },
   'preorder-shipment-number.eml': { backs: 'veto short_digits', read: 'read', numbers: [], ladder: '0 refused short_digits' },
+  'temu-shipped.eml': { backs: 'shop temu', read: 'read', numbers: ['1Z999AA10123456784'], ladder: null },
 };
 
 describe('the senders’ dictionary', () => {

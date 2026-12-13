@@ -11406,6 +11406,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var newsAt: String? = nil
     var seenAt: String? = nil
     var shop: ParcelShop? = nil
+    var fromShop: FromShop? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -11445,6 +11446,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case newsAt
         case seenAt
         case shop
+        case fromShop
     }
 }
 
@@ -12579,6 +12581,7 @@ struct TokenParcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var lastUpdate: TokenParcelUpdate? = nil
     var pickupPoint: String? = nil
     var sender: String? = nil
+    var shop: String? = nil
     var archived: Bool
     var addedAt: String
     var hasNote: Bool? = nil
@@ -12700,11 +12703,42 @@ struct ShopWaitsResponse: Codable, Equatable, Hashable, Sendable {
     var shopWaits: [ShopWait]
 }
 
+enum ShopId: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case amazon
+    case temu
+    case aliexpress
+    case shein
+    case ebay
+    case vinted
+
+    var id: String { rawValue }
+}
+
+struct FromShop: Codable, Equatable, Hashable, Sendable, Identifiable {
+    var id: ShopId? = nil
+    var name: String
+}
+
+enum OrderStage: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case ordered
+    case preparing
+    case shipped
+    case outForDelivery = "out_for_delivery"
+    case delivered
+    case cancelled
+
+    var id: String { rawValue }
+}
+
 struct ParcelOrder: Codable, Equatable, Hashable, Sendable, Identifiable {
     var id: UUID
     var label: String
     var note: String? = nil
     var createdAt: String
+    var fromShop: FromShop? = nil
+    var orderedOn: String? = nil
+    var stage: OrderStage? = nil
+    var stageAt: String? = nil
 }
 
 struct ParcelOrdersResponse: Codable, Equatable, Hashable, Sendable {
@@ -12714,12 +12748,18 @@ struct ParcelOrdersResponse: Codable, Equatable, Hashable, Sendable {
 struct CreateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
     var label: String
     var note: String? = nil
+    var shop: String? = nil
+    var orderedOn: String? = nil
+    var stage: OrderStage? = nil
     var fromDevice: Bool? = nil
 }
 
 struct UpdateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
     var label: String? = nil
     var note: String? = nil
+    var shop: String? = nil
+    var orderedOn: String? = nil
+    var stage: OrderStage? = nil
 }
 
 struct OrderNumberTokenResponse: Codable, Equatable, Hashable, Sendable {
@@ -13276,6 +13316,7 @@ extension Parcel {
         newsAt = try values.decodeIfPresent(String.self, forKey: .newsAt)
         seenAt = try values.decodeIfPresent(String.self, forKey: .seenAt)
         shop = try values.decodeIfPresent(ParcelShop.self, forKey: .shop)
+        fromShop = try values.decodeIfPresent(FromShop.self, forKey: .fromShop)
     }
 }
 

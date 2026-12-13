@@ -3,6 +3,7 @@ import 'server-only';
 import { carrierBrand } from 'universal-parcel-scraper/app';
 import type { CarrierId } from '../../types';
 import { tagLocale } from '../../lib/locale';
+import { SHOPS, shopId } from '../../lib/shops';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
@@ -13,7 +14,7 @@ import { captureOperationalError, errorType, logOperationalEvent } from '../obse
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
-import { carrierNames, carriersNamed, carriersOfAddress } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -205,6 +206,11 @@ export interface MailReading {
   orderConfirmation: boolean;
   /** The name its parcels take: the shop's, tidied, or the one a carrier's email names; none for the reader's own (`byReader`). */
   label: string;
+  /**
+   * The shop Peek knows (lib/shops.ts) it comes from, which its parcels are marked with: the site of who wrote it, as
+   * Temu's emails come from temu.com, else the shop its name is, as a carrier's email names it ("Paket von Temu").
+   */
+  shop?: string;
 }
 
 export function mailReading(mail: InboundMail): MailReading {
@@ -214,7 +220,8 @@ export function mailReading(mail: InboundMail): MailReading {
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
   const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
     : mail.byReader ? '' : senderShop(mail);
-  return { carriers, delivered, linksOnly, orderConfirmation: orderConfirmationSubject(mail.subject), label };
+  const shop = mail.byReader ? null : shopId(site(mail.origin.split('@')[1] ?? '')?.name) ?? shopId(label);
+  return { carriers, delivered, linksOnly, orderConfirmation: orderConfirmationSubject(mail.subject), label, ...shop ? { shop: SHOPS[shop] } : {} };
 }
 
 /** The shop an email's sender stands for: the seller a marketplace's relay passes on for (`relayedShopName`), else its own name. */
@@ -280,7 +287,7 @@ function addShortCode(
 ): Promise<ParcelAddition[]> {
   const postcode = emailPostcode(mail, reading);
   return addNumbersToAccount(service, userId, [shortCodeNumber(verdict.add)], name, {
-    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode, skipDeleted: true,
+    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode, skipDeleted: true, shop: reading.shop ?? null,
     ...verdict.row === '2' ? { verify: { emailAt, postcode, shop: reading.label || null } } : {},
   });
 }
@@ -315,7 +322,7 @@ export async function addFromMail(
   // An order confirmation's leads to the order's page, which a wait asks again until the shop ships.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
-    addedBy: { by: 'email' }, skipDeleted: true,
+    addedBy: { by: 'email' }, skipDeleted: true, shop: reading.shop ?? null,
     emailPostcode: emailPostcode(mail, reading),
     ...(linksOnly ? {} : {
       redirectLinks: mail.redirectLinks,

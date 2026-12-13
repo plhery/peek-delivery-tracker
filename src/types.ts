@@ -2,6 +2,7 @@ import type { Locale } from './lib/locale';
 import type {
   ApiCarrierId,
   ApiEventPlace,
+  ApiFromShop,
   ApiImportCharges,
   ApiPackageFileType,
   ApiPeekAi,
@@ -16,6 +17,9 @@ import type {
 export type SameParcelAnswer = 'merge' | 'keep_both' | 'undo' | 'dismiss';
 
 export type CarrierId = ApiCarrierId;
+
+/** The shop a parcel or an order was bought from (lib/shops.ts). */
+export type FromShop = ApiFromShop;
 
 export type SyncStatus = ApiSyncStatus;
 
@@ -66,6 +70,8 @@ export interface Parcel {
   createdAt: string; // ISO timestamp
   expectedDelivery?: string;
   senderName?: string;
+  /** The shop it was bought from, when an order, an import, an assistant or an email named it (`from_shop`). */
+  fromShop?: FromShop;
   expectedDeliveryFrom?: string;
   /**
    * The day the carrier last expected to deliver the parcel, once it has passed (YYYY-MM-DD): the server serves it from

@@ -89,7 +89,7 @@ describe('Import from shops', () => {
       const added = await add({ trackingNumber: LOGISTICS, carrier: 'amazon-logistics', addedBy: 'shop', shopSite: 'amazon.fr' });
       expect(added.status).toBe(201);
       expect((await added.json()).package.shop).toEqual({ site: 'amazon.fr', read_at: null, paused: null });
-      expect(mark).toHaveBeenCalledExactlyOnceWith(userId, packageId, 'amazon.fr');
+      expect(mark).toHaveBeenCalledExactlyOnceWith(userId, packageId, 'amazon.fr', 'Amazon');
       expect(vi.mocked(SupabaseServiceClient.prototype.markAddedBy).mock.calls[0]![2]).toMatchObject({ added_by: 'shop' });
     });
 

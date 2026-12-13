@@ -45,7 +45,9 @@ const PACKAGE_COLUMNS = [
   'notifications_muted',
   'email_muted',
   'seen_at',
-  // A parcel an app imported from a shop (shopImport/readings.ts), served as `shop`.
+  // The shop it was bought from, served as `from_shop`, and for a parcel an app imported from a shop
+  // (shopImport/readings.ts) its site and reading, served as `shop`.
+  'shop_name',
   'shop_site',
   'shop_read_at',
   'shop_paused',
@@ -1608,11 +1610,24 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
-  /** Files a parcel the account has just added from a shop under the shop's site, which its readings must name (shopImport). */
-  async markShopParcel(userId: string, packageId: string, site: string): Promise<void> {
+  /**
+   * Files a parcel the account has just added from a shop under the shop's site, which its readings must name
+   * (shopImport), and the shop's name.
+   */
+  async markShopParcel(userId: string, packageId: string, site: string, shopName: string | null): Promise<void> {
     await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}` })}`, {
       method: 'PATCH',
-      body: { shop_site: site },
+      body: { shop_site: site, ...shopName ? { shop_name: shopName } : {} },
+      prefer: 'return=minimal',
+    });
+  }
+
+  /** Names the shop the account's parcels were bought from (lib/shops.ts), each that names none yet. */
+  async markParcelShop(userId: string, packageIds: readonly string[], shopName: string): Promise<void> {
+    if (!packageIds.length) return;
+    await this.request(`/rest/v1/packages?${query({ id: `in.(${packageIds.join(',')})`, user_id: `eq.${userId}`, shop_name: 'is.null' })}`, {
+      method: 'PATCH',
+      body: { shop_name: shopName },
       prefer: 'return=minimal',
     });
   }

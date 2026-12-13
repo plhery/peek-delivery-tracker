@@ -66,3 +66,26 @@ describe('an email whose one code a carrierâ€™s name anchors (the doubt ladderâ€
     expect(create).not.toHaveBeenCalled();
   });
 });
+
+describe('an email from a shop Peek knows', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', async () => { throw new Error('An email is read here without the network'); });
+  });
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+  it('marks the parcels it names with the shop, by the site it comes from', async () => {
+    const mail = await golden('temu-shipped.eml');
+    const { service } = database();
+    const mark = vi.spyOn(service, 'markParcelShop').mockResolvedValue(undefined);
+    const reading = mailReading(mail);
+    expect(reading.shop).toBe('Temu');
+    const { additions } = await addFromMail(service, 'user', mail, reading);
+    expect(additions).toMatchObject([{ trackingNumber: '1Z999AA10123456784', outcome: 'added', packageId: 'new-1Z999AA10123456784' }]);
+    expect(mark).toHaveBeenCalledExactlyOnceWith('user', ['new-1Z999AA10123456784'], 'Temu');
+  });
+
+  it('marks none for a shop it doesn\'t know', async () => {
+    const mail = await golden('shop-carrier-line.eml');
+    expect(mailReading(mail)).not.toHaveProperty('shop');
+  });
+});

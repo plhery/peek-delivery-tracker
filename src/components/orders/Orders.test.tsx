@@ -2,10 +2,14 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AddParcelSheet } from '../AddParcelSheet';
+import { trackAction } from '../../lib/analytics';
 import { lookupCarrier } from '../../lib/carrierDetection';
+import { shopPlatformBrand } from '../../lib/carrierBrand';
+import { resetShopShown } from '../../lib/shopShown';
 import { findOrderCard, OrderCard, OrderCards } from './OrderCards';
 
 vi.mock('../../lib/carrierDetection', () => ({ lookupCarrier: vi.fn() }));
+vi.mock('../../lib/analytics', async (original) => ({ ...await original<typeof import('../../lib/analytics')>(), trackAction: vi.fn() }));
 afterEach(() => { vi.resetAllMocks(); });
 
 const apiAuth = { userId: 'test-user', getAccessToken: async () => 'test-token' };
@@ -110,5 +114,42 @@ describe('an order in the list', () => {
     const card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
     expect(card).toHaveClass('door-parcel');
     expect(within(card).getByRole('button', { name: 'Add tracking number' })).toBeInTheDocument();
+  });
+});
+
+describe('an order that names its shop', () => {
+  const amazon = { ...order, id: '57000000-0000-4000-a000-000000000003', label: 'Headphones', note: null,
+    from_shop: { id: 'amazon' as const, name: 'Amazon' }, ordered_on: '2026-12-02' };
+  afterEach(() => { resetShopShown(); });
+
+  it('wears the shop\'s colours and truck, with the day it was ordered where a parcel shows its date, and no "Add number"', async () => {
+    const onOpen = vi.fn();
+    const user = userEvent.setup();
+    render(<OrderCards orders={[amazon]} onOpen={onOpen} />);
+    const card = document.querySelector<HTMLElement>(`[data-order="${amazon.id}"]`)!;
+    expect(card.dataset.shop).toBe('amazon');
+    expect(card.style.getPropertyValue('--carrier-truck')).toBe((shopPlatformBrand('amazon').style as Record<string, string>)['--carrier-truck']);
+    expect(within(card).getByText('Amazon')).toBeInTheDocument();
+    expect(within(card).getByText('Waiting for Amazon to ship')).toBeInTheDocument();
+    expect(within(card).getByText(/^ordered /)).toHaveTextContent(/2 Dec/);
+    expect(within(card).queryByRole('button', { name: 'Add tracking number' })).not.toBeInTheDocument();
+    expect(vi.mocked(trackAction).mock.calls).toEqual([['shop-order-shown', undefined, undefined, 'amazon']]);
+    await user.click(within(card).getByRole('button', { name: /^Headphones, Amazon — Waiting for Amazon to ship, ordered / }));
+    expect(onOpen).toHaveBeenCalledOnce();
+    expect(trackAction).toHaveBeenLastCalledWith('shop-order-open', undefined, undefined, 'amazon');
+  });
+
+  it('says its stage, neutral for a shop Peek doesn\'t know, and lists those settled last', () => {
+    const corner = { ...order, id: 'corner', label: 'Lamp', note: null, from_shop: { id: null, name: 'Corner Shop' }, stage: 'shipped' as const };
+    const delivered = { ...amazon, id: 'delivered', label: 'Cable', stage: 'delivered' as const };
+    render(<OrderCards orders={[delivered, corner, { ...amazon, stage: 'preparing' as const }]} onOpen={vi.fn()} />);
+    expect([...document.querySelectorAll<HTMLElement>('[data-order]')].map((card) => card.dataset.order)).toEqual(['corner', amazon.id, 'delivered']);
+    const shipped = document.querySelector<HTMLElement>('[data-order="corner"]')!;
+    expect(shipped.dataset.shop).toBeUndefined();
+    expect(within(shipped).getByText('Corner Shop')).toBeInTheDocument();
+    expect(within(shipped).getByText('Shipped, no tracking number yet')).toBeInTheDocument();
+    expect(within(document.querySelector<HTMLElement>(`[data-order="${amazon.id}"]`)!).getByText('Being prepared')).toBeInTheDocument();
+    expect(within(document.querySelector<HTMLElement>('[data-order="delivered"]')!).getByText('Delivered')).toBeInTheDocument();
+    expect(vi.mocked(trackAction).mock.calls.map(([, , , reason]) => reason).sort()).toEqual(['amazon', 'amazon', 'other']);
   });
 });

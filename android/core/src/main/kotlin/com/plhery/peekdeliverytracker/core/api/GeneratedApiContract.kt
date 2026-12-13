@@ -11439,6 +11439,7 @@ data class Parcel(
     @SerialName("news_at") val newsAt: String? = null,
     @SerialName("seen_at") val seenAt: String? = null,
     val shop: ParcelShop? = null,
+    @SerialName("from_shop") val fromShop: FromShop? = null,
 )
 
 @Serializable
@@ -12486,6 +12487,7 @@ data class TokenParcel(
     val lastUpdate: TokenParcelUpdate? = null,
     val pickupPoint: String? = null,
     val sender: String? = null,
+    val shop: String? = null,
     val archived: Boolean,
     val addedAt: String,
     val hasNote: Boolean? = null,
@@ -12610,11 +12612,51 @@ data class ShopWaitsResponse(
 )
 
 @Serializable
+enum class ShopId(val rawValue: String) {
+    @SerialName("amazon") Amazon("amazon"),
+    @SerialName("temu") Temu("temu"),
+    @SerialName("aliexpress") Aliexpress("aliexpress"),
+    @SerialName("shein") Shein("shein"),
+    @SerialName("ebay") Ebay("ebay"),
+    @SerialName("vinted") Vinted("vinted"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopId? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+data class FromShop(
+    val id: ShopId? = null,
+    val name: String,
+)
+
+@Serializable
+enum class OrderStage(val rawValue: String) {
+    @SerialName("ordered") Ordered("ordered"),
+    @SerialName("preparing") Preparing("preparing"),
+    @SerialName("shipped") Shipped("shipped"),
+    @SerialName("out_for_delivery") OutForDelivery("out_for_delivery"),
+    @SerialName("delivered") Delivered("delivered"),
+    @SerialName("cancelled") Cancelled("cancelled"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): OrderStage? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
 data class ParcelOrder(
     val id: UUID,
     val label: String,
     val note: String? = null,
     @SerialName("created_at") val createdAt: String,
+    @SerialName("from_shop") val fromShop: FromShop? = null,
+    @SerialName("ordered_on") val orderedOn: String? = null,
+    val stage: OrderStage? = null,
+    @SerialName("stage_at") val stageAt: String? = null,
 )
 
 @Serializable
@@ -12626,6 +12668,9 @@ data class ParcelOrdersResponse(
 data class CreateParcelOrderRequest(
     val label: String,
     val note: String? = null,
+    val shop: String? = null,
+    @SerialName("ordered_on") val orderedOn: String? = null,
+    val stage: OrderStage? = null,
     @SerialName("from_device") val fromDevice: Boolean? = null,
 )
 
@@ -12633,6 +12678,9 @@ data class CreateParcelOrderRequest(
 data class UpdateParcelOrderRequest(
     val label: String? = null,
     val note: String? = null,
+    val shop: String? = null,
+    @SerialName("ordered_on") val orderedOn: String? = null,
+    val stage: OrderStage? = null,
 )
 
 @Serializable

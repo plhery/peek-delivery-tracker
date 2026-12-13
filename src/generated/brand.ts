@@ -2185,9 +2185,26 @@ export const CARRIER_DECALS: Record<string, CarrierDecal> = {
 };
 
 export const SHOP_PLATFORM_BRANDS: Record<string, ShopPlatformBrand> = {
+  "aliexpress": {
+    "color": "#e62e04",
+    "decal": "aliexpress"
+  },
+  "amazon": {
+    "color": "#ff9900",
+    "decal": "amazon",
+    "palette": {
+      "truck": "#232f3e",
+      "edge": "#131a22",
+      "accent": "#ff9900"
+    }
+  },
   "parcellab": {
     "color": "#000c41",
     "decal": "parcellab"
+  },
+  "temu": {
+    "color": "#fb7701",
+    "decal": "default"
   }
 };
 

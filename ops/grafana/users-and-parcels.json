@@ -7457,13 +7457,71 @@
       }
     },
     {
+      "type": "table",
+      "id": 113,
+      "title": "Shops on orders and parcels: shown and opened, per week and shop",
+      "description": "An order's card in its shop's colours, and the line under a parcel's name that says the shop it was bought from (\"From Temu\"), as an app's import, an assistant or an email named the shop. Per week (from Monday, UTC), platform and shop (amazon, temu and the other shops Peek knows, else other): order cards shown (each order at most once a page load or app launch), orders opened from them, parcel cards shown with the line (each parcel at most once a page load or app launch) and those parcels opened. The apps count it from their release after this panel. From Umami's shop-order-shown, shop-order-open, shop-line-shown and shop-line-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 363,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.event_name, coalesce(d.string_value, 'other') as shop\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  left join event_data d on d.website_event_id = e.event_id and d.data_key = 'reason'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('shop-order-shown', 'shop-order-open', 'shop-line-shown', 'shop-line-open')\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", shop as \"Shop\",\n  count(*) filter (where event_name = 'shop-order-shown') as \"Order cards shown\",\n  count(*) filter (where event_name = 'shop-order-open') as \"Orders opened\",\n  count(*) filter (where event_name = 'shop-line-shown') as \"Parcels shown with their shop\",\n  count(*) filter (where event_name = 'shop-line-open') as \"Those parcels opened\"\nfrom events\ngroup by week, platform, shop\norder by week desc, platform, shop"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 103,
       "title": "Carrier contact after an answer",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 363,
+        "y": 372,
         "w": 24,
         "h": 1
       },
@@ -7480,7 +7538,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 364,
+        "y": 373,
         "w": 24,
         "h": 9
       },
@@ -7550,7 +7608,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 373,
+        "y": 382,
         "w": 24,
         "h": 1
       },
@@ -7567,7 +7625,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 374,
+        "y": 383,
         "w": 24,
         "h": 9
       },

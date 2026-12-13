@@ -49,7 +49,9 @@ Key server modules:
   keys and keys the daily lookup counters. The routes under `/api/public` are the only ones
   without sign-in that write.
 - `parcelOrders.ts` keeps an account's orders without a tracking number yet
-  (`public.parcel_orders`, read by the server alone): a name and a note. An order is not a parcel,
+  (`public.parcel_orders`, read by the server alone): a name and a note, and the shop, the day it was ordered and
+  its stage (ordered, preparing, shipped, out for delivery, delivered, cancelled) when an app's import or an assistant
+  gives them. An order is not a parcel,
   so nothing that reads parcels sees it: it is never checked, counted, announced, shared or
   exported with them, the apps read it from `/api/orders` alone, and an assistant's
   `list_parcels` lists it apart, as `orders`. It counts against the
@@ -60,6 +62,12 @@ Key server modules:
   numbers go through the step email uses (`addParcelsFromText` with `order`), which fills an
   order only from a text that names one number the account doesn't follow yet.
   `parcel_order_total` counts orders kept and numbered by where they came from.
+- A parcel or an order names the shop it was bought from (`shop_name`, served as `from_shop`; `src/lib/shops.ts`):
+  any name, a known shop's (Amazon, Temu, AliExpress, Shein, eBay, Vinted) in its own spelling and with its id.
+  Import from shops names it, an assistant gives it to `add_parcels`, `keep_order` and `update_order`, an email from a
+  known shop's site, or a carrier's that names one, marks the parcels it adds, and a numbered order passes it on. A
+  shop in `src/brand/platforms.json` draws its orders in its colours and truck (Amazon as Amazon Logistics), another
+  neutral, and a parcel's card says "From {shop}" under its name unless the name says it.
 - `background.ts` runs the scheduler. `public.sync_jobs` is the durable, deduplicated
   queue, and workers claim jobs with leases, so deploys, crashes and replicas never lose
   or double-run work. This is the only code path with cross-account access. An idle
@@ -840,7 +848,7 @@ Key server modules:
     and grants only what the owner allows: `parcels:read` (`list_parcels`, `get_parcel`,
     `check_parcel`, `report_tracking_difference`, `find_carriers`), `parcels:write` (`add_parcels`,
     `keep_order`, `add_order_number`, `amazon_import_steps`) and `parcels:edit`
-    (`rename_parcel`, `set_parcel_note`, `remove_email_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
+    (`rename_parcel`, `set_parcel_note`, `update_order`, `remove_email_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
     `set_parcel_notifications`, `share_parcel`, `stop_sharing_parcel`, `archive_parcel`,
     `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit, share or
     archive asks the owner for a new consent. It sends the browser nowhere before

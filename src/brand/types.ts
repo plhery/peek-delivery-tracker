@@ -891,6 +891,8 @@ export type CarrierDecal = 'default' | 'dhl' | 'ups' | 'fedex' | 'dpd' | 'amazon
 export interface ShopPlatformBrand {
   color: string;
   decal: CarrierDecal;
+  /** The palette's properties set by hand, as a carrier's identity sets them. */
+  palette?: Partial<CarrierPalette>;
 }
 
 /** How one property is mixed out of the carrier's catalog color. */

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CARRIER_DEFINITIONS } from 'universal-parcel-scraper';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const brandRoot = path.join(appRoot, 'src', 'brand');
@@ -57,10 +58,34 @@ export function readBrandData() {
     }
   }
 
-  // A shop platform holds an order before a carrier does, and is drawn as one: its own colour and livery.
-  const platforms = readJson(path.join(brandRoot, 'platforms.json'));
-  for (const [id, platform] of Object.entries(platforms)) {
+  // A shop, or a shop's tracking platform, holds an order before a carrier does, and is drawn as one: its own colour
+  // and livery, and the palette's properties it sets by hand, as a carrier's identity does. A shop that carries its
+  // own parcels names its carrier and wears that carrier's identity (Amazon, Amazon Logistics').
+  const platforms = {};
+  for (const [id, declared] of Object.entries(readJson(path.join(brandRoot, 'platforms.json')))) {
+    if (declared.carrier !== undefined && Object.keys(declared).length > 1) {
+      throw new Error(`src/brand/platforms.json (${id}) names a carrier, whose identity it wears whole: it sets nothing else`);
+    }
+    if (declared.carrier === undefined && Object.hasOwn(CARRIER_DEFINITIONS, id)) {
+      throw new Error(`src/brand/platforms.json (${id}) is a carrier's id: it names that carrier rather than an identity of its own`);
+    }
+    const carrier = declared.carrier === undefined ? null : CARRIER_DEFINITIONS[declared.carrier];
+    if (declared.carrier !== undefined && !carrier) {
+      throw new Error(`src/brand/platforms.json (${id}) names the carrier ${declared.carrier}, which the catalog does not hold`);
+    }
+    const platform = carrier
+      ? {
+        color: carrier.color,
+        decal: decals[declared.carrier] ?? 'default',
+        ...(palettes[declared.carrier] ? { palette: palettes[declared.carrier] } : {}),
+      }
+      : declared;
+    platforms[id] = platform;
     if (!/^#[\da-f]{6}$/.test(platform.color)) throw new Error(`src/brand/platforms.json (${id}) needs a #rrggbb color`);
+    for (const [property, value] of Object.entries(platform.palette ?? {})) {
+      if (!properties.has(property)) throw new Error(`src/brand/platforms.json (${id}) sets an unknown palette property ${property}`);
+      if (!/^#[\da-f]{6}$/.test(value)) throw new Error(`src/brand/platforms.json (${id}) needs a #rrggbb ${property}`);
+    }
     if (!Object.hasOwn(truck.decals, platform.decal)) {
       throw new Error(`src/brand/platforms.json (${id}) names the livery ${platform.decal}, which src/brand/truck.json does not draw`);
     }

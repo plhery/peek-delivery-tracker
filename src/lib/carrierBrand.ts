@@ -44,10 +44,10 @@ function brandStyle(palette: CarrierPalette): CSSProperties {
 export const NO_CARRIER_STYLE = brandStyle(carrierPalette(DEFAULT_CARRIER_COLOR));
 
 /**
- * A shop platform holds an order before a carrier does, and is drawn as one: its own colour and its own truck
- * (`src/brand/platforms.json`). A platform without an identity is drawn neutral, with the plain truck.
+ * A shop, or a shop's tracking platform, holds an order before a carrier does, and is drawn as one: its own colour and
+ * its own truck (`src/brand/platforms.json`). One without an identity is drawn neutral, with the plain truck.
  */
 export function shopPlatformBrand(platform: string): { decal: CarrierDecal; style: CSSProperties } {
   const brand = SHOP_PLATFORM_BRANDS[platform];
-  return brand ? { decal: brand.decal, style: brandStyle(carrierPalette(brand.color)) } : { decal: 'default', style: NO_CARRIER_STYLE };
+  return brand ? { decal: brand.decal, style: brandStyle(carrierPalette(brand.color, brand.palette)) } : { decal: 'default', style: NO_CARRIER_STYLE };
 }

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createHash } from 'node:crypto';
 import { requiresAmazonAccount } from '../../lib/amazon';
+import { fromShop } from '../../lib/shops';
 import { isRecord, type JsonObject } from '../types';
 
 /**
@@ -30,12 +31,24 @@ function updateUuid(id: string): string {
 const SHOP_COLUMNS = ['shop_site', 'shop_read_at', 'shop_paused', 'shop_updates'] as const;
 
 /**
+ * A stored package row as it is served with its shop: `from_shop` names the shop it was bought from (lib/shops.ts),
+ * and the rest is its shop's reading (`withShopSite`).
+ */
+export function withShopReading(row: JsonObject): JsonObject {
+  if (!('shop_name' in row)) return withShopSite(row);
+  const { shop_name: name, ...rest } = row;
+  const shop = fromShop(name);
+  const served = withShopSite(rest);
+  return shop ? { ...served, from_shop: shop } : served;
+}
+
+/**
  * A stored package row as it is served once its shop's reading is merged: `shop` says the site it came from, when the
  * phone last read it and whether reading is paused; a parcel the server follows from a link shows the phone's updates
  * among its rows, in place of a row of the server's in the same stage seen within 12 hours without a time of its own.
  * Rows without a shop's site are served as they are, without the columns.
  */
-export function withShopReading(row: JsonObject): JsonObject {
+function withShopSite(row: JsonObject): JsonObject {
   if (!SHOP_COLUMNS.some((column) => column in row)) return row;
   const { shop_site: site, shop_read_at: readAt, shop_paused: paused, shop_updates: stored, ...rest } = row;
   if (typeof site !== 'string' || !site) return rest;

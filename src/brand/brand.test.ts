@@ -1053,11 +1053,20 @@ describe('carrier brand', () => {
 
   it('draws a shop platform as a carrier: a colour of its own and a livery the truck has', () => {
     expect(SHOP_PLATFORM_BRANDS).toHaveProperty('parcellab');
-    for (const [id, platform] of Object.entries(SHOP_PLATFORM_BRANDS)) {
-      expect(CARRIER_DEFINITIONS).not.toHaveProperty(id);
+    for (const platform of Object.values(SHOP_PLATFORM_BRANDS)) {
       expect(HEX.test(platform.color)).toBe(true);
       expect(CARRIER_LIVERIES).toHaveProperty(platform.decal);
     }
+  });
+
+  it('draws a shop that is also a carrier as that carrier, and Amazon as Amazon Logistics', () => {
+    const drawnAs = (platform: string, carrier: string) => expect(SHOP_PLATFORM_BRANDS[platform]).toEqual({
+      color: CARRIER_DEFINITIONS[carrier].color,
+      decal: carrierDecal(carrier),
+      ...(CARRIER_PALETTES[carrier] ? { palette: CARRIER_PALETTES[carrier] } : {}),
+    });
+    for (const id of Object.keys(SHOP_PLATFORM_BRANDS).filter((id) => id in CARRIER_DEFINITIONS)) drawnAs(id, id);
+    drawnAs('amazon', 'amazon-logistics');
   });
 
   it('keeps carriers without a verified brand color neutral', () => {

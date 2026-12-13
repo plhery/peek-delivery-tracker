@@ -1,21 +1,24 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
-import type { ApiParcelOrder } from '../../generated/apiContract';
+import type { ApiParcelOrder, ApiStage } from '../../generated/apiContract';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
-import { NO_CARRIER_STYLE } from '../../lib/carrierBrand';
 import type { CardOrigin } from '../../lib/cardTransition';
 import { localizedCalendarDate } from '../../lib/format';
 import { userErrorMessage } from '../../lib/userMessages';
 import { ParcelAlreadyExistsError } from '../../types';
 import { CardPage } from '../CardPage';
-import { AwaitedMark } from '../CarrierMark';
 import { Icon } from '../Icon';
 import { ParcelNote, type NoteFile, type NoteStore } from '../note/ParcelNote';
 import { ProgressTrack } from '../ProgressTrack';
-import { findOrderCard } from './OrderCards';
+import { findOrderCard, OrderMark, orderedDay, orderStatus, orderStyle } from './OrderCards';
 
 /** An order's note is words alone. */
 const NO_FILES: readonly NoteFile[] = [];
+
+/** How far the progress track goes for an order's stage: a parcel's stage once it has left. */
+const TRACKED: Partial<Record<NonNullable<ApiParcelOrder['stage']>, ApiStage>> = {
+  shipped: 'in_transit', out_for_delivery: 'out_for_delivery', delivered: 'delivered',
+};
 
 /**
  * An order's page, opened out of its card: a parcel's page whose tracking number is still a field. The name is pressed
@@ -44,6 +47,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   onOpenParcel?: (parcelId: string) => void;
 }) {
   const { t, languageTag } = useI18n();
+  const ordered = orderedDay(order, languageTag);
   const field = useRef<HTMLInputElement>(null);
   const menuButton = useRef<HTMLElement>(null);
   const fieldId = useId();
@@ -134,7 +138,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   return <CardPage
     name={order.label}
     title={t('order.details')}
-    style={NO_CARRIER_STYLE}
+    style={orderStyle(order)}
     origin={origin}
     findCard={() => findOrderCard(order.id)}
     menuLabel={t('order.actions')}
@@ -149,7 +153,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
     </>}
   >
     <section className="detail__hero">
-      <div className="detail__hero-meta"><span className="detail__carrier"><AwaitedMark name={t('order.mark')} /></span></div>
+      <div className="detail__hero-meta"><span className="detail__carrier"><OrderMark order={order} /></span></div>
       {editingTitle ? (
         <form className="detail__title-form" onSubmit={(event) => void saveTitle(event)}>
           <input className="detail__title-input" type="text" aria-label={t('design.parcelTitle')} value={title} maxLength={80} autoFocus
@@ -165,8 +169,8 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
           <h1 className="detail__title"><button type="button" className="detail__title-button" title={t('order.rename')} onClick={beginTitleEdit}>{order.label}</button></h1>
         </div>
       )}
-      <p className="detail__state">{t('order.status')}</p>
-      <div className="detail__progress"><ProgressTrack stage={null} /></div>
+      <p className="detail__state">{orderStatus(order, t)}</p>
+      <div className="detail__progress"><ProgressTrack stage={(order.stage && TRACKED[order.stage]) ?? null} /></div>
     </section>
 
     <section className="detail__information order-number">
@@ -192,6 +196,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
       editing={editingNote} onEditing={setEditingNote} fallbackFocus={menuButton} onBusy={setNoteBusy} />
 
     <div className="detail__sync"><div className="detail__freshness"><div className="detail__freshness-times">
+      {ordered && <span>{t('order.orderedOn', { date: ordered })}</span>}
       <span>{t('order.added', { date: localizedCalendarDate(new Date(order.created_at), languageTag) })}</span>
     </div></div></div>
   </CardPage>;

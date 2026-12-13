@@ -166596,6 +166596,10 @@
                 "description": "Null while the phone reads the site."
               }
             }
+          },
+          "from_shop": {
+            "description": "Only when the parcel names the shop it comes from: an order's, an import's, an assistant's or an email's.",
+            "$ref": "#/components/schemas/FromShop"
           }
         }
       },
@@ -170035,6 +170039,10 @@
               "null"
             ]
           },
+          "shop": {
+            "type": "string",
+            "description": "Only when known: the shop it comes from, such as Amazon."
+          },
           "archived": {
             "type": "boolean"
           },
@@ -170411,10 +170419,62 @@
           }
         }
       },
+      "ShopId": {
+        "type": "string",
+        "enum": [
+          "amazon",
+          "temu",
+          "aliexpress",
+          "shein",
+          "ebay",
+          "vinted"
+        ],
+        "description": "A shop Peek knows by its colours and name (src/lib/shops.ts)."
+      },
+      "FromShop": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "description": "The shop a parcel or an order comes from, as an app's Import from shops, an assistant or an email names it.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShopId"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The shop, when Peek knows it, for its colours; null for any other."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The shop's name as shown, such as Amazon; a known shop's in its own spelling."
+          }
+        }
+      },
+      "OrderStage": {
+        "type": "string",
+        "enum": [
+          "ordered",
+          "preparing",
+          "shipped",
+          "out_for_delivery",
+          "delivered",
+          "cancelled"
+        ],
+        "description": "How far an order without a tracking number has gone, as the shop shows it."
+      },
       "ParcelOrder": {
         "type": "object",
         "additionalProperties": false,
-        "description": "An order the reader keeps before it has a tracking number, such as \"Shoes from Zalando\": a title and a note, nothing Peek checks.",
+        "description": "An order the reader keeps before it has a tracking number, such as \"Shoes from Zalando\": a title and a note, and the shop, the day it was ordered and its stage when they are known; nothing Peek checks.",
         "required": [
           "id",
           "label",
@@ -170441,6 +170501,24 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "from_shop": {
+            "description": "Only when the order names its shop.",
+            "$ref": "#/components/schemas/FromShop"
+          },
+          "ordered_on": {
+            "type": "string",
+            "format": "date",
+            "description": "Only when known: the day it was ordered (YYYY-MM-DD)."
+          },
+          "stage": {
+            "description": "Only when the shop's stage is known.",
+            "$ref": "#/components/schemas/OrderStage"
+          },
+          "stage_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "With stage: when it was last set."
           }
         }
       },
@@ -170476,6 +170554,20 @@
             "type": "string",
             "maxLength": 1000
           },
+          "shop": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The shop it comes from, such as Amazon or Temu: a known shop's name, id or site is stored in its own spelling."
+          },
+          "ordered_on": {
+            "type": "string",
+            "format": "date",
+            "description": "The day it was ordered (YYYY-MM-DD)."
+          },
+          "stage": {
+            "$ref": "#/components/schemas/OrderStage"
+          },
           "from_device": {
             "type": "boolean",
             "description": "An order a guest kept on its device, brought into the account on signing in, as the web and the apps send it: counted as moved, not kept. A Peek token's is ignored."
@@ -170497,6 +170589,33 @@
               "null"
             ],
             "maxLength": 1000
+          },
+          "shop": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "description": "The shop it comes from; null forgets it."
+          },
+          "ordered_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The day it was ordered (YYYY-MM-DD); null forgets it."
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderStage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How far it has gone; null forgets it."
           }
         }
       },

@@ -1,5 +1,6 @@
 import 'server-only';
 import { unrecognizedTrackingNumber } from '../lib/carriers';
+import { shopName } from '../lib/shops';
 import { noteAddedBy } from './addedBy';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
 import { carrierNamedBy } from './carrierNamedBy';
@@ -78,8 +79,9 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
   if (orderId) recordParcelOrder('numbered', sessionSource(context.request));
   // A shop's parcel is filed under its site before anything else, as its readings must name it.
   if (shopSite) {
-    await service.markShopParcel(userId, packageId, shopSite);
-    recordShopImportAdded(siteShop(shopSite)?.shop ?? 'unknown', shopSite,
+    const shop = siteShop(shopSite)?.shop;
+    await service.markShopParcel(userId, packageId, shopSite, shopName(shop));
+    recordShopImportAdded(shop ?? 'unknown', shopSite,
       shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }), appPlatform(context.request) ?? 'web');
   }
   // An app says when its camera read the number, or that it imported it from a shop; anything else was typed or

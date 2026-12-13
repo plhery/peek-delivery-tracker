@@ -1,3 +1,6 @@
 {
-  "parcellab": { "color": "#000c41", "decal": "parcellab" }
+  "aliexpress": { "carrier": "aliexpress" },
+  "amazon": { "carrier": "amazon-logistics" },
+  "parcellab": { "color": "#000c41", "decal": "parcellab" },
+  "temu": { "color": "#fb7701", "decal": "default" }
 }

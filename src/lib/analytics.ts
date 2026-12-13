@@ -3,6 +3,7 @@ import { type CodeReloadCause, takeCodeReload } from './codeReloads';
 import { countBrowser, forgetCountingId } from './counting';
 import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
 import type { PushKind } from './pushKinds';
+import type { ShopId } from './shops';
 import { webStore } from './webStore';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
@@ -28,7 +29,9 @@ type WidgetFamily = '100' | '102' | '103' | '104' | '105' | '106' | '110' | '120
 export type VerificationReason = 'setup' | 'script' | `widget-${WidgetFamily}${string}` | 'widget' | 'timeout' | 'refused' | 'unanswered' | 'proof' | 'other';
 /** Why a photo or PDF did not join a parcel's note, sent with `parcel-file-add` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type FileReason = 'too-big' | 'type' | 'parcel-full' | 'account-full' | 'device-full' | 'unreadable' | 'offline' | 'failed';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause;
+/** The shop of an order's card or a parcel's line (shopShown.ts): one Peek knows, or another. */
+export type ShopReason = ShopId | 'other';
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

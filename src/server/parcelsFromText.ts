@@ -381,6 +381,12 @@ export interface AddingOptions {
    * unaffected, and a number the account follows again is followed as any other.
    */
   skipDeleted?: boolean;
+  /**
+   * The shop the parcels were bought from, as stored (lib/shops.ts `shopName`), as an assistant or an email names it:
+   * each parcel the text adds, and each it names that the account follows without a shop yet, is marked with it. A
+   * failure leaves them added without it, and is reported.
+   */
+  shop?: string | null;
 }
 
 /** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
@@ -456,6 +462,7 @@ export async function addNumbersToAccount(
   label: string,
   {
     addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy, order, verify, skipDeleted = false,
+    shop,
   }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
   const filling = order && numbers.length === 1 ? order : undefined;
@@ -609,7 +616,19 @@ export async function addNumbersToAccount(
   }
   if (pair && twin) await keepTwins(service, userId, twin, pair.earlier.normalized, pair.later.normalized);
   for (const { number, packageId, held } of paired) await keepTwins(service, userId, packageId, held, number);
+  if (shop) await markShop(service, userId, additions, shop);
   return additions;
+}
+
+/** Marks the parcels a text added or named with the shop they were bought from (`AddingOptions.shop`). */
+async function markShop(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[], shop: string): Promise<void> {
+  const ids = [...new Set(additions.flatMap((addition) => ((addition.outcome === 'added' || addition.outcome === 'known') && addition.packageId
+    ? [addition.packageId] : [])))];
+  try {
+    await service.markParcelShop(userId, ids, shop);
+  } catch (error) {
+    captureOperationalError(error, { component: 'packages', operation: 'mark_shop' });
+  }
 }
 
 /** What became of an email's mailing-tool redirects: followed, in an order confirmation or another email. */

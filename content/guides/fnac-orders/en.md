@@ -1,23 +1,21 @@
 ---
 title: Fnac order tracking: delivery, Click & Collect and help
-description: Track a Fnac order, check if Fnac sells in your country, use 1-hour Click & Collect in-store pickup, find marketplace tracking numbers, and claim late parcels.
+description: Track a Fnac order, check if Fnac sells in your country, collect in store with Click & Collect, find marketplace tracking numbers, and claim late parcels.
 slug: fnac-order-tracking
 picture: A pickup point with a parcel sign, Pip on the pavement, and the box, books and game it held.
 published: 2026-10-17
 updated: 2026-12-13
 ---
 
-Fnac sells online in France, Belgium, Switzerland, Spain and Portugal. In France, Fnac's app says you can follow your orders and parcels from your customer account at any time, and pick up Click & Collect items in store an hour later with a pickup code right on the app's home page. Fnac Darty sends standard parcels to your home or a pickup point with carriers such as Colissimo, Chronopost or FedEx, or to a Fnac store for Click & Collect, and its Darty network delivers and installs bulky items such as large appliances and big TVs. Items from Fnac marketplace sellers come with the seller's carrier, under their own tracking number when the shipping is tracked.
+Fnac sells online in France, Belgium, Switzerland, Spain and Portugal. In France, Fnac's app says you can follow your orders and parcels from your customer account at any time, and collect an item bought in the app at the nearest Fnac store an hour later, showing the pickup code on the app's home page. Fnac Darty sends standard parcels to your home or a pickup point with carriers such as Colissimo, Chronopost or FedEx, or to a Fnac store for Click & Collect, and its Darty network delivers and installs bulky items such as large appliances and big TVs. Items from Fnac marketplace sellers come with the seller's carrier, under their own tracking number when the shipping is tracked.
 
 ## Where does Fnac sell online?
 
-Fnac Darty lists these Fnac sites: fnac.com (France), fr.fnac.be and nl.fnac.be (Belgium, with a page for Luxembourg), fnac.ch (Switzerland), fnac.es (Spain) and fnac.pt (Portugal). Outside Europe, Fnac Darty also has franchised stores in Tunisia, Qatar, Côte d'Ivoire, Cameroon, Congo, Senegal and Saudi Arabia.
+Fnac Darty lists these Fnac sites: fnac.com (France), fr.fnac.be and nl.fnac.be (Belgium, with a page for Luxembourg), fnac.ch (Switzerland), fnac.es (Spain) and fnac.pt (Portugal). Outside Europe, Fnac Darty also has franchised stores in Tunisia, Qatar, Côte d'Ivoire, Cameroon, Congo, Senegal and Saudi Arabia. The rest of this guide uses France as the worked example.
 
-### Does Fnac ship to the US or the UK?
+### Is there a Fnac in the US or the UK?
 
-There is no Fnac online store for the US or the UK — nor for Germany, Austria or Poland (in Italy, the group owns Unieuro under its own name). If you are ordering from outside France or another Fnac country, check the delivery options shown on fnac.com for your address at checkout, as international availability depends on the item and whether it is sold by Fnac or a marketplace seller.
-
-The rest of this guide uses France as the worked example.
+Fnac Darty lists no Fnac site for the US or the UK, nor for Germany, Austria or Poland. In Italy, the group owns Unieuro, a chain under its own name.
 
 ## Which carrier delivers my Fnac order?
 
@@ -74,15 +72,15 @@ Once that date or those 30 days have passed, you can act: see the steps below. W
 
 Fnac's prices, the options each item offers and its Fnac+ membership are on fnac.com, on its delivery page and its Fnac+ page: check them there before you order. Here is what Fnac's app, Fnac Darty and French law say.
 
-### How does Fnac Click & Collect in-store pickup work?
-
-Items bought online can be picked up in a Fnac store via Click & Collect, either from store stock or delivered from a warehouse. Fnac's app says an item bought in the app can be collected **1 hour later** in the nearest Fnac store, or delivered within a day with express delivery. When it's ready to collect, show your pickup code, which sits directly on the Fnac app's home page.
-
 **Bulky items.** Large appliances and big TVs come with Fnac Darty's own delivery network: from about 64 delivery hubs in France, the group's teams and subcontractors deliver and install them at your home, and take your old appliance away.
 
 **The option you chose.** Under French law, the seller must deliver the way your order says, to your home or to a pickup point, for example. More on pickup points: [parcel lockers and pickup points](guide:parcel-lockers).
 
-**Damaged parcel.** You can refuse a damaged delivery and ask the seller, by registered letter, for an item in perfect condition. If you accept it, you can still write your remarks on the delivery slip or the invoice; then contact the seller's customer service quickly. For a marketplace order, Fnac tells sellers that even if you didn't write remarks on the delivery slip, they must handle your claim and inspect it at no cost to you if you report the problem within 72 hours of delivery.
+**Damaged parcel.** You can refuse a damaged delivery and ask the seller, by registered letter, for an item in perfect condition. If you accept it, you can still write your remarks on the delivery slip or the invoice; then contact the seller's customer service quickly. For a marketplace order, Fnac tells sellers that even if you didn't write remarks on the delivery slip, they must take up your claim if you report the problem within 72 hours of delivery, and at least assess the item, from the delivery slip and photos of the item and its packaging, at no cost to you.
+
+### How does Fnac Click & Collect in-store pickup work?
+
+Items bought online can be picked up in a Fnac store via Click & Collect, either from store stock or delivered from a warehouse. Fnac's app says an item bought in the app can be collected **1 hour later** in the nearest Fnac store, or delivered within a day with express delivery. When it's ready to collect, show your pickup code, which sits directly on the Fnac app's home page.
 
 ## Fnac parcel not arrived or marked delivered: what to do
 
@@ -108,7 +106,7 @@ The return postage is yours unless the seller pays it or didn't tell you that yo
 
 ## Can I track a Fnac parcel in Peek?
 
-Yes, with the carrier's tracking number. Copy it from your Fnac account and paste it into [Peek](/). Peek recognises valid Colissimo numbers of a digit, a letter and 11 digits by their shape alone, as well as valid Chronopost numbers starting `XR`, `XT`, `XU`, `XW`, `XY` or `PZ`, DPD France numbers of `250` and 12 digits, and UPS numbers starting `1Z`. For a shape several carriers share, such as 12 digits at FedEx and others, Peek asks the likely carriers and shows the one that knows the number. If several know it, it asks you to choose; if it shows the wrong one, press "Change" and pick the carrier Fnac or the seller names. Colis Privé only answers when given the delivery postcode with its 12-character number (5 digits in France, 4 in Belgium, or `L` and 4 digits in Luxembourg), which Peek can't guess: pick Colis Privé as the carrier to bring up the postcode field, or type the 12-character number followed by the postcode, such as `AB1234567890 75001` (made up).
+Yes, with the carrier's tracking number. Copy it from your Fnac account and paste it into [Peek](/). Peek recognises valid Colissimo numbers of a digit, a letter and 11 digits by their shape alone, as well as valid Chronopost numbers starting `XR`, `XT`, `XU`, `XW`, `XY` or `PZ`, DPD France numbers of `250` and 12 digits, and valid UPS numbers starting `1Z`. For a shape several carriers share, such as 12 digits at FedEx and others, Peek asks the likely carriers and shows the one that knows the number. If several know it, it asks you to choose; if it shows the wrong one, press "Change" and pick the carrier Fnac or the seller names. Colis Privé only answers when given its 12-character number with the delivery postcode (5 digits in France, 4 in Belgium, or `L` and 4 digits in Luxembourg), which Peek can't guess: pick Colis Privé as the carrier to bring up the postcode field, or type the 12-character number followed by the postcode, such as `AB1234567890 75001` (made up), with `B` before a Belgian postcode.
 
 Peek doesn't track Darty deliveries: follow those in your Fnac account. If a seller's parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and switches once the new carrier's own tracking moves; the card then shows that carrier and its number.
 

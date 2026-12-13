@@ -27,7 +27,7 @@ In **Purchases and reviews** (app: **You** → **Purchases**), each order shows 
 
 ### Why is my Etsy order stuck in Pre-transit?
 
-`Pre-transit` means the seller has entered a tracking number or bought a label, but the carrier has not scanned the parcel yet. That can last a few days if the seller printed the label ahead of hand-off (Etsy lets sellers set a ship date up to 3 days in the future) or dropped off a US First-Class letter or flat that is too rigid for USPS sorting machines, which Etsy warns may not show tracking. If the estimated delivery date is approaching or has passed with no movement, message the seller via **Help with order**.
+`Pre-transit` means the seller has entered a tracking number or bought a label, but the carrier has not scanned the parcel yet. That can last a few days if the seller printed the label ahead of hand-off (Etsy lets sellers set a ship date up to 3 days in the future). A US First-Class letter or flat sent with an Etsy label but too rigid for USPS sorting machines may never show tracking at all, Etsy warns. If the estimated delivery date is approaching or has passed with no movement, message the seller via **Help with order**.
 
 Where the number sits on Etsy and in the shipping email: [find your tracking number](guide:find-tracking-number).
 
@@ -46,11 +46,11 @@ Whichever one the seller chose. Etsy sells shipping labels only to sellers in th
 
 If the seller used a carrier Etsy supports directly, a **Track Package** button sits next to the order and in Etsy's shipping emails. Otherwise the number appears only under **View Receipt**, and you track it on the carrier's own site.
 
+Since 1 July 2026, Etsy has temporarily stopped selling USPS and Canada Post labels to Ireland and much of the rest of the EU, "due to a new EU handling fee affecting some carriers", it says; US sellers then use Global Postal Shipping or buy a label elsewhere. Since 25 August 2025, Etsy has also temporarily suspended US-bound Evri and Canada Post labels bought on Etsy, in response to US tariff changes, while UK sellers shipping to the US can purchase Royal Mail International Tracked DDP labels on Etsy. Parcels from China follow their own route: see [tracking a parcel from China](guide:tracking-from-china).
+
 ### How do I track an Etsy order as a guest?
 
-You don't need an Etsy account just to track a guest order. Once the seller marks the order shipped and adds a tracking number, Etsy emails you a shipping notification with a **Track your package** link at the top. If you need to ask the seller a question, reply directly to your emailed receipt. To open a case under Etsy Purchase Protection later, you'll need to create an Etsy account and link the guest order to it.
-
-Since 1 July 2026, Etsy has temporarily stopped selling USPS and Canada Post labels to Ireland and much of the rest of the EU, "due to a new EU handling fee affecting some carriers", it says; US sellers then use Global Postal Shipping or buy a label elsewhere. Etsy has also temporarily suspended US-bound shipping labels bought on Etsy through Evri and Canada Post in response to US tariff changes, while UK sellers shipping to the US can purchase Royal Mail International Tracked DDP labels on Etsy. Parcels from China follow their own route: see [tracking a parcel from China](guide:tracking-from-china).
+You don't need an Etsy account just to track a guest order. Once the seller marks the order shipped and adds a tracking number, Etsy emails you a shipping notification with a **Track your package** link at the top. If you need to ask the seller a question, reply directly to your emailed receipt. To send a **Help with order** request or open a case under Etsy's Purchase Protection, you'll first need to link the guest order to a new or existing Etsy account.
 
 ## What does an Etsy parcel tracking number look like?
 
@@ -88,7 +88,7 @@ Usually one of these:
 
 - **It crossed a border.** Etsy warns that "some international or cross-border shipments won't show tracking once the order leaves the departing country". It should update once the parcel reaches your country.
 - **Your post took over.** With a postal number, the sending post sends the parcel abroad and your post delivers it. The Universal Postal Union allows "only one S10 identifier" per item, so the same number usually works on your post's site too.
-- **Two labels, one journey.** With Etsy's Global Postal Shipping, a US seller posts the parcel with a USPS label to Asendia, which adds the international label and creates a Customs ID once the parcel is ready to leave the US. Etsy combines both parts into one history in Purchases and reviews, and its emails say "Tracked on Etsy".
+- **Two labels, one journey.** With Etsy's Global Postal Shipping, a US seller posts the parcel with a USPS label to Asendia, which adds the international label. Once the parcel is ready to leave the US, Etsy gives it a Customs ID, a number that also tracks it on the international carrier's site. Etsy combines both parts into one history in Purchases and reviews, and its emails say "Tracked on Etsy".
 - **The seller added or fixed the number late.** Sellers can edit a number for 3 days after completing the order; after that, they message you the right one. They can also add a package later, which shows next to the first number.
 - **Several orders, one box.** A seller who packs several of your orders together gives them all the same number.
 
@@ -144,7 +144,7 @@ Etsy suggests these checks first: ask the people you live or work with, wait a d
 
 ## How do I track an Etsy package outside Etsy?
 
-Yes, with the carrier's number. Paste it into [Peek](/): it recognises international postal numbers (`US`, `GB`, `CA`, `IE`, `AU`), USPS 22-digit numbers and UPS `1Z` numbers straight away. For shapes shared across carriers or matched with lower confidence — such as 16-digit Canada Post or Evri numbers, Evri `H`/`T` codes, FedEx 12- or 15-digit numbers and 10-character Chit Chats codes — Peek checks the likely carriers and asks if more than one matches, or you can press "Change" and pick the carrier the seller used. For a postal item sent abroad, when the sending post reports the destination country but names no partner, Peek can propose one lookup at your country's post (USPS, Royal Mail, Canada Post, An Post or Australia Post) with the same number. It keeps the sending post's history, and follows your post once its tracking shows fresh progress. Etsy's own steps stay on Etsy: Peek can't see a `Not Shipped` order or open a case for you.
+With the carrier's number. Paste it into [Peek](/): it recognises international postal numbers (`US`, `GB`, `CA`, `IE`, `AU`), USPS 22-digit numbers and UPS `1Z` numbers straight away. For shapes shared across carriers or matched with lower confidence — such as 16-digit Canada Post or Evri numbers, Evri `H`/`T` codes, FedEx 12- or 15-digit numbers and 10-character Chit Chats codes — Peek checks the likely carriers and asks if more than one matches, or you can press "Change" and pick the carrier the seller used. For a postal item sent abroad, when the sending post reports the destination country but names no partner, Peek can propose one lookup at your country's post (USPS, Royal Mail, Canada Post, An Post or Australia Post) with the same number. It keeps the sending post's history, and follows your post once its tracking shows fresh progress. Etsy's own steps stay on Etsy: Peek can't see a `Not Shipped` order or open a case for you.
 
 :::sources
 - [Etsy: What's the Status of My Order?](https://help.etsy.com/hc/en-us/articles/115015521948-What-s-the-Status-of-My-Order) – statuses, Track Package on the order and in emails, View Receipt, guest checkout, quiet abroad, no tracking, delivered checks

@@ -7,7 +7,7 @@ published: 2026-10-17
 updated: 2026-12-13
 ---
 
-To get a parcel delivered to a collection locker, choose a locker at checkout (such as an Amazon Locker, an InPost or Evri locker, or your free Australia Post Parcel Locker address from MyPost), or divert a parcel in transit with USPS or Evri. Once tracking shows the parcel is inside, the carrier sends a one-time PIN, QR code or barcode (or puts a key in your mailbox at Canada Post); scan or enter it at the locker screen to open the door. Most lockers hold parcels for 2 to 5 days — 3 days at Amazon, InPost UK and Evri. After that, a post office counter takes over at USPS, Canada Post and Australia Post, while Amazon and InPost send the parcel back.
+To get a parcel delivered to a collection locker, choose a locker at checkout (such as an Amazon Locker, an InPost or Evri locker, or your free Australia Post Parcel Locker address from MyPost), or move a parcel there later: Evri lets some parcels be diverted to a locker while they're out for delivery, and USPS offers a Smart Locker when you book a redelivery. Once tracking shows the parcel is inside, the carrier sends a one-time PIN, QR code or barcode to scan or enter at the locker screen (Canada Post puts a key in your mailbox instead). Most lockers hold parcels for 2 to 5 days — 3 days at Amazon, InPost UK and Evri. After that, a post office counter takes over at USPS, Canada Post and Australia Post, while Amazon and InPost send the parcel back.
 
 ## How does parcel locker collection work?
 
@@ -26,10 +26,10 @@ A parcel can also land in a locker you didn't pick. [InPost](carrier:inpost) and
 
 Wait for the ready-for-collection message, then use the method your network sends:
 
-- **Scan the QR code or barcode** at the locker terminal (Amazon, USPS Smart Locker, InPost UK, Evri and DPD UK). If a USPS Smart Locker won't scan your QR code, USPS advises brightening and cleaning your phone screen or typing the 6-digit access code printed below it.
-- **Type your PIN or barcode number** on the locker screen (at InPost UK, enter your mobile number without the first 0 and the collection code; at Evri, scan or enter the barcode number).
+- **Scan the QR code or barcode** at the locker terminal (Amazon, USPS Smart Locker, InPost UK, Evri and DPD UK). If a USPS Smart Locker won't scan your QR code, USPS advises brightening and cleaning your phone screen or typing the 6-digit access code shown below it in the email.
+- **Type your PIN or barcode number** on the locker screen (at InPost UK, enter your mobile number without the first 0 and the collection code; at Evri, enter the barcode number).
 - **Use the app** (the Amazon Shopping app on lockers that require it, or Remote Opening in the InPost UK app without touching the locker screen).
-- **Use the mailbox key** at Canada Post apartment lockers, then relock the door and drop the key in the return slot.
+- **Use the mailbox key** at Canada Post apartment lockers, then relock the door and return the key through its slot (the mail slot on some lockers).
 
 ## Which collection locker networks are there in the US, UK, Canada and Australia?
 
@@ -59,7 +59,7 @@ No code yet? Work through these:
 1. **Check the tracking.** If the parcel isn't in the locker yet, no code exists.
 2. **Check your spam and the details you gave the shop.** InPost texts the phone number the shop passed on, so a typo there means no text; USPS sends Smart Locker codes by email only, so check deleted and junk folders.
 3. **Use the app or your account.** InPost's app has Remote Opening, which opens the door with no PIN or QR code.
-4. **Contact the carrier** with your tracking number. InPost points you to its Customer Care; for a USPS Smart Locker, visit the Post Office during retail hours or call 1-800-ASK-USPS to have the email resent.
+4. **Contact the carrier** with your tracking number. InPost points you to its Customer Care; for a USPS Smart Locker, call 1-800-ASK-USPS to have the email resent, or ask at the Post Office during retail hours and staff will help you get the parcel out.
 
 Codes come from the carrier or the shop, and they're free. A text asking for a small fee to release your parcel is almost always a scam: see [delivery scam texts](guide:delivery-scam-texts).
 
@@ -100,7 +100,7 @@ Collecting without the app:
 
 - **Amazon:** write down the 6-digit code from the confirmation email. Some lockers need the barcode scanned or the app, so Amazon suggests taking your phone anyway.
 - **InPost UK:** the code also comes by email and text. Type your phone number, without the first 0, and the code on the screen.
-- **USPS and Australia Post:** the code comes by email or text, so you don't need the app.
+- **USPS and Australia Post:** the code comes by email (also by text at Australia Post), so you don't need the app.
 - **Canada Post:** no app and no code, just the key left in your mailbox.
 
 ## What does the tracking say at each step?
@@ -132,7 +132,7 @@ A return is a parcel like any other, with its own tracking number: [tracking a r
 
 Yes, with the carrier's tracking number, like any parcel. Paste it into [Peek](/): once the parcel is in the locker, Peek shows the stage "Ready for pickup".
 
-When the carrier names the pickup point, the parcel's page shows it under "Pickup point", with "Directions", "Show on map" and "Copy address", then "Picked up at" once you've collected it. Most carriers name the point only while the parcel waits there.
+When the carrier names the pickup point, the parcel's page shows it under "Pickup point", with "Directions" and "Copy address" ("Show on map" when the carrier gives only its name), then "Picked up at" once you've collected it. Most carriers name the point only while the parcel waits there.
 
 Notifications tell you when a parcel is ready for pickup. There's also an optional email, off until you switch it on: one when a parcel is ready for pickup and one when it's delivered.
 

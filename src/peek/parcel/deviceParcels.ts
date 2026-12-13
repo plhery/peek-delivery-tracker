@@ -88,8 +88,8 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
   const outcome: BroughtAlong = { brought: 0, refused: [] };
   for (let start = 0; start < parcels.length; start += CLAIM_BATCH) {
     const batch = parcels.slice(start, start + CLAIM_BATCH);
-    const results = await claimParcelLinks(batch.map(({ id, key, name, note, archivedAt }) => ({
-      id, key, label: name, note, muted: linkNote(id).muted || undefined, archived: archivedAt ? true : undefined,
+    const results = await claimParcelLinks(batch.map(({ id, key, name, note, archivedAt, shop }) => ({
+      id, key, label: name, note, muted: linkNote(id).muted || undefined, archived: archivedAt ? true : undefined, shop,
     })), auth, auth.signal);
     for (const result of results) {
       if (result.outcome === 'quota' || result.outcome === 'unavailable') {
@@ -108,14 +108,21 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
 }
 
 /**
- * Keeps the device's orders in the account, one request each, oldest first, as the account's Add keeps one. An order
- * the account now has leaves the device; one it has no room for (`quota`) stays, to be offered again.
+ * Keeps the device's orders in the account, one request each, oldest first, as the account's Add keeps one, with the
+ * shop, the day it was ordered and the stage the device knows; the server dates the stage. An order the account now has
+ * leaves the device; one it has no room for (`quota`) stays, to be offered again.
  */
 export async function bringOrdersAlong(orders: readonly DeviceOrder[], auth: ApiAuth): Promise<BroughtAlong> {
   const outcome: BroughtAlong = { brought: 0, refused: [] };
   for (const order of orders) {
+    const kept = { note: order.note, fromDevice: true };
     try {
-      await keepOrder(order.name, auth, order.note, true);
+      // A day the server no longer takes, such as one more than two years old, leaves the order its name and note.
+      await keepOrder(order.name, auth, { ...kept, shop: order.shop, orderedOn: order.orderedOn, stage: order.stage })
+        .catch((error: unknown) => {
+          if (error instanceof OrderRequestError && error.status === 400 && (order.shop || order.orderedOn || order.stage)) return keepOrder(order.name, auth, kept);
+          throw error;
+        });
     } catch (error) {
       if (!(error instanceof OrderRequestError && error.status === 409)) throw error;
       outcome.refused.push({ id: order.id, reason: 'quota' });

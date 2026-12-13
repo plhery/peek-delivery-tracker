@@ -1,4 +1,4 @@
-import type { ApiParcelOrder, ApiParcelOrdersResponse } from '../generated/apiContract';
+import type { ApiCreateParcelOrderRequest, ApiOrderStage, ApiParcelOrder, ApiParcelOrdersResponse } from '../generated/apiContract';
 import { authenticatedFetch, type ApiAuth } from './apiClient';
 
 /**
@@ -26,14 +26,24 @@ export async function listOrders(auth: ApiAuth, signal?: AbortSignal): Promise<A
   return (await answer<ApiParcelOrdersResponse>(await authenticatedFetch('/api/orders', auth, { signal }))).orders;
 }
 
-/**
- * Keeps an order named `label`, with no number yet. `fromDevice` says a guest kept it on this device and signing in
- * brings it along: the server counts it as moved, not kept again.
- */
-export async function keepOrder(label: string, auth: ApiAuth, note?: string, fromDevice = false): Promise<ApiParcelOrder> {
-  const response = await authenticatedFetch('/api/orders', auth, {
-    method: 'POST', body: JSON.stringify({ label, ...(note ? { note } : {}), ...(fromDevice ? { from_device: true } : {}) }),
-  });
+/** What a new order may say besides its title. */
+export interface OrderToKeep {
+  note?: string;
+  /** A guest kept it on this device and signing in brings it along: the server counts it as moved, not kept again. */
+  fromDevice?: boolean;
+  shop?: string;
+  /** YYYY-MM-DD. */
+  orderedOn?: string;
+  stage?: ApiOrderStage;
+}
+
+/** Keeps an order named `label`, with no number yet. */
+export async function keepOrder(label: string, auth: ApiAuth, { note, fromDevice = false, shop, orderedOn, stage }: OrderToKeep = {}): Promise<ApiParcelOrder> {
+  const body: ApiCreateParcelOrderRequest = {
+    label, ...(note ? { note } : {}), ...(shop ? { shop } : {}), ...(orderedOn ? { ordered_on: orderedOn } : {}), ...(stage ? { stage } : {}),
+    ...(fromDevice ? { from_device: true } : {}),
+  };
+  const response = await authenticatedFetch('/api/orders', auth, { method: 'POST', body: JSON.stringify(body) });
   const order = await answer<ApiParcelOrder>(response);
   announceOrders();
   return order;

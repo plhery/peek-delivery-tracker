@@ -9,7 +9,7 @@ import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
 import { awaitedCarrier, listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
-import { shopReason, useShopShown } from '../lib/shopShown';
+import { shopReason, useShopLine } from '../lib/shopShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent, isDelivered } from '../lib/stages';
@@ -78,9 +78,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const pickupPlace = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : undefined;
   const parcelName = parcel.label || t('common.parcel');
   // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
-  const fromShop = parcel.fromShop && !parcelName.toLocaleLowerCase().includes(parcel.fromShop.name.toLocaleLowerCase()) ? parcel.fromShop : null;
-  const shopLine = fromShop && t('parcel.fromShop', { shop: fromShop.name });
-  useShopShown('shop-line-shown', parcel.id, fromShop);
+  const { shop: fromShop, line: shopLine } = useShopLine(parcel.id, parcelName, parcel.fromShop, t);
   const branding = carrierBrand(carrier);
   const hero = variant === 'hero';
   // Next up draws its route across the card; every other card carries it small, at its end.

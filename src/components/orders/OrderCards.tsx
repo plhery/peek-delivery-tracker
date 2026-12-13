@@ -24,10 +24,14 @@ const settled = (order: ApiParcelOrder) => order.stage === 'delivered' || order.
  */
 export function OrderCards({ orders, onOpen }: { orders: readonly ApiParcelOrder[]; onOpen: OpenOrder }) {
   if (!orders.length) return null;
-  const sorted = [...orders.filter((order) => !settled(order)), ...orders.filter(settled)];
   return <div className="parcel-grid parcel-orders">
-    {sorted.map((order) => <OrderCard key={order.id} order={order} onOpen={onOpen} />)}
+    {listedOrders(orders).map((order) => <OrderCard key={order.id} order={order} onOpen={onOpen} />)}
   </div>;
+}
+
+/** Orders in the order a list draws them, an account's or a guest's: those still to come first, those settled last. */
+export function listedOrders(orders: readonly ApiParcelOrder[]): ApiParcelOrder[] {
+  return [...orders.filter((order) => !settled(order)), ...orders.filter(settled)];
 }
 
 /** An order's colours: its shop's, as a parcel's card wears its carrier's, else neutral. */

@@ -73,11 +73,11 @@ export function PeekRoot({ session, serverLinkId = null }: {
     // A lookup fetches the catalog before it asks the service, so it is here to read the numbers with.
     const catalog = catalogCode.read();
     const halfTyped = catalog ? halfTypedLookups(response.parcel.trackingNumber, catalog.normalizeTrackingNumber).filter((recent) => recent.id !== id) : [];
-    // An order's number: the parcel takes the order's name and its note, and the order makes room for it.
+    // An order's number: the parcel takes the order's name, its shop and its note, and the order makes room for it.
     const ordered = order ? deviceOrderFor(order) : null;
     if (ordered) forgetDeviceOrder(ordered.id);
     // The owner key is given once: it is on the device before anything else happens.
-    rememberParcel({ id, key, view: response, ...(ordered ? { name: ordered.name } : {}) });
+    rememberParcel({ id, key, view: response, ...(ordered ? { name: ordered.name, ...(ordered.shop ? { shop: ordered.shop } : {}) } : {}) });
     if (ordered) {
       if (ordered.note && !recentFor(id)?.note) noteParcel(id, ordered.note);
       trackAction('order-number', 'success');

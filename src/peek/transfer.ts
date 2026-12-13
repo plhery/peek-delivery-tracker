@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { trackAction } from '../lib/analytics';
-import { deviceOrders, keepDeviceOrder, type DeviceOrder } from './deviceOrders';
+import { deviceOrders, keepDeviceOrder, orderDetails, type DeviceOrder, type DeviceOrderDetails } from './deviceOrders';
 import { isParcelLinkId } from './linkModel';
 import { readParcelLink, type ParcelLinkRead, type ParcelLinkReadOptions } from './links';
 import { MOVE_PATH, takeHeldMove } from './moveAddress';
@@ -21,8 +21,11 @@ export interface MovedParcel {
   archived: boolean;
 }
 
-/** An order as a move carries it: its name. Its note stays on the device it was written on, as a parcel's does. */
-export interface MovedOrder {
+/**
+ * An order as a move carries it: its name, and its shop, the day it was ordered and its stage when known. Its note
+ * stays on the device it was written on, as a parcel's does.
+ */
+export interface MovedOrder extends DeviceOrderDetails {
   name: string;
 }
 
@@ -43,10 +46,14 @@ export interface MoveOutcome {
   full: number;
 }
 
+/** A stage's time without its milliseconds, so that no dot is in it. */
+const movedTime = (at: string) => new Date(at).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
 /**
  * The address that takes the parcels and orders on this device to another one:
- * `/move#p=<id>.<key>.<a>.<name>&p=…&o=<order's name>&o=…`. A frozen copy stays: its link is gone, and only this
- * device holds what it last showed.
+ * `/move#p=<id>.<key>.<a>.<name>&p=…&o=<order's name>&od=<ordered on>.<stage>.<stage's time>.<shop>&o=…`. An order's
+ * `od` follows its `o`, and only when it knows one of them; an address without, or read by a version that reads none,
+ * still moves the names. A frozen copy stays: its link is gone, and only this device holds what it last showed.
  */
 export function moveURL(recents: readonly RecentParcel[], orders: readonly DeviceOrder[] = [], origin = window.location.origin): string {
   const parts = new URLSearchParams();
@@ -54,8 +61,19 @@ export function moveURL(recents: readonly RecentParcel[], orders: readonly Devic
     if (recent.frozen) continue;
     parts.append('p', [recent.id, recent.key ?? '', recent.archivedAt ? 'a' : '', recent.name ?? ''].join('.'));
   }
-  for (const order of orders) parts.append('o', order.name);
+  for (const order of orders) {
+    parts.append('o', order.name);
+    if (order.shop || order.orderedOn || order.stage) {
+      parts.append('od', [order.orderedOn ?? '', order.stage ?? '', order.stage && order.stageAt ? movedTime(order.stageAt) : '', order.shop ?? ''].join('.'));
+    }
+  }
   return `${new URL(MOVE_PATH, origin).href}#${parts}`;
+}
+
+/** An order's `od`: what does not read is left out. */
+function movedDetails(value: string): DeviceOrderDetails {
+  const [orderedOn, stage, stageAt, ...shop] = value.split('.');
+  return orderDetails({ orderedOn, stage, stageAt, shop: shop.join('.') });
 }
 
 /** The parcels a move's `#` carries, as many as a device holds; a part that is not one is passed over. */
@@ -72,13 +90,26 @@ export function parcelsInMove(hash: string): MovedParcel[] {
   return moved;
 }
 
-/** The orders a move's `#` carries, as many as a device holds; a name that is blank is passed over. */
+/**
+ * The orders a move's `#` carries, as many as a device holds, each with what its `od` says; a name that is blank is
+ * passed over, with its `od`.
+ */
 export function ordersInMove(hash: string): MovedOrder[] {
   const moved: MovedOrder[] = [];
-  for (const value of new URLSearchParams(hash.replace(/^#/, '')).getAll('o')) {
+  let last: MovedOrder | null = null;
+  for (const [key, value] of new URLSearchParams(hash.replace(/^#/, ''))) {
+    if (key === 'od') {
+      if (last) Object.assign(last, movedDetails(value));
+      last = null;
+      continue;
+    }
+    if (key !== 'o') continue;
+    last = null;
     if (moved.length === MAX_RECENTS) break;
     const name = cleanParcelName(value);
-    if (name) moved.push({ name });
+    if (!name) continue;
+    last = { name };
+    moved.push(last);
   }
   return moved;
 }
@@ -121,7 +152,7 @@ export async function receiveMove(
     const same = here.indexOf(order.name);
     if (same >= 0) here.splice(same, 1);
     else if (room <= 0) outcome.full += 1;
-    else if (keepDeviceOrder(order.name)) {
+    else if (keepDeviceOrder(order.name, null, orderDetails(order))) {
       room -= 1;
       outcome.added += 1;
     }

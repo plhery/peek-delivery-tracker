@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import {
-  changeDeviceOrder, deviceOrderFor, deviceOrders, forgetAllDeviceOrders, forgetDeviceOrder, keepDeviceOrder, ORDERS_STORAGE_KEY,
+  asParcelOrder, changeDeviceOrder, deviceOrderFor, deviceOrders, forgetAllDeviceOrders, forgetDeviceOrder, keepDeviceOrder, ORDERS_STORAGE_KEY,
 } from './deviceOrders';
 import { forgetAllRecents, MAX_RECENTS, recentsRoom, rememberParcel } from './recents';
 
@@ -16,8 +16,8 @@ const linkId = (index: number) => `p2Rs3tUv${ALPHABET[Math.floor(index / 32) % 3
 
 describe('device orders', () => {
   it('keeps an order by its cleaned name and note, oldest first, and nothing for a blank name', () => {
-    const shoes = keepDeviceOrder('  Running\u0000 shoes  ', '  Size 42 ', Date.parse('2026-12-05T10:00:00Z'));
-    const lamp = keepDeviceOrder('Desk lamp', null, Date.parse('2026-12-05T11:00:00Z'));
+    const shoes = keepDeviceOrder('  Running\u0000 shoes  ', '  Size 42 ', {}, Date.parse('2026-12-05T10:00:00Z'));
+    const lamp = keepDeviceOrder('Desk lamp', null, {}, Date.parse('2026-12-05T11:00:00Z'));
     expect(keepDeviceOrder('   ')).toBeNull();
     expect(deviceOrders()).toEqual([
       { id: shoes!.id, name: 'Running shoes', note: 'Size 42', createdAt: '2026-12-05T10:00:00.000Z' },
@@ -26,6 +26,42 @@ describe('device orders', () => {
     expect(shoes!.id).not.toBe(lamp!.id);
     // What is saved is read back the same by the next page.
     expect(JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)!)).toHaveLength(2);
+  });
+
+  it('keeps the shop, the day it was ordered and the stage, dating a stage given without its time', () => {
+    const now = Date.parse('2026-12-05T10:00:00Z');
+    const shoes = keepDeviceOrder('Shoes', null, { shop: ' amazon.fr ', orderedOn: '2026-12-01', stage: 'shipped' }, now)!;
+    const lamp = keepDeviceOrder('Lamp', null, { shop: 'Corner   Lamps', stage: 'preparing', stageAt: '2026-12-04T09:00:00.000Z' }, now)!;
+    expect(deviceOrderFor(shoes.id)).toEqual({
+      id: shoes.id, name: 'Shoes', createdAt: '2026-12-05T10:00:00.000Z', shop: 'Amazon', orderedOn: '2026-12-01', stage: 'shipped', stageAt: '2026-12-05T10:00:00.000Z',
+    });
+    expect(deviceOrderFor(lamp.id)).toMatchObject({ shop: 'Corner Lamps', stage: 'preparing', stageAt: '2026-12-04T09:00:00.000Z' });
+    // Renaming or noting it keeps what else it knows.
+    changeDeviceOrder(shoes.id, { name: 'Trail shoes', note: 'Size 43' });
+    expect(deviceOrderFor(shoes.id)).toMatchObject({ name: 'Trail shoes', shop: 'Amazon', orderedOn: '2026-12-01', stage: 'shipped' });
+  });
+
+  it('reads orders leniently: those kept before details still load, and a detail that is not one is dropped', () => {
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify([
+      { id: 'a', name: 'Shoes', createdAt: '2026-12-05T10:00:00.000Z' },
+      { id: 'b', name: 'Lamp', createdAt: '2026-12-05T10:00:00.000Z', shop: '  ', orderedOn: '2026-02-30', stage: 'lost', stageAt: '2026-12-05T10:00:00.000Z' },
+      { id: 'c', name: 'Mug', createdAt: '2026-12-05T10:00:00.000Z', shop: 42, orderedOn: 'yesterday', stage: 'delivered', stageAt: 'soon' },
+    ]));
+    expect(deviceOrders()).toEqual([
+      { id: 'a', name: 'Shoes', createdAt: '2026-12-05T10:00:00.000Z' },
+      { id: 'b', name: 'Lamp', createdAt: '2026-12-05T10:00:00.000Z' },
+      { id: 'c', name: 'Mug', createdAt: '2026-12-05T10:00:00.000Z', stage: 'delivered' },
+    ]);
+  });
+
+  it('is served as an account’s order is, for the same cards and page', () => {
+    const shoes = keepDeviceOrder('Shoes', 'Size 42', { shop: 'Temu', orderedOn: '2026-12-01', stage: 'shipped' }, Date.parse('2026-12-05T10:00:00Z'))!;
+    expect(asParcelOrder(shoes)).toEqual({
+      id: shoes.id, label: 'Shoes', note: 'Size 42', created_at: '2026-12-05T10:00:00.000Z',
+      from_shop: { id: 'temu', name: 'Temu' }, ordered_on: '2026-12-01', stage: 'shipped', stage_at: '2026-12-05T10:00:00.000Z',
+    });
+    const corner = keepDeviceOrder('Lamp', null, { shop: 'Corner Lamps' })!;
+    expect(asParcelOrder(corner)).toEqual({ id: corner.id, label: 'Lamp', note: null, created_at: corner.createdAt, from_shop: { id: null, name: 'Corner Lamps' } });
   });
 
   it('renames an order and changes its note, removes a blank note, and keeps the name when the new one is blank', () => {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CarrierTruck } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
+import { orderStatus } from '../../components/orders/OrderCards';
 import { ToastMark } from '../../components/ToastMark';
 import { useI18n } from '../../i18n';
 import type { ApiAuth } from '../../lib/apiClient';
@@ -10,7 +11,7 @@ import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib
 import { useSheetDialog } from '../../lib/modal';
 import { useParcels } from '../../store/ParcelsContext';
 import type { ParcelRepo } from '../../types';
-import { deviceOrderFor, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
+import { asParcelOrder, deviceOrderFor, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { usePendingKeep } from '../pending';
 import { recentFor, useRecents, type RecentParcel } from '../recents';
 import { bringable, bringableOrders, bringAlong, bringAlongInDemo, bringOrdersAlong, markOffered, type BroughtAlong } from './deviceParcels';
@@ -36,7 +37,7 @@ function Row({ recent, checked, onChange }: { recent: RecentParcel; checked: boo
   </label>;
 }
 
-/** An order waiting for its number: its name, and that it waits. */
+/** An order waiting for its number: its name, and where it stands, as its card says. */
 function OrderRow({ order, checked, onChange }: { order: DeviceOrder; checked: boolean; onChange: (checked: boolean) => void }) {
   const { t } = useI18n();
   return <label className="peekp-bring__row peekp-bring__row--order">
@@ -44,7 +45,7 @@ function OrderRow({ order, checked, onChange }: { order: DeviceOrder; checked: b
     <Icon name="hourglass" />
     <span>
       <strong>{order.name}</strong>
-      <small>{t('order.status')}</small>
+      <small>{orderStatus(asParcelOrder(order), t)}</small>
     </span>
   </label>;
 }

@@ -101,6 +101,8 @@ export interface ParcelClaim {
   /** Its alerts were turned off here, or it was archived here: the account keeps it so, unless it had it already. */
   muted?: boolean;
   archived?: boolean;
+  /** The shop it came from, which the account's parcel names unless it names one of its own. */
+  shop?: string | null;
 }
 
 export interface ParcelLinksClient {

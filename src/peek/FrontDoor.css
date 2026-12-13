@@ -301,7 +301,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-parcel__state { font-size: 12px; }
 /* The words keep clear of the route; the date above it stands on the land only. */
 .door-parcel--route > :not(.card-route) { position: relative; }
-.door-parcel--route > :is(strong, .door-parcel__state) { max-width: calc(100% - 116px); }
+.door-parcel--route > :is(strong, .parcel-card__sender, .door-parcel__state) { max-width: calc(100% - 116px); }
 /* The parcel that matters now leads the list on the card its own page gives it: the words beside its route. */
 .door-device__lead { grid-column: 1 / -1; }
 .door-nextup { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 236px; padding: 18px 20px 20px; border-radius: 24px; background: var(--tone-surface); color: var(--ink); text-decoration: none; transition: scale .2s var(--spring); }

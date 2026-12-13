@@ -54,3 +54,11 @@ export function fromShop(stored: unknown): FromShop | null {
   if (typeof stored !== 'string' || !stored.trim()) return null;
   return { id: shopId(stored), name: stored };
 }
+
+/**
+ * The shop a parcel's card, and its delivery emails, name under its name ("From Amazon"): none when the name says it
+ * already ("Amazon order").
+ */
+export function shopLineShop(name: string, shop: FromShop | null | undefined): FromShop | null {
+  return shop && !name.toLocaleLowerCase().includes(shop.name.toLocaleLowerCase()) ? shop : null;
+}

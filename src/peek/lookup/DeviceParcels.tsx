@@ -2,9 +2,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseE
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
 import { MaintenanceStrip } from '../../components/MaintenanceStrip';
-import { OrderCard } from '../../components/orders/OrderCards';
+import { listedOrders, OrderCard } from '../../components/orders/OrderCards';
 import { OrderPage } from '../../components/orders/OrderPage';
-import type { ApiParcelOrder } from '../../generated/apiContract';
 import { captureCardOrigin, type CardOrigin } from '../../lib/cardTransition';
 import { usePageStep } from '../../lib/pageStep';
 import { NameWithMark } from '../../components/note/NoteMark';
@@ -31,9 +30,11 @@ import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import type { Translate } from '../../lib/messages';
 import { pickupPoint } from '../../lib/pickupPoint';
+import { shopReason, useShopLine } from '../../lib/shopShown';
+import { fromShop, type FromShop } from '../../lib/shops';
 import { isFinal } from '../../lib/stages';
 import { maskedNumber } from '../links';
-import { changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
+import { asParcelOrder, changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles, type DeviceNoteFile } from '../noteFiles';
 import { useMedia, useNow } from '../parcel/hooks';
 import { parcelDetail, parcelFreshness, parcelHeadline, parcelStage } from '../parcel/summary';
@@ -91,9 +92,22 @@ function useNewUpdate(recent: RecentParcel) {
   };
 }
 
-/** A modified click opens the link the browser's way, in a new tab or window. Any other opens the page out of the card. */
-function openOnClick(id: string) {
+/**
+ * The shop a card names under its name, as an account's parcel's card does: the one the device keeps for the parcel,
+ * read against the name the card shows.
+ */
+function useCardShop(recent: RecentParcel) {
+  const { t } = useI18n();
+  return useShopLine(recent.id, useParcelTitle(recent), fromShop(recent.shop), t);
+}
+
+/**
+ * A modified click opens the link the browser's way, in a new tab or window. Any other opens the page out of the card.
+ * A card that names its shop counts the open, as an account's does.
+ */
+function openOnClick(id: string, shop: FromShop | null = null) {
   return (event: MouseEvent<HTMLElement>) => {
+    if (shop) trackAction('shop-line-open', undefined, undefined, shopReason(shop));
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     openParcelLink(id, { from: event.currentTarget });
@@ -116,19 +130,21 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
   const estimate = stale ? null : listedDeliveryEstimate(parcel);
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
   const title = useParcelTitle(recent);
+  const shop = useCardShop(recent);
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const news = useNewUpdate(recent);
   // Peek AI's own estimate, as on the account's cards: under the carrier's date, or in its place.
   const peekAi = useParcelPeekAi(parcel);
   const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
-  return <a className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id)}>
+  return <a className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     {placed && <CardRoute route={route} />}
     <span className="door-parcel__top">{news.said}<CarrierMark carrier={carrier} />{peekAiWords
       ? <span className="door-parcel__dates">{when && <span className="door-parcel__when">{when}</span>}<PeekAiPhrase words={peekAiWords} /></span>
       : when && <span className="door-parcel__when">{when}</span>}</span>
     <strong><CardName recent={recent} title={title} /></strong>
     <CardNoteMatch recent={recent} />
+    {shop.line && <span className="parcel-card__sender">{shop.line}</span>}
     <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale, languageTag)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>
   </a>;
 }
@@ -159,6 +175,7 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stage = parcelStage(parcel);
   const title = useParcelTitle(recent);
+  const shop = useCardShop(recent);
   const { route } = useParcelRoute(parcel, languageTag);
   const wording = { t, languageTag, locale, now, use24HourTime };
   const freshness = parcelFreshness({ parcel, checking: false, offline: false, trouble: false, seenAt: recent.lastSeenAt }, wording);
@@ -170,7 +187,7 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
   const estimate = parcelDeliveryEstimate(parcel, now);
   const peekAiWords = peekAi && !frozenOnTheWay(recent) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime, now }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime, now }) !== null);
-  return <a className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id)}>
+  return <a className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     <span className="door-nextup__map" aria-hidden="true">
       {route && <WorldMap route={route} mode={defaultMode(route, stage ?? undefined)} time={time} look="tint" labels="ends" context={false}
         live={!stage || !isFinal(stage)} pip={mood && { mood, ceiling: LEAD_CEILING, floor: beside ? undefined : LEAD_FLOOR }} languageTag={languageTag}
@@ -183,6 +200,7 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
     </span>
     <span className="door-nextup__text">
       <span className="door-nextup__name"><CardName recent={recent} title={title} /></span>
+      {shop.line && <span className="parcel-card__sender">{shop.line}</span>}
       <strong>{news.dot}{parcelHeadline(parcel, t, languageTag, now)}</strong>
       {detail && <span className="door-nextup__detail">{detail}</span>}
       {peekAiWords && <PeekAiPhrase words={peekAiWords} className="door-nextup__ai" />}
@@ -210,13 +228,10 @@ function orderFound(order: DeviceOrder, query: string): boolean {
   return searchRanges(order.name, query).length > 0 || searchRanges(order.note ?? '', query).length > 0;
 }
 
-/** A device's order as the account's orders are written, for the card and the page they share. */
-const asOrder = (order: DeviceOrder): ApiParcelOrder => ({ id: order.id, label: order.name, note: order.note ?? null, created_at: order.createdAt });
-
 /** An order's page, open out of its card. */
 interface OpenDeviceOrder { id: string; origin: CardOrigin | null; forNumber: boolean }
 
-/** The orders kept on this device, on the cards an account's orders have: each opens its page. */
+/** The orders kept on this device, on the cards an account's orders have and in their order: each opens its page. */
 function DeviceOrders({ orders, onOpen, className = '' }: {
   orders: readonly DeviceOrder[];
   onOpen: (page: OpenDeviceOrder) => void;
@@ -224,8 +239,8 @@ function DeviceOrders({ orders, onOpen, className = '' }: {
 }) {
   if (!orders.length) return null;
   return <ul className={`door-device__list door-orders ${className}`.trim()}>
-    {orders.map((order) => <li key={order.id}>
-      <OrderCard door order={asOrder(order)} onOpen={(_, card, forNumber) => onOpen({ id: order.id, origin: captureCardOrigin(card), forNumber })} />
+    {listedOrders(orders.map(asParcelOrder)).map((order) => <li key={order.id}>
+      <OrderCard door order={order} onOpen={(_, card, forNumber) => onOpen({ id: order.id, origin: captureCardOrigin(card), forNumber })} />
     </li>)}
   </ul>;
 }
@@ -382,7 +397,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
     {moving && <MoveSheet recents={recents} orders={orders} onClose={() => setMoving(false)} />}
     {orderPage && openOrder && <OrderPage
       key={openOrder.id}
-      order={asOrder(openOrder)}
+      order={asParcelOrder(openOrder)}
       origin={orderPage.origin}
       forNumber={orderPage.forNumber}
       lock="note.guestWeb"

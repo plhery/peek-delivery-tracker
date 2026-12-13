@@ -37,21 +37,22 @@ import { LookupVerification } from './lookup/LookupVerification';
 import { parcelCode } from './parcelCode';
 import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
-import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, useRecents } from './recents';
+import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, shopParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 
 const subscribeToHydration = () => () => undefined;
 
 /**
- * An order's number the device already follows: its parcel opens with no lookup, and takes the order's name, and its
- * note when it has none, as the parcel of a lookup does (`PeekRoot`). The order goes.
+ * An order's number the device already follows: its parcel opens with no lookup, and takes the order's name and shop,
+ * and its note when it has none, as the parcel of a lookup does (`PeekRoot`). The order goes.
  */
 function foldOrder(orderId: string, parcelId: string): void {
   const ordered = deviceOrderFor(orderId);
   if (!ordered || !recentFor(parcelId)) return;
   forgetDeviceOrder(ordered.id);
   renameParcel(parcelId, ordered.name);
+  shopParcel(parcelId, ordered.shop);
   if (ordered.note && !recentFor(parcelId)?.note) noteParcel(parcelId, ordered.note);
   trackAction('order-number', 'success');
 }

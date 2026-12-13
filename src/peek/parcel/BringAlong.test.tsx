@@ -219,6 +219,42 @@ describe('BringAlong', () => {
     expect(screen.getByRole('status')).toHaveTextContent('4 parcels added to your deliveries');
   });
 
+  it('keeps each order in the account with its shop, day and stage, and its parcel’s shop with the claim', async () => {
+    mocks.claim.mockImplementation(keptAll);
+    mocks.fetch.mockImplementation(keptOrder());
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), shop: 'Temu' });
+    keepDeviceOrder('Running shoes', null, { shop: 'Amazon', orderedOn: '2026-12-01', stage: 'shipped' });
+    const user = userEvent.setup();
+    render(<BringAlongParcels auth={auth} />);
+    // The sheet says where the order stands, as its card does.
+    expect(within(sheet()).getAllByRole('checkbox')[2]).toHaveAccessibleName(/^Running shoes.*Shipped, no tracking number yet$/);
+    await user.click(within(sheet()).getByRole('button', { name: 'Add 3 parcels' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.claim.mock.calls[0]![0]).toContainEqual({ id: LINK_ID, key: OWNER_KEY, label: 'Coffee beans', shop: 'Temu' });
+    expect(mocks.fetch.mock.calls.map(([, , init]) => JSON.parse((init as RequestInit).body as string))).toEqual([
+      { label: 'Running shoes', shop: 'Amazon', ordered_on: '2026-12-01', stage: 'shipped', from_device: true },
+    ]);
+    expect(deviceOrders()).toEqual([]);
+  });
+
+  it('keeps an order by its name and note when the account refuses what else it knows', async () => {
+    mocks.claim.mockImplementation(keptAll);
+    mocks.fetch.mockImplementation(async (path: string, authed: ApiAuth, init: RequestInit) => (JSON.parse(init.body as string) as { ordered_on?: string }).ordered_on
+      ? new Response(JSON.stringify({ error: 'ordered_on must be a recent day, as YYYY-MM-DD' }), { status: 400 })
+      : keptOrder()(path, authed, init));
+    forgetAllRecents();
+    keepDeviceOrder('Running shoes', 'Size 42', { shop: 'Amazon', orderedOn: '2026-12-01' });
+    const user = userEvent.setup();
+    render(<BringAlongParcels auth={auth} />);
+    await user.click(within(sheet()).getByRole('button', { name: 'Add 1 parcel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.fetch.mock.calls.map(([, , init]) => JSON.parse((init as RequestInit).body as string))).toEqual([
+      { label: 'Running shoes', note: 'Size 42', shop: 'Amazon', ordered_on: '2026-12-01', from_device: true },
+      { label: 'Running shoes', note: 'Size 42', from_device: true },
+    ]);
+    expect(deviceOrders()).toEqual([]);
+  });
+
   it('leaves an order the account has no room for on the device, and offers it again', async () => {
     mocks.fetch.mockImplementation(keptOrder(409));
     const order = keepDeviceOrder('Running shoes')!;

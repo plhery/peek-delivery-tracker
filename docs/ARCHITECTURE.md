@@ -271,7 +271,7 @@ Key server modules:
   - The browser keeps the links it looked up or opened in `localStorage`, with their owner
     key, the name given on the device and the last answer. The name is never sent to the
     public routes; it becomes the parcel's label only when the parcel is kept in an account.
-    The shop the device knows the parcel came from goes with the claim the same way: the
+    The shop the device keeps for the parcel goes with the claim the same way: the
     account's parcel names it, kept then or already there, unless it names a shop of its own.
     "Forget it now" deletes the link on the server and the device's copy; keeping a parcel
     in an account drops the device's copy too. Once the service forgets a lookup the browser,
@@ -291,13 +291,17 @@ Key server modules:
     the same.
     Forgetting the parcel deletes both; a frozen copy keeps them. Neither ever reaches a link.
   - A guest's orders without a tracking number stay in `localStorage` too
-    (`src/peek/deviceOrders.ts`): a name and a note, never sent to the public routes. They take
-    the device's places with its parcels, a hundred in all. The front door offers to keep words
+    (`src/peek/deviceOrders.ts`): a name and a note, and the shop, the day it was ordered and the stage when known, as
+    an account's order has them, never sent to the public routes. They are read leniently (a detail that doesn't read
+    is dropped, not the order) and drawn by the account's order cards and page, served in the account's shape
+    (`asParcelOrder`). They take the device's places with its parcels, a hundred in all. The front door offers to keep words
     it finds no number in as one; its card opens the order's page, and a number given there runs
-    the door's lookup, whose parcel takes the order's name and its note (a note the parcel
+    the door's lookup, whose parcel takes the order's name, its shop and its note (a note the parcel
     already has stays), and the order goes; a number the device already follows opens that parcel, which takes them the same
-    way. Signing in offers the orders with the device's parcels and keeps each with
-    `POST /api/orders` and `from_device`, counted as moved rather than kept, then drops the device's copy; one the account has no room for stays, to
+    way. The parcel keeps its shop in the device's list beside its name, and its card says "From <shop>" as an
+    account's card does (`useShopLine`). Signing in offers the orders with the device's parcels and keeps each with
+    `POST /api/orders`, its shop, day and stage (the server dates the stage; one the server refuses leaves the order
+    its name and note), and `from_device`, counted as moved rather than kept, then drops the device's copy; one the account has no room for stays, to
     be offered again. The demo keeps none. The iPhone, iPad, Mac and Android apps keep a guest's orders the same way, in
     the app's settings for its server (`DeviceOrders` in each app's `ParcelOrders`): Add keeps one by its name when no
     number is typed, and each start of an account brings them in as it brings the device's parcels. On the iPhone, iPad
@@ -325,7 +329,8 @@ Key server modules:
     Its download button saves the list as a JSON file, as the apps do for a guest: each parcel
     as last shown, with its name, link, archive date, note and its files' names, and never its owner key. "Open them
     on another device" shows a QR code (while the address fits in 1,800 characters) and a link,
-    `/move#p=<id>.<key>.<a>.<name>&…&o=<order's name>&…`, without notes or files; frozen copies stay behind. The page at `/move` is the one
+    `/move#p=<id>.<key>.<a>.<name>&…&o=<order's name>&od=<ordered on>.<stage>.<stage's time>.<shop>&…`, without notes
+    or files (an order's `od` follows its `o` when it knows any of them; a link without still moves the names); frozen copies stay behind. The page at `/move` is the one
     at `/`: `instrumentation-client.ts` takes the `#` out of the address before the router reads
     it, and the page reads each link with its key (a hidden read). A key stays only when the link
     answers as its owner; a parcel already on the device keeps its name and fold, and gains a key

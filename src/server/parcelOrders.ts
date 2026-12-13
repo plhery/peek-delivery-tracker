@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { ApiOrderStage, ApiParcelOrder } from '../generated/apiContract';
+import { isCalendarDay, isOrderStage, ORDER_STAGES } from '../lib/orderStages';
 import { fromShop, shopName } from '../lib/shops';
 import { HttpError } from './api';
 import { recordParcelOrder, type ParcelOrderSource } from './metrics';
@@ -22,11 +23,9 @@ import { packageLabel, packageNote } from './validation';
  */
 
 const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,ordered_on,stage,stage_at';
-export const ORDER_STAGES = ['ordered', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'] as const satisfies readonly ApiOrderStage[];
+export { ORDER_STAGES };
 /** As many as the account's open parcels can be. */
 const MOST_ORDERS = 50;
-
-const isStage = (value: unknown): value is ApiOrderStage => ORDER_STAGES.includes(value as ApiOrderStage);
 
 function orderRows(value: unknown): ApiParcelOrder[] {
   if (!Array.isArray(value)) return [];
@@ -37,7 +36,7 @@ function orderRows(value: unknown): ApiParcelOrder[] {
       id: row.id, label: row.label, note: typeof row.note === 'string' ? row.note : null, created_at: String(row.created_at),
       ...shop ? { from_shop: shop } : {},
       ...typeof row.ordered_on === 'string' ? { ordered_on: row.ordered_on } : {},
-      ...isStage(row.stage) ? { stage: row.stage, ...typeof row.stage_at === 'string' ? { stage_at: row.stage_at } : {} } : {},
+      ...isOrderStage(row.stage) ? { stage: row.stage, ...typeof row.stage_at === 'string' ? { stage_at: row.stage_at } : {} } : {},
     }];
   });
 }
@@ -54,9 +53,8 @@ function orderShop(value: unknown, nullable: boolean): string | null {
 /** The day an order was placed (YYYY-MM-DD), within the last two years and no later than tomorrow. */
 function orderedOn(value: unknown, nullable: boolean, now = Date.now()): string | null {
   if (value === null && nullable) return null;
-  const day = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(`${value}T00:00:00Z`) : NaN;
-  if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== value
-    || day > now + 2 * 86_400_000 || day < now - 2 * 366 * 86_400_000) {
+  const day = isCalendarDay(value) ? Date.parse(`${value}T00:00:00Z`) : NaN;
+  if (!Number.isFinite(day) || day > now + 2 * 86_400_000 || day < now - 2 * 366 * 86_400_000) {
     throw new HttpError(400, 'ordered_on must be a recent day, as YYYY-MM-DD');
   }
   return value as string;
@@ -64,7 +62,7 @@ function orderedOn(value: unknown, nullable: boolean, now = Date.now()): string 
 
 function orderStage(value: unknown, nullable: boolean): ApiOrderStage | null {
   if (value === null && nullable) return null;
-  if (!isStage(value)) throw new HttpError(400, `stage must be one of ${ORDER_STAGES.join(', ')}`);
+  if (!isOrderStage(value)) throw new HttpError(400, `stage must be one of ${ORDER_STAGES.join(', ')}`);
   return value;
 }
 

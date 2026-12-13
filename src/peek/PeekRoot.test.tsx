@@ -110,6 +110,29 @@ describe('PeekRoot', () => {
     expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Running shoes', note: 'Size 42' });
   });
 
+  it('gives the parcel of an order’s number the order’s shop, kept on the device, and its card says it', async () => {
+    keepDeviceOrder('Running shoes', null, { shop: 'amazon.fr', orderedOn: '2026-12-01' });
+    const user = userEvent.setup();
+    render(<PeekRoot session={visitor} />);
+    await user.click(await screen.findByRole('button', { name: /^Running shoes, Amazon — / }));
+    await user.type(within(screen.getByRole('dialog', { name: 'Running shoes' })).getByRole('textbox', { name: 'Tracking number' }), '1234577899{Enter}');
+    await waitFor(() => expect(location.pathname).toBe(`/p/${LINK_ID}`));
+    expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Running shoes', shop: 'Amazon' });
+    expect(document.querySelector(`.door [data-parcel-link="${LINK_ID}"]`)).toHaveTextContent('From Amazon');
+  });
+
+  it('gives a parcel the device already follows the shop of the order whose number it is', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: pendingView(), name: 'Box' });
+    keepDeviceOrder('Running shoes', null, { shop: 'Temu' });
+    const user = userEvent.setup();
+    render(<PeekRoot session={visitor} />);
+    await user.click(await screen.findByRole('button', { name: /^Running shoes, Temu — / }));
+    await user.type(within(screen.getByRole('dialog', { name: 'Running shoes' })).getByRole('textbox', { name: 'Tracking number' }), '1234567899{Enter}');
+    await waitFor(() => expect(location.pathname).toBe(`/p/${LINK_ID}`));
+    expect(deviceOrders()).toEqual([]);
+    expect(recentFor(LINK_ID)).toMatchObject({ name: 'Running shoes', shop: 'Temu' });
+  });
+
   it('lets a lookup take the place of its number’s start, looked up here a minute before', async () => {
     const start = pendingView(OTHER_LINK_ID);
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: {

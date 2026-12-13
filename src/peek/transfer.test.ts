@@ -54,6 +54,25 @@ describe('the address that moves the parcels on this device', () => {
     expect(ordersInMove('#o=&o=%20%0A&o=Mug')).toEqual([{ name: 'Mug' }]);
   });
 
+  it('carries each order’s shop, day and stage after its name, and still reads an address without them', () => {
+    const now = Date.parse('2026-12-05T10:00:00.123Z');
+    keepDeviceOrder('Running shoes', null, { shop: 'Amazon', orderedOn: '2026-12-01', stage: 'shipped' }, now);
+    keepDeviceOrder('Lamp');
+    keepDeviceOrder('Mug', null, { shop: 'Corner Shop. Ltd' });
+    const url = new URL(moveURL([], deviceOrders(), 'https://peek.example'));
+    expect([...new URLSearchParams(url.hash.slice(1))]).toEqual([
+      ['o', 'Running shoes'], ['od', '2026-12-01.shipped.2026-12-05T10:00:00Z.Amazon'], ['o', 'Lamp'], ['o', 'Mug'], ['od', '...Corner Shop. Ltd'],
+    ]);
+    expect(ordersInMove(url.hash)).toEqual([
+      { name: 'Running shoes', shop: 'Amazon', orderedOn: '2026-12-01', stage: 'shipped', stageAt: '2026-12-05T10:00:00Z' },
+      { name: 'Lamp' },
+      { name: 'Mug', shop: 'Corner Shop. Ltd' },
+    ]);
+    // An old address, details that don't read, and details with no order before them or after a blank name.
+    expect(ordersInMove('#o=Lamp&o=Mug')).toEqual([{ name: 'Lamp' }, { name: 'Mug' }]);
+    expect(ordersInMove('#od=..%20.Temu&o=Lamp&od=yesterday.lost.soon.&o=%20&od=...Temu&o=Mug')).toEqual([{ name: 'Lamp' }, { name: 'Mug' }]);
+  });
+
   it('leaves out a copy the service forgot: its link is gone', () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
     freezeRecent(LINK_ID);
@@ -142,6 +161,12 @@ describe('receiving a move', () => {
       .toEqual({ added: 0, missed: 0, failed: 0, full: 0 });
     expect(deviceOrders()).toHaveLength(3);
     expect(read).not.toHaveBeenCalled();
+  });
+
+  it('keeps a move’s order with its shop, day and stage', async () => {
+    expect(await receiveMove({ parcels: [], orders: [{ name: 'Running shoes', shop: 'Temu', orderedOn: '2026-12-01', stage: 'shipped', stageAt: '2026-12-05T10:00:00Z' }] }, readAs({})))
+      .toEqual({ added: 1, missed: 0, failed: 0, full: 0 });
+    expect(deviceOrders()).toMatchObject([{ name: 'Running shoes', shop: 'Temu', orderedOn: '2026-12-01', stage: 'shipped', stageAt: '2026-12-05T10:00:00Z' }]);
   });
 
   it('gives the orders the room the parcels leave', async () => {

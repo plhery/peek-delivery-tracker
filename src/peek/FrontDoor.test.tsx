@@ -1293,6 +1293,22 @@ describe('FrontDoor: on this device', () => {
     expect(deviceLink()).toHaveTextContent('DEMOGLS…0001');
   });
 
+  it('says which shop a parcel came from under its name, as an account’s card does, unless its name says it', async () => {
+    const tracked = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), name: 'Running shoes', shop: 'Amazon', now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID }), name: 'Temu haul', shop: 'Temu', now: Date.now() - 1 });
+    door();
+    const cards = deviceLinks();
+    const shoes = cards.find((card) => card.getAttribute('data-parcel-link') === LINK_ID)!;
+    const haul = cards.find((card) => card.getAttribute('data-parcel-link') === OTHER_LINK_ID)!;
+    expect(shoes.querySelector('.parcel-card__sender')).toHaveTextContent('From Amazon');
+    expect(haul.querySelector('.parcel-card__sender')).toBeNull();
+    // Counted as shown, by shop, as the account's line is.
+    expect(tracked).toHaveBeenCalledWith('shop-line-shown', undefined, undefined, 'amazon');
+    expect(tracked).not.toHaveBeenCalledWith('shop-line-shown', undefined, undefined, 'temu');
+    tracked.mockRestore();
+  });
+
   it('opens the link of a number the device already follows instead of spending a lookup', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: { trackingNumber: UPS, carrier: 'ups' } }), now: Date.now() });
     const { user, field } = door();
@@ -1891,6 +1907,27 @@ describe('FrontDoor: orders without a tracking number', () => {
     await user.type(field, `${UPS}{Enter}`);
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     expect(onTracked.mock.calls[0][0]).not.toHaveProperty('order');
+  });
+
+  it('draws an order that names its shop, day and stage as an account’s order, those settled last', async () => {
+    keepDeviceOrder('Desk lamp', null, { shop: 'Corner Lamps', stage: 'delivered' });
+    keepDeviceOrder('Running shoes', null, { shop: 'Amazon', orderedOn: '2026-12-01', stage: 'shipped' });
+    door();
+    const list = screen.getByRole('region', { name: 'On this device' });
+    const cards = [...list.querySelectorAll<HTMLElement>('[data-order]')];
+    expect(cards.map((found) => found.querySelector('strong')?.textContent)).toEqual(['Running shoes', 'Desk lamp']);
+    expect(cards[0]).toHaveAttribute('data-shop', 'amazon');
+    expect(within(cards[0]!).getByRole('button', { name: /^Running shoes, Amazon — Shipped, no tracking number yet, ordered / })).toBeInTheDocument();
+    expect(cards[1]).not.toHaveAttribute('data-shop');
+    expect(within(cards[1]!).getByRole('button', { name: /^Desk lamp, Corner Lamps — Delivered/ })).toBeInTheDocument();
+  });
+
+  it('carries an order’s shop, day and stage to another device', async () => {
+    keepDeviceOrder('Running shoes', null, { shop: 'Amazon', orderedOn: '2026-12-01' });
+    const { user } = door();
+    await user.click(within(screen.getByRole('region', { name: 'On this device' })).getByRole('button', { name: 'Open them on another device' }));
+    await user.click(within(screen.getByRole('dialog', { name: 'Open on another device' })).getByRole('button', { name: 'Copy link' }));
+    expect(await navigator.clipboard.readText()).toBe(`${window.location.origin}/move#o=Running+shoes&od=2026-12-01...Amazon`);
   });
 
   it('opens the orders on another device by their names, without their notes', async () => {

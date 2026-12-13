@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { clipNote } from '../lib/parcelNote';
+import { shopName } from '../lib/shops';
 import { currentEvent, isFinal } from '../lib/stages';
 import type { CarrierId, Stage, SyncStatus } from '../types';
 import { forgetAllLinkNotes, forgetLinkNote } from './deviceNotes';
@@ -62,6 +63,11 @@ export interface RecentParcel {
    * are kept apart ([noteFiles.ts](./noteFiles.ts)).
    */
   note?: string;
+  /**
+   * The shop the parcel came from, as `/api/orders` stores a name (lib/shops.ts): the shop of the order whose number
+   * it is. It stays on the device, as the name does, and goes into an account with the parcel.
+   */
+  shop?: string;
 }
 
 /**
@@ -91,6 +97,7 @@ function isRecent(value: unknown): value is RecentParcel {
     && (recent.frozen === undefined || typeof recent.frozen === 'string')
     && (recent.archivedAt === undefined || typeof recent.archivedAt === 'string')
     && (recent.note === undefined || typeof recent.note === 'string')
+    && (recent.shop === undefined || typeof recent.shop === 'string')
     && !!recent.snapshot && typeof recent.snapshot === 'object'
     && !!recent.snapshot.link && !!recent.snapshot.parcel && Array.isArray(recent.snapshot.parcel.events);
 }
@@ -208,11 +215,13 @@ export function ownerKeyFor(id: string): string | null {
  * server starts an account's parcel. A copy of a forgotten lookup of the same
  * number makes way: the new answer follows the parcel again.
  */
-export function rememberParcel({ id, view, key, name, suggestedName, now = Date.now() }: {
+export function rememberParcel({ id, view, key, name, shop, suggestedName, now = Date.now() }: {
   id: string;
   view: ParcelLinkView;
   key?: string | null;
   name?: string | null;
+  /** The shop it came from; left out, the device's stays. */
+  shop?: string | null;
   suggestedName?: string | null;
   now?: number;
 }): void {
@@ -227,6 +236,7 @@ export function rememberParcel({ id, view, key, name, suggestedName, now = Date.
   // A new lookup that takes a frozen copy's place takes its note and files along.
   const replaced = list.filter((candidate) => candidate.id !== id && superseded(candidate));
   const note = existing?.note ?? replaced.find((candidate) => candidate.note)?.note;
+  const fromShop = (shop !== undefined ? shopName(shop) : null) ?? existing?.shop ?? replaced.find((candidate) => candidate.shop)?.shop;
   const recent: RecentParcel = {
     id,
     // A parcel saved in a way this version could not read gets its key back.
@@ -243,6 +253,7 @@ export function rememberParcel({ id, view, key, name, suggestedName, now = Date.
     openedNews: kept ?? view.parcel.newsAt ?? SEEN_BEFORE_ANY_NEWS,
     ...(existing?.archivedAt ? { archivedAt: existing.archivedAt } : {}),
     ...(note ? { note } : {}),
+    ...(fromShop ? { shop: fromShop } : {}),
   };
   write([recent, ...list.filter((candidate) => candidate.id !== id && !superseded(candidate))], stranded.filter((entry) => entry.id !== id));
   for (const old of replaced) void moveDeviceNoteFiles(old.id, id);
@@ -292,6 +303,14 @@ export function renameParcel(id: string, name: string | null): void {
   const list = read();
   if (!list.some((recent) => recent.id === id)) return;
   write(list.map((recent) => recent.id === id ? { ...recent, name: cleanParcelName(name) } : recent));
+}
+
+/** Says which shop a parcel on this device came from, as an order's number gives it the order's; a blank name changes nothing. */
+export function shopParcel(id: string, shop: string | null | undefined): void {
+  const name = shopName(shop);
+  const list = read();
+  if (!name || !list.some((recent) => recent.id === id && recent.shop !== name)) return;
+  write(list.map((recent) => recent.id === id ? { ...recent, shop: name } : recent));
 }
 
 /** Keeps a private note about a parcel on this device; blank text removes it. */

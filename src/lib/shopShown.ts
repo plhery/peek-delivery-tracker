@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import type { FromShop } from '../types';
 import { trackAction, type ShopReason } from './analytics';
+import type { Translate } from './messages';
+import { shopLineShop } from './shops';
 
 const counted = new Set<string>();
 
@@ -22,6 +24,16 @@ export function useShopShown(action: 'shop-order-shown' | 'shop-line-shown', id:
     counted.add(key);
     trackAction(action, undefined, undefined, reason);
   }, [action, id, reason]);
+}
+
+/**
+ * The line a parcel's card writes under its name for the shop it came from ("From Amazon"), unless its name says it
+ * already, counted as shown: the same for an account's parcel and a guest's.
+ */
+export function useShopLine(id: string, name: string, shop: FromShop | null | undefined, t: Translate): { shop: FromShop | null; line: string | null } {
+  const named = shopLineShop(name, shop);
+  useShopShown('shop-line-shown', id, named);
+  return { shop: named, line: named && t('parcel.fromShop', { shop: named.name }) };
 }
 
 /** Forgets what was counted, for tests. */

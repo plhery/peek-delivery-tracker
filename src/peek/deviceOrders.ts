@@ -1,17 +1,32 @@
 import { useSyncExternalStore } from 'react';
+import type { ApiOrderStage, ApiParcelOrder } from '../generated/apiContract';
+import { isCalendarDay, isOrderStage } from '../lib/orderStages';
 import { clipNote } from '../lib/parcelNote';
+import { fromShop, shopName } from '../lib/shops';
 import { cleanParcelName } from './parcelName';
 
 /**
  * The orders a visitor keeps on this device before the shop sends their tracking numbers, as an account keeps its own
- * (`/api/orders`): a name and a note each, in this browser and nowhere else. They take room on the device as its
- * parcels do ([recents.ts](./recents.ts)). Adding the number is a lookup like any other, which takes the order's name
- * and note; signing in brings them into the account.
+ * (`/api/orders`): a name and a note each, and the shop, the day it was ordered and the stage when they are known, in
+ * this browser and nowhere else. They take room on the device as its parcels do ([recents.ts](./recents.ts)), and are
+ * drawn as an account's are (`asParcelOrder`). Adding the number is a lookup like any other, which takes the order's
+ * name, note and shop; signing in brings them into the account.
  */
 export const ORDERS_STORAGE_KEY = 'sdt.peek.orders.v1'; // gitleaks:allow -- public localStorage name
 const eventName = 'peek-orders-change';
 
-export interface DeviceOrder {
+/** What a guest's order may know besides its name and note, as an account's order does. */
+export interface DeviceOrderDetails {
+  /** The shop's name, as `/api/orders` stores it (lib/shops.ts). */
+  shop?: string;
+  /** The day it was ordered, YYYY-MM-DD. */
+  orderedOn?: string;
+  stage?: ApiOrderStage;
+  /** When it reached its stage; only with one. */
+  stageAt?: string;
+}
+
+export interface DeviceOrder extends DeviceOrderDetails {
   id: string;
   name: string;
   note?: string;
@@ -29,13 +44,40 @@ function stored(): string | null {
   try { return window.localStorage.getItem(ORDERS_STORAGE_KEY); } catch { return memory; }
 }
 
+/**
+ * What an order knows besides its name, read leniently: a detail that is not one is dropped, never the order, so orders
+ * an earlier version kept, and details a later one adds, still load.
+ */
+export function orderDetails(value: unknown): DeviceOrderDetails {
+  if (!value || typeof value !== 'object') return {};
+  const { shop, orderedOn, stage, stageAt } = value as Partial<Record<keyof DeviceOrderDetails, unknown>>;
+  const name = shopName(shop);
+  const at = typeof stageAt === 'string' && Number.isFinite(Date.parse(stageAt)) ? stageAt : null;
+  return {
+    ...(name ? { shop: name } : {}),
+    ...(isCalendarDay(orderedOn) ? { orderedOn } : {}),
+    ...(isOrderStage(stage) ? { stage, ...(at ? { stageAt: at } : {}) } : {}),
+  };
+}
+
 function order(value: unknown): DeviceOrder | null {
   if (!value || typeof value !== 'object') return null;
   const { id, name, note, createdAt } = value as Partial<Record<keyof DeviceOrder, unknown>>;
   const cleaned = typeof name === 'string' ? cleanParcelName(name) : null;
   if (typeof id !== 'string' || !id || !cleaned || typeof createdAt !== 'string') return null;
   const text = typeof note === 'string' && note.trim() ? clipNote(note.trim()) : undefined;
-  return { id, name: cleaned, ...(text ? { note: text } : {}), createdAt };
+  return { id, name: cleaned, ...(text ? { note: text } : {}), createdAt, ...orderDetails(value) };
+}
+
+/** A guest's order as an account's order is served (`/api/orders`), for the same cards and page to draw. */
+export function asParcelOrder(kept: DeviceOrder): ApiParcelOrder {
+  const shop = fromShop(kept.shop);
+  return {
+    id: kept.id, label: kept.name, note: kept.note ?? null, created_at: kept.createdAt,
+    ...(shop ? { from_shop: shop } : {}),
+    ...(kept.orderedOn ? { ordered_on: kept.orderedOn } : {}),
+    ...(kept.stage ? { stage: kept.stage, ...(kept.stageAt ? { stage_at: kept.stageAt } : {}) } : {}),
+  };
 }
 
 function read(): DeviceOrder[] {
@@ -100,9 +142,13 @@ function newId(): string {
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-/** Keeps an order by its name, and its note. A blank name keeps nothing. Whether the device has room is the caller's. */
-export function keepDeviceOrder(name: string, note: string | null = null, now = Date.now()): DeviceOrder | null {
-  const kept = order({ id: newId(), name, note, createdAt: new Date(now).toISOString() });
+/**
+ * Keeps an order by its name, its note and what else is known of it; a stage given without its time is dated now, as
+ * the server dates an account's. A blank name keeps nothing. Whether the device has room is the caller's.
+ */
+export function keepDeviceOrder(name: string, note: string | null = null, details: DeviceOrderDetails = {}, now = Date.now()): DeviceOrder | null {
+  const createdAt = new Date(now).toISOString();
+  const kept = order({ ...details, ...(details.stage && !details.stageAt ? { stageAt: createdAt } : {}), id: newId(), name, note, createdAt });
   if (kept) write([...read(), kept]);
   return kept;
 }

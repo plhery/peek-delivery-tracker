@@ -1,0 +1,6 @@
+You can sign in with Apple, through Peek’s website.
+Without an account, you can keep orders that have no tracking number yet.
+When you open Peek, a parcel being checked with its carrier shimmers until the carrier answers.
+Once you answer a parcel’s question, Peek waits for its next update before asking again.
+Peek says when a carrier posts a timeline written in advance rather than real scans.
+For a parcel Amazon delivers itself, Peek says you can share it from Amazon’s app.

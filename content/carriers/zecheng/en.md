@@ -109,5 +109,5 @@ Contact the online store or marketplace seller where you purchased the item firs
 - [U.S. Customs and Border Protection: Internet Purchases](https://www.cbp.gov/trade/basic-import-export/internet-purchases) – US import customs and duty rules
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – temporary €3 customs duty up to €150 from 1 July 2026 until 1 July 2028 and €2 Union handling fee since 1 November 2026
 - [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – UK courier VAT/duty bill and ~3-week hold
-- [Universal Parcel Scraper: Zecheng International Logistics](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zecheng) – `^ZCGJ\d{10}CN$` detection, `api.zecwl.com/index/tracknumber/track?nos=` link rule, direct `getTrackingByNos` JSON lookup, CTTYEX/LinHan status mapping and Beijing-time clock conversion
+- [Universal Parcel Scraper: Zecheng International Logistics](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zecheng) – `^ZCGJ\d{10}CN$` detection, `api.zecwl.com/index/tracknumber/track?nos=` link rule, direct `getTrackingByNos` JSON lookup, CTTYEX status mapping and Beijing-time clock conversion
 :::

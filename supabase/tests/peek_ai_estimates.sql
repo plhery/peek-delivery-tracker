@@ -71,7 +71,7 @@ begin
     raise exception 'Peek AI kept % estimates, not each once for a parcel still there', noted;
   end if;
   if (select sure from public.peek_ai_estimates where package_id = came.id) <> 0.85
-      or (select basis->'features'->>'stage' from public.peek_ai_estimates where package_id = came.id) <> 'in_transit' then
+      or (select coalesce(basis->'features'->>'stage', '') from public.peek_ai_estimates where package_id = came.id) <> 'in_transit' then
     raise exception 'Peek AI did not keep the first estimate as served';
   end if;
   if public.note_peek_ai_estimates(jsonb_build_array(jsonb_build_object('package_id', came.id, 'shown_on', monday, 'utc_offset', 60,

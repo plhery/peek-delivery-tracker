@@ -95,20 +95,27 @@ final class ParcelStore: ObservableObject {
             saveShownUnits()
         }
     }
-    /// A choice about what the list shows that follows the account: on until switched off. An account's choice is
-    /// stored with its preferences; this device keeps its copy, and the choice of someone without an account.
+    /// A choice about what the list shows that follows the account. An account's choice is stored with its
+    /// preferences; this device keeps its copy, and the choice of someone without an account.
     enum DisplayChoice: CaseIterable {
-        /// The mark on parcels with updates since they were last opened.
+        /// The mark on parcels with updates since they were last opened: off until switched on.
         case markNewUpdates
-        /// Peek AI's own estimates (PeekAi.swift).
+        /// Peek AI's own estimates (PeekAi.swift): on until switched off.
         case showPeekAi
 
-        var offKey: String {
+        /// Whether the choice is on before one is made.
+        var startsOn: Bool { self == .showPeekAi }
+
+        /// Where this device keeps the choice: true while it is away from where it starts (`startsOn`).
+        var key: String {
             switch self {
-            case .markNewUpdates: "sdt.markNewUpdatesOff.v1"
+            case .markNewUpdates: "sdt.markNewUpdatesOn.v1"
             case .showPeekAi: "sdt.showPeekAiOff.v1"
             }
         }
+
+        /// The choice as this device keeps it.
+        var kept: Bool { UserDefaults.standard.bool(forKey: key) != startsOn }
 
         /// Set while a choice made on this device, without an account or while the server could not take it, has not
         /// been saved to the account: whose it is ("device" without an account) and what it is (`UnsavedChoice`).
@@ -135,11 +142,11 @@ final class ParcelStore: ObservableObject {
         }
     }
     /// Whether the list marks the parcels with updates since they were last opened.
-    @Published private(set) var markNewUpdates = !UserDefaults.standard.bool(forKey: ParcelStore.markNewUpdatesOffKey)
-    static let markNewUpdatesOffKey = DisplayChoice.markNewUpdates.offKey
+    @Published private(set) var markNewUpdates = DisplayChoice.markNewUpdates.kept
+    static let markNewUpdatesKey = DisplayChoice.markNewUpdates.key
     static let markNewUpdatesUnsavedKey = DisplayChoice.markNewUpdates.unsavedKey
     /// Whether cards, pages and the widgets show Peek AI's estimates.
-    @Published private(set) var showPeekAi = !UserDefaults.standard.bool(forKey: DisplayChoice.showPeekAi.offKey)
+    @Published private(set) var showPeekAi = DisplayChoice.showPeekAi.kept
     @Published private(set) var notificationError: String?
     /// The last try to register this device's token, with Apple or with the server, failed: the invitation offers it again.
     @Published private var nativePushRegistrationFailed = false
@@ -518,7 +525,7 @@ final class ParcelStore: ObservableObject {
             if choice == .showPeekAi { deliveryWidgetStore?.setShowsPeekAi(enabled) }
             publishDeliveryWidget()
         }
-        UserDefaults.standard.set(!enabled, forKey: choice.offKey)
+        UserDefaults.standard.set(enabled != choice.startsOn, forKey: choice.key)
     }
 
     /// The delivery email writes a time and a distance as the app last opened does: the account learns this device's

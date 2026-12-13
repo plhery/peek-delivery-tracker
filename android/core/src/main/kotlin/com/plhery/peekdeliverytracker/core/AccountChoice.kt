@@ -6,8 +6,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * A display choice an account keeps with its notification preferences, on until switched off ("Dot on updated parcels",
- * "Peek AI"). This phone keeps the choice; an account's, whenever its notification preferences are read or saved, takes
+ * A display choice an account keeps with its notification preferences: "Peek AI", on until switched off, or, with
+ * [initial] false, "Dot on updated parcels", off until switched on. This phone keeps the choice; an account's, whenever its notification preferences are read or saved, takes
  * its place, so a choice made on another device arrives. One made here that its account has not taken ([unsaved])
  * stands over that account's until it is saved; one made without an account goes to the account signed in to.
  */
@@ -17,14 +17,16 @@ open class AccountChoice(
     private val unsavedKey: String,
     /** Where an earlier version kept an unsaved choice without saying whose. */
     private val legacyUnsavedKey: String? = null,
+    /** The choice before one is made. */
+    private val initial: Boolean = true,
 ) {
-    private val state = MutableStateFlow(defaults.string(forKey = key) != OFF)
+    private val state = MutableStateFlow(defaults.string(forKey = key)?.let { it != OFF } ?: initial)
 
     val enabled: StateFlow<Boolean> = state.asStateFlow()
 
     fun keep(enabled: Boolean) {
         if (state.value == enabled) return
-        if (enabled) defaults.removeObject(forKey = key) else defaults.set(OFF, forKey = key)
+        if (enabled == initial) defaults.removeObject(forKey = key) else defaults.set(if (enabled) ON else OFF, forKey = key)
         state.value = enabled
     }
 

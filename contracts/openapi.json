@@ -153458,7 +153458,7 @@
                   },
                   "markNewUpdates": {
                     "type": "boolean",
-                    "description": "Whether the list marks a parcel whose news_at is later than its seen_at (\"Dot on updated parcels\" in Settings, on until switched off). A request that leaves it out keeps the stored choice."
+                    "description": "Whether the list marks a parcel whose news_at is later than its seen_at (\"Dot on updated parcels\" in Settings, off until switched on). A request that leaves it out keeps the stored choice."
                   },
                   "showPeekAi": {
                     "type": "boolean",
@@ -164970,7 +164970,7 @@
           },
           "markNewUpdates": {
             "type": "boolean",
-            "description": "Whether the list marks a parcel whose news_at is later than its seen_at (\"Dot on updated parcels\" in Settings, on until switched off). A request that leaves it out keeps the stored choice."
+            "description": "Whether the list marks a parcel whose news_at is later than its seen_at (\"Dot on updated parcels\" in Settings, off until switched on). A request that leaves it out keeps the stored choice."
           },
           "showPeekAi": {
             "type": "boolean",

@@ -532,7 +532,7 @@ class SettingsTest {
     }
 
     /**
-     * Signed out, a guest has "Dot on updated parcels" (#72) too, on at first: turned off, a parcel with news loses its dot in
+     * Signed out, a guest has "Dot on updated parcels" (#72) too, here switched on: turned off, a parcel with news loses its dot in
      * the list; turned on again from TalkBack, it has it back.
      */
     @Test

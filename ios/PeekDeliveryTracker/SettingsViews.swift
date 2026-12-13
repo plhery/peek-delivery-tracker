@@ -1134,7 +1134,10 @@ private struct SettingsMarkNewUpdatesRow: View {
     @EnvironmentObject private var localizer: Localizer
 
     var body: some View {
-        Toggle(isOn: Binding(get: { store.markNewUpdates }, set: { store.setMarkNewUpdates($0) })) {
+        Toggle(isOn: Binding(get: { store.markNewUpdates }, set: { shown in
+            store.setMarkNewUpdates(shown)
+            DeliveryAnalytics.shared.action(shown ? "new-updates-on" : "new-updates-off")
+        })) {
             SettingsRow(title: localizer.text("settings.markNewUpdates"), detail: localizer.text("settings.markNewUpdatesHint"), padded: false)
         }
         .rowToggle()

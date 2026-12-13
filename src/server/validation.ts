@@ -757,7 +757,7 @@ export function notificationPreferencesResponse(row: JsonObject, emailAvailable:
     timezone: typeof row.timezone === 'string' ? row.timezone : 'Europe/Zurich',
     emailOnDelivery: typeof row.email_on_delivery === 'boolean' ? row.email_on_delivery : null,
     emailAvailable,
-    markNewUpdates: row.mark_new_updates !== false,
+    markNewUpdates: row.mark_new_updates === true,
     showPeekAi: row.show_peek_ai !== false,
     advanced: Object.fromEntries(switches.map((name) => [name, switchedOn.includes(name)])),
     // None until an app has sent them.

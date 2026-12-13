@@ -239,7 +239,7 @@ former. Server settings are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
   in a shorter widget, the parcels are rows, in a medium widget down one column without headings before one is left
   out (`DeliveryWidgetList.fits`). The small widget and that line open the list (`peekdeliverytracker://parcels`);
   in the medium and large ones, a card, pass or row opens its parcel. A card, pass or row carries the list's dot for
-  new updates, which VoiceOver reads first; "Dot on updated parcels" hides it, and opening the parcel clears it. Where
+  new updates, which VoiceOver reads first, while "Dot on updated parcels" is on; opening the parcel clears it. Where
   it fits, each also says what Peek AI expects, until that stops holding, unless Peek AI is switched off. Its kind
   is `NextDeliveryWidget`, the name of the widget it replaced, which the widgets readers placed carry. On the iPhone
   and iPad it also answers to `ParcelListWidget`, the kind it had while it stood beside Next delivery, so the widgets

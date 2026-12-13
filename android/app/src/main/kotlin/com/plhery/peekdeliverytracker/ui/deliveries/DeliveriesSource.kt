@@ -303,7 +303,7 @@ interface DeliveriesSource {
      */
     suspend fun setEmailOnDelivery(enabled: Boolean): Boolean
 
-    /** Whether cards mark their parcel's new updates (#72), "Dot on updated parcels" in Settings, on until turned off. */
+    /** Whether cards mark their parcel's new updates (#72), "Dot on updated parcels" in Settings, off until turned on. */
     val markNewUpdates: StateFlow<Boolean>
 
     /** Switches "Dot on updated parcels" at once, then saves it with the account's preferences, if there is an account. */

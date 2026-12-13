@@ -4082,7 +4082,7 @@ export class SupabaseUserClient extends SupabaseClient {
       quiet_hours_end: null,
       timezone: 'Europe/Zurich',
       email_on_delivery: null,
-      mark_new_updates: true,
+      mark_new_updates: false,
       show_peek_ai: true,
     };
     return ADVANCED_SWITCH_NAMES.length ? { ...row, advanced_switches: await this.advancedSwitches() } : row;

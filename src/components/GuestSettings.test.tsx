@@ -40,9 +40,10 @@ describe('GuestSettings', () => {
     await user.selectOptions(weight, 'lb');
     expect(window.localStorage.getItem('deliveryTrackerWeightUnit')).toBe('lb');
     const mark = within(sheet).getByRole('switch', { name: 'Dot on updated parcels' });
-    await user.click(mark);
     expect(mark).not.toBeChecked();
-    expect(window.localStorage.getItem(MARK_NEW_UPDATES_STORAGE_KEY)).toBe('off');
+    await user.click(mark);
+    expect(mark).toBeChecked();
+    expect(window.localStorage.getItem(MARK_NEW_UPDATES_STORAGE_KEY)).toBe('on');
     const peekAi = within(sheet).getByRole('switch', { name: 'Peek AI' });
     expect(peekAi).toBeChecked();
     expect(peekAi).toHaveAccessibleDescription('When Peek has a strong hint, it says when it thinks a parcel will come.');

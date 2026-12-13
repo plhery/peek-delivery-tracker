@@ -33,8 +33,19 @@ const dot = (id: string) => document.querySelector(`[data-parcel-id="${id}"] .pa
 const dots = () => document.querySelectorAll('.parcel-card__new[data-on]');
 
 describe('the mark on a parcel with updates since it was last opened', () => {
-  beforeEach(() => window.history.replaceState({}, '', '/'));
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    window.localStorage.setItem(MARK_NEW_UPDATES_STORAGE_KEY, 'on');
+  });
   afterEach(() => window.localStorage.removeItem(MARK_NEW_UPDATES_STORAGE_KEY));
+
+  it('shows nowhere until "Dot on updated parcels" is switched on', async () => {
+    window.localStorage.removeItem(MARK_NEW_UPDATES_STORAGE_KEY);
+    const { list } = account([tea, lamp, book]);
+    await waitFor(() => expect(list).toHaveBeenCalled());
+    expect(dots()).toHaveLength(0);
+    expect(card('Tea')).not.toHaveAccessibleName(/New update/);
+  });
 
   it('shows on a parcel scanned after it was last opened, and is read first', async () => {
     const { list } = account([tea, lamp, book]);

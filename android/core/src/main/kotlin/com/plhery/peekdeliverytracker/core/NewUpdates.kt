@@ -22,8 +22,10 @@ val Parcel.hasNewUpdate: Boolean
 fun Parcel.marksNewUpdate(markNewUpdates: Boolean): Boolean = markNewUpdates && hasNewUpdate
 
 /**
- * Whether cards mark their parcel's new updates ("Dot on updated parcels" in Settings), on until switched off, as an
+ * Whether cards mark their parcel's new updates ("Dot on updated parcels" in Settings), off until switched on, as an
  * [AccountChoice]. A choice left unsaved by an earlier version, which didn't say whose, goes to the next account.
  */
-class MarkNewUpdatesChoice(defaults: UserDefaults) :
-    AccountChoice(defaults, key = "sdt.markNewUpdates.v1", unsavedKey = "sdt.markNewUpdatesUnsaved.v2", legacyUnsavedKey = "sdt.markNewUpdatesUnsaved.v1")
+class MarkNewUpdatesChoice(defaults: UserDefaults) : AccountChoice(
+    defaults, key = "sdt.markNewUpdates.v1", unsavedKey = "sdt.markNewUpdatesUnsaved.v2", legacyUnsavedKey = "sdt.markNewUpdatesUnsaved.v1",
+    initial = false,
+)

@@ -50,7 +50,7 @@ export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: Ap
         </select>
       </label>
       <button className="settings-row settings-mark" type="button" role="switch" aria-checked={markNewUpdates} aria-labelledby="settings-mark-label" aria-describedby="settings-mark-hint"
-        onClick={() => setMarkNewUpdates(!markNewUpdates)}>
+        onClick={() => { setMarkNewUpdates(!markNewUpdates); trackAction(markNewUpdates ? 'new-updates-off' : 'new-updates-on'); }}>
         <span className="settings-mark__text"><span id="settings-mark-label">{t('settings.markNewUpdates')}</span><small id="settings-mark-hint">{t('settings.markNewUpdatesHint')}</small></span>
         <span className="settings-switch" aria-hidden="true" />
       </button>

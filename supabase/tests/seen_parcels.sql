@@ -111,7 +111,7 @@ begin
 end;
 $$;
 
--- The mark's switch: on until switched off, and kept by a save that does not name it.
+-- The mark's switch: off until switched on, and kept by a save that does not name it.
 set local role authenticated;
 do $$
 declare
@@ -119,16 +119,12 @@ declare
 begin
   perform set_config('request.jwt.claim.sub', '72000000-0000-4000-8000-000000000001', true);
   saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Zurich');
-  if saved.mark_new_updates is not true then raise exception 'A first save switched the mark off: %', saved; end if;
-  saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Zurich', null, false);
-  if saved.mark_new_updates is not false then raise exception 'The mark was not switched off: %', saved; end if;
+  if saved.mark_new_updates is not false then raise exception 'A first save switched the mark on: %', saved; end if;
+  saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Zurich', null, true);
+  if saved.mark_new_updates is not true then raise exception 'The mark was not switched on: %', saved; end if;
   saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Zurich', true);
-  if saved.mark_new_updates is not false or saved.email_on_delivery is not true then
-    raise exception 'A save that did not name the mark changed it: %', saved;
-  end if;
-  saved := public.set_owned_notification_preferences(array['delivered'], null, null, 'Europe/Zurich', p_mark_new_updates => true);
   if saved.mark_new_updates is not true or saved.email_on_delivery is not true then
-    raise exception 'The mark was not switched back on: %', saved;
+    raise exception 'A save that did not name the mark changed it: %', saved;
   end if;
   if (select mark_new_updates from public.notification_preferences) is not true then
     raise exception 'The account cannot read its own choice';

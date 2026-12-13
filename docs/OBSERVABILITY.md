@@ -1547,6 +1547,9 @@ the Supabase stack's network to reach the database.
   following one parcel or several. They stand in for an id on guests who don't send one.
 - `metrics.advanced_switches`, counted when read: accounts with each advanced switch on, and
   when the first switched it on ([ADVANCED.md](ADVANCED.md)).
+- `metrics.display_choices`, counted when read: accounts with "Dot on updated parcels", off
+  until switched on, switched on, and with Peek AI switched off. Umami's `new-updates-on`
+  and `-off`, and `peek-ai-on` and `-off`, count the switches flipped on each platform, guests' too.
 - `metrics.installs_daily`, `metrics.active_installs` and `metrics.guest_cohorts`: apps and
   browsers counted by their counting id ([ANALYTICS.md](ANALYTICS.md)), each day by kind, over
   the last 1, 7 and 30 days by platform, and guests by the week they were first seen.

@@ -54,23 +54,23 @@ describe('AccountMenu', () => {
     expect(onExitDemo).not.toHaveBeenCalled();
   });
 
-  it('switches the mark on new updates off and on, on this browser for someone without an account', async () => {
+  it('switches the mark on new updates on and off, on this browser for someone without an account', async () => {
     const user = userEvent.setup();
     renderOnPeek(<AccountMenu onResetDemo={vi.fn()} onExitDemo={vi.fn()} />);
     await user.click(screen.getByRole('button', { name: 'Account' }));
     const mark = screen.getByRole('switch', { name: 'Dot on updated parcels' });
-    expect(mark).toBeChecked();
+    expect(mark).not.toBeChecked();
     expect(mark).toHaveAccessibleDescription('A dot appears on a parcel with a new update since you last opened it.');
     await user.click(mark);
-    expect(mark).not.toBeChecked();
-    expect(window.localStorage.getItem(MARK_NEW_UPDATES_STORAGE_KEY)).toBe('off');
-    await user.click(mark);
     expect(mark).toBeChecked();
+    expect(window.localStorage.getItem(MARK_NEW_UPDATES_STORAGE_KEY)).toBe('on');
+    await user.click(mark);
+    expect(mark).not.toBeChecked();
     expect(window.localStorage.getItem(MARK_NEW_UPDATES_STORAGE_KEY)).toBeNull();
   });
 
   it('saves the mark on new updates with an account’s preferences, the rest as stored', async () => {
-    const kept = { enabledStages: ['delivered'], quietHoursStart: null, quietHoursEnd: null, timezone: 'Europe/Zurich', emailOnDelivery: null, emailAvailable: true, markNewUpdates: true };
+    const kept = { enabledStages: ['delivered'], quietHoursStart: null, quietHoursEnd: null, timezone: 'Europe/Zurich', emailOnDelivery: null, emailAvailable: true, markNewUpdates: false };
     const fetch = vi.fn(async (_url: string, init?: RequestInit) => ({
       ok: true, status: 200, headers: new Headers(),
       json: async () => init?.method === 'PATCH' ? { ...kept, ...JSON.parse(String(init.body)) as object } : kept,
@@ -83,13 +83,13 @@ describe('AccountMenu', () => {
     await user.click(mark);
     const saved = () => fetch.mock.calls.filter(([url, init]) => url === '/api/push/preferences' && init?.method === 'PATCH');
     await vi.waitFor(() => expect(saved()).toHaveLength(1));
-    expect(JSON.parse(String(saved()[0][1]!.body))).toEqual({ markNewUpdates: false, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
+    expect(JSON.parse(String(saved()[0][1]!.body))).toEqual({ markNewUpdates: true, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone });
     expect(JSON.parse(String(saved()[0][1]!.body))).not.toHaveProperty('emailOnDelivery');
-    await vi.waitFor(() => expect(mark).not.toBeChecked());
+    await vi.waitFor(() => expect(mark).toBeChecked());
     await user.click(mark);
     await vi.waitFor(() => expect(saved()).toHaveLength(2));
-    expect(JSON.parse(String(saved()[1][1]!.body))).toMatchObject({ markNewUpdates: true });
-    await vi.waitFor(() => expect(mark).toBeChecked());
+    expect(JSON.parse(String(saved()[1][1]!.body))).toMatchObject({ markNewUpdates: false });
+    await vi.waitFor(() => expect(mark).not.toBeChecked());
   });
 
   it('leads to the landing from the end of Settings, in place for a plain click', async () => {

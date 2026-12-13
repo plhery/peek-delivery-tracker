@@ -101,6 +101,6 @@ describe('opening a parcel marks it as seen (#72)', () => {
       base, { ...base, p_mark_new_updates: false }, { ...base, p_email_on_delivery: true, p_mark_new_updates: true },
     ]);
     request.mockResolvedValue([]);
-    await expect(client.getNotificationPreferences()).resolves.toMatchObject({ mark_new_updates: true });
+    await expect(client.getNotificationPreferences()).resolves.toMatchObject({ mark_new_updates: false });
   });
 });

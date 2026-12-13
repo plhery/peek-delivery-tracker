@@ -154,6 +154,9 @@ class NewUpdateTests {
 
     private val accountId = UUID.randomUUID()
 
+    /** A phone where "Dot on updated parcels", off until switched on, was switched on. */
+    private fun marking() = MemoryDefaults().also { MarkNewUpdatesChoice(it).keep(true) }
+
     private val ParcelStore.shown: Parcel get() = parcels.single { it.id == parcelId }
     private val ParcelStore.dotShown: Boolean get() = shown.marksNewUpdate(markNewUpdatesFlow.value)
 
@@ -225,7 +228,7 @@ class NewUpdateTests {
     fun aScanAfterTheLastOpenShowsTheDot() = runTest {
         val server = Server()
         server.newsAt = null
-        val store = signedIn(server)
+        val store = signedIn(server, marking())
         store.load()
         assertFalse("A parcel without a scan has nothing new", store.dotShown)
 
@@ -247,8 +250,8 @@ class NewUpdateTests {
     @Test
     fun openingTheParcelClearsItHereAndOnTheOtherDevice() = runTest {
         val server = Server()
-        val phone = signedIn(server)
-        val tablet = signedIn(server)
+        val phone = signedIn(server, marking())
+        val tablet = signedIn(server, marking())
         phone.load()
         tablet.load()
         assertTrue(phone.dotShown)
@@ -396,7 +399,7 @@ class NewUpdateTests {
     @Test
     fun theWidgetsShowTheDotTheCardShowsAndLoseItWithIt() = runTest {
         val server = Server()
-        val defaults = MemoryDefaults()
+        val defaults = marking()
         val reloads = mutableListOf<String>()
         val store = signedIn(server, defaults) { reloads += it }
         val shared = DeliveryWidgetSharedStore(defaults)
@@ -442,7 +445,7 @@ class NewUpdateTests {
     @Test
     fun theSettingTurnedOffHidesTheDot() = runTest {
         val server = Server()
-        val defaults = MemoryDefaults()
+        val defaults = marking()
         val store = signedIn(server, defaults)
         store.load()
         assertTrue(store.markNewUpdatesFlow.value)
@@ -464,15 +467,21 @@ class NewUpdateTests {
         store.loadNotificationPreferences()
         assertTrue(store.markNewUpdatesFlow.value)
 
-        // A guest's choice is this phone's, and outlasts a relaunch.
+        // A guest's choice is this phone's, off until switched on, and outlasts a relaunch.
         val guestDefaults = MemoryDefaults()
         val choice = MarkNewUpdatesChoice(guestDefaults)
-        assertTrue(choice.enabled.value)
-        choice.keep(false)
-        assertFalse(MarkNewUpdatesChoice(guestDefaults).enabled.value)
         val parcel = Parcel(shared = publicPackage(newsAt = scanned)).copy(seenAt = opened)
         assertTrue(parcel.hasNewUpdate)
-        assertFalse(parcel.marksNewUpdate(MarkNewUpdatesChoice(guestDefaults).enabled.value))
+        assertFalse(choice.enabled.value)
+        assertFalse(parcel.marksNewUpdate(choice.enabled.value))
+        choice.keep(true)
+        assertTrue(MarkNewUpdatesChoice(guestDefaults).enabled.value)
+        assertTrue(parcel.marksNewUpdate(MarkNewUpdatesChoice(guestDefaults).enabled.value))
+        choice.keep(false)
+        assertFalse(MarkNewUpdatesChoice(guestDefaults).enabled.value)
+        // Switched off while it started on, by an earlier version: still off.
+        guestDefaults.set("off", forKey = "sdt.markNewUpdates.v1")
+        assertFalse(MarkNewUpdatesChoice(guestDefaults).enabled.value)
     }
     @Test
     fun peekAiIsTheAccountsChoiceAsTheMarkIs() = runTest {
@@ -554,16 +563,17 @@ class NewUpdateTests {
         guestSession.bootstrap()
         val guest = testParcelStore(configuration, guestSession, RecordingTransport(), backgroundScope, defaults, now = { now })
         assertTrue(guest.isGuest)
-        guest.setMarkNewUpdates(false)
+        guest.setMarkNewUpdates(true)
 
         val server = Server()
+        server.markNewUpdates = false
         val store = signedIn(server, defaults)
         store.loadNotificationPreferences()
-        assertFalse(store.markNewUpdatesFlow.value)
+        assertTrue(store.markNewUpdatesFlow.value)
         runCurrent()
         assertEquals("PATCH", server.preferenceCalls.last().first)
-        assertEquals(false, server.preferenceCalls.last().second?.get("markNewUpdates")?.jsonPrimitive?.boolean)
-        assertEquals(false, store.notificationPreferences?.markNewUpdates)
+        assertEquals(true, server.preferenceCalls.last().second?.get("markNewUpdates")?.jsonPrimitive?.boolean)
+        assertEquals(true, store.notificationPreferences?.markNewUpdates)
     }
 
     @Test
@@ -598,6 +608,7 @@ class NewUpdateTests {
     @Test
     fun aMarkChoiceWhoseSaveFailsLetsTheReadAlreadyUnderWayLand() = runTest {
         val server = Server()
+        server.markNewUpdates = false
         val store = signedIn(server)
         // The launch's read is under way when the switch is flipped, and the save's own read of the preferences fails.
         val held = CompletableDeferred<Unit>()
@@ -605,12 +616,12 @@ class NewUpdateTests {
         server.beforePreferences = { if (calls++ == 0) held.await() else throw IOException("The Internet connection appears to be offline.") }
         val reading = launch { store.loadNotificationPreferences() }
         runCurrent()
-        store.setMarkNewUpdates(false)
+        store.setMarkNewUpdates(true)
         assertEquals(2, calls)
         held.complete(Unit)
         reading.join()
         assertNotNull("The launch's read lands", store.notificationPreferences)
-        assertFalse("The choice stands until it is saved", store.markNewUpdatesFlow.value)
+        assertTrue("The choice stands until it is saved", store.markNewUpdatesFlow.value)
     }
 
     @Test

@@ -41,33 +41,38 @@ describe('hasNewUpdate', () => {
 });
 
 describe('the choice to mark new updates', () => {
-  it('is on until switched off, and kept by the browser for someone without an account', () => {
+  it('is off until switched on, and kept by the browser for someone without an account', () => {
     const shown = renderHook(() => useMarkNewUpdates());
     const choice = renderHook(() => useMarkNewUpdatesChoice(undefined));
-    expect(shown.result.current).toBe(true);
-    expect(choice.result.current[0]).toBe(true);
-
-    act(() => choice.result.current[1](false));
-
     expect(shown.result.current).toBe(false);
     expect(choice.result.current[0]).toBe(false);
-    expect(stored()).toBe('off');
-    expect(saveNotificationPreferences).not.toHaveBeenCalled();
-    // A page opened later starts from what the browser kept.
-    expect(renderHook(() => useMarkNewUpdates()).result.current).toBe(false);
 
     act(() => choice.result.current[1](true));
+
     expect(shown.result.current).toBe(true);
+    expect(choice.result.current[0]).toBe(true);
+    expect(stored()).toBe('on');
+    expect(saveNotificationPreferences).not.toHaveBeenCalled();
+    // A page opened later starts from what the browser kept.
+    expect(renderHook(() => useMarkNewUpdates()).result.current).toBe(true);
+
+    act(() => choice.result.current[1](false));
+    expect(shown.result.current).toBe(false);
     expect(stored()).toBeNull();
+  });
+
+  it('stays off in a browser that switched it off while it started on', () => {
+    window.localStorage.setItem(MARK_NEW_UPDATES_STORAGE_KEY, 'off');
+    expect(renderHook(() => useMarkNewUpdates()).result.current).toBe(false);
   });
 
   it('follows another tab of the same browser', () => {
     const shown = renderHook(() => useMarkNewUpdates());
     act(() => {
-      window.localStorage.setItem(MARK_NEW_UPDATES_STORAGE_KEY, 'off');
+      window.localStorage.setItem(MARK_NEW_UPDATES_STORAGE_KEY, 'on');
       window.dispatchEvent(new StorageEvent('storage', { key: MARK_NEW_UPDATES_STORAGE_KEY }));
     });
-    expect(shown.result.current).toBe(false);
+    expect(shown.result.current).toBe(true);
   });
 
   it('is saved for an account with nothing else changed, and stays here when the server cannot take it', async () => {
@@ -87,24 +92,24 @@ describe('the choice to mark new updates', () => {
     act(() => choice.result.current[1](true));
     await waitFor(() => expect(saveNotificationPreferences).toHaveBeenCalledTimes(2));
     expect(choice.result.current[0]).toBe(true);
-    expect(stored()).toBeNull();
+    expect(stored()).toBe('on');
   });
 
   it('takes the account’s choice from its other devices when the preferences are read', async () => {
     const auth = session();
-    vi.mocked(getNotificationPreferences).mockResolvedValue({ ...SAVED, markNewUpdates: false });
     const shown = renderHook(() => useMarkNewUpdates());
     renderHook(() => useMarkNewUpdatesChoice(auth));
-    expect(shown.result.current).toBe(true);
-
-    await act(async () => { await loadNotificationPreferences(auth); });
-
     expect(shown.result.current).toBe(false);
-    expect(stored()).toBe('off');
-    // And back, the next time they are read.
-    vi.mocked(getNotificationPreferences).mockResolvedValue({ ...SAVED, markNewUpdates: true });
+
     await act(async () => { await loadNotificationPreferences(auth); });
+
     expect(shown.result.current).toBe(true);
+    expect(stored()).toBe('on');
+    // And back, the next time they are read.
+    vi.mocked(getNotificationPreferences).mockResolvedValue({ ...SAVED, markNewUpdates: false });
+    await act(async () => { await loadNotificationPreferences(auth); });
+    expect(shown.result.current).toBe(false);
+    expect(stored()).toBeNull();
   });
 
   it('keeps a choice the server could not take until it is saved, at the next read', async () => {

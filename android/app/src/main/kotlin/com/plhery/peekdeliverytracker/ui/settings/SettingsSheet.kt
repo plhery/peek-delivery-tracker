@@ -571,7 +571,12 @@ private fun SettingsRootPage(
                         // The web's "Dot on updated parcels" (#72): the account's, kept with its notification preferences,
                         // or this phone's for a guest.
                         SettingsToggleRow(
-                            markNewUpdates, source::setMarkNewUpdates, localized("settings.markNewUpdates"), SETTINGS_MARK_NEW_UPDATES,
+                            markNewUpdates,
+                            {
+                                source.setMarkNewUpdates(it)
+                                source.action(if (it) "new-updates-on" else "new-updates-off")
+                            },
+                            localized("settings.markNewUpdates"), SETTINGS_MARK_NEW_UPDATES,
                             detail = localized("settings.markNewUpdatesHint"),
                         )
                         // Peek AI's own estimates on cards, pages and widgets, kept the same way as the dot, its name after

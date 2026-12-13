@@ -5293,6 +5293,7 @@ extension SessionIsolationTests {
     @MainActor func testTheParcelsWidgetMarksWhatTheListMarks() async throws {
         forgetMarkNewUpdatesChoice()
         defer { forgetMarkNewUpdatesChoice() }
+        UserDefaults.standard.set(true, forKey: ParcelStore.markNewUpdatesKey)
         let transport = transport()
         defer { transport.invalidateAndCancel() }
         let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
@@ -5393,7 +5394,7 @@ extension SessionIsolationTests {
         XCTAssertEqual(store.parcels.first?.seenAt, "2026-11-15T09:30:00+00:00", "Once caught up, the server's word is the list's")
     }
 
-    @MainActor func testTheMarkForNewUpdatesIsOnUntilSwitchedOffAndFollowsTheAccount() async throws {
+    @MainActor func testTheMarkForNewUpdatesIsOffUntilSwitchedOnAndFollowsTheAccount() async throws {
         forgetMarkNewUpdatesChoice()
         defer { forgetMarkNewUpdatesChoice() }
         let transport = transport()
@@ -5403,14 +5404,16 @@ extension SessionIsolationTests {
         try await authorize(session, email: "alex@example.com")
         let store = store(session, transport)
         let scanned = scannedParcel()
-        XCTAssertTrue(store.markNewUpdates)
-        XCTAssertTrue(scanned.showsNewUpdate(marking: store.markNewUpdates))
+        XCTAssertFalse(store.markNewUpdates)
+        XCTAssertFalse(scanned.showsNewUpdate(marking: store.markNewUpdates))
 
+        // Switched on on another device: the account's read brings it here.
         var saved = emailPreferences
         saved.markNewUpdates = true
         respond(try JSONEncoder.deliveryTracker.encode(saved))
         await store.loadNotificationPreferences()
         XCTAssertTrue(store.markNewUpdates)
+        XCTAssertTrue(scanned.showsNewUpdate(marking: store.markNewUpdates))
 
         // Switched off here: gone from the list at once, and saved for the account with the rest as stored.
         var answer = saved
@@ -5454,15 +5457,16 @@ extension SessionIsolationTests {
         let store = store(session, transport)
         let log = RequestLog()
         respond(Data("{}".utf8), recording: log)
-
-        store.setMarkNewUpdates(false)
-
         XCTAssertFalse(store.markNewUpdates)
-        XCTAssertFalse(self.store(session, transport).markNewUpdates)
+
+        store.setMarkNewUpdates(true)
+
+        XCTAssertTrue(store.markNewUpdates)
+        XCTAssertTrue(self.store(session, transport).markNewUpdates)
         try await Task.sleep(for: .milliseconds(100))
         XCTAssertTrue(log.requests.isEmpty)
-        store.setMarkNewUpdates(true)
-        XCTAssertTrue(self.store(session, transport).markNewUpdates)
+        store.setMarkNewUpdates(false)
+        XCTAssertFalse(self.store(session, transport).markNewUpdates)
     }
 
     @MainActor func testAMarkChoiceTheServerCouldNotTakeStandsUntilItIsSaved() async throws {
@@ -5515,7 +5519,9 @@ extension SessionIsolationTests {
         try await authorize(session, email: "alex@example.com")
         let store = store(session, transport)
         // The launch's read is under way when the switch is flipped, and the save's own read of the preferences fails.
-        let stored = try JSONEncoder.deliveryTracker.encode(emailPreferences)
+        var off = emailPreferences
+        off.markNewUpdates = false
+        let stored = try JSONEncoder.deliveryTracker.encode(off)
         let held = LockedCompletion()
         let asked = expectation(description: "The launch's read was sent")
         let log = RequestLog()
@@ -5525,13 +5531,13 @@ extension SessionIsolationTests {
         }
         let reading = Task { await store.loadNotificationPreferences() }
         await fulfillment(of: [asked], timeout: 2)
-        store.setMarkNewUpdates(false)
+        store.setMarkNewUpdates(true)
         for _ in 0..<300 where log.requests.count < 2 { try await Task.sleep(for: .milliseconds(10)) }
         try await Task.sleep(for: .milliseconds(50))
         held.complete(.success((200, stored)))
         await reading.value
         XCTAssertNotNil(store.notificationPreferences, "The launch's read lands")
-        XCTAssertFalse(store.markNewUpdates, "The choice stands until it is saved")
+        XCTAssertTrue(store.markNewUpdates, "The choice stands until it is saved")
     }
 
     @MainActor func testTheAccountLearnsHowThisDeviceWritesATimeAndADistanceForTheDeliveryEmail() async throws {
@@ -5614,24 +5620,24 @@ extension SessionIsolationTests {
         defer { transport.invalidateAndCancel() }
         let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
-        store(session, transport).setMarkNewUpdates(false)
+        store(session, transport).setMarkNewUpdates(true)
 
         try await authorize(session, email: "alex@example.com")
         let store = store(session, transport)
-        var on = emailPreferences
-        on.markNewUpdates = true
-        var off = on
+        var off = emailPreferences
         off.markNewUpdates = false
+        var on = off
+        on.markNewUpdates = true
         let log = RequestLog()
         SessionTestURLProtocol.handler = { request, complete in
             log.record(request)
-            complete(.success((200, try! JSONEncoder.deliveryTracker.encode(request.httpMethod == "PATCH" ? off : on))))
+            complete(.success((200, try! JSONEncoder.deliveryTracker.encode(request.httpMethod == "PATCH" ? on : off))))
         }
         await store.loadNotificationPreferences()
-        XCTAssertFalse(store.markNewUpdates)
-        for _ in 0..<300 where store.notificationPreferences?.markNewUpdates != false { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(store.markNewUpdates)
+        for _ in 0..<300 where store.notificationPreferences?.markNewUpdates != true { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertEqual(log.requests.last?.method, "PATCH")
-        XCTAssertEqual(log.requests.last?.body["markNewUpdates"] as? Bool, false)
+        XCTAssertEqual(log.requests.last?.body["markNewUpdates"] as? Bool, true)
     }
 
     /// A mark choice one account could not save waits for that account: another signed in meanwhile follows its own and
@@ -5686,13 +5692,13 @@ extension SessionIsolationTests {
     }
 
     private func forgetMarkNewUpdatesChoice() {
-        UserDefaults.standard.removeObject(forKey: ParcelStore.markNewUpdatesOffKey)
+        UserDefaults.standard.removeObject(forKey: ParcelStore.markNewUpdatesKey)
         UserDefaults.standard.removeObject(forKey: ParcelStore.markNewUpdatesUnsavedKey)
         UserDefaults.standard.removeObject(forKey: ParcelStore.DisplayChoice.markNewUpdates.legacyUnsavedKey)
     }
 
     private func forgetPeekAiChoice() {
-        UserDefaults.standard.removeObject(forKey: ParcelStore.DisplayChoice.showPeekAi.offKey)
+        UserDefaults.standard.removeObject(forKey: ParcelStore.DisplayChoice.showPeekAi.key)
         UserDefaults.standard.removeObject(forKey: ParcelStore.DisplayChoice.showPeekAi.unsavedKey)
         UserDefaults.standard.removeObject(forKey: ParcelStore.DisplayChoice.showPeekAi.legacyUnsavedKey)
     }

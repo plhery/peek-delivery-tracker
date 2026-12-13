@@ -1425,7 +1425,7 @@ describe('FrontDoor: on this device', () => {
     expect(field).toHaveFocus();
   });
 
-  it('marks a parcel with a scan this device has not opened yet, unless marks are switched off', () => {
+  it('marks a parcel with a scan this device has not opened yet, while marks are switched on', () => {
     const scanned = (view: ReturnType<typeof testView>, newsAt: string) => ({ ...view, parcel: { ...view.parcel, newsAt, lastSyncedAt: '2026-11-15T08:00:00Z' } });
     const lead = placedView(OTHER_LINK_ID, ['accepted', 'out_for_delivery']);
     // Each starts as seen, then a scan lands.
@@ -1435,6 +1435,12 @@ describe('FrontDoor: on this device', () => {
     }
     onTestFinished(() => localStorage.removeItem(MARK_NEW_UPDATES_STORAGE_KEY));
     door();
+    // Off until switched on.
+    expect(deviceLinks()[0].querySelector('.parcel-card__new')).not.toHaveAttribute('data-on');
+    act(() => {
+      localStorage.setItem(MARK_NEW_UPDATES_STORAGE_KEY, 'on');
+      window.dispatchEvent(new StorageEvent('storage', { key: MARK_NEW_UPDATES_STORAGE_KEY }));
+    });
     const links = deviceLinks();
     expect(links[0]).toHaveClass('door-nextup');
     // A screen reader hears it first; the eye finds a dot before the status.
@@ -1448,7 +1454,7 @@ describe('FrontDoor: on this device', () => {
     expect(deviceLinks()[1]).not.toHaveAccessibleName(/New update/);
     // Switched off, no card marks its news.
     act(() => {
-      localStorage.setItem(MARK_NEW_UPDATES_STORAGE_KEY, 'off');
+      localStorage.removeItem(MARK_NEW_UPDATES_STORAGE_KEY);
       window.dispatchEvent(new StorageEvent('storage', { key: MARK_NEW_UPDATES_STORAGE_KEY }));
     });
     expect(deviceLinks()[0].querySelector('.parcel-card__new')).not.toHaveAttribute('data-on');

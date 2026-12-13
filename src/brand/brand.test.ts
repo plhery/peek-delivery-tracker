@@ -1060,12 +1060,13 @@ describe('carrier brand', () => {
   });
 
   it('draws a shop that is also a carrier as that carrier, and Amazon as Amazon Logistics', () => {
+    const catalog: Record<string, { color: string }> = CARRIER_DEFINITIONS;
     const drawnAs = (platform: string, carrier: string) => expect(SHOP_PLATFORM_BRANDS[platform]).toEqual({
-      color: CARRIER_DEFINITIONS[carrier].color,
+      color: catalog[carrier].color,
       decal: carrierDecal(carrier),
       ...(CARRIER_PALETTES[carrier] ? { palette: CARRIER_PALETTES[carrier] } : {}),
     });
-    for (const id of Object.keys(SHOP_PLATFORM_BRANDS).filter((id) => id in CARRIER_DEFINITIONS)) drawnAs(id, id);
+    for (const id of Object.keys(SHOP_PLATFORM_BRANDS).filter((id) => id in catalog)) drawnAs(id, id);
     drawnAs('amazon', 'amazon-logistics');
   });
 

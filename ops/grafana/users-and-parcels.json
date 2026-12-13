@@ -2525,7 +2525,7 @@
     },
     {
       "type": "timeseries",
-      "id": 102,
+      "id": 105,
       "title": "Assistant tool calls per day, by tool",
       "description": "Tool calls from connected assistants each day, by tool, from Prometheus: each MCP tool by its name, and the routes a token reaches (api_parcels, api_orders, api_keep_order, api_order_number), whatever their outcome (assistant_tool_calls_total). Shows which tools assistants use, such as set_parcel_note. The counters restart with each deploy.",
       "datasource": {

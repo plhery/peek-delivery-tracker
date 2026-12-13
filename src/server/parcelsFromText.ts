@@ -57,7 +57,9 @@ export type ParcelAddition =
   | { trackingNumber: string; carrier: string; outcome: 'limited'; retryAfter: number | null }
   /** The account follows as many parcels as it may. */
   | { trackingNumber: string; carrier: string; outcome: 'full' }
-  | { trackingNumber: string; carrier: string; outcome: 'unavailable' };
+  | { trackingNumber: string; carrier: string; outcome: 'unavailable' }
+  /** Its parcel was deleted for good by the account's owner, and an email adds it no more (AddingOptions.skipDeleted). */
+  | { trackingNumber: string; carrier: string; outcome: 'deleted' };
 
 /**
  * A table cell's number glued to the next cell's words, as a table pasted into an email loses the border between them:
@@ -373,6 +375,12 @@ export interface AddingOptions {
    * an order it fills, is marked to verify, and the carrier's first answer with scans is checked against it.
    */
   verify?: ToVerify;
+  /**
+   * For an email: a number whose parcel the account's owner deleted for good in the last 90 days
+   * (accountDeletedNumbers) is not added again, and neither is the other number of its twin pair. Adding by hand is
+   * unaffected, and a number the account follows again is followed as any other.
+   */
+  skipDeleted?: boolean;
 }
 
 /** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
@@ -446,7 +454,9 @@ export async function addNumbersToAccount(
   userId: string,
   numbers: readonly NumberInText[],
   label: string,
-  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy, order, verify }: AddingOptions = {},
+  {
+    addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode, addedBy, order, verify, skipDeleted = false,
+  }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
   const filling = order && numbers.length === 1 ? order : undefined;
   const known = await followedNumbers(service, userId, numbers);
@@ -458,6 +468,15 @@ export async function addNumbersToAccount(
   // The parcel that follows the pair's package: the account's under either number, else the one the marketplace's
   // number adds, tried first.
   let twin = pair ? known.get(pair.earlier.normalized) ?? known.get(pair.later.normalized) ?? null : null;
+  const unfollowed = numbers.flatMap(({ normalized }) => (known.has(normalized) ? [] : [normalized]));
+  const deleted = skipDeleted && addNew && !twin && unfollowed.length
+    ? await service.accountDeletedNumbers(userId, unfollowed)
+    : new Set<string>();
+  // A twin pair is one package: one of its numbers deleted is the other's too.
+  if (pair && (deleted.has(pair.earlier.normalized) || deleted.has(pair.later.normalized))) {
+    deleted.add(pair.earlier.normalized);
+    deleted.add(pair.later.normalized);
+  }
   const additions: ParcelAddition[] = [];
   let stopped: ParcelAddition | null = null;
   // Read once, for the first number to add.
@@ -479,6 +498,10 @@ export async function addNumbersToAccount(
       continue;
     }
     if (!addNew) continue;
+    if (deleted.has(normalized)) {
+      additions.push({ trackingNumber: normalized, carrier, outcome: 'deleted' });
+      continue;
+    }
     if (stopped) {
       additions.push({ ...stopped, trackingNumber: normalized, carrier } as ParcelAddition);
       continue;

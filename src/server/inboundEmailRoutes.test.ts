@@ -100,6 +100,15 @@ describe('the account\'s forwarding address', () => {
     expect(answer.inbox.lastResult).toBe('none');
   });
 
+  it('reads an email that named only parcels its reader had deleted as one that held no number', async () => {
+    const at = '2026-11-03T11:00:00.000Z';
+    const recent = [{ at, sender: 'Example Shop', result: 'deleted' as const, added: 0 }];
+    vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue({ ...mailbox, lastMailAt: at, lastResult: 'deleted', lastAdded: 0, recent });
+    const answer = await (await readInbox(signedIn('GET'), none)).json();
+    expect(answer.inbox.recent).toEqual([{ at, sender: 'Example Shop', result: 'none', added: 0 }]);
+    expect(answer.inbox.lastResult).toBe('none');
+  });
+
   it('is made once, and renewed only when asked', async () => {
     const read = vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue(null);
     const open = vi.spyOn(SupabaseServiceClient.prototype, 'openInboundMailbox').mockImplementation(async (_, fresh) => ({ ...mailbox, token: fresh }));
@@ -461,7 +470,7 @@ async function posted(raw: Uint8Array<ArrayBuffer>, to = recipient, secret = SEC
 }
 
 /** The account's parcels as the database would keep them, with its allowance. */
-function account(options: { known?: string[]; allowance?: number; country?: string } = {}) {
+function account(options: { known?: string[]; deleted?: string[]; allowance?: number; country?: string } = {}) {
   const service = SupabaseServiceClient.prototype;
   let allowance = options.allowance ?? 15;
   const known = new Map((options.known ?? []).map((number) => [number, `known-${number}`]));
@@ -474,6 +483,9 @@ function account(options: { known?: string[]; allowance?: number; country?: stri
     country: vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(options.country ?? null),
     known: vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (_, numbers) => new Map(numbers.filter((n) => known.has(n)).map((n) => [n, known.get(n)!]))),
     parcels: vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]),
+    // The numbers whose parcel the account's owner deleted for good.
+    deleted: vi.spyOn(service, 'accountDeletedNumbers').mockImplementation(async (_, numbers) =>
+      new Set(numbers.filter((n) => options.deleted?.includes(n)))),
     claim: vi.spyOn(service, 'claimAccountTracking').mockImplementation(async () => {
       allowance -= 1;
       return { allowed: allowance >= 0, scope: allowance >= 0 ? null : 'account', overallUsed: 1 };
@@ -716,6 +728,59 @@ describe('an email to a forwarding address', () => {
     await posted(mail('"Example Market" <noreply@example-market.com>', 'Shipped', `The seller shipped your order. Buyer Protection applies. Tracking: ${UPS}`));
     expect(db.create.mock.calls.map(([, number, label]) => [number, label])).toEqual([[UPS, 'Example Market']]);
     expect(auth).not.toHaveBeenCalled();
+  });
+
+  describe('a number whose parcel its reader deleted for good', () => {
+    const shipped = (body: string) => mail('"Example Shop" <orders@example-shop.com>', 'Shipped', body);
+
+    it('is not added again, spends nothing, and the email is recorded and kept as one that named a deleted parcel', async () => {
+      const db = account({ deleted: [UPS] });
+      const response = await posted(shipped(`Your parcel ${UPS} is on its way.`));
+      expect(response.status).toBe(202);
+      expect(db.deleted).toHaveBeenCalledExactlyOnceWith(userId, [UPS]);
+      expect(db.create).not.toHaveBeenCalled();
+      expect(db.claim).not.toHaveBeenCalled();
+      expect(db.record).toHaveBeenCalledWith(userId, 'deleted', 0, null, 'Example Shop');
+      expect(db.keep).toHaveBeenCalledOnce();
+    });
+
+    it('leaves the email\'s other numbers to be added as any', async () => {
+      const db = account({ deleted: [UPS] });
+      await posted(shipped(`Your parcels ${UPS} and ${DHL} are on their way.`));
+      expect(db.create.mock.calls.map(([, number]) => number)).toEqual([DHL]);
+      expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Example Shop');
+    });
+
+    it('is followed as any once its reader added it again', async () => {
+      const db = account({ known: [UPS], deleted: [UPS] });
+      await posted(shipped(`Your parcel ${UPS} is on its way.`));
+      expect(db.deleted).not.toHaveBeenCalled();
+      expect(db.create).not.toHaveBeenCalled();
+      expect(db.record).toHaveBeenCalledWith(userId, 'known', 0, null, 'Example Shop');
+    });
+
+    it('keeps the other number of its twin pair from being added in its place', async () => {
+      const db = account({ deleted: ['LP00000000000001'] });
+      await posted(mail('"Example Market" <noreply@example-market.com>', 'Your package is with its last carrier',
+        `Your package ${DHL} is on its way.\nTrack it: https://global.cainiao.com/detail.htm?mailNoList=LP00000000000001`));
+      expect(db.create).not.toHaveBeenCalled();
+      expect(db.twin).not.toHaveBeenCalled();
+      expect(db.record).toHaveBeenCalledWith(userId, 'deleted', 0, null, 'Example Market');
+    });
+
+    it('is not asked about for an email that tells of a delivery, which adds nothing', async () => {
+      const db = account({ deleted: [UPS] });
+      await posted(mail('"Example Shop" <orders@example-shop.com>', 'Delivered', `Your parcel ${UPS} was delivered today.`));
+      expect(db.deleted).not.toHaveBeenCalled();
+      expect(db.create).not.toHaveBeenCalled();
+    });
+
+    it('is still added by hand, and by an assistant', async () => {
+      const db = account({ deleted: [UPS] });
+      const added = await parcels.addNumbersToAccount(SupabaseServiceClient.prototype, userId, trackingNumbersInText(UPS), 'Example Shop');
+      expect(added.map(({ outcome }) => outcome)).toEqual(['added']);
+      expect(db.deleted).not.toHaveBeenCalled();
+    });
   });
 
   describe('a marketplace\'s email that names its own number and the last mile\'s for one package', () => {

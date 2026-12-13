@@ -80,6 +80,7 @@ interface PrometheusRuntime {
   inboundEmailNextLinkTotal: Counter<'outcome'>;
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
+  inboundEmailDeletedNumberTotal: Counter<'ending'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
   shopImportSettingsTotal: Counter<'platform'>;
   shopImportAddedTotal: Counter<'shop' | 'follow' | 'platform'>;
@@ -318,6 +319,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'inbound_email_short_code_total',
       help: 'Emails read whose one tracking or parcel label stands before a code today\'s reading leaves unread, by the doubt ladder\'s row (0 a veto, 1 the carrier\'s own link carries it, 3 a tracking label in a shipping email, 5 nothing anchors it), outcome (added, would_add, refused) and reason (the veto, or what decided the row).',
       labelNames: ['row', 'outcome', 'reason'] as const,
+      registers: [registry],
+    }),
+    inboundEmailDeletedNumberTotal: new Counter({
+      name: 'inbound_email_deleted_number_total',
+      help: 'Numbers emails named whose parcel the account\'s owner had deleted for good, not added again, by how the email ended (ending: deleted when that was all it did).',
+      labelNames: ['ending'] as const,
       registers: [registry],
     }),
     shopImportSettingsTotal: new Counter({
@@ -837,6 +844,11 @@ export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'skipped_o
 /** An email's doubtful code, by the doubt ladder (inboundEmail/shortCodes.ts): one count for each email that holds one. */
 export function recordInboundEmailShortCode({ row, outcome, reason }: { row: string; outcome: string; reason: string }): void {
   count(runtime.inboundEmailShortCodeTotal, 'inbound_email_short_code_total', { row, outcome, reason });
+}
+
+/** Numbers an email named whose parcel its reader had deleted for good, which it did not add again, by how it ended. */
+export function recordInboundEmailDeletedNumbers(ending: string, numbers: number): void {
+  if (Number.isSafeInteger(numbers) && numbers > 0) count(runtime.inboundEmailDeletedNumberTotal, 'inbound_email_deleted_number_total', { ending }, numbers);
 }
 
 /** Where an order without a number, or the number it is given later, came from (parcelOrders.ts). */

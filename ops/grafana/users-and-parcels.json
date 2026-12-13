@@ -4722,6 +4722,70 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 102,
+      "title": "Numbers emails named whose parcel was deleted, not added again, per day",
+      "description": "Numbers an email to a forwarding address named whose parcel the account's owner had deleted for good in the last 90 days: the email does not add them again (inbound_email_deleted_number_total), by how the email ended: deleted when that was all it did, else added, known or named for an email that did more. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 183,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (ending) (increase(inbound_email_deleted_number_total[1d]))",
+          "legendFormat": "{{ending}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 52,
       "title": "Landing",

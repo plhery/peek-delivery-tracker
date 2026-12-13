@@ -21,10 +21,11 @@ export function accountShopOf(entry: Pick<InboundMailEntry, 'sender' | 'result'>
 
 /**
  * An email's result as the account reads it: one that started a wait for its shop reads `none`, with `waiting` on its
- * line (withAccountShops), so that apps from before it read the log as they did.
+ * line (withAccountShops), so that apps from before it read the log as they did. One that named only parcels its reader
+ * had deleted for good reads `none`, as before Peek remembered deletes: the apps have no line for it.
  */
-export function servedMailResult(result: InboundMailResult): Exclude<InboundMailResult, 'waiting'> {
-  return result === 'waiting' ? 'none' : result;
+export function servedMailResult(result: InboundMailResult): Exclude<InboundMailResult, 'waiting' | 'deleted'> {
+  return result === 'waiting' || result === 'deleted' ? 'none' : result;
 }
 
 /**
@@ -32,7 +33,7 @@ export function servedMailResult(result: InboundMailResult): Exclude<InboundMail
  * one whose shop link named no parcel yet says that Peek waits for the shop (`waiting`).
  */
 export function withAccountShops<Entry extends Pick<InboundMailEntry, 'sender' | 'result'>>(recent: readonly Entry[]):
-  (Omit<Entry, 'result'> & { result: Exclude<InboundMailResult, 'waiting'>; account?: string; waiting?: true })[] {
+  (Omit<Entry, 'result'> & { result: Exclude<InboundMailResult, 'waiting' | 'deleted'>; account?: string; waiting?: true })[] {
   return recent.map((entry) => {
     if (entry.result === 'waiting') return { ...entry, result: 'none', waiting: true };
     const account = accountShopOf(entry);

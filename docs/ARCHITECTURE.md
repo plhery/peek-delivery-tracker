@@ -552,7 +552,9 @@ Key server modules:
     at Example Shop", in the eight languages it reads). The reader's own message to a Peek address, written in a mail
     app (its X-Mailer or User-Agent) or marked as a forward with no other sender found in it, names no shop: its
     sender is the reader. One the account follows already costs nothing, and takes that name when it has none. A name
-    it has is never changed.
+    it has is never changed. One whose parcel the reader deleted for good in the last 90 days is not added again, nor
+    the other number of its twin pair, and an email that did nothing else is logged `deleted`, which the account's log
+    serves as `none`. An archived parcel is one the account follows. Adding by hand or through an assistant is unaffected.
     A link to a shop's own tracking page (parcelLab's `delivery-status.com`, as H&M's "Follow
     package") adds the parcels the shop's platform names, with the carrier it names, after the
     text's own numbers; a number the text names itself keeps its place. At most three such links
@@ -1265,6 +1267,10 @@ number, which no carrier tracks.
   a Gmail confirmation for three days. A new address replaces the old one; turning
   the setting off deletes the mailbox. Each day's count of emails is kept apart for seven
   days, so neither gives a new allowance.
+- **A parcel deleted for good** (`delete_owned_package`) leaves, in `private.deleted_numbers`, a
+  SHA-256 of the account's id with each number it answered to, never the number, so that an email
+  does not add it again. The scheduled maintenance pass deletes a hash 90 days after the delete;
+  deleting the account deletes them at once.
 - **A connected assistant** is a grant: its name, where its answers go, the scopes, when it
   was made and last used, and its tokens' digests. Disconnecting deletes the grant and its
   tokens. A grant whose tokens have all expired goes the next time the account lists its

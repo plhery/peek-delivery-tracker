@@ -31,8 +31,9 @@ export interface RereadNumber {
   /** A dry run's: how sure the reading is of its carrier. */
   confidence?: string;
   /**
-   * A dry run's: `new`, `followed` (the account follows it already), or `not added` (the email tells of its delivery).
-   * Once added: what became of it (ParcelAddition's outcome).
+   * A dry run's: `new`, `followed` (the account follows it already), `not added` (the email tells of its delivery), or
+   * `deleted` (its owner deleted its parcel for good, and it is not added again). Once added: what became of it
+   * (ParcelAddition's outcome).
    */
   outcome: string;
   /** For a carrier that finds a parcel only with its postcode: the email gives it, or its owner is asked for it. */
@@ -103,6 +104,8 @@ export async function rereadKeptMail(
   const ladder = shortCodeVerdict(mail, reading, numbers.map(({ normalized }) => normalized), waiting);
   if (ladder?.add) numbers.push(shortCodeNumber(ladder.add));
   const followed = await followedNumbers(service, kept.userId, numbers, pairs);
+  const deleted = reading.delivered ? new Set<string>()
+    : await service.accountDeletedNumbers(kept.userId, numbers.flatMap(({ normalized }) => (followed.has(normalized) ? [] : [normalized])));
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';
   return report({
     read,
@@ -113,8 +116,8 @@ export async function rereadKeptMail(
       return {
         carrier: match.carrier,
         confidence: match.confidence,
-        outcome: known ? 'followed' : reading.delivered ? 'not added' : 'new',
-        ...!known && !reading.delivered && needsPostcodeOnly(match.carrier, normalized) ? { postcode } : {},
+        outcome: known ? 'followed' : reading.delivered ? 'not added' : deleted.has(normalized) ? 'deleted' : 'new',
+        ...!known && !reading.delivered && !deleted.has(normalized) && needsPostcodeOnly(match.carrier, normalized) ? { postcode } : {},
         ...!known && ladder?.row === '2' && ladder.add?.normalized === normalized ? { toVerify: true as const } : {},
       };
     }),

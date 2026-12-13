@@ -12,6 +12,7 @@ function database(followed = new Map<string, string>()) {
   vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null);
   vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async () => followed);
   vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]);
+  vi.spyOn(service, 'accountDeletedNumbers').mockResolvedValue(new Set());
   vi.spyOn(service, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 } as never);
   const create = vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`);
   vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));

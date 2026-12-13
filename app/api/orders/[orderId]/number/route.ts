@@ -52,5 +52,7 @@ export const POST = withPeekToken(apiRoute<OrderParameters>(async (context) => {
     case 'limited': throw new HttpError(429, 'Today\'s allowance of new parcels is used up', addition.retryAfter
       ? { 'Retry-After': String(addition.retryAfter) } : undefined);
     case 'unavailable': throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
+    // Only an email skips a number whose parcel was deleted (AddingOptions.skipDeleted).
+    case 'deleted': throw new HttpError(409, 'This tracking number\'s parcel was deleted');
   }
 });

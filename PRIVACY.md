@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 9 December 2026
+Effective: 13 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -517,7 +517,11 @@ card could still have kept a screenshot or copy.
 ## Retention and control
 
 Parcel data remains until you delete the parcel or the account. Archiving a
-parcel only hides it from the active list and retains its history. A parcel's
+parcel only hides it from the active list and retains its history. When you
+delete a parcel for good, a one-way hash of each of its tracking numbers,
+combined with your account's id, is kept for 90 days, so that an email
+forwarded to your address does not add the parcel again; deleting the account
+deletes them at once. A parcel's
 note and its files are deleted with the parcel, or when you remove them. The time
 your apps last loaded your parcels is overwritten at each visit and deleted
 with the account. Turning off

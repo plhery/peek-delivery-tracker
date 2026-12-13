@@ -6,7 +6,9 @@ import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
-import { recordInboundEmail, recordInboundEmailNextLink, recordInboundEmailRedirectLinks, recordInboundEmailShortCode } from '../metrics';
+import {
+  recordInboundEmail, recordInboundEmailDeletedNumbers, recordInboundEmailNextLink, recordInboundEmailRedirectLinks, recordInboundEmailShortCode,
+} from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
@@ -30,8 +32,9 @@ export type InboundOutcome = InboundMailResult | 'dropped';
 /**
  * What an email did, said once for the whole email, its most telling outcome first: a parcel it added; then one it
  * could not add for the parcel limit or an allowance, which the owner can act on; then a followed parcel it gave a
- * name, a change the owner sees in the list; then parcels already followed, left as they were; then a delivery it
- * told of, whose parcel nobody follows and it does not add; then nothing.
+ * name, a change the owner sees in the list; then parcels already followed, left as they were; then parcels their owner
+ * had deleted for good, not added again (`deleted`); then a delivery it told of, whose parcel nobody follows and it
+ * does not add; then nothing.
  */
 export function mailResult(additions: readonly ParcelAddition[], { named = 0, delivered = false, waiting = false } = {}): InboundMailResult | 'unavailable' {
   const outcomes = new Set(additions.map(({ outcome }) => outcome));
@@ -41,6 +44,7 @@ export function mailResult(additions: readonly ParcelAddition[], { named = 0, de
   if (outcomes.has('limited')) return 'limited';
   if (named > 0) return 'named';
   if (outcomes.has('known')) return 'known';
+  if (outcomes.has('deleted')) return 'deleted';
   // Its shop link named no parcel yet: the account waits for the shop.
   if (waiting) return 'waiting';
   if (delivered) return 'delivered';
@@ -284,7 +288,7 @@ function addShortCode(
 ): Promise<ParcelAddition[]> {
   const postcode = emailPostcode(mail, reading);
   return addNumbersToAccount(service, userId, [shortCodeNumber(verdict.add)], name, {
-    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode,
+    retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode, skipDeleted: true,
     ...verdict.row === '2' ? { verify: { emailAt, postcode, shop: reading.label || null } } : {},
   });
 }
@@ -319,7 +323,7 @@ export async function addFromMail(
   // and an order confirmation's to the order, before it ships.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
-    addedBy: { by: 'email' },
+    addedBy: { by: 'email' }, skipDeleted: true,
     emailPostcode: emailPostcode(mail, reading),
     ...(linksOnly ? {} : {
       redirectLinks: mail.redirectLinks,
@@ -405,16 +409,21 @@ export async function receiveInboundMail(
   if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
   if (shortCode) recordInboundEmailShortCode(shortCode);
   const added = additions.filter(({ outcome }) => outcome === 'added').length;
+  const deleted = additions.filter(({ outcome }) => outcome === 'deleted').length;
+  recordInboundEmailDeletedNumbers(result, deleted);
   if (linksOnly && result === 'none') return ignored('links');
   await service.recordInboundMail(userId, result, added, null, label || mail.sender);
   if (linksOnly ? added > 0 : result !== 'limited' && result !== 'full') await keep(service, userId, raw);
-  return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted, checked);
+  return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted, checked, deleted);
 }
 
-function finish(outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0, noted = false, checked = 0): InboundOutcome {
+function finish(
+  outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0, noted = false, checked = 0, deleted = 0,
+): InboundOutcome {
   recordInboundEmail(outcome, reason);
   logOperationalEvent('inbound_email', {
     outcome, ...(reason ? { reason } : {}), numbers, added, named, ...(noted ? { noted } : {}), ...(checked ? { checked } : {}),
+    ...(deleted ? { deleted } : {}),
   });
   return outcome;
 }

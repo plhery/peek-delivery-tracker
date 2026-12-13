@@ -32,12 +32,13 @@ function mail(from: string, subject: string, body: string): Uint8Array {
 const shipped = mail('"Example Shop" <orders@example-shop.test>', 'Your order has shipped', `Your parcel ${UPS} is on its way.`);
 
 /** The kept email `raw`, received `hours` ago, and an account that follows `known`. */
-function kept(raw: Uint8Array, hours: number, known: string[] = []) {
+function kept(raw: Uint8Array, hours: number, known: string[] = [], deleted: string[] = []) {
   const service = SupabaseServiceClient.prototype;
   return {
     read: vi.spyOn(service, 'keptInboundMail').mockImplementation(async (id) => (id === 7 ? { userId, receivedAt: hoursAgo(hours), raw } : null)),
     known: vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (_, numbers) => new Map(numbers.filter((n) => known.includes(n)).map((n) => [n, `known-${n}`]))),
     parcels: vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]),
+    deleted: vi.spyOn(service, 'accountDeletedNumbers').mockImplementation(async (_, numbers) => new Set(numbers.filter((n) => deleted.includes(n)))),
     country: vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null),
     claimReceived: vi.spyOn(service, 'claimReceivedInboundMail').mockResolvedValue(true),
     claimMail: vi.spyOn(service, 'claimInboundMail').mockResolvedValue({ allowed: true, scope: null }),
@@ -103,6 +104,15 @@ describe('a kept email read again', () => {
     expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'ups', outcome: 'followed' }] });
     const report = await (await posted({ id: 7, apply: true })).json();
     expect(report).toMatchObject({ applied: true, result: 'known', numbers: [{ carrier: 'ups', outcome: 'known' }] });
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.record).not.toHaveBeenCalled();
+  });
+
+  it('says a number whose parcel its reader deleted for good is not added again, and adds none', async () => {
+    const db = kept(shipped, 2, [], [UPS]);
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'ups', outcome: 'deleted' }] });
+    const report = await (await posted({ id: 7, apply: true })).json();
+    expect(report).toMatchObject({ applied: true, result: 'deleted', numbers: [{ carrier: 'ups', outcome: 'deleted' }] });
     expect(db.create).not.toHaveBeenCalled();
     expect(db.record).not.toHaveBeenCalled();
   });

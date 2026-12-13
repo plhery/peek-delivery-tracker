@@ -522,6 +522,8 @@ const OUTCOME_TEXT: Record<ParcelAddition['outcome'], string> = {
   limited: 'not added: today\'s allowance is used up',
   full: 'not added: the account follows as many parcels as it may',
   unavailable: 'not added: try again later',
+  // Only an email skips a number whose parcel was deleted (AddingOptions.skipDeleted): an assistant adds it.
+  deleted: 'not added: its parcel was deleted',
 };
 
 /**

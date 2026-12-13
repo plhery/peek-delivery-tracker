@@ -228,7 +228,7 @@ function rows(value: unknown): JsonObject[] {
   return Array.isArray(value) ? value.filter(isRecord) : [];
 }
 
-const INBOUND_MAIL_RESULTS = new Set(['added', 'known', 'named', 'delivered', 'none', 'limited', 'full', 'confirmation', 'ignored', 'waiting']);
+const INBOUND_MAIL_RESULTS = new Set(['added', 'known', 'named', 'delivered', 'none', 'limited', 'full', 'confirmation', 'ignored', 'waiting', 'deleted']);
 
 function inboundMailbox(value: unknown): InboundMailbox | null {
   const row = Array.isArray(value) ? value[0] : value;
@@ -481,8 +481,12 @@ export interface InboundMailbox {
   emailNotes: boolean;
 }
 
-/** `waiting`: the email's shop link named no parcel yet, and the account waits for the shop (shop_waits). */
-export type InboundMailResult = 'added' | 'known' | 'named' | 'delivered' | 'none' | 'limited' | 'full' | 'confirmation' | 'ignored' | 'waiting';
+/**
+ * `waiting`: the email's shop link named no parcel yet, and the account waits for the shop (shop_waits). `deleted`: it
+ * named only numbers whose parcel the account had deleted for good, and added none again (accountDeletedNumbers).
+ */
+export type InboundMailResult =
+  'added' | 'known' | 'named' | 'delivered' | 'none' | 'limited' | 'full' | 'confirmation' | 'ignored' | 'waiting' | 'deleted';
 
 /** One email to a forwarding address: when it came, who sent it and what it did. */
 export interface InboundMailEntry {
@@ -1911,6 +1915,19 @@ export class SupabaseServiceClient extends SupabaseClient {
       if (typeof row.tracking_number === 'string' && typeof row.package_id === 'string') known.set(row.tracking_number, row.package_id);
     }
     return known;
+  }
+
+  /**
+   * The numbers among `numbers` whose parcel the account deleted for good in the last 90 days (delete_owned_package
+   * keeps a hash of each), which a forwarded email does not add again.
+   */
+  async accountDeletedNumbers(userId: string, numbers: string[]): Promise<Set<string>> {
+    if (!numbers.length) return new Set();
+    const found = await this.request('/rest/v1/rpc/account_deleted_numbers', {
+      method: 'POST',
+      body: { p_user_id: userId, p_numbers: numbers },
+    });
+    return new Set(rows(found).flatMap((row) => (typeof row.tracking_number === 'string' ? [row.tracking_number] : [])));
   }
 
   /**

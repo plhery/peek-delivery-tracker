@@ -98,7 +98,7 @@ describe('an email as it is handed to the mail library', () => {
     const actual = await vi.importActual<typeof import('nodemailer')>('nodemailer');
     const oneClick = `https://peek.example.com/api/email/unsubscribe?t=${'t'.repeat(22)}.${'s'.repeat(43)}`;
     const message = deliveryEmail('alex@example.com', {
-      subject: 'Your sneakers were delivered', text: email.text, html: email.html, card,
+      subject: 'Your sneakers were delivered', text: email.text, html: email.html, card, shop: 'none',
     }, oneClick);
     const written = await actual.default.createTransport({ streamTransport: true, buffer: true, newline: 'windows' })
       .sendMail(mailOptions(settings, message));

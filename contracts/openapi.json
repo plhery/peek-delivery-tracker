@@ -170318,9 +170318,10 @@
           "aftership",
           "sendcloud",
           "parcelpanel",
-          "manhattan"
+          "manhattan",
+          "amazon"
         ],
-        "description": "The platform that runs a shop's tracking page: `shopify` is a Shopify shop's order page. An app that knows no such platform leaves the wait out."
+        "description": "The platform that runs a shop's tracking page: `shopify` is a Shopify shop's order page, `amazon` Amazon's short link to a Share tracking page (`a.co/d/…`), which no wait keeps. An app that knows no such platform leaves the wait out."
       },
       "ShopLinkFailure": {
         "type": "string",
@@ -170345,6 +170346,10 @@
         "properties": {
           "tracking_number": {
             "type": "string"
+          },
+          "tracking_url": {
+            "type": "string",
+            "description": "The link the carrier tracks the parcel by, where the number alone is not enough, as an Amazon Share tracking link, whose share token is the number: Add takes the link in the number's place."
           },
           "carrier": {
             "type": "string",

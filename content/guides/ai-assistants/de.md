@@ -96,7 +96,7 @@ Frag in deinen eigenen Worten, zum Beispiel:
 
 Er kann auch die Pakete heraussuchen, die dich brauchen, etwa eines, das an einer Abholstelle wartet, oder eines, dessen Paketdienst die Postleitzahl der Lieferadresse braucht, und die, die heute erwartet werden, in deiner Zeitzone. Erlaubst du ihm, deine Pakete zu ändern, gib ihm die Postleitzahl, und Peek speichert sie für dieses Paket und schaut erneut nach; Peek schickt nie eine Postleitzahl zurück.
 
-Um Pakete hinzuzufügen, gib ihm eine Sendungsnummer oder den Versandteil einer E-Mail: Peek verfolgt jede Sendungsnummer, die es darin findet, bis zu 10 auf einmal, und speichert nur die Nummern und den angegebenen Namen, nie den Text. Ein Link zur eigenen Tracking-Seite eines Shops, etwa „Follow package“ von H&M, fügt die Pakete hinzu, die diese Seite nennt, oder lässt Peek warten, bis der Shop verschickt. Eine Bestellnummer ist keine Sendungsnummer: [So unterscheidest du sie](guide:find-tracking-number).
+Um Pakete hinzuzufügen, gib ihm eine Sendungsnummer oder den Versandteil einer E-Mail: Peek verfolgt jede Sendungsnummer, die es darin findet, bis zu 10 auf einmal, und speichert nur die Nummern und den angegebenen Namen, nie den Text. Ein Link zur eigenen Tracking- oder Bestellseite eines Shops, etwa „Follow package“ von H&M oder der Link zur Bestellung in der Bestellbestätigung eines Shopify-Shops, fügt die Pakete hinzu, die diese Seite nennt, oder lässt Peek warten, bis der Shop verschickt. Auch ein aus der Amazon-App geteilter Tracking-Link fügt sein Paket hinzu. Eine Bestellnummer ist keine Sendungsnummer: [So unterscheidest du sie](guide:find-tracking-number).
 
 ### Amazon-Bestellungen
 

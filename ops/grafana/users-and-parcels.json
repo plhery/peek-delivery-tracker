@@ -5037,7 +5037,7 @@
       "type": "timeseries",
       "id": 112,
       "title": "Shop links read, per day, by platform and outcome",
-      "description": "Shop tracking-page links read (shop_link_total), by the platform that runs the page (parcellab, shopify, …; redirect for a mailing tool's click that led to none) and how it ended: resolved (it named its parcels), or why it named none, such as no_tracking_yet before the shop ships. The second series splits the same reads by what brought the link: email, assistant or another way a text is added; web, apple or android for a link pasted in that app's Add; wait for a wait's check. From Prometheus; the counters restart with each deploy.",
+      "description": "Shop tracking-page links read (shop_link_total), by the platform that runs the page (parcellab, shopify, …; amazon for Amazon's short link to a Share tracking page; redirect for a mailing tool's click that led to none) and how it ended: resolved (it named its parcels), or why it named none, such as no_tracking_yet before the shop ships. The second series splits the same reads by what brought the link: email, assistant or another way a text is added; web, apple or android for a link pasted in that app's Add; wait for a wait's check. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"

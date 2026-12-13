@@ -16,7 +16,7 @@ export function useShopLinkReading(
   text: string,
   hasNumber: boolean,
   auth: ApiAuth | undefined,
-  onFound: (trackingNumber: string, carrier: CarrierId | null) => void,
+  onFound: (numberOrLink: string, carrier: CarrierId | null) => void,
 ) {
   return useShopLinkReadingWith(text, hasNumber, auth, onFound, shopLinkReader);
 }

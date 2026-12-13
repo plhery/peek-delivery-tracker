@@ -108,10 +108,11 @@ export async function removeShopWait(service: SupabaseServiceClient, userId: str
 export async function keepShopWaits(
   service: SupabaseServiceClient,
   userId: string,
-  links: readonly WaitLink[],
+  asked: readonly WaitLink[],
   label: string,
   { soon = false, now = Date.now(), addedBy }: { soon?: boolean; now?: number; addedBy?: AddedBy } = {},
 ): Promise<ApiShopWait[]> {
+  const links = asked.filter(({ platform }) => waitsFor(platform));
   if (!links.length) return [];
   const params = new URLSearchParams({ select: `${WAIT_COLUMNS},link`, user_id: `eq.${userId}`, expired_at: 'is.null', limit: String(MOST_OPEN_WAITS + 1) });
   const open = (waitRows(await service.request(`/rest/v1/shop_waits?${params}`)) as (WaitRow & { link: string })[]);
@@ -154,11 +155,19 @@ export async function keepShopWaits(
 }
 
 /**
- * The links of a text's unresolved shop links worth waiting for, each with its session. A mailing tool's redirect never
- * waits, as each check would count another click of the reader's: one that led to a platform's page waits for that page.
+ * Links no wait keeps. A mailing tool's redirect counts another click of the reader's at each check: one that led to a
+ * platform's page waits for that page. Amazon's short link opens a shipped parcel's Share tracking page or none.
  */
+const NEVER_WAITS: ReadonlySet<string> = new Set(['redirect', 'amazon']);
+
+/** Whether a wait may keep a link of the platform. */
+export function waitsFor(platform: string): boolean {
+  return !NEVER_WAITS.has(platform);
+}
+
+/** The links of a text's unresolved shop links worth waiting for, each with its session. */
 export function waitableLinks(unresolved: readonly UnresolvedShopLink[]): WaitLink[] {
-  return unresolved.filter(({ reason, link }) => WAITABLE.has(reason) && link.platform !== 'redirect')
+  return unresolved.filter(({ reason, link }) => WAITABLE.has(reason) && waitsFor(link.platform))
     .map(({ link, session }) => (session ? { ...link, session } : link));
 }
 

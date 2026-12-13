@@ -25,6 +25,7 @@ const PLATFORM_NAMES: Readonly<Record<string, string>> = {
   sendcloud: 'Sendcloud',
   parcelpanel: 'ParcelPanel',
   manhattan: 'Manhattan Active Omni',
+  amazon: 'Amazon',
 };
 
 /** The shop's name from its address's word (`hm`, `new-yorker`), or null without one. */

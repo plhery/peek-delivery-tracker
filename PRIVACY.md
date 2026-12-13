@@ -30,7 +30,7 @@ using Peek involves.
   postcode, a private tracking link, a reference that itself contains the
   postcode, or the last four digits of the recipient's or sender's phone.
 - A link to a shop's tracking or order page that names no parcel yet, from an
-  email you forward or one you paste: in an account, the service keeps it, with
+  email you forward, one you paste or one an assistant you connect sends: in an account, the service keeps it, with
   the name the parcel will take and the cookies the shop's site gives when the
   page is first read, and reads the page again every few hours for 14 days, as
   the same visitor. Only the parcel's number and carrier are taken from it. The
@@ -84,7 +84,8 @@ using Peek involves.
   them, to edit or archive them), when you connected it and when it last used Peek, and
   its keys, kept only as fingerprints that cannot be turned back into them. Of
   a text the assistant sends to add parcels, the service keeps only the
-  tracking numbers it adds and the name given, never the text itself.
+  tracking numbers it adds, the private tracking link a carrier needs, the
+  name given and a shop's link it waits for, as below, never the text itself.
 - The links you make to share a parcel or to follow one without an account, and
   what each link shows.
 - What you answer when a parcel's page asks whether it is right, and what an

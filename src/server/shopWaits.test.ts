@@ -64,6 +64,9 @@ describe('a wait for a shop to ship', () => {
     // A mailing tool's redirect never waits: each check would count another click.
     const redirect = { platform: 'redirect' as const, url: 'https://link.shop.example/u/nrd.php?p=abc' };
     expect(waitableLinks([{ platform: 'parcellab', shop: 'hm', reason: 'no_tracking_yet', link: redirect }])).toEqual([]);
+    // Nor does Amazon's short link: it opens a shipped parcel's Share tracking page, or none.
+    const amazon = { platform: 'amazon' as const, url: 'https://a.co/d/0aB1cD2e' };
+    expect(waitableLinks([{ platform: 'amazon', shop: null, reason: 'unavailable', link: amazon }])).toEqual([]);
     // A Shopify order page, as a redirect led to it, waits with the cookies its visit was given.
     const order = { platform: 'shopify' as const, url: SHOPIFY, shop: 'example-shop' };
     expect(waitableLinks([{ platform: 'shopify', shop: 'example-shop', reason: 'no_tracking_yet', link: order, session: 'cookies' }]))
@@ -95,6 +98,12 @@ describe('a wait for a shop to ship', () => {
     expect(calls.every(({ path }) => !path.includes('orderNo'))).toBe(true);
     // Kept without saying how the link came in, it says nothing.
     expect(insert?.body).not.toHaveProperty('added_by');
+  });
+
+  it("keeps no wait for Amazon's short link, even when a reader asks", async () => {
+    const { client, calls } = service(() => { throw new Error('not asked'); });
+    await expect(keepShopWaits(client, USER, [{ platform: 'amazon', url: 'https://a.co/d/0aB1cD2e' }], '', { now: NOW })).resolves.toEqual([]);
+    expect(calls).toEqual([]);
   });
 
   it('keeps how the link came in, for the parcels it leads to', async () => {

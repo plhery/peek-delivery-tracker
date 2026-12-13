@@ -26,7 +26,9 @@ internal const val SHOP_LINKS = "/api/shop-links"
  * parcelLab, a shop's own page (`delivery-status.com` and its subdomains) or parcelLab's portal (`prtl.parcellab.com`
  * under `/trackings/`), over http or https. On Shopify, an order's page over https: on the shop's own domain as its
  * emails link it (`/<shop id>/orders/<order token>`) or in the customer account on `shopify.com`
- * (`/<shop id>/account/orders/<order token>`), `/authenticate` after either or not. A link's host and path are read as
+ * (`/<shop id>/account/orders/<order token>`), `/authenticate` after either or not. On Amazon, the short link the Amazon
+ * app's Share tracking button hands out (`a.co/d/…`, `amzn.eu/d/…`, `amzn.asia/d/…`, `amzn.in/d/…`), which Peek follows
+ * to the parcel's Share tracking link. A link's host and path are read as
  * a browser's URL parser reads them, so a lookalike (`delivery-status.com.example.test`, a host after a backslash or an
  * `@`) is no link; a host that isn't ASCII once percent-decoded is none either, where the scraper would map it first.
  */
@@ -71,8 +73,15 @@ object ShopTrackingLinks {
     internal fun link(raw: String): String? {
         val text = raw.dropLastWhile { it in TRAILING }
         val address = address(text) ?: return null
-        return if (parcelLab(address) || shopify(address)) text else null
+        return if (parcelLab(address) || shopify(address) || amazonShort(address)) text else null
     }
+
+    /** Amazon's short link (the scraper's `amazonShortLink`): one region's host, `/d/` and a short code. */
+    private fun amazonShort(address: Address): Boolean =
+        address.host.removePrefix("www.") in AMAZON_SHORT_HOSTS && amazonShortPath.matches(address.path)
+
+    private val AMAZON_SHORT_HOSTS = setOf("a.co", "amzn.eu", "amzn.asia", "amzn.in")
+    private val amazonShortPath = Regex("/d/[A-Za-z0-9]{5,16}/?")
 
     /** parcelLab's pages (the scraper's `parcelLabLink`): a shop's own on `delivery-status.com`, or the portal's. */
     private fun parcelLab(address: Address): Boolean {
@@ -199,8 +208,14 @@ sealed interface ShopLinkReading {
     /** Peek asks the shop's platform. */
     data object Reading : ShopLinkReading
 
-    /** The link names a parcel: its number fills the field in, with its carrier where the catalog knows it. */
-    data class Found(val trackingNumber: String, val carrier: CarrierId?) : ShopLinkReading
+    /**
+     * The link names a parcel: its number fills the field in, with its carrier where the catalog knows it, or the link
+     * the carrier tracks it by where it needs one, as an Amazon Share tracking link ([trackingUrl]).
+     */
+    data class Found(val trackingNumber: String, val carrier: CarrierId?, val trackingUrl: String? = null) : ShopLinkReading {
+        /** What the field takes: the link where the carrier tracks by it, else the number. */
+        val filling: String get() = trackingUrl ?: trackingNumber
+    }
 
     /** The link names no parcel yet, or none Peek can read: [link] says why and for which shop. */
     data class Unresolved(val link: UnresolvedShopLink) : ShopLinkReading
@@ -217,7 +232,7 @@ sealed interface ShopLinkReading {
             val parcel = response.parcels.firstOrNull { it.trackingNumber.isNotBlank() }
             if (parcel != null) {
                 val carrier = CarrierId(parcel.carrier).takeIf { it != CarrierId.Unknown && it in catalog.definitions }
-                return Found(parcel.trackingNumber, carrier)
+                return Found(parcel.trackingNumber, carrier, parcel.trackingUrl?.takeIf { it.isNotBlank() })
             }
             return response.unresolved.firstOrNull()?.let(::Unresolved) ?: Failed
         }

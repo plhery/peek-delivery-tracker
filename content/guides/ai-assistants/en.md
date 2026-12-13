@@ -96,7 +96,7 @@ Ask in your own words, for example:
 
 It can also pick out the parcels that need you, such as one waiting at a pickup point or one whose carrier needs the delivery postcode, and those expected today, in your time zone. If you let it change your parcels, give it the postcode and Peek saves it for that parcel and checks again; Peek never sends a postcode back.
 
-To add parcels, give it a tracking number or the shipping part of an email: Peek follows each tracking number it finds, up to 10 at a time, and keeps only the numbers and the name given, never the text. A link to a shop's own tracking page, such as H&M's "Follow package", adds the parcels that page names, or has Peek wait until the shop ships. An order number isn't a tracking number: [here's how to tell them apart](guide:find-tracking-number).
+To add parcels, give it a tracking number or the shipping part of an email: Peek follows each tracking number it finds, up to 10 at a time, and keeps only the numbers and the name given, never the text. A link to a shop's own tracking or order page, such as H&M's "Follow package" or the "View your order" link in a Shopify shop's order confirmation, adds the parcels that page names, or has Peek wait until the shop ships. A tracking link shared from the Amazon app adds its parcel too. An order number isn't a tracking number: [here's how to tell them apart](guide:find-tracking-number).
 
 ### Amazon orders
 

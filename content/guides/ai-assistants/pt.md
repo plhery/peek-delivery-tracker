@@ -96,7 +96,7 @@ Pede com as tuas palavras, por exemplo:
 
 Também consegue encontrar as encomendas que precisam de ti, como uma à espera num ponto de levantamento ou uma cuja transportadora precisa do código postal de entrega, e as previstas para hoje, no teu fuso horário. Se o deixares alterar as tuas encomendas, dá-lhe o código postal e o Peek guarda-o para essa encomenda e volta a verificar; o Peek nunca lhe devolve um código postal.
 
-Para adicionar encomendas, dá-lhe um número de seguimento ou a parte do e-mail sobre o envio: o Peek segue cada número de seguimento que encontrar, até 10 de cada vez, e guarda só os números e o nome indicado, nunca o texto. Uma ligação para a página de seguimento da própria loja, como o «Follow package» da H&M, adiciona as encomendas que essa página indica, ou faz o Peek esperar até a loja a enviar. Um número de pedido não é um número de seguimento: [vê como os distinguir](guide:find-tracking-number).
+Para adicionar encomendas, dá-lhe um número de seguimento ou a parte do e-mail sobre o envio: o Peek segue cada número de seguimento que encontrar, até 10 de cada vez, e guarda só os números e o nome indicado, nunca o texto. Uma ligação para a página de seguimento ou de encomenda da própria loja, como o «Follow package» da H&M ou a ligação para ver a encomenda na confirmação de uma loja Shopify, adiciona as encomendas que essa página indica, ou faz o Peek esperar até a loja a enviar. Uma ligação de seguimento partilhada a partir da app da Amazon também adiciona a sua encomenda. Um número de pedido não é um número de seguimento: [vê como os distinguir](guide:find-tracking-number).
 
 ### Encomendas da Amazon
 

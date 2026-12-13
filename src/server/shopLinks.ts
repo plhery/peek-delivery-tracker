@@ -127,7 +127,10 @@ export async function resolveSafely(
   }
 }
 
-/** The numbers a shop's platform named, each once, as a text's numbers are read. */
+/**
+ * The numbers a shop's platform named, each once, as a text's numbers are read, with the link a carrier tracks by
+ * where it needs one, as an Amazon Share tracking link an Amazon short link led to.
+ */
 export function parcelNumbers(parcels: readonly ShopLinkParcel[]): NumberInText[] {
   const numbers = new Map<string, NumberInText>();
   for (const parcel of parcels) {
@@ -136,6 +139,7 @@ export function parcelNumbers(parcels: readonly ShopLinkParcel[]): NumberInText[
     numbers.set(normalized, { normalized, match: {
       trackingNumber: parcel.trackingNumber, carrier: parcel.carrier, confidence: parcel.confidence,
       candidates: parcel.carrier === 'unknown' ? [] : [parcel.carrier], preferred: [], source: 'link',
+      ...parcel.trackingUrl ? { trackingUrl: parcel.trackingUrl } : {},
     } });
   }
   return [...numbers.values()];

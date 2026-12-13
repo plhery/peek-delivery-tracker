@@ -96,7 +96,7 @@ Chiedi con parole tue, per esempio:
 
 Può anche individuare i pacchi che hanno bisogno di te, come uno in attesa in un punto di ritiro o uno il cui corriere ha bisogno del codice postale di consegna, e quelli previsti per oggi, nel tuo fuso orario. Se gli permetti di modificare i tuoi pacchi, dagli il codice postale: Peek lo salva per quel pacco e controlla di nuovo; Peek non rimanda mai indietro un codice postale.
 
-Per aggiungere pacchi, dagli un codice tracking o la parte dell'e-mail sulla spedizione: Peek segue ogni codice tracking che ci trova, fino a 10 alla volta, e conserva solo i codici e il nome indicato, mai il testo. Un link alla pagina di tracciamento di un negozio, come «Follow package» di H&M, aggiunge i pacchi che quella pagina nomina, oppure fa aspettare Peek finché il negozio non spedisce. Un numero d'ordine non è un codice tracking: [ecco come distinguerli](guide:find-tracking-number).
+Per aggiungere pacchi, dagli un codice tracking o la parte dell'e-mail sulla spedizione: Peek segue ogni codice tracking che ci trova, fino a 10 alla volta, e conserva solo i codici e il nome indicato, mai il testo. Un link alla pagina di tracciamento o dell'ordine di un negozio, come «Follow package» di H&M o il link per vedere l'ordine nella conferma di un negozio Shopify, aggiunge i pacchi che quella pagina nomina, oppure fa aspettare Peek finché il negozio non spedisce. Anche un link di tracciamento condiviso dall'app Amazon aggiunge il suo pacco. Un numero d'ordine non è un codice tracking: [ecco come distinguerli](guide:find-tracking-number).
 
 ### Ordini Amazon
 

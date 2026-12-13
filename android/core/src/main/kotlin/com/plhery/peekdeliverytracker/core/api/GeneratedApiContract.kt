@@ -12551,6 +12551,7 @@ enum class ShopPlatform(val rawValue: String) {
     @SerialName("sendcloud") Sendcloud("sendcloud"),
     @SerialName("parcelpanel") Parcelpanel("parcelpanel"),
     @SerialName("manhattan") Manhattan("manhattan"),
+    @SerialName("amazon") Amazon("amazon"),
     ;
 
     companion object {
@@ -12576,6 +12577,7 @@ enum class ShopLinkFailure(val rawValue: String) {
 @Serializable
 data class ShopLinkParcel(
     @SerialName("tracking_number") val trackingNumber: String,
+    @SerialName("tracking_url") val trackingUrl: String? = null,
     val carrier: String,
     val confidence: ShopLinkParcelConfidence,
 )

@@ -168,6 +168,33 @@ class ShopLinksTests {
     }
 
     @Test
+    fun amazonsShortLinkIsAShopLinkInEachRegion() {
+        // As the Amazon app's Share tracking button hands it out (made-up codes); the scraper asks it without a user or port.
+        val accepted = listOf(
+            "https://a.co/d/0aB1cD2e",
+            "https://amzn.eu/d/3xGkP2a",
+            "http://amzn.asia/d/9QwErTy/",
+            "https://www.amzn.in/d/aBcDeF1?ref=share",
+            "HTTPS://A.CO/d/0aB1cD2e",
+            "https://someone@a.co/d/0aB1cD2e",
+            "https://a.co:8443/d/0aB1cD2e#top",
+        )
+        for (link in accepted) assertEquals(link, listOf(link), ShopTrackingLinks.links(link))
+        val refused = listOf(
+            "https://a.co/0aB1cD2e",
+            "https://a.co/d/",
+            "https://a.co/d/0aB1",
+            "https://a.co/D/0aB1cD2e",
+            "https://amzn.eu/d/0aB1cD2e/extra",
+            "https://amzn.to/3xGkP2a",
+            "https://a.co.example.test/d/0aB1cD2e",
+            "https://a.co@example.test/d/0aB1cD2e",
+            "https://example.test/d/0aB1cD2e?host=a.co",
+        )
+        for (link in refused) assertEquals(link, emptyList<String>(), ShopTrackingLinks.links(link))
+    }
+
+    @Test
     fun linksAreFoundInProseAndInAnEmailsHtml() {
         assertEquals(
             listOf("https://hm.delivery-status.com/x"),
@@ -237,6 +264,23 @@ class ShopLinksTests {
                 catalog,
             ),
         )
+    }
+
+    @Test
+    fun anAmazonShortLinkFillsInTheShareTrackingLinkItOpens() = runTest {
+        // Its share token is the number, and the link is what the carrier tracks by: the field takes the link.
+        val short = "https://a.co/d/0aB1cD2e"
+        val token = "0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0"
+        val shared = "https://www.amazon.com/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING&shareToken=$token"
+        val catalog = CarrierCatalog.shared
+        assertEquals(short, ParcelAddition(trackingInput = short, catalog = catalog).shopLinkQuery)
+        val body = """{"links":1,"parcels":[{"tracking_number":"$token","carrier":"amazon-order","confidence":"high","tracking_url":"$shared"}],"unresolved":[]}"""
+        val found = ShopLinkReading.answer(client(RecordingTransport { jsonResponse(200, body) }).readShopLink(short), catalog)
+        assertEquals(ShopLinkReading.Found(token, CarrierId.AmazonOrder, shared), found)
+        assertEquals(shared, (found as ShopLinkReading.Found).filling)
+        assertEquals(token, ShopLinkReading.Found(token, null).filling)
+        // Filled in, the link is the carrier's, which the field reads for its number rather than as a shop's.
+        assertNull(ParcelAddition(trackingInput = shared, catalog = catalog).shopLinkQuery)
     }
 
     @Test

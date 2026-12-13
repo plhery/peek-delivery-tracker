@@ -24,6 +24,20 @@ describe('reading a shop link for the Add sheet and the share sheet', () => {
     expect(answer).not.toContain('orderNo');
   });
 
+  it("answers the Share tracking link an Amazon short link leads to, and never offers to wait for one", async () => {
+    // A made-up share token.
+    const shared = 'https://www.amazon.com/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING&shareToken=0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0';
+    const found = await readShopLinks(context({ text: 'Track my package: https://a.co/d/0aB1cD2e' }), 'test:4', async () => ({
+      platform: 'amazon', status: 'resolved',
+      parcels: [{ trackingNumber: '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0', carrier: 'amazon-order', confidence: 'high', trackingUrl: shared }],
+    }));
+    expect(await found.json()).toEqual({ links: 1, parcels: [{
+      tracking_number: '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0', carrier: 'amazon-order', confidence: 'high', tracking_url: shared,
+    }], unresolved: [] });
+    const missing = await readShopLinks(context({ text: 'https://amzn.eu/d/0aB1cD2e' }), 'test:4', async () => ({ platform: 'amazon', status: 'unresolved', reason: 'not_found' }));
+    expect(await missing.json()).toMatchObject({ unresolved: [{ platform: 'amazon', platform_name: 'Amazon', shop_name: null, reason: 'not_found', waitable: false }] });
+  });
+
   it('asks nothing for a text without a shop link, and refuses an empty text or a flood', async () => {
     const none = await readShopLinks(context({ text: 'https://example.com/?orderNo=1' }), 'test:2', async () => { throw new Error('not asked'); });
     expect(await none.json()).toEqual({ links: 0, parcels: [], unresolved: [] });

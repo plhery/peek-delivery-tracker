@@ -203,10 +203,10 @@ export function AddParcelSheet({
   // for a pause or a paste, then stay put while editing continues.
   const settledTrackingNumber = readTrackingInput(settledTrackingInput).trackingNumber;
   // A shop's tracking-page link names its parcel through the shop's platform, or says it hasn't shipped yet.
-  const shopLink = useShopLinkReading(settledTrackingInput, Boolean(settledTrackingNumber), apiAuth, (number, carrier) => {
-    setTrackingInputValue(number);
-    setSettledTrackingInput(number);
-    setRecognitionNumber(normalizeTrackingNumber(number));
+  const shopLink = useShopLinkReading(settledTrackingInput, Boolean(settledTrackingNumber), apiAuth, (filled, carrier) => {
+    setTrackingInputValue(filled);
+    setSettledTrackingInput(filled);
+    setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(filled).trackingNumber));
     if (carrier) setSelectedCarrier(carrier);
   });
   const waitForShop = shopLink.canWait && !trackingNumber;

@@ -12656,6 +12656,7 @@ enum ShopPlatform: String, Codable, CaseIterable, Hashable, Sendable, Identifiab
     case sendcloud
     case parcelpanel
     case manhattan
+    case amazon
 
     var id: String { rawValue }
 }
@@ -12673,8 +12674,16 @@ enum ShopLinkFailure: String, Codable, CaseIterable, Hashable, Sendable, Identif
 
 struct ShopLinkParcel: Codable, Equatable, Hashable, Sendable {
     var trackingNumber: String
+    var trackingURL: String? = nil
     var carrier: String
     var confidence: ShopLinkParcelConfidence
+
+    private enum CodingKeys: String, CodingKey {
+        case trackingNumber
+        case trackingURL = "trackingUrl"
+        case carrier
+        case confidence
+    }
 }
 
 struct UnresolvedShopLink: Codable, Equatable, Hashable, Sendable {

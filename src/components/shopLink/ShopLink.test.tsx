@@ -51,6 +51,17 @@ describe('a shop link in Add', () => {
     expect(screen.getByRole('button', { name: /^add parcel$/i })).toBeInTheDocument();
   });
 
+  it('fills in the Share tracking link an Amazon short link leads to, which the carrier tracks by', async () => {
+    // A made-up share token.
+    const token = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0';
+    const shared = `https://www.amazon.com/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING&shareToken=${token}`;
+    vi.mocked(readShopLink).mockResolvedValue({ links: 1, parcels: [{ tracking_number: token, carrier: 'amazon-order', confidence: 'high', tracking_url: shared }], unresolved: [] });
+    render(<AddParcelSheet apiAuth={auth} onAdd={vi.fn()} onClose={vi.fn()} initialTrackingInput="https://a.co/d/0aB1cD2e" />);
+    await waitFor(() => expect(screen.getByRole('textbox', { name: /tracking number/i })).toHaveValue(shared));
+    expect(readShopLink).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: /^add parcel$/i })).toBeInTheDocument();
+  });
+
   it('says plainly when the page can\'t be read', async () => {
     vi.mocked(readShopLink).mockResolvedValue({ links: 1, parcels: [], unresolved: [{ ...notYet.unresolved[0], reason: 'unsupported', waitable: false }] });
     render(<AddParcelSheet apiAuth={auth} onAdd={vi.fn()} onClose={vi.fn()} initialTrackingInput={LINK} />);

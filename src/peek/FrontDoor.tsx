@@ -146,14 +146,15 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // The sample is read while the box opens, so its page opens with it.
   const sample = useRef<Promise<ParcelLinkView> | null>(null);
   const touch = useCallback(() => setTouched(true), []);
-  // A shop's tracking-page link names its parcel through the shop's platform, as in Add: the number it names goes in
-  // the field as if pasted, with its carrier. One that names none yet says so, in place of "no tracking number".
+  // A shop's tracking-page link names its parcel through the shop's platform, as in Add: the number it names, or the
+  // link its carrier tracks by, goes in the field as if pasted, with its carrier. One that names none yet says so, in
+  // place of "no tracking number".
   const shopLink = useShopLinkReadingWith(state.settled, Boolean(surveyed.match || surveyed.order) || surveyed.several.length > 0, undefined,
-    (number, carrier) => {
+    (filled, carrier) => {
       if (carrier) send({ type: 'hint', carrier });
-      if (field.current) field.current.value = number;
+      if (field.current) field.current.value = filled;
       touch();
-      send({ type: 'edit', text: number, via: 'paste' });
+      send({ type: 'edit', text: filled, via: 'paste' });
     }, works?.shopLinkReader ?? null);
   const found = shopLink.applies && surveyed.nothing ? { ...surveyed, nothing: false } : surveyed;
   // Waiting for the shop is the account's: the link goes to the deliveries' Add, after signing in for a visitor.

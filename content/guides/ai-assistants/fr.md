@@ -96,7 +96,7 @@ Demande-lui avec tes propres mots, par exemple :
 
 Il peut aussi repérer les colis qui demandent ton attention, comme un colis qui attend en point de retrait ou dont le transporteur a besoin du code postal de livraison, et ceux prévus aujourd'hui, dans ton fuseau horaire. Si tu lui permets de modifier tes colis, donne-lui le code postal : Peek l'enregistre pour ce colis et vérifie à nouveau ; Peek ne renvoie jamais un code postal.
 
-Pour ajouter des colis, donne-lui un numéro de suivi ou la partie d'un e-mail qui concerne l'expédition : Peek suit chaque numéro de suivi qu'il y trouve, jusqu'à 10 à la fois, et ne garde que les numéros et le nom donné, jamais le texte. Un lien vers la page de suivi d'une boutique, comme « Follow package » de H&M, ajoute les colis que cette page nomme, ou fait attendre Peek jusqu'à ce que la boutique expédie. Un numéro de commande n'est pas un numéro de suivi : [voici comment les distinguer](guide:find-tracking-number).
+Pour ajouter des colis, donne-lui un numéro de suivi ou la partie d'un e-mail qui concerne l'expédition : Peek suit chaque numéro de suivi qu'il y trouve, jusqu'à 10 à la fois, et ne garde que les numéros et le nom donné, jamais le texte. Un lien vers la page de suivi ou de commande d'une boutique, comme « Follow package » de H&M ou le lien pour voir la commande dans la confirmation d'une boutique Shopify, ajoute les colis que cette page nomme, ou fait attendre Peek jusqu'à ce que la boutique expédie. Un lien de suivi partagé depuis l'app Amazon ajoute aussi son colis. Un numéro de commande n'est pas un numéro de suivi : [voici comment les distinguer](guide:find-tracking-number).
 
 ### Commandes Amazon
 

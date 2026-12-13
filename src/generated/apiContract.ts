@@ -161494,12 +161494,13 @@ export interface ApiShopWait {
   "expired_at": string | null;
 }
 
-export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan";
+export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan" | "amazon";
 
 export type ApiShopLinkFailure = "not_found" | "no_tracking_yet" | "refused" | "rate_limited" | "unavailable" | "unsupported";
 
 export interface ApiShopLinkParcel {
   "tracking_number": string;
+  "tracking_url"?: string;
   "carrier": string;
   "confidence": "high" | "medium" | "low" | "none";
 }

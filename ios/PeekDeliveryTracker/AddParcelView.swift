@@ -1512,10 +1512,10 @@ struct AddParcelView: View {
     /// though it were picked: the carriers are asked about it at once.
     private func fillNamed(_ found: ShopLinkOutcome.Found) {
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.34)) {
-            trackingInput = found.trackingNumber
+            trackingInput = found.filling
             carrierOverride = found.carrier
         }
-        recognition.settledNumber = Self.trackingNumber(in: found.trackingNumber)
+        recognition.settledNumber = Self.trackingNumber(in: found.filling)
     }
 
     /// Asks the carriers about the number in the field again as from another country, for this number only.

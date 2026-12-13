@@ -3,9 +3,10 @@ import Foundation
 /// A shop's tracking-page link, as the scraper's `shopTrackingLinks` tells one: parcelLab's
 /// `<shop>.delivery-status.com`, as H&M's "Follow package" opens, and the older `prtl.parcellab.com/trackings/…`;
 /// a Shopify order's page, on the shop's own domain as an order email's "View your order" opens it
-/// (`<shop>/<shop id>/orders/<order token>/authenticate?key=…`), or in the customer account on `shopify.com`. The link
-/// opens a page with the reader's name and address: Add sends it to Peek only, to read or wait for it, and keeps it
-/// nowhere.
+/// (`<shop>/<shop id>/orders/<order token>/authenticate?key=…`), or in the customer account on `shopify.com`; and
+/// Amazon's short link, as the Amazon app's Share tracking button hands it out (`a.co/d/…`, `amzn.eu/d/…`), which
+/// Peek follows to the parcel's Share tracking link. The link may open a page with the reader's name and address: Add
+/// sends it to Peek only, to read or wait for it, and keeps it nowhere.
 enum ShopLink {
     /// The most links one text is looked through for, as the scraper's: an email prints a few dozen.
     static let mostLinks = 200
@@ -21,6 +22,9 @@ enum ShopLink {
     /// `/<shop id>/account/orders/<order token>[/authenticate]`.
     private static let shopifyAccountOrder = try! NSRegularExpression(
         pattern: #"^/([0-9]{5,15})/account/orders/([0-9a-f]{32})(?:/authenticate)?/?$"#, options: [.caseInsensitive])
+    /// Amazon's short link hosts, one for each region's stores, and their path: `/d/` and a short code.
+    private static let amazonShortHosts: Set<String> = ["a.co", "amzn.eu", "amzn.asia", "amzn.in"]
+    private static let amazonShortPath = try! NSRegularExpression(pattern: #"^/d/[A-Za-z0-9]{5,16}/?$"#)
 
     /// The link `raw` is, without the punctuation a sentence puts after it, when it is a shop's tracking page.
     static func link(_ raw: String) -> String? {
@@ -33,7 +37,13 @@ enum ShopLink {
         let path = url.path(percentEncoded: true)
         let shopPage = host == "delivery-status.com" || host.hasSuffix(".delivery-status.com")
         let portal = host == "prtl.parcellab.com" && path.lowercased().hasPrefix("/trackings/")
-        return shopPage || portal || (scheme == "https" && shopifyOrder(host: host, path: path)) ? value : nil
+        return shopPage || portal || (scheme == "https" && shopifyOrder(host: host, path: path)) || amazonShort(host: host, path: path) ? value : nil
+    }
+
+    /// Whether the link is Amazon's short link, which may open a parcel's Share tracking page.
+    private static func amazonShort(host: String, path: String) -> Bool {
+        let bare = host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+        return amazonShortHosts.contains(bare) && amazonShortPath.firstMatch(in: path, range: NSRange(path.startIndex..., in: path)) != nil
     }
 
     /// Whether `path` is a Shopify order's page: the customer account's on `shopify.com`, else the shop's own.
@@ -68,6 +78,8 @@ struct ShopLinkAnswer: Equatable, Decodable {
         let trackingNumber: String
         /// A catalog id, `unknown` when the platform named none Peek knows.
         let carrier: String
+        /// The link the carrier tracks the parcel by, where the number alone is not enough: an Amazon Share tracking link.
+        var trackingUrl: String? = nil
     }
 
     /// A link that named no parcel: the shop hasn't shipped, or its page can't be read.
@@ -93,6 +105,11 @@ enum ShopLinkOutcome: Equatable {
         let trackingNumber: String
         /// The carrier, when the platform named one the catalog knows.
         let carrier: CarrierID?
+        /// The link the carrier tracks the parcel by, where it needs one.
+        var trackingURL: String? = nil
+
+        /// What the field takes: the link where the carrier tracks by it, else the number.
+        var filling: String { trackingURL ?? trackingNumber }
     }
 
     case found(Found)
@@ -104,7 +121,8 @@ enum ShopLinkOutcome: Equatable {
     init(_ answer: ShopLinkAnswer, knows: (CarrierID) -> Bool = { CarrierCatalog.shared.definitions[$0] != nil }) {
         if let parcel = answer.parcels.first {
             let carrier = CarrierID(rawValue: parcel.carrier)
-            self = .found(Found(trackingNumber: parcel.trackingNumber, carrier: carrier != .unknown && knows(carrier) ? carrier : nil))
+            self = .found(Found(trackingNumber: parcel.trackingNumber, carrier: carrier != .unknown && knows(carrier) ? carrier : nil,
+                                trackingURL: parcel.trackingUrl?.nonEmpty))
         } else if let link = answer.unresolved.first {
             self = .unresolved(link)
         } else {
@@ -188,9 +206,9 @@ struct ShopLinkField: Equatable {
         return nil
     }
 
-    /// The carrier picked with a number a link named, while the field holds that number.
+    /// The carrier picked with a number a link named, while the field holds that number, or the link it filled in.
     func carrier(for input: String) -> CarrierID? {
-        filled?.trackingNumber == input ? filled?.carrier : nil
+        filled?.filling == input ? filled?.carrier : nil
     }
 }
 

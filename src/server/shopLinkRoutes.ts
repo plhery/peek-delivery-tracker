@@ -6,7 +6,7 @@ import { HttpError, json, readJsonObject, requireService, requireUser, type ApiC
 import { appPlatform } from './nativeVerification';
 import { RateLimiter } from './rateLimit';
 import { MOST_SHOP_LINKS, shopLinkNumbers, type Resolver } from './shopLinks';
-import { keepShopWaits, textShopLinks } from './shopWaits';
+import { keepShopWaits, textShopLinks, waitsFor } from './shopWaits';
 
 /** A pasted or shared text is a message or a link, never a whole email. */
 const MOST_TEXT = 4_000;
@@ -34,14 +34,15 @@ export async function readShopLinks(context: ApiContext, key: string, resolve?: 
     links: Math.min(links, MOST_SHOP_LINKS),
     parcels: reading.numbers.map(({ match }) => ({
       tracking_number: match.trackingNumber, carrier: match.carrier, confidence: match.confidence,
+      ...match.trackingUrl ? { tracking_url: match.trackingUrl } : {},
     })),
-    // A pasted text's links are platforms' pages: no redirect is followed for it.
+    // A pasted text's links are platforms' pages and Amazon's short links: no redirect is followed for it.
     unresolved: reading.unresolved.flatMap(({ link, reason }) => (link.platform === 'redirect' ? [] : [{
       platform: link.platform,
       platform_name: shopPlatformName(link.platform),
       shop_name: shopDisplayName(link.shop),
       reason,
-      waitable: reason !== 'unsupported',
+      waitable: reason !== 'unsupported' && waitsFor(link.platform),
     }])),
   };
   return json(answer);

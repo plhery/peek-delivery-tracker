@@ -581,7 +581,10 @@ Key server modules:
     A link to a shop's own tracking or order page (parcelLab's `delivery-status.com`, as H&M's "Follow
     package"; a Shopify shop's order page, as its order confirmation's "View your order"; Narvar's, AfterShip's,
     Sendcloud's, ParcelPanel's and Manhattan Active Omni's) adds the parcels the shop's platform names, with the
-    carrier it names, after the text's own numbers; a number the text names itself keeps its place. At most three
+    carrier it names, after the text's own numbers; a number the text names itself keeps its place. Amazon's short link
+    (`a.co/d/…`, `amzn.eu/d/…`, as its app's Share tracking button hands out) is one of them: one request, its body
+    unread, gives the redirect, and only a Share tracking link is taken from it, with the link (`tracking_url`), which
+    Add fills in in the number's place; a product's or a list's names none, and none is waited for. At most three
     such links are read, in eight seconds, read-only and signed in to nothing but the link's own key; only the number
     and carrier are kept (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). A link
     that names no parcel yet is kept as a wait (`src/server/shopWaits.ts`), asked again every four hours for 14 days.
@@ -1007,7 +1010,11 @@ Key server modules:
     then look for it. With the carrier's id from `find_carriers` the parcel is filed under
     that carrier, and the number may be shorter than tracking numbers mostly are.
     `find_carriers` gives the other name it found a carrier by, so a shop's name for it can be
-    checked.
+    checked. The server's instructions and `add_parcels`' description ask for an email's links to
+    track the parcel or view the order, whole, beside its numbers: a shop's tracking or order page
+    and an Amazon Share tracking link are read as in Add, and a page that names no parcel yet is
+    kept as a wait, which needs no `keep_order`. A mailing tool's click link is followed only for
+    an email received, not for a text an assistant sends.
   - Each parcel an assistant adds starts unseen and is notified once, "Added by <assistant>"
     then its name and carrier, to each browser and phone of the account, after quiet hours
     (`assistant_added_push_deliveries`, `src/server/assistantAddedPush.ts`), as one an email

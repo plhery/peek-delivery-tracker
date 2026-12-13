@@ -96,7 +96,7 @@ Pytaj własnymi słowami, na przykład:
 
 Potrafi też wskazać przesyłki, które wymagają twojej uwagi, na przykład taką, która czeka w punkcie odbioru, albo taką, której przewoźnik potrzebuje kodu pocztowego doręczenia, oraz te spodziewane dzisiaj, według twojej strefy czasowej. Jeśli pozwolisz mu zmieniać twoje przesyłki, podaj mu kod pocztowy, a Peek zapisze go przy tej przesyłce i sprawdzi ją ponownie; Peek nigdy nie odsyła mu kodu pocztowego.
 
-Żeby dodać przesyłki, podaj mu numer śledzenia albo część e-maila o wysyłce: Peek śledzi każdy znaleziony numer, do 10 naraz, i zapisuje tylko numery oraz podaną nazwę, nigdy tekst. Link do własnej strony śledzenia sklepu, na przykład „Follow package” H&M, dodaje przesyłki, które ta strona wymienia, albo sprawia, że Peek czeka, aż sklep wyśle paczkę. Numer zamówienia to nie numer śledzenia: [zobacz, jak je odróżnić](guide:find-tracking-number).
+Żeby dodać przesyłki, podaj mu numer śledzenia albo część e-maila o wysyłce: Peek śledzi każdy znaleziony numer, do 10 naraz, i zapisuje tylko numery oraz podaną nazwę, nigdy tekst. Link do własnej strony śledzenia lub zamówienia sklepu, na przykład „Follow package” H&M albo link do zamówienia w potwierdzeniu ze sklepu na Shopify, dodaje przesyłki, które ta strona wymienia, albo sprawia, że Peek czeka, aż sklep wyśle paczkę. Link do śledzenia udostępniony z aplikacji Amazon też dodaje swoją przesyłkę. Numer zamówienia to nie numer śledzenia: [zobacz, jak je odróżnić](guide:find-tracking-number).
 
 ### Zamówienia z Amazona
 

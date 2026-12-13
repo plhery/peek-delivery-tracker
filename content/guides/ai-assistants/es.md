@@ -96,7 +96,7 @@ Pídeselo con tus propias palabras, por ejemplo:
 
 También puede encontrar los paquetes que te necesitan, como uno que espera en un punto de recogida o uno cuyo transportista necesita el código postal de entrega, y los que se esperan hoy, en tu zona horaria. Si le dejas cambiar tus paquetes, dale el código postal y Peek lo guarda para ese paquete y vuelve a comprobarlo; Peek nunca le devuelve un código postal.
 
-Para añadir paquetes, dale un número de seguimiento o la parte del correo sobre el envío: Peek sigue cada número de seguimiento que encuentra, hasta 10 a la vez, y solo guarda los números y el nombre indicado, nunca el texto. Un enlace a la página de seguimiento propia de una tienda, como «Follow package» de H&M, añade los paquetes que nombra esa página, o hace que Peek espere hasta que la tienda lo envíe. Un número de pedido no es un número de seguimiento: [así se distinguen](guide:find-tracking-number).
+Para añadir paquetes, dale un número de seguimiento o la parte del correo sobre el envío: Peek sigue cada número de seguimiento que encuentra, hasta 10 a la vez, y solo guarda los números y el nombre indicado, nunca el texto. Un enlace a la página de seguimiento o de pedido propia de una tienda, como «Follow package» de H&M o el enlace para ver el pedido en la confirmación de una tienda Shopify, añade los paquetes que nombra esa página, o hace que Peek espere hasta que la tienda lo envíe. Un enlace de seguimiento compartido desde la app de Amazon también añade su paquete. Un número de pedido no es un número de seguimiento: [así se distinguen](guide:find-tracking-number).
 
 ### Pedidos de Amazon
 

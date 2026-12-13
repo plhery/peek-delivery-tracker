@@ -22,7 +22,8 @@ export interface ShopLinkReader {
 
 /**
  * A shop's tracking-page link pasted or shared into Add, where the text holds no number of its own: Peek asks the
- * shop's platform what it names. A parcel it names fills the number in (`onFound`), with its carrier; when it names
+ * shop's platform what it names. A parcel it names fills the number in (`onFound`), or the link its carrier tracks by
+ * where it needs one, with its carrier; when it names
  * none yet, the sheet says so and, signed in, offers to wait for the shop (`wait`). Without a `reader`, which a page
  * that comes without the carrier catalog has until it is fetched, no text is a shop's link.
  */
@@ -30,7 +31,7 @@ export function useShopLinkReadingWith(
   text: string,
   hasNumber: boolean,
   auth: ApiAuth | undefined,
-  onFound: (trackingNumber: string, carrier: CarrierId | null) => void,
+  onFound: (numberOrLink: string, carrier: CarrierId | null) => void,
   reader: ShopLinkReader | null,
 ) {
   const [reading, setReading] = useState<{ text: string; value: ShopLinkReading }>({ text: '', value: { state: 'none' } });
@@ -47,7 +48,8 @@ export function useShopLinkReadingWith(
       const parcel = answer.parcels[0];
       if (parcel) {
         setReading({ text, value: { state: 'none' } });
-        found.current(parcel.tracking_number, known.current?.carrier(parcel.carrier) ?? null);
+        // A carrier that tracks by the link itself, as Amazon's Share tracking link an Amazon short link led to, gets it.
+        found.current(parcel.tracking_url ?? parcel.tracking_number, known.current?.carrier(parcel.carrier) ?? null);
         return;
       }
       setReading({ text, value: answer.unresolved[0] ? { state: 'unresolved', link: answer.unresolved[0] } : { state: 'failed' } });

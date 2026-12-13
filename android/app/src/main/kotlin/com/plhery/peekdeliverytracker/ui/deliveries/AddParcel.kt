@@ -649,7 +649,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
             ShopLinkReading.Failed
         }
         ensureActive()
-        if (reading is ShopLinkReading.Found) actions.found(reading.trackingNumber, reading.carrier) else form.shopLink = ShopLinkRead(query, reading)
+        if (reading is ShopLinkReading.Found) actions.found(reading.filling, reading.carrier) else form.shopLink = ShopLinkRead(query, reading)
     }
     val shopLink = shopLinkQuery?.let { query -> form.shopLink?.takeIf { it.query == query }?.reading ?: ShopLinkReading.Reading }
     val shopNotice = shopLink?.notice(localizer, signedIn)
@@ -937,12 +937,12 @@ private class AddActions(
     }
 
     /**
-     * The parcel a shop's link named (`onFound`): its number in the field on the snappy spring, at once under Reduce
-     * Motion, settled, and its carrier chosen where the catalog knows it.
+     * The parcel a shop's link named (`onFound`): its number, or the link its carrier tracks it by, in the field on the
+     * snappy spring, at once under Reduce Motion, settled, and its carrier chosen where the catalog knows it.
      */
-    fun found(number: String, carrier: CarrierId?) {
+    fun found(numberOrLink: String, carrier: CarrierId?) {
         motion.duration = if (reduceMotion) null else FILL_MOTION
-        val text = ParcelAddition.tracking(number)
+        val text = ParcelAddition.tracking(numberOrLink)
         setInput(text)
         form.take(current().settling(text))
         if (carrier != null) form.carrierOverride = carrier

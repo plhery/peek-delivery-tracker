@@ -53,6 +53,11 @@ final class ShopLinkTests: XCTestCase {
             "https://shopify.com/12345678/account/orders/\(token)",
             "https://www.shopify.com/123456789012345/account/orders/\(token)/?locale=en",
             "https://shopify.com/12345678/account/orders/\(token)/authenticate",
+            // Amazon's short link, as its app's Share tracking button hands it out, in each region (made-up codes).
+            "https://a.co/d/0aB1cD2e",
+            "https://amzn.eu/d/3xGkP2a",
+            "http://amzn.asia/d/9QwErTy/",
+            "https://www.amzn.in/d/aBcDeF1?ref=share",
         ] {
             XCTAssertEqual(ShopLink.link(link), link, link)
         }
@@ -83,6 +88,13 @@ final class ShopLinkTests: XCTestCase {
             "https://shopify.com/12345678/orders/\(token)",
             "https://shop.example.test/12345678/account/orders/\(token)",
             "https://example.test/?next=https://shop.example.test/12345678/orders/\(token)",
+            "https://a.co/0aB1cD2e",
+            "https://a.co/d/",
+            "https://a.co/d/0aB1",
+            "https://amzn.eu/d/0aB1cD2e/extra",
+            "https://amzn.to/3xGkP2a",
+            "https://a.co.example.test/d/0aB1cD2e",
+            "https://example.test/d/0aB1cD2e?host=a.co",
             "",
         ] {
             XCTAssertNil(ShopLink.link(lookalike), lookalike)
@@ -210,6 +222,30 @@ final class ShopLinkTests: XCTestCase {
         XCTAssertEqual(field.carrier(for: "00340000000000000001"), .dhl)
         XCTAssertNil(field.carrier(for: "0034000000000000000"))
         XCTAssertEqual(field.reading(for: ShopLinkField.question(in: "00340000000000000001", number: "00340000000000000001")), .none)
+    }
+
+    func testAnAmazonShortLinkFillsInTheShareTrackingLinkItOpens() throws {
+        // Amazon's short link opens a parcel's Share tracking link, whose share token is the number: the field takes the link.
+        let short = "https://a.co/d/0aB1cD2e"
+        let token = "0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0"
+        let shared = "https://www.amazon.com/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING&shareToken=\(token)"
+        XCTAssertEqual(AddParcelView.trackingNumber(in: short), "")
+        XCTAssertEqual(ShopLinkField.question(in: short, number: ""), short)
+        let answer = try ShopLinkAnswer.decode(Data(#"{"links":1,"parcels":[{"tracking_number":"\#(token)","carrier":"amazon-order","confidence":"high","tracking_url":"\#(shared)"}],"unresolved":[]}"#.utf8))
+        let found = ShopLinkOutcome.Found(trackingNumber: token, carrier: .amazonOrder, trackingURL: shared)
+        XCTAssertEqual(ShopLinkOutcome(answer), .found(found))
+        XCTAssertEqual(found.filling, shared)
+        // Without a link, the number is what the field takes.
+        XCTAssertEqual(ShopLinkOutcome.Found(trackingNumber: token, carrier: nil).filling, token)
+
+        var field = ShopLinkField()
+        XCTAssertEqual(field.reading(for: short), .reading)
+        XCTAssertEqual(field.answer(.found(found), for: short), found)
+        // The field holds the link: it is read as the carrier's, by its token, not as a shop's, and its carrier stays picked.
+        XCTAssertEqual(AddParcelView.trackingNumber(in: shared), token.replacingOccurrences(of: "-", with: "").uppercased())
+        XCTAssertNil(ShopLinkField.question(in: shared, number: AddParcelView.trackingNumber(in: shared)))
+        XCTAssertEqual(field.carrier(for: shared), .amazonOrder)
+        XCTAssertNil(field.carrier(for: token))
     }
 
     func testASharedLinkGoesTheWayAPastedOneDoes() throws {

@@ -674,7 +674,7 @@ private struct ShopSitesPage: View {
                 if let site {
                     Button(localizer.text("shopImport.readNow"), systemImage: "arrow.clockwise") { onRead([site], false) }
                 }
-                Button(localizer.text("shopImport.disconnectSite", ["site": connection.site]), systemImage: "xmark.circle",
+                Button(localizer.text("shopImport.disconnectSite", ["site": connection.site]), systemImage: "xmark",
                        role: .destructive) { asking = .site(connection.site) }
             } label: {
                 Image(systemName: "ellipsis").font(.system(size: 17, weight: .semibold)).foregroundStyle(Brand.secondaryText)

@@ -1083,7 +1083,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   `storedOrders` in `shared/reading.json`), Shein's package number shape (`sheinPackage`,
   which Paack answers for some parcels in Spain; the carrier's number is on the order in
   Shein's app), is a shop's order reference (`orderReference`: 20 digits from 92 whose last
-  is not the GS1 check digit of the others, as USPS's numbers' is; on the web), is a shipping container's (three letters, U and
+  is not the GS1 check digit of the others, as USPS's numbers' is; on the web, iPhone, iPad
+  and Mac, not yet on Android), is a shipping container's (three letters, U and
   seven digits whose ISO 6346 check digit adds up) or has fewer than eight characters: the
   parcel page and the detail (web, iPhone and Android) say where the tracking number is,
   rather than that Peek keeps looking, and offer to choose the carrier. A likely carrier

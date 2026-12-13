@@ -273,9 +273,9 @@ enum OrderShop: String, Decodable, Sendable {
 }
 
 /// What a looked-up number no carrier answered for looks like instead of a tracking number: a shop's
-/// order number, Shein's package number, a shipping container's, one carrier's with a character missing
-/// or one too many, a post's with a digit, or one shorter than tracking numbers are (`nonTrackingShape` in
-/// src/peek/lookup/reading.ts).
+/// order number, Shein's package number, an order reference no shop is named for, a shipping container's, one
+/// carrier's with a character missing or one too many, a post's with a digit, or one shorter than tracking numbers
+/// are (`nonTrackingShape` in src/peek/lookup/reading.ts).
 enum NonTrackingShape: Equatable, Sendable {
     /// A character missing from a number, or one too many.
     enum Change: String, Sendable {
@@ -286,6 +286,8 @@ enum NonTrackingShape: Equatable, Sendable {
     case order(shop: String)
     /// Shein's package number: the carrier's tracking number is on the order in Shein's app.
     case sheinPackage
+    /// An order reference no shop is named for: the tracking number is in the shipping email or on the order page.
+    case orderReference
     case container
     /// The number starts like the carrier's numbers and is one character short of their length, or one over it;
     /// or, `postal`, it is a digit off the international postal shape the post's numbers have. One over, the
@@ -2497,6 +2499,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         struct Pattern: Decodable {
             let pattern: String
         }
+        /// A pattern that leaves out the numbers whose check, a checksum id as detection rules name them, adds up.
+        struct CheckedPattern: Decodable {
+            let pattern: String
+            let unlessCheckDigit: String?
+        }
         struct Shape: Decodable {
             let source: String
             let flags: String
@@ -2508,6 +2515,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let shops: [Shop]
         let storedOrders: [StoredOrder]
         let sheinPackage: Pattern?
+        let orderReference: CheckedPattern?
         let numberWords: String
         let lookalikes: Lookalikes
         let candidates: [Shape]
@@ -2546,6 +2554,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Shein's package number as a lookup stores it, which only a parcel no carrier answered for is taken for: Paack
     /// answers some in Spain.
     static let sheinPackagePattern = readingRules?.sheinPackage?.pattern
+
+    /// A shop's order reference as a lookup stores it, which only a parcel no carrier answered for is taken for: 20
+    /// digits that start 92, unless the last is the GS1 check digit of the others, as USPS's are.
+    private static let orderReference = readingRules?.orderReference
+
+    /// Whether a normalized number has the order reference's shape and not the check digit that leaves it alone
+    /// (`isOrderReference` in src/peek/lookup/reading.ts).
+    static func isOrderReference(_ normalized: String) -> Bool {
+        guard let orderReference, matches(normalized, pattern: orderReference.pattern) else { return false }
+        return !(orderReference.unlessCheckDigit.flatMap { checksumPasses($0, normalized) } ?? false)
+    }
 
     /// The shapes of a number in a text, as the shared engine tries them (`TRACKING_CANDIDATE_PATTERNS`).
     static let candidatePatterns: [(pattern: String, caseInsensitive: Bool)] =
@@ -2795,16 +2814,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         orderNumbers.first { matches(text, pattern: $0.pattern, caseInsensitive: true) }?.shop
     }
 
-    /// Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package number
-    /// or a shipping container's, starts like one carrier's numbers with one character too few or too many, or a
-    /// post's with one digit, or is shorter than tracking numbers are: the parcel says so instead of waiting for a
-    /// carrier.
+    /// Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package number,
+    /// an order reference no shop is named for or a shipping container's, starts like one carrier's numbers with one
+    /// character too few or too many, or a post's with one digit, or is shorter than tracking numbers are: the parcel
+    /// says so instead of waiting for a carrier.
     static func nonTrackingShape(_ normalized: String, catalog: CarrierCatalog = .shared) -> NonTrackingShape? {
         if let shop = orderShop(in: normalized)?.rawValue
             ?? storedOrderNumbers.first(where: { matches(normalized, pattern: $0.pattern) })?.shop {
             return .order(shop: shop)
         }
         if let pattern = sheinPackagePattern, matches(normalized, pattern: pattern) { return .sheinPackage }
+        if isOrderReference(normalized) { return .orderReference }
         if isContainerNumber(normalized) { return .container }
         if let mistyped = catalog.mistypedNumber(normalized) {
             return .mistyped(carrier: mistyped.carrier, change: mistyped.change, postal: mistyped.postal,

@@ -904,10 +904,10 @@ struct ParcelDetailView: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// A number that looks like a shop's order number or a shipping container's, one carrier's with a character
-    /// missing or one too many, a post's with a digit, or is shorter than tracking numbers are: where the tracking
-    /// number is, or that it may be mistyped, and the way to choose the carrier. A digit typed twice names the number
-    /// without it, with a way to add that one.
+    /// A number that looks like a shop's order number, an order reference or a shipping container's, one carrier's
+    /// with a character missing or one too many, a post's with a digit, or is shorter than tracking numbers are: where
+    /// the tracking number is, or that it may be mistyped, and the way to choose the carrier. A digit typed twice names
+    /// the number without it, with a way to add that one.
     private func nonTrackingPrompt(_ shape: NonTrackingShape, label: String, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             switch shape {
@@ -918,6 +918,9 @@ struct ParcelDetailView: View {
             case .sheinPackage:
                 Text(localizer.text("link.notTracking.sheinPackage"))
                     .onAppear { DeliveryAnalytics.shared.action("parcel-shein-package-hint") }
+            case .orderReference:
+                Text(localizer.text("link.notTracking.orderReference"))
+                    .onAppear { DeliveryAnalytics.shared.action("parcel-order-reference-hint") }
             case .container:
                 Text(localizer.text("link.notTracking.container"))
             case .mistyped(let carrier, _, _, let suggestion?):

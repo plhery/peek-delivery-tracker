@@ -945,6 +945,17 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("C25120374019286"), .sheinPackage)
         XCTAssertNil(CarrierCatalog.nonTrackingShape("C25130374019286"))
         XCTAssertTrue(localizer.text("link.notTracking.sheinPackage").contains("My orders"))
+        // Synthetic order references: 20 digits that start 92 whose last digit is no GS1 check digit. With the check digit
+        // USPS's numbers hold, a digit fewer or more, or 93, it isn't one.
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("92830571946203817468"), .orderReference)
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("92164038752910643780"), .orderReference)
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("92830571946203817465"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("92471850362917405634"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("9283057194620381746"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("928305719462038174680"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("93830571946203817468"))
+        XCTAssertEqual(localizer.text("link.notTracking.orderReference"),
+                       "This looks like a shop’s order number, not a tracking number. The tracking number is in the shipping email or on the order page.")
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("10293"), .short)
         XCTAssertNil(CarrierCatalog.nonTrackingShape("99945719832294617"))
         XCTAssertNil(CarrierCatalog.nonTrackingShape("12345678"))
@@ -1006,6 +1017,10 @@ final class ParcelLogicTests: XCTestCase {
         """
         let parcel = try XCTUnwrap(JSONDecoder.deliveryTracker.decode(PackageListResponse.self, from: Data(json.utf8)).packages.first)
         XCTAssertEqual(parcel.nonTrackingShape, .order(shop: "amazon"))
+        // A synthetic order reference no shop is named for, as the parcel stores it: an order number too.
+        var reference = parcel
+        reference.trackingNumber = "92830571946203817468"
+        XCTAssertEqual(reference.nonTrackingShape, .orderReference)
         // Filed under a carrier, or with a carrier its own format points to: nothing said.
         var filed = parcel
         filed.carrier = .ups

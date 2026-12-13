@@ -3,7 +3,7 @@ title: ECMS Express tracking: numbers, scans and who delivers
 description: Track an ECMS Express (易客满) parcel: what its 16-character numbers look like, what each scan means, who delivers it and how to reach ECMS.
 slug: ecms-express-tracking
 published: 2026-10-31
-updated: 2026-11-20
+updated: 2026-12-13
 ---
 
 ECMS Express (易客满, also ECMS Global) is an international express company that ships parcels for online shops. If a shop sent your order with ECMS, your number has 16 characters and starts with EC, ES, AP or AX: paste it in the box above. ECMS carries the parcel abroad and through customs, then a local carrier delivers it.
@@ -24,7 +24,7 @@ No other carrier in Peek's catalog uses these layouts. Spaces and lower case don
 
 **Where to find it.** ECMS prints the number on the waybill on the parcel's label, and the shop passes it on in its shipping email or on your order page. If you can't find it, see [how to find your tracking number](guide:find-tracking-number).
 
-**A tracking link.** A link to ECMS's tracker ending in `?number=` and a number fills that number in and opens the picture check. Other ECMS links carry the number after `orderNumber=` or `trackingno=`. You can paste any of them into Peek: it finds the ECMS number in the link.
+**A tracking link.** A link to ECMS's tracker ending in `?number=` and a number fills that number in and opens the picture check. Other ECMS links carry the number after `orderNumber=`, `order_number=` or `trackingno=`. You can paste any of them into Peek: it finds the ECMS number in the link.
 
 ## ECMS Express tracking statuses explained
 
@@ -69,7 +69,7 @@ For the last leg, ECMS says it partners "with trusted local carriers". Its track
 
 **Stuck on `Virtual Manifest has been received`.** ECMS has the details, not the parcel. Ask the shop when it handed the parcel over.
 
-**Stuck at customs.** After `Shipment started customs clearance process.`, the parcel waits for your country's customs. ECMS's FAQ says that on DDU or DAP shipments the recipient may have to pay duties and taxes before delivery; on DDP shipments the shipper usually pays them in advance. If you're asked to pay, see [parcels held at customs](guide:customs).
+**Stuck at customs.** After `Shipment started customs clearance process.`, the parcel waits for your country's customs. ECMS's FAQ says that on DDU or DAP shipments the recipient may have to pay duties and taxes before delivery; on DDP shipments the shipper usually pays them in advance. ECMS's UK support page adds that ECMS does not deliver until duties and taxes are paid, and starts returning the parcel if payment is not received within 30 days. If you're asked to pay, see [parcels held at customs](guide:customs).
 
 **Nothing after `Shipment is tendering to third party carrier for final delivery.`** The local carrier has the parcel, or soon will, and its own tracking may be ahead of ECMS's. Find its name and number in ECMS's "Last Mile Delivery" box and, unless Peek already follows the parcel there, add that number to Peek too. More in [why tracking stops updating](guide:tracking-not-updating).
 
@@ -83,12 +83,12 @@ For the last leg, ECMS says it partners "with trusted local carriers". Its track
 
 ## ECMS Express contact number and customer service
 
-ECMS's Contact Us page lists these numbers for English-speaking countries, with no time zone for the hours. Canada and Ireland have no entry of their own.
+As read on 13 December 2026, ECMS's Contact Us page lists these contacts for English-speaking countries, with no time zone for the hours. Canada and Ireland have no entry of their own.
 
-- **United States**: +1 626 956 5388, Monday to Friday, 09:00 to 18:00.
-- **United Kingdom**: 01753 528888, Monday to Friday, 08:30 to 17:00.
-- **Australia**: +61 2 8317 6262, Monday to Friday 11:00 to 20:00, Saturday 11:00 to 15:00.
-- **Message form**: "Shipment Support" as the inquiry type, with a field for the tracking number. Each region also has an email address.
+- **United States**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, Monday to Friday, 09:00 to 18:00 (closed weekends and holidays).
+- **United Kingdom**: `(+44) 01753 528888`, `cs.uk@ecmsglobal.com`, Monday to Friday, 08:30 to 17:00 (closed weekends and holidays).
+- **Australia**: `(+61) 2 8317 6262`, `cs.au@ecmsglobal.com`, Monday to Friday 11:00 to 20:00, Saturday 11:00 to 15:00 (closed Sundays and holidays).
+- **Message form**: "Shipment Support" as the inquiry type, with optional tracking number and file upload (up to 10 MB). The page also lists regional phones and emails for Mainland China (`(+86) 400 086 1756`, `service@ecmsglobal.com`), Hong Kong, Taiwan, Singapore, Japan, South Korea, the Philippines, Thailand, Malaysia and Indonesia.
 
 ## Track an ECMS Express parcel with Peek
 
@@ -96,11 +96,13 @@ ECMS's Contact Us page lists these numbers for English-speaking countries, with 
 
 ECMS's picture check is a one-digit addition or subtraction. Peek reads it itself and, if that fails, tries once more with a new picture. When ECMS still won't answer, Peek asks tracking services in the meantime and shows the history they hold, in their own words.
 
-Peek shows the status, each scan with its town, region and country, and the destination country, newest first, with all times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out the shop's reference and any payment links on ECMS's record, and shows no weight or expected delivery date.
+Peek shows the status, each scan with its town, region and country, and the destination country, newest first, with all times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out the shop's reference and any payment links on ECMS's record, and shows no weight or expected delivery date. "Open the ECMS Express website" opens ECMS's tracking page, and "Contact ECMS Express support" opens its Contact Us page.
 
 When ECMS's record names a local carrier Peek knows, Peek shows "Delivery with" that carrier, with its number when ECMS's scans give one. While that carrier has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. If Peek reads that carrier's own tracker, it asks it too, and once that carrier shows a scan at least as recent as ECMS's latest, Peek follows the parcel there and keeps ECMS's scans. Otherwise, add the "LM Tracking No." as a parcel of its own: Peek follows more than 5,500 carriers.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while ECMS's own tracker answers; otherwise hourly. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. Once Peek follows the parcel with the local carrier, it follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" covers ECMS's customs step, `Return to origin`, the delivery run, `Available for pickup` and the delivery, not its flights or warehouse scans. Peek can't contact ECMS or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock on the day the parcel goes out for delivery, while ECMS's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. Once Peek follows the parcel with the local carrier, it follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to ECMS Express yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes and help link. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags "No tracking update since …" and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from ECMS Express" linking to ECMS's Contact Us page. After three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same help link. It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" covers ECMS's customs step, `Return to origin`, the delivery run, `Available for pickup` and the delivery, not its flights or warehouse scans. Peek can't contact ECMS or the seller for you.
 
 ## Questions about ECMS Express tracking
 
@@ -131,7 +133,7 @@ The seller first: ECMS's FAQ sends recipients to the retailer for refunds and re
 - [ECMS Express: Parcel Delivery Service](https://www.ecmsglobal.com/en-us/express.html) – local carriers for the last leg, transit times from the United States
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – picture check, summary words, scans, "Last Mile Delivery" box, not-found message, link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – waybill, duties and taxes, returns, cancelling, lost parcels, claims by the shipper within 30 days
-- [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regional phone numbers and hours, message form
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – the UK number in its local form
+- [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regional phone numbers, emails and hours (US, UK, Australia, China and Asia-Pacific), message form with optional attachment (read 13 December 2026)
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – return after 30 days of unpaid duties/taxes, ID rules and claims guidance (read 13 December 2026)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – names, number shapes, links, picture check and retry, scan wordings in English and Chinese and their stages, clocks, places, the local carrier and its number, what Peek leaves out, tracking services
 :::

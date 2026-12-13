@@ -3,10 +3,10 @@ title: Russian Post tracking (Почта России): numbers and steps
 description: Track a Russian Post (Почта России) parcel in English: RU and 14-digit 80 numbers, Russian status meanings, customs scans and international post hand-offs.
 slug: russian-post-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
-Russian Post (Почта России, Pochta Rossii, pochta.ru) is Russia's national postal service, carrying parcels within Russia and to and from abroad. Paste the number the sender or the shop gave you in the box above: an `RU` number or 14 digits starting with `80` for a parcel posted with Russian Post, or the sending carrier's own number for a parcel sent to Russia. Peek reads Russian Post's tracker in English and can follow a parcel on to the post in your country.
+Russian Post (Почта России, Pochta Rossii, pochta.ru) is Russia's national postal service, carrying parcels within Russia and to and from abroad. Paste the number the sender or the shop gave you in the box above: an `RU` number or a 14-digit number for a parcel posted with Russian Post, or the sending carrier's own number for a parcel sent to Russia. Peek reads Russian Post's tracker in English and can follow a parcel on to the post in your country.
 
 ## Russian Post tracking number: what it looks like
 
@@ -14,12 +14,13 @@ With invented digits:
 
 | Number (invented) | What it is |
 | --- | --- |
-| `RR482910576RU` | Two letters, nine digits and `RU`: the international shape, ending in the code for Russia. The last of the nine digits is a check digit. With a right check digit, Peek names Russian Post at once when the number starts with C, E, L or R, and shows "Unknown postal carrier" otherwise (see below). |
-| `80000000000006` | 14 digits starting with `80`, the last one a check digit. Peek links it to Russian Post only as a weak match: DPD, SEUR, BRT, Delhivery and other carriers have numbers of this shape too. |
+| `RR482910576RU` | Two letters, nine digits and `RU`: the international shape, ending in the code for Russia, with a check digit as the ninth digit. With a valid check digit, Peek names Russian Post at once when the number starts with C, E, L or R, and shows "Unknown postal carrier" otherwise (Russian Post's help page lists tracked international letters as R, C, E, V and L). |
+| `80000000000006` | 14 digits starting with `80`, the last one a check digit. Peek links it to Russian Post as a weak match, shared with DPD, Hermes Germany, SEUR, BRT, Delhivery and others, and asks Russian Post first. |
+| `40000000000008` | 14 digits starting with `1`, `2`, `3`, `4` or `6`, with a valid check digit: Russian Post's domestic 14-digit format, shared with DPD, Hermes Germany and others. Peek lists Russian Post under "Fits this number" and asks it automatically only on lookups from Russia (not for 14-digit numbers starting with `0`, `5`, `7` or `9`). |
 | `80000000000001` | The same shape with a wrong check digit. Peek doesn't suggest Russian Post for it, only the other carriers: if yours is a Russian Post number, check for a typo. |
 | `RR482910576CN` | A number another post issued, here [China Post](carrier:china-post). Peek follows it with that post, also when it travels to Russia. |
 
-Spaces and lower case don't matter when you paste a number into Peek. If you can't find yours, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+Spaces and lower case don't matter when you paste a number into Peek. According to Russian Post's help page, unregistered international mail (`простое отправление из-за границы`) cannot be tracked inside Russia. If you can't find your number, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## Russian Post tracking statuses explained
 
@@ -49,7 +50,7 @@ For any other Russian Post parcel, Peek reads Russian Post's own tracker, which 
 
 The steps above show the route in Russia: sorting centres, then the post office that delivers the parcel. From there, a postman may bring it (`Передано почтальону`). If you weren't in, or if you are to collect it, the step says so. On Qwintry's tracker, Peek shows the post office's town as the step's place. With Peek in Russian, or where Peek can't place the office, it shows the office as Russian Post writes it, so you know which one has your parcel.
 
-Peek found no delivery times, holding periods or rules for delivery attempts that it could check on Russian Post's own website, so this page gives none. For a parcel waiting at a post office, see [uncollected parcels](guide:uncollected-parcel) and [missed deliveries](guide:missed-delivery).
+Russian Post's tracking help page says you can collect at a post office with the tracking number and an SMS code if you have a simple electronic signature (`простая электронная подпись`); otherwise, or when cash on delivery is due, you also need an identity document. Once a parcel arrives at the post office, Russian Post's site and app offer a button to order home courier delivery from that branch. Peek found no delivery times, holding periods or rules for delivery attempts that it could check on Russian Post's own website, so this page gives none. For a parcel waiting at a post office, see [uncollected parcels](guide:uncollected-parcel) and [missed deliveries](guide:missed-delivery).
 
 **Sent from Russia to another country.** Peek doesn't know which company delivers a Russian Post parcel in your country. For an RU number, it asks the post of the country Russian Post's tracker names as the destination, and may follow the parcel there: see below.
 
@@ -69,7 +70,7 @@ Peek found no delivery times, holding periods or rules for delivery attempts tha
 
 ## Russian Post customer service and contact
 
-Russian Post's main site, pochta.ru, didn't load for Peek, and its help page on tracking, on info.pochta.ru, gives no phone number or email, so this page lists none: Peek gives only contacts read on a carrier's own pages. For a parcel that has stopped moving, Peek links that help page as "Get help from Russian Post".
+As read on 13 December 2026, Russian Post's main site, pochta.ru, didn't load for Peek, and its help page on tracking, on info.pochta.ru, gives no phone number or email, so this page lists none: Peek gives only contacts read on a carrier's own pages. For a parcel that has stopped moving, Peek links that help page as "Get help from Russian Post".
 
 For an order from a shop, ask the shop first: it booked the delivery.
 
@@ -78,6 +79,7 @@ For an order from a shop, ask the shop first: it booked the delivery.
 [Peek](/) can't always tell a Russian Post number by its shape alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek shows "Checking tracking services…".
 
 - **14 digits starting with 80, with a valid check digit.** Peek asks Russian Post's tracker, with DPD and other carriers whose numbers fit, whether it has the parcel. If only Russian Post has it, Peek says "Russian Post has this parcel." and files it there. If not, press "Change": Russian Post is under "Fits this number", with DPD and other carriers whose numbers fit, those based in your country first. Pick it there. On a parcel you've already added, use "Change carrier".
+- **14 digits starting with 1, 2, 3, 4 or 6, with a valid check digit.** Peek asks Russian Post's tracker automatically only for lookups from Russia. Outside Russia, Peek asks the other fitting carriers first; tap "Change" (or "Change carrier" on an added parcel) and pick Russian Post under "Fits this number".
 - **An RU number.** When it starts with C, E, L or R and its check digit is right, Peek names Russian Post at once. Another RU number with a right check digit shows as "Unknown postal carrier": press "Change", or "Change carrier" later, and pick Russian Post: typing Почта России finds it. Peek then names Russian Post. Either way, Peek can follow the parcel to the post in your country (below).
 
 Peek reads Russian Post's own tracker, which answers it in English. It shows each step in Russian Post's words, mostly English, such as `Sorting`, `Arrived at the local distribution center` or `Forwarded to the postman` ("Out for delivery"), with its time, its town and country, and the country the parcel is going to. `Available for pickup at the Post Office` shows as "Ready for pickup" and `Handed over for temporary storage` as "Needs attention". After `Returned to the sender`, also "Needs attention", the parcel is on its way back, and its delivery then shows as "Returned to sender". Russian Post gives no expected delivery date. Until its tracker knows the number, Peek shows "Waiting for Russian Post", or "Waiting for Russian Post’s first scan" for an 80 number added without a carrier. When Russian Post's tracker doesn't answer Peek, Peek asks tracking services instead: Ship24, ParcelsApp and 17TRACK, in an order set for each number (Ship24 first for most numbers), and for an RU number the Universal Postal Union's tracking last. It shows the history of the first one that has the parcel, in that service's words, which can lag behind pochta.ru. A service that didn't know the number is asked again a day later.
@@ -90,7 +92,9 @@ Peek has no link to Russian Post's tracker. If a tracking service has filled in,
 
 **The post in your country.** For an RU number filed under Russian Post, Russian Post's tracker names the country the parcel is going to, and Peek asks that country's post too, with the RU number, if it reads that post's own tracking, as it does for [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [An Post](carrier:an-post), [Canada Post](carrier:canada-post) and [Australia Post](carrier:australia-post). For a parcel shown as "Unknown postal carrier", a tracking service that names the post that delivers it, with its number, or for an RU number the country it is going to, is enough: Peek asks that post the same way. Once the post shows a scan at least as recent as Russian Post's or the service's latest, Peek follows the parcel there.
 
-While you have the parcel open, or on its delivery day with notifications on, and Russian Post's tracker answers, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock on the day Russian Post scans the parcel out for delivery; otherwise hourly. When only tracking services answer, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Russian Post or the sender for you.
+While you have the parcel open, or on its delivery day with notifications on, and Russian Post's tracker answers, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock on the day Russian Post scans the parcel out for delivery; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. When only tracking services answer, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to Russian Post yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes and help link. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags "No tracking update since …" and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Russian Post" linking to Russian Post's tracking help page. After three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same help link. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Russian Post or the sender for you.
 
 ## Questions about Russian Post tracking
 
@@ -100,7 +104,7 @@ Russian Post. It is also written Pochta Rossii, and its website is pochta.ru.
 
 ### What does a Russian Post tracking number look like?
 
-An international one is two letters, nine digits and `RU`, such as `RR482910576RU` (invented). Peek also links 14 digits starting with `80` to Russian Post when the check digit is right.
+An international one is two letters, nine digits and `RU`, such as `RR482910576RU` (invented). Domestic parcels use 14 digits: Peek links 14 digits starting with `80` (asked first) or starting with `1`, `2`, `3`, `4` or `6` (asked automatically on lookups from Russia) to Russian Post when the check digit is valid.
 
 ### What do Russian Post statuses like Прибыло в место вручения or Выпущено таможней mean?
 
@@ -115,8 +119,8 @@ Peek reads Russian Post's tracker in English, so it shows Russian Post's English
 Yes. For an `RU` number filed under Russian Post, Peek asks the post of the country the parcel is going to, if it reads that post's own tracking, as it does for USPS, Royal Mail, An Post, Canada Post and Australia Post, and follows the parcel there once that post shows a scan at least as recent as Russian Post's latest. For a parcel sent to Russia, Peek follows the sending carrier; if that tracking names Russian Post as the company that delivers it, Peek asks Russian Post's tracker too and moves the parcel there once it shows a scan at least as recent.
 
 :::sources
-- [Russian Post: Как узнать, где посылка, письмо или бандероль](https://info.pochta.ru/support/popular-questions/tracking/products-location) – Russian Post's help page on tracking, with no phone number or email
-- [Universal Parcel Scraper: Russian Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/russian-post) – names, the 80 and RU number shapes with their check digits and weak matches, the tracker Peek reads and its English steps, places, destination and stages, help page
+- [Russian Post: Как узнать, где посылка, письмо или бандероль](https://info.pochta.ru/support/popular-questions/tracking/products-location) – 14-digit domestic numbers, tracked international prefixes (R, C, E, V, L), unregistered international mail, post-office collection rules (simple electronic signature, ID, home courier delivery) and no phone or email listed (read 13 December 2026)
+- [Universal Parcel Scraper: Russian Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/russian-post) – names, the 80, domestic 1–4/6 (asked automatically on lookups from Russia) and RU number shapes with their check digits and weak matches, the tracker Peek reads and its English steps, places, destination and stages, help page
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Russian Post's steps as Qwintry's tracker shows them and their stages, the office as the place, the QR number and the RU numbers it takes, the pochta.ru link
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – RU numbers not starting with C, E, L or R as an unknown postal carrier, carriers asked first, order of tracking services, hand-overs to the post in your country and to Russian Post
 :::

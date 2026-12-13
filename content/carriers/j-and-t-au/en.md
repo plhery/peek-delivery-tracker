@@ -3,7 +3,7 @@ title: J&T Express Australia tracking: JTAU numbers and statuses
 description: Track a J&T Express Australia parcel: what a JTAU number looks like, what each tracking line means, and what to do when your parcel is late, lost or not delivered.
 slug: jt-express-australia-tracking
 published: 2026-10-21
-updated: 2026-11-21
+updated: 2026-12-13
 ---
 
 J&T Express Australia (J&T Express Australia Pty Ltd, Villawood NSW) is the Australian arm of J&T Express, the parcel group behind J&T in South-East Asia and China. It delivers parcels in Australia for e-commerce platforms, brands and retailers, including orders from overseas once they've cleared customs. If a shop sent your order with J&T, the tracking number starts with `JTAU`: paste it in the box above, or look it up on [J&T's own tracker](https://www.jtexpress.au/tracking). The shop that sent your order has the number, in its shipping email or on your order page.
@@ -50,15 +50,15 @@ On J&T's tracker, some sentences end with J&T's customer service number or an in
 
 ## J&T Express Australia delivery and proof of delivery
 
-J&T recruits delivery partners across Australia, companies that do its last-mile delivery and collection. On the live parcels behind Peek's code, J&T's courier takes the parcel out for delivery and then either delivers it or reports why the delivery failed. Peek's code shows no hand-over to another carrier: J&T's tracker follows the parcel to your door.
+J&T recruits delivery partners across Australia for last-mile delivery and collection. On the live parcels behind Peek's code, J&T's tracker follows the parcel to delivery or a failed attempt, with no hand-over to another carrier.
 
-**Parcels from overseas lines.** Lines that carry parcels from abroad can hand them to J&T in Australia. [Yanwen](carrier:yanwen), a Chinese logistics company, hands its parcels over in batches at the port of arrival, and Yanwen's own tracking then carries J&T's sentences, some with J&T's customer service number after them. If your order came with a Yanwen number, keep following that number: Peek shows J&T's scans in its history, without J&T's customer service number, and shows J&T's pickup as "In transit", since Yanwen had the parcel long before.
+**Parcels from overseas lines.** [Yanwen](carrier:yanwen) hands parcels over to J&T in batches at the Australian port of arrival, and Yanwen's tracking then relays J&T's lines (sometimes with J&T's phone number). Keep following your Yanwen number: Peek shows J&T's scans without the phone number and marks J&T's pickup as "In transit".
 
-**Out for delivery.** `Your parcel is out for delivery.` means your parcel is on a delivery round. J&T's tracker gives no delivery window or expected day, so Peek can't show one either.
+**Out for delivery.** `Your parcel is out for delivery.` means it's on a delivery round. J&T's tracker gives no delivery window or expected day, so Peek shows none.
 
-**Building closed.** `The building was closed when we arrived. We'll try again.` means J&T will bring the parcel another time. Where Peek's code saw it on a live parcel, it came right after the parcel went out for delivery, and the parcel then left the transit centre again. If the building is often closed during the day, ask the shop whether you can use another delivery address.
+**Building closed.** `The building was closed when we arrived. We'll try again.` means J&T will retry later. If your address is often closed during the day, ask the shop about another address.
 
-**Address problem.** After `We couldn't deliver - the address details appear to be incorrect. Please update your delivery address.`, check the address on your order. If anything is missing, such as a unit number or the postcode, tell the shop at once: it booked the delivery with the address you gave it. See [how to change a delivery address](guide:change-delivery-address) and [missed deliveries](guide:missed-delivery).
+**Address problem.** After `We couldn't deliver - the address details appear to be incorrect. Please update your delivery address.`, check your order address (unit number, postcode) and tell the shop at once. See [how to change a delivery address](guide:change-delivery-address) and [missed deliveries](guide:missed-delivery).
 
 **Attempts, safe places and pickup points.** J&T doesn't say on its website how many times it tries, whether it leaves parcels in a safe place, or how long it keeps a parcel it couldn't deliver. Among the J&T Express Australia lines Peek's code knows, none sends a parcel to a pickup point or locker. Ask the shop, or look at your delivery messages.
 
@@ -73,9 +73,9 @@ J&T recruits delivery partners across Australia, companies that do its last-mile
 
 The shop chose J&T, so for an online order the shop is your first contact.
 
-**No new scans.** A parcel showing "Received by carrier" or "In transit" with no new line for four days gets a flag in Peek with the day of its latest line ("No tracking update since Mon 12 Oct") and a "Get help from J&T Express Australia" link. If nothing moves after that, ask the shop or J&T's customer service (below), with your tracking number. More on [tracking that isn't updating](guide:tracking-not-updating).
+**No new scans.** A parcel showing "Received by carrier" or "In transit" with no new line for four days gets a flag in Peek with the day of its latest line ("No tracking update since Mon 12 Oct"), the note "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from J&T Express Australia" link. After three weeks without a new scan, the note switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same help link. If nothing moves after that, ask the shop or J&T's customer service (below), with your tracking number. More on [tracking that isn't updating](guide:tracking-not-updating).
 
-**No tracking yet.** A number J&T's tracker doesn't know yet shows as "Waiting for J&T Express Australia". Shops often create the number before they hand the parcel over. If J&T still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it. Check the number with the shop and ask whether the parcel has really been sent.
+**No tracking yet.** A number J&T doesn't know yet shows "Waiting for J&T Express Australia". If J&T still doesn't know it after two days and nothing else answers, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily and then weekly after a week. Check the number with the shop.
 
 **Delivered but not there.** Open the proof-of-delivery link in J&T's text and check the spot the photo shows, then around your door, with your household and with neighbours. Still missing? Tell the shop and J&T, with your tracking number: J&T's privacy notice says it uses these records to look into missing, damaged and misdelivered parcels. Ask the shop for a refund or a new parcel. See also [delivered but not received](guide:delivered-not-received).
 
@@ -83,14 +83,14 @@ The shop chose J&T, so for an online order the shop is your first contact.
 
 ## J&T Express Australia customer service and contact
 
-As listed on [J&T's contact page](https://www.jtexpress.au/contact):
+As read on 13 December 2026 on [J&T's contact page](https://www.jtexpress.au/contact):
 
 - **Phone:** 13 18 18, working hours 08:00 to 20:00. The page names no days.
 - **Email:** service@jtexpress.au.
 
-The page's other addresses are for businesses (business@jtexpress.au) and would-be delivery partners (partner@jtexpress.au). J&T's privacy notice says its call centre and customer support providers are in Malaysia and the Philippines.
+The contact page also lists business@jtexpress.au for corporate enquiries; prospective delivery partners apply through the form on J&T's [Delivery Partners page](https://www.jtexpress.au/career). J&T's privacy notice says its call centre and customer support providers are in Malaysia and the Philippines.
 
-For an online order, tell the shop too: it booked the delivery with J&T. For a marketplace order, use the help on the order's page. On a parcel that has stopped moving, Peek's "Get help from J&T Express Australia" link opens J&T's contact page.
+For an online order, tell the shop or marketplace first; on a quiet parcel, Peek's "Get help from J&T Express Australia" link opens J&T's contact page.
 
 J&T can text you a proof-of-delivery link after a delivery, so a text about a J&T parcel isn't necessarily fake. If one asks you to pay or for your details, check it against [delivery scam texts](guide:delivery-scam-texts) before tapping anything.
 
@@ -100,9 +100,9 @@ J&T can text you a proof-of-delivery link after a delivery, so a text about a J&
 
 Peek shows the status, each scan at its exact time and the delivery time. J&T gives every scan as an exact moment, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans come in J&T's English. J&T gives no place, expected delivery day or weight, so Peek shows no map. Peek doesn't show J&T's proof of delivery either: open the link in J&T's text for the photo. J&T's tracker can also show office contact details; Peek leaves them out. On a very long history it keeps the newest 100 scans. "Open the J&T Express Australia website", on the parcel's page, opens your number on J&T's tracker.
 
-Until J&T scans the parcel, Peek keeps asking and shows "Waiting for J&T Express Australia" (or, if J&T still doesn't know the number two days later, a request to check it). When J&T's tracker can't be reached or doesn't know the number, Peek asks tracking services and shows their history, in their own words.
+When J&T's tracker can't be reached or has no record yet, Peek asks tracking services and shows their history in their own words.
 
-While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 from 6 a.m. local time on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. After two quiet days (12 hours at "Received by carrier"), hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
+While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the carrier's clock on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two quiet days (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. If a tracking service shows only "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to J&T Express Australia yet." instead of the quiet notes and help link, while keeping the four-day flag. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
 
 ## Questions about J&T Express Australia tracking
 
@@ -128,8 +128,8 @@ Yes. Its privacy notice says drivers photograph the parcel and where they left i
 
 :::sources
 - [J&T Express Australia: Track & Trace](https://www.jtexpress.au/tracking) – tracker, tracking or waybill number, `No tracking records yet`
-- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – phone 13 18 18, working hours, service, business and partner emails; e-commerce platforms, brands and retailers
-- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – delivery partners across Australia for last-mile delivery and collection
+- [J&T Express Australia: Contact Us](https://www.jtexpress.au/contact) – phone 13 18 18, working hours, service and corporate emails; e-commerce platforms, brands and retailers (read 13 December 2026)
+- [J&T Express Australia: Delivery Partners](https://www.jtexpress.au/career) – delivery partners across Australia for last-mile delivery and collection, partner application form (read 13 December 2026)
 - [J&T Express Australia: About Us](https://www.jtexpress.au/about) – J&T Express group, 01519.HK, founded in Indonesia in 2015, South-East Asia and China
 - [J&T Express Australia: Privacy Notice](https://www.jtexpress.au/privacy-policy) – company name and registered office; recipient details from senders and marketplaces; proof of delivery, photos and SMS link; no-photo instructions and privacy contact; investigations; proof of delivery to senders; support providers in Malaysia and the Philippines
 - [Universal Parcel Scraper: J&T Express Australia](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – names, the JTAU shape, tracking links, the tracker's sentences read on live parcels and their stages, customs pickup, failed deliveries, English sentences, exact scan times, no place, expected day, weight or proof of delivery, customer service lines, square-bracketed text, names after a role and phone numbers left out, who signed kept, office contact details, newest 100 scans, help page

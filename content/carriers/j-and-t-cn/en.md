@@ -3,7 +3,7 @@ title: J&T Express China tracking: 极兔速递 numbers, statuses, contact
 description: Track a J&T Express China (极兔速递) parcel: what a JT number looks like, what 已签收 and J&T's other statuses mean, where parcels wait and how to reach J&T.
 slug: jt-express-china-tracking
 published: 2026-11-03
-updated: 2026-11-21
+updated: 2026-12-13
 ---
 
 J&T Express China (极兔速递) is J&T Express's network in China, operating since March 2020. A J&T China number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [J&T's tracker](https://www.jtexpress.com.cn/service.html), which is in Chinese, or in the box above. J&T China's own international service flies only to seven countries in Southeast Asia. Elsewhere, such as in the US or the UK, a J&T China number may cover only the parcel's trip inside China, for example to a forwarder.
@@ -62,7 +62,7 @@ Mainland China's Express Market Administration Measures, in force since 1 March 
 
 **Nothing yet.** If J&T's tracker says it can't find the waybill (`抱歉！未查到此运单`), check the number with the seller. Meanwhile, Peek shows "No tracking history yet" for a parcel filed under no carrier, and "Waiting for J&T Express China" for one filed under J&T Express China. Without the last four phone digits, if no tracking service has the parcel either, Peek shows "Update unavailable" from the second check on, with "Update tracking details" to add them.
 
-**No update.** When a parcel still on its way has had no new step for 4 days, Peek flags it with the day of its latest step: "No tracking update since Mon 12 Oct". It notes that parcels often go quiet and keeps asking; after three weeks with nothing new, it says to ask the seller instead. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update.** When a parcel showing "Received by carrier" or "In transit" has had no new step for four days, Peek flags it with the day of its latest step ("No tracking update since Mon 12 Oct"), shows "Parcels often go quiet on long flights, at customs or over a weekend." and adds a "Get help from J&T Express China" link to J&T's contact page. After three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same help link. If a tracking service returns only a "Label created" scan for 24 hours, Peek shows "The sender hasn’t handed it to J&T Express China yet." After four days it still flags "No tracking update since …", while the handover line takes the place of the quiet notes and help link. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Lost or damaged.** Ask the seller first: the seller booked J&T, not you. Under J&T's waybill terms, the sender claims within a 30-day claim period, with proof of the parcel's value. Without insurance (`保价`), J&T pays the actual loss up to ten times the shipping fee; an insured parcel is paid up to its declared value. If the parcel is late, J&T only waives the shipping fee. These rules cover parcels collected and delivered within mainland China. See [lost parcels](guide:lost-parcel).
 
@@ -72,12 +72,13 @@ Mainland China's Express Market Administration Measures, in force since 1 March 
 
 ## J&T Express China contact and customer service
 
-J&T Express China lists:
+As read on 13 December 2026, J&T Express China lists:
 
 - **956025**: its customer service hotline (`服务热线`). People answer from 08:30 to 20:00 in China.
-- **Online customer service** (`在线客服`) on jtexpress.com.cn: people answer from 08:30 to 21:00. J&T also lists an automated customer service, around the clock.
+- **Online customer service** (`在线客服`) on jtexpress.com.cn: people answer from 08:30 to 21:00. J&T also lists an automated customer service around the clock (`00:00-24:00`).
 - **jtservice@jtexpress.com**: its customer service mailbox (`服务邮箱`).
 - **WeChat**: the 极兔速递+ mini program, for sending parcels and for more tracking details.
+- **Headquarters address:** Room 1003, Building No. 5, No. 1777 Hualong Road, Huaxin Town, Qingpu District, Shanghai (`上海市青浦区华新镇华隆路1777号`; headquarters business hours Monday to Friday, 08:30 to 18:00).
 
 For the order itself, ask the seller.
 
@@ -95,7 +96,7 @@ Its shape alone doesn't tell Peek that a JT number is J&T China's rather than J&
 
 **Another carrier delivering.** If a tracking service names another carrier for your parcel, with that carrier's number, and Peek reads that carrier's own tracking, Peek asks it too. Once that carrier shows a scan at least as recent as the service's latest, Peek follows the parcel there. A forwarder's number is another parcel to add.
 
-**Checks and alerts.** With the phone digits, while you have the parcel open or on its delivery day with notifications on, Peek checks J&T's tracker up to every 10 minutes, and up to every 2 minutes from 6 a.m. China time on the day it's out for delivery; otherwise, and after two days without news (12 hours at "Label created" or "Received by carrier"), hourly. While a tracking service has the parcel, Peek checks it hourly, every 3 hours once a day passes without a new step, and up to every 15 minutes on the day it's out for delivery, only while you have it open or notifications are on. In either case, it checks every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". For a parcel that may wait at a collection point or locker, choose "Important steps": "Delivery only" doesn't tell you when it's ready to collect. Peek can't contact J&T, the forwarder or the seller for you.
+**Checks and alerts.** With the phone digits, while you have the parcel open or on its delivery day with notifications on, Peek checks J&T's tracker up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock (China time) on the day it's out for delivery; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two days without news (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open. While a tracking service has the parcel, Peek checks it hourly, every 3 hours once a day passes without a new step, and up to every 15 minutes on the day it's out for delivery, only while you have it open or notifications are on. In either case, it checks every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". For a parcel that may wait at a collection point or locker, choose "Important steps": "Delivery only" doesn't tell you when it's ready to collect. Peek can't contact J&T, the forwarder or the seller for you.
 
 ## Questions about J&T Express China tracking
 
@@ -123,10 +124,10 @@ Not with its own international service: J&T China's International Standard Expre
 - [J&T Express China: 极兔速递 (home)](https://www.jtexpress.com.cn/) – founded 2015, 13 countries, hotline and mailbox
 - [J&T Express China: 运单查询 (waybill search)](https://www.jtexpress.com.cn/service.html) – the number box and its checks, status names, signing details, problem notice
 - [J&T Express China: 关于极兔 (about J&T)](https://www.jtexpress.com.cn/aboutUs.html?type=JT) – history, Best Inc purchase, Hong Kong listing
-- [J&T Express China: 联系我们 (contact us)](https://www.jtexpress.com.cn/aboutUs.html?type=LX) – hotline, mailbox
-- [J&T Express China: 服务时间 (service hours)](https://www.jtexpress.com.cn/serviceTime.html) – customer service hours
+- [J&T Express China: 联系我们 (contact us)](https://www.jtexpress.com.cn/aboutUs.html?type=LX) – hotline, mailbox and Shanghai address (read 13 December 2026)
+- [J&T Express China: 服务时间 (service hours)](https://www.jtexpress.com.cn/serviceTime.html) – customer service hours, 24-hour automated service and headquarters business hours (read 13 December 2026)
 - [J&T Express China: 电子运单契约条款 (electronic waybill terms)](https://www.jtexpress.com.cn/electronicContract.html) – delivery, returns, tracking period, compensation, claims
-- [J&T Express China: J&T International Standard Express](https://www.jtexpress.com.cn/internationalv3.html) – the seven countries
+- [J&T Express China: J&T International Standard Express](https://www.jtexpress.com.cn/internationalv3.html) – the seven countries and English Shanghai address (read 13 December 2026)
 - [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – consent for lockers and stations, checking on delivery, appeals
 - [Universal Parcel Scraper: J&T Express China](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-cn) – number shape, names, tracking link, the last four phone digits, tracking services, status meanings
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the shared JT shape, 13-digit carriers, order of tracking services, hand-overs

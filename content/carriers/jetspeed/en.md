@@ -3,7 +3,7 @@ title: JETSPEED tracking: JSD numbers, statuses and contact
 description: Track a JETSPEED (捷速达国际快运) JSD parcel from China: 15-character number format, English scan wordings, planned-step handling, customs and contact details.
 slug: jetspeed-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
 Track a JETSPEED (捷速达国际快运有限公司, Jetspeed Express, founded in 2012) parcel by pasting its 15-character `JSD` tracking number in the box above. JETSPEED handles cross-border e-commerce parcels, international express, air and ocean freight, and Mainland–Hong Kong lines from hubs in Shenzhen and Shanghai. You can check a parcel on [JETSPEED's order tracking page](https://www.jetspeed-express.com/cms/c/orders), or paste the number or tracking link into Peek to read the live timeline in your own time zone and separate future-dated steps from scans that have already happened.
@@ -53,7 +53,7 @@ JETSPEED's tracker returns English lines, newest first. Depending on the shippin
 
 **Times.** JETSPEED's tracker writes every timestamp without a time zone on China time (Shenzhen/Beijing, UTC+8), including scans in your country. Peek reads those timestamps on China time and converts them to your device's time zone.
 
-**Steps written in advance.** JETSPEED's tracker can list planned steps dated after the moment you check. Peek holds any step dated in the future on JETSPEED's clock back behind `"Show them"` until its time arrives (see below), so predicted milestones don't appear as scans that have already happened. Peek also never counts JETSPEED's delivery-round (`Out for Delivery`) and delivery (`Delivered`) rows as scans: they are steps written from the planned route, even once their time has passed. Your parcel keeps the stage of its last real scan, and those steps stay folded at the top of the history.
+**Steps written in advance.** JETSPEED's tracker can list planned steps dated after the moment you check. Peek holds any step dated in the future on JETSPEED's clock back behind "Show them" until its time arrives (see below), so predicted milestones don't appear as scans that have already happened. Peek also never counts JETSPEED's delivery-round (`Out for Delivery` or `Out for delivery in …`) and delivery (`Delivered`) rows as scans: they are steps written from the planned route, even once their time has passed. Your parcel keeps the stage of its last real scan, and those steps stay folded at the top of the history.
 
 ## Delivery times, local carriers and customs
 
@@ -74,7 +74,7 @@ According to [JETSPEED's services page](https://www.jetspeed-express.com/cms/c/s
 
 ## JETSPEED contact number and customer service
 
-As read on 28 November 2026, [JETSPEED's contact page](https://www.jetspeed-express.com/cms/c/contactus) lists:
+As read on 13 December 2026, [JETSPEED's contact page](https://www.jetspeed-express.com/cms/c/contactus) lists:
 
 - **Service hotline:** `（852）26681868` (`+852 2668 1868` from abroad), Monday to Saturday 09:00–18:00.
 - **Business email:** `jetspeed-express@126.com` (the site's enquiry form opens your local email client addressed to this inbox; JETSPEED says its operations team usually answers a request received on a working day between 09:00 and 18:00 the same day or the next working day).
@@ -93,7 +93,9 @@ Peek reads JETSPEED's tracking page directly and shows the current stage ("Label
 
 When JETSPEED lists steps dated in the future on its clock, Peek holds them back until due and opens the tracking history with "Other sites may show more steps, but they’re only predictions." followed by "Show them", where each held step appears greyed with its day ("Predicted for Mon 12 Oct") and triggers no stage change or alert. Once JETSPEED lists a delivery-round or delivery row, the line reads "JETSPEED’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and the steps whose time has passed show as "Written in advance for …". If one is a `Delivered` row and no scan says the parcel arrived, Peek shows under the status: "JETSPEED shows estimates rather than real scans. If you have any questions, contact the seller or JETSPEED."
 
-While JETSPEED has no record for your number, Peek shows "Waiting for JETSPEED" and keeps checking; if JETSPEED still doesn't know the number after two days, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open, and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — for example "No tracking update since Mon 12 Oct" — and, except on "Label created", shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from JETSPEED" linking to JETSPEED's contact page. A parcel still on "Label created" a day after its label gets "The sender hasn’t handed it to JETSPEED yet." instead. "Open the JETSPEED website" opens your parcel on JETSPEED's tracker. After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+While JETSPEED has no record for your number, Peek shows "Waiting for JETSPEED" and keeps checking; if JETSPEED still doesn't know the number after two days, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open, and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have the parcel open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours.
+
+If a parcel stays at "Label created" for 24 hours without a carrier scan or planned delivery rows, Peek shows "The sender hasn’t handed it to JETSPEED yet." After four days without a new scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes and help link. On "Received by carrier" or "In transit" — when no planned delivery rows are held back — four days without a scan flags the last scan's date (for example, "No tracking update since Mon 12 Oct") and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from JETSPEED" linking to JETSPEED's contact page. After three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same "Get help from JETSPEED" link. Neither quiet note shows while the newest scan is "At customs". "Open the JETSPEED website" opens your parcel on JETSPEED's tracker.
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek tracks status updates only and can't contact JETSPEED or the seller for you.
 
@@ -124,6 +126,6 @@ For an online order, contact the seller or marketplace first. JETSPEED's contact
 - [JETSPEED: 关于捷速达 (about us)](https://www.jetspeed-express.com/cms/c/aboutus) – company history since 2012, six-step workflow, global hub roles, exception follow-up within one business day
 - [JETSPEED: 运营项目 (services)](https://www.jetspeed-express.com/cms/c/services) – service categories, reference transit times (2–7 business days express, 3–8 days air, same/next day Pearl River Delta–HK), calculation start and exclusions, batch tracking with `;`
 - [JETSPEED: 订单查询 (order tracking)](https://www.jetspeed-express.com/cms/c/orders) – online tracking page, `JSD` + 12-digit format hint, where to find the waybill number
-- [JETSPEED: 联系我们 (contact us)](https://www.jetspeed-express.com/cms/c/contactus) – hotline `（852）26681868`, Mon–Sat 09:00–18:00, email `jetspeed-express@126.com`, Shenzhen and Shanghai hub hours, one-business-day response
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `JSD` + 12-digit high-confidence detection, link rule, English scan wordings and stage mapping, China clock (`Asia/Shanghai`), `plannedScans` handling, not-found error wording and place parsing
+- [JETSPEED: 联系我们 (contact us)](https://www.jetspeed-express.com/cms/c/contactus) – hotline `（852）26681868`, Mon–Sat 09:00–18:00, email `jetspeed-express@126.com`, Shenzhen and Shanghai hub hours, one-business-day response (read 13 December 2026)
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `JSD` + 12-digit high-confidence detection, link rule, English scan wordings and stage mapping, China clock, planned delivery rows held back, not-found error wording and place parsing
 :::

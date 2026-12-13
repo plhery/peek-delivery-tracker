@@ -792,8 +792,9 @@ final class ParcelStore: ObservableObject {
     /// Keeps an order named as Add's name field holds it, and answers it: it shows on the list at once, after the
     /// others. A guest's stays on this iPhone, named as the web's front door names one; a name that is a link, or no room
     /// left, keeps nothing.
+    /// `details`: what a shop's import knows of it (its shop, day and stage), which an account's order keeps.
     @discardableResult
-    func keepOrder(label: String) async throws -> ParcelOrder {
+    func keepOrder(label: String, details: ShopOrderDetails? = nil) async throws -> ParcelOrder {
         if ordersOnDevice {
             guard keepsOrders, let name = DeviceOrders.name(label) else {
                 DeliveryAnalytics.shared.action("order-add", .error)
@@ -807,7 +808,7 @@ final class ParcelStore: ObservableObject {
         }
         guard keepsAccountOrders else { throw DeliveryAPIError.authenticationExpired }
         let generation = session.generation
-        let kept = try await api.keepOrder(label: label.trimmingCharacters(in: .whitespacesAndNewlines))
+        let kept = try await api.keepOrder(label: label.trimmingCharacters(in: .whitespacesAndNewlines), details: details)
         try session.checkGeneration(generation)
         orders.removeAll { $0.id == kept.id }
         orders.append(kept)

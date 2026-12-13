@@ -193,6 +193,50 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(pick.items, ["Tapis de yoga"])
     }
 
+    func testAnOrderKeptWithoutANumberSaysItsShopDayAndStage() throws {
+        let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
+        let order = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)
+        XCTAssertEqual(ShopReading.orderDetails(order.picks[0], in: order, shop: "Amazon"),
+                       ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-13", stage: .ordered))
+
+        // A Track page read without a number: what its code or stage says.
+        let lamp = try XCTUnwrap(list().onTheWay.first { $0.order == "402-0000000-0000002" })
+        XCTAssertEqual(ShopReading.orderDetails(lamp.picks[0], in: lamp, shop: "Amazon"),
+                       ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-12", stage: .preparing))
+        func stage(code: String?, stage: String?) throws -> OrderStage {
+            var parcel = ShopReaderAnswer.of(Self.notShipped)!.parcel!
+            parcel.code = code
+            parcel.stage = stage
+            var readings = read
+            readings[ShopReading.trackPages(orders)[2].key] = parcel
+            let order = try XCTUnwrap(list(readings: readings).onTheWay.first { $0.order == "402-0000000-0000002" })
+            return ShopReading.orderDetails(order.picks[0], in: order, shop: "Amazon").stage
+        }
+        XCTAssertEqual(try stage(code: "ORDER_PLACED", stage: "registered"), .ordered)
+        XCTAssertEqual(try stage(code: "SHIPPED", stage: "in_transit"), .shipped)
+        XCTAssertEqual(try stage(code: "OUT_FOR_DELIVERY", stage: "out_for_delivery"), .outForDelivery)
+        XCTAssertEqual(try stage(code: nil, stage: nil), .ordered)
+
+        // The stage its orders page gives comes first (Temu's warehouse preparing it); one this version doesn't know
+        // is none.
+        let answer = ShopReaderAnswer.of(#"""
+            {"schema":1,"page":"orders","understood":true,"orders":[
+              {"order":"PO-211-00000000000000001","placed":"2026-12-13","stage":"preparing","items":["Lampe de chevet"],"packages":[],"nothing":false},
+              {"order":"PO-211-00000000000000002","placed":"2026-12-12","stage":"teleported","items":["Gourde"],"packages":[],"nothing":false}]}
+            """#)
+        let temu = ShopReading.pickList(try XCTUnwrap(answer?.orders), readings: [:], inPeek: [], shop: "Temu").onTheWay
+        XCTAssertEqual(temu.map(\.stage), [.preparing, nil])
+        XCTAssertEqual(temu.map { ShopReading.orderDetails($0.picks[0], in: $0, shop: "Temu") }, [
+            ShopOrderDetails(shop: "Temu", orderedOn: "2026-12-13", stage: .preparing),
+            ShopOrderDetails(shop: "Temu", orderedOn: "2026-12-12", stage: .ordered),
+        ])
+
+        // An order with no day read sends none.
+        let undated = ShopReaderOrder(order: "402-0000000-0000008", placed: nil, items: ["Gourde"], packages: [], nothing: false)
+        let other = try XCTUnwrap(ShopReading.pickList([undated], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)
+        XCTAssertNil(ShopReading.orderDetails(other.picks[0], in: other, shop: "Amazon").orderedOn)
+    }
+
     func testALineAddedFromAnEarlierListShowsInPeek() {
         let all = list()
         let (kettle, filters) = (all.onTheWay[0].picks[0], all.onTheWay[0].picks[1])

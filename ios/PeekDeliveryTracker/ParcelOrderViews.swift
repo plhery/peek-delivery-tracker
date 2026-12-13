@@ -71,8 +71,8 @@ struct PendingParcelCard<Mark: View, Trailing: View>: View {
 }
 
 /// The orders the reader keeps before they have a tracking number, after the parcels on their way and the waits for
-/// shops: a card each, drawn as a parcel's, as the web's `OrderCards` draws them. Nothing while the first read of the
-/// list is on its way.
+/// shops: a card each, drawn as a parcel's, as the web's `OrderCards` draws them, those delivered or cancelled last.
+/// Nothing while the first read of the list is on its way.
 struct OrderCards: View {
     let transition: Namespace.ID
     /// The page shown beside the list.
@@ -85,7 +85,7 @@ struct OrderCards: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let orders = store.orders
+        let orders = ParcelOrders.sorted(store.orders)
         if !orders.isEmpty, !(store.loading && store.parcels.isEmpty) {
             ForEach(orders) { order in
                 OrderCard(order: order, transition: transition, selected: selected == order.id,
@@ -103,10 +103,34 @@ extension CarrierVisualIdentity {
     @MainActor static func order(localizer: Localizer) -> CarrierVisualIdentity {
         CarrierVisualIdentity(neutral: localizer.text("order.mark"))
     }
+
+    /// An order's card and page in its shop's colours and truck, with the shop's name in the carrier's place, as a
+    /// parcel's wears its carrier's (`platforms` in `Resources/Brand.json`): neutral for a shop Peek doesn't know. One
+    /// that names no shop is `order(localizer:)`'s.
+    @MainActor static func of(_ order: ParcelOrder, localizer: Localizer) -> CarrierVisualIdentity {
+        guard let shop = order.fromShop else { return .order(localizer: localizer) }
+        return CarrierVisualIdentity(platform: shop.id?.rawValue ?? "", name: shop.name)
+    }
 }
 
-/// An order without a tracking number yet, as a parcel's card: the awaited mark and "Order", "+ Add number" in the
-/// date's place, its name with the note mark when it has a note, and "Waiting for a tracking number".
+/// Where a carrier's mark stands on an order's card and page: its shop's truck and name, else a truck still to come.
+struct OrderMark: View {
+    let order: ParcelOrder
+    let identity: CarrierVisualIdentity
+
+    var body: some View {
+        if order.fromShop != nil {
+            CarrierFleetMark(identity: identity)
+        } else {
+            AwaitedFleetMark(identity: identity)
+        }
+    }
+}
+
+/// An order without a tracking number yet, as a parcel's card. One that names its shop wears the shop's colours and
+/// truck, says where its shop stands with it and, in the date's place, the day it was ordered. One that names none has
+/// the awaited mark and "Order", "+ Add number" in the date's place, and "Waiting for a tracking number". Its name
+/// carries the note mark when it has a note.
 struct OrderCard: View {
     let order: ParcelOrder
     let transition: Namespace.ID
@@ -117,33 +141,61 @@ struct OrderCard: View {
     @EnvironmentObject private var localizer: Localizer
 
     var body: some View {
-        let identity = CarrierVisualIdentity.order(localizer: localizer)
+        let identity = CarrierVisualIdentity.of(order, localizer: localizer)
+        let shop = order.fromShop
         PendingParcelCard(
             id: order.id, identity: identity, transition: transition, selected: selected, name: order.label,
-            noted: order.note?.nonEmpty != nil, status: localizer.text("order.status"), spokenMark: false, onOpen: onOpen
+            noted: order.note?.nonEmpty != nil, status: order.status(localizer: localizer), spokenMark: shop != nil,
+            onOpen: {
+                ShopShown.opened("shop-order-open", shop: shop)
+                onOpen()
+            }
         ) {
-            AwaitedFleetMark(identity: identity)
+            OrderMark(order: order, identity: identity)
         } trailing: {
             // In the date's slot, set as the date is.
-            Button(action: onAddNumber) {
-                HStack(spacing: 3) {
-                    Image(systemName: "plus").font(.caption2.weight(.semibold))
-                    Text(localizer.text("order.addShort"))
-                }
-                .font(.caption.weight(.medium))
-                .foregroundStyle(identity.brand)
-                .contentShape(Rectangle().inset(by: -10))
+            if let ordered = order.orderedDay(localizer: localizer) {
+                Text(localizer.text("order.ordered", ["date": ordered]))
+                    .font(.caption)
+                    .foregroundStyle(identity.ink)
+            } else if shop == nil {
+                addNumber(identity)
             }
-            .buttonStyle(TactileButtonStyle())
-            .accessibilityLabel(localizer.text("order.addNumber"))
-            .accessibilityIdentifier("deliveries.order.addNumber")
         }
         .accessibilityIdentifier("deliveries.order")
+        .onAppear { ShopShown.shown("shop-order-shown", order.id, shop: shop) }
+    }
+
+    private func addNumber(_ identity: CarrierVisualIdentity) -> some View {
+        Button(action: onAddNumber) {
+            HStack(spacing: 3) {
+                Image(systemName: "plus").font(.caption2.weight(.semibold))
+                Text(localizer.text("order.addShort"))
+            }
+            .font(.caption.weight(.medium))
+            .foregroundStyle(identity.brand)
+            .contentShape(Rectangle().inset(by: -10))
+        }
+        .buttonStyle(TactileButtonStyle())
+        .accessibilityLabel(localizer.text("order.addNumber"))
+        .accessibilityIdentifier("deliveries.order.addNumber")
     }
 }
 
-/// An order's page, built from a parcel's: its card in the order's neutral colours, with the awaited mark, the name to
-/// rename and the empty track; under it, where a parcel shows its number, a field to give the order its number; the
+#if DEBUG
+/// One order's card drawn alone, for the tests' pictures.
+struct OrderCardPicture: View {
+    let order: ParcelOrder
+    @Namespace private var transition
+
+    var body: some View {
+        OrderCard(order: order, transition: transition, onOpen: {}, onAddNumber: {})
+    }
+}
+#endif
+
+/// An order's page, built from a parcel's: its card in its card's colours, with its mark, the name to rename, where it
+/// stands and the track, empty until its shop has sent it; under it, where a parcel shows its number, a field to give the order its number; the
 /// note; and when it was kept. The ••• menu renames it, writes its note or removes it. A number Add would save as it
 /// stands is added to the order at once, and the page closes on the new parcel; anything more opens Add with the text.
 struct OrderPage: View {
@@ -183,6 +235,11 @@ struct OrderPage: View {
                 Divider().overlay(Brand.separator)
                 if let note = order.note?.nonEmpty {
                     ParcelNoteCard(text: note, files: [], fileURL: { _ in nil }, edit: { editingNote = true }, open: { _ in })
+                }
+                if let ordered = order.orderedDay(localizer: localizer) {
+                    Text(localizer.text("order.orderedOn", ["date": ordered]))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Brand.secondaryText)
                 }
                 if let kept = DateParser.date(order.createdAt) {
                     Text(localizer.text("order.added", ["date": localizer.shortDate(kept)]))
@@ -251,10 +308,11 @@ struct OrderPage: View {
     }
 
     private func hero(_ order: ParcelOrder) -> some View {
-        let identity = CarrierVisualIdentity.order(localizer: localizer)
+        let identity = CarrierVisualIdentity.of(order, localizer: localizer)
+        let track = order.trackStage
         return VStack(alignment: .leading, spacing: 16) {
-            AwaitedFleetMark(identity: identity)
-                .accessibilityHidden(true)
+            OrderMark(order: order, identity: identity)
+                .accessibilityHidden(order.fromShop == nil)
             VStack(alignment: .leading, spacing: 6) {
                 Button {
                     editedName = order.label
@@ -269,12 +327,13 @@ struct OrderPage: View {
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHint(localizer.text("order.rename"))
-                Text(localizer.text("order.status"))
+                Text(order.status(localizer: localizer))
                     .font(.subheadline)
                     .foregroundStyle(identity.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            ExperimentalJourneyRail(stage: nil, tint: identity.ink.opacity(0.45), compact: true, empty: true)
+            ExperimentalJourneyRail(stage: track, tint: track == nil ? identity.ink.opacity(0.45) : identity.ink,
+                                    compact: true, empty: track == nil)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .parcelPageCard(identity.surface)

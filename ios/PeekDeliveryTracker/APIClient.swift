@@ -824,9 +824,9 @@ final class DeliveryAPIClient {
         return response.orders
     }
 
-    /// Keeps an order named `label`, with no number yet.
-    func keepOrder(label: String, note: String? = nil) async throws -> ParcelOrder {
-        try await request("/api/orders", method: "POST", body: CreateParcelOrderRequest(label: label, note: note))
+    /// Keeps an order named `label`, with no number yet, and what a shop's import knows of it.
+    func keepOrder(label: String, details: ShopOrderDetails? = nil) async throws -> ParcelOrder {
+        try await request("/api/orders", method: "POST", body: ParcelOrderKeep(label: label, details: details))
     }
 
     /// Brings an order a guest kept on this iPhone into the account (`from_device`): true once kept, false when the

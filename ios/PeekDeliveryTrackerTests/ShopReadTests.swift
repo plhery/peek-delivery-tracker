@@ -89,6 +89,7 @@ final class ShopReadTests: XCTestCase {
     private final class Added {
         var parcels: [(number: String, label: String, site: String, order: UUID?, parcel: Parcel)] = []
         var orders: [ParcelOrder] = []
+        var orderDetails: [ShopOrderDetails] = []
         var readings: [(UUID, ShopReadingRequest)] = []
         var numbered: [String] = []
         var unsupported: Set<String> = []
@@ -106,8 +107,9 @@ final class ShopReadTests: XCTestCase {
                     parcels.append((number, label, site, order, parcel))
                     return parcel
                 },
-                keepOrder: { [self] label in
+                keepOrder: { [self] label, details in
                     if let keepFailure { throw keepFailure }
+                    orderDetails.append(details)
                     let order = ParcelOrder(id: UUID(), label: label, createdAt: "2026-12-13T10:00:00Z")
                     orders.append(order)
                     return order
@@ -177,6 +179,8 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(reading.status?.stage, .delivered)
         // The lamp, not shipped yet, is kept as an order.
         XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
+        // With its shop, the day it was placed, and its Track page's "shipping soon" as being prepared.
+        XCTAssertEqual(added.orderDetails, [ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-12", stage: .preparing)])
         XCTAssertEqual(added.parcels.map(\.order), [nil, nil])
         // What went in shows as Already in Peek: nothing is left to add.
         XCTAssertEqual(read.done, [kettle.key, filters.key, lamp.key])

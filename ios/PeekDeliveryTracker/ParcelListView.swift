@@ -2043,7 +2043,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .newUpdateSaidFirst(marked)
                 .experimentalSwipeToArchive(
                     title: localizer.text("parcel.archive"), cornerRadius: 24,
-                    onOpen: onOpen, action: onArchive
+                    onOpen: { opened() }, action: onArchive
                 )
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .opacity(appeared ? 1 : 0)
@@ -2051,7 +2051,16 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
+                .countsShopLine(parcel, shop: shop)
         }
+    }
+
+    /// The shop it was bought from, said under its name.
+    private var shop: FromShop? { parcel.shownShop(name: parcel.label.nonEmpty ?? localizer.text("common.parcel")) }
+
+    private func opened() {
+        ShopShown.opened("shop-line-open", shop: shop)
+        onOpen()
     }
 
     /// Drawn again when what Peek AI says of the parcel can change.
@@ -2097,6 +2106,7 @@ private struct ExperimentalNextDeliveryPass: View {
             .padding(.top, placed ? 101 : 19)
             .padding(.bottom, 15)
 
+            if let shop { ShopLine(shop: shop) }
             AutomaticCarrierNotice(parcel: parcel)
             if let delivering = parcel.deliveringCarrier {
                 Text(localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: delivering, language: localizer.language).displayName]))
@@ -2270,7 +2280,7 @@ private struct ExperimentalParcelPassCard: View {
                 #endif
                 .experimentalSwipeToArchive(
                     title: localizer.text("parcel.archive"), cornerRadius: 16, shadow: false,
-                    onOpen: onOpen, action: onArchive
+                    onOpen: { opened() }, action: onArchive
                 )
                 .accessibilityElement(children: .combine)
                 .newUpdateSaidFirst(marked)
@@ -2281,7 +2291,16 @@ private struct ExperimentalParcelPassCard: View {
                 // Its flag says the carrier posts a pre-written timeline (not while the outage chip takes its place).
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice && parcel.writtenAheadOnly
                     && parcel.writtenAheadBy.map(localizer.writtenAheadLine) == notice)
+                .countsShopLine(parcel, shop: shop)
         }
+    }
+
+    /// The shop it was bought from, said under its name.
+    private var shop: FromShop? { parcel.shownShop(name: parcel.label.nonEmpty ?? localizer.text("common.parcel")) }
+
+    private func opened() {
+        ShopShown.opened("shop-line-open", shop: shop)
+        onOpen()
     }
 
     /// Drawn again when what Peek AI says of the parcel can change.
@@ -2322,6 +2341,7 @@ private struct ExperimentalParcelPassCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(DeliveryListSpace.name)).midY } action: { onName?($0) }
                 if let snippet { NoteMatchLine(snippet: snippet).padding(.top, -3) }
+                if let shop { ShopLine(shop: shop) }
                 AutomaticCarrierNotice(parcel: parcel)
                 if let delivering = parcel.deliveringCarrier {
                     Text(localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: delivering, language: localizer.language).displayName]))
@@ -2473,6 +2493,21 @@ struct SelectedCardRing<Ring: InsettableShape>: View {
             .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: shown)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
+    }
+}
+
+/// "From Amazon": the shop a parcel was bought from, under its name, where a sender would stand, as the web's
+/// `ParcelCard` writes it. A card read as one says it before the delivery line.
+struct ShopLine: View {
+    let shop: FromShop
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        Text(localizer.text("parcel.fromShop", ["shop": shop.name]))
+            .font(.caption).foregroundStyle(Brand.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("parcel.fromShop")
     }
 }
 
@@ -3564,6 +3599,13 @@ extension View {
     func countsWrittenAhead(_ parcel: Parcel, shown: Bool) -> some View {
         onAppear { WrittenAheadShown.count(parcel.id, shown) }
             .onChange(of: shown) { _, now in WrittenAheadShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card saying the shop its parcel was bought from (`shop-line-shown`), once for each parcel while the
+    /// app runs (`ShopShown`).
+    func countsShopLine(_ parcel: Parcel, shop: FromShop?) -> some View {
+        onAppear { ShopShown.shown("shop-line-shown", parcel.id, shop: shop) }
+            .onChange(of: shop) { _, now in ShopShown.shown("shop-line-shown", parcel.id, shop: now) }
     }
 
     /// Counts a card or a parcel's page adding Peek AI's likeliest day to its words, while `shown`: once a day for each

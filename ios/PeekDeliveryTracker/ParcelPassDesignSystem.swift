@@ -410,10 +410,12 @@ struct CarrierBrandAssets: Decodable {
     }
 
     struct Truck: Decodable { let decals: [String: [DecalShape]] }
-    /// A shop platform that holds an order before a carrier does, drawn as a carrier is: its colour and its livery.
+    /// A shop, or a shop's tracking platform, that holds an order before a carrier does, drawn as a carrier is: its
+    /// colour, its livery, and the palette's properties it sets by hand, as a carrier's identity does.
     struct Platform: Decodable {
         let color: String
         let decal: String
+        var palette: [String: String]?
     }
     let defaultColor: String
     let fallbackColor: String
@@ -490,19 +492,20 @@ struct CarrierVisualIdentity {
         self.init(color: Self.defaultCarrierColor, family: "", name: name, decal: "default")
     }
 
-    /// A shop platform holding a parcel its shop has yet to ship, drawn as a carrier is, from its colour and its livery
-    /// (`platforms` in `Resources/Brand.json`). A platform the brand doesn't know is drawn neutral, with the plain truck.
+    /// A shop, or a shop's platform, holding an order or a parcel its shop has yet to ship, drawn as a carrier is, from
+    /// its colour, its livery and the palette it sets (`platforms` in `Resources/Brand.json`): Amazon as Amazon
+    /// Logistics. One the brand doesn't know is drawn neutral, with the plain truck. The web's `shopPlatformBrand`.
     init(platform: String, name: String) {
         if let brand = CarrierBrandAssets.shared.platforms[platform] {
-            self.init(color: brand.color, family: platform, name: name, decal: brand.decal)
+            self.init(color: brand.color, family: platform, name: name, decal: brand.decal, palette: brand.palette ?? [:])
         } else {
             self.init(neutral: name)
         }
     }
 
-    private init(color: String, family: String, name: String, decal: String) {
+    private init(color: String, family: String, name: String, decal: String, palette: [String: String] = [:]) {
         self.init(family: family, name: name, fullName: name, decal: decal,
-                  colors: CarrierBrandAssets.shared.derivation.map { Self.derived(color, $0) })
+                  colors: CarrierBrandAssets.shared.derivation.map { palette[$0.property] ?? Self.derived(color, $0) })
     }
 
     private init(family: String, name: String, fullName: String, decal: String, colors: [String]) {

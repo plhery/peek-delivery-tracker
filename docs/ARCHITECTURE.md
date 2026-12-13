@@ -809,7 +809,8 @@ Key server modules:
     greyed. Nothing leaves the phone during a read but what moves on in Peek: an order kept
     without a number takes its number, and a parcel the phone follows gets what its Track page
     said. Add sends the numbers ticked as parcels of
-    the site, an order not shipped yet as an order, and what a Track page said only for a
+    the site, an order not shipped yet as an order with its shop, the day it was placed and its
+    stage (the orders page's, else what its Track page said, else ordered), and what a Track page said only for a
     parcel the server can't follow; the server hears how each read ended.
   - Several sites of a shop can be connected at once. The phone keeps, for each account and
     site, how its last read ended and when, and what each line added became: a line added is

@@ -317,8 +317,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         /// Adds a parcel of the shop's site: the number, its name, its carrier and the site; in place of the order kept
         /// without a number (`order`) where it is that order's.
         var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String, _ order: UUID?) async throws -> Parcel
-        /// Keeps an order without a number yet, by its name, and answers it.
-        var keepOrder: @MainActor (_ label: String) async throws -> ParcelOrder
+        /// Keeps an order without a number yet, by its name, with its shop, day and stage, and answers it.
+        var keepOrder: @MainActor (_ label: String, _ details: ShopOrderDetails) async throws -> ParcelOrder
         /// What the phone read on the Track page of a parcel the server can't follow.
         var reading: @MainActor (_ parcel: UUID, _ value: ShopReadingRequest) async throws -> Void
         /// The carrier a number is filed under.
@@ -334,7 +334,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
                                       dpdPostcode: nil, orderID: order, shopSite: site)
             },
-            keepOrder: { [parcels] label in try await parcels.keepOrder(label: label) },
+            keepOrder: { [parcels] label, details in try await parcels.keepOrder(label: label, details: details) },
             reading: { parcel, value in try await client?.reading(parcel, value) }
         )
     }
@@ -393,7 +393,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                         kept: UUID? = nil) async throws {
         let name = label ?? ShopReading.label(pick, in: order, shop: rules.name)
         guard let number = pick.number else {
-            let order = try await adder.keepOrder(name)
+            let order = try await adder.keepOrder(name, ShopReading.orderDetails(pick, in: order, shop: rules.name))
             imports?.order(account, site: site.site, key: pick.key, id: order.id)
             return
         }

@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import PeekDeliveryTracker
 
@@ -118,6 +119,182 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertEqual(unknown.name, "Somewhere")
         XCTAssertEqual(unknown.decal, "default")
         XCTAssertEqual(unknown.colors, neutral.colors)
+    }
+
+    private static func shopOrder(_ shop: FromShop?, stage: OrderStage? = nil, orderedOn: String? = nil,
+                                  id: UUID = UUID()) -> ParcelOrder {
+        ParcelOrder(id: id, label: "Desk lamp", createdAt: "2026-12-01T09:00:00.000Z", fromShop: shop, orderedOn: orderedOn,
+                    stage: stage)
+    }
+
+    private static let amazon = FromShop(id: .amazon, name: "Amazon")
+
+    /// An order from a shop wears the shop's colours and truck, as the web's `shopPlatformBrand` draws it: Amazon's
+    /// exactly as an Amazon Logistics parcel (its palette sets the navy truck over the derived one), Temu in its own
+    /// orange, and a shop Peek doesn't know neutral, under its own name.
+    func testAShopsOrderWearsItsShopsColoursAndAmazonsIsAmazonLogistics() {
+        let neutral = CarrierVisualIdentity(neutral: "Order")
+        let amazon = CarrierVisualIdentity.of(Self.shopOrder(Self.amazon), localizer: english)
+        let logistics = CarrierVisualIdentity.of(.amazonLogistics, language: .en)
+        XCTAssertEqual(amazon.name, "Amazon")
+        XCTAssertEqual(amazon.colors, logistics.colors)
+        XCTAssertEqual(amazon.decal, logistics.decal)
+        let properties = CarrierBrandAssets.shared.derivation.map(\.property)
+        XCTAssertEqual(properties.firstIndex(of: "truck").map { amazon.colors[$0] }, "#232f3e")
+        XCTAssertEqual(properties.firstIndex(of: "edge").map { amazon.colors[$0] }, "#131a22")
+        // Without its palette, the truck would be derived from Amazon's orange.
+        let derivedTruck = CarrierBrandAssets.shared.derivation.first { $0.property == "truck" }
+            .map { CarrierVisualIdentity.derived("#ff9900", $0) }
+        XCTAssertNotEqual(derivedTruck, "#232f3e")
+
+        let temu = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: .temu, name: "Temu")), localizer: english)
+        XCTAssertEqual(temu.name, "Temu")
+        XCTAssertEqual(temu.decal, "default")
+        XCTAssertNotEqual(temu.colors, neutral.colors)
+        XCTAssertEqual(CarrierBrandAssets.shared.platforms["temu"]?.color, "#fb7701")
+
+        let other = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: nil, name: "Nordic Lamps")), localizer: english)
+        XCTAssertEqual(other.name, "Nordic Lamps")
+        XCTAssertEqual(other.colors, neutral.colors)
+        let shein = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: .shein, name: "Shein")), localizer: english)
+        XCTAssertEqual(shein.colors, neutral.colors, "A shop Peek knows without colours of its own")
+
+        let plain = CarrierVisualIdentity.of(Self.shopOrder(nil), localizer: english)
+        XCTAssertEqual(plain.name, "Order")
+        XCTAssertEqual(plain.colors, neutral.colors)
+    }
+
+    func testAnOrdersStatusSaysItsStageElseWhatItWaitsFor() {
+        func status(_ shop: FromShop?, _ stage: OrderStage?) -> String {
+            Self.shopOrder(shop, stage: stage).status(localizer: english)
+        }
+        XCTAssertEqual(status(nil, nil), "Waiting for a tracking number")
+        XCTAssertEqual(status(Self.amazon, nil), "Waiting for Amazon to ship")
+        XCTAssertEqual(status(Self.amazon, .ordered), "Waiting for Amazon to ship")
+        XCTAssertEqual(status(nil, .ordered), "Waiting for a tracking number")
+        XCTAssertEqual(status(Self.amazon, .preparing), "Being prepared")
+        XCTAssertEqual(status(Self.amazon, .shipped), "Shipped, no tracking number yet")
+        XCTAssertEqual(status(Self.amazon, .outForDelivery), "Out for delivery")
+        XCTAssertEqual(status(nil, .delivered), "Delivered")
+        XCTAssertEqual(status(Self.amazon, .cancelled), "Cancelled")
+
+        // Its page's track: a parcel's stage once the shop has sent it.
+        XCTAssertNil(Self.shopOrder(Self.amazon, stage: .preparing).trackStage)
+        XCTAssertNil(Self.shopOrder(Self.amazon).trackStage)
+        XCTAssertEqual(Self.shopOrder(Self.amazon, stage: .shipped).trackStage, .inTransit)
+        XCTAssertEqual(Self.shopOrder(Self.amazon, stage: .outForDelivery).trackStage, .outForDelivery)
+        XCTAssertEqual(Self.shopOrder(Self.amazon, stage: .delivered).trackStage, .delivered)
+        XCTAssertNil(Self.shopOrder(Self.amazon, stage: .cancelled).trackStage)
+    }
+
+    func testTheDayAnOrderWasPlacedIsACalendarDay() throws {
+        let now = try XCTUnwrap(DateParser.date("2026-12-13T12:00:00Z"))
+        let day = try XCTUnwrap(Self.shopOrder(Self.amazon, orderedOn: "2026-12-08").orderedDay(localizer: english, now: now))
+        let monday = try XCTUnwrap(DateParser.deliveryDate("2026-12-08"))
+        XCTAssertEqual(day, english.shortDate(monday, now: now))
+        XCTAssertTrue(day.contains("8"), day)
+        XCTAssertTrue(english.text("order.ordered", ["date": day]).hasPrefix("ordered "))
+        XCTAssertNil(Self.shopOrder(Self.amazon).orderedDay(localizer: english))
+        XCTAssertNil(Self.shopOrder(Self.amazon, orderedOn: "not a day").orderedDay(localizer: english))
+    }
+
+    func testDeliveredAndCancelledOrdersComeLast() {
+        let ids = (0..<5).map { _ in UUID() }
+        let orders = [
+            Self.shopOrder(Self.amazon, stage: .delivered, id: ids[0]),
+            Self.shopOrder(nil, id: ids[1]),
+            Self.shopOrder(Self.amazon, stage: .cancelled, id: ids[2]),
+            Self.shopOrder(Self.amazon, stage: .shipped, id: ids[3]),
+            Self.shopOrder(Self.amazon, stage: .outForDelivery, id: ids[4]),
+        ]
+        XCTAssertEqual(ParcelOrders.sorted(orders).map(\.id), [ids[1], ids[3], ids[4], ids[0], ids[2]])
+        XCTAssertEqual(ParcelOrders.sorted([]), [])
+    }
+
+    /// "From Amazon" under a parcel's name, unless its name says the shop already, in any case.
+    func testAParcelSaysItsShopUnlessItsNameDoes() {
+        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        XCTAssertNil(parcel.shownShop(name: "Desk lamp"), "No shop")
+        parcel.fromShop = Self.amazon
+        XCTAssertEqual(parcel.shownShop(name: "Desk lamp"), Self.amazon)
+        XCTAssertNil(parcel.shownShop(name: "Amazon order"))
+        XCTAssertNil(parcel.shownShop(name: "my AMAZON parcel"))
+        parcel.fromShop = FromShop(id: nil, name: "Nordic Lamps")
+        XCTAssertEqual(parcel.shownShop(name: "Desk lamp")?.name, "Nordic Lamps")
+        XCTAssertNil(parcel.shownShop(name: "From nordic lamps"))
+        XCTAssertEqual(english.text("parcel.fromShop", ["shop": "Amazon"]), "From Amazon")
+    }
+
+    /// Each shop's cards and lines are counted shown once an order or a parcel while the app runs, and opened, by shop.
+    func testShopCardsAndLinesAreCountedOnceAndByShop() throws {
+        ShopShown.reset()
+        defer { ShopShown.reset() }
+        XCTAssertEqual(ShopShown.reason(Self.amazon), "amazon")
+        XCTAssertEqual(ShopShown.reason(FromShop(id: .vinted, name: "Vinted")), "vinted")
+        XCTAssertEqual(ShopShown.reason(FromShop(id: nil, name: "Nordic Lamps")), "other")
+        let id = UUID()
+        XCTAssertTrue(ShopShown.take("shop-order-shown", id))
+        XCTAssertFalse(ShopShown.take("shop-order-shown", id))
+        XCTAssertTrue(ShopShown.take("shop-line-shown", id), "Its own count")
+        XCTAssertTrue(ShopShown.take("shop-order-shown", UUID()))
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-order-shown", "shop-order-open", "shop-line-shown", "shop-line-open"]))
+    }
+
+    /// The server's order with its shop, day and stage; and what an import sends to keep one.
+    func testAnOrdersShopDayAndStageAreReadAndAnImportSendsThem() throws {
+        let json = #"{"id":"\#(Self.first.uuidString.lowercased())","label":"Desk lamp","note":null,"created_at":"2026-12-01T09:00:00.000Z","from_shop":{"id":"amazon","name":"Amazon"},"ordered_on":"2026-12-08","stage":"out_for_delivery","stage_at":"2026-12-13T08:00:00.000Z"}"#
+        let order = try JSONDecoder.deliveryTracker.decode(ParcelOrder.self, from: Data(json.utf8))
+        XCTAssertEqual(order.fromShop, Self.amazon)
+        XCTAssertEqual(order.orderedOn, "2026-12-08")
+        XCTAssertEqual(order.stage, .outForDelivery)
+        let other = #"{"id":"\#(Self.first.uuidString.lowercased())","label":"Desk lamp","note":null,"created_at":"2026-12-01T09:00:00.000Z","from_shop":{"id":null,"name":"Nordic Lamps"}}"#
+        XCTAssertEqual(try JSONDecoder.deliveryTracker.decode(ParcelOrder.self, from: Data(other.utf8)).fromShop,
+                       FromShop(id: nil, name: "Nordic Lamps"))
+
+        let kept = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(
+            label: "Desk lamp", details: ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-08", stage: .preparing)))
+        XCTAssertEqual(String(decoding: kept, as: UTF8.self),
+                       #"{"label":"Desk lamp","ordered_on":"2026-12-08","shop":"Amazon","stage":"preparing"}"#)
+        let undated = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(
+            label: "Desk lamp", details: ShopOrderDetails(shop: "Amazon", orderedOn: nil, stage: .ordered)))
+        XCTAssertEqual(String(decoding: undated, as: UTF8.self), #"{"label":"Desk lamp","shop":"Amazon","stage":"ordered"}"#)
+        let plain = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(label: "Desk lamp"))
+        XCTAssertEqual(String(decoding: plain, as: UTF8.self), #"{"label":"Desk lamp"}"#)
+    }
+
+    /// The cards as drawn: an Amazon order in Amazon's livery, not the neutral card; a parcel from a shop one line
+    /// taller for "From Amazon", and not when its name says Amazon.
+    func testAShopsOrderCardAndAParcelsShopLineAreDrawn() throws {
+        func render(_ view: some View, name: String) throws -> CGImage {
+            let renderer = ImageRenderer(content: view.frame(width: 390).environmentObject(english))
+            renderer.scale = 2
+            let image = try XCTUnwrap(renderer.cgImage)
+            let attachment = XCTAttachment(image: UIImage(cgImage: image))
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            return image
+        }
+        func pixels(_ image: CGImage) -> Data? { image.dataProvider?.data as Data? }
+
+        let amazon = try render(OrderCardPicture(order: Self.shopOrder(Self.amazon, stage: .preparing, orderedOn: "2026-12-08")),
+                                name: "order-card-amazon")
+        let plain = try render(OrderCardPicture(order: Self.shopOrder(nil)), name: "order-card-plain")
+        XCTAssertEqual(amazon.width, plain.width)
+        XCTAssertNotEqual(pixels(amazon), pixels(plain))
+
+        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        let without = try render(ParcelListCardPicture(parcel: parcel), name: "list-card")
+        parcel.fromShop = Self.amazon
+        let with = try render(ParcelListCardPicture(parcel: parcel), name: "list-card-from-shop")
+        XCTAssertGreaterThan(with.height, without.height)
+        parcel.label = "Amazon desk lamp"
+        let named = try render(ParcelListCardPicture(parcel: parcel), name: "list-card-named-shop")
+        XCTAssertEqual(named.height, without.height)
     }
 
     func testAnEditSavesATrimmedNameAndSendsABlankNoteAsNull() throws {

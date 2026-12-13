@@ -30,6 +30,120 @@ enum ParcelOrders {
         }
         return canSave
     }
+
+    /// The orders as the list shows them: those still to come, then those their shop delivered or cancelled, each in
+    /// the order kept.
+    static func sorted(_ orders: [ParcelOrder]) -> [ParcelOrder] {
+        orders.filter { !$0.settled } + orders.filter(\.settled)
+    }
+}
+
+extension ParcelOrder {
+    /// Its shop delivered or cancelled it: nothing more to wait for.
+    var settled: Bool { stage == .delivered || stage == .cancelled }
+
+    /// The key of the words saying where it stands: the stage its shop or an assistant gave, else none
+    /// (`ParcelOrder.status`).
+    var stageKey: String? {
+        switch stage {
+        case .preparing: "order.stage.preparing"
+        case .shipped: "order.stage.shipped"
+        case .outForDelivery: "stage.out_for_delivery"
+        case .delivered: "stage.delivered"
+        case .cancelled: "order.stage.cancelled"
+        case .ordered, nil: nil
+        }
+    }
+
+    /// Where it stands, as the web's `orderStatus` says it: its stage, else waiting for its shop to ship, or for a number.
+    @MainActor func status(localizer: Localizer) -> String {
+        if let stageKey { return localizer.text(stageKey) }
+        if let shop = fromShop?.name { return localizer.text("shopWait.status", ["shop": shop]) }
+        return localizer.text("order.status")
+    }
+
+    /// How far an order's page draws the track: a parcel's stage once its shop has sent it, else none.
+    var trackStage: TrackingStage? {
+        switch stage {
+        case .shipped: .inTransit
+        case .outForDelivery: .outForDelivery
+        case .delivered: .delivered
+        default: nil
+        }
+    }
+
+    /// The day it was ordered, as the reader's calendar writes it; nil when unknown.
+    @MainActor func orderedDay(localizer: Localizer, now: Date = Date()) -> String? {
+        orderedOn.flatMap { DateParser.deliveryDate($0) }.map { localizer.shortDate($0, now: now) }
+    }
+}
+
+extension Parcel {
+    /// The shop it was bought from, said under its name ("From Amazon"), unless the name says it already
+    /// ("Amazon order"), as the web's `ParcelCard` has it.
+    func shownShop(name: String) -> FromShop? {
+        guard let shop = fromShop, !shop.name.isEmpty,
+              !name.lowercased().contains(shop.name.lowercased()) else { return nil }
+        return shop
+    }
+}
+
+/// Counts an order's card in its shop's colours (`shop-order-shown`) or a parcel card's line naming its shop
+/// (`shop-line-shown`) as the list shows it: once for each order or parcel while the app runs, by shop. Pressing the
+/// card counts `shop-order-open` or `shop-line-open`. The web's is `src/lib/shopShown.ts`.
+@MainActor
+enum ShopShown {
+    private static var counted = Set<String>()
+
+    /// What a shop is counted under: the shop Peek knows, else `other`.
+    static func reason(_ shop: FromShop) -> String { shop.id?.rawValue ?? "other" }
+
+    /// Whether `id`'s card counts as shown for `action`: the first time while the app runs.
+    static func take(_ action: String, _ id: UUID) -> Bool {
+        counted.insert("\(action):\(id)").inserted
+    }
+
+    static func shown(_ action: String, _ id: UUID, shop: FromShop?) {
+        guard let shop, take(action, id) else { return }
+        DeliveryAnalytics.shared.action(action, reason: reason(shop))
+    }
+
+    static func opened(_ action: String, shop: FromShop?) {
+        guard let shop else { return }
+        DeliveryAnalytics.shared.action(action, reason: reason(shop))
+    }
+
+    /// Forgets what was counted, for tests.
+    static func reset() { counted.removeAll() }
+}
+
+/// What a shop's import tells Peek of an order kept without a number: the shop's name, the day it was placed and its
+/// stage, which `POST /api/orders` takes as `shop`, `ordered_on` and `stage`.
+struct ShopOrderDetails: Equatable, Sendable {
+    var shop: String
+    var orderedOn: String?
+    var stage: OrderStage
+}
+
+/// The body of `POST /api/orders` that keeps an order: its name, and what a shop's import knows of it. The generated
+/// request would send `ordered_on` as `orderedOn`.
+struct ParcelOrderKeep: Encodable {
+    let label: String
+    var details: ShopOrderDetails?
+
+    private enum CodingKeys: String, CodingKey {
+        case label, shop, stage
+        case orderedOn = "ordered_on"
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(label, forKey: .label)
+        guard let details else { return }
+        try container.encode(details.shop, forKey: .shop)
+        try container.encodeIfPresent(details.orderedOn, forKey: .orderedOn)
+        try container.encode(details.stage, forKey: .stage)
+    }
 }
 
 /// The orders a guest keeps on this iPhone, oldest first, beside the parcels it follows without an account: a name and

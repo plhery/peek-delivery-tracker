@@ -34,6 +34,9 @@ struct ShopReaderOrder: Decodable, Equatable {
     var packages: [ShopReaderPackage]?
     /// An order with nothing to send (an e-book, a gift card).
     var nothing: Bool?
+    /// How far the shop has come with it, where its orders page says (`preparing` for one its warehouse prepares): an
+    /// order's stage, as `POST /api/orders` takes it. Amazon's orders have none.
+    var stage: String?
 }
 
 /// A package of an order, by its Track link, with the items and status line of its box.
@@ -125,6 +128,8 @@ struct ShopPickOrder: Equatable, Identifiable {
     let placed: Date?
     let items: [String]
     let picks: [ShopPick]
+    /// Its stage, where its orders page says it; nil for one this version doesn't know.
+    var stage: OrderStage? = nil
 
     var id: String { order ?? picks.first?.key ?? "" }
 
@@ -213,7 +218,8 @@ enum ShopReading {
                     )
                 }
             }
-            return ShopPickOrder(order: order.order, placed: order.placed.flatMap(day), items: order.items ?? [], picks: picks)
+            return ShopPickOrder(order: order.order, placed: order.placed.flatMap(day), items: order.items ?? [], picks: picks,
+                                 stage: order.stage.flatMap(OrderStage.init(rawValue:)))
         }.filter { !$0.picks.isEmpty }
         return ShopPickList(onTheWay: made.filter { !$0.delivered }, delivered: made.filter(\.delivered))
     }
@@ -250,6 +256,25 @@ enum ShopReading {
         let before = cut.lastIndex(of: " ").map { String(cut[..<$0]) } ?? ""
         let words = String(before.reversed().drop { !$0.isLetter && !$0.isNumber }.reversed())
         return words.isEmpty ? String(first.prefix(mostLabelLength)) : words
+    }
+
+    /// What an order kept without a number tells Peek, from `pick` of `order` on `shop`'s site: the shop's name, the day
+    /// it was placed, and how far the shop has come with it: the stage its orders page gives (Temu's), else what its
+    /// Track page says, if read: sent (`shipped`, or out for delivery), being prepared (the shop's code for shipping
+    /// soon, Amazon's), else ordered.
+    static func orderDetails(_ pick: ShopPick, in order: ShopPickOrder, shop: String) -> ShopOrderDetails {
+        let stage: OrderStage = order.stage ?? {
+            switch pick.stage {
+            case .accepted, .inTransit, .customs: return .shipped
+            case .outForDelivery: return .outForDelivery
+            default: return pick.reading?.code.map(fold) == "shippingsoon" ? .preparing : .ordered
+            }
+        }()
+        let placed = order.placed.map { date in
+            let day = Localizer.dateCalendar.dateComponents([.year, .month, .day], from: date)
+            return String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
+        }
+        return ShopOrderDetails(shop: shop, orderedOn: placed, stage: stage)
     }
 
     /// The carrier a package's `number` is filed under: the one its shape names, else among the carriers it fits the

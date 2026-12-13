@@ -743,6 +743,22 @@ final class DeliveryAPIClient {
         _ = try await rawRequest("/api/account/assistants/\(id.uuidString.lowercased())", method: "DELETE", accepting: 404)
     }
 
+    /// Import from shops' rules for the account (`ShopImport.swift`), in the format this version reads; `tag`, the last
+    /// answer's ETag, makes an unchanged answer a 304. The server answers 404 to an account it isn't open to.
+    func readShopImport(tag: String?) async throws -> ShopImportAnswer {
+        let headers = tag.map { [Self.ifNoneMatch: $0] } ?? [:]
+        let (data, response) = try await rawRequest("/api/account/shop-import?schema=\(ShopImportRules.readSchema)",
+                                                    accepting: 404, headers: headers)
+        switch response.statusCode {
+        case 404: return .closed
+        case 304: return .unchanged
+        default: return .rules(try ShopImportResponseReader.decode(data), tag: response.value(forHTTPHeaderField: "ETag"))
+        }
+    }
+
+    /// The request header that sends back an answer's ETag, so that an unchanged answer comes back as a bodiless 304.
+    private static let ifNoneMatch = "If-None-Match"
+
     /// The account's waits for shops to ship (`ShopWaits.swift`).
     func shopWaits() async throws -> [ShopWait] {
         try ShopWaitsOffer.decode(try await rawRequest("/api/shop-waits").0)
@@ -921,7 +937,9 @@ final class DeliveryAPIClient {
             session.forceSignOut()
             throw DeliveryAPIError.authenticationExpired
         }
-        guard (200..<300).contains(result.1.statusCode) || result.1.statusCode == accepted else {
+        // A 304 answers a request that sent its last answer's tag: what it asked for hasn't changed.
+        let unchanged = result.1.statusCode == 304 && headers[Self.ifNoneMatch] != nil
+        guard (200..<300).contains(result.1.statusCode) || result.1.statusCode == accepted || unchanged else {
             if let down = Maintenance.serverDown(result.0, result.1) { throw down }
             let error = try? JSONDecoder().decode(ErrorResponse.self, from: result.0)
             if result.1.statusCode == 429 {

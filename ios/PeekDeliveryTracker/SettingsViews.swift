@@ -420,6 +420,10 @@ struct AccountView: View {
     #if os(iOS)
     @StateObject private var addByEmail = AddByEmailModel()
     @StateObject private var assistants = AssistantsModel()
+    @ObservedObject private var shopImport = ShopImportStore.shared
+    @State private var showingShops = false
+    /// The screen under Import from shops, which it goes back to.
+    @State private var beneathShops: String?
     @Environment(\.scenePhase) private var scenePhase
     #endif
 
@@ -502,7 +506,7 @@ struct AccountView: View {
                     profile
                     // Live Activities are kept up to date by pushes to an account. Notifications reach the parcels
                     // followed without one too, where there is a service to send them.
-                    if hasNotifications || addByEmail.offer != nil || assistants.offer != nil {
+                    if hasNotifications || addByEmail.offer != nil || assistants.offer != nil || shopsOffered {
                         SettingsGroup(title: localizer.text("native.deliveries")) {
                             if hasNotifications {
                                 NavigationLink {
@@ -533,6 +537,16 @@ struct AccountView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.assistants")
+                            }
+                            // Only for an account the server lets import from a shop, which it may still call Beta.
+                            if shopsOffered {
+                                if hasNotifications || addByEmail.offer != nil || assistants.offer != nil { settingsDivider }
+                                Button { showingShops = true } label: {
+                                    SettingsRow(title: localizer.text("shopImport.title"), symbol: "storefront",
+                                                badge: localizer.text("inbox.experimental"), chevron: true)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("settings.shopImport")
                             }
                             if !store.isGuest && ParcelStore.offersLiveActivities {
                                 settingsDivider
@@ -589,6 +603,9 @@ struct AccountView: View {
             .sheetGround()
             .navigationTitle(localizer.text("settings.title"))
             .navigationBarTitleDisplayMode(.large)
+            .navigationDestination(isPresented: $showingShops) {
+                if let account = ShopImportStore.account(session.user?.id) { ShopImportPage(store: shopImport, account: account) }
+            }
             .sheet(isPresented: $showingHomePage) {
                 SafariPage(url: session.configuration.homePageURL).ignoresSafeArea()
             }
@@ -606,12 +623,46 @@ struct AccountView: View {
                 assistants.configure(store.assistantsClient())
                 async let inbox: Void = addByEmail.load()
                 async let connected: Void = assistants.load()
-                _ = await (inbox, connected)
+                async let shops: Void = readShops()
+                _ = await (inbox, connected, shops)
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { Task { await addByEmail.reloadOnReturn() } }
             }
         }
+        // Counted each time Settings opens with Import from shops, or it comes; once the server no longer offers it,
+        // its page goes.
+        .onChange(of: shopsOffered, initial: true) { _, shown in
+            if shown { DeliveryAnalytics.shared.action("shop-import-row-shown") } else { showingShops = false }
+        }
+        .onChange(of: showingShops) { _, open in
+            if open {
+                beneathShops = DeliveryAnalytics.shared.screen
+                DeliveryAnalytics.shared.view("shop-import")
+            } else {
+                leaveShops()
+            }
+        }
+        .onDisappear(perform: leaveShops)
+    }
+
+    /// Import from shops, where the server offers the account a shop to read from. Not in the demo, but for a preview.
+    private var shopsOffered: Bool {
+        let account = ShopImportStore.account(session.user?.id)
+        return (!store.isDemo || account != session.user?.id) && shopImport.offersShops(to: account)
+    }
+
+    /// Which shops the server lets the account import from, kept for the launch (`ShopImportStore`).
+    private func readShops() async {
+        guard let account = session.user?.id, let client = store.shopImportClient() else { return }
+        await shopImport.read(account, client: client)
+    }
+
+    /// Back to the screen under Import from shops, as its page goes or Settings closes over it.
+    private func leaveShops() {
+        guard let beneath = beneathShops else { return }
+        beneathShops = nil
+        DeliveryAnalytics.shared.view(beneath)
     }
     #endif
 
@@ -1125,7 +1176,7 @@ private struct SettingsPeekAiRow: View {
 /// The picker sits under its label at the largest text sizes. Closed, it shows the choice in a word or two (`shown`) in
 /// the rows' small grey, on one line, as other rows show their value; its menu names each choice in full, and VoiceOver
 /// reads the full name (`spoken`). A Mac's pop-up button shows the full name.
-private struct SettingsPickerRow<Value: Hashable, Options: View>: View {
+struct SettingsPickerRow<Value: Hashable, Options: View>: View {
     let title: String
     let shown: String
     let spoken: String
@@ -1278,13 +1329,17 @@ private struct SettingsAppearancePicker: View {
 
 #if os(macOS)
 /// A Mac's Settings window, where iOS has the Account sheet: General, Notifications (for an account, the demo, or the
-/// parcels followed without one), Add parcels by email and Assistants once the server offers them, then the account.
+/// parcels followed without one), Add parcels by email, Assistants and Import from shops once the server offers them,
+/// then the account.
 struct SettingsWindow: View {
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @StateObject private var addByEmail = AddByEmailModel()
     @StateObject private var assistants = AssistantsModel()
+    @ObservedObject private var shopImport = ShopImportStore.shared
+    /// The screen under Import from shops while its tab is open, which it goes back to.
+    @State private var beneathShops: String?
 
     var body: some View {
         TabView {
@@ -1318,6 +1373,23 @@ struct SettingsWindow: View {
                     AssistantsPage(model: assistants).frame(height: 540)
                 }
             }
+            // Only for an account the server lets import from a shop, which it may still call Beta.
+            if shopsOffered {
+                Tab(localizer.text("shopImport.title"), systemImage: "storefront") {
+                    if let account = ShopImportStore.account(session.user?.id) {
+                        NavigationStack { ShopImportPage(store: shopImport, account: account) }
+                            .frame(height: 540)
+                            .onAppear {
+                                beneathShops = DeliveryAnalytics.shared.screen
+                                DeliveryAnalytics.shared.view("shop-import")
+                            }
+                            .onDisappear {
+                                if let beneath = beneathShops { DeliveryAnalytics.shared.view(beneath) }
+                                beneathShops = nil
+                            }
+                    }
+                }
+            }
             Tab(localizer.text("native.account"), systemImage: "person.crop.circle") {
                 AccountView().frame(height: 540)
             }
@@ -1330,12 +1402,29 @@ struct SettingsWindow: View {
             assistants.configure(store.assistantsClient())
             async let inbox: Void = addByEmail.load()
             async let connected: Void = assistants.load()
-            _ = await (inbox, connected)
+            async let shops: Void = readShops()
+            _ = await (inbox, connected, shops)
         }
         // Gmail's confirmation, sent while the reader was in Gmail, shows on coming back.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await addByEmail.reloadOnReturn() }
         }
+        // Counted each time the window opens with Import from shops' tab, or the tab comes.
+        .onChange(of: shopsOffered, initial: true) { _, shown in
+            if shown { DeliveryAnalytics.shared.action("shop-import-row-shown") }
+        }
+    }
+
+    /// Import from shops, where the server offers the account a shop to read from. Not in the demo, but for a preview.
+    private var shopsOffered: Bool {
+        let account = ShopImportStore.account(session.user?.id)
+        return (!store.isDemo || account != session.user?.id) && shopImport.offersShops(to: account)
+    }
+
+    /// Which shops the server lets the account import from, kept for the launch (`ShopImportStore`).
+    private func readShops() async {
+        guard let account = session.user?.id, let client = store.shopImportClient() else { return }
+        await shopImport.read(account, client: client)
     }
 }
 

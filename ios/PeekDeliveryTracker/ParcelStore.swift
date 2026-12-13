@@ -1255,6 +1255,18 @@ final class ParcelStore: ObservableObject {
         )
     }
 
+    /// How Settings asks which shops the account may import from (`ShopImport.swift`). Nil without an account: guests and
+    /// the demo never ask.
+    func shopImportClient() -> ShopImportStore.Client? {
+        guard session.user != nil, !isDemo else { return nil }
+        let generation = session.generation
+        return ShopImportStore.Client(read: { [self] tag in
+            let answer = try await api.readShopImport(tag: tag)
+            try session.checkGeneration(generation)
+            return answer
+        })
+    }
+
     func addByEmailClient() -> AddByEmailModel.Client? {
         guard session.user != nil, !isDemo else { return nil }
         let generation = session.generation

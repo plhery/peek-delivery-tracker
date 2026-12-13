@@ -359,6 +359,8 @@ const outputs = new Map([
   ['Passport.json', fs.readFileSync(path.join(root, 'shared', 'passport.json'), 'utf8')],
   ['PassportCases.json', fs.readFileSync(path.join(root, 'shared', 'passport-cases.json'), 'utf8')],
   ['ParseGolden.json', parseGolden()],
+  // Import from shops: the reader both apps run in a shop's web view, with the rules the server serves.
+  ['ShopReader.js', fs.readFileSync(path.join(root, 'shared', 'shop-import', 'reader.js'), 'utf8')],
 ]);
 const files = new Map([
   ...[...outputs].map(([name, contents]) => [path.join(resources, name), contents]),

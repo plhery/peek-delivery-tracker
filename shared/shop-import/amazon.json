@@ -2,12 +2,12 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-12.1",
+  "version": "2026-12-13.1",
   "enabled": true,
   "paths": {
     "signIn": ["/ap/signin"],
     "checks": ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],
-    "orders": "/gp/css/order-history",
+    "orders": "/your-orders/orders",
     "track": "/progress-tracker/package",
     "share": "/progress-tracker/package/share"
   },
@@ -24,13 +24,139 @@
     "LOST": "exception"
   },
   "sites": [
-    { "site": "amazon.fr", "hosts": ["www.amazon.fr", "amazon.fr"], "enabled": true },
-    { "site": "amazon.de", "hosts": ["www.amazon.de", "amazon.de"], "enabled": false, "reason": "unchecked" },
-    { "site": "amazon.es", "hosts": ["www.amazon.es", "amazon.es"], "enabled": false, "reason": "unchecked" },
-    { "site": "amazon.it", "hosts": ["www.amazon.it", "amazon.it"], "enabled": false, "reason": "unchecked" },
-    { "site": "amazon.com.be", "hosts": ["www.amazon.com.be", "amazon.com.be"], "enabled": false, "reason": "unchecked" },
-    { "site": "amazon.nl", "hosts": ["www.amazon.nl", "amazon.nl"], "enabled": false, "reason": "unchecked" },
-    { "site": "amazon.co.uk", "hosts": ["www.amazon.co.uk", "amazon.co.uk"], "enabled": false, "reason": "unchecked" },
-    { "site": "amazon.com", "hosts": ["www.amazon.com", "amazon.com"], "enabled": false, "reason": "unchecked" }
-  ]
+    {
+      "site": "amazon.fr",
+      "hosts": ["www.amazon.fr", "amazon.fr"],
+      "locales": ["fr-FR"],
+      "timeZone": "Europe/Paris",
+      "enabled": true
+    },
+    {
+      "site": "amazon.de",
+      "hosts": ["www.amazon.de", "amazon.de"],
+      "locales": ["de-DE"],
+      "timeZone": "Europe/Berlin",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "amazon.es",
+      "hosts": ["www.amazon.es", "amazon.es"],
+      "locales": ["es-ES"],
+      "timeZone": "Europe/Madrid",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "amazon.it",
+      "hosts": ["www.amazon.it", "amazon.it"],
+      "locales": ["it-IT"],
+      "timeZone": "Europe/Rome",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "amazon.com.be",
+      "hosts": ["www.amazon.com.be", "amazon.com.be"],
+      "locales": ["fr-BE", "nl-BE"],
+      "timeZone": "Europe/Brussels",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "amazon.nl",
+      "hosts": ["www.amazon.nl", "amazon.nl"],
+      "locales": ["nl-NL"],
+      "timeZone": "Europe/Amsterdam",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "amazon.co.uk",
+      "hosts": ["www.amazon.co.uk", "amazon.co.uk"],
+      "locales": ["en-GB"],
+      "timeZone": "Europe/London",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "amazon.com",
+      "hosts": ["www.amazon.com", "amazon.com"],
+      "locales": ["en-US"],
+      "timeZone": "America/New_York",
+      "enabled": false,
+      "reason": "unchecked"
+    }
+  ],
+  "read": {
+    "orders": {
+      "links": ["span.track-package-button a", "a[href*='/progress-tracker/package']", "a[href*='ship-track']"],
+      "trackPaths": ["/gp/your-account/ship-track"],
+      "skipPaths": ["/preship/", "/share"],
+      "params": {
+        "order": ["orderId", "orderID"],
+        "shipment": ["shipmentId"],
+        "item": ["itemId"],
+        "index": ["packageIndex"]
+      },
+      "card": [".order-card", ".js-order-card"],
+      "orderPattern": "\\b(?:\\d{3}|D\\d{2})-\\d{7}-\\d{7}\\b",
+      "placed": ["[data-component='orderDate']", ".order-date-invoice-item", "[data-component='briefOrderInfo'] .a-column"],
+      "box": [".delivery-box", ".shipment", "[data-component='shipments'] .a-box"],
+      "items": [
+        ".yohtmlc-product-title",
+        "[data-component='itemTitle']",
+        ".yohtmlc-item a",
+        ".yo-enhanced-title a",
+        { "css": ".product-grid-image img[alt]", "attr": "alt" },
+        { "css": "a[href*='/dp/'] img[alt]", "attr": "alt" },
+        { "css": "a[href*='/gp/product/'] img[alt]", "attr": "alt" }
+      ],
+      "status": [
+        ".delivery-box__primary-text", ".yohtmlc-shipment-status-primaryText", ".js-shipment-info-container .a-row",
+        ".od-status-message"
+      ],
+      "next": ["ul.a-pagination li.a-last a"]
+    },
+    "track": {
+      "state": { "css": "script[type='a-state']", "attr": "data-a-state", "key": "page-state" },
+      "fields": {
+        "order": "orderId",
+        "shipment": "shipmentId",
+        "index": "packageIndex",
+        "code": ["exceptionStateIdentifier", "shortStatus", "progressTracker.lastReachedMilestone"],
+        "promise": "promise.promiseMessage",
+        "timeZone": "timezone"
+      },
+      "none": ["NOT_APPLICABLE", "NONE"],
+      "promise": ["h1.pt-promise-main-slot"],
+      "number": [".pt-delivery-card-trackingId"],
+      "numberPattern": "^(?=[A-Z]*\\d)[A-Z0-9]{8,40}$",
+      "carrier": [
+        ".tracking-event-carrier-header", "#carrierRelatedInfo-container h1.carrierRelatedInfo-mfn-carrierNameTitle",
+        "#carrierRelatedInfo-container h1.widgetHeader"
+      ],
+      "carrierPrefixes": [
+        "shipped with", "delivered by", "delivery by", "carrier", "exp[ée]di[ée]e? (?:avec|par)", "livr[ée]e? par",
+        "livraison (?:effectu[ée]e )?par", "transporteur", "versand (?:mit|durch)", "versendet (?:mit|durch)",
+        "zustellung durch", "geliefert (?:von|durch)", "enviado (?:con|por)", "entregado por",
+        "entrega (?:realizada )?por", "spedito con", "spedizione (?:con|tramite)", "consegnato da",
+        "verzonden (?:met|via)", "bezorgd door"
+      ],
+      "updates": {
+        "day": "#tracking-events-container .tracking-event-date-header",
+        "row": "#tracking-events-container .a-spacing-large",
+        "time": ".tracking-event-time",
+        "text": ".tracking-event-message",
+        "place": ".tracking-event-location"
+      },
+      "updateStages": {
+        "delivered": ["delivered", "livré", "livrée", "zugestellt", "entregado", "consegnato", "bezorgd"],
+        "out_for_delivery": [
+          "out for delivery", "en cours de livraison", "in zustellung", "wird heute zugestellt", "en reparto",
+          "in consegna", "wordt vandaag bezorgd"
+        ]
+      }
+    }
+  }
 }

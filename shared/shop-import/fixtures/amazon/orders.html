@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Written by hand for Peek's tests, after the shape public order readers describe: made-up orders, items and ids. -->
+<html lang="fr-FR"><head><meta charset="utf-8"><title>Vos commandes</title></head><body>
+<div class="your-orders-content-container">
+  <h1>Vos commandes</h1>
+  <form><input type="search" name="search" value=""></form>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Commande effectuée le 8 décembre 2026</span>
+      <div class="yohtmlc-order-id"><span>N° de commande</span> <span dir="ltr">402-0000000-0000001</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Livré le 9 décembre</span></div>
+      </div>
+      <div class="yohtmlc-item">
+        <a href="/dp/B0SYNTH0001"><img alt="Bouilloire électrique 1,7 L" src="data:,"></a>
+        <div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0001">Bouilloire électrique 1,7 L</a></div>
+      </div>
+      <span class="track-package-button"><a href="/progress-tracker/package/ref=ppx_yo2ov_dt_b_track_package?_encoding=UTF8&amp;itemId=synthitem01&amp;orderId=402-0000000-0000001&amp;packageIndex=0&amp;shipmentId=SynthShip01">Suivre votre colis</a></span>
+      <a href="/gp/your-account/ship-track?itemId=synthitem01&amp;orderId=402-0000000-0000001&amp;packageIndex=0&amp;shipmentId=SynthShip01">Suivre</a>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Arrive jeudi</span></div>
+      </div>
+      <div class="yohtmlc-item">
+        <div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0002">Filtres à eau, lot de 3</a></div>
+      </div>
+      <div class="yohtmlc-item">
+        <div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0003">Détartrant 500 ml</a></div>
+      </div>
+      <span class="track-package-button"><a href="/progress-tracker/package?_encoding=UTF8&amp;itemId=synthitem02&amp;orderId=402-0000000-0000001&amp;packageIndex=0&amp;shipmentId=SynthShip02">Suivre votre colis</a></span>
+      <a href="/progress-tracker/package/share?orderId=402-0000000-0000001&amp;shipmentId=SynthShip02">Partager le suivi</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Commande effectuée le 12 décembre 2026</span>
+      <div class="yohtmlc-order-id"><span>N° de commande</span> <span dir="ltr">402-0000000-0000002</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Expédition prévue demain</span></div>
+      </div>
+      <div class="product-grid-image"><a href="/dp/B0SYNTH0004"><img alt="Lampe de bureau LED" src="data:,"></a></div>
+      <span class="track-package-button"><a href="/progress-tracker/package?orderId=402-0000000-0000002&amp;shipmentId=SynthShip03&amp;packageIndex=0">Suivre votre colis</a></span>
+      <a href="/progress-tracker/package/preship/cancel-items?orderId=402-0000000-0000002&amp;shipmentId=SynthShip03">Annuler des articles</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Commande effectuée le 2 décembre 2026</span>
+      <div class="yohtmlc-order-id"><span>N° de commande</span> <span dir="ltr">D01-0000000-0000003</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0005">Livre numérique : Un roman inventé</a></div></div>
+      <a href="https://www.example.com/progress-tracker/package?orderId=D01-0000000-0000003&amp;shipmentId=Elsewhere">Ailleurs</a>
+    </div>
+  </div>
+
+  <ul class="a-pagination">
+    <li class="a-selected"><a href="/your-orders/orders?startIndex=0">1</a></li>
+    <li class="a-last"><a href="/your-orders/orders?timeFilter=months-3&amp;startIndex=10">Suivant</a></li>
+  </ul>
+</div>
+</body></html>

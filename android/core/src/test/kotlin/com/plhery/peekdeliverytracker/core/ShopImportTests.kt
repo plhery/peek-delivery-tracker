@@ -64,7 +64,7 @@ class ShopImportTests {
         val amazon = answer.value.shops.single()
         assertEquals("Amazon", amazon.name)
         assertEquals(listOf("amazon.fr"), amazon.openSites.map { it.site })
-        assertEquals("/gp/css/order-history", amazon.paths?.orders)
+        assertEquals("/your-orders/orders", amazon.paths?.orders)
         val request = transport.requests.single()
         assertEquals("GET https://peek.example/api/account/shop-import?schema=1", "${request.method} ${request.url}")
         assertEquals("Bearer synthetic-access", request.header("Authorization"))

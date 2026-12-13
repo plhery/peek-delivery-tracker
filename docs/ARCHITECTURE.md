@@ -736,6 +736,12 @@ Key server modules:
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (amazon.fr, amazon.de…) has its own sign-in and its own switch;
     `SHOP_IMPORT_PAUSED` pauses a shop or site without a commit.
+  - Both apps run one reader, [reader.js](../shared/shop-import/reader.js), copied into them
+    as `ShopReader.js`, on the orders and Track pages the rules name. With the rules' `read`
+    part it answers each order's day, items and packages (one per Track link) on the orders
+    page, and on a Track page the number, carrier, status code and dated updates. It reads
+    nothing on a page with a password field. Its tests use pages written by hand with
+    made-up orders (`shared/shop-import/fixtures/`).
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own

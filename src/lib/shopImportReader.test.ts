@@ -1,0 +1,212 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { runInThisContext } from 'node:vm';
+import { describe, expect, it } from 'vitest';
+import amazon from '../../shared/shop-import/amazon.json';
+
+/**
+ * The shop reader the apps run in a shop's web view (shared/shop-import/reader.js), with Amazon's rules, on pages
+ * written by hand with made-up orders (shared/shop-import/fixtures/amazon). Nothing here comes from a real account.
+ */
+type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number) => Record<string, unknown>;
+
+const shared = join(__dirname, '..', '..', 'shared', 'shop-import');
+const reader = runInThisContext(readFileSync(join(shared, 'reader.js'), 'utf8')) as Reader;
+const fixture = (name: string) => readFileSync(join(shared, 'fixtures', 'amazon', name), 'utf8');
+const page = (html: string) => new DOMParser().parseFromString(html, 'text/html');
+/** Sunday 13 December 2026, 11:00 in Paris. */
+const now = Date.UTC(2026, 11, 13, 10, 0);
+const read = (html: string, url: string, at = now, rules: unknown = amazon, site = 'amazon.fr') => reader(page(html), url, rules, site, at);
+
+const orders = 'https://www.amazon.fr/your-orders/orders?ref_=nav_orders_first';
+const track = 'https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000001&shipmentId=SynthShip02&packageIndex=0';
+
+/** A Track page of `days`, each a header and its updates' time and words, in the page's language and time zone. */
+function updatesPage(lang: string, zone: string, days: [string, [string, string][]][]): string {
+  const rows = days.map(([day, updates]) => `<div class="a-row"><div class="a-row tracking-event-date-header">${day}</div>${
+    updates.map(([time, text]) => `<div class="a-row a-spacing-large"><span class="tracking-event-time">${time}</span>`
+      + `<span class="tracking-event-message">${text}</span></div>`).join('')}</div>`).join('');
+  const state = JSON.stringify({ orderId: '402-0000000-0000009', shipmentId: 'SynthShip09', packageIndex: '0', timezone: zone,
+    locale: lang.replace('-', '_'), shortStatus: 'IN_TRANSIT' });
+  return `<html lang="${lang}"><body><div id="tracking-events-container"><div class="a-container">${rows}</div></div>`
+    + `<script type="a-state" data-a-state='{"key":"page-state"}'>${state}</script></body></html>`;
+}
+
+describe('the shop reader on Amazon', () => {
+  it('reads the orders page: each order\'s number, day and items, and a package per Track link with its box\'s items', () => {
+    const answer = read(fixture('orders.html'), orders);
+
+    expect(answer).toMatchObject({ schema: 1, rules: amazon.version, page: 'orders', understood: true });
+    expect(answer.orders).toEqual([
+      {
+        order: '402-0000000-0000001', placed: '2026-12-08',
+        items: ['Bouilloire électrique 1,7 L', 'Filtres à eau, lot de 3', 'Détartrant 500 ml'],
+        packages: [
+          {
+            order: '402-0000000-0000001', shipment: 'SynthShip01', item: 'synthitem01', index: '0',
+            track: 'https://www.amazon.fr/progress-tracker/package/ref=ppx_yo2ov_dt_b_track_package?_encoding=UTF8'
+              + '&itemId=synthitem01&orderId=402-0000000-0000001&packageIndex=0&shipmentId=SynthShip01',
+            items: ['Bouilloire électrique 1,7 L'], status: 'Livré le 9 décembre',
+          },
+          {
+            order: '402-0000000-0000001', shipment: 'SynthShip02', item: 'synthitem02', index: '0',
+            track: 'https://www.amazon.fr/progress-tracker/package?_encoding=UTF8&itemId=synthitem02'
+              + '&orderId=402-0000000-0000001&packageIndex=0&shipmentId=SynthShip02',
+            items: ['Filtres à eau, lot de 3', 'Détartrant 500 ml'], status: 'Arrive jeudi',
+          },
+        ],
+      },
+      {
+        order: '402-0000000-0000002', placed: '2026-12-12', items: ['Lampe de bureau LED'],
+        packages: [{
+          order: '402-0000000-0000002', shipment: 'SynthShip03', item: null, index: '0',
+          track: 'https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000002&shipmentId=SynthShip03&packageIndex=0',
+          items: ['Lampe de bureau LED'], status: 'Expédition prévue demain',
+        }],
+      },
+      // An e-book: nothing to track, as its only Track link leads off the site.
+      { order: 'D01-0000000-0000003', placed: '2026-12-02', items: ['Livre numérique : Un roman inventé'], packages: [] },
+    ]);
+    expect(answer.next).toBe('https://www.amazon.fr/your-orders/orders?timeFilter=months-3&startIndex=10');
+  });
+
+  it('groups Track links by the order they name on a page without order cards', () => {
+    const link = (order: string, shipment: string) => `<div><a href="/progress-tracker/package?orderId=${order}&amp;shipmentId=${shipment}`
+      + `&amp;packageIndex=0"><img alt="Article ${shipment}" src="data:,"></a></div>`;
+    const html = `<html lang="fr-FR"><body>${link('402-0000000-0000004', 'SynthShip04')}${link('402-0000000-0000005', 'SynthShip05')}`
+      + `${link('402-0000000-0000004', 'SynthShip06')}</body></html>`;
+
+    const answer = read(html, orders);
+    expect(answer).toMatchObject({ understood: true, next: null });
+    expect((answer.orders as { order: string; placed: null; packages: { shipment: string }[] }[])
+      .map(({ order, placed, packages }) => ({ order, placed, shipments: packages.map(({ shipment }) => shipment) }))).toEqual([
+      { order: '402-0000000-0000004', placed: null, shipments: ['SynthShip04', 'SynthShip06'] },
+      { order: '402-0000000-0000005', placed: null, shipments: ['SynthShip05'] },
+    ]);
+  });
+
+  it('reads a Track page: the state code and its stage, the number, the carrier and the dated updates', () => {
+    const answer = read(fixture('track-ups.html'), track);
+
+    expect(answer).toMatchObject({ page: 'track', understood: true });
+    expect(answer.parcel).toEqual({
+      order: '402-0000000-0000001', shipment: 'SynthShip02', index: '0',
+      code: 'OUT_FOR_DELIVERY', stage: 'out_for_delivery', text: 'Arrive aujourd’hui',
+      number: '1Z999AA10123456784', carrier: 'UPS', timeZone: 'Europe/Paris',
+      updates: [
+        { at: '2026-12-13T08:15:00+01:00', text: 'En cours de livraison', place: 'EXEMPLEVILLE, FR', stage: 'out_for_delivery' },
+        { at: '2026-12-12T18:42:00+01:00', text: 'Arrivé au centre de tri', place: 'EXEMPLEVILLE, FR' },
+        { at: '2026-12-12T06:03:00+01:00', text: 'Colis en transit', place: null },
+      ],
+      // The update without a time can't be dated, so it isn't sent.
+      dropped: 1,
+    });
+  });
+
+  it('reads Amazon\'s own delivery, its promise from the page when the state has none', () => {
+    const parcel = read(fixture('track-amazon.html'), track).parcel;
+
+    expect(parcel).toMatchObject({
+      shipment: 'SynthShip01', code: 'DELIVERED', stage: 'delivered', text: 'Livré mercredi 9 décembre',
+      number: 'TBA312345678901', carrier: 'Amazon',
+      updates: [
+        { at: '2026-12-09T14:02:00+01:00', text: 'Livré, remis en main propre', place: 'Exempleville', stage: 'delivered' },
+        { at: '2026-12-09T07:31:00+01:00', text: 'Le colis est en cours de livraison', place: null },
+      ],
+    });
+  });
+
+  it('reads an order not shipped yet as a package without a number', () => {
+    expect(read(fixture('track-not-shipped.html'), track).parcel).toMatchObject({
+      order: '402-0000000-0000002', code: 'SHIPPING_SOON', stage: 'registered', text: 'Expédition prévue demain',
+      number: null, carrier: null, updates: [], dropped: 0,
+    });
+  });
+
+  it('takes the first of the state\'s codes that has a stage, as the scraper does for share links', () => {
+    const html = fixture('track-not-shipped.html');
+    const withState = (state: string) => html.replace('"shortStatus":"SHIPPING_SOON","exceptionStateIdentifier":"NOT_APPLICABLE"', state);
+
+    expect(read(withState('"shortStatus":"IN_TRANSIT","exceptionStateIdentifier":"LOST"'), track).parcel)
+      .toMatchObject({ code: 'LOST', stage: 'exception' });
+    expect(read(withState('"shortStatus":"IN_TRANSIT","exceptionStateIdentifier":"NO_INFORMATION_AVAILABLE"'), track).parcel)
+      .toMatchObject({ code: 'IN_TRANSIT', stage: 'in_transit' });
+    // A status the table doesn't know yet gives way to the progress bar's milestone…
+    expect(read(withState('"shortStatus":"SOMETHING_NEW","exceptionStateIdentifier":"NOT_APPLICABLE"'), track).parcel)
+      .toMatchObject({ code: 'ORDER_PLACED', stage: 'registered' });
+    // …and with none known, the first is sent as it is, for the server's table.
+    expect(read(withState('"shortStatus":"SOMETHING_NEW","exceptionStateIdentifier":"NOT_APPLICABLE"')
+      .replace('"lastReachedMilestone":"ORDER_PLACED"', '"lastReachedMilestone":"ANOTHER_NEW"'), track).parcel)
+      .toMatchObject({ code: 'SOMETHING_NEW', stage: null });
+  });
+
+  it('says it didn\'t understand a Track page without its state, or an orders page without orders', () => {
+    expect(read('<html><body><h1>Une page changée</h1></body></html>', track)).toMatchObject({ page: 'track', understood: false });
+    expect(read('<html><body><h1>Une page changée</h1></body></html>', orders))
+      .toMatchObject({ page: 'orders', understood: false, orders: [], next: null });
+  });
+
+  it('reads nothing on a sign-in or check page, nor off the site', () => {
+    const signIn = read(fixture('signin.html'), 'https://www.amazon.fr/ap/signin?openid.return_to=synthetic');
+
+    expect(signIn).toEqual({ schema: 1, rules: amazon.version, page: 'signIn', understood: true });
+    expect(JSON.stringify(signIn)).not.toContain('example.com');
+    // A password field anywhere stops it, whatever the address.
+    expect(read(fixture('signin.html'), orders).page).toBe('signIn');
+    expect(read('<html><body></body></html>', 'https://www.amazon.fr/ap/cvf/request?arb=synthetic').page).toBe('check');
+    expect(read(fixture('orders.html'), 'https://www.amazon.de/your-orders/orders')).toMatchObject({ page: 'other', understood: false });
+    expect(read(fixture('orders.html'), 'http://www.amazon.fr/your-orders/orders').page).toBe('other');
+    expect(read(fixture('orders.html'), 'https://www.amazon.fr/gp/help/customer/display.html').page).toBe('other');
+  });
+
+  it('dates updates in the page\'s language and time zone, a day without a year in the last year', () => {
+    const january = Date.UTC(2027, 0, 3, 12, 0);
+    const english = updatesPage('en-GB', 'Europe/London', [
+      ['Yesterday', [['10:20 AM', 'Out for delivery']]],
+      ['Tuesday, 29 December', [['2:30 PM', 'Arrived at a carrier facility'], ['12:05 AM', 'Departed']]],
+      ['Wednesday, 15 July', [['9:05 AM', 'Label created']]],
+    ]);
+    expect((read(english, track, january).parcel as { updates: unknown }).updates).toEqual([
+      { at: '2027-01-02T10:20:00+00:00', text: 'Out for delivery', place: null, stage: 'out_for_delivery' },
+      { at: '2026-12-29T14:30:00+00:00', text: 'Arrived at a carrier facility', place: null },
+      { at: '2026-12-29T00:05:00+00:00', text: 'Departed', place: null },
+      { at: '2026-07-15T09:05:00+01:00', text: 'Label created', place: null },
+    ]);
+
+    const german = updatesPage('de-DE', 'Europe/Berlin', [
+      ['Gestern', [['21:40', 'Zugestellt']]],
+      ['Dienstag, 29. Dez.', [['14:30', 'In Zustellung']]],
+      ['Montag, 28. Dezember 2026', [['6:05', 'Sendung im Paketzentrum']]],
+    ]);
+    expect((read(german, track, january).parcel as { updates: unknown }).updates).toEqual([
+      { at: '2027-01-02T21:40:00+01:00', text: 'Zugestellt', place: null, stage: 'delivered' },
+      { at: '2026-12-29T14:30:00+01:00', text: 'In Zustellung', place: null, stage: 'out_for_delivery' },
+      { at: '2026-12-28T06:05:00+01:00', text: 'Sendung im Paketzentrum', place: null },
+    ]);
+
+    const spanish = updatesPage('es-ES', 'Europe/Madrid', [['mar, 8 dic', [['14:30', 'En reparto']]]]);
+    expect((read(spanish, track).parcel as { updates: unknown }).updates)
+      .toEqual([{ at: '2026-12-08T14:30:00+01:00', text: 'En reparto', place: null, stage: 'out_for_delivery' }]);
+  });
+
+  it('falls back on the site\'s time zone when the page names none it knows', () => {
+    const html = updatesPage('fr-FR', 'Mars/Olympus', [['samedi 12 décembre', [['18:42', 'Arrivé']]]]);
+    expect(read(html, track).parcel).toMatchObject({ timeZone: 'Europe/Paris', updates: [{ at: '2026-12-12T18:42:00+01:00' }] });
+  });
+
+  it('reads nothing but the page kind with rules that have no read section', () => {
+    expect(read(fixture('orders.html'), orders, now, { ...amazon, read: undefined })).toMatchObject({ page: 'orders', understood: false, orders: [] });
+  });
+
+  it('holds only selectors and patterns that work', () => {
+    const blank = page('<html><body></body></html>');
+    const { orders: list, track: one } = amazon.read;
+    const css = (entry: string | { css: string }) => typeof entry === 'string' ? entry : entry.css;
+    const selectors = [...list.links, ...list.card, ...list.placed, ...list.box, ...list.items.map(css), ...list.status, ...list.next,
+      one.state.css, ...one.promise, ...one.number, ...one.carrier, ...Object.values(one.updates)];
+    for (const selector of selectors) expect(() => blank.querySelectorAll(selector), selector).not.toThrow();
+    for (const prefix of one.carrierPrefixes) expect(() => new RegExp(prefix, 'iu'), prefix).not.toThrow();
+    expect(new RegExp(one.numberPattern).test('TRACKING')).toBe(false);
+    expect(new RegExp(list.orderPattern).test('402-0000000-0000001')).toBe(true);
+  });
+});

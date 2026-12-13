@@ -9,6 +9,12 @@ import SwiftUI
 /// counted (`shop-import-connect`) and pushes the shop's page, which goes back where the server no longer offers a site
 /// of it to connect, and once the reader has signed in to it; a shop signed in to on this device says "Connected"
 /// instead. VoiceOver reads each shop as one row: its name and what it does.
+///
+/// A site just signed in to is read at once, and a shop connected on this device is read again when tapped, in a sheet
+/// over the page (ShopReadView.swift), with the rules the server serves; its outcome goes to the server once it ends. The
+/// pick list shows once a read (`shop-import-pick-shown`, by site); Add adds what is ticked (`shop-import-add`, by site)
+/// and the sheet closes once all of it is in, or says why a line couldn't be. A sign-in or check page in a read hands
+/// over to the site's sign-in in Peek's frame, which reads again once the reader is back in.
 struct ShopImportPage: View {
     @ObservedObject var store: ShopImportStore
     let account: UUID
@@ -16,11 +22,15 @@ struct ShopImportPage: View {
     var connections = ShopConnections()
 
     @EnvironmentObject private var localizer: Localizer
+    @EnvironmentObject private var parcels: ParcelStore
+    @Environment(\.openURL) private var openURL
     @State private var wished: Set<String> = []
     /// The shops signed in to on this device, for the account.
     @State private var connected: Set<String> = []
     /// The shop whose page stands over this one.
     @State private var connecting: String?
+    /// The read, or the sign-in again, in a sheet over the page.
+    @State private var cover: ShopCover?
 
     var body: some View {
         let shops = store.offer(for: account)?.offeredShops ?? []
@@ -57,10 +67,21 @@ struct ShopImportPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $connecting) { shop in
             if let rules = connectable(shop) {
-                ShopConnectPage(rules: rules, account: account, connections: connections) {
+                ShopConnectPage(rules: rules, account: account, connections: connections) { site in
                     readConnections()
                     connecting = nil
+                    startRead(rules, site)
                 }
+            }
+        }
+        .sheet(item: $cover) { cover in
+            switch cover {
+            case .read(let read):
+                ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { startRead(read.rules, read.site) },
+                              close: { self.cover = nil })
+                    .task { await run(read) }
+            case .signIn(let frame):
+                ShopSignInSheet(frame: frame) { self.cover = nil }
             }
         }
         .onAppear {
@@ -71,10 +92,90 @@ struct ShopImportPage: View {
         .onChange(of: connecting.flatMap { connectable($0) }) { _, rules in
             if rules == nil { connecting = nil }
         }
+        // Nor the site read or signed in to again: its sheet closes.
+        .onChange(of: shops.flatMap { $0.openSites.map(\.site) }) { _, sites in
+            if let site = cover?.site, !sites.contains(site) { cover = nil }
+        }
     }
 
     private func readConnections() {
         connected = Set(connections.connections(account).filter { $0.state == .connected }.map(\.shop))
+    }
+
+    /// The open site of `shop` connected on this device, if any.
+    private func connectedSite(_ shop: ShopImportRules) -> ShopImportSite? {
+        let sites = connections.connections(account).filter { $0.shop == shop.shop && $0.state == .connected }.map(\.site)
+        return shop.openSites.first { sites.contains($0.site) }
+    }
+
+    /// Reads `site` of `rules`' shop in the sheet, with the rules as the server serves them; answers false where it
+    /// serves none.
+    @discardableResult
+    private func startRead(_ rules: ShopImportRules, _ site: ShopImportSite) -> Bool {
+        guard let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else { return false }
+        cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader))
+        return true
+    }
+
+    /// Runs `read` with the numbers in Peek already, then tells the server how it went; a sign-in or check page hands
+    /// over to the sign-in frame.
+    private func run(_ read: ShopRead) async {
+        let inPeek = Set(parcels.parcels.map { ShopReading.number($0.trackingNumber) })
+        guard let outcome = await read.run(inPeek: inPeek) else { return }
+        let site = read.site.site
+        if let client = parcels.shopImportClient() {
+            Task { try? await client.result(site, outcome) }
+        }
+        switch read.state {
+        case .picking: DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: site)
+        case .signedOut: signInAgain(read, checking: false)
+        case .check: signInAgain(read, checking: true)
+        default: break
+        }
+    }
+
+    /// Add: what is ticked in `list` goes in; the sheet closes once all of it is in, or says why a line couldn't be.
+    private func add(_ list: ShopPickList, _ read: ShopRead) {
+        DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
+        let client = parcels.shopImportClient()
+        let adder = ShopRead.Adder(
+            add: { [parcels] number, label, carrier, site in
+                try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
+                                      dpdPostcode: nil, shopSite: site)
+            },
+            keepOrder: { [parcels] label in try await parcels.keepOrder(label: label) },
+            reading: { parcel, value in try await client?.reading(parcel, value) }
+        )
+        Task {
+            let (_, failure) = await read.add(list, with: adder)
+            if let failure {
+                read.failure = localizer.errorMessage(failure)
+            } else {
+                Haptics.success()
+                if case .read(let shown) = cover, shown === read { cover = nil }
+            }
+        }
+    }
+
+    /// The site's sign-in in Peek's frame after the shop signed the reader out, or asked a check (`checking`); signed in
+    /// again, it is read again.
+    private func signInAgain(_ read: ShopRead, checking: Bool) {
+        let rules = read.rules
+        let site = read.site
+        let name = site.site
+        cover = .signIn(ShopFrame(
+            rules: rules, site: site, account: account, checking: checking,
+            count: { DeliveryAnalytics.shared.action($0, reason: name) },
+            open: { openURL($0) },
+            connected: { [connections, account, localizer] in
+                connections.connected(account, shop: rules.shop, site: name)
+                DeliveryAnalytics.shared.action("shop-import-connected", reason: name)
+                Haptics.success()
+                readConnections()
+                AccessibilityNotification.Announcement(localizer.text("shopImport.connected")).post()
+                if !startRead(rules, site) { cover = nil }
+            }
+        ))
     }
 
     /// The rules of `shop` while it has a site the reader may connect.
@@ -91,6 +192,8 @@ struct ShopImportPage: View {
             .accessibilityIdentifier("shopImport.shop.\(shop.shop)")
         } else {
             Button {
+                // A shop connected on this device reads its site again; another pushes its page, to connect it.
+                if let site = connectedSite(shop), startRead(shop, site) { return }
                 DeliveryAnalytics.shared.action("shop-import-connect", reason: shop.shop)
                 connecting = shop.shop
             } label: {
@@ -134,6 +237,27 @@ struct ShopImportPage: View {
     }
 }
 
+/// What stands over the shops page: a read of a connected site, or its sign-in again.
+private enum ShopCover: Identifiable {
+    case read(ShopRead)
+    case signIn(ShopFrame)
+
+    var id: String {
+        switch self {
+        case .read(let read): "read.\(read.id)"
+        case .signIn(let frame): "signIn.\(frame.id)"
+        }
+    }
+
+    /// The site it is of.
+    @MainActor var site: String {
+        switch self {
+        case .read(let read): read.site.site
+        case .signIn(let frame): frame.site.site
+        }
+    }
+}
+
 /// A shop's page before the reader signs in, its name in the bar: Pip and "Import your Amazon orders" in title bold; the
 /// two promises, each after its symbol (the password stays with the shop, the sign-in on this device); to open Peek from
 /// time to time, as it reads the orders only while it is open here (Android asks to read them in the background too);
@@ -142,13 +266,13 @@ struct ShopImportPage: View {
 /// (ShopSignInView.swift).
 ///
 /// The orders reached connect the site on this device, for the account; it counts once (`shop-import-connected`, by
-/// site), the frame closes, and `onConnected` takes the page back to the shops, where VoiceOver hears "Connected". The
-/// frame closes too where the server no longer offers its site.
+/// site), the frame closes, and `onConnected` takes the page back to the shops with the site, where VoiceOver hears
+/// "Connected" and the site is read. The frame closes too where the server no longer offers its site.
 struct ShopConnectPage: View {
     let rules: ShopImportRules
     let account: UUID
     let connections: ShopConnections
-    let onConnected: () -> Void
+    let onConnected: (ShopImportSite) -> Void
 
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.openURL) private var openURL
@@ -156,8 +280,8 @@ struct ShopConnectPage: View {
     @State private var chosen: String?
     /// The sign-in under way, while its frame shows.
     @State private var signIn: ShopFrame?
-    /// The sign-in reached the orders: the page goes back as its frame has closed.
-    @State private var signedIn = false
+    /// The site whose sign-in reached the orders: the page goes back as its frame has closed.
+    @State private var signedIn: ShopImportSite?
 
     var body: some View {
         let open = rules.openSites
@@ -210,7 +334,7 @@ struct ShopConnectPage: View {
         .navigationTitle(rules.name)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $signIn, onDismiss: {
-            if signedIn { onConnected() }
+            if let signedIn { onConnected(signedIn) }
         }) { frame in
             ShopSignInSheet(frame: frame) { signIn = nil }
         }
@@ -223,7 +347,7 @@ struct ShopConnectPage: View {
     private func startSignIn(_ site: ShopImportSite) {
         let name = site.site
         DeliveryAnalytics.shared.action("shop-import-sign-in", reason: name)
-        signedIn = false
+        signedIn = nil
         signIn = ShopFrame(
             rules: rules, site: site, account: account,
             count: { DeliveryAnalytics.shared.action($0, reason: name) },
@@ -232,7 +356,7 @@ struct ShopConnectPage: View {
                 connections.connected(account, shop: rules.shop, site: name)
                 DeliveryAnalytics.shared.action("shop-import-connected", reason: name)
                 Haptics.success()
-                signedIn = true
+                signedIn = site
                 signIn = nil
                 let said = localizer.text("shopImport.connected")
                 Task {

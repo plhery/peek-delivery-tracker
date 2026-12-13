@@ -753,10 +753,10 @@ Key server modules:
     follows open in the browser), runs none of Peek's scripts, and the rules' orders page
     reached means the reader is signed in, unless the shop answered it with an error (its
     robot page) or it didn't load.
-  - On Android a read opens the orders page, then the Track pages of the newest packages
-    (at most ten), in a page of the same profile that stays out of sight, each read by the
-    reader once it has loaded (30 seconds each). A sign-in or check page stops it and opens
-    the sign-in frame on it. The packages found make a list to pick from, by order: those on
+  - A read opens the orders page, then the Track pages of the newest packages (at most ten),
+    in a page of the same web data that stays out of sight (on iPhone, iPad and Mac under
+    the read's sheet), each read by the reader once it has loaded (30 seconds each). A
+    sign-in or check page stops it and opens the sign-in frame on it. The packages found make a list to pick from, by order: those on
     their way and orders not shipped yet ticked, delivered ones not, numbers already in Peek
     greyed. Nothing leaves the phone during a read. Add sends the numbers ticked as parcels of
     the site, an order not shipped yet as an order, and what a Track page said only for a

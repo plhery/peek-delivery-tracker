@@ -15,8 +15,9 @@ enum ShopImportAnswer: Equatable {
     case closed
     /// 304: the rules are the ones the tag sent was given with.
     case unchanged
-    /// The rules, and the tag that names them, sent back next time.
-    case rules(ShopImportResponse, tag: String?)
+    /// The rules, and the tag that names them, sent back next time; `served` holds each shop's rules as the server wrote
+    /// them (JSON), by shop, for the shop reader, which reads the parts the rules leave out.
+    case rules(ShopImportResponse, tag: String?, served: [String: String] = [:])
 }
 
 /// The answer of `/api/account/shop-import`, read leniently: a shop in another format, or one this version can't read,
@@ -27,6 +28,20 @@ enum ShopImportResponseReader {
     static func decode(_ data: Data) throws -> ShopImportResponse {
         do { return try JSONDecoder().decode(Response.self, from: data).value }
         catch { throw DeliveryAPIError.invalidResponse }
+    }
+
+    /// Each shop's rules in `data` as the server wrote them (JSON), by shop: none where it isn't JSON.
+    static func served(_ data: Data) -> [String: String] {
+        guard let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let shops = body["shops"] as? [Any] else { return [:] }
+        var served: [String: String] = [:]
+        for case let shop as [String: Any] in shops {
+            guard let name = shop["shop"] as? String,
+                  let json = try? JSONSerialization.data(withJSONObject: shop),
+                  let text = String(data: json, encoding: .utf8) else { continue }
+            served[name] = text
+        }
+        return served
     }
 
     private struct Response: Decodable {
@@ -131,11 +146,13 @@ extension ShopImportResponse {
     var offeredShops: [ShopImportRules] { shops.filter { !$0.offeredSites.isEmpty } }
 }
 
-/// What the server offers the account `account`: the shops and their rules, and the tag they came with.
+/// What the server offers the account `account`: the shops and their rules, the tag they came with, and each shop's
+/// rules as served (`ShopImportAnswer.rules`).
 struct ShopImportOffer: Equatable {
     let account: UUID
     let value: ShopImportResponse
     let tag: String?
+    var served: [String: String] = [:]
 }
 
 /// Import from shops for the account signed in: whether the server opens it to the account, and the rules it reads each
@@ -147,10 +164,15 @@ struct ShopImportOffer: Equatable {
 /// shows for another; a read that answers after a newer one began is set aside. Nothing of it is saved on the device.
 @MainActor
 final class ShopImportStore: ObservableObject {
-    /// How the store asks: `ParcelStore.shopImportClient()`, for the account signed in, or a test's fake.
+    /// How the store asks, and what a read sends Peek: `ParcelStore.shopImportClient()`, for the account signed in, or
+    /// a test's fake.
     struct Client {
         /// The shops and their rules; `tag`, the last answer's, makes an unchanged one `.unchanged`.
         var read: @MainActor (_ tag: String?) async throws -> ShopImportAnswer
+        /// What the phone read on the Track page of `parcel`, one it follows from the reader's shop account.
+        var reading: @MainActor (_ parcel: UUID, _ value: ShopReadingRequest) async throws -> Void = { _, _ in }
+        /// How a read of `site` went.
+        var result: @MainActor (_ site: String, _ outcome: ShopReadResultRequestOutcome) async throws -> Void = { _, _ in }
     }
 
     /// The app's, kept for as long as it runs.
@@ -184,6 +206,12 @@ final class ShopImportStore: ObservableObject {
         return kept?.value
     }
 
+    /// `shop`'s rules as the server wrote them for `account` (JSON), which the shop reader reads pages with.
+    func served(for account: UUID?, shop: String) -> String? {
+        guard let account, kept?.account == account else { return nil }
+        return kept?.served[shop]
+    }
+
     /// Whether Settings shows the row to `account`: the server offers it a shop with a site to connect or paused.
     func offersShops(to account: UUID?) -> Bool {
         offer(for: account)?.offeredShops.isEmpty == false
@@ -209,8 +237,8 @@ final class ShopImportStore: ObservableObject {
             kept = nil
         case .unchanged:
             if let previous { kept = previous }
-        case .rules(let value, let tag):
-            kept = ShopImportOffer(account: account, value: value, tag: tag)
+        case .rules(let value, let tag, let served):
+            kept = ShopImportOffer(account: account, value: value, tag: tag, served: served)
         }
     }
 }
@@ -255,13 +283,25 @@ struct ShopImportWishes {
 /// `-sdt.debug.shopImport open` shows Import from shops in the demo, to look at it in the simulator without a server:
 /// Amazon, its French site open and its German one paused while Peek fixes it. `-sdt.debug.shopImport fake` signs in
 /// to a fake shop on this Mac instead of Amazon (`https://localhost`, with a certificate the simulator trusts), which
-/// lanes test the sign-in frame with.
+/// lanes test the sign-in frame with, and reads it with the rules in the file `-sdt.debug.shopRules` names (a shop's
+/// rules as served, shared/shop-import/amazon.json's with amazon.fr's hosts on localhost).
 enum ShopImportPreview {
     private static let mode = UserDefaults.standard.string(forKey: "sdt.debug.shopImport")
     static let on = mode == "open" || mode == "fake"
     /// The account the preview stands for.
     static let account = UUID(uuidString: "00000000-0000-4000-8000-000000000681")!
-    static let offer = ShopImportOffer(account: account, value: ShopImportResponse(schema: 1, shops: [
+    static let offer = fakeOffer ?? openOffer
+
+    /// The fake shop's offer, read from the rules file.
+    private static var fakeOffer: ShopImportOffer? {
+        guard mode == "fake", let path = UserDefaults.standard.string(forKey: "sdt.debug.shopRules"),
+              let rules = FileManager.default.contents(atPath: path) else { return nil }
+        let body = Data(#"{"schema":1,"shops":["#.utf8) + rules + Data("]}".utf8)
+        guard let value = try? ShopImportResponseReader.decode(body) else { return nil }
+        return ShopImportOffer(account: account, value: value, tag: nil, served: ShopImportResponseReader.served(body))
+    }
+
+    private static let openOffer = ShopImportOffer(account: account, value: ShopImportResponse(schema: 1, shops: [
         ShopImportRules(
             shop: "amazon", name: "Amazon", schema: 1, version: "preview", enabled: true,
             paths: ShopImportRulesPaths(signIn: ["/ap/signin"], checks: ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],

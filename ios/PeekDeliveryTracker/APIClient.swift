@@ -752,8 +752,23 @@ final class DeliveryAPIClient {
         switch response.statusCode {
         case 404: return .closed
         case 304: return .unchanged
-        default: return .rules(try ShopImportResponseReader.decode(data), tag: response.value(forHTTPHeaderField: "ETag"))
+        default:
+            return .rules(try ShopImportResponseReader.decode(data), tag: response.value(forHTTPHeaderField: "ETag"),
+                          served: ShopImportResponseReader.served(data))
         }
+    }
+
+    /// What the phone read on the Track page of `id`, a parcel it follows from the reader's shop account: the server
+    /// keeps it as the parcel's status. The answer's parcel is set aside: the next list brings it.
+    func sendShopReading(_ id: UUID, _ value: ShopReadingRequest) async throws {
+        let body = try JSONEncoder.deliveryTracker.encode(value)
+        _ = try await rawRequest("/api/packages/\(id.uuidString.lowercased())/shop-reading", method: "POST", body: body)
+    }
+
+    /// How a read of `site` went (`outcome`), counted for the shop's health.
+    func sendShopRead(site: String, outcome: ShopReadResultRequestOutcome) async throws {
+        let body = try JSONEncoder.deliveryTracker.encode(ShopReadResultRequest(site: site, outcome: outcome))
+        _ = try await rawRequest("/api/account/shop-import/reads", method: "POST", body: body)
     }
 
     /// The request header that sends back an answer's ETag, so that an unchanged answer comes back as a bodiless 304.

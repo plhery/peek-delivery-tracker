@@ -1,0 +1,277 @@
+import Foundation
+
+// Reading a shop's orders: what the shop reader (shared/shop-import/reader.js, ShopReader.js in the app) answers on a
+// page of the reader's account, and the list of packages Peek makes of it for the reader to pick from. Android's is
+// core/ShopReading.kt.
+
+/// What the shop reader answers on a page. Every field is optional: a page it can't read answers little.
+struct ShopReaderAnswer: Decodable, Equatable {
+    var schema: Int?
+    /// The rules' version it read the page with.
+    var rules: String?
+    /// `orders`, `track`, `signIn`, `check` or `other`.
+    var page: String?
+    /// Whether it found what such a page holds: false where the shop changed its page.
+    var understood: Bool?
+    var orders: [ShopReaderOrder]?
+    /// The orders page's next page, on the site.
+    var next: String?
+    var parcel: ShopReaderParcel?
+
+    /// The answer in the JSON the web view hands back, or nil for none (the page threw, or it isn't JSON).
+    static func of(_ json: String?) -> ShopReaderAnswer? {
+        guard let data = json?.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(Self.self, from: data)
+    }
+}
+
+/// An order on the orders page, newest first: its number, day, items and a package per Track link.
+struct ShopReaderOrder: Decodable, Equatable {
+    var order: String?
+    /// The day it was placed, `2026-12-08`.
+    var placed: String?
+    var items: [String]?
+    var packages: [ShopReaderPackage]?
+    /// An order with nothing to send (an e-book, a gift card).
+    var nothing: Bool?
+}
+
+/// A package of an order, by its Track link, with the items and status line of its box.
+struct ShopReaderPackage: Decodable, Equatable {
+    var order: String?
+    var shipment: String?
+    var item: String?
+    var index: String?
+    var track: String?
+    var items: [String]?
+    var status: String?
+
+    /// What tells it from the order's other packages, from read to read.
+    var key: String { [order ?? "", shipment ?? item ?? "", index ?? ""].joined(separator: "/") }
+}
+
+/// A package's Track page: its number, carrier, status and updates.
+struct ShopReaderParcel: Decodable, Equatable {
+    var order: String?
+    var shipment: String?
+    var index: String?
+    var code: String?
+    var stage: String?
+    var text: String?
+    var number: String?
+    var carrier: String?
+    var updates: [ShopReaderUpdate]?
+
+    var trackingStage: TrackingStage? { stage.flatMap(TrackingStage.init(rawValue:)) }
+}
+
+/// One of a Track page's updates, its time with its offset.
+struct ShopReaderUpdate: Decodable, Equatable {
+    var at: String?
+    var text: String?
+    var place: String?
+    var code: String?
+    var stage: String?
+}
+
+/// One line of the pick list: a package, or an order that has none yet.
+struct ShopPick: Equatable, Identifiable {
+    enum Kind: Equatable {
+        /// On its way: ticked.
+        case onTheWay
+        /// Delivered already: not ticked.
+        case delivered
+        /// No number yet: kept as an order, which takes the number when it ships. Ticked.
+        case notShipped
+        /// Its number is in Peek already.
+        case inPeek
+        /// Nothing to send (an e-book, a gift card), or delivered without a number.
+        case nothing
+    }
+
+    /// What tells it apart in the list, and from read to read.
+    let key: String
+    let kind: Kind
+    /// Its place among its order's packages, from 1, and how many the order has.
+    let index: Int
+    let of: Int
+    /// The carrier the shop names, in its words; nil where it names none.
+    let carrier: String?
+    /// Whether the shop delivers it itself (Amazon's own delivery).
+    let byShop: Bool
+    /// The carrier's number, as the shop shows it.
+    let number: String?
+    /// The shop's own words for where it is.
+    let status: String?
+    let stage: TrackingStage?
+    /// What is in it, as the shop names it.
+    let items: [String]
+    /// Its Track page, as read, for the parcels the phone follows.
+    let reading: ShopReaderParcel?
+
+    var id: String { key }
+
+    /// Whether the reader can tick it.
+    var pickable: Bool { kind == .onTheWay || kind == .delivered || kind == .notShipped }
+
+    /// Whether it is ticked as the list opens.
+    var ticked: Bool { kind == .onTheWay || kind == .notShipped }
+}
+
+/// An order of the pick list: its day, items and its packages' lines.
+struct ShopPickOrder: Equatable, Identifiable {
+    let order: String?
+    /// The day it was placed, at noon on this device's clock.
+    let placed: Date?
+    let items: [String]
+    let picks: [ShopPick]
+
+    var id: String { order ?? picks.first?.key ?? "" }
+
+    /// Whether it goes under Delivered: none of its packages is still to come.
+    var delivered: Bool {
+        picks.allSatisfy { $0.kind == .delivered || $0.kind == .nothing || $0.stage == .delivered }
+    }
+}
+
+/// The pick list: the orders with something still to come, then those delivered, each newest first.
+struct ShopPickList: Equatable {
+    let onTheWay: [ShopPickOrder]
+    let delivered: [ShopPickOrder]
+
+    var orders: [ShopPickOrder] { onTheWay + delivered }
+    var picks: [ShopPick] { orders.flatMap(\.picks) }
+    var isEmpty: Bool { orders.isEmpty }
+}
+
+enum ShopReading {
+    /// The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon").
+    static let mostTrackPages = 10
+    /// How many of a Track page's updates the server takes.
+    static let mostReadingUpdates = 50
+    /// How long the name of a parcel added from the pick list may be.
+    static let mostLabelLength = 40
+
+    /// The shop reader the app carries (ShopReader.js, written from shared/shop-import/reader.js).
+    static let reader: String? = Bundle.main.url(forResource: "ShopReader", withExtension: "js")
+        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+
+    /// The script a web view runs on a shop's page: the reader (`source`, ShopReader.js) called with the page, the
+    /// shop's `rules` as the server serves them (a JSON object, which is JavaScript too) and the `site`. It answers the
+    /// reader's object as JSON, or null where it throws.
+    static func script(source: String, rules: String, site: String) -> String {
+        let name = (try? JSONEncoder().encode(site)).flatMap { String(data: $0, encoding: .utf8) } ?? "\"\""
+        return "(function(){try{return JSON.stringify((\(source))(document,location.href,\(rules),\(name),Date.now()));}"
+            + "catch(e){return null;}})()"
+    }
+
+    /// The packages of `orders` whose Track page a read opens: on the site, at most `mostTrackPages`, newest first.
+    static func trackPages(_ orders: [ShopReaderOrder]) -> [ShopReaderPackage] {
+        var seen: Set<String> = []
+        let boxes = orders.flatMap { $0.packages ?? [] }.filter { $0.track != nil && seen.insert($0.key).inserted }
+        return Array(boxes.prefix(mostTrackPages))
+    }
+
+    /// The pick list of `orders`, with the Track pages read (`readings`, by `ShopReaderPackage.key`): a package's number
+    /// in Peek already (`inPeek`, numbers as `number(_:)` writes them) is shown as such; one its shop delivers itself is
+    /// the shop's, `shop` being its name ("Amazon"). A package whose page wasn't read this time (past `mostTrackPages`,
+    /// or it didn't answer) is left for the next read, and so is an order left with none.
+    static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
+                         shop: String) -> ShopPickList {
+        let made = orders.map { order -> ShopPickOrder in
+            let packages = order.packages ?? []
+            let picks: [ShopPick]
+            if packages.isEmpty {
+                let kind: ShopPick.Kind = order.nothing == true ? .nothing : .notShipped
+                picks = [ShopPick(key: "\(order.order ?? "")/", kind: kind, index: 1, of: 1, carrier: nil, byShop: false,
+                                  number: nil, status: nil, stage: nil, items: order.items ?? [], reading: nil)]
+            } else {
+                picks = packages.enumerated().compactMap { index, box in
+                    guard let reading = readings[box.key] else { return nil }
+                    let number = reading.number.map(Self.number).flatMap { $0.isEmpty ? nil : $0 }
+                    let stage = reading.trackingStage
+                    let kind: ShopPick.Kind
+                    if let number, inPeek.contains(number) {
+                        kind = .inPeek
+                    } else if number != nil {
+                        kind = stage == .delivered ? .delivered : .onTheWay
+                    } else {
+                        kind = stage == .delivered ? .nothing : .notShipped
+                    }
+                    let boxItems = box.items ?? []
+                    return ShopPick(
+                        key: box.key, kind: kind, index: index + 1, of: packages.count, carrier: reading.carrier,
+                        byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
+                        status: reading.text ?? box.status, stage: stage,
+                        items: boxItems.isEmpty && packages.count == 1 ? order.items ?? [] : boxItems, reading: reading
+                    )
+                }
+            }
+            return ShopPickOrder(order: order.order, placed: order.placed.flatMap(day), items: order.items ?? [], picks: picks)
+        }.filter { !$0.picks.isEmpty }
+        return ShopPickList(onTheWay: made.filter { !$0.delivered }, delivered: made.filter(\.delivered))
+    }
+
+    /// A tracking number as the pick list compares it with Peek's: capitals, without spaces or dashes.
+    static func number(_ number: String) -> String {
+        String(number.uppercased(with: Locale(identifier: "en_US_POSIX")).filter { $0.isLetter || $0.isNumber })
+    }
+
+    /// The name a parcel added from the pick list takes: its first item, else its order's, else the shop's name. A
+    /// shop's names are long: it keeps their first words, up to `mostLabelLength` characters.
+    static func label(_ pick: ShopPick, in order: ShopPickOrder, shop: String) -> String {
+        let first = (pick.items.first ?? order.items.first)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !first.isEmpty else { return shop }
+        guard first.count > mostLabelLength else { return first }
+        let cut = first.prefix(mostLabelLength + 1)
+        let before = cut.lastIndex(of: " ").map { String(cut[..<$0]) } ?? ""
+        let words = String(before.reversed().drop { !$0.isLetter && !$0.isNumber }.reversed())
+        return words.isEmpty ? String(first.prefix(mostLabelLength)) : words
+    }
+
+    /// The carrier a package's `number` is filed under: the one its shape names, else among the carriers it fits the
+    /// one whose name is the shop's word for it (`named`), else the first that fits, else none known (the server's own
+    /// choice).
+    @MainActor
+    static func carrier(_ number: String, named: String?, catalog: CarrierCatalog = .shared) -> CarrierID {
+        let match = catalog.detect(number)
+        if match.confidence == .high && match.carrier != .unknown { return match.carrier }
+        let word = named.map(fold) ?? ""
+        if !word.isEmpty, let byName = match.candidates.first(where: { fold(catalog.info(for: $0).displayName) == word }) {
+            return byName
+        }
+        return match.candidates.first ?? .unknown
+    }
+
+    /// What the phone read on `pick`'s Track page, as the server takes it for a parcel it follows from the phone.
+    static func readingRequest(_ pick: ShopPick, site: String, rulesVersion: String, readAt: Date) -> ShopReadingRequest? {
+        guard let reading = pick.reading else { return nil }
+        let updates = (reading.updates ?? []).compactMap { update -> ShopReadingUpdate? in
+            guard let at = update.at, let text = update.text else { return nil }
+            return ShopReadingUpdate(at: at, text: text, place: update.place, code: update.code,
+                                     stage: update.stage.flatMap(TrackingStage.init(rawValue:)))
+        }
+        let status = reading.code != nil || reading.stage != nil || reading.text != nil
+            ? ShopReadingRequestStatus(code: reading.code, stage: reading.trackingStage, text: reading.text)
+            : nil
+        return ShopReadingRequest(site: site, rulesVersion: rulesVersion, readAt: ISO8601DateFormatter().string(from: readAt),
+                                  status: status, updates: Array(updates.prefix(mostReadingUpdates)))
+    }
+
+    /// The day `value` (`2026-12-08`) at noon on this device's clock, or nil where it isn't one.
+    private static func day(_ value: String) -> Date? {
+        let parts = value.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        let calendar = Localizer.dateCalendar
+        let components = DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12)
+        guard let date = calendar.date(from: components),
+              calendar.component(.day, from: date) == parts[2] else { return nil }
+        return date
+    }
+
+    /// Lowercase, without accents or what isn't a letter or digit: how names are compared.
+    private static func fold(_ value: String) -> String {
+        String(value.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+            .lowercased().filter { $0.isLetter || $0.isNumber })
+    }
+}

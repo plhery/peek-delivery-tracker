@@ -970,7 +970,8 @@ final class ParcelStore: ObservableObject {
     /// `lookupCountry`: a country picked for this number in the Add sheet, in place of the device's. `carrierFrom`: who
     /// named the carrier, for a new add only, kept to count how often Peek does. `asTyped`: an ID no carrier's rule
     /// recognises (`CarrierCatalog.readTrackingInput`) goes as typed, trimmed, its case kept, as the web sends every
-    /// number: the server reads its case.
+    /// number: the server reads its case. `shopSite`: a package Import from shops read on that site of the reader's
+    /// account, which the server files as the shop's.
     @discardableResult
     func add(
         trackingNumber: String,
@@ -983,7 +984,8 @@ final class ParcelStore: ObservableObject {
         lookupCountry: String? = nil,
         orderID: UUID? = nil,
         carrierFrom: CreatePackageRequestCarrierFrom? = nil,
-        asTyped: Bool = false
+        asTyped: Bool = false,
+        shopSite: String? = nil
     ) async throws -> Parcel {
         let generation = session.generation
         let request = CreatePackageRequest(
@@ -997,7 +999,10 @@ final class ParcelStore: ObservableObject {
             dpdPostcodeCountry: dpdPostcodeCountry,
             phoneDigits: phoneDigits?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,
             lookupCountryHint: lookupCountry ?? ParcelLookupCountry.hint(),
-            carrierFrom: carrierFrom
+            // A package read from the reader's shop account: the server takes the shop's own numbers from it.
+            addedBy: shopSite != nil ? .shop : nil,
+            carrierFrom: carrierFrom,
+            shopSite: shopSite
         )
         let parcel: Parcel
         if isDemo {
@@ -1266,16 +1271,26 @@ final class ParcelStore: ObservableObject {
         )
     }
 
-    /// How Settings asks which shops the account may import from (`ShopImport.swift`). Nil without an account: guests and
-    /// the demo never ask.
+    /// How Settings asks which shops the account may import from, and what a read of a shop sends Peek
+    /// (`ShopImport.swift`). Nil without an account: guests and the demo never ask.
     func shopImportClient() -> ShopImportStore.Client? {
         guard session.user != nil, !isDemo else { return nil }
         let generation = session.generation
-        return ShopImportStore.Client(read: { [self] tag in
-            let answer = try await api.readShopImport(tag: tag)
-            try session.checkGeneration(generation)
-            return answer
-        })
+        return ShopImportStore.Client(
+            read: { [self] tag in
+                let answer = try await api.readShopImport(tag: tag)
+                try session.checkGeneration(generation)
+                return answer
+            },
+            reading: { [self] parcel, value in
+                try session.checkGeneration(generation)
+                try await api.sendShopReading(parcel, value)
+            },
+            result: { [self] site, outcome in
+                try session.checkGeneration(generation)
+                try await api.sendShopRead(site: site, outcome: outcome)
+            }
+        )
     }
 
     /// How Settings reaches the account's forwarding address for adding parcels by email. Nil without an account: the

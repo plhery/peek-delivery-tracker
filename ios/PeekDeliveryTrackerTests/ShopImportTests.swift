@@ -23,10 +23,11 @@ final class ShopImportTests: XCTestCase {
         let served = Data(Self.served.utf8)
         ShopsTestURLProtocol.shops = { _ in (200, served, ["ETag": #""tag-1""#]) }
 
-        guard case .rules(let value, let tag)? = try await account.store.shopImportClient()?.read(nil) else {
+        guard case .rules(let value, let tag, let served)? = try await account.store.shopImportClient()?.read(nil) else {
             return XCTFail("The rules")
         }
         XCTAssertEqual(tag, #""tag-1""#)
+        XCTAssertNotNil(served["amazon"], "Each shop's rules as served, for the shop reader")
         let amazon = try XCTUnwrap(value.shops.first)
         XCTAssertEqual(value.shops.count, 1)
         XCTAssertEqual(amazon.name, "Amazon")

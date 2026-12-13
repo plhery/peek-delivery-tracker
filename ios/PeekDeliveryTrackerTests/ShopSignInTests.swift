@@ -119,6 +119,7 @@ final class ShopSignInTests: XCTestCase {
         var reloads = 0
         func load(_ url: URL) { loads.append(url) }
         func reload() { reloads += 1 }
+        func evaluate(_ script: String) async -> String? { nil }
     }
 
     private var counted: [String] = []
@@ -189,7 +190,7 @@ final class ShopSignInTests: XCTestCase {
         local.hosts = ["localhost"]
         let frame = ShopFrame(rules: amazon, site: local, account: two, count: { _ in },
                               open: { _ in }, connected: { [unowned self] in connected += 1 })
-        let page = WebKitShopPage(frame: frame)
+        let page = WebKitShopPage(owner: frame)
         frame.page = page
         page.load(try XCTUnwrap(frame.start))
         XCTAssertEqual(connected, 0)
@@ -203,7 +204,7 @@ final class ShopSignInTests: XCTestCase {
 
     /// The web view's data stays on this device: out of iCloud and computer backups.
     func testTheSignInsStayOutOfBackups() throws {
-        let page = WebKitShopPage(frame: frame())
+        let page = WebKitShopPage(owner: frame())
         XCTAssertEqual(page.web.configuration.websiteDataStore.identifier, shopDataStore(account: one, site: "amazon.fr"))
         XCTAssertTrue(page.web.configuration.websiteDataStore.isPersistent)
         let values = try ShopDataStores.folder.resourceValues(forKeys: [.isExcludedFromBackupKey])

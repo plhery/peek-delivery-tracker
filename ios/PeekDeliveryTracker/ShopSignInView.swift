@@ -5,7 +5,8 @@ import WebKit
 // ShopSignIn.swift holds what it does; Android's is ui/settings/ShopSignInCover.kt and platform/WebViewShopPages.kt.
 
 /// The sign-in sheet over a shop's page in Settings: its grabber, then Peek's bar (Cancel, the page's host after a green
-/// lock in its middle, reload), the line on yellow that Peek never sees the password and passkeys don't work here, and
+/// lock in its middle, reload), the line on yellow that Peek never sees the password and passkeys don't work here (on
+/// the warning's surface, that only the reader can answer the shop's check, where a read ran into one), and
 /// the shop's page, always light, with a thin line of its progress while it loads. A page that didn't load says so over
 /// it with Try again. VoiceOver reads the bar first.
 struct ShopSignInSheet: View {
@@ -17,13 +18,13 @@ struct ShopSignInSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             bar
-            Text(localizer.text("shopImport.frameLine"))
+            Text(localizer.text(frame.checking ? "shopImport.checkLine" : "shopImport.frameLine"))
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 12).padding(.vertical, 9)
-                .background(Brand.yellowSoft)
+                .background(frame.checking ? Brand.warningSoft : Brand.yellowSoft)
                 .accessibilityIdentifier("shopSignIn.line")
             ZStack(alignment: .topLeading) {
                 Color.white
@@ -124,7 +125,7 @@ private struct ShopPageView: ShopPageRepresentable {
     #endif
 
     private func make() -> WKWebView {
-        let page = WebKitShopPage(frame: frame)
+        let page = WebKitShopPage(owner: frame)
         frame.page = page
         if let start = frame.start { page.load(start) }
         return page.web
@@ -134,27 +135,29 @@ private struct ShopPageView: ShopPageRepresentable {
 /// A shop's page in a web view whose cookies and storage are its site's and account's alone
 /// (`WKWebsiteDataStore(forIdentifier:)`), kept on this device and, on iPhone and iPad, left out of its backups. A
 /// browser's defaults where they matter to a shop's sign-in: JavaScript and cookies on, no link previews, and a page
-/// always light, as the shop draws it for a light browser. No script of Peek's runs on it.
+/// always light, as the shop draws it for a light browser. No script of Peek's runs on it but the shop reader, which a
+/// read runs in a world of its own, out of the page's scripts' reach.
 ///
-/// The main frame stays where the frame's rules allow (`ShopFrame.navigation`): a link off the site the reader followed
-/// opens in their browser, anything else off it goes nowhere, and a page asking for a window of its own opens in this
-/// one where it may. The frame hears each address the main frame is at, as a page commits, as it finishes loading and as
-/// a script changes it once loaded, with whether that page is an HTTP error's, how far it has loaded, and that a load
-/// failed: the main frame's, a certificate refused, or the web content process gone. While a page loads, the address the
-/// web view shows may be the one it is going to, which isn't the page yet: it is heard as the page commits.
+/// The main frame stays where its owner's rules allow (`ShopPageOwner.navigation`): a link off the site the reader
+/// followed opens in their browser, anything else off it goes nowhere, and a page asking for a window of its own opens in
+/// this one where it may. The owner hears each address the main frame is at, as a page commits, as it finishes loading
+/// and as a script changes it once loaded, with whether that page is an HTTP error's, how far it has loaded, that the
+/// page has loaded, and that a load failed: the main frame's, a certificate refused, or the web content process gone.
+/// While a page loads, the address the web view shows may be the one it is going to, which isn't the page yet: it is
+/// heard as the page commits.
 @MainActor
 final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDelegate {
     let web: WKWebView
-    private weak var frame: ShopFrame?
+    private weak var frame: (any ShopPageOwner)?
     /// The main frame's answer was an HTTP error, for the navigation under way, then for the page it committed.
     private var answeredError = false
     private var pageIsError = false
     private var watching: [NSKeyValueObservation] = []
 
-    init(frame: ShopFrame) {
-        self.frame = frame
+    init(owner: any ShopPageOwner) {
+        frame = owner
         let configuration = WKWebViewConfiguration()
-        configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: frame.store)
+        configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: owner.store)
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
         web = WKWebView(frame: .zero, configuration: configuration)
         super.init()
@@ -183,6 +186,14 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
 
     func reload() {
         if web.url == nil, let start = frame?.start { load(start) } else { web.reload() }
+    }
+
+    func evaluate(_ script: String) async -> String? {
+        await withCheckedContinuation { answer in
+            web.evaluateJavaScript(script, in: nil, in: .defaultClient) { result in
+                answer.resume(returning: try? result.get() as? String)
+            }
+        }
     }
 
     // A script's address keeps its page's; a load's waits for its page to commit.
@@ -220,9 +231,11 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
         if let url = webView.url { frame?.at(url, error: pageIsError) }
     }
 
-    // Where a script took the address while the page loaded.
+    // Where a script took the address while the page loaded; then the page has loaded.
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        if let url = webView.url { frame?.at(url, error: pageIsError) }
+        guard let url = webView.url else { return }
+        frame?.at(url, error: pageIsError)
+        frame?.finished(url)
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {

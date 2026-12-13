@@ -114,7 +114,7 @@ struct ShopConnections {
     static func key(_ account: UUID) -> String { "sdt.shopConnections.v1.\(account.uuidString.lowercased())" }
 }
 
-/// What a shop's page tells its frame. Each comes on the main thread.
+/// What a shop's page tells its frame, or the read it runs in. Each comes on the main thread.
 @MainActor
 protocol ShopWebEvents: AnyObject {
     /// The main frame is at `url`: a page committed there, or its script changed the address. `error` where its page
@@ -126,13 +126,33 @@ protocol ShopWebEvents: AnyObject {
     func loadFailed()
     /// The reader followed a link off the shop's site, to `url`: it opens in their browser.
     func elsewhere(_ url: URL)
+    /// The main frame's page at `url` has loaded: a read runs the shop reader on it.
+    func finished(_ url: URL)
 }
 
-/// A shop's page as the frame holds it: a web view (ShopSignInView.swift), a fake one in tests.
+extension ShopWebEvents {
+    func finished(_ url: URL) {}
+}
+
+/// What a shop's page is made for: the sign-in frame (`ShopFrame`) or a read (`ShopRead`). Its page keeps the data
+/// store's cookies and storage, starts at `start`, and goes where `navigation` lets it.
+@MainActor
+protocol ShopPageOwner: ShopWebEvents {
+    /// The data store the page keeps its cookies and storage in.
+    var store: UUID { get }
+    /// Where the page starts.
+    var start: URL? { get }
+    func navigation(to url: URL?, mainFrame: Bool, followed: Bool) -> ShopNavigation
+}
+
+/// A shop's page as the frame or a read holds it: a web view (ShopSignInView.swift), a fake one in tests.
 @MainActor
 protocol ShopWebPage: AnyObject {
     func load(_ url: URL)
     func reload()
+    /// Runs `script` on the page, out of the page's own scripts' reach, and answers what it returns as text: nil where
+    /// it returned none or the page has gone.
+    func evaluate(_ script: String) async -> String?
 }
 
 /// Where a navigation of the shop's page may go.
@@ -158,17 +178,20 @@ extension ShopImportRules {
 }
 
 /// One sign-in to `site` of a shop: its page in the site's own data store, starting at the site's orders, which the
-/// shop sends to its sign-in while the reader isn't signed in. The frame follows where the page is by the shop's rules:
+/// shop sends to its sign-in while the reader isn't signed in, or to the check a read ran into (`checking`, which the
+/// frame's line says). The frame follows where the page is by the shop's rules:
 /// a check counts once (`count` "shop-import-check-shown"), and the orders reached mean the reader is signed in
 /// (`connected`, once), unless the shop answered them with an error (its robot page among them).
 @MainActor
-final class ShopFrame: ObservableObject, Identifiable, ShopWebEvents {
+final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     let rules: ShopImportRules
     let site: ShopImportSite
     /// The data store the page keeps its cookies and storage in.
     let store: UUID
     /// Where the frame starts.
     let start: URL?
+    /// It opened for a check a read ran into.
+    let checking: Bool
 
     /// Where the page is.
     @Published private(set) var url: URL?
@@ -191,10 +214,11 @@ final class ShopFrame: ObservableObject, Identifiable, ShopWebEvents {
 
     nonisolated var id: UUID { store }
 
-    init(rules: ShopImportRules, site: ShopImportSite, account: UUID, count: @escaping (String) -> Void,
-         open: @escaping (URL) -> Void, connected: @escaping () -> Void) {
+    init(rules: ShopImportRules, site: ShopImportSite, account: UUID, checking: Bool = false,
+         count: @escaping (String) -> Void, open: @escaping (URL) -> Void, connected: @escaping () -> Void) {
         self.rules = rules
         self.site = site
+        self.checking = checking
         store = shopDataStore(account: account, site: site.site)
         start = rules.ordersURL(site)
         url = start

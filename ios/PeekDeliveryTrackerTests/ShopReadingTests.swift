@@ -1,0 +1,246 @@
+import XCTest
+@testable import PeekDeliveryTracker
+
+/// Reading a shop's orders: the shop reader's answers as the web view hands them back (the shared reader's own test,
+/// src/lib/shopImportReader.test.ts, reads the same made-up orders from its pages), the pick list made of them, and what
+/// goes to the server. Nothing here comes from a real account. Android's is core/ShopReadingTests.kt.
+@MainActor
+final class ShopReadingTests: XCTestCase {
+    nonisolated static let ordersJSON = """
+        {"schema":1,"rules":"2026-12-13.2","page":"orders","understood":true,"future":{"a":1},"orders":[
+          {"order":"402-0000000-0000001","placed":"2026-12-08","nothing":false,
+           "items":["Bouilloire électrique 1,7 L","Filtres à eau, lot de 3","Détartrant 500 ml"],
+           "packages":[
+             {"order":"402-0000000-0000001","shipment":"SynthShip01","item":"synthitem01","index":"0",
+              "track":"https://www.amazon.fr/progress-tracker/package?itemId=synthitem01&orderId=402-0000000-0000001&packageIndex=0&shipmentId=SynthShip01",
+              "items":["Bouilloire électrique 1,7 L"],"status":"Livré le 9 décembre"},
+             {"order":"402-0000000-0000001","shipment":"SynthShip02","item":"synthitem02","index":"0",
+              "track":"https://www.amazon.fr/progress-tracker/package?itemId=synthitem02&orderId=402-0000000-0000001&packageIndex=0&shipmentId=SynthShip02",
+              "items":["Filtres à eau, lot de 3","Détartrant 500 ml"],"status":"Arrive jeudi"}]},
+          {"order":"402-0000000-0000002","placed":"2026-12-12","items":["Lampe de bureau LED"],"nothing":false,
+           "packages":[{"order":"402-0000000-0000002","shipment":"SynthShip03","item":null,"index":"0",
+             "track":"https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000002&shipmentId=SynthShip03&packageIndex=0",
+             "items":["Lampe de bureau LED"],"status":"Expédition prévue demain"}]},
+          {"order":"D01-0000000-0000003","placed":"2026-12-02","items":["Livre numérique : Un roman inventé"],"packages":[],"nothing":true}
+        ],"next":"https://www.amazon.fr/your-orders/orders?timeFilter=months-3&startIndex=10"}
+        """
+
+    nonisolated static let amazonDelivered = """
+        {"schema":1,"page":"track","understood":true,"parcel":{"order":"402-0000000-0000001","shipment":"SynthShip01","index":"0",
+          "code":"DELIVERED","stage":"delivered","text":"Livré mercredi 9 décembre","number":"TBA312345678901","carrier":"Amazon",
+          "timeZone":"Europe/Paris","updates":[
+            {"at":"2026-12-09T14:02:00+01:00","text":"Livré, remis en main propre","place":"Exempleville","stage":"delivered"},
+            {"at":"2026-12-09T07:31:00+01:00","text":"Le colis est en cours de livraison","place":null}],"dropped":0}}
+        """
+
+    nonisolated static let upsOutForDelivery = """
+        {"schema":1,"page":"track","understood":true,"parcel":{"order":"402-0000000-0000001","shipment":"SynthShip02","index":"0",
+          "code":"OUT_FOR_DELIVERY","stage":"out_for_delivery","text":"Arrive aujourd’hui","number":"1Z999AA10123456784",
+          "carrier":"UPS","timeZone":"Europe/Paris","updates":[
+            {"at":"2026-12-13T08:15:00+01:00","text":"En cours de livraison","place":"EXEMPLEVILLE, FR","stage":"out_for_delivery"},
+            {"at":"2026-12-12T18:42:00+01:00","text":"Arrivé au centre de tri","place":"EXEMPLEVILLE, FR"},
+            {"at":"2026-12-12T06:03:00+01:00","text":"Colis en transit","place":null}],"dropped":1}}
+        """
+
+    nonisolated static let notShipped = """
+        {"schema":1,"page":"track","understood":true,"parcel":{"order":"402-0000000-0000002","shipment":"SynthShip03","index":"0",
+          "code":"SHIPPING_SOON","stage":"registered","text":"Expédition prévue demain","number":null,"carrier":null,
+          "timeZone":"Europe/Paris","updates":[],"dropped":0}}
+        """
+
+    private var orders: [ShopReaderOrder] { ShopReaderAnswer.of(Self.ordersJSON)!.orders! }
+
+    private func readings(_ answers: String...) -> [String: ShopReaderParcel] {
+        let pages = ShopReading.trackPages(orders)
+        return Dictionary(uniqueKeysWithValues: answers.enumerated().map { index, json in
+            (pages[index].key, ShopReaderAnswer.of(json)!.parcel!)
+        })
+    }
+
+    private var read: [String: ShopReaderParcel] { readings(Self.amazonDelivered, Self.upsOutForDelivery, Self.notShipped) }
+
+    private func list(inPeek: Set<String> = [], readings: [String: ShopReaderParcel]? = nil) -> ShopPickList {
+        ShopReading.pickList(orders, readings: readings ?? read, inPeek: inPeek, shop: "Amazon")
+    }
+
+    // MARK: - The reader's answers
+
+    func testTheReadersAnswerIsReadWithWhatThisVersionDoesntKnowLeftOut() throws {
+        let answer = try XCTUnwrap(ShopReaderAnswer.of(Self.ordersJSON))
+        XCTAssertEqual(answer.page, "orders")
+        XCTAssertEqual(answer.understood, true)
+        XCTAssertEqual(answer.rules, "2026-12-13.2")
+        XCTAssertEqual(answer.orders?.map(\.order), ["402-0000000-0000001", "402-0000000-0000002", "D01-0000000-0000003"])
+        XCTAssertEqual(answer.orders?.map(\.nothing), [false, false, true])
+        XCTAssertEqual(answer.next, "https://www.amazon.fr/your-orders/orders?timeFilter=months-3&startIndex=10")
+
+        let parcel = try XCTUnwrap(ShopReaderAnswer.of(Self.upsOutForDelivery)?.parcel)
+        XCTAssertEqual(parcel.trackingStage, .outForDelivery)
+        XCTAssertEqual(parcel.number, "1Z999AA10123456784")
+        XCTAssertEqual(parcel.updates?.count, 3)
+    }
+
+    func testAPageThatThrewOrAnsweredNoJSONGivesNoAnswer() {
+        XCTAssertNil(ShopReaderAnswer.of(nil))
+        XCTAssertNil(ShopReaderAnswer.of("null"))
+        XCTAssertNil(ShopReaderAnswer.of("\"a string\""))
+        XCTAssertNil(ShopReaderAnswer.of("{not json"))
+        // A sign-in page answers its kind alone.
+        XCTAssertEqual(ShopReaderAnswer.of(#"{"schema":1,"rules":"2026-12-13.2","page":"signIn","understood":true}"#)?.page, "signIn")
+        // A stage a newer reader names reads as none.
+        XCTAssertNil(ShopReaderAnswer.of(#"{"parcel":{"stage":"teleported"}}"#)?.parcel?.trackingStage)
+    }
+
+    func testTheScriptCallsTheReaderWithThePageTheRulesAndTheSiteAndAnswersJSON() {
+        let rules = #"{"shop":"amazon","version":"2026-12-13.2"}"#
+        let script = ShopReading.script(source: "(function (doc, url, rules, site, now) { return {}; })", rules: rules, site: "amazon.fr")
+        XCTAssertEqual(
+            script,
+            "(function(){try{return JSON.stringify(((function (doc, url, rules, site, now) { return {}; }))(document,location.href,"
+                + #"{"shop":"amazon","version":"2026-12-13.2"},"amazon.fr",Date.now()));}catch(e){return null;}})()"#
+        )
+    }
+
+    func testTheAppCarriesTheSharedReader() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let shared = try String(contentsOf: root.appendingPathComponent("shared/shop-import/reader.js"), encoding: .utf8)
+        let carried = try XCTUnwrap(ShopReading.reader)
+        XCTAssertTrue(carried.contains(shared.trimmingCharacters(in: .whitespacesAndNewlines)),
+                      "ShopReader.js is written from shared/shop-import/reader.js (npm run ios:resources)")
+    }
+
+    // MARK: - Which Track pages a read opens
+
+    func testAReadOpensTheTrackPagesOfTheNewestPackagesOnly() {
+        XCTAssertEqual(ShopReading.trackPages(orders).map(\.shipment), ["SynthShip01", "SynthShip02", "SynthShip03"])
+
+        let many = (1...14).map { n in
+            let order = String(format: "402-0000000-%07d", n)
+            return ShopReaderOrder(order: order, packages: [
+                ShopReaderPackage(order: order, shipment: "S\(n)", index: "0", track: "https://www.amazon.fr/progress-tracker/package?shipmentId=S\(n)"),
+            ])
+        }
+        let off = ShopReaderOrder(order: "x", packages: [ShopReaderPackage(order: "x", shipment: "off-site")])
+        let pages = ShopReading.trackPages(many + [many[0], off])
+        XCTAssertEqual(pages.count, ShopReading.mostTrackPages)
+        XCTAssertEqual(pages.map(\.shipment), (1...10).map { "S\($0)" })
+    }
+
+    // MARK: - The pick list
+
+    func testThePickListGroupsOrdersByWhetherSomethingIsStillToCome() throws {
+        let list = list()
+        XCTAssertEqual(list.onTheWay.map(\.order), ["402-0000000-0000001", "402-0000000-0000002"])
+        XCTAssertEqual(list.delivered.map(\.order), ["D01-0000000-0000003"])
+        let placed = try XCTUnwrap(list.onTheWay.first?.placed)
+        XCTAssertEqual(Localizer.dateCalendar.dateComponents([.year, .month, .day], from: placed),
+                       DateComponents(year: 2026, month: 12, day: 8))
+
+        let picks = list.onTheWay[0].picks
+        XCTAssertEqual(picks.count, 2)
+        let kettle = picks[0]
+        XCTAssertEqual(kettle.kind, .delivered)
+        XCTAssertTrue(kettle.byShop)
+        XCTAssertEqual(kettle.number, "TBA312345678901")
+        XCTAssertEqual(kettle.index, 1)
+        XCTAssertEqual(kettle.of, 2)
+        XCTAssertFalse(kettle.ticked)
+        XCTAssertTrue(kettle.pickable)
+
+        let filters = picks[1]
+        XCTAssertEqual(filters.kind, .onTheWay)
+        XCTAssertFalse(filters.byShop)
+        XCTAssertEqual(filters.carrier, "UPS")
+        XCTAssertEqual(filters.status, "Arrive aujourd’hui")
+        XCTAssertEqual(filters.items, ["Filtres à eau, lot de 3", "Détartrant 500 ml"])
+        XCTAssertTrue(filters.ticked)
+
+        let lamp = try XCTUnwrap(list.onTheWay[1].picks.first)
+        XCTAssertEqual(list.onTheWay[1].picks.count, 1)
+        XCTAssertEqual(lamp.kind, .notShipped)
+        XCTAssertNil(lamp.number)
+        XCTAssertTrue(lamp.ticked)
+
+        let book = try XCTUnwrap(list.delivered.first?.picks.first)
+        XCTAssertEqual(book.kind, .nothing)
+        XCTAssertFalse(book.pickable)
+        XCTAssertFalse(book.ticked)
+    }
+
+    func testANumberInPeekAlreadyIsShownAsSuchAndNotPickable() {
+        let list = list(inPeek: [ShopReading.number("1z 999 aa1 0123456784")])
+        let filters = list.onTheWay[0].picks[1]
+        XCTAssertEqual(filters.kind, .inPeek)
+        XCTAssertFalse(filters.pickable)
+        // Still on its way: its order stays under On their way.
+        XCTAssertEqual(list.onTheWay.first?.order, "402-0000000-0000001")
+    }
+
+    func testAPackageNotReadThisTimeWaitsForTheNextRead() {
+        let list = list(readings: readings(Self.amazonDelivered))
+        // The kettle alone is read: its order is all delivered, and the lamp's order waits.
+        XCTAssertEqual(list.onTheWay.map(\.order), [])
+        XCTAssertEqual(list.delivered.map(\.order), ["402-0000000-0000001", "D01-0000000-0000003"])
+        XCTAssertEqual(list.delivered.first?.picks.count, 1)
+
+        XCTAssertTrue(ShopReading.pickList([], readings: [:], inPeek: [], shop: "Amazon").isEmpty)
+    }
+
+    func testAnOrderWithNoTrackLinkYetIsNotShipped() throws {
+        let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
+        let pick = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first?.picks.first)
+        XCTAssertEqual(pick.kind, .notShipped)
+        XCTAssertEqual(pick.items, ["Tapis de yoga"])
+    }
+
+    // MARK: - What goes to Peek
+
+    func testAParcelIsNamedAfterItsFirstItemsFirstWords() throws {
+        let order = list().onTheWay[0]
+        XCTAssertEqual(ShopReading.label(order.picks[1], in: order, shop: "Amazon"), "Filtres à eau, lot de 3")
+
+        let items = ["Casque audio sans fil à réduction de bruit active, noir, 40 heures d’autonomie"]
+        let long = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: items)], readings: [:], inPeek: [], shop: "Amazon").orders.first)
+        XCTAssertEqual(ShopReading.label(long.picks[0], in: long, shop: "Amazon"), "Casque audio sans fil à réduction de")
+
+        let bare = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: [])], readings: [:], inPeek: [], shop: "Amazon").orders.first)
+        XCTAssertEqual(ShopReading.label(bare.picks[0], in: bare, shop: "Amazon"), "Amazon")
+    }
+
+    func testTheCarrierIsTheOneTheNumberNamesElseTheOneTheShopNames() {
+        XCTAssertEqual(ShopReading.carrier("1Z999AA10123456784", named: "UPS"), .ups)
+        // A number no carrier's shape claims is left to the server.
+        XCTAssertEqual(ShopReading.carrier("ZZ", named: nil), .unknown)
+    }
+
+    func testAParcelFollowedFromThePhoneSendsWhatItsTrackPageSaid() throws {
+        let list = list()
+        let kettle = list.onTheWay[0].picks[0]
+        let readAt = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-13T10:00:00Z"))
+        let request = try XCTUnwrap(ShopReading.readingRequest(kettle, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt))
+
+        XCTAssertEqual(request.site, "amazon.fr")
+        XCTAssertEqual(request.rulesVersion, "2026-12-13.2")
+        XCTAssertEqual(request.readAt, "2026-12-13T10:00:00Z")
+        XCTAssertEqual(request.status?.code, "DELIVERED")
+        XCTAssertEqual(request.status?.stage, .delivered)
+        XCTAssertEqual(request.status?.text, "Livré mercredi 9 décembre")
+        XCTAssertEqual(request.updates?.map(\.at), ["2026-12-09T14:02:00+01:00", "2026-12-09T07:31:00+01:00"])
+        XCTAssertEqual(request.updates?.first?.stage, .delivered)
+        XCTAssertEqual(request.updates?.first?.place, "Exempleville")
+
+        let book = try XCTUnwrap(list.delivered.first?.picks.first)
+        XCTAssertNil(ShopReading.readingRequest(book, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: Date(timeIntervalSince1970: 0)))
+    }
+
+    func testTheRulesAreKeptAsServedForTheReader() throws {
+        let body = #"{"schema":1,"shops":[{"shop":"amazon","read":{"orders":{"nothingToSend":"^D\\d{2}-"}}},{"name":"no id"},3]}"#
+        let served = ShopImportResponseReader.served(Data(body.utf8))
+        XCTAssertEqual(Set(served.keys), ["amazon"])
+        let amazon = try XCTUnwrap(served["amazon"])
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(amazon.utf8)) as? [String: Any])
+        let read = try XCTUnwrap(object["read"] as? [String: Any])
+        XCTAssertEqual((read["orders"] as? [String: String])?["nothingToSend"], #"^D\d{2}-"#)
+        XCTAssertEqual(ShopImportResponseReader.served(Data("not json".utf8)), [:])
+    }
+}

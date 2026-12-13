@@ -133,6 +133,48 @@ describe('an email\'s wrapped links, a parcel each', () => {
     }
   });
 
+  it('follows an order confirmation\'s "View your order" to the shop\'s Shopify order page, and gives it back to wait on with its cookies', async () => {
+    const click = 'https://www.example-shop.it/_t/c/v3/AAAsynthetic';
+    const token = 'f0'.repeat(16);
+    const order = `https://www.example-shop.it/12345678901/orders/${token}/authenticate?key=shcct_synthetic`;
+    const account = 'https://shopify.com/12345678901/account';
+    const html = `<html><body><p>Thank you for your purchase!</p><a href="${click}">View your order</a>
+      <a href="https://www.example-shop.it/_t/c/v3/AABsynthetic">Visit our store</a></body></html>`;
+    const raw = new TextEncoder().encode(`From: Example Shop <store@example-shop.it>\r\nTo: reader@example.test\r\nSubject: Example Shop - Order Confirmation 1001\r\nContent-Type: text/html; charset=utf-8\r\n\r\n${html}`);
+    const mail = await readInboundMail(raw);
+    expect(mail.redirectLinks).toEqual([{ platform: 'redirect', url: click }]);
+    const redirect = (to: string, cookie?: string) => () => {
+      const headers = new Headers({ Location: to });
+      if (cookie) headers.append('Set-Cookie', cookie);
+      return new Response(null, { status: 302, headers });
+    };
+    const answers: [string, () => Response][] = [
+      [click, redirect(order)],
+      [`https://www.example-shop.it/12345678901/orders/`, redirect(`${account}/orders/${token}/authenticate?key=shcct_synthetic`, '_shopify_essential=shop; Path=/')],
+      [`${account}/orders/${token}/authenticate`, redirect(`${account}/orders/${token}`, '_shopify_essential=account; Path=/12345678901')],
+      [`${account}/orders/${token}`, () => new Response('<html></html>', { status: 200 })],
+      [`${account}/oauth/token`, () => Response.json({ access_token: 'shceat_synthetic' })],
+      [`${account}/customer/api/unstable/graphql`, () => Response.json({ data: { order: { fulfillments: { edges: [] } } } })],
+    ];
+    const cookies: (string | null)[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = String(input instanceof Request ? input.url : input);
+      cookies.push(new Headers(init?.headers).get('cookie'));
+      const answer = answers.find(([prefix]) => url.startsWith(prefix));
+      if (!answer) throw new Error(`unexpected request ${url}`);
+      return answer[1]();
+    });
+    const reading = await shopLinkNumbers('', undefined, mail.redirectLinks);
+    expect(reading.clicks).toBe(1);
+    expect(reading.numbers).toEqual([]);
+    expect(reading.unresolved).toEqual([{
+      platform: 'shopify', shop: 'example-shop', reason: 'no_tracking_yet',
+      link: { platform: 'shopify', shop: 'example-shop', url: order }, session: expect.stringContaining('_shopify_essential'),
+    }]);
+    // The account's token is asked with the cookie Shopify set for it.
+    expect(cookies.at(-2)).toBe('_shopify_essential=account');
+  });
+
   it('says whether an email added a parcel only a later link named', () => {
     const added = (trackingNumber: string) => ({ trackingNumber, carrier: 'dhl', outcome: 'added' });
     expect(nextLinkOutcome([DHL], [added(UPS), added(DHL)])).toBe('added');

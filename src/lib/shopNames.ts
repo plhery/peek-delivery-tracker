@@ -1,6 +1,6 @@
 /**
  * The names a wait for a shop's parcel shows: the shop, as its tracking page's address names it
- * (`hm.delivery-status.com` is H&M's), and the platform that runs the page.
+ * (`hm.delivery-status.com` is H&M's, a Shopify order page's domain its shop's), and the platform that runs the page.
  */
 
 /** Shops whose address is no plain spelling of their name. */
@@ -17,7 +17,15 @@ const SHOP_NAMES: Readonly<Record<string, string>> = {
   dm: 'dm',
 };
 
-const PLATFORM_NAMES: Readonly<Record<string, string>> = { parcellab: 'parcelLab' };
+const PLATFORM_NAMES: Readonly<Record<string, string>> = {
+  parcellab: 'parcelLab',
+  shopify: 'Shopify',
+  narvar: 'Narvar',
+  aftership: 'AfterShip',
+  sendcloud: 'Sendcloud',
+  parcelpanel: 'ParcelPanel',
+  manhattan: 'Manhattan Active Omni',
+};
 
 /** The shop's name from its address's word (`hm`, `new-yorker`), or null without one. */
 export function shopDisplayName(shop: string | null | undefined): string | null {

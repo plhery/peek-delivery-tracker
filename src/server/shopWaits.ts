@@ -1,9 +1,10 @@
 import 'server-only';
 
-import { shopTrackingLinks, type ShopLinkFailure, type ShopTrackingLink } from 'universal-parcel-scraper';
+import { shopTrackingLinks, type ShopLinkFailure, type ShopTrackingLink, type ShopTrackingPlatform } from 'universal-parcel-scraper';
 import type { ApiShopWait } from '../generated/apiContract';
 import { shopDisplayName, shopPlatformName } from '../lib/shopNames';
 import { addedByColumns, waitAddedBy, type AddedBy } from './addedBy';
+import { recordShopLink } from './metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from './observability';
 import { addNumbersToAccount } from './parcelsFromText';
 import { MOST_SHOP_LINKS, parcelNumbers, resolveSafely, type Resolver, type UnresolvedShopLink } from './shopLinks';
@@ -14,7 +15,9 @@ import { SupabaseError, type SupabaseServiceClient } from './supabase';
  * the shop's platform again every few hours, for up to 14 days, and adds the parcels it then names under the wait's
  * name. The link opens a page with the reader's name and address. Only the owner's row holds it (no client reads
  * the table), and it goes when the wait turns into parcels (the row is deleted) or runs out (the row keeps its shop
- * and name, to say so). It is never logged, reported, answered, exported, shared or linked.
+ * and name, to say so). It is never logged, reported, answered, exported, shared or linked. A Shopify order page's
+ * wait also keeps the cookies its first visit was given (`session`), as long as the link: Shopify shows an order's
+ * tracking to five browsers at most, and each check asks as the same one.
  */
 
 export const WAIT_DAYS = 14;
@@ -52,6 +55,7 @@ interface WaitRow {
 interface DueRow extends WaitRow {
   user_id: string;
   link: string;
+  session?: string | null;
   checks: number;
   added_by?: string | null;
   added_by_assistant?: string | null;
@@ -60,11 +64,17 @@ interface DueRow extends WaitRow {
 /** The platform's pause after it refused, by platform. One server asks; a restart forgets, and asks once. */
 const pausedUntil = new Map<string, number>();
 
-/** A wait as its owner's apps see it: without its link. */
+/** A shop link to wait for, with the session its platform gave the first visit (UnresolvedShopLink.session). */
+export type WaitLink = ShopTrackingLink & { session?: string };
+
+/** The longest session a wait keeps: a Shopify visit's cookies take about a kilobyte. */
+const MOST_SESSION = 4096;
+
+/** A wait as its owner's apps see it: without its link or session. */
 export function shopWaitResponse(row: WaitRow): ApiShopWait {
   return {
     id: row.id,
-    platform: 'parcellab',
+    platform: row.platform as ApiShopWait['platform'],
     platform_name: shopPlatformName(row.platform),
     shop_name: shopDisplayName(row.shop),
     label: row.label,
@@ -98,7 +108,7 @@ export async function removeShopWait(service: SupabaseServiceClient, userId: str
 export async function keepShopWaits(
   service: SupabaseServiceClient,
   userId: string,
-  links: readonly ShopTrackingLink[],
+  links: readonly WaitLink[],
   label: string,
   { soon = false, now = Date.now(), addedBy }: { soon?: boolean; now?: number; addedBy?: AddedBy } = {},
 ): Promise<ApiShopWait[]> {
@@ -125,6 +135,7 @@ export async function keepShopWaits(
           platform: link.platform,
           shop: link.shop?.slice(0, 80) || null,
           link: link.url,
+          session: link.session && link.session.length <= MOST_SESSION ? link.session : null,
           label: name,
           next_check_at: new Date(now + (soon ? FIRST_CHECK_MS : CHECK_EVERY_MS)).toISOString(),
           expires_at: new Date(now + WAIT_DAYS * 86_400_000).toISOString(),
@@ -143,11 +154,12 @@ export async function keepShopWaits(
 }
 
 /**
- * The links of a text's unresolved shop links worth waiting for. A mailing tool's redirect never waits: each check
- * would count another click of the reader's.
+ * The links of a text's unresolved shop links worth waiting for, each with its session. A mailing tool's redirect never
+ * waits, as each check would count another click of the reader's: one that led to a platform's page waits for that page.
  */
-export function waitableLinks(unresolved: readonly UnresolvedShopLink[]): ShopTrackingLink[] {
-  return unresolved.filter(({ reason, link }) => WAITABLE.has(reason) && link.platform !== 'redirect').map(({ link }) => link);
+export function waitableLinks(unresolved: readonly UnresolvedShopLink[]): WaitLink[] {
+  return unresolved.filter(({ reason, link }) => WAITABLE.has(reason) && link.platform !== 'redirect')
+    .map(({ link, session }) => (session ? { ...link, session } : link));
 }
 
 /** The shop links a text holds, read for a wait the reader asks for. */
@@ -176,22 +188,27 @@ export async function checkShopWaits(
 ): Promise<ShopWaitRun> {
   const at = new Date(now).toISOString();
   const expired = waitRows(await service.request(`/rest/v1/shop_waits?${new URLSearchParams({ expired_at: 'is.null', expires_at: `lte.${at}`, select: 'id' })}`, {
-    method: 'PATCH', body: { link: null, expired_at: at }, prefer: 'return=representation', signal,
+    method: 'PATCH', body: { link: null, session: null, expired_at: at }, prefer: 'return=representation', signal,
   })).length;
   await service.request(`/rest/v1/shop_waits?${new URLSearchParams({ expired_at: `lt.${new Date(now - EXPIRED_KEPT_MS).toISOString()}` })}`, {
     method: 'DELETE', prefer: 'return=minimal', signal,
   });
   const due = await service.request<DueRow[]>(`/rest/v1/shop_waits?${new URLSearchParams({
-    select: `${WAIT_COLUMNS},user_id,link,checks,added_by,added_by_assistant`, expired_at: 'is.null', next_check_at: `lte.${at}`, order: 'next_check_at.asc', limit: String(CHECKS_PER_RUN),
+    select: `${WAIT_COLUMNS},user_id,link,session,checks,added_by,added_by_assistant`, expired_at: 'is.null', next_check_at: `lte.${at}`, order: 'next_check_at.asc', limit: String(CHECKS_PER_RUN),
   })}`, { signal });
   let checked = 0;
   let resolved = 0;
   for (const wait of Array.isArray(due) ? due : []) {
     if (signal?.aborted || (pausedUntil.get(wait.platform) ?? 0) > now || typeof wait.link !== 'string') continue;
     checked += 1;
-    const resolution = await resolveSafely({ platform: 'parcellab', url: wait.link, ...(wait.shop ? { shop: wait.shop } : {}) }, resolve);
+    const link = { platform: wait.platform as ShopTrackingPlatform, url: wait.link, ...(wait.shop ? { shop: wait.shop } : {}) };
+    const resolution = await resolveSafely(link, resolve, undefined, wait.session ?? undefined);
+    recordShopLink(resolution.platform ?? link.platform, 'wait', resolution.status === 'resolved' ? 'resolved' : resolution.reason);
+    // The cookies the platform set this time, for the next check to ask as the same browser.
+    const session = resolution.session && resolution.session !== wait.session && resolution.session.length <= MOST_SESSION
+      ? { session: resolution.session } : {};
     const update = (body: Record<string, unknown>) => service.request(`/rest/v1/shop_waits?${new URLSearchParams({ id: `eq.${wait.id}` })}`, {
-      method: 'PATCH', body: { checks: wait.checks + 1, ...body }, prefer: 'return=minimal',
+      method: 'PATCH', body: { checks: wait.checks + 1, ...session, ...body }, prefer: 'return=minimal',
     });
     if (resolution.status === 'resolved' && resolution.parcels.length) {
       const addedBy = waitAddedBy(wait);
@@ -208,7 +225,7 @@ export async function checkShopWaits(
     const reason = resolution.status === 'unresolved' ? resolution.reason : 'no_tracking_yet';
     if (!WAITABLE.has(reason)) {
       // A link no platform reads any more: nothing to wait for.
-      await update({ link: null, expired_at: at, last_reason: null });
+      await update({ link: null, session: null, expired_at: at, last_reason: null });
       continue;
     }
     if (REFUSALS.has(reason)) pausedUntil.set(wait.platform, now + PLATFORM_PAUSE_MS);

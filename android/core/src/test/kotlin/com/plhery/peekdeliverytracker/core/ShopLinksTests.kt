@@ -41,6 +41,9 @@ class ShopLinksTests {
 
     private val shopPage = "https://hm.delivery-status.com/de/de/?s=synthetic-key"
 
+    /** A Shopify order token's shape, 32 hex digits, made up. */
+    private val token = "f0".repeat(16)
+
     private fun bodyOf(request: HttpRequest): JsonObject = Json.parseToJsonElement(request.body!!.decodeToString()).jsonObject
 
     private fun unresolved(shop: String? = "H&M", waitable: Boolean = true, reason: ShopLinkFailure = ShopLinkFailure.NoTrackingYet) =
@@ -83,6 +86,27 @@ class ShopLinksTests {
     }
 
     @Test
+    fun aShopifyOrdersPageIsAShopLink() {
+        val accepted = listOf(
+            "https://shop.example.test/12345678/orders/$token/authenticate?key=synthetic",
+            "https://shop.example.test/12345678/orders/$token",
+            "https://shop.example.test/12345678/orders/$token/",
+            "https://shop.example.test/12345/orders/$token/authenticate/",
+            "https://shop.example.test/123456789012345/orders/$token#top",
+            "https://SHOP.EXAMPLE.TEST/12345678/ORDERS/${token.uppercase()}/AUTHENTICATE?key=synthetic",
+            "HTTPS://shop.example.test/12345678/orders/$token",
+            "https://shop.example.test:443/12345678/orders/$token",
+            "https://shop.example.test/x/../12345678/orders/$token",
+            "https://shop.example.test\\12345678\\orders\\$token",
+            "https://shopify.com/12345678/account/orders/$token",
+            "https://www.shopify.com/12345678/account/orders/$token?locale=en",
+            "https://shopify.com/12345678/account/orders/$token/authenticate",
+            "https://account.shop.example.test/12345678/orders/$token",
+        )
+        for (link in accepted) assertEquals(link, listOf(link), ShopTrackingLinks.links(link))
+    }
+
+    @Test
     fun lookalikesAndOtherHostsAreNone() {
         val refused = listOf(
             "https://delivery-status.com.example.test/",
@@ -113,6 +137,32 @@ class ShopLinksTests {
             "https://hm.d\u00E9livery-status.com/",
             "https://hm.delivery-status.com\u0085/x",
             "https://hm.delivery-status.c\u03BFm/",
+        )
+        for (link in refused) assertEquals(link, emptyList<String>(), ShopTrackingLinks.links(link))
+    }
+
+    @Test
+    fun otherShopifyLikePathsAreNone() {
+        val refused = listOf(
+            "http://shop.example.test/12345678/orders/$token/authenticate?key=synthetic",
+            "http://shopify.com/12345678/account/orders/$token",
+            "https://shop.example.test/12345678/orders/${token.drop(1)}",
+            "https://shop.example.test/12345678/orders/${token}0",
+            "https://shop.example.test/12345678/orders/${token.dropLast(1)}g",
+            "https://shop.example.test/orders/$token",
+            "https://shop.example.test/1234/orders/$token",
+            "https://shop.example.test/1234567890123456/orders/$token",
+            "https://shop.example.test/shop1234/orders/$token",
+            "https://shop.example.test/12345678/orders/$token/status",
+            "https://shop.example.test/12345678/orders/$token/authenticate/x",
+            "https://shop.example.test/en/12345678/orders/$token",
+            "https://shop.example.test/12345678/x/../../orders/$token",
+            "https://shop.example.test/12345678/order\u017F/$token",
+            "https://shop.example.test/12345678/orders/$token\u0085",
+            "https://shop.example.test/12345678/account/orders/$token",
+            "https://shopify.com/12345678/orders/$token",
+            "https://www.shopify.com/12345678/orders/$token/authenticate",
+            "https://evil.example/?next=https%3A%2F%2Fshop.example.test%2F12345678%2Forders%2F$token",
         )
         for (link in refused) assertEquals(link, emptyList<String>(), ShopTrackingLinks.links(link))
     }
@@ -334,7 +384,7 @@ class ShopLinksTests {
     fun anAnswerIsReadLeniently() = runTest {
         // A link on a platform a newer server adds, or a parcel this version can't read, drops out of the answer.
         val body = """{"links":3,"parcels":[{"tracking_number":"JJD000390007000000001"},{"tracking_number":"JJD000390007000000002","carrier":"dhl","confidence":"high"}],""" +
-            """"unresolved":[{"platform":"narvar","platform_name":"Narvar","reason":"unsupported","waitable":false},{"platform":"parcellab","platform_name":"parcelLab","reason":"no_tracking_yet","waitable":true}]}"""
+            """"unresolved":[{"platform":"example-platform","platform_name":"Example Platform","reason":"unsupported","waitable":false},{"platform":"parcellab","platform_name":"parcelLab","reason":"no_tracking_yet","waitable":true}]}"""
         val answer = client(RecordingTransport { jsonResponse(200, body) }).readShopLink(shopPage)
         assertEquals(listOf(parcel("JJD000390007000000002", "dhl")), answer.parcels)
         assertEquals(listOf(unresolved(shop = null)), answer.unresolved)

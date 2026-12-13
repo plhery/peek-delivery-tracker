@@ -47281,7 +47281,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sol-express"
     },
     "trackingUrlTemplate": "https://www.sol-track.com/{trackingNumber}",
     "linkRules": [
@@ -80462,7 +80462,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Algiers",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "air-algerie-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -80481,7 +80481,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Almaty",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "air-astana-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -127422,11 +127422,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gaea-international"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.gaea-cn.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.gaea-cn.com/cgi-bin/GInfo.dll?DispInfo&w=shyingze&nid=5"
+    "trackingSearchUrl": "http://www.gaea-cn.com/cgi-bin/GInfo.dll?DispInfo&w=shyingze&nid=5",
+    "trackingUrlTemplate": "http://www.gaea-cn.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}"
   },
   "gangtong-international": {
     "displayName": "Gangtong International",
@@ -129567,11 +129578,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "luhaikong"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "gzlhk.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://gzlhk.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "https://gzlhk.kingtrans.net/WebTrack",
+    "trackingUrlTemplate": "https://gzlhk.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
   },
   "lvdatong": {
     "displayName": "Lvdatong Supply Chain",
@@ -131477,11 +131499,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "shouwangzhe"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "152.136.101.206"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://152.136.101.206:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://152.136.101.206:8082/trackIndex.htm",
+    "trackingUrlTemplate": "http://152.136.101.206:8082/trackIndex.htm?documentCode={trackingNumber}"
   },
   "shuanghe-logistics": {
     "displayName": "Shuanghe Logistics",
@@ -132177,11 +132210,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sutongda"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "std.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://std.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "https://std.kingtrans.net/WebTrack",
+    "trackingUrlTemplate": "https://std.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
   },
   "sxcbec": {
     "displayName": "SXCBEC",
@@ -133693,11 +133737,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xinshida-international"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "nwl.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://nwl.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "https://nwl.kingtrans.net/WebTrack",
+    "trackingUrlTemplate": "https://nwl.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
   },
   "xintong-international": {
     "displayName": "Xintong International",
@@ -136274,10 +136329,11 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Karachi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pia-cargo"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.freight.aero/tracking.asp"
   },
   "pickupp-my": {
     "displayName": "Pickupp Malaysia",
@@ -152767,11 +152823,12 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "air-india-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://cargo.airindia.com/in/en/track-shipment.html"
+    "trackingSearchUrl": "https://cargo.airindia.com/in/en/track-shipment.html",
+    "trackingUrlTemplate": "https://cargo.airindia.com/in/en/track-shipment.html"
   },
   "air-koryo-cargo": {
     "displayName": "Air Koryo",
@@ -153208,12 +153265,13 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Manila",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cebu-pacific-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://cebu.smartkargo.com/FrmAWBTracking.aspx",
-    "helpUrl": "https://cebcargocare.freshdesk.com/support/home"
+    "helpUrl": "https://cebcargocare.freshdesk.com/support/home",
+    "trackingUrlTemplate": "https://cebu.smartkargo.com/FrmAWBTracking.aspx"
   },
   "china-eastern-cargo": {
     "displayName": "China Eastern Airlines Cargo",
@@ -154461,11 +154519,12 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "wideroe-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://wf.smartkargo.com/FrmAWBTracking.aspx"
+    "trackingSearchUrl": "https://wf.smartkargo.com/FrmAWBTracking.aspx",
+    "trackingUrlTemplate": "https://wf.smartkargo.com/FrmAWBTracking.aspx"
   },
   "yto-cargo-airlines": {
     "displayName": "YTO Cargo Airlines",
@@ -161178,7 +161237,7 @@ export interface ApiShopWait {
   "expired_at": string | null;
 }
 
-export type ApiShopPlatform = "parcellab";
+export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan";
 
 export type ApiShopLinkFailure = "not_found" | "no_tracking_yet" | "refused" | "rate_limited" | "unavailable" | "unsupported";
 

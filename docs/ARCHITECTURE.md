@@ -558,27 +558,33 @@ Key server modules:
     the other number of its twin pair, and an email that did nothing else is logged `deleted`, which the account's log
     serves as `none` with `deleted`: the apps show "Not added again: you deleted this parcel" on its row, and apps
     from before read it as an email with no number. An archived parcel is one the account follows. Adding by hand or through an assistant is unaffected.
-    A link to a shop's own tracking page (parcelLab's `delivery-status.com`, as H&M's "Follow
-    package") adds the parcels the shop's platform names, with the carrier it names, after the
-    text's own numbers; a number the text names itself keeps its place. At most three such links
-    are read, in eight seconds, anonymously and read-only; only the number and carrier are kept
-    (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). Their requests stay on the
+    A link to a shop's own tracking or order page (parcelLab's `delivery-status.com`, as H&M's "Follow
+    package"; a Shopify shop's order page, as its order confirmation's "View your order"; Narvar's, AfterShip's,
+    Sendcloud's, ParcelPanel's and Manhattan Active Omni's) adds the parcels the shop's platform names, with the
+    carrier it names, after the text's own numbers; a number the text names itself keeps its place. At most three
+    such links are read, in eight seconds, read-only and signed in to nothing but the link's own key; only the number
+    and carrier are kept (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). A link
+    that names no parcel yet is kept as a wait (`src/server/shopWaits.ts`), asked again every four hours for 14 days.
+    Shopify shows an order to five browsers at most, so a Shopify wait keeps the cookies its first reading was given
+    (`shop_waits.session`) and asks as that browser each time; the link and its cookies go when the wait ends. Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
     A link that writes the address it opens into itself, as Amazon SES' click links and DHL eCommerce's `/lnk/` do, is
     read as that address, with its words and without a request (the scraper's `carriedLink`).
     A shipping email with no link to a carrier's site or a shop's platform, whose text names no
     parcel with a sure carrier, has its mailing tool's click redirects followed instead when the
-    link's words read like tracking ("Sendung verfolgen", its text or an image's, or the words
-    written before it in the text part): one at a time, at most three, within the same eight
-    seconds, to the carrier's or the platform's link, which is never loaded. One that names a
+    link's words read like tracking ("Sendung verfolgen") or like viewing the order ("View your order"), its text
+    or an image's, or the words written before it in the text part: one at a time, at most three, within the same
+    eight seconds, to the carrier's or the platform's link. A carrier's is never loaded; a platform's is read as
+    above, and a wait keeps the platform's link, not the click. One that names a
     parcel does not stop the next, as an email with two parcels links each. A redirect stops
     unasked at an address that reads like unsubscribing or managing mail. Following one counts
     as the reader's click, so a newsletter's, read for its links alone, are never followed, and
-    none is kept as a wait. Nor are an order confirmation's ("Order #1001 confirmed", "Thank you
+    none is kept as a wait. An order confirmation's are ("Order #1001 confirmed", "Thank you
     for your order", by its subject in the mail filter's languages, `inboundEmail/orderConfirmation.ts`):
-    it comes before the parcel ships, and its links lead to the order. `inbound_email_redirect_link_total`
-    counts the links followed and those an order confirmation held back; `inbound_email_next_link_total`
+    it comes before the parcel ships, so its link to the shop's order page names none yet and is kept as a wait.
+    `inbound_email_redirect_link_total` counts the links followed, an order confirmation's apart;
+    `shop_link_total` each shop link read, by platform, by where it came from and by what it gave; `inbound_email_next_link_total`
     the emails whose links were followed on after one named a parcel, and whether that added another.
     `src/server/parcelsFromText.ts` is that step.
   - A code a tracking or parcel label stands before that the reading leaves unread, being short or

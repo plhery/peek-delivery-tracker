@@ -34,5 +34,11 @@ describe('access values', () => {
     expect(shopPageAddress(link)).toBe(true);
     expect(shopPageAddress('https://delivery-status.com.example.test/?orderNo=1')).toBe(false);
     expect(scrubAddress('https://delivery-status.com.example.test/?orderNo=1')).toBe('https://delivery-status.com.example.test/?orderNo=1');
+    // A Shopify shop's order page, on its own domain and in its customer account.
+    const order = 'https://www.example-shop.it/12345678901/orders/0123456789abcdef0123456789abcdef/authenticate?key=shcct_synthetic';
+    expect(scrubAddress(order)).toBe('https://www.example-shop.it/[Filtered]');
+    expect(shopPageAddress(order)).toBe(true);
+    expect(scrubAddress('https://shopify.com/12345678901/account/oauth/token?resource_id=0123456789abcdef0123456789abcdef')).toBe('https://shopify.com/[Filtered]');
+    expect(shopPageAddress('https://www.example-shop.it/collections/sale')).toBe(false);
   });
 });

@@ -156,14 +156,13 @@ describe('an email\'s mailing-tool redirects', () => {
   const redirect = (p: string) => ({ platform: 'redirect' as const, url: `https://link.shop.example/u/nrd.php?p=${p}` });
   const user = '5b000000-0000-4000-a000-000000000001';
 
-  it('holds an order confirmation\'s back, unfollowed, and says how many', async () => {
-    const fetcher = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('not asked'));
-    const reading = await parcelNumbersInText(user, 'Order #1001 confirmed', [], { redirectLinks: [redirect('a'), redirect('b')], holdRedirects: 'order_confirmation' });
-    expect(fetcher).not.toHaveBeenCalled();
+  it('follows an order confirmation\'s too, and says how many', async () => {
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 404 }));
+    const reading = await parcelNumbersInText(user, 'Order #1001 confirmed', [], { redirectLinks: [redirect('a'), redirect('b')], orderConfirmation: true });
     expect(reading.numbers).toEqual([]);
-    expect(reading.redirects).toEqual({ outcome: 'skipped_order_confirmation', links: 2 });
-    // A text that names a parcel with a sure carrier follows none, so holds none back either.
-    const named = await parcelNumbersInText(user, `Shipped with UPS: ${UPS}`, [], { redirectLinks: [redirect('a')], holdRedirects: 'order_confirmation' });
+    expect(reading.redirects).toEqual({ outcome: 'followed_order_confirmation', links: 2 });
+    // A text that names a parcel with a sure carrier follows none.
+    const named = await parcelNumbersInText(user, `Shipped with UPS: ${UPS}`, [], { redirectLinks: [redirect('a')], orderConfirmation: true });
     expect(named.redirects).toBeUndefined();
     fetcher.mockRestore();
   });

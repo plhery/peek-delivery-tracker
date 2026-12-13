@@ -53,7 +53,7 @@ final class ShopWaitTests: XCTestCase {
             Self.json(Self.first),
             Self.json(Self.second, shop: nil, label: "", expiredAt: "2026-12-09T12:00:00.000Z"),
             // A newer server's platform: the list keeps the others.
-            Self.json(UUID(), platform: "narvar"),
+            Self.json(UUID(), platform: "example-platform"),
         ]))
         XCTAssertEqual(waits, [Self.wait(Self.first), Self.wait(Self.second, shop: nil, label: "", expiredAt: "2026-12-09T12:00:00.000Z")])
         XCTAssertFalse(waits[0].expired)

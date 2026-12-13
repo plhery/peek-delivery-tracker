@@ -326,18 +326,18 @@ export interface AddingOptions {
    */
   onWaiting?: (waits: ApiShopWait[]) => void;
   /**
-   * An email's mailing-tool redirects worded like tracking (InboundMail.redirectLinks), followed to the carrier's or
-   * the shop platform's link when the text names no parcel with a sure carrier.
+   * An email's mailing-tool redirects worded like tracking or like viewing the order (InboundMail.redirectLinks),
+   * followed to the carrier's or the shop platform's link when the text names no parcel with a sure carrier.
    */
   redirectLinks?: readonly ShopTrackingLink[];
   /**
-   * Why `redirectLinks` are held back, unfollowed: an order confirmation's lead to the order, before it ships
-   * (inboundEmail/orderConfirmation.ts).
+   * True for an email that confirms an order (inboundEmail/orderConfirmation.ts): its redirects lead to the order's
+   * page, as a Shopify shop's "View your order", which names the parcels once the shop ships, and a wait asks it then.
    */
-  holdRedirects?: 'order_confirmation';
+  orderConfirmation?: boolean;
   /**
-   * Called with how many of `redirectLinks` were followed, one click each at the shop's mailing tool, or held back
-   * (`holdRedirects`), when the text named no parcel with a sure carrier and some were there to follow.
+   * Called with how many of `redirectLinks` were followed, one click each at the shop's mailing tool, when the text
+   * named no parcel with a sure carrier and some were there to follow.
    */
   onRedirects?: (outcome: RedirectOutcome, links: number) => void;
   /**
@@ -612,20 +612,20 @@ export async function addNumbersToAccount(
   return additions;
 }
 
-/** What became of an email's mailing-tool redirects: followed, or held back unfollowed and why. */
-export type RedirectOutcome = 'followed' | 'skipped_order_confirmation';
+/** What became of an email's mailing-tool redirects: followed, in an order confirmation or another email. */
+export type RedirectOutcome = 'followed' | 'followed_order_confirmation';
 
 /**
  * The numbers `addParcelsFromText` adds from a text, in its order, and the shop links that named none yet. Following a
  * redirect counts as the reader's click: one is followed only for a parcel the text leaves unnamed, or its carrier
- * unsure, only among `redirectLinks`, and none when `holdRedirects` says why not. `redirects` says how many were
- * followed or held back.
+ * unsure, only among `redirectLinks`. `redirects` says how many were followed. `addedBy` counts the text's shop links
+ * by what brought it; a dry run, without it, counts none.
  */
 export async function parcelNumbersInText(
   userId: string,
   text: string,
   carriers: readonly CarrierId[] = [],
-  { trust, redirectLinks = [], holdRedirects }: Pick<AddingOptions, 'trust' | 'redirectLinks' | 'holdRedirects'> = {},
+  { trust, redirectLinks = [], orderConfirmation, addedBy }: Pick<AddingOptions, 'trust' | 'redirectLinks' | 'orderConfirmation' | 'addedBy'> = {},
 ): Promise<{
   numbers: NumberInText[];
   unresolved: ShopLinkReading['unresolved'];
@@ -637,10 +637,8 @@ export async function parcelNumbersInText(
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
   const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
-  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, holdRedirects ? [] : redirects);
-  const followed = holdRedirects
-    ? { outcome: `skipped_${holdRedirects}` as const, links: redirects.length }
-    : { outcome: 'followed' as const, links: links.clicks ?? 0 };
+  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects, addedBy?.by);
+  const followed = { outcome: orderConfirmation ? 'followed_order_confirmation' as const : 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
   // A carrier's own email's values joined by " / ", or one in brackets after the other, name one parcel.

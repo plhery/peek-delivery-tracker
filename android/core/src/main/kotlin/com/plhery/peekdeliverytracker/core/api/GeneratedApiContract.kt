@@ -12542,6 +12542,12 @@ data class ShopWait(
 @Serializable
 enum class ShopPlatform(val rawValue: String) {
     @SerialName("parcellab") Parcellab("parcellab"),
+    @SerialName("shopify") Shopify("shopify"),
+    @SerialName("narvar") Narvar("narvar"),
+    @SerialName("aftership") Aftership("aftership"),
+    @SerialName("sendcloud") Sendcloud("sendcloud"),
+    @SerialName("parcelpanel") Parcelpanel("parcelpanel"),
+    @SerialName("manhattan") Manhattan("manhattan"),
     ;
 
     companion object {

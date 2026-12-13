@@ -36,6 +36,8 @@ final class ShopLinkTests: XCTestCase {
     // MARK: - Which links are a shop's tracking page
 
     func testTellsAShopsTrackingPageFromLookalikes() {
+        // A made-up Shopify order token: 32 hex digits.
+        let token = String(repeating: "f0", count: 16)
         for link in [
             Self.link,
             "http://delivery-status.com/pl/?orderNo=1",
@@ -43,6 +45,14 @@ final class ShopLinkTests: XCTestCase {
             "https://www.zalando.delivery-status.com/?xid=1",
             "https://prtl.parcellab.com/trackings/details?trackingNo=1&courier=dhl-germany",
             "https://prtl.parcellab.com/TRACKINGS/details?trackingNo=1",
+            // A Shopify order's page: on the shop's own domain, as an order email's "View your order" links it...
+            "https://shop.example.test/12345678/orders/\(token)/authenticate?key=synthetic",
+            "https://shop.example.test/12345678/orders/\(token)",
+            "https://SHOP.example.test/12345/orders/\(token.uppercased())/?key=synthetic#top",
+            // ...and in the customer account on shopify.com.
+            "https://shopify.com/12345678/account/orders/\(token)",
+            "https://www.shopify.com/123456789012345/account/orders/\(token)/?locale=en",
+            "https://shopify.com/12345678/account/orders/\(token)/authenticate",
         ] {
             XCTAssertEqual(ShopLink.link(link), link, link)
         }
@@ -60,6 +70,19 @@ final class ShopLinkTests: XCTestCase {
             "https://example.test\\@hm.delivery-status.com/pl/",
             "ftp://hm.delivery-status.com/pl/",
             "hm.delivery-status.com/pl/?orderNo=1",
+            "http://shop.example.test/12345678/orders/\(token)/authenticate?key=synthetic",
+            "http://shopify.com/12345678/account/orders/\(token)",
+            "https://shop.example.test/12345678/orders/\(token.dropLast())/authenticate?key=synthetic",
+            "https://shop.example.test/12345678/orders/\(token)0",
+            "https://shop.example.test/12345678/orders/\(String(repeating: "g0", count: 16))",
+            "https://shop.example.test/orders/\(token)/authenticate?key=synthetic",
+            "https://shop.example.test/1234/orders/\(token)",
+            "https://shop.example.test/1234567890123456/orders/\(token)",
+            "https://shop.example.test/shop1234/orders/\(token)",
+            "https://shop.example.test/12345678/orders/\(token)/status",
+            "https://shopify.com/12345678/orders/\(token)",
+            "https://shop.example.test/12345678/account/orders/\(token)",
+            "https://example.test/?next=https://shop.example.test/12345678/orders/\(token)",
             "",
         ] {
             XCTAssertNil(ShopLink.link(lookalike), lookalike)
@@ -73,6 +96,10 @@ final class ShopLinkTests: XCTestCase {
         <a href="https://cos.delivery-status.com/de/?orderNo=2">Track</a> https://example.test/?orderNo=3
         """
         XCTAssertEqual(ShopLink.links(in: email), [Self.link, "https://cos.delivery-status.com/de/?orderNo=2"])
+        // A Shopify order email's "View your order" reads the same way.
+        let order = "https://shop.example.test/12345678/orders/\(token)/authenticate?key=synthetic&utm_source=email"
+        let viewOrder = #"<a href="\#(order.replacingOccurrences(of: "&", with: "&amp;"))">View your order</a>"#
+        XCTAssertEqual(ShopLink.links(in: viewOrder), [order])
         // Only the links go, and at most the three Peek reads.
         XCTAssertEqual(ShopLink.request(in: email), "\(Self.link)\nhttps://cos.delivery-status.com/de/?orderNo=2")
         let many = (1...5).map { "https://hm.delivery-status.com/pl/?orderNo=\($0)" }
@@ -132,8 +159,8 @@ final class ShopLinkTests: XCTestCase {
         XCTAssertNil(ShopLinkNoticeText(.none, signedIn: true, localizer: english))
 
         // A newer server's platform or reason still reads; an answer that isn't one throws.
-        let newer = try ShopLinkAnswer.decode(Data(#"{"links":1,"parcels":[],"unresolved":[{"platform":"narvar","platform_name":"Narvar","shop_name":null,"reason":"paused","waitable":true}]}"#.utf8))
-        XCTAssertEqual(newer.unresolved, [.init(platformName: "Narvar", shopName: nil, waitable: true)])
+        let newer = try ShopLinkAnswer.decode(Data(#"{"links":1,"parcels":[],"unresolved":[{"platform":"example-platform","platform_name":"Example Platform","shop_name":null,"reason":"paused","waitable":true}]}"#.utf8))
+        XCTAssertEqual(newer.unresolved, [.init(platformName: "Example Platform", shopName: nil, waitable: true)])
         XCTAssertThrowsError(try ShopLinkAnswer.decode(Data(#"{"error":"Too many requests"}"#.utf8))) {
             guard case .invalidResponse? = $0 as? DeliveryAPIError else { return XCTFail("\($0)") }
         }

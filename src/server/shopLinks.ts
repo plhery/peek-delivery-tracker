@@ -5,6 +5,7 @@ import {
   type ShopLinkResolution, type ShopTrackingLink,
 } from 'universal-parcel-scraper';
 import type { NumberInText } from '../peek/lookup/reading';
+import { recordShopLink } from './metrics';
 import { captureOperationalError } from './observability';
 import { publicFetch } from './publicFetch';
 
@@ -14,14 +15,17 @@ export const MOST_SHOP_LINKS = 3;
 const RESOLVE_MS = 8_000;
 
 /**
- * A shop link that named no parcel, and why. `link` opens a page with the reader's name and address: it stays in
- * memory, for a wait to keep in its owner's row (shopWaits.ts), and is never logged, reported or answered.
+ * A shop link that named no parcel, and why. `link` opens a page with the reader's name and address: the platform's
+ * page itself, for a mailing tool's redirect that led to one. It stays in memory, for a wait to keep in its owner's row
+ * (shopWaits.ts), and is never logged, reported or answered; so does `session`, the cookies a Shopify order page gave,
+ * so that the wait asks as the same browser.
  */
 export interface UnresolvedShopLink {
   platform: string | null;
   shop: string | null;
   reason: ShopLinkFailure;
   link: ShopTrackingLink;
+  session?: string;
 }
 
 export interface ShopLinkReading {
@@ -36,7 +40,7 @@ export interface ShopLinkReading {
   clicks?: number;
 }
 
-export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal; timeoutMs: number }) => Promise<ShopLinkResolution>;
+export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal; timeoutMs: number; session?: string }) => Promise<ShopLinkResolution>;
 
 /**
  * What a link names, its requests kept to the public internet (`publicFetch`): a link a reader pastes or an email
@@ -45,18 +49,21 @@ export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal;
 export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingLink(link, { ...options, fetcher: publicFetch });
 
 /**
- * The parcels a text's shop tracking-page links name (parcelLab's `delivery-status.com`, as H&M's "Follow package"),
- * each with the carrier the shop's platform names, read with a few anonymous requests to that platform. `redirects`,
- * an email's mailing-tool redirects worded like tracking, come after them, one at a time and `MOST_SHOP_LINKS` links in
+ * The parcels a text's shop tracking-page links name (parcelLab's `delivery-status.com`, as H&M's "Follow package", or
+ * a Shopify shop's order page), each with the carrier the shop's platform names, read with a few requests to that
+ * platform. `redirects`, an email's mailing-tool redirects worded like tracking or like viewing the order ("View your
+ * order"), come after them, one at a time and `MOST_SHOP_LINKS` links in
  * all: one that names a parcel does not stop the next, as an email's second parcel has its own link, though following
  * each counts as the reader's click. Each is followed to the carrier's or the platform's link, never loading a page
  * that is neither. All take `RESOLVE_MS` together. Nothing of the page but the number and the carrier is kept: no
- * name, no address.
+ * name, no address. `via`, what brought the text, counts each link read (shop_link_total); a reading that adds
+ * nothing, as a dry run, gives none.
  */
 export async function shopLinkNumbers(
   text: string,
   resolve: Resolver = resolvePublicly,
   redirects: readonly ShopTrackingLink[] = [],
+  via?: string,
 ): Promise<ShopLinkReading> {
   const deadline = Date.now() + RESOLVE_MS;
   const direct = shopTrackingLinks(text).slice(0, MOST_SHOP_LINKS);
@@ -64,8 +71,14 @@ export async function shopLinkNumbers(
   const numbers: ShopLinkParcel[] = [];
   const unresolved: UnresolvedShopLink[] = [];
   const read = (link: ShopTrackingLink, resolution: ShopLinkResolution) => {
+    if (via) recordShopLink(resolution.platform ?? link.platform, via, resolution.status === 'resolved' ? 'resolved' : resolution.reason);
     if (resolution.status === 'resolved') numbers.push(...resolution.parcels);
-    else unresolved.push({ platform: resolution.platform ?? null, shop: resolution.shop ?? null, reason: resolution.reason, link });
+    else {
+      unresolved.push({
+        platform: resolution.platform ?? null, shop: resolution.shop ?? null, reason: resolution.reason, link: resolution.link ?? link,
+        ...resolution.session ? { session: resolution.session } : {},
+      });
+    }
     return resolution.status === 'resolved';
   };
   const resolutions = await Promise.all(direct.map((link) => resolveSafely(link, resolve)));
@@ -99,10 +112,15 @@ export function nextLinkOutcome(nextLinks: readonly string[], additions: readonl
     ? 'added' : 'none';
 }
 
-/** What one link names, a failure of the resolver itself read as the platform being unavailable. */
-export async function resolveSafely(link: ShopTrackingLink, resolve: Resolver = resolvePublicly, timeoutMs = RESOLVE_MS): Promise<ShopLinkResolution> {
+/**
+ * What one link names, a failure of the resolver itself read as the platform being unavailable. `session` is what an
+ * earlier resolution of the link gave (ShopLinkResolution.session).
+ */
+export async function resolveSafely(
+  link: ShopTrackingLink, resolve: Resolver = resolvePublicly, timeoutMs = RESOLVE_MS, session?: string,
+): Promise<ShopLinkResolution> {
   try {
-    return await resolve(link, { timeoutMs });
+    return await resolve(link, { timeoutMs, ...session ? { session } : {} });
   } catch (error) {
     captureOperationalError(error, { component: 'shop_links', operation: `resolve_${link.platform}` });
     return { platform: link.platform, ...(link.shop ? { shop: link.shop } : {}), status: 'unresolved', reason: 'unavailable' };

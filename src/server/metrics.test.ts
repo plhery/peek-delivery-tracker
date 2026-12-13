@@ -467,13 +467,22 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('inbound_email_next_link_total{outcome="none"} 1');
   });
 
-  it('counts mailing-tool links followed, and those an order confirmation held back', async () => {
+  it('counts mailing-tool links followed, in order confirmations and other emails', async () => {
     metrics.recordInboundEmailRedirectLinks('followed', 2);
-    metrics.recordInboundEmailRedirectLinks('skipped_order_confirmation', 1);
+    metrics.recordInboundEmailRedirectLinks('followed_order_confirmation', 1);
     metrics.recordInboundEmailRedirectLinks('followed', 1);
     const text = await scraped();
     expect(text).toContain('inbound_email_redirect_link_total{outcome="followed"} 3');
-    expect(text).toContain('inbound_email_redirect_link_total{outcome="skipped_order_confirmation"} 1');
+    expect(text).toContain('inbound_email_redirect_link_total{outcome="followed_order_confirmation"} 1');
+  });
+
+  it('counts shop links read by platform, what brought them and outcome', async () => {
+    metrics.recordShopLink('shopify', 'email', 'no_tracking_yet');
+    metrics.recordShopLink('shopify', 'wait', 'resolved');
+    metrics.recordShopLink('shopify', 'wait', 'resolved');
+    const text = await scraped();
+    expect(text).toContain('shop_link_total{platform="shopify",via="email",outcome="no_tracking_yet"} 1');
+    expect(text).toContain('shop_link_total{platform="shopify",via="wait",outcome="resolved"} 2');
   });
 
   it('counts emails\' doubtful codes by the ladder\'s row, outcome and reason', async () => {

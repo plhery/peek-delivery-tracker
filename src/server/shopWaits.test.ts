@@ -15,6 +15,7 @@ import { checkShopWaits, keepShopWaits, resetShopWaitPauses, shopWaitResponse, w
 // Made-up order keys.
 const LINK = 'https://hm.delivery-status.com/pl/?orderNo=9900000000001&s=0000aaaa1111bbbb2222cccc3333dddd';
 const OTHER = 'https://shop.delivery-status.com/?orderNo=2&s=x';
+const SHOPIFY = `https://www.example-shop.it/12345678901/orders/${'f0'.repeat(16)}/authenticate?key=shcct_synthetic`;
 const USER = '1a000000-0000-4000-8000-000000000001';
 const NOW = Date.parse('2026-11-26T01:00:00Z');
 
@@ -63,6 +64,18 @@ describe('a wait for a shop to ship', () => {
     // A mailing tool's redirect never waits: each check would count another click.
     const redirect = { platform: 'redirect' as const, url: 'https://link.shop.example/u/nrd.php?p=abc' };
     expect(waitableLinks([{ platform: 'parcellab', shop: 'hm', reason: 'no_tracking_yet', link: redirect }])).toEqual([]);
+    // A Shopify order page, as a redirect led to it, waits with the cookies its visit was given.
+    const order = { platform: 'shopify' as const, url: SHOPIFY, shop: 'example-shop' };
+    expect(waitableLinks([{ platform: 'shopify', shop: 'example-shop', reason: 'no_tracking_yet', link: order, session: 'cookies' }]))
+      .toEqual([{ ...order, session: 'cookies' }]);
+  });
+
+  it('keeps a Shopify wait\'s cookies with its link, and names its platform', async () => {
+    const { client, calls } = service((call) => call.method === 'GET' ? [] : [{ ...row('w4', { platform: 'shopify', shop: 'example-shop', label: '' }) }]);
+    const [wait] = await keepShopWaits(client, USER, [{ platform: 'shopify', url: SHOPIFY, shop: 'example-shop', session: 'cookies' }], '', { now: NOW });
+    expect(calls.find(({ method }) => method === 'POST')?.body).toMatchObject({ platform: 'shopify', link: SHOPIFY, session: 'cookies' });
+    expect(wait).toMatchObject({ platform: 'shopify', platform_name: 'Shopify', shop_name: 'Example Shop' });
+    expect(JSON.stringify(wait)).not.toContain('cookies');
   });
 
   it('keeps one wait per link, for 14 days, asked again within the half hour when the reader asked', async () => {
@@ -157,6 +170,18 @@ describe('the scheduled check of waits', () => {
   it('stops waiting for a link no platform reads any more', async () => {
     const gone = run({ status: 'unresolved', reason: 'unsupported' });
     await gone.result;
-    expect(gone.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toEqual({ checks: 3, link: null, expired_at: '2026-11-26T01:00:00.000Z', last_reason: null });
+    expect(gone.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toEqual({ checks: 3, link: null, session: null, expired_at: '2026-11-26T01:00:00.000Z', last_reason: null });
+  });
+
+  it('asks a Shopify order page as the browser of its first visit, and keeps the cookies it sets meanwhile', async () => {
+    const shopify = due({ platform: 'shopify', shop: 'example-shop', link: SHOPIFY, session: 'first' });
+    const waiting = run({ platform: 'shopify', shop: 'example-shop', status: 'unresolved', reason: 'no_tracking_yet', session: 'second' }, [shopify]);
+    await waiting.result;
+    expect(waiting.resolve).toHaveBeenCalledWith({ platform: 'shopify', url: SHOPIFY, shop: 'example-shop' }, expect.objectContaining({ session: 'first' }));
+    expect(waiting.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toMatchObject({ session: 'second', last_reason: 'no_tracking_yet' });
+    // The same cookies again change nothing; past its three weeks, the order is not found and the wait asks on.
+    const same = run({ platform: 'shopify', status: 'unresolved', reason: 'not_found', session: 'first' }, [shopify]);
+    await same.result;
+    expect(same.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).not.toHaveProperty('session');
   });
 });

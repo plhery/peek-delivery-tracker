@@ -4350,8 +4350,8 @@
     {
       "type": "timeseries",
       "id": 70,
-      "title": "Mailing-tool links followed or skipped, per day",
-      "description": "Shipping emails' mailing-tool links (click redirects worded like tracking), when the email names no parcel with a sure carrier (inbound_email_redirect_link_total): followed, one click each recorded at the shop's mailing tool; skipped_order_confirmation, held back unfollowed because the email confirms an order before it ships, a click saved. From Prometheus; the counters restart with each deploy.",
+      "title": "Mailing-tool links followed, per day",
+      "description": "Shipping emails' mailing-tool links (click redirects worded like tracking or like viewing the order), when the email names no parcel with a sure carrier (inbound_email_redirect_link_total), one click each recorded at the shop's mailing tool: followed, or followed_order_confirmation in an email that confirms an order, whose links lead to the order's page (a Shopify shop's \"View your order\"). From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -4415,14 +4415,14 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "skipped_order_confirmation"
+              "options": "followed_order_confirmation"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#898781"
+                  "fixedColor": "#ff7f0e"
                 }
               }
             ]
@@ -4906,6 +4906,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "timeseries",
+      "id": 112,
+      "title": "Shop links read, per day, by platform and outcome",
+      "description": "Shop tracking-page links read (shop_link_total), by the platform that runs the page (parcellab, shopify, …; redirect for a mailing tool's click that led to none) and how it ended: resolved (it named its parcels), or why it named none, such as no_tracking_yet before the shop ships. The second series splits the same reads by what brought the link: email, assistant or another way a text is added; web, apple or android for a link pasted in that app's Add; wait for a wait's check. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 191,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (platform, outcome) (increase(shop_link_total[1d]))",
+          "legendFormat": "{{platform}} {{outcome}}",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum by (via) (increase(shop_link_total[1d]))",
+          "legendFormat": "via {{via}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "always",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
     },
     {
       "type": "row",

@@ -29,6 +29,13 @@ using Peek involves.
 - What some carriers need besides the number, when you supply it: a delivery
   postcode, a private tracking link, a reference that itself contains the
   postcode, or the last four digits of the recipient's or sender's phone.
+- A link to a shop's tracking or order page that names no parcel yet, from an
+  email you forward or one you paste: in an account, the service keeps it, with
+  the name the parcel will take and the cookies the shop's site gives when the
+  page is first read, and reads the page again every few hours for 14 days, as
+  the same visitor. Only the parcel's number and carrier are taken from it. The
+  link and its cookies are deleted when the page names a parcel or the 14 days
+  end.
 - Web Push subscription endpoints, encryption keys, browser user agent, native
   iPhone APNs device token or Android Firebase Cloud Messaging registration
   token, or, in the Android app without Google's services, its random

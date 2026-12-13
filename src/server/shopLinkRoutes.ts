@@ -3,6 +3,7 @@ import 'server-only';
 import type { ApiShopLinkResponse, ApiShopWaitsResponse } from '../generated/apiContract';
 import { shopDisplayName, shopPlatformName } from '../lib/shopNames';
 import { HttpError, json, readJsonObject, requireService, requireUser, type ApiContext } from './api';
+import { appPlatform } from './nativeVerification';
 import { RateLimiter } from './rateLimit';
 import { MOST_SHOP_LINKS, shopLinkNumbers, type Resolver } from './shopLinks';
 import { keepShopWaits, textShopLinks } from './shopWaits';
@@ -28,19 +29,20 @@ export async function readShopLinks(context: ApiContext, key: string, resolve?: 
   const retryAfter = reads.retryAfter(key, READS);
   if (retryAfter) throw new HttpError(429, 'Too many requests. Try again shortly.', { 'Retry-After': String(retryAfter) });
   const links = textShopLinks(text).length;
-  const reading = links ? await shopLinkNumbers(text, resolve) : { numbers: [], unresolved: [] };
+  const reading = links ? await shopLinkNumbers(text, resolve, [], appPlatform(context.request) ?? 'web') : { numbers: [], unresolved: [] };
   const answer: ApiShopLinkResponse = {
     links: Math.min(links, MOST_SHOP_LINKS),
     parcels: reading.numbers.map(({ match }) => ({
       tracking_number: match.trackingNumber, carrier: match.carrier, confidence: match.confidence,
     })),
-    unresolved: reading.unresolved.map(({ link, reason }) => ({
-      platform: 'parcellab',
+    // A pasted text's links are platforms' pages: no redirect is followed for it.
+    unresolved: reading.unresolved.flatMap(({ link, reason }) => (link.platform === 'redirect' ? [] : [{
+      platform: link.platform,
       platform_name: shopPlatformName(link.platform),
       shop_name: shopDisplayName(link.shop),
       reason,
       waitable: reason !== 'unsupported',
-    })),
+    }])),
   };
   return json(answer);
 }

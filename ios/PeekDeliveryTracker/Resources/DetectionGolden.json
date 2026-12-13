@@ -17867,6 +17867,16 @@
     ]
   },
   {
+    "input": "10599491",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
     "input": "106-40-21653-2",
     "carrier": "unknown",
     "confidence": "low",
@@ -36045,6 +36055,26 @@
     ]
   },
   {
+    "input": "2211141307",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "22119921922917",
     "carrier": "unknown",
     "confidence": "low",
@@ -44316,6 +44346,27 @@
       "dpd-ie",
       "jadlog",
       "nationex"
+    ]
+  },
+  {
+    "input": "3001249180",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk",
+      "gls-hu"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -75830,6 +75881,29 @@
     ]
   },
   {
+    "input": "755000810672",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "7557201470",
     "carrier": "unknown",
     "confidence": "low",
@@ -101984,6 +102058,12 @@
     ]
   },
   {
+    "input": "ECSE00012345",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "ECTSO00000801568",
     "carrier": "ecms-express",
     "confidence": "high",
@@ -108609,6 +108689,19 @@
     "confidence": "high",
     "candidates": [
       "elta"
+    ]
+  },
+  {
+    "input": "HR16047626",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-it",
+      "tnt-it"
+    ],
+    "asked": [
+      "gls-it",
+      "tnt-it"
     ]
   },
   {
@@ -125205,6 +125298,12 @@
     ]
   },
   {
+    "input": "S2816254129DE",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "S2D59P0E2G",
     "carrier": "unknown",
     "confidence": "low",
@@ -127777,6 +127876,12 @@
     ]
   },
   {
+    "input": "SW9339008253IN",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "SW9D47892EB0",
     "carrier": "unknown",
     "confidence": "low",
@@ -127823,6 +127928,12 @@
     "candidates": [
       "shouwu"
     ]
+  },
+  {
+    "input": "SWORD00008275",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "SWQ1CS26536351",
@@ -130739,6 +130850,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "US777888999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it"
+    ]
   },
   {
     "input": "USDJ-075308286",
@@ -133855,6 +133977,12 @@
     "candidates": [
       "ysd-post"
     ]
+  },
+  {
+    "input": "YSF4062642271",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "YT20260000014144YT",

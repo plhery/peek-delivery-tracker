@@ -80,6 +80,7 @@ interface PrometheusRuntime {
   inboundEmailTotal: Counter<'ending' | 'reason'>;
   inboundEmailNextLinkTotal: Counter<'outcome'>;
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
+  shopLinkTotal: Counter<'platform' | 'via' | 'outcome'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   inboundEmailDeletedNumberTotal: Counter<'ending'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
@@ -318,8 +319,14 @@ function createRuntime(): PrometheusRuntime {
     }),
     inboundEmailRedirectLinkTotal: new Counter({
       name: 'inbound_email_redirect_link_total',
-      help: 'Shipping emails\' mailing-tool links worded like tracking, when the email names no parcel with a sure carrier, by outcome: followed (one click each at the shop\'s mailing tool) or skipped_order_confirmation (held back unfollowed: the email confirms an order, before it ships).',
+      help: 'Shipping emails\' mailing-tool links worded like tracking or like viewing the order, when the email names no parcel with a sure carrier, followed one click each at the shop\'s mailing tool, by outcome: followed, or followed_order_confirmation in an email that confirms an order, whose links lead to the order\'s page.',
       labelNames: ['outcome'] as const,
+      registers: [registry],
+    }),
+    shopLinkTotal: new Counter({
+      name: 'shop_link_total',
+      help: 'Shop tracking-page links read (shopLinks.ts), by the platform that runs the page (parcellab, shopify, narvar, aftership, sendcloud, parcelpanel, manhattan; redirect for a mailing tool\'s click that led to none), what brought it (via: email, assistant, hand, link, scan, lookup or shop for a text added so; web, apple or android for a link pasted in that app\'s Add; wait for a wait\'s check) and outcome: resolved, or why it named no parcel (not_found, no_tracking_yet, refused, rate_limited, unavailable, unsupported).',
+      labelNames: ['platform', 'via', 'outcome'] as const,
       registers: [registry],
     }),
     inboundEmailShortCodeTotal: new Counter({
@@ -859,11 +866,20 @@ export function recordInboundEmailNextLink(outcome: 'added' | 'none'): void {
 }
 
 /**
- * An email's mailing-tool links worded like tracking, when it names no parcel with a sure carrier (parcelsFromText.ts):
- * `followed`, one click each at the shop's mailing tool, or held back unfollowed, as an order confirmation's are.
+ * An email's mailing-tool links worded like tracking or like viewing the order, when it names no parcel with a sure
+ * carrier (parcelsFromText.ts), followed one click each at the shop's mailing tool: `followed_order_confirmation` in
+ * an email that confirms an order.
  */
-export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'skipped_order_confirmation', links: number): void {
+export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'followed_order_confirmation', links: number): void {
   count(runtime.inboundEmailRedirectLinkTotal, 'inbound_email_redirect_link_total', { outcome }, links);
+}
+
+/**
+ * A shop tracking-page link read (shopLinks.ts), by the platform that runs the page, what brought it (`via`) and how
+ * it ended: `resolved`, or why it named no parcel.
+ */
+export function recordShopLink(platform: string, via: string, outcome: string): void {
+  count(runtime.shopLinkTotal, 'shop_link_total', { platform, via, outcome });
 }
 
 /** An email's doubtful code, by the doubt ladder (inboundEmail/shortCodes.ts): one count for each email that holds one. */

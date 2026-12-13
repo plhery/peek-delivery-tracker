@@ -72,7 +72,7 @@ class ShopWaitsTests {
 
     @Test
     fun aWaitThisVersionCantReadDropsOutOfTheList() = runTest {
-        val body = """{"shop_waits":[${json(platform = "narvar", id = "5b1e0c3a-7b2d-4c8e-9a61-0d4b8e2f7c15")},{"id":"not-an-id"},${json()}]}"""
+        val body = """{"shop_waits":[${json(platform = "example-platform", id = "5b1e0c3a-7b2d-4c8e-9a61-0d4b8e2f7c15")},{"id":"not-an-id"},${json()}]}"""
         assertEquals(listOf(wait()), client(serving(jsonResponse(200, body))).shopWaits())
         assertEquals(emptyList<ShopWait>(), client(serving(jsonResponse(200, """{"shop_waits":[]}"""))).shopWaits())
 

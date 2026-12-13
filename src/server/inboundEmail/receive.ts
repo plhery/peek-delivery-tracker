@@ -200,7 +200,7 @@ export interface MailReading {
   linksOnly: boolean;
   /**
    * It confirms an order, by its subject ("Order #1001 confirmed"): it comes before the parcel ships, so its mailing
-   * tool's redirects lead to the order, and none is followed.
+   * tool's redirects lead to the order's page, which names the parcel once the shop ships, as a Shopify shop's does.
    */
   orderConfirmation: boolean;
   /** The name its parcels take: the shop's, tidied, or the one a carrier's email names; none for the reader's own (`byReader`). */
@@ -311,15 +311,15 @@ export async function addFromMail(
   const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
   let waiting = false;
   let nextLinks: readonly string[] | undefined;
-  // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel,
-  // and an order confirmation's to the order, before it ships.
+  // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
+  // An order confirmation's leads to the order's page, which a wait asks again until the shop ships.
   const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
     addedBy: { by: 'email' }, skipDeleted: true,
     emailPostcode: emailPostcode(mail, reading),
     ...(linksOnly ? {} : {
       redirectLinks: mail.redirectLinks,
-      ...orderConfirmation ? { holdRedirects: 'order_confirmation' as const } : {},
+      ...orderConfirmation ? { orderConfirmation: true } : {},
       onRedirects: recordInboundEmailRedirectLinks,
       onNextLinks: (numbers) => { nextLinks = numbers; },
     }),

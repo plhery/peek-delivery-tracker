@@ -1,8 +1,11 @@
 import Foundation
 
-/// A shop's tracking-page link, as the scraper's `shopTrackingLinks` tells one (parcelLab's `<shop>.delivery-status.com`,
-/// as H&M's "Follow package" opens, and the older `prtl.parcellab.com/trackings/…`). The link opens a page with the
-/// reader's name and address: Add sends it to Peek only, to read or wait for it, and keeps it nowhere.
+/// A shop's tracking-page link, as the scraper's `shopTrackingLinks` tells one: parcelLab's
+/// `<shop>.delivery-status.com`, as H&M's "Follow package" opens, and the older `prtl.parcellab.com/trackings/…`;
+/// a Shopify order's page, on the shop's own domain as an order email's "View your order" opens it
+/// (`<shop>/<shop id>/orders/<order token>/authenticate?key=…`), or in the customer account on `shopify.com`. The link
+/// opens a page with the reader's name and address: Add sends it to Peek only, to read or wait for it, and keeps it
+/// nowhere.
 enum ShopLink {
     /// The most links one text is looked through for, as the scraper's: an email prints a few dozen.
     static let mostLinks = 200
@@ -11,6 +14,13 @@ enum ShopLink {
 
     private static let candidate = try! NSRegularExpression(pattern: #"https?://[^\s<>"']+"#, options: [.caseInsensitive])
     private static let trailing = try! NSRegularExpression(pattern: #"[>'")\],;.!?]+$"#)
+    /// A Shopify order's page on the shop's own domain: `/<shop id>/orders/<order token>[/authenticate]`.
+    private static let shopifyShopOrder = try! NSRegularExpression(
+        pattern: #"^/([0-9]{5,15})/orders/([0-9a-f]{32})(?:/authenticate)?/?$"#, options: [.caseInsensitive])
+    /// A Shopify order's page in the customer account on `shopify.com`:
+    /// `/<shop id>/account/orders/<order token>[/authenticate]`.
+    private static let shopifyAccountOrder = try! NSRegularExpression(
+        pattern: #"^/([0-9]{5,15})/account/orders/([0-9a-f]{32})(?:/authenticate)?/?$"#, options: [.caseInsensitive])
 
     /// The link `raw` is, without the punctuation a sentence puts after it, when it is a shop's tracking page.
     static func link(_ raw: String) -> String? {
@@ -20,9 +30,16 @@ enum ShopLink {
         guard !value.contains("\\"), let url = URL(string: value),
               let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
               let host = url.host(percentEncoded: false)?.lowercased() else { return nil }
+        let path = url.path(percentEncoded: true)
         let shopPage = host == "delivery-status.com" || host.hasSuffix(".delivery-status.com")
-        let portal = host == "prtl.parcellab.com" && url.path(percentEncoded: true).lowercased().hasPrefix("/trackings/")
-        return shopPage || portal ? value : nil
+        let portal = host == "prtl.parcellab.com" && path.lowercased().hasPrefix("/trackings/")
+        return shopPage || portal || (scheme == "https" && shopifyOrder(host: host, path: path)) ? value : nil
+    }
+
+    /// Whether `path` is a Shopify order's page: the customer account's on `shopify.com`, else the shop's own.
+    private static func shopifyOrder(host: String, path: String) -> Bool {
+        let page = host == "shopify.com" || host == "www.shopify.com" ? shopifyAccountOrder : shopifyShopOrder
+        return page.firstMatch(in: path, range: NSRange(path.startIndex..., in: path)) != nil
     }
 
     /// The shop tracking-page links a text holds, each once, in the order written, with HTML's `&amp;` read as `&`.

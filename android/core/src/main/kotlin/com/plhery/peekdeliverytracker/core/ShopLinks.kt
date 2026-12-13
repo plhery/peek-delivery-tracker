@@ -13,19 +13,22 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonTransformingSerializer
 
 // The web's `useShopLinkReading` and `ShopLinkNotice`, and the scraper's `shopTrackingLinks`: a shop's tracking-page
-// link (parcelLab's, as H&M's "Follow package") pasted, typed or shared into Add where the text holds no number of its
-// own. Peek asks the shop's platform what it names: a parcel fills the number in, with its carrier; none yet, and Add
-// says so and, signed in, offers to wait for the shop ([ShopWaitsStore.keep]). The link opens a page with the reader's
-// name and address: it goes in the bodies of those requests alone, never to a log, analytics or anything kept.
+// link (parcelLab's, as H&M's "Follow package", or a Shopify shop's order page, as its emails' "View your order")
+// pasted, typed or shared into Add where the text holds no number of its own. Peek asks the shop's platform what it
+// names: a parcel fills the number in, with its carrier; none yet, and Add says so and, signed in, offers to wait for
+// the shop ([ShopWaitsStore.keep]). The link opens a page with the reader's name and address: it goes in the bodies of
+// those requests alone, never to a log, analytics or anything kept.
 
 internal const val SHOP_LINKS = "/api/shop-links"
 
 /**
- * The scraper's `shopTrackingLinks`, the app's own: the links in a text to a shop's tracking page that Peek reads, a
- * shop's own page on parcelLab (`delivery-status.com` and its subdomains) or parcelLab's portal (`prtl.parcellab.com`
- * under `/trackings/`), over http or https. A link's host and path are read as a browser's URL parser reads them, so a
- * lookalike (`delivery-status.com.example.test`, a host after a backslash or an `@`) is no link; a host that isn't ASCII
- * once percent-decoded is none either, where the scraper would map it first.
+ * The scraper's `shopTrackingLinks`, the app's own: the links in a text to a shop's tracking page that Peek reads. On
+ * parcelLab, a shop's own page (`delivery-status.com` and its subdomains) or parcelLab's portal (`prtl.parcellab.com`
+ * under `/trackings/`), over http or https. On Shopify, an order's page over https: on the shop's own domain as its
+ * emails link it (`/<shop id>/orders/<order token>`) or in the customer account on `shopify.com`
+ * (`/<shop id>/account/orders/<order token>`), `/authenticate` after either or not. A link's host and path are read as
+ * a browser's URL parser reads them, so a lookalike (`delivery-status.com.example.test`, a host after a backslash or an
+ * `@`) is no link; a host that isn't ASCII once percent-decoded is none either, where the scraper would map it first.
  */
 object ShopTrackingLinks {
     /** The most links one text is read for, as the scraper's `MOST_LINKS`. */
@@ -67,21 +70,48 @@ object ShopTrackingLinks {
     /** `raw` without its closing punctuation, where it is a shop's tracking-page link (the scraper's `shopTrackingLink`). */
     internal fun link(raw: String): String? {
         val text = raw.dropLastWhile { it in TRAILING }
-        val (host, path) = hostAndPath(text) ?: return null
+        val address = address(text) ?: return null
+        return if (parcelLab(address) || shopify(address)) text else null
+    }
+
+    /** parcelLab's pages (the scraper's `parcelLabLink`): a shop's own on `delivery-status.com`, or the portal's. */
+    private fun parcelLab(address: Address): Boolean {
+        val (_, host, path) = address
         val shopPage = host == "delivery-status.com" || host.endsWith(".delivery-status.com")
         val portal = host == "prtl.parcellab.com" && path.length >= PORTAL.length && path.substring(0, PORTAL.length).asciiLowercase() == PORTAL
-        return if (shopPage || portal) text else null
+        return shopPage || portal
     }
 
     private const val PORTAL = "/trackings/"
 
     /**
-     * The host and path an http or https URL names, as WHATWG's parser reads them (`new URL`): the slashes and
-     * backslashes after the scheme skipped, the authority up to a slash, backslash, `?` or `#`, the host after its last
-     * `@` and before its port (digits up to 65535), percent-decoded and lowercased; the path with backslashes as
-     * slashes and its dot segments resolved. Null for no such URL, or a host in brackets or not ASCII.
+     * A Shopify order's page, over https alone (the scraper's `shopifyLink`): in the customer account on `shopify.com`,
+     * or on any other host as the shop's emails link it.
      */
-    private fun hostAndPath(text: String): Pair<String, String>? {
+    private fun shopify(address: Address): Boolean {
+        if (!address.https) return false
+        val path = address.path.asciiLowercase()
+        return if (address.host == SHOPIFY || address.host == "www.$SHOPIFY") accountOrder.matches(path) else shopOrder.matches(path)
+    }
+
+    private const val SHOPIFY = "shopify.com"
+
+    // The scraper's `SHOP_ORDER` and `ACCOUNT_ORDER`, matched whole against the path lowercased in ASCII: the JVM's
+    // case-insensitive matching folds more than ASCII (`ſ` as `s`), where a browser's path holds such a letter
+    // percent-encoded.
+    private val shopOrder = Regex("/[0-9]{5,15}/orders/[0-9a-f]{32}(?:/authenticate)?/?")
+    private val accountOrder = Regex("/[0-9]{5,15}/account/orders/[0-9a-f]{32}(?:/authenticate)?/?")
+
+    /** What [link] reads of a URL: whether its scheme is https rather than http, its host, and its path. */
+    private data class Address(val https: Boolean, val host: String, val path: String)
+
+    /**
+     * The scheme, host and path an http or https URL names, as WHATWG's parser reads them (`new URL`): the scheme
+     * lowercased, the slashes and backslashes after it skipped, the authority up to a slash, backslash, `?` or `#`, the
+     * host after its last `@` and before its port (digits up to 65535), percent-decoded and lowercased; the path with
+     * backslashes as slashes and its dot segments resolved. Null for no such URL, or a host in brackets or not ASCII.
+     */
+    private fun address(text: String): Address? {
         val colon = text.indexOf(':')
         if (colon < 0) return null
         val scheme = text.substring(0, colon).asciiLowercase()
@@ -101,7 +131,7 @@ object ShopTrackingLinks {
         }
         val host = domain(if (portStart >= 0) hostAndPort.substring(0, portStart) else hostAndPort) ?: return null
         val pathEnd = text.indexOfAny(charArrayOf('?', '#'), authorityEnd).let { if (it < 0) text.length else it }
-        return host to pathname(text.substring(authorityEnd, pathEnd))
+        return Address(https = scheme == "https", host = host, path = pathname(text.substring(authorityEnd, pathEnd)))
     }
 
     /** The host `raw` names once percent-decoded and lowercased: null when empty, not ASCII, or holding what no host may. */

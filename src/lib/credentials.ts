@@ -29,14 +29,20 @@ const CAPABILITY_QUERY = /^\/(?:api\/email\/unsubscribe|api\/friends\/invite-ima
 
 /**
  * A shop's tracking page, which opens on the reader's name and address: parcelLab's `<shop>.delivery-status.com` and
- * its portal. Its whole path and query are a capability.
+ * its portal, and Shopify's customer accounts on `shopify.com`. Its whole path and query are a capability.
  */
-const SHOP_PAGE = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(?:[a-z\d-]+\.)*(?:delivery-status\.com|parcellab\.com)(?::\d+)?$/i;
+const SHOP_PAGE = /^[a-z][a-z\d+.-]*:\/\/(?:[^@/?#]*@)?(?:[a-z\d-]+\.)*(?:delivery-status\.com|parcellab\.com|shopify\.com)(?::\d+)?$/i;
+/** A Shopify shop's order page on the shop's own domain, `/<shop id>/orders/<token>`, whose key opens the order. */
+const SHOP_ORDER_PATH = /^\/\d{5,15}\/(?:account\/)?orders\/[\da-f]{32}(?:[/?#]|$)/i;
 
-/** Whether an address is a shop's tracking page (`SHOP_PAGE`), whose path and query are filtered whole. */
+/** Whether an origin and the path after it are a shop's tracking page's. */
+const shopPage = (origin: string, rest: string) => SHOP_PAGE.test(origin) || SHOP_ORDER_PATH.test(rest);
+
+/** Whether an address is a shop's tracking page (`SHOP_PAGE`, `SHOP_ORDER_PATH`), whose path and query are filtered whole. */
 export function shopPageAddress(address: string): boolean {
-  const origin = /^[a-z][a-z\d+.-]*:\/\/[^/?#]*/i.exec(address.trim())?.[0];
-  return !!origin && SHOP_PAGE.test(origin);
+  const trimmed = address.trim();
+  const origin = /^[a-z][a-z\d+.-]*:\/\/[^/?#]*/i.exec(trimmed)?.[0];
+  return !!origin && shopPage(origin, trimmed.slice(origin.length));
 }
 
 /** Whether every query value on the path is a capability. */
@@ -66,7 +72,7 @@ export function scrubAddress(address: string): string {
   const located = hash < 0 ? address : address.slice(0, hash);
   const origin = /^[a-z][a-z\d+.-]*:\/\/[^/?#]*/i.exec(located)?.[0] ?? '';
   const rest = located.slice(origin.length);
-  if (origin && SHOP_PAGE.test(origin)) {
+  if (origin && shopPage(origin, rest)) {
     return origin.replace(/\/\/[^@/]*@/, '//') + (rest.replace(/^\/$/, '') || hash >= 0 ? `/${FILTERED}` : '');
   }
   const question = rest.indexOf('?');

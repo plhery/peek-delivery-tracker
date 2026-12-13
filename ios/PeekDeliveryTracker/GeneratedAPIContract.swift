@@ -12646,6 +12646,12 @@ struct ShopWait: Codable, Equatable, Hashable, Sendable, Identifiable {
 
 enum ShopPlatform: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case parcellab
+    case shopify
+    case narvar
+    case aftership
+    case sendcloud
+    case parcelpanel
+    case manhattan
 
     var id: String { rawValue }
 }

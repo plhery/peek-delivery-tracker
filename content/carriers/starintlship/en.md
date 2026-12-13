@@ -50,7 +50,7 @@ For online orders, contact the merchant who shipped your parcel first — cross-
 
 ## Track a StarinTlship parcel with Peek
 
-- **A `DHHL…CN` tracking number:** Paste your 14-character code (for example `DHHL48291736CN`, invented) into [Peek](/). Peek names StarinTlship straight away with "Detected carrier" and queries universal tracking services ("Checking tracking services…").
+- **A `DHHL…CN` tracking number:** Paste your 14-character code (for example `DHHL48291736CN`, invented) into [Peek](/). Peek names StarinTlship straight away with "Detected carrier" and follows it through universal tracking services.
 - **A StarinTlship tracking link:** Paste a `starintlship.top/waybill-tracking/?action=track&tracknumbers=…` link (for example `https://starintlship.top/waybill-tracking/?action=track&tracknumbers=DHHL48291736CN`, invented) into Peek. Peek selects StarinTlship straight away and extracts the tracking number.
 
 Peek tracks StarinTlship through universal tracking services and maps returned milestones to standard stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"). Tap "Open the StarinTlship website" to open your parcel on `starintlship.top/waybill-tracking/`, or "Contact StarinTlship support" in the ••• menu to open StarinTlship's contact page.
@@ -83,8 +83,8 @@ Email `support@starintlship.top` or use the contact form at [starintlship.top/co
 
 :::sources
 - [StarinTlship: About](https://starintlship.top/about/) – cross-border e-commerce shipping to 200+ countries/regions, 2 kg standard small-parcel limit (up to 3 kg on some lines), 24–48h initial tracking window, Mon–Sat 8 am–5 pm hours
-- [StarinTlship: Special Line Small Packet](https://starintlship.top/service/special-line-small-packet/) – US (USPS), UK (Royal Mail), Germany (5–9 working days, DHL Paket), France (5–9 working days), Canada (10–15 days), Australia (Australia Post) dedicated lines, DDP & CAD 20 customs rules, prohibited goods
-- [StarinTlship: Channel Introduction](https://starintlship.top/channel-introduction/) – dedicated small-packet, postal and express channel overview
+- [StarinTlship: Special Line Small Packet](https://starintlship.top/service/special-line-small-packet/) – US (USPS), UK (direct to London), Germany and France (5–9 working days, up to 30 kg; 5–7 working days express to France) and Canada (10–15 days, 0.05–10 kg) dedicated lines, DDP & CAD 20 customs rules, prohibited goods
+- [StarinTlship: Channel Introduction](https://starintlship.top/channel-introduction/) – special lines to the US (USPS; New York, Chicago and Los Angeles), UK (Royal Mail), Germany (DHL Paket), Canada (Vancouver and Toronto), France and Australia (Australia Post, PO Boxes), and a 2 kg postal small-packet line
 - [StarinTlship: Postal Parcel](https://starintlship.top/service/postal-parcel/) – China Post, EMS (5–10 days), postal small packets (7–10 / 7–15 / 20 working days)
 - [StarinTlship: International Express](https://starintlship.top/service/international-express/) – DHL, UPS, FedEx and TNT express shipping (volumetric divisor 5000)
 - [StarinTlship: Waybill Tracking](https://starintlship.top/waybill-tracking/) – official tracking portal

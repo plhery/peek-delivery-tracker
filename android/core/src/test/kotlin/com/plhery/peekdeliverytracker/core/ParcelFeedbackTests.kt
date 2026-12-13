@@ -1343,10 +1343,10 @@ class ParcelFeedbackTests {
     fun aMadeUpParcelIsAskedNothing() = runTest {
         val store = MemoryDefaults()
         val parcel = this@ParcelFeedbackTests.parcel()
-        fun page(parcel: Parcel, madeUp: Boolean, showsHistory: Boolean = true): ParcelFeedbackModel.Page? =
+        fun page(parcel: Parcel, madeUp: Boolean, showsHistory: Boolean = true, now: Instant = Instant.parse("2026-10-02T10:00:00Z")): ParcelFeedbackModel.Page? =
             ParcelFeedbackModel.Page(
                 parcel, subject = ParcelFeedbackSubject.Parcel(parcel.id), showsHistory = showsHistory, madeUp = madeUp, carrier = "DHL",
-                language = AppLanguage.De,
+                language = AppLanguage.De, now = now,
             )
 
         assertEquals(
@@ -1356,6 +1356,8 @@ class ParcelFeedbackTests {
             ),
             page(parcel, madeUp = false),
         )
+        // Gone quiet for weeks, its page links the carrier's help in its note already.
+        assertEquals(true, page(parcel, madeUp = false, now = Instant.parse("2026-12-13T09:00:00Z"))?.helpShown)
         assertEquals(ParcelFeedbackQuestion.Unknown, page(this@ParcelFeedbackTests.parcel(carrier = CarrierId.Unknown, stage = null), madeUp = false, showsHistory = false)?.question)
         assertEquals("||", page(this@ParcelFeedbackTests.parcel(carrier = CarrierId.Unknown, stage = null), madeUp = false, showsHistory = false)?.update)
         assertNull(page(this@ParcelFeedbackTests.parcel(archived = true), madeUp = false))
@@ -1563,5 +1565,158 @@ class ParcelFeedbackTests {
         assertNull(claim(parcel(stage = TrackingStage.InTransit), catalog))
         assertNull(claim(parcel(carrier = CarrierId.GlsDe, stage = TrackingStage.Delivered), catalog))
         assertNull(claim(parcel(stage = TrackingStage.Delivered), served(guidePages = false)))
+    }
+
+    // The carrier to contact after an answer a delivery issue may lie behind
+
+    private val help = ParcelTrackingLink(CarrierId.Dhl, "DHL", "https://example.com/help", ParcelTrackingLink.Role.Active)
+
+    @Test
+    fun aWrongStatusOrEstimateNamesTheCarrierToContactBesideTheDetails() = runTest {
+        val store = MemoryDefaults()
+        val clock = Clock()
+        val sent = Sent()
+        val model = visit(missingPage(ParcelFeedbackSubject.Parcel(UUID.randomUUID())), sent, store, clock)
+        model.notQuite()
+        model.pick(ParcelFeedbackReason.Status)
+
+        assertEquals(ParcelFeedbackModel.Moment.Sent, model.moment)
+        assertEquals(help, model.contactReply)
+        assertEquals(listOf("parcel-feedback-contact-reply-shown", "parcel-feedback-wrong success"), sent.counted)
+        model.contacted()
+        assertEquals("parcel-feedback-contact-reply", sent.counted.last())
+
+        // The details sent, the reply and its link stay, not counted shown again.
+        model.addNote()
+        assertTrue(model.sendWords(setOf(ParcelFeedbackReason.Status), note = "Still at the depot"))
+        assertEquals(ParcelFeedbackModel.Moment.Noted, model.moment)
+        assertEquals(help, model.contactReply)
+        assertEquals(1, sent.counted.count { it == "parcel-feedback-contact-reply-shown" })
+
+        // A wrong estimate too, the web's own reason.
+        val estimate = Sent()
+        val other = visit(missingPage(ParcelFeedbackSubject.Parcel(UUID.randomUUID())), estimate, store, clock)
+        other.notQuite()
+        other.pick(ParcelFeedbackReason.Estimate)
+        assertEquals(help, other.contactReply)
+        assertEquals("parcel-feedback-contact-reply-shown", estimate.counted.first())
+    }
+
+    @Test
+    fun otherReasonsAndACarrierWithoutAHelpPageKeepTheThanks() = runTest {
+        val store = MemoryDefaults()
+        val clock = Clock()
+        val sent = Sent()
+        val steps = visit(missingPage(ParcelFeedbackSubject.Parcel(UUID.randomUUID())), sent, store, clock)
+        steps.notQuite()
+        steps.pick(ParcelFeedbackReason.Steps)
+        assertNull(steps.contactReply)
+        steps.contacted()
+        assertEquals(listOf("parcel-feedback-wrong success"), sent.counted)
+
+        // Without a help page nothing points there, but the answer is remembered as one an issue may lie behind.
+        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
+        val bare = Sent()
+        val model = visit(page(subject), bare, store, clock)
+        model.notQuite()
+        model.pick(ParcelFeedbackReason.Status)
+        assertNull(model.contactReply)
+        assertEquals(listOf("parcel-feedback-wrong success"), bare.counted)
+        assertTrue(ParcelFeedbackMemory(store) { clock.now }.contactAfter(subject, update))
+        val later = visit(missingPage(subject), Sent(), store, clock)
+        assertEquals(help, later.contactLine)
+    }
+
+    @Test
+    fun heldBackAfterSuchAnAnswerALineInPipsPlacePointsToTheCarrierUntilTheNextUpdate() = runTest {
+        val store = MemoryDefaults()
+        val clock = Clock()
+        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
+        val first = visit(missingPage(subject), Sent(), store, clock)
+        first.notQuite()
+        first.pick(ParcelFeedbackReason.Status)
+        assertNull("Not on the visit it was given", first.contactLine)
+
+        val sent = Sent()
+        val model = visit(missingPage(subject), sent, store, clock)
+        assertEquals(ParcelFeedbackModel.Moment.Held, model.moment)
+        assertEquals(help, model.contactLine)
+        assertNull(model.contactReply)
+        assertEquals(listOf("parcel-feedback-held", "parcel-feedback-contact-line-shown"), sent.counted)
+        // The same page shown again is not counted again.
+        model.show(missingPage(subject), through = sent.client)
+        assertEquals(2, sent.counted.size)
+        model.contacted()
+        assertEquals("parcel-feedback-contact-line", sent.counted.last())
+
+        // Opened again by choice, the question takes its place.
+        model.reopen()
+        assertEquals(ParcelFeedbackModel.Moment.Reasons, model.moment)
+        assertNull(model.contactLine)
+
+        // The parcel's next update asks again.
+        val next = visit(missingPage(subject).copy(update = "4:2026-10-03T08:00:00Z|in_transit|"), Sent(), store, clock)
+        assertEquals(ParcelFeedbackModel.Moment.Ask, next.moment)
+        assertNull(next.contactLine)
+    }
+
+    @Test
+    fun notReceivedLeavesTheLineAndAnyOtherAnswerDropsIt() = runTest {
+        val store = MemoryDefaults()
+        val clock = Clock()
+        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
+        val first = visit(missingPage(subject), Sent(), store, clock)
+        first.notQuite()
+        first.notReceived()
+        assertNull("Its next step names the carrier already", first.contactReply)
+
+        val second = visit(missingPage(subject), Sent(), store, clock)
+        assertEquals(help, second.contactLine)
+        second.reopen()
+        second.pick(ParcelFeedbackReason.Steps)
+
+        val third = visit(missingPage(subject), Sent(), store, clock)
+        assertEquals(ParcelFeedbackModel.Moment.Held, third.moment)
+        assertNull(third.contactLine)
+        assertFalse(ParcelFeedbackMemory(store) { clock.now }.contactAfter(subject, update))
+    }
+
+    @Test
+    fun noLineWhereThePageLinksTheCarriersHelpAlreadyOrHasNoHelpPage() = runTest {
+        val store = MemoryDefaults()
+        val clock = Clock()
+        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
+        val first = visit(missingPage(subject), Sent(), store, clock)
+        first.notQuite()
+        first.pick(ParcelFeedbackReason.Status)
+
+        val quiet = Sent()
+        val stalled = visit(missingPage(subject).copy(helpShown = true), quiet, store, clock)
+        assertEquals(ParcelFeedbackModel.Moment.Held, stalled.moment)
+        assertNull(stalled.contactLine)
+        assertEquals(listOf("parcel-feedback-held"), quiet.counted)
+
+        val bare = Sent()
+        assertNull(visit(page(subject), bare, store, clock).contactLine)
+        assertEquals(listOf("parcel-feedback-held"), bare.counted)
+    }
+
+    @Test
+    fun theContactFlagIsReadBackOnlyWithItsAnswer() {
+        val store = MemoryDefaults()
+        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
+        val memory = ParcelFeedbackMemory(store)
+        memory.rememberAnswer(subject, update, contact = true)
+        assertTrue(memory.contactAfter(subject, update))
+        assertFalse(memory.contactAfter(subject, "4:2026-10-03T08:00:00Z|in_transit|"))
+        memory.rememberAnswer(subject, update)
+        assertFalse(memory.contactAfter(subject, update))
+
+        val key = subject.memoryKey
+        store.set("{\"$key\":{\"scan\":\"$update\",\"contact\":true,\"savedAt\":1}}".toByteArray(), forKey = "sdt.parcelFeedback.v1")
+        assertFalse("Not without its answer", memory.contactAfter(subject, update))
+        store.set("{\"$key\":{\"answeredAt\":1,\"scan\":\"$update\",\"contact\":false,\"savedAt\":1}}".toByteArray(), forKey = "sdt.parcelFeedback.v1")
+        assertFalse("Anything but true is no flag", memory.contactAfter(subject, update))
+        assertTrue(memory.heldBack(subject, update))
     }
 }

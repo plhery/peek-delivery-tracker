@@ -179,6 +179,7 @@ import com.plhery.peekdeliverytracker.ui.theme.readableInk
 import com.plhery.peekdeliverytracker.ui.theme.rememberHaptics
 import com.plhery.peekdeliverytracker.ui.theme.rememberMaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import java.time.Instant
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.max
@@ -436,8 +437,9 @@ private fun ParcelLinkSheet(source: ParcelLinkSource, state: ParcelLinkSheetStat
     val madeUp = !source.tracksWithoutAccount && source.feedbackPreview == null
     // A server that keeps no answers is asked nothing.
     val asks = source.asksParcelFeedback
+    val now = LocalNow.current
     val feedbackPage = remember(shown, route, catchingUp, language, madeUp, asks) {
-        if (asks) feedbackPage(shown?.response?.takeIf { !catchingUp }, route, madeUp, language) else null
+        if (asks) feedbackPage(shown?.response?.takeIf { !catchingUp }, route, madeUp, language, now()) else null
     }
     LaunchedEffect(feedback, feedbackPage) { feedback?.show(feedbackPage, route?.let { source.feedbackClient(it.id) }, source.feedbackPreview) }
     var covered by remember { mutableStateOf(false) }
@@ -477,15 +479,15 @@ private fun ParcelLinkSheet(source: ParcelLinkSource, state: ParcelLinkSheetStat
  * `feedbackPage`: what the question under the history is asked about. A gift as its recipient sees it, a link that
  * shows no parcel, and one whose check opening it queued is on its way (no [response] while the store is catching up:
  * it may still show the parcel as it stood weeks ago) ask nothing; what a build without a server shows is made up
- * ([madeUp]).
+ * ([madeUp]). A parcel gone quiet at [now] has the note that links its carrier's help.
  */
-private fun feedbackPage(response: PublicParcelResponse?, link: ParcelLinkRoute?, madeUp: Boolean, language: AppLanguage): ParcelFeedbackModel.Page? {
+private fun feedbackPage(response: PublicParcelResponse?, link: ParcelLinkRoute?, madeUp: Boolean, language: AppLanguage, now: Instant): ParcelFeedbackModel.Page? {
     if (response == null || link == null || response.gift == ParcelLinkGift.Wrapped || response.gift == ParcelLinkGift.Opened) return null
     val parcel = Parcel(shared = response.parcel)
     val catalog = CarrierCatalog.shared
     return ParcelFeedbackModel.Page(
         parcel, ParcelFeedbackSubject.Link(link.id), catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate,
-        madeUp = madeUp, carrier = catalog.info(parcel.displayedCarrier, language).displayName, language = language,
+        madeUp = madeUp, carrier = catalog.info(parcel.displayedCarrier, language).displayName, language = language, now = now,
     )
 }
 

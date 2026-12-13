@@ -37,7 +37,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * A parcel's link in its sheet over the demo's list, with the iPhone's bars: a parcel with a route (on a phone, light
- * and dark, in the iPad's window and at the largest text size), one that arrived and one with neither, as someone
+ * and dark, in the iPad's window and at the largest text size), its question held back after an answer, and after a
+ * wrong status with the line to the carrier (light and dark), one that arrived and one with neither, as someone
  * signed out sees them; the keeping block for someone signed in; a gift wrapped, wrapped with its words shown before
  * its delivery, and opened; a link gone, stopped, and
  * one whose read failed, offline and otherwise. On synthetic links.
@@ -132,6 +133,25 @@ class ParcelLinkScreenshotTest {
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
         compose.screenshot("link_feedback_held_phone_light")
+    }
+
+    /** Answered with a wrong status: the line to the carrier first, the link to report a problem under it. */
+    @Test
+    fun itsQuestionHeldBackAfterAWrongStatus() {
+        show({ LinkFixtures.routed() }, feedback = "contact")
+        compose.onNodeWithTag(FEEDBACK_QUESTION).performScrollTo()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.screenshot("link_feedback_contact_phone_light")
+    }
+
+    @Test
+    fun itsQuestionHeldBackAfterAWrongStatusInDark() {
+        show({ LinkFixtures.routed() }, dark = true, feedback = "contact")
+        compose.onNodeWithTag(FEEDBACK_QUESTION).performScrollTo()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.screenshot("link_feedback_contact_phone_dark")
     }
 
     @Test

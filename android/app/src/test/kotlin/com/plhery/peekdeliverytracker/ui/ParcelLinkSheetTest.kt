@@ -24,6 +24,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -80,6 +81,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.ErrorAlert
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ADD_NOTE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BACK_YES
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BUBBLE
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CONTACT_LINE
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CONTACT_REPLY
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
@@ -928,6 +931,38 @@ class ParcelLinkSheetTest {
         assertFalse(exists(FEEDBACK_REPORT))
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-reopen"))
         assertEquals("Nothing sent", 1, links.feedbackRequests.size)
+    }
+
+    /**
+     * After a wrong status, the link opened again says first, quietly, which carrier to contact about a delivery issue,
+     * and keeps the link to report a problem under it.
+     */
+    @Test
+    fun aLinkAnsweredWithAWrongStatusPointsToTheCarrierAboveTheLinkToReportAProblem() {
+        show(FakeParcelLinks())
+        open()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Status.name)
+        settle()
+        assertTrue(says(FEEDBACK_CONTACT_REPLY, "if there’s a delivery issue."))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-reply-shown"))
+        back()
+        check(!exists(LINK_CARD))
+        open()
+
+        compose.onNodeWithTag(FEEDBACK_QUESTION).performScrollTo()
+        settle()
+        assertFalse(exists(FEEDBACK_BUBBLE))
+        assertTrue(says(FEEDBACK_CONTACT_LINE, "in case of a delivery issue."))
+        assertTrue(says(FEEDBACK_REPORT, "Report a problem"))
+        val line = compose.onNodeWithTag(FEEDBACK_CONTACT_LINE).getUnclippedBoundsInRoot()
+        assertTrue(line.bottom <= compose.onNodeWithTag(FEEDBACK_REPORT).getUnclippedBoundsInRoot().top)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-line-shown"))
+        tap(FEEDBACK_REPORT)
+        settle()
+        assertFalse(exists(FEEDBACK_CONTACT_LINE))
+        assertTrue(says(FEEDBACK_BUBBLE, "What’s off?"))
     }
 
     @Test

@@ -54,6 +54,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackPreview
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
+import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackAnswer
@@ -1375,7 +1376,7 @@ class ParcelFeedbackTest {
         openMenu()
         assertFalse("Open, it is no longer offered", exists(menuItemTag(ParcelMenuItem.ReportProblem)))
         back()
-        tap(FEEDBACK_REASON + ParcelFeedbackReason.Status.name)
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
         settle()
         assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
         assertEquals(ParcelFeedbackAnswer.Wrong, source.feedbackRequests.last().second.answer)
@@ -1411,6 +1412,126 @@ class ParcelFeedbackTest {
         assertEquals(ParcelFeedbackModel.Moment.Ask, work().moment)
         assertFalse(exists(FEEDBACK_REPORT))
         assertTrue(exists(FEEDBACK_PIP))
+        assertTrue(shows(FEEDBACK_BUBBLE, "Did I get this one right?"))
+    }
+
+    // The carrier to contact after an answer a delivery issue may lie behind.
+
+    /** The carrier's help page, as the page's menu opens it. */
+    private fun help(): ParcelTrackingLink = checkNotNull(work().page?.missing?.help)
+
+    /** What a wrong status, given in place, is answered with on this visit. */
+    private fun wrongStatus() {
+        openQuestion()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Status.name)
+        settle()
+    }
+
+    @Test
+    fun aWrongStatusIsAnsweredWithTheCarrierToContactBesideTheDetails() {
+        show()
+        wrongStatus()
+        val help = help()
+        val reply = "Tell us where we’re wrong, or contact ${help.name} if there’s a delivery issue."
+        assertTrue(shows(FEEDBACK_CONTACT_REPLY, reply))
+        assertFalse(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
+        assertTrue(shows(FEEDBACK_ADD_NOTE, "Add details"))
+        assertTrue(shows(FEEDBACK_CONTACT, "Contact ${help.name} support"))
+        assertEquals(reply, announced())
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-reply-shown"))
+        assertEquals(listOf(DeliveryAnalytics.Outcome.Success), counted("parcel-feedback-wrong"))
+
+        tap(FEEDBACK_CONTACT)
+        assertEquals(help.url, shadowOf(compose.activity.application).nextStartedActivity?.dataString)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-reply"))
+
+        // Once the details are sent, the sentence and the link stay, and the note is said taken.
+        tap(FEEDBACK_ADD_NOTE)
+        settle()
+        node(FEEDBACK_NOTE).performTextReplacement("Still at the depot")
+        tap(FEEDBACK_SEND)
+        settle()
+        assertTrue(shows(FEEDBACK_CONTACT_REPLY, reply))
+        assertTrue(shows(FEEDBACK_CONTACT_REPLY, "Thanks, noted."))
+        assertFalse(exists(FEEDBACK_ADD_NOTE))
+        assertTrue(exists(FEEDBACK_CONTACT))
+        assertEquals("Thanks, noted.", announced())
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-reply-shown"))
+    }
+
+    @Test
+    fun missingStepsKeepTheThanksAsBefore() {
+        show()
+        openQuestion()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
+        settle()
+        assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
+        assertFalse(exists(FEEDBACK_CONTACT_REPLY))
+        assertEquals(emptyList<DeliveryAnalytics.Outcome?>(), counted("parcel-feedback-contact-reply-shown"))
+        back()
+        openQuestion()
+        assertEquals(ParcelFeedbackModel.Moment.Held, work().moment)
+        assertFalse(exists(FEEDBACK_CONTACT_LINE))
+        assertFalse(exists(FEEDBACK_QUESTION))
+    }
+
+    @Test
+    fun onTheNextVisitALineInPipsPlacePointsToTheCarrierUntilTheQuestionIsOpenedAgain() {
+        show()
+        wrongStatus()
+        val help = help()
+        assertFalse("Not on the visit it was given", exists(FEEDBACK_CONTACT_LINE))
+        back()
+        openQuestion()
+
+        assertEquals(ParcelFeedbackModel.Moment.Held, work().moment)
+        val line = "Don’t hesitate to contact ${help.name} in case of a delivery issue."
+        assertTrue(shows(FEEDBACK_CONTACT_LINE, line))
+        node(FEEDBACK_CONTACT_LINE).assertContentDescriptionEquals(line)
+        // The page has a menu: the line stands alone, without Pip or a way to report a problem.
+        assertFalse(exists(FEEDBACK_PIP))
+        assertFalse(exists(FEEDBACK_BUBBLE))
+        assertFalse(exists(FEEDBACK_REPORT))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-held"))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-line-shown"))
+        tap(FEEDBACK_CONTACT_LINE)
+        assertEquals(help.url, shadowOf(compose.activity.application).nextStartedActivity?.dataString)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-line"))
+
+        // Opened again from the menu, the question takes its place.
+        node(PAGE_CONTENT).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+        settle()
+        openMenu()
+        node(menuItemTag(ParcelMenuItem.ReportProblem)).performClick()
+        settle()
+        assertEquals(ParcelFeedbackModel.Moment.Reasons, work().moment)
+        assertFalse(exists(FEEDBACK_CONTACT_LINE))
+        assertTrue(shows(FEEDBACK_BUBBLE, "What’s off?"))
+    }
+
+    @Test
+    fun theParcelsNextUpdateAsksAgainAndTheLineGoes() {
+        show()
+        wrongStatus()
+        back()
+        openQuestion()
+        assertTrue(exists(FEEDBACK_CONTACT_LINE))
+
+        val newest = gift.trackingEvents.maxOf { it.occurredAt }
+        val scanned = TrackingEvent(
+            id = UUID(2, 2), packageId = gift.id, stage = TrackingStage.InTransit, description = "Arrived at the sorting centre",
+            occurredAt = java.time.Instant.parse(newest).plusSeconds(3_600).toString(),
+        )
+        source.parcels.value = listOf(gift.copy(trackingEvents = gift.trackingEvents + scanned), lamp)
+        settle()
+        node(FEEDBACK_QUESTION).performScrollTo()
+        settle()
+        assertEquals(ParcelFeedbackModel.Moment.Ask, work().moment)
+        assertFalse(exists(FEEDBACK_CONTACT_LINE))
         assertTrue(shows(FEEDBACK_BUBBLE, "Did I get this one right?"))
     }
 

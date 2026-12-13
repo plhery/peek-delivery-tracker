@@ -47,7 +47,8 @@ import org.robolectric.annotation.GraphicsMode
  * The question under a parcel's page, with the iPhone's bars: Pip asking, offering the reasons, thanking for a "Yes",
  * for a reason with the way to a note, and for a note; the next step for a parcel that hasn't come, with the carrier's
  * claim page on a delivered one; kept quiet on a later visit after a "Yes"; the row asked where
- * no carrier was found, as it asks, after "Not yet" and once a carrier was named; the words and carrier sheets with
+ * no carrier was found, as it asks, after "Not yet" and once a carrier was named; after a wrong status, Pip's reply
+ * naming the carrier to contact, with and without a note, and the line to it on a later visit; the words and carrier sheets with
  * what was written; the question asked at the page's foot on the way back from the carrier's site, and an answer that
  * couldn't go. Light and dark, and at the largest Android text size, under Reduce Motion so each stands at rest; Pip
  * asking, the reasons and the thanks for a "Yes" also with motion, once their springs, rows and tick have settled where
@@ -280,6 +281,77 @@ class ParcelFeedbackScreenshotTest {
             sendWords()
         }
         compose.screenshot("parcel_feedback_noted_light")
+    }
+
+    /** A wrong status given in place: Pip names the carrier to contact, beside the way to a note and its support page. */
+    private fun wrongStatus() {
+        tap(FEEDBACK_NOT_QUITE)
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Status.name)
+        check(work().moment == ParcelFeedbackModel.Moment.Sent && work().contactReply != null)
+    }
+
+    @Test
+    fun aWrongStatusNamesTheCarrierToContact() {
+        show()
+        wrongStatus()
+        compose.screenshot("parcel_feedback_contact_reply_light")
+    }
+
+    @Test
+    fun aWrongStatusNamesTheCarrierToContactInDark() {
+        show(dark = true)
+        wrongStatus()
+        compose.screenshot("parcel_feedback_contact_reply_dark")
+    }
+
+    /** Its note sent: the sentence and the support page stay, the note said taken. */
+    private fun wrongStatusWithANote() {
+        wrongStatus()
+        tap(FEEDBACK_ADD_NOTE)
+        doing {
+            noteField.setTextAndPlaceCursorAtEnd("It has said in transit for a week.")
+            sendWords()
+        }
+        toTheEnd()
+    }
+
+    @Test
+    fun aWrongStatusWithANote() {
+        show()
+        wrongStatusWithANote()
+        compose.screenshot("parcel_feedback_contact_noted_light")
+    }
+
+    @Test
+    fun aWrongStatusWithANoteInDark() {
+        show(dark = true)
+        wrongStatusWithANote()
+        compose.screenshot("parcel_feedback_contact_noted_dark")
+    }
+
+    /** The page opened again after a wrong status: the line to the carrier, alone in Pip's place. */
+    private fun heldAfterAWrongStatus() {
+        wrongStatus()
+        compose.runOnUiThread { deliveries.navigator.pop(emptyList()) }
+        settle()
+        compose.runOnUiThread { deliveries.navigator.open(gift.id) }
+        settle()
+        toTheEnd()
+        check(work().moment == ParcelFeedbackModel.Moment.Held && work().contactLine != null)
+    }
+
+    @Test
+    fun heldBackAfterAWrongStatus() {
+        show()
+        heldAfterAWrongStatus()
+        compose.screenshot("parcel_feedback_contact_line_light")
+    }
+
+    @Test
+    fun heldBackAfterAWrongStatusInDark() {
+        show(dark = true)
+        heldAfterAWrongStatus()
+        compose.screenshot("parcel_feedback_contact_line_dark")
     }
 
     /**

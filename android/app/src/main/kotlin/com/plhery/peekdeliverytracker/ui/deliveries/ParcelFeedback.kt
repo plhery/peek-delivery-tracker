@@ -34,7 +34,9 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -98,8 +100,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -113,6 +118,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -127,6 +133,7 @@ import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel.Word
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackQuestion
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackWordsSheet
+import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
 import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
@@ -268,6 +275,14 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
     var reviewDue: Boolean by mutableStateOf(false)
         private set
 
+    /** Pip's reply naming the carrier to contact ([ParcelFeedbackModel.contactReply]). */
+    var contactReply: ParcelTrackingLink? by mutableStateOf(null)
+        private set
+
+    /** The line to the carrier in Pip's place while the question is held back ([ParcelFeedbackModel.contactLine]). */
+    var contactLine: ParcelTrackingLink? by mutableStateOf(null)
+        private set
+
     /** Each time a send failed, for TalkBack to hear (`FeedbackFailure`'s announcement). */
     var failures: Int by mutableIntStateOf(0)
         private set
@@ -304,6 +319,7 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
         jobs += scope.launch {
             merge(
                 model.pageFlow, model.momentFlow, model.wordsFlow, model.namingCarrierFlow, model.wordFlow, model.sendingFlow, model.reviewDueFlow,
+                model.replyFlow, model.issueFlow,
             ).collect { pull() }
         }
         jobs += scope.launch {
@@ -338,6 +354,8 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
         }
         namingCarrier = naming
         page = model.page
+        contactReply = model.contactReply
+        contactLine = model.contactLine
         moment = model.moment
         word = model.word
         sending = model.sending
@@ -403,6 +421,9 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
 
     fun addNote() = answer { model.addNote() }
 
+    /** The carrier's help page, opened from Pip's reply or the line in his place. */
+    fun contacted() = model.contacted()
+
     fun wrongOnReturn() = answer { model.wrongOnReturn() }
 
     fun elsewhere() = answer { model.elsewhere() }
@@ -449,8 +470,9 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
  * settles with `spring(response: 0.42, dampingFraction: 0.86)`, or eases in and out over 0.2 s under Reduce Motion;
  * and each answer taken makes Pip hop, except under Reduce Motion. Once its reader has answered, whatever the answer,
  * Pip's waits for the parcel's next update ([Moment.Held]): a page whose ••• menu opens it again ([menu]) shows nothing
- * in its place, and one without shows only a way to report a problem ([ReportProblem]), with nothing to come in. Opened
- * again, at what is off, it is brought into view and TalkBack goes to it, and Pip comes in.
+ * in its place, and one without shows only a way to report a problem ([ReportProblem]), with nothing to come in. After
+ * an answer a delivery issue may lie behind, the carrier to contact comes first, quietly ([ContactLine]), on either.
+ * Opened again, at what is off, it is brought into view and TalkBack goes to it, and Pip comes in.
  */
 @Composable
 internal fun ParcelFeedbackQuestion(
@@ -468,7 +490,7 @@ internal fun ParcelFeedbackQuestion(
 ) {
     val standing = work.standing ?: return
     val held = work.held
-    if (held && menu) return
+    if (held && menu && work.contactLine == null) return
     // Counted here rather than in the bubble, which is made again for each moment: the note added beside the link
     // leaves it standing, not shown anew.
     val claim = work.page?.missing?.claim?.url?.takeIf { work.moment == Moment.Missing || work.moment == Moment.MissingNoted }
@@ -502,7 +524,10 @@ internal fun ParcelFeedbackQuestion(
     }
     when (standing) {
         ParcelFeedbackQuestion.Found -> if (held) {
-            ReportProblem(work, modifier.fillMaxWidth())
+            Column(modifier.fillMaxWidth().testTag(FEEDBACK_QUESTION)) {
+                work.contactLine?.let { ContactLine(it, work::contacted) }
+                if (!menu) ReportProblem(work)
+            }
         } else {
             PipQuestion(
                 work, shown, hops, onHelp, onClaim,
@@ -599,8 +624,14 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
         Turning(work.moment) { moment ->
             when (moment) {
                 Moment.Right -> Said(localizer.text("feedback.pip.right"))
-                Moment.Sent -> Beside({ Said(localizer.text("feedback.pip.sent")) }) { AddNote(work::addNote) }
-                Moment.Noted -> Said(localizer.text("feedback.pip.sent"))
+                Moment.Sent, Moment.Noted -> {
+                    val reply = work.contactReply
+                    when {
+                        reply != null -> ContactReply(work, moment, reply)
+                        moment == Moment.Sent -> Beside({ Said(localizer.text("feedback.pip.sent")) }) { AddNote(work::addNote) }
+                        else -> Said(localizer.text("feedback.pip.sent"))
+                    }
+                }
                 Moment.Reasons -> Column(Modifier.padding(end = 4.dp, top = 4.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Question(localizer.text("feedback.whatsOff"))
                     FeedbackFlow {
@@ -632,34 +663,104 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
  * It opens Pip's reasons ([ParcelFeedbackWork.reopen]).
  */
 @Composable
-private fun ReportProblem(work: ParcelFeedbackWork, modifier: Modifier) {
+private fun ReportProblem(work: ParcelFeedbackWork) {
     val colors = PeekTheme.colors
     val underline = colors.secondaryText.copy(alpha = colors.secondaryText.alpha * 0.45f)
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    Box(modifier.testTag(FEEDBACK_QUESTION), contentAlignment = Alignment.CenterStart) {
-        Box(
-            Modifier
-                .testTag(FEEDBACK_REPORT)
-                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = work::reopen)
-                .heightIn(min = 48.dp)
-                .padding(end = 6.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            Text(
-                LocalLocalizer.current.text("feedback.report"),
-                Modifier.drawBehind {
-                    val lines = layout ?: return@drawBehind
-                    val thickness = 1.dp.toPx()
-                    for (line in 0 until lines.lineCount) {
-                        val y = lines.getLineBaseline(line) + UNDERLINE_GAP.toPx()
-                        drawLine(underline, Offset(lines.getLineLeft(line), y), Offset(lines.getLineRight(line), y), thickness)
-                    }
-                },
-                color = colors.secondaryText,
-                style = PeekTheme.type.footnote.sfLines(),
-                onTextLayout = { layout = it },
-            )
+    Box(
+        Modifier
+            .testTag(FEEDBACK_REPORT)
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = work::reopen)
+            .heightIn(min = 48.dp)
+            .padding(end = 6.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            LocalLocalizer.current.text("feedback.report"),
+            Modifier.drawBehind {
+                val lines = layout ?: return@drawBehind
+                val thickness = 1.dp.toPx()
+                for (line in 0 until lines.lineCount) {
+                    val y = lines.getLineBaseline(line) + UNDERLINE_GAP.toPx()
+                    drawLine(underline, Offset(lines.getLineLeft(line), y), Offset(lines.getLineRight(line), y), thickness)
+                }
+            },
+            color = colors.secondaryText,
+            style = PeekTheme.type.footnote.sfLines(),
+            onTextLayout = { layout = it },
+        )
+    }
+}
+
+/**
+ * `contactLine`: held back after an answer a delivery issue may lie behind ("I haven't received it", a wrong status or
+ * estimate), the carrier to contact, quietly, without Pip: "feedback.contact.line" in footnote, in the soft ink and
+ * underlined in it at 35 %, with an arrow out after its last word, 48 tall to the touch, the whole line a plain button to
+ * the carrier's help page ([link]), as the page's menu opens it.
+ */
+@Composable
+private fun ContactLine(link: ParcelTrackingLink, onOpen: () -> Unit) {
+    val colors = PeekTheme.colors
+    val uriHandler = LocalUriHandler.current
+    val words = LocalLocalizer.current.text("feedback.contact.line", mapOf("carrier" to link.name))
+    val style = PeekTheme.type.footnote.sfLines()
+    val underline = colors.inkSoft.copy(alpha = colors.inkSoft.alpha * 0.35f)
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val text = remember(words) {
+        buildAnnotatedString {
+            append(words)
+            // Bound to the last word, so that the arrow never wraps alone.
+            append('\u00A0')
+            appendInlineContent(CONTACT_ARROW, "\uFFFC")
         }
+    }
+    val arrow = mapOf(
+        CONTACT_ARROW to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                PeekSymbol("arrow.up.right", font = PeekTheme.type.fixed(11f), tint = colors.inkSoft)
+            }
+        },
+    )
+    Box(
+        Modifier
+            .testTag(FEEDBACK_CONTACT_LINE)
+            // A button to TalkBack, as the quiet note's help link is: Compose has no link role but a link inside a text.
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button) {
+                onOpen()
+                try {
+                    uriHandler.openUri(link.url)
+                } catch (_: IllegalArgumentException) {
+                    // Where no app opens web pages: nothing, as with the iPhone's link.
+                }
+            }
+            .heightIn(min = 48.dp)
+            .padding(vertical = 6.dp)
+            .padding(end = 6.dp)
+            .semantics { contentDescription = words },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            text,
+            Modifier.drawBehind {
+                val lines = layout ?: return@drawBehind
+                val thickness = 1.dp.toPx()
+                // The words alone are underlined, not the arrow after them.
+                val end = words.length
+                for (line in 0 until lines.lineCount) {
+                    val start = lines.getLineStart(line)
+                    val stop = min(lines.getLineEnd(line, visibleEnd = true), end)
+                    if (stop <= start) continue
+                    val a = lines.getHorizontalPosition(start, usePrimaryDirection = true)
+                    val b = lines.getHorizontalPosition(stop, usePrimaryDirection = true)
+                    val y = lines.getLineBaseline(line) + UNDERLINE_GAP.toPx()
+                    drawLine(underline, Offset(min(a, b), y), Offset(max(a, b), y), thickness)
+                }
+            },
+            color = colors.inkSoft,
+            style = style,
+            inlineContent = arrow,
+            onTextLayout = { layout = it },
+        )
     }
 }
 
@@ -825,6 +926,23 @@ private fun NextStep(work: ParcelFeedbackWork, moment: Moment, onHelp: () -> Uni
                 HelpLink(localizer.text("feedback.missing.claim", mapOf("carrier" to claim.name)), claim.url, onClaim, FEEDBACK_CLAIM)
             }
             if (moment == Moment.Missing) AddNote(work::addNote) else Said(localizer.text("feedback.missing.noted"))
+        }
+    }
+}
+
+/**
+ * `contactReply`: Pip's reply to a wrong status or estimate given in place, where Peek may be wrong or a delivery issue
+ * may lie behind it, in footnote in the ink ("feedback.contact.reply"); under it, 16 apart where they fit, the way to add
+ * a note, or the thanks once the note went, and the carrier's help page ([HelpLink]), as the page's menu opens it.
+ */
+@Composable
+private fun ContactReply(work: ParcelFeedbackWork, moment: Moment, link: ParcelTrackingLink) {
+    val localizer = LocalLocalizer.current
+    Column(Modifier.padding(end = 6.dp, top = 6.dp).testTag(FEEDBACK_CONTACT_REPLY), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(localizer.text("feedback.contact.reply", mapOf("carrier" to link.name)), color = PeekTheme.colors.ink, style = PeekTheme.type.footnote.sfLines())
+        FeedbackFlow(across = 16.dp, between = 0.dp) {
+            if (moment == Moment.Sent) AddNote(work::addNote) else Said(localizer.text("feedback.missing.noted"))
+            HelpLink(localizer.text("detail.contactCarrier", mapOf("carrier" to link.name)), link.url, work::contacted, FEEDBACK_CONTACT)
         }
     }
 }
@@ -1202,7 +1320,13 @@ private fun FeedbackNews(work: ParcelFeedbackWork, announce: (String) -> Unit) {
         snapshotFlow { work.moment }.drop(1).collect { moment ->
             // An answer given on the way back is said by its own word.
             if (work.word != null) return@collect
-            moment.thanksKey?.let { say(localizer.text(it)) }
+            // Pip's reply naming the carrier says its own words, and the thanks once the note went.
+            val reply = work.contactReply
+            when {
+                reply != null && moment == Moment.Sent -> say(localizer.text("feedback.contact.reply", mapOf("carrier" to reply.name)))
+                reply != null && moment == Moment.Noted -> say(localizer.text("feedback.missing.noted"))
+                else -> moment.thanksKey?.let { say(localizer.text(it)) }
+            }
             if (moment == Moment.Missing) work.page?.missing?.let { say(localizer.text(it)) }
         }
     }
@@ -1641,6 +1765,10 @@ const val FEEDBACK_NOT_RECEIVED = "parcelFeedback.notReceived"
 const val FEEDBACK_NEXT_STEP = "parcelFeedback.nextStep"
 const val FEEDBACK_HELP = "parcelFeedback.help"
 const val FEEDBACK_CLAIM = "parcelFeedback.claim"
+const val FEEDBACK_CONTACT_REPLY = "parcelFeedback.contactReply"
+const val FEEDBACK_CONTACT = "parcelFeedback.contact"
+const val FEEDBACK_CONTACT_LINE = "parcelFeedback.contactLine"
+private const val CONTACT_ARROW = "parcelFeedback.contactArrow"
 const val FEEDBACK_ADD_NOTE = "parcelFeedback.addNote"
 const val FEEDBACK_WORD = "parcelFeedback.word"
 const val FEEDBACK_BACK_YES = "parcelFeedback.back.yes"

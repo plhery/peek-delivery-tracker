@@ -282,6 +282,7 @@ private fun feedbackPage(state: DeliveriesState, pageId: UUID, parcel: Parcel?):
     return ParcelFeedbackModel.Page(
         parcel, ParcelFeedbackSubject.Parcel(parcel.id), showsHistory(parcel), madeUp = (state.source.isDemo || state.sample(pageId) != null) && state.source.launchPreviews.feedback == null,
         carrier = CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName, language = language,
+        now = LocalNow.current(),
     )
 }
 

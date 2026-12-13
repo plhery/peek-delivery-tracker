@@ -3,10 +3,10 @@ title: TipTop tracking: YHC…CN numbers, service notice and help
 description: Track a TipTop (义乌壹皓国际物流) YHC…CN parcel from China: number format, tiptop56.com service suspension notice, universal tracking in Peek and contact info.
 slug: tiptop-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
-Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 28 November 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
+Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 13 December 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
 
 ## TipTop tracking number: what it looks like
 
@@ -41,7 +41,7 @@ Because TipTop has no direct carrier tracker connected in Peek — and its own w
 
 ## TipTop routes, service notice and customs
 
-As read on 28 November 2026, every page of [tiptop56.com](https://www.tiptop56.com/) carries the Chinese notice: `重要通知：TipTop Express 目前暂停服务。感谢您的理解。请注意，tiptop56.com 并非快递公司，不对包裹处理或任何承运商的可靠性负责。` ("Important notice: TipTop Express has currently suspended service. Please note that `tiptop56.com` is not a courier company and is not responsible for parcel handling or any carrier's reliability.")
+As read on 13 December 2026, every page of [tiptop56.com](https://www.tiptop56.com/) carries the Chinese notice: `重要通知：TipTop Express 目前暂停服务。感谢您的理解。请注意，tiptop56.com 并非快递公司，不对包裹处理或任何承运商的可靠性负责。` ("Important notice: TipTop Express has currently suspended service. Please note that `tiptop56.com` is not a courier company and is not responsible for parcel handling or any carrier's reliability.")
 
 For context on existing `YHC…CN` parcels still in transit or historical orders, TipTop's product pages describe:
 
@@ -57,10 +57,11 @@ For context on existing `YHC…CN` parcels still in transit or historical orders
 
 ## TipTop contact details
 
-As read on 28 November 2026, [TipTop's contact page](https://www.tiptop56.com/aboutus/contact/) lists (alongside the service-suspension disclaimer):
+As read on 13 December 2026, [TipTop's contact page](https://www.tiptop56.com/aboutus/contact/) lists (alongside the service-suspension disclaimer):
 
 - **Company:** 义乌壹皓国际物流有限公司 (Yiwu Yihao International Logistics Co., Ltd.).
 - **Phone:** `18858963860` (`+86 188 5896 3860` from abroad).
+- **Email:** `632381980@qq.com`.
 - **Address:** Room 616, 6/F, Qiyue Building, No. 936 Danxi North Road, Beiyuan Subdistrict, Yiwu, Jinhua, Zhejiang (`浙江省金华市义乌市北苑街道丹溪北路936号柒悦大厦6楼616`).
 - **Contact page:** [tiptop56.com/aboutus/contact/](https://www.tiptop56.com/aboutus/contact/).
 
@@ -68,13 +69,13 @@ Because `tiptop56.com` states it has suspended service and is not a courier comp
 
 ## Track a TipTop parcel with Peek
 
-- **A `YHC…CN` number:** Paste your 17-character number (for example `YHC482917360514CN`, invented) into [Peek](/). Peek names TipTop from the number alone and, because TipTop has no direct carrier adapter of its own, queries universal tracking services ("Checking tracking services…").
+- **A `YHC…CN` number:** Paste your 17-character number (for example `YHC482917360514CN`, invented) into [Peek](/). Peek names TipTop from the number alone and, because TipTop has no direct carrier tracker connected in Peek, queries universal tracking services ("Checking tracking services…").
 - **A `YH…CN` number:** Peek lists TipTop under "Fits this number". Choose it, or tap "Change" (or "Change carrier" on a saved parcel) and choose TipTop (searching `义乌壹皓国际物流有限公司` also finds it).
 - **Another carrier's number:** If the seller gave you a local courier's tracking number instead, paste it straight into Peek — Peek follows more than 5,500 carriers.
 
-Peek reads TipTop parcels through **universal tracking services** (ParcelsApp, Ship24, 17TRACK) and displays the relayed scan history, places and mapped stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Delivery attempted", "Needs attention", "Returned to sender") in your device's time zone.
+Peek reads TipTop parcels through **universal tracking services** (ParcelsApp, Ship24, 17TRACK) and displays the relayed scan history, places and mapped stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Delivery attempted", "Needs attention", "Returned to sender") in your device's time zone. "Open the TipTop website" opens `tiptop56.com`, and "Contact TipTop support" in the ••• menu opens TipTop's contact page.
 
-Because TipTop parcels rely on universal tracking services rather than a direct carrier adapter, Peek refreshes them **hourly** (every **3 hours** once the newest scan is over a day old, up to every **15 minutes** when out for delivery today while you have it open or notifications are on, and every **6 hours** after 7 days with no update on "Label created"). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — for example "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from TipTop" linking to TipTop's contact page. After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+Because TipTop parcels rely on universal tracking services rather than a direct carrier tracker, Peek refreshes them **hourly** (every **3 hours** once the newest scan is over a day old, up to every **15 minutes** when out for delivery today while you have it open or notifications are on, and every **6 hours** after 7 days with no update on "Label created"; without an account, unopened for an hour and with alerts off, daily once the newest scan is over 14 days old). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to TipTop yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes and help link. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan flags the last scan's date — for example "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from TipTop" linking to TipTop's contact page; after three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same "Get help from TipTop" link.
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek tracks status updates only and can't contact TipTop or the seller for you.
 
@@ -82,15 +83,15 @@ You can choose alerts for "Every scan", "Important steps" or "Delivery only". Pe
 
 ### What is TipTop (`tiptop56.com`)?
 
-TipTop (TipTop Express, 义乌壹皓国际物流有限公司) is a Yiwu cross-border e-commerce logistics site that previously advertised European and UK parcel lines under 17-character `YHC…CN` numbers. As read on 28 November 2026, `tiptop56.com` displays a notice stating that TipTop Express has suspended service.
+TipTop (TipTop Express, 义乌壹皓国际物流有限公司) is a Yiwu cross-border e-commerce logistics site that previously advertised European and UK parcel lines under 17-character `YHC…CN` numbers. As read on 13 December 2026, `tiptop56.com` displays a notice stating that TipTop Express has suspended service.
 
 ### Why is my TipTop `YHC…CN` parcel tracked via universal services in Peek?
 
-TipTop has no active direct tracking adapter in Peek, so Peek checks `YHC…CN` numbers through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) to surface scans relayed by carrying partners.
+TipTop has no direct carrier tracker connected in Peek, so Peek checks `YHC…CN` numbers through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) to surface scans relayed by carrying partners.
 
 ### Is TipTop Express still operating?
 
-As read on 28 November 2026, every page of `tiptop56.com` states: "TipTop Express has currently suspended service" and that `tiptop56.com` is not a courier company. If your seller gave you a `YHC…CN` number that shows no movement, contact the seller or marketplace promptly.
+As read on 13 December 2026, every page of `tiptop56.com` states: "TipTop Express has currently suspended service" and that `tiptop56.com` is not a courier company. If your seller gave you a `YHC…CN` number that shows no movement, contact the seller or marketplace promptly.
 
 ### Who delivers TipTop parcels in Europe or the UK?
 
@@ -98,12 +99,12 @@ TipTop's product pages describe air lines handing off to domestic last-mile cour
 
 ### How do I get help with a missing TipTop parcel?
 
-Contact the online seller or marketplace where you placed your order — they hold the shipping contract and handle refunds or replacements. TipTop's contact page (`tiptop56.com/aboutus/contact/`) lists phone `18858963860` and a Yiwu office address alongside its suspension notice.
+Contact the online seller or marketplace where you placed your order — they hold the shipping contract and handle refunds or replacements. TipTop's contact page (`tiptop56.com/aboutus/contact/`) lists phone `18858963860`, email `632381980@qq.com` and a Yiwu office address alongside its suspension notice.
 
 :::sources
-- [TipTop: 首页 (home page)](https://www.tiptop56.com/) – company name (义乌壹皓国际物流有限公司), service-suspension notice (`重要通知：TipTop Express 目前暂停服务`), disclaimer that `tiptop56.com` is not a courier company, cross-border routes and marketplace sellers served
+- [TipTop: 首页 (home page)](https://www.tiptop56.com/) – company name (义乌壹皓国际物流有限公司), service-suspension notice (`重要通知：TipTop Express 目前暂停服务`), disclaimer that `tiptop56.com` is not a courier company, cross-border routes and marketplace sellers served (read 13 December 2026)
 - [TipTop: 欧洲专线 (Europe dedicated line)](https://www.tiptop56.com/product/product2/) – 30+ European countries, 5–10 day reference, DDP only, USD 165 cap, prohibited items and RMB 300 shipper loss cap (no delay/damage compensation)
 - [TipTop: 英国平邮快线 (UK light express line)](https://www.tiptop56.com/product/product3/) – UK route via Hong Kong, ≤100 g, size limits, 5–7 day reference, USD 165 cap, no overseas return service
-- [TipTop: 联系我们 (contact page)](https://www.tiptop56.com/aboutus/contact/) – phone `18858963860`, Yiwu office address and service-suspension notice
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 digits + `CN` detection rule, `YH` + 12 digits + `CN` low-confidence rule, universal-provider tracking mode (`adapter: "universal"`) and help URL
+- [TipTop: 联系我们 (contact page)](https://www.tiptop56.com/aboutus/contact/) – phone `18858963860`, email `632381980@qq.com`, Yiwu office address and service-suspension notice (read 13 December 2026)
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 digits + `CN` high-confidence rule, `YH` + 12 digits + `CN` low-confidence rule, universal-provider tracking mode, website and help URLs
 :::

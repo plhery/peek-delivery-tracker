@@ -3,7 +3,7 @@ title: UniUni tracking: statuses, missed deliveries and contact
 description: Track a UniUni parcel in Canada or the US: UUS number formats, delivery photos, 48h reattempt and 30-day storage, delivery PIN, support phones and chatbot.
 slug: uniuni-tracking
 published: 2026-10-15
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 Track a UniUni (Uni Express Inc., Richmond, B.C.) parcel in Canada or the US by pasting your `UUS`, `UUSC`, `4C…US`, `U`, `UR`, `CAA0`/`USA0` or `JY` tracking number in the box above or on [uniuni.com/tracking](https://www.uniuni.com/tracking/) (up to 25 numbers at once). UniUni handles last-mile delivery for shops such as Shein and Temu, takes three drop-off proof photos, usually reattempts a missed delivery within 48 hours and holds parcels in warehouse `storage` for 30 days after a second failed attempt.
@@ -53,7 +53,7 @@ A failed attempt on UniUni's page carries the reason in brackets. After a second
 
 ## UniUni delivery, pickup and missed deliveries
 
-UniUni tells shippers it delivers from next day up to 7 days, and reaches 80% of Canada and 65% of the US. An estimated delivery date appears only once UniUni physically has the parcel, and the tracking page can show a time window for the delivery.
+UniUni tells shippers it delivers in 1–7 days, and reaches 100% of eligible areas in Canada and 75% of the US. An estimated delivery date appears only once UniUni physically has the parcel, and the tracking page can show a time window for the delivery.
 
 **Missed delivery.** After a first failed attempt, UniUni says it tries again within 48 hours in most cases, with nothing for you to do unless your delivery details need changing. After a second failed attempt, the parcel goes back to UniUni's warehouse. Once tracking shows `storage`, ask for a new delivery through the UniUni chatbot, with the delivery address, your contact details and any delivery instructions. The parcel is kept for 30 days. An attempt can also be rejected because the address is a USPS PO box or wrong: update your delivery details.
 
@@ -77,7 +77,7 @@ No updates at all usually means the seller hasn't handed the parcel over yet. Un
 
 ## UniUni customer service phone number
 
-UniUni's channels:
+As read on 13 December 2026, UniUni's channels:
 
 - **Chat** with UniUni support through the UniUni Chatbot on the [support page](https://www.uniuni.com/support/).
 - **Phone, Canada:** 1-604-229-2007 for the Pacific and Mountain time zones; 1-647-360-4178 for Central, Eastern and Atlantic.
@@ -88,17 +88,17 @@ The tracking result also shows a number to call for that parcel.
 
 ## Tracking UniUni parcels with Peek
 
-[Peek](/) names UniUni at once for numbers starting `UUS`, `UUSC`, `4C` (ending `US`) and `U9999`, for `UR` IDs, and for the CAA0 shape with a U after `CAA0`. For other numbers that are U and 15 digits, other CAA0 numbers, USA0 numbers and the JY shape, it asks UniUni and names it when UniUni knows the number. A uniuni.com tracking link with the number in it works too. A master number for a multi-piece shipment can't be tracked as one: add each parcel's own number.
+[Peek](/) names UniUni at once ("Detected carrier") for numbers starting `UUS`, `UUSC`, `4C` (ending `US`) and `U9999`, and for `UR` IDs. For other numbers that are `U` and 15 digits, `CAA0` and `USA0` numbers, `JY…CA…A…` numbers, 16-character `N` numbers (`N`, two digits, `E` or `T`, a digit, `D` and 10 digits) and `SPRCA` with 11 digits, Peek checks with UniUni and names it when UniUni knows the number. A uniuni.com tracking link with `?no=` and the number works too. A master number for a multi-piece shipment can't be tracked as one: add each parcel's own number.
 
-Peek reads UniUni's tracking and shows the status, each scan with its town and province or state on a map, the expected day or time window, the delivery time and the destination country. It shows times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out addresses, driver names and the delivery photos, so look at the photos on UniUni's page. `Delivered` and `Out for delivery` appear in Peek's own words; other lines show as UniUni writes them, without the reason in brackets.
+Peek reads UniUni's tracking and shows the status, each scan with its town and province or state on a map, the expected day or time window, the delivery time and the destination country. It shows times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out addresses, driver names and the delivery photos, so look at the photos on UniUni's page. `Delivered` and `Out for delivery` appear in Peek's own words; other lines show as UniUni writes them, without the reason in brackets. "Open the UniUni website" opens UniUni's tracking page.
 
-When UniUni hands a parcel to another courier, that courier's scans show up inside UniUni's history, but Peek doesn't follow the other courier's number. Parcels sent with [SpeedPAK](carrier:speedpak) or [DHL eCommerce](carrier:dhl-ecommerce) can name UniUni for the last mile, and Peek can then follow them on UniUni. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day UniUni scans the parcel out for delivery (when UniUni gives a time window, from half an hour before it opens), while UniUni's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you when the status changes.
+When UniUni hands a parcel to another courier, that courier's scans show up inside UniUni's history, but Peek doesn't follow the other courier's number. Parcels sent with [SpeedPAK](carrier:speedpak) or [DHL eCommerce](carrier:dhl-ecommerce) can name UniUni for the last mile, and Peek can then follow them on UniUni. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. on the carrier's clock on the day UniUni scans the parcel out for delivery (when UniUni gives a time window, from half an hour before it opens, keeping 2 minutes through the window; otherwise slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours), while UniUni's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to UniUni yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes and help link. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan adds "No tracking update since Mon 12 Oct", "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from UniUni" link to UniUni's support page; after three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same "Get help from UniUni" link. It can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about UniUni tracking
 
 ### Is UniUni legit?
 
-Yes. UniUni is operated by Uni Express Inc., based in Richmond, British Columbia, and handles last-mile deliveries in Canada and the United States for online retailers including Shein and Temu; it tells shippers it reaches 80% of Canada and 65% of the US.
+Yes. UniUni is operated by Uni Express Inc., based in Richmond, British Columbia, and handles last-mile deliveries in Canada and the United States for online retailers including Shein and Temu; it tells shippers it reaches 100% of eligible areas in Canada and 75% of the US.
 
 ### Are UniUni packages delivered by USPS or Canada Post?
 
@@ -120,7 +120,7 @@ Use the chatbot on [uniuni.com/support](https://www.uniuni.com/support/), or cal
 - [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – tracking, 25 numbers, estimated date, no updates, attempts, delivery photos
 - [UniUni: Customer Support](https://www.uniuni.com/support/) – chatbot, second attempt, re-delivery details, rejected attempts, storage for 30 days, PO boxes, pickup cities, address changes, damage, delivered but not received, driver feedback, returns, few sender details
 - [UniUni: Home](https://www.uniuni.com/) – last-mile delivery, Canada and US coverage, phone numbers and hours, proof photos
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – next day to 7 days, 80% of Canada and 65% of the US, three proof photos
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – 1–7 days, 100% of eligible areas in Canada and 75% US coverage, three proof photos (read 13 December 2026)
 - [UniUni: FAQ (French)](https://www.uniuni.com/fr/faqs-fr/) – Shein and Temu, misrouted parcels, Canada Post and USPS, military bases
 - [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – UR tracking IDs, URB batch IDs, order numbers
 - [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – delivery PIN in Canada, email and text, resent by the driver, no safe drop

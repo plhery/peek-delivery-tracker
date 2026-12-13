@@ -3,7 +3,7 @@ title: ZTO Express tracking: 中通快递 numbers, statuses, contact
 description: Track a ZTO Express (中通快递) parcel in China: 12- and 14-digit waybills, what 已签收 and 已代收 mean, ZTO International 771 numbers, transit times and 95311 contact.
 slug: zto-express-tracking
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 Track a ZTO Express (中通快递, Zhongtong) mainland China parcel by pasting its 12-digit or 14-digit (starting with `7`) waybill (`运单号`) in the box above or on [ZTO's Chinese tracker](https://www.zto.com/check). Founded in Shanghai on 8 May 2002 (38.52 billion parcels in 2025), ZTO carries parcels within China, such as online orders on their way to an address in China or to a forwarder's warehouse, where `已签收` ("Signed for") means the forwarder received it. International shipments go through [ZTO International](carrier:zto-international) with `771` numbers on ztoglobal.com, and ZTO's mainland hotline is `95311`.
@@ -60,7 +60,7 @@ From ZTO's FAQ:
 
 **Nothing yet.** If ZTO's tracker finds nothing under the number, check it with the seller. Meanwhile, a parcel filed under ZTO Express shows "Waiting for ZTO Express"; one filed under no carrier, "No tracking history yet".
 
-**No update.** When a parcel still on its way has had no new scan for 4 days, Peek notes that parcels often go quiet and adds a "Get help from ZTO Express" link to ZTO's contact page. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update.** If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to ZTO Express yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes and help link. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan flags "No tracking update since Mon 12 Oct", shows "Parcels often go quiet on long flights, at customs or over a weekend." and adds a "Get help from ZTO Express" link to ZTO's contact page; after three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same "Get help from ZTO Express" link. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Lost or damaged (in mainland China).** Ask the seller: under ZTO's agreement, the sender claims in writing within 30 days of learning of the loss or damage. Without insurance (`保价`), ZTO pays at most 500 yuan; an insured parcel, up to its declared value. Contents missing or damaged inside intact packaging are excluded, so check the parcel when you get it. See [lost parcels](guide:lost-parcel).
 
@@ -70,11 +70,12 @@ From ZTO's FAQ:
 
 ## ZTO Express contact number and customer service
 
-ZTO lists:
+As read on 13 December 2026, ZTO lists:
 
 - **95311**: its national customer service hotline in mainland China (`全国统一客服热线`), 08:30 to 17:30, its FAQ says. ZTO's English site calls it the "Customer Service Hotline".
 - **95720**: the number ZTO's couriers call you from (`中通业务员专属外呼号码`).
 - **Online customer service** (`在线客服`) on zto.com, plus ZTO's WeChat mini program and app.
+- **Headquarters:** No. 1685, Huazhi Road, Huaxin Town, Qingpu District, Shanghai, 201708 (`上海市青浦区华新镇华志路1685号`).
 
 For ZTO International's lines, see its page. For the order itself, ask the seller: the seller booked ZTO, not you.
 
@@ -82,9 +83,9 @@ For ZTO International's lines, see its page. For the order itself, ask the selle
 
 Paste the number in [Peek](/): it follows more than 5,500 carriers. A ZTO number pasted alone isn't enough for Peek to ask ZTO Express first. It asks some of the other carriers that use the shape (FedEx, DHL, BRT and Colis Privé for 12 digits, never ZTO; DPD, SEUR and BRT for 14 digits; ZTO International first for a 771 number), then tracking services, and shows "Checking tracking services…" meanwhile. If they have the parcel and name ZTO Express, Peek files it there and asks ZTO at its next check. After the tracking services, for 14 digits starting 73 or 79, Peek checks ZTO's own tracker in a browser and files the parcel under ZTO Express if ZTO has it. If nothing turns up, the line under the number says "not found yet · Peek keeps checking". To have Peek read ZTO's own tracker from the start, tap "Change" and pick ZTO Express under "Fits this number", or search for ZTO or 中通快递 (中通 alone also brings up ZTO International). On a parcel you've already added, use "Change carrier". Peek's ZTO lookup takes only the two shapes above: for any other, it notes that ZTO Express "doesn’t issue numbers like this one".
 
-Peek reads ZTO's own tracker, and opens a browser when ZTO asks for a check. For each scan it shows the step (table above), the town of the ZTO site that made it (the site's Chinese name where Peek can't place it) and the exact time, in your device's time zone (on peektracker.com and in the iPhone and Android apps, a line under the history names that zone). It leaves out ZTO's full line of each scan and, with it, couriers' contacts, phone numbers and the recipient's name and address, and shows no expected delivery date. ZTO's public tracker can leave out a parcel's earliest scans, and so can Peek. Peek follows the ZTO number only: a forwarder's number is another parcel to add.
+Peek reads ZTO's own tracker, and opens a browser when ZTO asks for a check. For each scan it shows the step (table above), the town of the ZTO site that made it (the site's Chinese name where Peek can't place it) and the exact time, in your device's time zone (on peektracker.com and in the iPhone and Android apps, a line under the history names that zone). It leaves out ZTO's full line of each scan and, with it, couriers' contacts, phone numbers and the recipient's name and address, and shows no expected delivery date. ZTO's public tracker can leave out a parcel's earliest scans, and so can Peek. "Open the ZTO Express website" opens `zto.com/check`. Peek follows the ZTO number only: a forwarder's number is another parcel to add.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, and up to every 5 minutes (each ZTO lookup opens a browser) from 6 a.m. local time on the day ZTO scans the parcel out for delivery, while ZTO's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact ZTO, the forwarder or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, and up to every 5 minutes (each ZTO lookup opens a browser) from 6 a.m. on the carrier's clock on the day ZTO scans the parcel out for delivery, while ZTO's own tracker answers, returning to the regular pace once Peek stored the newest scan 8 hours ago (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact ZTO, the forwarder or the seller for you.
 
 ## Questions about ZTO Express tracking
 
@@ -113,7 +114,7 @@ In mainland China, call `95311` (08:30 to 17:30 China time), or use online custo
 - [ZTO Express: 关于中通 (about ZTO)](https://www.zto.com/introduce/about/home) – founding, listings, 2025 parcels and network, Taobao since 2008
 - [ZTO Express: 首页 (home)](https://www.zto.com/) – 95311, 95720, app and WeChat
 - [ZTO Express: Home (English)](https://en.zto.com/) – "Customer Service Hotline: 95311"
-- [ZTO Express: 联系我们 (contact us)](https://www.zto.com/introduce/about/contact) – online customer service
+- [ZTO Express: 联系我们 (contact us)](https://www.zto.com/introduce/about/contact) – online customer service, Shanghai headquarters address and 95311 hotline (read 13 December 2026)
 - [ZTO Express: 常见问题 (FAQ)](https://www.zto.com/after/answers) – hotline hours, lockers, delivery fees and area, address changes, delivery times, waybill copy
 - [ZTO Express: 服务网点查询 (branch search)](https://www.zto.com/service/station) – the branch serving an address
 - [ZTO Express: 投诉反馈 (complaints)](https://www.zto.com/after/complaint/problemTypes) – complaint form behind a login

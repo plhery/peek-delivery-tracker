@@ -3,7 +3,7 @@ title: JD Logistics tracking: JD numbers, statuses and contact
 description: Track a JD Logistics (京东物流) parcel: what JD and VG numbers look like, what JD's tracking steps mean, who delivers in the US and how to reach JD.
 slug: jd-logistics-tracking
 published: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-13
 ---
 
 JD Logistics (京东物流, Jingdong Logistics) is JD.com's logistics business, itself listed in Hong Kong. Abroad it works under the brands JoyLogistics and JoyExpress: it ships sellers' stock from its warehouses in the US, the UK, Australia and other countries, and carries parcels from China for online sellers. Track a parcel on [JD's international tracker](https://www.jingdonglogistics.com/Tracking), in English, or paste the number in the box above. The number comes from the shop that shipped your order.
@@ -61,7 +61,7 @@ JD's pages don't say how many delivery attempts the local carrier makes, or wher
 
 **Nothing yet.** If JD's tracker finds nothing under the number, check it with the seller. Peek shows "Waiting for JD Logistics" and keeps checking.
 
-**No update for days.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new scan for 4 days, Peek notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks without a scan, it says to ask the seller instead), and adds a "Get help from JD Logistics" link to JD's contact page (once GOFO has taken over, "Get help from GOFO Express" and GOFO's customer service page). A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to JD Logistics yet." More in [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update for days.** If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to JD Logistics yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes and help link. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan flags "No tracking update since Mon 12 Oct", shows "Parcels often go quiet on long flights, at customs or over a weekend." and adds a "Get help from JD Logistics" link to JD's contact page (or "Get help from GOFO Express" once GOFO has taken over); after three weeks without a scan, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same help link. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Late or lost.** The seller booked JD, so ask the seller first. For its international express from China, JD's rules call the estimated delivery time on the waybill a reference only: JD refunds no shipping and pays no compensation when it's late. See [lost parcels](guide:lost-parcel).
 
@@ -71,10 +71,10 @@ JD's pages don't say how many delivery attempts the local carrier makes, or wher
 
 ## JD Logistics customer service and contact
 
-JD's international [Contact Us page](https://www.jingdonglogistics.com/contact) gives its customer service by country, with opening hours:
+As read on 13 December 2026, JD's international [Contact Us page](https://www.jingdonglogistics.com/contact) gives its customer service by country, with opening hours:
 
 - **United States**: org.cs.us1@jd.com, Monday to Friday, 8:00 to 17:00.
-- **United Kingdom**: org.cs.eu1@jd.com, Monday to Friday, 9:00 to 18:00, the same customer service as for Germany, the Netherlands and France.
+- **United Kingdom**: org.cs.eu1@jd.com, Monday to Friday, 9:00 to 18:00 (the same mailbox also serves Germany, the Netherlands and France).
 - **Australia**: +61 (02) 87239755 and org.cs.intl1@jd.com, Monday to Friday, 9:00 to 18:00.
 
 JD names no time zone for these hours, is closed on public holidays and lists no contact for Canada or Ireland. In China, JD's hotline is 950616, written 0086 950616 on JD's English International Express page; the [Contact Us page on jdl.com](https://www.jdl.com/en/contactUs) also has an "Online Consultation" button. For the order itself, ask the shop: the seller booked JD, not you.
@@ -87,7 +87,7 @@ Peek reads JD's international tracking: the status, each step in JD's words with
 
 For the JD numbers of parcels inside China (JD and 13 digits starting with 0; JDJ, JDK, JDV or JDX and 12 digits; JDVA, JDVB, JDVC or JDAZ and 11), Peek opens JD's Chinese tracker on jdl.com instead of the international one. For JDW and 12 digits, or JDAP and 11, it reads only the international tracker; for other JD numbers, the international one first, then the Chinese one when that has nothing. Peek shows the Chinese lines in Chinese, without the courier's name, phone number or the name of whoever signed. JD's Chinese tracker often asks for a check Peek can't pass: Peek then leaves it for that number for 6 hours or more, up to a day, so if a parcel inside China shows nothing in Peek, look it up on jdl.com. An empty answer from JD doesn't prove the number wrong: Peek keeps checking.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes (every 5 when it has to open JD's Chinese tracker) from 6 a.m. local time on the day JD scans the parcel out for delivery, while JD's own tracker answers; otherwise hourly. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact JD or the shop for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock on the day JD scans the parcel out for delivery, while JD's own tracker answers (every 5 minutes while lookups open JD's Chinese tracker in a browser, or once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours); otherwise hourly. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. "Open the JD Logistics website" opens JD's international tracking page. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact JD or the shop for you.
 
 ## Questions about JD Logistics tracking
 

@@ -3,7 +3,7 @@ title: FIRST LINE tracking: 1ST numbers, statuses and delivery
 description: Track a FIRST LINE (壹号专线) 1ST parcel from China: the 1ST number, English tracking statuses, USPS/GOFO/UniUni delivery in the US, transit times and support.
 slug: first-line-tracking
 published: 2026-10-21
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 FIRST LINE (壹号专线, *Shenzhen First Line Supply Chain Co., Ltd.*) is a Shenzhen forwarder in the 1ST group (*一代国际集团*) that ships e-commerce parcels from China, mostly to the US but also to Canada and Europe, and hands them to a local carrier for delivery. Paste the number from your shop's shipping details (a FIRST LINE waybill is `1ST` and 11 digits) in the box above or into the tracking box on `firstline56.com`.
@@ -62,7 +62,7 @@ FIRST LINE publishes no rules for delivery attempts, notice cards or pickup poin
 
 ## FIRST LINE parcel not arriving or tracking stuck
 
-**Only `Forecast has been received`.** FIRST LINE hasn't scanned the parcel yet. The group tells sellers that parcels handed over before 5 pm show online the same day. If nothing follows for days, ask the seller whether it has shipped.
+**Only `Forecast has been received`.** FIRST LINE hasn't scanned the parcel yet. The group tells sellers that parcels handed over before 5 pm show online the same day, and after 5 pm by 10 am the next day. If nothing follows for days, ask the seller whether it has shipped.
 
 **No news after the export lines.** The flight and import clearance come next, and the history can stay still for days. If it stays still well past the times above, ask the seller. More in [why tracking stops updating](guide:tracking-not-updating).
 
@@ -74,7 +74,7 @@ FIRST LINE publishes no rules for delivery attempts, notice cards or pickup poin
 
 ## FIRST LINE contact and customer service
 
-FIRST LINE's contact page, in Chinese, lists a customer service centre (客维中心) and its office: 3rd floor, Building 36, Zone 5, Cuigang Industrial Park, Huaide, Fuyong, Bao'an District, Shenzhen, China. No hours or languages are given. The 1ST group's site has a complaints form (投诉建议) asking for a phone number, an email address and the message.
+As read on 13 December 2026, FIRST LINE's Chinese contact page lists a customer service centre (`客维中心`, `17875867292`), customer service hotline (`客服热线`, `13823642553`, also on WeChat), administration landline (`0755-2977 8100`, also listed on the 1ST group site) and office address: 3rd floor, Building 36, Zone 5, Cuigang Industrial Park, Huaide, Fuyong, Bao'an District, Shenzhen, China. No hours or languages are given. The 1ST group's site has a complaints form (投诉建议) asking for a phone number, an email address and the message.
 
 These channels serve the sellers, FIRST LINE's customers; it publishes no help for recipients. Ask the seller about the order and the delivering carrier about the delivery.
 
@@ -84,7 +84,7 @@ These channels serve the sellers, FIRST LINE's customers; it publishes no help f
 
 Peek reads FIRST LINE's tracker and shows the status, the history (up to 100 scans), the place of each scan without its postcode, and each scan's time, read on that place's clock. Lines show as FIRST LINE writes them, relayed USPS, GOFO or UniUni scans included, except an exact `Delivered`, which appears in Peek's own words. The tracker gives no destination country, delivering company, last-mile number or proof of delivery, so Peek shows none. Its only delivery estimate is a relayed USPS "Out for Delivery, Expected Delivery …" scan: while that scan is the newest, Peek shows that day's window when the scan gives one; a scan with only a latest time adds no estimate, since "Out for delivery" already means today. It doesn't switch to USPS, GOFO or UniUni: if the seller gives you the last-mile number, add it as a parcel of its own.
 
-While the parcel is open on screen, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day it goes out for delivery, while FIRST LINE's own tracker answers (through tracking services alone: hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while the parcel is open or notifications are on); otherwise hourly. It can notify you of every scan, important steps only or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact FIRST LINE or the seller for you.
+While the parcel is open on screen, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. on the carrier's clock on the day it goes out for delivery (slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours, unless a relayed USPS delivery window is open), while FIRST LINE's own tracker answers (through tracking services alone: hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while the parcel is open or notifications are on); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel stays on "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to FIRST LINE yet." — after four days it still shows the "No tracking update since …" flag, while the handover line takes the place of the quiet notes. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan adds "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend.", switching after three weeks to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact FIRST LINE or the seller for you.
 
 ## Questions about FIRST LINE tracking
 
@@ -112,7 +112,7 @@ Contact the seller or marketplace where you ordered: FIRST LINE's Shenzhen custo
 - [FIRST LINE: 壹号专线 (home)](http://www.firstline56.com/) – tracking box, Chinese site, address in the footer
 - [FIRST LINE: 追踪单号 (tracking)](http://www.firstline56.com/track.php) – the tracker the home page's box opens
 - [FIRST LINE: 公司简介 (about)](http://www.firstline56.com/aboutus.php) – company name, a Shenzhen forwarder for cross-border sellers, its US and Canada lines
-- [FIRST LINE: 联系我们 (contact)](http://www.firstline56.com/contact.php) – customer service centre, office address
+- [FIRST LINE: 联系我们 (contact)](http://www.firstline56.com/contact.php) – customer service centre (`17875867292`), hotline (`13823642553`), landline (`0755-2977 8100`), office address (read 13 December 2026)
 - [FIRST LINE: 美国小包 (US parcel line)](http://www.firstline56.com/business.php?id=4) – route, delivering carriers, carrier names for marketplaces, delivery times and area, DDP, returns, claims, delivered but not received
 - [FIRST LINE: 美国海运小包 (US sea parcel line)](http://www.firstline56.com/business.php?id=5) – Matson, FedEx and USPS, 19 to 31 days
 - [FIRST LINE: 加拿大小包 (Canada parcel line)](http://www.firstline56.com/business.php?id=6) – Vancouver or Toronto, Canada Post, delivery time, DDP

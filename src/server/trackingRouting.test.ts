@@ -4867,6 +4867,48 @@ describe('rechecks of a number nobody has answered', () => {
     expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24', 'ParcelsApp'])).toEqual(['Ship24', 'ParcelsApp']);
     expect(recheckSources('NOSHAPE42', ['17TRACK', 'Ship24', 'ParcelsApp', 'Postal Ninja'])).toEqual(['Postal Ninja']);
   });
+  it('asks one provider every third day about a number nothing has answered for 3 days after it was added', async () => {
+    const day = 86_400_000;
+    const at = (days: number) => new Date(time.getTime() + days * day);
+    const old = (overrides: JsonObject = {}) => unseen({ created_at: at(-4).toISOString(), ...overrides });
+    const check = async (days: number, input: JsonObject, scheduled = true) => {
+      const run = setup(at(days));
+      run.universal.mockRejectedValue(new NotFoundError('Provider'));
+      run.direct.mockRejectedValue(new NotFoundError('Carrier'));
+      const outcome = await run.router.fetch(input, scheduled).catch((error: unknown) => error);
+      expect(outcome).toBeInstanceOf(RoutingDeferred);
+      return { asked: sources(run.universal), routing: (outcome as RoutingDeferred).routing };
+    };
+    // Its first check nobody asked for from day 3 asks one provider, and keeps when.
+    const first = await check(0, old());
+    expect(first.asked).toEqual(['ParcelsApp']);
+    expect(first.routing.naming_asked_at).toBe(time.toISOString());
+    // A day on, the next asks none, and the schedule waits for the third day, a day at most.
+    vi.mocked(monitoring.reportRoutingEvent).mockClear();
+    const rested = await check(1, old({ carrier_data: { routing: first.routing } }));
+    expect(rested.asked).toEqual([]);
+    expect(rested.routing.naming_asked_at).toBe(time.toISOString());
+    expect(rested.routing.quiet_until).toBe(at(2).toISOString());
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('naming_spaced', expect.anything());
+    expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('all_providers_unavailable', expect.anything());
+    // A check someone asked for, as opening the parcel brings, asks every provider as before, and the next third day
+    // counts from it.
+    const opened = await check(1, old({ carrier_data: { routing: first.routing } }), false);
+    expect(opened.asked).toEqual(expect.arrayContaining(['ParcelsApp', 'Ship24', '17TRACK']));
+    expect(opened.routing.naming_asked_at).toBe(at(1).toISOString());
+    expect((await check(3, old({ carrier_data: { routing: opened.routing } }))).asked).toEqual([]);
+    // Three days on, one provider again: the discovery cursor moved on.
+    expect((await check(3, old({ carrier_data: { routing: rested.routing } }))).asked).toEqual(['Ship24']);
+    // Before day 3, every provider as before.
+    expect((await check(0, unseen({ created_at: at(-2).toISOString() }))).asked).toEqual(['ParcelsApp', 'Ship24', '17TRACK']);
+    // So for a parcel a provider tracks, one with progress, and one whose number a provider named.
+    for (const routing of [state({ preferred_provider: 'Ship24', preferred_number: 'TEST12' }), state({ discovered_carrier: 'fedex' })]) {
+      expect((await check(1, old({ carrier_data: { routing: { ...first.routing, ...routing } } }))).asked.length).toBeGreaterThan(1);
+    }
+    const moving = await check(1, old({ current_stage: 'in_transit', carrier_data: { routing: first.routing } }));
+    expect(moving.asked.length).toBeGreaterThan(1);
+    expect(moving.routing).not.toHaveProperty('naming_asked_at');
+  });
 });
 
 describe('routingFailure with carrier package errors', () => {

@@ -279,6 +279,12 @@ export interface RoutingState extends JsonObject {
   carrier_named_at?: string;
   /** The carrier without an adapter of its own last reported as a candidate for one: a number counts once. */
   support_opportunity?: string;
+  /**
+   * For a parcel filed under no carrier that nothing has answered for, when a check last asked a universal provider
+   * about its number. From 3 days after the parcel was added, a check nobody asked for asks one again only 3 days on
+   * (NAMING_SPACING_MS).
+   */
+  naming_asked_at?: string;
 }
 
 let rules: string | undefined;
@@ -434,6 +440,14 @@ const OWN_TURN_GRACE_MS = UNIVERSAL_SPACING_MS;
  */
 const FIRST_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
 const FIRST_ROUND_MS = DAY;
+/**
+ * A number filed under no carrier that nothing has answered for by 3 days after the parcel was added
+ * (NAMING_SLOW_AFTER_MS) is rarely named later by a provider: a check nobody asked for then asks one provider about
+ * it once every 3 days from the last check that asked one (NAMING_SPACING_MS), not on each of its checks. A check
+ * someone asked for (adding, opening, refreshing or changing the parcel) asks them as before.
+ */
+const NAMING_SLOW_AFTER_MS = 3 * DAY;
+const NAMING_SPACING_MS = 3 * DAY;
 /**
  * Beside the filed carrier's label alone, a round asks two providers rather than all of them, these two first: the ones
  * whose history most often brought news there, mostly the legs before the carrier's own. In the six weeks to
@@ -2254,6 +2268,16 @@ export class TrackingRouter {
       && FIRST_ROUND.every((source) => sources.includes(source));
     const laterRound = (source: UniversalSource) => firstRound && !FIRST_ROUND.includes(source) && source !== priority
       && source !== preferred;
+    // A number filed under no carrier that nothing has answered for, 3 days after the parcel was added: a check nobody
+    // asked for asks one provider about it, as a recheck does (recheckSources), once every 3 days (NAMING_SPACING_MS).
+    const nameless = declared === 'unknown' && universalNumber === number && !state.confirmed_carrier && !state.discovered_carrier
+      && !state.preferred_provider && String(parcel.current_stage ?? 'pending') === 'pending';
+    if (!nameless) delete state.naming_asked_at;
+    const added = millis(parcel.created_at);
+    const namingSpaced = nameless && added > 0 && now().getTime() - added >= NAMING_SLOW_AFTER_MS;
+    const slowNaming = scheduled && namingSpaced;
+    const namingTurn = () => namingSpaced ? millis(state.naming_asked_at) + NAMING_SPACING_MS : 0;
+    const namingRests = slowNaming && namingTurn() > now().getTime();
     // Beside the filed carrier's label alone, a round makes two lookups (LABEL_ROUND): the provider the scraper puts
     // first for the number's shape and the one that tracks the parcel come first, then ParcelsApp and 17TRACK. Another
     // provider stands in only for one of these the check could not ask: its wait for the number, its service's pause, a
@@ -2268,7 +2292,7 @@ export class TrackingRouter {
     // The first round's providers, and those a round beside a label asks first, come before those held back, so a check
     // knows whether they could be asked.
     const everyProvider = [...listed.filter((source) => !asksLater(source)), ...listed.filter(asksLater)];
-    const ordered = sparse ? recheckSources(universalNumber, everyProvider, this.options.enablePostalNinja) : everyProvider;
+    const ordered = sparse || slowNaming ? recheckSources(universalNumber, everyProvider, this.options.enablePostalNinja) : everyProvider;
     // When a scheduled check starting from the state this check leaves could first ask anyone, as
     // epoch milliseconds: the carrier asked first, and those detection and discovery point to,
     // once their failure's wait is over (the one asked first, while a provider serves the parcel,
@@ -2283,7 +2307,7 @@ export class TrackingRouter {
         && (carrier === declared || (state.confirmed_carrier === carrier && state.confirmed_number === number)
           || !requiredRequirements(carrier, number).length);
       const turns = everyProvider.filter((source) => !awaitsInput(source) && !(source === 'Postal Ninja' && ninjaAfter.length))
-        .map((source) => Math.max(millis(state.failures[source]?.retry_at), laterRound(source) ? roundEnds : 0));
+        .map((source) => Math.max(millis(state.failures[source]?.retry_at), laterRound(source) ? roundEnds : 0, namingTurn()));
       const own = asks(filed) ? Math.max(millis(state.failures[filed]?.retry_at), state.preferred_provider && !servedBy ? millis(state.direct_retry_at) : 0,
         askableAt(filed)) : null;
       if (own !== null) turns.push(own);
@@ -2368,7 +2392,7 @@ export class TrackingRouter {
       // Node's AbortSignal.timeout requires integer milliseconds.
       const remaining = Math.floor(universalDeadline - performance.now());
       if ((visit !== 'again' && attemptedUniversal.has(source)) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()
-        || (scheduled && awaitsInput(source)) || (sparse && attempts > 0)) return null;
+        || (scheduled && awaitsInput(source)) || ((sparse || slowNaming) && attempts > 0) || namingRests) return null;
       if (source === 'Postal Ninja' && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
       if (laterRound(source) && !prefetchedUniversal.has(source) && !FIRST_ROUND.some((first) => pausing(first) || awaitsInput(first))) return null;
       if (besideLabel && attempts >= LABEL_ROUND.length) return null;
@@ -2449,6 +2473,7 @@ export class TrackingRouter {
         token = lease.token;
       }
       attempts++;
+      if (nameless && !reused) state.naming_asked_at = iso(now().getTime());
       const before = performance.now();
       let kind: RoutingFailureKind | null = null;
       let retryAfterMs = 0;
@@ -2826,7 +2851,11 @@ export class TrackingRouter {
     // "not found" from sending the parcel to other carriers.
     if (declared === 'unknown' && state.confirmed_carrier && state.confirmed_number === number
       && emptyDirect.has(state.confirmed_carrier)) clearConfirmation(state);
-    state.discovery_cursor = (offset + Math.max(1, [...attemptedUniversal].filter((source) => rotation.includes(source)).length)) % Math.max(1, rotation.length);
+    // A check that left the providers to the next third day keeps the cursor: the next provider asked is the next in turn.
+    if (!namingRests) {
+      state.discovery_cursor = (offset + Math.max(1, [...attemptedUniversal].filter((source) => rotation.includes(source)).length))
+        % Math.max(1, rotation.length);
+    }
     const deadlines = [...Object.entries(state.failures).filter(([provider]) => !awaitsInput(provider))
       .map(([, failure]) => millis(failure.retry_at)), ...heldUntil.values()].filter((time) => time > now().getTime());
     state.next_check_at = iso(Math.max(now().getTime() + 15 * 60_000, Math.min(...deadlines, now().getTime() + HOUR)));
@@ -2836,7 +2865,7 @@ export class TrackingRouter {
     // checks wait for the earliest, a day at most, rather than ask nobody hourly until then.
     const turn = nextTurn();
     if (turn > millis(state.next_check_at)) state.quiet_until = iso(Math.min(turn, now().getTime() + DAY));
-    report('all_providers_unavailable', preferred ?? 'none');
+    report(namingRests ? 'naming_spaced' : 'all_providers_unavailable', preferred ?? 'none');
     return defer();
   }
 }

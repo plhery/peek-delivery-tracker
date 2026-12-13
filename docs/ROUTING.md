@@ -176,6 +176,10 @@ through the same proxy host with another login, as the datacenter pool's, is not
      postcode the parcel lacks: they stand in for it. When the setting leaves out either of
      the two, every provider is asked as before. The Add preflight still asks ParcelsApp and
      Ship24.
+   - From 3 days after the parcel was added, while nothing has answered for such a number, a
+     check nobody asked for asks one provider about it every third day from the last check
+     that asked one, picked as for an account's recheck (below), and none in between. A check
+     someone asked for (adding, opening, refreshing or changing the parcel) asks them as before.
    - Track123 is asked through a courier's own page, so only about the carrier a lookup is
      filed under, when the scraper lists a page that answered that carrier's public numbers
      (FedEx, UPS and DHL among them). It then takes its place in the carrier's order like any
@@ -1675,6 +1679,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `carrier_rested` | A scheduled check left USPS resting after a spell of refusals and asked the providers (Rate limits, under When a source fails) |
 | `carrier_retry_awaited` | The carrier that answers for the parcel failed in passing and the scheduled check waits for its retry, asking no provider |
 | `all_providers_unavailable` | Uncovered parcel or broad outage |
+| `naming_spaced` | A check nobody asked for left the providers to the next third day of a number nothing has answered for since 3 days after it was added |
 | `health_store_unavailable` | Migration or database coordination problem (Sentry issue) |
 | `carrier_auto_swapped` | A carrier correction was committed. A signal, unless detection already names the new carrier for the number or lists it first among the carriers recognition asks for the parcel's lookup country: then the line has `category` `detected` |
 | `carrier_mismatch_confirmed` | Signal: a carrier that detection neither names nor lists first for the number tracks the parcel, so detection rules could be improved |

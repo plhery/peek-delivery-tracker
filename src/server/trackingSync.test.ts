@@ -12484,24 +12484,42 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
   const every = ['ParcelsApp', 'Ship24', '17TRACK'];
 
   it('asks one universal provider at a recheck nobody asked for, each one when someone asks', async () => {
-    const parcel = unseen('unseen', { last_synced_at: '2026-09-02T10:00:15Z' });
-    await expect(asked((service) => service.sync(), [parcel])).resolves.toEqual(every);
+    // Added a day before: its one-day recheck.
+    const parcel = unseen('unseen', { created_at: '2026-09-02T09:00:00Z', last_synced_at: '2026-09-02T10:00:15Z' });
+    const at = '2026-09-03T10:00:00Z';
+    await expect(asked((service) => service.sync(), [parcel], at)).resolves.toEqual(every);
     vi.stubEnv('TRACKING_ENABLE_UNSEEN_RECHECKS', 'true');
+    await expect(asked((service) => service.sync(), [parcel], at)).resolves.toEqual(['ParcelsApp']);
+    await expect(asked((service) => service.syncPackage(parcel, { trigger: 'release' }), [parcel], at)).resolves.toEqual(['ParcelsApp']);
+    await expect(asked((service) => service.syncPackage(parcel, { trigger: 'refresh' }), [parcel], at)).resolves.toEqual(every);
+  });
+
+  it('asks one universal provider every third day from 3 days after the parcel was added, each one when someone asks', async () => {
+    // Added 3 days before, with no recheck flag: a check nobody asked for asks one, one someone asked for each.
+    const parcel = unseen('unseen', { last_synced_at: '2026-09-02T10:00:15Z' });
     await expect(asked((service) => service.sync(), [parcel])).resolves.toEqual(['ParcelsApp']);
     await expect(asked((service) => service.syncPackage(parcel, { trigger: 'release' }), [parcel])).resolves.toEqual(['ParcelsApp']);
     await expect(asked((service) => service.syncPackage(parcel, { trigger: 'refresh' }), [parcel])).resolves.toEqual(every);
+    // So does the check a reader opening a lookup's link brings.
+    const link = unseen('link', { user_id: null, one_off: true, last_synced_at: '2026-09-02T10:00:15Z' });
+    await expect(asked((service) => service.syncPackage(link, { trigger: 'opened' }), [link])).resolves.toEqual(every);
+    // The next check nobody asked for within 3 days asks none.
+    const asked1 = { ...parcel, carrier_data: { routing: { ...routing, naming_asked_at: '2026-09-04T04:00:00Z' } } };
+    await expect(asked((service) => service.syncPackage(asked1, { trigger: 'release' }), [asked1])).resolves.toEqual([]);
   });
 
   it('asks one universal provider at a release\'s re-check of a lookup that left the schedule unseen, with its flag', async () => {
-    const lookup = unseen('lookup', { user_id: null, one_off: true, last_synced_at: '2026-09-02T10:00:15Z' });
+    // Added a day before.
+    const lookup = unseen('lookup', { user_id: null, one_off: true, created_at: '2026-09-02T09:00:00Z', last_synced_at: '2026-09-02T10:00:15Z' });
+    const at = '2026-09-03T10:00:00Z';
     const release = (parcel: JsonObject) => (service: TrackingSyncService) => service.syncPackage(parcel, { trigger: 'release' });
     vi.stubEnv('TRACKING_ENABLE_UNSEEN_RECHECKS', 'true');
-    await expect(asked(release(lookup), [])).resolves.toEqual(every);
+    await expect(asked(release(lookup), [], at)).resolves.toEqual(every);
     vi.stubEnv('TRACKING_ENABLE_SPARSE_LOOKUP_RECHECKS', 'true');
-    await expect(asked(release(lookup), [])).resolves.toEqual(['ParcelsApp']);
-    await expect(asked((service) => service.syncPackage(lookup, { trigger: 'refresh' }), [])).resolves.toEqual(every);
+    await expect(asked(release(lookup), [], at)).resolves.toEqual(['ParcelsApp']);
+    await expect(asked((service) => service.syncPackage(lookup, { trigger: 'refresh' }), [], at)).resolves.toEqual(every);
     // Five hours after it was added, the lookup is still on its hourly schedule: it asks its first day's two providers.
-    await expect(asked(release({ ...lookup, last_synced_at: null }), [], '2026-09-01T14:00:00Z')).resolves.toEqual(['ParcelsApp', '17TRACK']);
+    await expect(asked(release({ ...lookup, last_synced_at: null }), [], '2026-09-02T14:00:00Z')).resolves.toEqual(['ParcelsApp', '17TRACK']);
   });
 });
 

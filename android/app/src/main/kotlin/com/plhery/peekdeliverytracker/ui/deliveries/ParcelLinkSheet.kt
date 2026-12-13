@@ -134,7 +134,8 @@ import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
-import com.plhery.peekdeliverytracker.core.writtenAheadOnly
+import com.plhery.peekdeliverytracker.core.writtenAheadLine
+import com.plhery.peekdeliverytracker.core.writtenAheadStep
 import com.plhery.peekdeliverytracker.core.writtenDelivery
 import com.plhery.peekdeliverytracker.platform.Device
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -673,8 +674,9 @@ private fun LinkShared(
                     // A gift's recipient usually pays them at the door.
                     localizer.importCharges(parcel)?.let { SharedImportCharges(it, asksForNumber = parcel.trackingNumber.isEmpty()) }
                     if (identities.catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate) {
-                        // While the card says the carrier posts a pre-written timeline, its steps show at first.
-                        ParcelJournal(parcel, tint, planOpen = gift != ParcelLinkGift.Own && parcel.writtenAheadOnly)
+                        // While the card names how far the carrier's pre-written route goes, or says it posts a pre-written
+                        // timeline, its steps show at first.
+                        ParcelJournal(parcel, tint, planOpen = gift != ParcelLinkGift.Own && parcel.writtenAheadLine != null)
                     }
                     if (feedback != null) {
                         ParcelFeedbackQuestion(
@@ -987,8 +989,9 @@ private fun SharedParcelCard(
     val secondary = colors.secondaryText
     val uriHandler = LocalUriHandler.current
     val placed = parcel.hasMappedPlace
-    val writtenAhead = parcel.writtenAheadBy?.takeIf { !gift && parcel.writtenAheadOnly }
-    WrittenAheadCounted(parcel.id, writtenAhead != null) { source.action(it) }
+    val writtenAhead = if (gift) null else localizer.writtenAheadText(parcel)
+    val writtenStep = if (gift) null else parcel.writtenAheadStep
+    WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
     val arrived = !placed && parcel.currentStage == TrackingStage.Delivered && !large
     val label = if (parcel.carrier != CarrierId.Unknown || parcel.hasCarrierUpdate) {
         PipLabel(identity, numberHint?.masked ?: CarrierCatalog.format(parcel.trackingNumber, parcel.carrier))
@@ -1113,11 +1116,12 @@ private fun SharedParcelCard(
                     if (!gift && parcel.scheduledDelivery) {
                         EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
                     }
-                    // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: that it
-                    // is pre-written, and then only who to ask.
+                    // A carrier that wrote its route ahead: how far it goes past the scans, as no real scan, or, with no such
+                    // step and nothing confirmed past the order's registration, that the timeline is pre-written; then only
+                    // who to ask.
                     writtenAhead?.let {
                         Text(
-                            localizer.writtenAheadLine(it), Modifier.testTag(LINK_WRITTEN_AHEAD),
+                            it, Modifier.testTag(LINK_WRITTEN_AHEAD),
                             color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
                         )
                     }
@@ -1161,7 +1165,7 @@ private fun SharedParcelCard(
                 // Without a route to draw, the kraft parcel keeps the card company, its carrier's label on its side.
                 if (!placed && !arrived && !large) SmallPip(Modifier.size(width = 84.dp, height = Dp.Unspecified).testTag(LINK_PIP), label = label)
             }
-            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true)
+            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage)
         }
     }
     if (atlas != null && route != null) {

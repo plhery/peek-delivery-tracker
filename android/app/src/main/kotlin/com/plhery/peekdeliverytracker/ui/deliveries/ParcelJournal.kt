@@ -113,9 +113,11 @@ import kotlinx.coroutines.delay
  * Before the days, apart from the scans, one line says the carrier's site shows steps that are only predictions, and
  * keeps them folded behind it ([PredictedSteps]): those it planned and has not confirmed, and those it wrote in advance
  * whose time has passed (`writtenAheadEvents`). A carrier that writes its route ahead (`writtenAheadBy`) is named in the
- * line, which says its site lists the whole route in advance, and gets it even with no step to list ([PredictedNote]). With
- * `planOpen`, the steps show at first, still greyed and apart from the scans: the page says under the status that the
- * carrier posts a pre-written timeline ([com.plhery.peekdeliverytracker.core.writtenAheadOnly]). Where a scan or such a step shows a time of day, a line in caption2 in
+ * line, which says its site lists the whole route in advance, delivery included, or, when none of the steps listed is a
+ * delivery, only that it wrote them before they happened, and gets it even with no step to list ([PredictedNote]). With
+ * `planOpen`, the steps show at first, still greyed and apart from the scans: the page says under the status how far the
+ * carrier's pre-written route goes ([com.plhery.peekdeliverytracker.core.writtenAheadStep]), or that it posts a pre-written
+ * timeline ([com.plhery.peekdeliverytracker.core.writtenAheadOnly]). Where a scan or such a step shows a time of day, a line in caption2 in
  * the opaque secondary grey, 22 under the last row, says the times are the phone's and names its zone as the app
  * language names it all year ([Localizer.timeZoneName]).
  *
@@ -159,10 +161,16 @@ internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Mod
     // Open at first while the page says the carrier posts a pre-written timeline, folded again once a scan takes the
     // parcel past its registration.
     var predictedOpen by rememberSaveable(planOpen) { mutableStateOf(planOpen) }
-    // A carrier that writes its route ahead is named: its site lists the whole route in advance, delivery included.
+    // A carrier that writes its route ahead is named: its site lists the whole route in advance, delivery included, or,
+    // when none of the steps listed is a delivery, it wrote them before they happened.
     val identities = LocalCarrierIdentities.current
+    val writtenNote = if (predicted.isNotEmpty() && predicted.none { it.stage == TrackingStage.Delivered }) {
+        "timeline.writtenAhead.noteWithoutDelivery"
+    } else {
+        "timeline.writtenAhead.note"
+    }
     val predictedNote = parcel.writtenAheadBy?.let { identities?.displayName(it, language) }
-        ?.let { localizer.text("timeline.writtenAhead.note", mapOf("carrier" to it)) }
+        ?.let { localizer.text(writtenNote, mapOf("carrier" to it)) }
         ?: localizer.text("timeline.predicted.note")
     // A copy the journal shows under its scan is current through that scan.
     val currentId = remember(parcel, entries) {

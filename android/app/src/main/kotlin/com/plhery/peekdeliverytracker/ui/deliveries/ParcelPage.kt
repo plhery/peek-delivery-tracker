@@ -96,7 +96,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.shipmentFacts
 import com.plhery.peekdeliverytracker.core.waitingAt
-import com.plhery.peekdeliverytracker.core.writtenAheadOnly
+import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -433,7 +433,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
         RoundOverCounted(state, parcel)
-        WrittenAheadCounted(parcel.id, parcel.writtenAheadOnly && !state.source.isFrozen(parcel)) { state.source.action(it) }
+        WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
         PickupPoint(state, parcel)
@@ -632,8 +632,9 @@ private fun PassAndHistory(columns: Boolean, modifier: Modifier, content: @Compo
 @Composable
 private fun PageHistory(state: DeliveriesState, parcel: Parcel, pageId: UUID, history: Boolean, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(STACK_SPACING)) {
-        // While the page says the carrier posts a pre-written timeline, its steps show at first.
-        if (history) Journal(parcel, planOpen = parcel.writtenAheadOnly && !state.source.isFrozen(parcel), state.source.parcelCheck(parcel).sweeping)
+        // While the page names how far the carrier's pre-written route goes, or says it posts a pre-written timeline, its
+        // steps show at first.
+        if (history) Journal(parcel, planOpen = parcel.writtenAheadLine != null && !state.source.isFrozen(parcel), state.source.parcelCheck(parcel).sweeping)
         SyncStatus(state, parcel, pageId)
     }
 }

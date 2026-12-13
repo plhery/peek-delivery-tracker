@@ -379,6 +379,20 @@ class ParcelJournalTest {
         assertTrue(compose.onAllNodes(hasTestTag(JOURNAL_PREDICTED)).fetchSemanticsNodes().isEmpty())
     }
 
+    // As src/components/TrackingJournal.test.tsx: steps written ahead with no delivery among them aren't the whole route.
+    @Test
+    fun aCarrierWhoseListedStepsHoldNoDeliverySaysOnlyThatItWroteThemBeforeTheyHappened() {
+        val label = scan(1, "2026-10-20T12:30:00Z", "The sender created a shipping label", TrackingStage.Registered)
+        val noDelivery = wroteAhead.filter { it.stage != TrackingStage.Delivered } +
+            PlannedTrackingEvent(description = "Export clearance completed", stage = TrackingStage.Customs, occurredAt = "2026-10-27T03:00:00Z")
+        show(parcel(listOf(label)).copy(carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = noDelivery))
+        assertEquals("GZYL wrote these steps before they happened. They aren’t real scans. Show them", lineWords())
+        // A delivery planned still ahead counts among the steps listed.
+        show(parcel(listOf(label)).copy(carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = noDelivery,
+            plannedEvents = listOf(ahead.copy(stage = TrackingStage.Delivered))))
+        assertEquals("$predictedNote Show them", lineWords())
+    }
+
     @Test
     fun theOpenedStepsStayOpenThroughAWindowMadeAgain() {
         shown = parcel(emptyList()).copy(carrier = CarrierId.Gzyl, writtenAheadEvents = wroteAhead)

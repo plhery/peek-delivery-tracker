@@ -736,6 +736,23 @@ class Localizer(
     fun writtenAheadLine(carrier: CarrierId): String =
         text("attention.writtenAhead", mapOf("carrier" to CarrierCatalog.shared.info(carrier, language).displayName))
 
+    /** "Pre-written by Meiteshun Logistics, not a real scan: At customs", naming `carrier` and the stage of `step` ([writtenAheadStep]). */
+    fun writtenAheadStepLine(carrier: CarrierId, step: PlannedTrackingEvent): String = text(
+        "attention.writtenAheadStep",
+        mapOf("carrier" to CarrierCatalog.shared.info(carrier, language).displayName, "stage" to text(step.stage.localizationKey)),
+    )
+
+    /**
+     * What a card's flag or a parcel's page says of a carrier that writes `parcel`'s route ahead ([Parcel.writtenAheadLine]):
+     * how far that route goes ([writtenAheadStepLine]), else that the timeline is pre-written ([writtenAheadLine]); null
+     * when neither holds.
+     */
+    fun writtenAheadText(parcel: Parcel): String? {
+        val writer = parcel.writtenAheadBy ?: return null
+        parcel.writtenAheadStep?.let { return writtenAheadStepLine(writer, it) }
+        return if (parcel.writtenAheadOnly) writtenAheadLine(writer) else null
+    }
+
     /** The estimate a card, a widget or a shared line gives: a window of days that has begun, by the day it ends. */
     fun parcelDeliveryEstimate(parcel: Parcel, now: Instant = AppClock.now()): String? {
         val value = shownEstimate(parcel, now) ?: return null

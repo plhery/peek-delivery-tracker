@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
@@ -42,6 +43,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -63,6 +65,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -367,15 +370,25 @@ private fun stillAhead(parcel: Parcel, time: Instant): Boolean {
  * `ExperimentalJourneyRail` (A-S74): the six steps of a journey as capsules 3 tall, 4 apart when `compact` and 5
  * otherwise, those up to `stage`'s in `tint` and the rest in the secondary grey at 15 %, eased over 0.24 s as the
  * parcel moves on (at once under Reduce Motion). Only a new step eases (`.animation(_:value: current)`): a new tint
- * alone, or the appearance changing, shows at once. TalkBack reads it as one element: "Delivery progress", and the step.
+ * alone, or the appearance changing, shows at once. The steps past `stage`'s up to `written`'s, the stage a carrier's
+ * route written in advance reaches ([com.plhery.peekdeliverytracker.core.writtenAheadStep]), are dashed in `tint` at
+ * 45 %, 4 on and 3 off, never filled: no real scan. TalkBack reads it as one element: "Delivery progress", and the step.
  */
 @Composable
-fun JourneyRail(stage: TrackingStage?, tint: Color, modifier: Modifier = Modifier, compact: Boolean = false, empty: Boolean = false) {
+fun JourneyRail(
+    stage: TrackingStage?,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    empty: Boolean = false,
+    written: TrackingStage? = null,
+) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val reduceMotion = PeekTheme.reduceMotion
     val steps = TrackingStage.core.size
     val current = (stage?.metadata?.progress ?: 0).coerceIn(0, steps - 1)
+    val reach = if (empty) -1 else written?.metadata?.progress ?: -1
     val label = localizer.text("native.deliveryProgress")
     val step = localizer.text(
         "progress.step",
@@ -392,13 +405,37 @@ fun JourneyRail(stage: TrackingStage?, tint: Color, modifier: Modifier = Modifie
             .clearAndSetSemantics {
                 contentDescription = label
                 stateDescription = step
+                this[JourneySteps] = List(steps) { if (!empty && it <= current) '#' else if (it in (current + 1)..reach) '~' else '.' }.joinToString("")
             },
         horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 5.dp),
     ) {
         repeat(steps) { index ->
-            val fill by animateColorAsState(if (!empty && index <= current) tint else rest, fills, label = "journey step")
-            Box(Modifier.weight(1f).fillMaxHeight().background(fill, CapsuleShape))
+            val dashed = index in (current + 1)..reach
+            val fill by animateColorAsState(
+                if (!empty && index <= current) tint else if (dashed) Color.Transparent else rest, fills, label = "journey step",
+            )
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(fill, CapsuleShape)
+                    .then(if (dashed) Modifier.clip(CapsuleShape).drawBehind { writtenDashes(tint.copy(alpha = tint.alpha * 0.45f)) } else Modifier),
+            )
         }
+    }
+}
+
+/** A [JourneyRail]'s steps as filled (#), dashed (~) or empty (.), for the tests, as the web's tests read its track. */
+internal val JourneySteps = SemanticsPropertyKey<String>("JourneySteps")
+
+/** A written step's dashes along a [JourneyRail] capsule: 4 on, 3 off, from its start. */
+private fun DrawScope.writtenDashes(color: Color) {
+    val dash = 4.dp.toPx()
+    val step = dash + 3.dp.toPx()
+    var x = 0f
+    while (x < size.width) {
+        drawRect(color, Offset(x, 0f), Size(minOf(dash, size.width - x), size.height))
+        x += step
     }
 }
 

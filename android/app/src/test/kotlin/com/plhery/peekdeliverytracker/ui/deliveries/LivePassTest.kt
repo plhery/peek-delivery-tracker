@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
@@ -64,6 +65,7 @@ import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.WorldAtlas
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
+import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -574,6 +576,25 @@ class LivePassTest {
         assertEquals(listOf("parcel-shein-package-hint", "parcel-order-hint-tiktok"), counted)
     }
 
+    /** A shop's order reference of 20 digits from 92 says where the tracking number is, counted once as it shows. */
+    @Test
+    fun anOrderReferenceFrom92SaysWhereTheTrackingNumberIsCountedOnce() {
+        // Synthetic: 20 digits from 92 whose last digit is no GS1 check digit, then one whose last digit is, as USPS's are.
+        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "92830571946203817468", carrierData = null))
+        val counted = mutableListOf<String>()
+        card({ parcel }, onPromptShown = { counted += it })
+        assertTrue(textExists("This looks like a shop’s order number, not a tracking number."))
+        compose.onNode(hasText("Choose the carrier") and hasClickAction()).assertExists()
+        parcel = parcel.copy(label = "Renamed")
+        compose.waitForIdle()
+        assertEquals(listOf("parcel-order-reference-hint"), counted)
+
+        parcel = parcel.copy(trackingNumber = "92830571946203817465")
+        compose.waitForIdle()
+        assertFalse(textExists("This looks like a shop’s order number, not a tracking number."))
+        assertEquals(listOf("parcel-order-reference-hint"), counted)
+    }
+
     @Test
     fun aDigitTypedTwiceIsNamedWithAWayToTrackTheNumberWithoutIt() {
         // Synthetic: a J&T Germany number with a 0 typed twice, whose check digit adds up without it.
@@ -757,6 +778,31 @@ class LivePassTest {
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-written-ahead-shown" })
         WrittenAheadShown.reset()
+    }
+
+    // As ParcelDetail.writtenAhead.test.tsx: the newest step GZYL wrote ahead past the label is named on the card's flag
+    // and under the page's status, as no real scan, the rail dashed on to its stage.
+    @Test
+    fun aWrittenStepPastTheScansIsNamedOnItsCardAndItsPageDashedOnTheRailCountedOnce() {
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
+        val departed = PlannedTrackingEvent(description = "Departed the origin facility", stage = TrackingStage.InTransit, occurredAt = "2026-10-25T07:00:00Z")
+        show(parcels = preWritten(listOf(departed)))
+        val line = "Pre-written by GZYL, not a real scan: In transit"
+        assertEquals(1, compose.onAllNodes(hasText(line), useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertFalse(textExists("posts a pre-written timeline"))
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
+        open("Cat tree")
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals(line)
+        // The status stays the scans'; the rail is filled to the label and dashed on to the written transit.
+        assertEquals("##~~..", compose.onNode(SemanticsMatcher.keyIsDefined(JourneySteps)).fetchSemanticsNode().config[JourneySteps])
+        assertTrue(textExists("Written in advance for"))
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
+        assertEquals(0, source.actions.count { it == "parcel-written-ahead-shown" })
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
     }
 
     @Test

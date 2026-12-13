@@ -94,7 +94,7 @@ import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
-import com.plhery.peekdeliverytracker.core.writtenAheadOnly
+import com.plhery.peekdeliverytracker.core.writtenAheadStep
 import com.plhery.peekdeliverytracker.core.writtenDelivery
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -419,7 +419,10 @@ internal fun LivePassCard(
                     Modifier.testTag(PAGE_PHONE_DIGITS_MORE),
                 ) { onEditCarrier(null, it) }
             }
-            val writtenAhead = parcel.writtenAheadBy?.takeIf { parcel.writtenAheadOnly && !frozen }
+            // A carrier that wrote its route ahead: how far it goes past the scans, as no real scan, or, with no such step and
+            // nothing confirmed past the order's registration, that the timeline is pre-written.
+            val writtenAhead = if (frozen) null else localizer.writtenAheadText(parcel)
+            val writtenStep = if (frozen) null else parcel.writtenAheadStep
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val carrier = identities.displayName(parcel.displayedCarrier, language)
                 val heard = when (check) {
@@ -452,10 +455,9 @@ internal fun LivePassCard(
                 if (roundOver) {
                     Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
                 }
-                // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: that
-                // it is pre-written, muted.
+                // How far the carrier's pre-written route goes, or that its timeline is pre-written, muted.
                 writtenAhead?.let {
-                    Text(localizer.writtenAheadLine(it), Modifier.testTag(PAGE_WRITTEN_AHEAD), color = secondary, style = type.caption.sfLines())
+                    Text(it, Modifier.testTag(PAGE_WRITTEN_AHEAD), color = secondary, style = type.caption.sfLines())
                 }
                 // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A day
                 // Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.
@@ -481,7 +483,7 @@ internal fun LivePassCard(
                 )
             }
             // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates,
-            // and the seller or the carrier is who to ask; only who to ask under the line that says the timeline is pre-written.
+            // and the seller or the carrier is who to ask; only who to ask under the line that says the route is pre-written.
             if (parcel.scheduledDelivery) {
                 EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines())
             }
@@ -505,7 +507,7 @@ internal fun LivePassCard(
                 ParcelFlag(localizer.text("attention.generated"), "exclamationmark.triangle")
                 Text(localizer.text("link.generated", mapOf("carrier" to displayed)), color = secondary, style = type.caption.sfLines())
             }
-            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true)
+            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage)
         }
     }
 }
@@ -682,6 +684,7 @@ internal fun carrierPrompt(
     val text = when (shape) {
         is NonTrackingShape.Order -> NonTrackingShape.orderNote(shape.shop, localizer, language)
         NonTrackingShape.SheinPackage -> localizer.text("link.notTracking.sheinPackage")
+        NonTrackingShape.OrderReference -> localizer.text("link.notTracking.orderReference")
         NonTrackingShape.Container -> localizer.text("link.notTracking.container")
         is NonTrackingShape.Mistyped -> localizer.text(
             shape.noteKey,
@@ -695,6 +698,7 @@ internal fun carrierPrompt(
         shown = when (shape) {
             is NonTrackingShape.Order -> "parcel-order-hint-${shape.shop}"
             NonTrackingShape.SheinPackage -> "parcel-shein-package-hint"
+            NonTrackingShape.OrderReference -> "parcel-order-reference-hint"
             else -> null
         },
     )

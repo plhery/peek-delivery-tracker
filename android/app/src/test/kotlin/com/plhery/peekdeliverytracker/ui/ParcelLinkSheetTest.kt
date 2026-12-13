@@ -59,6 +59,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
+import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
 import com.plhery.peekdeliverytracker.core.api.GiftWords
@@ -118,6 +119,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SIGN_IN
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SURPRISE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_TRY_AGAIN
+import com.plhery.peekdeliverytracker.ui.deliveries.JourneySteps
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_WRITTEN_AHEAD
 import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
@@ -1095,9 +1097,11 @@ class ParcelLinkSheetTest {
 
     // As src/peek/ParcelPage.test.tsx: a carrier that wrote the whole timeline ahead, nothing confirmed past the label.
     @Test
-    fun aLinkWhoseCarrierWroteTheWholeTimelineAheadSaysItIsPreWrittenAndShowsItsStepsCountedOnce() {
+    fun aLinkWhoseCarrierWroteTheWholeTimelineAheadNamesHowFarItGoesAsNoRealScanAndShowsItsStepsCountedOnce() {
         WrittenAheadShown.reset()
-        val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-28T07:00:00Z")
+        WrittenAheadStepShown.reset()
+        // Written for after the label's scans, which were this morning, and before now.
+        val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-29T09:30:00Z")
         fun PublicParcelResponse.preWritten() = copy(
             parcel = parcel.copy(
                 trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
@@ -1106,18 +1110,23 @@ class ParcelLinkSheetTest {
         )
         show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().preWritten() else LinkFixtures.viewer().preWritten() } })
         open()
-        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda posts a pre-written timeline, not real scans")
-        // Only who to ask under it, and the step it wrote shows at first.
+        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Pre-written by Yusuda, not a real scan: Delivered")
+        assertFalse(shows("posts a pre-written timeline"))
+        // Only who to ask under it, the rail dashed from the label to the written delivery, and the step it wrote shows at first.
         assertTrue(shows("If you have any questions, contact the seller"))
         assertFalse(shows("shows estimates rather than real scans"))
+        assertEquals("##~~~~", compose.onNode(SemanticsMatcher.keyIsDefined(JourneySteps)).fetchSemanticsNode().config[JourneySteps])
         assertTrue(exists(JOURNAL_PREDICTED_ROW))
-        assertEquals(1, links.actions.count { it == "parcel-written-ahead-shown" })
+        assertEquals(1, links.actions.count { it == "parcel-written-ahead-step-shown" })
+        assertEquals(0, links.actions.count { it == "parcel-written-ahead-shown" })
         // A gift on its way says nothing of it.
         open(giftId)
         check(exists(LINK_SURPRISE))
         assertFalse(exists(LINK_WRITTEN_AHEAD))
         assertFalse(shows("pre-written"))
+        assertFalse(shows("Pre-written"))
         WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
     }
 
     @Test

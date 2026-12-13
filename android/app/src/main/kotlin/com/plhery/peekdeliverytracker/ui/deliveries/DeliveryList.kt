@@ -101,9 +101,10 @@ import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.RoundOverShown
 import com.plhery.peekdeliverytracker.core.ShopShown
+import com.plhery.peekdeliverytracker.core.WrittenAheadLine
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
+import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
-import com.plhery.peekdeliverytracker.core.flagSaysWrittenAhead
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
@@ -113,6 +114,7 @@ import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.settledLast
 import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.roundOver
+import com.plhery.peekdeliverytracker.core.writtenAheadFlag
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -1023,8 +1025,9 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     } else {
         remember(flagging, localizer, language) { flagging.notice(now())?.label(flagging, localizer, now()) }
     }
-    // Counted when the flag says the carrier posts a pre-written timeline, not while the carrier's site down takes its place.
-    WrittenAheadCounted(parcel.id, item.attention && !state.source.isFrozen(parcel) && parcel.flagSaysWrittenAhead(parcel.notice(now()))) {
+    // Counted when the flag names how far the carrier's pre-written route goes, or says it posts a pre-written timeline,
+    // not while the carrier's site down takes its place.
+    WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { item.attention && !state.source.isFrozen(parcel) }) {
         state.source.action(it)
     }
     PeekAiLikelyCounted(state, shown, peekAi, frozen = state.source.isFrozen(shown))
@@ -1088,7 +1091,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
                 parcel.notice(now())?.label(parcel, localizer, now())
             }
             val flagged = item.kind == ParcelSectionKind.Attention && !state.source.isFrozen(parcel)
-            WrittenAheadCounted(parcel.id, flagged && parcel.flagSaysWrittenAhead(parcel.notice(now()))) { state.source.action(it) }
+            WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { flagged }) { state.source.action(it) }
             PeekAiLikelyCounted(state, parcel, peekAi, frozen = state.source.isFrozen(parcel))
             // An archived parcel found here isn't archived again by a swipe; its menu restores it.
             ArrivalCelebration(state, parcel.id) {
@@ -1271,15 +1274,15 @@ private fun PeekAiLikelyCounted(state: DeliveriesState, parcel: Parcel, peekAi: 
 }
 
 /**
- * Counts a card's flag or a parcel's page saying the carrier posts a pre-written timeline, not real scans, while `shown`
- * ([com.plhery.peekdeliverytracker.core.writtenAheadOnly]): once a day for each parcel ([WrittenAheadShown]), as the web
- * counts its card and its page.
+ * Counts the line a card's flag or a parcel's page says of a carrier that writes its route ahead while it shows (`shown`,
+ * [com.plhery.peekdeliverytracker.core.writtenAheadLine]): how far the route goes ([WrittenAheadStepShown]) or that the
+ * timeline is pre-written ([WrittenAheadShown]), each once a day for each parcel, as the web counts its card and its page.
  */
 @Composable
-internal fun WrittenAheadCounted(parcelId: UUID, shown: Boolean, action: (String) -> Unit) {
+internal fun WrittenAheadCounted(parcelId: UUID, shown: WrittenAheadLine?, action: (String) -> Unit) {
     val now = LocalNow.current
     LaunchedEffect(parcelId, shown) {
-        if (shown && WrittenAheadShown.take(parcelId, now())) action(WrittenAheadShown.action)
+        if (shown != null && shown.shown.take(parcelId, now())) action(shown.shown.action)
     }
 }
 

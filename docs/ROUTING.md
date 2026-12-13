@@ -1083,12 +1083,11 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   `storedOrders` in `shared/reading.json`), Shein's package number shape (`sheinPackage`,
   which Paack answers for some parcels in Spain; the carrier's number is on the order in
   Shein's app), is a shop's order reference (`orderReference`: 20 digits from 92 whose last
-  is not the GS1 check digit of the others, as USPS's numbers' is; on the web, iPhone, iPad
-  and Mac, not yet on Android), is a shipping container's (three letters, U and
-  seven digits whose ISO 6346 check digit adds up) or has fewer than eight characters: the
-  parcel page and the detail (web, iPhone and Android) say where the tracking number is,
-  rather than that Peek keeps looking, and offer to choose the carrier. A likely carrier
-  comes first. One that starts like one carrier's numbers and is one character short of
+  is not the GS1 check digit of the others, as USPS's numbers' is), is a shipping container's
+  (three letters, U and seven digits whose ISO 6346 check digit adds up) or has fewer than
+  eight characters: the parcel page and the detail (web, iPhone and Android) say where the
+  tracking number is, rather than that Peek keeps looking, and offer to choose the carrier. A
+  likely carrier comes first. One that starts like one carrier's numbers and is one character short of
   their length or one over it is said to be maybe mistyped, naming that carrier. That takes
   a high-confidence rule of one length spelling out at least two characters at its start,
   one a letter (`^1Z[A-Z0-9]{16}$`, or `^JTDE(?!\d{2}00)\d{12}$`, whose lookahead only leaves

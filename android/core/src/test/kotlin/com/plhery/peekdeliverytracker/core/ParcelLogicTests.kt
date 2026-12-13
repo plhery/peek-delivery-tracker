@@ -833,6 +833,18 @@ class ParcelLogicTests {
         assertEquals(NonTrackingShape.SheinPackage, CarrierCatalog.nonTrackingShape("C25120374019286"))
         assertNull(CarrierCatalog.nonTrackingShape("C25130374019286"))
         assertTrue(localizer.text("link.notTracking.sheinPackage").contains("My orders"))
+        // Synthetic order references: 20 digits that start 92 whose last digit is no GS1 check digit. With the check digit
+        // USPS's numbers hold, a digit fewer or more, or 93, it isn't one (src/peek/lookup/reading.test.ts).
+        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("92830571946203817468"))
+        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("92164038752910643780"))
+        assertNull(CarrierCatalog.nonTrackingShape("92830571946203817465"))
+        assertNull(CarrierCatalog.nonTrackingShape("92471850362917405634"))
+        assertNull(CarrierCatalog.nonTrackingShape("9283057194620381746"))
+        assertNull(CarrierCatalog.nonTrackingShape("928305719462038174680"))
+        assertNull(CarrierCatalog.nonTrackingShape("93830571946203817468"))
+        assertTrue(CarrierCatalog.gs1CheckDigitHolds("92830571946203817465"))
+        assertFalse(CarrierCatalog.gs1CheckDigitHolds("92830571946203817468"))
+        assertTrue(localizer.text("link.notTracking.orderReference").contains("shop’s order number"))
         assertEquals(NonTrackingShape.Short, CarrierCatalog.nonTrackingShape("10293"))
         assertNull(CarrierCatalog.nonTrackingShape("99945719832294617"))
         assertNull(CarrierCatalog.nonTrackingShape("12345678"))
@@ -1654,16 +1666,17 @@ class ParcelLogicTests {
         assertEquals(ParcelAttention.Stalled, label.attention(now))
         assertEquals("Yusuda posts a pre-written timeline, not real scans", ParcelAttention.Stalled.label(label, english, now))
         assertEquals("Yusuda posts a pre-written timeline, not real scans", ParcelAttention.NotAnnounced.label(label, english, now))
-        assertTrue(label.flagSaysWrittenAhead(ParcelAttention.Stalled))
-        assertTrue(label.flagSaysWrittenAhead(ParcelAttention.NotAnnounced))
+        assertEquals(WrittenAheadLine.Timeline, label.writtenAheadLine)
+        assertEquals(WrittenAheadLine.Timeline, label.writtenAheadFlag(ParcelAttention.Stalled))
+        assertEquals(WrittenAheadLine.Timeline, label.writtenAheadFlag(ParcelAttention.NotAnnounced))
         // Waiting without the registration, or with no scan at all, holds too.
         assertTrue(label.copy(trackingEvents = listOf(event(id, TrackingStage.Pending, "2026-11-20T09:30:00Z"))).writtenAheadOnly)
         assertTrue(label.copy(trackingEvents = emptyList()).writtenAheadOnly)
         // Any other flag keeps its words, and the carrier's site down takes the flag's place.
         assertEquals(english.text("attention.customs"), ParcelAttention.Customs.label(label, english, now))
-        assertFalse(label.flagSaysWrittenAhead(ParcelAttention.Customs))
-        assertFalse(label.flagSaysWrittenAhead(null))
-        assertFalse(label.copy(carrierOutage = CarrierOutage(CarrierId.Yusuda, since = "2026-12-11T10:00:00Z")).flagSaysWrittenAhead(ParcelAttention.Stalled))
+        assertNull(label.writtenAheadFlag(ParcelAttention.Customs))
+        assertNull(label.writtenAheadFlag(null))
+        assertNull(label.copy(carrierOutage = CarrierOutage(CarrierId.Yusuda, since = "2026-12-11T10:00:00Z")).writtenAheadFlag(ParcelAttention.Stalled))
         // A scan past the registration, an archived parcel, or a carrier that writes nothing ahead: the flag says as before.
         val moving = label.copy(trackingEvents = label.trackingEvents + event(id, TrackingStage.InTransit, "2026-11-25T09:30:00Z"))
         assertFalse(moving.writtenAheadOnly)
@@ -1673,6 +1686,79 @@ class ParcelLogicTests {
         assertEquals("No tracking update since Fri 20 Nov", ParcelAttention.Stalled.label(label.copy(writtenAheadBy = null), english, now))
         // Named in the reader's language from the catalog.
         assertTrue(english.writtenAheadLine(CarrierId.XingheFreight).startsWith("Xinghe"))
+    }
+
+    // As src/components/ParcelDetail.writtenAhead.test.tsx: how far a carrier's route written in advance goes past the scans.
+    @Test
+    fun theWrittenStepIsTheNewestWrittenStepPastTheScansAndNoStepBack() {
+        val zone = ZoneId.systemDefault()
+        val now = ZonedDateTime.of(2026, 12, 11, 12, 0, 0, 0, zone).toInstant()
+        val ago = { days: Long -> now.minusSeconds(days * 86_400).toString() }
+        val step = { stage: TrackingStage, at: String -> PlannedTrackingEvent(description = "Step", stage = stage, occurredAt = at) }
+        val id = UUID.randomUUID()
+        val english = Localizer(AppLanguage.En)
+        // Yusuda's order entry 20 days ago, its script written ahead behind it, its "Delivered" passed nine days ago.
+        val script = makeParcel(id, events = listOf(event(id, TrackingStage.Registered, ago(20))))
+            .copy(carrier = CarrierId.Yusuda, writtenAheadBy = CarrierId.Yusuda, writtenAheadEvents = listOf(
+                step(TrackingStage.InTransit, ago(15)), step(TrackingStage.Delivered, ago(9)),
+            ))
+        assertEquals(TrackingStage.Delivered, script.writtenAheadStep?.stage)
+        assertEquals(WrittenAheadLine.Step, script.writtenAheadLine)
+        assertEquals("Pre-written by Yusuda, not a real scan: Delivered", english.writtenAheadText(script))
+        assertEquals("Pre-written by Yusuda, not a real scan: Delivered", ParcelAttention.Stalled.label(script, english, now))
+        assertEquals(WrittenAheadLine.Step, script.writtenAheadFlag(ParcelAttention.Stalled))
+        assertNull(script.copy(carrierOutage = CarrierOutage(CarrierId.Yusuda, since = ago(1))).writtenAheadFlag(ParcelAttention.Stalled))
+        // The stage stays the scans'.
+        assertEquals(TrackingStage.Registered, script.currentStage)
+        // No written step passed: the timeline's line, as before.
+        assertNull(script.copy(writtenAheadEvents = emptyList()).writtenAheadStep)
+        assertEquals("Yusuda posts a pre-written timeline, not real scans", english.writtenAheadText(script.copy(writtenAheadEvents = emptyList())))
+
+        // Meiteshun's collection was scanned; its route, written when the order was made, runs on to the destination. The
+        // registration written after the customs is a step back.
+        val collected = makeParcel(id, events = listOf(event(id, TrackingStage.Accepted, ago(30))))
+            .copy(carrier = CarrierId.Mtscn, writtenAheadBy = CarrierId.Mtscn, writtenAheadEvents = listOf(
+                step(TrackingStage.Registered, ago(31)), step(TrackingStage.InTransit, ago(28)),
+                step(TrackingStage.Customs, ago(20)), step(TrackingStage.Registered, ago(19)),
+            ))
+        assertFalse(collected.writtenAheadOnly)
+        assertEquals(TrackingStage.Customs, collected.writtenAheadStep?.stage)
+        assertEquals("Pre-written by Meiteshun Logistics, not a real scan: At customs", english.writtenAheadText(collected))
+        // Two steps at the same time: the later one in the list.
+        val tie = collected.copy(writtenAheadEvents = listOf(step(TrackingStage.InTransit, ago(20)), step(TrackingStage.Customs, ago(20))))
+        assertEquals(TrackingStage.Customs, tie.writtenAheadStep?.stage)
+
+        // A scan after the written steps takes the parcel further: nothing to say.
+        val scanned = script.copy(trackingEvents = script.trackingEvents + event(id, TrackingStage.InTransit, ago(2)))
+        assertNull(scanned.writtenAheadStep)
+        assertNull(scanned.writtenAheadLine)
+        assertNull(english.writtenAheadText(scanned))
+        assertTrue(ParcelAttention.Stalled.label(scanned, english, now).startsWith("No tracking update since"))
+        // A status seen at a check, or one still pending, carries no carrier's time.
+        val seen = event(id, TrackingStage.Registered, ago(2)).copy(observed = true)
+        assertEquals(TrackingStage.Delivered, script.copy(trackingEvents = script.trackingEvents + seen).writtenAheadStep?.stage)
+        assertEquals(TrackingStage.Delivered, script.copy(trackingEvents = script.trackingEvents + event(id, TrackingStage.Pending, ago(2))).writtenAheadStep?.stage)
+        // Delivered or returned by a scan, archived, or a carrier that writes nothing ahead.
+        assertNull(script.copy(trackingEvents = listOf(event(id, TrackingStage.Delivered, ago(25)))).writtenAheadStep)
+        assertNull(script.copy(trackingEvents = listOf(event(id, TrackingStage.Returned, ago(25)))).writtenAheadStep)
+        assertNull(script.copy(archivedAt = ago(1)).writtenAheadStep)
+        assertNull(script.copy(writtenAheadBy = null).writtenAheadStep)
+    }
+
+    /** The written step's line counts apart from the pre-written timeline's, each once a day for each parcel. */
+    @Test
+    fun theWrittenStepCountsApartFromThePreWrittenTimeline() {
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
+        val parcel = UUID.randomUUID()
+        val now = Instant.parse("2026-12-11T09:00:00Z")
+        assertEquals("parcel-written-ahead-step-shown", WrittenAheadLine.Step.shown.action)
+        assertEquals("parcel-written-ahead-shown", WrittenAheadLine.Timeline.shown.action)
+        assertTrue(WrittenAheadLine.Step.shown.take(parcel, now))
+        assertFalse(WrittenAheadLine.Step.shown.take(parcel, now))
+        assertTrue(WrittenAheadLine.Timeline.shown.take(parcel, now))
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
     }
 
     /** The pre-written timeline's line counts once a day for each parcel, on the phone's calendar. */

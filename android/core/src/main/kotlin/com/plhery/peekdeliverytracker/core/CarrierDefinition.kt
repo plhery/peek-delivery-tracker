@@ -264,8 +264,8 @@ enum class OrderShop(val rawValue: String) {
 
 /**
  * What a looked-up number no carrier answered for looks like instead of a tracking number: a shop's order number,
- * Shein's package number, a shipping container's, one carrier's with a character missing or one too many, or one
- * shorter than tracking numbers are (`nonTrackingShape` in src/peek/lookup/reading.ts).
+ * Shein's package number, a shop's order reference, a shipping container's, one carrier's with a character missing or
+ * one too many, or one shorter than tracking numbers are (`nonTrackingShape` in src/peek/lookup/reading.ts).
  */
 sealed interface NonTrackingShape {
     /** A character missing from a number, or one too many. */
@@ -276,6 +276,9 @@ sealed interface NonTrackingShape {
 
     /** Shein's package number: the carrier's tracking number is on the order in Shein's app. */
     data object SheinPackage : NonTrackingShape
+
+    /** A shop's order reference of 20 digits from 92 (`orderReference` in `shared/reading.json`), not a tracking number. */
+    data object OrderReference : NonTrackingShape
 
     data object Container : NonTrackingShape
 

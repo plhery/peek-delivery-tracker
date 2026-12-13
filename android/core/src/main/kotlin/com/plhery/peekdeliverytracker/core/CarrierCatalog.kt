@@ -1557,6 +1557,7 @@ class CarrierCatalog private constructor(
         val shops: List<Shop>,
         val storedOrders: List<StoredOrder>,
         val sheinPackage: Pattern? = null,
+        val orderReference: OrderReference? = null,
         val numberWords: String,
         val lookalikes: Lookalikes,
         val candidates: List<Shape>,
@@ -1572,6 +1573,10 @@ class CarrierCatalog private constructor(
 
         @Serializable
         class Pattern(val pattern: String)
+
+        /** A shop's order reference: `pattern`, unless its last digit is the check digit `unlessCheckDigit` names. */
+        @Serializable
+        class OrderReference(val pattern: String, val unlessCheckDigit: String? = null)
 
         @Serializable
         class Shape(val source: String, val flags: String)
@@ -2113,6 +2118,25 @@ class CarrierCatalog private constructor(
          * Paack answers some in Spain. */
         val sheinPackagePattern: String? by lazy { readingRules?.sheinPackage?.pattern }
 
+        /** A shop's order reference of 20 digits from 92, which only a parcel no carrier answered for is taken for. */
+        private val orderReference: ReadingRules.OrderReference? by lazy { readingRules?.orderReference }
+
+        /** Whether a normalized number has a shop's order reference shape (`isOrderReference` in
+         * src/peek/lookup/reading.ts): not one whose last digit is the GS1 check digit of the others, as USPS's are. */
+        private fun isOrderReference(normalized: String): Boolean {
+            val rule = orderReference ?: return false
+            return matches(normalized, rule.pattern) && !(rule.unlessCheckDigit == "gs1" && gs1CheckDigitHolds(normalized))
+        }
+
+        /** Whether the last of `digits` is the GS1 check digit of the others: from the right, weights 3, 1, 3, 1…, and
+         * (10 − sum mod 10) mod 10. */
+        internal fun gs1CheckDigitHolds(digits: String): Boolean {
+            if (digits.length < 2 || digits.any { it !in '0'..'9' }) return false
+            val body = digits.dropLast(1)
+            val sum = body.reversed().withIndex().sumOf { (index, digit) -> (digit - '0') * if (index % 2 == 0) 3 else 1 }
+            return (10 - sum % 10) % 10 == digits.last() - '0'
+        }
+
         /** The shapes of a number in a text, as the shared engine tries them (`TRACKING_CANDIDATE_PATTERNS`). */
         val candidatePatterns: List<CandidatePattern> by lazy {
             readingRules?.candidates?.map { CandidatePattern(it.source, it.flags.contains("i")) } ?: emptyList()
@@ -2351,14 +2375,15 @@ class CarrierCatalog private constructor(
             orderNumbers.firstOrNull { matches(text, it.pattern, caseInsensitive = true) }?.shop
 
         /** Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package
-         * number or a shipping container's, starts like one carrier's numbers with one character too few or too
-         * many, or a post's with one digit, or is shorter than tracking numbers are: the parcel says so instead of
-         * waiting for a carrier. */
+         * number, a shop's order reference or a shipping container's, starts like one carrier's numbers with one
+         * character too few or too many, or a post's with one digit, or is shorter than tracking numbers are: the
+         * parcel says so instead of waiting for a carrier. */
         fun nonTrackingShape(normalized: String, catalog: CarrierCatalog = shared): NonTrackingShape? {
             val shop = orderShop(normalized)?.rawValue
                 ?: storedOrderNumbers.firstOrNull { matches(normalized, it.pattern) }?.shop
             if (shop != null) return NonTrackingShape.Order(shop)
             if (sheinPackagePattern?.let { matches(normalized, it) } == true) return NonTrackingShape.SheinPackage
+            if (isOrderReference(normalized)) return NonTrackingShape.OrderReference
             if (isContainerNumber(normalized)) return NonTrackingShape.Container
             catalog.mistypedNumber(normalized)?.let { return it }
             return if (normalized.characterCount < 8) NonTrackingShape.Short else null

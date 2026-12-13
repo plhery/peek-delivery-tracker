@@ -282,6 +282,9 @@ npm run ios:resources       # translations, message map, analytics catalog, map 
 After changing only `src/brand`, `npm run brand:generate` writes `brand.ts` and `Brand.json`
 alone ([brand](../src/brand/README.md)).
 
+A new file the generator writes goes in a target's Copy Bundle Resources too: `npm run ios:resources -- --check` fails
+while no target copies it.
+
 `Reading.json`'s region names come from Node's ICU, as the scraper reads them on the server. A Node built on the
 system's ICU, such as Homebrew's, names some regions otherwise, so it keeps those that Node's own build last wrote.
 

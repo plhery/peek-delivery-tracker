@@ -380,6 +380,12 @@ if (process.argv.includes('--check')) {
   if (stale.length) {
     throw new Error(`Generated iOS resources are stale: ${stale.join(', ')}. Run npm run ${brandOnly ? 'brand:generate' : 'ios:resources'}.`);
   }
+  // A file no target copies never reaches a bundle.
+  const project = fs.readFileSync(path.join(root, 'ios', 'PeekDeliveryTracker.xcodeproj', 'project.pbxproj'), 'utf8');
+  const uncopied = brandOnly ? [] : [...outputs.keys()].filter((name) => !project.includes(`/* ${name} in Resources */`));
+  if (uncopied.length) {
+    throw new Error(`No Xcode target copies ${uncopied.join(', ')}: add it to a Copy Bundle Resources phase in ios/PeekDeliveryTracker.xcodeproj.`);
+  }
   console.log(brandOnly ? 'The generated iOS brand is current.' : 'Generated iOS resources are current.');
 } else {
   for (const [target, contents] of handled) {

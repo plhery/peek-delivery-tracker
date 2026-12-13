@@ -54,7 +54,8 @@
     "lint": "eslint . --max-warnings=0",
     "lint:frontend": "npm run lint",
     "typecheck": "next typegen && tsc --noEmit",
-    "validate:production-config": "node scripts/validate-production-config.mjs"
+    "validate:production-config": "node scripts/validate-production-config.mjs",
+    "shop-rules:sign": "node scripts/sign-shop-rules.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

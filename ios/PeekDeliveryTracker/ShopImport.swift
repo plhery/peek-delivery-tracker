@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 // Settings › Import from shops: the shops whose orders Peek reads on this device, signed in to each of the shop's sites
@@ -15,33 +16,139 @@ enum ShopImportAnswer: Equatable {
     case closed
     /// 304: the rules are the ones the tag sent was given with.
     case unchanged
-    /// The rules, and the tag that names them, sent back next time; `served` holds each shop's rules as the server wrote
-    /// them (JSON), by shop, for the shop reader, which reads the parts the rules leave out.
+    /// The rules, and the tag that names them, sent back next time; `served` holds each shop's signed rules (JSON), by
+    /// shop, for the shop reader, which reads the parts the rules leave out.
     case rules(ShopImportResponse, tag: String?, served: [String: String] = [:])
 }
 
-/// The answer of `/api/account/shop-import`, read leniently: a shop in another format, or one this version can't read,
-/// drops out instead of failing the whole answer, and so does a site it can't read, or a page code whose stage a newer
-/// server adds. Read with the plain `JSONDecoder`: the page codes are the shop's own words (`IN_TRANSIT`), which the
-/// app's snake-case decoder would rewrite.
-enum ShopImportResponseReader {
-    static func decode(_ data: Data) throws -> ShopImportResponse {
-        do { return try JSONDecoder().decode(Response.self, from: data).value }
-        catch { throw DeliveryAPIError.invalidResponse }
+/// The keys the shops' rules must be signed with, and the domains each shop's sites may use: shared/shop-import/trust.json,
+/// bundled as ShopTrust.json. The server serves each shop's rules as committed and signed (`signed`) with a key it never
+/// holds, so neither it nor a bad commit can make the app open a page outside a shop's own domains; the fields served
+/// beside them only narrow them. A key or a shop's domain changes with an app release.
+struct ShopTrust {
+    let keys: [P256.Signing.PublicKey]
+    /// Each shop's domains: a host is the shop's when it is one of them or ends with "." and one of them.
+    let hosts: [String: [String]]
+
+    /// The app's own.
+    static let bundled: ShopTrust = Bundle.main.url(forResource: "ShopTrust", withExtension: "json")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap(ShopTrust.init(json:)) ?? ShopTrust(keys: [], hosts: [:])
+
+    init(keys: [P256.Signing.PublicKey], hosts: [String: [String]]) {
+        self.keys = keys
+        self.hosts = hosts
     }
 
-    /// Each shop's rules in `data` as the server wrote them (JSON), by shop: none where it isn't JSON.
-    static func served(_ data: Data) -> [String: String] {
-        guard let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let shops = body["shops"] as? [Any] else { return [:] }
-        var served: [String: String] = [:]
-        for case let shop as [String: Any] in shops {
-            guard let name = shop["shop"] as? String,
-                  let json = try? JSONSerialization.data(withJSONObject: shop),
-                  let text = String(data: json, encoding: .utf8) else { continue }
-            served[name] = text
+    /// trust.json: `keys`, SPKI DER in base64, and `hosts`, each shop's domains.
+    init?(json: Data) {
+        guard let object = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
+              let keys = object["keys"] as? [String], let hosts = object["hosts"] as? [String: [String]] else { return nil }
+        self.init(keys: keys.compactMap { Data(base64Encoded: $0) }.compactMap { try? P256.Signing.PublicKey(derRepresentation: $0) },
+                  hosts: hosts)
+    }
+
+    /// Whether `signature` (DER in base64) signs the UTF-8 of `rules` with one of the keys.
+    func verifies(_ rules: String, signature: String) -> Bool {
+        guard let der = Data(base64Encoded: signature),
+              let signature = try? P256.Signing.ECDSASignature(derRepresentation: der) else { return false }
+        let bytes = Data(rules.utf8)
+        return keys.contains { $0.isValidSignature(signature, for: bytes) }
+    }
+
+    /// Whether `host` is one of `shop`'s domains.
+    func allows(_ host: String, shop: String) -> Bool {
+        let host = host.lowercased()
+        return (hosts[shop] ?? []).contains { host == $0 || host.hasSuffix(".\($0)") }
+    }
+
+    /// The shop as the app reads it from `served`, one shop of the answer: its signed rules, once they verify, with the
+    /// shop and each site enabled only where the served copy says so too (the served reason wins when that copy turns one
+    /// off), a site the served copy doesn't list dropped, and each site's hosts outside the shop's domains, then a site
+    /// left with none. Nil without a valid signature. `text` is the signed rules, for the shop reader.
+    func shop(_ served: [String: Any]) -> (rules: [String: Any], text: String)? {
+        guard let signed = served["signed"] as? [String: Any], let text = signed["rules"] as? String,
+              let signature = signed["signature"] as? String, verifies(text, signature: signature),
+              var rules = try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any],
+              let shop = rules["shop"] as? String, shop == served["shop"] as? String else { return nil }
+        Self.narrow(&rules, by: served)
+        let servedSites = ((served["sites"] as? [Any]) ?? []).compactMap { $0 as? [String: Any] }
+        rules["sites"] = ((rules["sites"] as? [Any]) ?? []).compactMap { $0 as? [String: Any] }.compactMap { site -> [String: Any]? in
+            guard let name = site["site"] as? String,
+                  let other = servedSites.first(where: { $0["site"] as? String == name }) else { return nil }
+            var site = site
+            Self.narrow(&site, by: other)
+            let hosts = ((site["hosts"] as? [Any]) ?? []).compactMap { $0 as? String }.filter { allows($0, shop: shop) }
+            guard !hosts.isEmpty else { return nil }
+            site["hosts"] = hosts
+            return site
         }
-        return served
+        return (rules, text)
+    }
+
+    /// `value` enabled only if `served` is too, with `served`'s reason when it is off.
+    private static func narrow(_ value: inout [String: Any], by served: [String: Any]) {
+        let on = flag(served["enabled"])
+        value["enabled"] = flag(value["enabled"]) && on
+        if !on, let reason = served["reason"] as? String { value["reason"] = reason }
+    }
+
+    /// A JSON `true`, and not a number.
+    private static func flag(_ value: Any?) -> Bool {
+        guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else { return false }
+        return number.boolValue
+    }
+}
+
+/// The answer of `/api/account/shop-import`, read leniently: a shop whose rules aren't signed with a key the app trusts
+/// (`ShopTrust`) drops out, and so does a shop in another format, or one this version can't read, instead of failing the
+/// whole answer, and so does a site it can't read, or a page code whose stage a newer server adds. Read with the plain
+/// `JSONDecoder`: the page codes are the shop's own words (`IN_TRANSIT`), which the app's snake-case decoder would
+/// rewrite.
+enum ShopImportResponseReader {
+    /// The shops in `data` as the app reads them, and each one's signed rules (JSON) by shop, for the shop reader, which
+    /// reads the parts the rules leave out.
+    static func read(_ data: Data, trust: ShopTrust = .bundled) throws -> (value: ShopImportResponse, served: [String: String]) {
+        try read(data, trusting: trust)
+    }
+
+    static func decode(_ data: Data, trust: ShopTrust = .bundled) throws -> ShopImportResponse {
+        try read(data, trust: trust).value
+    }
+
+    /// Each shop's signed rules in `data` (JSON), by shop: none where it isn't JSON.
+    static func served(_ data: Data, trust: ShopTrust = .bundled) -> [String: String] {
+        (try? read(data, trust: trust).served) ?? [:]
+    }
+
+    #if DEBUG
+    /// `data` read without checking signatures or domains, for the fake shop on this Mac (`ShopImportPreview`).
+    static func readUnsigned(_ data: Data) throws -> (value: ShopImportResponse, served: [String: String]) {
+        try read(data, trusting: nil)
+    }
+    #endif
+
+    /// `data` with each shop as `trust` reads it (`ShopTrust.shop`), or as served without one.
+    private static func read(_ data: Data, trusting trust: ShopTrust?) throws -> (value: ShopImportResponse, served: [String: String]) {
+        guard var body = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw DeliveryAPIError.invalidResponse }
+        var served: [String: String] = [:]
+        if let shops = body["shops"] as? [Any] {
+            body["shops"] = shops.compactMap { shop -> [String: Any]? in
+                guard let shop = shop as? [String: Any] else { return nil }
+                if let trust {
+                    guard let trusted = trust.shop(shop), let name = trusted.rules["shop"] as? String else { return nil }
+                    served[name] = trusted.text
+                    return trusted.rules
+                }
+                if let name = shop["shop"] as? String, let json = try? JSONSerialization.data(withJSONObject: shop) {
+                    served[name] = String(data: json, encoding: .utf8)
+                }
+                return shop
+            }
+        }
+        do {
+            let rebuilt = try JSONSerialization.data(withJSONObject: body)
+            return (try JSONDecoder().decode(Response.self, from: rebuilt).value, served)
+        } catch { throw DeliveryAPIError.invalidResponse }
     }
 
     private struct Response: Decodable {
@@ -224,7 +331,7 @@ final class ShopImportStore: ObservableObject {
         return kept?.value
     }
 
-    /// `shop`'s rules as the server wrote them for `account` (JSON), which the shop reader reads pages with.
+    /// `shop`'s signed rules served to `account` (JSON), which the shop reader reads pages with.
     func served(for account: UUID?, shop: String) -> String? {
         guard let account, kept?.account == account else { return nil }
         return kept?.served[shop]
@@ -315,8 +422,8 @@ enum ShopImportPreview {
         guard mode == "fake", let path = UserDefaults.standard.string(forKey: "sdt.debug.shopRules"),
               let rules = FileManager.default.contents(atPath: path) else { return nil }
         let body = Data(#"{"schema":1,"shops":["#.utf8) + rules + Data("]}".utf8)
-        guard let value = try? ShopImportResponseReader.decode(body) else { return nil }
-        return ShopImportOffer(account: account, value: value, tag: nil, served: ShopImportResponseReader.served(body))
+        guard let read = try? ShopImportResponseReader.readUnsigned(body) else { return nil }
+        return ShopImportOffer(account: account, value: read.value, tag: nil, served: read.served)
     }
 
     private static let openOffer = ShopImportOffer(account: account, value: ShopImportResponse(schema: 1, shops: [

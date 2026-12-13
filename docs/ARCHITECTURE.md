@@ -755,6 +755,15 @@ Key server modules:
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in
     and its own switch; `SHOP_IMPORT_PAUSED` pauses a shop or site without a commit.
+  - Each rules file is signed with an ECDSA P-256 key the server never holds: an edit needs
+    `npm run shop-rules:sign`, which reads the key from the maintainer's Keychain and writes
+    `shared/shop-import/signatures.json`, and a test fails until it is run. The server serves
+    each shop's file as signed (`signed`) beside the fields old apps read. The apps carry
+    [trust.json](../shared/shop-import/trust.json), the public keys and each shop's domains:
+    they drop a shop whose rules aren't signed with one of the keys, read it from the signed
+    copy alone, let the served fields only pause it or its sites, and drop any host outside
+    its domains. So adding a shop's domain or a key needs an app release first. The rules
+    check also bounds the rules' regular expressions (at most 300 characters, each compiling).
   - Both apps run one reader, [reader.js](../shared/shop-import/reader.js), copied into them
     as `ShopReader.js`, on the orders and Track pages the rules name. With the rules' `read`
     part it answers each order's day, items and packages (one per Track link) on the orders

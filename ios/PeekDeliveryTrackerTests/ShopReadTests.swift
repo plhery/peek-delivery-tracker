@@ -17,7 +17,7 @@ final class ShopReadTests: XCTestCase {
     }()
 
     private static func rules(_ served: String) -> ShopImportRules {
-        try! ShopImportResponseReader.decode(Data(#"{"schema":1,"shops":[\#(served)]}"#.utf8)).shops[0]
+        ShopTestSigning.rules(served)
     }
 
     private let account = UUID(uuidString: "00000000-0000-4000-8000-000000000007")!

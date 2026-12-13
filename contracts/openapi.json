@@ -170755,6 +170755,24 @@
             "items": {
               "$ref": "#/components/schemas/ShopImportSite"
             }
+          },
+          "signed": {
+            "type": "object",
+            "required": [
+              "rules",
+              "signature"
+            ],
+            "description": "The shop's rules as committed and signed with Peek's key, which the server doesn't hold. Newer apps read the shop from these alone, once `signature` verifies against a key they carry, and only on the domains they carry for the shop; the fields beside it can only narrow them (`enabled`, `reason`, each site's). Absent: such an app reads no shop.",
+            "properties": {
+              "rules": {
+                "type": "string",
+                "description": "The rules file as compact JSON, exactly the bytes the signature covers."
+              },
+              "signature": {
+                "type": "string",
+                "description": "An ECDSA P-256 SHA-256 signature of `rules` (UTF-8), DER in base64."
+              }
+            }
           }
         }
       },

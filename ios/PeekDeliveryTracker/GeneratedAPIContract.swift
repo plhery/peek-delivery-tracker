@@ -12787,6 +12787,7 @@ struct ShopImportRules: Codable, Equatable, Hashable, Sendable {
     var paths: ShopImportRulesPaths? = nil
     var codes: [String: TrackingStage]
     var sites: [ShopImportSite]
+    var signed: ShopImportRulesSigned? = nil
 }
 
 struct ShopImportResponse: Codable, Equatable, Hashable, Sendable {
@@ -13171,6 +13172,11 @@ struct ShopImportRulesPaths: Codable, Equatable, Hashable, Sendable {
     var track: String
     var share: String
     var language: String? = nil
+}
+
+struct ShopImportRulesSigned: Codable, Equatable, Hashable, Sendable {
+    var rules: String
+    var signature: String
 }
 
 struct ShopReadingRequestStatus: Codable, Equatable, Hashable, Sendable {

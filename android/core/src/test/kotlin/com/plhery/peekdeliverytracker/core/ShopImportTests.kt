@@ -9,12 +9,24 @@ import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.io.IOException
+import java.security.KeyPair
+import java.security.KeyPairGenerator
+import java.security.PrivateKey
+import java.security.Signature
+import java.security.spec.ECGenParameterSpec
+import java.util.Base64
 import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -23,7 +35,7 @@ import org.junit.Test
 
 /**
  * Settings › Import from shops: the client's request for the rules, with the tag of the last answer, the answer read
- * leniently, how each site is offered, and the store behind the row.
+ * leniently from the signed rules alone, how each site is offered, and the store behind the row.
  */
 class ShopImportTests {
     private val configuration = AppConfiguration(
@@ -42,10 +54,18 @@ class ShopImportTests {
 
     private fun serving(response: HttpResponse) = RecordingTransport { response }
 
-    /** The rules the repository serves (shared/shop-import/amazon.json), as the server answers them. */
+    /**
+     * The rules the repository serves (shared/shop-import/amazon.json), as the server answers them: with `signed`, the
+     * file's compact JSON and its committed signature (signatures.json), which the app's own keys verify.
+     */
     private val served: String by lazy {
         val amazon = File("../../shared/shop-import/amazon.json").readText()
-        """{"schema":1,"shops":[$amazon]}"""
+        val signature = Json.parseToJsonElement(File("../../shared/shop-import/signatures.json").readText()).jsonObject.getValue("amazon")
+        val signed = buildJsonObject {
+            put("rules", Json.parseToJsonElement(amazon).toString())
+            put("signature", signature)
+        }
+        """{"schema":1,"shops":[{"signed":$signed,${amazon.trim().drop(1)}]}"""
     }
 
     private fun site(name: String, enabled: Boolean = true, reason: String? = null) = ShopImportSite(name, listOf("www.$name"), enabled, reason)
@@ -93,20 +113,115 @@ class ShopImportTests {
 
     @Test
     fun whatThisVersionCantReadDropsOut() {
-        val body = """
-            {"schema":1,"future":true,"shops":[
-              {"shop":"amazon","name":"Amazon","schema":1,"version":"2026-12-12.1","enabled":true,"selectors":{"a":1},
-               "codes":{"IN_TRANSIT":"in_transit","TELEPORTED":"teleported"},
-               "sites":[{"site":"amazon.fr","hosts":["www.amazon.fr"],"enabled":true},{"site":"broken"}]},
-              {"shop":"later","name":"Later","schema":2,"version":"2027-01-01.1","enabled":true,"codes":{},"sites":[]},
-              {"shop":"odd","name":"Odd"}
-            ]}
+        val amazon = """
+            {"shop":"amazon","name":"Amazon","schema":1,"version":"2026-12-12.1","enabled":true,"selectors":{"a":1},
+             "codes":{"IN_TRANSIT":"in_transit","TELEPORTED":"teleported"},
+             "sites":[{"site":"amazon.fr","hosts":["www.amazon.fr"],"enabled":true},{"site":"broken"}]}
         """.trimIndent()
-        val response = ApiJson.decodeFromString(ShopImportResponseReader, body)
+        val later = """{"shop":"later","name":"Later","schema":2,"version":"2027-01-01.1","enabled":true,"codes":{},"sites":[]}"""
+        val shops = listOf(amazon, later, """{"shop":"odd","name":"Odd"}""").joinToString(",") { ShopTestSigning.shop(it) }
+        val response = ApiJson.decodeFromString(ShopTestSigning.reader, """{"schema":1,"future":true,"shops":[$shops]}""")
 
-        val amazon = response.shops.single()
-        assertEquals(mapOf("IN_TRANSIT" to TrackingStage.InTransit), amazon.codes)
-        assertEquals(listOf("amazon.fr"), amazon.sites.map { it.site })
+        val shop = response.shops.single()
+        assertEquals(mapOf("IN_TRANSIT" to TrackingStage.InTransit), shop.codes)
+        assertEquals(listOf("amazon.fr"), shop.sites.map { it.site })
+    }
+
+    // The signed rules
+
+    /** Amazon's rules (shared/shop-import/amazon.json's, shorter). */
+    private val amazon = """
+        {
+          "shop": "amazon", "name": "Amazon", "schema": 1, "version": "2026-12-12.1", "enabled": true,
+          "paths": {
+            "signIn": ["/ap/signin"], "checks": ["/ap/cvf"], "orders": "/gp/css/order-history",
+            "track": "/progress-tracker/package", "share": "/progress-tracker/package/share"
+          },
+          "codes": { "IN_TRANSIT": "in_transit", "DELIVERED": "delivered" },
+          "sites": [
+            { "site": "amazon.fr", "hosts": ["www.amazon.fr", "amazon.fr"], "enabled": true },
+            { "site": "amazon.de", "hosts": ["www.amazon.de", "amazon.de"], "enabled": false, "reason": "unchecked" },
+            { "site": "amazon.co.uk", "hosts": ["www.amazon.co.uk", "amazon.co.uk"], "enabled": false, "reason": "unchecked" },
+            { "site": "amazon.com", "hosts": ["www.amazon.com", "amazon.com"], "enabled": false, "reason": "unchecked" }
+          ]
+        }
+    """.trimIndent()
+
+    private fun read(vararg shops: String, trust: ShopTrust = ShopTestSigning.trust): Pair<ShopImportResponse, Map<String, String>> {
+        val body = """{"schema":1,"shops":[${shops.joinToString(",")}]}"""
+        val reader = ShopImportReader { trust }
+        return ApiJson.decodeFromString(reader, body) to reader.served(body.encodeToByteArray())
+    }
+
+    @Test
+    fun aSignedShopIsReadFromItsSignedRules() {
+        val (response, served) = read(ShopTestSigning.shop(amazon))
+        val shop = response.shops.single()
+        assertEquals("Amazon", shop.name)
+        assertEquals(listOf("amazon.fr"), shop.openSites.map { it.site })
+        assertEquals("/gp/css/order-history", shop.paths?.orders)
+        assertNull(shop.signed)
+        assertEquals(mapOf("amazon" to amazon), served)
+
+        // The fields served beside them can't change what they say.
+        val edited = amazon.replace("/gp/css/order-history", "/elsewhere")
+        assertEquals("/gp/css/order-history", read(ShopTestSigning.shop(amazon, unsigned = edited)).first.shops.single().paths?.orders)
+    }
+
+    @Test
+    fun aShopWhoseRulesDontVerifyDropsOut() {
+        val tampered = ShopTestSigning.shop(amazon, signedRules = amazon.replace("amazon.fr", "amazon.de"))
+        assertEquals(emptyList<ShopImportRules>(), read(tampered).first.shops)
+        assertEquals(emptyMap<String, String>(), read(tampered).second)
+        assertEquals("Unsigned", emptyList<ShopImportRules>(), read(amazon).first.shops)
+        assertEquals(emptyList<ShopImportRules>(), read(ShopTestSigning.shop(amazon, key = ShopTestSigning.keyPair().private)).first.shops)
+        assertEquals(emptyList<ShopImportRules>(), read(ShopTestSigning.shop(amazon, signature = "not base64!")).first.shops)
+        assertEquals(emptyList<ShopImportRules>(), read(ShopTestSigning.shop(amazon, signature = "AAAA")).first.shops)
+        // Signed rules of one shop served as another's.
+        val renamed = ShopTestSigning.shop(amazon, unsigned = amazon.replace("\"shop\": \"amazon\"", "\"shop\": \"other\""))
+        assertEquals(emptyList<ShopImportRules>(), read(renamed).first.shops)
+        // The app's own keys don't know the test's.
+        assertEquals(emptyList<ShopImportRules>(), read(ShopTestSigning.shop(amazon), trust = ShopTrust.bundled).first.shops)
+    }
+
+    @Test
+    fun theServedCopyCanOnlyNarrowTheSignedRules() {
+        val paused = amazon.replace("\"enabled\": true,", "\"enabled\": false, \"reason\": \"paused\",")
+            .replace(
+                """{ "site": "amazon.com", "hosts": ["www.amazon.com", "amazon.com"], "enabled": false, "reason": "unchecked" }""",
+                """{ "site": "amazon.it", "hosts": ["www.amazon.it"], "enabled": true }""",
+            )
+        val shop = read(ShopTestSigning.shop(amazon, unsigned = paused)).first.shops.single()
+        assertFalse(shop.enabled)
+        assertEquals("paused", shop.reason)
+        assertTrue(shop.paused)
+        assertEquals("amazon.com isn't served, amazon.it isn't signed", listOf("amazon.fr", "amazon.de", "amazon.co.uk"), shop.sites.map { it.site })
+
+        // A site the served copy pauses; one the signed rules keep off stays off whatever it says.
+        val site = amazon
+            .replace(""""hosts": ["www.amazon.fr", "amazon.fr"], "enabled": true""", """"hosts": ["www.amazon.fr", "amazon.fr"], "enabled": false, "reason": "paused"""")
+            .replace(""""hosts": ["www.amazon.de", "amazon.de"], "enabled": false, "reason": "unchecked"""", """"hosts": ["www.amazon.de", "amazon.de"], "enabled": true""")
+        val sites = read(ShopTestSigning.shop(amazon, unsigned = site)).first.shops.single()
+        assertTrue(sites.enabled)
+        assertEquals(listOf(ShopSiteState.Paused, ShopSiteState.Hidden, ShopSiteState.Hidden, ShopSiteState.Hidden), sites.sites.map(sites::state))
+        assertEquals("paused", sites.sites[0].reason)
+        assertEquals("unchecked", sites.sites[1].reason)
+    }
+
+    @Test
+    fun aHostOutsideTheShopsDomainsIsDropped() {
+        val rules = amazon.replace("""["www.amazon.fr", "amazon.fr"]""", """["www.amazon.fr", "amazon.fr.example", "evilamazon.fr"]""")
+            .replace("""["www.amazon.de", "amazon.de"]""", """["amazon.de.example"]""")
+        val shop = read(ShopTestSigning.shop(rules)).first.shops.single()
+        assertEquals("amazon.de has no host left", listOf("amazon.fr", "amazon.co.uk", "amazon.com"), shop.sites.map { it.site })
+        assertEquals(listOf("www.amazon.fr"), shop.sites.first().hosts)
+
+        // A shop the app pins no domain for has no site.
+        val unknown = ShopTrust(ShopTestSigning.trust.keys, mapOf("temu" to listOf("temu.com")))
+        assertEquals(emptyList<ShopImportSite>(), read(ShopTestSigning.shop(amazon), trust = unknown).first.shops.single().sites)
+        assertTrue(ShopTrust.bundled.allows("www.amazon.co.jp", "amazon"))
+        assertFalse(ShopTrust.bundled.allows("www.amazon.example", "amazon"))
+        assertEquals("trust.json's keys, bundled as ShopTrust.json", 2, ShopTrust.bundled.keys.size)
     }
 
     // How a site is offered
@@ -273,5 +388,34 @@ class ShopImportTests {
         assertTrue(wishes.wish("ebay"))
         assertEquals(setOf("vinted", "ebay"), ShopImportWishes(defaults).wished())
         assertEquals(listOf("vinted", "aliexpress", "temu", "ebay", "shein"), ShopImportWishes.upcoming.map { it.first })
+    }
+}
+
+/**
+ * A key pair made for the tests, and a trust that holds it with the app's own shop domains: served answers signed as the
+ * server signs them, without Peek's key.
+ */
+object ShopTestSigning {
+    fun keyPair(): KeyPair = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+
+    private val pair = keyPair()
+    val trust = ShopTrust(listOf(pair.public), ShopTrust.bundled.hosts)
+    val reader = ShopImportReader { trust }
+
+    /**
+     * [rules] (a shop's rules, JSON) as the server serves them: with `signed`, the rules signed with [key], beside
+     * [unsigned] (by default the same rules). [signedRules] serves other rules under that signature, and [signature]
+     * another signature.
+     */
+    fun shop(rules: String, unsigned: String = rules, signedRules: String = rules, key: PrivateKey = pair.private, signature: String? = null): String {
+        val signed = signature ?: Base64.getEncoder().encodeToString(
+            Signature.getInstance("SHA256withECDSA").run {
+                initSign(key)
+                update(rules.encodeToByteArray())
+                sign()
+            },
+        )
+        val field = JsonObject(mapOf("rules" to JsonPrimitive(signedRules), "signature" to JsonPrimitive(signed)))
+        return """{"signed":$field,${unsigned.trim().drop(1)}"""
     }
 }

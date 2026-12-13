@@ -753,8 +753,8 @@ final class DeliveryAPIClient {
         case 404: return .closed
         case 304: return .unchanged
         default:
-            return .rules(try ShopImportResponseReader.decode(data), tag: response.value(forHTTPHeaderField: "ETag"),
-                          served: ShopImportResponseReader.served(data))
+            let read = try ShopImportResponseReader.read(data)
+            return .rules(read.value, tag: response.value(forHTTPHeaderField: "ETag"), served: read.served)
         }
     }
 

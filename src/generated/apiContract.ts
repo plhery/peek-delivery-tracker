@@ -161599,6 +161599,10 @@ export interface ApiShopImportRules {
 };
   "codes": Record<string, ApiStage>;
   "sites": Array<ApiShopImportSite>;
+  "signed"?: {
+  "rules": string;
+  "signature": string;
+};
 }
 
 export interface ApiShopImportResponse {

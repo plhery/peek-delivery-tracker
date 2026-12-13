@@ -335,10 +335,11 @@ class ShopReadingTests {
     }
 
     @Test
-    fun theRulesAreKeptAsServedForTheReader() {
-        val body = """{"schema":1,"shops":[{"shop":"amazon","read":{"orders":{"nothingToSend":"^D\\d{2}-"}}},{"name":"no id"},3]}"""
-        val served = ShopImportResponseReader.served(body.encodeToByteArray())
-        assertEquals(setOf("amazon"), served.keys)
+    fun theRulesAreKeptAsSignedForTheReader() {
+        val rules = """{"shop":"amazon","read":{"orders":{"nothingToSend":"^D\\d{2}-"}}}"""
+        val body = """{"schema":1,"shops":[${ShopTestSigning.shop(rules)},{"name":"no id"},3]}"""
+        val served = ShopTestSigning.reader.served(body.encodeToByteArray())
+        assertEquals(mapOf("amazon" to rules), served)
         val read = Json.parseToJsonElement(served.getValue("amazon")).jsonObject["read"] as JsonObject
         assertEquals("""{"nothingToSend":"^D\\d{2}-"}""", read["orders"].toString())
         assertEquals(emptyMap<String, String>(), ShopImportResponseReader.served("not json".encodeToByteArray()))

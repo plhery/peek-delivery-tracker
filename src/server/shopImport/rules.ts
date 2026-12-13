@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createHash } from 'node:crypto';
 import amazon from '../../../shared/shop-import/amazon.json';
+import signatures from '../../../shared/shop-import/signatures.json';
 import type { ApiStage } from '../../generated/apiContract';
 import type { ShopImportSettings } from './settings';
 
@@ -9,7 +10,9 @@ import type { ShopImportSettings } from './settings';
  * The rules the apps read a shop's pages with (`shared/shop-import/<shop>.json`): data only, never code. `schema` is
  * the format the apps' reader understands; `version` changes with every edit. Each shop and site has `enabled`, the
  * kill switch a commit changes; `SHOP_IMPORT_PAUSED` pauses one at the next restart without a commit. The apps ignore
- * fields they don't know, so adding one keeps the schema.
+ * fields they don't know, so adding one keeps the schema. Each file is signed (`npm run shop-rules:sign`, signatures.json)
+ * with a key the server never holds: the apps read only rules that verify against the keys and shop domains they carry
+ * (trust.json).
  */
 export interface ShopRules {
   shop: string;
@@ -38,6 +41,19 @@ const STAGES: ReadonlySet<string> = new Set<ApiStage>(['pending', 'registered', 
   'delivered', 'customs', 'failed_attempt', 'ready_for_pickup', 'returned', 'exception']);
 const SITE = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 const HOST = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
+/** The longest regular expression the rules may hold: the apps and the reader run them on every page. */
+const PATTERN_LENGTH = 300;
+
+/** The regular expressions in a rules file, by path: `paths.language`, `read.orders.nothingToSend` and every `…Pattern`. */
+function patterns(value: unknown, at = ''): [string, unknown][] {
+  if (Array.isArray(value)) return value.flatMap((entry, index) => patterns(entry, `${at}[${index}]`));
+  if (!value || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([key, entry]) => {
+    const where = at ? `${at}.${key}` : key;
+    const pattern = key.endsWith('Pattern') || where === 'paths.language' || where === 'read.orders.nothingToSend';
+    return pattern ? [[where, entry] as [string, unknown]] : patterns(entry, where);
+  });
+}
 
 /** Checks a rules file's shape; the tests run it on every file, so a malformed one never ships. */
 export function checkShopRules(rules: unknown): ShopRules {
@@ -69,18 +85,34 @@ export function checkShopRules(rules: unknown): ShopRules {
     if (typeof entry!.enabled !== 'boolean') fail(`${name}: enabled must be true or false`);
     if (entry!.enabled === false && typeof entry!.reason !== 'string') fail(`${name}: a disabled site says why`);
   }
+  for (const [where, pattern] of patterns(value)) {
+    if (typeof pattern !== 'string' || pattern.length > PATTERN_LENGTH) fail(`${where} must be a regular expression of at most ${PATTERN_LENGTH} characters`);
+    try {
+      new RegExp(String(pattern));
+    } catch {
+      fail(`${where} is not a regular expression`);
+    }
+  }
   return value as ShopRules;
 }
 
 /** Every shop's rules, as committed. */
 export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon)];
 
-/** The rules as an app is served them: with the pauses `SHOP_IMPORT_PAUSED` adds. */
+/** Each shop's signature over its committed file's compact JSON (signatures.json). */
+const SIGNATURES: Readonly<Record<string, string>> = signatures;
+
+/**
+ * The rules as an app is served them: with the pauses `SHOP_IMPORT_PAUSED` adds, and `signed`, the committed file as the
+ * signature covers it, which newer apps read in place of the rest and narrow with its `enabled` and `reason`.
+ */
 export function servedShopRules(settings: ShopImportSettings, all: readonly ShopRules[] = SHOP_RULES): ShopRules[] {
   return all.map((rules) => {
     const shopPaused = settings.paused.has(rules.shop);
+    const signature = SIGNATURES[rules.shop];
     return {
       ...rules,
+      ...signature ? { signed: { rules: JSON.stringify(rules), signature } } : {},
       ...shopPaused && rules.enabled ? { enabled: false, reason: 'paused' } : {},
       sites: rules.sites.map((site) => settings.paused.has(site.site) && site.enabled ? { ...site, enabled: false, reason: 'paused' } : site),
     };

@@ -361,6 +361,8 @@ const outputs = new Map([
   ['ParseGolden.json', parseGolden()],
   // Import from shops: the reader both apps run in a shop's web view, with the rules the server serves.
   ['ShopReader.js', fs.readFileSync(path.join(root, 'shared', 'shop-import', 'reader.js'), 'utf8')],
+  // The keys the shops' rules must be signed with, and the domains each shop's sites may use: rules can't widen them.
+  ['ShopTrust.json', fs.readFileSync(path.join(root, 'shared', 'shop-import', 'trust.json'), 'utf8')],
 ]);
 const files = new Map([
   ...[...outputs].map(([name, contents]) => [path.join(resources, name), contents]),

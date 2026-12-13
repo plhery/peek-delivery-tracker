@@ -1,3 +1,4 @@
+import { createPublicKey, verify } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -56,14 +57,52 @@ describe('the settings', () => {
 });
 
 describe('the rules', () => {
+  // Every rules file: shared/shop-import/*.json with a shop (trust.json and signatures.json aren't).
+  const folder = join(__dirname, '../../../shared/shop-import');
+  const json = (name: string): unknown => JSON.parse(readFileSync(join(folder, name), 'utf8'));
+  const files = readdirSync(folder).filter((name) => name.endsWith('.json'))
+    .filter((name) => typeof (json(name) as { shop?: unknown }).shop === 'string');
+
   it('are data in the shape the apps read, every file of them', () => {
-    const folder = join(__dirname, '../../../shared/shop-import');
-    const files = readdirSync(folder).filter((name) => name.endsWith('.json'));
     expect(files.length).toBe(SHOP_RULES.length);
-    for (const name of files) expect(() => checkShopRules(JSON.parse(readFileSync(join(folder, name), 'utf8')))).not.toThrow();
+    for (const name of files) expect(() => checkShopRules(json(name))).not.toThrow();
     expect(() => checkShopRules({ ...amazon, codes: { SHIPPED: 'flying' } })).toThrow('codes');
     expect(() => checkShopRules({ ...amazon, sites: [{ site: 'amazon.fr', hosts: ['www.amazon.fr'], enabled: false }] })).toThrow('says why');
     expect(() => checkShopRules({ ...amazon, sites: [...amazon.sites, amazon.sites[0]] })).toThrow('twice');
+  });
+
+  it('hold only regular expressions that compile, of 300 characters at most', () => {
+    const read = amazon.read as { orders: Record<string, unknown>; track: Record<string, unknown> };
+    const paths = amazon.paths as Record<string, unknown>;
+    expect(() => checkShopRules({ ...amazon, paths: { ...paths, language: '^/-/(' } })).toThrow('paths.language');
+    expect(() => checkShopRules({ ...amazon, read: { ...read, orders: { ...read.orders, nothingToSend: 'a'.repeat(301) } } }))
+      .toThrow('read.orders.nothingToSend must be a regular expression of at most 300 characters');
+    expect(() => checkShopRules({ ...amazon, read: { ...read, track: { ...read.track, numberPattern: 7 } } })).toThrow('read.track.numberPattern');
+    expect(() => checkShopRules({ ...amazon, read: { ...read, track: { ...read.track, somewhere: [{ datePattern: '[' }] } } }))
+      .toThrow('read.track.somewhere[0].datePattern');
+    expect(() => checkShopRules({ ...amazon, read: { ...read, orders: { ...read.orders, orderPattern: 'a'.repeat(300) } } })).not.toThrow();
+  });
+
+  it('are each signed with a key the apps trust, which the server serves with the file as signed', () => {
+    const trust = json('trust.json') as { keys: string[]; hosts: Record<string, string[]> };
+    const signatures = json('signatures.json') as Record<string, string>;
+    const keys = trust.keys.map((key) => createPublicKey({ key: Buffer.from(key, 'base64'), format: 'der', type: 'spki' }));
+    for (const name of files) {
+      const rules = json(name) as { shop: string; sites: { hosts: string[] }[] };
+      const signature = signatures[rules.shop];
+      const signed = typeof signature === 'string'
+        && keys.some((key) => verify('sha256', Buffer.from(JSON.stringify(rules)), key, Buffer.from(signature, 'base64')));
+      expect(signed, `${name} isn't signed with a key in trust.json: run npm run shop-rules:sign`).toBe(true);
+      // The apps drop a host outside the shop's domains in trust.json: adding one needs an app release first.
+      const domains = trust.hosts[rules.shop] ?? [];
+      const outside = rules.sites.flatMap((site) => site.hosts)
+        .filter((host) => !domains.some((domain) => host === domain || host.endsWith(`.${domain}`)));
+      expect(outside, `${name}: hosts outside trust.json's domains for ${rules.shop}`).toEqual([]);
+    }
+    const open = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon' }))!;
+    const served = servedShopRules(open)[0]!;
+    expect(served.enabled).toBe(false);
+    expect(served.signed).toEqual({ rules: JSON.stringify(json('amazon.json')), signature: signatures.amazon });
   });
 
   it('give each Amazon marketplace its own entry, every one of them on, still for the listed accounts only', () => {

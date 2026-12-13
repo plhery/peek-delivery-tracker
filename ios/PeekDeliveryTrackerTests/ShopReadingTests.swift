@@ -314,12 +314,12 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertNil(ShopReading.readingRequest(book, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: Date(timeIntervalSince1970: 0)))
     }
 
-    func testTheRulesAreKeptAsServedForTheReader() throws {
-        let body = #"{"schema":1,"shops":[{"shop":"amazon","read":{"orders":{"nothingToSend":"^D\\d{2}-"}}},{"name":"no id"},3]}"#
-        let served = ShopImportResponseReader.served(Data(body.utf8))
-        XCTAssertEqual(Set(served.keys), ["amazon"])
-        let amazon = try XCTUnwrap(served["amazon"])
-        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(amazon.utf8)) as? [String: Any])
+    func testTheRulesAreKeptAsSignedForTheReader() throws {
+        let rules = #"{"shop":"amazon","read":{"orders":{"nothingToSend":"^D\\d{2}-"}}}"#
+        let body = #"{"schema":1,"shops":[\#(ShopTestSigning.shop(rules)),{"name":"no id"},3]}"#
+        let served = ShopImportResponseReader.served(Data(body.utf8), trust: ShopTestSigning.trust)
+        XCTAssertEqual(served, ["amazon": rules])
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(try XCTUnwrap(served["amazon"]).utf8)) as? [String: Any])
         let read = try XCTUnwrap(object["read"] as? [String: Any])
         XCTAssertEqual((read["orders"] as? [String: String])?["nothingToSend"], #"^D\d{2}-"#)
         XCTAssertEqual(ShopImportResponseReader.served(Data("not json".utf8)), [:])

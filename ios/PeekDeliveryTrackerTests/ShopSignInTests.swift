@@ -7,11 +7,11 @@ import XCTest
 /// tells it. Android's are core/ShopSignInTests.kt and ui/settings/ShopImportSettingsTest.kt.
 @MainActor
 final class ShopSignInTests: XCTestCase {
-    /// The rules the repository serves (shared/shop-import/amazon.json).
+    /// The rules the repository serves (shared/shop-import/amazon.json), signed as the server serves them.
     private static let amazon: ShopImportRules = {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let rules = try! String(contentsOf: root.appendingPathComponent("shared/shop-import/amazon.json"), encoding: .utf8)
-        return try! ShopImportResponseReader.decode(Data(#"{"schema":1,"shops":[\#(rules)]}"#.utf8)).shops[0]
+        return ShopTestSigning.rules(rules)
     }()
     private var amazon: ShopImportRules { Self.amazon }
     private var fr: ShopImportSite { amazon.sites.first { $0.site == "amazon.fr" }! }

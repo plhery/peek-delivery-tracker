@@ -1,8 +1,9 @@
+import CryptoKit
 import XCTest
 @testable import PeekDeliveryTracker
 
 /// Settings › Import from shops: the client's request for the rules, with the tag of the last answer, the answer read
-/// leniently, how each site is offered, the store behind the row, and the shops to come. Android's are
+/// leniently from the signed rules alone, how each site is offered, the store behind the row, and the shops to come. Android's are
 /// core/ShopImportTests.kt and ui/settings/ShopImportSettingsTest.kt.
 @MainActor
 final class ShopImportTests: XCTestCase {
@@ -20,25 +21,100 @@ final class ShopImportTests: XCTestCase {
     func testTheRulesAreAskedInTheFormatThisVersionReadsAndComeWithTheirTag() async throws {
         let account = try await ShopsTestAccount()
         defer { account.close() }
-        let served = Data(Self.served.utf8)
+        let served = Self.served
         ShopsTestURLProtocol.shops = { _ in (200, served, ["ETag": #""tag-1""#]) }
 
-        guard case .rules(let value, let tag, let served)? = try await account.store.shopImportClient()?.read(nil) else {
+        guard case .rules(let value, let tag, let kept)? = try await account.store.shopImportClient()?.read(nil) else {
             return XCTFail("The rules")
         }
         XCTAssertEqual(tag, #""tag-1""#)
-        XCTAssertNotNil(served["amazon"], "Each shop's rules as served, for the shop reader")
-        let amazon = try XCTUnwrap(value.shops.first)
-        XCTAssertEqual(value.shops.count, 1)
-        XCTAssertEqual(amazon.name, "Amazon")
-        XCTAssertEqual(amazon.openSites.map(\.site), ["amazon.fr"])
-        XCTAssertEqual(amazon.paths?.orders, "/gp/css/order-history")
-        XCTAssertEqual(amazon.codes["IN_TRANSIT"], .inTransit, "The page codes are the shop's own words")
+        XCTAssertEqual(value.schema, 1)
+        XCTAssertEqual(value.shops, [], "Signed with the test's key, not one the app carries")
+        XCTAssertEqual(kept, [:])
         let request = try XCTUnwrap(account.requests.last)
         XCTAssertEqual(request.httpMethod, "GET")
         XCTAssertEqual(request.url?.absoluteString, "https://shops.test/api/account/shop-import?schema=1")
         XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer access")
         XCTAssertNil(request.value(forHTTPHeaderField: "If-None-Match"))
+    }
+
+    // MARK: - The signed rules
+
+    func testASignedShopIsReadFromItsSignedRules() throws {
+        let read = try ShopImportResponseReader.read(Self.served, trust: ShopTestSigning.trust)
+        let amazon = try XCTUnwrap(read.value.shops.first)
+        XCTAssertEqual(read.value.shops.count, 1)
+        XCTAssertEqual(amazon.name, "Amazon")
+        XCTAssertEqual(amazon.openSites.map(\.site), ["amazon.fr"])
+        XCTAssertEqual(amazon.paths?.orders, "/gp/css/order-history")
+        XCTAssertEqual(amazon.codes["IN_TRANSIT"], .inTransit, "The page codes are the shop's own words")
+        XCTAssertNil(amazon.signed)
+        XCTAssertEqual(read.served, ["amazon": Self.amazon], "The signed rules, for the shop reader")
+
+        // The fields served beside them can't change what they say.
+        let edited = Self.amazon.replacingOccurrences(of: "/gp/css/order-history", with: "/elsewhere")
+        let unsigned = try ShopImportResponseReader.read(ShopTestSigning.body(ShopTestSigning.shop(Self.amazon, unsigned: edited)),
+                                                         trust: ShopTestSigning.trust)
+        XCTAssertEqual(unsigned.value.shops.first?.paths?.orders, "/gp/css/order-history")
+    }
+
+    func testAShopWhoseRulesDontVerifyDropsOut() throws {
+        let trust = ShopTestSigning.trust
+        let tampered = ShopTestSigning.shop(Self.amazon, signedRules: Self.amazon.replacingOccurrences(of: "amazon.fr", with: "amazon.de"))
+        XCTAssertEqual(try ShopImportResponseReader.read(ShopTestSigning.body(tampered), trust: trust).value.shops, [])
+        XCTAssertEqual(try ShopImportResponseReader.read(ShopTestSigning.body(Self.amazon), trust: trust).value.shops, [], "Unsigned")
+        let otherKey = ShopTestSigning.shop(Self.amazon, key: P256.Signing.PrivateKey())
+        XCTAssertEqual(try ShopImportResponseReader.read(ShopTestSigning.body(otherKey), trust: trust).value.shops, [])
+        let garbled = ShopTestSigning.shop(Self.amazon, signature: "not base64!")
+        XCTAssertEqual(try ShopImportResponseReader.read(ShopTestSigning.body(garbled), trust: trust).served, [:])
+        // Signed rules of one shop served as another's.
+        let renamed = ShopTestSigning.shop(Self.amazon, unsigned: Self.amazon.replacingOccurrences(of: #""shop": "amazon""#, with: #""shop": "other""#))
+        XCTAssertEqual(try ShopImportResponseReader.read(ShopTestSigning.body(renamed), trust: trust).value.shops, [])
+        // The app's own keys don't know the test's.
+        XCTAssertEqual(ShopImportResponseReader.served(Self.served), [:])
+    }
+
+    func testTheServedCopyCanOnlyNarrowTheSignedRules() throws {
+        let trust = ShopTestSigning.trust
+        let paused = Self.amazon.replacingOccurrences(of: #""enabled": true,"#, with: #""enabled": false, "reason": "paused","#)
+            .replacingOccurrences(of: #"{ "site": "amazon.com", "hosts": ["www.amazon.com", "amazon.com"], "enabled": false, "reason": "unchecked" }"#,
+                                  with: #"{ "site": "amazon.it", "hosts": ["www.amazon.it"], "enabled": true }"#)
+        XCTAssertNotEqual(paused, Self.amazon)
+        let shop = try XCTUnwrap(try ShopImportResponseReader.read(ShopTestSigning.body(ShopTestSigning.shop(Self.amazon, unsigned: paused)),
+                                                                   trust: trust).value.shops.first)
+        XCTAssertFalse(shop.enabled)
+        XCTAssertEqual(shop.reason, "paused")
+        XCTAssertTrue(shop.paused)
+        XCTAssertEqual(shop.sites.map(\.site), ["amazon.fr", "amazon.de", "amazon.co.uk"],
+                       "amazon.com isn't served, and amazon.it isn't signed")
+
+        // A site the served copy pauses; one the signed rules keep off stays off whatever it says.
+        let site = Self.amazon.replacingOccurrences(of: #""hosts": ["www.amazon.fr", "amazon.fr"], "enabled": true"#,
+                                                    with: #""hosts": ["www.amazon.fr", "amazon.fr"], "enabled": false, "reason": "paused""#)
+            .replacingOccurrences(of: #""hosts": ["www.amazon.de", "amazon.de"], "enabled": false, "reason": "unchecked""#,
+                                  with: #""hosts": ["www.amazon.de", "amazon.de"], "enabled": true"#)
+        let sites = try XCTUnwrap(try ShopImportResponseReader.read(ShopTestSigning.body(ShopTestSigning.shop(Self.amazon, unsigned: site)),
+                                                                    trust: trust).value.shops.first)
+        XCTAssertTrue(sites.enabled)
+        XCTAssertEqual(sites.sites.map(sites.state), [.paused, .hidden, .hidden, .hidden])
+        XCTAssertEqual(sites.sites.first?.reason, "paused")
+        XCTAssertEqual(sites.sites[1].reason, "unchecked")
+    }
+
+    func testAHostOutsideTheShopsDomainsIsDropped() throws {
+        let trust = ShopTestSigning.trust
+        let rules = Self.amazon.replacingOccurrences(of: #"["www.amazon.fr", "amazon.fr"]"#, with: #"["www.amazon.fr", "amazon.fr.example", "evilamazon.fr"]"#)
+            .replacingOccurrences(of: #"["www.amazon.de", "amazon.de"]"#, with: #"["amazon.de.example"]"#)
+        let shop = try XCTUnwrap(try ShopImportResponseReader.read(ShopTestSigning.body(ShopTestSigning.shop(rules)), trust: trust).value.shops.first)
+        XCTAssertEqual(shop.sites.map(\.site), ["amazon.fr", "amazon.co.uk", "amazon.com"], "amazon.de has no host left")
+        XCTAssertEqual(shop.sites.first?.hosts, ["www.amazon.fr"])
+
+        // A shop the app pins no domain for has no site.
+        let unknown = ShopTrust(keys: trust.keys, hosts: ["temu": ["temu.com"]])
+        XCTAssertEqual(try ShopImportResponseReader.read(Self.served, trust: unknown).value.shops.first?.sites, [])
+        XCTAssertTrue(ShopTrust.bundled.allows("www.amazon.co.jp", shop: "amazon"))
+        XCTAssertFalse(ShopTrust.bundled.allows("www.amazon.example", shop: "amazon"))
+        XCTAssertEqual(ShopTrust.bundled.keys.count, 2, "trust.json's keys, bundled as ShopTrust.json (npm run ios:resources)")
     }
 
     func testTheLastTagGoesBackAndA304KeepsTheRules() async throws {
@@ -95,22 +171,21 @@ final class ShopImportTests: XCTestCase {
     }
 
     func testWhatThisVersionCantReadDropsOut() throws {
-        let body = #"""
-        {"schema":1,"future":true,"shops":[
+        let amazon = #"""
           {"shop":"amazon","name":"Amazon","schema":1,"version":"2026-12-12.1","enabled":true,"selectors":{"a":1},
            "codes":{"IN_TRANSIT":"in_transit","TELEPORTED":"teleported"},
-           "sites":[{"site":"amazon.fr","hosts":["www.amazon.fr"],"enabled":true},{"site":"broken"}]},
-          {"shop":"later","name":"Later","schema":2,"version":"2027-01-01.1","enabled":true,"codes":{},"sites":[]},
-          {"shop":"odd","name":"Odd"}
-        ]}
+           "sites":[{"site":"amazon.fr","hosts":["www.amazon.fr"],"enabled":true},{"site":"broken"}]}
         """#
-        let response = try ShopImportResponseReader.decode(Data(body.utf8))
+        let later = #"{"shop":"later","name":"Later","schema":2,"version":"2027-01-01.1","enabled":true,"codes":{},"sites":[]}"#
+        let body = #"{"schema":1,"future":true,"shops":[\#([amazon, later, #"{"shop":"odd","name":"Odd"}"#].map { ShopTestSigning.shop($0) }.joined(separator: ","))]}"#
+        let response = try ShopImportResponseReader.decode(Data(body.utf8), trust: ShopTestSigning.trust)
 
         XCTAssertEqual(response.shops.count, 1)
-        let amazon = try XCTUnwrap(response.shops.first)
-        XCTAssertEqual(amazon.codes, ["IN_TRANSIT": .inTransit])
-        XCTAssertEqual(amazon.sites.map(\.site), ["amazon.fr"])
+        let shop = try XCTUnwrap(response.shops.first)
+        XCTAssertEqual(shop.codes, ["IN_TRANSIT": .inTransit])
+        XCTAssertEqual(shop.sites.map(\.site), ["amazon.fr"])
         XCTAssertThrowsError(try ShopImportResponseReader.decode(Data(#"{"shops":[]}"#.utf8)))
+        XCTAssertThrowsError(try ShopImportResponseReader.decode(Data("not json".utf8)))
     }
 
     // MARK: - How a site is offered
@@ -177,7 +252,7 @@ final class ShopImportTests: XCTestCase {
         let store = ShopImportStore()
         XCTAssertFalse(store.offersShops(to: reader))
 
-        let served = try ShopImportResponseReader.decode(Data(Self.served.utf8))
+        let served = try ShopImportResponseReader.decode(Self.served, trust: ShopTestSigning.trust)
         XCTAssertEqual(served.offeredShops.map(\.shop), ["amazon"])
         XCTAssertEqual(served.offeredShops.first?.openSites.count, 1, "One open site: no menu")
 
@@ -280,9 +355,9 @@ final class ShopImportTests: XCTestCase {
         XCTAssertEqual(ShopImportWishes.upcoming.map(\.shop), ["vinted", "aliexpress", "temu", "ebay", "shein"])
     }
 
-    /// The rules the repository serves (shared/shop-import/amazon.json), as the server answers them.
-    private static let served = #"""
-    {"schema":1,"shops":[{
+    /// Amazon's rules (shared/shop-import/amazon.json's, shorter), and as the server answers them, signed with the test's key.
+    private static let amazon = #"""
+    {
       "shop": "amazon", "name": "Amazon", "schema": 1, "version": "2026-12-12.1", "enabled": true,
       "paths": {
         "signIn": ["/ap/signin"], "checks": ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],
@@ -299,8 +374,9 @@ final class ShopImportTests: XCTestCase {
         { "site": "amazon.co.uk", "hosts": ["www.amazon.co.uk", "amazon.co.uk"], "enabled": false, "reason": "unchecked" },
         { "site": "amazon.com", "hosts": ["www.amazon.com", "amazon.com"], "enabled": false, "reason": "unchecked" }
       ]
-    }]}
+    }
     """#
+    private static let served = ShopTestSigning.body(ShopTestSigning.shop(amazon))
 }
 
 /// A server whose answers a test lines up, and the tags each read sent.
@@ -410,4 +486,35 @@ private final class ShopsTestURLProtocol: URLProtocol {
         client?.urlProtocolDidFinishLoading(self)
     }
     override func stopLoading() {}
+}
+
+/// A key pair made for the tests, and a trust that holds it with the app's own shop domains (and .invalid's for Amazon,
+/// where a test reads fixtures under a made-up address): served answers signed as the server signs them, without
+/// Peek's key.
+enum ShopTestSigning {
+    static let key = P256.Signing.PrivateKey()
+    static let trust: ShopTrust = {
+        var hosts = ShopTrust.bundled.hosts
+        hosts["amazon", default: []].append("invalid")
+        return ShopTrust(keys: [key.publicKey], hosts: hosts)
+    }()
+
+    /// `rules` (a shop's rules, JSON) as the server serves them: with `signed`, the rules signed with `key`, beside
+    /// `unsigned` (by default the same rules). `signedRules` serves other rules under that signature, and `signature`
+    /// another signature.
+    static func shop(_ rules: String, unsigned: String? = nil, signedRules: String? = nil, key: P256.Signing.PrivateKey = key,
+                     signature: String? = nil) -> String {
+        let signed = signature ?? (try! key.signature(for: Data(rules.utf8))).derRepresentation.base64EncodedString()
+        let object = try! JSONSerialization.data(withJSONObject: ["rules": signedRules ?? rules, "signature": signed])
+        let fields = (unsigned ?? rules).trimmingCharacters(in: .whitespacesAndNewlines).dropFirst()
+        return #"{"signed":\#(String(data: object, encoding: .utf8)!),\#(fields)"#
+    }
+
+    /// An answer serving `shops`.
+    static func body(_ shops: String...) -> Data { Data(#"{"schema":1,"shops":[\#(shops.joined(separator: ","))]}"#.utf8) }
+
+    /// `rules` as the app reads them, served signed.
+    static func rules(_ rules: String) -> ShopImportRules {
+        try! ShopImportResponseReader.decode(body(shop(rules)), trust: trust).shops[0]
+    }
 }

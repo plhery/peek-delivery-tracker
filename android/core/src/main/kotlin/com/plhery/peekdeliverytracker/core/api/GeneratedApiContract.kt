@@ -12707,6 +12707,7 @@ data class ShopImportRules(
     val paths: ShopImportRulesPaths? = null,
     val codes: Map<String, TrackingStage>,
     val sites: List<ShopImportSite>,
+    val signed: ShopImportRulesSigned? = null,
 )
 
 @Serializable
@@ -13156,6 +13157,12 @@ data class ShopImportRulesPaths(
     val track: String,
     val share: String,
     val language: String? = null,
+)
+
+@Serializable
+data class ShopImportRulesSigned(
+    val rules: String,
+    val signature: String,
 )
 
 @Serializable

@@ -368,49 +368,6 @@ final class ShopImportStore: ObservableObject {
     }
 }
 
-/// The shops Peek can't read yet, as the shops page lists them, and those the reader said they'd use on this device
-/// ("I'd use this"), kept so the page says "Noted" next time.
-struct ShopImportWishes {
-    let defaults: UserDefaults
-
-    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
-
-    /// The shops the reader said they'd use.
-    func wished() -> Set<String> {
-        Set((defaults.string(forKey: Self.key) ?? "").split(separator: ",").map(String.init))
-    }
-
-    /// Keeps `shop` among the wished; false when it already was.
-    @discardableResult func wish(_ shop: String) -> Bool {
-        var wished = wished()
-        guard wished.insert(shop).inserted else { return false }
-        defaults.set(wished.sorted().joined(separator: ","), forKey: Self.key)
-        return true
-    }
-
-    static let key = "sdt.shopImportWishes.v1"
-
-    /// A shop Peek can't read yet: its id, and its name as the shop writes it.
-    struct Upcoming: Identifiable, Equatable {
-        let shop: String
-        let name: String
-        var id: String { shop }
-    }
-
-    /// The shops after Amazon, by how often their orders come to Peek.
-    static let upcoming = [
-        Upcoming(shop: "vinted", name: "Vinted"), Upcoming(shop: "aliexpress", name: "AliExpress"),
-        Upcoming(shop: "temu", name: "Temu"), Upcoming(shop: "ebay", name: "eBay"), Upcoming(shop: "shein", name: "Shein"),
-    ]
-
-    /// The shops to come that the page lists: `upcoming` but those among the shops the server offers (`offered`), which
-    /// show there, with Connect or paused, instead.
-    static func listed(besides offered: [ShopImportRules]) -> [Upcoming] {
-        let shops = Set(offered.map(\.shop))
-        return upcoming.filter { !shops.contains($0.shop) }
-    }
-}
-
 #if DEBUG
 /// `-sdt.debug.shopImport open` shows Import from shops in the demo, to look at it in the simulator without a server:
 /// Amazon, its French site open and its German one paused while Peek fixes it. `-sdt.debug.shopImport fake` signs in

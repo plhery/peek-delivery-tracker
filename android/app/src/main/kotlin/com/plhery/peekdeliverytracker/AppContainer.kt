@@ -25,7 +25,6 @@ import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.ShopImportStore
-import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.assistantsClient
 import com.plhery.peekdeliverytracker.core.shopImportClient
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
@@ -437,9 +436,6 @@ class AppContainer(
 
     /** The shop reader, as shared/shop-import/reader.js has it, read once a read needs it. */
     val shopReader: String by lazy { SharedResources.text("ShopReader.js") }
-
-    /** The shops Peek can't read yet that the reader said they'd use, on this device. */
-    val shopImportWishes = ShopImportWishes(defaults)
 
     /** Import from shops' sign-in frame, in a WebView profile for each account and site. */
     val shopPages: ShopWebPages = WebViewShopPages

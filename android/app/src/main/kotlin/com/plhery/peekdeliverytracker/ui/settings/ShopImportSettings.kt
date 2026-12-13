@@ -63,7 +63,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
-import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
@@ -470,10 +469,8 @@ private class ShopSignIn(asked: ShopSignInAsk? = null) {
  * The shops page: when Peek reads the orders, on the ochre surface; the shops the server offers, each with Connect, or
  * paused while Peek fixes how it reads them; one connected on this device says how many of its sites are and when
  * they were last read, and under that, in orange, the first site that signed the reader out or asks a check, with Sign
- * in or Open, its own button ([onSignIn]); a tap on the row opens the shop's screen ([onOpen]). Then the shops Peek
- * can't read yet, those the server offers aside, dimmed, each with "I'd use this", which this device keeps and counts
- * once ("shop-import-wish"), then says "Noted"; and that they have no date. TalkBack reads each shop as one row, its
- * name and what it does.
+ * in or Open, its own button ([onSignIn]); a tap on the row opens the shop's screen ([onOpen]). TalkBack reads each
+ * shop as one row, its name and what it does.
  */
 @Composable
 private fun ShopsPage(
@@ -486,14 +483,10 @@ private fun ShopsPage(
     onOpen: (ShopImportRules) -> Unit,
     onSignIn: (ShopImportRules, ShopConnection) -> Unit,
 ) {
-    val source = state.source
-    val wishes = source.shopImportWishes
     val localizer = LocalLocalizer.current
     val now = LocalNow.current()
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val haptics = rememberHaptics()
-    var wished by remember { mutableStateOf(wishes.wished()) }
     PushedPage(localized("shopImport.title"), scroll, backEnabled = true, onBack = onBack) {
         Row(
             Modifier
@@ -541,45 +534,14 @@ private fun ShopsPage(
                 }
             }
         }
-        // A shop the server offers is among the shops, not among those to come.
-        val upcoming = ShopImportWishes.upcoming.filter { (shop, _) -> shops.none { it.shop == shop } }
-        if (upcoming.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            SettingsGroup(localized("shopImport.notYet")) {
-                upcoming.forEachIndexed { index, (shop, name) ->
-                    if (index > 0) SettingsDivider()
-                    val noted = shop in wished
-                    ShopRow(
-                        name, shopImportShopTag(shop), dimmed = true,
-                        onClick = if (noted) null else {
-                            {
-                                if (wishes.wish(shop)) source.action("shop-import-wish", reason = shop)
-                                wished = wishes.wished()
-                                haptics.success()
-                                state.announce(localizer.text("shopImport.wished"))
-                            }
-                        },
-                    ) {
-                        if (noted) {
-                            Pill(
-                                localized("shopImport.wished"), symbol = "checkmark",
-                                fill = colors.resolve(ExperimentalPalette.deliveredSurface), ink = colors.resolve(ExperimentalPalette.delivered),
-                            )
-                        } else {
-                            Pill(localized("shopImport.wish"), fill = colors.raised, ink = colors.ink, outlined = true)
-                        }
-                    }
-                }
-            }
-            Text(localized("shopImport.noDates"), Modifier.padding(start = 2.dp), color = colors.secondaryText, style = type.caption.sfLines())
-        }
     }
 }
 
 /**
- * A shop's row: its initial on a tile, its [name] in subheadline (both at half where [dimmed]), the [detail] under it
- * in caption secondary and the [warning] under that in the warning's orange, and [trailing] at the end; 15 in and 54
- * tall at least. With [onClick] the whole row is one button, which TalkBack reads as the name and what the trailing
- * words say, but for a button of their own.
+ * A shop's row: its initial on a tile, its [name] in subheadline, the [detail] under it in caption secondary and the
+ * [warning] under that in the warning's orange, and [trailing] at the end; 15 in and 54 tall at least. With [onClick]
+ * the whole row is one button, which TalkBack reads as the name and what the trailing words say, but for a button of
+ * their own.
  */
 @Composable
 private fun ShopRow(
@@ -587,7 +549,6 @@ private fun ShopRow(
     tag: String,
     detail: String? = null,
     warning: String? = null,
-    dimmed: Boolean = false,
     onClick: (() -> Unit)? = null,
     trailing: @Composable () -> Unit,
 ) {
@@ -604,9 +565,8 @@ private fun ShopRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val fade = if (dimmed) Modifier.alpha(0.5f) else Modifier
-        ShopTile(name, fade, 36.dp, 9.dp, type.style(IosTextStyle.Headline, FontWeight.SemiBold))
-        Column(fade.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        ShopTile(name, Modifier, 36.dp, 9.dp, type.style(IosTextStyle.Headline, FontWeight.SemiBold))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(name, color = colors.ink, style = type.subheadline.sfLines())
             if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())
             if (warning != null) Text(warning, color = colors.resolve(ExperimentalPalette.pickup), style = type.caption.sfLines())
@@ -677,16 +637,14 @@ internal fun shopImportLine(state: AccountHost, account: UUID?): Pair<String, Bo
 internal fun shopTroubleLine(localizer: Localizer, trouble: ShopConnection): String =
     localizer.text(if (trouble.state == ShopConnection.State.Check) "shopImport.confirmSite" else "shopImport.rowSignedOut", mapOf("site" to trouble.site))
 
-/** A capsule of words in footnote semibold, after [symbol] where there is one: [ink] on [fill], with a hairline where [outlined]. */
+/** A capsule of words in footnote semibold, after [symbol] where there is one: [ink] on [fill]. */
 @Composable
-private fun Pill(text: String, fill: Color, ink: Color, symbol: String? = null, outlined: Boolean = false) {
-    val colors = PeekTheme.colors
+private fun Pill(text: String, fill: Color, ink: Color, symbol: String? = null) {
     val type = PeekTheme.type
     val style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold)
     Row(
         Modifier
             .background(fill, CapsuleShape)
-            .then(if (outlined) Modifier.stroke(1.dp, colors.sheetLine(0.6f), CapsuleShape) else Modifier)
             .padding(horizontal = 14.dp, vertical = 7.dp),
         horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -3,8 +3,8 @@ import XCTest
 @testable import PeekDeliveryTracker
 
 /// Settings › Import from shops: the client's request for the rules, with the tag of the last answer, the answer read
-/// leniently from the signed rules alone, how each site is offered, the store behind the row, and the shops to come. Android's are
-/// core/ShopImportTests.kt and ui/settings/ShopImportSettingsTest.kt.
+/// leniently from the signed rules alone, how each site is offered, the store behind the row, and the shops the page
+/// lists. Android's are core/ShopImportTests.kt and ui/settings/ShopImportSettingsTest.kt.
 @MainActor
 final class ShopImportTests: XCTestCase {
     private func site(_ name: String, _ enabled: Bool = true, _ reason: String? = nil) -> ShopImportSite {
@@ -340,24 +340,8 @@ final class ShopImportTests: XCTestCase {
         XCTAssertNil(store.kept)
     }
 
-    // MARK: - The wishes
-
-    func testAWishIsKeptOnceOnThisDevice() throws {
-        let suite = "ShopImportTests.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let wishes = ShopImportWishes(defaults: defaults)
-        XCTAssertEqual(wishes.wished(), [])
-        XCTAssertTrue(wishes.wish("vinted"))
-        XCTAssertFalse(wishes.wish("vinted"), "Counted once")
-        XCTAssertTrue(wishes.wish("ebay"))
-        XCTAssertEqual(ShopImportWishes(defaults: defaults).wished(), ["vinted", "ebay"])
-        XCTAssertEqual(ShopImportWishes.upcoming.map(\.shop), ["vinted", "aliexpress", "temu", "ebay", "shein"])
-    }
-
-    /// A shop the server offers, open or paused, shows among the shops and no longer as one to come; one it serves with
-    /// no site to offer stays one to come.
-    func testAShopTheServerOffersIsNoLongerOneToCome() {
+    /// The shops page lists the shops the server offers, open or paused; one it serves with no site to offer isn't there.
+    func testTheShopsPageListsTheShopsTheServerOffers() {
         func shop(_ id: String, _ name: String, _ sites: ShopImportSite..., enabled: Bool = true) -> ShopImportRules {
             ShopImportRules(shop: id, name: name, schema: 1, version: "2026-12-13.1", enabled: enabled,
                             reason: enabled ? nil : "paused", codes: [:], sites: sites)
@@ -369,8 +353,6 @@ final class ShopImportTests: XCTestCase {
             shop("temu", "Temu", site("temu.com", false, "unchecked")),
         ]).offeredShops
         XCTAssertEqual(offered.map(\.shop), ["amazon", "aliexpress", "ebay"])
-        XCTAssertEqual(ShopImportWishes.listed(besides: offered).map(\.shop), ["vinted", "temu", "shein"])
-        XCTAssertEqual(ShopImportWishes.listed(besides: []), ShopImportWishes.upcoming)
     }
 
     /// The shop's pages name the shop they are for, in every language.

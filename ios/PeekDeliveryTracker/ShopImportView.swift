@@ -5,13 +5,12 @@ import WebKit
 // device; a shop's page before the reader signs in to it; once a site of it is connected, the shop's screen of its
 // sites; and over that screen, the sites to add. Android's is ui/settings/ShopImportSettings.kt.
 
-/// The shops page: when Peek reads the orders, on the ochre surface; the shops the server offers, each with Connect, or
-/// paused while Peek fixes how it reads them; then the shops Peek can't read yet, but those offered, dimmed, each with
-/// "I'd use this", which this device keeps and counts once (`shop-import-wish`), then says "Noted"; and that they have
-/// no date. Connect is counted (`shop-import-connect`) and pushes the shop's page. A shop with a site connected on this
-/// device says how many and when they were last read ("2 sites · read 12 min ago", "Connected" before a first read), or
-/// the first site in trouble in the warning's orange with Sign in or Open, and pushes its screen of sites instead. A
-/// page goes back where the server no longer offers it. VoiceOver reads each shop as one row: its name and what it does.
+/// The shops page: when Peek reads the orders, on the ochre surface; then the shops the server offers, each with Connect,
+/// or paused while Peek fixes how it reads them. Connect is counted (`shop-import-connect`) and pushes the shop's page.
+/// A shop with a site connected on this device says how many and when they were last read ("2 sites · read 12 min
+/// ago", "Connected" before a first read), or the first site in trouble in the warning's orange with Sign in or Open,
+/// and pushes its screen of sites instead. A page goes back where the server no longer offers it. VoiceOver reads each
+/// shop as one row: its name and what it does.
 ///
 /// Every sign-in shows in Peek's frame (ShopSignInView.swift) and every read in a sheet (ShopReadView.swift), over the
 /// page on top, with the rules the server serves; a read's outcome goes to the server once it ends, and to the site's
@@ -24,14 +23,12 @@ import WebKit
 struct ShopImportPage: View {
     @ObservedObject var store: ShopImportStore
     let account: UUID
-    var wishes = ShopImportWishes()
     var connections = ShopConnections()
     var imports = ShopImports()
 
     @EnvironmentObject private var localizer: Localizer
     @EnvironmentObject private var parcels: ParcelStore
     @Environment(\.openURL) private var openURL
-    @State private var wished: Set<String> = []
     /// The sites connected on this device for the account, read again as they change.
     @State private var connected: [ShopConnection] = []
     /// The shop whose page or screen of sites stands over this page.
@@ -47,7 +44,6 @@ struct ShopImportPage: View {
 
     var body: some View {
         let shops = store.offer(for: account)?.offeredShops ?? []
-        let upcoming = ShopImportWishes.listed(besides: shops)
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 ShopImportNote(text: localizer.text("shopImport.whenOpen"))
@@ -57,20 +53,6 @@ struct ShopImportPage: View {
                             if index > 0 { settingsDivider }
                             shopRow(shop)
                         }
-                    }
-                }
-                if !upcoming.isEmpty {
-                    VStack(alignment: .leading, spacing: 9) {
-                        SettingsGroup(title: localizer.text("shopImport.notYet")) {
-                            ForEach(Array(upcoming.enumerated()), id: \.element.id) { index, shop in
-                                if index > 0 { settingsDivider }
-                                wishRow(shop)
-                            }
-                        }
-                        Text(localizer.text("shopImport.noDates"))
-                            .font(.caption).foregroundStyle(Brand.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.leading, 2)
                     }
                 }
             }
@@ -85,10 +67,7 @@ struct ShopImportPage: View {
         .navigationDestination(item: $opened) { shop in
             shopPage(shop)
         }
-        .onAppear {
-            wished = wishes.wished()
-            reload()
-        }
+        .onAppear { reload() }
         // The server no longer offers the shop, or a site of it to connect: its page goes.
         .onChange(of: opened.flatMap { page($0) }) { _, page in
             if page == nil { opened = nil }
@@ -355,31 +334,6 @@ struct ShopImportPage: View {
     /// "amazon.de signed you out", or "amazon.de: confirm it’s you".
     private func troubleLine(_ trouble: ShopConnection) -> String {
         localizer.text(trouble.state == .check ? "shopImport.confirmSite" : "shopImport.rowSignedOut", ["site": trouble.site])
-    }
-
-    /// A shop to come: "I'd use this" until the reader taps it, then "Noted", which this device keeps.
-    @ViewBuilder private func wishRow(_ shop: ShopImportWishes.Upcoming) -> some View {
-        if wished.contains(shop.shop) {
-            ShopImportRow(name: shop.name, dimmed: true) {
-                ShopImportPill(text: localizer.text("shopImport.wished"), fill: ExperimentalPalette.deliveredSurface,
-                               ink: ExperimentalPalette.delivered, symbol: "checkmark")
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("shopImport.shop.\(shop.shop)")
-        } else {
-            Button {
-                if wishes.wish(shop.shop) { DeliveryAnalytics.shared.action("shop-import-wish", reason: shop.shop) }
-                wished = wishes.wished()
-                Haptics.success()
-                AccessibilityNotification.Announcement(localizer.text("shopImport.wished")).post()
-            } label: {
-                ShopImportRow(name: shop.name, dimmed: true) {
-                    ShopImportPill(text: localizer.text("shopImport.wish"), fill: Brand.raised, ink: Brand.ink, outlined: true)
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("shopImport.shop.\(shop.shop)")
-        }
     }
 }
 
@@ -822,13 +776,12 @@ private struct ShopImportTile: View {
     }
 }
 
-/// A shop's row: its initial on a tile, its name in subheadline (both at half where `dimmed`), the detail under it in
-/// caption secondary and the warning under that in the warning's orange, and what ends it; 15 in and 54 tall at least.
+/// A shop's row: its initial on a tile, its name in subheadline, the detail under it in caption secondary and the
+/// warning under that in the warning's orange, and what ends it; 15 in and 54 tall at least.
 private struct ShopImportRow<Trailing: View>: View {
     let name: String
     var detail: String? = nil
     var warning: String? = nil
-    var dimmed = false
     @ViewBuilder let trailing: Trailing
 
     var body: some View {
@@ -848,7 +801,6 @@ private struct ShopImportRow<Trailing: View>: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .opacity(dimmed ? 0.5 : 1)
             trailing
         }
         .padding(15)
@@ -874,14 +826,12 @@ private struct ShopTroublePill: View {
     }
 }
 
-/// A capsule of words in footnote semibold, after `symbol` where there is one: `ink` on `fill`, with a hairline where
-/// `outlined`.
+/// A capsule of words in footnote semibold, after `symbol` where there is one: `ink` on `fill`.
 private struct ShopImportPill: View {
     let text: String
     let fill: Color
     let ink: Color
     var symbol: String? = nil
-    var outlined = false
 
     var body: some View {
         HStack(spacing: 5) {
@@ -893,7 +843,6 @@ private struct ShopImportPill: View {
         .foregroundStyle(ink)
         .padding(.horizontal, 14).padding(.vertical, 7)
         .background(fill, in: Capsule())
-        .overlay { if outlined { Capsule().stroke(Brand.sheetLine(0.6), lineWidth: 1) } }
         .fixedSize()
     }
 }

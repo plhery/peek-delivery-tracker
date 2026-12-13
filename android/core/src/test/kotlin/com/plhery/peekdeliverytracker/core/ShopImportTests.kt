@@ -375,20 +375,6 @@ class ShopImportTests {
         first.await()
         assertNull(store.offerFlow.value)
     }
-
-    // The wishes
-
-    @Test
-    fun aWishIsKeptOnceOnThisDevice() {
-        val defaults = MemoryDefaults()
-        val wishes = ShopImportWishes(defaults)
-        assertEquals(emptySet<String>(), wishes.wished())
-        assertTrue(wishes.wish("vinted"))
-        assertFalse(wishes.wish("vinted"))
-        assertTrue(wishes.wish("ebay"))
-        assertEquals(setOf("vinted", "ebay"), ShopImportWishes(defaults).wished())
-        assertEquals(listOf("vinted", "aliexpress", "temu", "ebay", "shein"), ShopImportWishes.upcoming.map { it.first })
-    }
 }
 
 /**

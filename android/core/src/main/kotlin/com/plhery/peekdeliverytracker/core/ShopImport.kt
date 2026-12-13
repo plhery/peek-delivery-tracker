@@ -358,29 +358,3 @@ class ShopImportStore(private val client: ShopImportClient) {
     }
 }
 
-/**
- * The shops Peek can't read yet, as the shops page lists them, and those the reader said they'd use on this device
- * ("I'd use this"), kept so the page says "Noted" next time.
- */
-class ShopImportWishes(private val defaults: UserDefaults) {
-    /** The shops the reader said they'd use. */
-    fun wished(): Set<String> = defaults.string(forKey = KEY)?.split(',')?.filter { it.isNotEmpty() }?.toSet().orEmpty()
-
-    /** Keeps [shop] among the wished; false when it already was. */
-    fun wish(shop: String): Boolean {
-        val wished = wished()
-        if (shop in wished) return false
-        defaults.set((wished + shop).sorted().joinToString(","), forKey = KEY)
-        return true
-    }
-
-    companion object {
-        private const val KEY = "sdt.shopImportWishes.v1"
-
-        /**
-         * The shops to come, by how often their orders come to Peek: their ids, and names as the shops write them. One
-         * the server offers shows among the shops instead.
-         */
-        val upcoming = listOf("vinted" to "Vinted", "aliexpress" to "AliExpress", "temu" to "Temu", "ebay" to "eBay", "shein" to "Shein")
-    }
-}

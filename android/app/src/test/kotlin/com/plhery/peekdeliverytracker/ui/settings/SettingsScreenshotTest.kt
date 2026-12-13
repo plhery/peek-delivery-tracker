@@ -320,15 +320,11 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_import_row_light")
     }
 
-    /**
-     * The shops page: when Peek reads the orders, Amazon to connect, the shops to come with one wished for; then
-     * Amazon's page before the sign-in.
-     */
+    /** The shops page: when Peek reads the orders, Amazon to connect; then Amazon's page before the sign-in. */
     @Test
     fun importFromShops() {
         show { shopImportFake.offer = ShopImportFixtures.offer() }
         tap(SETTINGS_SHOP_IMPORT)
-        tap(shopImportShopTag("temu"))
         compose.screenshot("settings_shop_import_light")
         tap(shopImportShopTag("amazon"))
         compose.screenshot("settings_shop_import_amazon_light")

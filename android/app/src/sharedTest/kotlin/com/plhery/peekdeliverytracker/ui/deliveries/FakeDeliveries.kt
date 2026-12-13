@@ -28,7 +28,6 @@ import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImportStore
-import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
@@ -815,7 +814,6 @@ class FakeDeliveries(
     /** Import from shops, which the server opens to no account until a test sets [FakeShopImportClient.offer]. */
     val shopImportFake = FakeShopImportClient()
     override val shopImport by lazy { ShopImportStore(shopImportFake) }
-    override val shopImportWishes by lazy { ShopImportWishes(shopImportDefaults) }
 
     /** The sign-in frame's pages, which load nothing: a test drives them. */
     override val shopPages = FakeShopWebPages()

@@ -18,7 +18,6 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopConnections
-import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.shopProfile
@@ -47,8 +46,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Settings' "Import from shops": its row, marked Beta, only for an account the server opens it to (its 404 otherwise,
- * not asked again until the app starts again); the shops page with Amazon to connect or paused and the shops to come,
- * each wished for once on this device; and Amazon's page before the sign-in, with the sites open. Each is counted.
+ * not asked again until the app starts again); the shops page with the shops the server offers, Amazon to connect or
+ * paused; and Amazon's page before the sign-in, with the sites open. Each is counted.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -175,34 +174,25 @@ class ShopImportSettingsTest {
     }
 
     @Test
-    fun theShopsPageOffersAmazonAndTheShopsToCome() {
+    fun theShopsPageOffersTheShopsTheServerServes() {
         show { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         assertEquals("shop-import", source.views.last())
         assertTrue(shows(text("shopImport.whenOpen")))
         assertEquals("Amazon, ${text("shopImport.connect")}", words(shopImportShopTag("amazon")))
-        for ((shop, name) in listOf("vinted" to "Vinted", "aliexpress" to "AliExpress", "temu" to "Temu", "ebay" to "eBay", "shein" to "Shein")) {
-            assertEquals("$name, ${text("shopImport.wish")}", words(shopImportShopTag(shop)))
-        }
-        assertTrue(shows(text("shopImport.noDates")))
+        for (shop in listOf("vinted", "aliexpress", "temu", "ebay", "shein")) assertFalse(exists(shopImportShopTag(shop)))
 
         back()
         assertFalse(shows(text("shopImport.whenOpen")))
         assertEquals("account", source.views.last())
     }
 
-    /**
-     * A shop to come that the server offers shows among the shops, to connect, and no longer among those to come; its
-     * page before the sign-in names it.
-     */
+    /** Another shop the server offers shows among the shops, to connect; its page before the sign-in names it. */
     @Test
-    fun aShopTheServerOffersIsNoLongerToCome() {
+    fun anotherShopTheServerOffersIsOneToConnect() {
         show { shopImportFake.offer = offer(amazon(), aliExpress()) }
         tap(SETTINGS_SHOP_IMPORT)
         assertEquals("AliExpress, ${text("shopImport.connect")}", words(shopImportShopTag("aliexpress")))
-        for ((shop, name) in listOf("vinted" to "Vinted", "temu" to "Temu", "ebay" to "eBay", "shein" to "Shein")) {
-            assertEquals("$name, ${text("shopImport.wish")}", words(shopImportShopTag(shop)))
-        }
 
         tap(shopImportShopTag("aliexpress"))
         assertEquals(listOf<String?>("aliexpress"), counted("shop-import-connect"))
@@ -211,28 +201,6 @@ class ShopImportSettingsTest {
         assertTrue(shows(localizer.text("shopImport.promisePassword", aliExpress)))
         assertEquals("${localizer.text("shopImport.site", aliExpress)}, aliexpress.com", words(SHOP_IMPORT_SITE))
         assertTrue(shows(localizer.text("shopImport.continue", aliExpress)))
-    }
-
-    /** "I'd use this" is counted once per shop on this device, says Noted, and stays so, kept on the device. */
-    @Test
-    fun aWishIsCountedOnceAndKept() {
-        val defaults = MemoryDefaults()
-        show(defaults = defaults) { shopImportFake.offer = offer() }
-        tap(SETTINGS_SHOP_IMPORT)
-        tap(shopImportShopTag("vinted"))
-        assertEquals("Vinted, ${text("shopImport.wished")}", words(shopImportShopTag("vinted")))
-        assertEquals(listOf<String?>("vinted"), counted("shop-import-wish"))
-        tap(shopImportShopTag("vinted"))
-        assertEquals(listOf<String?>("vinted"), counted("shop-import-wish"))
-        tap(shopImportShopTag("temu"))
-        assertEquals(listOf<String?>("vinted", "temu"), counted("shop-import-wish"))
-
-        assertEquals(setOf("vinted", "temu"), ShopImportWishes(defaults).wished())
-
-        back()
-        tap(SETTINGS_SHOP_IMPORT)
-        assertEquals("Vinted, ${text("shopImport.wished")}", words(shopImportShopTag("vinted")))
-        assertEquals("eBay, ${text("shopImport.wish")}", words(shopImportShopTag("ebay")))
     }
 
     @Test

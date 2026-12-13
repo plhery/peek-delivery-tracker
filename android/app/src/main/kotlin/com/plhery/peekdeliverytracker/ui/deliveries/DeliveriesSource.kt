@@ -21,7 +21,6 @@ import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImportStore
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
-import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.AuthenticationState
@@ -538,9 +537,6 @@ interface DeliveriesSource {
      */
     val shopImport: ShopImportStore
 
-    /** The shops Peek can't read yet that the reader said they'd use ("I'd use this"), on this device. */
-    val shopImportWishes: ShopImportWishes
-
     /** Import from shops' sign-in frame: each account's sign-in to each site in web data of its own. */
     val shopPages: ShopWebPages
 
@@ -853,8 +849,6 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val assistants: AssistantsStore get() = container.assistants
 
     override val shopImport: ShopImportStore get() = container.shopImport
-
-    override val shopImportWishes: ShopImportWishes get() = container.shopImportWishes
 
     override val shopPages: ShopWebPages get() = container.shopPages
 

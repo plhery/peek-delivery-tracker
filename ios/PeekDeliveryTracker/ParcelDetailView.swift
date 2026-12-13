@@ -74,6 +74,8 @@ struct ParcelDetailView: View {
     @State private var noteFile: URL?
     /// The parcel whose line on a code from an email no carrier has confirmed was last counted as it showed.
     @State private var toVerifyCounted: UUID?
+    /// The menu opened the question held back again (`ParcelFeedbackModel.reopen`): the page brings it into view.
+    @State private var reportAsked = 0
 
     var body: some View {
         ZStack {
@@ -81,6 +83,7 @@ struct ParcelDetailView: View {
             if let parcel {
                 let columns = ParcelPageColumns.fit(width: pageWidth, besideList: release != nil,
                                                     largeText: typeSize.isAccessibilitySize, history: showsHistory(parcel))
+                ScrollViewReader { scroller in
                 ScrollView {
                     VStack(spacing: 26) {
                         // Given the room, the history stands beside the card rather than under it.
@@ -101,11 +104,13 @@ struct ParcelDetailView: View {
                         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: emailOffer)
                         .padding(18)
                         .background(Brand.paper, in: RoundedRectangle(cornerRadius: 26))
-                        // Below the page, on the ground it lies on, Pip asks whether it is right.
-                        if feedback.standing != nil {
+                        // Below the page, on the ground it lies on, Pip asks whether it is right. Once its reader
+                        // answered, nothing stands there until the parcel's next update; the menu opens it again.
+                        if feedback.standing != nil, feedback.moment != .held {
                             ParcelFeedbackQuestionView(model: feedback)
                                 .padding(.horizontal, 8)
                                 .frame(maxWidth: 640 - 32)
+                                .id(ParcelFeedbackQuestionView.place)
                         }
                     }
                     .padding(.horizontal, 16)
@@ -113,6 +118,16 @@ struct ParcelDetailView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.top, 10)
                     .padding(.bottom, 36)
+                }
+                .onChange(of: reportAsked) {
+                    // The question comes in where the page ends, once it stands there again.
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(100))
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) {
+                            scroller.scrollTo(ParcelFeedbackQuestionView.place, anchor: .bottom)
+                        }
+                    }
+                }
                 }
                 .scrollIndicators(.hidden)
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pageWidth = $0 }
@@ -155,6 +170,7 @@ struct ParcelDetailView: View {
                             items: ParcelMenuItem.menu(for: parcel, onCard: false, reader: store.viewerLink(for: parcel) != nil,
                                                        frozen: store.isFrozen(parcel),
                                                        help: catalog.helpLink(for: parcel, language: localizer.language)?.name,
+                                                       report: feedback.standing == .found && feedback.moment == .held,
                                                        notes: takesNote(parcel)),
                             busy: working, shortcuts: keyboard
                         ) { chose($0, on: parcel) }
@@ -1219,6 +1235,9 @@ struct ParcelDetailView: View {
             guard let help = catalog.helpLink(for: parcel, language: localizer.language) else { return }
             DeliveryAnalytics.shared.action("parcel-carrier-help")
             openURL(help.url)
+        case .reportProblem:
+            feedback.reopen()
+            reportAsked += 1
         }
     }
 

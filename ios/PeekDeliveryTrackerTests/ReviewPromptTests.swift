@@ -242,7 +242,7 @@ final class ReviewPromptTests: XCTestCase {
     }
 
     private func page(_ question: ParcelFeedbackQuestion = .found, untroubled: Bool = true) -> ParcelFeedbackModel.Page {
-        ParcelFeedbackModel.Page(subject: .parcel(UUID()), question: question, scan: "1:2026-10-02T08:00:00Z", carrier: "DHL",
+        ParcelFeedbackModel.Page(subject: .parcel(UUID()), question: question, update: "1:2026-10-02T08:00:00Z|in_transit|", carrier: "DHL",
                                  language: .en, untroubled: untroubled)
     }
 

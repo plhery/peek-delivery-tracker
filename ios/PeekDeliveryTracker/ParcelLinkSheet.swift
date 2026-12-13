@@ -168,7 +168,7 @@ struct ParcelLinkSheet: View {
                     if Self.showsHistory(parcel) {
                         ParcelJournal(parcel: parcel, tint: tint)
                     }
-                    if feedback.standing != nil { ParcelFeedbackQuestionView(model: feedback) }
+                    if feedback.standing != nil { ParcelFeedbackQuestionView(model: feedback, reportsInPlace: true) }
                 }
                 .padding(.horizontal, 6)
                 .padding(.top, 6)

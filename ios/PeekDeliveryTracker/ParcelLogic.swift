@@ -632,7 +632,7 @@ extension Parcel {
     private static let expectedDayPattern = try? NSRegularExpression(pattern: "^(\\d{4}-\\d{2}-\\d{2})(?:$|[ T])")
 
     var expectedDayKey: String? {
-        guard let expectedDelivery else { return nil }
+        guard let expectedDelivery = expectedDelivery?.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
         let range = NSRange(expectedDelivery.startIndex..., in: expectedDelivery)
         guard let match = Self.expectedDayPattern?.firstMatch(in: expectedDelivery, range: range),
               let swiftRange = Range(match.range(at: 1), in: expectedDelivery) else { return nil }
@@ -1378,21 +1378,24 @@ enum ParcelMenuItem: Hashable {
     case note(edit: Bool)
     /// The help page of the carrier named, as the quiet note links it.
     case contactCarrier(String)
+    /// "Report a problem": the question under the page's history, held back by its reader's answer, opened again.
+    case reportProblem
 
     /// The items in groups that a line sets apart. A card's menu also opens the parcel, and shares it as the
     /// page's own button does. Every parcel in the list can be changed, in the demo and without an account as
     /// well: an archived one is brought back rather than archived. A `reader` follows someone else's parcel
     /// through its link: its page shares the link as it is, its carrier is not the reader's to change, and a
     /// number the link hides cannot be copied. A copy no longer updated (`frozen`) has no link left to share and no
-    /// carrier to change. The page's menu also leads to the support of a carrier with a help page (`help`, its name).
+    /// carrier to change. The page's menu also leads to the support of a carrier with a help page (`help`, its name),
+    /// and opens again the question its reader answered while it waits for the parcel's next update (`report`).
     /// A parcel that takes a private note (`notes`) offers it right under its name.
     static func menu(for parcel: Parcel, onCard: Bool, reader: Bool = false, frozen: Bool = false,
-                     help: String? = nil, notes: Bool = false) -> [[Self]] {
+                     help: String? = nil, report: Bool = false, notes: Bool = false) -> [[Self]] {
         let naming: [Self] = [.rename] + (notes ? [.note(edit: parcel.hasNote)] : [])
         let changes: [Self] = reader || frozen
             ? naming + (parcel.trackingNumber.isEmpty ? [] : [.copyTrackingNumber])
             : naming + (onCard ? [.share] : []) + [.copyTrackingNumber, .changeCarrier]
-        return (onCard ? [[.open]] : []) + [changes + (help.map { [.contactCarrier($0)] } ?? []),
+        return (onCard ? [[.open]] : []) + [changes + (help.map { [.contactCarrier($0)] } ?? []) + (report ? [.reportProblem] : []),
                                             [parcel.isArchived ? .restore : .archive], [.delete]]
     }
 
@@ -1408,6 +1411,7 @@ enum ParcelMenuItem: Hashable {
         case .restore: "detail.restore"
         case .delete: "detail.delete"
         case .contactCarrier: "detail.contactCarrier"
+        case .reportProblem: "feedback.report"
         }
     }
 
@@ -1422,7 +1426,7 @@ enum ParcelMenuItem: Hashable {
         case .copyTrackingNumber: KeyboardShortcut("c", modifiers: [.command, .shift])
         case .archive, .restore: KeyboardShortcut("a", modifiers: [.command, .control])
         case .delete: KeyboardShortcut(.delete, modifiers: .command)
-        case .open, .rename, .note, .share, .changeCarrier, .contactCarrier: nil
+        case .open, .rename, .note, .share, .changeCarrier, .contactCarrier, .reportProblem: nil
         }
     }
 
@@ -1438,6 +1442,7 @@ enum ParcelMenuItem: Hashable {
         case .restore: "arrow.uturn.backward"
         case .delete: "trash"
         case .contactCarrier: "envelope"
+        case .reportProblem: "exclamationmark.circle"
         }
     }
 }

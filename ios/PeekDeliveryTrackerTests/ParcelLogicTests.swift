@@ -6938,6 +6938,23 @@ extension ParcelLogicTests {
         XCTAssertNil(item.shortcut)
     }
 
+    // As ParcelMenuItem.menu on Android: while the question waits for the parcel's next update, the page's menu opens it
+    // again, after the carrier's support and before Archive.
+    @MainActor func testAParcelsPageMenuReportsAProblemWhileItsQuestionIsHeldBack() {
+        let parcel = makeParcel()
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false, help: "DHL", report: true), [
+            [.rename, .copyTrackingNumber, .changeCarrier, .contactCarrier("DHL"), .reportProblem], [.archive], [.delete],
+        ])
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false, reader: true, report: true)[0].last, .reportProblem)
+        XCTAssertFalse(ParcelMenuItem.menu(for: parcel, onCard: false).joined().contains(.reportProblem))
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        XCTAssertEqual(localizer.text(ParcelMenuItem.reportProblem.titleKey), "Report a problem")
+        XCTAssertNil(ParcelMenuItem.reportProblem.shortcut)
+    }
+
     func testAParcelsMenuShowsMailsKeysForCopyArchiveAndDeleteEachOnce() {
         XCTAssertEqual(ParcelMenuItem.copyTrackingNumber.shortcut, KeyboardShortcut("c", modifiers: [.command, .shift]))
         XCTAssertEqual(ParcelMenuItem.archive.shortcut, KeyboardShortcut("a", modifiers: [.command, .control]))

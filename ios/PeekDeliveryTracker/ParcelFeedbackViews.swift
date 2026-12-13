@@ -5,10 +5,17 @@ import UIKit
 
 /// The standing question, below a page's history: Pip's for a parcel a carrier answers for, a
 /// row for one none was found for. It stands on every visit, for a reader who has more to say
-/// later; once they said the scan the page ends on is right, only a quiet way to report a
-/// problem stands until the next scan. An answer is given in place; a sheet takes the words.
+/// later; once they answered, whatever the answer, it waits for the parcel's next update: the
+/// account page shows nothing and its menu reports a problem, while a link's page, which has no
+/// menu, keeps a quiet way to report one in its place (`reportsInPlace`). An answer is given in
+/// place; a sheet takes the words.
 struct ParcelFeedbackQuestionView: View {
+    /// Where a page scrolls to bring the question into view.
+    static let place = "parcel.feedback"
+
     @ObservedObject var model: ParcelFeedbackModel
+    /// While the question is held back, a link to report a problem stands in its place.
+    var reportsInPlace = false
 
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -19,6 +26,8 @@ struct ParcelFeedbackQuestionView: View {
     @State private var arrived = false
     /// Pip hops each time an answer is taken.
     @State private var hops = 0
+    /// A question opened again by choice brings VoiceOver to what it asks.
+    @AccessibilityFocusState private var reopened: Bool
 
     /// The moments Pip smiles at.
     private static let happy: Set<ParcelFeedbackModel.Moment> = [.right, .sent, .noted, .missing, .missingNoted]
@@ -27,7 +36,8 @@ struct ParcelFeedbackQuestionView: View {
     var body: some View {
         Group {
             switch model.standing {
-            case .found: if model.moment == .quiet { report } else { pip }
+            case .found:
+                if model.moment != .held { pip } else if reportsInPlace { report }
             case .unknown: row
             case nil: EmptyView()
             }
@@ -38,6 +48,9 @@ struct ParcelFeedbackQuestionView: View {
         }
         .onChange(of: Self.happy.contains(model.moment)) { _, happy in
             if happy { hops += 1 }
+        }
+        .onChange(of: model.moment) { before, now in
+            if before == .held, now == .reasons { reopened = true }
         }
     }
 
@@ -102,6 +115,7 @@ struct ParcelFeedbackQuestionView: View {
                 let missing = model.page?.missing == nil ? 0 : 1
                 VStack(alignment: .leading, spacing: 10) {
                     question("feedback.whatsOff")
+                        .accessibilityFocused($reopened)
                     PillFlow(spacing: 6) {
                         if missing == 1 {
                             FeedbackPill(title: localizer.text("feedback.reason.notReceived")) { Task { await model.notReceived() } }
@@ -113,7 +127,7 @@ struct ParcelFeedbackQuestionView: View {
                         }
                     }
                 }
-            case .ask, .quiet, .early, .named:
+            case .ask, .held, .early, .named:
                 beside {
                     question("feedback.pip.question")
                 } then: {
@@ -199,10 +213,10 @@ struct ParcelFeedbackQuestionView: View {
         })
     }
 
-    /// Its reader said what the page ends on is right: no Pip, only a low-key way to say otherwise,
-    /// which opens his reasons as "Not quite" does.
+    /// Its reader answered about what the page shows: no Pip, only a low-key way to say otherwise,
+    /// which opens his reasons as the account page's menu does.
     private var report: some View {
-        Button { model.notQuite() } label: {
+        Button { model.reopen() } label: {
             Text(localizer.text("feedback.report"))
                 .font(.footnote)
                 .underline(color: Brand.secondaryText.opacity(0.45))
@@ -225,7 +239,7 @@ struct ParcelFeedbackQuestionView: View {
                 said("feedback.unknown.early")
             case .named:
                 said("feedback.unknown.sent")
-            case .ask, .quiet, .reasons, .right, .sent, .noted, .missing, .missingNoted:
+            case .ask, .held, .reasons, .right, .sent, .noted, .missing, .missingNoted:
                 beside {
                     question("feedback.unknown.question")
                 } then: {
@@ -549,7 +563,7 @@ private struct ParcelFeedbackOverlays: ViewModifier {
         case .missingNoted: "feedback.missing.noted"
         case .early: "feedback.unknown.early"
         case .named: "feedback.unknown.sent"
-        case .ask, .quiet, .reasons, .missing: nil
+        case .ask, .held, .reasons, .missing: nil
         }
     }
 }
@@ -859,7 +873,7 @@ private struct FeedbackPromise: View {
 
 #if DEBUG
 /// Opens a demo parcel's page at launch with its question in a given state, to look at it in
-/// the simulator: `-sdt.debug.parcelFeedback ask`, `quiet`, `reasons`, `right`, `sent`, `noted`, `missing`,
+/// the simulator: `-sdt.debug.parcelFeedback ask`, `held` (or `quiet`), `reasons`, `right`, `sent`, `noted`, `missing`,
 /// `missingNoted`, `early`, `named`, `back` (asked on the way back), `backSent`, `failed`, `words`,
 /// `missingWords` or `carrier` (the sheets). `-sdt.debug.parcelFeedback.parcel <id>` names the parcel. Start the demo with
 /// `-sdt.native.experience.v1 demo`: it asks nothing of its parcels but under this argument.

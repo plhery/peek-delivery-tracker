@@ -27,7 +27,7 @@ final class ParcelFeedbackTests: XCTestCase {
     }
 
     private let linkID = "22222222222A"
-    private let scan = "3:2026-10-02T08:00:00Z"
+    private let update = "3:2026-10-02T08:00:00Z|in_transit|"
 
     private func defaults() -> (UserDefaults, String) {
         let suite = "ParcelFeedbackTests.\(UUID().uuidString)"
@@ -43,14 +43,14 @@ final class ParcelFeedbackTests: XCTestCase {
         )
     }
 
-    private func page(_ subject: ParcelFeedbackSubject, _ question: ParcelFeedbackQuestion = .found, scan: String? = nil) -> ParcelFeedbackModel.Page {
-        ParcelFeedbackModel.Page(subject: subject, question: question, scan: scan ?? self.scan, carrier: "DHL", language: .fr)
+    private func page(_ subject: ParcelFeedbackSubject, _ question: ParcelFeedbackQuestion = .found, update: String? = nil) -> ParcelFeedbackModel.Page {
+        ParcelFeedbackModel.Page(subject: subject, question: question, update: update ?? self.update, carrier: "DHL", language: .fr)
     }
 
     /// A page as one visit holds it: another visit is another model over the same memory.
     private func visit(_ page: ParcelFeedbackModel.Page, _ sent: Sent, _ store: UserDefaults, _ clock: Clock) -> ParcelFeedbackModel {
         let model = ParcelFeedbackModel(memory: ParcelFeedbackMemory(defaults: store, now: { clock.now }), now: { clock.now },
-                                        report: { name, outcome in sent.counted.append("\(name) \(outcome.rawValue)") },
+                                        report: { name, outcome in sent.counted.append([name, outcome?.rawValue].compactMap { $0 }.joined(separator: " ")) },
                                         review: ReviewPrompt(defaults: store))
         sent.model = model
         model.show(page, through: sent.client)
@@ -112,19 +112,19 @@ final class ParcelFeedbackTests: XCTestCase {
         let subject = ParcelFeedbackSubject.parcel(UUID())
         let next = "4:2026-10-03T09:30:00Z"
 
-        XCTAssertTrue(memory.asksOnReturn(subject, scan: scan))
-        memory.rememberAnswer(subject, scan: scan)
+        XCTAssertTrue(memory.asksOnReturn(subject, update: update))
+        memory.rememberAnswer(subject, update: update)
 
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: scan))
-        XCTAssertTrue(memory.asksOnReturn(.parcel(UUID()), scan: scan), "Another parcel was never answered for")
+        XCTAssertFalse(memory.asksOnReturn(subject, update: update))
+        XCTAssertTrue(memory.asksOnReturn(.parcel(UUID()), update: update), "Another parcel was never answered for")
         clock.now += 2 * 3_600
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: next), "A new scan the same day is not asked about")
+        XCTAssertFalse(memory.asksOnReturn(subject, update: next), "A new scan the same day is not asked about")
         clock.now = clock.now - 2 * 3_600 + ParcelFeedbackMemory.quiet - 1
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: next))
+        XCTAssertFalse(memory.asksOnReturn(subject, update: next))
         clock.now += 1
-        XCTAssertTrue(memory.asksOnReturn(subject, scan: next), "A new scan a day later is")
+        XCTAssertTrue(memory.asksOnReturn(subject, update: next), "A new scan a day later is")
         clock.now += 30 * ParcelFeedbackMemory.quiet
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: scan), "The scan answered for never is again")
+        XCTAssertFalse(memory.asksOnReturn(subject, update: update), "The scan answered for never is again")
     }
 
     func testAClockSetBackHidesNoNewScan() {
@@ -133,12 +133,12 @@ final class ParcelFeedbackTests: XCTestCase {
         let clock = Clock()
         let memory = ParcelFeedbackMemory(defaults: store, now: { clock.now })
         let subject = ParcelFeedbackSubject.parcel(UUID())
-        memory.rememberAnswer(subject, scan: scan)
+        memory.rememberAnswer(subject, update: update)
 
         clock.now -= 7 * ParcelFeedbackMemory.quiet
 
-        XCTAssertTrue(memory.asksOnReturn(subject, scan: "4:2026-10-03T09:30:00Z"))
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: scan))
+        XCTAssertTrue(memory.asksOnReturn(subject, update: "4:2026-10-03T09:30:00Z"))
+        XCTAssertFalse(memory.asksOnReturn(subject, update: update))
     }
 
     func testTheWayBackAsksOncePerScanAndNotAfterAnAnswer() {
@@ -148,52 +148,78 @@ final class ParcelFeedbackTests: XCTestCase {
         let memory = ParcelFeedbackMemory(defaults: store, now: { clock.now })
         let subject = ParcelFeedbackSubject.parcel(UUID())
 
-        XCTAssertTrue(memory.asksOnReturn(subject, scan: scan))
-        memory.rememberAskedOnReturn(subject, scan: scan)
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: scan))
+        XCTAssertTrue(memory.asksOnReturn(subject, update: update))
+        memory.rememberAskedOnReturn(subject, update: update)
+        XCTAssertFalse(memory.asksOnReturn(subject, update: update))
 
         let next = "4:2026-10-03T09:30:00Z"
-        XCTAssertTrue(memory.asksOnReturn(subject, scan: next))
-        memory.rememberAnswer(subject, scan: next)
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: next))
+        XCTAssertTrue(memory.asksOnReturn(subject, update: next))
+        memory.rememberAnswer(subject, update: next)
+        XCTAssertFalse(memory.asksOnReturn(subject, update: next))
         let third = "5:2026-10-04T07:15:00Z"
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: third), "Not twice in a day")
+        XCTAssertFalse(memory.asksOnReturn(subject, update: third), "Not twice in a day")
         clock.now += ParcelFeedbackMemory.quiet
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: next), "Nor ever about the scan answered for")
-        XCTAssertTrue(memory.asksOnReturn(subject, scan: third))
+        XCTAssertFalse(memory.asksOnReturn(subject, update: next), "Nor ever about the scan answered for")
+        XCTAssertTrue(memory.asksOnReturn(subject, update: third))
     }
 
-    func testAYesIsRememberedUntilAnyOtherAnswer() {
+    func testAnyAnswerHoldsTheQuestionBackUntilTheNextUpdate() {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }
         let memory = ParcelFeedbackMemory(defaults: store)
         let subject = ParcelFeedbackSubject.parcel(UUID())
-        let next = "4:2026-10-03T09:30:00Z"
+        let next = "4:2026-10-03T09:30:00Z|in_transit|"
 
-        XCTAssertFalse(memory.saidRight(subject, scan: scan))
-        memory.rememberAnswer(subject, scan: scan, right: true)
-        XCTAssertTrue(memory.saidRight(subject, scan: scan))
-        XCTAssertFalse(memory.saidRight(subject, scan: next), "Only about the scan it was said of")
-        XCTAssertFalse(memory.saidRight(.parcel(UUID()), scan: scan))
-        memory.rememberAskedOnReturn(subject, scan: next)
-        XCTAssertTrue(memory.saidRight(subject, scan: scan), "Being asked is not an answer")
-
-        memory.rememberAnswer(subject, scan: scan)
-        XCTAssertFalse(memory.saidRight(subject, scan: scan))
-        XCTAssertFalse(memory.asksOnReturn(subject, scan: scan), "Still an answer")
+        XCTAssertFalse(memory.heldBack(subject, update: update))
+        memory.rememberAskedOnReturn(subject, update: update)
+        XCTAssertFalse(memory.heldBack(subject, update: update), "Being asked is not an answer")
+        memory.rememberAnswer(subject, update: update)
+        XCTAssertTrue(memory.heldBack(subject, update: update))
+        XCTAssertFalse(memory.heldBack(subject, update: next), "Only about the update it was given on")
+        XCTAssertFalse(memory.heldBack(.parcel(UUID()), update: update))
     }
 
-    func testAnEntryKeptBeforeAYesWasRememberedHasNone() throws {
+    // As sameUpdate in src/peek/parcel/feedbackModel.ts.
+    func testAnUpdateIsANewScanStageOrDayNamedButNotADayDropped() {
+        let was = "3:2026-10-02T08:00:00Z|in_transit|2026-10-05"
+        XCTAssertTrue(sameFeedbackUpdate(was, was))
+        XCTAssertTrue(sameFeedbackUpdate(was, "3:2026-10-02T08:00:00Z|in_transit|"), "A day the carrier stops naming is no update")
+        XCTAssertFalse(sameFeedbackUpdate(was, "3:2026-10-02T08:00:00Z|in_transit|2026-10-06"), "Another day is")
+        XCTAssertFalse(sameFeedbackUpdate("3:2026-10-02T08:00:00Z|in_transit|", was), "So is a day named where there was none")
+        XCTAssertFalse(sameFeedbackUpdate(was, "3:2026-10-02T08:00:00Z|out_for_delivery|2026-10-05"), "Another stage is")
+        XCTAssertFalse(sameFeedbackUpdate(was, "4:2026-10-03T09:30:00Z|in_transit|2026-10-05"), "Another scan is")
+        // Remembered before stages and days were: matched on its scan.
+        XCTAssertTrue(sameFeedbackUpdate("3:2026-10-02T08:00:00Z", was))
+        XCTAssertFalse(sameFeedbackUpdate("3:2026-10-02T08:00:00Z", "4:2026-10-03T09:30:00Z|in_transit|"))
+        XCTAssertFalse(sameFeedbackUpdate(nil, was))
+    }
+
+    func testTheUpdateIsTheScanItsStageAndTheDayItsCarrierNames() {
+        var parcel = parcel(stage: nil)
+        XCTAssertEqual(parcel.feedbackUpdate, "||")
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "", occurredAt: "2026-10-02T08:00:00Z")]
+        XCTAssertEqual(parcel.feedbackUpdate, "1:2026-10-02T08:00:00Z|in_transit|")
+        parcel.expectedDelivery = " 2026-10-05T10:00:00+02:00"
+        XCTAssertEqual(parcel.feedbackUpdate, "1:2026-10-02T08:00:00Z|in_transit|2026-10-05")
+        parcel.expectedDelivery = "Soon"
+        XCTAssertEqual(parcel.feedbackUpdate, "1:2026-10-02T08:00:00Z|in_transit|", "Only a day its carrier names")
+    }
+
+    func testAnAnswerKeptAsAScanAloneStillHoldsTheQuestionBackForThatScan() throws {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }
-        let id = UUID()
-        let old = #"{"\#(id.uuidString)":{"answeredAt":810000000,"scan":"\#(scan)","back":"\#(scan)","savedAt":810000000}}"#
+        let (right, wrong) = (UUID(), UUID())
+        let scan = "3:2026-10-02T08:00:00Z"
+        let old = #"{"\#(right.uuidString)":{"answeredAt":810000000,"scan":"\#(scan)","right":"\#(scan)","savedAt":810000000},"#
+            + #""\#(wrong.uuidString)":{"answeredAt":810000000,"scan":"\#(scan)","back":"\#(scan)","savedAt":810000000}}"#
         store.set(Data(old.utf8), forKey: "sdt.parcelFeedback.v1")
         let memory = ParcelFeedbackMemory(defaults: store)
 
-        XCTAssertFalse(memory.saidRight(.parcel(id), scan: scan))
-        XCTAssertFalse(memory.asksOnReturn(.parcel(id), scan: scan), "The rest of it still reads")
-        XCTAssertEqual(visit(page(.parcel(id)), Sent(), store, Clock()).moment, .ask)
+        XCTAssertTrue(memory.heldBack(.parcel(right), update: update))
+        XCTAssertTrue(memory.heldBack(.parcel(wrong), update: update), "Whatever the answer was")
+        XCTAssertFalse(memory.heldBack(.parcel(right), update: "4:2026-10-03T09:30:00Z|in_transit|"))
+        XCTAssertFalse(memory.asksOnReturn(.parcel(wrong), update: update), "The rest of it still reads")
+        XCTAssertEqual(visit(page(.parcel(wrong)), Sent(), store, Clock()).moment, .held)
     }
 
     func testALinkIsRememberedByItsDigestOnly() throws {
@@ -206,9 +232,9 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertEqual(key, ParcelFeedbackSubject.link(linkID).memoryKey)
         XCTAssertNotEqual(key, ParcelFeedbackSubject.link("22222222222B").memoryKey)
 
-        memory.rememberAnswer(.link(linkID), scan: scan)
-        memory.rememberAskedOnReturn(.link(linkID), scan: scan)
-        XCTAssertFalse(memory.asksOnReturn(.link(linkID), scan: scan))
+        memory.rememberAnswer(.link(linkID), update: update)
+        memory.rememberAskedOnReturn(.link(linkID), update: update)
+        XCTAssertFalse(memory.asksOnReturn(.link(linkID), update: update))
         let kept = try XCTUnwrap(store.dictionaryRepresentation().values.compactMap { $0 as? Data }.first { String(decoding: $0, as: UTF8.self).contains(key) })
         XCTAssertFalse(String(decoding: kept, as: UTF8.self).contains(linkID), "The link's id opens its parcel")
 
@@ -224,16 +250,16 @@ final class ParcelFeedbackTests: XCTestCase {
         let subjects = (0...ParcelFeedbackMemory.limit).map { _ in ParcelFeedbackSubject.parcel(UUID()) }
 
         for subject in subjects {
-            memory.rememberAnswer(subject, scan: scan)
+            memory.rememberAnswer(subject, update: update)
             clock.now += 1
         }
 
-        XCTAssertTrue(memory.asksOnReturn(subjects[0], scan: scan), "The oldest made room")
-        XCTAssertFalse(memory.asksOnReturn(subjects[1], scan: scan))
-        XCTAssertFalse(memory.asksOnReturn(subjects[ParcelFeedbackMemory.limit], scan: scan))
+        XCTAssertTrue(memory.asksOnReturn(subjects[0], update: update), "The oldest made room")
+        XCTAssertFalse(memory.asksOnReturn(subjects[1], update: update))
+        XCTAssertFalse(memory.asksOnReturn(subjects[ParcelFeedbackMemory.limit], update: update))
 
         memory.forgetAll()
-        XCTAssertTrue(memory.asksOnReturn(subjects[1], scan: scan))
+        XCTAssertTrue(memory.asksOnReturn(subjects[1], update: update))
     }
 
     // MARK: - What an answer carries
@@ -299,7 +325,7 @@ final class ParcelFeedbackTests: XCTestCase {
 
     // MARK: - Pip asks
 
-    func testYesIsShownAtOnceSentAndKeptQuietUntilTheNextScan() async {
+    func testYesIsShownAtOnceSentAndHeldBackUntilTheNextUpdate() async {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }
         let clock = Clock()
@@ -321,25 +347,27 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertEqual(model.standing, .found, "On this visit the thanks stay to be read")
         XCTAssertNil(model.word)
 
-        // A later visit to the same scan keeps the question quiet: only a way to report a problem stands.
+        // A later visit to the same update holds the question back.
         clock.now += 2 * 3_600
         let later = visit(page(subject), Sent(), store, clock)
         XCTAssertEqual(later.standing, .found)
-        XCTAssertEqual(later.moment, .quiet)
-        let next = "4:2026-10-03T09:30:00Z"
-        XCTAssertEqual(visit(page(subject, scan: next), Sent(), store, clock).moment, .ask, "A new scan is asked about")
+        XCTAssertEqual(later.moment, .held)
+        let next = "4:2026-10-03T09:30:00Z|in_transit|"
+        XCTAssertEqual(visit(page(subject, update: next), Sent(), store, clock).moment, .ask, "A new scan is asked about")
+        XCTAssertEqual(visit(page(subject, update: "3:2026-10-02T08:00:00Z|delivered|"), Sent(), store, clock).moment, .ask, "So is a new stage")
+        XCTAssertEqual(visit(page(subject, update: update + "2026-10-05"), Sent(), store, clock).moment, .ask, "And a day the carrier names")
         XCTAssertEqual(visit(page(.parcel(UUID())), Sent(), store, clock).moment, .ask, "Another parcel was never answered for")
 
-        // What else the page shows changes nothing; a new scan while it is open asks.
+        // What else the page shows changes nothing; a new update while it is open asks.
         var calm = page(subject)
         calm.untroubled = true
         later.show(calm, through: Sent().client)
-        XCTAssertEqual(later.moment, .quiet)
-        later.show(page(subject, scan: next), through: Sent().client)
+        XCTAssertEqual(later.moment, .held)
+        later.show(page(subject, update: next), through: Sent().client)
         XCTAssertEqual(later.moment, .ask)
     }
 
-    func testReportAProblemOffersTheReasonsAndAWrongAnswerAsksAgain() async {
+    func testReportAProblemOpensTheQuestionHeldBackAtWhatIsOff() async {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }
         let clock = Clock()
@@ -351,58 +379,89 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertTrue(review.isDue(at: clock.now, calm: true))
 
         let sent = Sent()
-        let quiet = visit(page(subject), sent, store, clock)
-        XCTAssertEqual(quiet.moment, .quiet)
-        quiet.notQuite()
+        let held = visit(page(subject), sent, store, clock)
+        XCTAssertEqual(held.moment, .held)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-held"])
+        held.notQuite()
+        XCTAssertEqual(held.moment, .held, "Only by choice")
+        held.reopen()
 
-        XCTAssertEqual(quiet.moment, .reasons, "As \"Not quite\" does")
+        XCTAssertEqual(held.moment, .reasons)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-held", "parcel-feedback-reopen"])
         XCTAssertFalse(review.isDue(at: clock.now, calm: true), "Something is off: no rating is asked for today")
         XCTAssertTrue(sent.requests.isEmpty)
-        XCTAssertEqual(visit(page(subject), Sent(), store, clock).moment, .quiet, "Nothing was answered yet")
+        held.reopen()
+        XCTAssertEqual(sent.counted.count, 2, "Opened once")
+        XCTAssertEqual(visit(page(subject), Sent(), store, clock).moment, .held, "Nothing new was answered")
 
-        await quiet.pick(.status)
+        await held.pick(.status)
 
-        XCTAssertEqual(quiet.moment, .sent)
+        XCTAssertEqual(held.moment, .sent, "The thanks stay until the page is left")
         XCTAssertEqual(sent.requests.map(\.answer), [.wrong])
         XCTAssertEqual(sent.requests.first?.reasons, [.status])
-        XCTAssertEqual(visit(page(subject), Sent(), store, clock).moment, .ask, "Something is off: Pip asks again")
+        XCTAssertEqual(visit(page(subject), Sent(), store, clock).moment, .held, "Whatever the answer, it waits for the next update")
     }
 
-    func testEveryOtherAnswerForgetsAYes() async {
+    func testAPageOpeningOnTheQuestionHeldBackCountsItOnceForEachUpdate() async {
         let (store, suite) = defaults()
         defer { store.removePersistentDomain(forName: suite) }
         let clock = Clock()
-        func saidRight(_ subject: ParcelFeedbackSubject) async -> ParcelFeedbackModel {
-            await visit(page(subject), Sent(), store, clock).right()
-            let quiet = visit(page(subject), Sent(), store, clock)
-            XCTAssertEqual(quiet.moment, .quiet)
-            return quiet
-        }
+        let subject = ParcelFeedbackSubject.parcel(UUID())
+        await visit(page(subject), Sent(), store, clock).right()
+
+        let sent = Sent()
+        let model = visit(page(subject), sent, store, clock)
+        var calm = page(subject)
+        calm.untroubled = true
+        model.show(calm, through: sent.client)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-held"], "Once for the update it shows")
+
+        // A day named: asked again, and answered on it.
+        let named = update + "2026-10-05"
+        model.show(page(subject, update: named), through: sent.client)
+        XCTAssertEqual(model.moment, .ask)
+        await model.right()
+        XCTAssertEqual(sent.counted, ["parcel-feedback-held", "parcel-feedback-right success"])
+
+        // The carrier stops naming it: no update.
+        let later = Sent()
+        XCTAssertEqual(visit(page(subject), later, store, clock).moment, .held)
+        XCTAssertEqual(later.counted, ["parcel-feedback-held"])
+        XCTAssertTrue(visit(page(subject, .unknown), later, store, clock).moment == .ask && later.counted.count == 1,
+                      "Only Pip's question is held back")
+    }
+
+    func testEveryAnswerHoldsTheQuestionBack() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
 
         // The sheet the way back's "No" opens.
         let back = ParcelFeedbackSubject.link(linkID)
-        let fromBack = await saidRight(back)
+        let fromBack = visit(page(back), Sent(), store, clock)
+        comeBack(fromBack, clock)
         fromBack.wrongOnReturn()
         _ = await fromBack.sendWords([], note: "Their site says it was returned")
-        XCTAssertEqual(visit(page(back), Sent(), store, clock).moment, .ask)
+        XCTAssertEqual(visit(page(back), Sent(), store, clock).moment, .held)
 
-        // The carrier named for the parcel.
-        let named = ParcelFeedbackSubject.parcel(UUID())
-        _ = await saidRight(named)
-        let unknown = visit(page(named, .unknown), Sent(), store, clock)
-        unknown.elsewhere()
-        _ = await unknown.sendCarrier(name: "Example Parcels", page: "")
-        XCTAssertEqual(visit(page(named), Sent(), store, clock).moment, .ask)
+        // The parcel hasn't come.
+        let missing = ParcelFeedbackSubject.parcel(UUID())
+        var waiting = page(missing)
+        waiting.missing = ParcelFeedbackMissingStep(pageSaid: .inTransit, carrier: "DHL")
+        let notReceived = visit(waiting, Sent(), store, clock)
+        notReceived.notQuite()
+        await notReceived.notReceived()
+        XCTAssertEqual(notReceived.moment, .missing)
+        XCTAssertEqual(visit(waiting, Sent(), store, clock).moment, .held)
 
-        // An answer that could not be sent forgets nothing.
+        // An answer that could not be sent holds nothing back.
         let failed = ParcelFeedbackSubject.parcel(UUID())
-        _ = await saidRight(failed)
         let refused = Sent()
         refused.fails = true
         let model = visit(page(failed), refused, store, clock)
         model.notQuite()
         await model.pick(.status)
-        XCTAssertEqual(visit(page(failed), Sent(), store, clock).moment, .quiet)
+        XCTAssertEqual(visit(page(failed), Sent(), store, clock).moment, .ask)
     }
 
     func testAnAnswerThatCouldNotBeSentIsTakenBack() async {
@@ -666,7 +725,7 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertEqual(model.standing, .found, "Pip still asks")
 
         // A new scan is asked about once more.
-        model.show(page(subject, scan: "4:2026-10-03T09:30:00Z"), through: sent.client)
+        model.show(page(subject, update: "4:2026-10-03T09:30:00Z"), through: sent.client)
         comeBack(model, clock)
         XCTAssertEqual(model.word, .back(site: "DHL"))
         XCTAssertTrue(sent.requests.isEmpty)
@@ -700,7 +759,7 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertNotNil(busy.word)
 
         // A parcel no carrier knows has no site to compare with.
-        let unknown = visit(page(.parcel(UUID()), .unknown, scan: ""), Sent(), store, clock)
+        let unknown = visit(page(.parcel(UUID()), .unknown, update: ""), Sent(), store, clock)
         comeBack(unknown, clock)
         XCTAssertNil(unknown.word)
 
@@ -740,7 +799,7 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertNil(comeBackOnALaterVisit(.link(linkID), store, clock), "Not asked again on the way back")
         let later = visit(page(.link(linkID)), Sent(), store, clock)
         XCTAssertEqual(later.standing, .found)
-        XCTAssertEqual(later.moment, .quiet, "Nor by Pip, until the next scan")
+        XCTAssertEqual(later.moment, .held, "Nor by Pip, until the next update")
     }
 
     func testNoOnTheWayBackOpensTheSheetWithNothingChosen() async {
@@ -788,7 +847,7 @@ final class ParcelFeedbackTests: XCTestCase {
         let clock = Clock()
         let sent = Sent()
         let subject = ParcelFeedbackSubject.parcel(UUID())
-        let model = visit(page(subject, .unknown, scan: ""), sent, store, clock)
+        let model = visit(page(subject, .unknown, update: ""), sent, store, clock)
         XCTAssertEqual(model.standing, .unknown)
 
         model.notYet()
@@ -797,7 +856,7 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertTrue(sent.requests.isEmpty)
         XCTAssertTrue(sent.counted.isEmpty)
         // Tomorrow the carrier's site may show it: the row asks again on the next visit.
-        let later = visit(page(subject, .unknown, scan: ""), Sent(), store, clock)
+        let later = visit(page(subject, .unknown, update: ""), Sent(), store, clock)
         XCTAssertEqual(later.standing, .unknown)
         XCTAssertEqual(later.moment, .ask)
     }
@@ -808,7 +867,7 @@ final class ParcelFeedbackTests: XCTestCase {
         let clock = Clock()
         let sent = Sent()
         let subject = ParcelFeedbackSubject.parcel(UUID())
-        let model = visit(page(subject, .unknown, scan: ""), sent, store, clock)
+        let model = visit(page(subject, .unknown, update: ""), sent, store, clock)
 
         model.elsewhere()
         XCTAssertTrue(model.namingCarrier)
@@ -837,7 +896,7 @@ final class ParcelFeedbackTests: XCTestCase {
         XCTAssertEqual(sent.requests.last?.trackingPage, "example.com/track")
         XCTAssertEqual(sent.counted, ["parcel-feedback-carrier error", "parcel-feedback-carrier success"])
         // More may be said later: the row stands on the next visit too.
-        XCTAssertEqual(visit(page(subject, .unknown, scan: ""), Sent(), store, clock).standing, .unknown)
+        XCTAssertEqual(visit(page(subject, .unknown, update: ""), Sent(), store, clock).standing, .unknown)
         XCTAssertEqual(visit(page(subject, .found), Sent(), store, clock).standing, .found, "Once it is found, Pip asks about what he shows")
     }
 
@@ -849,7 +908,7 @@ final class ParcelFeedbackTests: XCTestCase {
         let clock = Clock()
         let sent = Sent()
         let subject = ParcelFeedbackSubject.parcel(UUID())
-        let model = visit(page(subject, .unknown, scan: ""), sent, store, clock)
+        let model = visit(page(subject, .unknown, update: ""), sent, store, clock)
         model.notYet()
         XCTAssertEqual(model.standing, .unknown)
 
@@ -860,7 +919,7 @@ final class ParcelFeedbackTests: XCTestCase {
 
         // A new scan leaves an answer given on this visit in place.
         await model.right()
-        model.show(page(subject, .found, scan: "5:2026-10-04T07:15:00Z"), through: sent.client)
+        model.show(page(subject, .found, update: "5:2026-10-04T07:15:00Z"), through: sent.client)
         XCTAssertEqual(model.moment, .right)
         XCTAssertEqual(model.standing, .found)
 
@@ -1035,10 +1094,10 @@ final class ParcelFeedbackTests: XCTestCase {
         }
 
         XCTAssertEqual(page(parcel, madeUp: false),
-                       ParcelFeedbackModel.Page(subject: .parcel(parcel.id), question: .found, scan: "1:2026-10-02T08:00:00Z", carrier: "DHL", language: .de,
+                       ParcelFeedbackModel.Page(subject: .parcel(parcel.id), question: .found, update: "1:2026-10-02T08:00:00Z|in_transit|", carrier: "DHL", language: .de,
                                                 missing: .of(parcel, carrier: "DHL", language: .de)))
         XCTAssertEqual(page(self.parcel(carrier: .unknown, stage: nil), madeUp: false, showsHistory: false)?.question, .unknown)
-        XCTAssertEqual(page(self.parcel(carrier: .unknown, stage: nil), madeUp: false, showsHistory: false)?.scan, "")
+        XCTAssertEqual(page(self.parcel(carrier: .unknown, stage: nil), madeUp: false, showsHistory: false)?.update, "||")
         XCTAssertNil(page(self.parcel(archived: true), madeUp: false))
 
         // The demo's stories: whatever they show, nothing stands on their pages.

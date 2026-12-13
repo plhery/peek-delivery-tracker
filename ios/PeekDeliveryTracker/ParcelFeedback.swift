@@ -28,6 +28,26 @@ extension Parcel {
     var feedbackScan: String {
         currentEvent.map { "\(trackingEvents.count):\($0.occurredAt)" } ?? ""
     }
+
+    /// What the parcel's page tells its reader (`updateIdentity` on the web), for the question to know when something is
+    /// new: the scan it ends on (`feedbackScan`), that scan's stage, and the day its carrier expects it (`scan|stage|day`).
+    /// Peek AI's estimate is left out, as it moves with the clock rather than with the carrier.
+    var feedbackUpdate: String {
+        [feedbackScan, currentEvent?.stage.rawValue ?? "", expectedDayKey ?? ""].joined(separator: "|")
+    }
+}
+
+/// Whether the page still shows the update remembered (`sameUpdate` on the web): the same scan and stage, and no other
+/// day named. A day the carrier stops naming, as a check drops a passed one, is no update; one remembered as a scan
+/// alone, from before stages and days were remembered, is matched on its scan.
+func sameFeedbackUpdate(_ remembered: String?, _ update: String) -> Bool {
+    guard let remembered else { return false }
+    let now = update.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+    guard remembered.contains("|") else { return remembered == now[0] }
+    let was = remembered.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+    let day = now.count > 2 ? now[2] : ""
+    return was[0] == now[0] && (was.count > 1 ? was[1] : "") == (now.count > 1 ? now[1] : "")
+        && (day.isEmpty || day == (was.count > 2 ? was[2] : ""))
 }
 
 /// The next step for a reader who hasn't received the parcel (`missingStep` on the web): what the page says of it, sent
@@ -77,10 +97,10 @@ enum ParcelFeedbackSubject: Equatable, Sendable {
 }
 
 /// What this iPhone remembers of the question, one entry per parcel: when its reader last
-/// answered and about which scan, the scan they last said was right, and the scan the way back
-/// from a carrier's site last asked about. The question on the page stands on every visit, kept
-/// quiet while the page ends on the scan its reader said was right; the way back asks about a
-/// scan once, and about a parcel at most once a day. Nothing of it leaves the device.
+/// answered and what the page showed then (`Parcel.feedbackUpdate`), and what it showed when the
+/// way back from a carrier's site last asked. The question on the page stands on every visit until
+/// its reader answers it, whatever the answer, then waits for the parcel's next update; the way
+/// back asks about an update once, and about a parcel at most once a day. Nothing of it leaves the device.
 struct ParcelFeedbackMemory {
     private static let key = "sdt.parcelFeedback.v1"
     /// Only the latest parcels can still matter.
@@ -90,11 +110,10 @@ struct ParcelFeedbackMemory {
 
     private struct Entry: Codable {
         var answeredAt: Date?
-        /// What the page ended on when its reader answered.
+        /// What the page showed when its reader answered (`Parcel.feedbackUpdate`); an older entry holds the scan
+        /// alone. The `right` an older version wrote beside it is no longer read: any answer holds the question back.
         var scan: String?
-        /// The scan its reader last said was right. Any other answer since forgets it.
-        var right: String?
-        /// The scan the question was asked about on the way back.
+        /// What the page showed when the question was asked on the way back.
         var back: String?
         var savedAt: Date
     }
@@ -107,44 +126,44 @@ struct ParcelFeedbackMemory {
         self.now = now
     }
 
-    /// Whether the way back may ask about this scan: once, not about a scan its reader answered
-    /// for, and not within a day of an answer. Only another scan and a day together bring it back.
-    func asksOnReturn(_ subject: ParcelFeedbackSubject, scan: String) -> Bool {
+    /// Whether the way back may ask about this update (`sameFeedbackUpdate`): once, not about one its
+    /// reader answered for, and not within a day of an answer. Only another update and a day together bring it back.
+    func asksOnReturn(_ subject: ParcelFeedbackSubject, update: String) -> Bool {
         guard let entry = read()[subject.memoryKey] else { return true }
-        if entry.back == scan { return false }
+        if sameFeedbackUpdate(entry.back, update) { return false }
         guard let answeredAt = entry.answeredAt else { return true }
-        if entry.scan == scan { return false }
-        // A clock set back must not keep a new scan from being asked about.
+        if sameFeedbackUpdate(entry.scan, update) { return false }
+        // A clock set back must not keep a new update from being asked about.
         let age = now().timeIntervalSince(answeredAt)
         return age < 0 || age >= Self.quiet
     }
 
-    /// Whether its reader said this scan was right, and has said nothing else since.
-    func saidRight(_ subject: ParcelFeedbackSubject, scan: String) -> Bool {
-        read()[subject.memoryKey]?.right == scan
+    /// Its reader answered about the update the page shows (`heldBack` on the web): the question waits for the next one.
+    func heldBack(_ subject: ParcelFeedbackSubject, update: String) -> Bool {
+        guard let entry = read()[subject.memoryKey] else { return false }
+        return entry.answeredAt != nil && sameFeedbackUpdate(entry.scan, update)
     }
 
-    /// An answer about what the page ends on: a "Yes" (`right`), or anything else.
-    func rememberAnswer(_ subject: ParcelFeedbackSubject, scan: String, right: Bool = false) {
-        update(subject) {
+    /// An answer about what the page shows, whatever it says.
+    func rememberAnswer(_ subject: ParcelFeedbackSubject, update: String) {
+        change(subject) {
             $0.answeredAt = now()
-            $0.scan = scan
-            $0.right = right ? scan : nil
+            $0.scan = update
         }
     }
 
-    func rememberAskedOnReturn(_ subject: ParcelFeedbackSubject, scan: String) {
-        update(subject) { $0.back = scan }
+    func rememberAskedOnReturn(_ subject: ParcelFeedbackSubject, update: String) {
+        change(subject) { $0.back = update }
     }
 
     func forgetAll() {
         defaults.removeObject(forKey: Self.key)
     }
 
-    private func update(_ subject: ParcelFeedbackSubject, _ change: (inout Entry) -> Void) {
+    private func change(_ subject: ParcelFeedbackSubject, _ edit: (inout Entry) -> Void) {
         var entries = read()
         var entry = entries[subject.memoryKey] ?? Entry(savedAt: now())
-        change(&entry)
+        edit(&entry)
         entry.savedAt = now()
         entries[subject.memoryKey] = entry
         let kept = entries.sorted { $0.value.savedAt > $1.value.savedAt }.prefix(Self.limit)
@@ -216,7 +235,7 @@ extension ParcelFeedbackModel.Page {
     /// demo tells its stories with, is not something to judge.
     init?(parcel: Parcel, subject: ParcelFeedbackSubject, showsHistory: Bool, madeUp: Bool, carrier: String, language: AppLanguage) {
         guard !madeUp, let question = ParcelFeedbackQuestion(parcel: parcel, showsHistory: showsHistory) else { return nil }
-        self.init(subject: subject, question: question, scan: parcel.feedbackScan, carrier: carrier, language: language,
+        self.init(subject: subject, question: question, update: parcel.feedbackUpdate, carrier: carrier, language: language,
                   untroubled: parcel.untroubled(), scanned: parcel.hasCarrierUpdate,
                   missing: question == .found ? .of(parcel, carrier: carrier, language: language) : nil)
     }
@@ -236,9 +255,9 @@ final class ParcelFeedbackModel: ObservableObject {
     /// What stands where the question is asked.
     enum Moment: Equatable {
         case ask
-        /// Its reader said on an earlier visit that what the page ends on is right: only a way
-        /// to report a problem stands, until the next scan.
-        case quiet
+        /// Its reader answered about what the page shows, on an earlier visit: the question waits for
+        /// the parcel's next update (`ParcelFeedbackMemory.heldBack`), and opens again only by choice (`reopen`).
+        case held
         /// "Not quite": the reasons are offered, nothing is sent yet.
         case reasons
         case right
@@ -260,8 +279,8 @@ final class ParcelFeedbackModel: ObservableObject {
     struct Page: Equatable {
         var subject: ParcelFeedbackSubject
         var question: ParcelFeedbackQuestion
-        /// What the page ends on (`Parcel.feedbackScan`).
-        var scan: String
+        /// What the page shows of the parcel (`Parcel.feedbackUpdate`): an answer holds the question back until it changes.
+        var update: String
         /// The carrier's name, for the line that says what an answer carries.
         var carrier: String
         /// The language the page speaks, which an answer says too.
@@ -319,7 +338,9 @@ final class ParcelFeedbackModel: ObservableObject {
 
     private let memory: ParcelFeedbackMemory
     private let now: () -> Date
-    private let report: @MainActor (String, DeliveryAnalytics.Outcome) -> Void
+    /// `DeliveryAnalytics.action`: an answer counted under its name, with how it went; the question held back or
+    /// opened again, with no outcome.
+    private let report: @MainActor (String, DeliveryAnalytics.Outcome?) -> Void
     private let review: ReviewPrompt
     private var client: ParcelFeedbackClient?
     /// The answer given in place, a reason or "I haven't received it", for the note that may follow it.
@@ -328,9 +349,11 @@ final class ParcelFeedbackModel: ObservableObject {
     private var visit: (site: String, left: Date?)?
     /// The claim page the next step linked to on this visit, counted once (`claimShown`).
     private var claimCounted: URL?
+    /// The update the page last showed the question held back on, counted once (`parcel-feedback-held`).
+    private var heldCounted: String?
 
     init(memory: ParcelFeedbackMemory = ParcelFeedbackMemory(), now: @escaping () -> Date = Date.init,
-         report: @escaping @MainActor (String, DeliveryAnalytics.Outcome) -> Void = { DeliveryAnalytics.shared.action($0, $1) },
+         report: @escaping @MainActor (String, DeliveryAnalytics.Outcome?) -> Void = { DeliveryAnalytics.shared.action($0, $1) },
          review: ReviewPrompt = ReviewPrompt()) {
         self.memory = memory
         self.now = now
@@ -339,12 +362,12 @@ final class ParcelFeedbackModel: ObservableObject {
     }
 
     /// The question standing on the page, or nil while there is none to ask. It stands on every
-    /// visit, for what its reader tells only later; Pip asks it until they say the scan the page
-    /// ends on is right, then it keeps quiet until the next scan.
+    /// visit, for what its reader tells only later; Pip asks it until they answer, whatever the
+    /// answer, then it waits for the parcel's next update (`Moment.held`).
     var standing: ParcelFeedbackQuestion? { page?.question }
 
     /// Takes what the page shows now. Another parcel, or a carrier found while the page was open, starts over;
-    /// a new scan brings back a question kept quiet.
+    /// a new update brings back a question held back. A page that opens on it held back counts so, once for each update.
     func show(_ page: Page?, through client: ParcelFeedbackClient?) {
         self.client = client
         guard page != self.page else { return }
@@ -357,12 +380,17 @@ final class ParcelFeedbackModel: ObservableObject {
             visit = nil
             reviewDue = false
             claimCounted = nil
+            heldCounted = nil
         }
         if before?.subject != page?.subject || before?.question != page?.question {
             moment = start(page)
             given = nil
-        } else if moment == .quiet, before?.scan != page?.scan {
+        } else if moment == .held, let page, !memory.heldBack(page.subject, update: page.update) {
             moment = .ask
+        }
+        if moment == .held, let page, heldCounted != page.update {
+            heldCounted = page.update
+            report("parcel-feedback-held", nil)
         }
     }
 
@@ -375,10 +403,10 @@ final class ParcelFeedbackModel: ObservableObject {
         return true
     }
 
-    /// Where the question starts: kept quiet about the scan its reader said was right.
+    /// Where the question starts: held back by an answer about what the page shows.
     private func start(_ page: Page?) -> Moment {
-        guard let page, page.question == .found, memory.saidRight(page.subject, scan: page.scan) else { return .ask }
-        return .quiet
+        guard let page, page.question == .found, memory.heldBack(page.subject, update: page.update) else { return .ask }
+        return .held
     }
 
     // MARK: - On the way back
@@ -401,11 +429,11 @@ final class ParcelFeedbackModel: ObservableObject {
         guard let visit, let left = visit.left else { return }
         self.visit = nil
         guard let page, page.question == .found, !busy, words == nil, !namingCarrier,
-              moment == .ask || moment == .reasons,
+              moment == .ask || moment == .held || moment == .reasons,
               now().timeIntervalSince(left) >= Self.away,
-              memory.asksOnReturn(page.subject, scan: page.scan) else { return }
-        // Asked once about a scan, answered or not.
-        memory.rememberAskedOnReturn(page.subject, scan: page.scan)
+              memory.asksOnReturn(page.subject, update: page.update) else { return }
+        // Asked once about an update, answered or not.
+        memory.rememberAskedOnReturn(page.subject, update: page.update)
         word = .back(site: visit.site)
     }
 
@@ -428,10 +456,19 @@ final class ParcelFeedbackModel: ObservableObject {
         word = .failed
     }
 
-    /// "Not quite", or "Report a problem" while the question keeps quiet.
+    /// "Not quite".
     func notQuite() {
-        guard moment == .ask || moment == .quiet else { return }
+        guard moment == .ask else { return }
         // Something is off: no rating is asked for today.
+        review.noteBadMoment(at: now())
+        moment = .reasons
+    }
+
+    /// "Report a problem", from the page's menu or the link left in the question's place: its reader opens the
+    /// question held back by an answer, by choice, at what is off.
+    func reopen() {
+        guard moment == .held else { return }
+        report("parcel-feedback-reopen", nil)
         review.noteBadMoment(at: now())
         moment = .reasons
     }
@@ -532,7 +569,7 @@ final class ParcelFeedbackModel: ObservableObject {
             guard let client else { throw DeliveryAPIError.parcelMissing }
             try await client.send(feedback)
             if counted { report(action, .success) }
-            memory.rememberAnswer(page.subject, scan: page.scan, right: feedback.answer == .right)
+            memory.rememberAnswer(page.subject, update: page.update)
             // The reader found the page right: on a parcel with nothing wrong, the moment to ask for a rating.
             if feedback.answer == .right, review.isDue(at: now(), calm: page.untroubled) { reviewDue = true }
             return true
@@ -560,7 +597,7 @@ extension ParcelFeedbackModel {
         guard let page else { return }
         given = Words(id: UUID(), reasons: [.steps], asked: .page)
         switch variant {
-        case "quiet": moment = .quiet
+        case "held", "quiet": moment = .held
         case "reasons": moment = .reasons
         case "right": moment = .right
         case "sent": moment = .sent

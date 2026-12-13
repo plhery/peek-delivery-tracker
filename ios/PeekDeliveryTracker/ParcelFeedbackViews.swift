@@ -11,7 +11,7 @@ import UIKit
 /// place; a sheet takes the words.
 struct ParcelFeedbackQuestionView: View {
     /// Where a page scrolls to bring the question into view.
-    static let place = "parcel.feedback"
+    static let place = "parcel-feedback-question"
 
     @ObservedObject var model: ParcelFeedbackModel
     /// While the question is held back, a link to report a problem stands in its place.

@@ -4409,7 +4409,8 @@ final class DeviceParcelTests: XCTestCase {
 
     /// A guest's order keeps what a shop's import knows of it, as an account's does: its shop by the name the service
     /// would store, its day, and its stage dated as it was kept. Its number gives the guest's parcel that shop, kept on
-    /// this iPhone with the parcel's name, and its card says "From Amazon" as an account's parcel's does.
+    /// this iPhone with the parcel's name, its card says "From Amazon" as an account's parcel's does, and the claim that
+    /// signing in sends takes it along.
     func testAGuestsOrderKeepsItsShopDayAndStageAndItsNumberGivesTheParcelItsShop() async throws {
         let transport = PostcodeTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }
@@ -4455,10 +4456,16 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(storage.parcels.first?.shop, "Amazon", "Kept on this iPhone with the parcel's name")
         XCTAssertEqual(DeviceParcels(client: client(calls), storage: storage).list().first?.fromShop?.name, "Amazon", "And read again")
         XCTAssertEqual(store.orders.map(\.label), ["Rug", "Tent"])
+        // Signing in, the claim takes the shop along with the name and note.
+        XCTAssertEqual(device.claims, [ClaimParcelLink(id: "22222222222A", key: key, label: "Desk lamp, green", note: "Spare bulb",
+                                                       shop: "Amazon")])
 
         // An order without a shop names none.
         _ = try device.setShop(id: parcelID, shop: nil)
         XCTAssertNil(device.list().first?.fromShop)
+        XCTAssertNil(device.claims.first?.shop)
+        XCTAssertEqual(String(decoding: try JSONEncoder.deliveryTracker.encode(ClaimParcelLink(id: "22222222222A", shop: "Amazon")), as: UTF8.self),
+                       #"{"id":"22222222222A","shop":"Amazon"}"#)
     }
 
     /// Orders stored before they had a shop, day or stage still read, and a stage this version doesn't know is left out

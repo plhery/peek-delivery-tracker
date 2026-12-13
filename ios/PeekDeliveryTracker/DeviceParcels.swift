@@ -1066,7 +1066,7 @@ final class DeviceParcels {
     /// takes it over.
     func isMuted(linkID: String) -> Bool { entries.first { $0.linkID == linkID }?.isMuted == true }
 
-    /// What an account needs to take the device's parcels over: its own with their keys, those whose
+    /// What an account needs to take the device's parcels over, each with its name, note and shop: its own with their keys, those whose
     /// saved copy was lost included, and someone else's that the link lets an account keep. Never a
     /// link still to be forgotten, nor a copy no longer updated: neither has a key.
     var claims: [ClaimParcelLink] {
@@ -1076,11 +1076,13 @@ final class DeviceParcels {
             let archived: Bool? = entry.archivedAt != nil ? true : nil
             if entry.isViewer {
                 return entry.canKeep == true
-                    ? ClaimParcelLink(id: entry.linkID, label: entry.label.nonEmpty, muted: muted, archived: archived) : nil
+                    ? ClaimParcelLink(id: entry.linkID, label: entry.label.nonEmpty, muted: muted, archived: archived, shop: entry.shop)
+                    : nil
             }
-            // Its note goes with it; its files follow once it is kept (`handOverNoteFiles`).
+            // Its note and the shop its order named go with it; its files follow once it is kept (`handOverNoteFiles`).
             return keys[entry.linkID].map {
-                ClaimParcelLink(id: entry.linkID, key: $0, label: entry.label.nonEmpty, note: entry.note, muted: muted, archived: archived)
+                ClaimParcelLink(id: entry.linkID, key: $0, label: entry.label.nonEmpty, note: entry.note, muted: muted, archived: archived,
+                                shop: entry.shop)
             }
         }
         let unlisted = keys.filter { pair in !entries.contains { $0.linkID == pair.key } }

@@ -92556,6 +92556,66 @@
     ]
   },
   {
+    "input": "AM024173759LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
+    ]
+  },
+  {
+    "input": "AM040870426LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
+    ]
+  },
+  {
+    "input": "AM046422760LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost",
+      "loggi"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
+    "input": "AM046448393LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
+    ]
+  },
+  {
+    "input": "AM059300294LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
+    ]
+  },
+  {
+    "input": "AM075402052LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
+    ]
+  },
+  {
+    "input": "AM078697212LO",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "loggi"
+    ]
+  },
+  {
     "input": "AM100605693",
     "carrier": "unknown",
     "confidence": "low",

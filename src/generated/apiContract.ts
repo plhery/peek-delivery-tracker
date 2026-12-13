@@ -13814,6 +13814,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^NE[0-9A-F]{14}LG$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^AM\\d{9}LO$",
+        "confidence": "low"
       }
     ],
     "helpUrl": "https://ajuda.loggi.com/hc/pt-br"

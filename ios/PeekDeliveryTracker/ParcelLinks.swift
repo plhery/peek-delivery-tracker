@@ -17,6 +17,8 @@ extension Parcel {
             peekAi: package.peekAi,
             lastStatusText: package.lastStatusText,
             lastSyncedAt: package.lastSyncedAt,
+            checkedAt: package.checkedAt,
+            checkingSince: package.checkingSince,
             syncStatus: package.syncStatus,
             syncError: package.syncError,
             trackingURL: package.trackingURL,
@@ -66,6 +68,8 @@ extension Parcel {
     /// for it as an account's does, and `DeviceParcels.changeCarrier` gives it.
     init(shared package: PublicPackage, link: ParcelLink) {
         self.init(shared: package)
+        // The copy this iPhone keeps marks no check: one under way as it was read is long over when it is next shown.
+        checkingSince = nil
         guard link.role == .owner else { return }
         var routing = carrierData?.routing ?? CarrierDataRouting()
         if let asked = link.inputNeeded {
@@ -234,7 +238,9 @@ final class ParcelLinkStore: ObservableObject {
     /// Reads a link, with its owner key when the site handed the parcel over.
     typealias Reader = @MainActor (_ linkID: String, _ key: String?) async throws -> PublicParcelResponse?
 
-    @Published private(set) var route: ParcelLinkRoute?
+    @Published private(set) var route: ParcelLinkRoute? {
+        didSet { if route == nil { forgetCheck() } }
+    }
     @Published private(set) var presentationID = UUID()
     @Published private(set) var phase = Phase.loading
     /// A later read failed; the parcel read before stays on screen.
@@ -246,6 +252,10 @@ final class ParcelLinkStore: ObservableObject {
     /// sheet still reads quickly for it (`followCheck`): the parcel it shows may be about to change, so the sheet asks
     /// nothing about it until the check lands or those reads end.
     @Published private(set) var catchingUp = false
+    /// What the parcel shows while the check opening its link queued runs (the read's `checking_since`, `ParcelChecks`):
+    /// its words shimmer, the card says it is still at it from 10 s, and that the carrier didn't answer. Counted as the
+    /// account's parcels count theirs, on the link's screen.
+    @Published private(set) var check: ParcelCheck?
 
     private let defaults: UserDefaults
     private let read: Reader?
@@ -255,6 +265,9 @@ final class ParcelLinkStore: ObservableObject {
     private var generation = 0
     /// The quick reads for a check on its way are over for this presentation.
     private var followed = false
+    private var checks: ParcelChecks
+    private let checkClock: ParcelCheckClock
+    private var checkTickTask: Task<Void, Never>?
     private struct Pending: Codable {
         let id: String
         let name: String?
@@ -263,11 +276,15 @@ final class ParcelLinkStore: ObservableObject {
         let receivedAt: Date
     }
 
-    /// A build without a server never reads a link: every link is unavailable there.
+    /// A build without a server never reads a link: every link is unavailable there. `checks` and `checkClock` count and
+    /// time the check opening a link queued, which a test gives.
     init(defaults: UserDefaults = .standard, configuration: AppConfiguration = .current,
-         now: @escaping () -> Date = Date.init, read: Reader? = nil) {
+         now: @escaping () -> Date = Date.init, read: Reader? = nil,
+         checks: ParcelChecks? = nil, checkClock: ParcelCheckClock = ParcelCheckClock()) {
         self.defaults = defaults
         self.now = now
+        self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0) }
+        self.checkClock = checkClock
         if let read {
             self.read = read
         } else if configuration.mode == .api {
@@ -286,6 +303,7 @@ final class ParcelLinkStore: ObservableObject {
         claim = nil
         catchingUp = false
         followed = false
+        forgetCheck()
     }
 
     /// Reads the link, again when asked to refresh.
@@ -308,6 +326,7 @@ final class ParcelLinkStore: ObservableObject {
                 if next != route { self.route = next }
                 phase = .shown(response)
                 catchingUp = response.checkQueued == true && !followed
+                scheduleCheckTick(checks.observe([Parcel(shared: response.package)], now: checkClock.now()))
             } else { gone() }
         } catch is ParcelLinkStopped {
             guard current == generation, !Task.isCancelled else { return }
@@ -341,6 +360,29 @@ final class ParcelLinkStore: ObservableObject {
             wait = min(wait * 1.5, Self.checkReadMax)
             await load()
         }
+    }
+
+    /// Sets the parcel's mark from `checks`, and waits for its next moment (`ParcelChecks.tick`).
+    private func scheduleCheckTick(_ next: Date?) {
+        let shown = checks.states.values.first
+        if check != shown { check = shown }
+        checkTickTask?.cancel()
+        checkTickTask = next.map { moment in
+            let clock = checkClock
+            return Task { [weak self] in
+                guard (try? await clock.sleep(moment)) != nil, !Task.isCancelled, let self else { return }
+                self.checkTickTask = nil
+                self.scheduleCheckTick(self.checks.tick(now: clock.now()))
+            }
+        }
+    }
+
+    /// A link opened again, closed or gone shows no check, and counts nothing more of one.
+    private func forgetCheck() {
+        checkTickTask?.cancel()
+        checkTickTask = nil
+        checks.forget()
+        if check != nil { check = nil }
     }
 
     static let checkReadFirst = Duration.seconds(2)
@@ -418,6 +460,7 @@ final class ParcelLinkStore: ObservableObject {
 
     private func gone(_ reason: Phase = .unavailable) {
         forget()
+        forgetCheck()
         phase = reason
         refreshFailure = nil
         claim = nil
@@ -446,6 +489,7 @@ extension ParcelLinkStore {
     /// `handover` (a parcel AliExpress handed to Swiss Post, on its way from Shenzhen to Zürich), `handoverPlain` (the same
     /// parcel, its scans without a place), `stopped` or `gone`.
     /// `-sdt.debug.parcelLink.signedIn YES` shows it as a signed-in person sees it.
+    /// `-sdt.debug.parcelLink.checking YES` has opening it queue a check its carrier never answers.
     /// `-sdt.debug.importCharges` gives the parcel import charges (see `ImportChargesPreview`).
     static func debugPreview(defaults: UserDefaults = .standard) -> ParcelLinkStore? {
         guard let variant = defaults.string(forKey: "sdt.debug.parcelLink") else { return nil }
@@ -516,6 +560,12 @@ extension ParcelLinkStore {
         if let charges = ImportChargesPreview.charges {
             response?.package.carrier = ImportChargesPreview.carrier
             response?.package.carrierData.importCharges = charges
+        }
+        // `-sdt.debug.parcelLink.checking YES`: opening the link queued a check its carrier never answers. The words
+        // shimmer, the card says it is still at it from 10 s, and that the carrier didn't answer from 45 s.
+        if defaults.bool(forKey: "sdt.debug.parcelLink.checking") {
+            response?.package.checkingSince = DateParser.isoString(Date())
+            response?.checkQueued = true
         }
         let shown = variant == "gone" ? nil : response
         let store = ParcelLinkStore(defaults: defaults, read: { _, _ in

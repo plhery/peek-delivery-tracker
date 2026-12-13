@@ -696,7 +696,8 @@ didn't move, the card says how long ago it was checked and the page that the car
 ([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt), [ParcelChecks.swift](../ios/PeekDeliveryTracker/ParcelChecks.swift)). A parcel at any other stage changes over hours, and the next run takes it.
 A lookup's link page queues a check of its parcel as it opens when one is due. Until it ends, for up to 10 minutes,
 each read of the link marks the parcel's `checking_since`, reads out of sight included, unless the parcel was never
-checked before; the web page reads again every 2 seconds and shows the check as a parcel page does.
+checked before; the web page and the iPhone app's link sheet read again from 2 seconds on and show the check as a
+parcel page does ([ParcelLinks.swift](../ios/PeekDeliveryTracker/ParcelLinks.swift)).
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
 due, once its last check is 2 minutes old and its carrier's spacing allows.
 

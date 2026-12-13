@@ -122,6 +122,12 @@ struct ParcelLinkSheet: View {
         let parcel = response.shownParcel
         let identity = CarrierVisualIdentity.of(parcel.displayedCarrier, language: localizer.language)
         let tint = wrapped || gift == .opened ? ExperimentalPalette.lilac : identity.ink
+        // Checked with its carrier as the link opened: the card's words shimmer, it says so from 10 s and when the carrier
+        // didn't answer, and the history holds a place for the news, as a parcel of the account's own does. A gift's
+        // recipient sees none, as the service marks none.
+        let check = wrapped || gift == .opened ? nil : links.check
+        let sweeping = check?.sweeping == true
+        let checkedCarrier = CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: localizer.language).displayName
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if wrapped || gift == .opened {
@@ -130,7 +136,7 @@ struct ParcelLinkSheet: View {
                     }
                 } else {
                     SharedParcelCard(parcel: parcel, name: links.route?.name, numberHint: response.package.numberHint,
-                                     gift: gift == .own, refreshing: refreshing) {
+                                     gift: gift == .own, check: check, checkedCarrier: checkedCarrier, refreshing: refreshing) {
                         Task { await refresh() }
                     }
                 }
@@ -166,9 +172,10 @@ struct ParcelLinkSheet: View {
                         SharedImportCharges(charges: charges, asksForNumber: parcel.trackingNumber.isEmpty)
                     }
                     if Self.showsHistory(parcel) {
-                        ParcelJournal(parcel: parcel, tint: tint)
+                        ParcelJournal(parcel: parcel, tint: tint, checkingWith: sweeping ? checkedCarrier : nil)
                     }
-                    if feedback.standing != nil { ParcelFeedbackQuestionView(model: feedback, reportsInPlace: true) }
+                    // The question waits while the check runs, then simply appears.
+                    if feedback.standing != nil, !sweeping { ParcelFeedbackQuestionView(model: feedback, reportsInPlace: true) }
                 }
                 .padding(.horizontal, 6)
                 .padding(.top, 6)
@@ -447,6 +454,9 @@ private struct SharedParcelCard: View {
     var numberHint: ParcelNumberHint? = nil
     /// The parcel is a gift, seen by its sender: the usual card, marked.
     var gift = false
+    /// The check opening the link queued, and the carrier it asks (`ParcelLinkStore.check`).
+    var check: ParcelCheck? = nil
+    var checkedCarrier = ""
     let refreshing: Bool
     let onRefresh: () -> Void
 
@@ -542,10 +552,22 @@ private struct SharedParcelCard: View {
                     Text(localizer.parcelStatus(parcel))
                         .font((arrived ? Font.largeTitle : .title).weight(.semibold))
                         .accessibilityAddTraits(.isHeader)
+                        .checkSweep(check?.sweeping == true)
+                        .checkHeard(check.map { localizer.checkLine($0, carrier: checkedCarrier) })
                     if let detail {
                         Text(detail)
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(identity.ink)
+                            .checkSweep(check?.sweeping == true)
+                    }
+                    // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
+                    // VoiceOver hears it from the status.
+                    if let check, check != .checking {
+                        Text(localizer.checkLine(check, carrier: checkedCarrier))
+                            .font(.caption)
+                            .foregroundStyle(check == .failed ? Brand.warning : identity.ink)
+                            .accessibilityHidden(true)
+                            .accessibilityIdentifier("link.check")
                     }
                     // A carrier that writes the whole timeline ahead, with nothing confirmed past the order's registration.
                     if !gift, parcel.writtenAheadOnly, let writer = parcel.writtenAheadBy {

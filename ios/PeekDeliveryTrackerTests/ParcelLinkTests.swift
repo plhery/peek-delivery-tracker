@@ -416,6 +416,87 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(limited.phase, .shown(queued))
     }
 
+    @MainActor func testALinksParcelCheckedWithItsCarrierAsItOpensShimmersSaysSoAndCountsTheCheck() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let start = DateParser.date("2026-12-13T09:30:00Z")!
+        let at = { (seconds: TimeInterval) in DateParser.isoString(start.addingTimeInterval(seconds)) }
+        // A lookup last checked two hours ago, which opening its link checks with its carrier again.
+        var settled = try fixture().publicParcel
+        settled.checkQueued = nil
+        settled.package.syncStatus = .ok
+        settled.package.lastSyncedAt = at(-7_200)
+        settled.package.checkedAt = at(-7_200)
+        settled.package.newsAt = at(-10_800)
+        var checking = settled
+        checking.checkQueued = true
+        checking.package.checkingSince = at(0)
+        var answered = settled
+        answered.package.lastSyncedAt = at(4)
+        answered.package.checkedAt = at(4)
+        answered.package.newsAt = at(4)
+
+        let clock = LinkCheckClock(start)
+        var counted: [String] = []
+        var answer = checking
+        // Time moves only as the link is read: the store's own waits never end.
+        let store = ParcelLinkStore(defaults: defaults, read: { _, _ in answer },
+                                    checks: ParcelChecks { counted.append($0) },
+                                    checkClock: ParcelCheckClock(now: { clock.now }, sleep: { _ in throw CancellationError() }))
+
+        // Shown on the first read, at once, and still at it from 10 s.
+        store.open(ParcelLinkRoute(id: linkID))
+        XCTAssertNil(store.check)
+        await store.load()
+        XCTAssertEqual(store.check, .checking)
+        XCTAssertEqual(counted, ["parcel-checking-shown"])
+        clock.now = start.addingTimeInterval(11)
+        await store.load()
+        XCTAssertEqual(store.check, .slow)
+
+        // The carrier answered with a scan: the card reads as before, and the news is counted once.
+        answer = answered
+        clock.now = start.addingTimeInterval(12)
+        await store.load()
+        XCTAssertNil(store.check)
+        await store.load()
+        XCTAssertEqual(counted, ["parcel-checking-shown", "parcel-checking-news"])
+
+        // Opened again, a check its carrier never answers gives up at 45 s and says so until a later check answers.
+        answer = checking
+        counted = []
+        clock.now = start.addingTimeInterval(20)
+        store.open(ParcelLinkRoute(id: linkID))
+        await store.load()
+        XCTAssertEqual(store.check, .checking)
+        clock.now = start.addingTimeInterval(66)
+        await store.load()
+        XCTAssertEqual(store.check, .failed)
+        XCTAssertEqual(counted, ["parcel-checking-shown", "parcel-checking-no-answer"])
+        answer = settled
+        await store.load()
+        XCTAssertEqual(store.check, .failed)
+        answer.package.checkedAt = at(70)
+        answer.package.lastSyncedAt = at(70)
+        await store.load()
+        XCTAssertNil(store.check)
+
+        // Closing the sheet forgets a check under way, and counts nothing more of it.
+        answer = checking
+        counted = []
+        store.open(ParcelLinkRoute(id: linkID))
+        await store.load()
+        XCTAssertEqual(store.check, .checking)
+        store.close()
+        XCTAssertNil(store.check)
+        XCTAssertEqual(counted, ["parcel-checking-shown"])
+
+        // The card reads the mark; the copy this iPhone keeps of a followed link never does.
+        XCTAssertEqual(Parcel(shared: checking.package).checkingSince, at(0))
+        XCTAssertEqual(Parcel(shared: checking.package).checkedAt, at(-7_200))
+        XCTAssertNil(Parcel(shared: checking.package, link: checking.link).checkingSince)
+    }
+
     @MainActor func testTheSheetIsCatchingUpWhileTheCheckOpeningTheLinkQueuedIsOnItsWay() async throws {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -896,6 +977,12 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(removal.value(forHTTPHeaderField: "X-Parcel-Key"))
         XCTAssertEqual(try JSONSerialization.jsonObject(with: LinkTestURLProtocol.body(of: removal)) as? [String: String], ["token": "a1b2c3d4"])
     }
+}
+
+/// The moment the link store's checks read, moved by hand.
+@MainActor private final class LinkCheckClock {
+    var now: Date
+    init(_ now: Date) { self.now = now }
 }
 
 private final class LinkTestSessionPersistence: SessionPersistence {

@@ -6816,6 +6816,32 @@
     ]
   },
   {
+    "input": "014-01295125",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "blue-dart",
+      "japan-post",
+      "aramex",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "paquetexpress"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "014081571141",
     "carrier": "unknown",
     "confidence": "low",
@@ -7282,6 +7308,30 @@
   },
   {
     "input": "016-72916572",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "old-dominion",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "paquetexpress"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "016-78756436",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -11270,6 +11320,28 @@
     ]
   },
   {
+    "input": "057-8570-2724",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "057450012594228154",
     "carrier": "unknown",
     "confidence": "low",
@@ -12421,6 +12493,28 @@
     ]
   },
   {
+    "input": "074-52889513",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "074002689346",
     "carrier": "unknown",
     "confidence": "low",
@@ -12442,6 +12536,30 @@
     "asked": [
       "brt",
       "colis-prive"
+    ]
+  },
+  {
+    "input": "07460428130",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "dhl-ecommerce-pl",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "asked": [
+      "dhl-ecommerce-pl",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -22885,6 +23003,28 @@
       "dpd-be",
       "dpd",
       "dpd-nl"
+    ]
+  },
+  {
+    "input": "136-62497783",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -62683,6 +62823,29 @@
     ]
   },
   {
+    "input": "55500380816",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "555007642836",
     "carrier": "unknown",
     "confidence": "low",
@@ -66072,6 +66235,30 @@
     "candidates": []
   },
   {
+    "input": "607-29698325",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl",
+      "speedy"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "6070826318493",
     "carrier": "unknown",
     "confidence": "low",
@@ -67270,6 +67457,30 @@
     "confidence": "low",
     "candidates": [
       "seur"
+    ]
+  },
+  {
+    "input": "618-37257861",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl",
+      "speedy"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -90078,6 +90289,29 @@
     ]
   },
   {
+    "input": "999-67867866",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "999.90.99999987",
     "carrier": "planzer",
     "confidence": "high",
@@ -91561,6 +91795,17 @@
     ]
   },
   {
+    "input": "A32GX15922",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chit-chats"
+    ],
+    "asked": [
+      "chit-chats"
+    ]
+  },
+  {
     "input": "A33713236AC",
     "carrier": "unknown",
     "confidence": "low",
@@ -91569,6 +91814,17 @@
     ],
     "asked": [
       "anc-delivers"
+    ]
+  },
+  {
+    "input": "A33GX37548",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chit-chats"
+    ],
+    "asked": [
+      "chit-chats"
     ]
   },
   {
@@ -92354,6 +92610,12 @@
     "asked": [
       "gls-it"
     ]
+  },
+  {
+    "input": "AKKDIL23033434",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "ALAEAEF000892617",
@@ -101164,6 +101426,24 @@
     ]
   },
   {
+    "input": "DYLU2131557",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "DYLU5151285",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "DYLU5163727",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "DYY013552509XB",
     "carrier": "unknown",
     "confidence": "none",
@@ -104650,6 +104930,24 @@
     "candidates": [
       "fleetoptics"
     ]
+  },
+  {
+    "input": "FESU2134086",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "FESU5161784",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "FESU5255862",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "FFAU7750036",
@@ -109809,6 +110107,18 @@
     ]
   },
   {
+    "input": "JJCNATALNA62A07",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "JJCNATALNA63A02",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "JJD000030214008000129555645",
     "carrier": "dhl",
     "confidence": "high",
@@ -114855,6 +115165,12 @@
     "candidates": []
   },
   {
+    "input": "MACY263120KS006",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "MAEU275040750",
     "carrier": "unknown",
     "confidence": "none",
@@ -114931,6 +115247,24 @@
       "tnt-it",
       "prompt-xpress"
     ]
+  },
+  {
+    "input": "MCSM261210LM005",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "MCSM264532DJ006",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "MCSM264629BA003",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "MDP531MPW19",
@@ -117169,6 +117503,18 @@
     "candidates": []
   },
   {
+    "input": "NSAUAB032JEIL900",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "NSAUJE031DAIL900",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "NSS3309831094921615360",
     "carrier": "next-smart-ship",
     "confidence": "high",
@@ -118542,6 +118888,12 @@
     ]
   },
   {
+    "input": "PCIU1303803",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "PCIU2826352",
     "carrier": "unknown",
     "confidence": "none",
@@ -118549,6 +118901,30 @@
   },
   {
     "input": "PCIU6051366",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "PCIU9165510",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "PCLU2194743",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "PCLU3257872",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "PCLU5220321",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
@@ -119307,6 +119683,12 @@
     ]
   },
   {
+    "input": "PIDU2089601",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "PIE000MP005790",
     "carrier": "polonez",
     "confidence": "high",
@@ -120020,6 +120402,24 @@
     "candidates": [
       "polonez"
     ]
+  },
+  {
+    "input": "POLU2022331",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "POLU2026450",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "POLU4518830",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "PP023977837SG",
@@ -122121,6 +122521,18 @@
     "asked": [
       "seur"
     ]
+  },
+  {
+    "input": "REGU3247883",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "REGU5288198",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "REL000022726MY",
@@ -124804,6 +125216,30 @@
     ]
   },
   {
+    "input": "S325252284",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
+  },
+  {
+    "input": "S329474203",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
+  },
+  {
+    "input": "S329680691",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
+  },
+  {
     "input": "S576002440000000004001",
     "carrier": "canpar",
     "confidence": "high",
@@ -125655,6 +126091,19 @@
     ]
   },
   {
+    "input": "SHA263809344",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "purolator",
+      "tnt-au"
+    ],
+    "asked": [
+      "tnt-au",
+      "purolator"
+    ]
+  },
+  {
     "input": "SHIPUP999980",
     "carrier": "unknown",
     "confidence": "none",
@@ -126096,6 +126545,24 @@
   },
   {
     "input": "SNBN000116908",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "SNBU2185474",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "SNBU8445162",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "SNBU8505385",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
@@ -126869,6 +127336,12 @@
     ]
   },
   {
+    "input": "SSLJKSINCF7963",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "SSLLCHS246914",
     "carrier": "unknown",
     "confidence": "low",
@@ -126900,6 +127373,12 @@
     "asked": [
       "fermopoint"
     ]
+  },
+  {
+    "input": "SSLSGJK1CHB682",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "ST0000294078NB",
@@ -127146,6 +127625,18 @@
     ]
   },
   {
+    "input": "STRU8643094",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "STRU8830351",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "STSHYW01001236541",
     "carrier": "unknown",
     "confidence": "low",
@@ -127155,6 +127646,12 @@
     "asked": [
       "straightship"
     ]
+  },
+  {
+    "input": "STXU2057620",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "SU020860180MI",

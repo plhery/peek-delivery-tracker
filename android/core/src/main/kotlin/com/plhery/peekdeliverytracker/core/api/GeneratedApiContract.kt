@@ -5511,6 +5511,97 @@ value class CarrierId(val rawValue: String) {
         val Zyex: CarrierId get() = CarrierId("zyex")
         val Zyqq: CarrierId get() = CarrierId("zyqq")
         val Qtrack: CarrierId get() = CarrierId("qtrack")
+        val AeroflotCargo: CarrierId get() = CarrierId("aeroflot-cargo")
+        val AeromexicoCargo: CarrierId get() = CarrierId("aeromexico-cargo")
+        val AirCambodiaCargo: CarrierId get() = CarrierId("air-cambodia-cargo")
+        val AirCanadaCargo: CarrierId get() = CarrierId("air-canada-cargo")
+        val AirChinaCargo: CarrierId get() = CarrierId("air-china-cargo")
+        val AirDolomitiCargo: CarrierId get() = CarrierId("air-dolomiti-cargo")
+        val AirFranceKlmCargo: CarrierId get() = CarrierId("air-france-klm-cargo")
+        val AirHongKong: CarrierId get() = CarrierId("air-hong-kong")
+        val AirIndiaCargo: CarrierId get() = CarrierId("air-india-cargo")
+        val AirKoryoCargo: CarrierId get() = CarrierId("air-koryo-cargo")
+        val AirNewZealandCargo: CarrierId get() = CarrierId("air-new-zealand-cargo")
+        val AirNostrumCargo: CarrierId get() = CarrierId("air-nostrum-cargo")
+        val AirSeychellesCargo: CarrierId get() = CarrierId("air-seychelles-cargo")
+        val AirTahitiCargo: CarrierId get() = CarrierId("air-tahiti-cargo")
+        val AirTindiCargo: CarrierId get() = CarrierId("air-tindi-cargo")
+        val AkkonLines: CarrierId get() = CarrierId("akkon-lines")
+        val AlliedAir: CarrierId get() = CarrierId("allied-air")
+        val ApgAirlines: CarrierId get() = CarrierId("apg-airlines")
+        val AslAirlinesIreland: CarrierId get() = CarrierId("asl-airlines-ireland")
+        val AustrianAirlinesCargo: CarrierId get() = CarrierId("austrian-airlines-cargo")
+        val AzerbaijanAirlinesCargo: CarrierId get() = CarrierId("azerbaijan-airlines-cargo")
+        val BadrAirlinesCargo: CarrierId get() = CarrierId("badr-airlines-cargo")
+        val Bahri: CarrierId get() = CarrierId("bahri")
+        val BatikAirCargo: CarrierId get() = CarrierId("batik-air-cargo")
+        val BatikAirMalaysiaCargo: CarrierId get() = CarrierId("batik-air-malaysia-cargo")
+        val BolivianaDeAviacionCargo: CarrierId get() = CarrierId("boliviana-de-aviacion-cargo")
+        val BraathensRegionalAirlinesCargo: CarrierId get() = CarrierId("braathens-regional-airlines-cargo")
+        val CamairCoCargo: CarrierId get() = CarrierId("camair-co-cargo")
+        val CarpatairCargo: CarrierId get() = CarrierId("carpatair-cargo")
+        val CebuPacificCargo: CarrierId get() = CarrierId("cebu-pacific-cargo")
+        val ChinaEasternCargo: CarrierId get() = CarrierId("china-eastern-cargo")
+        val CncLine: CarrierId get() = CarrierId("cnc-line")
+        val CoscoShippingAir: CarrierId get() = CarrierId("cosco-shipping-air")
+        val CoyneAirways: CarrierId get() = CarrierId("coyne-airways")
+        val CroatiaAirlinesCargo: CarrierId get() = CarrierId("croatia-airlines-cargo")
+        val CubanaCargo: CarrierId get() = CarrierId("cubana-cargo")
+        val DongyoungShipping: CarrierId get() = CarrierId("dongyoung-shipping")
+        val EasternAirlinesCargo: CarrierId get() = CarrierId("eastern-airlines-cargo")
+        val EtihadCargo: CarrierId get() = CarrierId("etihad-cargo")
+        val Fesco: CarrierId get() = CarrierId("fesco")
+        val FlyoneCargo: CarrierId get() = CarrierId("flyone-cargo")
+        val GrimaldiLines: CarrierId get() = CarrierId("grimaldi-lines")
+        val GulfAirCargo: CarrierId get() = CarrierId("gulf-air-cargo")
+        val HiFlyCargo: CarrierId get() = CarrierId("hi-fly-cargo")
+        val InterasiaLines: CarrierId get() = CarrierId("interasia-lines")
+        val IranAirCargo: CarrierId get() = CarrierId("iran-air-cargo")
+        val IranAirtourCargo: CarrierId get() = CarrierId("iran-airtour-cargo")
+        val IranAsemanCargo: CarrierId get() = CarrierId("iran-aseman-cargo")
+        val JejuAirCargo: CarrierId get() = CarrierId("jeju-air-cargo")
+        val JinjiangShipping: CarrierId get() = CarrierId("jinjiang-shipping")
+        val KambaraKisen: CarrierId get() = CarrierId("kambara-kisen")
+        val KanwayLine: CarrierId get() = CarrierId("kanway-line")
+        val KmMaltaAirlinesCargo: CarrierId get() = CarrierId("km-malta-airlines-cargo")
+        val LaoAirlinesCargo: CarrierId get() = CarrierId("lao-airlines-cargo")
+        val LionAirCargo: CarrierId get() = CarrierId("lion-air-cargo")
+        val LuckyAirCargo: CarrierId get() = CarrierId("lucky-air-cargo")
+        val LuxairCargo: CarrierId get() = CarrierId("luxair-cargo")
+        val MacsShipping: CarrierId get() = CarrierId("macs-shipping")
+        val MalaysiaAirlinesCargo: CarrierId get() = CarrierId("malaysia-airlines-cargo")
+        val MarianaExpressLines: CarrierId get() = CarrierId("mariana-express-lines")
+        val MinshengShipping: CarrierId get() = CarrierId("minsheng-shipping")
+        val MngAirlinesCargo: CarrierId get() = CarrierId("mng-airlines-cargo")
+        val NipponCargoAirlines: CarrierId get() = CarrierId("nippon-cargo-airlines")
+        val NordwindAirlinesCargo: CarrierId get() = CarrierId("nordwind-airlines-cargo")
+        val NouvelairCargo: CarrierId get() = CarrierId("nouvelair-cargo")
+        val PanContinentalShipping: CarrierId get() = CarrierId("pan-continental-shipping")
+        val PanOcean: CarrierId get() = CarrierId("pan-ocean")
+        val PegasFlyCargo: CarrierId get() = CarrierId("pegas-fly-cargo")
+        val PhilippineAirlinesCargo: CarrierId get() = CarrierId("philippine-airlines-cargo")
+        val PhilippineSpanAsiaCarrier: CarrierId get() = CarrierId("philippine-span-asia-carrier")
+        val PosteAirCargo: CarrierId get() = CarrierId("poste-air-cargo")
+        val PrivilegeStyleCargo: CarrierId get() = CarrierId("privilege-style-cargo")
+        val QantasCargo: CarrierId get() = CarrierId("qantas-cargo")
+        val RegionalContainerLines: CarrierId get() = CarrierId("regional-container-lines")
+        val SamuderaShippingLine: CarrierId get() = CarrierId("samudera-shipping-line")
+        val ScatAirlinesCargo: CarrierId get() = CarrierId("scat-airlines-cargo")
+        val ShandongAirlinesCargo: CarrierId get() = CarrierId("shandong-airlines-cargo")
+        val SingaporeAirlinesCargo: CarrierId get() = CarrierId("singapore-airlines-cargo")
+        val SinotransContainerLines: CarrierId get() = CarrierId("sinotrans-container-lines")
+        val TaagCargo: CarrierId get() = CarrierId("taag-cargo")
+        val TaicangContainerLines: CarrierId get() = CarrierId("taicang-container-lines")
+        val TassiliAirlinesCargo: CarrierId get() = CarrierId("tassili-airlines-cargo")
+        val ToteMaritime: CarrierId get() = CarrierId("tote-maritime")
+        val TuiAirwaysCargo: CarrierId get() = CarrierId("tui-airways-cargo")
+        val TuiflyCargo: CarrierId get() = CarrierId("tuifly-cargo")
+        val UnitedAirlinesCargo: CarrierId get() = CarrierId("united-airlines-cargo")
+        val UtairCargo: CarrierId get() = CarrierId("utair-cargo")
+        val VolgaDnepr: CarrierId get() = CarrierId("volga-dnepr")
+        val WideroeCargo: CarrierId get() = CarrierId("wideroe-cargo")
+        val YtoCargoAirlines: CarrierId get() = CarrierId("yto-cargo-airlines")
+        val ZhongguShipping: CarrierId get() = CarrierId("zhonggu-shipping")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids, CarrierIdEntries4.ids, CarrierIdEntries5.ids)
@@ -10990,6 +11081,97 @@ private object CarrierIdEntries5 {
         "zyex",
         "zyqq",
         "qtrack",
+        "aeroflot-cargo",
+        "aeromexico-cargo",
+        "air-cambodia-cargo",
+        "air-canada-cargo",
+        "air-china-cargo",
+        "air-dolomiti-cargo",
+        "air-france-klm-cargo",
+        "air-hong-kong",
+        "air-india-cargo",
+        "air-koryo-cargo",
+        "air-new-zealand-cargo",
+        "air-nostrum-cargo",
+        "air-seychelles-cargo",
+        "air-tahiti-cargo",
+        "air-tindi-cargo",
+        "akkon-lines",
+        "allied-air",
+        "apg-airlines",
+        "asl-airlines-ireland",
+        "austrian-airlines-cargo",
+        "azerbaijan-airlines-cargo",
+        "badr-airlines-cargo",
+        "bahri",
+        "batik-air-cargo",
+        "batik-air-malaysia-cargo",
+        "boliviana-de-aviacion-cargo",
+        "braathens-regional-airlines-cargo",
+        "camair-co-cargo",
+        "carpatair-cargo",
+        "cebu-pacific-cargo",
+        "china-eastern-cargo",
+        "cnc-line",
+        "cosco-shipping-air",
+        "coyne-airways",
+        "croatia-airlines-cargo",
+        "cubana-cargo",
+        "dongyoung-shipping",
+        "eastern-airlines-cargo",
+        "etihad-cargo",
+        "fesco",
+        "flyone-cargo",
+        "grimaldi-lines",
+        "gulf-air-cargo",
+        "hi-fly-cargo",
+        "interasia-lines",
+        "iran-air-cargo",
+        "iran-airtour-cargo",
+        "iran-aseman-cargo",
+        "jeju-air-cargo",
+        "jinjiang-shipping",
+        "kambara-kisen",
+        "kanway-line",
+        "km-malta-airlines-cargo",
+        "lao-airlines-cargo",
+        "lion-air-cargo",
+        "lucky-air-cargo",
+        "luxair-cargo",
+        "macs-shipping",
+        "malaysia-airlines-cargo",
+        "mariana-express-lines",
+        "minsheng-shipping",
+        "mng-airlines-cargo",
+        "nippon-cargo-airlines",
+        "nordwind-airlines-cargo",
+        "nouvelair-cargo",
+        "pan-continental-shipping",
+        "pan-ocean",
+        "pegas-fly-cargo",
+        "philippine-airlines-cargo",
+        "philippine-span-asia-carrier",
+        "poste-air-cargo",
+        "privilege-style-cargo",
+        "qantas-cargo",
+        "regional-container-lines",
+        "samudera-shipping-line",
+        "scat-airlines-cargo",
+        "shandong-airlines-cargo",
+        "singapore-airlines-cargo",
+        "sinotrans-container-lines",
+        "taag-cargo",
+        "taicang-container-lines",
+        "tassili-airlines-cargo",
+        "tote-maritime",
+        "tui-airways-cargo",
+        "tuifly-cargo",
+        "united-airlines-cargo",
+        "utair-cargo",
+        "volga-dnepr",
+        "wideroe-cargo",
+        "yto-cargo-airlines",
+        "zhonggu-shipping",
     )
 }
 

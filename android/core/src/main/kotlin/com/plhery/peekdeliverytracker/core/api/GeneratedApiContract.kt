@@ -13097,6 +13097,7 @@ data class ShopImportRulesPaths(
     val orders: String,
     val track: String,
     val share: String,
+    val language: String? = null,
 )
 
 @Serializable

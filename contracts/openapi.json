@@ -170276,6 +170276,10 @@
               "share": {
                 "type": "string",
                 "description": "A delivery's share link."
+              },
+              "language": {
+                "type": "string",
+                "description": "A regular expression for the language segment a site puts first in a path when the reader picked a language other than the site's own (Amazon's /-/en/). The apps and the reader match the other paths with it taken off. Absent where the shop has none."
               }
             }
           },

@@ -161257,6 +161257,7 @@ export interface ApiShopImportRules {
   "orders": string;
   "track": string;
   "share": string;
+  "language"?: string;
 };
   "codes": Record<string, ApiStage>;
   "sites": Array<ApiShopImportSite>;

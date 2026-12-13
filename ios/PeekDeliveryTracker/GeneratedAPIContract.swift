@@ -13120,6 +13120,7 @@ struct ShopImportRulesPaths: Codable, Equatable, Hashable, Sendable {
     var orders: String
     var track: String
     var share: String
+    var language: String? = nil
 }
 
 struct ShopReadingRequestStatus: Codable, Equatable, Hashable, Sendable {

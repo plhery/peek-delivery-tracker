@@ -87,6 +87,8 @@ const DATED_SENDER_LINES = 3;
  * mailing tools that name none of these.
  */
 const MAIL_APP = /^(?:i(?:Phone|Pad) Mail|Apple Mail|Microsoft Outlook|Microsoft Windows (?:Live )?Mail|Outlook for (?:iOS|Android)|K-9 Mail|Roundcube Webmail|eM Client|Mailspring|Postbox|Airmail|Canary Mail|Spark|BlueMail|Mailbird|Evolution|Claws Mail|Mutt)\b|(?:Thunderbird|Betterbird)\//i;
+/** The Message-ID's host Gmail's web page and apps give an email a person writes there: they send no X-Mailer. */
+const GMAIL_WRITTEN = /@mail\.gmail\.com>?$/i;
 /** Parts of a sender's domain that name the mail system rather than the shop. */
 const MAIL_SUBDOMAINS = /^(?:mail|email|e|em|info|news|newsletter|notify|notifications?|noreply|no-reply|delivery|shipping|track|tracking|orders?|mailer|bounce|post)$/i;
 
@@ -350,9 +352,10 @@ function recipients(email: Email): string[] {
     .filter(Boolean);
 }
 
-/** Whether a mail app wrote it by hand (`MAIL_APP`). */
+/** Whether a mail app wrote it by hand (`MAIL_APP`), or Gmail's web or app did (`GMAIL_WRITTEN`). */
 function writtenInMailApp(email: Email): boolean {
-  return email.headers.some(({ key, value }) => (key === 'x-mailer' || key === 'user-agent') && MAIL_APP.test(value.trim().slice(0, MOST_LINE_LENGTH)));
+  return GMAIL_WRITTEN.test(email.messageId?.trim().slice(0, MOST_LINE_LENGTH) ?? '')
+    || email.headers.some(({ key, value }) => (key === 'x-mailer' || key === 'user-agent') && MAIL_APP.test(value.trim().slice(0, MOST_LINE_LENGTH)));
 }
 
 /**

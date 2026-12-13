@@ -138,6 +138,7 @@ describe('reading a forwarded shipping email', () => {
       ['iPhone Mail', { 'X-Mailer': 'iPhone Mail (22A100)' }],
       ['Outlook', { 'X-Mailer': 'Microsoft Outlook 16.0' }],
       ['Thunderbird', { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Thunderbird/128.5.0' }],
+      ['Gmail, whose web page and apps name no mail app', { 'Message-ID': '<CAexample7Qk2Wm9Lr4Tz8Vb3Nc6Hd1Jf5Gs0Xp2Ye9Ua4@mail.gmail.com>' }],
       ['a forward\'s subject, with no other sender found', { Subject: 'Fwd: Your shipment' }],
     ])('is the reader\'s when written in %s', async (_, headers) => {
       const mail = await own(headers);
@@ -147,6 +148,8 @@ describe('reading a forwarded shipping email', () => {
 
     it('is a shop\'s when its mailing tool wrote it, when it went to another address, or when it names its sender', async () => {
       expect((await own({ 'X-Mailer': 'PHPMailer 6.9.1' })).byReader).toBe(false);
+      expect((await own({ 'Message-ID': '<0100019b2c4e7a51-example@email.amazonses.com>' })).byReader).toBe(false);
+      expect((await own({ 'Message-ID': '<CAexample7Qk2Wm9Lr4@mail.gmail.com>', To: 'alex@example.com' })).byReader).toBe(false);
       expect((await own({ 'X-Mailer': 'iPhone Mail (22A100)', To: 'alex@example.com' })).byReader).toBe(false);
       expect((await own({ 'X-Mailer': 'iPhone Mail (22A100)', To: 'alex@example.com', Cc: 'add+abcdefghijklmnop@in.example.com' })).byReader).toBe(true);
       const forwarded = await own(

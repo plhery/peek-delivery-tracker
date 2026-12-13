@@ -35,6 +35,23 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(page(fr, "https://www.amazon.fr/ap/signinx"), .other)
     }
 
+    /// A site read in a language other than its own puts it first in the path (amazon.de in English, /-/en/): each page
+    /// is known without it, as the reader knows it.
+    func testAPageInAnotherLanguageIsKnownWithoutIt() {
+        XCTAssertEqual(page(de, "https://www.amazon.de/-/en/your-orders/orders?ref_=nav"), .orders)
+        XCTAssertEqual(page(de, "https://www.amazon.de/-/en_GB/your-orders/orders"), .orders)
+        XCTAssertEqual(page(de, "https://www.amazon.de/-/en/ap/signin?openid.mode=checkid_setup"), .signIn)
+        XCTAssertEqual(page(de, "https://www.amazon.de/-/en/ap/cvf/request"), .check)
+        XCTAssertEqual(page(de, "https://www.amazon.de/-/en/"), .other)
+        XCTAssertEqual(page(de, "https://www.amazon.de/-/english/your-orders/orders"), .other)
+        // Only at the start of the path.
+        XCTAssertEqual(page(de, "https://www.amazon.de/x/-/en/your-orders/orders"), .other)
+        // Without a pattern, or with one this device can't read, the path stays as it is.
+        XCTAssertEqual(ShopImportRules.withoutLanguage("/-/en/your-orders/orders", nil), "/-/en/your-orders/orders")
+        XCTAssertEqual(ShopImportRules.withoutLanguage("/-/en/your-orders/orders", "("), "/-/en/your-orders/orders")
+        XCTAssertEqual(ShopImportRules.withoutLanguage("/-/en", "^/-/[a-z]{2}"), "/")
+    }
+
     func testAPageOffTheSiteIsElsewhere() {
         XCTAssertEqual(page(fr, "http://www.amazon.fr/your-orders/orders"), .elsewhere)
         XCTAssertEqual(page(fr, "https://www.amazon.de/your-orders/orders"), .elsewhere)
@@ -112,6 +129,85 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connections.connections(one), [])
     }
 
+    /// A read reaching the orders is the site's last read; one stopped at a sign-in or a check says so until the reader
+    /// signs in again, which keeps the last read. A disconnection forgets the sites.
+    func testAReadAndADisconnectionAreKept() throws {
+        let suite = "ShopSignInTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var now = Date(timeIntervalSince1970: 1_797_152_400)
+        let connections = ShopConnections(defaults: defaults) { now }
+        connections.connected(one, shop: "amazon", site: "amazon.fr")
+        connections.connected(one, shop: "amazon", site: "amazon.de")
+        now += 60
+        connections.read(one, site: "amazon.fr", state: .connected)
+        connections.read(one, site: "amazon.de", state: .signedOut)
+        // A site not connected here stays so.
+        connections.read(one, site: "amazon.it", state: .connected)
+        XCTAssertEqual(connections.connections(one), [
+            ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1_797_152_400_000, read: 1_797_152_460_000),
+            ShopConnection(shop: "amazon", site: "amazon.de", state: .signedOut, since: 1_797_152_400_000),
+        ])
+        now += 60
+        connections.read(one, site: "amazon.fr", state: .check)
+        XCTAssertEqual(connections.connections(one).first { $0.site == "amazon.fr" }?.read, 1_797_152_460_000)
+        connections.connected(one, shop: "amazon", site: "amazon.fr")
+        XCTAssertEqual(connections.connections(one).first { $0.site == "amazon.fr" },
+                       ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1_797_152_520_000,
+                                      read: 1_797_152_460_000))
+        connections.disconnect(one, sites: ["amazon.fr"])
+        XCTAssertEqual(connections.connections(one).map(\.site), ["amazon.de"])
+        connections.disconnect(one, sites: ["amazon.de", "amazon.it"])
+        XCTAssertEqual(connections.connections(one), [])
+        // A connection kept before reads were is read without one.
+        defaults.set(Data(#"[{"shop":"amazon","site":"amazon.fr","state":"Connected","since":1}]"#.utf8),
+                     forKey: ShopConnections.key(one))
+        XCTAssertEqual(connections.connections(one), [ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1)])
+    }
+
+    /// The shop's screen lists its sites connected here that the server offers, in the rules' order; "Add an Amazon
+    /// site" the open ones left; the shops page and Settings say how they stand: the first site in trouble, else when
+    /// one was last read.
+    func testAShopsSitesStandAsConnectedHere() {
+        var paused = amazon
+        paused.sites = amazon.sites.map { site in
+            var site = site
+            if site.site == "amazon.it" {
+                site.enabled = false
+                site.reason = "paused"
+            }
+            return site
+        }
+        let de = ShopConnection(shop: "amazon", site: "amazon.de", state: .signedOut, since: 1, read: 2_000)
+        let es = ShopConnection(shop: "amazon", site: "amazon.es", state: .connected, since: 1)
+        let fr = ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1, read: 5_000)
+        let other = ShopConnection(shop: "other", site: "other.fr", state: .connected, since: 1)
+        let connections = [de, es, fr, other]
+        // amazon.es isn't offered.
+        XCTAssertEqual(amazon.connected(connections).map(\.site), ["amazon.fr", "amazon.de"])
+        XCTAssertEqual(amazon.toConnect(connections).map(\.site), ["amazon.it"])
+        XCTAssertEqual(paused.toConnect(connections).map(\.site), [])
+        XCTAssertEqual(amazon.standing(connections), ShopStanding(sites: 2, read: Date(timeIntervalSince1970: 5), trouble: de))
+        XCTAssertNil(amazon.standing([es, other]))
+
+        let localizer = Localizer()
+        let original = localizer.language
+        defer { localizer.language = original }
+        localizer.language = .en
+        let now = Date(timeIntervalSince1970: 5 + 12 * 60)
+        func line(_ connections: [ShopConnection]) -> String? {
+            shopImportLine([amazon], connections, localizer: localizer, now: now).map { "\($0.warning ? "!" : "")\($0.text)" }
+        }
+        XCTAssertEqual(line(connections), "!amazon.de signed you out")
+        let check = ShopConnection(shop: "amazon", site: "amazon.de", state: .check, since: 1)
+        XCTAssertEqual(line([fr, check]), "!amazon.de: confirm it’s you")
+        XCTAssertEqual(line([fr]), "Amazon · read 12 min ago")
+        XCTAssertNil(line([ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1)]))
+        XCTAssertNil(line([]))
+        XCTAssertEqual(localizer.text("shopImport.sitesRead.many", ["count": 1, "age": "just now"]), "1 site · read just now")
+        XCTAssertEqual(localizer.text("shopImport.inPeek.many", ["count": 5]), "5 parcels in Peek")
+    }
+
     // MARK: - The frame
 
     private final class FakePage: ShopWebPage {
@@ -157,6 +253,16 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connected, 1)
         XCTAssertTrue(frame.signedIn)
         XCTAssertEqual(counted, ["shop-import-check-shown"])
+    }
+
+    /// A sign-in that lands on the orders in a language other than the site's own connects it.
+    func testASignInLandingOnTheOrdersInAnotherLanguageConnects() {
+        let frame = frame()
+        frame.at(URL(string: "https://www.amazon.fr/-/en/ap/signin?openid.mode=checkid_setup")!, error: false)
+        XCTAssertEqual(connected, 0)
+        frame.at(URL(string: "https://www.amazon.fr/-/en/your-orders/orders")!, error: false)
+        XCTAssertEqual(connected, 1)
+        XCTAssertTrue(frame.signedIn)
     }
 
     /// A link off the site opens in the browser; reload reloads the page; a page that didn't load says so until Try again

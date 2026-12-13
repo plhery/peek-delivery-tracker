@@ -932,6 +932,11 @@ final class Localizer: ObservableObject {
 
     func relativeTime(from value: String, now: Date = Date()) -> String {
         guard let date = DateParser.date(value) else { return "" }
+        return relativeTime(date, now: now)
+    }
+
+    /// How long before `now` `date` is: just now, then in minutes, hours and days, then its day.
+    func relativeTime(_ date: Date, now: Date = Date()) -> String {
         let seconds = now.timeIntervalSince(date)
         if seconds < 60 { return text("time.justNow") }
         if seconds < 3_600 {

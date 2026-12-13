@@ -539,9 +539,11 @@ struct AccountView: View {
                             // Only for an account the server lets import from a shop, which it may still call Beta.
                             if shopsOffered {
                                 if hasNotifications || addsByEmail || connectsAssistants { settingsDivider }
+                                let line = shopsLine
                                 Button { showingShops = true } label: {
                                     SettingsRow(title: localizer.text("shopImport.title"), symbol: "storefront",
-                                                badge: localizer.text("inbox.experimental"), chevron: true)
+                                                badge: localizer.text("inbox.experimental"), detail: line?.text,
+                                                detailWarns: line?.warning ?? false, chevron: true)
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.shopImport")
@@ -655,6 +657,14 @@ struct AccountView: View {
     private var shopsOffered: Bool {
         let account = ShopImportStore.account(session.user?.id)
         return (!store.isDemo || account != session.user?.id) && shopImport.offersShops(to: account)
+    }
+
+    /// Import from shops' second line: a site in trouble, or when a shop was last read (`shopImportLine`), read as
+    /// Settings shows again, as when its page goes back.
+    private var shopsLine: (text: String, warning: Bool)? {
+        guard let account = ShopImportStore.account(session.user?.id) else { return nil }
+        return shopImportLine(shopImport.offer(for: account)?.offeredShops ?? [], ShopConnections().connections(account),
+                              localizer: localizer)
     }
 
     /// Which shops the server lets the account import from, kept for the launch (`ShopImportStore`).
@@ -1006,6 +1016,8 @@ struct SettingsRow: View {
     /// A word beside the title, such as "Experimental".
     var badge: String? = nil
     var detail: String? = nil
+    /// The detail is a warning, in its orange.
+    var detailWarns = false
     var value: String? = nil
     var chevron = false
     var padded = true
@@ -1038,7 +1050,10 @@ struct SettingsRow: View {
                         .lineLimit(oneWord ? 1 : nil).minimumScaleFactor(oneWord ? 0.5 : 1)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                if let detail { Text(detail).font(.caption).foregroundStyle(Brand.secondaryText).fixedSize(horizontal: false, vertical: true) }
+                if let detail {
+                    Text(detail).font(.caption).foregroundStyle(detailWarns ? ExperimentalPalette.pickup : Brand.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Spacer(minLength: 4)
             if !stacked, let value, !value.isEmpty { Text(value).font(.caption).foregroundStyle(Brand.secondaryText).multilineTextAlignment(.trailing) }

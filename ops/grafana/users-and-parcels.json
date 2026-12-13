@@ -7283,13 +7283,71 @@
       }
     },
     {
+      "type": "table",
+      "id": 109,
+      "title": "Import from shops: the shop's screen, per week",
+      "description": "What readers do on a shop's own screen once a site of it is connected on their device, each week (from Monday, UTC) and platform. Screen shown: the shop's screen opened, by shop. Read now: its Read now (every site, by shop) or a site's menu (that site). Sites to add shown: the page of the shop's other sites. Sign in again: Sign in or Open on a site that signed the reader out or asks a check, from the shops page or the shop's screen, by site. Disconnected: a site disconnected, or every site (by shop). Orders numbered: an order kept without a number that a later read gave one, by site. From Umami's shop-import-shop-shown, shop-import-read-now, shop-import-sites-shown, shop-import-sign-in-again, shop-import-disconnect and shop-import-numbered events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 355,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), seen as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.event_name\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at)\n    and e.event_name in ('shop-import-shop-shown', 'shop-import-read-now', 'shop-import-sites-shown', 'shop-import-sign-in-again', 'shop-import-disconnect', 'shop-import-numbered')\n)\nselect c.week as \"Week\", substr(c.platform, 3) as \"Platform\",\n  count(*) filter (where c.event_name = 'shop-import-shop-shown') as \"Screen shown\",\n  count(*) filter (where c.event_name = 'shop-import-read-now') as \"Read now\",\n  count(*) filter (where c.event_name = 'shop-import-sites-shown') as \"Sites to add shown\",\n  count(*) filter (where c.event_name = 'shop-import-sign-in-again') as \"Sign in again\",\n  count(*) filter (where c.event_name = 'shop-import-disconnect') as \"Disconnected\",\n  count(*) filter (where c.event_name = 'shop-import-numbered') as \"Orders numbered\"\nfrom seen c\ngroup by c.week, c.platform\norder by c.week desc, c.platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 103,
       "title": "Carrier contact after an answer",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 355,
+        "y": 363,
         "w": 24,
         "h": 1
       },
@@ -7306,7 +7364,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 356,
+        "y": 364,
         "w": 24,
         "h": 9
       },

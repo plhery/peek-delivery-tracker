@@ -766,6 +766,12 @@ Key server modules:
     greyed. Nothing leaves the phone during a read. Add sends the numbers ticked as parcels of
     the site, an order not shipped yet as an order, and what a Track page said only for a
     parcel the server can't follow; the server hears how each read ended.
+  - Several sites of a shop can be connected at once. The phone keeps, for each account and
+    site, how its last read ended and when. Once a site connects, the shop's other open
+    sites are offered next, so they are signed in to one after another. The shop's screen
+    reads its sites one after another (a read that finds nothing, or whose lines are all
+    added, hands over to the next) and disconnects one or all of them: a site disconnected
+    loses its web data at once, and the server hears it.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own

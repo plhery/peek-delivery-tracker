@@ -1,20 +1,26 @@
 import SwiftUI
+import WebKit
 
 // Settings › Import from shops, which the server opens to some accounts only: the shops Peek reads orders from on this
-// device, and a shop's page before the reader signs in to it. Android's is ui/settings/ShopImportSettings.kt.
+// device; a shop's page before the reader signs in to it; once a site of it is connected, the shop's screen of its
+// sites; and over that screen, the sites to add. Android's is ui/settings/ShopImportSettings.kt.
 
 /// The shops page: when Peek reads the orders, on the ochre surface; the shops the server offers, each with Connect, or
 /// paused while Peek fixes how it reads them; then the shops Peek can't read yet, dimmed, each with "I'd use this", which
 /// this device keeps and counts once (`shop-import-wish`), then says "Noted"; and that they have no date. Connect is
-/// counted (`shop-import-connect`) and pushes the shop's page, which goes back where the server no longer offers a site
-/// of it to connect, and once the reader has signed in to it; a shop signed in to on this device says "Connected"
-/// instead. VoiceOver reads each shop as one row: its name and what it does.
+/// counted (`shop-import-connect`) and pushes the shop's page. A shop with a site connected on this device says how many
+/// and when they were last read ("2 sites · read 12 min ago", "Connected" before a first read), or the first site in
+/// trouble in the warning's orange with Sign in or Open, and pushes its screen of sites instead. A page goes back where
+/// the server no longer offers it. VoiceOver reads each shop as one row: its name and what it does.
 ///
-/// A site just signed in to is read at once, and a shop connected on this device is read again when tapped, in a sheet
-/// over the page (ShopReadView.swift), with the rules the server serves; its outcome goes to the server once it ends. The
-/// pick list shows once a read (`shop-import-pick-shown`, by site); Add adds what is ticked (`shop-import-add`, by site)
-/// and the sheet closes once all of it is in, or says why a line couldn't be. A sign-in or check page in a read hands
-/// over to the site's sign-in in Peek's frame, which reads again once the reader is back in.
+/// Every sign-in shows in Peek's frame (ShopSignInView.swift) and every read in a sheet (ShopReadView.swift), over the
+/// page on top, with the rules the server serves; a read's outcome goes to the server once it ends, and to the site's
+/// connection on this device. A site signed in to is read at once. One just connected from the shop's page or the sites
+/// to add offers the shop's sites left to connect once its read ends, so that they are signed in to one after another;
+/// with none left, the sites to add go back. Read now reads the shop's sites one after another: a read that finds
+/// nothing, or whose lines are all added, hands over to the next; one that stops at a sign-in or a check hands over to
+/// the sign-in, and closing the sheet ends them. The pick list shows once a read (`shop-import-pick-shown`, by site); Add
+/// adds what is ticked (`shop-import-add`, by site) and goes on once all of it is in, or says why a line couldn't be.
 struct ShopImportPage: View {
     @ObservedObject var store: ShopImportStore
     let account: UUID
@@ -25,12 +31,18 @@ struct ShopImportPage: View {
     @EnvironmentObject private var parcels: ParcelStore
     @Environment(\.openURL) private var openURL
     @State private var wished: Set<String> = []
-    /// The shops signed in to on this device, for the account.
-    @State private var connected: Set<String> = []
-    /// The shop whose page stands over this one.
-    @State private var connecting: String?
-    /// The read, or the sign-in again, in a sheet over the page.
+    /// The sites connected on this device for the account, read again as they change.
+    @State private var connected: [ShopConnection] = []
+    /// The shop whose page or screen of sites stands over this page.
+    @State private var opened: String?
+    /// The shop's sites to add, over its screen.
+    @State private var addingSite = false
+    /// The read, or a sign-in, in a sheet over the page on top.
     @State private var cover: ShopCover?
+    /// The sites Read now reads after the one under way, of its shop.
+    @State private var queue: [ShopImportSite] = []
+    /// The shop a site was just connected of: its sites left to connect are offered once the read ends.
+    @State private var offering: String?
 
     var body: some View {
         let shops = store.offer(for: account)?.offeredShops ?? []
@@ -65,47 +77,89 @@ struct ShopImportPage: View {
         .sheetGround()
         .navigationTitle(localizer.text("shopImport.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(item: $connecting) { shop in
-            if let rules = connectable(shop) {
-                ShopConnectPage(rules: rules, account: account, connections: connections) { site in
-                    readConnections()
-                    connecting = nil
-                    startRead(rules, site)
-                }
-            }
-        }
-        .sheet(item: $cover) { cover in
-            switch cover {
-            case .read(let read):
-                ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { startRead(read.rules, read.site) },
-                              close: { self.cover = nil })
-                    .task { await run(read) }
-            case .signIn(let frame):
-                ShopSignInSheet(frame: frame) { self.cover = nil }
-            }
+        .sheet(item: opened == nil ? $cover : .constant(nil), onDismiss: coverClosed, content: coverView)
+        .navigationDestination(item: $opened) { shop in
+            shopPage(shop)
         }
         .onAppear {
             wished = wishes.wished()
-            readConnections()
+            reload()
         }
-        // The server no longer offers a site of it to connect: its page goes.
-        .onChange(of: connecting.flatMap { connectable($0) }) { _, rules in
-            if rules == nil { connecting = nil }
+        // The server no longer offers the shop, or a site of it to connect: its page goes.
+        .onChange(of: opened.flatMap { page($0) }) { _, page in
+            if page == nil { opened = nil }
         }
-        // Nor the site read or signed in to again: its sheet closes.
+        // Nor the site read or signed in to: its sheet closes.
         .onChange(of: shops.flatMap { $0.openSites.map(\.site) }) { _, sites in
             if let site = cover?.site, !sites.contains(site) { cover = nil }
         }
     }
 
-    private func readConnections() {
-        connected = Set(connections.connections(account).filter { $0.state == .connected }.map(\.shop))
+    /// The page pushed for `shop`: its screen of sites, with the sites to add over it, or its page to connect one.
+    @ViewBuilder private func shopPage(_ shop: String) -> some View {
+        Group {
+            switch page(shop) {
+            case .sites(let rules):
+                ShopSitesPage(
+                    rules: rules, connections: rules.connected(connected), inPeek: inPeek(rules),
+                    onRead: { sites, all in readNow(rules, sites: sites, all: all) },
+                    onSignIn: { trouble in signInAgain(rules, trouble) },
+                    onAddSite: { addingSite = true },
+                    onDisconnect: { sites, all in disconnect(rules, sites: sites, all: all) }
+                )
+            case .connect(let rules):
+                ShopConnectPage(rules: rules) { site in
+                    DeliveryAnalytics.shared.action("shop-import-sign-in", reason: site.site)
+                    signIn(rules, site, adding: true)
+                }
+            case nil:
+                EmptyView()
+            }
+        }
+        .sheet(item: addingSite ? .constant(nil) : $cover, onDismiss: coverClosed, content: coverView)
+        .navigationDestination(isPresented: $addingSite) {
+            if case .sites(let rules) = page(shop) {
+                ShopAddSitePage(rules: rules, connections: connected.filter { $0.shop == rules.shop }) { site, connection in
+                    DeliveryAnalytics.shared.action("shop-import-sign-in", reason: site.site)
+                    signIn(rules, site, checking: connection?.state == .check, adding: true)
+                }
+                .sheet(item: $cover, onDismiss: coverClosed, content: coverView)
+            }
+        }
     }
 
-    /// The open site of `shop` connected on this device, if any.
-    private func connectedSite(_ shop: ShopImportRules) -> ShopImportSite? {
-        let sites = connections.connections(account).filter { $0.shop == shop.shop && $0.state == .connected }.map(\.site)
-        return shop.openSites.first { sites.contains($0.site) }
+    @ViewBuilder private func coverView(_ cover: ShopCover) -> some View {
+        switch cover {
+        case .read(let read):
+            ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { startRead(read.rules, read.site) },
+                          close: { self.cover = nil })
+                .task { await run(read) }
+        case .signIn(let frame):
+            ShopSignInSheet(frame: frame) { self.cover = nil }
+        }
+    }
+
+    private func reload() {
+        connected = connections.connections(account)
+    }
+
+    /// The rules the server serves for `shop` while it offers a site of it.
+    private func rules(_ shop: String) -> ShopImportRules? {
+        store.offer(for: account)?.offeredShops.first { $0.shop == shop }
+    }
+
+    /// What `shop`'s page is: its screen of sites while one is connected here, else its page to connect one while one is
+    /// open; none once the server no longer offers it.
+    private func page(_ shop: String) -> ShopPushed? {
+        guard let rules = rules(shop) else { return nil }
+        if !rules.connected(connected).isEmpty { return .sites(rules) }
+        return rules.openSites.isEmpty ? nil : .connect(rules)
+    }
+
+    /// How many parcels in Peek came from `rules`' sites.
+    private func inPeek(_ rules: ShopImportRules) -> Int {
+        let sites = Set(rules.sites.map(\.site))
+        return parcels.parcels.filter { $0.shop.map { sites.contains($0.site) } ?? false }.count
     }
 
     /// Reads `site` of `rules`' shop in the sheet, with the rules as the server serves them; answers false where it
@@ -117,8 +171,28 @@ struct ShopImportPage: View {
         return true
     }
 
-    /// Runs `read` with the numbers in Peek already, then tells the server how it went; a sign-in or check page hands
-    /// over to the sign-in frame.
+    /// Read now: `sites` one after another, counted by shop where it is `all` of them, else by site.
+    private func readNow(_ rules: ShopImportRules, sites: [ShopImportSite], all: Bool) {
+        DeliveryAnalytics.shared.action("shop-import-read-now", reason: all ? rules.shop : sites.first?.site)
+        queue = Array(sites.dropFirst())
+        guard let site = sites.first, startRead(rules, site) else {
+            queue = []
+            return
+        }
+    }
+
+    /// The next site Read now reads, after `read`, while the server still opens it; the sheet closes after the last.
+    private func readNext(after read: ShopRead) {
+        while !queue.isEmpty {
+            let next = queue.removeFirst()
+            if let rules = rules(read.rules.shop), let site = rules.openSites.first(where: { $0.site == next.site }),
+               startRead(rules, site) { return }
+        }
+        cover = nil
+    }
+
+    /// Runs `read` with the numbers in Peek already, then tells the server how it went, and the site's connection; a
+    /// sign-in or check page hands over to the sign-in frame.
     private func run(_ read: ShopRead) async {
         let inPeek = Set(parcels.parcels.map { ShopReading.number($0.trackingNumber) })
         guard let outcome = await read.run(inPeek: inPeek) else { return }
@@ -127,14 +201,32 @@ struct ShopImportPage: View {
             Task { try? await client.result(site, outcome) }
         }
         switch read.state {
-        case .picking: DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: site)
-        case .signedOut: signInAgain(read, checking: false)
-        case .check: signInAgain(read, checking: true)
-        default: break
+        case .picking:
+            connections.read(account, site: site, state: .connected)
+            DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: site)
+        case .nothing:
+            connections.read(account, site: site, state: .connected)
+            if shown(read), !queue.isEmpty { readNext(after: read) }
+        case .signedOut:
+            connections.read(account, site: site, state: .signedOut)
+            if shown(read) { signIn(read.rules, read.site, adding: false) }
+        case .check:
+            connections.read(account, site: site, state: .check)
+            if shown(read) { signIn(read.rules, read.site, checking: true, adding: false) }
+        default:
+            break
         }
+        reload()
     }
 
-    /// Add: what is ticked in `list` goes in; the sheet closes once all of it is in, or says why a line couldn't be.
+    /// Whether `read` is the one the sheet shows.
+    private func shown(_ read: ShopRead) -> Bool {
+        if case .read(let current) = cover { return current === read }
+        return false
+    }
+
+    /// Add: what is ticked in `list` goes in; once all of it is, the next site Read now reads, or the sheet closes; else
+    /// the sheet says why a line couldn't be.
     private func add(_ list: ShopPickList, _ read: ShopRead) {
         DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
         let client = parcels.shopImportClient()
@@ -152,17 +244,24 @@ struct ShopImportPage: View {
                 read.failure = localizer.errorMessage(failure)
             } else {
                 Haptics.success()
-                if case .read(let shown) = cover, shown === read { cover = nil }
+                if shown(read) { readNext(after: read) }
             }
         }
     }
 
-    /// The site's sign-in in Peek's frame after the shop signed the reader out, or asked a check (`checking`); signed in
-    /// again, it is read again.
-    private func signInAgain(_ read: ShopRead, checking: Bool) {
-        let rules = read.rules
-        let site = read.site
+    /// Sign in or Open on a site in trouble: its sign-in again, counted (`shop-import-sign-in-again`, by site).
+    private func signInAgain(_ rules: ShopImportRules, _ trouble: ShopConnection) {
+        guard let site = rules.openSites.first(where: { $0.site == trouble.site }) else { return }
+        DeliveryAnalytics.shared.action("shop-import-sign-in-again", reason: trouble.site)
+        signIn(rules, site, checking: trouble.state == .check, adding: false)
+    }
+
+    /// `site`'s sign-in in Peek's frame, where the shop asks a check only the reader can answer where `checking`. The
+    /// orders reached connect it on this device and count once (`shop-import-connected`, by site); VoiceOver hears
+    /// "Connected", and it is read. One `adding` offers the shop's sites left to connect once its read ends.
+    private func signIn(_ rules: ShopImportRules, _ site: ShopImportSite, checking: Bool = false, adding: Bool) {
         let name = site.site
+        queue = []
         cover = .signIn(ShopFrame(
             rules: rules, site: site, account: account, checking: checking,
             count: { DeliveryAnalytics.shared.action($0, reason: name) },
@@ -171,20 +270,72 @@ struct ShopImportPage: View {
                 connections.connected(account, shop: rules.shop, site: name)
                 DeliveryAnalytics.shared.action("shop-import-connected", reason: name)
                 Haptics.success()
-                readConnections()
+                reload()
+                if adding { offering = rules.shop }
                 AccessibilityNotification.Announcement(localizer.text("shopImport.connected")).post()
                 if !startRead(rules, site) { cover = nil }
             }
         ))
     }
 
-    /// The rules of `shop` while it has a site the reader may connect.
-    private func connectable(_ shop: String) -> ShopImportRules? {
-        store.offer(for: account)?.shops.first { $0.shop == shop && !$0.openSites.isEmpty }
+    /// A sheet went. Where none stands over the page now, Read now's sites left go; a site just connected offers its
+    /// shop's sites left to connect, or takes the sites to add back once none is left.
+    private func coverClosed() {
+        guard cover == nil else { return }
+        queue = []
+        guard let shop = offering else { return }
+        offering = nil
+        guard opened == shop, let rules = rules(shop), !rules.connected(connected).isEmpty else { return }
+        addingSite = !rules.toConnect(connected).isEmpty
+    }
+
+    /// Disconnects `sites` of `rules`' shop on this device, counted by shop where it is `all` of them, else by site:
+    /// their web data goes, the server hears it, and VoiceOver "Disconnected"; with none of the shop left, its screen
+    /// goes back.
+    private func disconnect(_ rules: ShopImportRules, sites: [String], all: Bool) {
+        let sites = all ? connected.filter { $0.shop == rules.shop }.map(\.site) : sites
+        connections.disconnect(account, sites: Set(sites))
+        reload()
+        let client = parcels.shopImportClient()
+        for site in sites {
+            Task { [account] in
+                await forgetShopData(account: account, site: site)
+                try? await client?.result(site, .disconnected)
+            }
+        }
+        DeliveryAnalytics.shared.action("shop-import-disconnect", reason: all ? rules.shop : sites.first)
+        AccessibilityNotification.Announcement(localizer.text("shopImport.disconnected")).post()
+        if rules.connected(connected).isEmpty {
+            addingSite = false
+            opened = nil
+        }
     }
 
     @ViewBuilder private func shopRow(_ shop: ShopImportRules) -> some View {
-        if shop.paused {
+        if let standing = shop.standing(connected) {
+            let trouble = shop.paused ? nil : standing.trouble
+            HStack(spacing: 0) {
+                Button {
+                    opened = shop.shop
+                } label: {
+                    ShopImportRow(name: shop.name,
+                                  detail: shop.paused ? localizer.text("shopImport.pausedLine") : sitesLine(standing),
+                                  warning: trouble.map { troubleLine($0) }) {
+                        if trouble == nil {
+                            Image(systemName: "chevron.right").font(.system(size: 10, weight: .light))
+                                .foregroundStyle(Brand.secondaryText)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("shopImport.shop.\(shop.shop)")
+                if let trouble {
+                    ShopTroublePill(trouble: trouble) { signInAgain(shop, trouble) }
+                        .padding(.trailing, 15)
+                        .accessibilityIdentifier("shopImport.shop.\(shop.shop).signIn")
+                }
+            }
+        } else if shop.paused {
             ShopImportRow(name: shop.name, detail: localizer.text("shopImport.pausedLine")) {
                 Text(localizer.text("shopImport.paused")).font(.caption).foregroundStyle(Brand.secondaryText)
             }
@@ -192,23 +343,27 @@ struct ShopImportPage: View {
             .accessibilityIdentifier("shopImport.shop.\(shop.shop)")
         } else {
             Button {
-                // A shop connected on this device reads its site again; another pushes its page, to connect it.
-                if let site = connectedSite(shop), startRead(shop, site) { return }
                 DeliveryAnalytics.shared.action("shop-import-connect", reason: shop.shop)
-                connecting = shop.shop
+                opened = shop.shop
             } label: {
                 ShopImportRow(name: shop.name) {
-                    if connected.contains(shop.shop) {
-                        ShopImportPill(text: localizer.text("shopImport.connected"), fill: ExperimentalPalette.deliveredSurface,
-                                       ink: ExperimentalPalette.delivered, symbol: "checkmark")
-                    } else {
-                        ShopImportPill(text: localizer.text("shopImport.connect"), fill: Brand.accent, ink: Brand.onAccent)
-                    }
+                    ShopImportPill(text: localizer.text("shopImport.connect"), fill: Brand.accent, ink: Brand.onAccent)
                 }
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("shopImport.shop.\(shop.shop)")
         }
+    }
+
+    /// "2 sites · read 12 min ago", or "Connected" before a first read.
+    private func sitesLine(_ standing: ShopStanding) -> String {
+        guard let read = standing.read else { return localizer.text("shopImport.connected") }
+        return localizer.text("shopImport.sitesRead.many", ["count": standing.sites, "age": localizer.relativeTime(read)])
+    }
+
+    /// "amazon.de signed you out", or "amazon.de: confirm it’s you".
+    private func troubleLine(_ trouble: ShopConnection) -> String {
+        localizer.text(trouble.state == .check ? "shopImport.confirmSite" : "shopImport.rowSignedOut", ["site": trouble.site])
     }
 
     /// A shop to come: "I'd use this" until the reader taps it, then "Noted", which this device keeps.
@@ -237,7 +392,13 @@ struct ShopImportPage: View {
     }
 }
 
-/// What stands over the shops page: a read of a connected site, or its sign-in again.
+/// What a shop's pushed page is: its screen of sites, or its page to connect one.
+private enum ShopPushed: Equatable {
+    case sites(ShopImportRules)
+    case connect(ShopImportRules)
+}
+
+/// What stands over the page on top: a read of a connected site, or a sign-in.
 private enum ShopCover: Identifiable {
     case read(ShopRead)
     case signIn(ShopFrame)
@@ -258,30 +419,30 @@ private enum ShopCover: Identifiable {
     }
 }
 
-/// A shop's page before the reader signs in, its name in the bar: Pip and "Import your Amazon orders" in title bold; the
-/// two promises, each after its symbol (the password stays with the shop, the sign-in on this device); to open Peek from
-/// time to time, as it reads the orders only while it is open here (Android asks to read them in the background too);
-/// the site to sign in to, the open one of the reader's country first, as a menu where there are several; then
-/// "Continue to Amazon", counted (`shop-import-sign-in`, by site), which opens the site's sign-in in Peek's frame
-/// (ShopSignInView.swift).
-///
-/// The orders reached connect the site on this device, for the account; it counts once (`shop-import-connected`, by
-/// site), the frame closes, and `onConnected` takes the page back to the shops with the site, where VoiceOver hears
-/// "Connected" and the site is read. The frame closes too where the server no longer offers its site.
+/// Deletes the web data of `account`'s sign-in to `site` (`shopDataStore`): its store goes, or what is in it where a
+/// page still holds it.
+@MainActor
+func forgetShopData(account: UUID, site: String) async {
+    let store = shopDataStore(account: account, site: site)
+    do {
+        try await WKWebsiteDataStore.remove(forIdentifier: store)
+    } catch {
+        await WKWebsiteDataStore(forIdentifier: store)
+            .removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+    }
+}
+
+/// A shop's page before the reader signs in, its name in the bar: Pip and "Peek finds your Amazon parcels" in title
+/// bold; what it does and that the password stays with the shop, each after its symbol; the site to sign in to, the
+/// open one of the reader's country first, as a menu where there are several; then "Continue to Amazon", which hands the
+/// site to `onContinue` for its sign-in in Peek's frame.
 struct ShopConnectPage: View {
     let rules: ShopImportRules
-    let account: UUID
-    let connections: ShopConnections
-    let onConnected: (ShopImportSite) -> Void
+    let onContinue: (ShopImportSite) -> Void
 
     @EnvironmentObject private var localizer: Localizer
-    @Environment(\.openURL) private var openURL
     /// The site the reader picked from the menu, if any.
     @State private var chosen: String?
-    /// The sign-in under way, while its frame shows.
-    @State private var signIn: ShopFrame?
-    /// The site whose sign-in reached the orders: the page goes back as its frame has closed.
-    @State private var signedIn: ShopImportSite?
 
     var body: some View {
         let open = rules.openSites
@@ -297,11 +458,10 @@ struct ShopConnectPage: View {
                         .accessibilityAddTraits(.isHeader)
                 }
                 VStack(spacing: 0) {
-                    promise("lock", localizer.text("shopImport.promisePassword"))
+                    promise("shippingbox", localizer.text("shopImport.promiseFind"))
                     settingsDivider
-                    promise(deviceSymbol, localizer.text("shopImport.promisePhone"))
+                    promise("lock", localizer.text("shopImport.promisePassword"))
                 }
-                ShopImportNote(text: localizer.text("shopImport.openOften"))
                 if let site {
                     SettingsGroup {
                         if open.count > 1 {
@@ -318,7 +478,7 @@ struct ShopConnectPage: View {
                     }
                 }
                 Button {
-                    if let site { startSignIn(site) }
+                    if let site { onContinue(site) }
                 } label: {
                     FirstParcelPrimaryLabel(title: localizer.text("shopImport.continue"), symbol: nil)
                 }
@@ -333,48 +493,6 @@ struct ShopConnectPage: View {
         .sheetGround()
         .navigationTitle(rules.name)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $signIn, onDismiss: {
-            if let signedIn { onConnected(signedIn) }
-        }) { frame in
-            ShopSignInSheet(frame: frame) { signIn = nil }
-        }
-        .onChange(of: open.map(\.site)) { _, sites in
-            if let frame = signIn, !sites.contains(frame.site.site) { signIn = nil }
-        }
-    }
-
-    /// Continue: the site's sign-in in Peek's frame.
-    private func startSignIn(_ site: ShopImportSite) {
-        let name = site.site
-        DeliveryAnalytics.shared.action("shop-import-sign-in", reason: name)
-        signedIn = nil
-        signIn = ShopFrame(
-            rules: rules, site: site, account: account,
-            count: { DeliveryAnalytics.shared.action($0, reason: name) },
-            open: { openURL($0) },
-            connected: { [connections, account, localizer] in
-                connections.connected(account, shop: rules.shop, site: name)
-                DeliveryAnalytics.shared.action("shop-import-connected", reason: name)
-                Haptics.success()
-                signedIn = site
-                signIn = nil
-                let said = localizer.text("shopImport.connected")
-                Task {
-                    // After the page has gone back, which VoiceOver would talk over.
-                    try? await Task.sleep(for: .milliseconds(700))
-                    AccessibilityNotification.Announcement(said).post()
-                }
-            }
-        )
-    }
-
-    /// The device the sign-in stays on, as the promise names it.
-    private var deviceSymbol: String {
-        switch DeliveryAnalytics.Platform.current {
-        case .iphone: "iphone"
-        case .ipad: "ipad"
-        case .mac: "laptopcomputer"
-        }
     }
 
     /// A promise: its symbol in 17 light in the secondary grey, 20 wide, 14 from its words in subheadline; 12 above and
@@ -390,6 +508,265 @@ struct ShopConnectPage: View {
         }
         .padding(.vertical, 12)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A shop's screen once a site of it is connected on this device, its name in the bar, counted as it first shows
+/// (`shop-import-shop-shown`, by shop): its tile, its name, how many parcels from its sites are in Peek, and Read now,
+/// which reads the sites open to reading, those in trouble last (`onRead`, all of them); then its sites, each with when
+/// it was last read, that it is paused, or its trouble in the warning's orange with Sign in or Open (`onSignIn`), and a
+/// ··· menu of Read now and Disconnect; "Add an Amazon site" while an open one isn't connected (`onAddSite`); and
+/// Disconnect Amazon. A disconnection asks first ("Disconnect amazon.fr? Parcels you added stay."), then goes to
+/// `onDisconnect`, with whether it was every site.
+private struct ShopSitesPage: View {
+    let rules: ShopImportRules
+    let connections: [ShopConnection]
+    let inPeek: Int
+    let onRead: (_ sites: [ShopImportSite], _ all: Bool) -> Void
+    let onSignIn: (ShopConnection) -> Void
+    let onAddSite: () -> Void
+    let onDisconnect: (_ sites: [String], _ all: Bool) -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+    /// What the reader asked to disconnect, until they answer.
+    @State private var asking: Asking?
+    @State private var counted = false
+
+    private enum Asking: Identifiable {
+        case site(String)
+        case all
+
+        var id: String {
+            switch self {
+            case .site(let site): site
+            case .all: "*"
+            }
+        }
+    }
+
+    var body: some View {
+        let open = rules.openSites
+        let readable = (connections.filter { $0.state == .connected } + connections.filter { $0.state != .connected })
+            .compactMap { connection in open.first { $0.site == connection.site } }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                header(readable)
+                TimelineView(.everyMinute) { context in
+                    SettingsGroup(title: localizer.text("shopImport.sites")) {
+                        ForEach(Array(connections.enumerated()), id: \.element.site) { index, connection in
+                            if index > 0 { settingsDivider }
+                            siteRow(connection, site: open.first { $0.site == connection.site }, now: context.date)
+                        }
+                        if !rules.toConnect(connections).isEmpty {
+                            if !connections.isEmpty { settingsDivider }
+                            Button(action: onAddSite) {
+                                SettingsRow(title: localizer.text("shopImport.addSite"), symbol: "plus", chevron: true)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("shopImport.addSite")
+                        }
+                    }
+                }
+                SettingsGroup {
+                    Button { asking = .all } label: {
+                        Text(localizer.text("shopImport.disconnectAll")).font(.subheadline).foregroundStyle(.red)
+                            .padding(15)
+                            .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("shopImport.disconnectAll")
+                }
+            }
+            .padding(24)
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+        }
+        .sheetGround()
+        .navigationTitle(rules.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .alert(title, isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }), presenting: asking) { asked in
+            Button(localizer.text("shopImport.disconnect"), role: .destructive) {
+                switch asked {
+                case .site(let site): onDisconnect([site], false)
+                case .all: onDisconnect(connections.map(\.site), true)
+                }
+            }
+            .accessibilityIdentifier("shopImport.disconnect")
+            Button(localizer.text("common.cancel"), role: .cancel) {}
+        } message: { _ in
+            Text(localizer.text("shopImport.disconnect.line"))
+        }
+        .onAppear {
+            guard !counted else { return }
+            counted = true
+            DeliveryAnalytics.shared.action("shop-import-shop-shown", reason: rules.shop)
+        }
+    }
+
+    /// "Disconnect amazon.fr?", or "Disconnect Amazon?" for every site.
+    private var title: String {
+        switch asking {
+        case .site(let site): localizer.text("shopImport.disconnect.ask", ["site": site])
+        case .all, nil: localizer.text("shopImport.disconnect.ask", ["site": rules.name])
+        }
+    }
+
+    /// The tile, the name over how many parcels are in Peek, and Read now, dimmed while no site is open to reading; 16 in,
+    /// on the raised surface.
+    private func header(_ readable: [ShopImportSite]) -> some View {
+        HStack(spacing: 14) {
+            ShopImportTile(name: rules.name, size: 48, corner: 12, font: .title2.weight(.semibold))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: rules.name).font(.title3.bold()).foregroundStyle(Brand.ink)
+                Text(localizer.text("shopImport.inPeek.many", ["count": inPeek]))
+                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            Button { onRead(readable, true) } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.clockwise").font(.system(size: 14, weight: .semibold)).accessibilityHidden(true)
+                    Text(localizer.text("shopImport.readNow")).font(.subheadline.weight(.semibold)).lineLimit(1)
+                }
+                .foregroundStyle(Brand.ink)
+                .padding(.horizontal, 14).padding(.vertical, 9)
+                .background(Brand.sheet, in: Capsule())
+                .fixedSize()
+            }
+            .buttonStyle(TactileButtonStyle())
+            .disabled(readable.isEmpty)
+            .opacity(readable.isEmpty ? 0.5 : 1)
+            .accessibilityIdentifier("shopImport.readNow")
+        }
+        .padding(16)
+        .background(Brand.raised, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Brand.sheetLine(0.25), lineWidth: 0.5))
+    }
+
+    /// A site: its domain in subheadline, and under it in caption when it was last read ("Read 12 min ago"), that it is
+    /// paused while Peek fixes it (`site` nil), or its trouble in the warning's orange ("Signed out", "Confirm it’s you")
+    /// with Sign in or Open beside it; then its ···, a menu of Read now (none while paused) and Disconnect amazon.fr.
+    /// VoiceOver reads the row as one, then the buttons.
+    private func siteRow(_ connection: ShopConnection, site: ShopImportSite?, now: Date) -> some View {
+        let trouble = site != nil && connection.state != .connected
+        let line: String = if site == nil {
+            localizer.text("shopImport.pausedLine")
+        } else if connection.state == .signedOut {
+            localizer.text("shopImport.signedOut")
+        } else if connection.state == .check {
+            localizer.text("shopImport.confirm")
+        } else if let read = connection.read {
+            localizer.text("shopImport.read", ["age": localizer.relativeTime(Date(timeIntervalSince1970: Double(read) / 1000),
+                                                                             now: now)])
+        } else {
+            localizer.text("shopImport.connected")
+        }
+        return HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: connection.site).font(.subheadline).foregroundStyle(Brand.ink)
+                Text(line).font(.caption).foregroundStyle(trouble ? ExperimentalPalette.pickup : Brand.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("shopImport.sites.\(connection.site)")
+            if trouble {
+                ShopTroublePill(trouble: connection) { onSignIn(connection) }
+                    .accessibilityIdentifier("shopImport.sites.\(connection.site).signIn")
+            }
+            Menu {
+                if let site {
+                    Button(localizer.text("shopImport.readNow"), systemImage: "arrow.clockwise") { onRead([site], false) }
+                }
+                Button(localizer.text("shopImport.disconnectSite", ["site": connection.site]), systemImage: "xmark.circle",
+                       role: .destructive) { asking = .site(connection.site) }
+            } label: {
+                Image(systemName: "ellipsis").font(.system(size: 17, weight: .semibold)).foregroundStyle(Brand.secondaryText)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(localizer.text("shopImport.siteMenu", ["site": connection.site]))
+            .accessibilityIdentifier("shopImport.sites.\(connection.site).menu")
+            #if os(macOS)
+            .menuIndicator(.hidden)
+            #endif
+        }
+        .padding(.leading, 15).padding(.trailing, 4).padding(.vertical, 8)
+        .frame(minHeight: 54)
+    }
+}
+
+/// A shop's sites to add, counted as it shows (`shop-import-sites-shown`, by shop): "Each site has its own sign-in." over
+/// the sites open to connecting; one connected greyed with Connected, one in trouble with its trouble in orange and a
+/// chevron, as one not connected yet has: a tap hands it to `onPick` for its sign-in.
+private struct ShopAddSitePage: View {
+    let rules: ShopImportRules
+    let connections: [ShopConnection]
+    let onPick: (ShopImportSite, ShopConnection?) -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+    @State private var counted = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(localizer.text("shopImport.addSite.line")).font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 2)
+                SettingsGroup {
+                    ForEach(Array(rules.openSites.enumerated()), id: \.element.site) { index, site in
+                        if index > 0 { settingsDivider }
+                        row(site, connection: connections.first { $0.site == site.site })
+                    }
+                }
+            }
+            .padding(24)
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+        }
+        .sheetGround()
+        .navigationTitle(localizer.text("shopImport.addSite"))
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            guard !counted else { return }
+            counted = true
+            DeliveryAnalytics.shared.action("shop-import-sites-shown", reason: rules.shop)
+        }
+    }
+
+    @ViewBuilder private func row(_ site: ShopImportSite, connection: ShopConnection?) -> some View {
+        if let connection, connection.state == .connected {
+            HStack(spacing: 10) {
+                Text(verbatim: site.site).font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                ShopImportPill(text: localizer.text("shopImport.connected"), fill: ExperimentalPalette.deliveredSurface,
+                               ink: ExperimentalPalette.delivered, symbol: "checkmark")
+            }
+            .padding(15)
+            .frame(minHeight: 54)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("shopImport.addSite.\(site.site)")
+        } else {
+            Button { onPick(site, connection) } label: {
+                HStack(spacing: 10) {
+                    Text(verbatim: site.site).font(.subheadline).foregroundStyle(Brand.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if let connection {
+                        Text(localizer.text(connection.state == .check ? "shopImport.confirm" : "shopImport.signedOut"))
+                            .font(.caption).foregroundStyle(ExperimentalPalette.pickup)
+                    }
+                    Image(systemName: "chevron.right").font(.system(size: 10, weight: .light))
+                        .foregroundStyle(Brand.secondaryText)
+                }
+                .padding(15)
+                .frame(minHeight: 54)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("shopImport.addSite.\(site.site)")
+        }
     }
 }
 
@@ -410,27 +787,44 @@ private struct ShopImportNote: View {
     }
 }
 
+/// A shop's initial in `font`, on a tile `size` square with `corner`s and a hairline; VoiceOver skips it.
+private struct ShopImportTile: View {
+    let name: String
+    var size: CGFloat = 36
+    var corner: CGFloat = 9
+    var font: Font = .headline.weight(.semibold)
+
+    var body: some View {
+        Text(verbatim: name.prefix(1).lowercased())
+            .font(font).foregroundStyle(Brand.ink)
+            .frame(width: size, height: size)
+            .background(Brand.sheet, in: RoundedRectangle(cornerRadius: corner, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: corner, style: .continuous).stroke(Brand.sheetLine(0.5), lineWidth: 0.5))
+            .accessibilityHidden(true)
+    }
+}
+
 /// A shop's row: its initial on a tile, its name in subheadline (both at half where `dimmed`), the detail under it in
-/// caption secondary, and what ends it; 15 in and 54 tall at least.
+/// caption secondary and the warning under that in the warning's orange, and what ends it; 15 in and 54 tall at least.
 private struct ShopImportRow<Trailing: View>: View {
     let name: String
     var detail: String? = nil
+    var warning: String? = nil
     var dimmed = false
     @ViewBuilder let trailing: Trailing
 
     var body: some View {
         HStack(spacing: 12) {
             HStack(spacing: 12) {
-                Text(verbatim: name.prefix(1).lowercased())
-                    .font(.headline.weight(.semibold)).foregroundStyle(Brand.ink)
-                    .frame(width: 36, height: 36)
-                    .background(Brand.sheet, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).stroke(Brand.sheetLine(0.5), lineWidth: 0.5))
-                    .accessibilityHidden(true)
+                ShopImportTile(name: name)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: name).font(.subheadline).foregroundStyle(Brand.ink)
                     if let detail {
                         Text(detail).font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let warning {
+                        Text(warning).font(.caption).foregroundStyle(ExperimentalPalette.pickup)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -442,6 +836,23 @@ private struct ShopImportRow<Trailing: View>: View {
         .padding(15)
         .frame(minHeight: 54)
         .contentShape(Rectangle())
+    }
+}
+
+/// Sign in for a site that signed the reader out, Open for one that asks a check: its words in the warning's orange on
+/// peach.
+private struct ShopTroublePill: View {
+    let trouble: ShopConnection
+    let action: () -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        Button(action: action) {
+            ShopImportPill(text: localizer.text(trouble.state == .check ? "shopImport.open" : "shopImport.signIn"),
+                           fill: ExperimentalPalette.pickupSurface, ink: ExperimentalPalette.pickup)
+        }
+        .buttonStyle(TactileButtonStyle())
     }
 }
 

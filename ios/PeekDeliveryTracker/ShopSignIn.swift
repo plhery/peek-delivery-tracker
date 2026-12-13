@@ -22,11 +22,13 @@ enum ShopPage: Equatable {
 extension ShopImportRules {
     /// What the page at `url` is on `site`: off the site where it isn't https on one of the site's hosts, else by the
     /// first of the rules' paths its own starts with, segment by segment (`/ap/signin` takes `/ap/signin/x`, not
-    /// `/ap/signins`).
+    /// `/ap/signins`), once the language segment the site may put first is off (`/-/en/your-orders/orders` is the
+    /// orders), as the reader does.
     func page(_ site: ShopImportSite, url: URL?) -> ShopPage {
         guard let address = Self.siteAddress(site, url) else { return .elsewhere }
         guard let paths else { return .other }
-        let path = address.percentEncodedPath.isEmpty ? "/" : address.percentEncodedPath
+        let path = Self.withoutLanguage(address.percentEncodedPath.isEmpty ? "/" : address.percentEncodedPath,
+                                        paths.language)
         if paths.signIn.contains(where: { Self.under(path, $0) }) { return .signIn }
         if paths.checks.contains(where: { Self.under(path, $0) }) { return .check }
         if Self.under(path, paths.orders) { return .orders }
@@ -53,6 +55,18 @@ extension ShopImportRules {
 
     private static func under(_ path: String, _ prefix: String) -> Bool {
         !prefix.isEmpty && (path == prefix || path.hasPrefix(prefix.hasSuffix("/") ? prefix : prefix + "/"))
+    }
+
+    /// `path` without the language segment the rules' `language` pattern finds at its start (Amazon's `/-/en/` where
+    /// the reader picked English on amazon.de): "/" where nothing else is left, and as it is without a pattern or with
+    /// one this device can't read.
+    static func withoutLanguage(_ path: String, _ pattern: String?) -> String {
+        guard let pattern, !pattern.isEmpty, let language = try? NSRegularExpression(pattern: pattern),
+              let match = language.firstMatch(in: path, range: NSRange(path.startIndex..., in: path)),
+              let range = Range(match.range, in: path) else { return path }
+        var rest = path
+        rest.removeSubrange(range)
+        return rest.isEmpty ? "/" : rest
     }
 }
 
@@ -84,6 +98,8 @@ struct ShopConnection: Codable, Equatable {
     let state: State
     /// When the reader signed in, in milliseconds since 1970.
     let since: Int64
+    /// When a read of it last reached the orders, in milliseconds since 1970: nil before the first.
+    var read: Int64? = nil
 }
 
 /// The sites this device is connected to, for each account signed in to Peek on it: kept on this device alone, never
@@ -103,15 +119,84 @@ struct ShopConnections {
         return (try? JSONDecoder().decode([ShopConnection].self, from: data)) ?? []
     }
 
-    /// The reader signed in to `site` of `shop` for `account`: it is connected from now, in place of what it was.
+    /// The reader signed in to `site` of `shop` for `account`: it is connected from now, in place of what it was, its
+    /// last read kept.
     func connected(_ account: UUID, shop: String, site: String) {
-        let kept = connections(account).filter { $0.site != site }
-        let since = Int64((now().timeIntervalSince1970 * 1000).rounded())
-        let connections = kept + [ShopConnection(shop: shop, site: site, state: .connected, since: since)]
+        let all = connections(account)
+        let read = all.first { $0.site == site }?.read
+        let kept = all.filter { $0.site != site }
+        save(kept + [ShopConnection(shop: shop, site: site, state: .connected, since: millis(now()), read: read)], account)
+    }
+
+    /// A read of `site` ended for `account`: it reached the orders (`.connected`, which is now its last read), or the
+    /// shop signed the reader out (`.signedOut`) or asked a check (`.check`). A site not connected here stays so.
+    func read(_ account: UUID, site: String, state: ShopConnection.State) {
+        var all = connections(account)
+        guard let index = all.firstIndex(where: { $0.site == site }) else { return }
+        let was = all[index]
+        all[index] = ShopConnection(shop: was.shop, site: site, state: state, since: was.since,
+                                    read: state == .connected ? millis(now()) : was.read)
+        save(all, account)
+    }
+
+    /// The reader disconnected `sites` for `account`: this device forgets them. Their web data goes apart
+    /// (`ShopImportPage`).
+    func disconnect(_ account: UUID, sites: Set<String>) {
+        save(connections(account).filter { !sites.contains($0.site) }, account)
+    }
+
+    private func save(_ connections: [ShopConnection], _ account: UUID) {
         defaults.set(try? JSONEncoder().encode(connections), forKey: Self.key(account))
     }
 
+    private func millis(_ date: Date) -> Int64 { Int64((date.timeIntervalSince1970 * 1000).rounded()) }
+
     static func key(_ account: UUID) -> String { "sdt.shopConnections.v1.\(account.uuidString.lowercased())" }
+}
+
+extension ShopImportRules {
+    /// The sites of this shop in `connections` that the server still offers, open or paused, in the order the rules
+    /// list them: the shop's screen shows one row for each.
+    func connected(_ connections: [ShopConnection]) -> [ShopConnection] {
+        offeredSites.compactMap { site in connections.first { $0.shop == shop && $0.site == site.site } }
+    }
+
+    /// The open sites not in `connections`, which "Add an Amazon site" offers to connect next.
+    func toConnect(_ connections: [ShopConnection]) -> [ShopImportSite] {
+        openSites.filter { site in !connections.contains { $0.site == site.site } }
+    }
+
+    /// How this shop's sites in `connections` stand, where one is.
+    func standing(_ connections: [ShopConnection]) -> ShopStanding? {
+        let sites = connected(connections)
+        guard !sites.isEmpty else { return nil }
+        let read = sites.compactMap(\.read).max().map { Date(timeIntervalSince1970: Double($0) / 1000) }
+        return ShopStanding(sites: sites.count, read: read, trouble: sites.first { $0.state != .connected })
+    }
+}
+
+/// How a shop's connected sites stand on this device: how many, when one was last read, and the first the shop signed
+/// the reader out of or asks a check on.
+struct ShopStanding: Equatable {
+    let sites: Int
+    let read: Date?
+    let trouble: ShopConnection?
+}
+
+/// The second line of Settings' Import from shops row for `shops`, as `connections` stand: the first site in trouble,
+/// in the warning's orange ("amazon.de signed you out"), else when a shop was last read ("Amazon · read 12 min ago");
+/// with whether it is the warning. None before a first read.
+@MainActor
+func shopImportLine(_ shops: [ShopImportRules], _ connections: [ShopConnection], localizer: Localizer,
+                    now: Date = Date()) -> (text: String, warning: Bool)? {
+    let standings = shops.compactMap { shop in shop.standing(connections).map { (shop, $0) } }
+    if let trouble = standings.lazy.compactMap({ $0.1.trouble }).first {
+        let key = trouble.state == .check ? "shopImport.confirmSite" : "shopImport.rowSignedOut"
+        return (localizer.text(key, ["site": trouble.site]), true)
+    }
+    guard let (shop, read) = standings.compactMap({ shop, standing in standing.read.map { (shop, $0) } })
+        .max(by: { $0.1 < $1.1 }) else { return nil }
+    return (localizer.text("shopImport.rowRead", ["shop": shop.name, "age": localizer.relativeTime(read, now: now)]), false)
 }
 
 /// What a shop's page tells its frame, or the read it runs in. Each comes on the main thread.

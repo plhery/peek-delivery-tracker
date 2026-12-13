@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-13.2",
+  "version": "2026-12-13.3",
   "enabled": true,
   "paths": {
     "signIn": ["/ap/signin"],
@@ -36,8 +36,7 @@
       "hosts": ["www.amazon.de", "amazon.de"],
       "locales": ["de-DE"],
       "timeZone": "Europe/Berlin",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "amazon.es",
@@ -52,8 +51,7 @@
       "hosts": ["www.amazon.it", "amazon.it"],
       "locales": ["it-IT"],
       "timeZone": "Europe/Rome",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "amazon.com.be",

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { idlePollDelay, secondsUntilNextSync, syncWindowStart, workerPollDelay } from './background';
 import { deployedVersion } from './reviewQueues';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
-import { STORED_EVENT_IDENTITIES, SupabaseServiceClient } from './supabase';
+import { STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient } from './supabase';
 import { postgrestTables } from '../test/postgrest';
 import { AdapterRegistry, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import type { StepRecorder } from 'universal-parcel-scraper/node';
@@ -5253,6 +5253,25 @@ describe('TrackingSyncService', () => {
     expect(client.claimHandoffRecheck.mock.calls).toEqual([['quiet', 'algerie-poste'], ['noted', 'algerie-poste']]);
     expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'quiet', userId: null, background: true }]]);
     expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 1, handoffs: 1, waiting: 0 });
+  });
+
+  it('skips a parcel deleted after the release listed it and queues the rest', async () => {
+    const parcel = (id: string) => ({ id, user_id: null, carrier: 'emirates-post', tracking_number: 'CP123456785AE',
+      current_stage: 'in_transit', last_synced_at: '2026-09-01T10:00:00Z', sync_status: 'success',
+      carrier_data: { destination_country: 'DZ', routing: { version: 1, configured_carrier: 'emirates-post', failures: {},
+        probe_cursor: 0, discovery_cursor: 0, rules: 'older' } } });
+    // What the database answers when the parcel's row is gone.
+    const gone = new SupabaseError('Supabase POST request failed (409)', 409, '23503');
+    const client = { ...fakeClient(),
+      listRedetectionCandidates: vi.fn().mockResolvedValue([parcel('deleted'), parcel('kept')]),
+      claimHandoffRecheck: vi.fn(async (id: string) => { if (id === 'deleted') throw gone; return true; }),
+      enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
+    const report = vi.spyOn(observability, 'captureOperationalError');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null,
+      () => new Date('2026-09-09T10:00:00Z'));
+    await expect(service.queueRedetections()).resolves.toBe(1);
+    expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'kept', userId: null, background: true }]]);
+    expect(report).not.toHaveBeenCalled();
   });
 
   it('queues the checks 50 at a time, the most likely to change first, and one in its cooldown once it ends', async () => {

@@ -49,7 +49,7 @@ import {
 } from './observability';
 import type { DeliveryEmailService } from './email/deliveryEmails';
 import { PushDispatchError, type CompositePushNotificationService, type PushChannel, type PushSummary } from './push';
-import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
+import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
 import { providerAllowed } from './providerPolicy';
 import { CheckHolds, type CheckHold } from './checkHolds';
 import { clockDay, datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
@@ -2510,9 +2510,15 @@ export class TrackingSyncService {
         if (queued >= MAX_REDETECTIONS) break;
         if (parcel.dueAt > now) continue;
         redetections.waiting.splice(redetections.waiting.indexOf(parcel), 1);
-        // One check per parcel and delivery partner: a later release finds the same partner while the check could not ask it.
-        if (parcel.partner && !await this.client.claimHandoffRecheck(parcel.packageId, parcel.partner)) continue;
-        await this.client.enqueueSyncJob({ packageId: parcel.packageId, userId: parcel.userId, background: true });
+        try {
+          // One check per parcel and delivery partner: a later release finds the same partner while the check could not ask it.
+          if (parcel.partner && !await this.client.claimHandoffRecheck(parcel.packageId, parcel.partner)) continue;
+          await this.client.enqueueSyncJob({ packageId: parcel.packageId, userId: parcel.userId, background: true });
+        } catch (error) {
+          // Deleted, or merged into its twin, since the list was made: nothing is left to check.
+          if (error instanceof SupabaseError && error.code === '23503') continue;
+          throw error;
+        }
         redetections.batch.push(parcel.packageId);
         queued += 1;
         if (parcel.partner) handoffs += 1;

@@ -1,12 +1,12 @@
 ---
-title: Cainiao tracking: numbers, statuses and who to contact
-description: Track a Cainiao parcel from AliExpress: which numbers are Cainiao's, what each status means, where a missed parcel waits and who to ask when it stalls.
+title: Cainiao tracking: LP, CNG & DOFR numbers, statuses, help
+description: Track a Cainiao or AliExpress parcel: LP, CNG and DOFR tracking numbers, status meanings, local delivery handover, holding times, and who to contact.
 slug: cainiao-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-13
 ---
 
-Cainiao is Alibaba's logistics group: it ships parcels abroad for sellers on platforms such as AliExpress, and its tracking site, [global.cainiao.com](https://global.cainiao.com/), follows Cainiao and AliExpress parcels only. Type the number there or in the box above. On AliExpress, the number is under My Orders: find the order and click Tracking.
+Cainiao is Alibaba's logistics group: it ships parcels abroad for sellers on platforms such as AliExpress, and its tracking site, [global.cainiao.com](https://global.cainiao.com/), follows Cainiao and AliExpress parcels only. Type the number there (up to 100 at a time) or in the box above. On AliExpress, find your number under My Orders: open the order and click Tracking.
 
 ## Cainiao tracking number: what it looks like
 
@@ -14,13 +14,14 @@ No Cainiao page gives the LP, CNG, DOFR or CNFR shapes. Its site takes letters a
 
 | Number | Whose it is |
 | --- | --- |
-| `LP12345678901234` | LP and 14 digits: likely Cainiao, though not certain. |
+| `LP12345678901234` | LP and 14 (or 17) digits: likely Cainiao, though not certain. |
 | `CNG12345678900000` | CNG and 14 digits: Cainiao. |
 | `DOFR1234567890123HD` | DOFR or CNFR, 13 digits, then HD: Cainiao. |
+| `AP12345678901234` | AP or AECA and 14 digits (or `1MCAINIXX` and 10 digits): Cainiao. |
 | `RR000000005CN` | A [postal number](guide:tracking-number-formats): Cainiao's site tracks this shape, but so does the post, here [China Post](carrier:china-post). |
 | `YT1234567890123456` | Not Cainiao but [YunExpress](carrier:yunexpress). |
 
-Cainiao's tracking also answers other shapes, such as AP and 14 digits. No Cainiao page says where the number appears outside AliExpress, and none mentions texts to recipients: see [how to find your tracking number](guide:find-tracking-number). If the site shows no tracking, Cainiao asks you to check that it really is a Cainiao or AliExpress number.
+No Cainiao page says where the number appears outside AliExpress, and none mentions texts to recipients: see [how to find your tracking number](guide:find-tracking-number). If the site shows no tracking, Cainiao asks you to check that it really is a Cainiao or AliExpress number.
 
 ## Cainiao tracking statuses: what they mean
 
@@ -50,7 +51,7 @@ Cainiao's `Tracking notice` says economy shipping "doesn't include tracking afte
 
 Cainiao's `Undelivered` covers nobody home, an address the driver couldn't find or a delivery rescheduled or put off at your request; it advises asking the carrier for a re-delivery or picking the parcel up. `Awaiting Collection` and `First Notification to recipient` also mean it's waiting for you. Pick it up at once, Cainiao advises, "or it might be returned to the sender."
 
-In Spain, where Cainiao has its own network and gives [Ecoscooting](carrier:ecoscooting)'s contacts as its own, Ecoscooting's FAQ says it tries again within 3 working days of a failed attempt and holds parcels at its pickup points or lockers for 14 days, sending the PIN by email or SMS.
+In Spain, where Cainiao has its own network and gives [Ecoscooting](carrier:ecoscooting)'s contacts as its own, Ecoscooting's site says it redirects a parcel to a nearby pickup point after two failed attempts in Spain, and its [customer service FAQ](https://ecoscooting.com/atencionCliente) says it retries delivery within 3 business days after a single failed attempt and holds parcels at its pickup points or lockers for 14 days, sending the pickup code by email or SMS (if you can't sign in person, you can authorise someone else to sign).
 
 ## Cainiao tracking not updating or parcel missing
 
@@ -66,24 +67,33 @@ In Spain, where Cainiao has its own network and gives [Ecoscooting](carrier:ecos
 
 ## Cainiao customer service and contact number
 
-As read on 9 October 2026, Cainiao's English contact page lists no phone number. It gives:
+As read on 13 December 2026, Cainiao's English [contact page](https://www.cainiao.com/en/about-us-contact-us.html) lists no phone number. It gives:
 
 - **Email**: cainiaoglobalcs@service.cainiao.com, as "Customer Service", without saying whom it serves.
-- **AliExpress orders**: a link to AliExpress customer service, whose Help Center offers an "Online Service" marked 24/7.
+- **AliExpress orders**: a link to AliExpress customer service, whose Help Center includes an "Online Service" option.
+- **Headquarters address**: No. 501 Fengxin Road, Yuhang District, Hangzhou, Zhejiang Province, China (postal code 311121).
 
 Its Chinese site's numbers serve China and merchants. Start with the seller or AliExpress, then the carrier in the tracking.
 
-In Spain, Ecoscooting's FAQ lists +34 912 15 93 69, the free line +34 800 00 03 69 and customersupport@ecoscooting.com (weekdays 9:00–18:00, weekends 9:00–13:00); Cainiao España's merchant site gives the first number, the email and the same hours. In Portugal, Ecoscooting lists +351 300 609 006.
+In Spain, Cainiao España's site and Ecoscooting's customer service page both list +34 912 15 93 69 and customersupport@ecoscooting.com (weekdays 9:00–18:00, weekends 9:00–13:00; Cainiao España notes UTC+2). In Portugal, Ecoscooting lists +351 300 609 006.
 
 ## Track a Cainiao parcel with Peek
 
-[Peek](/) shows these parcels as "AliExpress / Cainiao". It recognises DOFR, CNFR, CNG and AP numbers straight away; for LP numbers, and other Cainiao references such as CNUSUP, CNBR or CNMEX, it asks Cainiao among the likely carriers. Postal numbers typed alone go to the post, except those ending in TY, MI, XX or GO, for which it also asks Cainiao. For other postal numbers, paste the global.cainiao.com link with `mailNoList=`, which reaches Cainiao whatever the number. It doesn't recognise links from track.cainiao.com or AliExpress orders.
+[Peek](/) shows these parcels as "AliExpress / Cainiao". It recognises `DOFR`, `CNFR`, `CNG`, `AP`, `AECA` and `1MCAINIXX` numbers straight away; for `LP` numbers (14 or 17 digits) and other Cainiao references such as `CNUSUP`, `CNBR`, `CNMEX` or `CACAINIAO`, it asks Cainiao among the likely carriers. Postal numbers typed alone go to the post, except those ending in `TY`, `MI`, `XX` or `GO`, for which it also asks Cainiao. For other postal numbers, paste the global.cainiao.com link with `mailNoList=`, which reaches Cainiao whatever the number. It doesn't recognise links from track.cainiao.com or AliExpress orders.
 
-AliExpress sometimes gives you the delivery carrier's own number, such as an SDA number for a parcel to Italy, while Cainiao still has the parcel. For some of these shapes Peek asks Cainiao beside that carrier. If both know it, the parcel stays under AliExpress / Cainiao, and the delivery carrier's scans join the history once it reports the parcel.
+AliExpress sometimes gives you the delivery carrier's own number while Cainiao still carries the first leg. For numbers such as `GFUS` ([GOFO Express](carrier:gofo)), `UUSC` (UniUni) and `JMX` (J&T Mexico), Peek checks Cainiao as the origin leg while the delivering carrier has no scans yet, and follows the delivering carrier once it reports the parcel. For shared shapes such as Poste Italiane `9C` numbers, Peek asks Cainiao alongside the local carrier, and adds the local carrier's scans once it answers.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks up to every 30 minutes, even once the parcel is out for delivery (an hour after a failed check); otherwise hourly. A refresh by hand waits the same. It puts each scan on a map and can notify you of every scan, important steps only or "Delivery only". When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It shows the status, the history, the place of a scan when Cainiao gives one, the expected delivery as a window of days when given, the delivery time and the local carrier's number when Cainiao publishes it. It can't contact Cainiao or file a claim for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 30 minutes, even once the parcel is out for delivery (an hour after a failed check); otherwise hourly. A refresh by hand waits the same. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After 12 hours while the parcel still shows "Label created" or "Received by carrier", or two days without news, Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+A parcel still at "Label created" from the next day onward shows "The sender hasn’t handed it to AliExpress / Cainiao yet." Once Cainiao has the parcel ("Received by carrier" or "In transit"), four days without a new scan triggers "No tracking update since Mon 12 Oct", "Parcels often go quiet on long flights, at customs or over a weekend.", and a "Get help from AliExpress / Cainiao" link to Cainiao's contact page; three weeks without news triggers "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+Peek puts each scan on a map, shows the status, the history, the place of a scan when Cainiao gives one, the expected delivery as a window of days when given, the delivery time and the local carrier's number when Cainiao publishes it. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Cainiao or file a claim for you.
 
 ## Questions about Cainiao tracking
+
+### What is a DOFR, CNFR, CNG or LP tracking number?
+
+`DOFR` or `CNFR` followed by 13 digits and `HD`, `CNG` followed by 14 digits, and `LP` followed by 14 or 17 digits are Cainiao cross-border tracking numbers. Cainiao's own site doesn't publish a format guide, but [global.cainiao.com](https://global.cainiao.com/) and Peek track all of them. Once the tracking reads `Received by local delivery company`, a carrier in your country has taken over the final delivery.
 
 ### Where is my Cainiao package?
 
@@ -99,21 +109,22 @@ It depends on the shipping option. Cainiao's promises to sellers, not a date for
 
 ### How long does Cainiao hold packages?
 
-Cainiao gives no number of days and advises picking the parcel up at once. In Spain, Ecoscooting's FAQ gives 14 days at its pickup points and lockers.
+Cainiao gives no number of days and advises picking the parcel up at once. In Spain, Ecoscooting's FAQ gives 14 days at its pickup points and lockers before returning the parcel to the sender.
 
 :::sources
-- [Cainiao: Global Express Tracking](https://global.cainiao.com/) – Cainiao and AliExpress only, example number
+- [Cainiao: Global Express Tracking](https://global.cainiao.com/) – Cainiao and AliExpress only, up to 100 numbers per search, example number
 - [Cainiao: Guidance](https://global.cainiao.com/helpDoc.htm?slug=ofzig4) – letters and digits
 - [Cainiao: Logistics Status Explanation](https://global.cainiao.com/helpDoc.htm?slug=phdx0i) – statuses, collection deadline
 - [Cainiao: FAQ](https://global.cainiao.com/helpDoc.htm?slug=bp5fbp) – delays, customs, returns, disputes
-- [Cainiao: tracking page language file](https://lang.alicdn.com/mcms/global-track/0.0.10/global-track.json) – economy notice, contact button
+- [Cainiao: tracking page language file](https://lang.alicdn.com/mcms/global-track/0.0.10/global-track.json) – economy notice, contact button, delivery verification prompt
 - [Cainiao: About Cainiao](https://www.cainiao.com/en/about-us-brief-introduction.html) – Alibaba, 2013, nine countries
 - [Cainiao: Overseas Local](https://www.cainiao.com/en/global-local-capabilities.html) – Spain, France, Poland, lockers
 - [Cainiao: Cross-border Express Delivery](https://www.cainiao.com/en/global-express.html) – delivery times
-- [Cainiao: Contact Cainiao](https://www.cainiao.com/en/about-us-contact-us.html) – email, AliExpress link
+- [Cainiao: Contact Cainiao](https://www.cainiao.com/en/about-us-contact-us.html) – email, AliExpress link, Hangzhou address
 - [Cainiao: 联系我们](https://www.cainiao.com/about-us-contact-us.html) – Chinese numbers
-- [Cainiao España: Sobre Cainiao](https://es.cainiao.com/about-us.html) – own network in Spain, contact
-- [Ecoscooting: Delivery](https://ecoscooting.com/) – Spanish and Portuguese lines, 3 days, 14 days
+- [Cainiao España: Sobre Cainiao](https://es.cainiao.com/about-us.html) – own network in Spain, contact and hours (UTC+2)
+- [Ecoscooting: Delivery](https://ecoscooting.com/) – Spanish and Portuguese lines, redirect after two failed attempts in Spain
+- [Ecoscooting: Customer Service & FAQ](https://ecoscooting.com/atencionCliente) – 3 business days retry, 14 days pickup point/locker hold, email/SMS pickup code, authorising another person to sign, contacts and hours
 - [AliExpress: How to track my package?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063468&language=en) – My Orders, Online Service
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek shows, `Shipment cancelled` for a closed pickup order
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes, origin-leg lookup, what Peek shows, `Shipment cancelled` for a closed pickup order
 :::

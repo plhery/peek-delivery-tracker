@@ -69,7 +69,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "cainiao",
       "catalog": "aliexpress",
       "slug": "cainiao-tracking",
-      "title": "Cainiao tracking: numbers, statuses and who to contact",
+      "title": "Cainiao tracking: LP, CNG & DOFR numbers, statuses, help",
       "name": "Cainiao",
       "color": "#e62e04"
     },

@@ -54,7 +54,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "etsy-orders",
       "slug": "etsy-order-tracking",
-      "title": "Etsy tracking: where your order is and who delivers it"
+      "title": "Etsy order and parcel tracking: how to track packages"
     },
     {
       "id": "second-hand-orders",
@@ -99,7 +99,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "fnac-orders",
       "slug": "fnac-order-tracking",
-      "title": "Fnac order tracking: carriers, delivery and problems"
+      "title": "Fnac order tracking: delivery, Click & Collect and help"
     },
     {
       "id": "el-corte-ingles-orders",
@@ -269,7 +269,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "parcel-lockers",
       "slug": "parcel-locker-collection-code",
-      "title": "Parcel lockers: collection codes, time limits and problems"
+      "title": "How to use a parcel locker: collection codes and time limits"
     },
     {
       "id": "damaged-parcel",

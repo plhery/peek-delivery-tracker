@@ -1,13 +1,13 @@
 ---
-title: Etsy tracking: where your order is and who delivers it
-description: How to track Etsy packages and orders: where to find your Etsy parcel tracking number, what Not Shipped and Pre-transit mean, carriers, and Etsy delivery help.
+title: Etsy order and parcel tracking: how to track packages
+description: How to track an Etsy order or parcel, with or without an account: finding your tracking number, Not Shipped and Pre-transit statuses, carriers, and cases.
 slug: etsy-order-tracking
 picture: A parcel tied with string and stamped, a post van, and Pip hurrying along.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
-To track an Etsy package, open **Purchases and reviews** (or **You** → **Purchases** in the Etsy app), or, if you checked out as a guest, use the **Track your package** link in your shipping email once the seller has added a tracking number. Etsy doesn't ship orders itself: each shop makes or packs its own parcel, chooses the carrier, and adds a tracking number when the shipping method includes one. Next to each order you'll see its status, its estimated delivery date and, if the seller added one, the tracking number (with a **Track Package** button for carriers Etsy supports). If an Etsy delivery is late or missing, message the seller via **Help with order** first, then open a case with Etsy.
+To track an Etsy order or package, sign in and open **Purchases and reviews** (or **You** → **Purchases** in the Etsy app), or, if you checked out as a guest, open the **Track your package** link at the top of your Etsy shipping notification email once the seller has added a tracking number. Etsy doesn't ship orders itself: each shop makes or packs its own parcel, chooses the carrier, and adds a tracking number when the shipping method includes one. Next to each order you'll see its status, its estimated delivery date and, if the seller added one, the tracking number (with a **Track Package** button for carriers Etsy supports directly). If an Etsy delivery is late or missing, message the seller via **Help with order** first, then open a case with Etsy.
 
 ## Why does my Etsy order still say Not Shipped?
 
@@ -25,6 +25,10 @@ In **Purchases and reviews** (app: **You** → **Purchases**), each order shows 
 
 `Shipped` doesn't always mean a carrier has it. A seller can set a ship date up to 3 days ahead, and Etsy emails you on that date. Only with labels bought on Etsy from Asendia, Evri, FedEx, USPS (letters and flats aside) or UPS does the email wait for the carrier's first scan. If the estimated date has passed and the order still says `Not Shipped`, Etsy says the seller may have forgotten to mark it complete, or hasn't shipped it yet: ask through **Help with order**.
 
+### Why is my Etsy order stuck in Pre-transit?
+
+`Pre-transit` means the seller has entered a tracking number or bought a label, but the carrier has not scanned the parcel yet. That can last a few days if the seller printed the label ahead of hand-off (Etsy lets sellers set a ship date up to 3 days in the future) or dropped off a US First-Class letter or flat that is too rigid for USPS sorting machines, which Etsy warns may not show tracking. If the estimated delivery date is approaching or has passed with no movement, message the seller via **Help with order**.
+
 Where the number sits on Etsy and in the shipping email: [find your tracking number](guide:find-tracking-number).
 
 ## Which carrier handles Etsy delivery?
@@ -40,9 +44,13 @@ Whichever one the seller chose. Etsy sells shipping labels only to sellers in th
 | Ireland | None | [An Post](carrier:an-post) |
 | China, Hong Kong | None | [Yanwen](carrier:yanwen), [YunExpress](carrier:yunexpress), [4PX](carrier:4px), and SF Express from China |
 
-If the seller used a carrier Etsy supports directly, a **Track Package** button sits next to the order and in Etsy's shipping emails. Otherwise the number appears only under **View Receipt**, and you track it on the carrier's own site. Checked out as a guest? If the seller added a tracking number, the shipping email has a **Track your package** link at the top, and you reach the seller by replying to your emailed receipt.
+If the seller used a carrier Etsy supports directly, a **Track Package** button sits next to the order and in Etsy's shipping emails. Otherwise the number appears only under **View Receipt**, and you track it on the carrier's own site.
 
-Since 1 July 2026, Etsy has temporarily stopped selling USPS and Canada Post labels to Ireland and much of the rest of the EU, "due to a new EU handling fee affecting some carriers", it says. US sellers then use Global Postal Shipping or buy a label elsewhere. Parcels from China follow their own route: see [tracking a parcel from China](guide:tracking-from-china).
+### How do I track an Etsy order as a guest?
+
+You don't need an Etsy account just to track a guest order. Once the seller marks the order shipped and adds a tracking number, Etsy emails you a shipping notification with a **Track your package** link at the top. If you need to ask the seller a question, reply directly to your emailed receipt. To open a case under Etsy Purchase Protection later, you'll need to create an Etsy account and link the guest order to it.
+
+Since 1 July 2026, Etsy has temporarily stopped selling USPS and Canada Post labels to Ireland and much of the rest of the EU, "due to a new EU handling fee affecting some carriers", it says; US sellers then use Global Postal Shipping or buy a label elsewhere. Etsy has also temporarily suspended US-bound shipping labels bought on Etsy through Evri and Canada Post in response to US tariff changes, while UK sellers shipping to the US can purchase Royal Mail International Tracked DDP labels on Etsy. Parcels from China follow their own route: see [tracking a parcel from China](guide:tracking-from-china).
 
 ## What does an Etsy parcel tracking number look like?
 
@@ -80,7 +88,7 @@ Usually one of these:
 
 - **It crossed a border.** Etsy warns that "some international or cross-border shipments won't show tracking once the order leaves the departing country". It should update once the parcel reaches your country.
 - **Your post took over.** With a postal number, the sending post sends the parcel abroad and your post delivers it. The Universal Postal Union allows "only one S10 identifier" per item, so the same number usually works on your post's site too.
-- **Two labels, one journey.** With Etsy's Global Postal Shipping, a US seller posts the parcel with a USPS label to Asendia, which adds the international label. Etsy combines both parts into one history in Purchases and reviews, and its emails say "Tracked on Etsy".
+- **Two labels, one journey.** With Etsy's Global Postal Shipping, a US seller posts the parcel with a USPS label to Asendia, which adds the international label and creates a Customs ID once the parcel is ready to leave the US. Etsy combines both parts into one history in Purchases and reviews, and its emails say "Tracked on Etsy".
 - **The seller added or fixed the number late.** Sellers can edit a number for 3 days after completing the order; after that, they message you the right one. They can also add a package later, which shows next to the first number.
 - **Several orders, one box.** A seller who packs several of your orders together gives them all the same number.
 
@@ -112,7 +120,7 @@ Etsy says buyers are "generally responsible" for duties, taxes and clearance fee
 | Canada | GST/HST, plus PST, RST or QST where due, included at checkout |
 | Australia | GST taken at checkout up to AUD 1,000; above that, at the border |
 
-A parcel that's late or never comes because you refused or didn't pay charges due on delivery isn't covered by Etsy's Purchase Protection. More on fees and delays: [parcels held at customs](guide:customs).
+A parcel that's late or never comes because you refused or didn't pay charges due on delivery isn't covered by Etsy's Purchase Protection, unless you refused charges that the seller was required to prepay under Etsy's US Delivered Duty Paid (DDP) rule. More on fees and delays: [parcels held at customs](guide:customs).
 
 ## What to do if your Etsy order is late or missing
 
@@ -128,7 +136,7 @@ Go in this order:
 
 Under Etsy's Purchase Protection, qualifying orders get a full refund when the item doesn't arrive, arrives damaged, isn't as described, or arrives 7 or more days after the latest estimated delivery date given at checkout. Your **Help with order** request shows the date and time you can open a case, and how long you have. For an item that arrived damaged or isn't as described, there's no 7-day wait: once the latest estimated date has passed, you can open a case 48 hours after your request. No **Open a case** option? Etsy says it's too early, too late, or you still need to send the seller a **Help with order** request. Etsy can only process a refund within 180 days of the purchase.
 
-Some orders don't qualify: lateness caused by a carrier strike, severe weather, war or civil unrest, charges you refused at the door, and orders you already disputed with your bank. Checked out as a guest? Link the order to an Etsy account first. If your payment went through PayPal outside Etsy Payments, open a dispute with PayPal within 180 days of the purchase instead.
+Some orders don't qualify: lateness caused by a carrier strike, severe weather, war or civil unrest, charges you refused at the door (outside the US DDP exception), and orders you already disputed with your bank. Checked out as a guest? Link the order to an Etsy account first. If your payment went through PayPal outside Etsy Payments, open a dispute with PayPal within 180 days of the purchase instead.
 
 ### It says delivered, but it isn't here
 
@@ -136,24 +144,24 @@ Etsy suggests these checks first: ask the people you live or work with, wait a d
 
 ## How do I track an Etsy package outside Etsy?
 
-Yes, with the carrier's number. Paste it into [Peek](/): it recognises most of the posts' and couriers' numbers above. It doesn't match Evri numbers or Canada Post's 16-digit ones on its own: press "Change" and pick the carrier the seller used. For a postal item sent abroad, when the sending post reports the destination country but names no partner, Peek can propose one lookup at your country's post (USPS, Royal Mail, Canada Post, An Post or Australia Post) with the same number. It keeps the sending post's history, and follows your post once its tracking shows fresh progress. Etsy's own steps stay on Etsy: Peek can't see a `Not Shipped` order or open a case for you.
+Yes, with the carrier's number. Paste it into [Peek](/): it recognises international postal numbers (`US`, `GB`, `CA`, `IE`, `AU`), USPS 22-digit numbers and UPS `1Z` numbers straight away. For shapes shared across carriers or matched with lower confidence — such as 16-digit Canada Post or Evri numbers, Evri `H`/`T` codes, FedEx 12- or 15-digit numbers and 10-character Chit Chats codes — Peek checks the likely carriers and asks if more than one matches, or you can press "Change" and pick the carrier the seller used. For a postal item sent abroad, when the sending post reports the destination country but names no partner, Peek can propose one lookup at your country's post (USPS, Royal Mail, Canada Post, An Post or Australia Post) with the same number. It keeps the sending post's history, and follows your post once its tracking shows fresh progress. Etsy's own steps stay on Etsy: Peek can't see a `Not Shipped` order or open a case for you.
 
 :::sources
 - [Etsy: What's the Status of My Order?](https://help.etsy.com/hc/en-us/articles/115015521948-What-s-the-Status-of-My-Order) – statuses, Track Package on the order and in emails, View Receipt, guest checkout, quiet abroad, no tracking, delivered checks
 - [Etsy: What is an Estimated Delivery Date?](https://help.etsy.com/hc/en-us/articles/360020601674-What-is-an-Estimated-Delivery-Date) – processing plus transit, example, not every order has one, 7 days for non-delivery, no wait for damaged or not as described
 - [Etsy: How to Set Processing Times and "Ship By" Dates](https://help.etsy.com/hc/en-us/articles/115015588087-How-to-Set-Processing-Times-Processing-Profiles-and-Ship-By-Dates) – processing time, made to order, ship by date on the receipt
 - [Etsy: How to Add Tracking and Complete an Order](https://help.etsy.com/hc/en-us/articles/115015774228-How-to-Add-Tracking-and-Complete-an-Order) – ship date up to 3 days ahead, first-scan emails, US tracking rule, 3 days to edit, extra packages, combined orders
-- [Etsy: How to Purchase Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/360001967188-How-to-Purchase-Shipping-Labels-on-Etsy) – label carriers, sellers in Canada, the UK and the US, paused EU destinations
+- [Etsy: How to Purchase Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/360001967188-How-to-Purchase-Shipping-Labels-on-Etsy) – label carriers, sellers in Canada, the UK and the US, paused EU destinations, paused US-bound Evri and Canada Post labels
 - [Etsy: FedEx Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/360000337447-FedEx-Shipping-Labels-on-Etsy) – US sellers
 - [Etsy: UPS Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/18309523715735-UPS-Shipping-Labels-on-Etsy) – US sellers, domestic only
-- [Etsy: Royal Mail Postage Labels on Etsy](https://help.etsy.com/hc/en-gb/articles/30907634892311-Royal-Mail-Postage-Labels-on-Etsy) – UK sellers
-- [Etsy: Evri Postage Labels on Etsy](https://help.etsy.com/hc/en-gb/articles/360002035507-Evri-Postage-Labels-on-Etsy) – UK sellers, 16-digit numbers
+- [Etsy: Royal Mail Postage Labels on Etsy](https://help.etsy.com/hc/en-gb/articles/30907634892311-Royal-Mail-Postage-Labels-on-Etsy) – UK sellers, Royal Mail International Tracked DDP
+- [Etsy: Evri Postage Labels on Etsy](https://help.etsy.com/hc/en-gb/articles/360002035507-Evri-Postage-Labels-on-Etsy) – UK sellers, 16-digit numbers, paused US-bound labels
 - [Etsy: Chit Chats Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/44210045773719-Chit-Chats-Shipping-Labels-on-Etsy) – Canadian sellers
-- [Etsy: Global Postal Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/360037382894-Global-Postal-Shipping-Labels-on-Etsy) – Asendia, two labels, Tracked on Etsy
+- [Etsy: Global Postal Shipping Labels on Etsy](https://help.etsy.com/hc/en-us/articles/360037382894-Global-Postal-Shipping-Labels-on-Etsy) – Asendia, two labels, Customs IDs, Tracked on Etsy
 - [Etsy: How to Ship First-Class Flats and Letters](https://help.etsy.com/hc/en-us/articles/360039466434-How-to-Ship-First-Class-Flats-and-Letters-with-Etsy-Shipping-Labels) – Pitney Bowes tracking, rigid pieces
-- [Etsy: Information for Managing International Shipments](https://help.etsy.com/hc/en-us/articles/360001987487-Information-for-Managing-International-Shipments) – carriers commonly used from each country
+- [Etsy: Information for Managing International Shipments](https://help.etsy.com/hc/en-us/articles/360001987487-Information-for-Managing-International-Shipments) – carriers commonly used from each country, US DDP requirement, paused US-bound Canada Post and Evri labels
 - [Etsy: Will I Have to Pay for Tax, Customs, or Tariffs on My Order?](https://help.etsy.com/hc/en-us/articles/115015691007-Will-I-Have-to-Pay-for-Tax-Customs-or-Tariffs-on-My-Order) – US, UK, EU, Canada and Australia rules, €2 Union handling fee
-- [Etsy: Etsy's Purchase Protection Program](https://help.etsy.com/hc/en-us/articles/7471925990807-Etsy-s-Purchase-Protection-Program) – what's covered, customs charges, strikes and weather, guests
+- [Etsy: Etsy's Purchase Protection Program](https://help.etsy.com/hc/en-us/articles/7471925990807-Etsy-s-Purchase-Protection-Program) – what's covered, customs charges and US DDP exception, strikes and weather, guests
 - [Etsy: How to Get Help with An Order](https://help.etsy.com/hc/en-us/articles/4402660818583-How-to-Get-Help-with-An-Order) – Help with order, what sellers can do
 - [Etsy: How to Open a Case](https://help.etsy.com/hc/en-us/articles/5745586898199-How-to-Open-a-Case) – 48 hours, 30 days, 180 days, no Open a case option, PayPal, chargebacks
 - [Etsy: What if My Buyer's Package Gets Lost?](https://help.etsy.com/hc/en-us/articles/360050349953-What-if-My-Buyer-s-Package-Gets-Lost) – seller claims on the buyer's behalf

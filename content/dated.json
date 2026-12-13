@@ -16,5 +16,11 @@
     "line": "W dni robocze od 9 listopada do 23 grudnia 2026",
     "until": "2026-12-23",
     "then": "Drop the sentence on Allegro One Kurier's later cut-off, from „W dni robocze od 9 listopada do 23 grudnia 2026“ to „skrócić ten termin do 20:00.“, unless Allegro's One Fulfillment seller page gives a new season's window."
+  },
+  {
+    "page": "carriers/topyou/en.md",
+    "line": "until 1 July 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
   }
 ]

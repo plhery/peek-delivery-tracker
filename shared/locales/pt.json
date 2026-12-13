@@ -1660,6 +1660,7 @@
   "assistants.page.helpLink": "página de ajuda",
   "shopImport.title": "Importar de lojas",
   "shopImport.whenOpen": "Os pedidos novos aparecem quando abres o Peek.",
+  "shopImport.openOften": "**Abre o Peek de vez em quando.** Só lê a Amazon enquanto está aberto.",
   "shopImport.shops": "Lojas",
   "shopImport.connect": "Ligar",
   "shopImport.paused": "Em pausa",

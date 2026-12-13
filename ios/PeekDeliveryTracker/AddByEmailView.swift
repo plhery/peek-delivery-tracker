@@ -524,9 +524,9 @@ private struct ForwardingSteps: View {
     }
 }
 
-/// A link that leaves the app, to a mail service's page or to the whole guide: subheadline semibold underlined, with ↗,
-/// 44 tall.
-private struct OutLink: View {
+/// A link that leaves the app, to a mail service's page, a guide or Amazon's orders: subheadline semibold underlined,
+/// with ↗, 44 tall, its lines wrapped from the leading edge.
+struct OutLink: View {
     let url: URL
     let key: String
 
@@ -535,7 +535,7 @@ private struct OutLink: View {
     var body: some View {
         Link(destination: url) {
             HStack(spacing: 5) {
-                Text(localizer.text(key))
+                Text(localizer.text(key)).multilineTextAlignment(.leading)
                 Image(systemName: "arrow.up.right").font(.caption.weight(.semibold)).accessibilityHidden(true)
             }
             .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ink)

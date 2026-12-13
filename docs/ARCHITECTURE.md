@@ -744,9 +744,11 @@ Key server modules:
     page, and on a Track page the number, carrier, status code and dated updates. It reads
     nothing on a page with a password field. Its tests use pages written by hand with
     made-up orders (`shared/shop-import/fixtures/`).
-  - On Android each account's sign-in to a site lives in a WebView profile of its own, left
-    out of backups and device transfers. The sign-in page stays on the site's hosts (links
-    off them open in the browser), runs none of Peek's scripts, and the rules' orders page
+  - Each account's sign-in to a site lives in web data of its own: on Android a WebView
+    profile, left out of backups and device transfers; on iPhone, iPad and Mac a website
+    data store named for the account and site, left out of the iPhone's and iPad's backups.
+    The sign-in page stays on the site's hosts over https (links off them that the reader
+    follows open in the browser), runs none of Peek's scripts, and the rules' orders page
     reached means the reader is signed in, unless the shop answered it with an error (its
     robot page) or it didn't load.
   - On Android a read opens the orders page, then the Track pages of the newest packages

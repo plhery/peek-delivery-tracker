@@ -1,0 +1,283 @@
+import SwiftUI
+import WebKit
+
+// The sign-in frame of Settings › Import from shops: the shop's own page in a sheet, under Peek's bar and its line.
+// ShopSignIn.swift holds what it does; Android's is ui/settings/ShopSignInCover.kt and platform/WebViewShopPages.kt.
+
+/// The sign-in sheet over a shop's page in Settings: its grabber, then Peek's bar (Cancel, the page's host after a green
+/// lock in its middle, reload), the line on yellow that Peek never sees the password and passkeys don't work here, and
+/// the shop's page, always light, with a thin line of its progress while it loads. A page that didn't load says so over
+/// it with Try again. VoiceOver reads the bar first.
+struct ShopSignInSheet: View {
+    @ObservedObject var frame: ShopFrame
+    let close: () -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        VStack(spacing: 0) {
+            bar
+            Text(localizer.text("shopImport.frameLine"))
+                .font(.footnote.weight(.semibold)).foregroundStyle(Brand.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 12).padding(.vertical, 9)
+                .background(Brand.yellowSoft)
+                .accessibilityIdentifier("shopSignIn.line")
+            ZStack(alignment: .topLeading) {
+                Color.white
+                ShopPageView(frame: frame)
+                    .id(frame.attempt)
+                    .accessibilityIdentifier("shopSignIn.page")
+                    .accessibilityHidden(frame.failed)
+                if !frame.failed && frame.progress > 0 && frame.progress < 1 {
+                    GeometryReader { space in
+                        Brand.accent.frame(width: space.size.width * frame.progress, height: 2)
+                    }
+                    .frame(height: 2)
+                    .accessibilityHidden(true)
+                }
+                if frame.failed { failed }
+            }
+            .ignoresSafeArea(.container, edges: .bottom)
+        }
+        .background(Brand.sheet)
+        .presentationDragIndicator(.visible)
+        .onChange(of: frame.failed) { _, failed in
+            if failed { AccessibilityNotification.Announcement(localizer.text("shopImport.loadFailed")).post() }
+        }
+    }
+
+    /// Cancel, the host after its lock, reload; 56 tall under the grabber.
+    private var bar: some View {
+        ZStack {
+            HStack {
+                Button(localizer.text("common.cancel"), action: close)
+                    .font(.body).foregroundStyle(Brand.ink)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityIdentifier("shopSignIn.close")
+                Spacer(minLength: 0)
+                Button(action: frame.reload) {
+                    Image(systemName: "arrow.clockwise").font(.system(size: 17, weight: .regular))
+                        .foregroundStyle(Brand.secondaryText)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(localizer.text("shopImport.reload"))
+                .accessibilityIdentifier("shopSignIn.reload")
+            }
+            HStack(spacing: 4) {
+                Image(systemName: "lock.fill").font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(ExperimentalPalette.delivered)
+                    .accessibilityHidden(true)
+                Text(verbatim: frame.host).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ink)
+                    .lineLimit(1).truncationMode(.middle)
+            }
+            .padding(.horizontal, 96)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("shopSignIn.host")
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 12)
+        .frame(minHeight: 56)
+        .accessibilitySortPriority(1)
+    }
+
+    /// The page didn't load: it says so, with Try again, which makes it afresh at the start.
+    private var failed: some View {
+        VStack(spacing: 16) {
+            Text(localizer.text("shopImport.loadFailed"))
+                .font(.body).foregroundStyle(Brand.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(localizer.text("app.tryAgain"), action: frame.again)
+                .buttonStyle(.borderedProminent)
+                .tint(Brand.accent)
+                .foregroundStyle(Brand.onAccent)
+                .accessibilityIdentifier("shopSignIn.again")
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Brand.sheet)
+        .accessibilityIdentifier("shopSignIn.failed")
+    }
+}
+
+#if os(macOS)
+private typealias ShopPageRepresentable = NSViewRepresentable
+#else
+private typealias ShopPageRepresentable = UIViewRepresentable
+#endif
+
+/// The frame's page, made in a web view of the site's own data store and loaded at the start; it stops as it leaves.
+private struct ShopPageView: ShopPageRepresentable {
+    let frame: ShopFrame
+
+    #if os(macOS)
+    func makeNSView(context: Context) -> WKWebView { make() }
+    func updateNSView(_ web: WKWebView, context: Context) {}
+    static func dismantleNSView(_ web: WKWebView, coordinator: ()) { web.stopLoading() }
+    #else
+    func makeUIView(context: Context) -> WKWebView { make() }
+    func updateUIView(_ web: WKWebView, context: Context) {}
+    static func dismantleUIView(_ web: WKWebView, coordinator: ()) { web.stopLoading() }
+    #endif
+
+    private func make() -> WKWebView {
+        let page = WebKitShopPage(frame: frame)
+        frame.page = page
+        if let start = frame.start { page.load(start) }
+        return page.web
+    }
+}
+
+/// A shop's page in a web view whose cookies and storage are its site's and account's alone
+/// (`WKWebsiteDataStore(forIdentifier:)`), kept on this device and, on iPhone and iPad, left out of its backups. A
+/// browser's defaults where they matter to a shop's sign-in: JavaScript and cookies on, no link previews, and a page
+/// always light, as the shop draws it for a light browser. No script of Peek's runs on it.
+///
+/// The main frame stays where the frame's rules allow (`ShopFrame.navigation`): a link off the site the reader followed
+/// opens in their browser, anything else off it goes nowhere, and a page asking for a window of its own opens in this
+/// one where it may. The frame hears each address the main frame is at, as a page commits, as it finishes loading and as
+/// a script changes it once loaded, with whether that page is an HTTP error's, how far it has loaded, and that a load
+/// failed: the main frame's, a certificate refused, or the web content process gone. While a page loads, the address the
+/// web view shows may be the one it is going to, which isn't the page yet: it is heard as the page commits.
+@MainActor
+final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDelegate {
+    let web: WKWebView
+    private weak var frame: ShopFrame?
+    /// The main frame's answer was an HTTP error, for the navigation under way, then for the page it committed.
+    private var answeredError = false
+    private var pageIsError = false
+    private var watching: [NSKeyValueObservation] = []
+
+    init(frame: ShopFrame) {
+        self.frame = frame
+        let configuration = WKWebViewConfiguration()
+        configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: frame.store)
+        configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
+        web = WKWebView(frame: .zero, configuration: configuration)
+        super.init()
+        #if os(macOS)
+        web.appearance = NSAppearance(named: .aqua)
+        #else
+        ShopDataStores.leaveOutOfBackups()
+        web.overrideUserInterfaceStyle = .light
+        #endif
+        web.underPageBackgroundColor = .white
+        web.allowsLinkPreview = false
+        web.allowsBackForwardNavigationGestures = true
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        watching = [
+            web.observe(\.url, options: [.new]) { [weak self] web, _ in
+                MainActor.assumeIsolated { self?.addressChanged(web.url) }
+            },
+            web.observe(\.estimatedProgress, options: [.new]) { [weak self] web, _ in
+                MainActor.assumeIsolated { self?.frame?.loading(web.estimatedProgress) }
+            },
+        ]
+    }
+
+    func load(_ url: URL) { web.load(URLRequest(url: url)) }
+
+    func reload() {
+        if web.url == nil, let start = frame?.start { load(start) } else { web.reload() }
+    }
+
+    // A script's address keeps its page's; a load's waits for its page to commit.
+    private func addressChanged(_ url: URL?) {
+        guard !web.isLoading, let url else { return }
+        frame?.at(url, error: pageIsError)
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+        let mainFrame = action.targetFrame?.isMainFrame ?? true
+        switch frame?.navigation(to: action.request.url, mainFrame: mainFrame, followed: action.navigationType == .linkActivated) {
+        case .allow?:
+            return .allow
+        case .browser?:
+            if let url = action.request.url { frame?.elsewhere(url) }
+            return .cancel
+        case .block?, nil:
+            return .cancel
+        }
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
+        if response.isForMainFrame {
+            answeredError = ((response.response as? HTTPURLResponse)?.statusCode ?? 200) >= 400
+        }
+        return response.canShowMIMEType ? .allow : .cancel
+    }
+
+    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        answeredError = false
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        pageIsError = answeredError
+        if let url = webView.url { frame?.at(url, error: pageIsError) }
+    }
+
+    // Where a script took the address while the page loaded.
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        if let url = webView.url { frame?.at(url, error: pageIsError) }
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        failed(error)
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        failed(error)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        frame?.loadFailed()
+    }
+
+    /// A load the frame stopped itself (a navigation it cancelled, one the reader replaced) is no failure.
+    private func failed(_ error: Error) {
+        let error = error as NSError
+        if error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled { return }
+        if error.domain == WKError.errorDomain && error.code == Self.frameLoadInterruptedByPolicyChange { return }
+        frame?.loadFailed()
+    }
+
+    /// WebKit's error for a load its policy stopped (WebKitErrorFrameLoadInterruptedByPolicyChange).
+    private static let frameLoadInterruptedByPolicyChange = 102
+
+    // A page asking for a window of its own: the frame takes it where it may.
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        switch frame?.navigation(to: action.request.url, mainFrame: true, followed: action.navigationType == .linkActivated) {
+        case .allow?: webView.load(action.request)
+        case .browser?: if let url = action.request.url { frame?.elsewhere(url) }
+        case .block?, nil: break
+        }
+        return nil
+    }
+}
+
+#if os(iOS)
+/// Where the web views keep the shops' sign-ins.
+enum ShopDataStores {
+    /// The folder WebKit keeps every website data store in. Where the stores made for an
+    /// identifier sit inside it has moved between iOS versions (today
+    /// WebKit/<bundle id>/WebsiteDataStore/<identifier>), so the whole folder is left out.
+    static var folder: URL {
+        FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("WebKit", isDirectory: true)
+    }
+
+    /// Keeps the sign-ins out of iCloud and computer backups: they stay on this device.
+    static func leaveOutOfBackups() {
+        var folder = folder
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? folder.setResourceValues(values)
+    }
+}
+#endif

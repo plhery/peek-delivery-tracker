@@ -1660,6 +1660,7 @@
   "assistants.page.helpLink": "帮助页面",
   "shopImport.title": "从商店导入",
   "shopImport.whenOpen": "打开 Peek 时，新订单就会出现。",
+  "shopImport.openOften": "**记得时不时打开 Peek**。它只在打开时读取 Amazon。",
   "shopImport.shops": "商店",
   "shopImport.connect": "连接",
   "shopImport.paused": "已暂停",

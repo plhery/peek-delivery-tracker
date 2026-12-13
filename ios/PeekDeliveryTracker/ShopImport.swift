@@ -253,16 +253,26 @@ struct ShopImportWishes {
 
 #if DEBUG
 /// `-sdt.debug.shopImport open` shows Import from shops in the demo, to look at it in the simulator without a server:
-/// Amazon, its French site open and its German one paused while Peek fixes it.
+/// Amazon, its French site open and its German one paused while Peek fixes it. `-sdt.debug.shopImport fake` signs in
+/// to a fake shop on this Mac instead of Amazon (`https://localhost`, with a certificate the simulator trusts), which
+/// lanes test the sign-in frame with.
 enum ShopImportPreview {
-    static let on = UserDefaults.standard.string(forKey: "sdt.debug.shopImport") == "open"
+    private static let mode = UserDefaults.standard.string(forKey: "sdt.debug.shopImport")
+    static let on = mode == "open" || mode == "fake"
     /// The account the preview stands for.
     static let account = UUID(uuidString: "00000000-0000-4000-8000-000000000681")!
     static let offer = ShopImportOffer(account: account, value: ShopImportResponse(schema: 1, shops: [
-        ShopImportRules(shop: "amazon", name: "Amazon", schema: 1, version: "preview", enabled: true, codes: [:], sites: [
-            ShopImportSite(site: "amazon.fr", hosts: ["www.amazon.fr"], enabled: true),
-            ShopImportSite(site: "amazon.de", hosts: ["www.amazon.de"], enabled: false, reason: "paused"),
-        ]),
+        ShopImportRules(
+            shop: "amazon", name: "Amazon", schema: 1, version: "preview", enabled: true,
+            paths: ShopImportRulesPaths(signIn: ["/ap/signin"], checks: ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],
+                                        orders: "/your-orders/orders", track: "/progress-tracker/package",
+                                        share: "/progress-tracker/package/share"),
+            codes: [:],
+            sites: [
+                ShopImportSite(site: "amazon.fr", hosts: mode == "fake" ? ["localhost"] : ["www.amazon.fr"], enabled: true),
+                ShopImportSite(site: "amazon.de", hosts: ["www.amazon.de"], enabled: false, reason: "paused"),
+            ]
+        ),
     ]), tag: nil)
 }
 #endif

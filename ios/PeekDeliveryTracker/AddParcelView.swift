@@ -431,8 +431,7 @@ struct AddParcelView: View {
                              body: localizer.text("door.order.\(order.rawValue).body"))
                 // Only Amazon has an orders page to link to: for Mercado Libre, Shein, Shopee and Temu the note says where to look instead.
                 if order == .amazon {
-                    Link(localizer.text("add.openAmazonOrders"), destination: CarrierCatalog.amazonOrdersURL(""))
-                        .font(.subheadline)
+                    OutLink(url: CarrierCatalog.amazonOrdersURL(""), key: "add.openAmazonOrders")
                     amazonGuideLink
                 }
             }
@@ -638,8 +637,7 @@ struct AddParcelView: View {
                 }.font(.subheadline)
             }
             if accountRequired {
-                Link(localizer.text("add.openAmazonOrders"), destination: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber))
-                    .font(.subheadline)
+                OutLink(url: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber), key: "add.openAmazonOrders")
                 amazonGuideLink
             }
         }
@@ -660,8 +658,7 @@ struct AddParcelView: View {
     /// when the site serves it.
     @ViewBuilder private var amazonGuideLink: some View {
         if let guide = catalog.amazonGuideURL(base: session.configuration.apiBaseURL, language: localizer.language) {
-            Link(localizer.text("add.amazonGuide"), destination: guide)
-                .font(.subheadline)
+            OutLink(url: guide, key: "add.amazonGuide")
         }
     }
 

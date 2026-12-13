@@ -1660,6 +1660,7 @@
   "assistants.page.helpLink": "странице помощи",
   "shopImport.title": "Импорт из магазинов",
   "shopImport.whenOpen": "Новые заказы появляются, когда вы открываете Peek.",
+  "shopImport.openOften": "**Открывайте Peek время от времени.** Он читает Amazon, только пока открыт.",
   "shopImport.shops": "Магазины",
   "shopImport.connect": "Подключить",
   "shopImport.paused": "На паузе",

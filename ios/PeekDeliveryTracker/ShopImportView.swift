@@ -7,14 +7,18 @@ import SwiftUI
 /// paused while Peek fixes how it reads them; then the shops Peek can't read yet, dimmed, each with "I'd use this", which
 /// this device keeps and counts once (`shop-import-wish`), then says "Noted"; and that they have no date. Connect is
 /// counted (`shop-import-connect`) and pushes the shop's page, which goes back where the server no longer offers a site
-/// of it to connect. VoiceOver reads each shop as one row: its name and what it does.
+/// of it to connect, and once the reader has signed in to it; a shop signed in to on this device says "Connected"
+/// instead. VoiceOver reads each shop as one row: its name and what it does.
 struct ShopImportPage: View {
     @ObservedObject var store: ShopImportStore
     let account: UUID
     var wishes = ShopImportWishes()
+    var connections = ShopConnections()
 
     @EnvironmentObject private var localizer: Localizer
     @State private var wished: Set<String> = []
+    /// The shops signed in to on this device, for the account.
+    @State private var connected: Set<String> = []
     /// The shop whose page stands over this one.
     @State private var connecting: String?
 
@@ -52,13 +56,25 @@ struct ShopImportPage: View {
         .navigationTitle(localizer.text("shopImport.title"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $connecting) { shop in
-            if let rules = connectable(shop) { ShopConnectPage(rules: rules) }
+            if let rules = connectable(shop) {
+                ShopConnectPage(rules: rules, account: account, connections: connections) {
+                    readConnections()
+                    connecting = nil
+                }
+            }
         }
-        .onAppear { wished = wishes.wished() }
+        .onAppear {
+            wished = wishes.wished()
+            readConnections()
+        }
         // The server no longer offers a site of it to connect: its page goes.
         .onChange(of: connecting.flatMap { connectable($0) }) { _, rules in
             if rules == nil { connecting = nil }
         }
+    }
+
+    private func readConnections() {
+        connected = Set(connections.connections(account).filter { $0.state == .connected }.map(\.shop))
     }
 
     /// The rules of `shop` while it has a site the reader may connect.
@@ -79,7 +95,12 @@ struct ShopImportPage: View {
                 connecting = shop.shop
             } label: {
                 ShopImportRow(name: shop.name) {
-                    ShopImportPill(text: localizer.text("shopImport.connect"), fill: Brand.accent, ink: Brand.onAccent)
+                    if connected.contains(shop.shop) {
+                        ShopImportPill(text: localizer.text("shopImport.connected"), fill: ExperimentalPalette.deliveredSurface,
+                                       ink: ExperimentalPalette.delivered, symbol: "checkmark")
+                    } else {
+                        ShopImportPill(text: localizer.text("shopImport.connect"), fill: Brand.accent, ink: Brand.onAccent)
+                    }
                 }
             }
             .buttonStyle(.plain)
@@ -114,16 +135,29 @@ struct ShopImportPage: View {
 }
 
 /// A shop's page before the reader signs in, its name in the bar: Pip and "Import your Amazon orders" in title bold; the
-/// two promises, each after its symbol (the password stays with the shop, the sign-in on this device); that Peek reads
-/// the orders when it is opened, as it reads them only then here (Android asks to read them in the background too); the
-/// site to sign in to, the open one of the reader's country first, as a menu where there are several; then "Continue to
-/// Amazon", which the sign-in frame takes up next.
+/// two promises, each after its symbol (the password stays with the shop, the sign-in on this device); to open Peek from
+/// time to time, as it reads the orders only while it is open here (Android asks to read them in the background too);
+/// the site to sign in to, the open one of the reader's country first, as a menu where there are several; then
+/// "Continue to Amazon", counted (`shop-import-sign-in`, by site), which opens the site's sign-in in Peek's frame
+/// (ShopSignInView.swift).
+///
+/// The orders reached connect the site on this device, for the account; it counts once (`shop-import-connected`, by
+/// site), the frame closes, and `onConnected` takes the page back to the shops, where VoiceOver hears "Connected". The
+/// frame closes too where the server no longer offers its site.
 struct ShopConnectPage: View {
     let rules: ShopImportRules
+    let account: UUID
+    let connections: ShopConnections
+    let onConnected: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
+    @Environment(\.openURL) private var openURL
     /// The site the reader picked from the menu, if any.
     @State private var chosen: String?
+    /// The sign-in under way, while its frame shows.
+    @State private var signIn: ShopFrame?
+    /// The sign-in reached the orders: the page goes back as its frame has closed.
+    @State private var signedIn = false
 
     var body: some View {
         let open = rules.openSites
@@ -143,7 +177,7 @@ struct ShopConnectPage: View {
                     settingsDivider
                     promise(deviceSymbol, localizer.text("shopImport.promisePhone"))
                 }
-                ShopImportNote(text: localizer.text("shopImport.whenOpen"))
+                ShopImportNote(text: localizer.text("shopImport.openOften"))
                 if let site {
                     SettingsGroup {
                         if open.count > 1 {
@@ -160,12 +194,12 @@ struct ShopConnectPage: View {
                     }
                 }
                 Button {
-                    // The sign-in frame takes it up next.
+                    if let site { startSignIn(site) }
                 } label: {
                     FirstParcelPrimaryLabel(title: localizer.text("shopImport.continue"), symbol: nil)
                 }
                 .buttonStyle(TactileButtonStyle())
-                .disabled(site == nil)
+                .disabled(site.flatMap { rules.ordersURL($0) } == nil)
                 .accessibilityIdentifier("shopImport.continue")
             }
             .padding(24)
@@ -175,6 +209,39 @@ struct ShopConnectPage: View {
         .sheetGround()
         .navigationTitle(rules.name)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $signIn, onDismiss: {
+            if signedIn { onConnected() }
+        }) { frame in
+            ShopSignInSheet(frame: frame) { signIn = nil }
+        }
+        .onChange(of: open.map(\.site)) { _, sites in
+            if let frame = signIn, !sites.contains(frame.site.site) { signIn = nil }
+        }
+    }
+
+    /// Continue: the site's sign-in in Peek's frame.
+    private func startSignIn(_ site: ShopImportSite) {
+        let name = site.site
+        DeliveryAnalytics.shared.action("shop-import-sign-in", reason: name)
+        signedIn = false
+        signIn = ShopFrame(
+            rules: rules, site: site, account: account,
+            count: { DeliveryAnalytics.shared.action($0, reason: name) },
+            open: { openURL($0) },
+            connected: { [connections, account, localizer] in
+                connections.connected(account, shop: rules.shop, site: name)
+                DeliveryAnalytics.shared.action("shop-import-connected", reason: name)
+                Haptics.success()
+                signedIn = true
+                signIn = nil
+                let said = localizer.text("shopImport.connected")
+                Task {
+                    // After the page has gone back, which VoiceOver would talk over.
+                    try? await Task.sleep(for: .milliseconds(700))
+                    AccessibilityNotification.Announcement(said).post()
+                }
+            }
+        )
     }
 
     /// The device the sign-in stays on, as the promise names it.
@@ -202,7 +269,8 @@ struct ShopConnectPage: View {
     }
 }
 
-/// When Peek reads a shop's orders: the clock in ochre, then the words in subheadline, on the yellow surface.
+/// When Peek reads a shop's orders: the clock in ochre, then the words in subheadline, their `**marked**` part bold, on
+/// the yellow surface.
 private struct ShopImportNote: View {
     let text: String
 
@@ -210,9 +278,7 @@ private struct ShopImportNote: View {
         HStack(spacing: 12) {
             Image(systemName: "clock").font(.system(size: 17, weight: .medium)).foregroundStyle(ExperimentalPalette.ochre)
                 .accessibilityHidden(true)
-            Text(text).font(.subheadline).foregroundStyle(Brand.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            StepText(text: text)
         }
         .padding(.horizontal, 16).padding(.vertical, 14)
         .background(Brand.yellowSoft, in: RoundedRectangle(cornerRadius: 16, style: .continuous))

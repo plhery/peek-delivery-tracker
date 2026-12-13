@@ -47,6 +47,20 @@ it('lets a run on main finish in CI and the native apps, and replaces only a pul
   }
 });
 
+// Self-hosted instances follow a slower channel than the per-commit image (#95). A channel only points at an image CI
+// published for a commit that passed it, and its release never becomes the latest, which the F-Droid build opens.
+it('moves the nightly and weekly server channels to published images, without taking the latest release', () => {
+  const workflow = read('.github/workflows/server-channels.yml');
+  const crons = load(workflow).on.schedule.map((entry) => entry.cron);
+  assert.equal(crons.length, 2, 'one schedule for each channel');
+  assert.equal(workflow.split(`github.event.schedule == '${crons[1]}' && 'weekly'`).length - 1, 3,
+    'the run name, the concurrency group and CHANNEL must all read the weekly schedule as the weekly channel');
+  assert.doesNotMatch(workflow, /build-push-action|docker (?:buildx )?build /, 'the channels retag CI\'s images, never build');
+  assert.match(workflow, /actions\/workflows\/ci\.yml\/runs\?branch=main&event=push/);
+  assert.match(workflow, /imagetools create --prefer-index=false /, 'the channel tags must keep the commit image\'s digest');
+  assert.match(workflow, /gh release create [\s\S]*?--latest=false\n/);
+});
+
 const job = (workflow, id) => {
   const start = workflow.indexOf(`\n  ${id}:\n`);
   assert.ok(start >= 0, `no ${id} job`);

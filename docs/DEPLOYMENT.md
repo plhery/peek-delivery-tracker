@@ -273,6 +273,13 @@ in the repository:
   and a `production` deploy. Without a repository integration in Sentry the commits are
   read from git. A failure there is shown but never fails the deploy.
 
+Self-hosted instances can follow a slower channel of the published image. Every night the newest
+`main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
+`weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that lists the
+week's commits; a channel stays where it is while `main`'s latest CI run failed
+([server-channels.yml](../.github/workflows/server-channels.yml)). Pull the channel's tag to
+follow it, or pin a dated tag: Renovate updates a dated tag only to newer ones with the same suffix.
+
 [Suite selection](../scripts/ci-changes.mjs) compares each target with the nearest
 successful `main` ancestor of that workflow, or with the pull request base. This includes
 changes from canceled and replaced runs. Without a trusted baseline, every suite runs. On

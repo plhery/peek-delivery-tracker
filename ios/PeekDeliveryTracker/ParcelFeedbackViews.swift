@@ -7,8 +7,9 @@ import UIKit
 /// row for one none was found for. It stands on every visit, for a reader who has more to say
 /// later; once they answered, whatever the answer, it waits for the parcel's next update: the
 /// account page shows nothing and its menu reports a problem, while a link's page, which has no
-/// menu, keeps a quiet way to report one in its place (`reportsInPlace`). An answer is given in
-/// place; a sheet takes the words.
+/// menu, keeps a quiet way to report one in its place (`reportsInPlace`). After an answer a delivery
+/// issue may lie behind, a quiet line names the carrier to contact there instead of nothing, above
+/// that way where there is one. An answer is given in place; a sheet takes the words.
 struct ParcelFeedbackQuestionView: View {
     /// Where a page scrolls to bring the question into view.
     static let place = "parcel-feedback-question"
@@ -37,7 +38,7 @@ struct ParcelFeedbackQuestionView: View {
         Group {
             switch model.standing {
             case .found:
-                if model.moment != .held { pip } else if reportsInPlace { report }
+                if model.moment != .held { pip } else { held }
             case .unknown: row
             case nil: EmptyView()
             }
@@ -101,13 +102,17 @@ struct ParcelFeedbackQuestionView: View {
             case .right:
                 said("feedback.pip.right")
             case .sent:
-                beside {
-                    said("feedback.pip.sent")
-                } then: {
-                    addNote
+                if let contact = model.contactReply {
+                    contactReply(contact)
+                } else {
+                    beside {
+                        said("feedback.pip.sent")
+                    } then: {
+                        addNote
+                    }
                 }
             case .noted:
-                said("feedback.pip.sent")
+                if let contact = model.contactReply { contactReply(contact) } else { said("feedback.pip.sent") }
             case .missing, .missingNoted:
                 nextStep
             case .reasons:
@@ -190,6 +195,24 @@ struct ParcelFeedbackQuestionView: View {
         }
     }
 
+    /// Pip's reply to a wrong status or estimate given in place: where Peek may be wrong, details say; a delivery issue,
+    /// the carrier. Under it, 16 apart where they fit, the way to add details, or the thanks once they went, and the
+    /// carrier's support page as the menu names it.
+    private func contactReply(_ contact: ParcelFeedbackMissingStep.Help) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(localizer.text("feedback.contact.reply", ["carrier": contact.name]))
+                .font(.footnote)
+                .foregroundStyle(Brand.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            PillFlow(spacing: 16, lineSpacing: 0) {
+                if model.moment == .sent { addNote } else { said("feedback.missing.noted") }
+                helpLink(contact, key: "detail.contactCarrier", action: "parcel-feedback-contact-reply")
+            }
+        }
+        .padding(.top, 6)
+        .padding(.trailing, 6)
+    }
+
     /// The carrier's help page, or another of its pages: its words in caption semibold, in the ink and underlined in it
     /// at 45 %, and an arrow out.
     private func helpLink(_ help: ParcelFeedbackMissingStep.Help, key: String = "link.help", action: String = "parcel-carrier-help") -> some View {
@@ -213,8 +236,44 @@ struct ParcelFeedbackQuestionView: View {
         })
     }
 
-    /// Its reader answered about what the page shows: no Pip, only a low-key way to say otherwise,
-    /// which opens his reasons as the account page's menu does.
+    /// Its reader answered about what the page shows: no Pip. After an answer a delivery issue may lie behind, the
+    /// carrier to contact; on a page without a menu, a low-key way to say otherwise under it.
+    @ViewBuilder private var held: some View {
+        let line = model.contactLine
+        if line != nil || reportsInPlace {
+            VStack(alignment: .leading, spacing: 0) {
+                if let line { contactLine(line) }
+                if reportsInPlace { report }
+            }
+        }
+    }
+
+    /// The carrier to contact, linked whole to its support page: in footnote, in the secondary grey, underlined in it at
+    /// 35 %, and an arrow out.
+    private func contactLine(_ help: ParcelFeedbackMissingStep.Help) -> some View {
+        Link(destination: help.url) {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(localizer.text("feedback.contact.line", ["carrier": help.name]))
+                    .underline(color: Brand.secondaryText.opacity(0.35))
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
+                    .accessibilityHidden(true)
+            }
+            .font(.footnote)
+            .padding(.vertical, 6)
+            .frame(minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Brand.secondaryText)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .simultaneousGesture(TapGesture().onEnded {
+            DeliveryAnalytics.shared.action("parcel-feedback-contact-line")
+        })
+        .accessibilityIdentifier("feedback.contactLine")
+    }
+
+    /// A low-key way to say otherwise, which opens his reasons as the account page's menu does.
     private var report: some View {
         Button { model.reopen() } label: {
             Text(localizer.text("feedback.report"))
@@ -510,7 +569,12 @@ private struct ParcelFeedbackOverlays: ViewModifier {
             .onChange(of: model.moment) { _, moment in
                 // An answer given on the way back is said by its own word.
                 guard model.word == nil else { return }
-                if let thanks = thanks(moment) { AccessibilityNotification.Announcement(localizer.text(thanks)).post() }
+                if moment == .sent, let contact = model.contactReply {
+                    // Pip's reply names the carrier to contact.
+                    AccessibilityNotification.Announcement(localizer.text("feedback.contact.reply", ["carrier": contact.name])).post()
+                } else if let thanks = model.contactReply != nil ? "feedback.missing.noted" : thanks(moment) {
+                    AccessibilityNotification.Announcement(localizer.text(thanks)).post()
+                }
                 // The next step is said by its own words.
                 if moment == .missing, let step = model.page?.missing { AccessibilityNotification.Announcement(localizer.text(step)).post() }
             }

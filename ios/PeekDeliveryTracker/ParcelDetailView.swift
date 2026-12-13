@@ -106,9 +106,11 @@ struct ParcelDetailView: View {
                         .padding(18)
                         .background(Brand.paper, in: RoundedRectangle(cornerRadius: 26))
                         // Below the page, on the ground it lies on, Pip asks whether it is right. Once its reader
-                        // answered, nothing stands there until the parcel's next update; the menu opens it again. While
+                        // answered, nothing stands there until the parcel's next update, but the line naming the carrier
+                        // to contact after an answer a delivery issue may lie behind; the menu opens it again. While
                         // its carrier is being checked on opening the question waits, then simply appears.
-                        if feedback.standing != nil, feedback.moment != .held, check(parcel)?.sweeping != true {
+                        if feedback.standing != nil, feedback.moment != .held || feedback.contactLine != nil,
+                           check(parcel)?.sweeping != true {
                             ParcelFeedbackQuestionView(model: feedback)
                                 .padding(.horizontal, 8)
                                 .frame(maxWidth: 640 - 32)

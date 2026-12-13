@@ -1093,9 +1093,13 @@ final class ParcelFeedbackTests: XCTestCase {
             ParcelFeedbackModel.Page(parcel: parcel, subject: .parcel(parcel.id), showsHistory: showsHistory, madeUp: madeUp, carrier: "DHL", language: .de)
         }
 
+        // The carrier to contact is the help page the next step links, as the menu's "Contact … support" opens it. With
+        // no scan since October the parcel has gone quiet: its note links that help already.
+        let step = ParcelFeedbackMissingStep.of(parcel, carrier: "DHL", language: .de)
+        XCTAssertEqual(parcel.attention(), .stalled)
         XCTAssertEqual(page(parcel, madeUp: false),
                        ParcelFeedbackModel.Page(subject: .parcel(parcel.id), question: .found, update: "1:2026-10-02T08:00:00Z|in_transit|", carrier: "DHL", language: .de,
-                                                missing: .of(parcel, carrier: "DHL", language: .de)))
+                                                missing: step, contact: step.help, helpShown: true))
         XCTAssertEqual(page(self.parcel(carrier: .unknown, stage: nil), madeUp: false, showsHistory: false)?.question, .unknown)
         XCTAssertEqual(page(self.parcel(carrier: .unknown, stage: nil), madeUp: false, showsHistory: false)?.update, "||")
         XCTAssertNil(page(self.parcel(archived: true), madeUp: false))
@@ -1125,12 +1129,208 @@ final class ParcelFeedbackTests: XCTestCase {
 
     func testAnswersAreCountedWhereTheyAreGiven() throws {
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
-        for action in ["parcel-feedback-right", "parcel-feedback-wrong", "parcel-feedback-carrier"] {
+        for action in ["parcel-feedback-right", "parcel-feedback-wrong", "parcel-feedback-carrier", "parcel-feedback-contact-reply-shown",
+                       "parcel-feedback-contact-reply", "parcel-feedback-contact-line-shown", "parcel-feedback-contact-line"] {
             XCTAssertTrue(catalog.actions.contains(action), action)
             XCTAssertFalse(catalog.operations.contains { $0.event == action }, "\(action) is counted where it happens")
         }
         // A note added to an answer goes over the same route: the route itself counts nothing.
         XCTAssertNil(catalog.event(path: "/api/packages/43000000-0000-0000-0000-000000000006/feedback", method: "POST", body: nil))
+    }
+
+    // MARK: - The carrier to contact after an answer
+
+    private let support = ParcelFeedbackMissingStep.Help(name: "DHL", url: URL(string: "https://example.com/dhl-help")!)
+
+    /// A page that links the carrier's support page, as the menu's "Contact … support" opens it.
+    private func contactPage(_ subject: ParcelFeedbackSubject, update: String? = nil, contact: Bool = true, helpShown: Bool = false) -> ParcelFeedbackModel.Page {
+        var page = page(subject, update: update)
+        page.missing = ParcelFeedbackMissingStep(pageSaid: .inTransit, carrier: "DHL", help: contact ? support : nil)
+        page.contact = contact ? support : nil
+        page.helpShown = helpShown
+        return page
+    }
+
+    func testAWrongStatusOrEstimateNamesTheCarrierToContact() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        for reason in [ParcelFeedbackReason.status, .estimate] {
+            let sent = Sent()
+            let model = visit(contactPage(.parcel(UUID())), sent, store, clock)
+            model.notQuite()
+            await model.pick(reason)
+
+            XCTAssertEqual(model.moment, .sent)
+            XCTAssertEqual(model.contactReply, support, "\(reason)")
+            XCTAssertEqual(model.contactReply?.url.absoluteString, "https://example.com/dhl-help")
+            XCTAssertEqual(sent.counted, ["parcel-feedback-contact-reply-shown", "parcel-feedback-wrong success"])
+        }
+
+        // Other reasons keep the thanks.
+        let sent = Sent()
+        let steps = visit(contactPage(.parcel(UUID())), sent, store, clock)
+        steps.notQuite()
+        await steps.pick(.steps)
+        XCTAssertNil(steps.contactReply)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-wrong success"])
+    }
+
+    func testWithoutASupportPageTheThanksStayButTheAnswerIsRemembered() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let subject = ParcelFeedbackSubject.parcel(UUID())
+        let sent = Sent()
+        let model = visit(contactPage(subject, contact: false), sent, store, clock)
+        model.notQuite()
+        await model.pick(.status)
+
+        XCTAssertEqual(model.moment, .sent)
+        XCTAssertNil(model.contactReply)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-wrong success"])
+        // The carrier's page known on a later visit: the line names it.
+        XCTAssertEqual(visit(contactPage(subject), Sent(), store, clock).contactLine, support)
+    }
+
+    func testDetailsSentKeepTheReplyAndItsLinkCountedOnce() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let sent = Sent()
+        let model = visit(contactPage(.parcel(UUID())), sent, store, clock)
+        model.notQuite()
+        await model.pick(.estimate)
+        model.addNote()
+        XCTAssertEqual(model.words?.reasons, [.estimate])
+        let taken = await model.sendWords([.estimate], note: "The carrier's site says Friday")
+
+        XCTAssertTrue(taken)
+        XCTAssertEqual(model.moment, .noted)
+        XCTAssertEqual(model.contactReply, support, "The sentence and the link stay; the thanks take the details' place")
+        XCTAssertEqual(sent.counted, ["parcel-feedback-contact-reply-shown", "parcel-feedback-wrong success"])
+    }
+
+    func testAnAnswerThatCouldNotBeSentTakesTheReplyBack() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let subject = ParcelFeedbackSubject.parcel(UUID())
+        let sent = Sent()
+        sent.fails = true
+        let model = visit(contactPage(subject), sent, store, clock)
+        model.notQuite()
+        await model.pick(.status)
+
+        XCTAssertEqual(model.moment, .reasons)
+        XCTAssertNil(model.contactReply)
+        XCTAssertEqual(visit(contactPage(subject), Sent(), store, clock).moment, .ask, "Nothing was remembered")
+    }
+
+    func testTheNextVisitNamesTheCarrierQuietlyInPipsPlaceUntilTheNextUpdate() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let subject = ParcelFeedbackSubject.parcel(UUID())
+        let first = visit(contactPage(subject), Sent(), store, clock)
+        first.notQuite()
+        await first.pick(.status)
+
+        let sent = Sent()
+        let model = visit(contactPage(subject), sent, store, clock)
+        XCTAssertEqual(model.moment, .held, "No Pip")
+        XCTAssertEqual(model.contactLine, support)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-held", "parcel-feedback-contact-line-shown"], "Counted with the held count")
+        var calm = contactPage(subject)
+        calm.untroubled = true
+        model.show(calm, through: sent.client)
+        XCTAssertEqual(sent.counted.count, 2, "Once for the update it shows")
+
+        // Opening the question by choice puts it in the line's place.
+        model.reopen()
+        XCTAssertEqual(model.moment, .reasons)
+        XCTAssertNil(model.contactLine)
+
+        // The next update asks again, and the line goes.
+        let next = visit(contactPage(subject, update: "4:2026-10-03T08:00:00Z|in_transit|"), Sent(), store, clock)
+        XCTAssertEqual(next.moment, .ask)
+        XCTAssertNil(next.contactLine)
+    }
+
+    func testIHaventReceivedItAlsoLeavesTheLine() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let subject = ParcelFeedbackSubject.link(linkID)
+        let model = visit(contactPage(subject), Sent(), store, clock)
+        model.notQuite()
+        await model.notReceived()
+        XCTAssertEqual(model.moment, .missing)
+        XCTAssertNil(model.contactReply, "Its own reply says who to ask")
+
+        XCTAssertEqual(visit(contactPage(subject), Sent(), store, clock).contactLine, support)
+    }
+
+    func testOnlyAnAnswerADeliveryIssueMayLieBehindLeavesTheLine() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+
+        // "Yes", and another reason.
+        let right = ParcelFeedbackSubject.parcel(UUID())
+        await visit(contactPage(right), Sent(), store, clock).right()
+        XCTAssertNil(visit(contactPage(right), Sent(), store, clock).contactLine)
+        let steps = ParcelFeedbackSubject.parcel(UUID())
+        let stepsVisit = visit(contactPage(steps), Sent(), store, clock)
+        stepsVisit.notQuite()
+        await stepsVisit.pick(.steps)
+        let quiet = Sent()
+        XCTAssertNil(visit(contactPage(steps), quiet, store, clock).contactLine)
+        XCTAssertEqual(quiet.counted, ["parcel-feedback-held"])
+
+        // The sheet's reasons picked again count: one taken away drops the line, one added brings it.
+        let dropped = ParcelFeedbackSubject.parcel(UUID())
+        let droppedVisit = visit(contactPage(dropped), Sent(), store, clock)
+        droppedVisit.notQuite()
+        await droppedVisit.pick(.status)
+        droppedVisit.addNote()
+        _ = await droppedVisit.sendWords([.steps], note: "")
+        XCTAssertNil(visit(contactPage(dropped), Sent(), store, clock).contactLine)
+        let added = ParcelFeedbackSubject.parcel(UUID())
+        let addedVisit = visit(contactPage(added), Sent(), store, clock)
+        addedVisit.notQuite()
+        await addedVisit.pick(.steps)
+        addedVisit.addNote()
+        _ = await addedVisit.sendWords([.steps, .estimate], note: "")
+        XCTAssertEqual(visit(contactPage(added), Sent(), store, clock).contactLine, support)
+
+        // Asked on the way back: no reply, but the answer is remembered as any other.
+        let back = ParcelFeedbackSubject.parcel(UUID())
+        let backVisit = visit(contactPage(back), Sent(), store, clock)
+        comeBack(backVisit, clock)
+        backVisit.wrongOnReturn()
+        _ = await backVisit.sendWords([.status], note: "")
+        XCTAssertEqual(backVisit.moment, .noted)
+        XCTAssertNil(backVisit.contactReply)
+        XCTAssertEqual(visit(contactPage(back), Sent(), store, clock).contactLine, support)
+    }
+
+    func testNoLineWithoutASupportPageOrBesideTheQuietNotesHelp() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let clock = Clock()
+        let subject = ParcelFeedbackSubject.parcel(UUID())
+        let model = visit(contactPage(subject), Sent(), store, clock)
+        model.notQuite()
+        await model.pick(.estimate)
+
+        let none = Sent()
+        let without = visit(contactPage(subject, contact: false), none, store, clock)
+        XCTAssertEqual(without.moment, .held)
+        XCTAssertNil(without.contactLine)
+        let beside = Sent()
+        XCTAssertNil(visit(contactPage(subject, helpShown: true), beside, store, clock).contactLine, "The page never offers it twice")
+        XCTAssertEqual(none.counted + beside.counted, ["parcel-feedback-held", "parcel-feedback-held"])
     }
 }
 

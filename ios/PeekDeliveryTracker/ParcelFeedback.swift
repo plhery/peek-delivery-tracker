@@ -115,6 +115,9 @@ struct ParcelFeedbackMemory {
         var scan: String?
         /// What the page showed when the question was asked on the way back.
         var back: String?
+        /// The answer may hide a delivery issue (`ParcelFeedbackRequest.mayHideIssue`): while it holds the question
+        /// back, a line names the carrier to contact. Only `true` counts, and only with `answeredAt`.
+        var contact: Bool?
         var savedAt: Date
     }
 
@@ -144,11 +147,20 @@ struct ParcelFeedbackMemory {
         return entry.answeredAt != nil && sameFeedbackUpdate(entry.scan, update)
     }
 
-    /// An answer about what the page shows, whatever it says.
-    func rememberAnswer(_ subject: ParcelFeedbackSubject, update: String) {
+    /// Held back by an answer a delivery issue may lie behind (`contact` on the web): the carrier to contact is named
+    /// in Pip's place until the next update.
+    func contactAfter(_ subject: ParcelFeedbackSubject, update: String) -> Bool {
+        guard let entry = read()[subject.memoryKey] else { return false }
+        return entry.answeredAt != nil && sameFeedbackUpdate(entry.scan, update) && entry.contact == true
+    }
+
+    /// An answer about what the page shows, whatever it says, and whether a delivery issue may lie behind it: any
+    /// other answer, a "Yes" included, drops that.
+    func rememberAnswer(_ subject: ParcelFeedbackSubject, update: String, contact: Bool = false) {
         change(subject) {
             $0.answeredAt = now()
             $0.scan = update
+            $0.contact = contact ? true : nil
         }
     }
 
@@ -175,7 +187,18 @@ struct ParcelFeedbackMemory {
     }
 }
 
+extension ParcelFeedbackReason {
+    /// What is off, said so, may be a delivery issue rather than Peek's reading: Pip's reply and the line after it name
+    /// the carrier to contact.
+    static let issues: Set<ParcelFeedbackReason> = [.status, .estimate]
+}
+
 extension ParcelFeedbackRequest {
+    /// "I haven't received it", or a wrong status or estimate: a delivery issue may lie behind it (`mayHideIssue` on the web).
+    var mayHideIssue: Bool {
+        answer == .notReceived || (answer == .wrong && (reasons ?? []).contains { ParcelFeedbackReason.issues.contains($0) })
+    }
+
     static let noteLimit = 4_000
     /// A note this close to its limit shows how many characters are left, so nothing is cut off unseen.
     static let noteWarning = 200
@@ -235,9 +258,11 @@ extension ParcelFeedbackModel.Page {
     /// demo tells its stories with, is not something to judge.
     init?(parcel: Parcel, subject: ParcelFeedbackSubject, showsHistory: Bool, madeUp: Bool, carrier: String, language: AppLanguage) {
         guard !madeUp, let question = ParcelFeedbackQuestion(parcel: parcel, showsHistory: showsHistory) else { return nil }
+        // The step's help page is the one the menu's "Contact … support" opens: the same lookup.
+        let step: ParcelFeedbackMissingStep? = question == .found ? .of(parcel, carrier: carrier, language: language) : nil
         self.init(subject: subject, question: question, update: parcel.feedbackUpdate, carrier: carrier, language: language,
-                  untroubled: parcel.untroubled(), scanned: parcel.hasCarrierUpdate,
-                  missing: question == .found ? .of(parcel, carrier: carrier, language: language) : nil)
+                  untroubled: parcel.untroubled(), scanned: parcel.hasCarrierUpdate, missing: step, contact: step?.help,
+                  helpShown: parcel.displayedCarrier != .unknown && parcel.attention() == .stalled && !parcel.awaitingHandover())
     }
 }
 
@@ -292,6 +317,11 @@ final class ParcelFeedbackModel: ObservableObject {
         var scanned = true
         /// For a reader who hasn't received the parcel: what the page says and who to ask. Without it, that isn't offered.
         var missing: ParcelFeedbackMissingStep?
+        /// Where to contact the carrier about a delivery issue, as the menu's "Contact … support" opens it. Without it,
+        /// nothing points there.
+        var contact: ParcelFeedbackMissingStep.Help? = nil
+        /// The page already links the carrier's help, in the note on a parcel gone quiet: the line in Pip's place stays away.
+        var helpShown = false
 
         /// What a reader may say is off.
         var reasons: [ParcelFeedbackReason] {
@@ -351,6 +381,12 @@ final class ParcelFeedbackModel: ObservableObject {
     private var claimCounted: URL?
     /// The update the page last showed the question held back on, counted once (`parcel-feedback-held`).
     private var heldCounted: String?
+    /// The update the page last showed the line naming the carrier on, counted once (`parcel-feedback-contact-line-shown`).
+    private var lineCounted: String?
+    /// The reason just given in place was a wrong status or estimate, with a carrier to contact: Pip's reply names it.
+    @Published private(set) var repliesContact = false
+    /// Held back by an answer a delivery issue may lie behind (`ParcelFeedbackMemory.contactAfter`).
+    @Published private(set) var heldContact = false
 
     init(memory: ParcelFeedbackMemory = ParcelFeedbackMemory(), now: @escaping () -> Date = Date.init,
          report: @escaping @MainActor (String, DeliveryAnalytics.Outcome?) -> Void = { DeliveryAnalytics.shared.action($0, $1) },
@@ -365,6 +401,19 @@ final class ParcelFeedbackModel: ObservableObject {
     /// visit, for what its reader tells only later; Pip asks it until they answer, whatever the
     /// answer, then it waits for the parcel's next update (`Moment.held`).
     var standing: ParcelFeedbackQuestion? { page?.question }
+
+    /// Pip's reply to a wrong status or estimate just given in place: the carrier to contact, beside the details.
+    var contactReply: ParcelFeedbackMissingStep.Help? {
+        guard repliesContact, moment == .sent || moment == .noted else { return nil }
+        return page?.contact
+    }
+
+    /// Held back by an answer a delivery issue may lie behind: the carrier to contact, said quietly in Pip's place, unless
+    /// the page's note on a parcel gone quiet links its help already.
+    var contactLine: ParcelFeedbackMissingStep.Help? {
+        guard moment == .held, heldContact, let page, !page.helpShown else { return nil }
+        return page.contact
+    }
 
     /// Takes what the page shows now. Another parcel, or a carrier found while the page was open, starts over;
     /// a new update brings back a question held back. A page that opens on it held back counts so, once for each update.
@@ -381,16 +430,23 @@ final class ParcelFeedbackModel: ObservableObject {
             reviewDue = false
             claimCounted = nil
             heldCounted = nil
+            lineCounted = nil
         }
         if before?.subject != page?.subject || before?.question != page?.question {
             moment = start(page)
             given = nil
+            repliesContact = false
         } else if moment == .held, let page, !memory.heldBack(page.subject, update: page.update) {
             moment = .ask
         }
+        heldContact = moment == .held && page.map { memory.contactAfter($0.subject, update: $0.update) } == true
         if moment == .held, let page, heldCounted != page.update {
             heldCounted = page.update
             report("parcel-feedback-held", nil)
+        }
+        if contactLine != nil, let page, lineCounted != page.update {
+            lineCounted = page.update
+            report("parcel-feedback-contact-line-shown", nil)
         }
     }
 
@@ -478,10 +534,14 @@ final class ParcelFeedbackModel: ObservableObject {
         guard let page, moment == .reasons else { return }
         let answer = Words(id: UUID(), reasons: [reason], asked: .page)
         given = answer
+        // A wrong status or estimate may be a delivery issue: Pip's reply names the carrier to contact, where it has a page.
+        repliesContact = ParcelFeedbackReason.issues.contains(reason) && page.contact != nil
+        if repliesContact { report("parcel-feedback-contact-reply-shown", nil) }
         moment = .sent
         if await deliver(.wrong(id: answer.id, reasons: answer.reasons, asked: .page, language: page.language), for: page) { return }
         guard self.page?.subject == page.subject else { return }
         given = nil
+        repliesContact = false
         moment = .reasons
         word = .failed
     }
@@ -509,6 +569,8 @@ final class ParcelFeedbackModel: ObservableObject {
     func wrongOnReturn() {
         review.noteBadMoment(at: now())
         word = nil
+        // Asked on the way back, the answer gets no reply naming the carrier.
+        repliesContact = false
         words = Words(id: UUID(), reasons: [], asked: .back)
     }
 
@@ -569,7 +631,7 @@ final class ParcelFeedbackModel: ObservableObject {
             guard let client else { throw DeliveryAPIError.parcelMissing }
             try await client.send(feedback)
             if counted { report(action, .success) }
-            memory.rememberAnswer(page.subject, update: page.update)
+            memory.rememberAnswer(page.subject, update: page.update, contact: feedback.mayHideIssue)
             // The reader found the page right: on a parcel with nothing wrong, the moment to ask for a rating.
             if feedback.answer == .right, review.isDue(at: now(), calm: page.untroubled) { reviewDue = true }
             return true
@@ -596,6 +658,8 @@ extension ParcelFeedbackModel {
     func preview(_ variant: String) {
         guard let page else { return }
         given = Words(id: UUID(), reasons: [.steps], asked: .page)
+        repliesContact = false
+        heldContact = false
         switch variant {
         case "held", "quiet": moment = .held
         case "reasons": moment = .reasons
@@ -608,6 +672,11 @@ extension ParcelFeedbackModel {
             given = answer
             moment = variant == "missingNoted" ? .missingNoted : .missing
             if variant == "missingWords" { words = answer }
+        case "contact", "contactNoted":
+            given = Words(id: UUID(), reasons: [.status], asked: .page)
+            repliesContact = page.contact != nil
+            moment = variant == "contactNoted" ? .noted : .sent
+        case "contactLine": (moment, heldContact) = (.held, true)
         case "early": moment = .early
         case "named": moment = .named
         case "back": word = .back(site: page.carrier)

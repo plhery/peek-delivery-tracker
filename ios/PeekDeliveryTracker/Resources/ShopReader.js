@@ -63,6 +63,20 @@
     return typeof prefix === 'string' && prefix !== '' && (path === prefix || path.indexOf(prefix.replace(/\/$/, '') + '/') === 0);
   }
 
+  /**
+   * An address's path as the rules' `paths` name it: without the language segment a shop puts first when the reader
+   * picked a language other than the site's own (Amazon's `/-/en/`), which the rules' `language` pattern finds.
+   */
+  function pathOf(target) {
+    var path = target ? target.pathname : '';
+    if (typeof paths.language !== 'string' || !paths.language) return path;
+    try {
+      return path.replace(new RegExp(paths.language), '') || '/';
+    } catch {
+      return path;
+    }
+  }
+
   // A rule's place on the page: a CSS selector, whose text is read, or `{ css, attr }`, whose attribute is.
   function css(entry) {
     return typeof entry === 'string' ? entry : entry && entry.css;
@@ -132,7 +146,7 @@
 
   function trackLink(target) {
     var orders = read.orders || {};
-    var path = target.pathname;
+    var path = pathOf(target);
     var tracks = list(orders.trackPaths).concat(list(paths.track));
     if (!tracks.some(function (prefix) { return under(path, prefix); })) return false;
     return !list(orders.skipPaths).some(function (part) { return path.indexOf(part) >= 0; });
@@ -566,7 +580,7 @@
   }
 
   var answer;
-  var path = here ? here.pathname : '';
+  var path = pathOf(here);
   if (doc.querySelector('input[type="password"]') || list(paths.signIn).some(function (prefix) { return under(path, prefix); })) {
     answer = { page: 'signIn', understood: true };
   } else if (list(paths.checks).some(function (prefix) { return under(path, prefix); })) {

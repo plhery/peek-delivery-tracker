@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Written by hand for Peek's tests, after the shape public order readers describe: made-up orders, items and ids. -->
+<!-- Written by hand for Peek's tests, after the shape public order readers describe: made-up orders, items and ids.
+     The second order's header is the list Amazon's desktop page has, the date in its first item. -->
 <html lang="fr-FR"><head><meta charset="utf-8"><title>Vos commandes</title></head><body>
 <div class="your-orders-content-container">
   <h1>Vos commandes</h1>
@@ -38,8 +39,19 @@
 
   <div class="order-card js-order-card">
     <div class="order-header">
-      <span class="order-date-invoice-item">Commande effectuée le 12 décembre 2026</span>
-      <div class="yohtmlc-order-id"><span>N° de commande</span> <span dir="ltr">402-0000000-0000002</span></div>
+      <ul class="order-header__header-list">
+        <li class="order-header__header-list-item">
+          <div class="a-row a-size-mini"><span class="a-color-secondary a-text-caps">Commande effectuée</span></div>
+          <div class="a-row"><span class="a-size-base a-color-secondary aok-break-word">12 décembre 2026</span></div>
+        </li>
+        <li class="order-header__header-list-item">
+          <div class="a-row a-size-mini"><span class="a-color-secondary a-text-caps">Total</span></div>
+          <div class="a-row"><span class="a-size-base a-color-secondary aok-break-word">24,90 €</span></div>
+        </li>
+        <li class="order-header__header-list-item">
+          <div class="yohtmlc-order-id"><span>N° de commande</span> <span dir="ltr">402-0000000-0000002</span></div>
+        </li>
+      </ul>
     </div>
     <div class="delivery-box">
       <div class="js-shipment-info-container">

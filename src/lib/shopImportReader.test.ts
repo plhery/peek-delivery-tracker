@@ -85,6 +85,35 @@ describe('the shop reader on Amazon', () => {
     ]);
   });
 
+  it('reads the orders page a phone gets, a tile per item, its packages grouped by the order their Track link names', () => {
+    const answer = read(fixture('orders-mobile.html'), orders);
+    const track = (shipment: string) => 'https://www.amazon.fr/-/en/progress-tracker/package?ref=ppx_yo_mob_b_track'
+      + `&orderId=402-0000000-0000004&_encoding=UTF8&shipmentId=${shipment}&packageIndex=0&vt=YOUR_ORDERS`;
+
+    expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
+    // The delivered item links to an overview page and the cancelled order to its details: neither is a Track page.
+    expect(answer.orders).toEqual([{
+      order: '402-0000000-0000004', placed: null, items: ['Desk lamp, warm white', 'USB-C cable, 2 m'], nothing: false,
+      packages: [
+        { order: '402-0000000-0000004', shipment: 'SynthShip07', item: null, index: '0', track: track('SynthShip07'),
+          items: ['Desk lamp, warm white'], status: 'Arriving Monday' },
+        { order: '402-0000000-0000004', shipment: 'SynthShip08', item: null, index: '0', track: track('SynthShip08'),
+          items: ['USB-C cable, 2 m'], status: 'Arriving tomorrow' },
+      ],
+    }]);
+  });
+
+  it('reads the pages of a site shown in another language, whose paths start with it', () => {
+    const english = 'https://www.amazon.fr/-/en/progress-tracker/package?orderId=402-0000000-0000001&shipmentId=SynthShip02&packageIndex=0';
+
+    expect(read(fixture('track-ups.html'), english)).toMatchObject({ page: 'track', understood: true, parcel: { number: '1Z999AA10123456784' } });
+    expect(read(fixture('orders.html'), 'https://www.amazon.fr/-/en/your-orders/orders')).toMatchObject({ page: 'orders', understood: true });
+    expect(read('<html><body></body></html>', 'https://www.amazon.fr/-/de_DE/ap/signin?arb=synthetic').page).toBe('signIn');
+    // Only a language: another segment is a path the rules don't name.
+    expect(read(fixture('track-ups.html'), 'https://www.amazon.fr/-/basket/progress-tracker/package').page).toBe('other');
+    expect(read(fixture('track-ups.html'), english, now, { ...amazon, paths: { ...amazon.paths, language: undefined } }).page).toBe('other');
+  });
+
   it('reads a Track page: the state code and its stage, the number, the carrier and the dated updates', () => {
     const answer = read(fixture('track-ups.html'), track);
 
@@ -208,5 +237,6 @@ describe('the shop reader on Amazon', () => {
     for (const prefix of one.carrierPrefixes) expect(() => new RegExp(prefix, 'iu'), prefix).not.toThrow();
     expect(new RegExp(one.numberPattern).test('TRACKING')).toBe(false);
     expect(new RegExp(list.orderPattern).test('402-0000000-0000001')).toBe(true);
+    expect('/-/en/your-orders/orders'.replace(new RegExp(amazon.paths.language), '')).toBe('/your-orders/orders');
   });
 });

@@ -745,8 +745,12 @@ Key server modules:
     as `ShopReader.js`, on the orders and Track pages the rules name. With the rules' `read`
     part it answers each order's day, items and packages (one per Track link) on the orders
     page, and on a Track page the number, carrier, status code and dated updates. It reads
-    nothing on a page with a password field. Its tests use pages written by hand with
-    made-up orders (`shared/shop-import/fixtures/`).
+    Amazon's desktop orders page (a card per order) and the one a phone gets (a tile per
+    item, grouped by the order its Track link names; a delivered item there links to an
+    overview page, not to its Track page, so it isn't listed). Paths are matched without the
+    language segment the rules' `paths.language` finds (`/-/en/` on a site shown in English).
+    It reads nothing on a page with a password field. Its tests use pages written by hand
+    with made-up orders (`shared/shop-import/fixtures/`).
   - Each account's sign-in to a site lives in web data of its own: on Android a WebView
     profile, left out of backups and device transfers; on iPhone, iPad and Mac a website
     data store named for the account and site, left out of the iPhone's and iPad's backups.

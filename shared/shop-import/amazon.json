@@ -2,14 +2,15 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-13.3",
+  "version": "2026-12-13.4",
   "enabled": true,
   "paths": {
     "signIn": ["/ap/signin"],
     "checks": ["/ap/cvf", "/ap/mfa", "/errors/validateCaptcha"],
     "orders": "/your-orders/orders",
     "track": "/progress-tracker/package",
-    "share": "/progress-tracker/package/share"
+    "share": "/progress-tracker/package/share",
+    "language": "^/-/[a-z]{2}(?:[_-][a-zA-Z]{2})?(?=/)"
   },
   "codes": {
     "ORDER_PLACED": "registered",
@@ -100,20 +101,24 @@
       "card": [".order-card", ".js-order-card"],
       "orderPattern": "\\b(?:\\d{3}|D\\d{2})-\\d{7}-\\d{7}\\b",
       "nothingToSend": "^D\\d{2}-",
-      "placed": ["[data-component='orderDate']", ".order-date-invoice-item", "[data-component='briefOrderInfo'] .a-column"],
-      "box": [".delivery-box", ".shipment", "[data-component='shipments'] .a-box"],
+      "placed": [
+        "[data-component='orderDate']", ".order-date-invoice-item", "[data-component='briefOrderInfo'] .a-column",
+        ".order-header__header-list-item .a-size-base"
+      ],
+      "box": [".delivery-box", ".shipment", "[data-component='shipments'] .a-box", ".past-purchase-tile"],
       "items": [
         ".yohtmlc-product-title",
         "[data-component='itemTitle']",
         ".yohtmlc-item a",
         ".yo-enhanced-title a",
         { "css": ".product-grid-image img[alt]", "attr": "alt" },
+        { "css": ".past-purchase-tile__asin-thumbnail img[alt]", "attr": "alt" },
         { "css": "a[href*='/dp/'] img[alt]", "attr": "alt" },
         { "css": "a[href*='/gp/product/'] img[alt]", "attr": "alt" }
       ],
       "status": [
         ".delivery-box__primary-text", ".yohtmlc-shipment-status-primaryText", ".js-shipment-info-container .a-row",
-        ".od-status-message"
+        ".od-status-message", ".past-purchase-tile__asin-information-primary-text-container"
       ],
       "next": ["ul.a-pagination li.a-last a"]
     },

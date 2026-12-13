@@ -57,8 +57,8 @@ it('lists the account\'s orders, oldest first, and keeps a new one with its titl
   }), { params: Promise.resolve({}) });
   expect(created.status).toBe(201);
   expect(await created.json()).toEqual(order);
-  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/create_account_order', {
-    method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: 'Size 42' },
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/keep_account_order', {
+    method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: 'Size 42', p_shop_name: null, p_ordered_on: null, p_stage: null },
   });
   expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['kept', 'web']]);
 });
@@ -90,8 +90,8 @@ it('counts an order a guest brought from its device on signing in as moved, not 
     body: JSON.stringify(body),
   }), { params: Promise.resolve({}) });
   expect((await keep({ label: 'Shoes', note: 'Size 42', from_device: true })).status).toBe(201);
-  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/create_account_order', {
-    method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: 'Size 42' },
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/keep_account_order', {
+    method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: 'Size 42', p_shop_name: null, p_ordered_on: null, p_stage: null },
   });
   expect((await keep({ label: 'Shoes', from_device: false })).status).toBe(201);
   expect((await keep({ label: 'Shoes', from_device: null })).status).toBe(201);

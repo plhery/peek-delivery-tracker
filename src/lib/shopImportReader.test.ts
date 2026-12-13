@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import { runInThisContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import amazon from '../../shared/shop-import/amazon.json';
+import temu from '../../shared/shop-import/temu.json';
 
 /**
- * The shop reader the apps run in a shop's web view (shared/shop-import/reader.js), with Amazon's rules, on pages
- * written by hand with made-up orders (shared/shop-import/fixtures/amazon). Nothing here comes from a real account.
+ * The shop reader the apps run in a shop's web view (shared/shop-import/reader.js), with each shop's rules, on pages
+ * written by hand with made-up orders (shared/shop-import/fixtures/<shop>). Nothing here comes from a real account.
  */
 type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number) => Record<string, unknown>;
 
@@ -336,5 +337,54 @@ describe('the shop reader on Amazon', () => {
     expect(new RegExp(one.numberPattern).test('TRACKING')).toBe(false);
     expect(new RegExp(list.orderPattern).test('402-0000000-0000001')).toBe(true);
     expect('/-/en/your-orders/orders'.replace(new RegExp(amazon.paths.language), '')).toBe('/your-orders/orders');
+  });
+});
+
+describe('the shop reader on Temu', () => {
+  const temuPage = (name: string) => readFileSync(join(shared, 'fixtures', 'temu', name), 'utf8');
+  const temuOrders = 'https://www.temu.com/bgt_orders.html';
+  const readTemu = (html: string, url = temuOrders) => reader(page(html), url, temu, 'temu.com', now);
+
+  it('reads the orders out of the JSON the phone page is built from: each order\'s number, day, items and stage', () => {
+    const answer = readTemu(temuPage('orders-mobile.html'));
+
+    expect(answer).toMatchObject({ schema: 1, rules: temu.version, page: 'orders', understood: true, next: null });
+    expect(answer.orders).toEqual([
+      {
+        // Ordered at 00:30 in Zurich, the page's own time zone, on the 13th: still the 12th in UTC.
+        order: 'PO-211-00000000000000001', placed: '2026-12-13', stage: 'preparing', nothing: false,
+        items: ['Phone stand {adjustable}, "aluminium"', 'Desk lamp, warm white'],
+        // The warehouse is still preparing it: its only package is Temu's placeholder, so it isn't shipped yet.
+        packages: [],
+      },
+      {
+        order: 'PO-211-00000000000000002', placed: '2026-12-10', nothing: false,
+        items: ['Wool socks, 3 pairs', 'Rain cover'],
+        // A package whose Track link leaves the site is none.
+        packages: [{
+          order: 'PO-211-00000000000000002', shipment: 'SynthPkg02', item: null, index: null,
+          track: 'https://www.temu.com/bgst_express.html?parent_order_sn=PO-211-00000000000000002&package_sn=SynthPkg02&transport_method=0',
+          items: ['Wool socks, 3 pairs'], status: 'In transit',
+        }],
+      },
+    ]);
+  });
+
+  it('reads an empty list as nothing to add, and a page without its JSON as one it doesn\'t understand', () => {
+    expect(readTemu(temuPage('orders-empty-mobile.html'))).toMatchObject({ page: 'orders', understood: true, orders: [] });
+    // The computer's page fills its list after it loads, and a page whose JSON doesn't parse has none.
+    expect(readTemu('<html><body><script>window.rawData={"store":{}};</script></body></html>'))
+      .toMatchObject({ page: 'orders', understood: false, orders: [] });
+    expect(readTemu(temuPage('orders-mobile.html').replace(';document.dispatchEvent', '')
+      .replace('"renderKey":"PO-211-00000000000000002"}', '"renderKey":')))
+      .toMatchObject({ page: 'orders', understood: false });
+  });
+
+  it('runs nothing of the page and reads nothing off its JSON but what the rules name', () => {
+    const answer = JSON.stringify(readTemu(temuPage('orders-mobile.html')));
+
+    expect(answer).not.toContain('synthetic');
+    expect(answer).not.toContain('example.com');
+    expect(answer).not.toContain('goods.html');
   });
 });

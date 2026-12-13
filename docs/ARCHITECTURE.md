@@ -775,6 +775,13 @@ Key server modules:
     in English). An orders page without an order is an empty list where the rules'
     `read.orders.list` is on it and no link names an order (none in the period it shows), so
     the read says there is nothing to add; otherwise the shop changed its page.
+  - A shop that builds its orders page from JSON one of its inline scripts assigns (Temu's
+    phone page, `window.rawData`) is read from that JSON, never by running the script: the
+    rules' `read.orders.state` names the list and each order's number, day, items, stage and
+    packages, and a package it marks as a placeholder (what the warehouse is still preparing)
+    is none, so that order is kept as not shipped yet. Temu's rules are served with its site
+    off as `unchecked`, which no app offers, until its Track page and sign-in are read on a
+    shipped order.
   - The reader reads by page structure, link paths and the page's state, not by one
     language's words, so it reads any site in any display language. Days, months, the order
     of a date in numbers, the words after a number (年 月 日) and before or after noon come

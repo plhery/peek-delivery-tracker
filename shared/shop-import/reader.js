@@ -232,12 +232,163 @@
   }
 
   /**
+   * The object a page's own inline script assigns to `name` (`window.rawData = {...}`), parsed as JSON: the reader
+   * runs none of the page's scripts, it only reads this one's text. Null when no script assigns it an object.
+   */
+  function assigned(name) {
+    if (typeof name !== 'string' || !name) return null;
+    var found = null;
+    select(doc, 'script:not([src])').some(function (script) {
+      var text = script.textContent || '';
+      for (var at = text.indexOf(name); at >= 0 && found === null; at = text.indexOf(name, at + name.length)) {
+        if (at > 0 && /[\w$.]/.test(text.charAt(at - 1))) continue;
+        var head = /^\s*=\s*/.exec(text.slice(at + name.length, at + name.length + 8));
+        if (!head) continue;
+        var start = at + name.length + head[0].length;
+        if (text.charAt(start) !== '{') continue;
+        var end = objectEnd(text, start);
+        try {
+          found = end > start ? JSON.parse(text.slice(start, end)) : null;
+        } catch {
+          found = null;
+        }
+        if (found === null || typeof found !== 'object' || Array.isArray(found)) found = null;
+      }
+      return found !== null;
+    });
+    return found;
+  }
+
+  /** Just past the brace that closes the JSON object opening at `start`, skipping strings; -1 when it never closes. */
+  function objectEnd(text, start) {
+    var depth = 0;
+    var quoted = false;
+    for (var index = start; index < text.length; index += 1) {
+      var character = text.charAt(index);
+      if (quoted) {
+        if (character === '\\') index += 1;
+        else if (character === '"') quoted = false;
+      } else if (character === '"') {
+        quoted = true;
+      } else if (character === '{' || character === '[') {
+        depth += 1;
+      } else if (character === '}' || character === ']') {
+        depth -= 1;
+        if (depth === 0) return index + 1;
+      }
+    }
+    return -1;
+  }
+
+  /** The values at a JSON path, where `*` steps into each item of an array: `orderList.*.goods.name`. */
+  function each(value, jsonPath) {
+    if (typeof jsonPath !== 'string' || !jsonPath) return [];
+    var found = [value];
+    jsonPath.split('.').forEach(function (key) {
+      var next = [];
+      found.forEach(function (item) {
+        if (item === null || typeof item !== 'object') return;
+        if (key === '*') {
+          if (Array.isArray(item)) next = next.concat(item);
+        } else if (Object.prototype.hasOwnProperty.call(item, key)) {
+          next.push(item[key]);
+        }
+      });
+      found = next;
+    });
+    return found.filter(function (item) { return item !== undefined && item !== null; });
+  }
+
+  /** The first value at a JSON path as text (a number as its digits), cut to `most`. */
+  function textAt(value, jsonPath, most) {
+    var picked = each(value, jsonPath)[0];
+    return clean(typeof picked === 'number' ? String(picked) : picked, most);
+  }
+
+  /** The texts at a JSON path, once each, at most `most` of them. */
+  function textsAt(value, jsonPath, most) {
+    var found = [];
+    each(value, jsonPath).forEach(function (item) {
+      var text = clean(item, 200);
+      if (text && found.indexOf(text) < 0 && found.length < most) found.push(text);
+    });
+    return found;
+  }
+
+  var ORDER_STAGES = ['ordered', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
+
+  /**
+   * The orders a shop's orders page lists in its own JSON (`read.orders.state`), for a shop that builds the page from
+   * it: each order's number (it must fit `orderPattern`), day, items and stage, and a package per shipped package with
+   * its Track link, items and status line. A package `state.package.unshipped` marks (a shop's placeholder for what
+   * the warehouse is still preparing) is none: an order with only those isn't shipped yet. Null without the JSON, so
+   * the page is read from its elements.
+   */
+  function stateOrders(rule) {
+    var state = assigned(rule.script);
+    var listed = state ? each(state, rule.list)[0] : null;
+    if (!Array.isArray(listed)) return null;
+    var pattern;
+    try {
+      pattern = new RegExp('^(?:' + ((read.orders || {}).orderPattern || '$^') + ')$');
+    } catch {
+      return null;
+    }
+    var zone = [textAt(state, rule.timeZone, 60), site.timeZone].filter(function (value) {
+      return typeof value === 'string' && validZone(value);
+    })[0] || 'UTC';
+    var box = rule.package || {};
+    var stages = (rule.stage || {}).codes || {};
+    var count = 0;
+    var orders = [];
+    listed.forEach(function (entry) {
+      var order = textAt(entry, rule.order, 80);
+      if (!order || !pattern.test(order) || orders.length >= MOST_PACKAGES) return;
+      var placed = each(entry, rule.placed)[0];
+      var day = null;
+      if (typeof placed === 'number' && isFinite(placed) && placed > 0) {
+        var clock = wall(zone, rule.placedUnit === 's' ? placed * 1000 : placed);
+        day = clock.year + '-' + pad(clock.month + 1) + '-' + pad(clock.day);
+      } else if (typeof placed === 'string') {
+        var parsed = dayOf(clean(placed, 120) || '', locales(null), zone);
+        day = parsed ? parsed.year + '-' + pad(parsed.month + 1) + '-' + pad(parsed.day) : null;
+      }
+      var code = textAt(entry, (rule.stage || {}).path, 40);
+      var stage = code !== null && Object.prototype.hasOwnProperty.call(stages, code) && ORDER_STAGES.indexOf(stages[code]) >= 0
+        ? stages[code] : null;
+      var found = { order: order, placed: day, items: textsAt(entry, rule.items, MOST_ORDER_ITEMS), packages: [], nothing: false };
+      if (stage) found.stage = stage;
+      each(entry, rule.packages).forEach(function (shipped) {
+        if (count >= MOST_PACKAGES || shipped === null || typeof shipped !== 'object') return;
+        if (box.unshipped && each(shipped, box.unshipped)[0] === true) return;
+        var named = onSite(textAt(shipped, box.track, 2000));
+        if (!named || !under(pathOf(named), paths.track)) return;
+        count += 1;
+        var items = textsAt(shipped, box.items, MOST_PACKAGE_ITEMS);
+        found.packages.push({
+          order: order,
+          shipment: textAt(shipped, box.shipment, 80),
+          item: null,
+          index: null,
+          track: named.href,
+          items: items.length ? items : found.items.slice(0, MOST_PACKAGE_ITEMS),
+          status: textAt(shipped, box.status, 120),
+        });
+      });
+      orders.push(found);
+    });
+    return orders;
+  }
+
+  /**
    * The orders on the page, each with its Track links' packages: an order card's number, day and items, and per package
    * the items and status line of the box its link sits in. An order with no Track link has no packages: not shipped
    * yet, or one with nothing to send (`nothing`). Without cards, the packages are grouped by the order their link names.
    */
   function ordersPage() {
     var rule = read.orders || {};
+    var listed = rule.state ? stateOrders(rule.state) : null;
+    if (listed) return { page: 'orders', understood: true, orders: listed, next: null };
     var params = rule.params || {};
     var cards = all(doc, rule.card);
     var orders = cards.map(function (card) {

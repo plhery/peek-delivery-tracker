@@ -105,6 +105,14 @@ describe('the rules', () => {
     expect(served.signed).toEqual({ rules: JSON.stringify(json('amazon.json')), signature: signatures.amazon });
   });
 
+  it('serve Temu off, its site not checked yet, so no app offers it and the server takes none of its reads', () => {
+    const rules = SHOP_RULES.find((entry) => entry.shop === 'temu');
+
+    expect(rules).toMatchObject({ enabled: false, reason: 'unchecked' });
+    expect(rules?.sites.map(({ site, enabled, reason }) => ({ site, enabled, reason }))).toEqual([{ site: 'temu.com', enabled: false, reason: 'unchecked' }]);
+    expect(siteShop('temu.com')?.shop).toBe('temu');
+  });
+
   it('give each Amazon marketplace its own entry, every one of them on, still for the listed accounts only', () => {
     expect(amazon.sites.map((site) => site.site).sort()).toEqual([
       'amazon.ae', 'amazon.ca', 'amazon.co.jp', 'amazon.co.uk', 'amazon.co.za', 'amazon.com', 'amazon.com.au', 'amazon.com.be',

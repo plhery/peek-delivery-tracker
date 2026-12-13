@@ -1,0 +1,53 @@
+{
+  "shop": "temu",
+  "name": "Temu",
+  "schema": 1,
+  "version": "2026-12-13.1",
+  "enabled": false,
+  "reason": "unchecked",
+  "paths": {
+    "signIn": ["/login.html"],
+    "checks": [],
+    "orders": "/bgt_orders.html",
+    "track": "/bgst_express.html",
+    "language": "^/[a-z]{2}(?:-[a-z]{2})?(?=/)"
+  },
+  "codes": {},
+  "sites": [
+    {
+      "site": "temu.com",
+      "hosts": ["www.temu.com"],
+      "locales": ["en-US", "en-GB", "de-DE", "fr-FR", "it-IT", "es-ES", "nl-NL", "pl-PL", "pt-PT"],
+      "enabled": false,
+      "reason": "unchecked"
+    }
+  ],
+  "read": {
+    "orders": {
+      "state": {
+        "script": "window.rawData",
+        "list": "stores.store.all.list",
+        "timeZone": "stores.store.$timezone",
+        "order": "parentOrderSn",
+        "placed": "parentOrderTime",
+        "placedUnit": "s",
+        "items": "orderList.*.orderGoods.goodsName",
+        "stage": { "path": "parentStatus", "codes": { "2": "preparing" } },
+        "packages": "deliveryShippingModule.shippingModuleList.*.packageList.*",
+        "package": {
+          "unshipped": "virtualPackage",
+          "shipment": "packageSn",
+          "track": "packageDetailJumpUrl",
+          "items": "goodsVolist.*.goodsName",
+          "status": "orderPackageStatusDesc"
+        }
+      },
+      "orderPattern": "PO-\\d{3}-\\d{10,24}",
+      "params": {
+        "order": ["parent_order_sn"],
+        "shipment": ["package_sn"]
+      }
+    },
+    "track": {}
+  }
+}

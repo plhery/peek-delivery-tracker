@@ -3,6 +3,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import amazon from '../../../shared/shop-import/amazon.json';
 import signatures from '../../../shared/shop-import/signatures.json';
+import temu from '../../../shared/shop-import/temu.json';
 import type { ApiStage } from '../../generated/apiContract';
 import type { ShopImportSettings } from './settings';
 
@@ -96,8 +97,11 @@ export function checkShopRules(rules: unknown): ShopRules {
   return value as ShopRules;
 }
 
-/** Every shop's rules, as committed. */
-export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon)];
+/**
+ * Every shop's rules, as committed. A site not checked yet on a real account is served off with the reason `unchecked`,
+ * which the apps don't offer (Temu: its orders page is read, its Track page and sign-in wait for a shipped order).
+ */
+export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(temu)];
 
 /** Each shop's signature over its committed file's compact JSON (signatures.json). */
 const SIGNATURES: Readonly<Record<string, string>> = signatures;

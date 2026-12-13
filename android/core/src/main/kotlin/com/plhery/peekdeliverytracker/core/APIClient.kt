@@ -11,7 +11,6 @@ import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierResponse
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
 import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
-import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteAccountRequest
@@ -484,20 +483,19 @@ class DeliveryApiClient(
     suspend fun orders(): List<ParcelOrder> = request(ORDERS, ParcelOrdersResponse.serializer()).orders
 
     /**
-     * Keeps an order named [label], with no number yet: from the [shop] it names ("Amazon"), placed on [orderedOn]
-     * (`2026-12-08`) and at [stage] there, where known.
+     * Keeps an order named [label], with no number yet: from the [shop] it names ("Amazon"), with the day it was placed
+     * and its stage there, where known.
      */
-    suspend fun keepOrder(label: String, shop: String? = null, orderedOn: String? = null, stage: OrderStage? = null): ParcelOrder {
-        val body = CreateParcelOrderRequest(label = label, shop = shop, orderedOn = orderedOn, stage = stage)
-        return request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), body))
-    }
+    suspend fun keepOrder(label: String, shop: ShopOrder? = null): ParcelOrder =
+        request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), orderRequest(label, shop = shop)))
 
     /**
-     * Brings an order a guest kept on this phone into the account (`from_device`, which the server counts as moved and
-     * the analytics leave out): true once kept, false when the account has no room for it (409).
+     * Brings an order a guest kept on this phone into the account, with its note and [shop] (`from_device`, which the
+     * server counts as moved and the analytics leave out): true once kept, false when the account has no room for it
+     * (409).
      */
-    suspend fun moveOrder(label: String, note: String?): Boolean {
-        val body = encode(CreateParcelOrderRequest.serializer(), CreateParcelOrderRequest(label = label, note = note, fromDevice = true))
+    suspend fun moveOrder(label: String, note: String?, shop: ShopOrder? = null): Boolean {
+        val body = encode(CreateParcelOrderRequest.serializer(), orderRequest(label, note, shop, fromDevice = true))
         return rawRequest(ORDERS, "POST", body, missing = 409).statusCode != 409
     }
 

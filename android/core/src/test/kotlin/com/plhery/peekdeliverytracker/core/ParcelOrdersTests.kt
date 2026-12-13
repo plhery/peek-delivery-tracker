@@ -2,10 +2,12 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
+import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopId
+import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
 import java.util.UUID
@@ -81,6 +83,26 @@ class ParcelOrdersTests {
             Json.parseToJsonElement("""{"label":"Running shoes","shop":"Amazon","ordered_on":"2026-10-26","stage":"preparing"}"""),
             Json.parseToJsonElement(transport.requests.single().text().orEmpty()),
         )
+    }
+
+    @Test
+    fun aShopIsKeptAsTheServerKeepsItAndADayTooOldOrTooLateIsLeftOut() {
+        val now = Instant.parse("2026-12-13T12:00:00Z")
+        assertEquals(ShopOrder("Amazon", LocalDate.of(2026, 12, 8), OrderStage.Shipped), ShopOrder(" amazon.co.uk ", LocalDate.of(2026, 12, 8), OrderStage.Shipped).kept(now))
+        assertEquals(ShopOrder("AliExpress", LocalDate.of(2026, 12, 15)), ShopOrder("www.AliExpress.com", LocalDate.of(2026, 12, 15)).kept(now))
+        assertEquals(ShopOrder("Corner Bike Shop", null), ShopOrder("  Corner \n Bike   Shop ", LocalDate.of(2026, 12, 16)).kept(now))
+        assertEquals(ShopOrder("Temu", null), ShopOrder("TEMU", LocalDate.of(2024, 12, 1)).kept(now))
+        assertNull(ShopOrder("   ").kept(now))
+
+        assertEquals("x".repeat(40), ShopNames.stored("x".repeat(45)))
+        assertEquals("😀".repeat(40), ShopNames.stored("😀".repeat(41)))
+        assertEquals(ShopId.Ebay, ShopNames.id("ebay.de"))
+        assertNull(ShopNames.id("ebaystore"))
+        assertNull(ShopNames.id("shop.ebay.de"))
+        assertEquals(FromShop(ShopId.Shein, "Shein"), ShopNames.fromShop("Shein"))
+        assertEquals(FromShop(null, "Corner Bike Shop"), ShopNames.fromShop("Corner Bike Shop"))
+        assertNull(ShopNames.fromShop(" "))
+        for (id in ShopId.entries) assertEquals(id, ShopNames.id(ShopNames.name(id)))
     }
 
     @Test
@@ -165,7 +187,7 @@ class ParcelOrdersTests {
         }
 
         override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder {
-            requests += "keep"
+            requests += "keep" + (shop?.let { " $it" } ?: "")
             val order = ParcelOrder(UUID(0, 9), label, null, "2026-10-29T10:00:00.000Z")
             orders = orders + order
             return order
@@ -186,8 +208,8 @@ class ParcelOrdersTests {
         /** Each order brought from the phone: kept (true), refused for room (false), or a failure thrown. */
         var moving: (String) -> Boolean = { true }
 
-        override suspend fun move(label: String, note: String?): Boolean {
-            requests += "move $label${note?.let { " ($it)" } ?: ""}"
+        override suspend fun move(label: String, note: String?, shop: ShopOrder?): Boolean {
+            requests += "move $label${note?.let { " ($it)" } ?: ""}${shop?.let { " $it" } ?: ""}"
             val kept = moving(label)
             if (kept) orders = orders + ParcelOrder(UUID(0, 20L + orders.size), label, note, "2026-10-29T10:00:00.000Z")
             return kept
@@ -387,6 +409,59 @@ class ParcelOrdersTests {
         assertEquals(emptyList<String>(), client.requests)
     }
 
+    /** Import from shops' order on a guest's phone is kept as the service keeps an account's: shop, day, stage and its time. */
+    @Test
+    fun aGuestsOrderFromAShopKeepsItsShopDayAndStageAsAnAccountsDoes() = runTest {
+        val defaults = MemoryDefaults()
+        val client = FakeClient()
+        val now = Instant.parse("2026-12-13T12:00:00Z")
+        val store = ParcelOrdersStore(client, DeviceOrders(defaults), now = { now })
+        val shop = ShopOrder("amazon.fr", LocalDate.of(2026, 12, 8), OrderStage.Preparing)
+
+        val kept = store.keep(OrdersOwner.Device, "Running shoes", shop)
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), kept.fromShop)
+        assertEquals("2026-12-08", kept.orderedOn)
+        assertEquals(OrderStage.Preparing, kept.stage)
+        assertEquals("2026-12-13T12:00:00Z", kept.stageAt)
+        assertEquals(listOf(kept), DeviceOrders(defaults).load())
+        assertEquals(ShopOrder("Amazon", LocalDate.of(2026, 12, 8), OrderStage.Preparing), kept.shopOrder)
+
+        // One without a shop has none of it.
+        val plain = store.keep(OrdersOwner.Device, "Desk lamp")
+        assertEquals(listOf(null, null, null, null), listOf(plain.fromShop, plain.orderedOn, plain.stage, plain.stageAt))
+        assertNull(plain.shopOrder)
+
+        // An account's goes to the service as given, for the service to keep it so.
+        store.keep(reader, "Running shoes", shop)
+        assertEquals(listOf("keep $shop"), client.requests)
+    }
+
+    @Test
+    fun aGuestsOrderStoredBeforeShopsLoadsAndAStageThisVersionCantReadIsLeftOut() {
+        val defaults = MemoryDefaults()
+        defaults.set(
+            ("[" + listOf(
+                """{"id":"$shoesId","name":"Running shoes","note":"Size 42","createdAt":"2026-10-28T09:00:00.000Z"}""",
+                """{"id":"${lamp.id}","name":"Desk lamp","createdAt":"2026-10-28T10:00:00.000Z","shop":"Temu","orderedOn":"someday",""" +
+                    """"stage":"teleported","stageAt":"2026-10-28T10:00:00.000Z"}""",
+                """{"id":"${UUID(0, 5)}","name":"Phone case","createdAt":"2026-10-28T11:00:00.000Z","shop":"Corner Bike Shop","orderedOn":"2026-10-27",""" +
+                    """"stage":"shipped","stageAt":"2026-10-28T11:00:00.000Z"}""",
+            ).joinToString(",") + "]").encodeToByteArray(),
+            "sdt.deviceOrders.v1",
+        )
+        assertEquals(
+            listOf(
+                shoes,
+                lamp.copy(fromShop = FromShop(ShopId.Temu, "Temu")),
+                ParcelOrder(
+                    UUID(0, 5), "Phone case", null, "2026-10-28T11:00:00.000Z", FromShop(null, "Corner Bike Shop"), "2026-10-27", OrderStage.Shipped,
+                    "2026-10-28T11:00:00.000Z",
+                ),
+            ),
+            DeviceOrders(defaults).load(),
+        )
+    }
+
     @Test
     fun aGuestsOrdersShareTheDevicesRoomWithItsParcels() = runTest {
         var parcels = 98
@@ -423,7 +498,9 @@ class ParcelOrdersTests {
     @Test
     fun signingInBringsTheOrdersKeptOnThisPhoneIntoTheAccount() = runTest {
         val defaults = MemoryDefaults()
-        DeviceOrders(defaults).save(listOf(shoes, lamp, shoes.copy(id = UUID(0, 5), label = "Phone case", note = null)))
+        // The phone case came from a shop; the day it was ordered is too old for the service now, and goes without it.
+        val case = shoes.copy(id = UUID(0, 5), label = "Phone case", note = null, fromShop = FromShop(ShopId.Temu, "Temu"), orderedOn = "2023-01-02", stage = OrderStage.Shipped)
+        DeviceOrders(defaults).save(listOf(shoes, lamp, case))
         val client = FakeClient()
         val counted = Counted()
         val store = ParcelOrdersStore(client, DeviceOrders(defaults), analytics = counted.count)
@@ -432,7 +509,7 @@ class ParcelOrdersTests {
         // The account has no room for the lamp: it stays here; the others join, oldest first, and the list reads them.
         client.moving = { it != "Desk lamp" }
         store.bringAlong(reader)
-        assertEquals(listOf("move Running shoes (Size 42)", "move Desk lamp", "move Phone case", "list"), client.requests)
+        assertEquals(listOf("move Running shoes (Size 42)", "move Desk lamp", "move Phone case ${ShopOrder("Temu", null, OrderStage.Shipped)}", "list"), client.requests)
         assertEquals(listOf(lamp), DeviceOrders(defaults).load())
         assertEquals(listOf("Running shoes", "Phone case"), store.orders(reader).map { it.label })
         // The service counts them as moved, not kept.
@@ -454,6 +531,21 @@ class ParcelOrdersTests {
         store.bringAlong(reader)
         assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
         assertTrue(defaults.values.isEmpty())
+    }
+
+    @Test
+    fun anOrderBroughtAlongSendsItsShopDayAndStageAsKeepingOneDoes() = runTest {
+        val shop = ShopOrder("Amazon", LocalDate.of(2026, 10, 26), OrderStage.Preparing)
+        val moving = serving(jsonResponse(201, shoesJson))
+        assertTrue(client(moving).moveOrder("Running shoes", "Size 42", shop))
+        assertEquals(
+            Json.parseToJsonElement("""{"label":"Running shoes","note":"Size 42","shop":"Amazon","ordered_on":"2026-10-26","stage":"preparing","from_device":true}"""),
+            Json.parseToJsonElement(moving.requests.single().text().orEmpty()),
+        )
+        // One body for both: keeping sends the same without from_device.
+        val keeping = serving(jsonResponse(201, shoesJson))
+        client(keeping).keepOrder("Running shoes", shop)
+        assertEquals(orderRequest("Running shoes", shop = shop), Json.decodeFromString(CreateParcelOrderRequest.serializer(), keeping.requests.single().text()!!))
     }
 
     @Test

@@ -1,9 +1,12 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,11 +20,12 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 
 // The web's `useParcelOrders` and `parcelOrdersApi.ts`: an order the reader keeps before the shop sends its tracking
-// number, a name and a note. It is not a parcel: no carrier, sync, notification or widget sees it. Its number, added
-// through Add, turns it into a parcel with its name and note, and the order goes. An account keeps its orders on the
-// service (`POST /api/orders/{id}/number` gives one its number); a guest keeps them on this phone ([DeviceOrders]), and
-// its number is the guest's lookup like any other. The demo keeps none. The iPhone's are `ParcelOrders.swift` and
-// `DeviceOrders`, the web's guest orders `src/peek/deviceOrders.ts`.
+// number, a name and a note, and the shop it comes from, the day it was ordered and its stage where Import from shops
+// read them. It is not a parcel: no carrier, sync, notification or widget sees it. Its number, added through Add, turns
+// it into a parcel with its name, note and shop, and the order goes. An account keeps its orders on the service
+// (`POST /api/orders/{id}/number` gives one its number); a guest keeps them on this phone ([DeviceOrders]), as the
+// service would keep them, and its number is the guest's lookup like any other. The demo keeps none. The iPhone's are
+// `ParcelOrders.swift` and `DeviceOrders`, the web's guest orders `src/peek/deviceOrders.ts`.
 
 internal const val ORDERS = "/api/orders"
 
@@ -40,30 +44,55 @@ interface ParcelOrdersClient {
     suspend fun remove(id: UUID)
 
     /**
-     * Brings an order a guest kept on this phone into the account (`from_device`, counted as moved, not kept): true once
-     * kept, false when the account has no room for it (409).
+     * Brings an order a guest kept on this phone into the account, with its note and [shop] (`from_device`, counted as
+     * moved, not kept): true once kept, false when the account has no room for it (409).
      */
-    suspend fun move(label: String, note: String?): Boolean
+    suspend fun move(label: String, note: String?, shop: ShopOrder? = null): Boolean
 }
 
 /** The orders' requests through the app's API client. */
 fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : ParcelOrdersClient {
     override suspend fun list() = orders()
 
-    override suspend fun keep(label: String, shop: ShopOrder?) = keepOrder(label, shop?.name, shop?.orderedOn?.toString(), shop?.stage)
+    override suspend fun keep(label: String, shop: ShopOrder?) = keepOrder(label, shop)
 
     override suspend fun change(id: UUID, label: String, note: String?) = changeOrder(id, label, note)
 
     override suspend fun remove(id: UUID) = removeOrder(id)
 
-    override suspend fun move(label: String, note: String?) = moveOrder(label, note)
+    override suspend fun move(label: String, note: String?, shop: ShopOrder?) = moveOrder(label, note, shop)
 }
+
+/**
+ * What keeping an order sends (`POST /api/orders`), Add's or Import from shops' for an account and a guest's brought
+ * along ([fromDevice]) alike: its name, note and shop, with the day and stage.
+ */
+internal fun orderRequest(label: String, note: String? = null, shop: ShopOrder? = null, fromDevice: Boolean? = null) = CreateParcelOrderRequest(
+    label = label, note = note, shop = shop?.name, orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage, fromDevice = fromDevice,
+)
 
 /**
  * The shop an order is kept from, as Import from shops reads it: its [name] ("Amazon"), the day it was placed there, and
  * how far the shop has it: the stage its orders page gives (Temu's), else ordered.
  */
-data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val stage: OrderStage = OrderStage.Ordered)
+data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val stage: OrderStage? = OrderStage.Ordered) {
+    /**
+     * As the service keeps it (`parcelOrders.ts`), for an account and on a guest's phone alike: the name as [ShopNames]
+     * keeps it, and the day while it is no older than two years and no later than tomorrow. Null where no name is left.
+     */
+    fun kept(now: Instant): ShopOrder? {
+        val name = ShopNames.stored(name) ?: return null
+        val day = orderedOn?.takeIf {
+            val midnight = it.atStartOfDay(ZoneOffset.UTC).toInstant()
+            midnight <= now + Duration.ofDays(2) && midnight >= now - Duration.ofDays(2 * 366)
+        }
+        return ShopOrder(name, day, stage)
+    }
+}
+
+/** The shop a kept order names, with the day it was ordered and its stage; none where it names no shop. */
+val ParcelOrder.shopOrder: ShopOrder?
+    get() = fromShop?.let { ShopOrder(it.name, orderedOn?.let(::calendarDay), stage) }
 
 /** Whose orders the list shows: an account's, kept on the service, or a guest's, kept on this phone ([DeviceOrders]). */
 sealed interface OrdersOwner {
@@ -74,18 +103,31 @@ sealed interface OrdersOwner {
 
 /**
  * The orders a guest keeps on this phone, oldest first, beside the parcels it follows without an account: a name and a
- * note each, in the app's preferences for this server and nowhere else, never sent to the public routes. They take the
- * device's room with its parcels, a hundred in all, as on the web (`MAX_RECENTS`). Each start of an account brings
- * them into it ([ParcelOrdersStore.bringAlong]). `suffix`: the server's [AppConfiguration.storageSuffix], as for the
- * device's parcels.
+ * note each, and the shop, the day it was ordered and the stage where it has them, in the app's preferences for this
+ * server and nowhere else, never sent to the public routes. They take the device's room with its parcels, a hundred in
+ * all, as on the web (`MAX_RECENTS`). Each start of an account brings them into it ([ParcelOrdersStore.bringAlong]).
+ * `suffix`: the server's [AppConfiguration.storageSuffix], as for the device's parcels.
  */
 class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
     private val key = "sdt.deviceOrders.v1$suffix"
 
+    /** An order as it is stored: the shop's name as [ShopNames] keeps it, the day as YYYY-MM-DD, the stage's raw value. */
     @Serializable
-    private data class Row(val id: String, val name: String, val note: String? = null, val createdAt: String)
+    private data class Row(
+        val id: String,
+        val name: String,
+        val note: String? = null,
+        val createdAt: String,
+        val shop: String? = null,
+        val orderedOn: String? = null,
+        val stage: String? = null,
+        val stageAt: String? = null,
+    )
 
-    /** The orders kept, oldest first. One that can't be read, or has no name left, is left out. */
+    /**
+     * The orders kept, oldest first. One that can't be read, or has no name left, is left out; one kept before orders
+     * had a shop has none, and a day or stage this version can't read is left out of its order.
+     */
     fun load(): List<ParcelOrder> {
         val data = defaults.data(key) ?: return emptyList()
         val rows = try {
@@ -104,7 +146,14 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
             } catch (_: IllegalArgumentException) {
                 return@mapNotNull null
             }
-            ParcelLinkWords.cleanName(row.name)?.let { ParcelOrder(id = id, label = it, note = note(row.note), createdAt = row.createdAt) }
+            val name = ParcelLinkWords.cleanName(row.name) ?: return@mapNotNull null
+            val stage = row.stage?.let(OrderStage::fromRawValue)
+            ParcelOrder(
+                id = id, label = name, note = note(row.note), createdAt = row.createdAt,
+                fromShop = ShopNames.fromShop(row.shop?.let(ShopNames::stored)),
+                orderedOn = row.orderedOn?.takeIf { calendarDay(it) != null },
+                stage = stage, stageAt = row.stageAt.takeIf { stage != null },
+            )
         }
     }
 
@@ -114,7 +163,9 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
             defaults.removeObject(key)
             return
         }
-        val rows = orders.map { Row(it.id.toString().lowercase(), it.label, it.note, it.createdAt) }
+        val rows = orders.map {
+            Row(it.id.toString().lowercase(), it.label, it.note, it.createdAt, it.fromShop?.name, it.orderedOn, it.stage?.rawValue, it.stageAt)
+        }
         defaults.set(json.encodeToString(ListSerializer(Row.serializer()), rows).encodeToByteArray(), key)
     }
 
@@ -232,28 +283,33 @@ class ParcelOrdersStore(
     /**
      * Keeps an order named [label] for [owner] (Add's "Add without a number", or Import from shops' order not shipped
      * yet, from [shop]), and answers it: its card joins the list at once. Throws where it can't. A guest's stays on this
-     * phone, named as the web's front door names one, without its shop; a name that is a link, or no room left, keeps
-     * nothing.
+     * phone, named as the web's front door names one, with its shop, day and stage kept as the service keeps an
+     * account's ([ShopOrder.kept]) and its stage dated now; a name that is a link, or no room left, keeps nothing.
      */
     suspend fun keep(owner: OrdersOwner, label: String, shop: ShopOrder? = null): ParcelOrder {
         show(owner)
         if (owner == OrdersOwner.Device) {
+            val kept = shop?.kept(now())
             val name = DeviceOrders.name(label)
             if (!keepsOrders(owner) || name == null) {
                 analytics("order-add", DeliveryAnalytics.Outcome.Error)
                 throw DeliveryApiError.InvalidResponse()
             }
-            val order = ParcelOrder(id = UUID.randomUUID(), label = name, createdAt = DateParser.isoString(now()))
+            val at = DateParser.isoString(now())
+            val order = ParcelOrder(
+                id = UUID.randomUUID(), label = name, createdAt = at, fromShop = ShopNames.fromShop(kept?.name),
+                orderedOn = kept?.orderedOn?.toString(), stage = kept?.stage, stageAt = kept?.stage?.let { at },
+            )
             setDevice(deviceState.value + order)
             analytics("order-add", DeliveryAnalytics.Outcome.Success)
             return order
         }
         val started = generation
-        val kept = client.keep(label, shop)
+        val order = client.keep(label, shop)
         val shown = shownState.value
-        if (started != generation || shown == null || shown.orders.any { it.id == kept.id }) return kept
-        shownState.value = shown.copy(orders = shown.orders + kept)
-        return kept
+        if (started != generation || shown == null || shown.orders.any { it.id == order.id }) return order
+        shownState.value = shown.copy(orders = shown.orders + order)
+        return order
     }
 
     /**
@@ -335,10 +391,12 @@ class ParcelOrdersStore(
     private val bringing = Mutex()
 
     /**
-     * The orders a guest kept on this phone join [owner]'s account, oldest first, each time its list starts, as the
-     * parcels do: each one kept leaves the phone; one the account has no room for (409) stays here, for a later start to
-     * bring; any other failure stops until then. They count as moved, never as orders kept. The account's orders are
-     * read again once some have joined. [current]: whether [owner] is still the one signed in, checked after each.
+     * The orders a guest kept on this phone join [owner]'s account, oldest first, with their notes and shops, each time
+     * its list starts, as the parcels do; a day grown too old for the service since goes without ([ShopOrder.kept]),
+     * so that it doesn't stop the rest. Each one kept leaves the phone; one the account has no room for (409) stays
+     * here, for a later start to bring; any other failure stops until then. They count as moved, never as orders kept.
+     * The account's orders are read again once some have joined. [current]: whether [owner] is still the one signed
+     * in, checked after each.
      */
     suspend fun bringAlong(owner: OrdersOwner.Account, current: () -> Boolean = { true }) {
         if (device == null) return
@@ -347,7 +405,7 @@ class ParcelOrdersStore(
             for (order in deviceState.value.toList()) {
                 if (!current()) break
                 val kept = try {
-                    client.move(order.label, order.note)
+                    client.move(order.label, order.note, order.shopOrder?.kept(now()))
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {

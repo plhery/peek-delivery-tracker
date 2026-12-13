@@ -16,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.api.FromShop
@@ -69,12 +70,13 @@ class ShopCardsTest {
         return all.filter { !it.isDelivered }.take(2).map { it.copy(fromShop = shop) } + all.first { it.isDelivered }
     }
 
-    private fun show(parcels: List<Parcel> = parcels(), orders: List<ParcelOrder> = listOf(headphones)) {
-        source = FakeDeliveries(parcels, reader)
-        source.parcelOrdersClient.orders = orders
+    /** The list of [session]: an account's [orders] from the service, or a guest's kept on this phone. */
+    private fun show(parcels: List<Parcel> = parcels(), orders: List<ParcelOrder> = listOf(headphones), session: AuthenticationState = reader) {
+        source = FakeDeliveries(parcels, session)
+        if (session == AuthenticationState.Welcome) DeviceOrders(source.deviceOrderDefaults).save(orders) else source.parcelOrdersClient.orders = orders
         compose.setContent {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
-                RootHost(state = reader, source = source, reduceMotion = true)
+                RootHost(state = session, source = source, reduceMotion = true)
             }
         }
         settle()
@@ -158,6 +160,29 @@ class ShopCardsTest {
         settle()
         assertEquals(headphones.id, deliveries.navigator.navigation.shown)
         assertEquals("shop-order-open" to "amazon", counted().last())
+    }
+
+    /** A guest's orders and parcels are drawn and counted by the same cards as an account's. */
+    @Test
+    fun aGuestsShopOrdersAndParcelsReadAndAreCountedAsAnAccountsAre() {
+        show(parcels = parcels(FromShop(ShopId.Amazon, "Amazon")), orders = listOf(shoes, headphones, poster), session = AuthenticationState.Welcome)
+        scrollTo(poster)
+        assertEquals(
+            listOf(
+                "Running shoes, ${text("order.status")}",
+                "Amazon, Wireless headphones, ${text("order.stage.shipped")}, ${text("order.ordered", mapOf("date" to "Mon 26 Oct"))}",
+                "Corner Print Shop, Gallery poster, ${text("order.stage.cancelled")}",
+            ),
+            reads(),
+        )
+        assertEquals(
+            listOf("shop-line-shown" to "amazon", "shop-line-shown" to "amazon", "shop-order-shown" to "amazon", "shop-order-shown" to "other"),
+            counted(),
+        )
+        compose.onNode(hasTestTag(ORDER_CARD) and hasContentDescription("Wireless headphones", substring = true)).performClick()
+        settle()
+        assertEquals("shop-order-open" to "amazon", counted().last())
+        assertEquals(emptyList<String>(), source.parcelOrdersClient.requests)
     }
 
     // An order's page

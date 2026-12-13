@@ -107,6 +107,11 @@ data class DeviceParcel(
     val linkCreatedAt: String? = null,
     /** The private note written on this phone; its files are kept beside it ([DeviceNoteFiles]). */
     val note: String? = null,
+    /**
+     * The shop it came from, as [ShopNames] keeps the name: the shop of the order whose number it is, as the service
+     * gives an account's parcel its order's. Its card says "From Amazon" as an account's parcel's does.
+     */
+    val shop: String? = null,
 ) {
     val isViewer: Boolean get() = viewer == true
 
@@ -791,16 +796,18 @@ class DeviceParcels(
         // leaves it its name.
         val superseded = supersede(response.parcel, request.trackingNumber)
         superseded.name?.let { name -> if (entry.label.isEmpty()) entry = entry.copy(label = name) }
-        entry = carryNote(superseded, entry)
+        entry = carryOver(superseded, entry)
         // The service gives one parcel one link for each lookup; a second lookup of a parcel takes the first one's place.
         removeTwin(response.parcel.id, besides = null, client)?.let { old ->
             // The parcel being replaced came back unchanged: only its link is new.
             if (old.parcel.id == replacing) {
-                entry = entry.copy(label = old.label, archivedAt = old.archivedAt, replaced = old.replaced, muted = old.muted, note = old.note)
+                entry = entry.copy(
+                    label = old.label, archivedAt = old.archivedAt, replaced = old.replaced, muted = old.muted, note = old.note, shop = old.shop,
+                )
                 noteFiles?.move(old.linkId, entry.linkId)
             } else {
-                // Followed here through another link: its note and files come along, as on the iPhone.
-                entry = carryNote(Superseded(true, null, noted(old)), entry)
+                // Followed here through another link: its note and files come along, as on the iPhone, and its shop.
+                entry = carryOver(Superseded(true, null, noted(old), old.shop), entry)
             }
         }
         // The start of this number, looked up here minutes before and with no scan yet, was the number half typed: this
@@ -906,6 +913,9 @@ class DeviceParcels(
     private class Recovery(val read: Set<String>, val trouble: Exception?)
 
     fun rename(id: UUID, label: String): Parcel = update(id) { it.copy(label = label) }
+
+    /** The shop the parcel came from ([DeviceParcel.shop]), kept as [ShopNames] keeps it; none leaves the one it has. */
+    fun setShop(id: UUID, shop: String?): Parcel = update(id) { entry -> ShopNames.stored(shop.orEmpty())?.let { entry.copy(shop = it) } ?: entry }
 
     /** The parcel's note, kept on this phone alone; null deletes it. */
     fun setNote(id: UUID, note: String?): Parcel = update(id) { it.copy(note = note) }
@@ -1179,7 +1189,8 @@ class DeviceParcels(
             attempt { forget(id) }
             val index = entries.indexOfFirst { it.parcel.id == added.id }
             if (index >= 0) {
-                change(index) { it.copy(replaced = entry.replaced ?: id) }
+                // So does the shop it came from.
+                change(index) { it.copy(replaced = entry.replaced ?: id, shop = it.shop ?: entry.shop) }
                 save()
                 return shown(entries[index])
             }
@@ -1210,7 +1221,7 @@ class DeviceParcels(
         val name = superseded.name ?: twin?.label?.nonEmpty
         val moved = entries.indexOfFirst { it.linkId.equalsCanonically(linkId) }
         if (name != null && entries[moved].label.isEmpty()) change(moved) { it.copy(label = name) }
-        change(moved) { carryNote(superseded.copy(noted = superseded.noted ?: noted(twin)), it) }
+        change(moved) { carryOver(superseded.copy(noted = superseded.noted ?: noted(twin), shop = superseded.shop ?: twin?.shop), it) }
         save()
         return shown(entries[moved])
     }
@@ -1351,7 +1362,7 @@ class DeviceParcels(
         val superseded = supersede(response.parcel, linkId = linkId)
         val index = entries.indexOfFirst { it.linkId.equalsCanonically(linkId) || it.parcel.id == response.parcel.id }
         if (index >= 0) {
-            change(index) { carryNote(superseded, it) }
+            change(index) { carryOver(superseded, it) }
             if (key == null || !entries[index].isViewer) {
                 if (superseded.any) save()
                 return Followed(entries[index].parcel.id, false)
@@ -1365,7 +1376,7 @@ class DeviceParcels(
             parcel = Parcel(shared = response.parcel, link = response.link), checkedAt = now().timeIntervalSinceReferenceDate,
             linkCreatedAt = response.link.createdAt,
         ).startingSeen()
-        entry = carryNote(superseded, entry)
+        entry = carryOver(superseded, entry)
         // Followed again before its notifications were turned off: they go on, and are its own again.
         forgotten.firstOrNull { it.linkId.equalsCanonically(linkId) }?.let { left ->
             entry = entry.copy(alertToken = left.alertToken, alertPreset = left.alertPreset)
@@ -1634,17 +1645,23 @@ class DeviceParcels(
     private fun supersede(answer: PublicPackage, number: String? = null, linkId: String? = null): Superseded {
         val gone = entries.filter { superseded(it, answer, number) || (it.isFrozen && linkId != null && it.linkId.equalsCanonically(linkId)) }
         if (gone.isNotEmpty()) entries = entries.filter { entry -> gone.none { it === entry } }
-        return Superseded(gone.isNotEmpty(), gone.firstNotNullOfOrNull { it.label.nonEmpty }, gone.firstNotNullOfOrNull(::noted))
+        return Superseded(
+            gone.isNotEmpty(), gone.firstNotNullOfOrNull { it.label.nonEmpty }, gone.firstNotNullOfOrNull(::noted), gone.firstNotNullOfOrNull { it.shop },
+        )
     }
 
     /** `entry` when it holds a note or a note's files. */
     private fun noted(entry: DeviceParcel?): DeviceParcel? = entry?.takeIf { it.note != null || noteFiles?.of(it.linkId)?.isNotEmpty() == true }
 
-    /** Whether copies gave way, the first name among them, and the first with a note. */
-    private data class Superseded(val any: Boolean, val name: String?, val noted: DeviceParcel? = null)
+    /** Whether copies gave way, the first name among them, the first with a note, and the first shop. */
+    private data class Superseded(val any: Boolean, val name: String?, val noted: DeviceParcel? = null, val shop: String? = null)
 
-    /** A frozen copy's note, and its files, go to the lookup that takes its place, unless that has a note of its own. */
-    private fun carryNote(superseded: Superseded, entry: DeviceParcel): DeviceParcel {
+    /**
+     * A frozen copy's note, and its files, go to the lookup that takes its place, unless that has a note of its own; and
+     * its shop, unless that names one.
+     */
+    private fun carryOver(superseded: Superseded, given: DeviceParcel): DeviceParcel {
+        val entry = if (given.shop == null && superseded.shop != null) given.copy(shop = superseded.shop) else given
         val noted = superseded.noted ?: return entry
         if (entry.note != null || noteFiles?.of(entry.linkId)?.isNotEmpty() == true) return entry
         noteFiles?.move(noted.linkId, entry.linkId)
@@ -1765,12 +1782,16 @@ class DeviceParcels(
         }
 
         /**
-         * As the list shows it: under this phone's name, and seen as far as this phone has seen it (#72), the news it
-         * had when it was last opened here; all of it on a parcel kept before this was noted.
+         * As the list shows it: under this phone's name, from the shop this phone names, and seen as far as this phone
+         * has seen it (#72), the news it had when it was last opened here; all of it on a parcel kept before this was
+         * noted.
          */
         private fun listed(entry: DeviceParcel): Parcel {
             val seen = entry.seenNewsAt ?: entry.parcel.newsAt
-            val parcel = entry.parcel.copy(label = entry.label, archivedAt = entry.archivedAt, seenAt = seen, notificationsMuted = entry.isMuted)
+            val parcel = entry.parcel.copy(
+                label = entry.label, archivedAt = entry.archivedAt, seenAt = seen, notificationsMuted = entry.isMuted,
+                fromShop = ShopNames.fromShop(entry.shop) ?: entry.parcel.fromShop,
+            )
             val replaced = entry.replaced ?: return parcel
             return parcel.copy(carrierData = (parcel.carrierData ?: CarrierData()).copy(originalPackageId = replaced))
         }

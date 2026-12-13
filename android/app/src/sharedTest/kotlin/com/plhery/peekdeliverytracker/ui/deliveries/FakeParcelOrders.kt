@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import com.plhery.peekdeliverytracker.core.ParcelOrdersClient
+import com.plhery.peekdeliverytracker.core.ShopNames
 import com.plhery.peekdeliverytracker.core.ShopOrder
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.OrderStage
@@ -32,12 +33,12 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
     }
 
     override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder {
-        requests += "keep $label" + (shop?.let { " from ${it.name} ${it.orderedOn} ${it.stage.rawValue}" } ?: "")
+        requests += "keep $label" + (shop?.let { " from ${it.name} ${it.orderedOn} ${it.stage?.rawValue}" } ?: "")
         keepHolding?.await()
         keepFailure?.let { throw it }
         val order = ParcelOrder(
             id = UUID(0, 100L + orders.size), label = label, createdAt = ParcelOrderFixtures.CREATED_AT,
-            fromShop = shop?.let { FromShop(ShopId.fromRawValue(it.name.lowercase()), it.name) },
+            fromShop = ShopNames.fromShop(shop?.name),
             orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage,
         )
         orders = orders + order
@@ -58,10 +59,13 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
         orders = orders.filterNot { it.id == id }
     }
 
-    override suspend fun move(label: String, note: String?): Boolean {
-        requests += "move $label"
+    override suspend fun move(label: String, note: String?, shop: ShopOrder?): Boolean {
+        requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "")
         moveFailure?.let { throw it }
-        orders = orders + ParcelOrder(id = UUID(0, 100L + orders.size), label = label, note = note, createdAt = ParcelOrderFixtures.CREATED_AT)
+        orders = orders + ParcelOrder(
+            id = UUID(0, 100L + orders.size), label = label, note = note, createdAt = ParcelOrderFixtures.CREATED_AT,
+            fromShop = ShopNames.fromShop(shop?.name), orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage,
+        )
         return true
     }
 }

@@ -923,7 +923,7 @@ class ParcelStore(
     /**
      * `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's.
      * `order`: the order the number is for, which the parcel takes the place of ([ParcelOrdersStore]): the account's,
-     * through the service; a guest's on this phone, whose name the parcel takes, and its note where it has none.
+     * through the service; a guest's on this phone, whose name and shop the parcel takes, and its note where it has none.
      * `carrierFrom`: who named the carrier, for a new add only, kept to count how often Peek does.
      * `asTyped`: an ID no carrier's rule recognises ([CarrierCatalog.readTrackingInput]) goes as typed, trimmed, its case
      * kept, as the web sends every number: the server reads its case.
@@ -991,14 +991,21 @@ class ParcelStore(
     }
 
     /**
-     * The parcel a guest's order's number led to takes the order's name, and its note when it has none and is this
-     * phone's own; the order goes.
+     * The parcel a guest's order's number led to takes the order's name and shop, as the service gives an account's
+     * parcel its order's, and its note when it has none and is this phone's own; the order goes.
      */
     private suspend fun numbered(parcel: Parcel, order: ParcelOrder): Parcel {
         var taken = try {
             device.rename(parcel.id, order.label)
         } catch (_: Exception) {
             parcel
+        }
+        order.fromShop?.let { shop ->
+            taken = try {
+                device.setShop(parcel.id, shop.name)
+            } catch (_: Exception) {
+                taken
+            }
         }
         val note = order.note
         if (note != null && taken.note?.nonEmpty == null && device.takesNote(parcel.id)) {

@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
 import java.time.LocalDate
@@ -13,6 +14,51 @@ import java.util.UUID
 // The shop a parcel or an order was bought from (`from_shop`), as the web's `OrderCards.tsx`, `ParcelCard.tsx` and
 // `shopShown.ts` show and count it: an order that names its shop wears the shop's colours and truck
 // ([CarrierVisualIdentity.platform]) and says where its shop has it; a parcel's card says "From Amazon" under its name.
+
+/**
+ * A shop's name as the server keeps and serves it (`src/lib/shops.ts`): a shop Peek knows ([ShopId]) in its own
+ * spelling, whichever way it was written ("Amazon.co.uk", "TEMU", amazon.fr), else the name on one line. A guest's
+ * orders and parcels keep it so on this phone, as an account's are kept on the server.
+ */
+object ShopNames {
+    /** How long a shop's name may be (`MOST_SHOP_NAME_LENGTH`). */
+    const val MOST_LENGTH = 40
+
+    /** A known shop's own spelling (`SHOPS`). */
+    fun name(id: ShopId): String = when (id) {
+        ShopId.Amazon -> "Amazon"
+        ShopId.Temu -> "Temu"
+        ShopId.Aliexpress -> "AliExpress"
+        ShopId.Shein -> "Shein"
+        ShopId.Ebay -> "eBay"
+        ShopId.Vinted -> "Vinted"
+    }
+
+    /** The known shop [value] names: its id, its name in any case, or its site or store; null for any other. */
+    fun id(value: String): ShopId? {
+        val folded = value.trim(::jsSpace).lowercase().removePrefix("www.")
+        if (folded.isEmpty() || folded.length > 60) return null
+        val head = folded.substringBefore('.')
+        return ShopId.entries.firstOrNull { it.rawValue == folded || (head == it.rawValue && '.' in folded) }
+    }
+
+    /** [value] as it is kept: a known shop's own spelling, else one line of at most [MOST_LENGTH] characters; null for none. */
+    fun stored(value: String): String? {
+        id(value)?.let { return name(it) }
+        val line = SPACES.replace(value, " ").trim(::jsSpace)
+        if (line.isEmpty()) return null
+        val end = line.offsetByCodePoints(0, minOf(MOST_LENGTH, line.codePointCount(0, line.length)))
+        return line.substring(0, end).trim(::jsSpace)
+    }
+
+    /** The shop a kept name is served as (`fromShop`); null for none. */
+    fun fromShop(stored: String?): FromShop? = stored?.takeIf { it.isNotBlank() }?.let { FromShop(id(it), it) }
+
+    /** JavaScript's `\s`, which its `trim` takes off too. */
+    private val SPACES = Regex("[\\s\\p{Z}\\uFEFF]+")
+
+    private fun jsSpace(char: Char): Boolean = SPACES.matches(char.toString())
+}
 
 /** What a shop's order card or parcel line is counted under: the shop Peek knows, or `other`. */
 val FromShop.reason: String get() = id?.rawValue ?: "other"
@@ -88,7 +134,7 @@ object ShopShown {
     fun reset() = counted.clear()
 }
 
-private fun calendarDay(value: String): LocalDate? = try {
+internal fun calendarDay(value: String): LocalDate? = try {
     LocalDate.parse(value)
 } catch (_: Exception) {
     null

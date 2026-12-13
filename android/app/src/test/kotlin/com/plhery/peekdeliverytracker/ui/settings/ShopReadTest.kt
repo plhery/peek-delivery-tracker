@@ -1,0 +1,262 @@
+package com.plhery.peekdeliverytracker.ui.settings
+
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.AuthUser
+import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.shopProfile
+import com.plhery.peekdeliverytracker.ui.PHONE
+import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
+import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
+import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
+import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
+import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
+import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.AMAZON_NUMBER
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.CARRIER_NUMBER
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.GIFT_CARD
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.KETTLE
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.LAMP
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.LAMP_NUMBER
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.NOTEBOOK
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.ORDERS
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.key
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.track
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
+import java.io.IOException
+import java.util.UUID
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * A read of Amazon's site, against a local fake shop ([FakeShop]): Amazon tapped on the shops page once connected on
+ * this device reads its orders and their Track pages in a page out of sight, then offers the packages to pick, those on
+ * their way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows, and
+ * keeps an order not shipped yet. A page the reader doesn't recognise fails; a sign-in or check hands over to the
+ * sign-in frame. The server hears how each read ended, and the pick list and Add are counted.
+ */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = PHONE)
+class ShopReadTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private lateinit var source: FakeDeliveries
+    private lateinit var deliveries: DeliveriesState
+    private val defaults = MemoryDefaults()
+    private val localizer = Localizer(AppLanguage.En, variant = "android")
+    private val account = UUID(0, 7)
+    private val reader = AuthenticationState.SignedIn(AuthUser(account, email = "reader@example.com"))
+
+    /** Settings with Amazon connected on amazon.fr, its pages answering as [shop] says; then Amazon tapped, which reads. */
+    private fun read(shop: (String) -> String?, prepare: FakeDeliveries.() -> Unit = {}) {
+        ShopConnections(defaults).connected(account, "amazon", "amazon.fr", background = true)
+        source = FakeDeliveries(DemoCards.parcels(), reader, shopImportDefaults = defaults).apply {
+            shopImportFake.offer = offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+            shopPages.shop = shop
+            prepare()
+        }
+        compose.waitsForMaps()
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = reader, dark = false, source = source)
+            }
+        }
+        settle()
+        compose.runOnUiThread { deliveries.account() }
+        settle()
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        // Each page loads and is read on the main thread's next turns.
+        repeat(10) { settle() }
+    }
+
+    private fun read(pages: Map<String, String>, prepare: FakeDeliveries.() -> Unit = {}) = read({ pages[it] }, prepare)
+
+    private fun settle() {
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    private fun node(tag: String): SemanticsNodeInteraction = compose.onNodeWithTag(tag)
+
+    private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun words(tag: String) = node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString()
+
+    private fun tick(tag: String) = node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ToggleableState)
+
+    private fun tap(tag: String) {
+        node(tag).performScrollTo().performClick()
+        settle()
+    }
+
+    /** A tap on the read's foot or a message's button, which don't scroll. */
+    private fun press(tag: String) {
+        node(tag).performClick()
+        settle()
+    }
+
+    private fun counted(name: String) = source.actions.indices.filter { source.actions[it] == name }.map { source.reasons[it] }
+
+    private val kettle = shopReadPickTag(key(KETTLE, "S1"))
+    private val tea = shopReadPickTag(key(KETTLE, "S2"))
+    private val notebook = shopReadPickTag("$NOTEBOOK/")
+    private val giftCard = shopReadPickTag("$GIFT_CARD/")
+    private val lamp = shopReadPickTag(key(LAMP, "S4"))
+
+    @Test
+    fun aReadOffersThePackagesAndAddsThoseTicked() {
+        read(FakeShop.pages()) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
+        assertTrue(exists(SHOP_READ_PICK))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+
+        // The orders, then the Track pages, in a page of the reader's web data for amazon.fr, each read for amazon.fr.
+        val page = source.shopPages.made.single()
+        assertEquals(shopProfile(account, "amazon.fr"), page.profile)
+        assertEquals(listOf(ORDERS, track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), page.loads)
+        assertTrue(page.scripts.isNotEmpty() && page.scripts.all { it.contains("\"amazon.fr\"") })
+
+        // On their way and not shipped ticked; delivered not; the gift card can't be.
+        assertEquals(ToggleableState.On, tick(kettle))
+        assertEquals(ToggleableState.On, tick(tea))
+        assertEquals(ToggleableState.On, tick(notebook))
+        assertEquals(ToggleableState.Off, tick(lamp))
+        assertNull(tick(giftCard))
+        assertTrue(words(kettle).orEmpty().startsWith("Package 1 of 2 · Colissimo"))
+        assertTrue(words(tea).orEmpty().startsWith("Package 2 of 2 · ${localizer.text("shopImport.pick.amazonDelivers")}"))
+        assertTrue(words(notebook).orEmpty().contains(localizer.text("shopImport.pick.notShipped")))
+        assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
+
+        tap(tea)
+        assertEquals(ToggleableState.Off, tick(tea))
+        assertEquals("Add 2 parcels", words(SHOP_READ_ADD))
+        tap(SHOP_READ_ALL)
+        assertEquals(ToggleableState.On, tick(tea))
+        assertEquals(ToggleableState.On, tick(lamp))
+        tap(lamp)
+        assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
+
+        press(SHOP_READ_ADD)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), source.shopSites)
+        assertTrue(source.additions.first().label.startsWith("Synthetic kettle"))
+        // Only the parcel the server can't follow gets what its Track page said.
+        val (id, reading) = source.shopImportFake.readings.single()
+        assertEquals(source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }.id, id)
+        assertEquals("amazon.fr", reading.site)
+        assertEquals("2026-12-12.1", reading.rulesVersion)
+        assertEquals(TrackingStage.OutForDelivery, reading.status?.stage)
+        assertEquals(listOf("Left the sorting centre"), reading.updates.orEmpty().map { it.text })
+        // The notebook, not shipped yet, is kept as an order.
+        assertTrue("keep Paperback notebook" in source.parcelOrdersClient.requests)
+        assertFalse(exists(SHOP_READ))
+        assertEquals(1, page.torn)
+    }
+
+    /** A number already in Peek is greyed as such; Not now closes, adding nothing. */
+    @Test
+    fun aNumberInPeekIsGreyedAndNotNowAddsNothing() {
+        val inPeek = DemoCards.parcels().first().trackingNumber
+        read(FakeShop.pages(carrierNumber = inPeek))
+        assertNull(tick(kettle))
+        assertTrue(words(kettle).orEmpty().contains(localizer.text("shopImport.pick.inPeek")))
+        assertEquals("Add 2 parcels", words(SHOP_READ_ADD))
+        press(SHOP_READ_NOT_NOW)
+        assertFalse(exists(SHOP_READ))
+        assertTrue(source.additions.isEmpty())
+        assertTrue(counted("shop-import-add").isEmpty())
+    }
+
+    /** A line that can't be added stays ticked, the others go in, and why shows under the list. */
+    @Test
+    fun aLineThatCantBeAddedSaysWhy() {
+        read(FakeShop.pages()) { parcelOrdersClient.keepFailure = IOException("Offline") }
+        press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertTrue(exists(SHOP_READ_ERROR))
+        assertEquals(ToggleableState.On, tick(notebook))
+        assertNull(tick(kettle))
+        assertEquals("Add 1 parcel", words(SHOP_READ_ADD))
+    }
+
+    @Test
+    fun nothingToPickSaysSo() {
+        read(FakeShop.nothing())
+        assertTrue(exists(SHOP_READ_NOTHING))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Nothing), source.shopImportFake.results)
+        assertTrue(counted("shop-import-pick-shown").isEmpty())
+        press(SHOP_READ_DONE)
+        assertFalse(exists(SHOP_READ))
+    }
+
+    /** An orders page the reader doesn't understand fails; Try again reads afresh. */
+    @Test
+    fun aPageTheReaderDoesntUnderstandFails() {
+        read(mapOf(ORDERS to FakeShop.NOT_UNDERSTOOD))
+        assertTrue(exists(SHOP_READ_FAILED))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.NotUnderstood), source.shopImportFake.results)
+        press(SHOP_READ_AGAIN)
+        repeat(10) { settle() }
+        assertEquals(2, source.shopPages.made.size)
+        assertTrue(exists(SHOP_READ_FAILED))
+        assertEquals(2, source.shopImportFake.results.size)
+    }
+
+    /**
+     * Signed out, the read hands over to the sign-in frame, on the orders page; back in, the site stays connected with
+     * its background reading as it was, and it reads again.
+     */
+    @Test
+    fun aSignInPageHandsOverToTheSignInFrame() {
+        // The read's page is signed out; the frame's loads nothing until the test says where it is.
+        read({ url -> if (source.shopPages.made.size == 1 && url == ORDERS) FakeShop.SIGN_IN else null })
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.SignedOut), source.shopImportFake.results)
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertFalse(exists(SHOP_READ_PICK))
+        val frame = source.shopPages.made.last()
+        assertEquals(listOf(ORDERS), frame.loads)
+        compose.runOnUiThread { frame.events.at(ORDERS, error = false) }
+        repeat(3) { settle() }
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertTrue(ShopConnections(defaults).connections(account).single().background)
+        assertTrue(exists(SHOP_READ_READING))
+        assertEquals(3, source.shopPages.made.size)
+    }
+
+    /** A check only the reader answers opens the frame on it too. */
+    @Test
+    fun aCheckHandsOverToTheSignInFrame() {
+        read({ url -> if (source.shopPages.made.size == 1 && url == ORDERS) FakeShop.CHECK else null })
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Check), source.shopImportFake.results)
+        assertTrue(exists(SHOP_SIGN_IN))
+    }
+}

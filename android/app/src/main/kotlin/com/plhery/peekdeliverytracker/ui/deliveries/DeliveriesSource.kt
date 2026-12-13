@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImportStore
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImportWishes
@@ -262,6 +263,7 @@ interface DeliveriesSource {
         order: UUID? = null,
         carrierFrom: CreatePackageRequestCarrierFrom? = null,
         asTyped: Boolean = false,
+        shopSite: String? = null,
     ): Parcel
 
     /**
@@ -543,6 +545,12 @@ interface DeliveriesSource {
     /** The shops' sites this device is signed in to, for each account. */
     val shopConnections: ShopConnections
 
+    /** What a read of a shop sends Peek: the Track pages of the parcels the phone follows, and how each read went. */
+    val shopImportClient: ShopImportClient
+
+    /** The shop reader (ShopReader.js), which a read runs on the shop's pages. */
+    val shopReader: String
+
     /** The list's waits for shops that haven't shipped yet (the web's `useShopWaits`), kept for the process. */
     val shopWaits: ShopWaitsStore
 
@@ -704,8 +712,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         order: UUID?,
         carrierFrom: CreatePackageRequestCarrierFrom?,
         asTyped: Boolean,
+        shopSite: String?,
     ): Parcel = container.parcels.add(
         trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, carrierFrom, asTyped,
+        shopSite,
     )
 
     override suspend fun detectCarrier(trackingNumber: String, typed: String?, country: String?): CarrierDetectionResponse =
@@ -841,6 +851,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val shopPages: ShopWebPages get() = container.shopPages
 
     override val shopConnections: ShopConnections get() = container.shopConnections
+    override val shopImportClient: ShopImportClient get() = container.shopImportClient
+    override val shopReader: String get() = container.shopReader
 
     override val shopWaits: ShopWaitsStore get() = container.shopWaits
 

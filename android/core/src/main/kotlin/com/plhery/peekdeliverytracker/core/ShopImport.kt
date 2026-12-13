@@ -4,6 +4,8 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.util.Locale
 import java.util.UUID
@@ -34,19 +36,36 @@ sealed interface ShopImportAnswer {
     /** 304: the rules are the ones the tag sent was given with. */
     data object Unchanged : ShopImportAnswer
 
-    /** The rules, and the tag that names them ([tag]), sent back next time. */
-    data class Rules(val value: ShopImportResponse, val tag: String?) : ShopImportAnswer
+    /**
+     * The rules, and the tag that names them ([tag]), sent back next time; [served] holds each shop's rules as the server
+     * wrote them (JSON), by shop, for the shop reader, which reads the parts [value] leaves out.
+     */
+    data class Rules(
+        val value: ShopImportResponse,
+        val tag: String?,
+        val served: Map<String, String> = emptyMap(),
+    ) : ShopImportAnswer
 }
 
 /** Import from shops' requests of `DeliveryApiClient`, for the account signed in: the app's client, or a test's fake. */
 interface ShopImportClient {
     /** The shops and their rules; [tag], the last answer's, makes an unchanged one [ShopImportAnswer.Unchanged]. */
     suspend fun read(tag: String?): ShopImportAnswer
+
+    /** What the phone read on the Track page of [parcel], one it follows from the reader's shop account. */
+    suspend fun reading(parcel: UUID, value: ShopReadingRequest)
+
+    /** How a read of [site] went. */
+    suspend fun result(site: String, outcome: ShopReadResultRequestOutcome)
 }
 
 /** Import from shops' requests through the app's API client. */
 fun DeliveryApiClient.shopImportClient(): ShopImportClient = object : ShopImportClient {
     override suspend fun read(tag: String?) = readShopImport(tag)
+
+    override suspend fun reading(parcel: UUID, value: ShopReadingRequest) = sendShopReading(parcel, value)
+
+    override suspend fun result(site: String, outcome: ShopReadResultRequestOutcome) = sendShopRead(site, outcome)
 }
 
 /**
@@ -69,6 +88,16 @@ object ShopImportResponseReader : JsonTransformingSerializer<ShopImportResponse>
         val sites = (shop["sites"] as? JsonArray)?.filter { readable(ShopImportSite.serializer(), it) }
         val kept = JsonObject(shop + ("codes" to JsonObject(codes.orEmpty())) + ("sites" to JsonArray(sites.orEmpty())))
         return kept.takeIf { readable(ShopImportRules.serializer(), it) }
+    }
+
+    /** Each shop's rules in [body] as the server wrote them (JSON), by shop: none where it isn't JSON. */
+    fun served(body: ByteArray): Map<String, String> = try {
+        val shops = (ApiJson.parseToJsonElement(body.decodeToString()) as? JsonObject)?.get("shops") as? JsonArray
+        shops.orEmpty().mapNotNull { it as? JsonObject }
+            .mapNotNull { shop -> (shop["shop"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.let { it to shop.toString() } }
+            .toMap()
+    } catch (_: Exception) {
+        emptyMap()
     }
 
     private fun <T> readable(serializer: kotlinx.serialization.KSerializer<T>, element: JsonElement): Boolean =
@@ -129,8 +158,16 @@ internal fun siteCountry(site: String): String = when (val end = site.substringA
 
 private const val PAUSED = "paused"
 
-/** What the server offers the account [account]: the shops and their rules, and the tag they came with. */
-data class ShopImportOffer(val account: UUID, val value: ShopImportResponse, val tag: String?)
+/**
+ * What the server offers the account [account]: the shops and their rules, the tag they came with, and each shop's rules
+ * as served ([ShopImportAnswer.Rules.served]).
+ */
+data class ShopImportOffer(
+    val account: UUID,
+    val value: ShopImportResponse,
+    val tag: String?,
+    val served: Map<String, String> = emptyMap(),
+)
 
 /**
  * Import from shops for the account signed in: whether the server opens it to the account, and the rules it reads
@@ -149,6 +186,9 @@ class ShopImportStore(private val client: ShopImportClient) {
 
     /** The shops the server offers [account], or null: Settings' row and pages show only for it. */
     fun offer(account: UUID?): ShopImportResponse? = offerState.value?.takeIf { it.account == account }?.value
+
+    /** [shop]'s rules as the server wrote them for [account] (JSON), which the shop reader reads pages with. */
+    fun served(account: UUID?, shop: String): String? = offerState.value?.takeIf { it.account == account }?.served?.get(shop)
 
     /** The accounts the server answered 404 for since the app started. */
     private val closed = mutableSetOf<UUID>()
@@ -175,7 +215,7 @@ class ShopImportStore(private val client: ShopImportClient) {
                 offerState.value = null
             }
             ShopImportAnswer.Unchanged -> if (kept != null) offerState.value = kept
-            is ShopImportAnswer.Rules -> offerState.value = ShopImportOffer(account, answer.value, answer.tag)
+            is ShopImportAnswer.Rules -> offerState.value = ShopImportOffer(account, answer.value, answer.tag, answer.served)
         }
     }
 }

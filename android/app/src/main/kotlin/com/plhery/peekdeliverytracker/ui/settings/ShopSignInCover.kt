@@ -84,6 +84,9 @@ interface ShopWebEvents {
 
     /** The reader followed a link off the shop's site, to [url]: it opens in their browser. */
     fun elsewhere(url: String)
+
+    /** The main frame's page at [url] has loaded: a read runs the shop reader on it. */
+    fun finished(url: String) = Unit
 }
 
 /** A shop's page as the frame holds it: a WebView (platform/WebViewShopPages.kt), a fake one in tests. */
@@ -99,6 +102,9 @@ interface ShopWebPage {
     fun canGoBack(): Boolean
 
     fun goBack()
+
+    /** Runs [script] on the page, and gives its answer as JSON to [answer]: null where the page has gone. */
+    fun evaluate(script: String, answer: (String?) -> Unit)
 
     /** Stops loading, keeps the cookies and destroys it, once it has left the frame: once. */
     fun tearDown()

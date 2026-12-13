@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestAddedBy
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
@@ -939,6 +940,7 @@ class ParcelStore(
         order: UUID? = null,
         carrierFrom: CreatePackageRequestCarrierFrom? = null,
         asTyped: Boolean = false,
+        shopSite: String? = null,
     ): Parcel {
         val generation = session.generation
         val request = CreatePackageRequest(
@@ -950,7 +952,10 @@ class ParcelStore(
             dpdPostcodeCountry = dpdPostcodeCountry,
             phoneDigits = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty,
             lookupCountryHint = lookupCountry ?: ParcelLookupCountry.hint(region()),
+            // A package read from the reader's shop account: the server takes the shop's own numbers from it.
+            addedBy = if (shopSite != null) CreatePackageRequestAddedBy.Shop else null,
             carrierFrom = carrierFrom,
+            shopSite = shopSite,
         )
         val parcel: Parcel
         if (isDemo) {

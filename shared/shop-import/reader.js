@@ -168,6 +168,15 @@
     return found;
   }
 
+  /** Whether an order has nothing to send (an e-book, a gift card): its number fits the rules' `nothingToSend`. */
+  function nothingToSend(order) {
+    try {
+      return Boolean(order && (read.orders || {}).nothingToSend && new RegExp(read.orders.nothingToSend).test(order));
+    } catch {
+      return false;
+    }
+  }
+
   /** The day a card says the order was placed, as `2026-12-08`: the first of the rules' places that holds a date. */
   function placedOf(card) {
     var zone = site.timeZone && validZone(site.timeZone) ? site.timeZone : 'UTC';
@@ -184,8 +193,8 @@
 
   /**
    * The orders on the page, each with its Track links' packages: an order card's number, day and items, and per package
-   * the items and status line of the box its link sits in. An order with no Track link (a gift card, an e-book) has no
-   * packages. Without cards, the packages are grouped by the order their link names.
+   * the items and status line of the box its link sits in. An order with no Track link has no packages: not shipped
+   * yet, or one with nothing to send (`nothing`). Without cards, the packages are grouped by the order their link names.
    */
   function ordersPage() {
     var rule = read.orders || {};
@@ -237,6 +246,9 @@
           if (entry.items.indexOf(name) < 0 && entry.items.length < MOST_ORDER_ITEMS) entry.items.push(name);
         });
       });
+    });
+    orders.forEach(function (entry) {
+      entry.nothing = !entry.packages.length && nothingToSend(entry.order);
     });
     var next = null;
     all(doc, rule.next).some(function (link) {

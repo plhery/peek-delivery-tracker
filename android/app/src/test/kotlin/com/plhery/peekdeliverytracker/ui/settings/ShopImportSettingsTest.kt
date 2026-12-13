@@ -123,10 +123,10 @@ class ShopImportSettingsTest {
 
     @Test
     fun anAccountTheServerOpensItToHasTheRowMarkedBetaCountedAsItShows() {
-        show { shopImportClient.offer = offer() }
+        show { shopImportFake.offer = offer() }
         assertTrue(exists(SETTINGS_SHOP_IMPORT))
         assertTrue(words(SETTINGS_SHOP_IMPORT).orEmpty().contains(text("inbox.experimental").uppercase()))
-        assertEquals(listOf<String?>(null), source.shopImportClient.tags)
+        assertEquals(listOf<String?>(null), source.shopImportFake.tags)
         assertEquals(1, counted("shop-import-row-shown").size)
         // Under Delivery updates, in the same group.
         val updates = node(SETTINGS_DELIVERY_UPDATES).fetchSemanticsNode().boundsInRoot
@@ -136,7 +136,7 @@ class ShopImportSettingsTest {
         // Opened again, Settings sends the last answer's tag, and the row counts again.
         close()
         open()
-        assertEquals(listOf(null, "\"synthetic\""), source.shopImportClient.tags)
+        assertEquals(listOf(null, "\"synthetic\""), source.shopImportFake.tags)
         assertEquals(2, counted("shop-import-row-shown").size)
     }
 
@@ -148,32 +148,32 @@ class ShopImportSettingsTest {
         assertTrue(counted("shop-import-row-shown").isEmpty())
         close()
         open()
-        assertEquals(listOf<String?>(null), source.shopImportClient.tags)
+        assertEquals(listOf<String?>(null), source.shopImportFake.tags)
     }
 
     @Test
     fun aFailedReadShowsNoRow() {
-        show { shopImportClient.failure = IOException("Offline") }
+        show { shopImportFake.failure = IOException("Offline") }
         assertFalse(exists(SETTINGS_SHOP_IMPORT))
     }
 
     @Test
     fun theDemoIsNeverAsked() {
-        show(AuthenticationState.Demo) { shopImportClient.offer = offer() }
+        show(AuthenticationState.Demo) { shopImportFake.offer = offer() }
         assertFalse(exists(SETTINGS_SHOP_IMPORT))
-        assertEquals(emptyList<String?>(), source.shopImportClient.tags)
+        assertEquals(emptyList<String?>(), source.shopImportFake.tags)
     }
 
     /** A shop whose sites Peek hasn't checked yet isn't offered: with no other, there is no row. */
     @Test
     fun aShopWithOnlyUncheckedSitesIsNotOffered() {
-        show { shopImportClient.offer = offer(amazon(open = emptyList())) }
+        show { shopImportFake.offer = offer(amazon(open = emptyList())) }
         assertFalse(exists(SETTINGS_SHOP_IMPORT))
     }
 
     @Test
     fun theShopsPageOffersAmazonAndTheShopsToCome() {
-        show { shopImportClient.offer = offer() }
+        show { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         assertEquals("shop-import", source.views.last())
         assertTrue(shows(text("shopImport.whenOpen")))
@@ -192,7 +192,7 @@ class ShopImportSettingsTest {
     @Test
     fun aWishIsCountedOnceAndKept() {
         val defaults = MemoryDefaults()
-        show(defaults = defaults) { shopImportClient.offer = offer() }
+        show(defaults = defaults) { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("vinted"))
         assertEquals("Vinted, ${text("shopImport.wished")}", words(shopImportShopTag("vinted")))
@@ -212,7 +212,7 @@ class ShopImportSettingsTest {
 
     @Test
     fun connectOpensAmazonsPageWithItsOneOpenSiteAndTheBackgroundReadingOff() {
-        show { shopImportClient.offer = offer() }
+        show { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-connect"))
@@ -240,7 +240,7 @@ class ShopImportSettingsTest {
     /** Several open sites make a menu, the reader's country's first where it is one of them; the others aren't in it. */
     @Test
     fun severalOpenSitesMakeAMenu() {
-        show { shopImportClient.offer = offer(amazon(open = listOf("amazon.fr", "amazon.de"))) }
+        show { shopImportFake.offer = offer(amazon(open = listOf("amazon.fr", "amazon.de"))) }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         val site = node(SHOP_IMPORT_SITE).fetchSemanticsNode().config
@@ -251,7 +251,7 @@ class ShopImportSettingsTest {
     /** A shop paused on every site it was open on says so, and Connect is not there. */
     @Test
     fun aPausedShopSaysSoWithoutConnect() {
-        show { shopImportClient.offer = offer(amazon(open = emptyList(), paused = listOf("amazon.fr"))) }
+        show { shopImportFake.offer = offer(amazon(open = emptyList(), paused = listOf("amazon.fr"))) }
         assertTrue(exists(SETTINGS_SHOP_IMPORT))
         tap(SETTINGS_SHOP_IMPORT)
         assertEquals("Amazon, ${text("shopImport.pausedLine")}, ${text("shopImport.paused")}", words(shopImportShopTag("amazon")))
@@ -263,14 +263,14 @@ class ShopImportSettingsTest {
     /** A shop the server turns off is paused on every site. */
     @Test
     fun aShopTurnedOffIsPaused() {
-        show { shopImportClient.offer = offer(amazon(enabled = false)) }
+        show { shopImportFake.offer = offer(amazon(enabled = false)) }
         tap(SETTINGS_SHOP_IMPORT)
         assertTrue(words(shopImportShopTag("amazon")).orEmpty().contains(text("shopImport.paused")))
     }
 
     /** Continue to Amazon with the background reading ticked, and the frame that opens. */
     private fun signIn(defaults: UserDefaults = MemoryDefaults()): FakeShopWebPage {
-        show(defaults = defaults) { shopImportClient.offer = offer() }
+        show(defaults = defaults) { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         tap(SHOP_IMPORT_BACKGROUND)

@@ -4,6 +4,8 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.io.IOException
@@ -149,6 +151,10 @@ class ShopImportTests {
             tags += tag
             return answers.removeFirst()()
         }
+
+        override suspend fun reading(parcel: UUID, value: ShopReadingRequest) = Unit
+
+        override suspend fun result(site: String, outcome: ShopReadResultRequestOutcome) = Unit
     }
 
     private val reader = UUID(0, 1)

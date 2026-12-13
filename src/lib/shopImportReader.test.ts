@@ -39,7 +39,7 @@ describe('the shop reader on Amazon', () => {
     expect(answer).toMatchObject({ schema: 1, rules: amazon.version, page: 'orders', understood: true });
     expect(answer.orders).toEqual([
       {
-        order: '402-0000000-0000001', placed: '2026-12-08',
+        order: '402-0000000-0000001', placed: '2026-12-08', nothing: false,
         items: ['Bouilloire électrique 1,7 L', 'Filtres à eau, lot de 3', 'Détartrant 500 ml'],
         packages: [
           {
@@ -57,15 +57,15 @@ describe('the shop reader on Amazon', () => {
         ],
       },
       {
-        order: '402-0000000-0000002', placed: '2026-12-12', items: ['Lampe de bureau LED'],
+        order: '402-0000000-0000002', placed: '2026-12-12', items: ['Lampe de bureau LED'], nothing: false,
         packages: [{
           order: '402-0000000-0000002', shipment: 'SynthShip03', item: null, index: '0',
           track: 'https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000002&shipmentId=SynthShip03&packageIndex=0',
           items: ['Lampe de bureau LED'], status: 'Expédition prévue demain',
         }],
       },
-      // An e-book: nothing to track, as its only Track link leads off the site.
-      { order: 'D01-0000000-0000003', placed: '2026-12-02', items: ['Livre numérique : Un roman inventé'], packages: [] },
+      // An e-book: nothing to send (its number says so), and its only Track link leads off the site.
+      { order: 'D01-0000000-0000003', placed: '2026-12-02', items: ['Livre numérique : Un roman inventé'], packages: [], nothing: true },
     ]);
     expect(answer.next).toBe('https://www.amazon.fr/your-orders/orders?timeFilter=months-3&startIndex=10');
   });

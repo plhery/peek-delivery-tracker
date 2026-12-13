@@ -68,7 +68,8 @@ import org.robolectric.Shadows.shadowOf
  * and the demo's scrolled to its foot there; the iPad's form on a tablet both ways and the page sheet on an unfolded
  * foldable; the delete alert with the address typed and the demo's reset alert; Add parcels by email's row, its page
  * in light and dark, and Gmail's steps open on its confirmation; Server's sheet on Peek's server, with a server found,
- * one that couldn't be reached, and on another server, in light and dark.
+ * one that couldn't be reached, and on another server, in light and dark; a read of a shop's orders, the packages to
+ * pick from in light and dark, and a read with nothing to pick.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -312,7 +313,7 @@ class SettingsScreenshotTest {
     /** An account the server opens Import from shops to: its row in the deliveries' group, marked Beta. */
     @Test
     fun anAccountThatMayImportFromShops() {
-        show { shopImportClient.offer = ShopImportFixtures.offer() }
+        show { shopImportFake.offer = ShopImportFixtures.offer() }
         compose.screenshot("settings_shop_import_row_light")
     }
 
@@ -322,7 +323,7 @@ class SettingsScreenshotTest {
      */
     @Test
     fun importFromShops() {
-        show { shopImportClient.offer = ShopImportFixtures.offer() }
+        show { shopImportFake.offer = ShopImportFixtures.offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("temu"))
         compose.screenshot("settings_shop_import_light")
@@ -335,7 +336,7 @@ class SettingsScreenshotTest {
     /** The same in dark, with two of Amazon's sites open, the reader's country's in the menu. */
     @Test
     fun importFromShopsInDark() {
-        show(dark = true) { shopImportClient.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = listOf("amazon.fr", "amazon.de"))) }
+        show(dark = true) { shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = listOf("amazon.fr", "amazon.de"))) }
         tap(SETTINGS_SHOP_IMPORT)
         compose.screenshot("settings_shop_import_dark")
         tap(shopImportShopTag("amazon"))
@@ -348,7 +349,7 @@ class SettingsScreenshotTest {
      */
     @Test
     fun signingInToAShop() {
-        show { shopImportClient.offer = ShopImportFixtures.offer() }
+        show { shopImportFake.offer = ShopImportFixtures.offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         tap(SHOP_IMPORT_CONTINUE)
@@ -367,7 +368,7 @@ class SettingsScreenshotTest {
     /** The frame in dark, its page not loaded. */
     @Test
     fun aShopsPageThatDidntLoad() {
-        show(dark = true) { shopImportClient.offer = ShopImportFixtures.offer() }
+        show(dark = true) { shopImportFake.offer = ShopImportFixtures.offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         tap(SHOP_IMPORT_CONTINUE)
@@ -376,10 +377,50 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_sign_in_failed_dark")
     }
 
+    /** Amazon connected on amazon.fr, tapped on the shops page: a read of the local fake shop's [pages]. */
+    private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages()) {
+        show(dark = dark) {
+            shopImportFake.offer = ShopImportFixtures.offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+            shopConnections.connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
+            shopPages.shop = { pages[it] }
+        }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        repeat(10) { settle() }
+    }
+
+    /** The orders read, the first Track page loading. */
+    @Test
+    fun readingAShop() {
+        readShop(pages = FakeShop.pages().filterKeys { it == FakeShop.ORDERS })
+        compose.screenshot("settings_shop_reading_light")
+    }
+
+    /** The packages to pick: on their way, ticked, then delivered, not; the gift card has nothing to track. */
+    @Test
+    fun pickingFromAShop() {
+        readShop()
+        compose.screenshot("settings_shop_pick_light")
+    }
+
+    @Test
+    fun pickingFromAShopInDark() {
+        readShop(dark = true)
+        compose.screenshot("settings_shop_pick_dark")
+    }
+
+    /** A read with nothing to pick. */
+    @Test
+    fun nothingToPickFromAShop() {
+        readShop(pages = FakeShop.nothing())
+        compose.screenshot("settings_shop_nothing_light")
+    }
+
     /** Amazon paused on its one open site while Peek fixes how it reads it: no Connect. */
     @Test
     fun importFromShopsPaused() {
-        show { shopImportClient.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = emptyList(), paused = listOf("amazon.fr"))) }
+        show { shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = emptyList(), paused = listOf("amazon.fr"))) }
         tap(SETTINGS_SHOP_IMPORT)
         compose.screenshot("settings_shop_import_paused_light")
     }

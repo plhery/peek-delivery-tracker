@@ -24,6 +24,8 @@ import com.plhery.peekdeliverytracker.core.FriendInvitationStore
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.SharedResources
+import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImportStore
 import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.DeviceOrders
@@ -545,6 +547,12 @@ class FakeDeliveries(
     /** The country picked for the carriers to be asked for, beside each one [detected]: none for the phone's. */
     val detectedCountries = mutableListOf<String?>()
 
+    /** The shop's site beside each addition: none for one the reader added themselves. */
+    val shopSites = mutableListOf<String?>()
+
+    /** The sync status each added parcel comes back with, by its number: [SyncStatus.Pending], a carrier's to ask. */
+    var addedStatus: (String) -> SyncStatus = { SyncStatus.Pending }
+
     override suspend fun add(
         trackingNumber: String,
         label: String,
@@ -557,16 +565,18 @@ class FakeDeliveries(
         order: UUID?,
         carrierFrom: CreatePackageRequestCarrierFrom?,
         asTyped: Boolean,
+        shopSite: String?,
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
         additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, asTyped)
         carriersFrom += carrierFrom
+        shopSites += shopSite
         if (order != null) parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order }
         val parcel = Parcel(
             id = addedId ?: UUID.randomUUID(), trackingNumber = CarrierCatalog.normalize(trackingNumber), label = label.trim(),
-            carrier = carrier, createdAt = DateParser.isoString(now), syncStatus = SyncStatus.Pending, notificationsMuted = false,
+            carrier = carrier, createdAt = DateParser.isoString(now), syncStatus = addedStatus(trackingNumber), notificationsMuted = false,
             trackingUrl = trackingUrl, dpdPostcode = dpdPostcode, phoneDigits = phoneDigits,
         )
         parcels.value = parcels.value + parcel
@@ -799,13 +809,17 @@ class FakeDeliveries(
     override val assistants by lazy { AssistantsStore(assistantsClient) }
 
     /** Import from shops, which the server opens to no account until a test sets [FakeShopImportClient.offer]. */
-    val shopImportClient = FakeShopImportClient()
-    override val shopImport by lazy { ShopImportStore(shopImportClient) }
+    val shopImportFake = FakeShopImportClient()
+    override val shopImport by lazy { ShopImportStore(shopImportFake) }
     override val shopImportWishes by lazy { ShopImportWishes(shopImportDefaults) }
 
     /** The sign-in frame's pages, which load nothing: a test drives them. */
     override val shopPages = FakeShopWebPages()
     override val shopConnections by lazy { ShopConnections(shopImportDefaults) }
+    override val shopImportClient: ShopImportClient get() = shopImportFake
+
+    /** The shop reader as the app ships it. */
+    override val shopReader: String by lazy { SharedResources.text("ShopReader.js") }
 
     /** The shop waits, which an account has none of until a test sets [FakeShopWaitsClient.waits]; the demo's wait shows only when a test sets [demoShopWait]. */
     val shopWaitsClient = FakeShopWaitsClient()

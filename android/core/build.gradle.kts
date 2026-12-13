@@ -30,6 +30,7 @@ val syncSharedResources by tasks.registering(Sync::class) {
             "Passport.json",
             "PostcodeExamples.json",
             "Reading.json",
+            "ShopReader.js",
             "TrackingMessages.json",
             "World.json",
             "WorldDetail.pack",

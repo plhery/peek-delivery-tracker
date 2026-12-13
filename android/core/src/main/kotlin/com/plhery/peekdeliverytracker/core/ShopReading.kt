@@ -1,0 +1,281 @@
+package com.plhery.peekdeliverytracker.core
+
+import com.plhery.peekdeliverytracker.core.api.ApiJson
+import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequestStatus
+import com.plhery.peekdeliverytracker.core.api.ShopReadingUpdate
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import java.text.Normalizer
+import java.time.Instant
+import java.time.LocalDate
+import java.util.Locale
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonPrimitive
+
+// Reading a shop's orders: what the shop reader (shared/shop-import/reader.js, ShopReader.js in the apps) answers on a
+// page of the reader's account, and the list of packages Peek makes of it for the reader to pick from.
+
+/** What the shop reader answers on a page. Every field is optional: a page it can't read answers little. */
+@Serializable
+data class ShopReaderAnswer(
+    val schema: Int? = null,
+    /** The rules' version it read the page with. */
+    val rules: String? = null,
+    /** `orders`, `track`, `signIn`, `check` or `other`. */
+    val page: String? = null,
+    /** Whether it found what such a page holds: false where the shop changed its page. */
+    val understood: Boolean? = null,
+    val orders: List<ShopReaderOrder>? = null,
+    /** The orders page's next page, on the site. */
+    val next: String? = null,
+    val parcel: ShopReaderParcel? = null,
+) {
+    companion object {
+        /** The answer in the JSON the web view hands back, or null for none (the page threw, or it isn't JSON). */
+        fun of(json: String?): ShopReaderAnswer? = try {
+            json?.takeIf { it != "null" }?.let { ApiJson.decodeFromString(serializer(), it) }
+        } catch (_: Exception) {
+            null
+        }
+    }
+}
+
+/** An order on the orders page, newest first: its number, day, items and a package per Track link. */
+@Serializable
+data class ShopReaderOrder(
+    val order: String? = null,
+    /** The day it was placed, `2026-12-08`. */
+    val placed: String? = null,
+    val items: List<String>? = null,
+    val packages: List<ShopReaderPackage>? = null,
+    /** An order with nothing to send (an e-book, a gift card). */
+    val nothing: Boolean? = null,
+)
+
+/** A package of an order, by its Track link, with the items and status line of its box. */
+@Serializable
+data class ShopReaderPackage(
+    val order: String? = null,
+    val shipment: String? = null,
+    val item: String? = null,
+    val index: String? = null,
+    val track: String? = null,
+    val items: List<String>? = null,
+    val status: String? = null,
+) {
+    /** What tells it from the order's other packages, from read to read. */
+    val key: String get() = listOf(order.orEmpty(), shipment ?: item.orEmpty(), index.orEmpty()).joinToString("/")
+}
+
+/** A package's Track page: its number, carrier, status and updates. */
+@Serializable
+data class ShopReaderParcel(
+    val order: String? = null,
+    val shipment: String? = null,
+    val index: String? = null,
+    val code: String? = null,
+    val stage: String? = null,
+    val text: String? = null,
+    val number: String? = null,
+    val carrier: String? = null,
+    val updates: List<ShopReaderUpdate>? = null,
+) {
+    val trackingStage: TrackingStage? get() = stage?.let(TrackingStage::fromRawValue)
+}
+
+/** One of a Track page's updates, its time with its offset. */
+@Serializable
+data class ShopReaderUpdate(
+    val at: String? = null,
+    val text: String? = null,
+    val place: String? = null,
+    val code: String? = null,
+    val stage: String? = null,
+)
+
+/**
+ * The script a web view runs on a shop's page: the reader ([source], ShopReader.js) called with the page, the shop's
+ * [rules] as the server serves them (a JSON object, which is JavaScript too) and the [site]. It answers the reader's
+ * object, or null where it throws.
+ */
+fun shopReaderScript(source: String, rules: String, site: String): String =
+    "(function(){try{return ($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now());}" +
+        "catch(e){return null;}})()"
+
+/** The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon"). */
+const val MOST_TRACK_PAGES = 10
+
+/** The packages of [orders] whose Track page a read opens: on the site, at most [MOST_TRACK_PAGES], newest first. */
+fun trackPages(orders: List<ShopReaderOrder>): List<ShopReaderPackage> =
+    orders.flatMap { it.packages.orEmpty() }.filter { it.track != null }.distinctBy { it.key }.take(MOST_TRACK_PAGES)
+
+/** One line of the pick list: a package, or an order that has none yet. */
+data class ShopPick(
+    /** What tells it apart in the list, and from read to read. */
+    val key: String,
+    val kind: Kind,
+    /** Its place among its order's packages, from 1, and how many the order has. */
+    val index: Int,
+    val of: Int,
+    /** The carrier the shop names, in its words; null where it names none. */
+    val carrier: String?,
+    /** Whether the shop delivers it itself (Amazon's own delivery). */
+    val byShop: Boolean,
+    /** The carrier's number, as the shop shows it. */
+    val number: String?,
+    /** The shop's own words for where it is. */
+    val status: String?,
+    val stage: TrackingStage?,
+    /** What is in it, as the shop names it. */
+    val items: List<String>,
+    /** Its Track page, as read, for the parcels the phone follows. */
+    val reading: ShopReaderParcel?,
+) {
+    enum class Kind {
+        /** On its way: ticked. */
+        OnTheWay,
+
+        /** Delivered already: not ticked. */
+        Delivered,
+
+        /** No number yet: kept as an order, which takes the number when it ships. Ticked. */
+        NotShipped,
+
+        /** Its number is in Peek already. */
+        InPeek,
+
+        /** Nothing to send (an e-book, a gift card), or delivered without a number. */
+        Nothing,
+    }
+
+    /** Whether the reader can tick it. */
+    val pickable: Boolean get() = kind == Kind.OnTheWay || kind == Kind.Delivered || kind == Kind.NotShipped
+
+    /** Whether it is ticked as the list opens. */
+    val ticked: Boolean get() = kind == Kind.OnTheWay || kind == Kind.NotShipped
+}
+
+/** An order of the pick list: its day, items and its packages' lines. */
+data class ShopPickOrder(
+    val order: String?,
+    val placed: LocalDate?,
+    val items: List<String>,
+    val picks: List<ShopPick>,
+) {
+    /** Whether it goes under Delivered: none of its packages is still to come. */
+    val delivered: Boolean
+        get() = picks.all { it.kind == ShopPick.Kind.Delivered || it.kind == ShopPick.Kind.Nothing || it.stage == TrackingStage.Delivered }
+}
+
+/** The pick list: the orders with something still to come, then those delivered, each newest first. */
+data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<ShopPickOrder>) {
+    val orders: List<ShopPickOrder> get() = onTheWay + delivered
+    val picks: List<ShopPick> get() = orders.flatMap { it.picks }
+    val isEmpty: Boolean get() = orders.isEmpty()
+}
+
+/**
+ * The pick list of [orders], with the Track pages read ([readings], by [ShopReaderPackage.key]): a package's number in
+ * Peek already ([inPeek], numbers as [shopNumber] writes them) is shown as such; one its shop delivers itself is the
+ * shop's, [shop] being its name ("Amazon"). A package whose page wasn't read this time (past [MOST_TRACK_PAGES], or it
+ * didn't answer) is left for the next read, and so is an order left with none.
+ */
+fun shopPickList(
+    orders: List<ShopReaderOrder>,
+    readings: Map<String, ShopReaderParcel>,
+    inPeek: Set<String>,
+    shop: String,
+): ShopPickList {
+    val made = orders.map { order ->
+        val packages = order.packages.orEmpty()
+        val picks = if (packages.isEmpty()) {
+            val kind = if (order.nothing == true) ShopPick.Kind.Nothing else ShopPick.Kind.NotShipped
+            listOf(ShopPick("${order.order.orEmpty()}/", kind, 1, 1, null, false, null, null, null, order.items.orEmpty(), null))
+        } else {
+            packages.mapIndexedNotNull { index, box ->
+                val reading = readings[box.key] ?: return@mapIndexedNotNull null
+                val number = reading.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() }
+                val stage = reading.trackingStage
+                val kind = when {
+                    number != null && number in inPeek -> ShopPick.Kind.InPeek
+                    number != null -> if (stage == TrackingStage.Delivered) ShopPick.Kind.Delivered else ShopPick.Kind.OnTheWay
+                    stage == TrackingStage.Delivered -> ShopPick.Kind.Nothing
+                    else -> ShopPick.Kind.NotShipped
+                }
+                ShopPick(
+                    key = box.key,
+                    kind = kind,
+                    index = index + 1,
+                    of = packages.size,
+                    carrier = reading.carrier,
+                    byShop = reading.carrier?.let { fold(it) == fold(shop) } == true,
+                    number = number,
+                    status = reading.text ?: box.status,
+                    stage = stage,
+                    items = box.items.orEmpty().ifEmpty { if (packages.size == 1) order.items.orEmpty() else emptyList() },
+                    reading = reading,
+                )
+            }
+        }
+        ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), picks)
+    }.filter { it.picks.isNotEmpty() }
+    return ShopPickList(made.filterNot { it.delivered }, made.filter { it.delivered })
+}
+
+/** A tracking number as the pick list compares it with Peek's: capitals, without spaces or dashes. */
+fun shopNumber(number: String): String = number.uppercase(Locale.ROOT).filter { it.isLetterOrDigit() }
+
+/**
+ * The name a parcel added from the pick list takes: its first item, else its order's, else the shop's name. A shop's
+ * names are long: it keeps their first words, up to [MOST_LABEL_LENGTH] characters.
+ */
+fun shopLabel(pick: ShopPick, order: ShopPickOrder, shop: String): String {
+    val name = (pick.items.firstOrNull() ?: order.items.firstOrNull())?.trim()?.takeIf { it.isNotEmpty() } ?: return shop
+    if (name.length <= MOST_LABEL_LENGTH) return name
+    val cut = name.take(MOST_LABEL_LENGTH + 1)
+    val words = cut.substringBeforeLast(' ', "").trimEnd { !it.isLetterOrDigit() }
+    return words.ifEmpty { name.take(MOST_LABEL_LENGTH).let { if (it.last().isHighSurrogate()) it.dropLast(1) else it } }
+}
+
+/**
+ * The carrier a package's [number] is filed under: the one its shape names, else among the carriers it fits the one
+ * whose name is the shop's word for it ([named]), else the first that fits, else none known (the server's own choice).
+ */
+fun shopCarrier(number: String, named: String?, catalog: CarrierCatalog = CarrierCatalog.shared): CarrierId {
+    val match = catalog.detect(number)
+    if (match.confidence == CarrierMatch.Confidence.High && match.carrier != CarrierId.Unknown) return match.carrier
+    val candidates = match.preferred + match.candidates
+    val word = named?.let(::fold)?.takeIf { it.isNotEmpty() }
+    val byName = word?.let { candidates.firstOrNull { fold(catalog.info(it).displayName) == word } }
+    return byName ?: candidates.firstOrNull() ?: CarrierId.Unknown
+}
+
+/** What the phone read on [pick]'s Track page, as the server takes it for a parcel it follows from the phone. */
+fun shopReadingRequest(pick: ShopPick, site: String, rulesVersion: String, readAt: Instant): ShopReadingRequest? {
+    val reading = pick.reading ?: return null
+    val updates = reading.updates.orEmpty().mapNotNull { update ->
+        val at = update.at ?: return@mapNotNull null
+        val text = update.text ?: return@mapNotNull null
+        ShopReadingUpdate(at = at, text = text, place = update.place, code = update.code, stage = update.stage?.let(TrackingStage::fromRawValue))
+    }.take(MOST_READING_UPDATES)
+    val status = if (reading.code != null || reading.stage != null || reading.text != null) {
+        ShopReadingRequestStatus(code = reading.code, stage = reading.trackingStage, text = reading.text)
+    } else {
+        null
+    }
+    return ShopReadingRequest(site = site, rulesVersion = rulesVersion, readAt = readAt.toString(), status = status, updates = updates)
+}
+
+private fun day(value: String): LocalDate? = try {
+    LocalDate.parse(value)
+} catch (_: Exception) {
+    null
+}
+
+/** Lowercase, without accents or what isn't a letter or digit: how names are compared. */
+private fun fold(value: String): String =
+    Normalizer.normalize(value, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase(Locale.ROOT).filter { it.isLetterOrDigit() }
+
+private const val MOST_LABEL_LENGTH = 40
+private const val MOST_READING_UPDATES = 50

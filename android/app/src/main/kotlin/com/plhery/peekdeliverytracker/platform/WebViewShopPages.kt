@@ -126,6 +126,10 @@ internal class WebViewShopPage(
         if (canGoBack()) web.goBack()
     }
 
+    override fun evaluate(script: String, answer: (String?) -> Unit) {
+        if (client.gone || client.ended) answer(null) else web.evaluateJavascript(script) { answer(it) }
+    }
+
     /** The load stopped, out of the frame and destroyed, its cookies written first so the sign-in outlives it. */
     override fun tearDown() {
         client.ended = true
@@ -144,7 +148,7 @@ internal class WebViewShopPage(
  * with whether that page is an error's (an HTTP error, which still shows the shop's page, or a failed load), and that a
  * load failed: the main frame's, a certificate refused, or the renderer gone. Nothing reaches it once the page is torn
  * down ([ended]). The WebView tells the page that starts as it commits, at its address after any redirect, after the
- * error its answer was, if any.
+ * error its answer was, if any, and that the main frame's page has loaded ([ShopWebEvents.finished]).
  */
 // It handles its renderer gone.
 @SuppressLint("MissingOnRenderProcessGone")
@@ -195,6 +199,10 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
 
     private fun at(url: String?) {
         if (!ended && url != null) events.at(url, errorPage)
+    }
+
+    override fun onPageFinished(view: WebView?, url: String?) {
+        if (!ended && !gone && url != null) events.finished(url)
     }
 
     override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest, errorResponse: WebResourceResponse?) {

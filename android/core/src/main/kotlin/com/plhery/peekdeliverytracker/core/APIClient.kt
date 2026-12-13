@@ -56,6 +56,9 @@ import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.ShopWaitRequest
 import com.plhery.peekdeliverytracker.core.api.SyncJobListResponse
@@ -857,8 +860,25 @@ class DeliveryApiClient(
         return when (response.statusCode) {
             404 -> ShopImportAnswer.Closed
             304 -> ShopImportAnswer.Unchanged
-            else -> ShopImportAnswer.Rules(decodeAnswer(ShopImportResponseReader, response.body), response.header("ETag"))
+            else -> ShopImportAnswer.Rules(
+                decodeAnswer(ShopImportResponseReader, response.body),
+                response.header("ETag"),
+                ShopImportResponseReader.served(response.body),
+            )
         }
+    }
+
+    /**
+     * What the phone read on the Track page of [id], a parcel it follows from the reader's shop account: the server keeps
+     * it as the parcel's status. The answer's parcel is set aside: the next list brings it.
+     */
+    suspend fun sendShopReading(id: UUID, value: ShopReadingRequest) {
+        rawRequest("/api/packages/${id.uuidString}/shop-reading", "POST", encode(ShopReadingRequest.serializer(), value))
+    }
+
+    /** How a read of [site] went ([outcome]), counted for the shop's health. */
+    suspend fun sendShopRead(site: String, outcome: ShopReadResultRequestOutcome) {
+        rawRequest("$SHOP_IMPORT/reads", "POST", encode(ShopReadResultRequest.serializer(), ShopReadResultRequest(site = site, outcome = outcome)))
     }
 
     /** The account's waits for shops that haven't shipped yet ([ShopWaitsResponseReader]). */

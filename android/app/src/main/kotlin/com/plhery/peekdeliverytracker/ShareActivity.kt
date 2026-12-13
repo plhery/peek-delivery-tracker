@@ -1,12 +1,9 @@
 package com.plhery.peekdeliverytracker
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import com.plhery.peekdeliverytracker.core.AppLanguage
@@ -14,6 +11,7 @@ import com.plhery.peekdeliverytracker.core.ExtensionLocalizer
 import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.core.SharedContent
 import com.plhery.peekdeliverytracker.platform.Device
+import com.plhery.peekdeliverytracker.platform.edgeToEdge
 import com.plhery.peekdeliverytracker.ui.ShareSheet
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_HEIGHT
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_WIDTH
@@ -48,7 +46,7 @@ class ShareActivity : ComponentActivity() {
             // The night mode changed (the phone's appearance, or Peek's own night set as its appearance store is made,
             // which may be here, before the app's window ever was): the card takes it as it is, without starting again
             // (`configChanges="uiMode"`), its window's theme light whatever the night. Its dim follows the configuration,
-            // and the bars are set again once androidx has set the window's first ones again, as it does on each change.
+            // and the bars are set again on each change, over those of the window's theme.
             DisposableEffect(LocalConfiguration.current) {
                 systemBars()
                 onDispose {}
@@ -73,13 +71,11 @@ class ShareActivity : ComponentActivity() {
      * sheet, for the phone's appearance too.
      */
     private fun systemBars() {
-        val window = windowManager.currentWindowMetrics.bounds
+        val bounds = windowManager.currentWindowMetrics.bounds
         val density = resources.displayMetrics.density
-        val regular = window.width() / density >= REGULAR_WIDTH.value && window.height() / density >= REGULAR_HEIGHT.value
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { phoneIsDark(this) },
-            navigationBarStyle = if (regular && phoneIsDark(this)) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-        )
+        val regular = bounds.width() / density >= REGULAR_WIDTH.value && bounds.height() / density >= REGULAR_HEIGHT.value
+        val dark = phoneIsDark(this)
+        window.edgeToEdge(lightStatusBar = !dark, lightNavigationBar = !(regular && dark))
     }
 
     private fun close(saved: Boolean) {

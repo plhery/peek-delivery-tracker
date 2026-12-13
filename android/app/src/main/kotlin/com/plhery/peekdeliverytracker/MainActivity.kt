@@ -1,16 +1,13 @@
 package com.plhery.peekdeliverytracker
 
 import android.content.res.Configuration
-import android.graphics.Color
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.KeyboardShortcutGroup
 import android.view.Menu
 import android.view.View
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -32,6 +29,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
+import com.plhery.peekdeliverytracker.platform.edgeToEdge
 import com.plhery.peekdeliverytracker.ui.LAUNCH_SLOW_MILLIS
 import com.plhery.peekdeliverytracker.ui.LocalWindowShortcuts
 import com.plhery.peekdeliverytracker.ui.PeekRoot
@@ -178,10 +176,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Edge to edge with the bars' icons for the app's appearance, not the phone's, and no scrim, as on the iPhone. */
-    private fun systemBars(dark: Boolean) {
-        val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
-    }
+    private fun systemBars(dark: Boolean) = window.edgeToEdge(lightStatusBar = !dark)
 
     companion object {
         /**

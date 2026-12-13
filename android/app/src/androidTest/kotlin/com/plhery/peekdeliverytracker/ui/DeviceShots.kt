@@ -1,15 +1,13 @@
 package com.plhery.peekdeliverytracker.ui
 
 import android.graphics.Bitmap
-import android.graphics.Color
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.os.storage.StorageManager
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.test.platform.app.InstrumentationRegistry
+import com.plhery.peekdeliverytracker.platform.edgeToEdge
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.concurrent.CountDownLatch
@@ -119,10 +117,7 @@ internal class DeviceShots(private val compose: AndroidComposeTestRule<*, *>, na
 }
 
 /** Edge to edge with the bars' icons for the app's appearance, without scrim, as MainActivity's `systemBars`. */
-internal fun ComponentActivity.edgeToEdge(dark: Boolean) {
-    val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
-}
+internal fun ComponentActivity.edgeToEdge(dark: Boolean) = window.edgeToEdge(lightStatusBar = !dark)
 
 /**
  * The preferences files a test made, the fakes' and the demo's, which a device keeps on disk where Robolectric forgets

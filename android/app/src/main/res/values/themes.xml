@@ -5,20 +5,32 @@
          appearance as the app's night mode does (values-night), as iOS's follow the window's override. The bars'
          icons as MainActivity sets them, dark over the light app (light in values-night), are set here so that the
          launch's (Theme.Peek.Starting), which the window's theme is laid over, don't come back on a change of the
-         night. -->
+         night. Edge to edge (platform/EdgeToEdge.kt): the bars transparent with no scrim, the cutout laid under, as
+         Android 15 and later have them, set here rather than by the calls Android 15 deprecated. -->
     <style name="Theme.Peek" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/launch_background</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
 
     <!-- The share card's window (ShareActivity): see-through, over the app that shared, with no motion of its own, as
-         the card's sheet comes up and goes down itself; light in either appearance, as the card is. -->
+         the card's sheet comes up and goes down itself; light in either appearance, as the card is; edge to edge, as
+         Theme.Peek. -->
     <style name="Theme.Peek.Share" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
 
     <!-- The launch: the same blank background and no icon, as iOS's UILaunchScreen. The bars' icons are dark over it

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ChallengeError, IndeterminateError, NoHistoryError } from 'universal-parcel-scraper';
+import { ChallengeError, IndeterminateError, NoHistoryError, RateLimitedError } from 'universal-parcel-scraper';
 
 const sentry = vi.hoisted(() => ({ count: vi.fn(), newTraces: 0, initialized: false }));
 vi.mock('@sentry/node', async (importOriginal) => ({
@@ -139,6 +139,24 @@ describe('prometheus carrier metrics', () => {
       errorType: 'ChallengeError', durationMs: 1000, attempts: 2,
       error: new ChallengeError('JD Logistics', 'Unanswered verification', { reason: 'verification_unreadable' }) });
     expect(await scraped()).toContain('carrier_lookup_total{carrier="jd-logistics",final_step="trawl",outcome="challenge",attempts="2",reason="verification_unreadable",purpose="tracking"} 1');
+  });
+
+  it('counts a lookup our own pacing refused as paced, apart from the carrier\'s own refusals', async () => {
+    const paced = new RateLimitedError('Correios', 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' });
+    const step = { carrier: 'correios-br', step: 'trawl', attempt: 1, outcome: 'rate_limited', errorType: 'RateLimitedError',
+      durationMs: 2, fallbackFrom: null, fallbackReason: null, fallbackErrorType: null } as const;
+    metrics.prometheusStepRecorder.step({ ...step, error: paced });
+    metrics.prometheusStepRecorder.step({ ...step, error: new RateLimitedError('Correios', 60_000) });
+    const lookup = { carrier: 'correios-br', finalStep: 'trawl', outcome: 'rate_limited', errorType: 'RateLimitedError',
+      durationMs: 2, attempts: 1 } as const;
+    metrics.prometheusStepRecorder.lookup({ ...lookup, error: paced });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, error: new Error('wrapped', { cause: paced }) });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, error: new RateLimitedError('Correios') });
+    const text = await scraped();
+    expect(text).toContain('carrier_step_total{carrier="correios-br",step="trawl",outcome="paced",error_type="RateLimitedError",reason="self_paced"} 1');
+    expect(text).toContain('carrier_step_total{carrier="correios-br",step="trawl",outcome="rate_limited",error_type="RateLimitedError",reason="none"} 1');
+    expect(text).toContain('carrier_lookup_total{carrier="correios-br",final_step="trawl",outcome="paced",attempts="1",reason="self_paced",purpose="tracking"} 2');
+    expect(text).toContain('carrier_lookup_total{carrier="correios-br",final_step="trawl",outcome="rate_limited",attempts="1",reason="none",purpose="tracking"} 1');
   });
 
   it('tells a provider with no history yet apart from an indeterminate failure', async () => {

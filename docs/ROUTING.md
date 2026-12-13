@@ -541,9 +541,14 @@ the spell. A server starts with no count (`src/server/carrierRests.ts`).
 Correios reads seven lookups in any ten minutes through its browser, and our pacing refuses the
 ones past them. A scheduled run that took every Correios parcel due would see all but the first
 few refused and each come back at its turn, asking the carrier twice as often as it reads. So once
-a Correios lookup is refused as rate limited, by our pacing or its own 429, whoever asked for the check,
-scheduled runs leave its parcels until the refusal's wait is over (a minute at least), then take
-one a run, the one the run's order gives its first place, until an hour passes without a refusal.
+a Correios lookup is refused, whoever asked for the check, scheduled runs leave its parcels for a rest:
+
+- refused by our pacing, until the wait it gave is over, when its reads free up (a minute when it
+  gives none). Correios was asked nothing, so the runs after it take its parcels as before;
+- refused by Correios itself (its 429 or a challenge), until the wait is over (a minute at least),
+  then one a run, the one the run's order gives its first place, until an hour passes without
+  another such refusal.
+
 The parcels left stay due and keep their place; no provider is asked for them, and they take no
 place in the run's share of lookups. A check someone asked for and a release's re-check read the
 carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).

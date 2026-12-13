@@ -873,9 +873,10 @@ Key JSON events:
   checks among all its checks of the day);
 - `carrier_rest_started`: USPS refused 5 lookups in a row and scheduled checks rest it (`streak`,
   `rest_ms`); `carrier_rest_ended` when an answer ended a rest ([ROUTING.md](ROUTING.md));
-- `carrier_limit_rest_started`: a carrier that reads only so many lookups in a while (Correios) refused one as rate
-  limited, by our pacing or its own 429 (`reason`), and scheduled runs leave its parcels for `rest_ms`, then take one a run
-  ([ROUTING.md](ROUTING.md));
+- `carrier_limit_rest_started`: a carrier that reads only so many lookups in a while (Correios) refused one, and
+  scheduled runs leave its parcels for `rest_ms`. `reason` is `self_paced` for our own pacing, after which the runs take
+  its parcels as before, and `carrier` (its 429) or `challenge` for the carrier's own, after which they take one a run
+  for an hour ([ROUTING.md](ROUTING.md));
 - `provider_setting_unknown` (error): at start, the names `TRACKING_UNIVERSAL_PROVIDERS` holds that spell
   no provider (`unknown`), which turn the providers they meant off, and how many providers the setting
   still allows (`providers_allowed`; 0 when it names no other). Nothing else of the setting is logged.
@@ -1354,8 +1355,9 @@ A step or lookup `outcome`, and a fallback's `reason`, is `ok` or the scraper's 
 (`not_found`, `rate_limited`, `transport`…). A provider with no history for the number yet,
 or a carrier's tracking that does not know the item or withholds its scans (`tracking_withheld`),
 is `no_history` rather than `indeterminate`, as routing and health monitoring count it. A step that hands the parcel to
-the group's unit abroad (DPD Germany placing it in France) is `handed_off`, which the
-dashboard's failure panels leave out.
+the group's unit abroad (DPD Germany placing it in France) is `handed_off`, and one our own pacing refused before any
+request (`reason` `self_paced`, Correios's seven reads in ten minutes) is `paced`, so `rate_limited` is the carrier's
+own refusal. The dashboard's failure panels leave both out.
 
 | Series | Answers |
 | --- | --- |

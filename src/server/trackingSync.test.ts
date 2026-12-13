@@ -4291,11 +4291,14 @@ describe('TrackingSyncService', () => {
       ...Array.from({ length: LOOKUPS }, (_, index) => `one-off-${index + 1}`)]);
   });
 
-  it('leaves the lookups of a carrier that refused one as rate limited while it rests, then takes one a run for an hour', async () => {
+  it.each([
+    ['its own 429, while it rests, then takes one a run for an hour', '2025-03-03', false],
+    ['our own pacing, only until its reads free up', '2025-03-04', true],
+  ])('leaves the lookups of a carrier that refused one with %s', async (_, day, ours) => {
     // A day of its own: the rest and the spell are the server's, kept across runs.
-    const now = new Date('2025-03-03T10:00:00Z');
+    const now = new Date(`${day}T10:00:00Z`);
     const lookup = (id: string, number: string, carrier = 'correios-br'): JsonObject => ({ id, user_id: null, one_off: true, carrier,
-      current_stage: 'in_transit', tracking_number: number, last_synced_at: '2025-03-03T07:00:00Z', sync_status: 'ok' });
+      current_stage: 'in_transit', tracking_number: number, last_synced_at: `${day}T07:00:00Z`, sync_status: 'ok' });
     const client = fakeClient();
     client.listFollowedOneOffPackages.mockResolvedValue([
       ...['QB473182659BR', 'QB582039171BR', 'QB719460382BR'].map((number, index) => lookup(`correios-${index + 1}`, number)),
@@ -4303,18 +4306,21 @@ describe('TrackingSyncService', () => {
     ]);
     let refuse = true;
     const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
-      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' });
+      if (carrier === 'correios-br' && refuse) {
+        throw ours ? new RateLimitedError('Correios', 5 * 60_000, 'Seven reads in ten minutes', { reason: 'self_paced' })
+          : new RateLimitedError('Correios', 5 * 60_000);
+      }
       return { status: 'in_transit' };
     });
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
     const run = async (time: string) => {
-      now.setTime(Date.parse(`2025-03-03T${time}Z`));
+      now.setTime(Date.parse(`${day}T${time}Z`));
       client.startSyncAttempt.mockClear();
       const summary = await service.sync();
       // Sorted: the run's lanes start them together.
       return { summary, checked: client.startSyncAttempt.mock.calls.map(([, values]) => String(values.package_id)).sort() };
     };
-    // Correios's reads are spent: its pacing refuses the run's lookups of it, and it rests until its next read frees up.
+    // Correios refuses the run's lookups of it, and rests until the wait it gave is over.
     expect((await run('10:00:00')).checked).toEqual(['correios-1', 'correios-2', 'correios-3', 'swiss']);
     const resting = await run('10:02:00');
     expect(resting.checked).toEqual(['swiss']);
@@ -4322,6 +4328,11 @@ describe('TrackingSyncService', () => {
     expect(resting.summary).toMatchObject({ limit_left: 3, lookups_due: 4 });
     expect(resting.summary.lookups_left).toBeUndefined();
     refuse = false;
+    // Our own pacing asked nobody: once its reads free up, the runs take every lookup due again and fill them.
+    if (ours) {
+      expect((await run('10:05:00')).checked).toEqual(['correios-1', 'correios-2', 'correios-3', 'swiss']);
+      return;
+    }
     expect((await run('10:05:00')).checked).toEqual(['correios-1', 'swiss']);
     expect((await run('10:59:59')).checked).toEqual(['correios-1', 'swiss']);
     // An hour without a refusal: every lookup due is taken again.

@@ -6,7 +6,7 @@ import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics, type LabelV
 import { CarrierError, NoHistoryError } from 'universal-parcel-scraper';
 import { METRICS, type LookupRecord, type StepOutcome, type StepRecord, type StepRecorder } from 'universal-parcel-scraper/node';
 import { initObservability } from './observability';
-import { HANDED_OFF_REASONS, UNKNOWN_ITEM_REASONS, carrierErrorReason } from './trackingFailure';
+import { HANDED_OFF_REASONS, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal } from './trackingFailure';
 
 /**
  * Prometheus sink for carrier telemetry. Labels are deliberately
@@ -544,6 +544,15 @@ export function stepOutcome(outcome: StepOutcome, error: unknown): string {
   return outcome;
 }
 
+/**
+ * A step's outcome on the carrier counters: `paced` for a lookup our own pacing refused before any request (Correios's
+ * seven reads in ten minutes), which asked the carrier nothing, so the panels of what carriers refused leave it out and
+ * `rate_limited` is the carrier's own refusal; otherwise as `stepOutcome` names it.
+ */
+function counterOutcome(outcome: StepOutcome, error: unknown): string {
+  return outcome === 'rate_limited' && selfPacedRefusal(error) ? 'paced' : stepOutcome(outcome, error);
+}
+
 /** The selected route, never relabelled: an unknown value is counted as `other`, not as another route. */
 function networkRoute(route: StepRecord['networkRoute'] | string): 'default' | 'datacenter' | 'residential' | 'other' {
   return route === 'default' || route === 'datacenter' || route === 'residential' ? route : 'other';
@@ -551,7 +560,7 @@ function networkRoute(route: StepRecord['networkRoute'] | string): 'default' | '
 
 export const prometheusStepRecorder: StepRecorder = {
   step(record: StepRecord & { networkBytes?: number; browserWindow?: 'headed' | 'headless' }) {
-    const timing = { carrier: record.carrier, step: record.step, outcome: stepOutcome(record.outcome, record.error) };
+    const timing = { carrier: record.carrier, step: record.step, outcome: counterOutcome(record.outcome, record.error) };
     afterFirstScrape(METRICS.stepDuration + JSON.stringify(timing), () => runtime.stepDuration.zero(timing),
       () => runtime.stepDuration.observe(timing, record.durationMs / 1000));
     count(runtime.stepTotal, METRICS.stepTotal, { ...timing, error_type: record.errorType ?? 'none',
@@ -586,7 +595,7 @@ export const prometheusStepRecorder: StepRecorder = {
     if (record.fallbackFrom) {
       const recovery = {
         carrier: record.carrier, from_step: record.fallbackFrom, to_step: record.step,
-        reason: record.fallbackReason ? stepOutcome(record.fallbackReason, record.fallbackError) : 'error',
+        reason: record.fallbackReason ? counterOutcome(record.fallbackReason, record.fallbackError) : 'error',
       };
       count(runtime.fallbackTotal, METRICS.fallbackTotal, recovery);
       count(runtime.recoveryTotal, 'carrier_recovery_total', { ...recovery, outcome: timing.outcome });
@@ -594,7 +603,7 @@ export const prometheusStepRecorder: StepRecorder = {
   },
   lookup(record: LookupRecord) {
     count(runtime.lookupTotal, METRICS.lookupTotal, {
-      carrier: record.carrier, final_step: record.finalStep ?? 'none', outcome: stepOutcome(record.outcome, record.error),
+      carrier: record.carrier, final_step: record.finalStep ?? 'none', outcome: counterOutcome(record.outcome, record.error),
       attempts: String(Math.min(Math.max(Math.trunc(record.attempts) || 0, 0), 9)),
       reason: carrierErrorReason(record.error) ?? 'none',
       purpose: (record as PurposedLookup).purpose ?? lookupPurposes.getStore() ?? 'tracking',

@@ -1,25 +1,27 @@
 import { carrierErrorKind, retryAfterMsOf } from 'universal-parcel-scraper';
 import { logOperationalEvent } from './observability';
-import { carrierErrorReason } from './trackingFailure';
+import { carrierErrorReason, selfPacedRefusal } from './trackingFailure';
 
 /**
- * Carriers that read only so many lookups in a while, ours included: Correios's browser reads seven in any ten minutes,
- * and refuses the ones past them as rate limited (`self_paced`), as it would with its own 429. A scheduled run that took
- * all of such a carrier's parcels due saw every one after its free reads refused, each came back at a turn of its own
- * (pacedTurns.ts), and the carrier's parcels were checked twice as often as it read them.
+ * Carriers that read only so many lookups in a while: Correios's browser reads seven in any ten minutes and refuses the
+ * ones past them itself, before any request (`self_paced`); Correios answers too many with its own 429 or a challenge.
  */
 const LIMITED_CARRIERS: ReadonlySet<string> = new Set(['correios-br']);
-/** The least rest after a refusal, and the rest of one that gives no wait: a scheduled run comes every 2 minutes. */
+/** The least rest after the carrier's own refusal, and the rest of any that gives no wait: a run comes every 2 minutes. */
 export const LIMIT_REST_MS = 60_000;
-/** How long after its last refusal a scheduled run takes one of the carrier's parcels at most. */
+/** How long after the carrier's own last refusal a scheduled run takes one of its parcels at most. */
 export const LIMIT_SPELL_MS = 60 * 60_000;
 
 /**
- * Once a lookup of such a carrier is refused as rate limited, whoever asked for the check, scheduled runs leave the
- * carrier's parcels until the wait the refusal gave is over (LIMIT_REST_MS at least), then take one a run until
- * LIMIT_SPELL_MS has passed without a refusal. The parcels left stay due, keep their place, and wait for no provider. A
- * check someone asked for (opened, added, refreshed) and a release's re-check read the carrier all the same. Kept in
- * memory by each server, which starts with none.
+ * Once a lookup of such a carrier is refused, whoever asked for the check, scheduled runs leave the carrier's parcels
+ * for a rest:
+ * - refused by our own pacing, until the wait it gave is over, when its reads free up; nobody was asked, so the runs
+ *   after it take the carrier's parcels as before and fill those reads;
+ * - refused by the carrier (its 429 or a challenge), until its wait is over (LIMIT_REST_MS at least), then one a run
+ *   until LIMIT_SPELL_MS has passed without another.
+ * The parcels left stay due, keep their place, and wait for no provider. A check someone asked for (opened, added,
+ * refreshed) and a release's re-check read the carrier all the same. Kept in memory by each server, which starts with
+ * none: a restart forgets a rest, which our own pacing's next refusal starts again.
  */
 export class CarrierLimits {
   readonly #restUntil = new Map<string, number>();
@@ -27,12 +29,16 @@ export class CarrierLimits {
 
   /** Records a lookup's end: `error` undefined for an answer. */
   noteLookup(carrier: string, error: unknown, now: number): void {
-    if (!LIMITED_CARRIERS.has(carrier) || error === undefined || carrierErrorKind(error) !== 'rate_limited') return;
-    const rest = Math.min(LIMIT_SPELL_MS, Math.max(LIMIT_REST_MS, retryAfterMsOf(error) ?? 0));
+    if (!LIMITED_CARRIERS.has(carrier) || error === undefined) return;
+    const kind = carrierErrorKind(error);
+    if (kind !== 'rate_limited' && kind !== 'challenge') return;
+    const ours = selfPacedRefusal(error);
+    const wait = retryAfterMsOf(error);
+    const rest = Math.min(LIMIT_SPELL_MS, ours ? wait ?? LIMIT_REST_MS : Math.max(LIMIT_REST_MS, wait ?? 0));
     if (!this.rests(carrier, now)) logOperationalEvent('carrier_limit_rest_started', { carrier, rest_ms: rest,
-      reason: carrierErrorReason(error) ?? 'carrier' });
+      reason: kind === 'challenge' ? 'challenge' : carrierErrorReason(error) ?? 'carrier' });
     this.#restUntil.set(carrier, Math.max(this.#restUntil.get(carrier) ?? 0, now + rest));
-    this.#refusedAt.set(carrier, now);
+    if (!ours) this.#refusedAt.set(carrier, now);
   }
 
   /** Whether scheduled runs leave the carrier's parcels at `now`. */

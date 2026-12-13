@@ -739,18 +739,26 @@ Key server modules:
   shop and keeps nothing of the reader's shop session.
   - The apps read the pages with rules the server serves (`GET /api/account/shop-import`,
     from `shared/shop-import/`): data, never code, with a format number, a version and an
-    ETag. Each site (amazon.fr, amazon.de…) has its own sign-in and its own switch;
-    `SHOP_IMPORT_PAUSED` pauses a shop or site without a commit.
+    ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in
+    and its own switch; `SHOP_IMPORT_PAUSED` pauses a shop or site without a commit.
   - Both apps run one reader, [reader.js](../shared/shop-import/reader.js), copied into them
     as `ShopReader.js`, on the orders and Track pages the rules name. With the rules' `read`
     part it answers each order's day, items and packages (one per Track link) on the orders
     page, and on a Track page the number, carrier, status code and dated updates. It reads
     Amazon's desktop orders page (a card per order) and the one a phone gets (a tile per
     item, grouped by the order its Track link names; a delivered item there links to an
-    overview page, not to its Track page, so it isn't listed). Paths are matched without the
-    language segment the rules' `paths.language` finds (`/-/en/` on a site shown in English).
-    It reads nothing on a page with a password field. Its tests use pages written by hand
-    with made-up orders (`shared/shop-import/fixtures/`).
+    overview page, whose order, shipment and package give its Track page). Paths are matched
+    without the language segment the rules' `paths.language` finds (`/-/en/` on a site shown
+    in English).
+  - The reader reads by page structure, link paths and the page's state, not by one
+    language's words, so it reads any site in any display language. Days, months, the order
+    of a date in numbers, the words after a number (年 月 日) and before or after noon come
+    from the engine's own calendar data (`Intl`) for the page's language and the site's
+    `locales`, with digits of any script; the newest update takes the page state's stage when
+    it is delivered or out for delivery; the carrier is the shop itself when its name is a
+    word of the carrier header. The rules' words (carrier prefixes, update stages) only add
+    to that. It reads nothing on a page with a password field. Its tests use pages written by
+    hand with made-up orders (`shared/shop-import/fixtures/`).
   - Each account's sign-in to a site lives in web data of its own: on Android a WebView
     profile, left out of backups and device transfers; on iPhone, iPad and Mac a website
     data store named for the account and site, left out of the iPhone's and iPad's backups.

@@ -79,8 +79,8 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
   // A shop's parcel is filed under its site before anything else, as its readings must name it.
   if (shopSite) {
     await service.markShopParcel(userId, packageId, shopSite);
-    recordShopImportAdded(siteShop(shopSite)?.shop ?? 'unknown', shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }),
-      appPlatform(context.request) ?? 'web');
+    recordShopImportAdded(siteShop(shopSite)?.shop ?? 'unknown', shopSite,
+      shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }), appPlatform(context.request) ?? 'web');
   }
   // An app says when its camera read the number, or that it imported it from a shop; anything else was typed or
   // pasted. Add says who named the carrier. A number no carrier's rule recognises is counted by how it was filed.

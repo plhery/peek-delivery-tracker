@@ -7081,8 +7081,8 @@
     {
       "type": "timeseries",
       "id": 99,
-      "title": "Import from shops: shown and parcels added, per day, by platform",
-      "description": "Import from shops, open only to the accounts SHOP_IMPORT_ACCOUNTS lists: the apps read the reader's orders on a shop's site, signed in on the phone, and add the parcels picked. Shown: the times an app or the web asked for the shops it can import from (shop_import_settings_total), which it does as it shows the import. Added: parcels added from a shop (shop_import_parcels_added_total), by who follows them: the server from Amazon's share link, the phone alone (Amazon's own delivery without a link) or the carrier. Per day and platform. From Prometheus; the counters restart with each deploy.",
+      "title": "Import from shops: shown and parcels added, per day, by platform and site",
+      "description": "Import from shops, open only to the accounts SHOP_IMPORT_ACCOUNTS lists: the apps read the reader's orders on a shop's site, signed in on the phone, and add the parcels picked. Shown: the times an app or the web asked for the shops it can import from (shop_import_settings_total), which it does as it shows the import. Added: parcels added from a shop (shop_import_parcels_added_total), by who follows them: the server from Amazon's share link, the phone alone (Amazon's own delivery without a link) or the carrier. Bars per day and platform; the lines are the same parcels per site (amazon.fr, amazon.co.jp…), not stacked. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -7113,6 +7113,16 @@
           "expr": "sum by (platform, follow) (increase(shop_import_parcels_added_total[1d]))",
           "legendFormat": "added {{platform}} {{follow}}",
           "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "C",
+          "expr": "sum by (site) (increase(shop_import_parcels_added_total[1d]))",
+          "legendFormat": "added on {{site}}",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -7137,7 +7147,39 @@
             "mode": "palette-classic"
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "C"
+                }
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {

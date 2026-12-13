@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-13.4",
+  "version": "2026-12-13.5",
   "enabled": true,
   "paths": {
     "signIn": ["/ap/signin"],
@@ -28,74 +28,177 @@
     {
       "site": "amazon.fr",
       "hosts": ["www.amazon.fr", "amazon.fr"],
-      "locales": ["fr-FR"],
+      "locales": ["fr-FR", "en-GB"],
       "timeZone": "Europe/Paris",
       "enabled": true
     },
     {
       "site": "amazon.de",
       "hosts": ["www.amazon.de", "amazon.de"],
-      "locales": ["de-DE"],
+      "locales": ["de-DE", "en-GB", "nl-NL", "pl-PL", "tr-TR", "cs-CZ"],
       "timeZone": "Europe/Berlin",
+      "enabled": true
+    },
+    {
+      "site": "amazon.it",
+      "hosts": ["www.amazon.it", "amazon.it"],
+      "locales": ["it-IT", "en-GB"],
+      "timeZone": "Europe/Rome",
       "enabled": true
     },
     {
       "site": "amazon.es",
       "hosts": ["www.amazon.es", "amazon.es"],
-      "locales": ["es-ES"],
+      "locales": ["es-ES", "pt-PT", "en-GB"],
       "timeZone": "Europe/Madrid",
-      "enabled": false,
-      "reason": "unchecked"
-    },
-    {
-      "site": "amazon.it",
-      "hosts": ["www.amazon.it", "amazon.it"],
-      "locales": ["it-IT"],
-      "timeZone": "Europe/Rome",
       "enabled": true
     },
     {
       "site": "amazon.com.be",
       "hosts": ["www.amazon.com.be", "amazon.com.be"],
-      "locales": ["fr-BE", "nl-BE"],
+      "locales": ["fr-BE", "nl-BE", "en-GB"],
       "timeZone": "Europe/Brussels",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "amazon.nl",
       "hosts": ["www.amazon.nl", "amazon.nl"],
-      "locales": ["nl-NL"],
+      "locales": ["nl-NL", "en-GB"],
       "timeZone": "Europe/Amsterdam",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "amazon.co.uk",
       "hosts": ["www.amazon.co.uk", "amazon.co.uk"],
       "locales": ["en-GB"],
       "timeZone": "Europe/London",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
+    },
+    {
+      "site": "amazon.ie",
+      "hosts": ["www.amazon.ie", "amazon.ie"],
+      "locales": ["en-IE"],
+      "timeZone": "Europe/Dublin",
+      "enabled": true
+    },
+    {
+      "site": "amazon.se",
+      "hosts": ["www.amazon.se", "amazon.se"],
+      "locales": ["sv-SE", "en-GB"],
+      "timeZone": "Europe/Stockholm",
+      "enabled": true
+    },
+    {
+      "site": "amazon.pl",
+      "hosts": ["www.amazon.pl", "amazon.pl"],
+      "locales": ["pl-PL", "en-GB"],
+      "timeZone": "Europe/Warsaw",
+      "enabled": true
+    },
+    {
+      "site": "amazon.com.tr",
+      "hosts": ["www.amazon.com.tr", "amazon.com.tr"],
+      "locales": ["tr-TR", "en-GB"],
+      "timeZone": "Europe/Istanbul",
+      "enabled": true
     },
     {
       "site": "amazon.com",
       "hosts": ["www.amazon.com", "amazon.com"],
-      "locales": ["en-US"],
+      "locales": ["en-US", "es-US", "zh-CN", "zh-TW", "ko-KR", "pt-BR", "de-DE", "he-IL", "ar-AE"],
       "timeZone": "America/New_York",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
+    },
+    {
+      "site": "amazon.ca",
+      "hosts": ["www.amazon.ca", "amazon.ca"],
+      "locales": ["en-CA", "fr-CA"],
+      "timeZone": "America/Toronto",
+      "enabled": true
+    },
+    {
+      "site": "amazon.com.mx",
+      "hosts": ["www.amazon.com.mx", "amazon.com.mx"],
+      "locales": ["es-MX", "en-US"],
+      "timeZone": "America/Mexico_City",
+      "enabled": true
+    },
+    {
+      "site": "amazon.com.br",
+      "hosts": ["www.amazon.com.br", "amazon.com.br"],
+      "locales": ["pt-BR"],
+      "timeZone": "America/Sao_Paulo",
+      "enabled": true
+    },
+    {
+      "site": "amazon.ae",
+      "hosts": ["www.amazon.ae", "amazon.ae"],
+      "locales": ["en-AE", "ar-AE"],
+      "timeZone": "Asia/Dubai",
+      "enabled": true
+    },
+    {
+      "site": "amazon.sa",
+      "hosts": ["www.amazon.sa", "amazon.sa"],
+      "locales": ["ar-SA", "en-AE"],
+      "timeZone": "Asia/Riyadh",
+      "enabled": true
+    },
+    {
+      "site": "amazon.eg",
+      "hosts": ["www.amazon.eg", "amazon.eg"],
+      "locales": ["ar-EG", "en-AE"],
+      "timeZone": "Africa/Cairo",
+      "enabled": true
+    },
+    {
+      "site": "amazon.in",
+      "hosts": ["www.amazon.in", "amazon.in"],
+      "locales": ["en-IN", "hi-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "bn-IN", "mr-IN"],
+      "timeZone": "Asia/Kolkata",
+      "enabled": true
+    },
+    {
+      "site": "amazon.co.jp",
+      "hosts": ["www.amazon.co.jp", "amazon.co.jp"],
+      "locales": ["ja-JP", "en-US", "zh-CN"],
+      "timeZone": "Asia/Tokyo",
+      "enabled": true
+    },
+    {
+      "site": "amazon.sg",
+      "hosts": ["www.amazon.sg", "amazon.sg"],
+      "locales": ["en-SG"],
+      "timeZone": "Asia/Singapore",
+      "enabled": true
+    },
+    {
+      "site": "amazon.com.au",
+      "hosts": ["www.amazon.com.au", "amazon.com.au"],
+      "locales": ["en-AU"],
+      "timeZone": "Australia/Sydney",
+      "enabled": true
+    },
+    {
+      "site": "amazon.co.za",
+      "hosts": ["www.amazon.co.za", "amazon.co.za"],
+      "locales": ["en-ZA"],
+      "timeZone": "Africa/Johannesburg",
+      "enabled": true
     }
   ],
   "read": {
     "orders": {
-      "links": ["span.track-package-button a", "a[href*='/progress-tracker/package']", "a[href*='ship-track']"],
+      "links": [
+        "span.track-package-button a", "a[href*='/progress-tracker/package']", "a[href*='ship-track']", "a[href*='/your-orders/pop']"
+      ],
       "trackPaths": ["/gp/your-account/ship-track"],
       "skipPaths": ["/preship/", "/share"],
+      "overview": { "paths": ["/your-orders/pop"], "index": { "param": "packageId", "first": 1 } },
       "params": {
         "order": ["orderId", "orderID"],
         "shipment": ["shipmentId"],
-        "item": ["itemId"],
+        "item": ["itemId", "lineItemId"],
         "index": ["packageIndex"]
       },
       "card": [".order-card", ".js-order-card"],
@@ -118,7 +221,8 @@
       ],
       "status": [
         ".delivery-box__primary-text", ".yohtmlc-shipment-status-primaryText", ".js-shipment-info-container .a-row",
-        ".od-status-message", ".past-purchase-tile__asin-information-primary-text-container"
+        ".od-status-message", ".past-purchase-tile__asin-information-secondary-text-container",
+        ".past-purchase-tile__asin-information-primary-text-container"
       ],
       "next": ["ul.a-pagination li.a-last a"]
     },

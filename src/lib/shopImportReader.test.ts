@@ -21,16 +21,24 @@ const read = (html: string, url: string, at = now, rules: unknown = amazon, site
 const orders = 'https://www.amazon.fr/your-orders/orders?ref_=nav_orders_first';
 const track = 'https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000001&shipmentId=SynthShip02&packageIndex=0';
 
-/** A Track page of `days`, each a header and its updates' time and words, in the page's language and time zone. */
-function updatesPage(lang: string, zone: string, days: [string, [string, string][]][]): string {
+/**
+ * A Track page of `days`, each a header and its updates' time and words, in the page's language and time zone, with
+ * the page's status code and carrier header.
+ */
+function updatesPage(lang: string, zone: string, days: [string, [string, string][]][], status = 'IN_TRANSIT', carrier = ''): string {
   const rows = days.map(([day, updates]) => `<div class="a-row"><div class="a-row tracking-event-date-header">${day}</div>${
     updates.map(([time, text]) => `<div class="a-row a-spacing-large"><span class="tracking-event-time">${time}</span>`
       + `<span class="tracking-event-message">${text}</span></div>`).join('')}</div>`).join('');
   const state = JSON.stringify({ orderId: '402-0000000-0000009', shipmentId: 'SynthShip09', packageIndex: '0', timezone: zone,
-    locale: lang.replace('-', '_'), shortStatus: 'IN_TRANSIT' });
-  return `<html lang="${lang}"><body><div id="tracking-events-container"><div class="a-container">${rows}</div></div>`
+    locale: lang.replace('-', '_'), shortStatus: status });
+  return `<html lang="${lang}"><body><div class="tracking-event-carrier-header"><h2>${carrier}</h2></div>`
+    + `<div id="tracking-events-container"><div class="a-container">${rows}</div></div>`
     + `<script type="a-state" data-a-state='{"key":"page-state"}'>${state}</script></body></html>`;
 }
+
+type Parcel = { updates: { at: string; text: string; stage?: string }[]; carrier: string | null };
+const parcelOf = (html: string, site: string, at = now) => read(html, track.replace('amazon.fr', site), at, amazon, site).parcel as Parcel;
+const times = (html: string, site: string, at = now) => parcelOf(html, site, at).updates.map(({ at: when }) => when);
 
 describe('the shop reader on Amazon', () => {
   it('reads the orders page: each order\'s number, day and items, and a package per Track link with its box\'s items', () => {
@@ -91,16 +99,42 @@ describe('the shop reader on Amazon', () => {
       + `&orderId=402-0000000-0000004&_encoding=UTF8&shipmentId=${shipment}&packageIndex=0&vt=YOUR_ORDERS`;
 
     expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
-    // The delivered item links to an overview page and the cancelled order to its details: neither is a Track page.
-    expect(answer.orders).toEqual([{
-      order: '402-0000000-0000004', placed: null, items: ['Desk lamp, warm white', 'USB-C cable, 2 m'], nothing: false,
-      packages: [
-        { order: '402-0000000-0000004', shipment: 'SynthShip07', item: null, index: '0', track: track('SynthShip07'),
-          items: ['Desk lamp, warm white'], status: 'Arriving Monday' },
-        { order: '402-0000000-0000004', shipment: 'SynthShip08', item: null, index: '0', track: track('SynthShip08'),
-          items: ['USB-C cable, 2 m'], status: 'Arriving tomorrow' },
-      ],
-    }]);
+    // The delivered item links to an overview page, whose order and shipment give its Track page, in the same language;
+    // the cancelled order links to its details, which isn't one.
+    expect(answer.orders).toEqual([
+      {
+        order: '402-0000000-0000004', placed: null, items: ['Desk lamp, warm white', 'USB-C cable, 2 m'], nothing: false,
+        packages: [
+          { order: '402-0000000-0000004', shipment: 'SynthShip07', item: null, index: '0', track: track('SynthShip07'),
+            items: ['Desk lamp, warm white'], status: 'Arriving Monday' },
+          { order: '402-0000000-0000004', shipment: 'SynthShip08', item: null, index: '0', track: track('SynthShip08'),
+            items: ['USB-C cable, 2 m'], status: 'Arriving tomorrow' },
+        ],
+      },
+      {
+        order: '402-0000000-0000005', placed: null, items: ['Electric kettle, 1.7 L'], nothing: false,
+        packages: [{
+          order: '402-0000000-0000005', shipment: 'SynthShip09', item: 'synthline05', index: '0',
+          track: 'https://www.amazon.fr/-/en/progress-tracker/package?orderId=402-0000000-0000005&shipmentId=SynthShip09&packageIndex=0',
+          items: ['Electric kettle, 1.7 L'], status: 'Delivered 9 December',
+        }],
+      },
+    ]);
+  });
+
+  it('lists a package once with every item when a tile per item links to it, and an overview link by its own index', () => {
+    const tile = (href: string, item: string) => `<div class="a-box past-purchase-tile"><a class="item-card__link" href="${href}"></a>`
+      + `<div class="past-purchase-tile__asin-thumbnail"><img alt="${item}" src="data:,"></div></div>`;
+    const pop = (packageId: string) => `/your-orders/pop?orderId=402-0000000-0000006&amp;lineItemId=synthline06&amp;shipmentId=SynthShip10&amp;packageId=${packageId}`;
+    const html = `<html lang="en-GB"><body>${tile(pop('1'), 'Plant pot')}${tile(pop('1'), 'Potting soil')}${tile(pop('2'), 'Watering can')}`
+      + `${tile('/your-orders/pop?orderId=402-0000000-0000006&amp;packageId=1', 'No shipment named')}</body></html>`;
+    const packages = (read(html, orders).orders as { packages: { index: string; track: string; items: string[] }[] }[])[0]!.packages;
+
+    expect(packages.map(({ index, items }) => ({ index, items }))).toEqual([
+      { index: '0', items: ['Plant pot', 'Potting soil'] },
+      { index: '1', items: ['Watering can'] },
+    ]);
+    expect(packages[1]!.track).toBe('https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000006&shipmentId=SynthShip10&packageIndex=1');
   });
 
   it('reads the pages of a site shown in another language, whose paths start with it', () => {
@@ -218,6 +252,54 @@ describe('the shop reader on Amazon', () => {
       .toEqual([{ at: '2026-12-08T14:30:00+01:00', text: 'En reparto', place: null, stage: 'out_for_delivery' }]);
   });
 
+  it('dates updates in any language from the engine\'s calendar data: month names beside a day, marks, digits, numbers', () => {
+    // Japanese: numbers each followed by their mark, the day's mark run into the weekday, before noon in its words.
+    const japanese = updatesPage('ja-JP', 'Asia/Tokyo', [
+      ['12月12日土曜日', [['午後3:30', '配達完了']]],
+      ['2026年12月11日', [['午前9:05', '輸送中']]],
+      ['2026/12/10', [['12:05', '出荷']]],
+    ]);
+    expect(times(japanese, 'amazon.co.jp')).toEqual(['2026-12-12T15:30:00+09:00', '2026-12-11T09:05:00+09:00', '2026-12-10T12:05:00+09:00']);
+    // Korean: the marks are part of the month's name, the time's half before it.
+    const korean = updatesPage('ko-KR', 'Asia/Seoul', [['12월 12일 (토)', [['오후 3:30', '배송 완료'], ['오전 12:05', '배송 중']]]]);
+    expect(times(korean, 'amazon.com')).toEqual(['2026-12-12T15:30:00+09:00', '2026-12-12T00:05:00+09:00']);
+    // Arabic, in Arabic digits.
+    const arabic = updatesPage('ar-EG', 'Africa/Cairo', [['السبت، ١٢ ديسمبر', [['٣:٣٠ م', 'تم التوصيل']]]]);
+    expect(times(arabic, 'amazon.eg')).toEqual(['2026-12-12T15:30:00+02:00']);
+    // Months beside a day in the form they take there: Polish, Russian and Hebrew.
+    const polish = updatesPage('pl-PL', 'Europe/Warsaw', [['sobota, 12 grudnia', [['14:30', 'Doręczono']]]]);
+    expect(times(polish, 'amazon.pl')).toEqual(['2026-12-12T14:30:00+01:00']);
+    const russian = updatesPage('ru-RU', 'Europe/Moscow', [['12 декабря', [['14:30', 'Доставлено']]]]);
+    expect(times(russian, 'amazon.de')).toEqual(['2026-12-12T14:30:00+03:00']);
+    const hebrew = updatesPage('he-IL', 'Asia/Jerusalem', [['יום שבת, 12 בדצמבר', [['14:30', 'נמסר']]]]);
+    expect(times(hebrew, 'amazon.com')).toEqual(['2026-12-12T14:30:00+02:00']);
+    // Hindi in Devanagari digits, Turkish, and English as the United States writes a day and a time.
+    const hindi = updatesPage('hi-IN', 'Asia/Kolkata', [['१२ दिसंबर', [['३:३० pm', 'डिलीवर किया गया']]]]);
+    expect(times(hindi, 'amazon.in')).toEqual(['2026-12-12T15:30:00+05:30']);
+    const turkish = updatesPage('tr-TR', 'Europe/Istanbul', [['12 Aralık Cumartesi', [['14:30', 'Teslim edildi']]]]);
+    expect(times(turkish, 'amazon.com.tr')).toEqual(['2026-12-12T14:30:00+03:00']);
+    const american = updatesPage('en-US', 'America/Los_Angeles', [
+      ['Saturday, December 12', [['3:30 PM', 'Delivered']]], ['12/11', [['9:05 AM', 'Shipped']]], ['2026-12-10', [['12:40 AM', 'Ordered']]],
+    ]);
+    expect(times(american, 'amazon.com')).toEqual(['2026-12-12T15:30:00-08:00', '2026-12-11T09:05:00-08:00', '2026-12-10T00:40:00-08:00']);
+  });
+
+  it('gives the newest update the page\'s own state when it is delivered or out for delivery, whatever its words', () => {
+    const page = (status: string) => updatesPage('ja-JP', 'Asia/Tokyo', [['12月12日', [['15:30', '配達完了'], ['8:10', '輸送中']]]], status);
+    expect(parcelOf(page('DELIVERED'), 'amazon.co.jp').updates.map(({ stage }) => stage)).toEqual(['delivered', undefined]);
+    expect(parcelOf(page('OUT_FOR_DELIVERY'), 'amazon.co.jp').updates.map(({ stage }) => stage)).toEqual(['out_for_delivery', undefined]);
+    expect(parcelOf(page('IN_TRANSIT'), 'amazon.co.jp').updates.map(({ stage }) => stage)).toEqual([undefined, undefined]);
+  });
+
+  it('reads the carrier in any language: the shop itself when its name is a word of the header, else after a colon', () => {
+    const carrier = (header: string, lang = 'ja-JP') => parcelOf(updatesPage(lang, 'Asia/Tokyo', [], 'IN_TRANSIT', header), 'amazon.co.jp').carrier;
+    expect(carrier('Amazonが配送します')).toBe('Amazon');
+    expect(carrier('Delivered by Amazon Logistics', 'en-US')).toBe('Amazon');
+    expect(carrier('配送業者：ヤマト運輸')).toBe('ヤマト運輸');
+    expect(carrier('Shipped with UPS', 'en-US')).toBe('UPS');
+    expect(carrier('AmazonFresh partner', 'en-US')).toBe('AmazonFresh partner');
+  });
+
   it('falls back on the site\'s time zone when the page names none it knows', () => {
     const html = updatesPage('fr-FR', 'Mars/Olympus', [['samedi 12 décembre', [['18:42', 'Arrivé']]]]);
     expect(read(html, track).parcel).toMatchObject({ timeZone: 'Europe/Paris', updates: [{ at: '2026-12-12T18:42:00+01:00' }] });
@@ -235,6 +317,10 @@ describe('the shop reader on Amazon', () => {
       one.state.css, ...one.promise, ...one.number, ...one.carrier, ...Object.values(one.updates)];
     for (const selector of selectors) expect(() => blank.querySelectorAll(selector), selector).not.toThrow();
     for (const prefix of one.carrierPrefixes) expect(() => new RegExp(prefix, 'iu'), prefix).not.toThrow();
+    for (const site of amazon.sites) {
+      expect(() => new Intl.DateTimeFormat(site.locales, { timeZone: site.timeZone }), site.site).not.toThrow();
+      expect(site.hosts, site.site).toEqual([`www.${site.site}`, site.site]);
+    }
     expect(new RegExp(one.numberPattern).test('TRACKING')).toBe(false);
     expect(new RegExp(list.orderPattern).test('402-0000000-0000001')).toBe(true);
     expect('/-/en/your-orders/orders'.replace(new RegExp(amazon.paths.language), '')).toBe('/your-orders/orders');

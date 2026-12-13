@@ -95,6 +95,7 @@ describe('Import from shops', () => {
 
     it('is refused from a site it doesn\'t list or that is paused, without its site, and for an account it isn\'t open to', async () => {
       expect((await add({ trackingNumber: LOGISTICS, addedBy: 'shop', shopSite: 'shop.example' })).status).toBe(400);
+      vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon.es');
       expect((await add({ trackingNumber: LOGISTICS, addedBy: 'shop', shopSite: 'amazon.es' })).status).toBe(409);
       expect((await add({ trackingNumber: LOGISTICS, addedBy: 'shop' })).status).toBe(400);
       expect((await add({ trackingNumber: LOGISTICS, shopSite: 'amazon.fr' })).status).toBe(400);

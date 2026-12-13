@@ -66,8 +66,13 @@ describe('the rules', () => {
     expect(() => checkShopRules({ ...amazon, sites: [...amazon.sites, amazon.sites[0]] })).toThrow('twice');
   });
 
-  it('give each Amazon site its own entry, amazon.fr, amazon.de and amazon.it on and the others off until checked', () => {
-    expect(amazon.sites.filter((site) => site.enabled).map((site) => site.site)).toEqual(['amazon.fr', 'amazon.de', 'amazon.it']);
+  it('give each Amazon marketplace its own entry, every one of them on, still for the listed accounts only', () => {
+    expect(amazon.sites.map((site) => site.site).sort()).toEqual([
+      'amazon.ae', 'amazon.ca', 'amazon.co.jp', 'amazon.co.uk', 'amazon.co.za', 'amazon.com', 'amazon.com.au', 'amazon.com.be',
+      'amazon.com.br', 'amazon.com.mx', 'amazon.com.tr', 'amazon.de', 'amazon.eg', 'amazon.es', 'amazon.fr', 'amazon.ie',
+      'amazon.in', 'amazon.it', 'amazon.nl', 'amazon.pl', 'amazon.sa', 'amazon.se', 'amazon.sg',
+    ]);
+    expect(amazon.sites.every((site) => site.enabled)).toBe(true);
     expect(siteShop('amazon.de')?.shop).toBe('amazon');
     expect(siteShop('amazon.example')).toBeNull();
     expect(amazon.codes.OUT_FOR_DELIVERY).toBe('out_for_delivery');
@@ -78,7 +83,8 @@ describe('the rules', () => {
     const site = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon.fr' }))!;
     const shop = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon' }))!;
     expect(shopSiteEnabled(open, 'amazon', 'amazon.fr')).toBe(true);
-    expect(shopSiteEnabled(open, 'amazon', 'amazon.es')).toBe(false);
+    expect(shopSiteEnabled(open, 'amazon', 'amazon.co.jp')).toBe(true);
+    expect(shopSiteEnabled(open, 'amazon', 'amazon.example')).toBe(false);
     expect(shopSiteEnabled(site, 'amazon', 'amazon.fr')).toBe(false);
     expect(shopSiteEnabled(shop, 'amazon', 'amazon.fr')).toBe(false);
     expect(servedShopRules(site)[0]!.sites.find((entry) => entry.site === 'amazon.fr')).toMatchObject({ enabled: false, reason: 'paused' });

@@ -84,7 +84,7 @@ interface PrometheusRuntime {
   inboundEmailDeletedNumberTotal: Counter<'ending'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
   shopImportSettingsTotal: Counter<'platform'>;
-  shopImportAddedTotal: Counter<'shop' | 'follow' | 'platform'>;
+  shopImportAddedTotal: Counter<'shop' | 'site' | 'follow' | 'platform'>;
   shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome'>;
   shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform'>;
   emailDoubtfulParcelTotal: Counter<'event'>;
@@ -342,8 +342,8 @@ function createRuntime(): PrometheusRuntime {
     }),
     shopImportAddedTotal: new Counter({
       name: 'shop_import_parcels_added_total',
-      help: 'Import from shops: parcels an app added from a shop, by shop, who follows them (server from a link, carrier from its number, phone for one only the phone can read) and platform.',
-      labelNames: ['shop', 'follow', 'platform'] as const,
+      help: 'Import from shops: parcels an app added from a shop, by shop, site, who follows them (server from a link, carrier from its number, phone for one only the phone can read) and platform.',
+      labelNames: ['shop', 'site', 'follow', 'platform'] as const,
       registers: [registry],
     }),
     shopImportReadingTotal: new Counter({
@@ -893,9 +893,9 @@ export function recordShopImportSettings(platform: string): void {
   count(runtime.shopImportSettingsTotal, 'shop_import_settings_total', { platform });
 }
 
-/** Import from shops: a parcel an app added from a shop, and who follows it. */
-export function recordShopImportAdded(shop: string, follow: string, platform: string): void {
-  count(runtime.shopImportAddedTotal, 'shop_import_parcels_added_total', { shop, follow, platform });
+/** Import from shops: a parcel an app added from one of a shop's sites (one the rules list), and who follows it. */
+export function recordShopImportAdded(shop: string, site: string, follow: string, platform: string): void {
+  count(runtime.shopImportAddedTotal, 'shop_import_parcels_added_total', { shop, site, follow, platform });
 }
 
 /** Import from shops: a reading the phone posted for one of its parcels, and what became of it. */

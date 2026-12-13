@@ -1,15 +1,15 @@
 ---
-title: Allegro order tracking: where's my parcel and who has it
-description: Track an Allegro order (Moje przesyłki / My Parcels) in English: carriers (Allegro One, InPost, DPD, ORLEN, Poczta Polska), Smart!, EU shipping and refunds.
+title: Allegro order tracking in English: carriers and statuses
+description: Track an Allegro order (Moje przesyłki / My Parcels) in English: Allegro One, InPost, DPD, DHL, ORLEN Paczka and Pocztex, Smart!, EU shipping and refunds.
 slug: allegro-order-tracking
 picture: A parcel in an open One Box locker, a phone showing an order, and Pip running to collect it.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 To track your Allegro parcel in English, open **My Parcels** (`Moje przesyłki`) or **Purchase History** (`Moje zakupy`): Allegro lists the carrier (Allegro One, InPost, DPD, DHL, ORLEN Paczka or Poczta Polska) and tracking number once added, and emails you both. Paste the number into [Peek](/) to read Allegro One's updates in English, switch Allegro's language under **Location settings**, or report a purchase problem for Allegro Buyer Protection (up to PLN 20,000) if a parcel doesn't arrive. Allegro operates allegro.pl, .cz, .sk and .hu (with shipping to 23 EU countries, not the US, UK, Canada or Australia).
 
-Allegro is available in English: in your account, under **Location settings**, change the language. This guide gives Allegro's labels in English with the Polish in brackets, or in Polish with a translation.
+Allegro is available in English: in your account, under **Location settings**, change the language — Allegro then sends its emails and documents in English too. This guide gives Allegro's labels in English with the Polish in brackets, or in Polish with a translation.
 
 ## Which carrier delivers my Allegro order?
 
@@ -52,7 +52,7 @@ No tracking number? The seller adds it, and with some carriers Allegro adds it t
 | InPost | 24 digits |
 | DPD | 13 digits and a letter, or 14 digits starting `13` |
 | ORLEN Paczka | `210` and 10 digits |
-| Poczta Polska, Pocztex | `PX` and 10 digits, 19 digits starting `00`, or 2 letters, 9 digits and `PL` |
+| Poczta Polska, Pocztex | `PX` and 10 digits, 19 or 20 digits starting `00`, or 2 letters, 9 digits and `PL` |
 | DHL | 11 digits |
 
 Not sure whose number it is? Type it here:
@@ -100,7 +100,7 @@ Past the date and no parcel? Do this:
 - Decision | Allegro decides within 30 working days of receiving a complete claim.
 :::
 
-Allegro Buyer Protection (Allegro Ochrona Kupujących) covers Allegro and Allegro Lokalnie purchases up to PLN 20,000, but no more than the item's price, and delivery costs only if you paid through Allegro. For a parcel that didn't arrive you can claim after 7 days at the earliest (14 for other problems), and no later than 730 days after buying. It doesn't cover items handed over in person and paid for on collection, or goods destroyed or lost in transit through the carrier's fault. If the seller refunds you as well, you pay Allegro back within 7 days.
+Allegro Buyer Protection (Allegro Ochrona Kupujących) covers Allegro and Allegro Lokalnie purchases up to PLN 20,000 (4,000 EUR, 100,000 CZK or 1,800,000 HUF) per transaction, up to PLN 40,000 (8,000 EUR) per seller across two calendar years, and no more than the item's price, with delivery costs included only if you paid through Allegro. For a parcel that didn't arrive you can claim after 7 days at the earliest (14 for other problems), and no later than 730 days after buying. If you cancel an order on Allegro and aren't refunded within 2 days — or, on allegro.cz, allegro.sk or allegro.hu, return an order via Allegro's return form and aren't refunded within 7 days of the return parcel reaching the seller — Allegro generates the Buyer Protection claim automatically. It doesn't cover items handed over in person and paid for on collection, goods destroyed or lost in transit through the carrier's fault, or non-delivery caused by customs clearance (such as unpaid duties or missing documents). If the seller refunds you as well, you pay Allegro back within 7 days.
 
 Marked collected but not with you? Check whether someone else took it: someone you live with, a neighbour, your office reception. If the parcel turns up while your report is open, Allegro closes it automatically; if the problem comes back, you can reopen it up to 2 years after buying.
 
@@ -108,16 +108,20 @@ With Allegro Delivery you can also complain to Allegro online about the delivery
 
 ## Buying on Allegro from abroad
 
-There's no Allegro for the US, UK, Ireland, Canada or Australia, but you can use Allegro in English. Under **Location settings** (Lokalizacja) in your account, you set the language, currency and delivery country. With a delivery country set, you see only offers from sellers who ship there, and the currency sets the prices and payment methods you see.
+There's no Allegro for the US, UK, Ireland, Canada or Australia, but you can use Allegro in English. Under **Location settings** (Lokalizacja) in your account, you set the language, currency and delivery country. With a delivery country set, you see only offers from sellers who ship there, and the currency sets the prices and payment methods you see. International shipping from Poland accepts payment in advance only.
 
 These routes leave Poland, each only if the seller offers it:
 
 - **23 EU countries**, all but France, Cyprus and Malta: Allegro Kurier DPD and Allegro Kurier DHL, in 2 to 7 working days depending on the country and carrier. Some islands and mountain areas are left out.
 - **Ireland**: about 4 working days with either.
-- **Czechia, Slovakia and Hungary**: [Packeta](carrier:packeta) points and lockers, to Czechia in 2 to 3 working days. These offers are also on allegro.cz, allegro.sk and allegro.hu.
+- **Czechia, Slovakia and Hungary**: [Packeta](carrier:packeta) points and lockers, to Czechia in 2 to 3 working days (forwarded from Poland by Poczta Polska and delivered by Packeta). These offers are also on allegro.cz, allegro.sk and allegro.hu.
 - **Ukraine**: a pilot, with selected sellers only. [Nova Post](carrier:nova-poshta) delivers, and any duty and import VAT are, as a rule, paid by the buyer.
 
-None of these routes goes to the UK, US, Canada or Australia. Courier delivery abroad from allegro.pl isn't part of Smart!, and if you send back an item you've received, you arrange and pay for the return yourself.
+None of these routes goes to the UK, US, Canada or Australia. If you send back an item you've received from abroad, you arrange and pay for the return yourself.
+
+### Can I use Allegro Smart! in English or from outside Poland?
+
+Yes, if your delivery address is in Poland: switching your account language to English or changing the currency keeps Allegro Smart! free delivery working, as long as the delivery country stays Poland. Changing the delivery country to another country turns off free Smart! delivery. Note also that switching your language out of Polish or your currency out of PLN disables Allegro Lokalnie, Allegro Pay and PayU instalments.
 
 ## Returning an Allegro order
 
@@ -125,7 +129,7 @@ As a consumer, you have at least 14 days from the day after delivery to tell the
 
 ## Can I track an Allegro parcel in Peek?
 
-Yes, with the tracking number. Copy it from My Parcels or the order in Purchase History and paste it into [Peek](/). Peek recognises Allegro One numbers and tracks them automatically, as well as an allegro.pl tracking link with the number in it, and shows Allegro's tracking wording in English unless you use Peek in Polish. It also names DPD Poland (13 digits and a letter) and Pocztex (`PX` and 10 digits) at once by their shape. When several carriers share a number's shape, such as InPost's 24 digits, ORLEN Paczka's `210` and 10 digits, DPD's 14 digits starting `13` or DHL's 11 digits, Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if Peek shows the wrong one, press "Change" and pick the carrier the purchase details name.
+Yes, with the tracking number. Copy it from My Parcels or the order in Purchase History and paste it into [Peek](/). Peek recognises Allegro One numbers (`A0` or `AD` and 8 characters, or `AD0` and 14 characters) and tracks them automatically, as well as an allegro.pl Allegro Delivery or One Kurier tracking link carrying an Allegro One number, and shows Allegro's tracking wording in English unless you use Peek in Polish. It also recognises DPD Poland (13 digits and a letter) and Poczta Polska (`PX` and 10 digits when its check digit adds up, 20-digit `00…5900773…` numbers with a valid check digit, and international `…PL` postal numbers) straight away. When several carriers share a number's shape — such as InPost's 24 digits, ORLEN Paczka's `210` and 10 digits, DPD's 14 digits starting `13`, a `PX` number without the Pocztex check digit, or DHL's 11 digits — Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if Peek shows the wrong one, press "Change" and pick the carrier the purchase details name.
 
 - **Several parcels, several numbers.** Add each one: Peek tracks each parcel separately.
 - **An order or offer number isn't enough.** Peek needs the tracking number.

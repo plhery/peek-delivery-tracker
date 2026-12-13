@@ -1,9 +1,9 @@
 ---
-title: Huaya Express tracking: HYYT numbers and where they stop
-description: Track a Huaya Express (华亚运通) parcel from Guangzhou: HYYT…GZ number format, scan meanings, why updates stop at local carrier hand-over and who to contact.
+title: Huaya Express tracking: HYYT numbers, statuses and help
+description: Track a Huaya Express (华亚运通) HYYT…GZ parcel from Guangzhou: number format, status meanings, why tracking stops after customs and who to contact.
 slug: huaya-express-tracking
 published: 2026-10-28
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) is a Guangzhou freight forwarder shipping online orders abroad from China. Huaya publishes no number format; the waybills Peek knows are `HYYT`, twelve digits and `GZ`: paste yours in the box above, or follow the 物流跟踪 (logistics tracking) link in the top menu of hyytgz.com. Huaya's tracking ends at `It has been handed over to the service provider.` or after some of the local carrier's scans (in the US, at times up to `Delivered`), and it never names that carrier or its number, except on a line through DHL in Germany and a line into Mexico, where it copies DHL's and J&T Express's scans, and on a Swedish line that names Early Bird.
@@ -51,7 +51,9 @@ Huaya's tracking record names no delivering company and no second number, apart 
 
 ## Huaya Express parcel not arriving or tracking stuck
 
-**Last line `It has been handed over to the service provider.`** Huaya's tracker may add nothing after it: the later lines seen so far are a US carrier's scans, from `Arrived at Origin Hub` up to `Delivered`. The parcel now travels under the local carrier's own number: ask the seller for the carrier and that number, and track it there. Background in [tracking a parcel from China](guide:tracking-from-china).
+**Only `Shipping Label Created` or `Shipment not yet received or processed`.** Both are pre-advice lines from the delivering carrier before the parcel reaches Huaya's warehouse in Guangzhou. From a day after its first label scan, Peek shows "The sender hasn’t handed it to Huaya Express yet." under "Label created" rather than flagging it as quiet on the way. If nothing follows for several days, ask the seller whether it has been handed over.
+
+**Last line `It has been handed over to the service provider.`** Huaya's tracker may add nothing after it: the later lines seen so far are a US carrier's scans, from `Arrived at Origin Hub` up to `Delivered`. Once Huaya has scanned the parcel in, four days without a new scan brings Peek's note "Parcels often go quiet on long flights, at customs or over a weekend.", and over three weeks brings "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — both with a "Get help from Huaya Express" link. The parcel now travels under the local carrier's own number: ask the seller for the carrier and that number, and track it there. Background in [tracking a parcel from China](guide:tracking-from-china).
 
 **Waiting after the import customs line.** Customs are done and the parcel is waiting for the local carrier to collect it. If several days pass without the hand-over line, tell the seller. See [why tracking stops updating](guide:tracking-not-updating).
 
@@ -61,12 +63,12 @@ Huaya's tracking record names no delivering company and no second number, apart 
 
 ## Huaya Express contact number and customer service
 
-What hyytgz.com lists, all in Chinese:
+As read on 13 December 2026 on hyytgz.com, all in Chinese:
 
-- **Phone**: 18039073131, which the site calls its company service hotline (公司服务热线). It's a Chinese mobile number: add +86 when calling from outside mainland China. No hours or languages are given.
-- **Email**: 2065332407@qq.com, a QQ Mail address labelled as the company email (公司邮箱).
-- **Form**: the 投诉建议 (complaints and suggestions) page asks for your name, mobile number, email address and message.
-- **Location**: Guangzhou's Baiyun district (广州市白云区), as the footer of its pages gives it.
+- **Phone**: `18039073131` (company service hotline, 公司服务热线) and `19927659392` (contact phone, 联系电话) in the site footer. Both are Chinese mobile numbers: add `+86` when calling from outside mainland China. No hours or languages are given.
+- **Email**: `2065332407@qq.com`, a QQ Mail address labelled as the company email (公司邮箱).
+- **Form**: the 投诉建议 (complaints and suggestions) page asks for your name (姓名), mobile number (手机号码), email address (邮箱) and message (留言).
+- **Address**: 广东省广州市白云区嘉禾街道望岗西岭路8号A栋1楼, in Guangzhou's Baiyun district, as the footer of its pages gives it.
 
 The 关于我们 (about us) and 服务网点 (branches) pages hold nothing but a title, and no page is written for recipients. Start with the shop for anything about your order.
 
@@ -80,15 +82,21 @@ Huaya's record gives Peek no delivering company or number to follow, so Peek sta
 
 Peek counts both customs lines as in transit, since they report clearance, not a hold, but the Chinese `航班落地，清关中` (landed, clearance under way) as "At customs". So of Huaya's own lines, "Important steps" (delivery, pickup, customs, missed attempts and returns) alerts you only to that one, and "Delivery only" stays quiet. DHL's and J&T Express's copied scans and the US carrier's alert you like any carrier's: the delivery round and the delivery under "Delivery only" too.
 
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel shows "Out for delivery" (slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours), while Huaya's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose "Every scan", "Important steps" or "Delivery only", and "Contact Huaya Express support" links to Huaya's contact page. Peek can't contact Huaya Express or the shop for you.
+
 ## Questions about Huaya Express tracking
 
 ### What is Huaya Express (华亚运通)?
 
-It is 华亚运通国际货运代理有限公司 (Huaya Yuntong International Freight Forwarding), a Guangzhou forwarder that ships for Shopify stores, Vova, DHgate and Facebook sellers. Its site says it mainly uses China Post, its own duties-included lines to the US and Europe, lines for sensitive goods and the big four express companies.
+It is 华亚运通国际货运代理有限公司 (Huaya Yuntong International Freight Forwarding), a Guangzhou forwarder founded in 2004 that ships for Shopify stores, Vova, DHgate and Facebook sellers. Its site says it mainly uses China Post, its own duties-included lines to the US and Europe, lines for sensitive goods and the big four express companies.
 
 ### What does a Huaya Express tracking number look like?
 
 Huaya publishes no number format; the waybills Peek knows are 18 characters: `HYYT`, twelve digits and `GZ`. Paste it into the box above in Peek (which detects Huaya Express straight away) or open Huaya's tracker via the top-menu 物流跟踪 link on hyytgz.com.
+
+### Why does my Huaya Express tracking say "Shipping Label Created" for days?
+
+`Shipping Label Created` and `Shipment not yet received or processed` come from the destination carrier's order data before the parcel reaches Huaya's warehouse in Guangzhou. Wait for `Package received & scanned at warehouse` (`到达收货点`), and ask the seller if several days pass with no warehouse scan.
 
 ### Why has my Huaya tracking stopped at "It has been handed over to the service provider."?
 
@@ -96,10 +104,10 @@ Huaya's leg ends once a local carrier in your country collects the parcel after 
 
 ### Who do I contact about a missing or delayed Huaya Express parcel?
 
-Contact the shop or marketplace you bought from: Huaya's claim terms are written for shippers, and hyytgz.com lists only a Chinese mobile hotline (`18039073131`), a QQ Mail address (`2065332407@qq.com`) and a complaints form, all in Chinese, and no page written for recipients.
+Contact the shop or marketplace you bought from: Huaya's claim terms are written for shippers, and hyytgz.com lists only Chinese mobile numbers (`18039073131` and `19927659392`), a QQ Mail address (`2065332407@qq.com`) and a complaints form, all in Chinese, and no page written for recipients.
 
 :::sources
-- [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – company name and logo, shops it serves, main services, the 物流跟踪 links (tracker in Chinese and English, 17TRACK), hotline, company email, Baiyun address
+- [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – company name, founded in 2004, shops it serves, main services, the 物流跟踪 links (tracker in Chinese and English, 17TRACK), hotline `18039073131`, contact phone `19927659392`, company email, full Baiyun street address
 - [Huaya Express: 欧洲双清包税小包 (Europe and UK lines)](http://hyytgz.com/ywfw.php?id=21) – UK lines with US text ending with USPS; claim terms for shippers
 - [Huaya Express: 澳大利亚专线小包 (Australia line)](http://hyytgz.com/ywfw.php?id=27) – Australia line flown to the US for USPS; claim terms for shippers
 - [Huaya Express: 投诉建议 (complaints and suggestions)](http://hyytgz.com/message.php) – the form's fields

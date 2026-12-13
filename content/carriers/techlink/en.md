@@ -1,9 +1,9 @@
 ---
-title: Techlink tracking: ZHPHD numbers, statuses and help
-description: Track a Techlink (智禾) parcel from China: what a ZHPHD number looks like, what its scans mean, who delivers it and what to do when tracking stops.
+title: Techlink tracking: ZHPHD numbers, statuses and delivery
+description: Track a Techlink (智禾) ZHPHD parcel from China: number format, status meanings, who delivers in your country and what to do when tracking stops.
 slug: techlink-tracking
 published: 2026-10-22
-updated: 2026-11-17
+updated: 2026-12-13
 ---
 
 Techlink (智禾国际物流, Zhihe International Logistics) is a Shenzhen logistics company that ships parcels from China to Europe and America for online sellers. Its numbers start with ZHPHD and end in ML: type yours on Techlink's tracking page, www.techlinksz.cn/trajectory, or in the box above. The shop that sent your order gives the number with its shipping details.
@@ -63,9 +63,9 @@ Techlink's door-to-door express service comes duties paid (DDP) or duties unpaid
 
 ## Techlink parcel not arriving or tracking stuck
 
-**Only `Parcel electronic information received`.** The seller has booked the parcel, but it hasn't reached Techlink's warehouse. If nothing follows for several days, ask the seller whether it has been sent.
+**Only `Parcel electronic information received`.** The seller has booked the parcel, but it hasn't reached Techlink's warehouse. From a day after its first label line, Peek shows "The sender hasn’t handed it to Techlink yet." under "Label created" rather than flagging it as quiet on the way. If nothing follows for several days, ask the seller whether it has been sent.
 
-**Stuck after `Arrive at the destination airport`.** The flight has landed in your country. Import customs and the handover to the local carrier come next and can bring days without a scan. After this line, Techlink's tracker has so far shown only steps inside the destination country: a hub, a sorting centre and the way on from it, the five lines starting with `Shipment Received at Facility` in the table above, and, for some parcels, the delivering carrier's own scans in its words, up to `Parcel is out for delivery.`, the delivery or a failed delivery. If it stays quiet, ask the seller which carrier delivers in your country and for that carrier's number. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
+**Stuck after `Arrive at the destination airport`.** The flight has landed in your country. Import customs and the handover to the local carrier come next and can bring days without a scan. Once Techlink has scanned the parcel in, four days without a new scan brings Peek's note "Parcels often go quiet on long flights, at customs or over a weekend.", and over three weeks brings "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." After this line, Techlink's tracker has so far shown only steps inside the destination country: a hub, a sorting centre and the way on from it, the five lines starting with `Shipment Received at Facility` in the table above, and, for some parcels, the delivering carrier's own scans in its words, up to `Parcel is out for delivery.`, the delivery or a failed delivery. If it stays quiet, ask the seller which carrier delivers in your country and for that carrier's number. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 
 **Nothing found.** Check the number with the seller: a ZHPHD number has exactly 19 characters. A parcel the seller has only just booked may not show anything yet either.
 
@@ -73,7 +73,7 @@ Techlink's door-to-door express service comes duties paid (DDP) or duties unpaid
 
 ## Techlink contact number and customer service
 
-Techlink's site, www.techlinksz.cn, lists no phone number, email address or office address. Its 联系我们 (contact us) link leads nowhere, and the site has no chat or contact form.
+As read on 13 December 2026, Techlink's site, www.techlinksz.cn, lists no phone number, email address or office address. Its 联系我们 (contact us) link leads nowhere, and the site has no chat or contact form.
 
 For anything about your order, the seller is the one to ask. For a delivery problem in your country, ask the local carrier once you know which one it is.
 
@@ -85,7 +85,7 @@ Peek reads Techlink's own tracker, the same one its tracking page uses, and show
 
 When Techlink's record holds the delivering carrier's number, Peek looks at its shape. An international postal number (two letters, nine digits, two letters) points to the post of the destination country; a number only one carrier in Peek's catalog uses points to that carrier. When Peek reads that carrier's own tracking, it asks it and switches to it once it shows progress as recent as Techlink's. The parcel keeps its ZHPHD number and shows the other one with it. Otherwise Peek stays on Techlink's tracker, whose lines seen so far end at `Arrive at the destination airport` or a few steps later, in the destination country: expect its history to end there.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day it goes out for delivery while Techlink's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. For notifications, choose "Every scan", "Important steps" or "Delivery only". It can't contact Techlink or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day it goes out for delivery (slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours) while Techlink's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. For notifications, choose "Every scan", "Important steps" or "Delivery only". It can't contact Techlink or the seller for you.
 
 ## Questions about Techlink tracking
 
@@ -104,6 +104,10 @@ A carrier in your country that Techlink doesn't name; in Italy, its tracking has
 ### Why has my Techlink tracking stopped?
 
 The scans seen on Techlink's tracker so far end when the flight lands in your country (`Arrive at the destination airport`) or a few steps later, at a hub or sorting centre there or on the way between two facilities (`In transit, it is currently in transit to the next facility`); for some parcels Techlink also passes on the delivering carrier's scans, up to `Parcel is out for delivery.`, the delivery or a failed delivery. What happens after the handover shows on the local carrier's tracking, so ask the seller for that carrier and its number, and contact the seller if the parcel is late.
+
+### How do I contact Techlink about a missing or delayed parcel?
+
+Contact the seller or marketplace you bought from, or the local delivery carrier once you know which one has the parcel. Techlink's site lists no phone number, email address, chat or office address, and publishes no claim process for recipients.
 
 :::sources
 - [Techlink: 智禾官网 (home)](http://www.techlinksz.cn/) – company name, small-parcel lines to Europe and America, Amazon, Walmart, TK and independent shops, DDU and DDP door-to-door, customs clearance abroad and the 2023 company, delivery accounts at destination, contact link with no target

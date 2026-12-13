@@ -69,7 +69,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "allegro-orders",
       "slug": "allegro-order-tracking",
-      "title": "Allegro order tracking: where's my parcel and who has it"
+      "title": "Allegro order tracking in English: carriers and statuses"
     },
     {
       "id": "temu-orders",
@@ -134,7 +134,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "zara-orders",
       "slug": "zara-order-tracking",
-      "title": "Zara order tracking: delivery, returns and problems"
+      "title": "Zara order tracking: status, delivery, returns and help"
     },
     {
       "id": "decathlon-orders",

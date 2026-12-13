@@ -1085,7 +1085,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "lingdong",
       "catalog": "lingdong",
       "slug": "lingdong-tracking",
-      "title": "Lingdong International tracking: SZLD numbers and statuses",
+      "title": "Lingdong tracking: SZLD numbers, statuses and stuck parcels",
       "name": "Lingdong International",
       "color": "#0171bb"
     },
@@ -1117,7 +1117,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "techlink",
       "catalog": "techlink",
       "slug": "techlink-tracking",
-      "title": "Techlink tracking: ZHPHD numbers, statuses and help",
+      "title": "Techlink tracking: ZHPHD numbers, statuses and delivery",
       "name": "Techlink",
       "color": "#e73547"
     },
@@ -1133,7 +1133,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-tracking",
-      "title": "iMile tracking: numbers, statuses and who delivers",
+      "title": "iMile tracking: numbers, statuses, delivery and contact",
       "name": "iMile",
       "color": "#0032a0"
     },
@@ -1293,7 +1293,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-tracking",
-      "title": "Huaya Express tracking: HYYT numbers and where they stop",
+      "title": "Huaya Express tracking: HYYT numbers, statuses and help",
       "name": "Huaya Express",
       "color": "#e60013"
     },

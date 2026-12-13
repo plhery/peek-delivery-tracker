@@ -1,9 +1,9 @@
 ---
-title: Lingdong International tracking: SZLD numbers and statuses
-description: Track a Lingdong International (领东国际) SZLD parcel from Shenzhen: number format, status meanings, why updates stop after customs hand-over and who to contact.
+title: Lingdong tracking: SZLD numbers, statuses and stuck parcels
+description: Track a Lingdong International (领东国际) SZLD parcel from Shenzhen: number format, status meanings, why tracking stops after customs and how to contact them.
 slug: lingdong-tracking
 published: 2026-10-21
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) is a Shenzhen freight forwarder carrying cross-border e-commerce parcels from China. Its waybills start with `SZLD` followed by ten digits: paste yours into the box above, or enter it in the 快件查询 (parcel lookup) box on lingdong56.com. Lingdong's own tracking usually ends once the parcel clears import customs and is handed to a local delivery carrier — if updates stop there, ask the seller for the local carrier's name and tracking number (or look for a 渠道转单号 transfer number on Lingdong's tracker).
@@ -61,9 +61,9 @@ Lingdong publishes no delivery times and no rules for delivery attempts, notice 
 
 **Stuck on `Shipment departed from facility`.** That's the parcel leaving Lingdong's warehouse in Shenzhen. Flight and customs lines can follow, but none of Lingdong's own lines is a delivery line, so Lingdong's history can stay still while the parcel moves on. Ask the seller which carrier delivers it in your country and for that carrier's number; its tracking has the rest. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 
-**Stuck after the hand-over.** `货物已交服务商【The shipment has been transferred to the logistics partner.】` ends Lingdong's part. Four days after the newest line, Peek flags the parcel with that line's day ("No tracking update since Mon 12 Oct"), even if the delivering company is moving it. If Lingdong's tracker shows a 渠道转单号 (channel transfer number) for your parcel, that's the delivering company's number: add it to Peek as a parcel of its own. If not, ask the seller for it.
+**Stuck after the hand-over.** `货物已交服务商【The shipment has been transferred to the logistics partner.】` ends Lingdong's part. Once Lingdong has scanned the parcel in, four days after the newest line Peek flags the parcel with that line's day ("No tracking update since Mon 12 Oct") and adds "Parcels often go quiet on long flights, at customs or over a weekend.", even if the delivering company is moving it; after more than three weeks without a new scan, that note switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — both with a "Get help from Lingdong International" link. If Lingdong's tracker shows a 渠道转单号 (channel transfer number) for your parcel, that's the delivering company's number: add it to Peek as a parcel of its own. If not, ask the seller for it.
 
-**Only the Chinese line.** `货物电子信息已经收到` on its own means the seller has booked the parcel but it hasn't reached Lingdong's warehouse. If nothing follows for several days, ask the seller whether it has been sent.
+**Only the Chinese line.** `货物电子信息已经收到` on its own means the seller has booked the parcel but it hasn't reached Lingdong's warehouse. From a day after its first label line, Peek shows "The sender hasn’t handed it to Lingdong International yet." under "Label created" rather than flagging it as quiet in transit. If nothing follows for several days, ask the seller whether it has been sent.
 
 **Nothing found.** For a number it doesn't know, Lingdong's tracker shows the number with every other field empty. Peek takes that answer as not found: it shows "Waiting for Lingdong International", and two days later "Check the tracking number". Compare the number with the seller's message.
 
@@ -71,9 +71,9 @@ Lingdong publishes no delivery times and no rules for delivery attempts, notice 
 
 ## Lingdong contact number and customer service
 
-As listed on lingdong56.com, in Chinese only:
+As read on 13 December 2026 on lingdong56.com, in Chinese only:
 
-- **Phone**: two Chinese mobile numbers, in the site's header and on its contact page (联系我们). No hours or languages are given.
+- **Phone**: two Chinese mobile numbers listed in the site's header and on its contact page (联系我们): `173 3900 3327` and `18905025944` (add `+86` when calling from outside mainland China). No hours or languages are given.
 - **QQ**: the site's chat buttons for quotes, bulk business and problem parcels, claims and complaints all open a chat on QQ, a Chinese messaging app.
 - **Address**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, in Bao'an District, Shenzhen.
 
@@ -87,7 +87,7 @@ Peek reads Lingdong's own tracker and shows the status, each scan with its place
 
 Unless Lingdong's record names a delivery carrier Peek can hand the parcel over to, the parcel's history in Peek stops where Lingdong's does. The only such carrier Peek recognises in it is [Swiss Post](carrier:swiss-post), when the record names Swiss Post as its line, holds a Swiss Post number and gives no destination outside Switzerland and Liechtenstein: the parcel then shows "Delivery with Swiss Post" (or "Announced to Swiss Post, not received yet" while Swiss Post has only the announcement of the parcel, with no scan of its own), and Peek follows it there once Swiss Post has a scan at least as recent as Lingdong's newest, keeping Lingdong's scans. Lingdong doesn't say it ships with Swiss Post. If the seller gives you the local carrier's number, add it as a parcel of its own.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes on the day the parcel shows "Out for delivery" (from 6 a.m. local time or, when the carrier gives a window, from half an hour before it opens), while Lingdong's or Swiss Post's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day): of the lines in Lingdong's tracker, Poste Italiane's `In consegna` and a delivering company's `OUT FOR DELIVERY` give that status, and Swiss Post's scans can after a hand-over. Otherwise, and after 12 hours without a new scan while the parcel shows "Label created" or "Received by carrier", or two days otherwise, it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Lingdong or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes on the day the parcel shows "Out for delivery" (from 6 a.m. local time or, when the carrier gives a window, from half an hour before it opens; slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours), while Lingdong's or Swiss Post's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day): of the lines in Lingdong's tracker, Poste Italiane's `In consegna` and a delivering company's `OUT FOR DELIVERY` give that status, and Swiss Post's scans can after a hand-over. Otherwise, and after 12 hours without a new scan while the parcel shows "Label created" or "Received by carrier", or two days otherwise, it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only", and "Contact Lingdong International support" links to Lingdong's contact page. It can't contact Lingdong or the seller for you.
 
 ## Questions about Lingdong tracking
 
@@ -109,7 +109,7 @@ Lingdong publishes no delivery times on lingdong56.com. Follow the delivery esti
 
 ### Who do I contact about a missing or delayed Lingdong parcel?
 
-Contact the seller or marketplace you bought from: the seller booked the shipment and holds the contract with Lingdong. Lingdong's site lists only two Chinese mobile numbers and QQ chat buttons in Chinese, with no recipient support or published claim process.
+Contact the seller or marketplace you bought from: the seller booked the shipment and holds the contract with Lingdong. Lingdong's site lists only two Chinese mobile numbers (`173 3900 3327` and `18905025944`) and QQ chat buttons in Chinese, with no email, recipient support or published claim process.
 
 :::sources
 - [Lingdong: 深圳市领东国际货运代理有限公司 (home)](http://www.lingdong56.com/) – tracking box and the tracker it opens, services for sellers, phones, QQ chat buttons

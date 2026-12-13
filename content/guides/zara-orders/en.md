@@ -1,10 +1,10 @@
 ---
-title: Zara order tracking: delivery, returns and problems
-description: Track a Zara order in the UK, US, Ireland, Canada or Australia: find your courier number, read every status, check 30-day returns and report missing parcels.
+title: Zara order tracking: status, delivery, returns and help
+description: Track a Zara order in the UK, US, Ireland, Canada or Australia: guest link, courier number, every status, delivery prices, 30-day returns and missing parcels.
 slug: zara-order-tracking
 picture: A paper shopping bag with rope handles beside a delivery van, and Pip peeking out of the bag.
 published: 2026-10-25
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 Track a Zara order under Purchases in your Zara account, or through the link in any Zara order email if you checked out as a guest ("Manage Your Order" in the US and Canada). Zara's UK, US, Ireland, Canada and Australia help pages don't name its delivery couriers; in the US and Canada, the courier's tracking number appears in your shipping confirmation email and order details. If a parcel is marked delivered with nothing there, look around first (in the US, Zara asks you to wait 72 hours after the delivered status, and in Canada 48), then contact Zara; in the UK and Ireland it may ask for a denial of receipt form.
@@ -80,9 +80,11 @@ How long Zara gives itself: the UK terms aim for the date in the shipping confir
 | Zara store | 2 to 3 working days | Free |
 | Home | 2 to 3 working days | £2.95 |
 | Home, next day guaranteed | Next day | £4.95 |
-| Same day evening, London | Orders before 12:30 pm | £7.95 |
-| Same day fast, selected postcodes | Within 4 hours | £9.95 |
+| Same day evening, London | Orders before 12:30 pm, Mon–Sun | £7.95 |
+| Same day fast, selected postcodes | Within 4 hours, Mon–Sun | £9.95 |
 | Drop point | 2 to 3 working days | £2.95 |
+
+In the UK, age-restricted items require ID at delivery or in-store handover.
 
 **US.**
 
@@ -95,11 +97,11 @@ How long Zara gives itself: the UK terms aim for the date in the shipping confir
 
 **Ireland.** Home or drop point in 5 to 7 working days costs €3.95, free over €50 on full-price items. Home in 2 to 3 working days costs €9.95. A Zara store is free, in 5 to 7 working days.
 
-**Canada.** Home or delivery point in 1 to 5 working days costs $3.95, and home in 1 to 2 working days $9.95. Same day delivery in Toronto costs $9.95 for orders before 1 pm, Monday to Friday, and arrives between 5 and 9 pm. A Zara store is free.
+**Canada.** Home or delivery point in 1 to 5 working days costs $4.95, and home in 1 to 2 working days $9.95. Same day delivery in Toronto costs $9.95 for orders before 1 pm, Monday to Friday, and arrives between 5 and 9 pm. A Zara store is free, in 1 to 5 working days.
 
-**Australia.** Home or drop point in 1 to 5 working days costs $7.95, free over $75 on full-price items, in major metro cities except the NT and Tasmania. Next day costs $9.95 in Sydney, Melbourne, Adelaide, Perth CBD, Canberra and Brisbane. Same day costs $15.95 in Sydney and Melbourne for orders before 2 pm AET, Monday to Friday, delivered from 6 to 9 pm. A Zara store is free.
+**Australia.** Home or drop point in 1 to 5 working days costs $7.95, free over $75 on full-price items, in major metro cities except the NT and Tasmania. Next day costs $9.95 in Sydney, Melbourne, Adelaide, Perth CBD, Canberra and Brisbane. Same day costs $15.95 in Sydney and Melbourne for orders before 2 pm AET, Monday to Friday, delivered from 6 to 9 pm. A Zara store is free, in 1 to 5 working days.
 
-Some options disappear depending on the time you order; checkout shows what's left. A large Zara Home item has its own delivery charge. More: [parcel lockers and pickup points](guide:parcel-lockers) and [uncollected parcels](guide:uncollected-parcel).
+Some options disappear depending on the time you order; checkout shows what's left. Where Zara Home is sold (UK, US, Ireland and Canada), a large Zara Home item has its own delivery charge; if your basket has more than one bulky item with an extra charge, Zara charges only the single highest fee. More: [parcel lockers and pickup points](guide:parcel-lockers) and [uncollected parcels](guide:uncollected-parcel).
 
 ## What if my Zara parcel hasn't arrived or says delivered?
 
@@ -108,7 +110,7 @@ Look first, then report. In order:
 :::steps
 - Check the tracking | Open the order details in your account, or the guest link. A split order shows each delivery and its date, and a late one shows the new date. Then open the courier's tracking: it often shows the proof of delivery.
 - Look around and ask | Check mailrooms, safe places, neighbours and building staff. In the US, Zara asks you to wait 72 hours after the delivered status, since couriers sometimes mark parcels delivered early, and to ask the courier. In Canada, wait 48 hours.
-- Contact Zara | UK and Ireland: chat or WhatsApp. US: chat, or 1-855 635 9272. Canada: chat, or 1-877 550 1108. Australia: chat. Have your order number, the courier's name and the tracking number ready.
+- Contact Zara | UK: chat, WhatsApp or callback ("Want us to call you?"). Ireland: chat or WhatsApp. US: chat, or 1-855 635 9272. Canada: chat, or 1-877 550 1108. Australia: chat. Have your order number, the courier's name and the tracking number ready.
 - Report the issue | Zara files these under "Issues with my order" (US and Canada: "Incidents with my order"). Delivered but missing: in the UK and Ireland, Customer Service may ask you to fill in the denial of receipt form, with the courier, tracking number, order number and missing items. You confirm you asked your household and neighbours and searched your property; a false statement could lead to prosecution. An item missing: check first whether it comes in another delivery. A wrong or faulty item: tell Zara, or take a faulty one to a Zara store.
 - Refund or new item | Zara checks with the courier and offers a solution. Under Zara UK's terms, a faulty item gets a full refund, delivery included, once Zara has examined it, and an order not delivered within 30 days of the order confirmation can be cancelled for the price and delivery costs. The same terms put the parcel at your risk only from delivery.
 :::
@@ -117,10 +119,10 @@ In the US, Zara's terms add that for a lost or missing parcel it gives you the c
 
 ## How do I return a Zara order?
 
-You have 30 days from the date your order shipped, in all five countries. Items must be in their original condition with all labels, and you return them in the country you bought in. Your order details show the last day.
+You have 30 days from the date your order shipped, in all five countries. Items must be in their original condition with all labels, and you return them in the country you bought in. Your order details show the last day. In Canada, items marked `FINAL SALE` cannot be returned or exchanged; in Australia, the 30-day limit and drop-off fee do not apply to defective items or items not of acceptable quality, not fit for purpose or incorrectly described.
 
-- **In a Zara store.** Free, with your Zara QR or receipt; someone else can go for you. In the UK, Zara Home items can also go back to a Zara Home store. In Canada, the store must carry the section you bought from.
-- **At a drop point.** Request it under Returns in your account, or through the guest link. Zara emails you instructions and one label per box to print, or a barcode or QR code you don't need to print. Zara deducts the cost from your refund: £2.95 in the UK, $4.95 in the US, €1.95 in Ireland and $3.95 in Australia. In Canada it's free, and Zara's terms name [Purolator](carrier:purolator), PudoPoint and [Canada Post](carrier:canada-post) for it.
+- **In a Zara store.** Free, with your Zara QR or receipt; someone else can go for you. In the UK, Zara Home items can also go back to a Zara Home store. In Canada, the store must carry the section you bought from, and Massimo Dutti items can also go back to Massimo Dutti stores. An online order placed in a store and paid for at the till must be returned in a Zara store.
+- **At a drop point.** Request it under Returns in your account, or through the guest link. You can combine items from different orders in one return shipment by selecting them together and indicating how many boxes you need. Zara emails you instructions and one label per box to print, or a barcode or QR code you don't need to print; you can reuse any sealed packaging, and you don't need to include a receipt or write a delivery address. Zara deducts the cost from your refund: £2.95 in the UK, $4.95 in the US, €1.95 in Ireland and $3.95 in Australia. In Canada it's free, and Zara's terms name [Purolator](carrier:purolator), PudoPoint and [Canada Post](carrier:canada-post) for it.
 - **A large Zara Home item.** Contact Zara to arrange a collection from your home.
 
 Zara refunds you on the payment method you used. It processes a return within 72 hours of receiving it, and the money arrives within 14 days, depending on your bank. If you sent several boxes, each may be refunded separately. In the UK and US, swimwear needs its hygiene sticker, and men's underwear can't go back. Where the return's tracking number is: [returns tracking](guide:returns-tracking).
@@ -129,7 +131,7 @@ Zara refunds you on the payment method you used. It processes a return within 72
 
 Yes, with the courier's tracking number. Zara doesn't name its delivery couriers in these countries, so paste the number into [Peek](/) all the same: Peek follows more than 5,500 carriers. When several carriers share a number shape, Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if it shows the wrong one, press "Change" and pick the right courier. Paste a return label's number the same way. For a return in Canada, Peek recognises a Canada Post number of two letters, nine digits and `CA`, such as `RR000000005CA`, by its shape alone. A 16-digit Canada Post number and a Purolator number (12 digits, or three letters and nine digits) share their shapes with other carriers' numbers, so Peek asks Canada Post or Purolator along with those carriers and shows the one that knows it.
 
-If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on; otherwise hourly. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Set notifications to "Delivery only" to hear just when it's out for delivery and when it's delivered. Peek shows what the courier publishes. Reports, refunds and returns stay with Zara.
+If a parcel changes carrier on the way and the first carrier names the one taking over, Peek keeps the history from the start and follows the new carrier. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the carrier scans it "Out for delivery" when Peek reads the carrier's own tracker directly, unless that carrier sets a longer limit (every 5 minutes for carriers read through a browser, slowing to every 5 minutes once Peek stored the newest scan 4 hours ago and back to the regular pace after 8 hours; through tracking services alone, up to every 15 minutes on that day). Otherwise, and after 12 hours without a new scan at "Label created" or "Received by carrier" or two days otherwise, Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Set notifications to "Delivery only" to hear just when it's out for delivery and when it's delivered. Peek shows what the courier publishes. Reports, refunds and returns stay with Zara.
 
 :::sources
 - [Zara UK: Shipping methods, times and costs](https://www.zara.com/uk/en/help-center/DeliveryMethods) – options, times, prices, working days, store and drop point collection, absent at delivery, new date, large Zara Home items

@@ -1,9 +1,9 @@
 ---
-title: iMile tracking: numbers, statuses and who delivers
-description: Track an iMile parcel: what iMile numbers look like, what its English scans mean, who delivers in your country and how to reach iMile when it stalls.
+title: iMile tracking: numbers, statuses, delivery and contact
+description: Track an iMile parcel: tracking number shapes, English status meanings, delivery in the UK, US and Australia, missed attempts and how to contact iMile.
 slug: imile-tracking
 published: 2026-10-22
-updated: 2026-11-17
+updated: 2026-12-13
 ---
 
 iMile is an e-commerce delivery company founded in Dubai in 2017. It carries parcels across borders, including from China, clears customs and delivers the last mile with its own couriers in some countries. Track the number on iMile's own page, [imile.com/track](https://www.imile.com/en/track), or in the box above. The number comes from the shop, in your order's shipping details.
@@ -56,25 +56,26 @@ The driver's reasons for a failed attempt, besides `User not at home`: `wrong ad
 
 iMile's International Dropship Delivery service lists a "Self-owned last-mile delivery team". Its routes from China go to the United Arab Emirates, Saudi Arabia, Mexico, Oman, Kuwait, Qatar, Bahrain, Lebanon, Australia, Jordan, South Africa and Malaysia. Of the countries this page covers, only Australia is on that list.
 
-**Australia.** iMile has an Australian site and company, iMile Delivery & Logistic Pty Ltd, in South Granville, New South Wales. It says it delivers orders for The Nile, an Australian online retailer, across major Australian cities. Its contacts are below.
+**Australia.** iMile has an Australian site and registered company, iMile Delivery & Logistic Pty Ltd (ACN 664 403 785), in South Granville, New South Wales, and lists Australia on its cross-border delivery route from China. Its Australian hotline, email and WhatsApp number are below.
 
-**United Kingdom.** iMile has a UK site and a company with a registered address in London, iMile Logistics Co., Ltd. It publishes no UK phone, email, delivery rules or partner carrier.
+**United Kingdom.** iMile has a UK site and a registered company in London, iMile Logistics Co., Ltd. (company number 15652374). Neither its UK legal notice nor its Office Locations page publishes a UK phone number, email, delivery rules or partner carrier.
 
 **US, Canada and Ireland.** None of the three is on iMile's list of office locations, and iMile's pages don't say who delivers its parcels there. Ask the shop which carrier delivers, and keep checking iMile's tracking page.
 
 **Failed attempts and pickup.** iMile publishes no rule for these countries on how many attempts it makes, notice cards or how long it keeps a parcel. Its own scans tell you what happened: the driver's reason, then the parcel back at the station, then a new run, `【Contact Error】need to return.` or, if you agreed to collect it, a line naming the pickup point where it waits (see above). iMile lists PUDOs (pick up, drop off points) among its services but names none in these countries. Its general FAQ, written mostly for the UAE, says:
 
 - its customer hotline takes "rescheduling requests";
-- to change the address, contact customer support "before the shipment reaches the final delivery stage", or use the iMile Online Bot;
-- its proof of delivery is "A photo of the delivered parcel at the drop-off location" and "A digital signature from the recipient (If applicable)".
+- address changes are possible once the courier has picked up the parcel: contact customer support "before the shipment reaches the final delivery stage", or use the iMile Online Bot for self-service updates (business account holders use the iMile portal);
+- its proof of delivery is "A photo of the delivered parcel at the drop-off location" and "A digital signature from the recipient (If applicable)";
+- standard parcel limits are up to 30 kg and 50 × 50 × 50 cm.
 
 iMile's tracking page has a proof-of-delivery view that asks you to confirm you're the authorised user. On iMile's own page, some out-for-delivery scans add the driver's phone number or iMile's customer service hotline. More in [missed delivery](guide:missed-delivery).
 
 ## iMile package not updating, lost or returned
 
-**No tracking yet.** While the only line is `Order submitted, pending to receive.`, the seller has booked the delivery but may not have handed the parcel over. Ask the shop when it was sent.
+**No tracking yet.** While the only line is `Order submitted, pending to receive.` (or `Order Submited.`), the seller has booked the delivery but may not have handed the parcel over. From a day after its first label scan, Peek shows "The sender hasn’t handed it to iMile yet." under "Label created" rather than flagging it as quiet on the way. Ask the shop when it was sent.
 
-**Stuck for days.** Parcels from China often go quiet between the flight, customs and the first centre in your country. More in [tracking a parcel from China](guide:tracking-from-china) and [why tracking stops updating](guide:tracking-not-updating).
+**Stuck for days.** Parcels from China often go quiet between the flight, customs and the first centre in your country. Once iMile has scanned the parcel in, four days without a new scan brings Peek's note "Parcels often go quiet on long flights, at customs or over a weekend.", and over three weeks brings "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — both with a "Get help from iMile" link to iMile Chat. More in [tracking a parcel from China](guide:tracking-from-china) and [why tracking stops updating](guide:tracking-not-updating).
 
 **Customs and charges.** In Ireland, as across the EU, an online order sent from outside the EU, such as from China, pays €3 customs duty per kind of product when it's worth €150 or less (since 1 July 2026) and, since 1 November 2026, a €2 EU handling fee per kind of product whatever its value. iMile doesn't say how duty, VAT and the fee are paid on its parcels: the shop knows whether they were in the price. What you pay and when: [customs and import fees](guide:customs).
 
@@ -86,11 +87,11 @@ iMile's tracking page has a proof-of-delivery view that asks you to confirm you'
 
 ## iMile contact number and customer service
 
-As read on 22 October 2026, iMile lists these channels:
+As read on 13 December 2026, iMile lists these channels:
 
-- **iMile Chat**: the chat button at the bottom right of imile.com opens a virtual assistant that answers in English, Arabic, Spanish, Italian, Portuguese, Hungarian or German.
-- **Australia**: hotline +61 272 557 988, email customerservice-aus@imile.me, and +61 423796724 for WhatsApp messages only.
-- **United Kingdom**: no phone or email. The UK legal notice names only the company and its registered address.
+- **iMile Chat**: the chat button at the bottom right of imile.com (and help.imile.com) opens Chris, a virtual assistant that answers in English, Arabic, Spanish, Italian, Portuguese, Hungarian or German.
+- **Australia**: hotline +61 272 557 988, email customerservice-aus@imile.me, and +61 423796724 for WhatsApp messages only, with its office at South Granville, NSW 2142.
+- **United Kingdom**: no phone or email. The UK legal notice names only iMile Logistics Co., Ltd. (company number 15652374) and its registered London address.
 - **US, Canada, Ireland**: no contact published.
 - **Customer Support form**: on imile.com, for "a query or need assistance regarding your shipment", though it also requires a company name and a number of daily orders.
 
@@ -102,7 +103,7 @@ For the order itself, the shop is quicker. It booked iMile and can open a case w
 
 Peek reads iMile's tracker in English. It shows the status, the history with the centre or town of each scan on a map, and the destination country, with scan times read on that country's clock and shown in your device's time zone. For a parcel Cainiao carries out of China for iMile, Peek adds Cainiao's earlier scans (pickup, sorting, export, flight, import) in front of iMile's history.
 
-Peek shows the day booked by the newest `Shipment is scheduled to` line as the expected delivery, until a failed attempt, a problem, arrival at a pickup point, the delivery, a return or a scan dated after that day. It leaves out iMile's scheduled flight, proof of delivery, who signed, contacts and payment details, and drops the driver's phone and iMile's hotline from scans. Labels such as "Out for delivery" and "Delivery attempted" are Peek's own; the scan lines appear as iMile wrote them. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day iMile scans the parcel out for delivery, while iMile's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact iMile or the shop for you.
+Peek shows the day booked by the newest `Shipment is scheduled to` line as the expected delivery, until a failed attempt, a problem, arrival at a pickup point, the delivery, a return or a scan dated after that day. It leaves out iMile's scheduled flight, proof of delivery, who signed, contacts and payment details, and drops the driver's phone and iMile's hotline from scans. Labels such as "Out for delivery" and "Delivery attempted" are Peek's own; the scan lines appear as iMile wrote them. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day iMile scans the parcel out for delivery (slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours), while iMile's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only", and "Contact iMile support" links to iMile Chat. It can't contact iMile or the shop for you.
 
 ## Questions about iMile tracking
 
@@ -118,20 +119,24 @@ iMile's pages don't say. It lists no office or contact in the US, and its UK sit
 
 The seller has created the delivery order, but iMile doesn't have the parcel yet. The misspelling is iMile's. `Your order has been picked up.` follows once iMile collects it.
 
+### How do I reschedule an iMile delivery or change my address?
+
+iMile's FAQ says its customer hotline handles rescheduling requests, and that address changes are possible once the courier has picked up the parcel, by contacting customer support before the final delivery stage or using the iMile Online Bot. In Australia you can reach iMile on +61 272 557 988, WhatsApp +61 423796724 or customerservice-aus@imile.me; elsewhere, start with iMile Chat or the shop.
+
 ### Is iMile legit?
 
-Yes. iMile is a delivery company founded in Dubai in 2017, with its own tracking page and companies in Australia, the UK, Germany and Italy among others. In Australia, it says it delivers for the online retailer The Nile.
+Yes. iMile is an e-commerce delivery company founded in Dubai in 2017 that says it operates in 30 countries, with its own tracking page, registered companies in Australia, the UK and Italy, and local customer service listed across Europe, the Middle East, Latin America and Australia.
 
 :::sources
-- [iMile: Home page](https://www.imile.com/en) – founded in Dubai in 2017, cross-border delivery and customs, PUDOs, The Nile in Australia
+- [iMile: Home page](https://www.imile.com/en) – founded in Dubai in 2017, operating in 30 countries, cross-border delivery and customs, PUDOs
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – tracking page, "ORDER STATUS", empty result, proof-of-delivery view
-- [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – tracking, hotline for rescheduling, address change, Online Bot, proof of delivery, link not working
+- [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – tracking, hotline for rescheduling, address change after pickup, Online Bot, proof of delivery, 30 kg and 50 × 50 × 50 cm limits, link not working
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – self-owned last-mile team, routes from China
-- [iMile: Office Locations](https://www.imile.com/en/CustomerService/OfficeLocations) – countries listed, companies in Germany and Italy, Australian hotline, email and WhatsApp, no UK contact
-- [iMile: Legal Notice (Australia)](https://www.imile.com/AU-en/LegalNotice) – iMile Delivery & Logistic Pty Ltd, phone, email
-- [iMile: Legal Notice (United Kingdom)](https://www.imile.com/GB-en/LegalNotice) – iMile Logistics Co., Ltd., registered address only
+- [iMile: Office Locations](https://www.imile.com/en/CustomerService/OfficeLocations) – countries listed, iMile Italy S.r.l. and Germany customer service, Australian hotline, email and WhatsApp, no UK contact
+- [iMile: Legal Notice (Australia)](https://www.imile.com/AU-en/LegalNotice) – iMile Delivery & Logistic Pty Ltd, ACN 664 403 785, address, phone, email
+- [iMile: Legal Notice (United Kingdom)](https://www.imile.com/GB-en/LegalNotice) – iMile Logistics Co., Ltd., company number 15652374, registered address only
 - [iMile: Customer Support](https://www.imile.com/en/CustomerService/CustomerSupport) – contact form and its fields
-- [iMile: iMile Chat](https://help.imile.com/) – virtual assistant and its languages
+- [iMile: iMile Chat](https://help.imile.com/) – virtual assistant Chris and its seven languages
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 EU handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product like the €3, whatever the value
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes, status wordings, what Peek shows

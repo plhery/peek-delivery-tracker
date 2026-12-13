@@ -2324,6 +2324,9 @@ class DeviceParcelTests {
         assertEquals(FromShop(ShopId.Amazon, "Amazon"), device.list().single().fromShop)
         device.setShop(added.id, "Corner Bike Shop")
         assertEquals(FromShop(null, "Corner Bike Shop"), device.list().single().fromShop)
+
+        // Signing in, the claim takes the shop into the account.
+        assertEquals(listOf(ClaimParcelLink(id = "22222222222A", key = key, label = "Running shoes", note = "Size 42", shop = "Corner Bike Shop")), device.claims)
     }
 
     /** The orders a guest kept here join the account as its list starts, after its parcels; the demo's never. */

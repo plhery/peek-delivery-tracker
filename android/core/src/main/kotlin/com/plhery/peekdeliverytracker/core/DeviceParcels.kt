@@ -109,7 +109,8 @@ data class DeviceParcel(
     val note: String? = null,
     /**
      * The shop it came from, as [ShopNames] keeps the name: the shop of the order whose number it is, as the service
-     * gives an account's parcel its order's. Its card says "From Amazon" as an account's parcel's does.
+     * gives an account's parcel its order's. Its card says "From Amazon" as an account's parcel's does, and its claim
+     * takes it into the account.
      */
     val shop: String? = null,
 ) {
@@ -1272,7 +1273,8 @@ class DeviceParcels(
     /**
      * What an account needs to take the device's parcels over: its own with their keys, those whose saved copy was lost
      * included, and someone else's that the link lets an account keep. Never a link still to be forgotten. One archived
-     * here, or turned off with its bell, says so, and the account keeps it so in the same step.
+     * here, or turned off with its bell, says so, and the account keeps it so in the same step; one from a shop names it,
+     * for the account's parcel to name it too.
      */
     val claims: List<ClaimParcelLink>
         get() = entries.mapNotNull { entry ->
@@ -1280,13 +1282,18 @@ class DeviceParcels(
             val archived = if (entry.archivedAt != null) true else null
             if (entry.isViewer) {
                 if (entry.canKeep == true) {
-                    ClaimParcelLink(id = entry.linkId, label = entry.label.nonEmpty, note = entry.note?.nonEmpty, muted = muted, archived = archived)
+                    ClaimParcelLink(
+                        id = entry.linkId, label = entry.label.nonEmpty, note = entry.note?.nonEmpty, muted = muted, archived = archived, shop = entry.shop,
+                    )
                 } else {
                     null
                 }
             } else {
                 keys.keyOf(entry.linkId)?.let {
-                    ClaimParcelLink(id = entry.linkId, key = it, label = entry.label.nonEmpty, note = entry.note?.nonEmpty, muted = muted, archived = archived)
+                    ClaimParcelLink(
+                        id = entry.linkId, key = it, label = entry.label.nonEmpty, note = entry.note?.nonEmpty, muted = muted, archived = archived,
+                        shop = entry.shop,
+                    )
                 }
             }
         } + keys.mapNotNull { (linkId, key) ->

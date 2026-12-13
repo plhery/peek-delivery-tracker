@@ -309,7 +309,7 @@ Key server modules:
     number is typed, and each start of an account brings them in as it brings the device's parcels. On the iPhone, iPad
     and Mac a guest's order keeps its shop, day and stage as an account's does, and goes into the account with them; its
     number gives the parcel its shop, which the claim takes along. Android does the same (`ShopNames` spells a shop as
-    `src/lib/shops.ts` does), but its claim doesn't send the shop yet.
+    `src/lib/shops.ts` does).
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
     app, looked up at most 10 minutes earlier replaces that one when it has no scan yet and
     no name or archive date from the device: it was the number half typed, and its link is

@@ -8,7 +8,7 @@ Will I know when it moves? Yes, account or not. This build has no Google librari
 
 When will it really arrive? Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
 
-Do I have to paste every number? Not with an account. Forward the shipping email to your Peek address and Peek adds the package, or leave it to Claude, ChatGPT, or Gemini. Both are in beta.
+Do I have to paste every number? Not with an account. Forward the shipping email to your Peek address and Peek adds the package, or leave it to Claude, ChatGPT, or Gemini.
 
 Following more than one? They share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com. A widget keeps your deliveries on the home screen.
 

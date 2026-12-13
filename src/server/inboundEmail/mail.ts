@@ -358,11 +358,23 @@ function writtenInMailApp(email: Email): boolean {
     || email.headers.some(({ key, value }) => (key === 'x-mailer' || key === 'user-agent') && MAIL_APP.test(value.trim().slice(0, MOST_LINE_LENGTH)));
 }
 
+/** Whether a link is one of Airmee's short links, `airm.ee/<code>`, which the scraper's carriedLink reads. */
+function airmeeShortLink(link: string): boolean {
+  try {
+    return new URL(link.trim()).hostname.toLowerCase() === 'airm.ee';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Reads an email. `inbox` says whether an address is a Peek address: an email written to one by hand, or forwarded to
- * it with no other sender found, is the reader's own (`byReader`).
+ * it with no other sender found, is the reader's own (`byReader`). `onAirmeeShortLink` hears of each Airmee short link
+ * it holds, `read` when the scraper reads the parcel page it opens and `unread` when it reads none, as Airmee changing
+ * its links' format would make them; never of the link itself, whose last characters open the delivery.
  */
-export async function readInboundMail(raw: Uint8Array, inbox: (address: string) => boolean = () => false): Promise<InboundMail> {
+export async function readInboundMail(raw: Uint8Array, inbox: (address: string) => boolean = () => false,
+  onAirmeeShortLink?: (outcome: 'read' | 'unread') => void): Promise<InboundMail> {
   const email = await PostalMime.parse(raw, { attachmentEncoding: 'arraybuffer', maxPartCount: 500, maxNestingDepth: 32 });
   const html = email.html ?? '';
   // A mailing tool may write HTML's entities into the plain part too.
@@ -373,7 +385,11 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   // A link that writes the address it opens into itself, as Amazon SES' and DHL eCommerce's `/lnk/` links do, is read
   // as that address, with its words (the scraper's carriedLink): a carrier's link there names its parcel, words or not.
   const words = new Map<string, string>();
-  for (const [link, said] of written) addWords(words, carriedLink(link) ?? link, said);
+  for (const [link, said] of written) {
+    const carried = carriedLink(link);
+    if (onAirmeeShortLink && airmeeShortLink(link)) onAirmeeShortLink(carried ? 'read' : 'unread');
+    addWords(words, carried ?? link, said);
+  }
   const links = [...words.keys()];
   const read: string[] = [];
   let room = LINKS_SHARE;

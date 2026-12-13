@@ -433,6 +433,18 @@ describe('a mailing tool\'s redirects', () => {
       expect(trackingNumbersInText(mail.text).map(({ normalized, match }) => `${normalized} ${match.carrier}`), link).toEqual([`${number} dhl-ecommerce-nl`]);
     }
   });
+
+  it('reads an Airmee short link by the parcel page it opens, and tells of each whether it read one', async () => {
+    // Made up: "Chss" writes the parcel's code 0A1B2C; a code of seven characters is no parcel's.
+    const outcomes: string[] = [];
+    const mail = await readInboundMail(alternative(headers, null,
+      '<p>Your delivery is on its way.</p><a href="https://airm.ee/ChssQk9x">Follow</a> <a href="https://airm.ee/ChssQk9">Old</a>'),
+    () => false, (outcome) => outcomes.push(outcome));
+    expect(mail.trackingLinks).toEqual(['https://tracking.airmee.com/#/track/0A1B2C']);
+    expect(mail.text).not.toContain('Qk9x');
+    expect(trackingNumbersInText(mail.text).map(({ normalized, match }) => `${normalized} ${match.carrier}`)).toEqual(['0A1B2C airmee']);
+    expect(outcomes).toEqual(['read', 'unread']);
+  });
 });
 
 describe('the HTML helpers', () => {

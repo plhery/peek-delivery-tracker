@@ -577,8 +577,11 @@ Key server modules:
     (`shop_waits.session`) and asks as that browser each time; the link and its cookies go when the wait ends. Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
-    A link that writes the address it opens into itself, as Amazon SES' click links and DHL eCommerce's `/lnk/` do, is
-    read as that address, with its words and without a request (the scraper's `carriedLink`).
+    A link that writes the address it opens into itself, as Amazon SES' click links, DHL eCommerce's `/lnk/` and
+    Airmee's `airm.ee` short links do, is read as that address, with its words and without a request (the scraper's
+    `carriedLink`); the web's Add sheet and front door read a pasted one so when it names no number as it stands
+    (`parseTrackingInput` in `src/lib/carriers.ts`). `inbound_email_airmee_short_link_total` counts the Airmee short
+    links emails hold, by whether one read.
     A shipping email with no link to a carrier's site or a shop's platform, whose text names no
     parcel with a sure carrier, has its mailing tool's click redirects followed instead when the
     link's words read like tracking ("Sendung verfolgen") or like viewing the order ("View your order"), its text

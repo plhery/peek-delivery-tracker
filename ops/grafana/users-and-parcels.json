@@ -4982,13 +4982,108 @@
       "interval": "1d"
     },
     {
+      "type": "timeseries",
+      "id": 114,
+      "title": "Airmee short link read, per day",
+      "description": "Airmee's short links (airm.ee/<code>) in emails received at forwarding addresses (inbound_email_airmee_short_link_total), by outcome: read when the scraper's carriedLink reads the parcel page one opens, unread when it reads none. unread should stay at 0: if it moves, Airmee changed its links' format, for the scraper's carriers lane. The link itself is never logged or labelled. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 199,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (outcome) (increase(inbound_email_airmee_short_link_total[1d]))",
+          "legendFormat": "{{outcome}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "read"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1f77b4"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unread"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#d62728"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 52,
       "title": "Landing",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 199,
+        "y": 207,
         "w": 24,
         "h": 1
       },
@@ -5005,7 +5100,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 200,
+        "y": 208,
         "w": 16,
         "h": 12
       },
@@ -5091,7 +5186,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 212,
+        "y": 220,
         "w": 24,
         "h": 1
       },
@@ -5108,7 +5203,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 213,
+        "y": 221,
         "w": 16,
         "h": 8
       },
@@ -5234,7 +5329,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 213,
+        "y": 221,
         "w": 8,
         "h": 8
       },
@@ -5304,7 +5399,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 213,
+        "y": 221,
         "w": 24,
         "h": 1
       },
@@ -5321,7 +5416,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 214,
+        "y": 222,
         "w": 12,
         "h": 9
       },
@@ -5395,7 +5490,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 214,
+        "y": 222,
         "w": 12,
         "h": 9
       },
@@ -5465,7 +5560,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 223,
+        "y": 231,
         "w": 24,
         "h": 1
       },
@@ -5482,7 +5577,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 224,
+        "y": 232,
         "w": 24,
         "h": 8
       },
@@ -5547,7 +5642,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 232,
+        "y": 240,
         "w": 12,
         "h": 9
       },
@@ -5682,7 +5777,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 232,
+        "y": 240,
         "w": 12,
         "h": 9
       },
@@ -5736,7 +5831,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 241,
+        "y": 249,
         "w": 24,
         "h": 1
       },
@@ -5753,7 +5848,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 242,
+        "y": 250,
         "w": 12,
         "h": 9
       },
@@ -5827,7 +5922,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 242,
+        "y": 250,
         "w": 12,
         "h": 9
       },
@@ -5897,7 +5992,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 251,
+        "y": 259,
         "w": 24,
         "h": 1
       },
@@ -5914,7 +6009,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 252,
+        "y": 260,
         "w": 24,
         "h": 9
       },
@@ -5968,7 +6063,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 261,
+        "y": 269,
         "w": 24,
         "h": 1
       },
@@ -5985,7 +6080,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 262,
+        "y": 270,
         "w": 8,
         "h": 9
       },
@@ -6096,7 +6191,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 262,
+        "y": 270,
         "w": 16,
         "h": 9
       },
@@ -6203,7 +6298,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 271,
+        "y": 279,
         "w": 24,
         "h": 1
       },
@@ -6220,7 +6315,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 272,
+        "y": 280,
         "w": 12,
         "h": 9
       },
@@ -6290,7 +6385,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 281,
+        "y": 289,
         "w": 24,
         "h": 1
       },
@@ -6307,7 +6402,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 282,
+        "y": 290,
         "w": 14,
         "h": 9
       },
@@ -6381,7 +6476,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 282,
+        "y": 290,
         "w": 10,
         "h": 9
       },
@@ -6446,7 +6541,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 291,
+        "y": 299,
         "w": 24,
         "h": 8
       },
@@ -6511,7 +6606,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 299,
+        "y": 307,
         "w": 24,
         "h": 8
       },
@@ -6572,7 +6667,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 307,
+        "y": 315,
         "w": 24,
         "h": 1
       },
@@ -6589,7 +6684,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 308,
+        "y": 316,
         "w": 12,
         "h": 7
       },
@@ -6635,7 +6730,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 308,
+        "y": 316,
         "w": 6,
         "h": 7
       },
@@ -6698,7 +6793,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 308,
+        "y": 316,
         "w": 6,
         "h": 7
       },
@@ -6757,7 +6852,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 315,
+        "y": 323,
         "w": 24,
         "h": 1
       },
@@ -6774,7 +6869,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 316,
+        "y": 324,
         "w": 24,
         "h": 9
       },
@@ -6892,7 +6987,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 325,
+        "y": 333,
         "w": 24,
         "h": 1
       },
@@ -6909,7 +7004,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 326,
+        "y": 334,
         "w": 24,
         "h": 9
       },
@@ -7043,7 +7138,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 335,
+        "y": 343,
         "w": 24,
         "h": 1
       },
@@ -7060,7 +7155,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 336,
+        "y": 344,
         "w": 24,
         "h": 9
       },
@@ -7146,7 +7241,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 337,
+        "y": 345,
         "w": 24,
         "h": 1
       },
@@ -7163,7 +7258,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 338,
+        "y": 346,
         "w": 12,
         "h": 8
       },
@@ -7278,7 +7373,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 338,
+        "y": 346,
         "w": 12,
         "h": 8
       },
@@ -7351,7 +7446,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 346,
+        "y": 354,
         "w": 24,
         "h": 9
       },
@@ -7409,7 +7504,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 355,
+        "y": 363,
         "w": 24,
         "h": 8
       },
@@ -7467,7 +7562,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 363,
+        "y": 371,
         "w": 24,
         "h": 9
       },
@@ -7521,7 +7616,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 372,
+        "y": 380,
         "w": 24,
         "h": 1
       },
@@ -7538,7 +7633,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 373,
+        "y": 381,
         "w": 24,
         "h": 9
       },
@@ -7608,7 +7703,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 382,
+        "y": 390,
         "w": 24,
         "h": 1
       },
@@ -7625,7 +7720,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 383,
+        "y": 391,
         "w": 24,
         "h": 9
       },

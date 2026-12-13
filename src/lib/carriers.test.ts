@@ -2018,6 +2018,17 @@ describe('parseTrackingInput', () => {
       source: 'none',
     });
   });
+
+  it('reads an Airmee short link by the parcel page it opens, pasted alone or in its text message, with or without its scheme', () => {
+    // Made up: "Chss" writes the parcel's code 0A1B2C, the last four characters stand for the phone number's hash.
+    for (const input of ['https://airm.ee/ChssQk9x', 'Din leverans från Airmee: airm.ee/ChssQk9x.', 'Track: https://airm.ee/ChssQk9x/']) {
+      expect(parseTrackingInput(input)).toMatchObject({ trackingNumber: '0A1B2C', carrier: 'airmee', confidence: 'high', source: 'link' });
+      expect(readTrackingInput(input).trackingNumber).toBe('0A1B2C');
+    }
+    // A short link whose code is no parcel's names none, and reads as nothing else either.
+    expect(parseTrackingInput('https://airm.ee/ChssQk9')).toMatchObject({ trackingNumber: '', source: 'none' });
+    expect(readTrackingInput('airm.ee/ChssQk9')).toMatchObject({ trackingNumber: '' });
+  });
 });
 
 describe('carrier metadata', () => {

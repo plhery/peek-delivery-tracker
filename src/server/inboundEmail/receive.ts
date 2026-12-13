@@ -8,7 +8,8 @@ import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
 import {
-  recordInboundEmail, recordInboundEmailDeletedNumbers, recordInboundEmailNextLink, recordInboundEmailRedirectLinks, recordInboundEmailShortCode,
+  recordInboundEmail, recordInboundEmailAirmeeShortLink, recordInboundEmailDeletedNumbers, recordInboundEmailNextLink, recordInboundEmailRedirectLinks,
+  recordInboundEmailShortCode,
 } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
@@ -376,7 +377,7 @@ export async function receiveInboundMail(
 
   let mail: InboundMail;
   try {
-    mail = await readInboundMail(raw, (address) => tokenFromRecipient(settings, address) !== null);
+    mail = await readInboundMail(raw, (address) => tokenFromRecipient(settings, address) !== null, recordInboundEmailAirmeeShortLink);
   } catch {
     // An email the parser refuses, such as one of too many parts, names no number: sending it again changes nothing.
     await service.recordInboundMail(userId, 'none', 0);

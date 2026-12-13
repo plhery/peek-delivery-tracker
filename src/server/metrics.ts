@@ -80,6 +80,7 @@ interface PrometheusRuntime {
   inboundEmailTotal: Counter<'ending' | 'reason'>;
   inboundEmailNextLinkTotal: Counter<'outcome'>;
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
+  inboundEmailAirmeeShortLinkTotal: Counter<'outcome'>;
   shopLinkTotal: Counter<'platform' | 'via' | 'outcome'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   inboundEmailDeletedNumberTotal: Counter<'ending'>;
@@ -320,6 +321,12 @@ function createRuntime(): PrometheusRuntime {
     inboundEmailRedirectLinkTotal: new Counter({
       name: 'inbound_email_redirect_link_total',
       help: 'Shipping emails\' mailing-tool links worded like tracking or like viewing the order, when the email names no parcel with a sure carrier, followed one click each at the shop\'s mailing tool, by outcome: followed, or followed_order_confirmation in an email that confirms an order, whose links lead to the order\'s page.',
+      labelNames: ['outcome'] as const,
+      registers: [registry],
+    }),
+    inboundEmailAirmeeShortLinkTotal: new Counter({
+      name: 'inbound_email_airmee_short_link_total',
+      help: 'Airmee short links (airm.ee/<code>) in emails received at forwarding addresses, by outcome: read when the scraper\'s carriedLink reads the parcel page one opens, unread when it reads none, as Airmee changing its links\' format would make them.',
       labelNames: ['outcome'] as const,
       registers: [registry],
     }),
@@ -872,6 +879,14 @@ export function recordInboundEmailNextLink(outcome: 'added' | 'none'): void {
  */
 export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'followed_order_confirmation', links: number): void {
   count(runtime.inboundEmailRedirectLinkTotal, 'inbound_email_redirect_link_total', { outcome }, links);
+}
+
+/**
+ * An Airmee short link in an email received (mail.ts): `read` when the scraper reads the parcel page it opens, `unread`
+ * when it reads none. Never labelled with the link: its last characters open the delivery without the phone number.
+ */
+export function recordInboundEmailAirmeeShortLink(outcome: 'read' | 'unread'): void {
+  count(runtime.inboundEmailAirmeeShortLinkTotal, 'inbound_email_airmee_short_link_total', { outcome });
 }
 
 /**

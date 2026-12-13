@@ -16,6 +16,8 @@ describe('reading the field', () => {
     expect(readText('Your parcel 99.34.123456.78901234 is on its way').match)
       .toMatchObject({ trackingNumber: '99.34.123456.78901234', carrier: 'swiss-post', source: 'text' });
     expect(readText('  ').match.trackingNumber).toBe('');
+    // A made-up Airmee short link, read by the parcel page it opens.
+    expect(readText('https://airm.ee/ChssQk9x').match).toMatchObject({ trackingNumber: '0A1B2C', carrier: 'airmee', source: 'link' });
     // Six letters typed alone are a GLS Track ID; in a message they are a word.
     expect(readText('ABCDEF').match).toMatchObject({ trackingNumber: 'ABCDEF', source: 'number', confidence: 'low' });
   });

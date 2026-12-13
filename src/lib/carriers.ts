@@ -1,6 +1,7 @@
 /** Browser-safe carrier data and detection come from the scraper's public API. */
 import {
   activeRequirements,
+  carriedLink,
   carrierInfo as scraperCarrierInfo,
   carrierRequirements as scraperRequirements,
   type CarrierId,
@@ -11,7 +12,7 @@ import {
   isPlaceholderNumber,
   localizedCarrierUrl as scraperCarrierUrl,
   normalizeTrackingNumber,
-  parseTrackingInput,
+  parseTrackingInput as scraperParseTrackingInput,
   type TrackingInputMatch,
   validTrackingNumber,
 } from 'universal-parcel-scraper';
@@ -194,7 +195,6 @@ export {
   isPlanzerSharedTrackingNumber,
   isValidS10TrackingNumber,
   normalizeTrackingNumber,
-  parseTrackingInput,
   supportsSwissPostHandoff,
   validTrackingNumber,
 } from 'universal-parcel-scraper';
@@ -223,6 +223,29 @@ export function unrecognizedTrackingNumber(raw: string): boolean {
 /** Whether a number may be added: one the scraper's gate takes in a kept shape, or one Add takes unrecognised. */
 export function addableTrackingNumber(raw: string): boolean {
   return (KEPT_NUMBER_SHAPE.test(normalizeTrackingNumber(raw)) && validTrackingNumber(raw)) || unrecognizedTrackingNumber(raw);
+}
+
+/** A pasted text's links, with their scheme or without, as a text message writes `airm.ee/…`. */
+const PASTED_LINK = /(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>"']*/gi;
+/** How many of a text's links are read in the place of the address they write into themselves. */
+const MOST_CARRIED_LINKS = 8;
+
+/**
+ * The scraper's reading of a number, link or shipping message, and, when that finds no number, its reading of the text
+ * with each link that writes the address it opens into itself put in that address's place, as an email's links are
+ * read (the scraper's `carriedLink`): an Airmee `airm.ee` short link names its parcel only by the page it opens.
+ */
+export function parseTrackingInput(input: string): TrackingInputMatch {
+  const parsed = scraperParseTrackingInput(input);
+  if (parsed.trackingNumber) return parsed;
+  let carried = input;
+  for (const link of new Set((input.match(PASTED_LINK) ?? []).slice(0, MOST_CARRIED_LINKS))) {
+    const page = carriedLink(/^https?:\/\//i.test(link) ? link : `https://${link}`);
+    if (page) carried = carried.split(link).join(page);
+  }
+  if (carried === input) return parsed;
+  const read = scraperParseTrackingInput(carried);
+  return read.trackingNumber ? read : parsed;
 }
 
 /** What Add reads in its field: the scraper's reading, or, when that finds no number, an unrecognised ID typed alone. */

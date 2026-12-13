@@ -65,11 +65,12 @@ final class ShopReadTests: XCTestCase {
         }
     }
 
-    private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), served: String = ShopReadTests.served) -> ShopRead {
+    private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), served: String = ShopReadTests.served,
+                      imports: ShopImports? = nil) -> ShopRead {
         let rules = Self.rules(served)
         let site = rules.sites.first { $0.site == "amazon.fr" }!
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: "(function () { return {}; })",
-                            pageTimeout: timeout)
+                            imports: imports, pageTimeout: timeout)
         (page as? AnswerPage)?.owner = read
         read.page = page
         return read
@@ -86,29 +87,43 @@ final class ShopReadTests: XCTestCase {
     /// A fake of ParcelStore's adding: what it was asked, and the parcels it answers, followed by the server unless
     /// `unsupported` names them.
     private final class Added {
-        var parcels: [(number: String, label: String, site: String, parcel: Parcel)] = []
-        var orders: [String] = []
+        var parcels: [(number: String, label: String, site: String, order: UUID?, parcel: Parcel)] = []
+        var orders: [ParcelOrder] = []
         var readings: [(UUID, ShopReadingRequest)] = []
+        var numbered: [String] = []
         var unsupported: Set<String> = []
         var keepFailure: Error?
+        var addFailure: Error?
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
-                add: { [self] number, label, carrier, site in
+                add: { [self] number, label, carrier, site, order in
+                    if let addFailure { throw addFailure }
                     let parcel = Parcel(id: UUID(), trackingNumber: number, label: label, carrier: carrier,
                                         createdAt: "2026-12-13T10:00:00Z",
                                         syncStatus: unsupported.contains(number) ? .unsupported : .pending,
                                         notificationsMuted: false)
-                    parcels.append((number, label, site, parcel))
+                    parcels.append((number, label, site, order, parcel))
                     return parcel
                 },
                 keepOrder: { [self] label in
                     if let keepFailure { throw keepFailure }
-                    orders.append(label)
+                    let order = ParcelOrder(id: UUID(), label: label, createdAt: "2026-12-13T10:00:00Z")
+                    orders.append(order)
+                    return order
                 },
-                reading: { [self] parcel, value in readings.append((parcel, value)) }
+                reading: { [self] parcel, value in readings.append((parcel, value)) },
+                numbered: { [self] site in numbered.append(site) }
             )
         }
+    }
+
+    /// Defaults of a suite of the test's own, emptied.
+    private func defaults() -> UserDefaults {
+        let name = "ShopReadTests.\(name)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        return defaults
     }
 
     func testAReadOffersThePackagesAndAddsThoseTicked() async throws {
@@ -161,7 +176,8 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(reading.rulesVersion, read.rules.version)
         XCTAssertEqual(reading.status?.stage, .delivered)
         // The lamp, not shipped yet, is kept as an order.
-        XCTAssertEqual(added.orders, ["Lampe de bureau LED"])
+        XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
+        XCTAssertEqual(added.parcels.map(\.order), [nil, nil])
         // What went in shows as Already in Peek: nothing is left to add.
         XCTAssertEqual(read.done, [kettle.key, filters.key, lamp.key])
         XCTAssertTrue(read.picked(list).isEmpty)
@@ -255,6 +271,86 @@ final class ShopReadTests: XCTestCase {
         let outcome = await running.value
         XCTAssertNil(outcome)
         XCTAssertNil(read.outcome)
+    }
+
+    func testWhatALineBecameIsKeptAndALaterReadShowsItInPeek() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let first = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await first.run(inPeek: [])
+        let list = try list(first)
+        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        first.tickAll(list)
+        let added = Added()
+        _ = await first.add(list, with: added.adder)
+        let kept = imports.of(account, site: "amazon.fr")
+        XCTAssertEqual(kept[kettle.key], ShopImport(parcel: added.parcels[0].parcel.id))
+        XCTAssertEqual(kept[filters.key], ShopImport(parcel: added.parcels[1].parcel.id))
+        XCTAssertEqual(kept[lamp.key], ShopImport(order: added.orders[0].id))
+        XCTAssertTrue(imports.of(account, site: "amazon.de").isEmpty)
+
+        // The next read offers nothing of it again, even where the parcel has left Peek since.
+        let next = read(AnswerPage(Self.pages()))
+        let outcome = await next.run(ShopRead.Holding(added: kept, waiting: added.orders), with: Added().adder)
+        XCTAssertEqual(outcome, .nothing)
+    }
+
+    func testAReadNumbersAnOrderKeptAndMovesOnTheParcelsThePhoneFollows() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let read = read(AnswerPage(Self.pages()), imports: imports)
+        // The kettle is in Peek, followed by the phone; the first order was kept without a number before it shipped.
+        let followed = UUID()
+        let waiting = ParcelOrder(id: UUID(), label: "Filtres", createdAt: "2026-12-08T10:00:00Z")
+        let holding = ShopRead.Holding(
+            inPeek: ["TBA312345678901"], followed: ["TBA312345678901": followed],
+            added: [ShopReading.orderKey("402-0000000-0000001"): ShopImport(order: waiting.id)], waiting: [waiting]
+        )
+        let added = Added()
+        let outcome = await read.run(holding, with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        let list = try list(read)
+        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+
+        // The filters' package, the order's first with a number not in Peek, becomes the order's parcel, under its name.
+        XCTAssertEqual(added.parcels.map(\.number), ["1Z999AA10123456784"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Filtres"])
+        XCTAssertEqual(added.parcels.map(\.order), [waiting.id])
+        XCTAssertEqual(added.numbered, ["amazon.fr"])
+        XCTAssertEqual(read.done, [filters.key])
+        XCTAssertFalse(read.ticked(filters))
+        XCTAssertEqual(imports.of(account, site: "amazon.fr")[filters.key], ShopImport(parcel: added.parcels[0].parcel.id))
+        // The kettle's Track page goes to its parcel.
+        XCTAssertEqual(kettle.kind, .inPeek)
+        XCTAssertEqual(added.readings.map { $0.0 }, [followed])
+        XCTAssertEqual(added.readings.first?.1.status?.stage, .delivered)
+        // Only the lamp is left, and it alone is new to the reader.
+        XCTAssertEqual(read.picked(list).map(\.pick.key), [lamp.key])
+        XCTAssertEqual(read.fresh([]).map(\.key), [lamp.key])
+        XCTAssertEqual(read.fresh([lamp.key]).map(\.key), [])
+
+        // Once shown, its lines are seen.
+        ShopFinds(now: { Date() }).shown(read, imports: imports)
+        XCTAssertEqual(imports.seen(account, site: "amazon.fr"), Set(list.picks.filter(\.pickable).map(\.key)))
+    }
+
+    func testAnOrderThatCantBeNumberedWaitsForTheNextRead() async throws {
+        let read = read(AnswerPage(Self.pages()))
+        let waiting = ParcelOrder(id: UUID(), label: "Filtres", createdAt: "2026-12-08T10:00:00Z")
+        let added = Added()
+        added.addFailure = URLError(.notConnectedToInternet)
+        let outcome = await read.run(ShopRead.Holding(
+            inPeek: ["TBA312345678901"], added: [ShopReading.orderKey("402-0000000-0000001"): ShopImport(order: waiting.id)],
+            waiting: [waiting]
+        ), with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertTrue(read.done.isEmpty)
+        XCTAssertTrue(added.numbered.isEmpty)
+        // An order no longer waiting (numbered elsewhere, or removed) takes nothing.
+        let gone = self.read(AnswerPage(Self.pages()))
+        let none = Added()
+        _ = await gone.run(ShopRead.Holding(
+            added: [ShopReading.orderKey("402-0000000-0000001"): ShopImport(order: waiting.id)]
+        ), with: none.adder)
+        XCTAssertTrue(none.parcels.isEmpty)
     }
 
     func testTheReadFollowsNoLinkOffTheSite() {

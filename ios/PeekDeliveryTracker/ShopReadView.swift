@@ -452,7 +452,7 @@ private typealias ShopReadPageRepresentable = UIViewRepresentable
 
 /// The read's page, made in a web view of the site's own data store and given to the read, which loads it; it stops as
 /// it leaves.
-private struct ShopReadPageView: ShopReadPageRepresentable {
+struct ShopReadPageView: ShopReadPageRepresentable {
     let read: ShopRead
 
     #if os(macOS)
@@ -469,5 +469,91 @@ private struct ShopReadPageView: ShopReadPageRepresentable {
         let page = WebKitShopPage(owner: read)
         read.page = page
         return page.web
+    }
+}
+
+/// Import from shops' reads on opening, for the account signed in (`ShopFinds`), over the app's tabs: each time Peek
+/// comes to the front, its sites due are read in a page under them, full size and out of VoiceOver's and touch's reach;
+/// and a find's pick list, in a sheet, once the reader taps Review on the parcel list's line. The pick list counts as it
+/// shows (`shop-import-pick-shown`, by site), and Add as in Settings (`shop-import-add`); the list added goes on to the
+/// next find's.
+struct ShopOpeningReads: ViewModifier {
+    @ObservedObject private var finds = ShopFinds.shared
+    @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var parcels: ParcelStore
+    @EnvironmentObject private var localizer: Localizer
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        let account = ShopImportStore.account(session.user?.id)
+        let reading = scenePhase == .active && !parcels.isDemo
+        content
+            .background {
+                ZStack {
+                    if let read = finds.going { ShopReadPageView(read: read).id(read.id) }
+                    Brand.background
+                }
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
+            }
+            .task(id: "\(account?.uuidString ?? "-") \(reading)") {
+                finds.forAccount(account)
+                guard let account, reading else { return }
+                await finds.readDue(account, parcels: parcels)
+            }
+            .sheet(item: Binding(get: { finds.reviewing }, set: { if $0 == nil { finds.close() } })) { read in
+                ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { finds.close() }, close: { finds.close() })
+                    .task {
+                        DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
+                        finds.shown(read)
+                    }
+            }
+    }
+
+    /// Add: what is ticked in `list` goes in; once all of it is, the next find's pick list, else the sheet says why a
+    /// line couldn't be.
+    private func add(_ list: ShopPickList, _ read: ShopRead) {
+        DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
+        let adder = ShopRead.adder(parcels, client: parcels.shopImportClient())
+        Task {
+            let (_, failure) = await read.add(list, with: adder)
+            if let failure {
+                read.failure = localizer.errorMessage(failure)
+            } else {
+                Haptics.success()
+                finds.review()
+            }
+        }
+    }
+}
+
+/// What Import from shops' reads on opening found, at the top of the parcel list under the server's notice: on Peek's
+/// soft yellow with corners of 14, as the notice, the box in semibold subheadline 10 from "2 new Amazon packages" in
+/// subheadline in the ink, and Review in footnote medium on a paper capsule 34 tall at its end. The whole line is one
+/// button, which opens their pick list.
+struct ShopFoundLine: View {
+    let text: String
+    let review: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: "shippingbox").font(.subheadline.weight(.semibold)).accessibilityHidden(true)
+                Text(verbatim: text).font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(verbatim: review).font(.footnote.weight(.medium)).lineLimit(1)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 34)
+                    .background(Brand.paper, in: Capsule())
+            }
+            .foregroundStyle(Brand.ink)
+            .padding(.leading, 16).padding(.trailing, 10).padding(.vertical, 10)
+            .background(Brand.yellowSoft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(TactileButtonStyle())
+        .accessibilityIdentifier("deliveries.shopFound")
     }
 }

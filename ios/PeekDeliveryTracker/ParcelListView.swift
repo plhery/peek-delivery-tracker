@@ -32,6 +32,8 @@ struct ParcelListView: View {
     var body: some View {
         let _ = Self.dotColour
         tabs
+        // Import from shops reads the sites connected on this device as Peek comes to the front.
+        .modifier(ShopOpeningReads())
         .environmentObject(news)
         .environment(\.openPassport) { selection = 1 }
         .onChange(of: newsInput, initial: true) { _, input in
@@ -282,6 +284,8 @@ private struct DeliveryListView: View {
     @EnvironmentObject private var links: ParcelLinkStore
     @EnvironmentObject private var invitation: FriendInvitationStore
     @EnvironmentObject private var news: PassportNews
+    /// What Import from shops' reads on opening found.
+    @ObservedObject private var finds = ShopFinds.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(\.accessibilitySwitchControlEnabled) private var switchControlEnabled
@@ -984,6 +988,7 @@ private struct DeliveryListView: View {
                 LazyVStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 10) {
                         if let notice = store.appNotice { appNotice(notice) }
+                        if let find = finds.found.first { shopFound(find.read.rules) }
                         if !store.parcels.isEmpty { listOverview(layout) }
                         if showingSearch { searchControls }
                         if hasCustomView { filterChips }
@@ -1169,6 +1174,18 @@ private struct DeliveryListView: View {
     private var accountButton: some View {
         AccountToolbarButton { showingAccount = true }
             .environment(\.keyboardInFront, keyboardFree)
+    }
+
+    /// What Import from shops' reads on opening found, in one line under the server's notice, named after the first
+    /// find's shop: counted each time the list shows it anew (`shop-import-found-shown`, by shop), and as Review is
+    /// tapped (`shop-import-found-review`), which opens their pick list.
+    private func shopFound(_ rules: ShopImportRules) -> some View {
+        ShopFoundLine(text: localizer.text("shopImport.found.many", ["count": finds.count, "shop": rules.name]),
+                      review: localizer.text("shopImport.review")) {
+            DeliveryAnalytics.shared.action("shop-import-found-review", reason: rules.shop)
+            finds.review()
+        }
+        .task(id: finds.found.map(\.read.id)) { DeliveryAnalytics.shared.action("shop-import-found-shown", reason: rules.shop) }
     }
 
     /// The server's notice, above everything else in the list, the empty list's welcome included.

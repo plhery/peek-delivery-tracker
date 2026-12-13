@@ -100,6 +100,15 @@ struct ShopConnection: Codable, Equatable {
     let since: Int64
     /// When a read of it last reached the orders, in milliseconds since 1970: nil before the first.
     var read: Int64? = nil
+
+    /// The shortest time between two reads of a site as Peek comes to the front: 30 minutes, in milliseconds.
+    static let openingReadGap: Int64 = 30 * 60 * 1000
+
+    /// Whether Peek reads the site as it comes to the front at `now` (milliseconds since 1970): connected, and last read,
+    /// or signed in where it hasn't been read yet, `openingReadGap` or longer ago.
+    func dueOnOpening(_ now: Int64) -> Bool {
+        state == .connected && now - (read ?? since) >= Self.openingReadGap
+    }
 }
 
 /// The sites this device is connected to, for each account signed in to Peek on it: kept on this device alone, never

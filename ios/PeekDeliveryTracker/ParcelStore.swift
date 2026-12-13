@@ -789,19 +789,21 @@ final class ParcelStore: ObservableObject {
         if orders != read { orders = read }
     }
 
-    /// Keeps an order named as Add's name field holds it: it shows on the list at once, after the others. A guest's
-    /// stays on this iPhone, named as the web's front door names one; a name that is a link, or no room left, keeps
-    /// nothing.
-    func keepOrder(label: String) async throws {
+    /// Keeps an order named as Add's name field holds it, and answers it: it shows on the list at once, after the
+    /// others. A guest's stays on this iPhone, named as the web's front door names one; a name that is a link, or no room
+    /// left, keeps nothing.
+    @discardableResult
+    func keepOrder(label: String) async throws -> ParcelOrder {
         if ordersOnDevice {
             guard keepsOrders, let name = DeviceOrders.name(label) else {
                 DeliveryAnalytics.shared.action("order-add", .error)
                 throw DeliveryAPIError.invalidResponse
             }
-            orders.append(ParcelOrder(id: UUID(), label: name, createdAt: Date().ISO8601Format()))
+            let order = ParcelOrder(id: UUID(), label: name, createdAt: Date().ISO8601Format())
+            orders.append(order)
             deviceOrders.save(orders)
             DeliveryAnalytics.shared.action("order-add", .success)
-            return
+            return order
         }
         guard keepsAccountOrders else { throw DeliveryAPIError.authenticationExpired }
         let generation = session.generation
@@ -809,6 +811,7 @@ final class ParcelStore: ObservableObject {
         try session.checkGeneration(generation)
         orders.removeAll { $0.id == kept.id }
         orders.append(kept)
+        return kept
     }
 
     /// Renames an order and sets its note; a refusal is thrown for its card to say.

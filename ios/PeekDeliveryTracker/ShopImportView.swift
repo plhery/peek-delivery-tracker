@@ -26,6 +26,7 @@ struct ShopImportPage: View {
     let account: UUID
     var wishes = ShopImportWishes()
     var connections = ShopConnections()
+    var imports = ShopImports()
 
     @EnvironmentObject private var localizer: Localizer
     @EnvironmentObject private var parcels: ParcelStore
@@ -167,7 +168,7 @@ struct ShopImportPage: View {
     @discardableResult
     private func startRead(_ rules: ShopImportRules, _ site: ShopImportSite) -> Bool {
         guard let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else { return false }
-        cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader))
+        cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports))
         return true
     }
 
@@ -191,27 +192,22 @@ struct ShopImportPage: View {
         cover = nil
     }
 
-    /// Runs `read` with the numbers in Peek already, then tells the server how it went, and the site's connection; a
-    /// sign-in or check page hands over to the sign-in frame.
+    /// Runs `read` against what Peek holds, then tells the server how it went, and the site's connection; a sign-in or
+    /// check page hands over to the sign-in frame. The pick list shown is seen: a read on opening no longer tells of it.
     private func run(_ read: ShopRead) async {
-        let inPeek = Set(parcels.parcels.map { ShopReading.number($0.trackingNumber) })
-        guard let outcome = await read.run(inPeek: inPeek) else { return }
-        let site = read.site.site
-        if let client = parcels.shopImportClient() {
-            Task { try? await client.result(site, outcome) }
-        }
+        let client = parcels.shopImportClient()
+        let holding = ShopRead.holding(parcels, account: account, site: read.site.site, imports: imports)
+        guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client)) else { return }
+        read.ended(outcome, connections: connections, client: client)
         switch read.state {
         case .picking:
-            connections.read(account, site: site, state: .connected)
-            DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: site)
+            DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
+            ShopFinds.shared.shown(read, imports: imports)
         case .nothing:
-            connections.read(account, site: site, state: .connected)
             if shown(read), !queue.isEmpty { readNext(after: read) }
         case .signedOut:
-            connections.read(account, site: site, state: .signedOut)
             if shown(read) { signIn(read.rules, read.site, adding: false) }
         case .check:
-            connections.read(account, site: site, state: .check)
             if shown(read) { signIn(read.rules, read.site, checking: true, adding: false) }
         default:
             break
@@ -229,15 +225,7 @@ struct ShopImportPage: View {
     /// the sheet says why a line couldn't be.
     private func add(_ list: ShopPickList, _ read: ShopRead) {
         DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
-        let client = parcels.shopImportClient()
-        let adder = ShopRead.Adder(
-            add: { [parcels] number, label, carrier, site in
-                try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
-                                      dpdPostcode: nil, shopSite: site)
-            },
-            keepOrder: { [parcels] label in try await parcels.keepOrder(label: label) },
-            reading: { parcel, value in try await client?.reading(parcel, value) }
-        )
+        let adder = ShopRead.adder(parcels, client: parcels.shopImportClient())
         Task {
             let (_, failure) = await read.add(list, with: adder)
             if let failure {
@@ -434,8 +422,9 @@ func forgetShopData(account: UUID, site: String) async {
 
 /// A shop's page before the reader signs in, its name in the bar: Pip and "Peek finds your Amazon parcels" in title
 /// bold; what it does and that the password stays with the shop, each after its symbol; the site to sign in to, the
-/// open one of the reader's country first, as a menu where there are several; then "Continue to Amazon", which hands the
-/// site to `onContinue` for its sign-in in Peek's frame.
+/// open one of the reader's country first, as a menu where there are several, each with its country's name, the reader's
+/// country first and the others by name; then "Continue to Amazon", which hands the site to `onContinue` for its sign-in
+/// in Peek's frame.
 struct ShopConnectPage: View {
     let rules: ShopImportRules
     let onContinue: (ShopImportSite) -> Void
@@ -445,7 +434,7 @@ struct ShopConnectPage: View {
     @State private var chosen: String?
 
     var body: some View {
-        let open = rules.openSites
+        let open = ShopImportRules.pickOrder(rules.openSites, language: localizer.language.locale)
         let site = open.first { $0.site == chosen } ?? rules.likelySite()
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -467,7 +456,7 @@ struct ShopConnectPage: View {
                         if open.count > 1 {
                             SettingsPickerRow(title: localizer.text("shopImport.site"), shown: site.site, spoken: site.site,
                                               selection: Binding(get: { site.site }, set: { chosen = $0 })) {
-                                ForEach(open, id: \.site) { Text(verbatim: $0.site).tag($0.site) }
+                                ForEach(open, id: \.site) { Text(verbatim: siteName($0)).tag($0.site) }
                             }
                             .accessibilityIdentifier("shopImport.site")
                         } else {
@@ -493,6 +482,11 @@ struct ShopConnectPage: View {
         .sheetGround()
         .navigationTitle(rules.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// "amazon.de · Germany", in the reader's language.
+    private func siteName(_ site: ShopImportSite) -> String {
+        ShopImportRules.countryName(site.site, in: localizer.language.locale).map { "\(site.site) · \($0)" } ?? site.site
     }
 
     /// A promise: its symbol in 17 light in the secondary grey, 20 wide, 14 from its words in subheadline; 12 above and
@@ -699,8 +693,10 @@ private struct ShopSitesPage: View {
 }
 
 /// A shop's sites to add, counted as it shows (`shop-import-sites-shown`, by shop): "Each site has its own sign-in." over
-/// the sites open to connecting; one connected greyed with Connected, one in trouble with its trouble in orange and a
-/// chevron, as one not connected yet has: a tap hands it to `onPick` for its sign-in.
+/// the sites open to connecting, each over its country's name: the reader's own first (those connected here, then the
+/// one of their country), then the others by their country's name. One connected is greyed with Connected, one in
+/// trouble has its trouble in orange and a chevron, as one not connected yet has: a tap hands it to `onPick` for its
+/// sign-in.
 private struct ShopAddSitePage: View {
     let rules: ShopImportRules
     let connections: [ShopConnection]
@@ -716,7 +712,7 @@ private struct ShopAddSitePage: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.leading, 2)
                 SettingsGroup {
-                    ForEach(Array(rules.openSites.enumerated()), id: \.element.site) { index, site in
+                    ForEach(Array(sites.enumerated()), id: \.element.site) { index, site in
                         if index > 0 { settingsDivider }
                         row(site, connection: connections.first { $0.site == site.site })
                     }
@@ -736,11 +732,28 @@ private struct ShopAddSitePage: View {
         }
     }
 
+    /// The open sites, the reader's own first.
+    private var sites: [ShopImportSite] {
+        let ordered = ShopImportRules.pickOrder(rules.openSites, language: localizer.language.locale)
+        let own = { (site: ShopImportSite) in connections.contains { $0.site == site.site } }
+        return ordered.filter(own) + ordered.filter { !own($0) }
+    }
+
+    /// The site's domain in subheadline, `ink`, over its country's name in caption secondary.
+    private func name(_ site: ShopImportSite, ink: Color) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: site.site).font(.subheadline).foregroundStyle(ink)
+            if let country = ShopImportRules.countryName(site.site, in: localizer.language.locale) {
+                Text(verbatim: country).font(.caption).foregroundStyle(Brand.secondaryText)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     @ViewBuilder private func row(_ site: ShopImportSite, connection: ShopConnection?) -> some View {
         if let connection, connection.state == .connected {
             HStack(spacing: 10) {
-                Text(verbatim: site.site).font(.subheadline).foregroundStyle(Brand.secondaryText)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                name(site, ink: Brand.secondaryText)
                 ShopImportPill(text: localizer.text("shopImport.connected"), fill: ExperimentalPalette.deliveredSurface,
                                ink: ExperimentalPalette.delivered, symbol: "checkmark")
             }
@@ -751,8 +764,7 @@ private struct ShopAddSitePage: View {
         } else {
             Button { onPick(site, connection) } label: {
                 HStack(spacing: 10) {
-                    Text(verbatim: site.site).font(.subheadline).foregroundStyle(Brand.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    name(site, ink: Brand.ink)
                     if let connection {
                         Text(localizer.text(connection.state == .check ? "shopImport.confirm" : "shopImport.signedOut"))
                             .font(.caption).foregroundStyle(ExperimentalPalette.pickup)

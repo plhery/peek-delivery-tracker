@@ -142,6 +142,35 @@ final class ShopImportTests: XCTestCase {
         XCTAssertEqual(amazon.likelySite(locale: Locale(identifier: "fr"))?.site, "amazon.fr")
     }
 
+    /// A long list of sites reads in order: the reader's country's first, then the others by their country's name in
+    /// the app's language, whatever sites the rules serve.
+    func testTheSitesToPickFromPutTheReadersFirstThenTheOthersByCountry() {
+        let sites = ["amazon.fr", "amazon.de", "amazon.it", "amazon.co.uk", "amazon.com", "amazon.com.be", "amazon.co.jp",
+                     "amazon.es", "amazon.nl", "amazon.se", "amazon.pl", "amazon.com.br"].map { site($0) }
+        let french = Locale(identifier: "fr")
+        XCTAssertEqual(ShopImportRules.pickOrder(sites, locale: Locale(identifier: "it_IT"), language: french).map(\.site), [
+            "amazon.it", // Italie, the reader's
+            "amazon.de", // Allemagne
+            "amazon.com.be", // Belgique
+            "amazon.com.br", // Brésil
+            "amazon.es", // Espagne
+            "amazon.com", // États-Unis
+            "amazon.fr", // France
+            "amazon.co.jp", // Japon
+            "amazon.nl", // Pays-Bas
+            "amazon.pl", // Pologne
+            "amazon.co.uk", // Royaume-Uni
+            "amazon.se", // Suède
+        ])
+        XCTAssertEqual(ShopImportRules.countryName("amazon.de", in: Locale(identifier: "en")), "Germany")
+        XCTAssertEqual(ShopImportRules.countryName("amazon.co.uk", in: Locale(identifier: "en")), "United Kingdom")
+        XCTAssertEqual(ShopImportRules.countryName("amazon.com", in: Locale(identifier: "de")), "Vereinigte Staaten")
+        // Nowhere the reader's: by name alone.
+        XCTAssertEqual(ShopImportRules.pickOrder(Array(sites.prefix(3)), locale: Locale(identifier: "ja_JP"),
+                                                 language: Locale(identifier: "en")).map(\.site),
+                       ["amazon.fr", "amazon.de", "amazon.it"])
+    }
+
     /// Settings shows the row only for a shop with a site to offer: the served rules, with amazon.fr open, offer one; a
     /// shop whose sites are all unchecked doesn't. A shop turned off is offered paused, and connects nothing.
     func testTheRowShowsOnlyForAShopWithASiteToOffer() throws {

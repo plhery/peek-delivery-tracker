@@ -24,11 +24,15 @@ enum ShopReadState: Equatable {
 /// (`page`): the orders page the rules name, then the Track pages of the newest packages (at most ten), each read by the
 /// shop reader (`reader`, with the shop's rules as served, `served`) once it has loaded, and given up after
 /// `pageTimeout`. A sign-in or check page stops it. It ends with the pick list, or why there is none (`state`), and what
-/// the server is told (`outcome`). The page stays on the shop's site, and nothing leaves the device during a read.
+/// the server is told (`outcome`). The page stays on the shop's site, and nothing leaves the device during a read but
+/// what it moves on in Peek: an order kept without a number takes the first one its packages show, and the parcels the
+/// phone follows from the site hear what their Track pages say. What each line added became is kept on this device
+/// (`imports`, for `account`).
 @MainActor
 final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     let rules: ShopImportRules
     let site: ShopImportSite
+    let account: UUID
     let store: UUID
     let start: URL?
     nonisolated let id = UUID()
@@ -55,6 +59,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     private let served: String
     private let reader: String
+    private let imports: ShopImports?
     private let pageTimeout: Duration
     private let now: () -> Date
     /// When the Track pages were read, which the readings sent say.
@@ -78,13 +83,15 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private var cancelled = false
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
-         pageTimeout: Duration = .seconds(30), now: @escaping () -> Date = Date.init) {
+         imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), now: @escaping () -> Date = Date.init) {
         self.rules = rules
         self.site = site
+        self.account = account
         store = shopDataStore(account: account, site: site.site)
         start = rules.ordersURL(site)
         self.served = served
         self.reader = reader
+        self.imports = imports
         self.pageTimeout = pageTimeout
         self.now = now
         readAt = now()
@@ -110,17 +117,36 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     // MARK: Reading
 
+    /// What a read is read against on this device.
+    struct Holding {
+        /// The numbers in Peek, as `ShopReading.number` writes them.
+        var inPeek: Set<String> = []
+        /// The parcels in Peek the phone follows from the site (Amazon's own delivery), by number as `inPeek` holds them.
+        var followed: [String: UUID] = [:]
+        /// The site's lines added from earlier lists, by key.
+        var added: [String: ShopImport] = [:]
+        /// The orders kept without a number, waiting for one.
+        var waiting: [ParcelOrder] = []
+    }
+
     /// Reads the site, numbers in Peek already being `inPeek` (as `ShopReading.number` writes them); answers the
     /// outcome, or nil where the read was given up (its screen closed) before it ended.
     func run(inPeek: Set<String>) async -> ShopReadResultRequestOutcome? {
+        await run(Holding(inPeek: inPeek), with: nil)
+    }
+
+    /// Reads the site against what `holding` says Peek holds; with `adder`, the orders still waiting for a number take
+    /// theirs from the packages found, and the parcels the phone follows hear what their Track pages said. Answers the
+    /// outcome, or nil where the read was given up (its screen closed) before it ended.
+    func run(_ holding: Holding, with adder: Adder?) async -> ShopReadResultRequestOutcome? {
         await withTaskCancellationHandler {
-            await read(inPeek: inPeek)
+            await read(holding, adder)
         } onCancel: {
             Task { @MainActor [weak self] in self?.post(.cancelled) }
         }
     }
 
-    private func read(inPeek: Set<String>) async -> ShopReadResultRequestOutcome? {
+    private func read(_ holding: Holding, _ adder: Adder?) async -> ShopReadResultRequestOutcome? {
         guard let page = await attached() else { return cancelled ? nil : end(.failed, .failed) }
         guard let start else { return end(.failed, .failed) }
         guard let first = await open(page, start) else { return cancelled ? nil : end(.failed, .failed) }
@@ -141,9 +167,49 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             if answer.page == Self.track, answer.understood == true, let parcel = answer.parcel { readings[box.key] = parcel }
         }
         progress = 1
-        let list = ShopReading.pickList(orders, readings: readings, inPeek: inPeek, shop: rules.name)
-        if !list.picks.contains(where: \.pickable) { return end(.nothing, .nothing) }
+        let list = ShopReading.pickList(orders, readings: readings, inPeek: holding.inPeek, shop: rules.name,
+                                        added: holding.added)
+        if let adder {
+            await follow(list, holding.followed, adder)
+            await number(list, holding, adder)
+        }
+        if !list.picks.contains(where: { $0.pickable && !done.contains($0.key) }) { return end(.nothing, .nothing) }
         return end(.picking(list), .read)
+    }
+
+    /// Sends what this read's Track pages said of the parcels in Peek the phone follows from the site (`followed`): they
+    /// move on with each read. One that doesn't reach the server waits for the next read.
+    private func follow(_ list: ShopPickList, _ followed: [String: UUID], _ adder: Adder) async {
+        for pick in list.picks where pick.kind == .inPeek {
+            guard let number = pick.number, let parcel = followed[number],
+                  let reading = ShopReading.readingRequest(pick, site: site.site, rulesVersion: rules.version, readAt: readAt)
+            else { continue }
+            try? await adder.reading(parcel, reading)
+        }
+    }
+
+    /// Gives the orders kept without a number from earlier lists, and still waiting, the first number their packages
+    /// show (`ShopReading.numbering`): each becomes that parcel, counted (`shop-import-numbered`, by site), and leaves
+    /// the list as Already in Peek. One that can't be numbered waits for the next read.
+    private func number(_ list: ShopPickList, _ holding: Holding, _ adder: Adder) async {
+        var kept: [String: UUID] = [:]
+        for (key, line) in holding.added {
+            if let id = line.order, holding.waiting.contains(where: { $0.id == id }) { kept[key] = id }
+        }
+        for (pick, order, id) in ShopReading.numbering(list, kept: kept) {
+            do {
+                try await addOne(pick, order, adder, label: holding.waiting.first { $0.id == id }?.label, kept: id)
+                done.insert(pick.key)
+                adder.numbered(site.site)
+            } catch {}
+        }
+    }
+
+    /// The lines of this read's list the reader can add that they weren't shown before (`seen`): what a read on opening
+    /// tells of.
+    func fresh(_ seen: Set<String>) -> [ShopPick] {
+        guard case .picking(let list) = state else { return [] }
+        return list.picks.filter { $0.pickable && !done.contains($0.key) && !seen.contains($0.key) }
     }
 
     /// The end of a read that a sign-in or check page stops, else nil.
@@ -246,16 +312,56 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         list.orders.flatMap { order in order.picks.filter { ticked($0) }.map { (pick: $0, order: order) } }
     }
 
-    /// How a read adds what the reader ticked: `ParcelStore`'s, or a test's fake.
+    /// How a read adds what the reader ticked, and numbers the orders kept: `ParcelStore`'s, or a test's fake.
     struct Adder {
-        /// Adds a parcel of the shop's site: the number, its name, its carrier and the site.
-        var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String) async throws -> Parcel
-        /// Keeps an order without a number yet, by its name.
-        var keepOrder: @MainActor (_ label: String) async throws -> Void
+        /// Adds a parcel of the shop's site: the number, its name, its carrier and the site; in place of the order kept
+        /// without a number (`order`) where it is that order's.
+        var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String, _ order: UUID?) async throws -> Parcel
+        /// Keeps an order without a number yet, by its name, and answers it.
+        var keepOrder: @MainActor (_ label: String) async throws -> ParcelOrder
         /// What the phone read on the Track page of a parcel the server can't follow.
         var reading: @MainActor (_ parcel: UUID, _ value: ShopReadingRequest) async throws -> Void
         /// The carrier a number is filed under.
         var carrier: @MainActor (_ number: String, _ named: String?) -> CarrierID = { ShopReading.carrier($0, named: $1) }
+        /// An order kept without a number took one, on a site.
+        var numbered: @MainActor (_ site: String) -> Void = { DeliveryAnalytics.shared.action("shop-import-numbered", reason: $0) }
+    }
+
+    /// `ParcelStore`'s: what is added goes to the account signed in, readings through `client`.
+    static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?) -> Adder {
+        Adder(
+            add: { [parcels] number, label, carrier, site, order in
+                try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
+                                      dpdPostcode: nil, orderID: order, shopSite: site)
+            },
+            keepOrder: { [parcels] label in try await parcels.keepOrder(label: label) },
+            reading: { parcel, value in try await client?.reading(parcel, value) }
+        )
+    }
+
+    /// What `parcels` holds that a read of `site` is read against, with what this device kept of the site's lines
+    /// (`imports`, for `account`).
+    static func holding(_ parcels: ParcelStore, account: UUID, site: String, imports: ShopImports) -> Holding {
+        var followed: [String: UUID] = [:]
+        for parcel in parcels.parcels where parcel.syncStatus == .unsupported && parcel.shop?.site == site {
+            followed[ShopReading.number(parcel.trackingNumber)] = parcel.id
+        }
+        return Holding(inPeek: Set(parcels.parcels.map { ShopReading.number($0.trackingNumber) }), followed: followed,
+                       added: imports.of(account, site: site), waiting: parcels.orders)
+    }
+
+    /// The read ended with `outcome`: the server hears it (through `client`), and the site's connection on this device
+    /// (`connections`) keeps how: reached the orders, signed out, or a check asked. A page that didn't load changes
+    /// nothing.
+    func ended(_ outcome: ShopReadResultRequestOutcome, connections: ShopConnections, client: ShopImportStore.Client?) {
+        let site = site.site
+        if let client { Task { try? await client.result(site, outcome) } }
+        switch state {
+        case .picking, .nothing: connections.read(account, site: site, state: .connected)
+        case .signedOut: connections.read(account, site: site, state: .signedOut)
+        case .check: connections.read(account, site: site, state: .check)
+        case .reading, .failed: break
+        }
     }
 
     /// Adds what the reader ticked in `list` to their account: a package with a number as a parcel of the shop's site,
@@ -281,13 +387,18 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         return (added, first)
     }
 
-    private func addOne(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder) async throws {
-        let label = ShopReading.label(pick, in: order, shop: rules.name)
+    /// Adds `pick` of `order`: its number as a parcel, which takes the place of the order `kept` waiting for it, named
+    /// `label` (its items where none); without a number, an order. This device keeps what it became.
+    private func addOne(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder, label: String? = nil,
+                        kept: UUID? = nil) async throws {
+        let name = label ?? ShopReading.label(pick, in: order, shop: rules.name)
         guard let number = pick.number else {
-            try await adder.keepOrder(label)
+            let order = try await adder.keepOrder(name)
+            imports?.order(account, site: site.site, key: pick.key, id: order.id)
             return
         }
-        let parcel = try await adder.add(number, label, adder.carrier(number, pick.carrier), site.site)
+        let parcel = try await adder.add(number, name, adder.carrier(number, pick.carrier), site.site, kept)
+        imports?.parcel(account, site: site.site, key: pick.key, id: parcel.id)
         guard parcel.syncStatus == .unsupported,
               let reading = ShopReading.readingRequest(pick, site: site.site, rulesVersion: rules.version, readAt: readAt)
         else { return }
@@ -300,4 +411,114 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private static let signIn = "signIn"
     private static let check = "check"
     private static let other = "other"
+}
+
+// MARK: Reads on opening
+
+/// A read on opening that found packages the reader wasn't shown, and how many.
+struct ShopFind {
+    let read: ShopRead
+    let fresh: Int
+}
+
+/// Import from shops' reads as Peek comes to the front, for the account signed in, kept for as long as the app runs:
+/// the one under way (`going`), whose page lies under the app's screen; those that found packages the reader wasn't
+/// shown (`found`), each site's latest; and the one whose pick list shows (`reviewing`). A connected site is read once
+/// its last read is 30 minutes old (`ShopConnection.dueOnOpening`), and tried at most that often while Peek runs, so a
+/// site whose read fails waits too. A read updates what Peek holds (`ShopRead.run`); what it found shows as one line on
+/// the parcel list, and nothing opens by itself.
+@MainActor
+final class ShopFinds: ObservableObject {
+    static let shared = ShopFinds()
+
+    @Published private(set) var going: ShopRead?
+    @Published private(set) var found: [ShopFind] = []
+    @Published private(set) var reviewing: ShopRead?
+
+    /// Whom `found` is for.
+    private var account: UUID?
+    /// When each site was last read on opening, read or not, in milliseconds since 1970.
+    private var tried: [String: Int64] = [:]
+    private let now: () -> Date
+
+    init(now: @escaping () -> Date = Date.init) {
+        self.now = now
+    }
+
+    /// How many packages `found` holds, across its sites.
+    var count: Int { found.reduce(0) { $0 + $1.fresh } }
+
+    /// What was found for another account than `account` goes.
+    func forAccount(_ account: UUID?) {
+        guard self.account != account else { return }
+        self.account = account
+        found = []
+        reviewing = nil
+        tried = [:]
+    }
+
+    /// Reads `account`'s sites due on opening one after another, against what `parcels` holds, with the rules the server
+    /// offers now: none where no site is due, nor where it no longer offers the site. A read given up, as Peek leaves the
+    /// front, stops them; that site is read again the next time.
+    func readDue(_ account: UUID, parcels: ParcelStore, store: ShopImportStore? = nil,
+                 connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports()) async {
+        guard connections.connections(account).contains(where: { due($0) }) else { return }
+        let store = store ?? .shared
+        let client = parcels.shopImportClient()
+        if let client, !Self.preview { await store.read(account, client: client) }
+        guard !Task.isCancelled, let offer = store.offer(for: account), let reader = ShopReading.reader else { return }
+        for connection in connections.connections(account) {
+            guard let rules = offer.offeredShops.first(where: { $0.shop == connection.shop }),
+                  let site = rules.openSites.first(where: { $0.site == connection.site }),
+                  // Read from Settings meanwhile, or signed out there.
+                  due(connections.connections(account).first { $0.site == site.site }),
+                  let served = store.served(for: account, shop: rules.shop) else { continue }
+            let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports)
+            tried[site.site] = millis()
+            going = read
+            let outcome = await read.run(ShopRead.holding(parcels, account: account, site: site.site, imports: imports),
+                                         with: ShopRead.adder(parcels, client: client))
+            going = nil
+            guard let outcome else {
+                tried[site.site] = nil
+                return
+            }
+            read.ended(outcome, connections: connections, client: client)
+            let fresh = read.fresh(imports.seen(account, site: site.site)).count
+            found.removeAll { $0.read.site.site == site.site }
+            if fresh > 0 { found.append(ShopFind(read: read, fresh: fresh)) }
+        }
+    }
+
+    /// The reader was shown `read`'s pick list, here or in Settings: its lines are seen, and its site's find goes.
+    func shown(_ read: ShopRead, imports: ShopImports = ShopImports()) {
+        guard case .picking(let list) = read.state else { return }
+        imports.saw(read.account, site: read.site.site, keys: list.picks.filter(\.pickable).map(\.key))
+        found.removeAll { $0.read.site.site == read.site.site }
+    }
+
+    /// Review, or the list reviewed added: the next find's pick list, if any.
+    func review() {
+        reviewing = found.first?.read
+    }
+
+    func close() {
+        reviewing = nil
+    }
+
+    private func due(_ connection: ShopConnection?) -> Bool {
+        guard let connection, connection.dueOnOpening(millis()) else { return false }
+        return tried[connection.site].map { millis() - $0 >= ShopConnection.openingReadGap } ?? true
+    }
+
+    private func millis() -> Int64 { Int64((now().timeIntervalSince1970 * 1000).rounded()) }
+
+    /// A preview of Import from shops (`-sdt.debug.shopImport`) keeps its own offer, which the server doesn't know.
+    private static var preview: Bool {
+        #if DEBUG
+        ShopImportPreview.on
+        #else
+        false
+        #endif
+    }
 }

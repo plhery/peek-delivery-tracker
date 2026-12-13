@@ -193,6 +193,87 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(pick.items, ["Tapis de yoga"])
     }
 
+    func testALineAddedFromAnEarlierListShowsInPeek() {
+        let all = list()
+        let (kettle, filters) = (all.onTheWay[0].picks[0], all.onTheWay[0].picks[1])
+        let lamp = all.onTheWay[1].picks[0]
+        // The kettle was added as a parcel, which has left Peek since; the lamp's order was kept without a number.
+        let added = [kettle.key: ShopImport(parcel: UUID()), lamp.key: ShopImport(order: UUID())]
+        let later = ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: added)
+        XCTAssertEqual(later.picks.map(\.kind), [.inPeek, .onTheWay, .inPeek, .nothing])
+        XCTAssertEqual(later.onTheWay[0].picks[1].key, filters.key)
+
+        // An order kept from its own line, before it had a package, keeps its packages not shipped too.
+        let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
+        let own = [ShopReading.orderKey("402-0000000-0000007"): ShopImport(order: UUID())]
+        XCTAssertEqual(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon", added: own).picks.map(\.kind), [.inPeek])
+        let shipping = [ShopReading.orderKey("402-0000000-0000002"): ShopImport(order: UUID())]
+        XCTAssertEqual(ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: shipping).onTheWay[1].picks[0].kind, .inPeek)
+        // A parcel's line kept as one doesn't keep its order's other lines.
+        let parcel = [ShopReading.orderKey("402-0000000-0000002"): ShopImport(parcel: UUID())]
+        XCTAssertEqual(ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: parcel).onTheWay[1].picks[0].kind, .notShipped)
+    }
+
+    /// An order kept without a number takes the first number of its packages on their way or delivered, whose line or
+    /// whose order's line was kept as it: one number for each order.
+    func testAnOrderKeptWithoutANumberTakesItsFirstPackagesNumber() {
+        let all = list()
+        let (kettle, filters) = (all.onTheWay[0].picks[0], all.onTheWay[0].picks[1])
+        let lamp = all.onTheWay[1].picks[0]
+        let first = UUID()
+        let second = UUID()
+        let byOrder = ShopReading.numbering(all, kept: [ShopReading.orderKey("402-0000000-0000001"): first])
+        XCTAssertEqual(byOrder.map(\.pick.key), [kettle.key])
+        XCTAssertEqual(byOrder.map(\.id), [first])
+        XCTAssertEqual(byOrder.map(\.order.order), ["402-0000000-0000001"])
+        // A package in Peek already gives nothing: the next one does.
+        let inPeek = list(inPeek: ["TBA312345678901"])
+        XCTAssertEqual(ShopReading.numbering(inPeek, kept: [ShopReading.orderKey("402-0000000-0000001"): first]).map(\.pick.key), [filters.key])
+        // By the package's own line, once each.
+        XCTAssertEqual(ShopReading.numbering(all, kept: [filters.key: second, kettle.key: second]).map(\.pick.key), [kettle.key])
+        // A package not shipped yet has no number to give.
+        XCTAssertTrue(ShopReading.numbering(all, kept: [lamp.key: second]).isEmpty)
+        XCTAssertTrue(ShopReading.numbering(all, kept: [:]).isEmpty)
+    }
+
+    func testWhatALineBecameAndTheLinesShownAreKeptByAccountAndSite() throws {
+        let suite = "ShopReadingTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let one = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
+        let two = UUID(uuidString: "00000000-0000-4000-8000-000000000002")!
+        let imports = ShopImports(defaults: defaults)
+        let (parcel, order) = (UUID(), UUID())
+        imports.parcel(one, site: "amazon.fr", key: "a/b/0", id: parcel)
+        imports.order(one, site: "amazon.fr", key: "c/", id: order)
+        imports.order(one, site: "amazon.de", key: "d/", id: order)
+        XCTAssertEqual(ShopImports(defaults: defaults).of(one, site: "amazon.fr"),
+                       ["a/b/0": ShopImport(parcel: parcel), "c/": ShopImport(order: order)])
+        XCTAssertEqual(imports.of(one, site: "amazon.de"), ["d/": ShopImport(order: order)])
+        XCTAssertEqual(imports.of(two, site: "amazon.fr"), [:])
+        // An order numbered since is the parcel now.
+        imports.parcel(one, site: "amazon.fr", key: "c/", id: parcel)
+        XCTAssertEqual(imports.of(one, site: "amazon.fr")["c/"], ShopImport(parcel: parcel))
+
+        imports.saw(one, site: "amazon.fr", keys: ["a/b/0", "c/"])
+        imports.saw(one, site: "amazon.fr", keys: ["c/", "e/f/0", "e/f/0"])
+        imports.saw(one, site: "amazon.de", keys: ["d/"])
+        XCTAssertEqual(ShopImports(defaults: defaults).seen(one, site: "amazon.fr"), ["a/b/0", "c/", "e/f/0"])
+        XCTAssertEqual(imports.seen(one, site: "amazon.de"), ["d/"])
+        XCTAssertEqual(imports.seen(two, site: "amazon.fr"), [])
+        // The latest 500 of a site are kept.
+        imports.saw(two, site: "amazon.fr", keys: (1...510).map { "\($0)/" })
+        let kept = imports.seen(two, site: "amazon.fr")
+        XCTAssertEqual(kept.count, ShopImports.mostSeen)
+        XCTAssertFalse(kept.contains("10/"))
+        XCTAssertTrue(kept.contains("11/") && kept.contains("510/"))
+        // What can't be read is nothing.
+        defaults.set(Data(#"{"amazon.fr":"#.utf8), forKey: ShopImports.seenKey(one))
+        defaults.set(Data(#"{"amazon.fr":"#.utf8), forKey: ShopImports.key(one))
+        XCTAssertEqual(imports.seen(one, site: "amazon.fr"), [])
+        XCTAssertEqual(imports.of(one, site: "amazon.fr"), [:])
+    }
+
     // MARK: - What goes to Peek
 
     func testAParcelIsNamedAfterItsFirstItemsFirstWords() throws {

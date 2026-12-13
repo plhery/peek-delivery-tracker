@@ -173,17 +173,23 @@ enum ShopReading {
     }
 
     /// The pick list of `orders`, with the Track pages read (`readings`, by `ShopReaderPackage.key`): a package's number
-    /// in Peek already (`inPeek`, numbers as `number(_:)` writes them) is shown as such; one its shop delivers itself is
-    /// the shop's, `shop` being its name ("Amazon"). A package whose page wasn't read this time (past `mostTrackPages`,
-    /// or it didn't answer) is left for the next read, and so is an order left with none.
+    /// in Peek already (`inPeek`, numbers as `number(_:)` writes them) is shown as such, and so is a line added from an
+    /// earlier list (`added`, by key: a package added as a parcel, or a line not shipped yet kept as an order, whose
+    /// order's own line keeps its packages not shipped too); one its shop delivers itself is the shop's, `shop` being its
+    /// name ("Amazon"). A package whose page wasn't read this time (past `mostTrackPages`, or it didn't answer) is left
+    /// for the next read, and so is an order left with none.
     static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
-                         shop: String) -> ShopPickList {
+                         shop: String, added: [String: ShopImport] = [:]) -> ShopPickList {
         let made = orders.map { order -> ShopPickOrder in
             let packages = order.packages ?? []
+            let own = orderKey(order.order)
+            let waiting = { (key: String) -> ShopPick.Kind in
+                added[key] != nil || added[own]?.order != nil ? .inPeek : .notShipped
+            }
             let picks: [ShopPick]
             if packages.isEmpty {
-                let kind: ShopPick.Kind = order.nothing == true ? .nothing : .notShipped
-                picks = [ShopPick(key: "\(order.order ?? "")/", kind: kind, index: 1, of: 1, carrier: nil, byShop: false,
+                let kind: ShopPick.Kind = order.nothing == true ? .nothing : waiting(own)
+                picks = [ShopPick(key: own, kind: kind, index: 1, of: 1, carrier: nil, byShop: false,
                                   number: nil, status: nil, stage: nil, items: order.items ?? [], reading: nil)]
             } else {
                 picks = packages.enumerated().compactMap { index, box in
@@ -191,12 +197,12 @@ enum ShopReading {
                     let number = reading.number.map(Self.number).flatMap { $0.isEmpty ? nil : $0 }
                     let stage = reading.trackingStage
                     let kind: ShopPick.Kind
-                    if let number, inPeek.contains(number) {
+                    if let number, inPeek.contains(number) || added[box.key]?.parcel != nil {
                         kind = .inPeek
                     } else if number != nil {
                         kind = stage == .delivered ? .delivered : .onTheWay
                     } else {
-                        kind = stage == .delivered ? .nothing : .notShipped
+                        kind = stage == .delivered ? .nothing : waiting(box.key)
                     }
                     let boxItems = box.items ?? []
                     return ShopPick(
@@ -210,6 +216,23 @@ enum ShopReading {
             return ShopPickOrder(order: order.order, placed: order.placed.flatMap(day), items: order.items ?? [], picks: picks)
         }.filter { !$0.picks.isEmpty }
         return ShopPickList(onTheWay: made.filter { !$0.delivered }, delivered: made.filter(\.delivered))
+    }
+
+    /// The key of an order's own line, which stands for it while it has no package: its number and a slash.
+    static func orderKey(_ order: String?) -> String { "\(order ?? "")/" }
+
+    /// The packages of `list` that give an order Peek keeps without a number (`kept`, the order's id by the key of the
+    /// line it was kept from, for the orders still waiting) its number: in each order, the first package with a number,
+    /// on its way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
+    static func numbering(_ list: ShopPickList, kept: [String: UUID]) -> [(pick: ShopPick, order: ShopPickOrder, id: UUID)] {
+        var given: Set<UUID> = []
+        return list.orders.flatMap { order in
+            order.picks.compactMap { pick -> (pick: ShopPick, order: ShopPickOrder, id: UUID)? in
+                guard pick.number != nil, pick.kind == .onTheWay || pick.kind == .delivered,
+                      let id = kept[pick.key] ?? kept[orderKey(order.order)], given.insert(id).inserted else { return nil }
+                return (pick, order, id)
+            }
+        }
     }
 
     /// A tracking number as the pick list compares it with Peek's: capitals, without spaces or dashes.
@@ -274,4 +297,73 @@ enum ShopReading {
         String(value.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
             .lowercased().filter { $0.isLetter || $0.isNumber })
     }
+}
+
+/// What a line of the pick list became in Peek: the parcel added, or the order kept until a number comes.
+struct ShopImport: Codable, Equatable {
+    var parcel: UUID? = nil
+    var order: UUID? = nil
+}
+
+/// What the lines of an account's pick lists became in Peek, by site and by the line's key (`ShopPick.key`), and the
+/// lines it was shown, so that a read on opening tells only of packages it hasn't seen: kept on this device alone, never
+/// synced, and kept when a site is disconnected, for a later sign-in to it.
+struct ShopImports {
+    /// The most lines kept as seen for a site: a read shows a few dozen at most.
+    static let mostSeen = 500
+
+    let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
+    /// `site`'s lines added for `account`, by key.
+    func of(_ account: UUID, site: String) -> [String: ShopImport] {
+        all(account)[site] ?? [:]
+    }
+
+    /// The line `key` of `site` became the parcel `id`.
+    func parcel(_ account: UUID, site: String, key: String, id: UUID) {
+        put(account, site, key, ShopImport(parcel: id))
+    }
+
+    /// The line `key` of `site` was kept as the order `id`, until its number comes.
+    func order(_ account: UUID, site: String, key: String, id: UUID) {
+        put(account, site, key, ShopImport(order: id))
+    }
+
+    /// The keys of the lines of `site`'s pick lists `account` was shown on this device.
+    func seen(_ account: UUID, site: String) -> Set<String> {
+        Set(allSeen(account)[site] ?? [])
+    }
+
+    /// `account` was shown `keys` in a pick list of `site`: kept, the latest `mostSeen` of each site.
+    func saw(_ account: UUID, site: String, keys: [String]) {
+        var all = allSeen(account)
+        let kept = all[site] ?? []
+        var added: [String] = []
+        for key in keys where !kept.contains(key) && !added.contains(key) { added.append(key) }
+        guard !added.isEmpty else { return }
+        all[site] = Array((kept + added).suffix(Self.mostSeen))
+        defaults.set(try? JSONEncoder().encode(all), forKey: Self.seenKey(account))
+    }
+
+    private func put(_ account: UUID, _ site: String, _ key: String, _ value: ShopImport) {
+        var all = all(account)
+        all[site, default: [:]][key] = value
+        defaults.set(try? JSONEncoder().encode(all), forKey: Self.key(account))
+    }
+
+    private func all(_ account: UUID) -> [String: [String: ShopImport]] {
+        defaults.data(forKey: Self.key(account)).flatMap { try? JSONDecoder().decode([String: [String: ShopImport]].self, from: $0) } ?? [:]
+    }
+
+    private func allSeen(_ account: UUID) -> [String: [String]] {
+        defaults.data(forKey: Self.seenKey(account)).flatMap { try? JSONDecoder().decode([String: [String]].self, from: $0) } ?? [:]
+    }
+
+    static func key(_ account: UUID) -> String { "sdt.shopImports.v1.\(account.uuidString.lowercased())" }
+
+    static func seenKey(_ account: UUID) -> String { "sdt.shopImportsSeen.v1.\(account.uuidString.lowercased())" }
 }

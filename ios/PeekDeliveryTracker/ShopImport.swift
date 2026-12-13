@@ -137,6 +137,24 @@ extension ShopImportRules {
         }
     }
 
+    /// `sites` in the order the reader picks from them: the one of `locale`'s country first, then the others by the name
+    /// of their country in `language` (amazon.de as "Allemagne" in French), so that a list of twenty reads in order.
+    static func pickOrder(_ sites: [ShopImportSite], locale: Locale = .current, language: Locale) -> [ShopImportSite] {
+        let country = locale.region?.identifier.lowercased()
+        let own = sites.filter { siteCountry($0.site) == country }
+        let others = sites.filter { siteCountry($0.site) != country }
+            .map { (site: $0, name: countryName($0.site, in: language) ?? $0.site) }
+            .sorted { $0.name.compare($1.name, options: [.caseInsensitive, .diacriticInsensitive], locale: language) == .orderedAscending }
+            .map(\.site)
+        return own + others
+    }
+
+    /// The name of the country `site` is for, in `language`: "Germany" for amazon.de in English, "United States" for
+    /// amazon.com.
+    static func countryName(_ site: String, in language: Locale) -> String? {
+        language.localizedString(forRegionCode: siteCountry(site).uppercased())
+    }
+
     private static let pausedReason = "paused"
 }
 

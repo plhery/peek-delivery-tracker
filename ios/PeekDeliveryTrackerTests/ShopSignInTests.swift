@@ -165,6 +165,20 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connections.connections(one), [ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1)])
     }
 
+    /// A site connected is read as Peek comes to the front once its last read, or its sign-in before the first, is 30
+    /// minutes old; one that signed the reader out or asks a check waits for them.
+    func testAConnectedSiteIsReadOnOpeningEveryThirtyMinutesAtMost() {
+        let gap = ShopConnection.openingReadGap
+        let read = ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1_000, read: 10_000)
+        XCTAssertFalse(read.dueOnOpening(10_000 + gap - 1))
+        XCTAssertTrue(read.dueOnOpening(10_000 + gap))
+        let new = ShopConnection(shop: "amazon", site: "amazon.fr", state: .connected, since: 1_000)
+        XCTAssertFalse(new.dueOnOpening(1_000 + gap - 1))
+        XCTAssertTrue(new.dueOnOpening(1_000 + gap))
+        XCTAssertFalse(ShopConnection(shop: "amazon", site: "amazon.fr", state: .signedOut, since: 1_000, read: 10_000).dueOnOpening(10_000 + gap))
+        XCTAssertFalse(ShopConnection(shop: "amazon", site: "amazon.fr", state: .check, since: 1_000, read: 10_000).dueOnOpening(10_000 + gap))
+    }
+
     /// The shop's screen lists its sites connected here that the server offers, in the rules' order; "Add an Amazon
     /// site" the open ones left; the shops page and Settings say how they stand: the first site in trouble, else when
     /// one was last read.

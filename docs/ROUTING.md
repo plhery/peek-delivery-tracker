@@ -538,6 +538,16 @@ scheduled check after the rest, not 6 h after a provider's answer. A check someo
 count. The first lookup after the rest reads it again: a refusal rests it again, and an answer ends
 the spell. A server starts with no count (`src/server/carrierRests.ts`).
 
+Correios reads seven lookups in any ten minutes through its browser, and our pacing refuses the
+ones past them. A scheduled run that took every Correios parcel due would see all but the first
+few refused and each come back at its turn, asking the carrier twice as often as it reads. So once
+a Correios lookup is refused as rate limited, by our pacing or its own 429, whoever asked for the check,
+scheduled runs leave its parcels until the refusal's wait is over (a minute at least), then take
+one a run, the one the run's order gives its first place, until an hour passes without a refusal.
+The parcels left stay due and keep their place; no provider is asked for them, and they take no
+place in the run's share of lookups. A check someone asked for and a release's re-check read the
+carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).
+
 ## Refresh cadence
 
 The cadence is the same around the clock, but for a round sorted overnight (below): carriers
@@ -612,7 +622,7 @@ its parcels out for delivery today or expected today, as its own pacing may refu
 lookups (Poste Italiane's searches an hour); every other parcel keeps its place. Lookups nobody follows are listed without their stored scans, which their cadence doesn't
 read: the run reads those of the ones it takes. A run starts no check after 4 minutes and ends once those under way
 end; it is queued again at once for the parcels it left, which are still due.
-So is a run that checked every parcel it took and left more lookups due than its twenty (below), rather
+So is a run that checked every parcel it took and left more lookups due than its share (below), rather
 than in the next window. A run queued again at once does its upkeep at most once in 2 minutes. A fix written by hand on production waits for a
 gap between runs: `private.hold_scheduled_runs('<the fix's name>')`, called every few seconds on its own, keeps the next
 scheduled run from being claimed until 60 seconds after its last call, 5 minutes after its first at most, and answers true

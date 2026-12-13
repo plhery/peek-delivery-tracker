@@ -34,6 +34,7 @@ import { providerRefusals } from './providerRefusals';
 import { refusesNumber } from './numberRefusal';
 import { recognizeBrowser, takeBrowserHistory } from './browserRecognition';
 import { requireRoyalBrowser, royalBrowserAllowed, usesRoyalBrowser, withRoyalBrowserAdmission } from './royalBrowserAdmission';
+import { carrierLimits } from './carrierLimits';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
@@ -123,7 +124,7 @@ const BROWSER_CHECKS = 2;
  * One-off parcels have no owner: a scheduled run checks this many of them, all together, the
  * longest due first. A run that checks them all and leaves more due is queued again at once.
  */
-export const MAX_ONE_OFF_PACKAGES_PER_SYNC = 20;
+export const MAX_ONE_OFF_PACKAGES_PER_SYNC = 40;
 /**
  * A scheduled run checks the parcels it takes the longest due first, an account's as if it had come
  * due this much earlier: when the worker falls behind by less than this, the accounts' parcels wait
@@ -1327,6 +1328,8 @@ export interface SyncSummary extends JsonObject {
   budget_left?: true;
   /** The out-for-delivery checks a scheduled run started while a check queued ahead of it waited. */
   last_mile_first?: number;
+  /** The parcels due a scheduled run left to a carrier's rest after a rate limit, or past the one it takes of it (carrierLimits.ts). */
+  limit_left?: number;
   /**
    * The followed lookups a scheduled run found due when it started, and how long, in seconds, the longest-waiting of them
    * had been due (scheduled_sync_due and scheduled_sync_overdue_seconds of kind lookup); unset when it could not list them.
@@ -2202,10 +2205,21 @@ export class TrackingSyncService {
       // An account's parcel whose number nobody has answered for a day is rechecked after every
       // other parcel and lookup, within its account's share, a few a run.
       const rechecks = new Set(owned.filter((parcel) => unseenRecheckDue(parcel, now) !== undefined));
-      const shares = fairSyncPackages([...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late),
-        ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC);
+      // A carrier that refused a lookup as rate limited rests, then gives a run one of its parcels (carrierLimits.ts):
+      // the parcels left stay due and take no lookup's place in the run.
+      // The one goes to the parcel the run's order gives the carrier's first place (urgentFirst), an account's first.
+      const admits = carrierLimits.forRun(now.getTime());
+      let limitLeft = 0;
+      const admit = (list: JsonObject[]) => {
+        const kept = new Set(urgentFirst(list, now).filter((parcel) => admits(pacedBy(parcel))));
+        limitLeft += list.length - kept.size;
+        return list.filter((parcel) => kept.has(parcel));
+      };
+      const shares = admit(fairSyncPackages([...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late),
+        ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC));
       const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, MAX_ONE_OFF_PACKAGES_PER_SYNC,
-        late, context.signal);
+        late, context.signal, admit);
+      if (limitLeft) summary.limit_left = limitLeft;
       if (oneOff.backlog) {
         summary.lookups_due = oneOff.backlog.due;
         summary.lookup_overdue_s = Math.round(oneOff.backlog.overdueMs / 1_000);
@@ -2594,6 +2608,7 @@ export class TrackingSyncService {
     limit: number,
     late: Map<string, number>,
     signal?: AbortSignal,
+    admit: (parcels: JsonObject[]) => JsonObject[] = (parcels) => parcels,
   ): Promise<{ parcels: JsonObject[]; more: boolean; backlog?: { due: number; overdueMs: number } }> {
     const list = (operation: string, read: () => Promise<JsonObject[]>) => this.readList(operation, read, failed, signal);
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
@@ -2607,7 +2622,8 @@ export class TrackingSyncService {
     recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, overdue);
     recordScheduledBacklog('unfollowed', followedRead && !failed.has('list_unfiled_one_off_packages') ? unfollowed.size : null,
       measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late));
-    const due = latestFirst([...followedNow, ...unfollowed], late);
+    // The backlog counts the parcels a carrier's rate limit leaves (carrierLimits.ts); the run's share does not.
+    const due = admit(latestFirst([...followedNow, ...unfollowed], late));
     const taken = due.slice(0, limit);
     // The unfiled list comes without the stored rows, which the cadence of a lookup nobody follows
     // does not read: the ones taken are read again with them, and checked if still due.
@@ -4076,12 +4092,17 @@ export class TrackingSyncService {
   private fetchCarrier(checks: ParcelLookups | undefined, carrierId: string, trackingNumber: string,
     trackingUrl: string | null, dpdPostcode: string | null, language: string | null, data?: unknown, phoneDigits: string | null = null): Promise<CarrierResult> {
     const postcodeCountry = storedPostcodeCountry(data, dpdPostcode) ?? null;
-    // Each lookup's end counts toward a spell of the carrier's refusals or ends it (carrierRests.ts).
+    // Each lookup's end counts toward a spell of the carrier's refusals or ends it (carrierRests.ts), and a rate limit
+    // rests a carrier that reads only so many lookups in a while (carrierLimits.ts).
     const lookup = () => (phoneDigits
       ? this.adapter.fetch(carrierId, trackingNumber, trackingUrl, dpdPostcode, language, postcodeCountry, phoneDigits)
       : this.adapter.fetch(carrierId, trackingNumber, trackingUrl, dpdPostcode, language, ...(postcodeCountry ? [postcodeCountry] : []))).then(
       (result) => { carrierRests.noteLookup(carrierId, undefined, this.now().getTime()); return result; },
-      (error: unknown) => { carrierRests.noteLookup(carrierId, error, this.now().getTime()); throw error; });
+      (error: unknown) => {
+        carrierRests.noteLookup(carrierId, error, this.now().getTime());
+        carrierLimits.noteLookup(carrierId, error, this.now().getTime());
+        throw error;
+      });
     if (!checks) return lookup();
     const key = carrierLookupKey(carrierId, trackingNumber, trackingUrl, dpdPostcode, language, postcodeCountry, phoneDigits);
     if (!this.adapter.browserOnly?.(carrierId)) return checks.once(key, lookup);

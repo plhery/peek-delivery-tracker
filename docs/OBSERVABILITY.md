@@ -873,6 +873,9 @@ Key JSON events:
   checks among all its checks of the day);
 - `carrier_rest_started`: USPS refused 5 lookups in a row and scheduled checks rest it (`streak`,
   `rest_ms`); `carrier_rest_ended` when an answer ended a rest ([ROUTING.md](ROUTING.md));
+- `carrier_limit_rest_started`: a carrier that reads only so many lookups in a while (Correios) refused one as rate
+  limited, by our pacing or its own 429 (`reason`), and scheduled runs leave its parcels for `rest_ms`, then take one a run
+  ([ROUTING.md](ROUTING.md));
 - `provider_setting_unknown` (error): at start, the names `TRACKING_UNIVERSAL_PROVIDERS` holds that spell
   no provider (`unknown`), which turn the providers they meant off, and how many providers the setting
   still allows (`providers_allowed`; 0 when it names no other). Nothing else of the setting is logged.
@@ -908,9 +911,10 @@ Key JSON events:
 - `scheduled_sync_gave_way`: a scheduled run started no more checks for one queued ahead of it, an
   `account`'s or a `lookup`'s (`to`), one the readers' lane does not take while it is on, and was queued again, with how many parcels it `checked`
   and how many it `left`; its `sync_job_completed` line says `gave_way`. One that checked every
-  parcel it took and left lookups due beyond its twenty says `lookups_left`, and is queued again
+  parcel it took and left lookups due beyond its share says `lookups_left`, and is queued again
   at once. A scheduled run's line also says how many out-for-delivery checks it started while a
-  check queued ahead of it waited (`last_mile_first`), `upkeep` when it did its upkeep
+  check queued ahead of it waited (`last_mile_first`), how many parcels due it left to a carrier resting after a rate
+  limit (`limit_left`), `upkeep` when it did its upkeep
   ([ROUTING.md](ROUTING.md) says when), and the followed lookups it found due (`lookups_due`) with how long, in
   seconds, the longest-waiting of them had been due (`lookup_overdue_s`), as its job's result keeps them for the
   review's lookups behind schedule;

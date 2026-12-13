@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,10 +16,67 @@ const carrierContent = fileURLToPath(new URL('../content/carriers', import.meta.
 const carriersGenerated = fileURLToPath(new URL('../src/generated/carriers.ts', import.meta.url));
 const carrierLocalesGenerated = fileURLToPath(new URL('../src/generated/carrierLocales.ts', import.meta.url));
 
+/** Every folder and file under a folder, by its path there: a file with its content, a folder with null. */
+function contents(root, folder = root, found = new Map()) {
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const file = path.join(folder, entry.name);
+    found.set(path.relative(root, file), entry.isDirectory() ? null : readFileSync(file));
+    if (entry.isDirectory()) contents(root, file, found);
+  }
+  return found;
+}
+
+/** This checkout's own part of the copies' names, so that runs in two clones never share a copy. */
+const checkout = createHash('sha256').update(fileURLToPath(new URL('..', import.meta.url))).digest('hex').slice(0, 8);
+
+/**
+ * A copy of a folder (an empty one without a source) for one case at a time to break, in a temporary folder whose
+ * name stays the same from run to run. Each run copies only what differs, and puts back what each case changed: a
+ * fresh copy for each case wrote thousands of new paths every run, and macOS's fseventsd grows with every new path.
+ */
+function scratch(name, source) {
+  const directory = path.join(tmpdir(), `peek-test-${name}-${checkout}`);
+  let original;
+  let clean = false;
+  const putBack = () => {
+    original ??= source ? contents(source) : new Map();
+    mkdirSync(directory, { recursive: true });
+    const now = contents(directory);
+    for (const file of now.keys()) if (!original.has(file)) rmSync(path.join(directory, file), { recursive: true, force: true });
+    for (const [file, data] of original) {
+      const target = path.join(directory, file);
+      const current = now.get(file);
+      if (data === null) {
+        if (current !== null) {
+          rmSync(target, { force: true });
+          mkdirSync(target);
+        }
+      } else if (!current?.equals(data)) {
+        if (current === null) rmSync(target, { recursive: true, force: true });
+        writeFileSync(target, data);
+      }
+    }
+    clean = true;
+  };
+  return {
+    /** The copy, as its source is, even after a case that failed before putting it back. */
+    take() {
+      if (!clean) putBack();
+      clean = false;
+      return directory;
+    },
+    putBack,
+  };
+}
+
+const guidesCopy = scratch('guides', content);
+const carriersCopy = scratch('carriers', carrierContent);
+const picturesCopy = scratch('guide-pictures', fileURLToPath(new URL('../public/guide-pictures', import.meta.url)));
+const datedCopy = scratch('dated');
+
 /** A copy of the guides to break in one place. */
 function copy(change) {
-  const directory = mkdtempSync(path.join(tmpdir(), 'guides-'));
-  cpSync(content, directory, { recursive: true });
+  const directory = guidesCopy.take();
   const [first] = JSON.parse(readFileSync(path.join(directory, 'index.json'), 'utf8'));
   const file = (locale) => path.join(directory, first, `${locale}.md`);
   change({ directory, first, file, edit: (locale, from, to) => writeFileSync(file(locale), readFileSync(file(locale), 'utf8').replace(from, to)) });
@@ -30,7 +88,7 @@ function refuses(change, message) {
   try {
     assert.throws(() => readGuides(directory), message);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    guidesCopy.putBack();
   }
 }
 
@@ -60,8 +118,7 @@ test('a picture is a light WebP in its guide’s folder, as large as the page sa
   const real = fileURLToPath(new URL('../public/guide-pictures', import.meta.url));
   const sample = readFileSync(path.join(real, 'amazon-orders', 'track-en.webp'));
   const check = (line, write, message) => {
-    const pictures = mkdtempSync(path.join(tmpdir(), 'guide-pictures-'));
-    cpSync(real, pictures, { recursive: true });
+    const pictures = picturesCopy.take();
     const directory = copy(({ first, edit }) => {
       for (const language of ['en', 'de', 'fr', 'it', 'es', 'pt', 'pl']) edit(language, /\n:::sources\n/, `\n:::picture ${line(first)}\nA sample page.\n:::\n\n:::sources\n`);
       mkdirSync(path.join(pictures, first));
@@ -71,8 +128,8 @@ test('a picture is a light WebP in its guide’s folder, as large as the page sa
       if (message) assert.throws(() => readGuides(directory, readCarrierIndex(), pictures), message);
       else assert.equal(readGuides(directory, readCarrierIndex(), pictures).length, JSON.parse(readFileSync(path.join(directory, 'index.json'), 'utf8')).length);
     } finally {
-      rmSync(directory, { recursive: true, force: true });
-      rmSync(pictures, { recursive: true, force: true });
+      guidesCopy.putBack();
+      picturesCopy.putBack();
     }
   };
   const copied = (file) => writeFileSync(file, sample);
@@ -114,14 +171,14 @@ test('a guide links a carrier’s page only in a language the carrier is written
   try {
     assert.equal(readGuides(directory, carriers).length, JSON.parse(readFileSync(path.join(directory, 'index.json'), 'utf8')).length);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    guidesCopy.putBack();
   }
   const refusesWith = (change, message) => {
     const broken = copy(change);
     try {
       assert.throws(() => readGuides(broken, carriers), message);
     } finally {
-      rmSync(broken, { recursive: true, force: true });
+      guidesCopy.putBack();
     }
   };
   refusesWith(({ edit }) => edit('de', /\n## /, '\nFrag den [Paketdienst](carrier:some-carrier).\n\n## '), /de\.md: "carrier:some-carrier" leads to no carrier's page in this language/);
@@ -143,7 +200,7 @@ test('French titles are listed as French guides are set, the no-break spaces wri
     assert.match(written, /Colis\\u00a0: où est-il\\u202f\?"/);
     assert.doesNotMatch(written, /[\u202f\u00a0]/);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    guidesCopy.putBack();
   }
 });
 
@@ -160,8 +217,7 @@ const listedIn = (carriers) => {
 
 /** A copy of the carriers' pages to break in one place. */
 function copyCarriers(change) {
-  const directory = mkdtempSync(path.join(tmpdir(), 'carriers-'));
-  cpSync(carrierContent, directory, { recursive: true });
+  const directory = carriersCopy.take();
   const indexFile = path.join(directory, 'index.json');
   const index = JSON.parse(readFileSync(indexFile, 'utf8'));
   const file = (id, locale) => path.join(directory, id, `${locale}.md`);
@@ -178,7 +234,7 @@ function refusesCarriers(change, message) {
   try {
     assert.throws(() => readCarriers(directory), message);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    carriersCopy.putBack();
   }
 }
 
@@ -227,7 +283,7 @@ test('a page the list names is there, and nothing it does not name is', () => {
   try {
     assert.equal(readCarriers(directory).length, carrierIndex().length);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    carriersCopy.putBack();
   }
 });
 
@@ -311,7 +367,7 @@ test('the list the app links holds, in each language, its carriers in order with
     }
     assert.equal(links.fr[0].slug, 'colis-ou-est-il');
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    carriersCopy.putBack();
   }
 });
 
@@ -337,7 +393,7 @@ test('a page in a language with pages alone is listed under its language, and li
     assert.deepEqual(locales, SUPPORTED_LOCALES.filter((locale) => links[locale].length > 0));
     assert.ok(!locales.includes('fi'));
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    carriersCopy.putBack();
   }
   refusesCarriers(finnish('[Nobody](carrier:no-such-carrier).'), /fi\.md: "carrier:no-such-carrier" leads to no other carrier's page in this language/);
   refusesCarriers(finnish(`[Itself](carrier:${carrier.id}).`), new RegExp(`fi\\.md: "carrier:${carrier.id}" leads to no other carrier's page`));
@@ -355,7 +411,7 @@ test('a Greek page asks its questions with ";", as Greek does', () => {
   try {
     assert.ok(readCarriers(directory).find(({ id }) => id === carrier.id).pages.el);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    carriersCopy.putBack();
   }
   refusesCarriers(greek('?'), /el\.md: "Ερώτηση 1\?" stands among the questions, and ends with ";"/);
 });
@@ -374,7 +430,7 @@ test('a Chinese page asks its questions with the full-width "？", and its descr
   try {
     assert.ok(readCarriers(directory).find(({ id }) => id === carrier.id).pages.zh);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    carriersCopy.putBack();
   }
   refusesCarriers(chinese('?'), /zh\.md: "问题 1\?" stands among the questions, and ends with "？"/);
   refusesCarriers(chinese('？', '太短了。'), /zh\.md: the description has 4 characters; write 60 to 85/);
@@ -385,7 +441,7 @@ test('every dated line still holds, and its page still says it', () => {
 });
 
 test('a dated line stops the build once its last day has passed, and so does an entry its page no longer says', () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'dated-'));
+  const directory = datedCopy.take();
   try {
     mkdirSync(path.join(directory, 'guides', 'returns'), { recursive: true });
     writeFileSync(path.join(directory, 'guides', 'returns', 'en.md'), 'Returns start until 8 January.');
@@ -397,6 +453,6 @@ test('a dated line stops the build once its last day has passed, and so does an 
     assert.throws(() => checkDated([{ ...entry, page: '../returns.md' }], directory, '2027-01-01'), /the last day they hold/);
     assert.throws(() => checkDated([{ ...entry, also: 1 }], directory, '2027-01-01'), /the last day they hold/);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    datedCopy.putBack();
   }
 });

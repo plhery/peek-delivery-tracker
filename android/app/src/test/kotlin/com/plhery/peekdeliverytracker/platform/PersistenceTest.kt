@@ -233,9 +233,10 @@ class PersistenceTest {
         // In the cloud backup and in a transfer to a new phone. The device's parcels go, as the iPhone's
         // Application Support does: those followed through someone else's link need no key. A guest's note files, up to
         // 200 MB, stay out of the cloud backup alone, whose 25 MB they would break; a transfer takes them. Another
-        // server's files stay on the phone.
+        // server's files stay on the phone, and so does the web view's data, with the sign-ins to shops.
         val folders = listOf(
             "file:Keychain/", "file:ParcelCache/", "file:DeviceParcels/", "file:servers/", "sharedpref:unifiedpush.xml", "sharedpref:push-route.xml",
+            "root:app_webview/",
         )
         val cloud = folders.take(3) + "file:ParcelNotes/" + folders.drop(3)
         assertEquals(cloud + folders, excluded)

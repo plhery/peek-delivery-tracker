@@ -81,6 +81,7 @@ class SettingsScreenshotTest {
 
     private lateinit var view: View
     private lateinit var deliveries: DeliveriesState
+    private lateinit var source: FakeDeliveries
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 7), email = "reader@example.com"))
 
     /** The window's bars in points: the status bar at the top, the gesture bar at the bottom. */
@@ -98,6 +99,7 @@ class SettingsScreenshotTest {
         // The picker shows the setting the window's theme comes from.
         AppearanceStore.of(ApplicationProvider.getApplicationContext()).set(if (dark) AppAppearance.Dark else AppAppearance.Light)
         val source = FakeDeliveries(DemoCards.parcels(), session).apply(prepare)
+        this.source = source
         compose.waitsForMaps()
         compose.setContent {
             view = LocalView.current
@@ -338,6 +340,40 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_import_dark")
         tap(shopImportShopTag("amazon"))
         compose.screenshot("settings_shop_import_amazon_dark")
+    }
+
+    /**
+     * Amazon's sign-in in Peek's frame, its page loading (a blank page stands in for Amazon's); then the shops page once
+     * the orders are reached, Amazon connected.
+     */
+    @Test
+    fun signingInToAShop() {
+        show { shopImportClient.offer = ShopImportFixtures.offer() }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        tap(SHOP_IMPORT_CONTINUE)
+        val page = source.shopPages.made.last()
+        compose.runOnUiThread {
+            page.events.at("https://www.amazon.fr/ap/signin?openid.mode=checkid_setup", error = false)
+            page.events.progress(40)
+        }
+        settle()
+        compose.screenshot("settings_shop_sign_in_light")
+        compose.runOnUiThread { page.events.at("https://www.amazon.fr/your-orders/orders", error = false) }
+        settle()
+        compose.screenshot("settings_shop_import_connected_light")
+    }
+
+    /** The frame in dark, its page not loaded. */
+    @Test
+    fun aShopsPageThatDidntLoad() {
+        show(dark = true) { shopImportClient.offer = ShopImportFixtures.offer() }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        tap(SHOP_IMPORT_CONTINUE)
+        compose.runOnUiThread { source.shopPages.made.last().events.failed() }
+        settle()
+        compose.screenshot("settings_shop_sign_in_failed_dark")
     }
 
     /** Amazon paused on its one open site while Peek fixes how it reads it: no Connect. */

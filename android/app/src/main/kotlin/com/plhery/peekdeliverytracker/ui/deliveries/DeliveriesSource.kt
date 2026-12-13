@@ -18,6 +18,7 @@ import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.ShopImportStore
+import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
@@ -66,6 +67,7 @@ import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockRequests
+import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
 import java.io.File
 import java.time.Instant
 import java.util.UUID
@@ -535,6 +537,12 @@ interface DeliveriesSource {
     /** The shops Peek can't read yet that the reader said they'd use ("I'd use this"), on this device. */
     val shopImportWishes: ShopImportWishes
 
+    /** Import from shops' sign-in frame: each account's sign-in to each site in web data of its own. */
+    val shopPages: ShopWebPages
+
+    /** The shops' sites this device is signed in to, for each account. */
+    val shopConnections: ShopConnections
+
     /** The list's waits for shops that haven't shipped yet (the web's `useShopWaits`), kept for the process. */
     val shopWaits: ShopWaitsStore
 
@@ -829,6 +837,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val shopImport: ShopImportStore get() = container.shopImport
 
     override val shopImportWishes: ShopImportWishes get() = container.shopImportWishes
+
+    override val shopPages: ShopWebPages get() = container.shopPages
+
+    override val shopConnections: ShopConnections get() = container.shopConnections
 
     override val shopWaits: ShopWaitsStore get() = container.shopWaits
 

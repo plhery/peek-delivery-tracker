@@ -1,0 +1,238 @@
+package com.plhery.peekdeliverytracker.platform
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.net.http.SslError
+import android.os.Build
+import android.view.ContextThemeWrapper
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.SslErrorHandler
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
+import com.plhery.peekdeliverytracker.ui.settings.ShopWebPage
+import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
+import java.io.ByteArrayInputStream
+
+/**
+ * A shop's pages in a WebView of their own for each account and site (TECH.md): a WebView profile named for them where
+ * the WebView has profiles, so that its cookies and storage are shared with no other site, account or page of the app;
+ * else the WebView's default profile. The page is always light, as the shop draws it for a light browser.
+ */
+object WebViewShopPages : ShopWebPages {
+    override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
+        val web = WebView(ContextThemeWrapper(context, android.R.style.Theme_Material_Light_NoActionBar))
+        return shopPage(web, profile, keeps, events, WebViewShopProfiles)
+    }
+}
+
+/** Puts a WebView in its profile, which a test stands in for (Robolectric's WebView has none). */
+internal interface ShopProfiles {
+    /** Puts [web], made and untouched, in [profile]; the profile's cookies. */
+    fun use(web: WebView, profile: String): CookieManager
+}
+
+private object WebViewShopProfiles : ShopProfiles {
+    // Only where the WebView has profiles; else its default one, whose cookies are the app's.
+    @SuppressLint("RequiresFeature")
+    override fun use(web: WebView, profile: String): CookieManager =
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
+            WebViewCompat.setProfile(web, profile)
+            WebViewCompat.getProfile(web).cookieManager
+        } else {
+            CookieManager.getInstance()
+        }
+}
+
+/**
+ * [web] in [profile] (before anything else touches it, as a profile must be set), with a browser's defaults where they
+ * matter to a shop's sign-in: JavaScript, DOM storage and cookies on, pinch to zoom; no file or content access and no
+ * other window, so a link that would open one opens in the frame, where its client decides. Never darkened. Where
+ * anything here throws, [web] is destroyed, rather than left holding the window, and the error thrown.
+ */
+// The shop's sign-in is a script; the WebView keeps its main frame on the shop's site.
+@SuppressLint("SetJavaScriptEnabled")
+internal fun shopPage(
+    web: WebView,
+    profile: String,
+    keeps: (String) -> Boolean,
+    events: ShopWebEvents,
+    profiles: ShopProfiles,
+): ShopWebPage {
+    val client = ShopClient(keeps, events)
+    try {
+        val cookies = profiles.use(web, profile)
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = false
+            allowContentAccess = false
+            javaScriptCanOpenWindowsAutomatically = false
+            setSupportMultipleWindows(false)
+            setSupportZoom(true)
+            builtInZoomControls = true
+            displayZoomControls = false
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            web.settings.isAlgorithmicDarkeningAllowed = false
+        } else if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(web.settings, false)
+        } else {
+            @Suppress("DEPRECATION")
+            web.settings.forceDark = WebSettings.FORCE_DARK_OFF
+        }
+        cookies.setAcceptCookie(true)
+        web.setBackgroundColor(Color.WHITE)
+        web.webViewClient = client
+        web.webChromeClient = ShopChrome(client, events)
+        return WebViewShopPage(web, client, cookies)
+    } catch (error: RuntimeException) {
+        client.ended = true
+        web.destroy()
+        throw error
+    }
+}
+
+/** The page in its WebView, made by [shopPage]. */
+internal class WebViewShopPage(
+    private val web: WebView,
+    private val client: ShopClient,
+    private val cookies: CookieManager,
+) : ShopWebPage {
+    override val view: View get() = web
+
+    override fun load(url: String) = web.loadUrl(url)
+
+    override fun reload() {
+        if (!client.gone) web.reload()
+    }
+
+    override fun canGoBack(): Boolean = !client.gone && web.canGoBack()
+
+    override fun goBack() {
+        if (canGoBack()) web.goBack()
+    }
+
+    /** The load stopped, out of the frame and destroyed, its cookies written first so the sign-in outlives it. */
+    override fun tearDown() {
+        client.ended = true
+        if (!client.gone) web.stopLoading()
+        (web.parent as? ViewGroup)?.removeView(web)
+        cookies.flush()
+        web.destroy()
+    }
+}
+
+/**
+ * Where the page may go and what the frame hears of it. The main frame stays on the shop's site ([keeps]): a link off
+ * it that the reader followed opens in their browser ([ShopWebEvents.elsewhere]), anything else off it goes nowhere, a
+ * form posted off it included (answered with an empty 204, which keeps the page). Frames and what pages load are the
+ * shop's own business. The frame hears each address the main frame is at, as a page starts and as a script changes it,
+ * with whether that page is an error's (an HTTP error, which still shows the shop's page, or a failed load), and that a
+ * load failed: the main frame's, a certificate refused, or the renderer gone. Nothing reaches it once the page is torn
+ * down ([ended]). The WebView tells the page that starts as it commits, at its address after any redirect, after the
+ * error its answer was, if any.
+ */
+// It handles its renderer gone.
+@SuppressLint("MissingOnRenderProcessGone")
+internal class ShopClient(private val keeps: (String) -> Boolean, private val events: ShopWebEvents) : WebViewClient() {
+    /** The page has been torn down. */
+    @Volatile var ended = false
+
+    /** The page's renderer has gone. */
+    var gone = false
+        private set
+
+    /** The main frame's address whose load last ended in an error, until a page starts. */
+    private var failedAt: String? = null
+
+    /** The page the main frame shows is an error's. */
+    private var errorPage = false
+
+    override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
+        if (!request.isForMainFrame) return false
+        val url = request.url.toString()
+        if (keeps(url)) return false
+        val web = request.url.scheme.equals("https", ignoreCase = true) || request.url.scheme.equals("http", ignoreCase = true)
+        if (!ended && web && request.hasGesture() && !request.isRedirect) events.elsewhere(url)
+        return true
+    }
+
+    override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest): WebResourceResponse? {
+        if (request.isForMainFrame && !keeps(request.url.toString())) {
+            return WebResourceResponse("text/plain", "utf-8", NO_CONTENT, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+        }
+        return null
+    }
+
+    override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+        errorPage = url != null && url == failedAt
+        failedAt = null
+        at(url)
+    }
+
+    // A failed load's own page commits with no page started; a script's address keeps its page's.
+    override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+        if (url != null && url == failedAt) {
+            errorPage = true
+            failedAt = null
+        }
+        at(url)
+    }
+
+    private fun at(url: String?) {
+        if (!ended && url != null) events.at(url, errorPage)
+    }
+
+    override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest, errorResponse: WebResourceResponse?) {
+        if (request.isForMainFrame) failedAt = request.url.toString()
+    }
+
+    override fun onReceivedError(view: WebView?, request: WebResourceRequest, error: WebResourceError?) {
+        if (!request.isForMainFrame) return
+        failedAt = request.url.toString()
+        fail()
+    }
+
+    override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler, error: SslError) {
+        handler.cancel()
+        if (!keeps(error.url)) return
+        failedAt = error.url
+        fail()
+    }
+
+    override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+        gone = true
+        (view?.parent as? ViewGroup)?.removeView(view)
+        fail()
+        return true
+    }
+
+    private fun fail() {
+        if (!ended) events.failed()
+    }
+
+    private companion object {
+        const val NO_CONTENT = 204
+    }
+}
+
+/** How far the page has loaded, for the frame's progress line. */
+private class ShopChrome(private val client: ShopClient, private val events: ShopWebEvents) : WebChromeClient() {
+    override fun onProgressChanged(view: WebView?, newProgress: Int) {
+        if (!client.ended) events.progress(newProgress)
+    }
+}

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -23,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -32,6 +34,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -50,6 +53,7 @@ import com.plhery.peekdeliverytracker.core.likelySite
 import com.plhery.peekdeliverytracker.core.offeredSites
 import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.paused
+import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
@@ -96,6 +100,9 @@ internal fun ShopImportPages(
     val shopId = nav.shop.value
     val connecting = offer?.shops?.firstOrNull { it.shop == shopId && it.openSites.isNotEmpty() }
     LaunchedEffect(shopId, connecting) { if (shopId != null && connecting == null) nav.shop.value = null }
+    val connections by remember(account) { source.shopConnections.flow(account) }.collectAsState()
+    val signIn = rememberSaveable(account, saver = ShopSignIn.Saver) { ShopSignIn() }
+    val frame = shopFrame(state, account, offer, nav, signIn)
     val reduceMotion = PeekTheme.reduceMotion
     val scope = rememberCoroutineScope()
     var drawn by remember { mutableStateOf(connecting) }
@@ -131,7 +138,7 @@ internal fun ShopImportPages(
                     }
                     .then(if (covered) Modifier.clearAndSetSemantics {} else Modifier),
             ) {
-                ShopsPage(state, offer, shopsScroll, connectFocus, onBack) { shop ->
+                ShopsPage(state, offer, connections.map { it.shop }.toSet(), shopsScroll, connectFocus, onBack) { shop ->
                     source.action("shop-import-connect", reason = shop.shop)
                     nav.shop.value = shop.shop
                 }
@@ -143,7 +150,10 @@ internal fun ShopImportPages(
                         .graphicsLayer { if (reduceMotion) alpha = push.value else translationX = (1f - push.value) * size.width }
                         .edgeSwipeBack(enabled = true, push = push, onBack = pop),
                 ) {
-                    ShopConnectPage(page, shopScroll, onBack = pop)
+                    ShopConnectPage(page, shopScroll, onBack = pop) { site, background ->
+                        source.action("shop-import-sign-in", reason = site)
+                        signIn.open(page.shop, site, background)
+                    }
                 }
             }
         },
@@ -154,6 +164,68 @@ internal fun ShopImportPages(
             if (!covered) placeables[0].place(0, 0)
             placeables.getOrNull(1)?.place(0, 0)
         }
+    }
+    ShopSignInCover(frame, source.shopPages, onClose = signIn::close)
+}
+
+/**
+ * The frame of the sign-in [signIn] asks for, made from the rules the server offers, while it offers the site; the
+ * sign-in ends where it no longer does. The orders reached connect the site on this device, by account, with whether
+ * Peek may read it while the app is closed; it counts once ("shop-import-connected", by site), the frame closes and the
+ * shop's page goes back to the shops, where TalkBack hears "Connected".
+ */
+@Composable
+private fun shopFrame(state: AccountHost, account: UUID, offer: ShopImportResponse?, nav: SettingsNav, signIn: ShopSignIn): ShopFrame? {
+    val source = state.source
+    val localizer = LocalLocalizer.current
+    val haptics = rememberHaptics()
+    val links = LocalUriHandler.current
+    val ask = signIn.asked
+    val rules = ask?.let { offer?.shops?.firstOrNull { shop -> shop.shop == it.shop } }
+    val site = ask?.let { rules?.openSites?.firstOrNull { open -> open.site == it.site } }
+    LaunchedEffect(ask, offer, site) { if (ask != null && offer != null && site == null) signIn.close() }
+    if (ask == null || rules == null || site == null) return null
+    return remember(account, ask) {
+        ShopFrame(
+            rules, site, shopProfile(account, site.site), checking = false,
+            count = { source.action(it, reason = site.site) },
+            open = { links.openUri(it) },
+            connected = {
+                source.shopConnections.connected(account, rules.shop, site.site, ask.background)
+                source.action("shop-import-connected", reason = site.site)
+                haptics.success()
+                state.announce(localizer.text("shopImport.connected"))
+                signIn.close()
+                nav.shop.value = null
+            },
+        )
+    }
+}
+
+/** Which shop's site the reader asked to sign in to, and whether Peek may read it while the app is closed. */
+private data class ShopSignInAsk(val shop: String, val site: String, val background: Boolean)
+
+/** The sign-in the reader asked for, until it ends: kept through a window made again. */
+@Stable
+private class ShopSignIn(asked: ShopSignInAsk? = null) {
+    var asked by mutableStateOf(asked)
+        private set
+
+    fun open(shop: String, site: String, background: Boolean) {
+        asked = ShopSignInAsk(shop, site, background)
+    }
+
+    fun close() {
+        asked = null
+    }
+
+    companion object {
+        val Saver = listSaver<ShopSignIn, Any>(
+            save = { sign -> sign.asked?.let { listOf(it.shop, it.site, it.background) }.orEmpty() },
+            restore = { saved ->
+                if (saved.size == 3) ShopSignIn(ShopSignInAsk(saved[0] as String, saved[1] as String, saved[2] as Boolean)) else ShopSignIn()
+            },
+        )
     }
 }
 
@@ -167,6 +239,7 @@ internal fun ShopImportPages(
 private fun ShopsPage(
     state: AccountHost,
     offer: ShopImportResponse?,
+    connected: Set<String>,
     scroll: ScrollState,
     connectFocus: AccessibilityFocus,
     onBack: () -> Unit,
@@ -204,7 +277,14 @@ private fun ShopsPage(
                     } else {
                         Box(Modifier.accessibilityFocus(connectFocus)) {
                             ShopRow(shop.name, shopImportShopTag(shop.shop), onClick = { onConnect(shop) }) {
-                                Pill(localized("shopImport.connect"), fill = colors.accent, ink = colors.onAccent)
+                                if (shop.shop in connected) {
+                                    Pill(
+                                        localized("shopImport.connected"), symbol = "checkmark",
+                                        fill = colors.resolve(ExperimentalPalette.deliveredSurface), ink = colors.resolve(ExperimentalPalette.delivered),
+                                    )
+                                } else {
+                                    Pill(localized("shopImport.connect"), fill = colors.accent, ink = colors.onAccent)
+                                }
                             }
                         }
                     }
@@ -315,7 +395,7 @@ private fun Pill(text: String, fill: Color, ink: Color, symbol: String? = null, 
  * read the orders while the app is closed, off until the reader ticks it; then "Continue to Amazon".
  */
 @Composable
-private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack: () -> Unit) {
+private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack: () -> Unit, onContinue: (site: String, background: Boolean) -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val open = rules.openSites
@@ -349,7 +429,9 @@ private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack:
             }
         }
         BackgroundConsent(background) { background = it }
-        ProminentButton(localized("shopImport.continue"), tag = SHOP_IMPORT_CONTINUE, enabled = site != null) {}
+        ProminentButton(localized("shopImport.continue"), tag = SHOP_IMPORT_CONTINUE, enabled = site != null) {
+            site?.let { onContinue(it.site, background) }
+        }
     }
 }
 

@@ -14,6 +14,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
+import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.addByEmailClient
 import com.plhery.peekdeliverytracker.core.AnalyticsCatalog
 import com.plhery.peekdeliverytracker.core.AnalyticsLifecycleObserver
@@ -98,6 +99,7 @@ import com.plhery.peekdeliverytracker.platform.QueuedDeviceParcelStorage
 import com.plhery.peekdeliverytracker.platform.ReadAheadSecretStore
 import com.plhery.peekdeliverytracker.platform.SensorArrivalMotion
 import com.plhery.peekdeliverytracker.platform.Store
+import com.plhery.peekdeliverytracker.platform.WebViewShopPages
 import com.plhery.peekdeliverytracker.platform.WebViewTurnstilePages
 import com.plhery.peekdeliverytracker.platform.serverFolder
 import com.plhery.peekdeliverytracker.ui.TurnstileSheet
@@ -106,6 +108,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.AccountInvitationVisit
 import com.plhery.peekdeliverytracker.ui.deliveries.LaunchPreviews
 import com.plhery.peekdeliverytracker.ui.deliveries.ParcelLinkSheetState
 import com.plhery.peekdeliverytracker.ui.draw.MapTextWidths
+import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.widget.GlanceWidgetCenter
 import com.plhery.peekdeliverytracker.widget.WidgetCardPictures
@@ -428,6 +431,12 @@ class AppContainer(
 
     /** The shops Peek can't read yet that the reader said they'd use, on this device. */
     val shopImportWishes = ShopImportWishes(defaults)
+
+    /** Import from shops' sign-in frame, in a WebView profile for each account and site. */
+    val shopPages: ShopWebPages = WebViewShopPages
+
+    /** The shops' sites this device is signed in to, for each account. */
+    val shopConnections = ShopConnections(defaults)
 
     /** The list's waits for shops that haven't shipped yet: the demo's one, or the account's. */
     val shopWaits = ShopWaitsStore(api.shopWaitsClient())

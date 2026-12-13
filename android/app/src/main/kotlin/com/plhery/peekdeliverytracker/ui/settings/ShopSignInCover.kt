@@ -1,0 +1,391 @@
+package com.plhery.peekdeliverytracker.ui.settings
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.view.View
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.widget.FrameLayout
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.plhery.peekdeliverytracker.core.ShopPage
+import com.plhery.peekdeliverytracker.core.api.ShopImportRules
+import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.keeps
+import com.plhery.peekdeliverytracker.core.ordersUrl
+import com.plhery.peekdeliverytracker.core.page
+import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
+import com.plhery.peekdeliverytracker.ui.deliveries.localized
+import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
+import com.plhery.peekdeliverytracker.ui.friends.ProminentButton
+import com.plhery.peekdeliverytracker.ui.sheet.BAR_ROW
+import com.plhery.peekdeliverytracker.ui.sheet.FullScreenCover
+import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
+import com.plhery.peekdeliverytracker.ui.theme.GlassSurface
+import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
+import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
+import com.plhery.peekdeliverytracker.ui.theme.PressStyle
+import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import java.net.URI
+
+/** What a shop's page tells its frame. Each comes on the main thread. */
+interface ShopWebEvents {
+    /**
+     * The main frame is at [url]: a page started there, or its script changed the address. [error] where its page is
+     * the shop's answer of an HTTP error or the WebView's of a failed load, which shows something else than [url]'s.
+     */
+    fun at(url: String, error: Boolean)
+
+    /** How far the page has loaded, 0 to 100. */
+    fun progress(percent: Int)
+
+    /** The main frame's load failed, its certificate was refused or its renderer went. */
+    fun failed()
+
+    /** The reader followed a link off the shop's site, to [url]: it opens in their browser. */
+    fun elsewhere(url: String)
+}
+
+/** A shop's page as the frame holds it: a WebView (platform/WebViewShopPages.kt), a fake one in tests. */
+interface ShopWebPage {
+    /** What the frame shows. */
+    val view: View
+
+    fun load(url: String)
+
+    fun reload()
+
+    /** Whether the page has one of its own to go back to. */
+    fun canGoBack(): Boolean
+
+    fun goBack()
+
+    /** Stops loading, keeps the cookies and destroys it, once it has left the frame: once. */
+    fun tearDown()
+}
+
+/** Where the frame's pages come from. */
+interface ShopWebPages {
+    /**
+     * A page in [context] with the web data of [profile] alone, whose main frame stays where [keeps] allows, telling
+     * [events] what it hears. Throws where no WebView can be made.
+     */
+    fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage
+}
+
+/**
+ * One sign-in to [site] of a shop: its page in [profile], starting at the site's orders, which the shop sends to its
+ * sign-in while the reader isn't signed in. The frame follows where the page is by the shop's rules: a check counts
+ * once ([count] "shop-import-check-shown"), and the orders reached mean the reader is signed in ([connected], once),
+ * unless the shop answered them with an error (its robot page among them) or they didn't load.
+ * [checking] where it opened for a check a read ran into, which its line says.
+ */
+@Stable
+internal class ShopFrame(
+    val rules: ShopImportRules,
+    val site: ShopImportSite,
+    val profile: String,
+    val checking: Boolean,
+    private val count: (String) -> Unit,
+    private val open: (String) -> Unit,
+    private val connected: () -> Unit,
+) : ShopWebEvents {
+    /** Where the frame starts. */
+    val start: String = rules.ordersUrl(site).orEmpty()
+
+    /** Where the page is. */
+    var url by mutableStateOf(start)
+        private set
+
+    /** How far the page has loaded, 0 to 100. */
+    var progress by mutableIntStateOf(0)
+        private set
+
+    /** The page didn't load: Try again makes it afresh. */
+    var failed by mutableStateOf(false)
+        private set
+
+    /** The page has one of its own to go back to, which the system's back goes to before it closes the frame. */
+    var canGoBack by mutableStateOf(false)
+        private set
+
+    /** Each page made afresh after a failure. */
+    var attempt by mutableIntStateOf(0)
+        private set
+
+    /** The page the frame shows, while it shows one. */
+    internal var page: ShopWebPage? = null
+
+    private var checkCounted = false
+    private var signedIn = false
+
+    /** The site's host the page is at, which the bar shows. */
+    val host: String
+        get() = runCatching { URI(url).host }.getOrNull() ?: site.hosts.firstOrNull().orEmpty()
+
+    fun keeps(url: String): Boolean = rules.keeps(site, url)
+
+    override fun at(url: String, error: Boolean) {
+        this.url = url
+        canGoBack = page?.canGoBack() == true
+        when (rules.page(site, url)) {
+            ShopPage.Check -> if (!checkCounted) {
+                checkCounted = true
+                count("shop-import-check-shown")
+            }
+            ShopPage.Orders -> if (!error && !signedIn) {
+                signedIn = true
+                connected()
+            }
+            else -> Unit
+        }
+    }
+
+    override fun progress(percent: Int) {
+        progress = percent
+    }
+
+    override fun failed() {
+        failed = true
+    }
+
+    override fun elsewhere(url: String) = open(url)
+
+    fun reload() {
+        failed = false
+        page?.reload()
+    }
+
+    fun back() {
+        page?.goBack()
+    }
+
+    /** The page made afresh at the start, after a failure. */
+    fun again() {
+        failed = false
+        progress = 0
+        url = start
+        canGoBack = false
+        attempt++
+    }
+}
+
+/**
+ * The sign-in frame (Android's design: full screen with ✕ and the system's back) over the whole window: the shop's own
+ * page under Peek's bar and its line. It holds [frame] while there is one and keeps it on its way down; [onClose] from
+ * ✕, and from the back once the page has none of its own to go back to.
+ */
+@Composable
+internal fun ShopSignInCover(frame: ShopFrame?, pages: ShopWebPages, onClose: () -> Unit) {
+    var shown by remember { mutableStateOf(frame) }
+    if (frame != null) shown = frame
+    FullScreenCover(
+        visible = frame != null,
+        onDismiss = onClose,
+        paneTitle = shown?.rules?.name.orEmpty(),
+        id = "shopSignIn",
+        onClosed = { shown = null },
+    ) {
+        shown?.let { ShopSignInFrame(it, pages, onClose) }
+    }
+}
+
+/**
+ * Peek's bar on the app's background: ✕ in a glass circle at its leading end, the page's host after a green lock in
+ * its middle, and reload at its trailing end; under it Peek's line, on yellow that Peek never sees the password and
+ * passkeys don't work here, on orange where the frame opened for a check that only the reader answers; then the shop's
+ * page, always light, with a thin line of its progress while it loads, down to the keyboard or the window's foot. A page
+ * that didn't load says so over it with Try again. TalkBack reads the bar first.
+ */
+@Composable
+private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> Unit) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    BackHandler(enabled = frame.canGoBack && !frame.failed) { frame.back() }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(colors.background)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+            .testTag(SHOP_SIGN_IN)
+            .semantics { isTraversalGroup = true },
+    ) {
+        ShopBar(frame, close, Modifier.semantics { traversalIndex = -1f }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)))
+        Text(
+            localized(if (frame.checking) "shopImport.checkLine" else "shopImport.frameLine"),
+            Modifier
+                .fillMaxWidth()
+                .background(if (frame.checking) colors.warningSoft else colors.yellowSoft)
+                .padding(horizontal = 8.dp, vertical = 9.dp)
+                .testTag(SHOP_SIGN_IN_LINE),
+            color = colors.ink,
+            style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines(),
+            textAlign = TextAlign.Center,
+        )
+        Box(Modifier.fillMaxWidth().weight(1f).background(Color.White)) {
+            key(frame, frame.attempt) {
+                AndroidView(
+                    factory = { context -> ShopPageHolder(context, frame, pages) },
+                    modifier = Modifier.fillMaxSize().testTag(SHOP_SIGN_IN_PAGE),
+                    onRelease = { it.release() },
+                )
+            }
+            if (!frame.failed && frame.progress in 1..<FULL) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(frame.progress / FULL.toFloat())
+                        .height(2.dp)
+                        .background(colors.accent)
+                        .testTag(SHOP_SIGN_IN_PROGRESS),
+                )
+            }
+            if (frame.failed) {
+                Column(
+                    Modifier.fillMaxSize().background(colors.background).padding(24.dp).testTag(SHOP_SIGN_IN_FAILED),
+                    verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        localized("shopImport.loadFailed"),
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        color = colors.ink, style = type.body.sfLines(), textAlign = TextAlign.Center,
+                    )
+                    ProminentButton(localized("app.tryAgain"), tag = SHOP_SIGN_IN_AGAIN, wide = false) { frame.again() }
+                }
+            }
+        }
+    }
+}
+
+/** The bar: ✕, the host after its lock, reload; 60 tall, 8 in from the window's sides. */
+@Composable
+private fun ShopBar(frame: ShopFrame, close: () -> Unit, modifier: Modifier) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val closeLabel = localized("common.close")
+    val reloadLabel = localized("shopImport.reload")
+    Row(
+        modifier.fillMaxWidth().heightIn(min = BAR_HEIGHT).padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        GlassSurface(
+            CapsuleShape,
+            Modifier
+                .size(BAR_ROW)
+                .testTag(SHOP_SIGN_IN_CLOSE)
+                .button(interactionSource = null, indication = PressStyle.tactile(0.94f), role = Role.Button, onClick = close)
+                .semantics { contentDescription = closeLabel },
+            backdrop = null,
+            behind = colors.background,
+        ) {
+            PeekSymbol("xmark", Modifier.align(Alignment.Center), font = type.fixed(17f, FontWeight.Normal), tint = colors.ink)
+        }
+        Row(
+            Modifier.weight(1f).padding(horizontal = 8.dp).semantics(mergeDescendants = true) {}.testTag(SHOP_SIGN_IN_HOST),
+            horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PeekSymbol("lock", font = type.fixed(13f, FontWeight.SemiBold), tint = colors.green)
+            Text(
+                frame.host, color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Box(
+            Modifier
+                .size(BAR_ROW)
+                .testTag(SHOP_SIGN_IN_RELOAD)
+                .button(interactionSource = null, indication = PlainPress, role = Role.Button) { frame.reload() }
+                .semantics { contentDescription = reloadLabel },
+            contentAlignment = Alignment.Center,
+        ) {
+            PeekSymbol("arrow.clockwise", font = type.fixed(19f, FontWeight.Normal), tint = colors.secondaryText)
+        }
+    }
+}
+
+/**
+ * The frame's page made in this window and loaded at the start; torn down as it leaves. A page that can't be made fails
+ * the frame, whose Try again makes it afresh.
+ */
+@SuppressLint("ViewConstructor") // Made in code alone.
+private class ShopPageHolder(context: Context, private val frame: ShopFrame, pages: ShopWebPages) : FrameLayout(context) {
+    private val page: ShopWebPage? = try {
+        pages.page(context, frame.profile, frame::keeps, frame)
+    } catch (_: RuntimeException) {
+        frame.failed()
+        null
+    }
+
+    init {
+        setBackgroundColor(android.graphics.Color.WHITE)
+        page?.let {
+            addView(it.view, LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            frame.page = it
+            it.load(frame.start)
+        }
+    }
+
+    fun release() {
+        val page = page ?: return
+        if (frame.page === page) frame.page = null
+        removeView(page.view)
+        page.tearDown()
+    }
+}
+
+/** A page fully loaded. */
+private const val FULL = 100
+
+/** The bar's height, as the design's Android frame. */
+private val BAR_HEIGHT = 60.dp
+
+internal const val SHOP_SIGN_IN = "shopSignIn"
+internal const val SHOP_SIGN_IN_CLOSE = "shopSignIn.close"
+internal const val SHOP_SIGN_IN_RELOAD = "shopSignIn.reload"
+internal const val SHOP_SIGN_IN_HOST = "shopSignIn.host"
+internal const val SHOP_SIGN_IN_LINE = "shopSignIn.line"
+internal const val SHOP_SIGN_IN_PAGE = "shopSignIn.page"
+internal const val SHOP_SIGN_IN_PROGRESS = "shopSignIn.progress"
+internal const val SHOP_SIGN_IN_FAILED = "shopSignIn.failed"
+internal const val SHOP_SIGN_IN_AGAIN = "shopSignIn.again"

@@ -742,6 +742,11 @@ Key server modules:
     page, and on a Track page the number, carrier, status code and dated updates. It reads
     nothing on a page with a password field. Its tests use pages written by hand with
     made-up orders (`shared/shop-import/fixtures/`).
+  - On Android each account's sign-in to a site lives in a WebView profile of its own, left
+    out of backups and device transfers. The sign-in page stays on the site's hosts (links
+    off them open in the browser), runs none of Peek's scripts, and the rules' orders page
+    reached means the reader is signed in, unless the shop answered it with an error (its
+    robot page) or it didn't load.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own

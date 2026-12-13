@@ -6,6 +6,7 @@
     ParcelNotes holds a guest's note photos and PDFs, up to 200 MB: past the cloud backup's 25 MB it would stop the whole
     backup, so it goes only from phone to phone.
     servers/ holds another server's caches, parcels and notes, which stay on the phone whole.
+    app_webview/ holds the WebView's data, the sign-ins to shops among it, which stay on the phone.
 -->
 <data-extraction-rules>
     <cloud-backup>
@@ -16,6 +17,7 @@
         <exclude domain="file" path="servers/" />
         <exclude domain="sharedpref" path="unifiedpush.xml" />
         <exclude domain="sharedpref" path="push-route.xml" />
+        <exclude domain="root" path="app_webview/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="Keychain/" />
@@ -24,5 +26,6 @@
         <exclude domain="file" path="servers/" />
         <exclude domain="sharedpref" path="unifiedpush.xml" />
         <exclude domain="sharedpref" path="push-route.xml" />
+        <exclude domain="root" path="app_webview/" />
     </device-transfer>
 </data-extraction-rules>

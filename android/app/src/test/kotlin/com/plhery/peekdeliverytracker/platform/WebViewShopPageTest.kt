@@ -1,0 +1,193 @@
+package com.plhery.peekdeliverytracker.platform
+
+import android.content.Context
+import android.net.Uri
+import android.webkit.CookieManager
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.widget.FrameLayout
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
+
+/**
+ * A shop's page as [shopPage] sets it up, on Robolectric's WebView and profiles a test stands in for: its profile set
+ * before anything else, a browser's defaults, the main frame kept on the shop's site (a link the reader followed off it
+ * opening in the browser), what the frame hears, and the teardown. On a made-up shop.
+ */
+@RunWith(AndroidJUnit4::class)
+class WebViewShopPageTest {
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val heard = mutableListOf<String>()
+    private val events = object : ShopWebEvents {
+        override fun at(url: String, error: Boolean) {
+            heard += if (error) "error at $url" else "at $url"
+        }
+
+        override fun progress(percent: Int) {
+            heard += "progress $percent"
+        }
+
+        override fun failed() {
+            heard += "failed"
+        }
+
+        override fun elsewhere(url: String) {
+            heard += "elsewhere $url"
+        }
+    }
+    private val keeps = { url: String -> url.startsWith("https://www.shop.example/") }
+    private val profiles = object : ShopProfiles {
+        val used = mutableListOf<String>()
+
+        override fun use(web: WebView, profile: String): CookieManager {
+            // Nothing has touched the WebView yet, as a profile must be set first.
+            assertNull(shadowOf(web).webViewClient)
+            used += profile
+            return CookieManager.getInstance()
+        }
+    }
+    private val web = WebView(context)
+
+    @Test
+    fun theWebViewIsInItsProfileWithABrowsersDefaultsAndLoadsOnlyWhenAsked() {
+        val page = shopPage(web, "shop-shop.example-synthetic", keeps, events, profiles)
+        assertEquals(listOf("shop-shop.example-synthetic"), profiles.used)
+        val settings = web.settings
+        assertTrue(settings.javaScriptEnabled)
+        assertTrue(settings.domStorageEnabled)
+        assertFalse(settings.allowFileAccess)
+        assertFalse(settings.allowContentAccess)
+        assertFalse(settings.javaScriptCanOpenWindowsAutomatically)
+        assertFalse(settings.supportMultipleWindows())
+        assertTrue(settings.supportZoom())
+        assertTrue(settings.builtInZoomControls)
+        assertFalse(settings.displayZoomControls)
+        assertTrue(CookieManager.getInstance().acceptCookie())
+        assertEquals(android.graphics.Color.WHITE, shadowOf(web).backgroundColor)
+        assertTrue(shadowOf(web).webViewClient is ShopClient)
+        assertNull(shadowOf(web).lastLoadedUrl)
+        page.load("https://www.shop.example/orders")
+        assertEquals("https://www.shop.example/orders", shadowOf(web).lastLoadedUrl)
+    }
+
+    @Test
+    fun theMainFrameStaysOnTheSiteAndALinkTheReaderFollowedOffItOpensInTheBrowser() {
+        val client = ShopClient(keeps, events)
+        assertFalse(client.shouldOverrideUrlLoading(web, link("https://www.shop.example/signin", mainFrame = true)))
+        // A frame of the page is the shop's business.
+        assertFalse(client.shouldOverrideUrlLoading(web, link("https://captcha.example/frame", mainFrame = false)))
+        assertTrue(heard.isEmpty())
+        // Off the site: the reader's link opens in the browser; a redirect, a script's navigation or another scheme goes nowhere.
+        assertTrue(client.shouldOverrideUrlLoading(web, link("https://help.example/", mainFrame = true, gesture = true)))
+        assertTrue(client.shouldOverrideUrlLoading(web, link("https://ads.example/", mainFrame = true, gesture = true, redirect = true)))
+        assertTrue(client.shouldOverrideUrlLoading(web, link("https://ads.example/", mainFrame = true)))
+        assertTrue(client.shouldOverrideUrlLoading(web, link("intent://scan#Intent;end", mainFrame = true, gesture = true)))
+        assertTrue(client.shouldOverrideUrlLoading(web, link("http://www.shop.example/signin", mainFrame = true, gesture = true)))
+        assertEquals(listOf("elsewhere https://help.example/", "elsewhere http://www.shop.example/signin"), heard)
+    }
+
+    @Test
+    fun aFormPostedOffTheSiteGetsAnEmptyAnswerThatKeepsThePage() {
+        val client = ShopClient(keeps, events)
+        val refused = client.shouldInterceptRequest(web, link("https://collect.example/form", mainFrame = true, method = "POST"))
+        assertEquals(204, refused?.statusCode)
+        assertEquals(-1, refused?.data?.read())
+        assertNull(client.shouldInterceptRequest(web, link("https://www.shop.example/signin", mainFrame = true, method = "POST")))
+        assertNull(client.shouldInterceptRequest(web, link("https://images.example/logo.png", mainFrame = false)))
+    }
+
+    @Test
+    fun theFrameHearsWhereTheMainFrameIsAndWhatFailsUntilThePageIsTornDown() {
+        val page = shopPage(web, "profile", keeps, events, profiles)
+        val client = shadowOf(web).webViewClient as ShopClient
+        client.onPageStarted(web, "https://www.shop.example/signin", null)
+        client.doUpdateVisitedHistory(web, "https://www.shop.example/orders?page=2", false)
+        client.onReceivedError(web, link("https://images.example/logo.png", mainFrame = false), null)
+        client.onReceivedError(web, link("https://www.shop.example/orders", mainFrame = true), null)
+        shadowOf(web).webChromeClient.onProgressChanged(web, 40)
+        assertEquals(
+            listOf("at https://www.shop.example/signin", "at https://www.shop.example/orders?page=2", "failed", "progress 40"),
+            heard,
+        )
+        val holder = FrameLayout(context).apply { addView(web) }
+        page.tearDown()
+        assertEquals(0, holder.childCount)
+        assertTrue(shadowOf(web).wasDestroyCalled())
+        heard.clear()
+        client.onPageStarted(web, "https://www.shop.example/orders", null)
+        client.onReceivedError(web, link("https://www.shop.example/orders", mainFrame = true), null)
+        assertTrue(heard.isEmpty())
+    }
+
+    @Test
+    fun aPageTheShopAnsweredWithAnErrorOrThatDidntLoadIsAnErrorsUntilAnotherStarts() {
+        val client = ShopClient(keeps, events)
+        val orders = "https://www.shop.example/orders"
+        // The shop's robot page, an HTTP error with content: it commits at the address asked, as does a script's change.
+        client.onReceivedHttpError(web, link("https://images.example/logo.png", mainFrame = false), null)
+        client.onReceivedHttpError(web, link(orders, mainFrame = true), null)
+        client.onPageStarted(web, orders, null)
+        client.doUpdateVisitedHistory(web, orders, false)
+        client.doUpdateVisitedHistory(web, "$orders?page=2", false)
+        // Asked again, it loads.
+        client.onPageStarted(web, orders, null)
+        // A failed load's own page commits with no page started.
+        client.onReceivedError(web, link(orders, mainFrame = true), null)
+        client.doUpdateVisitedHistory(web, orders, false)
+        // An HTTP error on the way to a page that started elsewhere (a redirect after it) leaves that page alone.
+        client.onReceivedHttpError(web, link(orders, mainFrame = true), null)
+        client.onPageStarted(web, "https://www.shop.example/signin", null)
+        client.doUpdateVisitedHistory(web, "https://www.shop.example/signin", false)
+        assertEquals(
+            listOf(
+                "error at $orders", "error at $orders", "error at $orders?page=2",
+                "at $orders",
+                "failed", "error at $orders",
+                "at https://www.shop.example/signin", "at https://www.shop.example/signin",
+            ),
+            heard,
+        )
+    }
+
+    @Test
+    fun aRendererGoneTakesThePageOutAndFails() {
+        val page = shopPage(web, "profile", keeps, events, profiles)
+        val holder = FrameLayout(context).apply { addView(web) }
+        val client = shadowOf(web).webViewClient as ShopClient
+        assertTrue(client.onRenderProcessGone(web, null))
+        assertEquals(0, holder.childCount)
+        assertEquals(listOf("failed"), heard)
+        assertFalse(page.canGoBack())
+        page.tearDown()
+        assertTrue(shadowOf(web).wasDestroyCalled())
+    }
+
+    /** A request as the WebView hands its client one. */
+    private fun link(
+        url: String,
+        mainFrame: Boolean,
+        gesture: Boolean = false,
+        redirect: Boolean = false,
+        method: String = "GET",
+    ): WebResourceRequest = object : WebResourceRequest {
+        override fun getUrl(): Uri = Uri.parse(url)
+
+        override fun isForMainFrame(): Boolean = mainFrame
+
+        override fun isRedirect(): Boolean = redirect
+
+        override fun hasGesture(): Boolean = gesture
+
+        override fun getMethod(): String = method
+
+        override fun getRequestHeaders(): Map<String, String> = emptyMap()
+    }
+}

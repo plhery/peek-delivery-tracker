@@ -14,6 +14,7 @@ import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.ParcelCheck
+import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.TurnstilePresenter
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -72,6 +73,7 @@ import com.plhery.peekdeliverytracker.ui.friends.FakeFriendsClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeAddByEmailClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeAssistantsClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeShopImportClient
+import com.plhery.peekdeliverytracker.ui.settings.FakeShopWebPages
 import java.io.File
 import java.time.Instant
 import java.time.ZoneOffset
@@ -800,6 +802,10 @@ class FakeDeliveries(
     val shopImportClient = FakeShopImportClient()
     override val shopImport by lazy { ShopImportStore(shopImportClient) }
     override val shopImportWishes by lazy { ShopImportWishes(shopImportDefaults) }
+
+    /** The sign-in frame's pages, which load nothing: a test drives them. */
+    override val shopPages = FakeShopWebPages()
+    override val shopConnections by lazy { ShopConnections(shopImportDefaults) }
 
     /** The shop waits, which an account has none of until a test sets [FakeShopWaitsClient.waits]; the demo's wait shows only when a test sets [demoShopWait]. */
     val shopWaitsClient = FakeShopWaitsClient()

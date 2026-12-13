@@ -17,8 +17,11 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ShopConnection
+import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.UserDefaults
+import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
@@ -37,6 +40,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -101,6 +105,12 @@ class ShopImportSettingsTest {
 
     private fun tap(tag: String) {
         node(tag).performScrollTo().performClick()
+        settle()
+    }
+
+    /** A tap on the sign-in frame's bar, which doesn't scroll. */
+    private fun press(tag: String) {
+        node(tag).performClick()
         settle()
     }
 
@@ -256,5 +266,119 @@ class ShopImportSettingsTest {
         show { shopImportClient.offer = offer(amazon(enabled = false)) }
         tap(SETTINGS_SHOP_IMPORT)
         assertTrue(words(shopImportShopTag("amazon")).orEmpty().contains(text("shopImport.paused")))
+    }
+
+    /** Continue to Amazon with the background reading ticked, and the frame that opens. */
+    private fun signIn(defaults: UserDefaults = MemoryDefaults()): FakeShopWebPage {
+        show(defaults = defaults) { shopImportClient.offer = offer() }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        tap(SHOP_IMPORT_BACKGROUND)
+        tap(SHOP_IMPORT_CONTINUE)
+        return source.shopPages.made.last()
+    }
+
+    private fun FakeShopWebPage.at(url: String, error: Boolean = false) {
+        compose.runOnUiThread { events.at(url, error) }
+        settle()
+    }
+
+    @Test
+    fun continueOpensTheSiteInAProfileOfItsOwnAtItsOrders() {
+        val page = signIn()
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-sign-in"))
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertEquals(1, source.shopPages.made.size)
+        assertEquals(shopProfile(UUID(0, 7), "amazon.fr"), page.profile)
+        assertEquals(listOf("https://www.amazon.fr/your-orders/orders"), page.loads)
+        assertEquals(text("shopImport.frameLine"), words(SHOP_SIGN_IN_LINE))
+        assertEquals("www.amazon.fr", words(SHOP_SIGN_IN_HOST))
+        // The main frame stays on the site, over https.
+        assertTrue(page.keeps("https://www.amazon.fr/ap/signin?openid.mode=checkid_setup"))
+        assertFalse(page.keeps("http://www.amazon.fr/ap/signin"))
+        assertFalse(page.keeps("https://www.amazon.de/ap/signin"))
+        assertFalse(page.keeps("https://example.com/"))
+    }
+
+    /**
+     * A check counts once; the orders reached connect the site on this device, once, and the frame closes. Orders the
+     * shop answered with an error (its robot page) connect nothing.
+     */
+    @Test
+    fun theOrdersReachedConnectTheSite() {
+        val defaults = MemoryDefaults()
+        val page = signIn(defaults)
+        page.at("https://www.amazon.fr/ap/signin?openid.mode=checkid_setup")
+        assertTrue(exists(SHOP_SIGN_IN))
+        page.at("https://www.amazon.fr/ap/cvf/request?arb=synthetic")
+        page.at("https://www.amazon.fr/ap/mfa?arb=synthetic")
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-check-shown"))
+        assertTrue(counted("shop-import-connected").isEmpty())
+        page.at("https://www.amazon.fr/your-orders/orders?ref_=synthetic", error = true)
+        assertTrue(counted("shop-import-connected").isEmpty())
+        assertTrue(exists(SHOP_SIGN_IN))
+
+        page.at("https://www.amazon.fr/your-orders/orders?ref_=synthetic")
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+        val connection = ShopConnections(defaults).connections(UUID(0, 7)).single()
+        assertEquals("amazon" to "amazon.fr", connection.shop to connection.site)
+        assertEquals(ShopConnection.State.Connected, connection.state)
+        assertTrue(connection.background)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertEquals(1, page.torn)
+        // Back on the shops page, Amazon connected.
+        assertEquals("Amazon, ${text("shopImport.connected")}", words(shopImportShopTag("amazon")))
+        assertFalse(shows(text("shopImport.amazon.title")))
+    }
+
+    /** The back goes back in the page while it has a page to go back to, then closes the frame, which connects nothing. */
+    @Test
+    fun backGoesBackInThePageThenCloses() {
+        val page = signIn()
+        page.history = true
+        page.at("https://www.amazon.fr/ap/signin")
+        back()
+        assertEquals(1, page.backs)
+        assertTrue(exists(SHOP_SIGN_IN))
+        page.history = false
+        page.at("https://www.amazon.fr/ap/signin")
+        back()
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertEquals(1, page.torn)
+        assertTrue(counted("shop-import-connected").isEmpty())
+        // Still on Amazon's page; ✕ closes the frame opened again.
+        assertTrue(shows(text("shopImport.amazon.title")))
+        tap(SHOP_IMPORT_CONTINUE)
+        assertEquals(2, source.shopPages.made.size)
+        press(SHOP_SIGN_IN_CLOSE)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertEquals(1, source.shopPages.made.last().torn)
+        assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), counted("shop-import-sign-in"))
+    }
+
+    /** Reload reloads the page; a page that didn't load says so, and Try again makes it afresh at the orders. */
+    @Test
+    fun aPageThatDidntLoadIsMadeAfresh() {
+        val page = signIn()
+        press(SHOP_SIGN_IN_RELOAD)
+        assertEquals(1, page.reloads)
+        compose.runOnUiThread { page.events.failed() }
+        settle()
+        assertTrue(shows(text("shopImport.loadFailed")))
+        press(SHOP_SIGN_IN_AGAIN)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+        assertEquals(2, source.shopPages.made.size)
+        assertEquals(1, page.torn)
+        assertEquals(listOf("https://www.amazon.fr/your-orders/orders"), source.shopPages.made.last().loads)
+    }
+
+    /** A link off the site that the reader followed opens in their browser, and the frame stays. */
+    @Test
+    fun aLinkOffTheSiteOpensInTheBrowser() {
+        val page = signIn()
+        compose.runOnUiThread { page.events.elsewhere("https://example.com/help") }
+        settle()
+        assertEquals("https://example.com/help", shadowOf(compose.activity.application).nextStartedActivity?.dataString)
+        assertTrue(exists(SHOP_SIGN_IN))
     }
 }

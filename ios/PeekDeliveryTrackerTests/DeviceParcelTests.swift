@@ -4407,6 +4407,84 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [kept])
     }
 
+    /// A guest's order keeps what a shop's import knows of it, as an account's does: its shop by the name the service
+    /// would store, its day, and its stage dated as it was kept. Its number gives the guest's parcel that shop, kept on
+    /// this iPhone with the parcel's name, and its card says "From Amazon" as an account's parcel's does.
+    func testAGuestsOrderKeepsItsShopDayAndStageAndItsNumberGivesTheParcelItsShop() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let calls = Calls()
+        let parcelID = UUID()
+        let storage = Memory()
+        let device = DeviceParcels(client: client(calls, lookup: PublicLookupResponse(link: link("22222222222A"), key: key, package: package(parcelID))),
+                                   storage: storage)
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        let lamp = try await store.keepOrder(label: "Desk lamp", details: ShopOrderDetails(shop: "amazon.fr", orderedOn: "2026-12-08", stage: .preparing))
+        XCTAssertEqual(lamp.fromShop, FromShop(id: .amazon, name: "Amazon"), "Named as the service stores it")
+        XCTAssertEqual(lamp.orderedOn, "2026-12-08")
+        XCTAssertEqual(lamp.stage, .preparing)
+        XCTAssertEqual(lamp.stageAt, lamp.createdAt)
+        let rug = try await store.keepOrder(label: "Rug", details: ShopOrderDetails(shop: "  Nordic   Rugs ", orderedOn: nil, stage: .ordered))
+        XCTAssertEqual(rug.fromShop, FromShop(id: nil, name: "Nordic Rugs"))
+        XCTAssertNil(rug.orderedOn)
+        try await store.keepOrder(label: "Tent")
+        XCTAssertEqual(store.orders.map(\.fromShop?.name), ["Amazon", "Nordic Rugs", nil])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), store.orders, "Kept on this iPhone with all they hold")
+
+        // Renamed, it keeps its shop, day and stage.
+        try await store.changeOrder(lamp.id, label: "Desk lamp, green", note: "Spare bulb")
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load().first?.fromShop?.name, "Amazon")
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load().first?.stage, .preparing)
+
+        // Its number: the parcel takes the order's shop with its name and note.
+        let parcel = try await store.add(trackingNumber: "TESTPARCEL123789", label: "Desk lamp, green", carrier: .dhl, trackingURL: nil,
+                                         dpdPostcode: nil, orderID: lamp.id)
+        XCTAssertEqual(parcel.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(store.parcels.first?.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(parcel.shownShop(name: parcel.label), FromShop(id: .amazon, name: "Amazon"), "Its card says From Amazon")
+        XCTAssertEqual(storage.parcels.first?.shop, "Amazon", "Kept on this iPhone with the parcel's name")
+        XCTAssertEqual(DeviceParcels(client: client(calls), storage: storage).list().first?.fromShop?.name, "Amazon", "And read again")
+        XCTAssertEqual(store.orders.map(\.label), ["Rug", "Tent"])
+
+        // An order without a shop names none.
+        _ = try device.setShop(id: parcelID, shop: nil)
+        XCTAssertNil(device.list().first?.fromShop)
+    }
+
+    /// Orders stored before they had a shop, day or stage still read, and a stage this version doesn't know is left out
+    /// with its date; the rest of the order stays.
+    func testOrdersStoredWithoutAShopOrWithAnUnknownStageStillRead() throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let first = UUID(), second = UUID(), third = UUID()
+        let stored = """
+        [{"id":"\(first.uuidString)","name":"Rain jacket","note":"Size M","createdAt":"2026-12-10T09:00:00Z"},
+         {"id":"\(second.uuidString)","name":"Desk lamp","note":null,"createdAt":"2026-12-10T10:00:00Z","shop":"Temu",
+          "orderedOn":"2026-12-08","stage":"lost_at_sea","stageAt":"2026-12-10T10:00:00Z"},
+         {"id":"\(third.uuidString)","name":"Tent","createdAt":"2026-12-10T11:00:00Z","shop":"Nordic Tents","stage":"shipped",
+          "stageAt":"2026-12-11T08:00:00Z"},
+         {"name":"No id"}]
+        """
+        defaults.set(Data(stored.utf8), forKey: "sdt.deviceOrders.v1")
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [
+            ParcelOrder(id: first, label: "Rain jacket", note: "Size M", createdAt: "2026-12-10T09:00:00Z"),
+            ParcelOrder(id: second, label: "Desk lamp", createdAt: "2026-12-10T10:00:00Z", fromShop: FromShop(id: .temu, name: "Temu"),
+                        orderedOn: "2026-12-08"),
+            ParcelOrder(id: third, label: "Tent", createdAt: "2026-12-10T11:00:00Z", fromShop: FromShop(id: nil, name: "Nordic Tents"),
+                        stage: .shipped, stageAt: "2026-12-11T08:00:00Z"),
+        ])
+    }
+
     /// Each start of an account brings the orders a guest kept on this iPhone into it, oldest first and as moved: one kept
     /// leaves the device, one the account has no room for stays for a later start, and any other failure stops until
     /// then. Moved, they are no new orders for the counts. Signing out leaves the account's on the service.
@@ -4426,7 +4504,9 @@ final class DeviceParcelTests: XCTestCase {
             case ("POST", "/api/orders"):
                 let body = (try? JSONSerialization.jsonObject(with: PostcodeTestURLProtocol.body(of: request))) as? [String: Any] ?? [:]
                 let label = body["label"] as? String ?? "-"
-                moved.append("\(label) \(body["note"] as? String ?? "-") \(body["from_device"] as? Bool == true ? "from device" : "kept")")
+                let shop = [body["shop"], body["ordered_on"], body["stage"]].compactMap { $0 as? String }.joined(separator: " ")
+                moved.append("\(label) \(body["note"] as? String ?? "-") \(body["from_device"] as? Bool == true ? "from device" : "kept")"
+                             + (shop.isEmpty ? "" : " \(shop)") + (body["stage_at"] == nil ? "" : " stage_at"))
                 let status = answers[label] ?? 500
                 let json = #"{"id":"\#(UUID().uuidString.lowercased())","label":"\#(label)","note":null,"created_at":"2026-12-11T09:00:00.000Z"}"#
                 return (status, Data(status == 201 ? json.utf8 : #"{"error":"No room"}"#.utf8))
@@ -4438,7 +4518,8 @@ final class DeviceParcelTests: XCTestCase {
         let orders = DeviceOrders(defaults: defaults)
         let kept = [ParcelOrder(id: UUID(), label: "Rain jacket", note: "Size M", createdAt: "2026-12-10T09:00:00Z"),
                     ParcelOrder(id: UUID(), label: "Desk lamp", createdAt: "2026-12-10T10:00:00Z"),
-                    ParcelOrder(id: UUID(), label: "Tent", createdAt: "2026-12-10T11:00:00Z")]
+                    ParcelOrder(id: UUID(), label: "Tent", createdAt: "2026-12-10T11:00:00Z", fromShop: FromShop(id: .temu, name: "Temu"),
+                                orderedOn: "2026-12-08", stage: .shipped, stageAt: "2026-12-10T11:00:00Z")]
         orders.save(kept)
         let configuration = PostcodeTestURLProtocol.configuration
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
@@ -4454,7 +4535,8 @@ final class DeviceParcelTests: XCTestCase {
         try await session.verifyCode(email: "test@example.com", code: "123456")
         XCTAssertEqual(store.orders, [], "An account's orders are its own, read from the service")
         await store.bringDeviceOrdersAlong()
-        XCTAssertEqual(moved, ["Rain jacket Size M from device", "Desk lamp - from device", "Tent - from device"])
+        // Each with its shop, day and stage, as an account keeps them; the service dates the stage.
+        XCTAssertEqual(moved, ["Rain jacket Size M from device", "Desk lamp - from device", "Tent - from device Temu 2026-12-08 shipped"])
         XCTAssertEqual(orders.load(), [kept[1]], "The one the account had no room for stays")
 
         // Any other failure stops until the next start.
@@ -4468,7 +4550,7 @@ final class DeviceParcelTests: XCTestCase {
         // Moved, they are no new orders for the counts.
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
         XCTAssertNil(catalog.event(path: "/api/orders", method: "POST",
-                                   body: try JSONEncoder.deliveryTracker.encode(ParcelOrderMove(label: "Tent", note: nil))))
+                                   body: try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: kept[2]))))
         XCTAssertEqual(catalog.event(path: "/api/orders", method: "POST", body: Data(#"{"label":"Tent"}"#.utf8)), "order-add")
         XCTAssertEqual(catalog.event(path: "/api/orders", method: "POST", body: Data(#"{"label":"Tent","from_device":false}"#.utf8)), "order-add")
 

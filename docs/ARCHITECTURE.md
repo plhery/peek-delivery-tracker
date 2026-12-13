@@ -300,7 +300,9 @@ Key server modules:
     `POST /api/orders` and `from_device`, counted as moved rather than kept, then drops the device's copy; one the account has no room for stays, to
     be offered again. The demo keeps none. The iPhone, iPad, Mac and Android apps keep a guest's orders the same way, in
     the app's settings for its server (`DeviceOrders` in each app's `ParcelOrders`): Add keeps one by its name when no
-    number is typed, and each start of an account brings them in as it brings the device's parcels.
+    number is typed, and each start of an account brings them in as it brings the device's parcels. On the iPhone, iPad
+    and Mac a guest's order keeps its shop, day and stage as an account's does, and goes into the account with them; its
+    number gives the parcel its shop.
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
     app, looked up at most 10 minutes earlier replaces that one when it has no scan yet and
     no name or archive date from the device: it was the number half typed, and its link is

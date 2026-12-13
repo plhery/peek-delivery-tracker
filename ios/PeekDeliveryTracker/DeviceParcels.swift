@@ -46,6 +46,9 @@ struct DeviceParcel: Codable, Equatable, Sendable {
     /// The private note this iPhone keeps about its own lookup, which goes into an account with it. Its photos and PDFs
     /// are kept apart, by link (`LocalNoteFiles`).
     var note: String? = nil
+    /// The shop it was bought from, as its order named it when its number was added here, stored as the service stores
+    /// an account's (`FromShop.storedName`); it goes into an account with it. Nil where none was named.
+    var shop: String? = nil
 
     var isViewer: Bool { viewer == true }
     var isMuted: Bool { muted == true }
@@ -789,6 +792,11 @@ final class DeviceParcels {
         try update(id) { $0.label = label }
     }
 
+    /// The shop it was bought from, by its name; nil forgets it.
+    func setShop(id: UUID, shop: String?) throws -> Parcel {
+        try update(id) { $0.shop = shop.flatMap(FromShop.storedName) }
+    }
+
     // MARK: - Notes
 
     /// Whether the parcel can have a note here: a lookup of this iPhone's own, or its copy no longer updated. Someone
@@ -826,6 +834,7 @@ final class DeviceParcels {
     private func inherit(_ old: DeviceParcel, into entry: inout DeviceParcel) {
         guard old.linkID != entry.linkID else { return }
         if entry.note == nil, let note = old.note { entry.note = note }
+        if entry.shop == nil, let shop = old.shop { entry.shop = shop }
         noteFiles.move(from: old.linkID, to: entry.linkID)
     }
 
@@ -1447,6 +1456,8 @@ final class DeviceParcels {
         parcel.label = entry.label
         // The note this iPhone keeps, and its files, stay on the device: no link's answer carries one.
         parcel.note = entry.note
+        // As is the shop its order named, which an account's parcel has from the service.
+        if let shop = FromShop(stored: entry.shop) { parcel.fromShop = shop }
         parcel.files = noteFiles.packageFiles(of: entry.linkID)
         parcel.archivedAt = entry.archivedAt
         // Without an account, the device keeps what was seen: the news it had when the parcel was last opened here.

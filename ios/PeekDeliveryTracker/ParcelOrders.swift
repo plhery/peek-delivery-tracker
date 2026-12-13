@@ -78,6 +78,56 @@ extension ParcelOrder {
     }
 }
 
+extension ParcelOrder {
+    /// An order as it is kept, named `label`, with what a shop's import knows of it, as the service keeps one: its shop by
+    /// the name stored (`FromShop.named`), its day, and its stage dated `createdAt`.
+    init(id: UUID, label: String, note: String? = nil, createdAt: String, details: ShopOrderDetails?) {
+        self.init(id: id, label: label, note: note, createdAt: createdAt)
+        guard let details else { return }
+        fromShop = FromShop.named(details.shop)
+        orderedOn = details.orderedOn
+        stage = details.stage
+        stageAt = createdAt
+    }
+}
+
+extension FromShop {
+    /// The shops Peek knows, in their own spelling, as `src/lib/shops.ts` lists them.
+    static let known: [ShopId: String] = [
+        .amazon: "Amazon", .temu: "Temu", .aliexpress: "AliExpress", .shein: "Shein", .ebay: "eBay", .vinted: "Vinted",
+    ]
+
+    /// How long a shop's name may be.
+    static let nameLimit = 40
+
+    /// The known shop a value names: its id, its name in any case, or its site or store ("amazon.fr", "Amazon.co.uk",
+    /// "www.temu.com"); nil for any other.
+    static func id(_ value: String) -> ShopId? {
+        var folded = value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if folded.hasPrefix("www.") { folded.removeFirst(4) }
+        guard !folded.isEmpty, folded.count <= 60 else { return nil }
+        let head = folded.split(separator: ".", omittingEmptySubsequences: false).first.map(String.init) ?? folded
+        return ShopId.allCases.first { $0.rawValue == folded || (head == $0.rawValue && folded.contains(".")) }
+    }
+
+    /// A shop's name as it is stored: a known shop's own spelling, else the name on one line, at most `nameLimit`
+    /// characters; nil for none.
+    static func storedName(_ value: String) -> String? {
+        if let id = id(value) { return known[id] }
+        let name = value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return name.isEmpty ? nil : String(name.prefix(nameLimit)).trimmingCharacters(in: .whitespaces).nonEmpty
+    }
+
+    /// The shop as parcels and orders serve a stored name; nil for none.
+    init?(stored: String?) {
+        guard let stored, !stored.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        self.init(id: Self.id(stored), name: stored)
+    }
+
+    /// The shop a name given for it names, as the service keeps and serves it; nil for none.
+    static func named(_ value: String) -> FromShop? { FromShop(stored: storedName(value)) }
+}
+
 extension Parcel {
     /// The shop it was bought from, said under its name ("From Amazon"), unless the name says it already
     /// ("Amazon order"), as the web's `ParcelCard` has it.
@@ -125,31 +175,57 @@ struct ShopOrderDetails: Equatable, Sendable {
     var stage: OrderStage
 }
 
-/// The body of `POST /api/orders` that keeps an order: its name, and what a shop's import knows of it. The generated
-/// request would send `ordered_on` as `orderedOn`.
+/// The body of `POST /api/orders`: the order's name, its note, and its shop, day and stage where it has them. One a guest
+/// kept on this iPhone goes with `from_device` as signing in brings it along, moved rather than kept, for the server's
+/// count and the analytics. The generated request would send `ordered_on` and `from_device` as `orderedOn` and
+/// `fromDevice`.
 struct ParcelOrderKeep: Encodable {
     let label: String
-    var details: ShopOrderDetails?
+    var note: String? = nil
+    var shop: String? = nil
+    var orderedOn: String? = nil
+    var stage: OrderStage? = nil
+    var fromDevice = false
+
+    /// An order Add or a shop's import keeps, with what the import knows of it.
+    init(label: String, details: ShopOrderDetails? = nil) {
+        self.label = label
+        shop = details?.shop
+        orderedOn = details?.orderedOn
+        stage = details?.stage
+    }
+
+    /// An order a guest kept on this iPhone, brought into the account with all it holds; the service dates its stage.
+    init(moving order: ParcelOrder) {
+        label = order.label
+        note = order.note
+        shop = order.fromShop?.name
+        orderedOn = order.orderedOn
+        stage = order.stage
+        fromDevice = true
+    }
 
     private enum CodingKeys: String, CodingKey {
-        case label, shop, stage
+        case label, note, shop, stage
         case orderedOn = "ordered_on"
+        case fromDevice = "from_device"
     }
 
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(label, forKey: .label)
-        guard let details else { return }
-        try container.encode(details.shop, forKey: .shop)
-        try container.encodeIfPresent(details.orderedOn, forKey: .orderedOn)
-        try container.encode(details.stage, forKey: .stage)
+        try container.encodeIfPresent(note, forKey: .note)
+        try container.encodeIfPresent(shop, forKey: .shop)
+        try container.encodeIfPresent(orderedOn, forKey: .orderedOn)
+        try container.encodeIfPresent(stage, forKey: .stage)
+        if fromDevice { try container.encode(true, forKey: .fromDevice) }
     }
 }
 
-/// The orders a guest keeps on this iPhone, oldest first, beside the parcels it follows without an account: a name and
-/// a note each, in the app's settings for this server and nowhere else, never sent to the public routes. They take the
+/// The orders a guest keeps on this iPhone, oldest first, beside the parcels it follows without an account: each as an
+/// account's order is kept, a name, a note, and its shop, day and stage where a shop's import gave them, in the app's settings for this server and nowhere else, never sent to the public routes. They take the
 /// device's room with its parcels, a hundred in all, as on the web (`MAX_RECENTS`). Adding the number is the guest's
-/// lookup like any other, whose parcel takes the order's name and note; each start of an account brings them into it
+/// lookup like any other, whose parcel takes the order's name, note and shop; each start of an account brings them into it
 /// (`POST /api/orders` with `from_device`), and keeps here the ones it has no room for.
 struct DeviceOrders {
     /// The parcels and orders a device keeps in all.
@@ -164,11 +240,17 @@ struct DeviceOrders {
         self.defaults = defaults
     }
 
+    /// An order as it is stored. Rows stored before an order had a shop, day or stage still read; a stage this version
+    /// doesn't know is left out, with its date.
     private struct Row: Codable {
         let id: UUID
         let name: String
         let note: String?
         let createdAt: String
+        var shop: String? = nil
+        var orderedOn: String? = nil
+        var stage: String? = nil
+        var stageAt: String? = nil
     }
 
     private struct Readable: Decodable {
@@ -182,14 +264,20 @@ struct DeviceOrders {
               let rows = try? JSONDecoder().decode([Readable].self, from: data) else { return [] }
         return rows.compactMap(\.row).compactMap { row in
             ParcelLinkWords.cleanName(row.name).map {
-                ParcelOrder(id: row.id, label: $0, note: Self.note(row.note), createdAt: row.createdAt)
+                let stage = row.stage.flatMap(OrderStage.init(rawValue:))
+                return ParcelOrder(id: row.id, label: $0, note: Self.note(row.note), createdAt: row.createdAt,
+                                   fromShop: FromShop(stored: row.shop), orderedOn: row.orderedOn, stage: stage,
+                                   stageAt: stage == nil ? nil : row.stageAt)
             }
         }
     }
 
     func save(_ orders: [ParcelOrder]) {
         guard !orders.isEmpty else { defaults.removeObject(forKey: key); return }
-        let rows = orders.map { Row(id: $0.id, name: $0.label, note: $0.note, createdAt: $0.createdAt) }
+        let rows = orders.map {
+            Row(id: $0.id, name: $0.label, note: $0.note, createdAt: $0.createdAt, shop: $0.fromShop?.name,
+                orderedOn: $0.orderedOn, stage: $0.stage?.rawValue, stageAt: $0.stageAt)
+        }
         if let data = try? JSONEncoder().encode(rows) { defaults.set(data, forKey: key) }
     }
 
@@ -205,25 +293,6 @@ struct DeviceOrders {
     /// A note as an order keeps it: trimmed and at most 1000 characters; a blank one is none.
     static func note(_ text: String?) -> String? {
         text?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty.map { String($0.prefix(ParcelOrders.noteLimit)) }
-    }
-}
-
-/// The body of `POST /api/orders` that brings a guest's order into the account: `from_device` makes it moved rather
-/// than kept, for the server's count and the analytics, which the generated request would send as `fromDevice`.
-struct ParcelOrderMove: Encodable {
-    let label: String
-    let note: String?
-
-    private enum CodingKeys: String, CodingKey {
-        case label, note
-        case fromDevice = "from_device"
-    }
-
-    func encode(to encoder: any Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(label, forKey: .label)
-        try container.encodeIfPresent(note, forKey: .note)
-        try container.encode(true, forKey: .fromDevice)
     }
 }
 

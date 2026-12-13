@@ -829,10 +829,10 @@ final class DeliveryAPIClient {
         try await request("/api/orders", method: "POST", body: ParcelOrderKeep(label: label, details: details))
     }
 
-    /// Brings an order a guest kept on this iPhone into the account (`from_device`): true once kept, false when the
-    /// account has no room for it (409).
-    func moveOrder(label: String, note: String?) async throws -> Bool {
-        let body = try JSONEncoder.deliveryTracker.encode(ParcelOrderMove(label: label, note: note))
+    /// Brings an order a guest kept on this iPhone into the account (`from_device`), with its note, shop, day and stage:
+    /// true once kept, false when the account has no room for it (409).
+    func moveOrder(_ order: ParcelOrder) async throws -> Bool {
+        let body = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: order))
         let (_, response) = try await rawRequest("/api/orders", method: "POST", body: body, accepting: 409)
         return response.statusCode != 409
     }

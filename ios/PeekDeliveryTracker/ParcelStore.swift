@@ -792,7 +792,8 @@ final class ParcelStore: ObservableObject {
     /// Keeps an order named as Add's name field holds it, and answers it: it shows on the list at once, after the
     /// others. A guest's stays on this iPhone, named as the web's front door names one; a name that is a link, or no room
     /// left, keeps nothing.
-    /// `details`: what a shop's import knows of it (its shop, day and stage), which an account's order keeps.
+    /// `details`: what a shop's import knows of it (its shop, day and stage), which an order keeps, a guest's as an
+    /// account's.
     @discardableResult
     func keepOrder(label: String, details: ShopOrderDetails? = nil) async throws -> ParcelOrder {
         if ordersOnDevice {
@@ -800,7 +801,7 @@ final class ParcelStore: ObservableObject {
                 DeliveryAnalytics.shared.action("order-add", .error)
                 throw DeliveryAPIError.invalidResponse
             }
-            let order = ParcelOrder(id: UUID(), label: name, createdAt: Date().ISO8601Format())
+            let order = ParcelOrder(id: UUID(), label: name, createdAt: Date().ISO8601Format(), details: details)
             orders.append(order)
             deviceOrders.save(orders)
             DeliveryAnalytics.shared.action("order-add", .success)
@@ -1047,9 +1048,11 @@ final class ParcelStore: ObservableObject {
         return parcel
     }
 
-    /// The parcel a guest's order's number led to takes the order's name, and its note when it has none; the order goes.
+    /// The parcel a guest's order's number led to takes the order's name, its shop, and its note when it has none, as an
+    /// account's does on the service; the order goes.
     private func numbered(_ parcel: Parcel, from order: ParcelOrder) -> Parcel {
         var taken = (try? device.rename(id: parcel.id, label: order.label)) ?? parcel
+        if let shop = order.fromShop { taken = (try? device.setShop(id: parcel.id, shop: shop.name)) ?? taken }
         if let note = order.note, taken.note?.nonEmpty == nil, device.takesNote(id: parcel.id) {
             taken = (try? device.setNote(id: parcel.id, note: note)) ?? taken
         }
@@ -3068,14 +3071,14 @@ final class ParcelStore: ObservableObject {
         if await sendKeptNoteFiles() > 0, generation == session.generation { await load() }
     }
 
-    /// The orders a guest kept on this iPhone join the account, oldest first, each time its list starts, as the parcels
-    /// do (`claimDeviceParcels`). Each one kept leaves the device; one the account has no room for (409) stays here, for a
+    /// The orders a guest kept on this iPhone join the account, oldest first, with their notes, shops, days and stages,
+    /// each time its list starts, as the parcels do (`claimDeviceParcels`). Each one kept leaves the device; one the account has no room for (409) stays here, for a
     /// later start to bring; any other failure stops until then. They count as moved, never as orders kept.
     func bringDeviceOrdersAlong() async {
         guard session.user != nil, !isDemo else { return }
         let generation = session.generation
         for order in deviceOrders.load() {
-            guard let kept = try? await api.moveOrder(label: order.label, note: order.note) else { return }
+            guard let kept = try? await api.moveOrder(order) else { return }
             // Kept, it leaves the device even if the account changed meanwhile: it is in the account it went to.
             if kept { deviceOrders.save(deviceOrders.load().filter { $0.id != order.id }) }
             guard generation == session.generation else { return }

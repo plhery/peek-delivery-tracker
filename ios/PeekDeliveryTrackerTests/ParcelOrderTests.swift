@@ -263,6 +263,33 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertEqual(String(decoding: undated, as: UTF8.self), #"{"label":"Desk lamp","shop":"Amazon","stage":"ordered"}"#)
         let plain = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(label: "Desk lamp"))
         XCTAssertEqual(String(decoding: plain, as: UTF8.self), #"{"label":"Desk lamp"}"#)
+
+        // A guest's order brought into the account: the same body, with all it holds and `from_device`; the service
+        // dates its stage.
+        let guests = ParcelOrder(id: Self.first, label: "Desk lamp", note: "Blue", createdAt: "2026-12-01T09:00:00.000Z",
+                                 fromShop: FromShop(id: nil, name: "Nordic Lamps"), orderedOn: "2026-12-08", stage: .shipped,
+                                 stageAt: "2026-12-02T09:00:00.000Z")
+        let moved = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: guests))
+        XCTAssertEqual(String(decoding: moved, as: UTF8.self),
+                       #"{"from_device":true,"label":"Desk lamp","note":"Blue","ordered_on":"2026-12-08","shop":"Nordic Lamps","stage":"shipped"}"#)
+        let bare = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: ParcelOrder(id: Self.first, label: "Tent", createdAt: "x")))
+        XCTAssertEqual(String(decoding: bare, as: UTF8.self), #"{"from_device":true,"label":"Tent"}"#)
+    }
+
+    /// A shop's name as the service keeps it (`src/lib/shops.ts`): a known shop's own spelling from its name, id, site or
+    /// store, any other on one line and at most 40 characters, nothing for a blank one.
+    func testAShopIsNamedAsTheServiceKeepsIt() {
+        XCTAssertEqual(FromShop.named("amazon.fr"), FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(FromShop.named("Amazon.co.uk"), FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(FromShop.named(" www.TEMU.com "), FromShop(id: .temu, name: "Temu"))
+        XCTAssertEqual(FromShop.named("EBAY"), FromShop(id: .ebay, name: "eBay"))
+        XCTAssertEqual(FromShop.named("aliexpress"), FromShop(id: .aliexpress, name: "AliExpress"))
+        XCTAssertEqual(FromShop.named("Amazonia Plants"), FromShop(id: nil, name: "Amazonia Plants"))
+        XCTAssertEqual(FromShop.named(" Nordic \n  Lamps "), FromShop(id: nil, name: "Nordic Lamps"))
+        XCTAssertEqual(FromShop.named(String(repeating: "a", count: 50))?.name.count, 40)
+        XCTAssertNil(FromShop.named("   "))
+        XCTAssertEqual(FromShop(stored: "Vinted"), FromShop(id: .vinted, name: "Vinted"))
+        XCTAssertNil(FromShop(stored: nil))
     }
 
     /// The cards as drawn: an Amazon order in Amazon's livery, not the neutral card; a parcel from a shop one line

@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.platform
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.net.http.SslError
 import android.os.Build
@@ -28,6 +29,7 @@ import com.plhery.peekdeliverytracker.ui.settings.ShopWebEvents
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPage
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
 import java.io.ByteArrayInputStream
+import kotlin.math.roundToInt
 
 /**
  * A shop's pages in a WebView of their own for each account and site (TECH.md): a WebView profile named for them where
@@ -174,6 +176,41 @@ internal class WebViewShopPage(
 
     override fun evaluate(script: String, answer: (String?) -> Unit) {
         if (client.gone || client.ended) answer(null) else web.evaluateJavascript(script) { answer(it) }
+    }
+
+    /** Each picture's request to the WebView, which names its visual state callback. */
+    private var pictures = 0L
+
+    /**
+     * The WebView's visual state callback comes once what the page's scripts changed before it is ready to draw; a
+     * frame later, the WebView draws what it shows into a bitmap of its size, made smaller to [width]. No callback,
+     * no picture: one taken before would show the page as it was.
+     */
+    override fun picture(width: Int, answer: (Bitmap?) -> Unit) {
+        if (client.gone || client.ended || web.width <= 0 || web.height <= 0) return answer(null)
+        web.postVisualStateCallback(
+            ++pictures,
+            object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) {
+                    web.postOnAnimation { answer(drawn(width)) }
+                }
+            },
+        )
+    }
+
+    private fun drawn(width: Int): Bitmap? {
+        if (client.gone || client.ended || web.width <= 0 || web.height <= 0) return null
+        val scale = minOf(1f, width.toFloat() / web.width)
+        val bitmap = Bitmap.createBitmap(
+            (web.width * scale).roundToInt().coerceAtLeast(1), (web.height * scale).roundToInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888,
+        )
+        // As its parent draws it: what the WebView shows, wherever the page has scrolled.
+        Canvas(bitmap).run {
+            scale(scale, scale)
+            translate(-web.scrollX.toFloat(), -web.scrollY.toFloat())
+            web.draw(this)
+        }
+        return bitmap
     }
 
     /** The load stopped, out of the frame and destroyed, its cookies written first so the sign-in outlives it. */

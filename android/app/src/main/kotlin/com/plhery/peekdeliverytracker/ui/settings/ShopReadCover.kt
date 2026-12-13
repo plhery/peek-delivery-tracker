@@ -6,6 +6,7 @@ import android.view.MotionEvent
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,9 +41,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -55,17 +60,23 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ShopPick
 import com.plhery.peekdeliverytracker.core.ShopPickList
 import com.plhery.peekdeliverytracker.core.ShopPickOrder
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
+import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.stroke
 import com.plhery.peekdeliverytracker.ui.friends.ProminentButton
 import com.plhery.peekdeliverytracker.ui.sheet.BAR_ROW
 import com.plhery.peekdeliverytracker.ui.sheet.FullScreenCover
+import com.plhery.peekdeliverytracker.ui.sheet.Sheet
+import com.plhery.peekdeliverytracker.ui.sheet.SheetDetent
+import com.plhery.peekdeliverytracker.ui.sheet.sheetBottomInset
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.symbols.SymbolScale
 import com.plhery.peekdeliverytracker.ui.theme.GlassSurface
@@ -73,19 +84,22 @@ import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.rememberHaptics
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.time.ZoneId
+import kotlinx.coroutines.launch
 
 /**
  * A read of a shop's site over the whole window: "Reading your {{shop}} orders…" with its progress while the shop's pages
- * load out of sight, then the pick list, or that there was nothing to add, or that a page didn't load. It holds [read]
- * while there is one and keeps it on its way down. [onAdd] adds what the reader ticked; [onAgain] reads again;
- * [onClose] from ‹, Not now, Done and the system's back.
+ * load out of sight, then the pick list, or that there was nothing to add, or that a page didn't load. Where the shop's
+ * rules take pages, a page that didn't load or wasn't understood, or a list that misses something, can be sent to Peek
+ * masked ([SendOffer]). It holds [read] while there is one and keeps it on its way down. [onAdd] adds what the reader
+ * ticked; [onAgain] reads again; [onClose] from ‹, Not now, Done and the system's back.
  */
 @Composable
 internal fun ShopReadCover(
     read: ShopRead?,
-    pages: ShopWebPages,
+    source: DeliveriesSource,
     onAdd: (ShopRead, ShopPickList) -> Unit,
     onAgain: (ShopRead) -> Unit,
     onClose: () -> Unit,
@@ -100,14 +114,14 @@ internal fun ShopReadCover(
         onClosed = { shown = null },
     ) {
         // Each read its own screen, as Read now goes from one site to the next.
-        shown?.let { key(it) { ShopReadScreen(it, pages, onAdd, onAgain, onClose) } }
+        shown?.let { key(it) { ShopReadScreen(it, source, onAdd, onAgain, onClose) } }
     }
 }
 
 @Composable
 private fun ShopReadScreen(
     read: ShopRead,
-    pages: ShopWebPages,
+    source: DeliveriesSource,
     onAdd: (ShopRead, ShopPickList) -> Unit,
     onAgain: (ShopRead) -> Unit,
     close: () -> Unit,
@@ -124,19 +138,162 @@ private fun ShopReadScreen(
     ) {
         ReadBar(read.rules.name, enabled = !read.adding, close, Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)))
         Box(Modifier.fillMaxWidth().weight(1f)) {
-            when (val state = read.state) {
-                ShopReadState.Reading -> Reading(read, pages)
-                is ShopReadState.Picking -> PickList(read, state.list, onAdd, close)
-                ShopReadState.Nothing -> Message(localized("shopImport.nothing.title"), localized("shopImport.nothing.line"), SHOP_READ_NOTHING) {
-                    ProminentButton(localized("shopImport.done"), MESSAGE_BUTTON, tag = SHOP_READ_DONE, wide = false, action = close)
-                }
-                // The sign-in frame takes over from a sign-in or a check: nothing to show meanwhile.
-                ShopReadState.SignedOut, ShopReadState.Check -> Unit
-                ShopReadState.Failed -> Message(localizer.text("shopImport.loadFailed", mapOf("shop" to read.rules.name)), null, SHOP_READ_FAILED) {
-                    ProminentButton(localized("app.tryAgain"), MESSAGE_BUTTON, tag = SHOP_READ_AGAIN, wide = false) { onAgain(read) }
-                    TextAction(localized("shopImport.done"), SHOP_READ_DONE, close)
+            // The shop's page, full size and out of sight under the app's ground, as the read loads it, then while it may
+            // be sent: the page the read ended on, or the orders page loaded again.
+            if (read.holdsPage) {
+                AndroidView(
+                    factory = { context -> ShopReadHolder(context, read, source.shopPages, hidden = true) },
+                    modifier = Modifier.fillMaxSize().clearAndSetSemantics {},
+                    onRelease = { it.release() },
+                )
+            }
+            Box(Modifier.fillMaxSize().background(colors.background)) {
+                when (val state = read.state) {
+                    ShopReadState.Reading -> Reading(read)
+                    is ShopReadState.Picking -> PickList(read, state.list, onAdd, close) { SendOffer(read, source) }
+                    ShopReadState.Nothing -> Message(localized("shopImport.nothing.title"), localized("shopImport.nothing.line"), SHOP_READ_NOTHING) {
+                        ProminentButton(localized("shopImport.done"), MESSAGE_BUTTON, tag = SHOP_READ_DONE, wide = false, action = close)
+                    }
+                    // The sign-in frame takes over from a sign-in or a check: nothing to show meanwhile.
+                    ShopReadState.SignedOut, ShopReadState.Check -> Unit
+                    ShopReadState.Failed -> Message(localizer.text("shopImport.loadFailed", mapOf("shop" to read.rules.name)), null, SHOP_READ_FAILED) {
+                        ProminentButton(localized("app.tryAgain"), MESSAGE_BUTTON, tag = SHOP_READ_AGAIN, wide = false) { onAgain(read) }
+                        TextAction(localized("shopImport.done"), SHOP_READ_DONE, close)
+                        SendOffer(read, source)
+                    }
                 }
             }
+        }
+    }
+    SendSheet(read, source)
+}
+
+/**
+ * The offer to send Peek the page ([ShopRead.sendWhy]), where the shop's rules take pages: "Send this page to Peek"
+ * under a page that didn't load or wasn't understood, "Something missing? Send the page to Peek" under the pick list,
+ * in the secondary grey and underlined. Counted once as it shows ("shop-import-send-shown", by site); a tap opens the
+ * preview ("shop-import-send-preview") as the page is prepared. Once the page is sent, or couldn't be, it says so in its
+ * place, for TalkBack too.
+ */
+@Composable
+private fun SendOffer(read: ShopRead, source: DeliveriesSource) {
+    val why = read.sendWhy ?: return
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    LaunchedEffect(read, why) { if (read.send == null) source.action("shop-import-send-shown", reason = read.site.site) }
+    val result = when (read.send) {
+        ShopSendState.Sent -> localized("shopImport.send.sent")
+        ShopSendState.Failed -> localized("shopImport.send.failed")
+        else -> null
+    }
+    if (result != null) {
+        Text(
+            result,
+            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 12.dp).testTag(SHOP_READ_SEND_RESULT)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+            color = if (read.send == ShopSendState.Failed) colors.warning else colors.secondaryText,
+            style = type.footnote.sfLines(), textAlign = TextAlign.Center,
+        )
+        return
+    }
+    Text(
+        localized(if (why == ShopPageSampleRequestWhy.Missing) "shopImport.send.missing" else "shopImport.send.offer"),
+        Modifier
+            .testTag(SHOP_READ_SEND_OFFER)
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button) {
+                source.action("shop-import-send-preview", reason = read.site.site)
+                read.prepare(source.scope, why)
+            }
+            .padding(horizontal = 8.dp, vertical = 12.dp),
+        color = colors.secondaryText,
+        style = type.footnote.sfLines().copy(textDecoration = TextDecoration.Underline),
+        textAlign = TextAlign.Center,
+    )
+}
+
+/**
+ * The page to send, before it goes: "Send this page?" and what is sent, then the masked page's picture, which scrolls
+ * with them, and under them Not now and Send; "Preparing the page…" while the page is masked and pictured. Send sends
+ * it ("shop-import-send", by site), and neither Not now nor a drag closes it meanwhile; it goes once the server has
+ * answered, and the offer's place says how it went. The whole height on a phone, a form sheet where the window is wide.
+ */
+@Composable
+private fun SendSheet(read: ShopRead, source: DeliveriesSource) {
+    val haptics = rememberHaptics()
+    val send = read.send
+    val open = send == ShopSendState.Preparing || send is ShopSendState.Preview
+    // What it showed, kept on its way down.
+    var shown by remember { mutableStateOf(send) }
+    if (open) shown = send
+    val sending = (send as? ShopSendState.Preview)?.sending == true
+    val title = localized("shopImport.send.title")
+    Sheet(
+        visible = open, onDismiss = read::closeSend, paneTitle = title, id = SHOP_READ_SEND,
+        detents = listOf(SheetDetent.Large), dismissible = !sending, lit = true,
+    ) {
+        shown?.let { state ->
+            SendPage(state, title, close = read::closeSend) {
+                source.action("shop-import-send", reason = read.site.site)
+                source.scope.launch {
+                    read.sendPage(source.shopImportClient)
+                    if (read.send == ShopSendState.Sent) haptics.success()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SendPage(state: ShopSendState, title: String, close: () -> Unit, send: () -> Unit) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val preview = state as? ShopSendState.Preview
+    val sending = preview?.sending == true
+    val bottom = sheetBottomInset()
+    Column(Modifier.fillMaxSize().testTag(SHOP_READ_SEND)) {
+        Column(
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 28.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text(title, Modifier.semantics { heading() }, color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines())
+            Text(localized("shopImport.send.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
+            if (preview != null) {
+                val picture = remember(preview.picture) { preview.picture.asImageBitmap() }
+                val shape = ContinuousRoundedShape(14.dp)
+                Image(
+                    picture, contentDescription = null,
+                    Modifier
+                        .padding(top = 6.dp)
+                        .fillMaxWidth()
+                        .aspectRatio(picture.width.toFloat() / picture.height.coerceAtLeast(1))
+                        .clip(shape)
+                        .stroke(0.5.dp, colors.sheetLine(0.25f), shape)
+                        .testTag(SHOP_READ_SEND_PICTURE),
+                )
+            } else {
+                Column(
+                    Modifier.fillMaxWidth().padding(vertical = 48.dp).testTag(SHOP_READ_SEND_PREPARING),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    ActivityIndicator(Modifier.clearAndSetSemantics {})
+                    Text(
+                        localized("shopImport.send.preparing"), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        color = colors.secondaryText, style = type.subheadline.sfLines(), textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 12.dp + bottom),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextAction(localized("shopImport.notNow"), SHOP_READ_SEND_NOT_NOW, close, enabled = !sending)
+            ProminentButton(
+                localized("shopImport.send.send"), Modifier.weight(1f), enabled = preview != null, tag = SHOP_READ_SEND_SEND, working = sending,
+                action = send,
+            )
         }
     }
 }
@@ -171,40 +328,30 @@ private fun ReadBar(name: String, enabled: Boolean, close: () -> Unit, modifier:
     }
 }
 
-/**
- * The read under way: the shop's page, full size and out of sight under the app's ground, as the read loads it, and
- * over it "Reading your {{shop}} orders…" with a thin line of how far it is.
- */
+/** The read under way, over its page: "Reading your {{shop}} orders…" with a thin line of how far it is. */
 @Composable
-private fun Reading(read: ShopRead, pages: ShopWebPages) {
+private fun Reading(read: ShopRead) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
-    Box(Modifier.fillMaxSize()) {
-        AndroidView(
-            factory = { context -> ShopReadHolder(context, read, pages) },
-            modifier = Modifier.fillMaxSize(),
-            onRelease = { it.release() },
+    Column(
+        Modifier.fillMaxSize().padding(32.dp).testTag(SHOP_READ_READING),
+        verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            localizer.text("shopImport.reading", mapOf("shop" to read.rules.name)),
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            color = colors.ink, style = type.headline.sfLines(), textAlign = TextAlign.Center,
         )
-        Column(
-            Modifier.fillMaxSize().background(colors.background).padding(32.dp).testTag(SHOP_READ_READING),
-            verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                localizer.text("shopImport.reading", mapOf("shop" to read.rules.name)),
-                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                color = colors.ink, style = type.headline.sfLines(), textAlign = TextAlign.Center,
+        Box(Modifier.widthIn(max = 220.dp).fillMaxWidth().height(4.dp).background(colors.divider, CapsuleShape)) {
+            Box(
+                Modifier
+                    .fillMaxWidth(read.progress.coerceIn(0.04f, 1f))
+                    .height(4.dp)
+                    .background(colors.ink, CapsuleShape)
+                    .testTag(SHOP_READ_PROGRESS),
             )
-            Box(Modifier.widthIn(max = 220.dp).fillMaxWidth().height(4.dp).background(colors.divider, CapsuleShape)) {
-                Box(
-                    Modifier
-                        .fillMaxWidth(read.progress.coerceIn(0.04f, 1f))
-                        .height(4.dp)
-                        .background(colors.ink, CapsuleShape)
-                        .testTag(SHOP_READ_PROGRESS),
-                )
-            }
         }
     }
 }
@@ -212,10 +359,11 @@ private fun Reading(read: ShopRead, pages: ShopWebPages) {
 /**
  * The pick list (the design's P1): "Pick what to follow" with Select all, the orders with something still to come,
  * then those delivered, newest first, each a card with its day, its first item and how many more, and a line for each
- * package with its tick; under it Not now and Add n parcels. Counted once as it shows ("shop-import-pick-shown").
+ * package with its tick, then [under] them; under it Not now and Add n parcels. Counted once as it shows
+ * ("shop-import-pick-shown").
  */
 @Composable
-private fun PickList(read: ShopRead, list: ShopPickList, onAdd: (ShopRead, ShopPickList) -> Unit, close: () -> Unit) {
+private fun PickList(read: ShopRead, list: ShopPickList, onAdd: (ShopRead, ShopPickList) -> Unit, close: () -> Unit, under: @Composable () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
@@ -241,6 +389,7 @@ private fun PickList(read: ShopRead, list: ShopPickList, onAdd: (ShopRead, ShopP
             }
             if (list.onTheWay.isNotEmpty()) Section(localized("shopImport.pick.onTheWay"), list.onTheWay, read)
             if (list.delivered.isNotEmpty()) Section(localized("shopImport.pick.delivered"), list.delivered, read)
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { under() }
         }
         read.failure?.let { failure ->
             Text(
@@ -463,7 +612,7 @@ private fun TextAction(text: String, tag: String, action: () -> Unit, enabled: B
  * it lies under the app's own screen, a read on opening's: then TalkBack, focus and touches never reach it.
  */
 @SuppressLint("ViewConstructor") // Made in code alone.
-internal class ShopReadHolder(context: Context, read: ShopRead, pages: ShopWebPages, private val hidden: Boolean = false) : FrameLayout(context) {
+internal class ShopReadHolder(context: Context, private val read: ShopRead, pages: ShopWebPages, private val hidden: Boolean = false) : FrameLayout(context) {
     private val page: ShopWebPage? = try {
         pages.page(context, read.profile, read::keeps, read)
     } catch (_: RuntimeException) {
@@ -484,6 +633,7 @@ internal class ShopReadHolder(context: Context, read: ShopRead, pages: ShopWebPa
 
     fun release() {
         val page = page ?: return
+        read.detach(page)
         removeView(page.view)
         page.tearDown()
     }
@@ -511,3 +661,10 @@ internal const val SHOP_READ_FAILED = "shopRead.failed"
 internal const val SHOP_READ_AGAIN = "shopRead.again"
 internal const val SHOP_READ_DONE = "shopRead.done"
 internal const val SHOP_READ_ERROR = "shopRead.error"
+internal const val SHOP_READ_SEND_OFFER = "shopRead.send.offer"
+internal const val SHOP_READ_SEND_RESULT = "shopRead.send.result"
+internal const val SHOP_READ_SEND = "shopRead.send"
+internal const val SHOP_READ_SEND_PREPARING = "shopRead.send.preparing"
+internal const val SHOP_READ_SEND_PICTURE = "shopRead.send.picture"
+internal const val SHOP_READ_SEND_NOT_NOW = "shopRead.send.notNow"
+internal const val SHOP_READ_SEND_SEND = "shopRead.send.send"

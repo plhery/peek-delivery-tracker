@@ -56,8 +56,9 @@ import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleResponse
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
-import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.ShopWaitRequest
@@ -880,10 +881,20 @@ class DeliveryApiClient(
         rawRequest("/api/packages/${id.uuidString}/shop-reading", "POST", encode(ShopReadingRequest.serializer(), value))
     }
 
-    /** How a read of [site] went ([outcome]), counted for the shop's health. */
-    suspend fun sendShopRead(site: String, outcome: ShopReadResultRequestOutcome) {
-        rawRequest("$SHOP_IMPORT/reads", "POST", encode(ShopReadResultRequest.serializer(), ShopReadResultRequest(site = site, outcome = outcome)))
+    /** How a read went ([value]), counted for the shop's health, with the census of a page it didn't understand. */
+    suspend fun sendShopRead(value: ShopReadResultRequest) {
+        rawRequest("$SHOP_IMPORT/reads", "POST", encode(ShopReadResultRequest.serializer(), value))
     }
+
+    /**
+     * A page of a shop's site the reader chose to send, masked on the phone ([value]): whether the server kept it, which
+     * it doesn't once the day's pages are in. A shop that takes no pages (409), too many pages (429) or too big a one
+     * (413) throws.
+     */
+    suspend fun sendShopPage(value: ShopPageSampleRequest): Boolean = decodeAnswer(
+        ShopPageSampleResponse.serializer(),
+        rawRequest("$SHOP_IMPORT/samples", "POST", encode(ShopPageSampleRequest.serializer(), value), timeout = UPLOAD_TIMEOUT).body,
+    ).kept
 
     /** The account's waits for shops that haven't shipped yet ([ShopWaitsResponseReader]). */
     suspend fun shopWaits(): List<ShopWait> = request(SHOP_WAITS, ShopWaitsResponseReader).shopWaits

@@ -4,6 +4,12 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopPageCensus
+import com.plhery.peekdeliverytracker.core.api.ShopPageCensusPage
+import com.plhery.peekdeliverytracker.core.api.ShopPageCensusSelectorsItem
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -112,6 +118,46 @@ class ShopImportTests {
     }
 
     @Test
+    fun aReadsReportGoesWithTheCensusOfAPageItDidntUnderstand() = runTest {
+        val transport = serving(jsonResponse(200, """{"parcels":0}"""))
+        val census = ShopPageCensus(
+            page = ShopPageCensusPage.Orders, path = "/your-orders/orders", width = 412, elements = 812, fingerprint = "0a1b2c3d",
+            selectors = listOf(ShopPageCensusSelectorsItem("orders.card", ".order-card", 0)), links = emptyList(),
+        )
+        client(transport).sendShopRead(ShopReadResultRequest("amazon.fr", ShopReadResultRequestOutcome.NotUnderstood, "2026-12-13.7", census))
+        val request = transport.requests.single()
+        assertEquals("POST https://peek.example/api/account/shop-import/reads", "${request.method} ${request.url}")
+        assertEquals(
+            """{"census":{"elements":812,"fingerprint":"0a1b2c3d","links":[],"page":"orders","path":"\/your-orders\/orders",""" +
+                """"selectors":[{"count":0,"rule":"orders.card","selector":".order-card"}],"width":412},"outcome":"not_understood",""" +
+                """"rulesVersion":"2026-12-13.7","site":"amazon.fr"}""",
+            request.body!!.decodeToString(),
+        )
+    }
+
+    @Test
+    fun aPageSentIsKeptOrNot() = runTest {
+        val census = ShopPageCensus(page = ShopPageCensusPage.Orders, elements = 3, fingerprint = "0a1b2c3d", selectors = emptyList(), links = emptyList())
+        val sample = ShopPageSampleRequest("amazon.fr", ShopPageSampleRequestWhy.Missing, "2026-12-13.7", census, "<html></html>", false, "/9j/AA==")
+        val transport = serving(jsonResponse(200, """{"kept":true}"""))
+        assertTrue(client(transport).sendShopPage(sample))
+        val request = transport.requests.single()
+        assertEquals("POST https://peek.example/api/account/shop-import/samples", "${request.method} ${request.url}")
+        assertEquals(
+            """{"census":{"elements":3,"fingerprint":"0a1b2c3d","links":[],"page":"orders","selectors":[]},"layout":"<html><\/html>",""" +
+                """"layoutCut":false,"rulesVersion":"2026-12-13.7","screenshot":"\/9j\/AA==","site":"amazon.fr","why":"missing"}""",
+            request.body!!.decodeToString(),
+        )
+        // The day's pages are in.
+        assertFalse(client(serving(jsonResponse(200, """{"kept":false}"""))).sendShopPage(sample))
+        // A shop that takes no pages, too many pages, too big a page.
+        for (status in listOf(409, 413, 429)) {
+            val refused = runCatching { client(serving(jsonResponse(status, """{"error":"No"}"""))).sendShopPage(sample) }.exceptionOrNull()
+            assertTrue("$status", refused is DeliveryApiError)
+        }
+    }
+
+    @Test
     fun whatThisVersionCantReadDropsOut() {
         val amazon = """
             {"shop":"amazon","name":"Amazon","schema":1,"version":"2026-12-12.1","enabled":true,"selectors":{"a":1},
@@ -166,6 +212,18 @@ class ShopImportTests {
         // The fields served beside them can't change what they say.
         val edited = amazon.replace("/gp/css/order-history", "/elsewhere")
         assertEquals("/gp/css/order-history", read(ShopTestSigning.shop(amazon, unsigned = edited)).first.shops.single().paths?.orders)
+    }
+
+    /** Pages are offered to send only where the signed rules take them: the served copy can't ask for them. */
+    @Test
+    fun pagesAreSentOnlyWhereTheSignedRulesTakeThem() {
+        assertFalse(read(ShopTestSigning.shop(amazon)).first.shops.single().takesSamples)
+        val taking = amazon.replace("\"enabled\": true,", "\"enabled\": true, \"samples\": true,")
+        assertTrue(read(ShopTestSigning.shop(taking)).first.shops.single().takesSamples)
+        assertFalse(read(ShopTestSigning.shop(amazon, unsigned = taking)).first.shops.single().takesSamples)
+        assertFalse(read(ShopTestSigning.shop(amazon.replace("\"enabled\": true,", "\"enabled\": true, \"samples\": false,"))).first.shops.single().takesSamples)
+        // The repository's Amazon rules take them.
+        assertTrue(ApiJson.decodeFromString(ShopImportRules.serializer(), File("../../shared/shop-import/amazon.json").readText()).takesSamples)
     }
 
     @Test
@@ -310,7 +368,9 @@ class ShopImportTests {
 
         override suspend fun reading(parcel: UUID, value: ShopReadingRequest) = Unit
 
-        override suspend fun result(site: String, outcome: ShopReadResultRequestOutcome) = Unit
+        override suspend fun result(value: ShopReadResultRequest) = Unit
+
+        override suspend fun sample(value: ShopPageSampleRequest) = true
     }
 
     private val reader = UUID(0, 1)

@@ -95,7 +95,7 @@ class ShopFinds {
             } finally {
                 going = null
             }
-            source.shopReadEnded(account, site.site, outcome)
+            source.shopReadEnded(account, read, outcome)
             val fresh = read.fresh(source.shopImports.seen(account, site.site)).size
             found.removeAll { it.read.site.site == site.site }
             if (fresh > 0) found += ShopFind(read, fresh)
@@ -155,7 +155,7 @@ internal fun ShopOpeningReads(source: DeliveriesSource) {
         if (account != null) finds.shown(source, account, read)
     }
     ShopReadCover(
-        reviewing, source.shopPages,
+        reviewing, source,
         onAdd = { going, list ->
             source.action("shop-import-add", reason = going.site.site)
             source.scope.launch {

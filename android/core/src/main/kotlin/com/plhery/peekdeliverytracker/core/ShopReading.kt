@@ -3,6 +3,11 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.OrderStage
+import com.plhery.peekdeliverytracker.core.api.ShopPageCensus
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequestStatus
 import com.plhery.peekdeliverytracker.core.api.ShopReadingUpdate
@@ -10,9 +15,11 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.text.Normalizer
 import java.time.Instant
 import java.time.LocalDate
+import java.util.Base64
 import java.util.Locale
 import java.util.UUID
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 // Reading a shop's orders: what the shop reader (shared/shop-import/reader.js, ShopReader.js in the apps) answers on a
@@ -32,7 +39,21 @@ data class ShopReaderAnswer(
     /** The orders page's next page, on the site. */
     val next: String? = null,
     val parcel: ShopReaderParcel? = null,
+    /** What a page it didn't understand is made of, in counts and shapes: kept as the reader wrote it. */
+    val census: JsonObject? = null,
+    /** The page masked, where it was asked to mask it; null where it refused (a sign-in or check page, one off the site). */
+    val sample: ShopReaderSample? = null,
 ) {
+    /** [census] as the server takes it; null where there is none, or it isn't one (a sign-in page's). */
+    val pageCensus: ShopPageCensus?
+        get() = census?.let {
+            try {
+                ApiJson.decodeFromJsonElement(ShopPageCensus.serializer(), it)
+            } catch (_: Exception) {
+                null
+            }
+        }
+
     companion object {
         /** The answer in the JSON the web view hands back, or null for none (the page threw, or it isn't JSON). */
         fun of(json: String?): ShopReaderAnswer? = try {
@@ -42,6 +63,13 @@ data class ShopReaderAnswer(
         }
     }
 }
+
+/** A page the reader masked: its layout, every word and number turned into its shape, and whether it was cut short. */
+@Serializable
+data class ShopReaderSample(
+    val layout: String? = null,
+    val cut: Boolean? = null,
+)
 
 /** An order on the orders page, newest first: its number, day, items and a package per Track link. */
 @Serializable
@@ -104,11 +132,49 @@ data class ShopReaderUpdate(
 /**
  * The script a web view runs on a shop's page: the reader ([source], ShopReader.js) called with the page, the shop's
  * [rules] as the server serves them (a JSON object, which is JavaScript too) and the [site]. It answers the reader's
- * object, or null where it throws.
+ * object, or null where it throws. With [sample], the reader masks the page in place and answers its layout too.
  */
-fun shopReaderScript(source: String, rules: String, site: String): String =
-    "(function(){try{return ($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now());}" +
-        "catch(e){return null;}})()"
+fun shopReaderScript(source: String, rules: String, site: String, sample: Boolean = false): String =
+    "(function(){try{return ($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now()" +
+        (if (sample) ",{\"sample\":true}" else "") + ");}catch(e){return null;}})()"
+
+/**
+ * What the server is told of a read of [site] that ended in [outcome]: one that failed or didn't understand its page
+ * brings the census of the last page the reader answered on ([last]) and the version of the [rules] it read with.
+ */
+fun shopReadResult(site: String, outcome: ShopReadResultRequestOutcome, last: ShopReaderAnswer?, rules: String): ShopReadResultRequest {
+    val unread = outcome == ShopReadResultRequestOutcome.Failed || outcome == ShopReadResultRequestOutcome.NotUnderstood
+    return ShopReadResultRequest(
+        site = site,
+        outcome = outcome,
+        rulesVersion = if (unread) last?.rules ?: rules else null,
+        census = if (unread) last?.pageCensus else null,
+    )
+}
+
+/** The widest picture of a page sent, in pixels, and its JPEG's quality, 0 to 100. */
+const val SHOP_SAMPLE_WIDTH = 1080
+const val SHOP_SAMPLE_QUALITY = 60
+
+/** The most bytes the server takes in a page's picture. */
+const val MOST_SHOP_SAMPLE_PICTURE = 2_000_000
+
+/**
+ * The page a reader chose to send ([why]), as the reader masked it ([answer], run with its `sample`) with its picture
+ * ([picture], a JPEG of the masked page): null where the reader refused to mask it, or gave no census or layout, or the
+ * picture isn't a JPEG the server takes.
+ */
+fun shopPageSample(site: String, why: ShopPageSampleRequestWhy, answer: ShopReaderAnswer, picture: ByteArray): ShopPageSampleRequest? {
+    val layout = answer.sample?.layout?.takeIf { it.isNotEmpty() } ?: return null
+    val census = answer.pageCensus ?: return null
+    val jpeg = picture.size in 3..MOST_SHOP_SAMPLE_PICTURE &&
+        picture[0] == 0xFF.toByte() && picture[1] == 0xD8.toByte() && picture[2] == 0xFF.toByte()
+    if (!jpeg) return null
+    return ShopPageSampleRequest(
+        site = site, why = why, rulesVersion = answer.rules, census = census, layout = layout,
+        layoutCut = answer.sample?.cut == true, screenshot = Base64.getEncoder().encodeToString(picture),
+    )
+}
 
 /** The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon"). */
 const val MOST_TRACK_PAGES = 10

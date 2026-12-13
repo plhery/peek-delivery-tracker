@@ -1,6 +1,8 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -10,6 +12,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportRulesPaths
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -20,15 +24,20 @@ import org.json.JSONObject
 /**
  * Import from shops as a test sets it: each read answers [offer] (null for a server that opens it to no account, as
  * its 404 reads), or fails with [failure], with [served] as each shop's rules as written. [tags] notes the tag each read
- * sent, [readings] the Track pages sent, and [results] how each read went, in order. Nothing leaves the test.
+ * sent, [readings] the Track pages sent, [results] how each read went and [reports] all that was said of it, in order;
+ * [samples] the pages sent, each kept as [kept] says, or failing with [sampleFailure]. Nothing leaves the test.
  */
 class FakeShopImportClient : ShopImportClient {
     var offer: ShopImportResponse? = null
     var served: Map<String, String> = emptyMap()
     var failure: Exception? = null
+    var kept = true
+    var sampleFailure: Exception? = null
     val tags = mutableListOf<String?>()
     val readings = mutableListOf<Pair<UUID, ShopReadingRequest>>()
     val results = mutableListOf<Pair<String, ShopReadResultRequestOutcome>>()
+    val reports = mutableListOf<ShopReadResultRequest>()
+    val samples = mutableListOf<ShopPageSampleRequest>()
 
     override suspend fun read(tag: String?): ShopImportAnswer {
         tags += tag
@@ -41,8 +50,15 @@ class FakeShopImportClient : ShopImportClient {
         readings += parcel to value
     }
 
-    override suspend fun result(site: String, outcome: ShopReadResultRequestOutcome) {
-        results += site to outcome
+    override suspend fun result(value: ShopReadResultRequest) {
+        results += value.site to value.outcome
+        reports += value
+    }
+
+    override suspend fun sample(value: ShopPageSampleRequest): Boolean {
+        samples += value
+        sampleFailure?.let { throw it }
+        return kept
     }
 }
 
@@ -57,8 +73,9 @@ object ShopImportFixtures {
         open: List<String> = listOf("amazon.fr"),
         paused: List<String> = emptyList(),
         enabled: Boolean = true,
+        samples: Boolean? = null,
     ) = ShopImportRules(
-        shop = "amazon", name = "Amazon", schema = 1, version = "2026-12-12.1", enabled = enabled,
+        shop = "amazon", name = "Amazon", schema = 1, version = "2026-12-12.1", enabled = enabled, samples = samples,
         reason = if (enabled) null else "paused",
         paths = ShopImportRulesPaths(
             signIn = listOf("/ap/signin"), checks = listOf("/ap/cvf", "/ap/mfa"), orders = "/your-orders/orders",
@@ -92,16 +109,17 @@ object ShopImportFixtures {
  * The shop's pages as a test drives them: each page made lands in [made], a plain view that loads nothing; a test tells
  * the frame where the page is through its [FakeShopWebPage.events]. With [failing], no page can be made. With [shop],
  * a local fake shop: a page loads each address at once, and the shop reader answers there what [shop] gives for it
- * (null for a page that never loads).
+ * (null for a page that never loads), and what [sampled] gives where it is asked to mask the page.
  */
 class FakeShopWebPages : ShopWebPages {
     val made = mutableListOf<FakeShopWebPage>()
     var failing = false
     var shop: ((String) -> String?)? = null
+    var sampled: ((String) -> String?)? = null
 
     override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop).also { made += it }
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled).also { made += it }
     }
 
     /** The profiles forgotten, in order. */
@@ -119,7 +137,8 @@ class FakeShopWebPages : ShopWebPages {
 
 /**
  * A page the frame or a read holds: what it was asked to load, its reloads, a history a test sets, the scripts run on
- * it and whether it was torn down. On a [shop]'s page an address loads on the main thread's next turn.
+ * it, the pictures taken of it and whether it was torn down. On a [shop]'s page an address loads on the main thread's
+ * next turn; a script that masks it answers what [sampled] gives, and its picture is a grey page.
  */
 class FakeShopWebPage(
     override val view: View,
@@ -127,12 +146,14 @@ class FakeShopWebPage(
     val keeps: (String) -> Boolean,
     val events: ShopWebEvents,
     private val shop: ((String) -> String?)? = null,
+    private val sampled: ((String) -> String?)? = null,
 ) : ShopWebPage {
     val loads = mutableListOf<String>()
     var reloads = 0
     var backs = 0
     var history = false
     var torn = 0
+    var pictures = 0
     val scripts = mutableListOf<String>()
     private val main = Handler(Looper.getMainLooper())
 
@@ -149,7 +170,15 @@ class FakeShopWebPage(
     override fun evaluate(script: String, answer: (String?) -> Unit) {
         scripts += script
         val at = loads.lastOrNull()
-        main.post { answer(if (torn > 0 || at == null) null else shop?.invoke(at)) }
+        val reader = if (script.contains(SAMPLE)) sampled else shop
+        main.post { answer(if (torn > 0 || at == null) null else reader?.invoke(at)) }
+    }
+
+    override fun picture(width: Int, answer: (Bitmap?) -> Unit) {
+        pictures++
+        main.post {
+            answer(if (torn > 0) null else Bitmap.createBitmap(width.coerceAtMost(PICTURE_WIDTH), PICTURE_HEIGHT, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.LTGRAY) })
+        }
     }
 
     override fun reload() {
@@ -164,6 +193,13 @@ class FakeShopWebPage(
 
     override fun tearDown() {
         torn++
+    }
+
+    private companion object {
+        /** What the reader is called with to mask the page. */
+        const val SAMPLE = "{\"sample\":true}"
+        const val PICTURE_WIDTH = 360
+        const val PICTURE_HEIGHT = 640
     }
 }
 

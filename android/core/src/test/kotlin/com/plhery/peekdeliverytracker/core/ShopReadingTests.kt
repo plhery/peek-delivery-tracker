@@ -1,10 +1,16 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ShopPageCensusPage
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
+import java.util.Base64
 import java.util.UUID
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -111,6 +117,104 @@ class ShopReadingTests {
                 "{\"shop\":\"amazon\",\"version\":\"2026-12-13.2\"},\"amazon.fr\",Date.now());}catch(e){return null;}})()",
             script,
         )
+    }
+
+    @Test
+    fun aScriptThatMasksThePageAsksTheReaderForItsSample() {
+        val script = shopReaderScript("(function () { return {}; })", "{}", "amazon.fr", sample = true)
+        assertTrue(script.endsWith("\"amazon.fr\",Date.now(),{\"sample\":true});}catch(e){return null;}})()"))
+    }
+
+    // What a page the reader didn't understand says of itself
+
+    /** A census as the reader counts a page: its shapes and counts, no word of it. Made up. */
+    private val census = """
+        {"page":"orders","host":null,"path":"/your-orders/orders","language":"fr-FR","width":412,"elements":812,
+         "fingerprint":"0a1b2c3d","selectors":[{"rule":"orders.card","selector":".order-card","count":0}],
+         "links":[{"path":"/gp/*/*","params":["ref"],"count":3}],"later":1}
+    """.trimIndent()
+
+    private val notUnderstood = """{"schema":1,"rules":"2026-12-13.7","page":"orders","understood":false,"orders":[],"census":$census}"""
+
+    @Test
+    fun aReadThatFailedOrDidntUnderstandItsPageReportsItsCensus() {
+        val last = ShopReaderAnswer.of(notUnderstood)!!
+        val report = shopReadResult("amazon.fr", ShopReadResultRequestOutcome.NotUnderstood, last, "2026-12-13.6")
+        assertEquals("2026-12-13.7", report.rulesVersion)
+        val counted = report.census!!
+        assertEquals(ShopPageCensusPage.Orders, counted.page)
+        assertEquals("/your-orders/orders", counted.path)
+        assertEquals(812, counted.elements)
+        assertEquals("0a1b2c3d", counted.fingerprint)
+        assertEquals(".order-card", counted.selectors.single().selector)
+        assertEquals(listOf("ref"), counted.links.single().params)
+        assertEquals(
+            """{"census":{"elements":812,"fingerprint":"0a1b2c3d","language":"fr-FR","links":[{"count":3,"params":["ref"],""" +
+                """"path":"\/gp\/*\/*"}],"page":"orders","path":"\/your-orders\/orders","selectors":[{"count":0,"rule":"orders.card",""" +
+                """"selector":".order-card"}],"width":412},"outcome":"not_understood","rulesVersion":"2026-12-13.7","site":"amazon.fr"}""",
+            JsonEncoder.deliveryTracker.encode(ShopReadResultRequest.serializer(), report).decodeToString(),
+        )
+
+        // A read that timed out on a page the reader called other still tells of it.
+        val other = ShopReaderAnswer.of("""{"schema":1,"rules":"2026-12-13.7","page":"other","census":${census.replace("\"orders\",\"host\"", "\"other\",\"host\"")}}""")
+        assertEquals(ShopPageCensusPage.Other, shopReadResult("amazon.fr", ShopReadResultRequestOutcome.Failed, other, "x").census!!.page)
+        // No answer at all: the rules' version alone.
+        val none = shopReadResult("amazon.fr", ShopReadResultRequestOutcome.Failed, null, "2026-12-13.6")
+        assertEquals(ShopReadResultRequest("amazon.fr", ShopReadResultRequestOutcome.Failed, rulesVersion = "2026-12-13.6"), none)
+    }
+
+    @Test
+    fun aReadThatEndedOtherwiseReportsItsOutcomeAlone() {
+        val last = ShopReaderAnswer.of(notUnderstood)!!
+        for (outcome in listOf(ShopReadResultRequestOutcome.Read, ShopReadResultRequestOutcome.Nothing, ShopReadResultRequestOutcome.SignedOut)) {
+            assertEquals(ShopReadResultRequest("amazon.fr", outcome), shopReadResult("amazon.fr", outcome, last, "2026-12-13.7"))
+        }
+        assertEquals(
+            """{"outcome":"read","site":"amazon.fr"}""",
+            JsonEncoder.deliveryTracker.encode(ShopReadResultRequest.serializer(), ShopReadResultRequest("amazon.fr", ShopReadResultRequestOutcome.Read)).decodeToString(),
+        )
+        // A sign-in page's census names a page the server doesn't count, and isn't one.
+        val signIn = ShopReaderAnswer.of("""{"page":"signIn","census":${census.replace("\"orders\",\"host\"", "\"signIn\",\"host\"")}}""")!!
+        assertEquals("signIn", signIn.page)
+        assertNull(signIn.pageCensus)
+    }
+
+    // A page sent
+
+    private val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xE0.toByte(), 1, 2, 3)
+
+    private fun masked(sample: String) =
+        ShopReaderAnswer.of("""{"schema":1,"rules":"2026-12-13.7","page":"orders","understood":false,"census":$census,"sample":$sample}""")!!
+
+    @Test
+    fun aPageSentCarriesItsCensusLayoutAndPicture() {
+        val answer = masked("""{"layout":"<!doctype html><html><body><p>Xxxxx 00</p></body></html>","cut":true}""")
+        val sample = shopPageSample("amazon.fr", ShopPageSampleRequestWhy.NotUnderstood, answer, jpeg)!!
+        assertEquals("amazon.fr", sample.site)
+        assertEquals(ShopPageSampleRequestWhy.NotUnderstood, sample.why)
+        assertEquals("2026-12-13.7", sample.rulesVersion)
+        assertEquals("<!doctype html><html><body><p>Xxxxx 00</p></body></html>", sample.layout)
+        assertEquals(true, sample.layoutCut)
+        assertEquals(answer.pageCensus, sample.census)
+        assertTrue(Base64.getDecoder().decode(sample.screenshot).contentEquals(jpeg))
+        val body = Json.parseToJsonElement(JsonEncoder.deliveryTracker.encode(ShopPageSampleRequest.serializer(), sample).decodeToString()).jsonObject
+        assertEquals(listOf("census", "layout", "layoutCut", "rulesVersion", "screenshot", "site", "why"), body.keys.toList())
+        assertEquals("\"not_understood\"", body["why"].toString())
+        assertEquals("\"/9j/4AECAw==\"", body["screenshot"].toString())
+    }
+
+    @Test
+    fun nothingIsSentOfAPageTheReaderDidntMask() {
+        val layout = """{"layout":"<html></html>","cut":false}"""
+        // The reader refused: a sign-in or check page, one off the site, one with a password field.
+        assertNull(shopPageSample("amazon.fr", ShopPageSampleRequestWhy.Failed, masked("null"), jpeg))
+        assertNull(shopPageSample("amazon.fr", ShopPageSampleRequestWhy.Failed, masked("""{"layout":""}"""), jpeg))
+        // No census, or a picture that isn't a JPEG the server takes.
+        val bare = ShopReaderAnswer.of("""{"page":"orders","sample":$layout}""")!!
+        assertNull(shopPageSample("amazon.fr", ShopPageSampleRequestWhy.Missing, bare, jpeg))
+        assertNull(shopPageSample("amazon.fr", ShopPageSampleRequestWhy.Missing, masked(layout), byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47)))
+        assertNull(shopPageSample("amazon.fr", ShopPageSampleRequestWhy.Missing, masked(layout), jpeg + ByteArray(MOST_SHOP_SAMPLE_PICTURE)))
+        assertEquals(false, shopPageSample("amazon.fr", ShopPageSampleRequestWhy.Missing, masked(layout), jpeg)!!.layoutCut)
     }
 
     @Test

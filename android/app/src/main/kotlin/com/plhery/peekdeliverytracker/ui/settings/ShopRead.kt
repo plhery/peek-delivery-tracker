@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import android.graphics.Bitmap
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -8,16 +9,22 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.plhery.peekdeliverytracker.core.AppClock
+import com.plhery.peekdeliverytracker.core.MOST_SHOP_SAMPLE_PICTURE
+import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_QUALITY
+import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_WIDTH
 import com.plhery.peekdeliverytracker.core.ShopPick
 import com.plhery.peekdeliverytracker.core.ShopPickList
 import com.plhery.peekdeliverytracker.core.ShopPickOrder
 import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
 import com.plhery.peekdeliverytracker.core.ShopReaderParcel
+import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.ShopOrder
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.keeps
@@ -27,37 +34,58 @@ import com.plhery.peekdeliverytracker.core.shopCarrier
 import com.plhery.peekdeliverytracker.core.shopLabel
 import com.plhery.peekdeliverytracker.core.shopNumber
 import com.plhery.peekdeliverytracker.core.shopNumbering
+import com.plhery.peekdeliverytracker.core.shopPageSample
 import com.plhery.peekdeliverytracker.core.shopPickList
+import com.plhery.peekdeliverytracker.core.shopReadResult
 import com.plhery.peekdeliverytracker.core.shopReaderScript
 import com.plhery.peekdeliverytracker.core.shopReadingRequest
+import com.plhery.peekdeliverytracker.core.takesSamples
 import com.plhery.peekdeliverytracker.core.trackPages
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.deliveries.keepOrder
+import java.io.ByteArrayOutputStream
 import java.time.Instant
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * How a read of [site] ended for [account]: kept for the site on this device, and sent to the server, which counts the
- * reads by outcome.
+ * How [read] ended for [account] ([outcome]): kept for its site on this device, and sent to the server, which counts the
+ * reads by outcome; one that failed or didn't understand its page brings the census of the last page the reader read.
  */
-internal fun DeliveriesSource.shopReadEnded(account: UUID, site: String, outcome: ShopReadResultRequestOutcome) {
-    shopConnections.ended(account, site, outcome)
+internal fun DeliveriesSource.shopReadEnded(account: UUID, read: ShopRead, outcome: ShopReadResultRequestOutcome) {
+    shopConnections.ended(account, read.site.site, outcome)
+    val report = shopReadResult(read.site.site, outcome, read.last, read.rules.version)
     scope.launch {
         try {
-            shopImportClient.result(site, outcome)
+            shopImportClient.result(report)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
         }
     }
+}
+
+/** [picture] as the JPEG a page sent carries: at quality 60, lower where that is more than the server takes; else null. */
+internal fun shopSampleJpeg(picture: Bitmap): ByteArray? {
+    for (quality in listOf(SHOP_SAMPLE_QUALITY, 40, 20)) {
+        val bytes = ByteArrayOutputStream().also { picture.compress(Bitmap.CompressFormat.JPEG, quality, it) }.toByteArray()
+        if (bytes.size <= MOST_SHOP_SAMPLE_PICTURE) return bytes
+    }
+    return null
 }
 
 /** Where a read of a shop's site stands. */
@@ -81,6 +109,21 @@ internal sealed interface ShopReadState {
     data object Failed : ShopReadState
 }
 
+/** Sending Peek the read's page, masked, from the reader's tap on the offer to the server's answer. */
+internal sealed interface ShopSendState {
+    /** The page is being masked and pictured: "Preparing the page…". */
+    data object Preparing : ShopSendState
+
+    /** The masked page's [picture], and what Send sends ([request]); [sending] once Send is tapped. */
+    data class Preview(val picture: Bitmap, val request: ShopPageSampleRequest, val sending: Boolean = false) : ShopSendState
+
+    /** "Sent. Thanks!" */
+    data object Sent : ShopSendState
+
+    /** "Couldn't send it": the reader refused the page, its picture didn't come, or the server didn't keep it. */
+    data object Failed : ShopSendState
+}
+
 /**
  * One read of [site], in a page of the reader's web data for it ([profile]) that the read's screen holds out of sight
  * ([attach]): the orders page the rules name, then the Track pages of the newest packages (at most ten), each read by
@@ -88,7 +131,12 @@ internal sealed interface ShopReadState {
  * [PAGE_TIMEOUT]. A sign-in or check page stops it. It ends with the pick list, or why there is none ([state]), and what
  * the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone during a read but an
  * order's number: what each line added became is kept on this device ([imports], for [account]), and an order kept
- * without a number takes the first one its packages show. Used from the main thread.
+ * without a number takes the first one its packages show.
+ *
+ * Where the shop's signed rules take pages ([takesSamples]), the reader may send Peek the page a read couldn't make
+ * sense of, or the orders page loaded again when the list misses something ([sendWhy]): the reader masks it in place,
+ * the page is pictured once it has drawn the mask, and the reader sees the picture before it goes ([send]). Used from
+ * the main thread.
  */
 @Stable
 internal class ShopRead(
@@ -128,27 +176,55 @@ internal class ShopRead(
     /** Why a line ticked couldn't be added, under the list, until the next Add. */
     var failure by mutableStateOf<String?>(null)
 
+    /** The last answer the reader gave in this read, on any page: its census goes with a read that failed. */
+    var last: ShopReaderAnswer? = null
+        private set
+
+    /** Sending Peek the page: null until the reader taps the offer, and again once they close the preview. */
+    var send by mutableStateOf<ShopSendState?>(null)
+        private set
+
     private val page = CompletableDeferred<ShopWebPage?>()
+
+    /** The page the read's screen holds now, which a page sent is masked and pictured in. */
+    private val held = MutableStateFlow<ShopWebPage?>(null)
+
+    /** The page held has loaded a page of its own since its screen made it. */
+    private var loaded = false
+
+    /** Bumped as the page goes to another address or fails: a picture is of the page masked in that same load alone. */
+    private var visits = 0
 
     /** Each load of the page's main frame as it ends: true where it loaded, false where it failed. */
     private val loads = Channel<Boolean>(Channel.UNLIMITED)
     private var errorPage = false
     private val script by lazy { shopReaderScript(reader, served, site.site) }
+    private val sampleScript by lazy { shopReaderScript(reader, served, site.site, sample = true) }
+    private var preparing: Job? = null
 
     fun keeps(url: String): Boolean = rules.keeps(site, url)
 
-    /** The page the read runs in, once its screen has made it; null where none could be made. */
+    /** The page the read runs in, once its screen has made it; null where none could be made. A page sent is masked in the one held last. */
     fun attach(page: ShopWebPage?) {
         this.page.complete(page)
+        loaded = false
+        held.value = page
+    }
+
+    /** [page] has left the read's screen, and is torn down. */
+    fun detach(page: ShopWebPage?) {
+        if (held.value === page) held.value = null
     }
 
     override fun at(url: String, error: Boolean) {
         errorPage = error
+        visits++
     }
 
     override fun progress(percent: Int) = Unit
 
     override fun failed() {
+        visits++
         loads.trySend(false)
     }
 
@@ -156,6 +232,7 @@ internal class ShopRead(
     override fun elsewhere(url: String) = Unit
 
     override fun finished(url: String) {
+        loaded = true
         loads.trySend(true)
     }
 
@@ -266,7 +343,7 @@ internal class ShopRead(
                     building = null
                     break
                 }
-                val answer = read(page) ?: continue
+                val answer = read(page)?.also { last = it } ?: continue
                 when {
                     answer.page == OTHER -> Unit
                     answer.understood != true && (answer.page == ORDERS || answer.page == TRACK) -> building = answer
@@ -277,8 +354,103 @@ internal class ShopRead(
         } ?: building
     }
 
-    private suspend fun read(page: ShopWebPage): ShopReaderAnswer? = suspendCancellableCoroutine { going ->
+    private suspend fun read(page: ShopWebPage, script: String = this.script): ShopReaderAnswer? = suspendCancellableCoroutine { going ->
         page.evaluate(script) { json -> if (going.isActive) going.resume(ShopReaderAnswer.of(json)) }
+    }
+
+    /**
+     * Why the read's screen offers to send the page, where the shop's signed rules take pages: the read failed, or
+     * didn't understand its page, or its list may miss something; null where it offers nothing.
+     */
+    val sendWhy: ShopPageSampleRequestWhy?
+        get() = when {
+            !rules.takesSamples -> null
+            state is ShopReadState.Picking -> ShopPageSampleRequestWhy.Missing
+            state != ShopReadState.Failed -> null
+            outcome == ShopReadResultRequestOutcome.NotUnderstood -> ShopPageSampleRequestWhy.NotUnderstood
+            else -> ShopPageSampleRequestWhy.Failed
+        }
+
+    /**
+     * Whether the read's screen holds its page: while it reads, then while the page it ended on may still be sent,
+     * and while a page to send is prepared.
+     */
+    val holdsPage: Boolean
+        get() = state == ShopReadState.Reading || send == ShopSendState.Preparing ||
+            state == ShopReadState.Failed && rules.takesSamples
+
+    /**
+     * Prepares the page to send, in [scope]: the page the read ended on, or the orders page loaded again when the list
+     * misses something ([ShopPageSampleRequestWhy.Missing]) or that page has gone; the reader masks it, and it is
+     * pictured once the mask is drawn. Nothing is pictured where the reader refuses (a sign-in or check page, one off the
+     * site), nor where the page went elsewhere meanwhile.
+     */
+    fun prepare(scope: CoroutineScope, why: ShopPageSampleRequestWhy) {
+        if (send == ShopSendState.Preparing || send is ShopSendState.Preview) return
+        send = ShopSendState.Preparing
+        preparing = scope.launch {
+            val preview = try {
+                sample(why)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                null
+            }
+            send = preview ?: ShopSendState.Failed
+        }
+    }
+
+    private suspend fun sample(why: ShopPageSampleRequestWhy): ShopSendState.Preview? {
+        val page = withTimeoutOrNull(PAGE_TIMEOUT) { held.filterNotNull().first() } ?: return null
+        if (why == ShopPageSampleRequestWhy.Missing || !loaded) {
+            val start = rules.ordersUrl(site) ?: return null
+            if (!load(page, start)) return null
+        }
+        val visit = visits
+        val answer = read(page, sampleScript) ?: return null
+        if (answer.sample == null || visits != visit) return null
+        val picture = withTimeoutOrNull(PICTURE_TIMEOUT) { picture(page) } ?: return null
+        if (visits != visit) return null
+        val jpeg = withContext(Dispatchers.Default) { shopSampleJpeg(picture) } ?: return null
+        val request = shopPageSample(site.site, why, answer, jpeg) ?: return null
+        return ShopSendState.Preview(picture, request)
+    }
+
+    /** Loads [url] in [page]: whether it loaded, and not as an error's page, in time. */
+    private suspend fun load(page: ShopWebPage, url: String): Boolean = withTimeoutOrNull(PAGE_TIMEOUT) {
+        while (loads.tryReceive().isSuccess) Unit
+        errorPage = false
+        page.load(url)
+        loads.receive() && !errorPage
+    } == true
+
+    private suspend fun picture(page: ShopWebPage): Bitmap? = suspendCancellableCoroutine { going ->
+        page.picture(SHOP_SAMPLE_WIDTH) { picture -> if (going.isActive) going.resume(picture) }
+    }
+
+    /** Sends the page previewed, once: Sent, or Failed where the server didn't keep it or couldn't be reached. */
+    suspend fun sendPage(client: ShopImportClient) {
+        val preview = send as? ShopSendState.Preview ?: return
+        if (preview.sending) return
+        send = preview.copy(sending = true)
+        val kept = try {
+            client.sample(preview.request)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            false
+        }
+        send = if (kept) ShopSendState.Sent else ShopSendState.Failed
+    }
+
+    /** Not now: the preview, or what was being prepared, goes, and the offer shows again. */
+    fun closeSend() {
+        val shown = send
+        if (shown == ShopSendState.Preparing || shown is ShopSendState.Preview && !shown.sending) {
+            preparing?.cancel()
+            preparing = null
+            send = null
+        }
     }
 
     /** Whether [pick] is ticked: as the list opens unless the reader changed it. */
@@ -365,6 +537,9 @@ internal class ShopRead(
 
         /** How often an orders or Track page the reader doesn't understand yet is read again. */
         const val REREAD = 500L
+
+        /** How long a masked page has to be drawn. */
+        const val PICTURE_TIMEOUT = 5_000L
         const val ORDERS = "orders"
         const val TRACK = "track"
         const val SIGN_IN = "signIn"

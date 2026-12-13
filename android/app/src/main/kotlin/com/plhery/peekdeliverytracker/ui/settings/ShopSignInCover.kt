@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.ui.settings
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
@@ -106,6 +107,12 @@ interface ShopWebPage {
 
     /** Runs [script] on the page, and gives its answer as JSON to [answer]: null where the page has gone. */
     fun evaluate(script: String, answer: (String?) -> Unit)
+
+    /**
+     * A picture of what the page shows, once what its scripts have changed so far is drawn, at most [width] pixels
+     * wide, given to [answer]: null where the page has gone or has no size.
+     */
+    fun picture(width: Int, answer: (Bitmap?) -> Unit)
 
     /** Stops loading, keeps the cookies and destroys it, once it has left the frame: once. */
     fun tearDown()

@@ -66,6 +66,7 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.likelySite
 import com.plhery.peekdeliverytracker.core.offeredSites
@@ -228,7 +229,7 @@ internal fun ShopImportPages(
                                 // The parcels the phone alone reads from it say their updates stopped, on every device.
                                 source.scope.launch {
                                     try {
-                                        source.shopImportClient.result(site, ShopReadResultRequestOutcome.Disconnected)
+                                        source.shopImportClient.result(ShopReadResultRequest(site, ShopReadResultRequestOutcome.Disconnected))
                                     } catch (error: CancellationException) {
                                         throw error
                                     } catch (_: Exception) {
@@ -351,7 +352,7 @@ private fun ShopReading(
     val source = state.source
     val haptics = rememberHaptics()
     if (read != null) {
-        LaunchedEffect(read) { source.shopReadEnded(account, read.site.site, read.run(source)) }
+        LaunchedEffect(read) { source.shopReadEnded(account, read, read.run(source)) }
         val ended = read.state
         LaunchedEffect(read, ended) {
             when (ended) {
@@ -369,7 +370,7 @@ private fun ShopReading(
         }
     }
     ShopReadCover(
-        read, source.shopPages,
+        read, source,
         onAdd = { going, list ->
             source.action("shop-import-add", reason = going.site.site)
             source.scope.launch {

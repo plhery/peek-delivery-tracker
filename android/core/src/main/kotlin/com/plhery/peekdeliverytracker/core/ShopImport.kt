@@ -4,7 +4,8 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
-import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.security.KeyFactory
@@ -63,8 +64,11 @@ interface ShopImportClient {
     /** What the phone read on the Track page of [parcel], one it follows from the reader's shop account. */
     suspend fun reading(parcel: UUID, value: ShopReadingRequest)
 
-    /** How a read of [site] went. */
-    suspend fun result(site: String, outcome: ShopReadResultRequestOutcome)
+    /** How a read went, with the census of a page it didn't understand. */
+    suspend fun result(value: ShopReadResultRequest)
+
+    /** A page the reader chose to send, masked: whether the server kept it. */
+    suspend fun sample(value: ShopPageSampleRequest): Boolean
 }
 
 /** Import from shops' requests through the app's API client. */
@@ -73,7 +77,9 @@ fun DeliveryApiClient.shopImportClient(): ShopImportClient = object : ShopImport
 
     override suspend fun reading(parcel: UUID, value: ShopReadingRequest) = sendShopReading(parcel, value)
 
-    override suspend fun result(site: String, outcome: ShopReadResultRequestOutcome) = sendShopRead(site, outcome)
+    override suspend fun result(value: ShopReadResultRequest) = sendShopRead(value)
+
+    override suspend fun sample(value: ShopPageSampleRequest): Boolean = sendShopPage(value)
 }
 
 /**
@@ -256,6 +262,13 @@ val ShopImportRules.offeredSites: List<ShopImportSite>
 /** The sites the reader may connect now. */
 val ShopImportRules.openSites: List<ShopImportSite>
     get() = sites.filter { state(it) == ShopSiteState.Open }
+
+/**
+ * Whether the reader may send Peek a page of the shop's site, masked, that a read couldn't make sense of: only where the
+ * shop's signed rules say so (`samples`), which the served copy can't change ([ShopTrust.shop]).
+ */
+val ShopImportRules.takesSamples: Boolean
+    get() = samples == true
 
 /** Whether the shop offers sites, every one of them paused: its row says so, and connects none. */
 val ShopImportRules.paused: Boolean

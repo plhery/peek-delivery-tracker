@@ -33474,7 +33474,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "jcex"
+      "adapter": "jcex",
+      "recognitionRank": 651,
+      "recognitionPattern": "^\\d{10}DH$"
     },
     "trackingUrlTemplate": "https://track.jcex.com/?nums={trackingNumber}",
     "linkRules": [
@@ -33496,6 +33498,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JCE[A-Z]{2}\\d{10}YQ$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^\\d{10}DH$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://track.jcex.com/",
@@ -59422,7 +59428,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lx-pantos"
+      "adapter": "lx-pantos",
+      "recognitionRank": 653,
+      "recognitionPattern": "^P(?!HC)[A-Z]{2}2\\d{8}$"
     },
     "trackingUrlTemplate": "https://www.epantos.com/ecp/web/pr/dt/popup/dlvChaseInqPopup.do?locale=en&quickNo={trackingNumber}",
     "linkRules": [

@@ -1618,7 +1618,7 @@
   "assistants.consent.can": "{{name}} kann dann:",
   "assistants.consent.read": "Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat",
   "assistants.consent.write": "Pakete aus den Sendungsnummern hinzufügen, die du ihm gibst",
-  "assistants.consent.edit": "Name, Notiz, Paketdienst oder Mitteilungen deiner Pakete ändern, sie teilen, archivieren oder wiederherstellen",
+  "assistants.consent.edit": "Name, Notiz, Paketdienst oder Mitteilungen deiner Pakete ändern, sie teilen, archivieren oder wiederherstellen und noch nicht verschickte Bestellungen entfernen",
   "assistants.consent.returns": "Danach schickt Peek dich zurück zu {{host}}.",
   "assistants.consent.local": "Danach schickt Peek dich zurück zu einer App auf diesem Gerät ({{host}}). Erlaube es nur, wenn du Peek gerade aus dieser App verbunden hast.",
   "assistants.consent.later": "Du kannst ihn jederzeit unter {{place}} trennen.",

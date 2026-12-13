@@ -104,13 +104,13 @@ Le e-mail di Amazon di solito non contengono un codice tracking. Per questo l'as
 
 ## L'assistente può eliminare o modificare i miei pacchi?
 
-Non può mai eliminare un pacco: quello lo fai tu in Peek. Il resto lo decidi tu: quando lo colleghi, la schermata di Peek («Collegare Claude a Peek?», per esempio) mostra il tuo indirizzo e-mail e una casella per ogni permesso che l'assistente chiede:
+Non può mai eliminare un pacco: quello lo fai tu in Peek. Un ordine non ancora spedito, che non ha un numero di tracciamento, può toglierlo dalla tua lista. Il resto lo decidi tu: quando lo colleghi, la schermata di Peek («Collegare Claude a Peek?», per esempio) mostra il tuo indirizzo e-mail e una casella per ogni permesso che l'assistente chiede:
 
 | Permesso sulla schermata di Peek | Cosa può fare poi l'assistente |
 | --- | --- |
 | «Vedere i tuoi pacchi: dove si trova ciascuno, quando è previsto, la sua cronologia, la tua nota e ciò che Peek ha tenuto delle tue e-mail» | Elencare i tuoi pacchi e gli ordini non ancora spediti, aprirne uno con le sue scansioni, la tua nota e ciò che Peek ha tenuto delle tue e-mail, chiedere subito notizie al corriere, e segnalare a Peek quando il sito di tracciamento del corriere mostra un pacco in modo diverso |
 | «Aggiungere pacchi dai numeri di tracciamento che gli dai» | Aggiungere pacchi |
-| «Cambiare il nome, la nota, il corriere o le notifiche dei tuoi pacchi, condividerli, e archiviarli o ripristinarli» | Rinominare un pacco o un ordine non ancora spedito, scriverne la nota, aggiungervi o togliervi foto e PDF e togliere ciò che Peek ha tenuto di un'e-mail, cambiarne il corriere, disattivare o riattivare le sue notifiche o le e-mail di Peek, condividerlo con un link, e archiviarlo o ripristinarlo |
+| «Cambiare il nome, la nota, il corriere o le notifiche dei tuoi pacchi, condividerli, archiviarli o ripristinarli, e togliere gli ordini non ancora spediti» | Rinominare un pacco o un ordine non ancora spedito, scriverne la nota, aggiungervi o togliervi foto e PDF e togliere ciò che Peek ha tenuto di un'e-mail, cambiarne il corriere, disattivare o riattivare le sue notifiche o le e-mail di Peek, condividerlo con un link, archiviarlo o ripristinarlo, e togliere dalla tua lista un ordine non ancora spedito |
 
 Togli la spunta a ciò che non vuoi; «Consenti» resta grigio finché non è spuntata almeno una casella. Se più tardi chiedi qualcosa che non hai permesso, all'assistente viene detto di collegare di nuovo Peek con quel permesso.
 
@@ -143,7 +143,7 @@ Altri casi sono in «Se qualcosa non va» sulla [pagina di Peek sugli assistenti
 - [Peek: Collegare Peek a Claude, ChatGPT o Gemini](https://peektracker.com/it/assistants) – chi può, i passaggi per ogni assistente, cosa chiedergli, cosa condivide Peek, cosa fare se qualcosa non va
 - [Peek su GitHub: la configurazione di ogni assistente](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – passaggi e nomi dei menu, accesso prima dell'ultimo passaggio
 - [Peek su GitHub: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – piani e luoghi, permessi, cosa fare se qualcosa non va
-- [Peek su GitHub: gli strumenti degli assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – cosa può elencare, aggiungere e modificare un assistente, niente eliminazione, Amazon
+- [Peek su GitHub: gli strumenti degli assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – cosa può elencare, aggiungere e modificare un assistente, niente eliminazione di pacchi, Amazon
 - [ChatGPT: Meet dots (in inglese)](https://learn.chatgpt.com/docs/dots) – il browser di un dot nel cloud e la sua richiesta di accesso
 - [Peek su GitHub: la schermata di consenso](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – caselle, Consenti, accesso recente
 - [Peek su GitHub: Impostazioni, Assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – indirizzo, assistenti collegati, Scollega

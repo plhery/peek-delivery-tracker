@@ -106,7 +106,7 @@ describe('the page where an assistant asks to connect', () => {
     expect(screen.getByText('Its name comes from claude.example.')).toBeInTheDocument();
     expect(screen.getByText('Peek then sends you back to claude.example.')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Add parcels from the tracking numbers you give it' })).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: 'Change your parcels’ name, note, carrier or notifications, share them, and archive or restore them' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Change your parcels’ name, note, carrier or notifications, share them, archive or restore them, and remove orders not shipped yet' })).toBeChecked();
     await user.click(screen.getByRole('checkbox', { name: /Add parcels/ }));
     await user.click(screen.getByRole('button', { name: 'Allow' }));
     expect(answerAssistantConsent).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-a' }),

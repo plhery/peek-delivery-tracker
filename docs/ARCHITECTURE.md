@@ -870,7 +870,7 @@ Key server modules:
     `keep_order`, `add_order_number`, `amazon_import_steps`) and `parcels:edit`
     (`rename_parcel`, `set_parcel_note`, `update_order`, `remove_email_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
     `set_parcel_notifications`, `share_parcel`, `stop_sharing_parcel`, `archive_parcel`,
-    `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit, share or
+    `restore_parcel`, `remove_order`). A grant without `parcels:edit` keeps adding, and a call to edit, share or
     archive asks the owner for a new consent. It sends the browser nowhere before
     the owner answers: a request it can't take is shown as one. A request without `scope`
     asks for every scope; one whose `scope` names none of them gets `invalid_scope`. The
@@ -950,8 +950,11 @@ Key server modules:
     `goals_daily.feedback_7d` leave it out.
     `rename_parcel` and `set_parcel_note` change an order's title and note when no parcel
     answers to the id or name given.
-  - No tool deletes a parcel or an order: deleting for good is too easy for an assistant to get
-    wrong, and archive and restore cover what it needs. The owner deletes one in Peek.
+  - No tool deletes a parcel: deleting for good is too easy for an assistant to get wrong, and
+    archive and restore cover what it needs. The owner deletes one in Peek. An order without a
+    number has no archive, so `remove_order` removes it, as "Remove from my list" does, and
+    answers all it held (title, note, shop, day and stage) for `keep_order` to keep it again;
+    `archive_parcel` given an order says so.
     `/api/parcels` only reads. `keep_order` keeps an order without a number once a title, and
     `add_order_number` finds one by its id or its title, never on a guess (several orders of one
     title list them all), and takes one number a call. `add_parcels` is the step email uses (`src/server/parcelsFromText.ts`), with

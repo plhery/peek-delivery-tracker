@@ -1618,7 +1618,7 @@
   "assistants.consent.can": "{{name}} vai poder:",
   "assistants.consent.read": "Ver suas encomendas: onde cada uma está, qual a previsão de entrega, o histórico, sua anotação e o que o Peek guardou dos seus e-mails",
   "assistants.consent.write": "Adicionar encomendas pelos códigos de rastreamento que você passar",
-  "assistants.consent.edit": "Trocar o nome, a anotação, a transportadora ou as notificações das suas encomendas, compartilhá-las, e arquivá-las ou restaurá-las",
+  "assistants.consent.edit": "Trocar o nome, a anotação, a transportadora ou as notificações das suas encomendas, compartilhá-las, arquivá-las ou restaurá-las, e remover pedidos ainda não enviados",
   "assistants.consent.returns": "Depois, o Peek leva você de volta para {{host}}.",
   "assistants.consent.local": "Depois, o Peek leva você de volta para um app neste dispositivo ({{host}}). Só permita se você acabou de conectar o Peek por esse app.",
   "assistants.consent.later": "Você pode desconectá-lo quando quiser em {{place}}.",

@@ -205,9 +205,12 @@ function orders(...kept: Array<{ id: string; label: string; note: string | null;
     if (String(path).startsWith('/rest/v1/parcel_orders?')) {
       const params = new URLSearchParams(String(path).split('?')[1]);
       if (params.get('user_id') !== `eq.${userId}`) return [];
-      if ((init as { method?: string } | undefined)?.method !== 'PATCH') return kept;
+      const method = (init as { method?: string } | undefined)?.method;
+      if (method !== 'PATCH' && method !== 'DELETE') return kept;
       const order = kept.find(({ id }) => params.get('id') === `eq.${id}`);
-      return order ? [Object.assign(order, (init as { body: object }).body)] : [];
+      if (!order) return [];
+      if (method === 'DELETE') return kept.splice(kept.indexOf(order), 1).map(({ id }) => ({ id }));
+      return [Object.assign(order, (init as { body: object }).body)];
     }
     if (path === '/rest/v1/rpc/keep_account_order') {
       const body = (init as { body: { p_label: string; p_note: string | null; p_shop_name: string | null; p_ordered_on: string | null; p_stage: string | null } }).body;
@@ -315,7 +318,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.6.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.7.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -359,6 +362,7 @@ describe('the MCP endpoint', () => {
       stop_sharing_parcel: edit,
       archive_parcel: edit,
       restore_parcel: edit,
+      remove_order: edit,
       get_parcel: read,
       list_parcels: read,
       check_parcel: read,
@@ -377,14 +381,14 @@ describe('the MCP endpoint', () => {
     }>;
     expect(tools.map(({ name }) => name).sort()).toEqual([
       'add_order_number', 'add_parcel_file', 'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'check_parcel',
-      'find_carriers', 'get_parcel', 'keep_order', 'list_parcels', 'remove_email_note', 'remove_parcel_file', 'rename_parcel',
+      'find_carriers', 'get_parcel', 'keep_order', 'list_parcels', 'remove_email_note', 'remove_order', 'remove_parcel_file', 'rename_parcel',
       'report_tracking_difference', 'restore_parcel', 'set_parcel_note', 'set_parcel_notifications', 'share_parcel', 'stop_sharing_parcel',
       'update_order',
     ]);
-    // A new name, note or carrier replaces the old one, a file or an email's list removed or a link stopped is gone;
-    // nothing else is lost, and every call may be repeated.
+    // A new name, note or carrier replaces the old one, a file or an email's list removed, an order without a number
+    // removed or a link stopped is gone; nothing else is lost, and every call may be repeated.
     expect(tools.filter(({ annotations }) => annotations?.destructiveHint !== false).map(({ name }) => name).sort())
-      .toEqual(['change_carrier', 'remove_email_note', 'remove_parcel_file', 'rename_parcel', 'set_parcel_note', 'stop_sharing_parcel']);
+      .toEqual(['change_carrier', 'remove_email_note', 'remove_order', 'remove_parcel_file', 'rename_parcel', 'set_parcel_note', 'stop_sharing_parcel']);
     expect(tools.filter(({ annotations }) => annotations?.readOnlyHint).map(({ name }) => name).sort())
       .toEqual(['amazon_import_steps', 'check_parcel', 'find_carriers', 'get_parcel', 'list_parcels']);
     // A share is the one call that shows a parcel to people outside the account.
@@ -1132,7 +1136,7 @@ describe('the MCP endpoint', () => {
       ['change_carrier', { parcel: UPS, carrier: 'dhl' }], ['set_parcel_notifications', { parcel: UPS, notifications: false }],
       ['set_parcel_note', { parcel: UPS, note: 'Size 42' }], ['add_parcel_file', { parcel: UPS, link: 'https://files.example/receipt.pdf' }],
       ['remove_parcel_file', { parcel: UPS, file: 'receipt.pdf' }], ['remove_email_note', { parcel: UPS }],
-      ['share_parcel', { parcel: UPS }], ['stop_sharing_parcel', { parcel: UPS }],
+      ['share_parcel', { parcel: UPS }], ['stop_sharing_parcel', { parcel: UPS }], ['remove_order', { order: 'Shoes' }],
     ] as const;
     for (const era of ['legacy', 'modern'] as const) {
       for (const [name, args] of writes) {
@@ -1353,6 +1357,46 @@ describe('the MCP endpoint', () => {
     expect(request.mock.calls.filter(([, init]) => (init as { method?: string } | undefined)?.method === 'PATCH')).toHaveLength(3);
     // An order is no parcel: nothing marks it to verify.
     expect(service.clearToVerify).not.toHaveBeenCalled();
+  });
+
+  it('removes an order without a number by its id or its title, as Remove from list does, and never a parcel', async () => {
+    const parcel = stored(8, 'in_transit', { trackingNumber: UPS });
+    ownParcel(parcel);
+    const boots = { id: '7e000000-0000-4000-a000-000000000002', label: 'Boots', note: null, created_at: ADDED };
+    const request = orders({ ...SHOES }, { ...boots });
+    const archive = vi.spyOn(service, 'setAccountPackageArchived').mockResolvedValue(true);
+    const secret = connect(['parcels:read', 'parcels:edit']);
+    const removals = () => request.mock.calls.filter(([, init]) => (init as { method?: string } | undefined)?.method === 'DELETE');
+
+    // An assistant that tries to archive an order learns what removes one.
+    expect((await call(secret, 'archive_parcel', { parcel: SHOES.id })).result).toMatchObject({
+      isError: true, content: [{ text: `"${SHOES.label}" is an order without a tracking number, which has no archive: remove_order removes it.` }],
+    });
+    expect(archive).not.toHaveBeenCalled();
+
+    // The answer gives back the title and note, which keep_order can keep again.
+    const removed = await call(secret, 'remove_order', { order: ' shoes from example shop' });
+    expect(removed.result!.structuredContent).toEqual({ order: { id: SHOES.id, title: SHOES.label, note: 'Size 42' }, removed: true });
+    expect(removed.result!.content![0]!.text).toContain(`Removed the order "${SHOES.label}" from Peek. To keep it again, give keep_order what this answer holds.`);
+    expect(request).toHaveBeenCalledWith(`/rest/v1/parcel_orders?id=eq.${SHOES.id}&user_id=eq.${userId}&select=id`, {
+      method: 'DELETE', prefer: 'return=representation',
+    });
+
+    // Once gone, the user's other orders are listed; a parcel with a number is archived, never deleted.
+    expect((await call(secret, 'remove_order', { order: SHOES.id })).result).toMatchObject({
+      isError: true,
+      content: [{ text: `No one order is "${SHOES.id}". The user's orders without a tracking number: "Boots" (${boots.id}).` }],
+      structuredContent: { orders: [{ id: boots.id, title: 'Boots', note: null }] },
+    });
+    expect((await call(secret, 'remove_order', { order: UPS })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('not an order: archive_parcel puts it away') }],
+    });
+    expect((await call(otherAccount(), 'remove_order', { order: boots.id })).result).toMatchObject({
+      isError: true, content: [{ text: 'The user keeps no order without a tracking number.' }],
+    });
+    expect(removals()).toHaveLength(1);
+    expect((await call(secret, 'remove_order', { order: boots.id })).result!.structuredContent).toMatchObject({ removed: true });
+    expect(removals()).toHaveLength(2);
   });
 
   it('checks the caller\'s own parcel now, as the app\'s refresh does, and answers once the check ends', async () => {

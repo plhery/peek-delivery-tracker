@@ -550,8 +550,9 @@ a Correios lookup is refused, whoever asked for the check, scheduled runs leave 
 - refused by our pacing, until the wait it gave is over, when its reads free up (a minute when it
   gives none). Correios was asked nothing, so the runs after it take its parcels as before;
 - refused by Correios itself (its 429 or a challenge), until the wait is over (a minute at least),
-  then one a run, the one the run's order gives its first place, until an hour passes without
-  another such refusal.
+  then one a run until an hour passes without another such refusal. The one is the Correios parcel
+  the run would check first, an account's or a lookup's: the longest due, an account's as if it had
+  come due 30 minutes earlier, and a recheck of an unanswered number only when no other is due.
 
 The parcels left stay due and keep their place; no provider is asked for them, and they take no
 place in the run's share of lookups. A check someone asked for and a release's re-check read the

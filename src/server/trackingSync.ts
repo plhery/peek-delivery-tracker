@@ -2210,19 +2210,29 @@ export class TrackingSyncService {
       // other parcel and lookup, within its account's share, a few a run.
       const rechecks = new Set(owned.filter((parcel) => unseenRecheckDue(parcel, now) !== undefined));
       // A carrier that refused a lookup as rate limited rests, then gives a run one of its parcels (carrierLimits.ts):
-      // the parcels left stay due and take no lookup's place in the run.
-      // The one goes to the parcel the run's order gives the carrier's first place (urgentFirst), an account's first.
+      // the parcels left stay due and take no lookup's place in the run. The one goes to the carrier's parcel the run
+      // would check first (urgentFirst), accounts' and lookups' alike, in the run's order: the longest due first, an
+      // account's as if it had come due thirty minutes earlier, and a recheck only when nothing else of the carrier is
+      // due. A lookup waits behind no stream of the accounts' parcels.
       const admits = carrierLimits.forRun(now.getTime());
+      const accounts = fairSyncPackages([...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late),
+        ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC);
+      let shares = accounts;
       let limitLeft = 0;
-      const admit = (list: JsonObject[]) => {
-        const kept = new Set(urgentFirst(list, now).filter((parcel) => admits(pacedBy(parcel))));
-        limitLeft += list.length - kept.size;
-        return list.filter((parcel) => kept.has(parcel));
+      let admitted = false;
+      // Called once the lookups due are known, for both lists at once.
+      const admit = (lookups: JsonObject[]) => {
+        admitted = true;
+        const order = [...latestFirst([...accounts.filter((parcel) => !rechecks.has(parcel)), ...lookups], late),
+          ...accounts.filter((parcel) => rechecks.has(parcel))];
+        const kept = new Set(urgentFirst(order, now).filter((parcel) => admits(pacedBy(parcel))));
+        limitLeft = order.length - kept.size;
+        shares = accounts.filter((parcel) => kept.has(parcel));
+        return lookups.filter((parcel) => kept.has(parcel));
       };
-      const shares = admit(fairSyncPackages([...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late),
-        ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC));
       const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, MAX_ONE_OFF_PACKAGES_PER_SYNC,
         late, context.signal, admit);
+      if (!admitted) admit([]);
       if (limitLeft) summary.limit_left = limitLeft;
       if (oneOff.backlog) {
         summary.lookups_due = oneOff.backlog.due;

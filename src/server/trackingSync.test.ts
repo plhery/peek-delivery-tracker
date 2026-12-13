@@ -4341,6 +4341,40 @@ describe('TrackingSyncService', () => {
     expect(after.summary.limit_left).toBeUndefined();
   });
 
+  it('gives the one a run of a resting carrier to its parcel due longest, a lookup\'s before an account\'s that came due since', async () => {
+    // A day of its own: the rest and the spell are the server's, kept across runs.
+    const day = '2025-03-05';
+    const now = new Date(`${day}T10:00:00Z`);
+    const parcel = (id: string, number: string, last: string, user: string | null): JsonObject => ({ id, user_id: user,
+      one_off: user === null, carrier: 'correios-br', current_stage: 'in_transit', tracking_number: number,
+      last_synced_at: `${day}T${last}Z`, sync_status: 'ok' });
+    const client = fakeClient([parcel('account', 'QB473182659BR', '07:00:00', 'a')]);
+    const lookupCheckedAt = (last: string) => client.listFollowedOneOffPackages.mockResolvedValue([parcel('lookup', 'QB582039171BR', last, null)]);
+    lookupCheckedAt('01:00:00');
+    let refuse = true;
+    const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 5 * 60_000);
+      return { status: 'in_transit' };
+    });
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
+    const run = async (time: string) => {
+      now.setTime(Date.parse(`${day}T${time}Z`));
+      client.startSyncAttempt.mockClear();
+      const summary = await service.sync();
+      return { summary, checked: client.startSyncAttempt.mock.calls.map(([, values]) => String(values.package_id)).sort() };
+    };
+    // Correios refuses both, rests, then takes one a run for an hour.
+    expect((await run('10:00:00')).checked).toEqual(['account', 'lookup']);
+    refuse = false;
+    // The lookup has been due six hours longer: the one is its, and the account's parcel waits.
+    const spell = await run('10:05:00');
+    expect(spell.checked).toEqual(['lookup']);
+    expect(spell.summary).toMatchObject({ limit_left: 1 });
+    // Due less than thirty minutes longer than the account's parcel, it comes after it.
+    lookupCheckedAt('06:45:00');
+    expect((await run('10:07:00')).checked).toEqual(['account']);
+  });
+
   it('checks the longest due first, an account\'s parcel as if it had come due thirty minutes earlier', async () => {
     const parcel = (id: string, number: string, last: string, user: string | null): JsonObject => ({ id, user_id: user,
       one_off: user === null, carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: number,

@@ -2233,6 +2233,17 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * Removes what the emails said on the account's parcel with the owner's own function (remove_package_email_note): the
+   * text goes, and later emails add none. False when the parcel is not the account's.
+   */
+  async removeAccountPackageEmailNote(userId: string, packageId: string): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/remove_account_package_email_note', {
+      method: 'POST',
+      body: { p_user_id: userId, p_package_id: packageId },
+    }) === true;
+  }
+
+  /**
    * Shares the account's parcel with the owner's own function (share_owned_package): makes its link when none is live,
    * else changes what the live one shows. Throws P0002 when the parcel is not the account's.
    */

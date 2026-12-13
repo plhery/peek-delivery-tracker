@@ -74,6 +74,20 @@ begin
     raise exception 'A blank note did not delete it';
   end if;
   if auth.uid() is not null then raise exception 'The named account outlived the note'; end if;
+
+  -- What the emails said goes for the owner alone, and stays gone.
+  insert into public.package_email_notes (package_id, user_id, note)
+  values (parcel.id, '19000000-0000-0000-0000-000000000054', '{"order": "EX-4821", "pickupCode": "4821"}');
+  done := public.remove_account_package_email_note('19000000-0000-0000-0000-000000000055', parcel.id);
+  if done or (select removed from public.package_email_notes where package_id = parcel.id) then
+    raise exception 'Another account removed what the emails said';
+  end if;
+  done := public.remove_account_package_email_note('19000000-0000-0000-0000-000000000054', parcel.id);
+  if not done or (select (removed, note) from public.package_email_notes where package_id = parcel.id)
+      is distinct from (true, '{}'::jsonb) then
+    raise exception 'The owner could not remove what the emails said';
+  end if;
+  if auth.uid() is not null then raise exception 'The named account outlived the removal'; end if;
 end;
 $$;
 reset role;
@@ -178,7 +192,9 @@ begin
       or has_function_privilege('authenticated', 'public.stop_account_package_share(uuid,uuid)', 'EXECUTE')
       or has_function_privilege('anon', 'public.stop_account_package_share(uuid,uuid)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.add_account_package_file(uuid,uuid,text,text,text,text,integer,integer)', 'EXECUTE')
-      or has_function_privilege('anon', 'public.add_account_package_file(uuid,uuid,text,text,text,text,integer,integer)', 'EXECUTE') then
+      or has_function_privilege('anon', 'public.add_account_package_file(uuid,uuid,text,text,text,text,integer,integer)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.remove_account_package_email_note(uuid,uuid)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.remove_account_package_email_note(uuid,uuid)', 'EXECUTE') then
     raise exception 'A user can act for another account';
   end if;
 end;

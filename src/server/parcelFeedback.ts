@@ -78,6 +78,12 @@ export function shownParcel(row: JsonObject): JsonObject {
   };
 }
 
+/** An answer as it is kept: a reader's, or a connected assistant's report from a chat (`assistant`, `chat`). */
+export type KeptParcelFeedback = Omit<ParcelFeedbackValues, 'app' | 'asked'> & {
+  app: ParcelFeedbackValues['app'] | 'assistant';
+  asked: ParcelFeedbackValues['asked'] | 'chat';
+};
+
 /**
  * Keeps an answer about the parcel of `row`, reached through an account or a
  * link, with the build of the app that gave it (`appBuild`). An answer the table refuses (`full`, `closed`) is counted and logged;
@@ -86,7 +92,7 @@ export function shownParcel(row: JsonObject): JsonObject {
 export async function keepParcelFeedback(
   service: SupabaseServiceClient,
   row: JsonObject,
-  values: ParcelFeedbackValues,
+  values: KeptParcelFeedback,
   via: 'account' | 'link',
   build: string | null,
 ): Promise<'stored' | 'replaced' | 'full' | 'closed'> {

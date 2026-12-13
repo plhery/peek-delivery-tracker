@@ -606,7 +606,8 @@ order by parcels desc, carrier;
 \echo '   carriers: no carrier found, or the wrong one; adapters: the carrier''s status, steps, times or places, or a parcel'
 \echo '   not received that the page said a carrier''s scan delivered; delivery-tracker: a wrong estimate (the carrier''s'
 \echo '   date or Peek AI''s, in shown.peek_ai), or no reason given. A parcel not received that the page said is on its'
-\echo '   way, or delivered by steps written in advance, is only counted.'
+\echo '   way, or delivered by steps written in advance, is only counted. app assistant: a connected assistant says the'
+\echo '   carrier''s own tracking website shows the parcel otherwise.'
 \echo '   Close each one once it is routed or handled:'
 \echo '   ops/review/close-feedback.sql with its id and a review note (docs/OBSERVABILITY.md)'
 select format('%s right, %s wrong, %s found elsewhere, %s not received', count(*) filter (where answer = 'right'),
@@ -619,7 +620,7 @@ where created_at >= :since and created_at < :upto \gset feedback_
 -- carrier's name shows its first three words with digits masked, and a tracking page shows its
 -- host alone.
 select f.id, f.updated_at >= :since and f.updated_at < :upto as new, to_char(f.created_at, 'YYYY-MM-DD HH24:MI') as given,
-       f.carrier, f.answer,
+       f.carrier, f.answer, f.app,
        coalesce(nullif(array_to_string(f.reasons, ','), ''), '-') as reasons,
        case when f.note is null then 'no' else 'yes' end as note,
        coalesce(left(substring(regexp_replace(f.carrier_name, '[0-9]+', '#', 'g') from '^\s*([^[:space:]]+(?:\s+[^[:space:]]+){0,2})'), 40),

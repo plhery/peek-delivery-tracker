@@ -838,9 +838,9 @@ Key server modules:
   - The consent page, `/oauth/authorize`, names the client, the host its metadata document
     comes from (or warns that a registered name can't be checked) and where the answer goes,
     and grants only what the owner allows: `parcels:read` (`list_parcels`, `get_parcel`,
-    `check_parcel`, `find_carriers`), `parcels:write` (`add_parcels`, `keep_order`, `add_order_number`,
-    `amazon_import_steps`) and `parcels:edit`
-    (`rename_parcel`, `set_parcel_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
+    `check_parcel`, `report_tracking_difference`, `find_carriers`), `parcels:write` (`add_parcels`,
+    `keep_order`, `add_order_number`, `amazon_import_steps`) and `parcels:edit`
+    (`rename_parcel`, `set_parcel_note`, `remove_email_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
     `set_parcel_notifications`, `share_parcel`, `stop_sharing_parcel`, `archive_parcel`,
     `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit, share or
     archive asks the owner for a new consent. It sends the browser nowhere before
@@ -911,6 +911,15 @@ Key server modules:
     bytes and keeps it as an upload (`parcelFiles.ts`, `add_account_package_file`), and the
     same name and size again is the file kept. `remove_parcel_file` removes one by its id or
     name. `get_parcel` gives each file's id, name, type and size, never its content.
+    `remove_email_note` removes what forwarded emails listed for a parcel as the app's Remove
+    does (`remove_account_package_email_note` over `remove_package_email_note`), and only where
+    there is a list: removing one also stops later emails listing anything for that parcel.
+  - `report_tracking_difference` keeps what an assistant says the carrier's own tracking website
+    shows otherwise as a reader's "wrong" answer (`keepParcelFeedback`), with `app` `assistant`
+    and `asked` `chat`: what differs as the reasons a reader picks, its words as the note.
+    Its id comes from the number, reasons and words, so a repeated call replaces it. The
+    controller's review lists it with readers' answers; reader-answer weeks and
+    `goals_daily.feedback_7d` leave it out.
     `rename_parcel` and `set_parcel_note` change an order's title and note when no parcel
     answers to the id or name given.
   - No tool deletes a parcel or an order: deleting for good is too easy for an assistant to get

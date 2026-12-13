@@ -1,12 +1,13 @@
 import 'server-only';
 
+import { createHash } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/server';
 import { DateTime, IANAZone } from 'luxon';
 import { normalizeDeliveryPostcode } from 'universal-parcel-scraper';
 import { z } from 'zod';
 import en from '../../../shared/locales/en.json';
 import type {
-  ApiPackageRow, ApiPeekAi, ApiShopWait, ApiTokenParcel, ApiTokenParcelSort, ApiTokenParcelStatus, ApiTokenParcelsResponse, ApiTokenPeekAi,
+  ApiPackageRow, ApiParcelFeedbackReason, ApiPeekAi, ApiShopWait, ApiTokenParcel, ApiTokenParcelSort, ApiTokenParcelStatus, ApiTokenParcelsResponse, ApiTokenPeekAi,
   ApiTokenPostcodeAsk,
 } from '../../generated/apiContract';
 import { searchCarriers, shapeCarrier } from '../../lib/carrierPicker';
@@ -29,13 +30,14 @@ import { withEventPlaces } from '../eventPlaces';
 import { wakeAssistantAddedWorker, wakeSyncWorker } from '../background';
 import { recordAssistantToolCall, recordParcelOrder, recordParcelShare, recordProviderInput } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
+import { keepParcelFeedback } from '../parcelFeedback';
 import { addParcelsFromText, MOST_TEXT_LENGTH, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { storedFile } from '../parcelFiles';
 import { assistantNote, MAX_PARCEL_FILES, type AssistantNote } from '../parcelNotes';
 import { accountOrders, createOrder, findOrder, updateOrder } from '../parcelOrders';
 import { holdsPostcodeCountry, savePostcodeCountry } from '../postcodeCountry';
 import { privateValues, redactedScans, viewerStatusText } from '../privateDetails';
-import { assistantServerTitle } from '../siteSettings';
+import { assistantServerTitle, parcelFeedbackOn } from '../siteSettings';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
 import { keptByOwner } from '../toVerify';
 import { isRecord, type JsonObject } from '../types';
@@ -389,6 +391,7 @@ export const TOOL_SCOPES = {
   amazon_import_steps: 'parcels:write',
   rename_parcel: 'parcels:edit',
   set_parcel_note: 'parcels:edit',
+  remove_email_note: 'parcels:edit',
   add_parcel_file: 'parcels:edit',
   remove_parcel_file: 'parcels:edit',
   change_carrier: 'parcels:edit',
@@ -400,6 +403,7 @@ export const TOOL_SCOPES = {
   list_parcels: 'parcels:read',
   get_parcel: 'parcels:read',
   check_parcel: 'parcels:read',
+  report_tracking_difference: 'parcels:read',
   find_carriers: 'parcels:read',
 } as const satisfies Record<string, Scope>;
 export type ToolName = keyof typeof TOOL_SCOPES;
@@ -614,6 +618,33 @@ function giftText(value: string, limit: number, what: string): string | null {
   return value.replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim() || null;
 }
 
+/**
+ * What report_tracking_difference may say differs, as the reasons a reader picks (`parcel_feedback.reasons`): a
+ * pickup point is a place, a delivery Peek hasn't seen is "it has arrived".
+ */
+const DIFFERENCES = {
+  status: 'status',
+  scans: 'steps',
+  time_or_place: 'time_place',
+  pickup_point: 'time_place',
+  delivered: 'arrived',
+  carrier: 'carrier',
+  expected_day: 'estimate',
+  other: 'other',
+} as const satisfies Record<string, ApiParcelFeedbackReason>;
+type Difference = keyof typeof DIFFERENCES;
+
+/**
+ * A report's id, from what it says alone: the same report sent again replaces itself within the hour and is refused
+ * after (`record_parcel_feedback`), so a repeated call keeps one. It holds no more than the row it names: the number is
+ * kept beside it, and nothing of the account.
+ */
+function reportId(number: string, reasons: readonly string[], note: string): string {
+  const hex = createHash('sha256').update([number, reasons.join(','), note].join('\n')).digest('hex');
+  const variant = (8 | (Number.parseInt(hex[16]!, 16) & 3)).toString(16);
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
 /** How long check_parcel waits for its check, and how often it looks: most checks end in a few seconds. */
 const CHECK_WAIT_MS = 20_000;
 const CHECK_POLL_MS = 1_000;
@@ -673,15 +704,16 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.4.0' },
+    { name: serverName(title), title, version: '1.5.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
       capabilities: { tools: { listChanged: false } },
       instructions: 'Peek follows the user\'s parcels. add_parcels reads tracking numbers out of text, such as a shipping '
         + 'email\'s, and follows them; list_parcels and get_parcel tell where each parcel is, and check_parcel asks its '
-        + 'carrier for news now. rename_parcel names a parcel; set_parcel_note writes the user\'s private note on it, and '
-        + 'add_parcel_file and remove_parcel_file its photos and PDFs; change_carrier tells Peek which carrier delivers one, by '
+        + 'carrier for news now; report_tracking_difference tells Peek when the carrier\'s own website shows a parcel '
+        + 'otherwise. rename_parcel names a parcel; set_parcel_note writes the user\'s private note on it, '
+        + 'add_parcel_file and remove_parcel_file its photos and PDFs, and remove_email_note removes what an email listed; change_carrier tells Peek which carrier delivers one, by '
         + 'the id find_carriers gives; set_parcel_notifications turns its notifications off or on; share_parcel makes a '
         + 'link that shows it to anyone who has it, only when the user asks, and stop_sharing_parcel stops it; '
         + 'archive_parcel puts one away and restore_parcel brings it back. An order with '
@@ -998,6 +1030,29 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     // A note keeps a parcel an email added to verify, as the app's note does (toVerify.ts).
     await keptByOwner(service, caller.userId, id);
     return answer({ id, note });
+  }));
+
+  server.registerTool('remove_email_note', {
+    title: 'Remove what an email listed for a parcel',
+    description: 'Removes what an email the user forwarded to Peek listed for one of their parcels, which get_parcel '
+      + 'gives as emailNote and the user sees above their note, as "Remove" does in Peek: its items, order number and '
+      + 'codes go from Peek, and later emails list nothing more for this parcel. The email itself still holds them. To '
+      + 'keep some of its details, write them in the user\'s note with set_parcel_note first.',
+    inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    _meta: security('remove_email_note'),
+  }, allowed('remove_email_note', async ({ parcel: named }: { parcel: string }) => {
+    const row = await ownedRow(service, caller.userId, named, { note: true });
+    if (!row) return refusal(NO_PARCEL);
+    const id = String(row.id);
+    // Only a parcel with a list loses it: removing none would also keep later emails from listing anything.
+    if (!assistantNote(row).emailNote) {
+      return answer({ id, removed: false }, 'No email listed anything for this parcel, or it was removed already.');
+    }
+    if (!await service.removeAccountPackageEmailNote(caller.userId, id)) return refusal(NO_PARCEL);
+    // An edit keeps a parcel an email added to verify, as the app's does (toVerify.ts).
+    await keptByOwner(service, caller.userId, id);
+    return answer({ id, removed: true });
   }));
 
   server.registerTool('add_parcel_file', {
@@ -1451,6 +1506,55 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const parcel = asParcel(after);
     const news = parcel.events.some((event) => !before.has(event.id));
     return answer({ ...parcelSummary(parcel, showPeekAi), check, news });
+  }));
+
+  server.registerTool('report_tracking_difference', {
+    title: 'Tell Peek its tracking differs from the carrier\'s',
+    description: 'Tells Peek that the carrier\'s own tracking website shows one of the user\'s parcels otherwise than '
+      + 'Peek does: another status, scans Peek lacks, another time, place or pickup point, another carrier, a delivery '
+      + 'Peek hasn\'t seen, another expected day. Use it for such a difference alone, small ones too, whether the user '
+      + 'told you of it or you saw it on the carrier\'s website yourself; compare with get_parcel or check_parcel first. '
+      + 'Peek\'s team reads each report to make its tracking right for every parcel of that carrier. Peek keeps it with '
+      + 'the tracking number and what Peek showed, without the user\'s account, and answers nothing back.',
+    inputSchema: z.object({
+      parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number'),
+      differs: z.array(z.enum(Object.keys(DIFFERENCES) as [Difference, ...Difference[]])).min(1).max(8)
+        .describe('What differs: status, scans (missing or extra), time_or_place, pickup_point, delivered (the website '
+          + 'says it was delivered), carrier, expected_day or other'),
+      what: z.string().min(1).max(4000).describe('What the carrier\'s website shows and how Peek differs, naming the '
+        + 'website: "dhl.de says out for delivery from Basel at 09:12; Peek still shows in transit". Leave out people\'s '
+        + 'names, addresses, phone numbers and codes'),
+    }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    _meta: security('report_tracking_difference'),
+  }, allowed('report_tracking_difference', async ({ parcel: named, differs, what }: {
+    parcel: string; differs: Difference[]; what: string;
+  }) => {
+    if (!parcelFeedbackOn()) return refusal('This Peek takes no reports.');
+    // As a reader's words are kept (`parcelFeedbackValues`): without control characters but its lines.
+    const note = what.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
+    if (!note) return refusal('Say what the carrier\'s website shows and how Peek differs.');
+    const row = await ownedRow(service, caller.userId, named);
+    if (!row) return refusal(NO_PARCEL);
+    const reasons = [...new Set(differs.map((difference) => DIFFERENCES[difference]))].sort();
+    const stored = await service.getAuthAccount(caller.userId).then((account) => account?.locale ?? null, () => null);
+    const outcome = await keepParcelFeedback(service, row, {
+      id: reportId(String(row.tracking_number ?? ''), reasons, note),
+      answer: 'wrong',
+      reasons,
+      note,
+      carrierName: null,
+      trackingPage: null,
+      pageSaid: null,
+      asked: 'chat',
+      app: 'assistant',
+      locale: (stored && tagLocale(stored)) || 'en',
+    }, 'account', null);
+    if (outcome === 'full') return refusal('Peek has had many reports on this parcel today: it needs no more.');
+    const id = String(row.id);
+    return outcome === 'stored'
+      ? answer({ id, reported: true }, 'Reported: Peek\'s team will look at it.')
+      : answer({ id, reported: false }, 'This report was sent already.');
   }));
 
   server.registerTool('find_carriers', {

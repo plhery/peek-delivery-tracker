@@ -87,10 +87,11 @@ using Peek involves.
   tracking numbers it adds and the name given, never the text itself.
 - The links you make to share a parcel or to follow one without an account, and
   what each link shows.
-- What you answer when a parcel's page asks whether it is right: the answer,
-  the reasons you pick and anything you write, with the parcel's tracking
-  number and what the service showed for it. No account, link or device is
-  stored with an answer.
+- What you answer when a parcel's page asks whether it is right, and what an
+  assistant you connect reports the carrier's own tracking website shows
+  otherwise: the answer, the reasons and anything written, with the parcel's
+  tracking number and what the service showed for it. No account, link or
+  device is stored with an answer.
 - When your apps last loaded your parcels, to within five minutes. It decides
   how often the service asks carriers about them.
 - A keyed hash of the random counting identifier your apps and browser send
@@ -484,6 +485,10 @@ with the parcel's tracking number, its carrier, the status and latest scans the
 service held at that moment, the app and language you answered in, and what you
 write: a note, or a carrier's name and its tracking page. It is used to find
 and fix what Peek shows wrongly.
+
+An assistant you connect can tell Peek, in the same way, that the carrier's own
+tracking website shows a parcel otherwise: what differs and its own words about
+it, stored as an answer from the assistant.
 
 An answer is stored without your account, the link you opened or anything
 about your device. It therefore cannot be found from an account, is not part of

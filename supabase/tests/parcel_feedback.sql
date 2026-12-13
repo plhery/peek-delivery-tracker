@@ -195,6 +195,47 @@ begin
 end;
 $$;
 
+-- An assistant's report of what the carrier's own site shows otherwise is kept as a wrong answer from a chat, and
+-- counts in neither the goals' answers nor the readers' weeks: it only ever says what is off.
+do $$
+declare
+  this_week constant date := date_trunc('week', now() at time zone 'UTC')::date;
+  today constant date := (now() at time zone 'UTC')::date;
+  was metrics.reader_answer_weeks;
+  now_counted metrics.reader_answer_weeks;
+  goals_before integer;
+  outcome text;
+begin
+  select * into was from metrics.reader_answer_weeks as counted where counted.week = this_week;
+  perform metrics.record_goals(today);
+  select feedback_7d into goals_before from metrics.goals_daily where day = today;
+  outcome := pg_temp.answer('f4000000-0000-4000-8000-000000000601', 'FEEDBACKTEST0008', 'wrong',
+    '{"app": "assistant", "asked": "chat", "via": "account", "reasons": ["time_place"], "note": "The carrier site names another pickup point"}');
+  if outcome <> 'stored'
+      or (select (app, asked) from public.parcel_feedback where id = 'f4000000-0000-4000-8000-000000000601')
+        is distinct from ('assistant'::text, 'chat'::text) then
+    raise exception 'An assistant''s report must be kept as a report from a chat';
+  end if;
+  update public.parcel_feedback set outcome = 'ours', reviewed_at = now(), review_note = 'Pickup point fixed'
+  where id = 'f4000000-0000-4000-8000-000000000601';
+  select * into now_counted from metrics.reader_answer_weeks as counted where counted.week = this_week;
+  if (coalesce(now_counted.judged, 0), coalesce(now_counted.not_good, 0), coalesce(now_counted.ours, 0))
+      is distinct from (coalesce(was.judged, 0), coalesce(was.not_good, 0), coalesce(was.ours, 0)) then
+    raise exception 'An assistant''s report must count in no readers'' week';
+  end if;
+  perform metrics.record_goals(today);
+  if (select feedback_7d from metrics.goals_daily where day = today) is distinct from goals_before then
+    raise exception 'An assistant''s report must count in no goal';
+  end if;
+  begin
+    perform pg_temp.answer('f4000000-0000-4000-8000-000000000602', 'FEEDBACKTEST0008', 'wrong',
+      '{"asked": "email", "reasons": ["status"]}');
+    raise exception 'An answer asked anywhere else must be refused';
+  exception when check_violation then null;
+  end;
+end;
+$$;
+
 -- An answer asked before the page caught up with a check on its way judged an old state: no week counts it.
 do $$
 declare

@@ -784,11 +784,11 @@ export function recordParcelAlertSet(outcome: ParcelAlertOutcome, app: ParcelAle
   count(runtime.parcelAlertSetTotal, 'parcel_alert_set_total', { outcome, app });
 }
 
-/** A reader's answer about a parcel: kept, kept in place of its first words, or refused. */
+/** A reader's answer about a parcel, or an assistant's report (app `assistant`): kept, kept in place of its first words, or refused. */
 export function recordParcelFeedback(
   answer: 'right' | 'wrong' | 'found_elsewhere' | 'not_received',
   via: 'account' | 'link',
-  app: 'web' | 'ios' | 'android',
+  app: 'web' | 'ios' | 'android' | 'assistant',
   outcome: 'stored' | 'replaced' | 'full' | 'closed',
 ): void {
   count(runtime.parcelFeedbackTotal, 'parcel_feedback_total', { answer, via, app, outcome });

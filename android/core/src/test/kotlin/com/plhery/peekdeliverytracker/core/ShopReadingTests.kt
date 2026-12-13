@@ -5,6 +5,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
+import java.util.UUID
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -183,6 +184,94 @@ class ShopReadingTests {
         assertFalse(filters.pickable)
         // Still on its way: its order stays under On their way.
         assertEquals("402-0000000-0000001", list.onTheWay.first().order)
+    }
+
+    @Test
+    fun aLineAddedFromAnEarlierListIsInPeekEvenWithoutItsNumber() {
+        val kettle = UUID.fromString("00000000-0000-4000-8000-0000000000a1")
+        val lampOrder = UUID.fromString("00000000-0000-4000-8000-0000000000a2")
+        val added = mapOf(
+            "402-0000000-0000001/SynthShip01/0" to ShopImport(parcel = kettle.toString()),
+            "402-0000000-0000002/SynthShip03/0" to ShopImport(order = lampOrder.toString()),
+        )
+        val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon", added = added)
+        val (first, filters) = list.onTheWay.first().picks
+        assertEquals(ShopPick.Kind.InPeek, first.kind)
+        assertEquals(ShopPick.Kind.OnTheWay, filters.kind)
+        // The lamp's order is kept until it ships.
+        val lamp = list.onTheWay[1].picks.single()
+        assertEquals(ShopPick.Kind.InPeek, lamp.kind)
+        assertFalse(lamp.pickable)
+        // An order kept without packages stays in Peek too.
+        val waiting = ShopReaderOrder(order = "402-0000000-0000007", placed = "2026-12-13", items = listOf("Tapis de yoga"), packages = emptyList(), nothing = false)
+        val kept = mapOf(shopOrderKey("402-0000000-0000007") to ShopImport(order = lampOrder.toString()))
+        assertEquals(ShopPick.Kind.InPeek, shopPickList(listOf(waiting), emptyMap(), emptySet(), "Amazon", kept).picks.single().kind)
+    }
+
+    @Test
+    fun anOrderKeptWithoutANumberTakesItsFirstPackageWithOne() {
+        val order = UUID.fromString("00000000-0000-4000-8000-0000000000b1")
+        val other = UUID.fromString("00000000-0000-4000-8000-0000000000b2")
+        val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
+        // Kept from the order's line, before it had packages: its first package with a number gives it one.
+        val byOrder = shopNumbering(list, mapOf(shopOrderKey("402-0000000-0000001") to order))
+        assertEquals(listOf("402-0000000-0000001/SynthShip01/0" to order), byOrder.map { it.first.key to it.third })
+        assertEquals("402-0000000-0000001", byOrder.single().second.order)
+        // Kept from a package's line: that package, once it has a number; the lamp has none yet.
+        val byPackage = shopNumbering(
+            list,
+            mapOf("402-0000000-0000001/SynthShip02/0" to order, "402-0000000-0000002/SynthShip03/0" to other),
+        )
+        assertEquals(listOf("402-0000000-0000001/SynthShip02/0" to order), byPackage.map { it.first.key to it.third })
+        assertEquals(emptyList<Triple<ShopPick, ShopPickOrder, UUID>>(), shopNumbering(list, emptyMap()))
+    }
+
+    @Test
+    fun whatTheLinesBecameIsKeptByAccountAndSite() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val two = UUID.fromString("00000000-0000-4000-8000-000000000002")
+        val parcel = UUID.fromString("00000000-0000-4000-8000-0000000000c1")
+        val order = UUID.fromString("00000000-0000-4000-8000-0000000000c2")
+        val imports = ShopImports(defaults)
+        imports.parcel(one, "amazon.fr", "a/b/0", parcel)
+        imports.order(one, "amazon.fr", "c/", order)
+        imports.order(one, "amazon.de", "d/", order)
+        val kept = ShopImports(defaults).of(one, "amazon.fr")
+        assertEquals(setOf("a/b/0", "c/"), kept.keys)
+        assertEquals(parcel, kept.getValue("a/b/0").parcelId)
+        assertNull(kept.getValue("a/b/0").orderId)
+        assertEquals(order, kept.getValue("c/").orderId)
+        assertEquals(setOf("d/"), imports.of(one, "amazon.de").keys)
+        assertEquals(emptyMap<String, ShopImport>(), imports.of(two, "amazon.fr"))
+        // A line added again keeps what it became last.
+        imports.order(one, "amazon.fr", "a/b/0", order)
+        assertEquals(ShopImport(order = order.toString()), imports.of(one, "amazon.fr").getValue("a/b/0"))
+        // What can't be read is nothing.
+        defaults.set("{\"amazon.fr\":", forKey = "sdt.shopImports.v1.$two")
+        assertEquals(emptyMap<String, ShopImport>(), imports.of(two, "amazon.fr"))
+    }
+
+    @Test
+    fun theLinesShownAreKeptByAccountAndSiteTheLatestFiveHundred() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val two = UUID.fromString("00000000-0000-4000-8000-000000000002")
+        val imports = ShopImports(defaults)
+        imports.saw(one, "amazon.fr", listOf("a/b/0", "c/"))
+        imports.saw(one, "amazon.fr", listOf("c/", "e/f/0"))
+        imports.saw(one, "amazon.de", listOf("d/"))
+        assertEquals(setOf("a/b/0", "c/", "e/f/0"), ShopImports(defaults).seen(one, "amazon.fr"))
+        assertEquals(setOf("d/"), imports.seen(one, "amazon.de"))
+        assertEquals(emptySet<String>(), imports.seen(two, "amazon.fr"))
+        imports.saw(two, "amazon.fr", (1..510).map { "$it/" })
+        val kept = imports.seen(two, "amazon.fr")
+        assertEquals(500, kept.size)
+        assertFalse("10/" in kept)
+        assertTrue("11/" in kept && "510/" in kept)
+        // What can't be read is nothing.
+        defaults.set("{\"amazon.fr\":", forKey = "sdt.shopImportsSeen.v1.$one")
+        assertEquals(emptySet<String>(), imports.seen(one, "amazon.fr"))
     }
 
     @Test

@@ -240,9 +240,14 @@ internal fun DeliveryList(state: DeliveriesState) {
     val serverNotice = appNotice?.takeUnless { source.storeScreenshots }?.let { shown ->
         AppNotices.text(shown, language)?.let { ListItem.AppNotice(shown.id, it, AppNotices.button(shown)) }
     }
+    // What Import from shops' reads on opening found, in one line, counted each time the list shows it anew.
+    val finds = source.shopFinds
+    val shopFound = finds.found.firstOrNull()?.read?.rules?.let { ListItem.ShopFound(it.shop, it.name, finds.count) }
+    val foundReads = finds.found.map { it.read }
+    LaunchedEffect(foundReads) { shopFound?.let { source.action("shop-import-found-shown", reason = it.shop) } }
     val entries = listEntries(
         state, sideBySide, guest, loading, notice, serverNotice, maintenance, firstLoad, invitation = state.invitationShown && largeText, shopWaits,
-        orders,
+        orders, shopFound,
     )
     state.itemKeys = entries.map { it.key }
     state.itemTops = entries.map { with(density) { it.top.toPx() } }
@@ -613,6 +618,10 @@ private sealed interface ListItem {
     /** An order without a tracking number yet, after the shop waits ([OrderCard]). */
     @Immutable
     data class Order(val order: com.plhery.peekdeliverytracker.core.api.ParcelOrder) : ListItem
+
+    /** The packages Import from shops' reads on opening found, [count] of them, from [shop] ([name]) ([ShopFoundRow]). */
+    @Immutable
+    data class ShopFound(val shop: String, val name: String, val count: Int) : ListItem
 }
 
 /**
@@ -632,6 +641,7 @@ private fun listEntries(
     invitation: Boolean,
     shopWaits: List<com.plhery.peekdeliverytracker.core.api.ShopWait>,
     orders: List<com.plhery.peekdeliverytracker.core.api.ParcelOrder>,
+    shopFound: ListItem.ShopFound?,
 ): List<ListEntry> {
     val layout = state.layout
     val parcels = state.parcels
@@ -652,6 +662,7 @@ private fun listEntries(
     if (custom) first("chips", "chips", ListItem.Chips)
     if (maintenance is ListItem.Maintenance) first("maintenance", "maintenance", maintenance)
     notice?.let { first("notice", "notice", it) }
+    shopFound?.let { first("shopFound", "shopFound", it) }
     if (!loading) {
         if (parcels.isEmpty() && maintenance is ListItem.MaintenanceEmpty) {
             first("maintenanceEmpty", "maintenanceEmpty", maintenance)
@@ -723,6 +734,10 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         )
         is ListItem.Notice -> ListNotice(state, item)
         is ListItem.AppNotice -> AppNoticeRow(item) { state.source.appNotices.hide(item.id) }
+        is ListItem.ShopFound -> ShopFoundRow(item) {
+            state.source.action("shop-import-found-review", reason = item.shop)
+            state.source.shopFinds.review()
+        }
         ListItem.NoResults -> NoResults(state)
         is ListItem.Next -> NextCard(state, item)
         is ListItem.OnTheWay -> OnTheWayCard(state, item)
@@ -831,6 +846,36 @@ private fun AppNoticeRow(item: ListItem.AppNotice, onHide: () -> Unit) {
 
 /** The notice's ×'s target, which the banner leaves room for at its end. */
 private val APP_NOTICE_HIDE_SIZE = 48.dp
+
+/**
+ * What Import from shops' reads on opening found, under the notices: on Peek's soft yellow with corners of 14, as the
+ * server's notice, the box in semibold subheadline 10 from "2 new Amazon packages" in subheadline in the ink, and Review
+ * in footnote medium on a paper capsule 34 tall at its end. The whole line is one button, which opens their pick list.
+ */
+@Composable
+private fun ShopFoundRow(item: ListItem.ShopFound, onReview: () -> Unit) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val localizer = LocalLocalizer.current
+    val text = localizer.text("shopImport.found.many", mapOf("count" to item.count, "shop" to item.name))
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag(LIST_SHOP_FOUND)
+            .button(interactionSource = null, indication = PressStyle.Tactile, role = Role.Button, onClick = onReview)
+            .semantics(mergeDescendants = true) {}
+            .background(colors.yellowSoft, ContinuousRoundedShape(Radii.noticeBanner))
+            .padding(start = 16.dp, top = 10.dp, end = 10.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PeekSymbol("shippingbox", Modifier.clearAndSetSemantics {}, font = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold), tint = colors.ink)
+        Text(text, Modifier.weight(1f), color = colors.ink, style = type.style(IosTextStyle.Subheadline).sfLines())
+        Box(Modifier.heightIn(min = 34.dp).background(colors.paper, CapsuleShape).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+            Text(localized("shopImport.review"), color = colors.ink, style = type.style(IosTextStyle.Footnote, FontWeight.Medium).sfLines(), maxLines = 1)
+        }
+    }
+}
 
 /**
  * FirstOpenView's `DeviceAccountRow` (A-S19): "link.account.title" in subheadline medium in the ink over
@@ -1323,5 +1368,6 @@ const val LIST_MAINTENANCE_EMPTY = "deliveries.maintenance"
 const val DEVICE_ACCOUNT_ROW = "deliveries.account"
 const val DEVICE_ACCOUNT_HIDE = "deliveries.account.hide"
 const val APP_NOTICE = "deliveries.appNotice"
+const val LIST_SHOP_FOUND = "deliveries.shopFound"
 const val APP_NOTICE_BUTTON = "deliveries.appNotice.button"
 const val APP_NOTICE_HIDE = "deliveries.appNotice.hide"

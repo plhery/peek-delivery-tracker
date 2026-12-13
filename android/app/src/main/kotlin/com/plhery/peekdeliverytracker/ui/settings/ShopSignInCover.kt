@@ -117,6 +117,15 @@ interface ShopWebPages {
      * [events] what it hears. Throws where no WebView can be made.
      */
     fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage
+
+    /**
+     * Forgets the sign-in in [profile] now, on a site disconnected: its cookies and storage, or, where the WebView has
+     * no profiles, those of the site's [hosts]. The profile itself goes in a later run ([sweep]).
+     */
+    fun forget(profile: String, hosts: List<String>)
+
+    /** Deletes the [profiles] forgotten that nothing in this run has loaded; answers those gone. */
+    fun sweep(profiles: Set<String>): Set<String>
 }
 
 /**

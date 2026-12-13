@@ -142,6 +142,40 @@ class ShopImportTests {
         assertEquals("amazon.fr", amazon.likelySite(Locale("fr"))?.site)
     }
 
+    /**
+     * A long list of sites reads in order: the reader's country's first, then the others by their country's name in the
+     * app's language, whatever sites the rules serve.
+     */
+    @Test
+    fun theSitesToPickFromPutTheReadersFirstThenTheOthersByCountry() {
+        val sites = listOf(
+            "amazon.fr", "amazon.de", "amazon.it", "amazon.co.uk", "amazon.com", "amazon.com.be", "amazon.co.jp",
+            "amazon.es", "amazon.nl", "amazon.se", "amazon.pl", "amazon.com.br",
+        ).map { site(it) }
+        assertEquals(
+            listOf(
+                "amazon.it", // Italie, the reader's
+                "amazon.de", // Allemagne
+                "amazon.com.be", // Belgique
+                "amazon.com.br", // Brésil
+                "amazon.es", // Espagne
+                "amazon.com", // États-Unis
+                "amazon.fr", // France
+                "amazon.co.jp", // Japon
+                "amazon.nl", // Pays-Bas
+                "amazon.pl", // Pologne
+                "amazon.co.uk", // Royaume-Uni
+                "amazon.se", // Suède
+            ),
+            shopSitePickOrder(sites, AppLanguage.Fr, Locale.ITALY).map { it.site },
+        )
+        assertEquals("Germany", shopSiteCountryName("amazon.de", AppLanguage.En))
+        assertEquals("United Kingdom", shopSiteCountryName("amazon.co.uk", AppLanguage.En))
+        assertEquals("Vereinigte Staaten", shopSiteCountryName("amazon.com", AppLanguage.De))
+        // Nowhere the reader's: by name alone.
+        assertEquals(listOf("amazon.fr", "amazon.de", "amazon.it"), shopSitePickOrder(sites.take(3), AppLanguage.En, Locale.JAPAN).map { it.site })
+    }
+
     // The store
 
     private class FakeClient : ShopImportClient {

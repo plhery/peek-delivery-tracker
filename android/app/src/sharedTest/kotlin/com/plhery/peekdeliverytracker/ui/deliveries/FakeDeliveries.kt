@@ -15,6 +15,7 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.TurnstilePresenter
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -65,6 +66,7 @@ import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopWait
@@ -75,6 +77,7 @@ import com.plhery.peekdeliverytracker.ui.friends.FakeFriendsClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeAddByEmailClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeAssistantsClient
 import com.plhery.peekdeliverytracker.ui.settings.FakeShopImportClient
+import com.plhery.peekdeliverytracker.ui.settings.ShopFinds
 import com.plhery.peekdeliverytracker.ui.settings.FakeShopWebPages
 import java.io.File
 import java.time.Instant
@@ -578,6 +581,7 @@ class FakeDeliveries(
             id = addedId ?: UUID.randomUUID(), trackingNumber = CarrierCatalog.normalize(trackingNumber), label = label.trim(),
             carrier = carrier, createdAt = DateParser.isoString(now), syncStatus = addedStatus(trackingNumber), notificationsMuted = false,
             trackingUrl = trackingUrl, dpdPostcode = dpdPostcode, phoneDigits = phoneDigits,
+            shop = shopSite?.let { ParcelShop(site = it) },
         )
         parcels.value = parcels.value + parcel
         return parcel
@@ -816,10 +820,12 @@ class FakeDeliveries(
     /** The sign-in frame's pages, which load nothing: a test drives them. */
     override val shopPages = FakeShopWebPages()
     override val shopConnections by lazy { ShopConnections(shopImportDefaults) }
+    override val shopImports by lazy { ShopImports(shopImportDefaults) }
     override val shopImportClient: ShopImportClient get() = shopImportFake
 
     /** The shop reader as the app ships it. */
     override val shopReader: String by lazy { SharedResources.text("ShopReader.js") }
+    override val shopFinds = ShopFinds()
 
     /** The shop waits, which an account has none of until a test sets [FakeShopWaitsClient.waits]; the demo's wait shows only when a test sets [demoShopWait]. */
     val shopWaitsClient = FakeShopWaitsClient()

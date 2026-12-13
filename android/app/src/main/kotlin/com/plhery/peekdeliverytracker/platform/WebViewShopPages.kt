@@ -17,8 +17,10 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
+import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.ProfileStore
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
@@ -36,6 +38,50 @@ object WebViewShopPages : ShopWebPages {
     override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         val web = WebView(ContextThemeWrapper(context, android.R.style.Theme_Material_Light_NoActionBar))
         return shopPage(web, profile, keeps, events, WebViewShopProfiles)
+    }
+
+    /**
+     * The profile's cookies and storage cleared now (loading it, which keeps it from being deleted in this run); without
+     * profiles, the cookies of the site's hosts expired in the default one, on the host and the domains above it, and
+     * their storage deleted.
+     */
+    @SuppressLint("RequiresFeature")
+    override fun forget(profile: String, hosts: List<String>) {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
+            val kept = ProfileStore.getInstance().getProfile(profile) ?: return
+            kept.cookieManager.removeAllCookies(null)
+            kept.cookieManager.flush()
+            kept.webStorage.deleteAllData()
+            return
+        }
+        val cookies = CookieManager.getInstance()
+        val storage = WebStorage.getInstance()
+        for (host in hosts) {
+            val url = "https://$host"
+            val names = cookies.getCookie(url)?.split(';')?.map { it.substringBefore('=').trim() }?.filter { it.isNotEmpty() }.orEmpty()
+            val domains = host.split('.').let { labels -> (0..labels.size - 2).map { labels.drop(it).joinToString(".") } }
+            for (name in names) {
+                cookies.setCookie(url, "$name=; Max-Age=0; Path=/")
+                domains.forEach { cookies.setCookie(url, "$name=; Max-Age=0; Path=/; Domain=$it") }
+            }
+            storage.deleteOrigin(url)
+        }
+        cookies.flush()
+    }
+
+    /** Profiles a page or [forget] loaded in this run can't be deleted until the next; without profiles, none is left. */
+    @SuppressLint("RequiresFeature")
+    override fun sweep(profiles: Set<String>): Set<String> {
+        if (profiles.isEmpty() || !WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) return profiles
+        val store = ProfileStore.getInstance()
+        return profiles.filterTo(mutableSetOf()) { name ->
+            try {
+                store.deleteProfile(name)
+                true
+            } catch (_: IllegalStateException) {
+                false
+            }
+        }
     }
 }
 

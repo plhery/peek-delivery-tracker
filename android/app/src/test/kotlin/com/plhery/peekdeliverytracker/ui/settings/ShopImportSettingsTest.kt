@@ -4,7 +4,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -21,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.UserDefaults
+import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -47,8 +47,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Settings' "Import from shops": its row, marked Beta, only for an account the server opens it to (its 404 otherwise,
  * not asked again until the app starts again); the shops page with Amazon to connect or paused and the shops to come,
- * each wished for once on this device; and Amazon's page before the sign-in, with the sites open and the background
- * reading off until ticked. Each is counted.
+ * each wished for once on this device; and Amazon's page before the sign-in, with the sites open. Each is counted.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -211,21 +210,20 @@ class ShopImportSettingsTest {
     }
 
     @Test
-    fun connectOpensAmazonsPageWithItsOneOpenSiteAndTheBackgroundReadingOff() {
+    fun connectOpensAmazonsPageWithItsOneOpenSite() {
         show { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-connect"))
         assertTrue(shows(text("shopImport.amazon.title")))
-        assertTrue(shows(text("shopImport.promisePassword")))
-        assertTrue(shows(text("shopImport.promisePhone")))
+        // What Peek finds first, then the password; neither the iPhone's device line nor a background reading yet.
+        val find = compose.onNode(hasText(text("shopImport.promiseFind"))).fetchSemanticsNode().boundsInRoot
+        val password = compose.onNode(hasText(text("shopImport.promisePassword"))).fetchSemanticsNode().boundsInRoot
+        assertTrue(password.top >= find.bottom)
+        assertFalse(shows(text("shopImport.promisePhone")))
+        assertFalse(shows(text("shopImport.bg.title")))
         assertEquals("${text("shopImport.site")}, amazon.fr", words(SHOP_IMPORT_SITE))
         assertFalse(exists(SHOP_IMPORT_SITE_PICKER))
-
-        fun ticked() = node(SHOP_IMPORT_BACKGROUND).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ToggleableState)
-        assertEquals(ToggleableState.Off, ticked())
-        tap(SHOP_IMPORT_BACKGROUND)
-        assertEquals(ToggleableState.On, ticked())
         assertTrue(exists(SHOP_IMPORT_CONTINUE))
 
         // Back to the shops page, then to Settings.
@@ -237,15 +235,23 @@ class ShopImportSettingsTest {
         assertFalse(shows(text("shopImport.whenOpen")))
     }
 
-    /** Several open sites make a menu, the reader's country's first where it is one of them; the others aren't in it. */
+    /**
+     * Several open sites make a menu, the reader's country's first where it is one of them; the others aren't in it. The
+     * menu names each site's country, the sites by that name; the row says the site alone.
+     */
     @Test
     fun severalOpenSitesMakeAMenu() {
-        show { shopImportFake.offer = offer(amazon(open = listOf("amazon.fr", "amazon.de"))) }
+        show { shopImportFake.offer = offer(amazon(open = listOf("amazon.fr", "amazon.it", "amazon.de"))) }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         val site = node(SHOP_IMPORT_SITE).fetchSemanticsNode().config
         assertEquals(text("shopImport.site"), site.getOrNull(SemanticsProperties.ContentDescription)?.joinToString())
         assertEquals("amazon.fr", site.getOrNull(SemanticsProperties.StateDescription))
+        compose.onNodeWithTag(SHOP_IMPORT_SITE_PICKER, useUnmergedTree = true).performClick()
+        settle()
+        val names = listOf("amazon.fr · France", "amazon.de · Germany", "amazon.it · Italy")
+        val tops = names.map { name -> compose.onAllNodes(hasText(name)).fetchSemanticsNodes().single().boundsInRoot.top }
+        assertEquals(tops.sorted(), tops)
     }
 
     /** A shop paused on every site it was open on says so, and Connect is not there. */
@@ -268,12 +274,14 @@ class ShopImportSettingsTest {
         assertTrue(words(shopImportShopTag("amazon")).orEmpty().contains(text("shopImport.paused")))
     }
 
-    /** Continue to Amazon with the background reading ticked, and the frame that opens. */
-    private fun signIn(defaults: UserDefaults = MemoryDefaults()): FakeShopWebPage {
-        show(defaults = defaults) { shopImportFake.offer = offer() }
+    /** Continue to Amazon, and the frame that opens. */
+    private fun signIn(defaults: UserDefaults = MemoryDefaults(), rules: ShopImportRules = amazon()): FakeShopWebPage {
+        show(defaults = defaults) {
+            shopImportFake.offer = offer(rules)
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+        }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
-        tap(SHOP_IMPORT_BACKGROUND)
         tap(SHOP_IMPORT_CONTINUE)
         return source.shopPages.made.last()
     }
@@ -301,8 +309,8 @@ class ShopImportSettingsTest {
     }
 
     /**
-     * A check counts once; the orders reached connect the site on this device, once, and the frame closes. Orders the
-     * shop answered with an error (its robot page) connect nothing.
+     * A check counts once; the orders reached connect the site on this device, once, and the frame closes on Amazon's
+     * screen, where the site is read. Orders the shop answered with an error (its robot page) connect nothing.
      */
     @Test
     fun theOrdersReachedConnectTheSite() {
@@ -323,12 +331,45 @@ class ShopImportSettingsTest {
         val connection = ShopConnections(defaults).connections(UUID(0, 7)).single()
         assertEquals("amazon" to "amazon.fr", connection.shop to connection.site)
         assertEquals(ShopConnection.State.Connected, connection.state)
-        assertTrue(connection.background)
+        assertFalse(connection.background)
         assertFalse(exists(SHOP_SIGN_IN))
         assertEquals(1, page.torn)
-        // Back on the shops page, Amazon connected.
-        assertEquals("Amazon, ${text("shopImport.connected")}", words(shopImportShopTag("amazon")))
+        // Amazon's screen, the page to connect gone, and the site read at once in a page of its own.
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-shop-shown"))
         assertFalse(shows(text("shopImport.amazon.title")))
+        assertTrue(exists(SHOP_READ_READING))
+        assertEquals(2, source.shopPages.made.size)
+        assertEquals(shopProfile(UUID(0, 7), "amazon.fr"), source.shopPages.made.last().profile)
+    }
+
+    /**
+     * Once the read of a site connected for the first time is over, the shop's other open sites are offered, so they are
+     * signed in to one after another; with none left, nothing more opens. A site signed in to again offers nothing.
+     */
+    @Test
+    fun aSiteConnectedOffersTheOthersOnceItsReadIsOver() {
+        val page = signIn(rules = amazon(open = listOf("amazon.fr", "amazon.de")))
+        source.shopPages.shop = { url -> FakeShop.nothing()[url.replace("amazon.de", "amazon.fr")] }
+        page.at("https://www.amazon.fr/your-orders/orders")
+        repeat(10) { settle() }
+        assertTrue(exists(SHOP_READ_NOTHING))
+        assertTrue(counted("shop-import-sites-shown").isEmpty())
+
+        press(SHOP_READ_DONE)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-sites-shown"))
+        assertTrue(words(shopImportAddSiteTag("amazon.fr")).orEmpty().contains(text("shopImport.connected")))
+        // amazon.de's sign-in loads its orders, which connects it; its read finds nothing either.
+        tap(shopImportAddSiteTag("amazon.de"))
+        assertEquals(listOf<String?>("amazon.fr", "amazon.de"), counted("shop-import-sign-in"))
+        repeat(10) { settle() }
+        assertEquals(listOf<String?>("amazon.fr", "amazon.de"), counted("shop-import-connected"))
+        assertTrue(exists(SHOP_READ_NOTHING))
+        press(SHOP_READ_DONE)
+        // Both connected: Amazon's screen stays, without Add an Amazon site.
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-sites-shown"))
+        assertFalse(exists(SHOP_READ))
+        assertTrue(exists(shopImportSiteTag("amazon.de")))
+        assertFalse(exists(SHOP_IMPORT_ADD_SITE))
     }
 
     /** The back goes back in the page while it has a page to go back to, then closes the frame, which connects nothing. */

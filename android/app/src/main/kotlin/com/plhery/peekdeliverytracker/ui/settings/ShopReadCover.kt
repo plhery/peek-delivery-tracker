@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.ui.settings
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.MotionEvent
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
@@ -31,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -97,7 +99,8 @@ internal fun ShopReadCover(
         id = "shopRead",
         onClosed = { shown = null },
     ) {
-        shown?.let { ShopReadScreen(it, pages, onAdd, onAgain, onClose) }
+        // Each read its own screen, as Read now goes from one site to the next.
+        shown?.let { key(it) { ShopReadScreen(it, pages, onAdd, onAgain, onClose) } }
     }
 }
 
@@ -453,9 +456,12 @@ private fun TextAction(text: String, tag: String, action: () -> Unit, enabled: B
     )
 }
 
-/** The read's page, made in this window and given to the read; torn down as the read's screen moves on. */
+/**
+ * The read's page, made in this window and given to the read; torn down as the read's screen moves on. [hidden] where
+ * it lies under the app's own screen, a read on opening's: then TalkBack, focus and touches never reach it.
+ */
 @SuppressLint("ViewConstructor") // Made in code alone.
-private class ShopReadHolder(context: Context, read: ShopRead, pages: ShopWebPages) : FrameLayout(context) {
+internal class ShopReadHolder(context: Context, read: ShopRead, pages: ShopWebPages, private val hidden: Boolean = false) : FrameLayout(context) {
     private val page: ShopWebPage? = try {
         pages.page(context, read.profile, read::keeps, read)
     } catch (_: RuntimeException) {
@@ -463,9 +469,16 @@ private class ShopReadHolder(context: Context, read: ShopRead, pages: ShopWebPag
     }
 
     init {
+        if (hidden) {
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            descendantFocusability = FOCUS_BLOCK_DESCENDANTS
+        }
         page?.let { addView(it.view, LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
         read.attach(page)
     }
+
+    @SuppressLint("ClickableViewAccessibility") // Nothing to click: a hidden page takes no touch.
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean = if (hidden) false else super.dispatchTouchEvent(event)
 
     fun release() {
         val page = page ?: return

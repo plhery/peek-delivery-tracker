@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import java.net.URI
 import java.time.Instant
 import java.util.Locale
@@ -37,11 +38,13 @@ enum class ShopPage {
 /**
  * What the page at [url] is on [site]: off the site where it isn't https on one of the site's hosts, else by the first
  * of the rules' paths its own starts with, segment by segment (`/ap/signin` takes `/ap/signin/x`, not `/ap/signins`).
+ * The path is matched without the language segment the rules' `language` pattern finds (Amazon's `/-/en/`), as the
+ * reader matches it.
  */
 fun ShopImportRules.page(site: ShopImportSite, url: String): ShopPage {
     val address = siteAddress(site, url) ?: return ShopPage.Elsewhere
     val paths = paths ?: return ShopPage.Other
-    val path = address.rawPath.orEmpty().ifEmpty { "/" }
+    val path = withoutLanguage(address.rawPath.orEmpty(), paths.language).ifEmpty { "/" }
     return when {
         paths.signIn.any { under(path, it) } -> ShopPage.SignIn
         paths.checks.any { under(path, it) } -> ShopPage.Check
@@ -73,6 +76,16 @@ private fun siteAddress(site: ShopImportSite, url: String): URI? {
     return address.takeIf { site.hosts.any { it.lowercase(Locale.ROOT) == host } }
 }
 
+/** [path] with the first match of the rules' [language] pattern taken off; as it is where the pattern is absent or bad. */
+private fun withoutLanguage(path: String, language: String?): String {
+    if (language.isNullOrEmpty()) return path
+    return try {
+        Regex(language).replaceFirst(path, "")
+    } catch (_: IllegalArgumentException) {
+        path
+    }
+}
+
 private fun under(path: String, prefix: String): Boolean =
     prefix.isNotEmpty() && (path == prefix || path.startsWith(if (prefix.endsWith("/")) prefix else "$prefix/"))
 
@@ -94,6 +107,8 @@ data class ShopConnection(
     val since: Long,
     /** Whether the reader allowed Peek to read the site while the app is closed. */
     val background: Boolean = false,
+    /** When a read last reached the site's orders, in milliseconds since 1970; null before the first. */
+    val read: Long? = null,
 ) {
     @Serializable
     enum class State {
@@ -106,11 +121,36 @@ data class ShopConnection(
         /** The shop asks a check only the reader answers. */
         Check,
     }
+
+    /** Whether the reader has to do something before Peek reads the site again. */
+    val troubled: Boolean get() = state != State.Connected
+
+    /**
+     * Whether Peek reads the site as it comes to the front at [now] (milliseconds since 1970): connected, and last read,
+     * or signed in where it hasn't been read yet, [OPENING_READ_GAP] or longer ago (TECH.md, "What a read costs Amazon").
+     */
+    fun dueOnOpening(now: Long): Boolean = state == State.Connected && now - (read ?: since) >= OPENING_READ_GAP
+
+    companion object {
+        /** The shortest time between two reads of a site on opening: 30 minutes, in milliseconds. */
+        const val OPENING_READ_GAP = 30 * 60 * 1000L
+    }
 }
 
 /**
+ * What a shop's rows say of its sites on this device: how many are connected, when the latest read was ([read],
+ * milliseconds since 1970, or none yet), and the first site that signed the reader out or asks a check ([trouble]).
+ */
+data class ShopStanding(val sites: Int, val read: Long?, val trouble: ShopConnection?)
+
+/** How [connections], one shop's, stand together: null for none. */
+fun shopStanding(connections: List<ShopConnection>): ShopStanding? =
+    if (connections.isEmpty()) null else ShopStanding(connections.size, connections.mapNotNull { it.read }.maxOrNull(), connections.firstOrNull { it.troubled })
+
+/**
  * The sites this phone is connected to, for each account signed in to Peek on it: kept on this device alone, never
- * synced. [flow] follows an account's.
+ * synced. [flow] follows an account's. A site disconnected leaves its web data's profile to be deleted ([forgotten]), as a
+ * WebView profile can't be while this run of the app has loaded it; signing in to the site again keeps it.
  */
 class ShopConnections(private val defaults: UserDefaults, private val now: () -> Instant = AppClock::now) {
     private val flows = mutableMapOf<UUID, MutableStateFlow<List<ShopConnection>>>()
@@ -123,11 +163,49 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
 
     /**
      * The reader signed in to [site] of [shop] for [account]: it is connected from now, read while the app is closed
-     * where they allowed it ([background]).
+     * where they allowed it ([background]). Signed in again, it keeps its place and when it was last read.
      */
     fun connected(account: UUID, shop: String, site: String, background: Boolean) {
-        val kept = connections(account).filterNot { it.site == site }
-        save(account, kept + ShopConnection(shop, site, ShopConnection.State.Connected, now().toEpochMilli(), background))
+        val kept = connections(account)
+        val made = ShopConnection(shop, site, ShopConnection.State.Connected, now().toEpochMilli(), background, kept.firstOrNull { it.site == site }?.read)
+        save(account, if (kept.any { it.site == site }) kept.map { if (it.site == site) made else it } else kept + made)
+        setForgotten(forgotten() - shopProfile(account, site))
+    }
+
+    /**
+     * How a read of [site] ended for [account]: one that reached the orders makes it connected, read now; one stopped by
+     * the shop's sign-in or a check says so. A read that failed changes nothing.
+     */
+    fun ended(account: UUID, site: String, outcome: ShopReadResultRequestOutcome) {
+        val state = when (outcome) {
+            ShopReadResultRequestOutcome.Read, ShopReadResultRequestOutcome.Nothing -> ShopConnection.State.Connected
+            ShopReadResultRequestOutcome.SignedOut -> ShopConnection.State.SignedOut
+            ShopReadResultRequestOutcome.Check -> ShopConnection.State.Check
+            else -> return
+        }
+        val kept = connections(account)
+        if (kept.none { it.site == site }) return
+        save(account, kept.map { if (it.site == site) it.copy(state = state, read = if (state == ShopConnection.State.Connected) now().toEpochMilli() else it.read) else it })
+    }
+
+    /** Disconnects [site] for [account]: its web data's profile is to be deleted ([forgotten]). */
+    fun disconnect(account: UUID, site: String) {
+        val kept = connections(account)
+        if (kept.none { it.site == site }) return
+        save(account, kept.filterNot { it.site == site })
+        setForgotten(forgotten() + shopProfile(account, site))
+    }
+
+    /** The web data profiles of the sites disconnected, to delete once nothing in the app has loaded them. */
+    fun forgotten(): Set<String> = defaults.string(forKey = FORGOTTEN)?.split(',')?.filter { it.isNotEmpty() }?.toSet().orEmpty()
+
+    /** [profiles] are deleted: they are no longer [forgotten]. */
+    fun deleted(profiles: Set<String>) {
+        if (profiles.isNotEmpty()) setForgotten(forgotten() - profiles)
+    }
+
+    private fun setForgotten(profiles: Set<String>) {
+        if (profiles.isEmpty()) defaults.removeObject(forKey = FORGOTTEN) else defaults.set(profiles.sorted().joinToString(","), forKey = FORGOTTEN)
     }
 
     private fun state(account: UUID): MutableStateFlow<List<ShopConnection>> =
@@ -146,6 +224,7 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
 
     private companion object {
         val LIST = ListSerializer(ShopConnection.serializer())
+        const val FORGOTTEN = "sdt.shopProfilesForgotten.v1"
 
         fun key(account: UUID) = "sdt.shopConnections.v1.$account"
     }

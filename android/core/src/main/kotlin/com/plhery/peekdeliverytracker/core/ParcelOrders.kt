@@ -222,11 +222,11 @@ class ParcelOrdersStore(
     }
 
     /**
-     * Keeps an order named [label] for [owner] (Add's "Add without a number"): its card joins the list at once. Throws
-     * where it can't. A guest's stays on this phone, named as the web's front door names one; a name that is a link, or
+     * Keeps an order named [label] for [owner] (Add's "Add without a number"), and answers it: its card joins the list at
+     * once. Throws where it can't. A guest's stays on this phone, named as the web's front door names one; a name that is a link, or
      * no room left, keeps nothing.
      */
-    suspend fun keep(owner: OrdersOwner, label: String) {
+    suspend fun keep(owner: OrdersOwner, label: String): ParcelOrder {
         show(owner)
         if (owner == OrdersOwner.Device) {
             val name = DeviceOrders.name(label)
@@ -234,15 +234,17 @@ class ParcelOrdersStore(
                 analytics("order-add", DeliveryAnalytics.Outcome.Error)
                 throw DeliveryApiError.InvalidResponse()
             }
-            setDevice(deviceState.value + ParcelOrder(id = UUID.randomUUID(), label = name, createdAt = DateParser.isoString(now())))
+            val order = ParcelOrder(id = UUID.randomUUID(), label = name, createdAt = DateParser.isoString(now()))
+            setDevice(deviceState.value + order)
             analytics("order-add", DeliveryAnalytics.Outcome.Success)
-            return
+            return order
         }
         val started = generation
         val kept = client.keep(label)
         val shown = shownState.value
-        if (started != generation || shown == null || shown.orders.any { it.id == kept.id }) return
+        if (started != generation || shown == null || shown.orders.any { it.id == kept.id }) return kept
         shownState.value = shown.copy(orders = shown.orders + kept)
+        return kept
     }
 
     /**

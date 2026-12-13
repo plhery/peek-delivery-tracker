@@ -85,12 +85,12 @@ internal fun rememberParcelOrders(source: DeliveriesSource, session: Authenticat
 }
 
 /**
- * Add's "Add without a number": keeps an order named [label] for the account signed in, or on a guest's phone; its card
- * joins the list at once.
+ * Add's "Add without a number": keeps an order named [label] for the account signed in, or on a guest's phone, and
+ * answers it; its card joins the list at once.
  */
-internal suspend fun DeliveriesSource.keepOrder(label: String) {
+internal suspend fun DeliveriesSource.keepOrder(label: String): ParcelOrder {
     val owner = session.value.ordersOwner ?: throw DeliveryApiError.AuthenticationExpired()
-    parcelOrders.keep(owner, label)
+    return parcelOrders.keep(owner, label)
 }
 
 /** Removes the order [id]: its card goes at once, and comes back if the server can't forget it. */

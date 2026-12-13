@@ -1,6 +1,24 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
+import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ShopConnection
+import com.plhery.peekdeliverytracker.core.ShopStanding
+import com.plhery.peekdeliverytracker.core.shopStanding
+import com.plhery.peekdeliverytracker.ui.LocalNow
+import com.plhery.peekdeliverytracker.ui.sheet.LocalSheetMenus
+import com.plhery.peekdeliverytracker.ui.sheet.SheetMenu
+import com.plhery.peekdeliverytracker.ui.theme.PressStyle
+import java.time.Instant
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -41,21 +59,22 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ShopImportWishes
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.likelySite
 import com.plhery.peekdeliverytracker.core.offeredSites
 import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.paused
-import com.plhery.peekdeliverytracker.core.shopNumber
 import com.plhery.peekdeliverytracker.core.shopProfile
+import com.plhery.peekdeliverytracker.core.shopSiteCountryName
+import com.plhery.peekdeliverytracker.core.shopSitePickOrder
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
@@ -79,13 +98,19 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
 // Settings › Import from shops, which the server opens to some accounts only: the shops Peek reads orders from on this
-// phone, and a shop's page before the reader signs in to it.
+// phone, a shop's page before the reader signs in to it, and once they have, the shop's own screen of its sites.
+
+/** The page pushed over the shops: [rules]' screen of its sites once one is connected here ([sites]), else its page to connect. */
+private data class ShopPage(val rules: ShopImportRules, val sites: Boolean)
 
 /**
- * Import from shops for [account]: the shops page, and the page of the shop the reader connects ([SettingsNav.shop])
- * pushed over it as a page is over Settings, coming in from the trailing side, and back from its ‹, the system's back
- * (whose gesture it follows) or a drag from the leading edge; under Reduce Motion one fades into the other. The shop's
- * page goes back where the server no longer offers a site of it to connect.
+ * Import from shops for [account]: the shops page; over it the page of the shop the reader opens ([SettingsNav.shop]),
+ * its screen of sites once one is connected on this device, else its page to connect one; and over that screen the
+ * sites to add ([SettingsNav.addSite]), which also open by themselves once the read of a site connected for the first
+ * time is over, while another open site isn't connected. Each comes in as a page does over Settings ([PagePush]), and
+ * goes back where the server no longer offers the shop (to connect, a site of it). Read now reads the shop's sites one after another, a
+ * read that finds nothing handing over to the next; a sign-in or check one stops at hands the rest back. The web data
+ * of sites disconnected in an earlier run is deleted as the pages open.
  */
 @Composable
 internal fun ShopImportPages(
@@ -94,41 +119,182 @@ internal fun ShopImportPages(
     nav: SettingsNav,
     shopsScroll: ScrollState,
     shopScroll: ScrollState,
+    addSiteScroll: ScrollState,
     onBack: () -> Unit,
 ) {
     val source = state.source
+    val localizer = LocalLocalizer.current
     val stored by source.shopImport.offerFlow.collectAsState()
     val offer = stored?.takeIf { it.account == account }?.value
-    val shopId = nav.shop.value
-    val connecting = offer?.shops?.firstOrNull { it.shop == shopId && it.openSites.isNotEmpty() }
-    LaunchedEffect(shopId, connecting) { if (shopId != null && connecting == null) nav.shop.value = null }
     val connections by remember(account) { source.shopConnections.flow(account) }.collectAsState()
+    LaunchedEffect(Unit) { source.shopConnections.deleted(source.shopPages.sweep(source.shopConnections.forgotten())) }
+    val shopId = nav.shop.value
+    val page = offer?.shops?.firstOrNull { it.shop == shopId && it.offeredSites.isNotEmpty() }?.let { rules ->
+        when {
+            connections.any { it.shop == rules.shop } -> ShopPage(rules, sites = true)
+            rules.openSites.isNotEmpty() -> ShopPage(rules, sites = false)
+            else -> null
+        }
+    }
+    LaunchedEffect(shopId, page) { if (shopId != null && page == null) nav.shop.value = null }
+    val adding = page?.takeIf { it.sites && nav.addSite.value }?.rules
+    LaunchedEffect(nav.addSite.value, adding) { if (nav.addSite.value && adding == null) nav.addSite.value = false }
     val signIn = rememberSaveable(account, saver = ShopSignIn.Saver) { ShopSignIn() }
     var reading by remember(account) { mutableStateOf<ShopRead?>(null) }
-    val read = { rules: ShopImportRules, site: ShopImportSite ->
-        val served = source.shopImport.served(account, rules.shop)
-        if (served != null) reading = ShopRead(rules, site, shopProfile(account, site.site), served, source.shopReader)
+    // The sites Read now reads after the one under way, of the same shop.
+    val queue = remember(account) { mutableStateListOf<ShopImportSite>() }
+    val make = { rules: ShopImportRules, site: ShopImportSite ->
+        source.shopImport.served(account, rules.shop)?.let { served ->
+            ShopRead(rules, site, shopProfile(account, site.site), served, source.shopReader, account, source.shopImports)
+        }
     }
-    val frame = shopFrame(state, account, offer, nav, signIn, read)
-    val reduceMotion = PeekTheme.reduceMotion
-    val scope = rememberCoroutineScope()
-    var drawn by remember { mutableStateOf(connecting) }
-    if (connecting != null) drawn = connecting
-    val push = remember { Animatable(if (connecting != null) 1f else 0f) }
-    val pushed = connecting != null
-    LaunchedEffect(pushed, reduceMotion) {
-        push.animateTo(if (pushed) 1f else 0f, if (reduceMotion) Motion.easeOut(FADE_DURATION) else Motion.smooth(PUSH_DURATION))
-        if (!pushed) drawn = null
+    val read = { rules: ShopImportRules, sites: List<ShopImportSite> ->
+        queue.clear()
+        queue.addAll(sites.drop(1))
+        reading = sites.firstOrNull()?.let { make(rules, it) }
+        if (reading == null) queue.clear()
+    }
+    val next = {
+        val going = reading
+        reading = if (going != null && queue.isNotEmpty()) make(going.rules, queue.removeAt(0)) else null
+        if (reading == null) queue.clear()
+    }
+    // Signed in again, a site keeps its background reading as it was; one added takes the shop's.
+    val signInTo = { rules: ShopImportRules, site: String, checking: Boolean ->
+        val background = connections.any { it.site == site && it.background } ||
+            connections.none { it.site == site } && connections.any { it.shop == rules.shop && it.background }
+        signIn.open(rules.shop, site, background, checking)
+    }
+    // The shop whose site a sign-in just connected for the first time: once its read is over, its other open sites are
+    // offered while one isn't connected, so several sites' sign-ins follow one another.
+    var offerSites by rememberSaveable(account) { mutableStateOf<String?>(null) }
+    val frame = shopFrame(state, account, offer, nav, signIn) { rules, site, added ->
+        if (added) offerSites = rules.shop
+        read(rules, listOf(site))
+    }
+    LaunchedEffect(offerSites, reading, signIn.asked, page, connections) {
+        val shop = offerSites ?: return@LaunchedEffect
+        if (reading != null || signIn.asked != null) return@LaunchedEffect
+        offerSites = null
+        val shown = page?.takeIf { it.sites && it.rules.shop == shop } ?: return@LaunchedEffect
+        if (shown.rules.openSites.any { open -> connections.none { it.site == open.site } }) nav.addSite.value = true
     }
     val connectFocus = remember { AccessibilityFocus() }
-    val pop = {
+    val addSiteFocus = remember { AccessibilityFocus() }
+    val popShop = {
         nav.shop.value = null
+        nav.addSite.value = false
         connectFocus.request()
     }
-    PredictiveBackHandler(enabled = pushed) { progress ->
+    val popAddSite = {
+        nav.addSite.value = false
+        addSiteFocus.request()
+    }
+    PagePush(
+        page, onPop = popShop,
+        under = {
+            ShopsPage(
+                state, offer, connections, shopsScroll, connectFocus, onBack,
+                onOpen = { shop ->
+                    // A shop connected on this device opens its screen; another its page, to connect it.
+                    if (connections.none { it.shop == shop.shop }) source.action("shop-import-connect", reason = shop.shop)
+                    nav.shop.value = shop.shop
+                },
+                onSignIn = { shop, trouble ->
+                    source.action("shop-import-sign-in-again", reason = trouble.site)
+                    signInTo(shop, trouble.site, trouble.state == ShopConnection.State.Check)
+                },
+            )
+        },
+    ) { shown ->
+        if (shown.sites) {
+            PagePush(
+                adding, onPop = popAddSite,
+                under = {
+                    ShopSitesPage(
+                        state, shown.rules, connections.filter { it.shop == shown.rules.shop }, shopScroll, addSiteFocus, onBack = popShop,
+                        onRead = { sites, all ->
+                            source.action("shop-import-read-now", reason = if (all) shown.rules.shop else sites.firstOrNull()?.site)
+                            read(shown.rules, sites)
+                        },
+                        onSignIn = { trouble ->
+                            source.action("shop-import-sign-in-again", reason = trouble.site)
+                            signInTo(shown.rules, trouble.site, trouble.state == ShopConnection.State.Check)
+                        },
+                        onAddSite = { nav.addSite.value = true },
+                        onDisconnect = { sites, all ->
+                            for (site in sites) {
+                                source.shopConnections.disconnect(account, site)
+                                source.shopPages.forget(shopProfile(account, site), shown.rules.sites.firstOrNull { it.site == site }?.hosts.orEmpty())
+                                // The parcels the phone alone reads from it say their updates stopped, on every device.
+                                source.scope.launch {
+                                    try {
+                                        source.shopImportClient.result(site, ShopReadResultRequestOutcome.Disconnected)
+                                    } catch (error: CancellationException) {
+                                        throw error
+                                    } catch (_: Exception) {
+                                    }
+                                }
+                            }
+                            source.action("shop-import-disconnect", reason = if (all) shown.rules.shop else sites.firstOrNull())
+                            state.announce(localizer.text("shopImport.disconnected"))
+                            if (source.shopConnections.connections(account).none { it.shop == shown.rules.shop }) popShop()
+                        },
+                    )
+                },
+            ) { rules ->
+                ShopAddSitePage(state, rules, connections.filter { it.shop == rules.shop }, addSiteScroll, onBack = popAddSite) { site ->
+                    source.action("shop-import-sign-in", reason = site.site)
+                    val trouble = connections.firstOrNull { it.site == site.site }
+                    signInTo(rules, site.site, trouble?.state == ShopConnection.State.Check)
+                }
+            }
+        } else {
+            ShopConnectPage(shown.rules, shopScroll, onBack = popShop) { site ->
+                source.action("shop-import-sign-in", reason = site)
+                // Nothing reads while the app is closed yet: a site connects without background reading.
+                signIn.open(shown.rules.shop, site, background = false)
+            }
+        }
+    }
+    ShopSignInCover(frame, source.shopPages, onClose = signIn::close)
+    ShopReading(
+        state, account, reading, again = { rules, site -> reading = make(rules, site) },
+        hasNext = { queue.isNotEmpty() },
+        signInAgain = { going, checking ->
+            queue.clear()
+            signInTo(going.rules, going.site.site, checking)
+        },
+        onNext = next,
+        onClose = {
+            queue.clear()
+            reading = null
+        },
+    )
+}
+
+/**
+ * [under], and over it the page [pushed] gives ([over]), coming in from the trailing side as [under] goes a third of
+ * the way out to the leading one, and back from its ‹, the system's back (whose gesture it follows) or a drag from the
+ * leading edge, each calling [onPop]; under Reduce Motion one fades into the other. The page keeps what it showed on
+ * its way out. [under] is hidden from TalkBack while covered.
+ */
+@Composable
+private fun <T : Any> PagePush(pushed: T?, onPop: () -> Unit, under: @Composable () -> Unit, over: @Composable (T) -> Unit) {
+    val reduceMotion = PeekTheme.reduceMotion
+    val scope = rememberCoroutineScope()
+    var drawn by remember { mutableStateOf(pushed) }
+    if (pushed != null) drawn = pushed
+    val push = remember { Animatable(if (pushed != null) 1f else 0f) }
+    val up = pushed != null
+    LaunchedEffect(up, reduceMotion) {
+        push.animateTo(if (up) 1f else 0f, if (reduceMotion) Motion.easeOut(FADE_DURATION) else Motion.smooth(PUSH_DURATION))
+        if (!up) drawn = null
+    }
+    PredictiveBackHandler(enabled = up) { progress ->
         try {
             progress.collect { if (!reduceMotion) push.snapTo(1f - it.progress) }
-            pop()
+            onPop()
         } catch (cancelled: CancellationException) {
             scope.launch { push.animateTo(1f, Motion.smooth(PUSH_DURATION)) }
             throw cancelled
@@ -144,32 +310,14 @@ internal fun ShopImportPages(
                         if (reduceMotion) alpha = 1f - push.value else translationX = -push.value * size.width * PUSH_PARALLAX
                     }
                     .then(if (covered) Modifier.clearAndSetSemantics {} else Modifier),
-            ) {
-                ShopsPage(state, offer, connections.map { it.shop }.toSet(), shopsScroll, connectFocus, onBack) { shop ->
-                    // A shop connected on this device reads its site again; another pushes its page, to connect it.
-                    val connected = connections.firstNotNullOfOrNull { connection ->
-                        shop.openSites.firstOrNull { it.site == connection.site && connection.shop == shop.shop }
-                    }
-                    if (connected != null) {
-                        read(shop, connected)
-                    } else {
-                        source.action("shop-import-connect", reason = shop.shop)
-                        nav.shop.value = shop.shop
-                    }
-                }
-            }
+            ) { under() }
             val page = drawn
-            if (page != null && (pushed || shown)) {
+            if (page != null && (up || shown)) {
                 Box(
                     Modifier
                         .graphicsLayer { if (reduceMotion) alpha = push.value else translationX = (1f - push.value) * size.width }
-                        .edgeSwipeBack(enabled = true, push = push, onBack = pop),
-                ) {
-                    ShopConnectPage(page, shopScroll, onBack = pop) { site, background ->
-                        source.action("shop-import-sign-in", reason = site)
-                        signIn.open(page.shop, site, background)
-                    }
-                }
+                        .edgeSwipeBack(enabled = true, push = push, onBack = onPop),
+                ) { over(page) }
             }
         },
         modifier = Modifier.fillMaxSize().clipToBounds(),
@@ -180,51 +328,39 @@ internal fun ShopImportPages(
             placeables.getOrNull(1)?.place(0, 0)
         }
     }
-    ShopSignInCover(frame, source.shopPages, onClose = signIn::close)
-    ShopReading(
-        state, reading, read,
-        signInAgain = { going, checking ->
-            // Signed in again, the connection keeps its background reading as it was.
-            val background = connections.any { it.shop == going.rules.shop && it.site == going.site.site && it.background }
-            signIn.open(going.rules.shop, going.site.site, background, checking)
-        },
-        onClose = { reading = null },
-    )
 }
 
 /**
- * The read [read] under way, over the whole window: run as it starts, with the numbers in Peek already, its outcome
- * sent to the server once it ends; a sign-in or check page hands over to the sign-in frame, which reads again once the
- * reader is back in. The pick list shows once a read ("shop-import-pick-shown", by site); Add adds what is ticked
- * ("shop-import-add", by site), and the screen closes once all of it is in, or says why a line couldn't be.
+ * The read [read] under way, over the whole window: run as it starts, against what [account] holds, its outcome sent
+ * to the server once it ends and kept for the site on this device; a sign-in or check page hands over to the sign-in
+ * frame, which reads again once the reader is back in. The pick list shows once a read ("shop-import-pick-shown", by
+ * site); Add adds what is ticked ("shop-import-add", by site), and the screen goes on to the next site Read now reads
+ * ([onNext]) once all of it is in, or says why a line couldn't be. A read that finds nothing goes on to the next site
+ * where there is one ([hasNext]), and says so on the last.
  */
 @Composable
 private fun ShopReading(
     state: AccountHost,
+    account: UUID,
     read: ShopRead?,
     again: (ShopImportRules, ShopImportSite) -> Unit,
+    hasNext: () -> Boolean,
     signInAgain: (ShopRead, Boolean) -> Unit,
+    onNext: () -> Unit,
     onClose: () -> Unit,
 ) {
     val source = state.source
     val haptics = rememberHaptics()
     if (read != null) {
-        LaunchedEffect(read) {
-            val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
-            val outcome = read.run(inPeek)
-            source.scope.launch {
-                try {
-                    source.shopImportClient.result(read.site.site, outcome)
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (_: Exception) {
-                }
-            }
-        }
+        LaunchedEffect(read) { source.shopReadEnded(account, read.site.site, read.run(source)) }
         val ended = read.state
         LaunchedEffect(read, ended) {
             when (ended) {
-                is ShopReadState.Picking -> source.action("shop-import-pick-shown", reason = read.site.site)
+                is ShopReadState.Picking -> {
+                    source.action("shop-import-pick-shown", reason = read.site.site)
+                    source.shopFinds.shown(source, account, read)
+                }
+                ShopReadState.Nothing -> if (hasNext()) onNext()
                 ShopReadState.SignedOut, ShopReadState.Check -> {
                     onClose()
                     signInAgain(read, ended == ShopReadState.Check)
@@ -241,16 +377,13 @@ private fun ShopReading(
                 val (_, failure) = going.add(source, list)
                 if (failure == null) {
                     haptics.success()
-                    onClose()
+                    onNext()
                 } else {
                     going.failure = source.errorMessage(failure)
                 }
             }
         },
-        onAgain = { going ->
-            onClose()
-            again(going.rules, going.site)
-        },
+        onAgain = { going -> again(going.rules, going.site) },
         onClose = onClose,
     )
 }
@@ -258,8 +391,9 @@ private fun ShopReading(
 /**
  * The frame of the sign-in [signIn] asks for, made from the rules the server offers, while it offers the site; the
  * sign-in ends where it no longer does. The orders reached connect the site on this device, by account, with whether
- * Peek may read it while the app is closed; it counts once ("shop-import-connected", by site), the frame closes and the
- * shop's page goes back to the shops, where TalkBack hears "Connected".
+ * Peek may read it while the app is closed; it counts once ("shop-import-connected", by site), the frame closes, the
+ * sites to add go back to the shop's screen, which the page to connect becomes, TalkBack hears "Connected", and the
+ * site is read ([read], with whether the site wasn't connected on this device before).
  */
 @Composable
 private fun shopFrame(
@@ -268,7 +402,7 @@ private fun shopFrame(
     offer: ShopImportResponse?,
     nav: SettingsNav,
     signIn: ShopSignIn,
-    read: (ShopImportRules, ShopImportSite) -> Unit,
+    read: (ShopImportRules, ShopImportSite, added: Boolean) -> Unit,
 ): ShopFrame? {
     val source = state.source
     val localizer = LocalLocalizer.current
@@ -285,13 +419,14 @@ private fun shopFrame(
             count = { source.action(it, reason = site.site) },
             open = { links.openUri(it) },
             connected = {
+                val added = source.shopConnections.connections(account).none { it.site == site.site }
                 source.shopConnections.connected(account, rules.shop, site.site, ask.background)
                 source.action("shop-import-connected", reason = site.site)
                 haptics.success()
                 state.announce(localizer.text("shopImport.connected"))
                 signIn.close()
-                nav.shop.value = null
-                read(rules, site)
+                nav.addSite.value = false
+                read(rules, site, added)
             },
         )
     }
@@ -333,23 +468,27 @@ private class ShopSignIn(asked: ShopSignInAsk? = null) {
 
 /**
  * The shops page: when Peek reads the orders, on the ochre surface; the shops the server offers, each with Connect, or
- * paused while Peek fixes how it reads them; then the shops Peek can't read yet, dimmed, each with "I'd use this",
- * which this device keeps and counts once ("shop-import-wish"), then says "Noted"; and that they have no date. TalkBack
- * reads each shop as one row, its name and what it does.
+ * paused while Peek fixes how it reads them; one connected on this device says how many of its sites are and when
+ * they were last read, and under that, in orange, the first site that signed the reader out or asks a check, with Sign
+ * in or Open, its own button ([onSignIn]); a tap on the row opens the shop's screen ([onOpen]). Then the shops Peek
+ * can't read yet, dimmed, each with "I'd use this", which this device keeps and counts once ("shop-import-wish"), then
+ * says "Noted"; and that they have no date. TalkBack reads each shop as one row, its name and what it does.
  */
 @Composable
 private fun ShopsPage(
     state: AccountHost,
     offer: ShopImportResponse?,
-    connected: Set<String>,
+    connections: List<ShopConnection>,
     scroll: ScrollState,
     connectFocus: AccessibilityFocus,
     onBack: () -> Unit,
-    onConnect: (ShopImportRules) -> Unit,
+    onOpen: (ShopImportRules) -> Unit,
+    onSignIn: (ShopImportRules, ShopConnection) -> Unit,
 ) {
     val source = state.source
     val wishes = source.shopImportWishes
     val localizer = LocalLocalizer.current
+    val now = LocalNow.current()
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val haptics = rememberHaptics()
@@ -372,21 +511,29 @@ private fun ShopsPage(
             SettingsGroup(localized("shopImport.shops")) {
                 shops.forEachIndexed { index, shop ->
                     if (index > 0) SettingsDivider()
-                    if (shop.paused) {
-                        ShopRow(shop.name, shopImportShopTag(shop.shop), detail = localized("shopImport.pausedLine")) {
+                    val standing = shopStanding(connections.filter { it.shop == shop.shop })
+                    when {
+                        standing != null -> Box(Modifier.accessibilityFocus(connectFocus)) {
+                            val trouble = standing.trouble
+                            ShopRow(
+                                shop.name, shopImportShopTag(shop.shop),
+                                detail = if (shop.paused) localized("shopImport.pausedLine") else shopSitesLine(localizer, standing, now),
+                                warning = trouble?.let { shopTroubleLine(localizer, it) },
+                                onClick = { onOpen(shop) },
+                            ) {
+                                if (trouble != null && !shop.paused) {
+                                    TroublePill(trouble, shopImportShopSignInTag(shop.shop)) { onSignIn(shop, trouble) }
+                                } else {
+                                    PeekSymbol("chevron.right", font = type.fixed(10f, FontWeight.Light), tint = colors.secondaryText)
+                                }
+                            }
+                        }
+                        shop.paused -> ShopRow(shop.name, shopImportShopTag(shop.shop), detail = localized("shopImport.pausedLine")) {
                             Text(localized("shopImport.paused"), color = colors.secondaryText, style = type.caption.sfLines())
                         }
-                    } else {
-                        Box(Modifier.accessibilityFocus(connectFocus)) {
-                            ShopRow(shop.name, shopImportShopTag(shop.shop), onClick = { onConnect(shop) }) {
-                                if (shop.shop in connected) {
-                                    Pill(
-                                        localized("shopImport.connected"), symbol = "checkmark",
-                                        fill = colors.resolve(ExperimentalPalette.deliveredSurface), ink = colors.resolve(ExperimentalPalette.delivered),
-                                    )
-                                } else {
-                                    Pill(localized("shopImport.connect"), fill = colors.accent, ink = colors.onAccent)
-                                }
+                        else -> Box(Modifier.accessibilityFocus(connectFocus)) {
+                            ShopRow(shop.name, shopImportShopTag(shop.shop), onClick = { onOpen(shop) }) {
+                                Pill(localized("shopImport.connect"), fill = colors.accent, ink = colors.onAccent)
                             }
                         }
                     }
@@ -427,14 +574,16 @@ private fun ShopsPage(
 
 /**
  * A shop's row: its initial on a tile, its [name] in subheadline (both at half where [dimmed]), the [detail] under it
- * in caption secondary, and [trailing] at the end; 15 in and 54 tall at least. With [onClick] the whole row is one
- * button, which TalkBack reads as the name and what the trailing words say.
+ * in caption secondary and the [warning] under that in the warning's orange, and [trailing] at the end; 15 in and 54
+ * tall at least. With [onClick] the whole row is one button, which TalkBack reads as the name and what the trailing
+ * words say, but for a button of their own.
  */
 @Composable
 private fun ShopRow(
     name: String,
     tag: String,
     detail: String? = null,
+    warning: String? = null,
     dimmed: Boolean = false,
     onClick: (() -> Unit)? = null,
     trailing: @Composable () -> Unit,
@@ -453,23 +602,77 @@ private fun ShopRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val fade = if (dimmed) Modifier.alpha(0.5f) else Modifier
-        Box(
-            fade
-                .size(36.dp)
-                .background(colors.sheet, ContinuousRoundedShape(9.dp))
-                .stroke(0.5.dp, colors.sheetLine(0.5f), ContinuousRoundedShape(9.dp))
-                .clearAndSetSemantics {},
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(name.take(1), color = colors.ink, style = type.style(IosTextStyle.Headline, FontWeight.SemiBold).sfLines())
-        }
+        ShopTile(name, fade, 36.dp, 9.dp, type.style(IosTextStyle.Headline, FontWeight.SemiBold))
         Column(fade.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(name, color = colors.ink, style = type.subheadline.sfLines())
             if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())
+            if (warning != null) Text(warning, color = colors.resolve(ExperimentalPalette.pickup), style = type.caption.sfLines())
         }
         trailing()
     }
 }
+
+/** A shop's initial in [style], on a tile [size] square with [corner]s and a hairline; TalkBack skips it. */
+@Composable
+private fun ShopTile(name: String, modifier: Modifier, size: Dp, corner: Dp, style: TextStyle) {
+    val colors = PeekTheme.colors
+    Box(
+        modifier
+            .size(size)
+            .background(colors.sheet, ContinuousRoundedShape(corner))
+            .stroke(0.5.dp, colors.sheetLine(0.5f), ContinuousRoundedShape(corner))
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(name.take(1), color = colors.ink, style = style.sfLines())
+    }
+}
+
+/** Sign in for a site that signed the reader out, Open for one that asks a check: its words in the warning's orange on peach. */
+@Composable
+private fun TroublePill(trouble: ShopConnection, tag: String, onClick: () -> Unit) {
+    val colors = PeekTheme.colors
+    Box(
+        Modifier
+            .testTag(tag)
+            .button(interactionSource = null, indication = PressStyle.tactile(0.94f), role = Role.Button, onClick = onClick),
+    ) {
+        Pill(
+            localized(if (trouble.state == ShopConnection.State.Check) "shopImport.open" else "shopImport.signIn"),
+            fill = colors.resolve(ExperimentalPalette.pickupSurface), ink = colors.resolve(ExperimentalPalette.pickup),
+        )
+    }
+}
+
+/** "2 sites · read 12 min ago": how many of a shop's sites are connected, and when they were last read; else "Connected". */
+private fun shopSitesLine(localizer: Localizer, standing: ShopStanding, now: Instant): String {
+    val read = standing.read ?: return localizer.text("shopImport.connected")
+    return localizer.text("shopImport.sitesRead.many", mapOf("count" to standing.sites, "age" to localizer.relativeTime(Instant.ofEpochMilli(read).toString(), now)))
+}
+
+/**
+ * The second line of Settings' Import from shops row for [account]: the first site in trouble, in the warning's orange
+ * ("amazon.de signed you out"), else when a shop was last read ("Amazon · read 12 min ago"); with whether it is the
+ * warning. None before a first read, nor for a shop the server no longer offers.
+ */
+@Composable
+internal fun shopImportLine(state: AccountHost, account: UUID?): Pair<String, Boolean>? {
+    if (account == null) return null
+    val source = state.source
+    val localizer = LocalLocalizer.current
+    val now = LocalNow.current()
+    val stored by source.shopImport.offerFlow.collectAsState()
+    val connections by remember(account) { source.shopConnections.flow(account) }.collectAsState()
+    val shops = stored?.takeIf { it.account == account }?.value?.shops.orEmpty().filter { it.offeredSites.isNotEmpty() }
+    val standings = shops.mapNotNull { rules -> shopStanding(connections.filter { it.shop == rules.shop })?.let { rules to it } }
+    standings.firstNotNullOfOrNull { it.second.trouble }?.let { return shopTroubleLine(localizer, it) to true }
+    val (rules, read) = standings.mapNotNull { (rules, standing) -> standing.read?.let { rules to it } }.maxByOrNull { it.second } ?: return null
+    return localizer.text("shopImport.rowRead", mapOf("shop" to rules.name, "age" to localizer.relativeTime(Instant.ofEpochMilli(read).toString(), now))) to false
+}
+
+/** "amazon.de signed you out", or "amazon.de: confirm it's you". */
+internal fun shopTroubleLine(localizer: Localizer, trouble: ShopConnection): String =
+    localizer.text(if (trouble.state == ShopConnection.State.Check) "shopImport.confirmSite" else "shopImport.rowSignedOut", mapOf("site" to trouble.site))
 
 /** A capsule of words in footnote semibold, after [symbol] where there is one: [ink] on [fill], with a hairline where [outlined]. */
 @Composable
@@ -491,20 +694,20 @@ private fun Pill(text: String, fill: Color, ink: Color, symbol: String? = null, 
 }
 
 /**
- * A shop's page before the reader signs in, its name in the bar: Pip and "Import your Amazon orders" in title bold;
- * the two promises, each after its symbol (the password stays with the shop, the sign-in on this device); the site to
- * sign in to, the open one of the reader's country first, as a menu where there are several; whether Peek may also
- * read the orders while the app is closed, off until the reader ticks it; then "Continue to Amazon".
+ * A shop's page before the reader signs in, its name in the bar: Pip and "Peek finds your Amazon parcels" in title
+ * bold; the two promises, each after its symbol (new orders show up by themselves, the password stays with the shop);
+ * the site to sign in to, the open one of the reader's country first, as a menu where there are several, each with its
+ * country's name ("amazon.de · Germany"), the reader's country first and the others by name; then "Continue to Amazon".
  */
 @Composable
-private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack: () -> Unit, onContinue: (site: String, background: Boolean) -> Unit) {
+private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack: () -> Unit, onContinue: (site: String) -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val open = rules.openSites
+    val language = LocalLocalizer.current.language
+    val open = remember(rules, language) { shopSitePickOrder(rules.openSites, language) }
     val likely = remember(rules) { rules.likelySite() }
     var chosen by rememberSaveable(rules.shop) { mutableStateOf(likely?.site) }
     val site = open.firstOrNull { it.site == chosen } ?: likely
-    var background by rememberSaveable(rules.shop) { mutableStateOf(false) }
     PushedPage(rules.name, scroll, backEnabled = true, onBack = onBack, backLabel = localized("shopImport.title")) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             SmallPip(Modifier.width(64.dp))
@@ -514,25 +717,24 @@ private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack:
             )
         }
         Column {
-            Promise("lock", localized("shopImport.promisePassword"))
+            Promise("shippingbox", localized("shopImport.promiseFind"))
             SettingsDivider()
-            Promise("iphone", localized("shopImport.promisePhone"))
+            Promise("lock", localized("shopImport.promisePassword"))
         }
         if (site != null) {
             SettingsGroup {
                 if (open.size > 1) {
                     SettingsPickerRow(
-                        localized("shopImport.site"), site.site, open.map { MenuOption(it.site) }, open.indexOf(site),
-                        SHOP_IMPORT_SITE, SHOP_IMPORT_SITE_PICKER,
+                        localized("shopImport.site"), site.site, open.map { MenuOption(shopSiteName(it.site, language)) }, open.indexOf(site),
+                        SHOP_IMPORT_SITE, SHOP_IMPORT_SITE_PICKER, spoken = site.site,
                     ) { chosen = open[it].site }
                 } else {
                     SettingsRow(localized("shopImport.site"), Modifier.testTag(SHOP_IMPORT_SITE).semantics(mergeDescendants = true) {}, value = site.site)
                 }
             }
         }
-        BackgroundConsent(background) { background = it }
         ProminentButton(localized("shopImport.continue"), tag = SHOP_IMPORT_CONTINUE, enabled = site != null) {
-            site?.let { onContinue(it.site, background) }
+            site?.let { onContinue(it.site) }
         }
     }
 }
@@ -554,50 +756,262 @@ private fun Promise(symbol: String, text: String) {
 }
 
 /**
- * Whether Peek may read the orders while the app is closed: a card with a hairline, "Read in the background?" after
- * the clock in headline, what it means in footnote secondary, then a divider and the box to tick. TalkBack reads the
- * box's row as one checkbox.
+ * A shop's screen once a site of it is connected on this device, counted as it shows ("shop-import-shop-shown", by
+ * shop): its tile, its name, how many parcels from its sites are in Peek, and Read now, which reads the sites open to
+ * reading, those in trouble last ([onRead], all of them); then its sites, each with when it was last read or its
+ * trouble in orange with Sign in or Open ([onSignIn]), and a ··· menu of Read now and Disconnect; Add an Amazon site,
+ * while an open one isn't connected ([onAddSite]); and Disconnect Amazon. A disconnection asks first ("Disconnect
+ * amazon.fr? Parcels you added stay."), then goes to [onDisconnect], with whether it was every site.
  */
 @Composable
-private fun BackgroundConsent(on: Boolean, onChange: (Boolean) -> Unit) {
+private fun ShopSitesPage(
+    state: AccountHost,
+    rules: ShopImportRules,
+    connections: List<ShopConnection>,
+    scroll: ScrollState,
+    addSiteFocus: AccessibilityFocus,
+    onBack: () -> Unit,
+    onRead: (sites: List<ShopImportSite>, all: Boolean) -> Unit,
+    onSignIn: (ShopConnection) -> Unit,
+    onAddSite: () -> Unit,
+    onDisconnect: (sites: List<String>, all: Boolean) -> Unit,
+) {
+    val source = state.source
+    val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val shape = ContinuousRoundedShape(16.dp)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .stroke(1.dp, colors.sheetLine(0.5f), shape)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Row(
-            Modifier.semantics(mergeDescendants = true) { heading() },
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            PeekSymbol("clock", font = type.fixed(17f, FontWeight.Medium), tint = colors.ink)
-            Text(localized("shopImport.bg.title"), color = colors.ink, style = type.headline.sfLines())
+    val menus = LocalSheetMenus.current
+    val now = LocalNow.current()
+    LaunchedEffect(Unit) { source.action("shop-import-shop-shown", reason = rules.shop) }
+    val parcels by source.parcels.collectAsState()
+    val names = remember(rules) { rules.sites.map { it.site }.toSet() }
+    val inPeek = parcels.count { it.shop?.site in names }
+    val open = rules.openSites
+    val readable = connections.sortedBy { it.troubled }.mapNotNull { connection -> open.firstOrNull { it.site == connection.site } }
+    // The site the reader asked to disconnect, or every one ([ALL_SITES]), until they answer.
+    var asking by rememberSaveable { mutableStateOf<String?>(null) }
+    val sites by rememberUpdatedState(connections.map { it.site })
+    val disconnect by rememberUpdatedState(onDisconnect)
+    DisposableEffect(menus, asking) {
+        val site = asking
+        if (site != null) {
+            menus?.content = {
+                SettingsAlert(
+                    title = localizer.text("shopImport.disconnect.ask", mapOf("site" to if (site == ALL_SITES) rules.name else site)),
+                    message = localizer.text("shopImport.disconnect.line"),
+                    action = localizer.text("shopImport.disconnect"),
+                    actionTag = SHOP_IMPORT_DISCONNECT_CONFIRM,
+                    destructive = true,
+                    onCancel = { asking = null },
+                ) {
+                    asking = null
+                    if (site == ALL_SITES) disconnect(sites, true) else disconnect(listOf(site), false)
+                }
+            }
         }
-        Text(localized("shopImport.bg.text"), color = colors.secondaryText, style = type.footnote.sfLines())
-        SettingsDivider()
+        onDispose { if (site != null) menus?.content = null }
+    }
+    PushedPage(rules.name, scroll, backEnabled = true, onBack = onBack, backLabel = localized("shopImport.title")) {
+        val shape = ContinuousRoundedShape(16.dp)
         Row(
             Modifier
                 .fillMaxWidth()
-                .testTag(SHOP_IMPORT_BACKGROUND)
-                .button(interactionSource = null, indication = PlainPress, role = Role.Checkbox) { onChange(!on) }
-                .semantics(mergeDescendants = true) {
-                    role = Role.Checkbox
-                    toggleableState = ToggleableState(on)
-                }
-                .padding(vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                .background(colors.raised, shape)
+                .stroke(0.5.dp, colors.sheetLine(0.25f), shape)
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PeekSymbol(
-                if (on) "checkmark.square.fill" else "square", font = type.fixed(22f, FontWeight.Normal),
-                tint = if (on) colors.resolve(settingsGreen) else colors.secondaryText,
+            ShopTile(rules.name, Modifier, 48.dp, 12.dp, type.style(IosTextStyle.Title2, FontWeight.SemiBold))
+            Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(rules.name, color = colors.ink, style = type.style(IosTextStyle.Title3, FontWeight.Bold).sfLines())
+                Text(localizer.text("shopImport.inPeek.many", mapOf("count" to inPeek)), color = colors.secondaryText, style = type.subheadline.sfLines())
+            }
+            Row(
+                Modifier
+                    .testTag(SHOP_IMPORT_READ_NOW)
+                    .alpha(if (readable.isEmpty()) 0.5f else 1f)
+                    .background(colors.sheet, CapsuleShape)
+                    .button(interactionSource = null, indication = PressStyle.tactile(0.94f), enabled = readable.isNotEmpty(), role = Role.Button) {
+                        onRead(readable, true)
+                    }
+                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PeekSymbol("arrow.clockwise", font = type.fixed(14f, FontWeight.SemiBold), tint = colors.ink)
+                Text(localized("shopImport.readNow"), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(), maxLines = 1)
+            }
+        }
+        SettingsGroup(localized("shopImport.sites")) {
+            connections.forEachIndexed { index, connection ->
+                if (index > 0) SettingsDivider()
+                val site = open.firstOrNull { it.site == connection.site }
+                SiteRow(
+                    connection, paused = site == null, now = now,
+                    onSignIn = { onSignIn(connection) },
+                    onRead = site?.let { { onRead(listOf(it), false) } },
+                    onDisconnect = { asking = connection.site },
+                )
+            }
+            if (open.any { site -> connections.none { it.site == site.site } }) {
+                if (connections.isNotEmpty()) SettingsDivider()
+                Box(Modifier.accessibilityFocus(addSiteFocus)) {
+                    SettingsButtonRow(localized("shopImport.addSite"), SHOP_IMPORT_ADD_SITE, onAddSite, symbol = "plus", chevron = true)
+                }
+            }
+        }
+        SettingsGroup {
+            Text(
+                localized("shopImport.disconnectAll"),
+                Modifier
+                    .fillMaxWidth()
+                    .testTag(SHOP_IMPORT_DISCONNECT_ALL)
+                    .button(interactionSource = null, indication = PlainPress, role = Role.Button) { asking = ALL_SITES }
+                    .heightIn(min = ROW_HEIGHT)
+                    .padding(ROW_PADDING),
+                color = colors.red, style = type.subheadline.sfLines(),
             )
-            Text(localized("shopImport.bg.allow"), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines())
+        }
+    }
+}
+
+/**
+ * A site of the shop's screen: its domain in subheadline, and under it in caption when it was last read ("Read 12 min
+ * ago"), that it is paused while Peek fixes it ([paused]), or its trouble in the warning's orange ("Signed out",
+ * "Confirm it's you") with Sign in or Open ([onSignIn]) beside it; then its ···, which opens the menu of Read now (none
+ * while paused) and Disconnect {{site}}, in red. TalkBack reads the row as one, then the buttons.
+ */
+@Composable
+private fun SiteRow(
+    connection: ShopConnection,
+    paused: Boolean,
+    now: Instant,
+    onSignIn: () -> Unit,
+    onRead: (() -> Unit)?,
+    onDisconnect: () -> Unit,
+) {
+    val localizer = LocalLocalizer.current
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val menus = LocalSheetMenus.current
+    var button by remember { mutableStateOf(Rect.Zero) }
+    val returnFocus = remember { AccessibilityFocus() }
+    val read = connection.read
+    val (line, trouble) = when {
+        paused -> localizer.text("shopImport.pausedLine") to false
+        connection.state == ShopConnection.State.SignedOut -> localizer.text("shopImport.signedOut") to true
+        connection.state == ShopConnection.State.Check -> localizer.text("shopImport.confirm") to true
+        read != null -> localizer.text("shopImport.read", mapOf("age" to localizer.relativeTime(Instant.ofEpochMilli(read).toString(), now))) to false
+        else -> localizer.text("shopImport.connected") to false
+    }
+    val options = listOfNotNull(
+        onRead?.let { MenuOption(localizer.text("shopImport.readNow"), SHOP_IMPORT_SITE_READ) },
+        MenuOption(localizer.text("shopImport.disconnectSite", mapOf("site" to connection.site)), SHOP_IMPORT_SITE_DISCONNECT, startsSection = true, destructive = true),
+    )
+    val open = {
+        menus?.content = {
+            SheetMenu(
+                options, selected = -1, row = button, trailing = button.right,
+                onClose = {
+                    menus.content = null
+                    returnFocus.request()
+                },
+                behind = colors.raised,
+            ) { index ->
+                if (onRead != null && index == 0) onRead() else onDisconnect()
+            }
+        }
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag(shopImportSiteTag(connection.site))
+            .heightIn(min = ROW_HEIGHT)
+            .padding(start = ROW_PADDING, top = 8.dp, bottom = 8.dp, end = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(connection.site, color = colors.ink, style = type.subheadline.sfLines())
+            Text(line, color = if (trouble) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
+        }
+        if (trouble && !paused) TroublePill(connection, shopImportSiteSignInTag(connection.site), onSignIn)
+        val label = localizer.text("shopImport.siteMenu", mapOf("site" to connection.site))
+        Box(
+            Modifier
+                .size(44.dp)
+                .onGloballyPositioned { button = it.boundsInWindow() }
+                .accessibilityFocus(returnFocus)
+                .testTag(shopImportSiteMenuTag(connection.site))
+                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = open)
+                .semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) {
+            PeekSymbol("ellipsis", font = type.fixed(17f, FontWeight.SemiBold), tint = colors.secondaryText)
+        }
+    }
+}
+
+/**
+ * The shop's sites to add, counted as it shows ("shop-import-sites-shown", by shop): "Each site has its own sign-in."
+ * over the sites open to connecting, each over its country's name: the reader's own first (those connected here, then
+ * the one of their country), then the others by their country's name. One connected is greyed with Connected, one in
+ * trouble has its trouble in orange and a chevron, as one not connected yet has: a tap opens the sign-in frame on it
+ * ([onPick]).
+ */
+@Composable
+private fun ShopAddSitePage(
+    state: AccountHost,
+    rules: ShopImportRules,
+    connections: List<ShopConnection>,
+    scroll: ScrollState,
+    onBack: () -> Unit,
+    onPick: (ShopImportSite) -> Unit,
+) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val language = LocalLocalizer.current.language
+    val ordered = remember(rules, language) { shopSitePickOrder(rules.openSites, language) }
+    val sites = ordered.partition { site -> connections.any { it.site == site.site } }.let { (own, others) -> own + others }
+    LaunchedEffect(Unit) { state.source.action("shop-import-sites-shown", reason = rules.shop) }
+    PushedPage(localized("shopImport.addSite"), scroll, backEnabled = true, onBack = onBack, backLabel = rules.name) {
+        Text(localized("shopImport.addSite.line"), Modifier.padding(start = 2.dp), color = colors.secondaryText, style = type.subheadline.sfLines())
+        SettingsGroup {
+            sites.forEachIndexed { index, site ->
+                if (index > 0) SettingsDivider()
+                val connection = connections.firstOrNull { it.site == site.site }
+                val connected = connection != null && !connection.troubled
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .testTag(shopImportAddSiteTag(site.site))
+                        .then(
+                            if (connected) Modifier else Modifier.button(interactionSource = null, indication = PlainPress, role = Role.Button) { onPick(site) },
+                        )
+                        .semantics(mergeDescendants = true) {}
+                        .heightIn(min = ROW_HEIGHT)
+                        .padding(ROW_PADDING),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(site.site, color = if (connected) colors.secondaryText else colors.ink, style = type.subheadline.sfLines())
+                        shopSiteCountryName(site.site, language)?.let { Text(it, color = colors.secondaryText, style = type.caption.sfLines()) }
+                    }
+                    when {
+                        connected -> Pill(
+                            localized("shopImport.connected"), symbol = "checkmark",
+                            fill = colors.resolve(ExperimentalPalette.deliveredSurface), ink = colors.resolve(ExperimentalPalette.delivered),
+                        )
+                        connection != null -> Text(
+                            localized(if (connection.state == ShopConnection.State.Check) "shopImport.confirm" else "shopImport.signedOut"),
+                            color = colors.resolve(ExperimentalPalette.pickup), style = type.caption.sfLines(),
+                        )
+                    }
+                    if (!connected) PeekSymbol("chevron.right", font = type.fixed(10f, FontWeight.Light), tint = colors.secondaryText)
+                }
+            }
         }
     }
 }
@@ -605,10 +1019,33 @@ private fun BackgroundConsent(on: Boolean, onChange: (Boolean) -> Unit) {
 /** A shop's row on the shops page, whether Peek reads it or not yet. */
 internal fun shopImportShopTag(shop: String) = "$SHOP_IMPORT_SHOPS.$shop"
 
+/** A connected shop's Sign in or Open on the shops page. */
+internal fun shopImportShopSignInTag(shop: String) = "${shopImportShopTag(shop)}.signIn"
+
+/** A site's row on the shop's screen, its Sign in or Open, and its ···. */
+internal fun shopImportSiteTag(site: String) = "$SHOP_IMPORT_SITES.$site"
+internal fun shopImportSiteSignInTag(site: String) = "${shopImportSiteTag(site)}.signIn"
+internal fun shopImportSiteMenuTag(site: String) = "${shopImportSiteTag(site)}.menu"
+
+/** A site's row on the page of sites to add. */
+internal fun shopImportAddSiteTag(site: String) = "$SHOP_IMPORT_ADD_SITE.$site"
+
+/** "amazon.de · Germany", in [language]. */
+private fun shopSiteName(site: String, language: AppLanguage) = shopSiteCountryName(site, language)?.let { "$site · $it" } ?: site
+
+/** What the shop's screen asks to disconnect for every site. */
+private const val ALL_SITES = "*"
+
 // Made from Settings' own tag, as its others are (SETTINGS_SHEET).
 internal const val SHOP_IMPORT_SHOPS = "$SETTINGS_SHEET.shops"
 internal const val SHOP_IMPORT_CONNECT = "$SETTINGS_SHEET.shopConnect"
 internal const val SHOP_IMPORT_SITE = "$SHOP_IMPORT_CONNECT.site"
 internal const val SHOP_IMPORT_SITE_PICKER = "$SHOP_IMPORT_CONNECT.sitePicker"
-internal const val SHOP_IMPORT_BACKGROUND = "$SHOP_IMPORT_CONNECT.background"
 internal const val SHOP_IMPORT_CONTINUE = "$SHOP_IMPORT_CONNECT.continue"
+internal const val SHOP_IMPORT_SITES = "$SETTINGS_SHEET.shopSites"
+internal const val SHOP_IMPORT_READ_NOW = "$SHOP_IMPORT_SITES.readNow"
+internal const val SHOP_IMPORT_ADD_SITE = "$SHOP_IMPORT_SITES.add"
+internal const val SHOP_IMPORT_DISCONNECT_ALL = "$SHOP_IMPORT_SITES.disconnectAll"
+internal const val SHOP_IMPORT_DISCONNECT_CONFIRM = "$SHOP_IMPORT_SITES.disconnect"
+internal const val SHOP_IMPORT_SITE_READ = "$SHOP_IMPORT_SITES.menu.read"
+internal const val SHOP_IMPORT_SITE_DISCONNECT = "$SHOP_IMPORT_SITES.menu.disconnect"

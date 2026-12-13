@@ -156,6 +156,7 @@ internal fun AccountSheetHost(state: AccountHost) {
     val nav = SettingsNav(
         pushed = rememberForLaunch<String?>(launch, null),
         shop = rememberForLaunch<String?>(launch, null),
+        addSite = rememberForLaunch(launch, false),
         alert = rememberForLaunch<String?>(launch, null),
         confirmation = rememberTextFieldStateForLaunch(launch),
         server = rememberForLaunch(launch, false),
@@ -171,7 +172,10 @@ internal fun AccountSheetHost(state: AccountHost) {
     val assistants = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
     val shops = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
     val shop = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
-    val scrolls = remember(root, data, updates, inbox, assistants, shops, shop) { SettingsScrolls(root, data, updates, inbox, assistants, shops, shop) }
+    val addSite = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
+    val scrolls = remember(root, data, updates, inbox, assistants, shops, shop, addSite) {
+        SettingsScrolls(root, data, updates, inbox, assistants, shops, shop, addSite)
+    }
     val chooser = LocalServerChooser.current
     val switching = chooser?.switching == true
     Sheet(
@@ -182,6 +186,7 @@ internal fun AccountSheetHost(state: AccountHost) {
         onClosed = {
             nav.pushed.value = null
             nav.shop.value = null
+            nav.addSite.value = false
             nav.server.value = false
             nav.alert.value = null
             nav.confirmation.clearText()
@@ -215,6 +220,7 @@ internal fun AccountSheetHost(state: AccountHost) {
 internal class SettingsNav(
     val pushed: MutableState<String?>,
     val shop: MutableState<String?>,
+    val addSite: MutableState<Boolean>,
     val alert: MutableState<String?>,
     val confirmation: TextFieldState,
     val server: MutableState<Boolean>,
@@ -229,6 +235,7 @@ private class SettingsScrolls(
     val assistants: ScrollState,
     val shops: ScrollState,
     val shop: ScrollState,
+    val addSite: ScrollState,
 )
 
 /**
@@ -366,7 +373,7 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
                         PAGE_DATA -> AccountDataPage(state, nav, scrolls.data, working, nav.serverFocus, onBack = pop)
                         PAGE_INBOX -> if (account != null) AddByEmailPage(state, account, scrolls.inbox, onBack = pop)
                         PAGE_ASSISTANTS -> if (account != null) AssistantsPage(state, account, scrolls.assistants, onBack = pop)
-                        PAGE_SHOP_IMPORT -> if (account != null) ShopImportPages(state, account, nav, scrolls.shops, scrolls.shop, onBack = pop)
+                        PAGE_SHOP_IMPORT -> if (account != null) ShopImportPages(state, account, nav, scrolls.shops, scrolls.shop, scrolls.addSite, onBack = pop)
                         else -> DeliveryUpdatesPage(state, scrolls.updates, onBack = pop)
                     }
                 }
@@ -471,6 +478,7 @@ private fun SettingsRootPage(
     val demo = source.isDemo
     val guest = source.isGuest
     val email = (session as? AuthenticationState.SignedIn)?.user?.email
+    val shopImportLine = shopImportLine(state, (session as? AuthenticationState.SignedIn)?.user?.id)
     val backdrop = rememberMaterialBackdrop()
     val barTop = insets.barTop + NAV_BAR_DROP
     val barHeight = barTop + BAR_ROW
@@ -548,7 +556,8 @@ private fun SettingsRootPage(
                                 Box(Modifier.accessibilityFocus(shopImportFocus)) {
                                     SettingsButtonRow(
                                         localized("shopImport.title"), SETTINGS_SHOP_IMPORT, { onPush(PAGE_SHOP_IMPORT) },
-                                        symbol = "storefront", badge = localized("inbox.experimental"), chevron = true,
+                                        symbol = "storefront", detail = shopImportLine?.first, chevron = true,
+                                        badge = localized("inbox.experimental"), warning = shopImportLine?.second == true,
                                     )
                                 }
                             }

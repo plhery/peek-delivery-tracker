@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -156,7 +157,8 @@ internal fun SettingsDivider() {
  * `SettingsRow`: the [symbol] in 15 light in the secondary grey, 17 wide, 11 from the [title] in subheadline in the
  * ink, [leading], if any, 5 before the title on its line, and its [badge], if any, 8 after it, or under it where they
  * don't fit side by side; the [detail] under it in caption secondary, then the [value] in caption at the trailing end
- * and a chevron of 10 light, both in the opaque secondary grey; 15 in and 54 tall at least where [padded]. At the
+ * and a chevron of 10 light, both in the opaque secondary grey; 15 in and 54 tall at least where [padded]. A [warning]
+ * puts the detail in the warning's orange, and its dot of 7 before the value. At the
  * accessibility sizes the value goes under the title, a value of one word made smaller down to half rather than broken
  * and ending in an ellipsis past that, and the symbol gives its room to the words.
  */
@@ -170,6 +172,7 @@ internal fun SettingsRow(
     value: String? = null,
     chevron: Boolean = false,
     padded: Boolean = true,
+    warning: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
 ) {
     val colors = PeekTheme.colors
@@ -221,8 +224,9 @@ internal fun SettingsRow(
                     Text(value, style = style)
                 }
             }
-            if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())
+            if (detail != null) Text(detail, color = if (warning) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
         }
+        if (warning) Box(Modifier.size(7.dp).background(colors.resolve(ExperimentalPalette.pickup), CircleShape))
         if (!stacked && !value.isNullOrEmpty()) {
             Text(value, Modifier.padding(start = 4.dp), color = colors.secondaryText, style = type.caption.sfLines(), textAlign = TextAlign.End)
         }
@@ -245,6 +249,7 @@ internal fun SettingsButtonRow(
     chevron: Boolean = false,
     badge: String? = null,
     enabled: Boolean = true,
+    warning: Boolean = false,
 ) {
     SettingsRow(
         title,
@@ -252,7 +257,7 @@ internal fun SettingsButtonRow(
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .button(interactionSource = null, indication = PlainPress, enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {},
-        symbol = symbol, badge = badge, detail = detail, value = value, chevron = chevron,
+        symbol = symbol, badge = badge, detail = detail, value = value, chevron = chevron, warning = warning,
     )
 }
 
@@ -434,8 +439,8 @@ internal fun SettingsWeightRow() {
  * tall at least and 15 in, or under it at the accessibility sizes. A tap on the choice and its chevrons, the `Menu`'s
  * label, opens iOS's menu of `options` over the sheet ([SheetMenu]), each named in full, the one selected checked, and
  * fades them alone while pressed; the rest of the row takes no finger. A choice goes to `onSelect`. TalkBack still
- * stops on the row as one, read as its label with the option's full name as its state, and opens the menu from there:
- * the row keeps the semantics, which clear the picker's own.
+ * stops on the row as one, read as its label with the option's full name as its state ([spoken] where it says less),
+ * and opens the menu from there: the row keeps the semantics, which clear the picker's own.
  */
 @Composable
 internal fun SettingsPickerRow(
@@ -445,12 +450,13 @@ internal fun SettingsPickerRow(
     selected: Int,
     rowTag: String,
     pickerTag: String,
+    spoken: String? = null,
     onSelect: (Int) -> Unit,
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val menus = LocalSheetMenus.current
-    val selectedName = options[selected].title
+    val selectedName = spoken ?: options[selected].title
     var row by remember { mutableStateOf(Rect.Zero) }
     var value by remember { mutableStateOf(Rect.Zero) }
     val returnFocus = remember { AccessibilityFocus() }

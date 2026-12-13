@@ -15,6 +15,7 @@ import androidx.lifecycle.LifecycleOwner
 import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.addByEmailClient
 import com.plhery.peekdeliverytracker.core.AnalyticsCatalog
 import com.plhery.peekdeliverytracker.core.AnalyticsLifecycleObserver
@@ -109,6 +110,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.AccountInvitationVisit
 import com.plhery.peekdeliverytracker.ui.deliveries.LaunchPreviews
 import com.plhery.peekdeliverytracker.ui.deliveries.ParcelLinkSheetState
 import com.plhery.peekdeliverytracker.ui.draw.MapTextWidths
+import com.plhery.peekdeliverytracker.ui.settings.ShopFinds
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.widget.GlanceWidgetCenter
@@ -444,6 +446,12 @@ class AppContainer(
 
     /** The shops' sites this device is signed in to, for each account. */
     val shopConnections = ShopConnections(defaults)
+
+    /** What each line added from a shop's list became, on this device. */
+    val shopImports = ShopImports(defaults)
+
+    /** Import from shops' reads on opening and what they found, for the process. */
+    val shopFinds = ShopFinds()
 
     /** The list's waits for shops that haven't shipped yet: the demo's one, or the account's. */
     val shopWaits = ShopWaitsStore(api.shopWaitsClient())

@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import java.io.File
 import java.time.Instant
 import java.util.UUID
@@ -34,6 +35,24 @@ class ShopSignInTests {
         assertEquals(ShopPage.Other, amazon.page(fr, "https://www.amazon.fr"))
         // A path that only begins like a rule's is another page.
         assertEquals(ShopPage.Other, amazon.page(fr, "https://www.amazon.fr/ap/signinx"))
+    }
+
+    @Test
+    fun aPageInAnotherLanguageThanTheSitesIsKnownWithoutItsLanguage() {
+        // A reader who picked English on amazon.de lands on /-/en/your-orders/orders once signed in: that is Connected.
+        assertEquals(ShopPage.Orders, amazon.page(de, "https://www.amazon.de/-/en/your-orders/orders?ref_=nav_orders_first"))
+        assertEquals(ShopPage.SignIn, amazon.page(de, "https://www.amazon.de/-/en/ap/signin?openid.return_to=x"))
+        assertEquals(ShopPage.Check, amazon.page(de, "https://www.amazon.de/-/en_GB/ap/mfa"))
+        assertEquals(ShopPage.Other, amazon.page(de, "https://www.amazon.de/-/en/"))
+        // Only a language segment first in the path is taken off.
+        assertEquals(ShopPage.Other, amazon.page(de, "https://www.amazon.de/-/english/your-orders/orders"))
+        assertEquals(ShopPage.Other, amazon.page(de, "https://www.amazon.de/gp/-/en/your-orders/orders"))
+        // Rules without a pattern, or with one that isn't a pattern, match the whole path.
+        val none = amazon.copy(paths = amazon.paths?.copy(language = null))
+        assertEquals(ShopPage.Other, none.page(de, "https://www.amazon.de/-/en/your-orders/orders"))
+        val bad = amazon.copy(paths = amazon.paths?.copy(language = "("))
+        assertEquals(ShopPage.Other, bad.page(de, "https://www.amazon.de/-/en/your-orders/orders"))
+        assertEquals(ShopPage.Orders, bad.page(de, "https://www.amazon.de/your-orders/orders"))
     }
 
     @Test
@@ -99,5 +118,86 @@ class ShopSignInTests {
         val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
         defaults.set("[{\"shop\":\"amazon\"", forKey = "sdt.shopConnections.v1.$one")
         assertEquals(emptyList<ShopConnection>(), ShopConnections(defaults).connections(one))
+    }
+
+    @Test
+    fun aReadSaysHowTheSiteStandsAndKeepsWhenItReachedTheOrders() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        var now = Instant.parse("2026-12-13T09:00:00Z")
+        val connections = ShopConnections(defaults) { now }
+        connections.connected(one, "amazon", "amazon.fr", background = false)
+        connections.connected(one, "amazon", "amazon.de", background = false)
+        now = now.plusSeconds(600)
+        connections.ended(one, "amazon.fr", ShopReadResultRequestOutcome.Read)
+        val read = now.toEpochMilli()
+        assertEquals(read, connections.connections(one).first().read)
+        assertNull(connections.connections(one)[1].read)
+
+        // Signed out, the site keeps when it was last read, and a failed read changes nothing.
+        now = now.plusSeconds(600)
+        connections.ended(one, "amazon.fr", ShopReadResultRequestOutcome.SignedOut)
+        connections.ended(one, "amazon.de", ShopReadResultRequestOutcome.Check)
+        connections.ended(one, "amazon.de", ShopReadResultRequestOutcome.Failed)
+        connections.ended(one, "amazon.it", ShopReadResultRequestOutcome.Read)
+        assertEquals(
+            listOf(Triple("amazon.fr", ShopConnection.State.SignedOut, read), Triple("amazon.de", ShopConnection.State.Check, null)),
+            connections.connections(one).map { Triple(it.site, it.state, it.read) },
+        )
+        assertTrue(connections.connections(one).all { it.troubled })
+
+        // Signing in again makes it connected and keeps its last read.
+        connections.connected(one, "amazon", "amazon.fr", background = false)
+        assertEquals(ShopConnection.State.Connected to read, connections.connections(one).first().let { it.state to it.read })
+        assertEquals(connections.connections(one), ShopConnections(defaults).connections(one))
+    }
+
+    @Test
+    fun aSiteDisconnectedLeavesItsProfileToDeleteUntilItIsDeletedOrSignedInAgain() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val connections = ShopConnections(defaults)
+        connections.connected(one, "amazon", "amazon.fr", background = false)
+        connections.connected(one, "amazon", "amazon.de", background = false)
+        connections.disconnect(one, "amazon.fr")
+        connections.disconnect(one, "amazon.de")
+        connections.disconnect(one, "amazon.it")
+        assertEquals(emptyList<ShopConnection>(), connections.connections(one))
+        val fr = shopProfile(one, "amazon.fr")
+        val de = shopProfile(one, "amazon.de")
+        assertEquals(setOf(fr, de), ShopConnections(defaults).forgotten())
+
+        // Signed in again, its profile is kept; deleted, it is no longer to delete.
+        connections.connected(one, "amazon", "amazon.de", background = false)
+        assertEquals(setOf(fr), connections.forgotten())
+        connections.deleted(emptySet())
+        assertEquals(setOf(fr), connections.forgotten())
+        connections.deleted(setOf(fr))
+        assertEquals(emptySet<String>(), connections.forgotten())
+    }
+
+    @Test
+    fun aShopStandsByItsSitesLatestReadAndFirstTrouble() {
+        assertNull(shopStanding(emptyList()))
+        val fr = ShopConnection("amazon", "amazon.fr", ShopConnection.State.Connected, 1, read = 20)
+        val de = ShopConnection("amazon", "amazon.de", ShopConnection.State.Check, 2, read = 30)
+        val italy = ShopConnection("amazon", "amazon.it", ShopConnection.State.SignedOut, 3)
+        assertEquals(ShopStanding(3, 30, de), shopStanding(listOf(fr, de, italy)))
+        assertEquals(ShopStanding(1, null, null), shopStanding(listOf(fr.copy(read = null))))
+    }
+
+    /** A site connected is read on opening once its last read, or its sign-in before the first, is 30 minutes old. */
+    @Test
+    fun aConnectedSiteIsReadOnOpeningEveryThirtyMinutesAtMost() {
+        val gap = ShopConnection.OPENING_READ_GAP
+        val read = ShopConnection("amazon", "amazon.fr", ShopConnection.State.Connected, since = 1_000, read = 10_000)
+        assertFalse(read.dueOnOpening(10_000 + gap - 1))
+        assertTrue(read.dueOnOpening(10_000 + gap))
+        val new = read.copy(read = null)
+        assertFalse(new.dueOnOpening(1_000 + gap - 1))
+        assertTrue(new.dueOnOpening(1_000 + gap))
+        // A site that signed the reader out or asks a check waits for them.
+        assertFalse(read.copy(state = ShopConnection.State.SignedOut).dueOnOpening(10_000 + gap))
+        assertFalse(read.copy(state = ShopConnection.State.Check).dueOnOpening(10_000 + gap))
     }
 }

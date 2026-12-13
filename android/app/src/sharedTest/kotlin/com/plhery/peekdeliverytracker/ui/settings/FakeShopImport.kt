@@ -89,6 +89,18 @@ class FakeShopWebPages : ShopWebPages {
         if (failing) throw IllegalStateException("No WebView.")
         return FakeShopWebPage(View(context), profile, keeps, events, shop).also { made += it }
     }
+
+    /** The profiles forgotten, in order. */
+    val forgotten = mutableListOf<String>()
+
+    /** The profiles a sweep may delete: all of them, unless a test says otherwise. */
+    var deletable: (String) -> Boolean = { true }
+
+    override fun forget(profile: String, hosts: List<String>) {
+        forgotten += profile
+    }
+
+    override fun sweep(profiles: Set<String>): Set<String> = profiles.filter(deletable).toSet()
 }
 
 /**

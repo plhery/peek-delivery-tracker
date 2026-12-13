@@ -99,6 +99,7 @@ import com.plhery.peekdeliverytracker.ui.WindowKey
 import com.plhery.peekdeliverytracker.ui.WindowShortcutsEffect
 import com.plhery.peekdeliverytracker.ui.escapeBeforeKeyboard
 import com.plhery.peekdeliverytracker.ui.settings.AccountSheetHost
+import com.plhery.peekdeliverytracker.ui.settings.ShopOpeningReads
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowHinge
 import com.plhery.peekdeliverytracker.ui.tabs.TabReselectionEffect
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
@@ -273,6 +274,8 @@ fun DeliveriesTab(
         // across turns kept the side-by-side scene on its books, as it tidies them only once it has seen a transition
         // run and never sees a still one run; that scene could then claim the list's entry from the list a back went
         // to, and neither drew it.
+        // Import from shops' read on opening, its page under the list; and the pick list of what it found.
+        ShopOpeningReads(source)
         key(arrangement) {
             NavDisplay(
                 backStack = backStack,

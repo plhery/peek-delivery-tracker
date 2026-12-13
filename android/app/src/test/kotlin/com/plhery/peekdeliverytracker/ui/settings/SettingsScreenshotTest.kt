@@ -35,6 +35,7 @@ import com.plhery.peekdeliverytracker.core.api.AddByEmailResult
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
 import com.plhery.peekdeliverytracker.core.api.InstanceResponsePush
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.deliveries.CARD_PHONE
@@ -321,7 +322,7 @@ class SettingsScreenshotTest {
 
     /**
      * The shops page: when Peek reads the orders, Amazon to connect, the shops to come with one wished for; then
-     * Amazon's page before the sign-in, the background reading ticked.
+     * Amazon's page before the sign-in.
      */
     @Test
     fun importFromShops() {
@@ -331,8 +332,6 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_import_light")
         tap(shopImportShopTag("amazon"))
         compose.screenshot("settings_shop_import_amazon_light")
-        tap(SHOP_IMPORT_BACKGROUND)
-        compose.screenshot("settings_shop_import_amazon_ticked_light")
     }
 
     /** The same in dark, with two of Amazon's sites open, the reader's country's in the menu. */
@@ -346,12 +345,15 @@ class SettingsScreenshotTest {
     }
 
     /**
-     * Amazon's sign-in in Peek's frame, its page loading (a blank page stands in for Amazon's); then the shops page once
-     * the orders are reached, Amazon connected.
+     * Amazon's sign-in in Peek's frame, its page loading (a blank page stands in for Amazon's); then, the orders reached,
+     * Amazon's screen with amazon.fr connected, once the read it starts is closed.
      */
     @Test
     fun signingInToAShop() {
-        show { shopImportFake.offer = ShopImportFixtures.offer() }
+        show {
+            shopImportFake.offer = ShopImportFixtures.offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+        }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         tap(SHOP_IMPORT_CONTINUE)
@@ -363,6 +365,9 @@ class SettingsScreenshotTest {
         settle()
         compose.screenshot("settings_shop_sign_in_light")
         compose.runOnUiThread { page.events.at("https://www.amazon.fr/your-orders/orders", error = false) }
+        settle()
+        // The read's ‹, in its bar, which doesn't scroll.
+        compose.onNodeWithTag(SHOP_READ_CLOSE).performClick()
         settle()
         compose.screenshot("settings_shop_import_connected_light")
     }
@@ -379,7 +384,7 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_sign_in_failed_dark")
     }
 
-    /** Amazon connected on amazon.fr, tapped on the shops page: a read of the local fake shop's [pages]. */
+    /** Amazon connected on amazon.fr, Read now on its screen: a read of the local fake shop's [pages]. */
     private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages()) {
         show(dark = dark) {
             shopImportFake.offer = ShopImportFixtures.offer()
@@ -389,7 +394,27 @@ class SettingsScreenshotTest {
         }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
+        tap(SHOP_IMPORT_READ_NOW)
         repeat(10) { settle() }
+    }
+
+    /**
+     * Amazon's screen with three sites open: amazon.fr connected, amazon.de signing the reader out, Sign in beside it,
+     * and Add an Amazon site for amazon.it; then that page, amazon.fr greyed as connected.
+     */
+    @Test
+    fun aShopsSites() {
+        show {
+            shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = listOf("amazon.fr", "amazon.de", "amazon.it")))
+            shopConnections.connected(UUID(0, 7), "amazon", "amazon.fr", background = false)
+            shopConnections.connected(UUID(0, 7), "amazon", "amazon.de", background = false)
+            shopConnections.ended(UUID(0, 7), "amazon.de", ShopReadResultRequestOutcome.SignedOut)
+        }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        compose.screenshot("settings_shop_import_sites_light")
+        tap(SHOP_IMPORT_ADD_SITE)
+        compose.screenshot("settings_shop_import_add_site_light")
     }
 
     /** The orders read, the first Track page loading. */

@@ -10,6 +10,7 @@ import java.text.Normalizer
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
+import java.util.UUID
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -177,31 +178,36 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
 
 /**
  * The pick list of [orders], with the Track pages read ([readings], by [ShopReaderPackage.key]): a package's number in
- * Peek already ([inPeek], numbers as [shopNumber] writes them) is shown as such; one its shop delivers itself is the
- * shop's, [shop] being its name ("Amazon"). A package whose page wasn't read this time (past [MOST_TRACK_PAGES], or it
- * didn't answer) is left for the next read, and so is an order left with none.
+ * Peek already ([inPeek], numbers as [shopNumber] writes them) is shown as such, and so is a line added from an earlier
+ * list ([added], by key: a package added as a parcel, or a line not shipped yet kept as an order, whose order's own line
+ * keeps its packages not shipped too); one its shop delivers itself is the shop's, [shop] being its name ("Amazon"). A
+ * package whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is left for the next read, and
+ * so is an order left with none.
  */
 fun shopPickList(
     orders: List<ShopReaderOrder>,
     readings: Map<String, ShopReaderParcel>,
     inPeek: Set<String>,
     shop: String,
+    added: Map<String, ShopImport> = emptyMap(),
 ): ShopPickList {
     val made = orders.map { order ->
         val packages = order.packages.orEmpty()
+        val orderKey = shopOrderKey(order.order)
+        val waiting = { key: String -> if (added[key] != null || added[orderKey]?.order != null) ShopPick.Kind.InPeek else ShopPick.Kind.NotShipped }
         val picks = if (packages.isEmpty()) {
-            val kind = if (order.nothing == true) ShopPick.Kind.Nothing else ShopPick.Kind.NotShipped
-            listOf(ShopPick("${order.order.orEmpty()}/", kind, 1, 1, null, false, null, null, null, order.items.orEmpty(), null))
+            val kind = if (order.nothing == true) ShopPick.Kind.Nothing else waiting(orderKey)
+            listOf(ShopPick(orderKey, kind, 1, 1, null, false, null, null, null, order.items.orEmpty(), null))
         } else {
             packages.mapIndexedNotNull { index, box ->
                 val reading = readings[box.key] ?: return@mapIndexedNotNull null
                 val number = reading.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() }
                 val stage = reading.trackingStage
                 val kind = when {
-                    number != null && number in inPeek -> ShopPick.Kind.InPeek
+                    number != null && (number in inPeek || added[box.key]?.parcel != null) -> ShopPick.Kind.InPeek
                     number != null -> if (stage == TrackingStage.Delivered) ShopPick.Kind.Delivered else ShopPick.Kind.OnTheWay
                     stage == TrackingStage.Delivered -> ShopPick.Kind.Nothing
-                    else -> ShopPick.Kind.NotShipped
+                    else -> waiting(box.key)
                 }
                 ShopPick(
                     key = box.key,
@@ -221,6 +227,26 @@ fun shopPickList(
         ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), picks)
     }.filter { it.picks.isNotEmpty() }
     return ShopPickList(made.filterNot { it.delivered }, made.filter { it.delivered })
+}
+
+/** The key of an order's own line, which stands for it while it has no package: its number and a slash. */
+fun shopOrderKey(order: String?): String = "${order.orEmpty()}/"
+
+/**
+ * The packages of [list] that give an order Peek keeps without a number ([kept], the order's id by the key of the line
+ * it was kept from, for the orders still waiting) its number: in each order, the first package with a number, on its
+ * way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
+ */
+fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<ShopPick, ShopPickOrder, UUID>> {
+    val given = mutableSetOf<UUID>()
+    return list.orders.flatMap { order ->
+        order.picks.mapNotNull { pick ->
+            if (pick.number == null || (pick.kind != ShopPick.Kind.OnTheWay && pick.kind != ShopPick.Kind.Delivered)) return@mapNotNull null
+            val id = kept[pick.key] ?: kept[shopOrderKey(order.order)] ?: return@mapNotNull null
+            if (!given.add(id)) return@mapNotNull null
+            Triple(pick, order, id)
+        }
+    }
 }
 
 /** A tracking number as the pick list compares it with Peek's: capitals, without spaces or dashes. */

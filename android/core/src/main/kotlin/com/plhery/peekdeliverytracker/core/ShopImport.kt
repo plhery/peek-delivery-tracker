@@ -149,6 +149,23 @@ fun ShopImportRules.likelySite(locale: Locale = Locale.getDefault()): ShopImport
     return openSites.firstOrNull { siteCountry(it.site) == country } ?: openSites.firstOrNull()
 }
 
+/**
+ * [sites] in the order the reader picks from them: the one of [locale]'s country first, then the others by the name of
+ * their country in [language] (amazon.de as "Allemagne" in French), so that a list of twenty reads in order.
+ */
+fun shopSitePickOrder(sites: List<ShopImportSite>, language: AppLanguage, locale: Locale = Locale.getDefault()): List<ShopImportSite> {
+    val country = locale.country.lowercase(Locale.ROOT)
+    val (own, others) = sites.partition { siteCountry(it.site) == country }
+    val names = LocalizedComparison.Loose.comparator(language.locale)
+    return own + others.sortedWith(compareBy(names) { shopSiteCountryName(it.site, language) ?: it.site })
+}
+
+/** The name of the country [site] is for, in [language]: "Germany" for amazon.de in English, "United States" for amazon.com. */
+fun shopSiteCountryName(site: String, language: AppLanguage): String? {
+    val code = siteCountry(site).uppercase(Locale.ROOT)
+    return TrackingLocation.countryName(code, language).takeIf { it != code }
+}
+
 /** The country a shop's domain is for, as ISO 3166 writes it in lowercase: "com" is the United States', "uk" "gb". */
 internal fun siteCountry(site: String): String = when (val end = site.substringAfterLast('.')) {
     "com" -> "us"

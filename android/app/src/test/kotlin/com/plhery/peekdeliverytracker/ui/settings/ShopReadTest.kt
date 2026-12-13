@@ -53,11 +53,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * A read of Amazon's site, against a local fake shop ([FakeShop]): Amazon tapped on the shops page once connected on
- * this device reads its orders and their Track pages in a page out of sight, then offers the packages to pick, those on
- * their way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows, and
- * keeps an order not shipped yet. A page the reader doesn't recognise fails; a sign-in or check hands over to the
- * sign-in frame. The server hears how each read ended, and the pick list and Add are counted.
+ * A read of Amazon's site, against a local fake shop ([FakeShop]): Read now on Amazon's screen, once a site is connected
+ * on this device, reads its orders and their Track pages in a page out of sight, then offers the packages to pick, those
+ * on their way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows, and
+ * keeps an order not shipped yet. Each later read sends it again. A page the reader doesn't recognise fails; a sign-in
+ * or check hands over to the sign-in frame. The server hears how each read ended, and the pick list and Add are counted.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -73,7 +73,7 @@ class ShopReadTest {
     private val account = UUID(0, 7)
     private val reader = AuthenticationState.SignedIn(AuthUser(account, email = "reader@example.com"))
 
-    /** Settings with Amazon connected on amazon.fr, its pages answering as [shop] says; then Amazon tapped, which reads. */
+    /** Settings with Amazon connected on amazon.fr, its pages answering as [shop] says; then Amazon's Read now. */
     private fun read(shop: (String) -> String?, prepare: FakeDeliveries.() -> Unit = {}) {
         ShopConnections(defaults).connected(account, "amazon", "amazon.fr", background = true)
         source = FakeDeliveries(DemoCards.parcels(), reader, shopImportDefaults = defaults).apply {
@@ -93,6 +93,7 @@ class ShopReadTest {
         settle()
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
+        tap(SHOP_IMPORT_READ_NOW)
         // Each page loads and is read on the main thread's next turns.
         repeat(10) { settle() }
     }
@@ -180,6 +181,25 @@ class ShopReadTest {
         assertTrue("keep Paperback notebook" in source.parcelOrdersClient.requests)
         assertFalse(exists(SHOP_READ))
         assertEquals(1, page.torn)
+    }
+
+    /**
+     * The parcel Amazon delivers itself, which the phone follows, moves on with each read: the next one sends what its
+     * Track page says again, though the list doesn't offer it again.
+     */
+    @Test
+    fun aParcelThePhoneFollowsMovesOnAtEachRead() {
+        read(FakeShop.pages()) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
+        press(SHOP_READ_ADD)
+        assertFalse(exists(SHOP_READ))
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        val followed = source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }.id
+        assertEquals(listOf(followed, followed), source.shopImportFake.readings.map { it.first })
+        // The lamp is still there to pick; the parcels added aren't.
+        assertNull(tick(tea))
+        assertEquals(ToggleableState.Off, tick(lamp))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read, "amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
     }
 
     /** A number already in Peek is greyed as such; Not now closes, adding nothing. */

@@ -34,6 +34,7 @@ import androidx.window.testing.layout.FoldingFeature
 import androidx.window.testing.layout.TestWindowLayoutInfo
 import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
 import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
+import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
@@ -46,6 +47,7 @@ import com.plhery.peekdeliverytracker.core.PassportBook
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.core.ParcelSort
 import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
+import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.api.AppNotice
 import com.plhery.peekdeliverytracker.core.api.AppNoticeText
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -54,6 +56,9 @@ import com.plhery.peekdeliverytracker.ui.LocalStatusBarHidden
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures
+import java.time.Duration
 import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -471,6 +476,27 @@ class DeliveryListScreenshotTest {
     fun theServersNoticeAtTheLargestText() {
         showAppNotice(fontScale = 3f)
         compose.screenshot("list_app_notice_text5")
+    }
+
+    /**
+     * What a read of amazon.fr made as Peek opened found that the reader wasn't shown, from the local fake shop: one
+     * line at the top of the list, with Review.
+     */
+    @Test
+    fun newShopPackages() {
+        show(session = reader) {
+            ShopConnections(shopImportDefaults) { AppClock.now().minus(Duration.ofHours(1)) }.connected(reader.user.id, "amazon", "amazon.fr", background = false)
+            shopImportFake.offer = ShopImportFixtures.offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+            val pages = FakeShop.pages()
+            shopPages.shop = { pages[it] }
+        }
+        // Each page loads and is read on the main thread's next turns.
+        repeat(10) {
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.waitForIdle()
+        }
+        compose.screenshot("list_shop_found_light")
     }
 
     /** An iPad's 1032 × 1376: the list beside the first card's parcel, its card ringed. */

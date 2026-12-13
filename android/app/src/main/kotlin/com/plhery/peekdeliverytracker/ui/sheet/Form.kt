@@ -507,8 +507,11 @@ fun FormButtonRow(title: String, destructive: Boolean, onClick: () -> Unit, modi
     }
 }
 
-/** An option of a menu picker ([FormMenuRow]); [startsSection] for the first of a section after another (`Section`). */
-data class MenuOption(val title: String, val tag: String? = null, val startsSection: Boolean = false)
+/**
+ * An option of a menu picker ([FormMenuRow]); [startsSection] for the first of a section after another (`Section`),
+ * [destructive] in red (`role: .destructive`).
+ */
+data class MenuOption(val title: String, val tag: String? = null, val startsSection: Boolean = false, val destructive: Boolean = false)
 
 /**
  * A `Picker` of the menu style: its label, then the option chosen in the secondary grey and the up and down chevrons.
@@ -565,10 +568,11 @@ fun FormMenuRow(
  * chosen one checked at the leading end, its top at the row's and its trailing edge at the picker's value, or its
  * leading edge at [leading] where a control at a row's leading end opened it, moved up as far as the window needs. It
  * grows from that top corner on a spring; a choice or a tap outside closes it, as the system's back does. TalkBack
- * reaches only the menu, from the chosen option, the sheet or popover under it hidden from it while it is open, and
- * goes back to the row once it has closed. Its top stands [drop] under the row's (a form row's 8; a `Menu`'s own label
- * none). Its glass is solid over [behind], the ground it opens on, as a form's grouped ground shows under it, unless
- * it is given the [backdrop] it stands over, which it blurs: the arrival's parcel and card under the sign-in's menu.
+ * reaches only the menu, from the chosen option (the first where none is chosen), the sheet or popover under it hidden
+ * from it while it is open, and goes back to the row once it has closed. Its top stands [drop] under the row's (a form
+ * row's 8; a `Menu`'s own label none). Its glass is solid over [behind], the ground it opens on, as a form's grouped
+ * ground shows under it, unless it is given the [backdrop] it stands over, which it blurs: the arrival's parcel and
+ * card under the sign-in's menu. A [MenuOption.destructive] option is in red.
  */
 @Composable
 internal fun SheetMenu(
@@ -590,10 +594,10 @@ internal fun SheetMenu(
     val bars = WindowInsets.systemBars
     val scope = rememberCoroutineScope()
     val shown = remember { Animatable(0f) }
-    val first = remember { AccessibilityFocus() }
+    val firstFocus = remember { AccessibilityFocus() }
     var origin by remember { mutableStateOf(Offset.Zero) }
     var closing by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { first.request() }
+    LaunchedEffect(Unit) { firstFocus.request() }
     LaunchedEffect(Unit) { shown.animateTo(1f, if (reduceMotion) Motion.easeOut(0.2) else Motion.spring(0.3, 0.15)) }
     fun close(then: () -> Unit = {}) {
         if (closing) return
@@ -645,6 +649,7 @@ internal fun SheetMenu(
             Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = MENU_PADDING)) {
                 options.forEachIndexed { index, option ->
                     val chosen = index == selected
+                    val first = if (selected in options.indices) chosen else index == 0
                     if (option.startsSection && index > 0) {
                         Box(
                             Modifier
@@ -659,7 +664,7 @@ internal fun SheetMenu(
                             .fillMaxWidth()
                             .heightIn(min = MENU_ROW)
                             .then(if (option.tag != null) Modifier.testTag(option.tag) else Modifier)
-                            .then(if (chosen) Modifier.accessibilityFocus(first) else Modifier)
+                            .then(if (first) Modifier.accessibilityFocus(firstFocus) else Modifier)
                             .selectable(chosen, interactionSource = null, indication = RowHighlight.Row, role = Role.Button) {
                                 close { onSelect(index) }
                             }
@@ -671,7 +676,7 @@ internal fun SheetMenu(
                         }
                         // At the largest text sizes an option wraps rather than losing its end, as a `UIMenu`'s does.
                         Text(
-                            option.title, Modifier.weight(1f), color = colors.label, style = type.body.sfLines(),
+                            option.title, Modifier.weight(1f), color = if (option.destructive) colors.red else colors.label, style = type.body.sfLines(),
                             maxLines = if (large) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis,
                         )
                     }

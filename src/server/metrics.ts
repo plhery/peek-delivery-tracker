@@ -67,6 +67,7 @@ interface PrometheusRuntime {
   publicParcelReadTotal: Counter<'outcome'>;
   peekAiServedTotal: Counter<'says'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
+  handoverOriginFinalTotal: Counter<'carrier' | 'partner' | 'stage' | 'outcome'>;
   parcelClaimTotal: Counter<'outcome'>;
   parcelForgottenTotal: Counter<'kind' | 'reason'>;
   parcelShareTotal: Counter<'kind' | 'change'>;
@@ -241,6 +242,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'place_country_implausible_total',
       help: 'Scans served whose words name a country the parcel could not have reached between its neighbours, by carrier.',
       labelNames: ['carrier'] as const,
+      registers: [registry],
+    }),
+    handoverOriginFinalTotal: new Counter({
+      name: 'handover_origin_final_total',
+      help: 'Checks of a handed-over parcel whose earlier carrier read it delivered or returned and its delivery carrier did not, by carrier, partner, stage and outcome (handed_back, kept).',
+      labelNames: ['carrier', 'partner', 'stage', 'outcome'] as const,
       registers: [registry],
     }),
     parcelClaimTotal: new Counter({
@@ -719,6 +726,15 @@ export function recordPeekAiServed(says: string): void {
 /** A served scan whose words name a country the parcel could not have reached (`trackingLocationCountries`' implausible). */
 export function recordPlaceCountryImplausible(carrier: string): void {
   count(runtime.placeCountryImplausibleTotal, 'place_country_implausible_total', { carrier });
+}
+
+/**
+ * A handed-over parcel's earlier carrier read it delivered or returned and its delivery carrier did not: `handed_back`
+ * when the delivery carrier holds no row of the parcel and the earlier carrier answers for it again, `kept` when it
+ * holds rows and the handover stays.
+ */
+export function recordHandoverOriginFinal(carrier: string, partner: string, stage: string, outcome: 'handed_back' | 'kept'): void {
+  count(runtime.handoverOriginFinalTotal, 'handover_origin_final_total', { carrier, partner, stage, outcome });
 }
 
 /**

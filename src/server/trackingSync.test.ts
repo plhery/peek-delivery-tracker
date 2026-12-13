@@ -6547,6 +6547,75 @@ describe('TrackingSyncService', () => {
     expect(adapter.fetchUniversal).not.toHaveBeenCalled();
   });
 
+  describe('an earlier carrier that reads the parcel delivered or returned after its handoff', () => {
+    // The origin hands the parcel over at the delivery carrier's word alone, a summary with no scan, and returns it.
+    const handedOver = (stored: JsonObject[]) => {
+      const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
+      const clock = { now: new Date('2026-01-12T10:30:00Z') };
+      const answers: { origin: CarrierResult; delivery: CarrierResult } = {
+        origin: { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti', last_update: '2026-01-11T10:00:00Z',
+          events: [{ time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' }] },
+        delivery: { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-12T10:00:00Z' },
+      };
+      const adapter = {
+        fetch: vi.fn(async (carrier: string) => (carrier === 'posti' ? answers.delivery : answers.origin)),
+        fetchUniversal: vi.fn(),
+      };
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => clock.now);
+      const state = { parcel: { id: 'returned-early', carrier: 'la-poste', tracking_number: 'CW123456785FR', [STORED_EVENT_IDENTITIES]: stored } as JsonObject };
+      const sync = async (at: string) => {
+        clock.now = new Date(at);
+        adapter.fetch.mockClear();
+        await service.syncPackage(state.parcel);
+        state.parcel = { ...state.parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+        return adapter.fetch.mock.calls.map((call) => call[0]);
+      };
+      const returned = () => {
+        answers.origin = { ...answers.origin, status: 'exception', current_stage: 'returned', last_update: '2026-01-12T15:00:00Z',
+          events: [{ time: '2026-01-12T15:00:00Z', description: 'Returned to sender', stage: 'returned' }, ...answers.origin.events!] };
+      };
+      return { answers, state, sync, returned };
+    };
+
+    it('hands it back when the delivery carrier holds no row of it, and over again once the delivery carrier reads the same', async () => {
+      const recorded = vi.spyOn(metrics, 'recordHandoverOriginFinal');
+      const { answers, state, sync, returned } = handedOver([]);
+      expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+      expect(state.parcel.carrier_data).toMatchObject({ active_tracking_carrier: 'posti', original_carrier: 'la-poste' });
+      returned();
+      expect(await sync('2026-01-12T16:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded).toHaveBeenCalledWith('la-poste', 'posti', 'returned', 'handed_back');
+      expect(state.parcel.current_stage).toBe('returned');
+      const data = state.parcel.carrier_data as JsonObject;
+      expect(data.active_tracking_carrier).toBe('la-poste');
+      for (const key of ['active_tracking_number', 'original_carrier', 'original_tracking_number', 'original_tracking_url', 'handed_over_at']) {
+        expect(data[key]).toBeUndefined();
+      }
+      // The earlier carrier answers again; the delivery probe, asked on its news, finds the delivery carrier behind.
+      expect(await sync('2026-01-12T22:00:00Z')).toEqual(['la-poste', 'posti']);
+      expect(state.parcel.carrier_data).toMatchObject({ active_tracking_carrier: 'la-poste' });
+      expect((state.parcel.carrier_data as JsonObject).original_carrier).toBeUndefined();
+      // Once the delivery carrier reads the parcel returned too, it takes it over again.
+      answers.delivery = { status: 'exception', current_stage: 'returned', last_update: '2026-01-13T09:00:00Z',
+        events: [{ time: '2026-01-13T09:00:00Z', description: 'Returned to sender', stage: 'returned' }] };
+      expect(await sync('2026-01-13T12:00:00Z')).toEqual(['la-poste', 'posti']);
+      expect(state.parcel.carrier_data).toMatchObject({ active_tracking_carrier: 'posti', original_carrier: 'la-poste' });
+      recorded.mockRestore();
+    });
+
+    it('keeps the handover, counted, when the delivery carrier holds a row of it', async () => {
+      const recorded = vi.spyOn(metrics, 'recordHandoverOriginFinal');
+      const { state, sync, returned } = handedOver([{ provider_event_id: 'posti:7f3a', occurred_at: '2026-01-12T09:00:00Z', stage: 'registered',
+        description: 'Shipment information received', location: null, time: '2026-01-12T09:00:00Z' }]);
+      expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+      returned();
+      expect(await sync('2026-01-12T16:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(recorded).toHaveBeenCalledWith('la-poste', 'posti', 'returned', 'kept');
+      expect(state.parcel.carrier_data).toMatchObject({ active_tracking_carrier: 'posti', original_carrier: 'la-poste' });
+      recorded.mockRestore();
+    });
+  });
+
   it('keeps asking the earlier carrier while the delivery carrier only tells its scans in the earlier carrier\'s country', async () => {
     // A destination post tells the origin post's export scans from the posts' data exchange, placed in the origin's country.
     const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };

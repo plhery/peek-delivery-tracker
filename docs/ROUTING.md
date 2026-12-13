@@ -1296,6 +1296,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   down), and a provider answering for the partner with a delivery or return the failure stored keeps it. A scan of the origin's that reaches the parcel
   after a later one announces no push or link alert
   ([`relayCopies.ts`](../src/server/relayCopies.ts)); one newer than everything stored does.
+- When the origin, asked again, reads the parcel delivered or returned and the partner does not, a partner
+  that holds no row of the parcel, stored or in its answer, never had it: the handoff is undone, the origin
+  answers for the parcel again, and its delivery probe may hand the parcel over again once the partner reads
+  the same stage. A partner holding rows keeps the parcel; `handover_origin_final_total` counts both.
 - After the handoff the origin often goes on telling the partner's scans in its own
   words, within a minute of them. Both rows are stored, since the same rule now and then
   pairs two scans of their own. A row of the earlier carrier at the same stage as another

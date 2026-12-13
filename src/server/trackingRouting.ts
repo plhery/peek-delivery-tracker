@@ -101,6 +101,8 @@ export interface RoutedResult {
   earlierCarrierId?: string;
   /** The earlier carrier asked again after a handoff: its late scans join the history, not the watermark. */
   earlierFollowUp?: boolean;
+  /** The earlier carrier asked again read the parcel delivered or returned before the delivery carrier held it: it answers again. */
+  handedBack?: true;
 }
 /**
  * `abstained`: the carrier's verification its adapter declined on purpose (ABSTAINED_REASONS), which the refresh health

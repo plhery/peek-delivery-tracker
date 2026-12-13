@@ -38,7 +38,7 @@ import { carrierLimits } from './carrierLimits';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
-import { recordEmailDoubtfulParcel, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
 import { firstAnswer } from './firstAnswer';
 import { takePreflightRecognition } from './preflightRecognition';
 import {
@@ -332,6 +332,10 @@ function earlierFollowUp(metadata: JsonObject, now: Date): 'alongside' | 'announ
   return since < EARLIER_ANNOUNCED_FOLLOW_UP_MS && now.getTime() - asked >= Math.max(EARLIER_ANNOUNCED_INTERVAL_MS, minimum)
     ? 'announced' : null;
 }
+
+/** What a handoff writes into carrier_data, which a parcel handed back to its earlier carrier leaves behind. */
+const HANDOVER_KEYS = new Set(['original_carrier', 'original_tracking_number', 'original_tracking_url', 'original_canonical_tracking_number',
+  'active_tracking_carrier', 'active_tracking_number', 'handed_over_at', 'earlier_checked_at']);
 
 /** Stages a delivery carrier reports only once it holds the parcel. */
 const HELD_BY_PARTNER = new Set(['out_for_delivery', 'failed_attempt', 'ready_for_pickup', 'delivered', 'returned', 'exception']);
@@ -3608,8 +3612,10 @@ export class TrackingSyncService {
       if (localHistory) carrierData.direct_local_history = localHistory;
       // Linked journey identity, the postcode the owner gave a provider, and the delivery partner's probe belong to the
       // parcel, not an individual carrier response: a provider answering while the origin is down keeps the probe's gap.
+      // A parcel handed back to its earlier carrier leaves the handover behind.
       if (isRecord(parcel.carrier_data)) {
         for (const key of ['lookup_country_hint', 'lookup_language', 'postcode_country', ACCOUNT_POSTCODE, HANDOFF_POSTCODE, 'universal_input', 'original_carrier', 'original_tracking_number', 'original_tracking_url', 'original_package_id', 'active_tracking_carrier', 'active_tracking_number', 'original_canonical_tracking_number', 'auto_changed_from', 'auto_changed_to', 'auto_changed_at', 'handed_over_at', 'earlier_checked_at', 'delivery_probe', 'scans_withdrawn', 'scans_withdrawn_at', 'clock_offsets', DIRECT_HISTORY, ...SAME_PARCEL_KEYS]) {
+          if (fetched.handedBack && HANDOVER_KEYS.has(key)) continue;
           if (parcel.carrier_data[key] != null && carrierData[key] == null) carrierData[key] = parcel.carrier_data[key];
         }
       }
@@ -4198,6 +4204,7 @@ export class TrackingSyncService {
     earlierResult?: CarrierResult;
     earlierCarrierId?: string;
     earlierFollowUp?: boolean;
+    handedBack?: true;
   }> {
     const trackingNumber = String(parcel.tracking_number ?? '');
     const language = ownerLanguage(parcel);
@@ -4246,6 +4253,19 @@ export class TrackingSyncService {
       const afterAnnouncement = followUp === 'announced' && announcedOnly(result, activeCarrier, metadata)
         && await royalBrowserAllowed(carrierId, 'handoff');
       const earlier = afterAnnouncement ? await askEarlier() : await alongsideAnswer;
+      // The earlier carrier asked again reads the parcel delivered or returned, and the delivery carrier does not: DHL's
+      // return of a parcel it had handed to bpost before bpost scanned it. A delivery carrier with no row of the parcel,
+      // stored or in this answer, never held it: the earlier carrier answers for it again, and a later probe may hand it
+      // over once more, when the partner reads the same stage. One with rows keeps the handover, counted.
+      const final = earlier ? ['delivered', 'returned'].find((stage) => stage === resultStage(earlier)) : undefined;
+      if (earlier && final && partnerStage(result, activeCarrier) !== final) {
+        const held = !Array.isArray(parcel[STORED_EVENT_IDENTITIES]) || (result.events ?? []).length > 0
+          || storedEventIdentities(parcel).some((row) => String(row.provider_event_id).startsWith(`${activeCarrier}:`));
+        const outcome = held ? 'kept' : 'handed_back';
+        recordHandoverOriginFinal(carrierId, activeCarrier, final, outcome);
+        logOperationalEvent('handover_origin_final', { carrier: carrierId, partner: activeCarrier, stage: final, outcome });
+        if (!held) return { result: earlier, sourceCarrierId: carrierId, swissPostReady: null, handoffFallbackErrorType: null, handedBack: true };
+      }
       return {
         result: { ...result, ...(alongside || afterAnnouncement ? { earlier_checked_at: this.now().toISOString() } : {}) },
         sourceCarrierId: activeCarrier, swissPostReady: activeCarrier === 'swiss-post' ? true : null, handoffFallbackErrorType: null,

@@ -49,7 +49,7 @@ If you ask FedEx to hold the parcel at a pickup location, a scan can read `Deliv
 A parcel from outside the UK, or from outside the EU for Ireland, may owe import charges. The tracking shows `Clearance in progress` or `Clearance delay` while it's at customs, and `International shipment release - Import` once customs lets it go.
 
 - **UK**: GOV.UK says the courier contacts you with a bill for any VAT, duty or delivery charges, and normally holds the parcel for about 3 weeks. Unpaid, it goes back to the sender.
-- **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product, and since 1 November 2026 online orders from outside the EU also owe a €2 Union handling fee per kind of product, whatever their value. If the shop didn't collect them at checkout, Revenue says the courier will ask you for both before delivering, and couriers charge their own administration fee on top.
+- **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product, and since 1 November 2026 online orders from outside the EU also owe a €2 Union handling fee per kind of product, whatever their value. The €3 duty applies until 1 July 2028. If the shop didn't collect them at checkout, Revenue says the courier will ask you for both before delivering, and couriers charge their own administration fee on top.
 
 More in [parcels held at customs](guide:customs).
 

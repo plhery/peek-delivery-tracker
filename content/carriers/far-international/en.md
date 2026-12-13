@@ -58,7 +58,7 @@ FAR calls itself a "light asset" company. Its outlets in China collect, check, p
 
 FAR publishes no rules for delivery attempts, notice cards or pickup points: those are the delivering carrier's. Track the last-mile number on that carrier's site, and see [missed a delivery](guide:missed-delivery).
 
-**Customs in the EU.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. An item is the goods sharing a tariff classification, description and, where required, origin. FAR's pages don't say how these are paid. Outside the EU, what you owe depends on your country: see [parcels held at customs](guide:customs).
+**Customs in the EU.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. An item is the goods sharing a tariff classification, description and, where required, origin. FAR's pages don't say how these are paid. Outside the EU, what you owe depends on your country: see [parcels held at customs](guide:customs).
 
 **When customs needs you.** FAR's FAQ says a clearance problem in your country needs the recipient's help: contact the local authorities quickly. If clearance fails after the deadline, the parcel is abandoned or returned under local rules, and the sender pays the costs.
 

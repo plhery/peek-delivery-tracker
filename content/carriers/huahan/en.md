@@ -100,7 +100,7 @@ After `Has been given to local carrier`, a carrier in the destination country de
 
 **Delivery attempts and pickup.** Attempts, notice cards and where a missed parcel waits, and for how long, follow the local carrier's rules: ask that carrier, with its number, to rearrange a delivery. See [missed delivery](guide:missed-delivery) and [uncollected parcels](guide:uncollected-parcel).
 
-**Customs in the EU.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. An item is the goods sharing a tariff classification, description and, where required, origin. Peek couldn't check whether HuaHan charges these to the seller beforehand: ask the shop whether your price included them. Elsewhere, what you owe depends on your country. See [parcels held at customs](guide:customs).
+**Customs in the EU.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. An item is the goods sharing a tariff classification, description and, where required, origin. Peek couldn't check whether HuaHan charges these to the seller beforehand: ask the shop whether your price included them. Elsewhere, what you owe depends on your country. See [parcels held at customs](guide:customs).
 
 ## HuaHan parcel not arriving or tracking stuck
 

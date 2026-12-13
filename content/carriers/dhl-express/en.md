@@ -54,7 +54,7 @@ After a missed attempt the tracking reads `Delivery attempted but no response at
 A parcel from outside the UK, or from outside the EU for Ireland, may owe import charges. The tracking shows `Customs clearance status updated…`, `Processed for clearance at` or `Clearance event` while it's at customs, `Payment is received and recorded for shipment related fees` once the charges are paid, and `Clearance processing complete at` when customs lets it go.
 
 - **UK**: GOV.UK says the courier contacts you with a bill for any VAT, duty or delivery charges, and normally holds the parcel for about 3 weeks. Unpaid, it goes back to the sender.
-- **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product. If the shop didn't collect it at checkout, Revenue says the courier will ask you for it before delivering. The courier can add its own administration fee, so check that cost with it.
+- **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product. The €3 duty applies until 1 July 2028. If the shop didn't collect it at checkout, Revenue says the courier will ask you for it before delivering. The courier can add its own administration fee, so check that cost with it.
 
 More in [parcels held at customs](guide:customs).
 

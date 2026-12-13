@@ -44,7 +44,7 @@ According to [DHL Freight Germany](https://www.dhl.com/de-en/home/freight.html) 
 
 - **Delivery appointments (*Avisierung*):** a consignment can wait at the delivery terminal at `Shipment in warehouse - Awaiting delivery appointment` until a delivery day is agreed with the consignee; `Delivery appointment booked` follows once it is. If it waits, ask the shipper or the delivery terminal.
 - **Six-month ActiveTracing retention:** [activetracing.dhl.com](https://activetracing.dhl.com/DatPublic/datSelection.do) displays consignment histories for the **last six months** across English, German, Spanish, French, Swedish, Polish and Italian.
-- **Cross-border European customs:** road freight moving between the EU and non-EU neighbours (such as the UK, Switzerland or Norway) requires customs clearance (`On hold - in customs clearance`). For non-EU e-commerce parcels entering the EU, the €3 customs duty on consignments up to €150 and €2 EU handling fee apply under the [EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en); see [parcels held at customs](guide:customs).
+- **Cross-border European customs:** road freight moving between the EU and non-EU neighbours (such as the UK, Switzerland or Norway) requires customs clearance (`On hold - in customs clearance`). For non-EU e-commerce parcels entering the EU, the €3 customs duty on consignments up to €150 and €2 EU handling fee apply under the [EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en); see [parcels held at customs](guide:customs). The €3 duty applies until 1 July 2028.
 
 ## DHL Freight consignment delayed, damaged or partly delivered
 

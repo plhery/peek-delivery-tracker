@@ -61,7 +61,7 @@ The help pages use summary statuses such as `Item in distribution`, while histor
 
 **Post Empfangsbox.** The courier leaves a notice whose barcode opens your building's parcel box once only, so take the parcel out at once.
 
-**Customs.** Austrian Post declares parcels from outside the EU and collects import VAT, duty and its own import fee on delivery or at the branch. Since 1 July 2026, parcels worth up to €150 pay a flat €3 customs duty per kind of product, and since 1 November 2026, a €2 Union handling fee per kind of product is due as well on online purchases, whatever the value. More in [parcels held at customs](guide:customs).
+**Customs.** Austrian Post declares parcels from outside the EU and collects import VAT, duty and its own import fee on delivery or at the branch. Since 1 July 2026, parcels worth up to €150 pay a flat €3 customs duty per kind of product, and since 1 November 2026, a €2 Union handling fee per kind of product is due as well on online purchases, whatever the value. The €3 duty applies until 1 July 2028. More in [parcels held at customs](guide:customs).
 
 ## Austrian Post parcel late, lost or damaged
 

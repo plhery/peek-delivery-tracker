@@ -67,7 +67,7 @@ For a refund or a new parcel, the shop is your contact.
 
 **Damaged.** If the box is visibly damaged, you can refuse it: GLS takes it back and tells the sender. If only the contents are damaged, contact the sender. GLS wants both addresses, a description of the contents and photos, including the packaging and labels. See [damaged parcels](guide:damaged-parcel).
 
-**Customs.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. An item is the goods sharing a tariff classification, description and, where required, origin. GLS Austria's pages don't say whether or how it passes these on to you: ask the shop whether your price included them. See [parcels held at customs](guide:customs).
+**Customs.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. An item is the goods sharing a tariff classification, description and, where required, origin. GLS Austria's pages don't say whether or how it passes these on to you: ask the shop whether your price included them. See [parcels held at customs](guide:customs).
 
 ## GLS Austria contact and customer service
 

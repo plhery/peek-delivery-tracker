@@ -54,7 +54,7 @@ Neither the tracker's steps in your country nor Xinghe's site names the company 
 
 Xinghe's own site says nothing about parcels for online shoppers: no delivery times, delivery attempts or pickup points. Those are the delivering company's rules. Ask the seller which company delivers your order, and for its tracking number.
 
-**Customs fees in the EU.** Since 1 July 2026, goods bought online from outside the EU, in parcels worth up to €150, pay a €3 customs duty per kind of product. Since 1 November 2026, a €2 Union handling fee per kind of product is due as well, whatever the value. An item here means the goods in a parcel that share the same tariff classification and description, and origin where it must be declared, whatever their number. For what you pay, and how, in the UK, Ireland, the US, Canada and Australia, see [parcels held at customs](guide:customs).
+**Customs fees in the EU.** Since 1 July 2026, goods bought online from outside the EU, in parcels worth up to €150, pay a €3 customs duty per kind of product. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 Union handling fee per kind of product is due as well, whatever the value. An item here means the goods in a parcel that share the same tariff classification and description, and origin where it must be declared, whatever their number. For what you pay, and how, in the UK, Ireland, the US, Canada and Australia, see [parcels held at customs](guide:customs).
 
 ## Xinghe Freight parcel not arriving or tracking stuck
 

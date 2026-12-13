@@ -78,7 +78,7 @@ The sender is DPD's client and can open a case with DPD, so DPD sends you to the
 
 **Returned.** `Return to sender` means the parcel is going back. Ask the shop to send it again or refund you. See [returned to sender](guide:returned-to-sender).
 
-**Customs.** Goods bought online from outside the EU carry a €3 EU customs duty per kind of product on orders worth up to €150, since 1 July 2026. A €2 Union handling fee per kind of product is also due, whatever the value, since 1 November 2026. See [parcels held at customs](guide:customs).
+**Customs.** Goods bought online from outside the EU carry a €3 EU customs duty per kind of product on orders worth up to €150, since 1 July 2026. The €3 duty applies until 1 July 2028. A €2 Union handling fee per kind of product is also due, whatever the value, since 1 November 2026. See [parcels held at customs](guide:customs).
 
 ## DPD Belgium contact and customer service
 

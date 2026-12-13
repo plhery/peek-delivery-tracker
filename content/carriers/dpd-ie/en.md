@@ -62,7 +62,7 @@ If the tracker says `We couldn't locate the consignment number.`, the parcel may
 
 **Lost or damaged.** The shop holds the contract with DPD, so it makes the claim. Under DPD Ireland's terms, the sender must tell DPD in writing within seven days of the expected delivery date for a parcel that never came (or within seven days of delivery for damage), and send the claim form within 21 days. So tell the shop quickly.
 
-**Customs.** Parcels from outside the EU, Great Britain included, can owe duty and VAT. Since 1 July 2026, Revenue charges €3 customs duty per kind of product on parcels up to €150, and since 1 November 2026 a €2 handling fee per kind of product applies. If you didn't pay at checkout, DPD asks you to pay by SMS and/or email before it delivers, and returns the parcel to the sender if you haven't paid within 5 working days. Parcels from Northern Ireland are not affected. More in [parcels held at customs](guide:customs).
+**Customs.** Parcels from outside the EU, Great Britain included, can owe duty and VAT. Since 1 July 2026, Revenue charges €3 customs duty per kind of product on parcels up to €150, and since 1 November 2026 a €2 handling fee per kind of product applies. The €3 duty applies until 1 July 2028. If you didn't pay at checkout, DPD asks you to pay by SMS and/or email before it delivers, and returns the parcel to the sender if you haven't paid within 5 working days. Parcels from Northern Ireland are not affected. More in [parcels held at customs](guide:customs).
 
 > DPD Ireland warns about fake messages asking for payment for a delivery. A genuine customs request always comes from a dpd.ie email address, carries DPD Ireland branding and names the sender of the goods.
 

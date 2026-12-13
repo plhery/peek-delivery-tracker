@@ -41,7 +41,7 @@ DKL doesn't publish how many delivery attempts it makes, whether it leaves a not
 
 DKL brings goods by air from any country in the world to Estonia, Latvia and Lithuania. It offers customs broker services (customs declarations and shipping documents) and customs warehousing. A shipment from outside the EU goes through customs before it is delivered.
 
-Since 1 July 2026, goods from outside the EU worth up to €150 pay an EU customs duty of €3 per kind of product. Since 1 November 2026, a Union handling fee of €2 per kind of product comes on top, whatever the value. The Estonian Tax and Customs Board (EMTA) says that a gift from one private person to another doesn't pay the handling fee.
+Since 1 July 2026, goods from outside the EU worth up to €150 pay an EU customs duty of €3 per kind of product. The €3 duty applies until 1 July 2028. Since 1 November 2026, a Union handling fee of €2 per kind of product comes on top, whatever the value. The Estonian Tax and Customs Board (EMTA) says that a gift from one private person to another doesn't pay the handling fee.
 
 DKL says it has no fixed price list for import deliveries, and it doesn't say how it passes duties and fees on to the recipient. If you expect a shipment from outside the EU, ask DKL or the sender who clears it and who pays. More in [parcels held at customs](guide:customs).
 

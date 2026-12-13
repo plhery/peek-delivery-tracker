@@ -64,7 +64,7 @@ Peek files these lines under its own stages: "Received by carrier", "In transit"
 
 **Who delivers.** After it leaves Albania, the post in the destination country takes the item on, and Posta Shqiptare's tracker shows that post's lines in Albanian. Check your own post's tracking with the same `AL` number too: [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [An Post](carrier:an-post), [Canada Post](carrier:canada-post), [Australia Post](carrier:australia-post) or [NZ Post](carrier:nz-post). Delivery attempts and pickup follow your post's rules: see [missed a delivery](guide:missed-delivery).
 
-**EU customs.** Albania is outside the EU, so a parcel to Ireland, Italy, Greece or any other EU country goes through customs there. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per item. Since 1 November 2026, a €2 Union handling fee per item applies as well, whatever the value. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Elsewhere, your own country's rules apply.
+**EU customs.** Albania is outside the EU, so a parcel to Ireland, Italy, Greece or any other EU country goes through customs there. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per item. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 Union handling fee per item applies as well, whatever the value. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Elsewhere, your own country's rules apply.
 
 ## Posta Shqiptare tracking not updating, late or lost
 

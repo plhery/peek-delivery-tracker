@@ -40,7 +40,7 @@ A Tu Hora Express gives each scan in Spanish, with a status code (`cod`) and a t
 
 On [atuhoraexpress.com/home/](https://atuhoraexpress.com/home/) and [atuhoraexpress.com](https://atuhoraexpress.com/), A Tu Hora Express lists five core services — *Express 24h*, *Economy 48h*, *Masivo 72h*, *Reverse Logistics* and *B2B Premium* — across its Spanish branch network, with tracking hosted via [atuhoraexpress.com/tracking/](https://atuhoraexpress.com/tracking/) and [mydelivery.atuhoraexpress.com](https://mydelivery.atuhoraexpress.com/#/login-form-cli).
 
-A Tu Hora Express's website publishes no number of delivery attempts, weight or size limits or storage period. If your order came from outside the European Union, it pays €3 customs duty per item when it is worth €150 or less, and the €2 Union handling fee per item, unless the shop charged them at checkout; see [parcels held at customs](guide:customs).
+A Tu Hora Express's website publishes no number of delivery attempts, weight or size limits or storage period. If your order came from outside the European Union, it pays €3 customs duty per item when it is worth €150 or less, and the €2 Union handling fee per item, unless the shop charged them at checkout; see [parcels held at customs](guide:customs). The €3 duty applies until 1 July 2028.
 
 ## A Tu Hora Express parcel delayed, stuck or missing
 

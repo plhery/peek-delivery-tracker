@@ -68,7 +68,7 @@ The free POST Parcel & Mail app also lets you choose where a parcel goes while y
 
 **Customs:** every parcel with goods from outside the EU goes through customs, and Luxembourg VAT, customs duty, European handling fees, POST handling fees and excise duties can be due on arrival. On POST's customs page:
 
-- Since 1 July 2026, goods bought online from outside the EU worth €150 or less pay a customs duty of €3 per type of item in the parcel.
+- Since 1 July 2026, goods bought online from outside the EU worth €150 or less pay a customs duty of €3 per type of item in the parcel. The €3 duty applies until 1 July 2028.
 - Since 1 November 2026, goods bought online from outside the EU also pay European handling fees of €2 per type of item, whatever their value.
 - Both apply even if VAT was already paid: a T-shirt, jeans and shoes make €9 of customs duty and €6 of European handling fees. Gifts of €45 or less from one private person to another pay neither, under certain conditions.
 - When POST does the customs formalities, its handling fee is €6 for a parcel worth €22 or less and €18 above €22 up to €150.

@@ -69,7 +69,7 @@ If nobody was in, see [missed delivery](guide:missed-delivery) and [uncollected 
 
 On Q-Simple, Q-Smart and Q-Speed, Quantium lists duties and taxes as the receiver's to pay: delivered duty unpaid (DDU). Q-Sure can go DDP, with the sender paying, or DDU. Ask the shop which applies to your order. What you owe, if anything, depends on your country's rules: see [parcels held at customs](guide:customs).
 
-**Into the EU.** Goods bought online from outside the EU carry a temporary €3 customs duty per item in parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Quantium tells the businesses that ship with it that the €2 fee is charged for each customs declaration line, under both IOSS and DAP clearance and whatever the shipment's value, with VAT on top where the destination country requires it. Ask the shop whether your price included it.
+**Into the EU.** Goods bought online from outside the EU carry a temporary €3 customs duty per item in parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Quantium tells the businesses that ship with it that the €2 fee is charged for each customs declaration line, under both IOSS and DAP clearance and whatever the shipment's value, with VAT on top where the destination country requires it. Ask the shop whether your price included it.
 
 ## Quantium Solutions tracking not updating, lost or returned
 

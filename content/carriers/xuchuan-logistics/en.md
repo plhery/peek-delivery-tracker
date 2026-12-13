@@ -41,7 +41,7 @@ Xuchuan's site doesn't name the companies that deliver for it, or the countries 
 
 It says it handles the last mile for online sellers, but not who does it in your country. If the tracking history names a post or courier in your country, with a number of its own, that company delivers. Use its own tracking to rearrange a delivery or find the pickup point where the parcel waits. Its rules for delivery attempts, notice cards and held parcels apply, not Xuchuan's.
 
-**Customs.** Xuchuan's site says nothing about duties or taxes, or about who pays them. In the EU, online orders from outside the EU pay a €3 customs duty per kind of product on parcels worth up to €150 (since 1 July 2026), and a €2 Union handling fee per kind of product, whatever the value (since 1 November 2026). Xuchuan doesn't say whether the shop paid them for your order. If a carrier asks you to pay before delivery, or your parcel is held, see [parcels held at customs](guide:customs). Outside the EU, your own country's customs rules apply.
+**Customs.** Xuchuan's site says nothing about duties or taxes, or about who pays them. In the EU, online orders from outside the EU pay a €3 customs duty per kind of product on parcels worth up to €150 (since 1 July 2026), and a €2 Union handling fee per kind of product, whatever the value (since 1 November 2026). The €3 duty applies until 1 July 2028. Xuchuan doesn't say whether the shop paid them for your order. If a carrier asks you to pay before delivery, or your parcel is held, see [parcels held at customs](guide:customs). Outside the EU, your own country's customs rules apply.
 
 ## Xuchuan parcel late, stuck or lost
 

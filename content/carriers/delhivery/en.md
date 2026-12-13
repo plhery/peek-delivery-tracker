@@ -58,7 +58,7 @@ Delhivery's tracking has a progress bar of steps, and the scans so far with thei
 
 **Who delivers.** Delhivery names FedEx and Aramex among its strategic partners abroad, without saying which one carries your parcel. Peek follows the AWB on Delhivery's tracking. If the shop gives you another carrier's number for the last leg, paste that one too.
 
-**Customs.** Delhivery promises shops full visibility on duties and taxes, but doesn't say there who pays them: ask the shop whether your price included them. In Ireland and the rest of the EU's customs territory (which leaves out places such as Heligoland, Büsingen, Livigno, Ceuta and Melilla), goods bought online from outside the EU carry a €3 customs duty per kind of product on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per kind of product, whatever the value, since 1 November 2026. Elsewhere your own country's rules apply: see [parcels held at customs](guide:customs).
+**Customs.** Delhivery promises shops full visibility on duties and taxes, but doesn't say there who pays them: ask the shop whether your price included them. In Ireland and the rest of the EU's customs territory (which leaves out places such as Heligoland, Büsingen, Livigno, Ceuta and Melilla), goods bought online from outside the EU carry a €3 customs duty per kind of product on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per kind of product, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. Elsewhere your own country's rules apply: see [parcels held at customs](guide:customs).
 
 ## Delhivery tracking not updating, lost or returned
 

@@ -63,7 +63,7 @@ YTO International (圆通国际) dates back to 2006 and says it has over 50 offi
 
 YTO's pages don't name the carrier that delivers in your country, only partnerships with "top-notch global logistics service providers". For International Standard Express, its service for individuals, YTO lists 7 to 12 working days from its international warehouse to the UK, Canada and most EU countries, among them Ireland, France, Germany, Spain and Poland (12 to 17 to Bulgaria and Romania), 9 to 12 to the United States and 8 to 13 to Australia, "for reference only".
 
-If you're out, its FAQ says to follow the "Redelivery Notification" to arrange a free redelivery; if that fails too, YTO asks the sender what to do. To arrange a delivery time in advance, the FAQ says to call 400 60 95554. Customs may open the parcel, and duties depend on your country: see [parcels held at customs](guide:customs). Since 1 November 2026, goods bought online from outside the EU also owe a €2 Union handling fee per kind of product, at any value, on top of the €3 duty per kind of product in parcels up to €150.
+If you're out, its FAQ says to follow the "Redelivery Notification" to arrange a free redelivery; if that fails too, YTO asks the sender what to do. To arrange a delivery time in advance, the FAQ says to call 400 60 95554. Customs may open the parcel, and duties depend on your country: see [parcels held at customs](guide:customs). Since 1 November 2026, goods bought online from outside the EU also owe a €2 Union handling fee per kind of product, at any value, on top of the €3 duty per kind of product in parcels up to €150. The €3 duty applies until 1 July 2028.
 
 ## YTO parcel not arriving, lost or returned
 

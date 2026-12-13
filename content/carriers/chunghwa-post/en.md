@@ -66,7 +66,7 @@ Search that site with the same `TW` number once Chunghwa Post shows `已出口�
 
 **Registered letters.** Chunghwa Post says the US, Canada, Australia, Denmark, South Africa, the Netherlands, Italy, the United Kingdom, Bahrain, Yemen, Romania, Brazil and France no longer provide tracking for international registered mail. So a registered letter from Taiwan to one of these countries can't be followed online; to look for it, the sender files a written inquiry at any post office counter in Taiwan.
 
-**Customs.** Taiwan is outside the EU, so a parcel from there goes through customs in your country. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per kind of product, on top of VAT. Since 1 November 2026, a €2 EU handling fee per kind of product applies too, whatever the order's value. More in [parcels held at customs](guide:customs).
+**Customs.** Taiwan is outside the EU, so a parcel from there goes through customs in your country. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per kind of product, on top of VAT. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 EU handling fee per kind of product applies too, whatever the order's value. More in [parcels held at customs](guide:customs).
 
 ## Sending a parcel to Taiwan: delivery and customs
 

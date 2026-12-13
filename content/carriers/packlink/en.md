@@ -56,7 +56,7 @@ The carrier the sender chose. Packlink's tracking page lists [SEUR](carrier:seur
 
 See also [missed deliveries](guide:missed-delivery) and [uncollected parcels](guide:uncollected-parcel).
 
-**Customs.** If your parcel comes from outside the EU and holds goods bought online, a €3 EU customs duty per kind of product applies on orders worth up to €150 since 1 July 2026. A €2 Union handling fee per kind of product is also due, whatever the value, since 1 November 2026. Packlink's terms say the recipient pays the duties and taxes of an import. They don't say how these two charges reach you. See [parcels held at customs](guide:customs).
+**Customs.** If your parcel comes from outside the EU and holds goods bought online, a €3 EU customs duty per kind of product applies on orders worth up to €150 since 1 July 2026. The €3 duty applies until 1 July 2028. A €2 Union handling fee per kind of product is also due, whatever the value, since 1 November 2026. Packlink's terms say the recipient pays the duties and taxes of an import. They don't say how these two charges reach you. See [parcels held at customs](guide:customs).
 
 ## Packlink parcel not arriving, damaged or returned
 

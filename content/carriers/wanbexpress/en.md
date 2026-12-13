@@ -79,7 +79,7 @@ WanbExpress's scans follow the parcel out of China, through customs and on to a 
 
 **Stuck on `Shipping Order Created.` or `Parcel Data Received`.** The shop has booked the shipment, but WanbExpress hasn't scanned the parcel yet. Ask the shop when it handed the parcel over.
 
-**Stuck after `Parcel arrives at Airport, Parcel Arrival`.** The parcel is most likely waiting for import customs. Into the EU (Germany or Italy, for example), goods bought online owe €3 customs duty per kind of product on parcels worth up to €150 and, since 1 November 2026, a €2 Union handling fee per kind of product, whatever the value. If you're asked to pay import charges, see [parcels held at customs](guide:customs); if it sits there for long, tell the seller. More in [why tracking stops updating](guide:tracking-not-updating).
+**Stuck after `Parcel arrives at Airport, Parcel Arrival`.** The parcel is most likely waiting for import customs. Into the EU (Germany or Italy, for example), goods bought online owe €3 customs duty per kind of product on parcels worth up to €150 and, since 1 November 2026, a €2 Union handling fee per kind of product, whatever the value. The €3 duty applies until 1 July 2028. If you're asked to pay import charges, see [parcels held at customs](guide:customs); if it sits there for long, tell the seller. More in [why tracking stops updating](guide:tracking-not-updating).
 
 **Nothing after `Custom clearance completed`.** The delivering carrier has the parcel, or soon will, and its own tracking may be ahead of WanbExpress's. Find its name and number on WanbExpress's tracker, or ask the seller which carrier delivers and under which number.
 

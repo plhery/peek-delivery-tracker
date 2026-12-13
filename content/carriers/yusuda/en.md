@@ -52,7 +52,7 @@ On its services page (`www.ysdhy.cn/services.html`), Yusuda lists six core chann
 
 After destination clearance, Yusuda hands the parcel to a local delivery company, and its site doesn't say which. Once Yusuda's tracking names it, Peek shows that carrier and its domestic number: it may be a national post such as [USPS](carrier:usps), [Canada Post](carrier:canada-post), [Royal Mail](carrier:royal-mail), [DHL Paket](carrier:dhl), [La Poste / Colissimo](carrier:la-poste) or [PostNL](carrier:postnl), or a local courier.
 
-**EU customs and fees.** Online orders from outside the EU pay a temporary €3 customs duty per item type on parcels worth up to €150 (since 1 July 2026) and the EU's €2 handling fee per item type, whatever the value (since 1 November 2026), on top of import VAT. The seller or the carrier collects them, and the seller decides whether they were in what you paid at checkout; Yusuda's Europe line offers sellers VAT/IOSS declarations. See [parcels held at customs](guide:customs) and [tracking parcels from China](guide:tracking-from-china).
+**EU customs and fees.** Online orders from outside the EU pay a temporary €3 customs duty per item type on parcels worth up to €150 (since 1 July 2026) and the EU's €2 handling fee per item type, whatever the value (since 1 November 2026), on top of import VAT. The €3 duty applies until 1 July 2028. The seller or the carrier collects them, and the seller decides whether they were in what you paid at checkout; Yusuda's Europe line offers sellers VAT/IOSS declarations. See [parcels held at customs](guide:customs) and [tracking parcels from China](guide:tracking-from-china).
 
 ## Yusuda parcel delayed, not updating, lost or marked delivered
 

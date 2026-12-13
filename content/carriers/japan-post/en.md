@@ -54,7 +54,7 @@ After `Dispatch from outward office of exchange`, your country's post takes over
 
 **United States.** Since 15 October 2026, Japan Post again accepts mail for the US at virtually all post offices. Goods worth up to USD 2,500 must first be registered with Zonos or SafePackage, the providers Japan Post recommends, with any duties and taxes prepaid; the label then carries DDP and a 13-digit declaration number. Until 19 January 2027, gifts between private individuals up to USD 100 can skip this. Above USD 2,500, the importer pays in the US.
 
-**EU customs.** Japan is outside the EU, so a parcel goes through customs in your country. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per item. Since 1 November 2026, a €2 Union handling fee per item applies as well, whatever the value. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Elsewhere, your own country's rules apply: see [parcels held at customs](guide:customs).
+**EU customs.** Japan is outside the EU, so a parcel goes through customs in your country. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per item. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 Union handling fee per item applies as well, whatever the value. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Elsewhere, your own country's rules apply: see [parcels held at customs](guide:customs).
 
 ## Receiving a Japan Post parcel in Japan
 

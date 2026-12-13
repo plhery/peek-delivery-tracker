@@ -93,7 +93,7 @@ Where you pay depends on the checkout:
 
 ### Ireland: what "€3 per item" means
 
-Since 1 July 2026, online orders from outside the EU worth €150 or less pay €3 duty per item, meaning per kind of product:
+Since 1 July 2026 and until 1 July 2028, online orders from outside the EU worth €150 or less pay €3 duty per item, meaning per kind of product:
 
 - two identical T-shirts: €3;
 - a notepad, a pen and a keyring: €9.

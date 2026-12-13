@@ -57,7 +57,7 @@ Its pages don't say which company delivers in which country: look for the delive
 
 **Duty and customs.** Stone3PL offers sellers DDP (Delivered Duty Paid) shipping, with "DDP customs clearance". Only the seller can tell you if your order was sent that way.
 
-**In the EU (Ireland, for example).** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026. A €2 Union handling fee per item, whatever the value, is due too, since 1 November 2026. An item is the goods that share a tariff classification, description and, where required, origin. Stone3PL's pages don't say how these are paid. In the UK, the US, Canada or Australia, what you owe depends on your country's rules: see [parcels held at customs](guide:customs).
+**In the EU (Ireland, for example).** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026. The €3 duty applies until 1 July 2028. A €2 Union handling fee per item, whatever the value, is due too, since 1 November 2026. An item is the goods that share a tariff classification, description and, where required, origin. Stone3PL's pages don't say how these are paid. In the UK, the US, Canada or Australia, what you owe depends on your country's rules: see [parcels held at customs](guide:customs).
 
 ## Stone3PL parcel not updating, lost or returned
 

@@ -60,7 +60,7 @@ FAN's general conditions describe three ways the parcel reaches you:
 
 **Saturday.** FAN's Special Delivery service can bring the parcel to your address or a staffed point on a Saturday, when the shop asked for it.
 
-**Customs.** Moldova is the only country on the list outside the EU, and FAN's conditions say its international parcels follow customs law. If a parcel comes into the EU from Moldova, it goes through customs: one worth up to €150 pays a €3 customs duty per kind of item since 1 July 2026, and a €2 Union handling fee per kind of item since 1 November 2026, whatever its value, owed by whoever declares the goods. See [parcels at customs](guide:customs).
+**Customs.** Moldova is the only country on the list outside the EU, and FAN's conditions say its international parcels follow customs law. If a parcel comes into the EU from Moldova, it goes through customs: one worth up to €150 pays a €3 customs duty per kind of item since 1 July 2026, and a €2 Union handling fee per kind of item since 1 November 2026, whatever its value, owed by whoever declares the goods. The €3 duty applies until 1 July 2028. See [parcels at customs](guide:customs).
 
 ## Parcel delayed, lost or damaged
 

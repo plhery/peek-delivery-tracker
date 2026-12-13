@@ -66,7 +66,7 @@ For a refund or a new parcel, ask the shop: it has the contract with DPD.
 
 **Damaged.** DPD investigates damage only for the sender, so tell the shop: it claims from DPD and, depending on its terms, offers you a refund, a new delivery or similar. DPD's terms with senders want hidden damage reported in writing within six calendar days at the latest, and visible damage right after delivery, so be quick. See [damaged parcels](guide:damaged-parcel).
 
-**Customs.** Goods bought online from outside the EU carry a €3 EU customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. An item is the goods sharing a tariff classification, description and, where required, origin. DPD Austria's pages don't say whether or how it passes these on to you: ask the shop whether your price included them. See [parcels held at customs](guide:customs).
+**Customs.** Goods bought online from outside the EU carry a €3 EU customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. An item is the goods sharing a tariff classification, description and, where required, origin. DPD Austria's pages don't say whether or how it passes these on to you: ask the shop whether your price included them. See [parcels held at customs](guide:customs).
 
 ## DPD Austria contact and customer service
 

@@ -69,7 +69,7 @@ On the way it also shows `Linehaul departed`, `Linehaul arrived`, `Terminal inve
 
 **Updates and proof of delivery.** In myDSV, users can set up notifications, for example for pickup or customs clearance, see estimated arrival times for road cargo and download the proof of delivery once the shipment is complete. If you didn't book DSV, ask the sender. DSV's pages don't say how many delivery attempts it makes or how long a terminal keeps goods: ask the DSV office handling the delivery.
 
-**Customs.** In most countries where it has offices, DSV is a licensed customs broker; elsewhere it works with agents. For help with a clearance, DSV says to contact DSV in that country. In the EU, goods bought online from outside the EU carry a €3 customs duty per kind of product on orders up to €150, since 1 July 2026, and a €2 Union handling fee per kind of product, whatever the value, since 1 November 2026. Elsewhere, your country's own rules apply: see [parcels held at customs](guide:customs).
+**Customs.** In most countries where it has offices, DSV is a licensed customs broker; elsewhere it works with agents. For help with a clearance, DSV says to contact DSV in that country. In the EU, goods bought online from outside the EU carry a €3 customs duty per kind of product on orders up to €150, since 1 July 2026, and a €2 Union handling fee per kind of product, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. Elsewhere, your country's own rules apply: see [parcels held at customs](guide:customs).
 
 ## DSV shipment late, stuck or damaged
 

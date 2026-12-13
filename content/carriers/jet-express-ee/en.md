@@ -48,7 +48,7 @@ Its site mentions no parcel lockers or pickup points.
 
 Jet Express carries imports and exports worldwide, and its customs service helps with import, export and transit clearance in Estonia and abroad. Its terms say that the customer who ordered the transport pays all customs duties, taxes and fees unless agreed otherwise, and that Jet Express isn't liable for delays at customs.
 
-Since 1 July 2026, online orders from outside the EU worth up to €150 pay an EU customs duty of €3 per kind of product. Since 1 November 2026, a Union handling fee of €2 per kind of product comes on top, whatever the value. The Estonian Tax and Customs Board (EMTA) says that a gift from one private person to another pays neither the €3 duty nor the handling fee. If you didn't order the transport yourself, ask the sender who pays. More in [parcels held at customs](guide:customs).
+Since 1 July 2026, online orders from outside the EU worth up to €150 pay an EU customs duty of €3 per kind of product. The €3 duty applies until 1 July 2028. Since 1 November 2026, a Union handling fee of €2 per kind of product comes on top, whatever the value. The Estonian Tax and Customs Board (EMTA) says that a gift from one private person to another pays neither the €3 duty nor the handling fee. If you didn't order the transport yourself, ask the sender who pays. More in [parcels held at customs](guide:customs).
 
 ## Jet Express shipment late, stuck or lost
 

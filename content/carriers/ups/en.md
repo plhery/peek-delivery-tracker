@@ -51,7 +51,7 @@ A parcel from outside the UK, or from outside the EU for Ireland, may need impor
 If customs need your tax number instead, UPS's scan reads `Importer's consumer or business Identification number is required for clearance. Awaiting information from the customer.`: clearance waits for the importer's consumer or business identification number, and you, the receiver, have to give it. Peek shows "At customs" with the notice "Customs needs your tax number".
 
 - **UK**: GOV.UK says the courier contacts you with a bill for any VAT, duty or delivery charges, and normally holds the parcel for about 3 weeks. Unpaid, it goes back to the sender.
-- **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product. If the shop didn't collect it at checkout, Revenue says the courier will ask you for it before delivering, and couriers charge their own administration fee on top. Since 1 November 2026, goods bought online from outside the EU also owe the EU's €2 Union handling fee per kind of product, whatever their value.
+- **Ireland**: since 1 July 2026, most parcels worth €150 or less from outside the EU owe €3 customs duty per kind of product. The €3 duty applies until 1 July 2028. If the shop didn't collect it at checkout, Revenue says the courier will ask you for it before delivering, and couriers charge their own administration fee on top. Since 1 November 2026, goods bought online from outside the EU also owe the EU's €2 Union handling fee per kind of product, whatever their value.
 
 More in [customs charges](guide:customs).
 

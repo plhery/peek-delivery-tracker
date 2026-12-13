@@ -67,7 +67,7 @@ DayOne doesn't say who delivers in your country. Its scans show who has the parc
 
 DayOne publishes no rules for delivery attempts, notice cards or pickup points: those are the delivering company's. After `Pick up` or `Undelivered`, look for a card or a message from that company. See [missed deliveries](guide:missed-delivery) and [uncollected parcels](guide:uncollected-parcel).
 
-**Customs in the EU.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. An item is the goods sharing a tariff classification, description and, where required, origin. DayOne's site says nothing about duty or fees, or about who collects them. Elsewhere, what you owe depends on your country: see [parcels held at customs](guide:customs).
+**Customs in the EU.** Goods bought online from outside the EU carry a €3 customs duty per item on parcels worth up to €150, since 1 July 2026, and a €2 Union handling fee per item, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. An item is the goods sharing a tariff classification, description and, where required, origin. DayOne's site says nothing about duty or fees, or about who collects them. Elsewhere, what you owe depends on your country: see [parcels held at customs](guide:customs).
 
 ## DayOne parcel not updating, lost or returned
 

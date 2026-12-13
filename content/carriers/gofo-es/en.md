@@ -41,7 +41,7 @@ According to [gofo.com/es/en/](https://www.gofo.com/es/en/) and [GOFO Spain's Cu
 
 - **Three attempts and two-week storage:** GOFO Spain explicitly states that parcels are returned to the distribution centre after **three failed delivery attempts** and **stored securely for two weeks**. Reach out before those two weeks expire if you need to coordinate delivery or clarify an address issue.
 - **Proof of Delivery (POD) photos:** for delivered items, GOFO Spain's [main portal](https://www.gofo.com/es/) provides POD details that usually include a photo of where the parcel was left and a delivery description.
-- **Non-EU e-commerce orders and customs:** many GOFO Spain deliveries originate from online stores outside the European Union. Under the [European Commission's EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), an order from outside the EU worth €150 or less pays €3 customs duty per item, and every such order the €2 Union handling fee per item, unless the shop charged them at checkout. See [parcels held at customs](guide:customs).
+- **Non-EU e-commerce orders and customs:** many GOFO Spain deliveries originate from online stores outside the European Union. Under the [European Commission's EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), an order from outside the EU worth €150 or less pays €3 customs duty per item, and every such order the €2 Union handling fee per item, unless the shop charged them at checkout. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
 
 ## GOFO Spain parcel missing, damaged or marked delivered
 

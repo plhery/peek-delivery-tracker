@@ -47,7 +47,7 @@ A parcel from abroad, such as an online order, goes through customs in Chile. Ch
 
 Was your parcel sent from Chile with a `CL` number? Once it has left Chile, check your own post's tracking with the same number too, such as [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [Parcelforce](carrier:parcelforce), [An Post](carrier:an-post), [Canada Post](carrier:canada-post), [Australia Post](carrier:australia-post) or [NZ Post](carrier:nz-post). Peek asks them for you (see below). If your post has the parcel, ask it about delivery and pickup.
 
-**EU customs.** Chile is outside the EU, so a parcel goes through customs in your country. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per item. Since 1 November 2026, a €2 Union handling fee per item applies as well, whatever the value. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Elsewhere, your own country's rules apply: see [parcels held at customs](guide:customs).
+**EU customs.** Chile is outside the EU, so a parcel goes through customs in your country. Since 1 July 2026, goods bought online from outside the EU in orders up to €150 carry a €3 EU customs duty per item. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 Union handling fee per item applies as well, whatever the value. An item is the goods in a parcel that share a tariff classification, description and, where required, origin. Elsewhere, your own country's rules apply: see [parcels held at customs](guide:customs).
 
 ## Correos de Chile tracking not updating, lost or returned
 

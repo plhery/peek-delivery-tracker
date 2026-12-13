@@ -51,7 +51,7 @@ After a missed delivery, the tracking can say what comes next: another delivery 
 
 **Complaining to La Poste.** ARCEP, France's postal regulator, says a complaint is free and that the sender or the recipient can make one, though their rights differ. Use the channels below. If the answer doesn't satisfy you, ask La Poste's appeals service (service recours) through the same channels. After that, or with no answer two months later, the Médiateur du Groupe La Poste can take the case, for free, within a year of your first written complaint.
 
-**Customs.** A parcel coming into France from outside the EU may owe VAT and, on orders up to €150, the EU's flat €3 customs duty per kind of product, in force since 1 July 2026; the seller or the carrier collects it. Since 1 November 2026 there is also an EU handling fee of €2 per kind of product, whatever the parcel's value. French customs says the carrier, La Poste for example, may ask you for these taxes on delivery and may add its own clearance fees, which have nothing to do with what customs collects. More in [parcels held at customs](guide:customs).
+**Customs.** A parcel coming into France from outside the EU may owe VAT and, on orders up to €150, the EU's flat €3 customs duty per kind of product, in force since 1 July 2026; the seller or the carrier collects it. The €3 duty applies until 1 July 2028. Since 1 November 2026 there is also an EU handling fee of €2 per kind of product, whatever the parcel's value. French customs says the carrier, La Poste for example, may ask you for these taxes on delivery and may add its own clearance fees, which have nothing to do with what customs collects. More in [parcels held at customs](guide:customs).
 
 ## Colissimo contact number and customer service
 

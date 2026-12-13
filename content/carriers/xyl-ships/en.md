@@ -52,7 +52,7 @@ On [xylships.com](https://xylships.com/), XYL-Ships presents commercial air frei
 
 **Delivery rules and missing details.** `xylships.com` does not publish recipient delivery-attempt counts, parcel-locker rules, holding deadlines, transit guarantees or claims windows. Once the parcel enters your country, actual doorstep procedures (leaving with a neighbour, safe-place drop-off or pickup-card holding days) depend on whichever local postal or courier partner completes delivery.
 
-**Import duties and customs.** Because XYL-Ships shipments originate in China, parcels entering the EU, UK, US or other regions are subject to your country's import VAT and customs rules. For shipments entering the EU, remember that a €3 customs duty per kind of product on parcels up to €150 applies, and a €2 EU handling fee per kind of product whatever the value. See [parcels held at customs](guide:customs) for how destination customs checks affect delivery.
+**Import duties and customs.** Because XYL-Ships shipments originate in China, parcels entering the EU, UK, US or other regions are subject to your country's import VAT and customs rules. For shipments entering the EU, remember that a €3 customs duty per kind of product on parcels up to €150 applies, and a €2 EU handling fee per kind of product whatever the value. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs) for how destination customs checks affect delivery.
 
 ## XYL-Ships parcel stuck, quiet or not received
 

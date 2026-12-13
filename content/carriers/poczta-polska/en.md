@@ -76,7 +76,7 @@ Poczta Polska's tracking is information only, not a basis for a claim, and it pu
 
 International items: within six months from the day after posting.
 
-**Customs.** Since 1 July 2026, items from outside the EU worth up to €150 carry an EU duty of €3 per type of product, collected by Poczta Polska; gifts between private people up to €45 are exempt. Since 1 November 2026, goods bought online and sent from outside the EU also carry an EU handling fee of €2 per item (identical products can count as one): Poczta Polska collects it from the recipient and passes it to Poland's tax administration (KAS). VAT, if unpaid, and Poczta Polska's PLN 20 customs declaration fee (PLN 25 if you handle customs yourself) may be added, payable at delivery or before pickup. You may refuse the item. More in [parcels held at customs](guide:customs).
+**Customs.** Since 1 July 2026, items from outside the EU worth up to €150 carry an EU duty of €3 per type of product, collected by Poczta Polska; gifts between private people up to €45 are exempt. The €3 duty applies until 1 July 2028. Since 1 November 2026, goods bought online and sent from outside the EU also carry an EU handling fee of €2 per item (identical products can count as one): Poczta Polska collects it from the recipient and passes it to Poland's tax administration (KAS). VAT, if unpaid, and Poczta Polska's PLN 20 customs declaration fee (PLN 25 if you handle customs yourself) may be added, payable at delivery or before pickup. You may refuse the item. More in [parcels held at customs](guide:customs).
 
 ## Poczta Polska contact number and customer service
 

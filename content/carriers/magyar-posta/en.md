@@ -64,7 +64,7 @@ Other `A küldemény nem kézbesíthető (…)` endings give the reason, such as
 
 ## Parcel from abroad, customs and problems
 
-**Customs.** Magyar Posta clears items from outside the EU. Up to €150 for private recipients, it usually does this automatically: 27% VAT unless paid at checkout through IOSS, €3 duty per goods category, plus its own fee. Above €150 you send a clearance mandate. Pay online within 48 hours of the SMS or email, or on delivery. See [customs](guide:customs) and the fees at posta.hu/vam.
+**Customs.** Magyar Posta clears items from outside the EU. Up to €150 for private recipients, it usually does this automatically: 27% VAT unless paid at checkout through IOSS, €3 duty per goods category, plus its own fee. The €3 duty applies until 1 July 2028. Above €150 you send a clearance mandate. Pay online within 48 hours of the SMS or email, or on delivery. See [customs](guide:customs) and the fees at posta.hu/vam.
 
 **No update.** Customer service can tell you from the number whether the item has reached Magyar Posta. See [tracking not updating](guide:tracking-not-updating).
 

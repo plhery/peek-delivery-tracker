@@ -95,7 +95,7 @@ Customs rarely costs extra:
 - **Canada:** "all orders to Canada will be delivered duty paid (DDP)", says Shein.
 - **Australia:** a package over AUD 1,000 may owe a tariff, and you pay it.
 
-Since 1 July 2026, a parcel from outside the EU worth up to €150 pays €3 of customs duty per kind of product, and since 1 November 2026 the EU also charges a €2 handling fee per kind of product, whatever the value, owed by whoever declares the parcel to customs. What that means for Ireland and the rest of the EU, and how to spot a fake fee text: [parcels held at customs](guide:customs).
+Since 1 July 2026, a parcel from outside the EU worth up to €150 pays €3 of customs duty per kind of product, and since 1 November 2026 the EU also charges a €2 handling fee per kind of product, whatever the value, owed by whoever declares the parcel to customs. The €3 duty applies until 1 July 2028. What that means for Ireland and the rest of the EU, and how to spot a fake fee text: [parcels held at customs](guide:customs).
 
 ## Shein package not received or marked delivered: what to do
 

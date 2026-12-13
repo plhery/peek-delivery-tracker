@@ -62,7 +62,7 @@ Marked delivered but nothing at the door? Check the "Delivered to" field for the
 
 Report damage or missing contents within 7 days of delivery: fill in DHL's damage form, then book a free collection on 0228 4333112 or hand the whole parcel in at a post office. DHL contacts the sender.
 
-**Customs.** For parcels from outside the EU, Deutsche Post pays the import charges and collects them from you on delivery or at the branch, plus a €7.50 fee. Since 1 July 2026 online orders up to €150 pay a flat €3 duty per type of goods, and since 1 November 2026 the EU adds a €2 Union handling fee per type of goods on online orders, whatever their value. See [what customs charges](guide:customs).
+**Customs.** For parcels from outside the EU, Deutsche Post pays the import charges and collects them from you on delivery or at the branch, plus a €7.50 fee. Since 1 July 2026 online orders up to €150 pay a flat €3 duty per type of goods, and since 1 November 2026 the EU adds a €2 Union handling fee per type of goods on online orders, whatever their value. The €3 duty applies until 1 July 2028. See [what customs charges](guide:customs).
 
 ## DHL Paket customer service
 

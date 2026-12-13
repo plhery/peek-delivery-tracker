@@ -42,7 +42,7 @@ Chukou1 pairs an overall shipment status (`InProcess`, `InTransit`, `Delivered`)
 On [chukou1.com](https://www.chukou1.com/) and [ec.chukou1.com](https://ec.chukou1.com/), Chukou1 operates as a B2B cross-border consolidator and overseas warehouse provider rather than a consumer doorstep delivery fleet.
 
 - **Local partner controls final delivery:** once `Turned over to last mile facility` and `Last mile Ascan` appear, delivery attempts, redirection, safe-place rules and pickup-point holding days follow whichever local postal or courier operator takes over in your country.
-- **Customs and import charges:** cross-border shipments into the EU, US, UK, Canada or Australia are subject to destination customs clearance (`Customs clearance in progress`), import VAT and applicable duties (including the €3 EU customs duty up to €150 and €2 EU handling fee on non-EU orders) unless settled by the merchant at checkout. See [parcels held at customs](guide:customs).
+- **Customs and import charges:** cross-border shipments into the EU, US, UK, Canada or Australia are subject to destination customs clearance (`Customs clearance in progress`), import VAT and applicable duties (including the €3 EU customs duty up to €150 and €2 EU handling fee on non-EU orders) unless settled by the merchant at checkout. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
 
 ## Chukou1 parcel stuck, quiet or missing
 

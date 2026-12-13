@@ -53,7 +53,7 @@ Passport's Help Center also explains tracking-page updates such as `Arrived in d
 - **Delivered Duty Paid (DDP):** Duties and taxes were paid at checkout — nothing is due on delivery. If customs pauses a DDP parcel, Passport can contact its customs broker, though you may still need to supply a tax ID or invoice.
 - **Delivered Duty Unpaid (DDU):** Destination customs bills duties, VAT/GST and fees on arrival; pay the local post or customs authority directly before the holding deadline or the parcel may be returned or abandoned. Passport cannot process customs payments on customs' behalf.
 
-Orders entering the EU from outside the EU carry import VAT, the temporary €3 EU customs duty per line item (orders up to €150, since 1 July 2026) and the €2 EU handling fee per line item (since 1 November 2026); with DDP they were included in what you paid at checkout. See [parcels held at customs](guide:customs).
+Orders entering the EU from outside the EU carry import VAT, the temporary €3 EU customs duty per line item (orders up to €150, since 1 July 2026) and the €2 EU handling fee per line item (since 1 November 2026); with DDP they were included in what you paid at checkout. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
 
 **Address changes.** Passport cannot edit addresses once a parcel enters its network (customs filings and routing are locked). Before any scan, ask the merchant; once with the local carrier, only the recipient can request a redirect directly with that carrier (fees may apply).
 

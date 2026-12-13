@@ -47,7 +47,7 @@ FIC's tracking page lists scans newest first in uppercase English, usually paire
 Cross-border FIC parcels often cross the UK–EU border or arrive from outside Europe, triggering `ARRIVED IN COUNTRY / NON EU PRESENTED TO CUSTOMS` (`204`) or `RECEIVED INTO CUSTOMS` (`432`):
 
 - **UK:** GOV.UK says Royal Mail, Parcelforce or the courier contacts you with a bill stating any VAT, duty or delivery charges to pay, and normally holds the parcel for about **3 weeks**. If unpaid, the parcel is returned to the sender.
-- **Ireland and the EU:** The European Commission and Ireland's Revenue note that since **1 July 2026**, most non-EU online orders worth **€150 or less** owe a **€3 customs duty** per distinct kind of product (tariff code), and since **1 November 2026**, non-EU online orders also owe a **€2 Union handling fee** per kind of product. If the store did not collect these at checkout, Revenue says the postal service or courier collects them before delivery (and VAT if IOSS was not used); the Union handling fee is non-refundable even if goods are returned.
+- **Ireland and the EU:** The European Commission and Ireland's Revenue note that since **1 July 2026**, most non-EU online orders worth **€150 or less** owe a **€3 customs duty** per distinct kind of product (tariff code), and since **1 November 2026**, non-EU online orders also owe a **€2 Union handling fee** per kind of product. The €3 duty applies until 1 July 2028. If the store did not collect these at checkout, Revenue says the postal service or courier collects them before delivery (and VAT if IOSS was not used); the Union handling fee is non-refundable even if goods are returned.
 
 More in [parcels held at customs](guide:customs).
 

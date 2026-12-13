@@ -809,6 +809,11 @@ final class ShownOnceADay {
 /// it on a page load and Android while it runs.
 @MainActor let WrittenAheadShown = ShownOnceADay("parcel-written-ahead-shown")
 
+/// Counts `peek-ai-likely-shown` as a card or a parcel's page adds Peek AI's likeliest day to its words ("by end of next
+/// week, most likely Thu 3 Dec"): at most once a day for each parcel while the app runs, as the web counts it on a page
+/// load.
+@MainActor let PeekAiLikelyShown = ShownOnceADay("peek-ai-likely-shown")
+
 enum ParcelAttention: String, Sendable {
     case syncError = "sync_error"
     case failedAttempt = "failed_attempt"

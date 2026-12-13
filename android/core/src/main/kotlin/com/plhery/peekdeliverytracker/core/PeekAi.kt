@@ -95,6 +95,17 @@ fun peekAiUntil(ai: PeekAi, zone: ZoneId = ZoneId.systemDefault()): Instant? {
     }
 }
 
+/**
+ * When a card's words stop holding, for a widget drawn while the app is closed: [peekAiUntil], or the next midnight
+ * while they name the likeliest day ([peekAiCardLikely]), whose "tomorrow" or passing changes them then.
+ */
+fun Localizer.peekAiWordsUntil(ai: PeekAi, now: Instant = AppClock.now(), zone: ZoneId = ZoneId.systemDefault()): Instant? {
+    val until = peekAiUntil(ai, zone)
+    if (peekAiCardLikely(ai, now) == null) return until
+    val midnight = now.atZone(zone).toLocalDate().plusDays(1).atStartOfDay(zone).toInstant()
+    return if (until == null || midnight < until) midnight else until
+}
+
 /** Stages after which a parcel is no longer on its way to the door, as the server has them. */
 private val notDue = setOf(TrackingStage.Delivered, TrackingStage.Returned, TrackingStage.ReadyForPickup, TrackingStage.FailedAttempt)
 
@@ -132,11 +143,42 @@ private fun Localizer.calendar(day: String, now: Instant = AppClock.now()): Stri
     dateOf(day)?.let { shortDate(it.atStartOfDay(ZoneId.systemDefault()).toInstant(), now) } ?: day
 
 /**
+ * The day Peek AI finds likeliest, in the words that follow a claim: "most likely tomorrow", "most likely Thu 17 Dec",
+ * or "most likely that day" when it is the very day the claim names. None for an hour or "not today", and none once
+ * the day has passed on this phone's calendar.
+ */
+fun Localizer.peekAiLikely(ai: PeekAi, now: Instant = AppClock.now()): String? {
+    val likely = ai.likelyDay ?: return null
+    if (ai.says == PeekAiSays.NotToday || ai.says == PeekAiSays.ByTime) return null
+    val today = now.atZone(ZoneId.systemDefault()).toLocalDate()
+    if (likely < today.toString()) return null
+    return when {
+        ai.says == PeekAiSays.ByDay && likely == ai.day -> text("peekAi.likely.thatDay")
+        likely == today.toString() -> text("peekAi.likely.today")
+        likely == today.plusDays(1).toString() -> text("peekAi.likely.tomorrow")
+        else -> text("peekAi.likely.day", mapOf("date" to calendar(likely, now)))
+    }
+}
+
+/** The claims that name no day of their own: a card has the room to add the likeliest one to them. */
+private val wide = setOf(PeekAiSays.ThisWeek, PeekAiSays.ByEndOfNextWeek, PeekAiSays.Sooner)
+
+/** The likeliest day as a card adds it: after a week or "maybe sooner", never after a day or an hour. */
+fun Localizer.peekAiCardLikely(ai: PeekAi, now: Instant = AppClock.now()): String? =
+    if (ai.says in wide) peekAiLikely(ai, now) else null
+
+/**
  * The few words after the name on a card: "unlikely" beside the carrier's date when it says today (`estimate`, the
  * carrier's estimate the card shows, as the server wrote it), "not today" where Peek AI stands alone, else what it
- * expects ("by 16:00", "by Thu 26 Nov").
+ * expects ("by 16:00", "by Thu 26 Nov"), with the likeliest day after a week ("by end of next week, most likely Thu 3 Dec").
  */
-fun Localizer.peekAiCardWords(ai: PeekAi, estimate: String?, now: Instant = AppClock.now()): String = when (ai.says) {
+fun Localizer.peekAiCardWords(ai: PeekAi, estimate: String?, now: Instant = AppClock.now()): String {
+    val words = cardWords(ai, estimate, now)
+    val likely = peekAiCardLikely(ai, now) ?: return words
+    return text("peekAi.likely.with", mapOf("words" to words, "likely" to likely))
+}
+
+private fun Localizer.cardWords(ai: PeekAi, estimate: String?, now: Instant): String = when (ai.says) {
     PeekAiSays.NotToday -> {
         val zone = ZoneId.systemDefault()
         val day = estimate?.let(DateParser::deliveryDate)?.atZone(zone)?.toLocalDate()
@@ -162,8 +204,28 @@ fun Localizer.parcelPeekAiWords(parcel: Parcel, show: Boolean, now: Instant = Ap
     return peekAiCardWords(ai, estimate, now)
 }
 
-/** What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow". */
-fun Localizer.peekAiClaim(ai: PeekAi, now: Instant = AppClock.now()): String = when (ai.says) {
+/**
+ * Whether a parcel's card adds Peek AI's likeliest day to its words while `show` is on ([parcelPeekAiWords],
+ * [peekAiCardLikely]): counted as `peek-ai-likely-shown`.
+ */
+fun Localizer.parcelPeekAiLikelyShown(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): Boolean {
+    if (!show || parcelCompletionDate(parcel, now) != null) return false
+    val ai = parcelPeekAi(parcel, now) ?: return false
+    return peekAiCardLikely(ai, now) != null
+}
+
+/**
+ * What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow", and with
+ * its likeliest day, "likely by the end of next week, most likely Thu 3 Dec". Sooner names the likeliest day in place of
+ * the first one.
+ */
+fun Localizer.peekAiClaim(ai: PeekAi, now: Instant = AppClock.now()): String {
+    val likely = peekAiLikely(ai, now) ?: return claimWords(ai, now)
+    val words = if (ai.says == PeekAiSays.Sooner) text("peekAi.claim.sooner") else claimWords(ai, now)
+    return text("peekAi.likely.with", mapOf("words" to words, "likely" to likely))
+}
+
+private fun Localizer.claimWords(ai: PeekAi, now: Instant): String = when (ai.says) {
     PeekAiSays.NotToday -> text("peekAi.claim.notToday")
     PeekAiSays.ByTime -> text("peekAi.claim.byTime", mapOf("time" to peekAiClock(ai.time ?: "")))
     PeekAiSays.ByDay -> ai.day?.let { text("peekAi.claim.byDay", mapOf("date" to calendar(it, now))) } ?: text("peekAi.claim.todayOrTomorrow")
@@ -303,11 +365,19 @@ private fun Localizer.peekAiCounted(ai: PeekAi, carrier: String, now: Instant): 
     }
 }
 
-/** How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour." */
-fun Localizer.peekAiRecord(ai: PeekAi): String {
-    // Rounded down, so it never says more than it was.
-    val n = floor(ai.sure * 10 + 1e-9).toInt().coerceIn(1, 9)
-    return text(if (ai.says == PeekAiSays.NotToday) "peekAi.sure.hour" else "peekAi.sure.parcels", mapOf("n" to n))
+/** A share as times in 10, rounded down so it never says more than it was. */
+private fun timesInTen(share: Double): Int = floor(share * 10 + 1e-9).toInt().coerceIn(1, 9)
+
+/**
+ * How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often its
+ * likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10."
+ */
+fun Localizer.peekAiRecord(ai: PeekAi, now: Instant = AppClock.now()): String {
+    val record = text(if (ai.says == PeekAiSays.NotToday) "peekAi.sure.hour" else "peekAi.sure.parcels", mapOf("n" to timesInTen(ai.sure)))
+    val sure = ai.likelySure ?: return record
+    if (peekAiLikely(ai, now) == null) return record
+    val likely = text("peekAi.sure.likely", mapOf("n" to timesInTen(sure)))
+    return if (language == AppLanguage.Zh) "$record$likely" else "$record $likely"
 }
 
 /** One cell of the sheet's strip: a day or two hours, how likely, and whether it is the carrier's date or has passed. */

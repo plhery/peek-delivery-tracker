@@ -98,6 +98,7 @@ import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
+import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.RoundOverShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -106,6 +107,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
 import com.plhery.peekdeliverytracker.core.notice
+import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.platform.Store
@@ -930,6 +932,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
+    PeekAiLikelyCounted(state, shown, peekAi)
     ArrivalCelebration(state, parcel.id, place, ParcelArrival.NEXT_STUB_INSET) {
         SwipeableCard(state, shown, Radii.nextUp, shadow = true, pictured = true) { moved, open, tap, menu, archive ->
             CompositionLocalProvider(LocalPipSight provides sight) {
@@ -974,6 +977,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     WrittenAheadCounted(parcel.id, item.attention && !state.source.isFrozen(parcel) && parcel.flagSaysWrittenAhead(parcel.notice(now()))) {
         state.source.action(it)
     }
+    PeekAiLikelyCounted(state, shown, peekAi, frozen = state.source.isFrozen(shown))
     val place = state.cardPlace(parcel.id)
     val onName = state.names(parcel.id)
     ArrivalCelebration(state, parcel.id, place) {
@@ -1018,12 +1022,15 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
                 NewStampLine(parcel.id, pastGround(parcel), Modifier.zIndex(-1f))
             }
         }
-        item.next -> ArrivalCelebration(state, parcel.id, stubInset = ParcelArrival.SECTION_NEXT_STUB_INSET) {
-            SwipeableCard(state, parcel, Radii.nextUp, shadow = true) { moved, open, tap, menu, archive ->
-                NextDeliveryPass(
-                    parcel, onOpen = open, modifier = moved, selected = selected, onLongClick = menu, swipeAction = archive, onTap = tap,
-                    newUpdate = newUpdate, peekAi = peekAi, check = state.source.parcelCheck(parcel),
-                )
+        item.next -> {
+            PeekAiLikelyCounted(state, parcel, peekAi)
+            ArrivalCelebration(state, parcel.id, stubInset = ParcelArrival.SECTION_NEXT_STUB_INSET) {
+                SwipeableCard(state, parcel, Radii.nextUp, shadow = true) { moved, open, tap, menu, archive ->
+                    NextDeliveryPass(
+                        parcel, onOpen = open, modifier = moved, selected = selected, onLongClick = menu, swipeAction = archive, onTap = tap,
+                        newUpdate = newUpdate, peekAi = peekAi, check = state.source.parcelCheck(parcel),
+                    )
+                }
             }
         }
         else -> {
@@ -1032,6 +1039,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             }
             val flagged = item.kind == ParcelSectionKind.Attention && !state.source.isFrozen(parcel)
             WrittenAheadCounted(parcel.id, flagged && parcel.flagSaysWrittenAhead(parcel.notice(now()))) { state.source.action(it) }
+            PeekAiLikelyCounted(state, parcel, peekAi, frozen = state.source.isFrozen(parcel))
             // An archived parcel found here isn't archived again by a swipe; its menu restores it.
             ArrivalCelebration(state, parcel.id) {
                 SwipeableCard(state, parcel, Radii.card, shadow = false, swipes = !parcel.isArchived) { moved, open, tap, menu, archive ->
@@ -1182,6 +1190,21 @@ internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
     val roundOver = parcel.roundOver(now())
     LaunchedEffect(parcel.id, roundOver) {
         if (roundOver && RoundOverShown.take(parcel.id, now())) state.source.action(RoundOverShown.action)
+    }
+}
+
+/**
+ * Counts a card adding Peek AI's likeliest day to its words while Peek AI is on (`peekAi`) and the card isn't a copy
+ * no longer updated (`frozen`) ([parcelPeekAiLikelyShown]): once a day for each parcel ([PeekAiLikelyShown]), as the web
+ * counts its card and its page.
+ */
+@Composable
+private fun PeekAiLikelyCounted(state: DeliveriesState, parcel: Parcel, peekAi: Boolean, frozen: Boolean = false) {
+    val localizer = LocalLocalizer.current
+    val now = LocalNow.current
+    val shown = !frozen && localizer.parcelPeekAiLikelyShown(parcel, peekAi, now())
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && PeekAiLikelyShown.take(parcel.id, now())) state.source.action(PeekAiLikelyShown.action)
     }
 }
 

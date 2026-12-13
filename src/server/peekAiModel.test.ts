@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  codePoints, deliveryDaysBetween, featureVector, orderedScans, predictArrival, predictArrivalRaw, pythonLower, pythonPattern,
-  rawScore, roundTenth, scanMilestones, serviceClass, snapshotFeatures, statusKey, withTargetEncoding,
+  codePoints, deliveryDaysBetween, encodingKeys, featureVector, orderedScans, predictArrival, predictArrivalRaw, pythonLower, pythonPattern,
+  rawScore, roundTenth, scanMilestones, serviceClass, snapshotFeatures, statusKey, withCarrierDay, withEncodings, withTargetEncoding,
   type AiParcel, type AiScan, type PeekAiModelDoc, type PeekAiTree,
 } from './peekAiModel';
 
@@ -63,6 +63,31 @@ describe('the features as the model reads them', () => {
     expect(withTargetEncoding({ c: 'dpd' }, 'c:13', m)).toMatchObject({ te_mean: (40 + 32) / 16, te_p1: (4 + 2) / 16, te_n: Math.log1p(8) });
     expect(withTargetEncoding({ c: 'dpd' }, 'c:99', m)).toMatchObject({ te_mean: (80 + 32) / 16, te_p1: 2 / 16 });
     expect(withTargetEncoding({ c: 'ups' }, 'c:13', m)).toMatchObject({ te_mean: 4, te_p1: 0.25, te_n: 0 });
+  });
+
+  it("reads each encoding of a model trained on the hour by its key, else the carrier's rare ones, else all parcels", () => {
+    const m: PeekAiModelDoc = { ...model([]), targetEncoding: undefined, encodings: {
+      ks: { horizons: [0, 1, 3], prior: [0.1, 0.3, 0.6], keys: { 'dpd|c:13': [0.2, 0.5, 0.9, 3.4], 'dpd|?': [0.05, 0.2, 0.5, 2.1] } },
+      kl: { horizons: [1], prior: [0.3], keys: { 'dpd|52.5,13.4': [0.7, 4] } },
+    } };
+    expect(withEncodings({ c: 'dpd' }, { ks: 'c:13', kl: '52.5,13.4' }, m)).toEqual({
+      c: 'dpd', ks_p0: 0.2, ks_p1: 0.5, ks_p3: 0.9, ks_n: 3.4, kl_p1: 0.7, kl_n: 4,
+    });
+    expect(withEncodings({ c: 'dpd' }, { ks: 'c:99', kl: '-' }, m)).toMatchObject({ ks_p0: 0.05, ks_p3: 0.5, ks_n: 2.1, kl_p1: 0.3, kl_n: 0 });
+    expect(withEncodings({ c: 'ups' }, { ks: 'c:13', kl: '52.5,13.4' }, m)).toMatchObject({ ks_p0: 0.1, ks_p1: 0.3, ks_p3: 0.6, ks_n: 0, kl_n: 0 });
+    // A model read mornings and afternoons brings none.
+    expect(withEncodings({ c: 'dpd' }, { ks: 'c:13' }, model([]))).toEqual({ c: 'dpd' });
+  });
+
+  it("counts the delivery days to the carrier's own day, back from it once it has passed", () => {
+    // Monday to Friday, closed on Friday 20 November.
+    const open = (d: number) => (((d + 3) % 7) + 7) % 7 <= 4 && d !== day('2026-11-20');
+    const thursday = day('2026-11-19');
+    expect(withCarrierDay({ c: 'dpd' }, day('2026-11-24'), thursday, open)).toEqual({ c: 'dpd', eta_known: 1, eta_has: 1, eta_bd: 2, eta_cal: 5 });
+    expect(withCarrierDay({}, thursday, thursday, open)).toEqual({ eta_known: 1, eta_has: 1, eta_bd: 0, eta_cal: 0 });
+    expect(withCarrierDay({}, day('2026-11-16'), thursday, open)).toEqual({ eta_known: 1, eta_has: 1, eta_bd: -3, eta_cal: -3 });
+    // The carrier gives none: known, and missing.
+    expect(withCarrierDay({}, null, thursday, open)).toEqual({ eta_known: 1, eta_has: 0, eta_bd: null, eta_cal: null });
   });
 
   it("keys a status by the carrier's code, else by its words without digits", () => {
@@ -145,6 +170,30 @@ describe('a snapshot of the scans', () => {
       carrier_home_dest: 1, service: 'unknown', weight: 1.5, lookup: 0, h_since_depot: 9, n_places: 2,
     });
     expect(got.km_from_first).toBeCloseTo(877.7, 0);
+  });
+
+  it('reads, for a model trained on the hour, the days the carrier is open and how the newest stage came about', () => {
+    // Thursday 19 November; the carrier is closed on Friday the 20th, and never delivers at the weekend.
+    const t = at('2026-11-19T07:00:00Z');
+    const snapDay = day('2026-11-19');
+    const open = (d: number) => context.deliveryDays.dpd.includes((((d + 3) % 7) + 7) % 7) && d !== day('2026-11-20');
+    const list = orderedScans([...scans, scan('exception', '2026-11-18T23:00:00Z', { description: 'Delivery delayed' }),
+      scan('in_transit', '2026-11-19T05:00:00Z', { country: 'DE', lat: 52.52, lon: 13.4 })]);
+    expect(snapshotFeatures({ ...parcel, destinationCountry: null, countryHint: 'DE' }, list, t, snapDay, 8, context, open)).toMatchObject({
+      open_today: 1, open_tomorrow: 0, open_next3: 0, open_next7: 4, deliv_tomorrow: 1, prev_stage: 'exception', n_exceptions: 1,
+      gap_prev_h: 6, stage_h: 2, ofd_days: 0, h_since_last_ofd: null, h_since_exception: 8, h_since_problem: 8, h_since_place: 2,
+      // The country a lookup was made for stands in for a destination the carrier does not declare.
+      dest: 'DE', dest_declared: 0, lane: 'cross',
+    });
+    // Without the carrier's open days, its delivery weekdays.
+    expect(features('2026-11-19T07:00:00Z')).toMatchObject({ open_today: 1, open_tomorrow: 1, open_next3: 1, open_next7: 5, prev_stage: 'accepted' });
+  });
+
+  it('keys the encodings by the newest status, the one before it that differs, and the newest place', () => {
+    expect(encodingKeys(scans, at('2026-11-19T07:00:00Z'))).toEqual({ ks: 'd:arrived at the delivery depot', kp: 'd:accepted', kl: '52.5,13.4' });
+    // Before the depot scan: no place yet but Paris, and one status before.
+    expect(encodingKeys(scans, at('2026-11-18T07:00:00Z'))).toEqual({ ks: 'd:accepted', kp: 'd:pending', kl: '48.9,2.4' });
+    expect(encodingKeys(scans, at('2026-11-16T09:00:00Z'))).toEqual({ ks: 'd:pending', kp: '-', kl: '-' });
   });
 
   it('reads nothing before the first physical scan, after an arrival, or after a month without a scan', () => {

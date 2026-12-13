@@ -13,14 +13,15 @@ begin
   end if;
   if not has_function_privilege('service_role', 'public.note_peek_ai_estimates(jsonb)', 'EXECUTE')
       or not has_function_privilege('service_role', 'public.settle_peek_ai_estimates(integer)', 'EXECUTE')
-      or not has_table_privilege('metrics_reader', 'metrics.peek_ai_estimate_weeks', 'SELECT') then
+      or not has_table_privilege('metrics_reader', 'metrics.peek_ai_estimate_weeks', 'SELECT')
+      or not has_table_privilege('metrics_reader', 'metrics.peek_ai_likely_weeks', 'SELECT') then
     raise exception 'the server or Grafana cannot reach Peek AI''s estimates';
   end if;
 end;
 $$;
 
 -- Each estimate is kept once for its parcel and day; a parcel deleted before the batch is skipped. The parcel's
--- arrival comes later, and the weekly view scores each kind.
+-- arrival comes later, and the weekly views score each kind and the day found likeliest.
 do $$
 declare
   came public.packages;
@@ -43,14 +44,15 @@ begin
     -- by_day: came on time, then the same estimate served again that day.
     jsonb_build_object('package_id', came.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'by_day', 'why', 'no_date',
       'day', monday + 2, 'ends_at', (monday + 3)::timestamp at time zone 'Europe/Zurich', 'sure', 0.851, 'carrier', 'swiss-post',
-      'model_version', 'test', 'basis', '{"features": {"stage": "in_transit"}}'::jsonb),
+      'model_version', 'test', 'basis', jsonb_build_object('features', jsonb_build_object('stage', 'in_transit'),
+        'likely_day', (monday + 2)::text, 'likely_sure', 0.45)),
     jsonb_build_object('package_id', came.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'by_day', 'why', 'no_date',
       'day', monday + 2, 'ends_at', (monday + 3)::timestamp at time zone 'Europe/Zurich', 'sure', 0.85, 'carrier', 'swiss-post',
       'model_version', 'test'),
-    -- by_day: came the day after.
+    -- by_day: came the day after, a day past the one found likeliest.
     jsonb_build_object('package_id', late.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'by_day', 'why', 'no_date',
       'day', monday + 2, 'ends_at', (monday + 3)::timestamp at time zone 'Europe/Zurich', 'sure', 0.85, 'carrier', 'swiss-post',
-      'model_version', 'test', 'carrier_expected', null),
+      'model_version', 'test', 'carrier_expected', null, 'basis', jsonb_build_object('likely_day', (monday + 2)::text)),
     -- not_today: right, it came the next day.
     jsonb_build_object('package_id', quiet.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'not_today', 'why', 'no_out_for_delivery',
       'carrier_day', monday, 'ends_at', (monday + 1)::timestamp at time zone 'Europe/Zurich', 'sure', 0.84, 'carrier', 'swiss-post',
@@ -61,7 +63,8 @@ begin
       'sure', 0.84, 'carrier', 'swiss-post', 'model_version', 'test'),
     -- this_week: no arrival, checked only before its end, so unknown.
     jsonb_build_object('package_id', waiting.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'this_week', 'why', 'no_date',
-      'day', monday + 6, 'ends_at', (monday + 7)::timestamp at time zone 'Europe/Zurich', 'sure', 0.91, 'carrier', 'swiss-post', 'model_version', 'test'),
+      'day', monday + 6, 'ends_at', (monday + 7)::timestamp at time zone 'Europe/Zurich', 'sure', 0.91, 'carrier', 'swiss-post', 'model_version', 'test',
+      'basis', jsonb_build_object('likely_day', (monday + 3)::text, 'likely_sure', 0.25)),
     jsonb_build_object('package_id', gone, 'shown_on', monday, 'utc_offset', 60, 'says', 'by_day', 'why', 'no_date',
       'ends_at', now(), 'sure', 0.85, 'carrier', 'swiss-post', 'model_version', 'test')));
   if noted <> 5 or (select count(*) from public.peek_ai_estimates) <> 5 then
@@ -108,6 +111,12 @@ begin
   if (select count(*) from metrics.peek_ai_estimate_weeks where week = monday) <> 3 then
     raise exception 'Peek AI''s week has the wrong kinds';
   end if;
+  -- The likeliest day: the day itself, the day after it (near), and one still to come. Estimates that named none stay out.
+  if (select (shown, known, "right", near) from metrics.peek_ai_likely_weeks where week = monday and says = 'by_day') <> (2::bigint, 2::bigint, 1::bigint, 2::bigint)
+      or (select (kind, shown, known, "right", near) from metrics.peek_ai_likely_weeks where week = monday and says = 'this_week') <> ('This week'::text, 1::bigint, 0::bigint, 0::bigint, 0::bigint)
+      or (select count(*) from metrics.peek_ai_likely_weeks where week = monday) <> 2 then
+    raise exception 'Peek AI''s likeliest days scored wrong';
+  end if;
 
   -- Checked an hour after its end with no arrival: known and wrong. A deleted parcel's estimate keeps its score.
   update public.packages set last_synced_at = monday + 8 where id = waiting.id;
@@ -116,6 +125,10 @@ begin
   if (select (shown, known, "right") from metrics.peek_ai_estimate_weeks where week = monday and says = 'this_week') <> (1::bigint, 1::bigint, 0::bigint)
       or (select (shown, known, "right") from metrics.peek_ai_estimate_weeks where week = monday and says = 'by_day') <> (2::bigint, 2::bigint, 1::bigint) then
     raise exception 'Peek AI did not score an estimate checked after its end, or forgot a deleted parcel''s';
+  end if;
+  if (select (shown, known, "right", near) from metrics.peek_ai_likely_weeks where week = monday and says = 'this_week') <> (1::bigint, 1::bigint, 0::bigint, 0::bigint)
+      or (select (shown, known, "right", near) from metrics.peek_ai_likely_weeks where week = monday and says = 'by_day') <> (2::bigint, 2::bigint, 1::bigint, 2::bigint) then
+    raise exception 'Peek AI did not score a likeliest day checked after its end, or forgot a deleted parcel''s';
   end if;
 end;
 $$;

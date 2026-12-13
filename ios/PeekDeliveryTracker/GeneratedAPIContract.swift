@@ -11333,6 +11333,8 @@ struct PeekAi: Codable, Equatable, Hashable, Sendable {
     var carrierDay: String? = nil
     var outSince: String? = nil
     var endsAt: String? = nil
+    var likelyDay: String? = nil
+    var likelySure: Double? = nil
     var last: PeekAiStep? = nil
     var days: [PeekAiDay]? = nil
     var hours: [PeekAiHour]? = nil
@@ -11362,6 +11364,8 @@ struct TokenPeekAi: Codable, Equatable, Hashable, Sendable {
     var time: String? = nil
     var carrierDay: String? = nil
     var outSince: String? = nil
+    var likelyDay: String? = nil
+    var likelySure: Double? = nil
 }
 
 struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {

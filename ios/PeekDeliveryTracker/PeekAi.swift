@@ -184,10 +184,38 @@ extension Localizer {
         PeekAi.date(of: day).map { shortDate($0, now: now) } ?? day
     }
 
+    /// The day Peek AI finds likeliest, in the words that follow a claim: "most likely tomorrow", "most likely Thu 17
+    /// Dec", or "most likely that day" when it is the very day the claim names. None for an hour or "not today", and
+    /// none once the day has passed on this device's calendar.
+    func peekAiLikely(_ ai: PeekAi, now: Date = Date()) -> String? {
+        guard let likely = ai.likelyDay, !likely.isEmpty, ai.says != .notToday, ai.says != .byTime else { return nil }
+        let today = PeekAi.day(of: now)
+        if likely < today { return nil }
+        if ai.says == .byDay, likely == ai.day { return text("peekAi.likely.thatDay") }
+        if likely == today { return text("peekAi.likely.today") }
+        if likely == PeekAi.calendar.date(byAdding: .day, value: 1, to: now).map(PeekAi.day(of:)) { return text("peekAi.likely.tomorrow") }
+        return text("peekAi.likely.day", ["date": peekAiCalendar(likely, now: now)])
+    }
+
+    /// The claims that name no day of their own: a card has the room to add the likeliest one to them.
+    private static let peekAiWide: Set<PeekAiSays> = [.thisWeek, .byEndOfNextWeek, .sooner]
+
+    /// The likeliest day as a card adds it: after a week or "maybe sooner", never after a day or an hour.
+    func peekAiCardLikely(_ ai: PeekAi, now: Date = Date()) -> String? {
+        Self.peekAiWide.contains(ai.says) ? peekAiLikely(ai, now: now) : nil
+    }
+
     /// The few words after the name on a card: "unlikely" beside the carrier's date when it says today (`estimate`, the
     /// carrier's estimate the card shows, as the carrier wrote it), "not today" where Peek AI stands alone, else what it
-    /// expects ("by 16:00", "by Thu 26 Nov").
+    /// expects ("by 16:00", "by Thu 26 Nov"), with the likeliest day after a week ("by end of next week, most likely Thu
+    /// 3 Dec").
     func peekAiCardWords(_ ai: PeekAi, estimate: String?, now: Date = Date()) -> String {
+        let words = peekAiCardOnly(ai, estimate: estimate, now: now)
+        guard let likely = peekAiCardLikely(ai, now: now) else { return words }
+        return text("peekAi.likely.with", ["words": words, "likely": likely])
+    }
+
+    private func peekAiCardOnly(_ ai: PeekAi, estimate: String?, now: Date) -> String {
         switch ai.says {
         case .notToday:
             let today = estimate.flatMap(DateParser.deliveryDate).map { PeekAi.calendar.isDate($0, inSameDayAs: now) } ?? false
@@ -208,8 +236,22 @@ extension Localizer {
         return peekAiCardWords(ai, estimate: shownEstimate(parcel, now: now), now: now)
     }
 
-    /// What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow".
+    /// Whether a card of the parcel adds Peek AI's likeliest day to its words, as `parcelPeekAiWords` gives them.
+    func parcelPeekAiLikelyShown(_ parcel: Parcel, shown: Bool, now: Date = Date()) -> Bool {
+        guard parcelPeekAiWords(parcel, shown: shown, now: now) != nil, let ai = parcel.shownPeekAi(at: now) else { return false }
+        return peekAiCardLikely(ai, now: now) != nil
+    }
+
+    /// What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow", and
+    /// with its likeliest day, "likely by the end of next week, most likely Thu 3 Dec". Sooner names the likeliest day
+    /// in place of the first one.
     func peekAiClaim(_ ai: PeekAi, now: Date = Date()) -> String {
+        guard let likely = peekAiLikely(ai, now: now) else { return peekAiClaimOnly(ai, now: now) }
+        let words = ai.says == .sooner ? text("peekAi.claim.sooner") : peekAiClaimOnly(ai, now: now)
+        return text("peekAi.likely.with", ["words": words, "likely": likely])
+    }
+
+    private func peekAiClaimOnly(_ ai: PeekAi, now: Date) -> String {
         switch ai.says {
         case .notToday: return text("peekAi.claim.notToday")
         case .byTime: return text("peekAi.claim.byTime", ["time": peekAiClock(ai.time ?? "")])
@@ -328,11 +370,17 @@ extension Localizer {
         }
     }
 
-    /// How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour."
-    func peekAiRecord(_ ai: PeekAi) -> String {
-        // Rounded down, so it never says more than it was.
-        let n = min(9, max(1, Int((ai.sure * 10 + 1e-9).rounded(.down))))
-        return text(ai.says == .notToday ? "peekAi.sure.hour" : "peekAi.sure.parcels", ["n": n])
+    /// A share as times in 10, rounded down so it never says more than it was.
+    private static func timesInTen(_ share: Double) -> Int { min(9, max(1, Int((share * 10 + 1e-9).rounded(.down)))) }
+
+    /// How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often
+    /// its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10."
+    func peekAiRecord(_ ai: PeekAi, now: Date = Date()) -> String {
+        let record = text(ai.says == .notToday ? "peekAi.sure.hour" : "peekAi.sure.parcels", ["n": Self.timesInTen(ai.sure)])
+        guard let sure = ai.likelySure, peekAiLikely(ai, now: now) != nil else { return record }
+        let likely = text("peekAi.sure.likely", ["n": Self.timesInTen(sure)])
+        // Chinese joins its sentences without a space.
+        return language == .zh ? record + likely : "\(record) \(likely)"
     }
 
     /// The strip as VoiceOver reads it, which its shades and ring show: the shaded cells still to come, likeliest first,

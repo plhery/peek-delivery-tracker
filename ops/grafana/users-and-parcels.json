@@ -7426,6 +7426,93 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 110,
+      "title": "Peek AI's likeliest day",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 373,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 111,
+      "title": "Peek AI's likeliest day: shown and its sheet opened, per week",
+      "description": "The day Peek AI finds likeliest, added to its estimate: on a card after a call that runs over several days (\"By the end of next week, most likely Thursday\", \"This week\", \"Maybe sooner\"), and on the parcel's page in Peek AI's card after any call by a day. Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and the sessions that went on, after it showed, to open what Peek AI expects, with their share. The apps count it from their release after this panel. How often the day was right is on the carrier dashboard (\"Peek AI's likeliest day right, weekly\"). From Umami's peek-ai-likely-shown and peek-ai-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 374,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('peek-ai-likely-shown', 'peek-ai-open')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'peek-ai-likely-shown'\n  group by platform, session_id\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels, count(e.session_id) as opened\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name = 'peek-ai-open' and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  count(*) filter (where opened > 0) as \"Sessions that opened Peek AI\",\n  round(100.0 * count(*) filter (where opened > 0) / count(*), 1) as \"Then opened Peek AI\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then opened Peek AI"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

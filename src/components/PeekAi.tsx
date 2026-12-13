@@ -6,10 +6,11 @@ import { carrierBrand } from '../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../lib/carriers';
 import { parcelDeliveryEstimate } from '../lib/parcelStatus';
 import {
-  parcelPeekAi, peekAiCarrierWord, peekAiClaim, peekAiHeading, peekAiReason, peekAiRecord, peekAiWhy, useShowPeekAi,
+  parcelPeekAi, peekAiCarrierWord, peekAiClaim, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiWhy, useShowPeekAi,
   useShowPeekAiChoice,
   type PeekAiWording,
 } from '../lib/peekAi';
+import { usePeekAiLikelyShown } from '../lib/peekAiLikelyShown';
 import type { ParcelWithEvents, PeekAi } from '../types';
 import { Sheet, SwitchRow } from '../peek/parcel/Sheet';
 import { Glyph } from '../peek/parcel/glyphs';
@@ -104,7 +105,8 @@ export function PeekAiSheet({ parcel, ai, auth, onClose }: { parcel: ParcelWithE
 }
 
 /**
- * Peek AI on the parcel's page: a short card under the parcel's, "✦ Peek AI today is unlikely (i)" and one line of why.
+ * Peek AI on the parcel's page: a short card under the parcel's, "✦ Peek AI today is unlikely (i)" and one line of why,
+ * with its likeliest day after a claim that says by when.
  * Its sheet stays when Peek AI is switched off there, and goes with the estimate once its hour or day has passed.
  */
 export function PeekAiCard({ parcel, auth, className = '' }: { parcel: ParcelWithEvents; auth?: ApiAuth; className?: string }) {
@@ -115,9 +117,10 @@ export function PeekAiCard({ parcel, auth, className = '' }: { parcel: ParcelWit
   const current = parcelPeekAi(parcel, now);
   if (open && !current) setOpen(false);
   const ai = shown ? current : null;
+  const wording: PeekAiWording = { t, languageTag, use24HourTime, now };
+  usePeekAiLikelyShown(parcel.id, !!ai && peekAiLikely(ai, wording) !== null);
   if (!ai && !(open && current)) return null;
   const carrier = carrierInfo(displayedCarrierId(parcel), locale).name;
-  const wording: PeekAiWording = { t, languageTag, use24HourTime, now };
   return <>
     {ai && <div className={`peekp-note peek-ai-card ${className}`} role="note">
       <div className="peek-ai-card__head">

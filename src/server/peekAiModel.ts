@@ -24,9 +24,17 @@ export interface PeekAiModelDoc {
   /** Each categorical feature's categories, in the order the trees' category splits count them. */
   categories: Record<string, string[]>;
   /** Per carrier and status (`<carrier>|<status key>`): sum of delivery days (capped), arrivals within a day, rows. */
-  targetEncoding: { prior: [number, number]; k: number; cap: number; keys: Record<string, [number, number, number]> };
+  targetEncoding?: { prior: [number, number]; k: number; cap: number; keys: Record<string, [number, number, number]> };
+  /**
+   * How soon a carrier's parcels came after a status (`ks`), after the status before it (`kp`) and from a place (`kl`):
+   * per `<carrier>|<key>`, the shares that arrived within each of `horizons` delivery days and, last, the logarithm of
+   * how many moments they were counted on; `prior` for a carrier with no pooled key (`<carrier>|?`).
+   */
+  encodings?: Record<string, PeekAiEncoding>;
   trees: PeekAiTree[];
 }
+
+export interface PeekAiEncoding { horizons: number[]; prior: number[]; keys: Record<string, number[]> }
 
 /** A stored scan as the model reads it. `ts` is in seconds. */
 export interface AiScan {
@@ -42,13 +50,14 @@ export interface AiScan {
 }
 
 /**
- * The parcel's own facts the model reads: its carrier, the destination country its carrier declared (the model never
- * learned from a guessed one), its service and weight, whether it is a lookup, and its clock's offset from UTC in
- * seconds.
+ * The parcel's own facts the model reads: its carrier, the destination country its carrier declared, the country the
+ * reader looked it up from where the model learned from it (`countryHint`), its service and weight, whether it is a
+ * lookup, and its clock's offset from UTC in seconds.
  */
 export interface AiParcel {
   c: string;
   destinationCountry: string | null;
+  countryHint?: string | null;
   serviceName: string | null;
   weightKg: unknown;
   lookup: boolean;
@@ -176,7 +185,7 @@ export function orderedScans(scans: readonly AiScan[]): AiScan[] {
  * day and hour on the parcel's clock.
  */
 export function snapshotFeatures(parcel: AiParcel, scans: readonly AiScan[], t: number, snapDay: number, hour: number,
-  context: ModelContext): AiFeatures | null {
+  context: ModelContext, delivers?: (day: number) => boolean): AiFeatures | null {
   const ts = scans.map((scan) => scan.ts);
   const st = scans.map((scan) => scan.stage);
   const firstPhysIndex = st.findIndex((stage) => PHYSICAL_STAGES.has(stage));
@@ -196,7 +205,7 @@ export function snapshotFeatures(parcel: AiParcel, scans: readonly AiScan[], t: 
   const ageH = (t - ts[j]!) / 3600;
   if (ageH > MAX_SCAN_AGE_HOURS) return null;
   const off = parcel.offset;
-  const dest = parcel.destinationCountry || null;
+  const dest = parcel.destinationCountry || parcel.countryHint || null;
   const home = context.homeCountries[parcel.c] ?? [];
   const deliveryDays = context.deliveryDays[parcel.c] ?? DEFAULT_DELIVERY_DAYS;
   const ctry = scans.map((scan) => scan.country);
@@ -215,6 +224,21 @@ export function snapshotFeatures(parcel: AiParcel, scans: readonly AiScan[], t: 
   const since = (mask: readonly boolean[]) => {
     for (let k = 0; k < i; k++) if (mask[k]) return (t - ts[k]!) / 3600;
     return null;
+  };
+  const sinceNewest = (mask: readonly boolean[]) => {
+    for (let k = i - 1; k >= 0; k--) if (mask[k]) return (t - ts[k]!) / 3600;
+    return null;
+  };
+  const out = st.map((stage) => stage === 'out_for_delivery');
+  const exception = st.map((stage) => stage === 'exception');
+  // Where the scans of the newest stage begin: the stage has held since then.
+  let run = j;
+  while (run > 0 && st[run - 1] === st[j]) run--;
+  const open = delivers ?? ((day: number) => deliveryDays.includes(mod(day + 3, 7)));
+  const openIn = (days: number) => {
+    let n = 0;
+    for (let k = 1; k <= days; k++) if (open(snapDay + k)) n++;
+    return n;
   };
   const back = pl.filter((k) => ts[k]! <= t - 48 * 3600);
   const flag = (value: boolean) => value ? 1 : 0;
@@ -249,8 +273,43 @@ export function snapshotFeatures(parcel: AiParcel, scans: readonly AiScan[], t: 
     local_carrier: flag(dest !== null && (context.homeCountries[srcs[j]!] ?? []).includes(dest)),
     carrier_home_dest: flag(dest !== null && home.includes(dest)),
     service: serviceClass(parcel.serviceName), weight: weightOf(parcel.weightKg), lookup: flag(parcel.lookup),
+    // What a model trained on the hour reads besides: the days the carrier delivers on next, holidays left out, and
+    // how the newest stage came about.
+    open_today: flag(open(snapDay)), open_tomorrow: flag(open(snapDay + 1)), open_next3: openIn(3), open_next7: openIn(7),
+    prev_stage: run > 0 ? st[run - 1]! : null, n_exceptions: exception.slice(0, i).filter(Boolean).length,
+    gap_prev_h: i >= 2 ? (ts[j]! - ts[j - 1]!) / 3600 : null, stage_h: (t - ts[run]!) / 3600,
+    ofd_days: new Set(ts.slice(0, i).filter((_, k) => out[k]).map((x) => Math.floor((x + off) / 86400))).size,
+    h_since_last_ofd: sinceNewest(out), h_since_exception: sinceNewest(exception), h_since_problem: sinceNewest(marks.problem!),
+    h_since_place: jp >= 0 ? (t - ts[jp]!) / 3600 : null,
   });
   return features;
+}
+
+/**
+ * The keys the encodings are read by (`PeekAiModelDoc.encodings`), of the scans dated up to `t`: the newest scan's
+ * status (`ks`), the newest status before it that differs (`kp`), and the place of the newest placed scan, to a tenth
+ * of a degree (`kl`).
+ */
+export function encodingKeys(scans: readonly AiScan[], t: number): Record<string, string> {
+  const past = scans.filter((scan) => scan.ts <= t);
+  const keys = past.map((scan) => statusKey(scan.providerCode, scan.description));
+  const newest = keys.at(-1) ?? '';
+  const placed = [...past].reverse().find((scan) => typeof scan.country === 'string');
+  return {
+    ks: newest, kp: [...keys].reverse().find((key) => key !== newest) ?? '-',
+    kl: placed ? `${roundTenth(placed.lat ?? NaN)},${roundTenth(placed.lon ?? NaN)}` : '-',
+  };
+}
+
+/** The encodings of a moment's keys (`encodingKeys`): `<name>_p<horizon>` for each share, `<name>_n` for the count. */
+export function withEncodings(features: AiFeatures, keys: Readonly<Record<string, string>>, model: PeekAiModelDoc): AiFeatures {
+  const out: AiFeatures = { ...features };
+  for (const [name, encoding] of Object.entries(model.encodings ?? {})) {
+    const values = encoding.keys[`${features.c}|${keys[name]}`] ?? encoding.keys[`${features.c}|?`] ?? [...encoding.prior, 0];
+    encoding.horizons.forEach((h, index) => { out[`${name}_p${h}`] = values[index]!; });
+    out[`${name}_n`] = values[encoding.horizons.length]!;
+  }
+  return out;
 }
 
 function weightOf(value: unknown): number | null {
@@ -261,8 +320,27 @@ function weightOf(value: unknown): number | null {
   return Number.isFinite(weight) ? weight : null;
 }
 
+/**
+ * What the carrier's own date tells a model trained with it: the delivery days (`eta_bd`) and the days (`eta_cal`)
+ * from the moment's day to the carrier's, negative once it has passed, and whether it gives one (`eta_has`).
+ * `eta_known` says the date was read at the moment, as it is whenever the server asks.
+ */
+export function withCarrierDay(features: AiFeatures, carrierDay: number | null, snapDay: number, delivers: (day: number) => boolean): AiFeatures {
+  const between = (a: number, b: number) => {
+    let n = 0;
+    for (let day = a + 1; day <= b; day++) if (delivers(day)) n++;
+    return n;
+  };
+  return {
+    ...features, eta_known: 1, eta_has: carrierDay === null ? 0 : 1,
+    eta_bd: carrierDay === null ? null : carrierDay >= snapDay ? between(snapDay, carrierDay) : -between(carrierDay, snapDay),
+    eta_cal: carrierDay === null ? null : carrierDay - snapDay,
+  };
+}
+
 /** The target encoding of the newest scan's status: how long parcels took after it, smoothed toward all parcels. */
 export function withTargetEncoding(features: AiFeatures, key: string, model: PeekAiModelDoc): AiFeatures {
+  if (!model.targetEncoding) return features;
   const { prior, k, keys } = model.targetEncoding;
   const [sum, within, n] = keys[`${features.c}|${key}`] ?? keys[`${features.c}|?`] ?? [0, 0, 0];
   return { ...features, te_mean: (sum + k * prior[0]) / (n + k), te_p1: (within + k * prior[1]) / (n + k), te_n: Math.log1p(n) };

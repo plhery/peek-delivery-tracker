@@ -13,7 +13,7 @@ import { shownParcel } from './parcelFeedback';
 import { captureOperationalError } from './observability';
 import {
   closedDays, keepPeekAiModel, peekAiBlob, peekAiBlobFrom, peekAiCall, peekAiFor, peekAiOffered, setPeekAiBlob, setPeekAiCallRecord, shortestRange, shownEstimate,
-  type PeekAiBlob,
+  type PeekAiBlob, type PeekAiHourly,
 } from './peekAi';
 import type { PeekAiTree } from './peekAiModel';
 import type { JsonObject } from './types';
@@ -46,6 +46,33 @@ function blob(F: readonly number[] = [0.1, 0.85, 0.95, 0.99]): PeekAiBlob {
     claims: { tau: 0.8, byDayWidth: 2, weekTau: 0.8, soonerLead: 2, soonerTau: 0.8, recentCheckHours: 3 },
     sure: { today_or_tomorrow: 0.89, by_day: 0.85, this_week: 0.91, by_end_of_next_week: 0.91, sooner: 0.88, missed_date: 0.89 },
     model: { horizon: F.length - 1, features: ['h'], categories: {}, targetEncoding: { prior: [3, 0.3], k: 8, cap: 12, keys: {} }, trees: [curve(F)] },
+  };
+}
+
+/**
+ * A synthetic Peek AI trained on the hour: the same model, read at the current hour, with its calls by lane, its
+ * out-for-delivery hours, the chances from which it names its likeliest day, and the carriers it stays quiet for.
+ */
+function hourly(F: readonly number[] = [0.1, 0.86, 0.95, 0.99], parts: Partial<PeekAiHourly> = {}): PeekAiBlob {
+  return {
+    ...blob(F),
+    model: {
+      horizon: F.length - 1, features: ['h'], categories: {}, trees: [curve(F)],
+      encodings: { ks: { horizons: [0, 1], prior: [0.1, 0.4], keys: { 'swiss-post|d:in_transit': [0.2, 0.7, 3.1] } } },
+    },
+    hourly: {
+      out: {
+        default: { hours: { 21: { notToday: true, sure: 0.86, parcels: 300 } } },
+        'swiss-post': { hours: { 10: { by: '15:30', sure: 0.9, parcels: 120 } }, shares: [0.02, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.95, 0.97, 0.98, 0.99, 1, 1] },
+        dpd: { hours: { 10: { by: '16:00', sure: 0.9, parcels: 80 } } },
+      },
+      claims: {
+        default: { soon: [0.85, 0.9], day: [0.9, 0.86], week: [0.9, 0.87] },
+        domestic: { soon: [0.8, 0.91], day: [0.85, 0.88], week: [0.85, 0.87] },
+      },
+      dayAhead: 6, likely: [[0.25, 0.25], [0.4, 0.45], [0.6, 0.7]], quiet: { noDate: ['dpd'], sooner: ['dpd'] },
+      ...parts,
+    },
   };
 }
 
@@ -637,6 +664,120 @@ describe('the stored model', () => {
     const weak = blob();
     weak.sure.today_or_tomorrow = 0.6;
     expect(ai(row(), '2026-11-20T14:30:00Z', weak)).toBeNull();
+  });
+});
+
+describe('a model trained on the hour', () => {
+  const at = '2026-11-20T14:30:00Z';
+
+  it('is read at this hour, with the scans stored by now, what the carrier says of its day and how parcels fared after this status', () => {
+    const parcel = row();
+    const made = peekAiCall(parcel, parcel, new Date(at), hourly())!;
+    // 15:30 in Zurich: the hour is 15, not the 14:00 a model of mornings and afternoons is read at.
+    expect(made.features).toMatchObject({
+      hour: 15, stage: 'in_transit', lane: 'unknown', open_today: 1, open_tomorrow: 1, eta_known: 1, eta_has: 0, eta_bd: null,
+      ks_p0: 0.2, ks_p1: 0.7, ks_n: 3.1,
+    });
+    const dated = row({ expected_delivery: '2026-11-25' });
+    expect(peekAiCall(dated, dated, new Date(at), hourly([0.02, 0.85, 0.95, 0.99]))!.features).toMatchObject({ eta_has: 1, eta_bd: 4, eta_cal: 5 });
+    // A scan newer than the hour's start is read too.
+    const fresh = row({}, [ACCEPTED, IN_TRANSIT, scan('customs', '2026-11-20T14:10:00Z')]);
+    expect(peekAiCall(fresh, fresh, new Date(at), hourly())!.features).toMatchObject({ stage: 'customs', prev_stage: 'in_transit', age_h: 0 });
+  });
+
+  it('says today or tomorrow, by a day, or by the end of next week, each from the chance it was measured at, and else nothing', () => {
+    // Friday 20 November: tomorrow from 0.85, a day from 0.9 within six days, next week's Sunday from 0.9.
+    expect(ai(row(), at, hourly())).toMatchObject({ says: 'today_or_tomorrow', why: 'no_date', day: '2026-11-21', sure: 0.9, parcels_about: 'thousands' });
+    expect(ai(row(), at, hourly([0.05, 0.5, 0.7, 0.92, 0.97, 0.99]))).toMatchObject({ says: 'by_day', day: '2026-11-24', sure: 0.86 });
+    // Likely enough by Saturday the 28th alone: more than six days ahead, within next week.
+    expect(ai(row(), at, hourly([0.02, 0.1, 0.2, 0.35, 0.5, 0.62, 0.74, 0.91, 0.97])))
+      .toMatchObject({ says: 'by_end_of_next_week', day: '2026-11-29', sure: 0.87, ends_at: '2026-11-30T00:00:00+01:00' });
+    // By Monday the 30th: past next week.
+    expect(ai(row(), at, hourly([0.02, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.92, 0.97]))).toBeNull();
+    expect(ai(row(), at, hourly([0.02, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]))).toBeNull();
+    // Likely today already, on a Saturday the carrier does not follow with a delivery day: a day, not "or tomorrow".
+    expect(ai(row({ last_synced_at: '2026-11-21T09:00:00Z' }), '2026-11-21T09:30:00Z', hourly([0.9, 0.95, 0.99])))
+      .toMatchObject({ says: 'by_day', day: '2026-11-21', sure: 0.9 });
+  });
+
+  it('measures each call apart for parcels that stay in one country', () => {
+    const swiss = row({ carrier_data: { timezone: 'Europe/Zurich', destination_country: 'CH' } }, [
+      scan('accepted', '2026-11-18T09:00:00Z', { location: 'Basel, Switzerland' }),
+      scan('in_transit', '2026-11-19T18:00:00Z', { location: 'Zürich, Switzerland' }),
+    ]);
+    const F = [0.1, 0.82, 0.95, 0.99];
+    expect(ai(swiss, at, hourly(F))).toMatchObject({ says: 'today_or_tomorrow', day: '2026-11-21', sure: 0.91 });
+    // A parcel that shows no origin waits for 0.85, reached on Monday.
+    expect(ai(row(), at, hourly(F))).toMatchObject({ says: 'by_day', day: '2026-11-23', sure: 0.86 });
+  });
+
+  it('adds the likeliest day when its chance reaches a step of the table, with how often it was the day', () => {
+    // Saturday holds 0.76 of the chance.
+    expect(ai(row(), at, hourly())).toMatchObject({ says: 'today_or_tomorrow', likely_day: '2026-11-21', likely_sure: 0.7 });
+    expect(ai(row(), at, hourly([0.05, 0.5, 0.7, 0.92, 0.97, 0.99]))).toMatchObject({ says: 'by_day', day: '2026-11-24', likely_day: '2026-11-21', likely_sure: 0.45 });
+    // Wednesday the 25th holds 0.3 of a call that runs to the end of next week.
+    expect(ai(row(), at, hourly([0.02, 0.05, 0.1, 0.15, 0.45, 0.6, 0.75, 0.92, 0.97])))
+      .toMatchObject({ says: 'by_end_of_next_week', day: '2026-11-29', likely_day: '2026-11-25', likely_sure: 0.25 });
+    // No day stands out.
+    const flat = ai(row(), at, hourly([0.02, 0.1, 0.2, 0.35, 0.5, 0.62, 0.74, 0.91, 0.97]))!;
+    expect(flat.says).toBe('by_end_of_next_week');
+    expect(flat).not.toHaveProperty('likely_day');
+    // Sooner than the carrier's Tuesday, most likely on Saturday; and sooner with no day that stands out.
+    expect(ai(row({ expected_delivery: '2026-11-24' }), at, hourly([0.02, 0.85, 0.95, 0.99])))
+      .toMatchObject({ says: 'sooner', carrier_day: '2026-11-24', day: '2026-11-21', likely_day: '2026-11-21', likely_sure: 0.7 });
+    const spread = ai(row({ expected_delivery: '2026-11-25' }), at, hourly([0.2, 0.42, 0.63, 0.84, 0.99]))!;
+    expect(spread.says).toBe('sooner');
+    expect(spread).not.toHaveProperty('likely_day');
+  });
+
+  it('keeps the likeliest day with the estimate it stores', () => {
+    const parcel = row({ id: '00000000-0000-4000-8000-000000000204' });
+    const made = peekAiCall(parcel, parcel, new Date(at), hourly())!;
+    expect(shownEstimate(parcel, made, new Date(at))).toMatchObject({ says: 'today_or_tomorrow', basis: { likely_day: '2026-11-21', likely_sure: 0.7 } });
+  });
+
+  it('stays quiet for a carrier its calls did not hold for', () => {
+    expect(ai(row({ carrier: 'dpd' }), at, hourly())).toBeNull();
+    expect(ai(row({ carrier: 'dpd', expected_delivery: '2026-11-25' }), at, hourly([0.02, 0.85, 0.95, 0.99]))).toBeNull();
+    expect(ai(row({ expected_delivery: '2026-11-25' }), at, hourly([0.02, 0.85, 0.95, 0.99]))).toMatchObject({ says: 'sooner' });
+  });
+
+  it('says by when a parcel out for delivery comes from what held at this hour for parcels a check had just read as still out', () => {
+    const out = (fields: JsonObject = {}, left = '2026-11-20T07:10:00Z') => row(fields, [ACCEPTED, IN_TRANSIT, scan('out_for_delivery', left)]);
+    const morning = { last_synced_at: '2026-11-20T09:00:00Z' };
+    const said = ai(out(morning), '2026-11-20T09:20:00Z', hourly())!;
+    expect(said).toMatchObject({
+      says: 'by_time', why: 'out_for_delivery', time: '15:30', sure: 0.9, parcels_about: 'hundreds', out_since: '2026-11-20T08:10:00+01:00',
+      ends_at: '2026-11-20T15:30:00+01:00',
+    });
+    expect(said.hours).toHaveLength(13);
+    expect(said).not.toHaveProperty('start_before');
+    // An hour the table does not hold, a check three hours old, a carrier with no hours to show, one that names its own.
+    expect(ai(out({ last_synced_at: '2026-11-20T10:00:00Z' }), '2026-11-20T10:20:00Z', hourly())).toBeNull();
+    expect(ai(out({ last_synced_at: '2026-11-20T06:00:00Z' }), '2026-11-20T09:20:00Z', hourly())).toBeNull();
+    expect(ai(out({ ...morning, carrier: 'dpd' }), '2026-11-20T09:20:00Z', hourly())).toBeNull();
+    expect(ai(out({ ...morning, expected_delivery: '2026-11-20T13:00:00+01:00' }), '2026-11-20T09:20:00Z', hourly())).toBeNull();
+    // Still out at 21:00, for any carrier: not today.
+    expect(ai(out({ carrier: 'dpd', last_synced_at: '2026-11-20T20:00:00Z' }), '2026-11-20T20:30:00Z', hourly()))
+      .toEqual({ says: 'not_today', why: 'late_out', sure: 0.86, parcels_about: 'hundreds', out_since: '2026-11-20T08:10:00+01:00', ends_at: '2026-11-21T00:00:00+01:00' });
+    expect(ai(out({ carrier: 'china-post', last_synced_at: '2026-11-20T20:00:00Z' }), '2026-11-20T20:30:00Z', hourly())).toBeNull();
+  });
+
+  it('is accepted only with every part read of it', () => {
+    expect(peekAiBlobFrom(hourly())).not.toBeNull();
+    const without = (part: keyof PeekAiHourly) => {
+      const parts: Record<string, unknown> = { ...hourly().hourly };
+      delete parts[part];
+      return { ...hourly(), hourly: parts };
+    };
+    for (const part of ['out', 'claims', 'dayAhead', 'likely', 'quiet'] as const) expect(peekAiBlobFrom(without(part))).toBeNull();
+    // No call for the parcels of no lane named, a call with no measure, a step with no rate, a quiet list of one kind.
+    expect(peekAiBlobFrom(hourly(undefined, { claims: { domestic: hourly().hourly!.claims.domestic! } }))).toBeNull();
+    expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, claims: { default: { soon: [0.85], day: [0.9, 0.86], week: [0.9, 0.87] } } } })).toBeNull();
+    expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, likely: [[0.3]] } })).toBeNull();
+    expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, quiet: { noDate: [] } } })).toBeNull();
+    // Its encodings, in place of the one a model of mornings and afternoons brings.
+    expect(peekAiBlobFrom({ ...hourly(), model: blob().model })).toBeNull();
   });
 });
 

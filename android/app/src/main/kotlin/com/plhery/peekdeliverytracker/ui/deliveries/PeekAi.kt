@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.PeekAiStrip
 import com.plhery.peekdeliverytracker.core.PipLabel
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -90,6 +91,7 @@ import com.plhery.peekdeliverytracker.core.peekAiCarrierWord
 import com.plhery.peekdeliverytracker.core.peekAiChanges
 import com.plhery.peekdeliverytracker.core.peekAiClaim
 import com.plhery.peekdeliverytracker.core.peekAiHeading
+import com.plhery.peekdeliverytracker.core.peekAiLikely
 import com.plhery.peekdeliverytracker.core.peekAiReason
 import com.plhery.peekdeliverytracker.core.peekAiStackedClock
 import com.plhery.peekdeliverytracker.core.peekAiRecord
@@ -333,8 +335,8 @@ private fun peekAiClock(watching: Boolean, next: (Instant) -> Instant?): Instant
 }
 
 /**
- * Peek AI on the parcel's page, under its pass while Peek AI is on and its call holds: "✦ Peek AI likely by Thu 26 Nov"
- * with the (i) at its end, and why under it, on the secondary grey at 8 % in 16-point corners, looked at again each
+ * Peek AI on the parcel's page, under its pass while Peek AI is on and its call holds: "✦ Peek AI likely by Thu 26 Nov",
+ * with its likeliest day after a claim that says by when ([peekAiLikely]), and the (i) at its end, and why under it, on the secondary grey at 8 % in 16-point corners, looked at again each
  * minute ([peekAiMinute]). The (i) opens its sheet ([PeekAiSheet]), counted (`peek-ai-open`), which stays while it is
  * open: switching Peek AI off there does not pull it away. It goes with the estimate, once its hour or day has passed.
  */
@@ -384,6 +386,11 @@ internal fun PeekAiPageCard(
         }
     }
     val carrier = identities.displayName(parcel.displayedCarrier, language)
+    // Counted as its claim names the likeliest day: once a day for each parcel ([PeekAiLikelyShown]), as the web counts it.
+    val likely = ai != null && localizer.peekAiLikely(ai, now) != null
+    LaunchedEffect(parcel.id, likely) {
+        if (likely && PeekAiLikelyShown.take(parcel.id, now)) action(PeekAiLikelyShown.action)
+    }
     if (ai != null) {
         val colors = PeekTheme.colors
         val type = PeekTheme.type
@@ -527,7 +534,7 @@ internal fun PeekAiSheet(
             localizer.peekAiStrip(ai, now)?.let { PeekAiStripBox(it, carrier) }
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 PeekAiFact(BULB, localizer.text("peekAi.sheet.why"), localizer.peekAiReason(ai, carrier, now))
-                PeekAiFact(CHART, localizer.text("peekAi.sheet.sure"), localizer.peekAiRecord(ai))
+                PeekAiFact(CHART, localizer.text("peekAi.sheet.sure"), localizer.peekAiRecord(ai, now))
                 if (offered) {
                     SwitchRow(
                         PEEK_AI_SHOW, null, localizer.text("peekAi.sheet.show"), localizer.text("peekAi.sheet.showHint"), on = shown, enabled = true,

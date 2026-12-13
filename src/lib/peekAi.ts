@@ -90,11 +90,42 @@ const clock = (value: string, { languageTag, use24HourTime }: PeekAiWording) =>
 const calendar = (day: string, { languageTag, now }: PeekAiWording) => localizedCalendarDate(dateOf(day), languageTag, now);
 
 /**
+ * The day Peek AI finds likeliest, in the words that follow a claim: "most likely tomorrow", "most likely Thu 17 Dec",
+ * or "most likely that day" when it is the very day the claim names. None for an hour or "not today", and none once
+ * the day has passed on this device's calendar.
+ */
+export function peekAiLikely(ai: PeekAi, wording: PeekAiWording): string | null {
+  const { t, now = Date.now() } = wording;
+  if (!ai.likely_day || ai.says === 'not_today' || ai.says === 'by_time') return null;
+  const today = isoDay(new Date(now));
+  if (ai.likely_day < today) return null;
+  if (ai.says === 'by_day' && ai.likely_day === ai.day) return t('peekAi.likely.thatDay');
+  if (ai.likely_day === today) return t('peekAi.likely.today');
+  if (ai.likely_day === addDays(today, 1)) return t('peekAi.likely.tomorrow');
+  return t('peekAi.likely.day', { date: calendar(ai.likely_day, wording) });
+}
+
+/** The claims that name no day of their own: a card has the room to add the likeliest one to them. */
+const WIDE: ReadonlySet<PeekAi['says']> = new Set(['this_week', 'by_end_of_next_week', 'sooner']);
+
+/** The likeliest day as a card adds it: after a week or "maybe sooner", never after a day or an hour. */
+export function peekAiCardLikely(ai: PeekAi, wording: PeekAiWording): string | null {
+  return WIDE.has(ai.says) ? peekAiLikely(ai, wording) : null;
+}
+
+/**
  * The few words after the name on a card: "unlikely" beside the carrier's date when it says today (`estimate`, the
  * carrier's estimate the card shows), "not today" where Peek AI stands alone, else what it expects ("by 16:00", "by Thu
- * 26 Nov").
+ * 26 Nov"), with the likeliest day after a week ("by end of next week, most likely Thu 3 Dec").
  */
 export function peekAiCardWords(ai: PeekAi, estimate: string | null, wording: PeekAiWording): string {
+  const { t } = wording;
+  const words = cardWords(ai, estimate, wording);
+  const likely = peekAiCardLikely(ai, wording);
+  return likely ? t('peekAi.likely.with', { words, likely }) : words;
+}
+
+function cardWords(ai: PeekAi, estimate: string | null, wording: PeekAiWording): string {
   const { t, now = Date.now() } = wording;
   switch (ai.says) {
     case 'not_today': {
@@ -110,8 +141,19 @@ export function peekAiCardWords(ai: PeekAi, estimate: string | null, wording: Pe
   }
 }
 
-/** What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow". */
+/**
+ * What Peek AI says on the parcel's page, after its name: "today is unlikely", "maybe sooner, from tomorrow", and
+ * with its likeliest day, "likely by the end of next week, most likely Thu 3 Dec". Sooner names the likeliest day in
+ * place of the first one.
+ */
 export function peekAiClaim(ai: PeekAi, wording: PeekAiWording): string {
+  const { t } = wording;
+  const likely = peekAiLikely(ai, wording);
+  if (!likely) return claimWords(ai, wording);
+  return t('peekAi.likely.with', { words: ai.says === 'sooner' ? t('peekAi.claim.sooner') : claimWords(ai, wording), likely });
+}
+
+function claimWords(ai: PeekAi, wording: PeekAiWording): string {
   const { t, now = Date.now() } = wording;
   switch (ai.says) {
     case 'not_today': return t('peekAi.claim.notToday');
@@ -219,11 +261,19 @@ export function peekAiReason(ai: PeekAi, carrier: string, wording: PeekAiWording
   }
 }
 
-/** How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour." */
-export function peekAiRecord(ai: PeekAi, { t }: PeekAiWording): string {
-  // Rounded down, so it never says more than it was.
-  const n = Math.min(9, Math.max(1, Math.floor(ai.sure * 10 + 1e-9)));
-  return t(ai.says === 'not_today' ? 'peekAi.sure.hour' : 'peekAi.sure.parcels', { n });
+/** A share as times in 10, rounded down so it never says more than it was. */
+const timesInTen = (share: number) => Math.min(9, Math.max(1, Math.floor(share * 10 + 1e-9)));
+
+/**
+ * How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often
+ * its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10."
+ */
+export function peekAiRecord(ai: PeekAi, wording: PeekAiWording): string {
+  const { t, languageTag } = wording;
+  const record = t(ai.says === 'not_today' ? 'peekAi.sure.hour' : 'peekAi.sure.parcels', { n: timesInTen(ai.sure) });
+  if (ai.likely_sure === undefined || !peekAiLikely(ai, wording)) return record;
+  const likely = t('peekAi.sure.likely', { n: timesInTen(ai.likely_sure) });
+  return new Intl.Locale(languageTag).language === 'zh' ? `${record}${likely}` : `${record} ${likely}`;
 }
 
 /** One cell of the sheet's strip: a day or two hours, how likely, and whether it is the carrier's date or has passed. */

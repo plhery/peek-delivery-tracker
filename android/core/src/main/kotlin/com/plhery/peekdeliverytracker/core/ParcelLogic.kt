@@ -619,6 +619,13 @@ object RoundOverShown : ShownOnceADay("parcel-round-over-shown")
  */
 object WrittenAheadShown : ShownOnceADay("parcel-written-ahead-shown")
 
+/**
+ * Counts `peek-ai-likely-shown` as a card or a parcel's page adds Peek AI's likeliest day to its words ("by end of next
+ * week, most likely Thu 3 Dec", [peekAiLikely]): at most once a day for each parcel while the app runs, as the web counts
+ * it on a page load (`usePeekAiLikelyShown`).
+ */
+object PeekAiLikelyShown : ShownOnceADay("peek-ai-likely-shown")
+
 /** A line counted as shown (`action`) at most once a day for each parcel while the app runs. */
 open class ShownOnceADay(val action: String) {
     private val counted = mutableSetOf<String>()

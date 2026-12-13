@@ -11,8 +11,8 @@ import { checkedAt } from './checkedAt';
 import { scanDay } from './eventIdentity';
 import { captureOperationalError, logOperationalEvent } from './observability';
 import {
-  ARRIVAL_STAGES, codePoints, orderedScans, PHYSICAL_STAGES, predictArrival, scanMilestones, snapshotFeatures,
-  statusKey, withTargetEncoding, type AiFeatures, type AiParcel, type AiScan, type ModelContext, type PeekAiModelDoc,
+  ARRIVAL_STAGES, codePoints, encodingKeys, orderedScans, PHYSICAL_STAGES, predictArrival, scanMilestones, snapshotFeatures,
+  statusKey, withCarrierDay, withEncodings, withTargetEncoding, type AiFeatures, type AiParcel, type AiScan, type ModelContext, type PeekAiModelDoc,
 } from './peekAiModel';
 import { isRecord, type JsonObject } from './types';
 
@@ -27,7 +27,15 @@ import { isRecord, type JsonObject } from './types';
  * - the carrier's day passed yesterday and a scan came since: today or tomorrow, once the server has seen it right on
  *   its own cases (`PROVEN`);
  * - a carrier's day two days ahead or more that parcels like it usually beat: maybe sooner;
- * - no carrier date: a day, today or tomorrow, this week or the end of next week, where the model is sure enough.
+ * - no carrier date: a day, today or tomorrow, this week or the end of next week, where the model is sure enough, with
+ *   the day the model finds likeliest when one stands out (`likely_day`).
+ *
+ * How sure is sure enough is measured on parcels the model had not learned from, apart for parcels that stay in one
+ * country, cross a border or show no origin, and a carrier whose parcels the calls did not hold for gets none.
+ *
+ * A model trained on any hour of the day (`PeekAiBlob.hourly`) is read at the current hour, with the scans stored by
+ * now, and its out-for-delivery tables say what held for parcels still out at this hour. One trained on mornings and
+ * afternoons alone is read at the latest 08:00 or 14:00.
  *
  * The model and its tables are trained in private on production data and stored in the database (`peek_ai_models`);
  * the server loads the newest at start and every hour (`keepPeekAiModel`). With none loaded, Peek AI says nothing.
@@ -46,6 +54,32 @@ interface HourSure { from: number | null; sure?: Record<string, number>; parcels
 /** By `by`, for rounds that left before `startBefore`: later rounds end later. */
 interface ByTime { by: string; startBefore?: string; sure: number; days: number; parcels?: number; shares: number[] }
 interface LateOut { from: number; sure: number; parcels?: number }
+/** Out for delivery and no arrival known at an hour: it comes by `by`, or not that day (`notToday`). */
+interface OutHour { by?: string; notToday?: boolean; sure: number; parcels?: number }
+/** A carrier's out-for-delivery hours, and its deliveries by each hour from 08:00 for the sheet's strip. */
+interface OutTable { hours: Record<string, OutHour>; shares?: number[] }
+
+/** A call by when: made from this chance of arriving by its day, and how often it was right then. */
+type Claim = [from: number, sure: number];
+/** The calls with no carrier date, for parcels of one lane: today or tomorrow, by a day, by the end of next week. */
+interface LaneClaims { soon: Claim; day: Claim; week: Claim }
+
+/**
+ * What a model trained on any hour of the day carries besides: read at the current hour, with the scans Peek had
+ * stored by then and the carrier's date, as it was trained.
+ */
+export interface PeekAiHourly {
+  /** Out for delivery, by carrier and hour of the parcel's clock; `default` says only "not today". */
+  out: Record<string, OutTable>;
+  /** With no carrier date, by the parcel's lane (`domestic`, `cross`, `unknown`), `default` for any other. */
+  claims: Record<string, LaneClaims>;
+  /** A day up to this many days ahead is named; a later one within next week is "by the end of next week". */
+  dayAhead: number;
+  /** The likeliest day is named from its chance on: [chance from, how often it was the day], ascending. */
+  likely: Array<[number, number]>;
+  /** Carriers the calls did not hold for: with no carrier date (`noDate`), and sooner than their date (`sooner`). */
+  quiet: { noDate: string[]; sooner: string[] };
+}
 
 /** The document the database stores (`peek_ai_models.model`), written by the private training. */
 export interface PeekAiBlob extends ModelContext {
@@ -61,6 +95,7 @@ export interface PeekAiBlob extends ModelContext {
   ofdUnreliable: string[];
   claims: { tau: number; byDayWidth: number; weekTau: number; soonerLead: number; soonerTau: number; recentCheckHours: number };
   sure: Record<string, number>;
+  hourly?: PeekAiHourly;
   model: PeekAiModelDoc;
 }
 
@@ -303,6 +338,7 @@ export function shownEstimate(row: JsonObject, made: PeekAiCall, now = new Date(
     ...ai.start_before ? { start_before: ai.start_before } : {},
     ...ai.last ? { last: ai.last as unknown as JsonObject } : {},
     ...ai.days ? { days: ai.days as unknown as JsonObject[] } : {},
+    ...ai.likely_day ? { likely_day: ai.likely_day, likely_sure: ai.likely_sure ?? null } : {},
     ...ai.hours ? { hours: ai.hours as unknown as JsonObject[] } : {},
     ...features ? { features: features as JsonObject } : {},
   };
@@ -325,14 +361,33 @@ export function peekAiBlobFrom(value: unknown): PeekAiBlob | null {
   const model = value.model;
   const encoding = isRecord(model.targetEncoding) ? model.targetEncoding : null;
   const claims = isRecord(value.claims) ? value.claims : null;
+  const hourly = value.hourly === undefined ? null : hourlyFrom(value.hourly);
+  // A model read on the hour brings its encodings; one read mornings and afternoons, its one target encoding.
+  const encoded = value.hourly === undefined
+    ? encoding !== null && Array.isArray(encoding.prior) && isRecord(encoding.keys) && typeof encoding.k === 'number'
+    : hourly !== null && isRecord(model.encodings) && Object.values(model.encodings).every((item) => isRecord(item)
+      && Array.isArray(item.horizons) && Array.isArray(item.prior) && isRecord(item.keys));
   const ok = typeof model.horizon === 'number' && Array.isArray(model.features) && Array.isArray(model.trees)
-    && isRecord(model.categories) && encoding !== null && Array.isArray(encoding.prior) && isRecord(encoding.keys)
-    && typeof encoding.k === 'number' && isRecord(value.deliveryDays) && isRecord(value.homeCountries)
+    && isRecord(model.categories) && encoded && isRecord(value.deliveryDays) && isRecord(value.homeCountries)
     && numbers(value.offsets) && typeof value.defaultOffset === 'number' && isRecord(value.notToday)
     && isRecord(value.notToday.default) && isRecord(value.byTime) && isRecord(value.lateOut) && isRecord(value.lateOut.default)
     && has(value.lateOut.default, ['from', 'sure']) && Array.isArray(value.ofdUnreliable) && claims !== null && numbers(claims)
     && has(claims, CLAIMS) && numbers(value.sure) && has(value.sure as Record<string, unknown>, SURE);
   return ok ? value as unknown as PeekAiBlob : null;
+}
+
+/** The hourly part of a stored document, or null when it lacks what Peek AI reads of it. */
+function hourlyFrom(value: unknown): PeekAiHourly | null {
+  if (!isRecord(value) || !isRecord(value.out) || !isRecord(value.claims) || typeof value.dayAhead !== 'number'
+    || !Array.isArray(value.likely) || !isRecord(value.quiet)) return null;
+  const pair = (item: unknown) => Array.isArray(item) && item.length === 2 && item.every((part) => typeof part === 'number');
+  const tables = Object.values(value.out).every((table) => isRecord(table) && isRecord(table.hours)
+    && Object.values(table.hours).every((hour) => isRecord(hour) && typeof hour.sure === 'number'));
+  const claims = isRecord(value.claims.default)
+    && Object.values(value.claims).every((lane) => isRecord(lane) && pair(lane.soon) && pair(lane.day) && pair(lane.week));
+  const strings = (list: unknown) => Array.isArray(list) && list.every((item) => typeof item === 'string');
+  return tables && claims && value.likely.every(pair) && strings(value.quiet.noDate) && strings(value.quiet.sooner)
+    ? value as unknown as PeekAiHourly : null;
 }
 
 const mod = (a: number, b: number) => ((a % b) + b) % b;
@@ -661,21 +716,30 @@ function snapshot(local: DateTime): DateTime {
   return hour !== undefined ? at(local, hour) : at(local.minus({ days: 1 }), 14);
 }
 
-function arrivalChances(row: JsonObject, placed: Placed, snap: DateTime, blob: PeekAiBlob, c: string): { F: number[] | null; features: AiFeatures | null } {
+/**
+ * The model's chances of arriving within each number of delivery days of `snap`, with the features it read. A model
+ * read on the hour (`blob.hourly`) also reads the country a lookup was made for, the carrier's open days (`delivers`),
+ * the carrier's own date (`carrierDay`) and how soon parcels came after this status, the one before it and this place.
+ */
+function arrivalChances(row: JsonObject, placed: Placed, snap: DateTime, blob: PeekAiBlob, c: string, delivers: Delivers,
+  carrierDay: number | null): { F: number[] | null; features: AiFeatures | null } {
   const t = snap.toSeconds();
   const data = isRecord(row.carrier_data) ? row.carrier_data : {};
   const parcel: AiParcel = {
     c, destinationCountry: text(data.destination_country), serviceName: text(data.service_name),
     // A link's row says whether it is a lookup (`lookup`) without naming the account: parcel_link_view.
     weightKg: data.weight_kg ?? null, lookup: typeof row.lookup === 'boolean' ? row.lookup : 'user_id' in row ? row.user_id === null : false,
-    offset: snap.offset * 60,
+    offset: snap.offset * 60, ...blob.hourly ? { countryHint: text(data.lookup_country_hint) } : {},
   };
   // The scans are placed once; what the carrier adds of the parcel itself, with no new scan, is read again.
-  const key = JSON.stringify([blob.version, t, parcel.serviceName, parcel.weightKg, parcel.lookup]);
+  const key = JSON.stringify([blob.version, t, parcel.serviceName, parcel.weightKg, parcel.lookup, parcel.countryHint ?? null, carrierDay]);
   if (placed.F.has(key)) return placed.F.get(key)!;
-  const features = snapshotFeatures(parcel, placed.scans, t, ordinal(snap), snap.hour, blob);
+  let features = snapshotFeatures(parcel, placed.scans, t, ordinal(snap), snap.hour, blob, blob.hourly ? delivers : undefined);
   let F: number[] | null = null;
-  if (features) {
+  if (features && blob.hourly) {
+    features = withCarrierDay(withEncodings(features, encodingKeys(placed.scans, t), blob.model), carrierDay, ordinal(snap), delivers);
+    F = predictArrival(blob.model, features);
+  } else if (features) {
     const newest = placed.scans.filter((scan) => scan.ts <= t).at(-1)!;
     F = predictArrival(blob.model, withTargetEncoding(features, statusKey(newest.providerCode, newest.description), blob.model));
   }
@@ -715,6 +779,21 @@ function lastStep(scans: readonly PlacedScan[], dest: string | null, zone: Zone)
     if (reached) return { kind: 'country', at: at(reached), country: dest };
   }
   return { kind: 'scan', at: at(scans.at(-1)!) };
+}
+
+/**
+ * The delivery days to the likeliest day, when its chance reaches a step of the model's table, with how often the
+ * likeliest day at that step was the day.
+ */
+function likelyDay(F: readonly number[], steps: PeekAiHourly['likely']): { days: number; sure: number } | null {
+  let days = 0;
+  let top = -Infinity;
+  F.forEach((chance, h) => {
+    const mass = chance - (h > 0 ? F[h - 1]! : 0);
+    if (mass > top) [top, days] = [mass, h];
+  });
+  const step = [...steps].reverse().find(([from]) => top >= from);
+  return step ? { days, sure: round2(step[1]) } : null;
 }
 
 /** Whether the carrier's estimate names an hour or a slot, not only a day. */
@@ -802,8 +881,25 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
 
   // Out for delivery today: by the carrier's usual hour, or not today once it is late.
   const out = [...past].reverse().find((scan) => scan.stage === 'out_for_delivery');
+  const hourly = blob.hourly;
   if (out && ordinal(DateTime.fromSeconds(out.ts, { zone })) === today) {
     if (blob.ofdUnreliable.includes(c) || slotOpen) return null;
+    if (hourly) {
+      // What held at this hour for parcels a check had just read as still out: sent out on a day with no hour, or
+      // checked a while ago, it may have come since.
+      if (out.dayAlone || checkedHours > blob.claims.recentCheckHours) return null;
+      const own = hourly.out[c];
+      const rule = own?.hours[String(local.hour)] ?? hourly.out.default?.hours[String(local.hour)];
+      if (!rule) return null;
+      if (rule.notToday) {
+        return newest.stage === 'out_for_delivery' || newest.stage === 'exception'
+          ? { says: 'not_today', why: 'late_out', sure: capped(rule.sure), out_since: localIso(out), ...counted(rule.parcels) } : null;
+      }
+      const bound = wallHours(rule.by);
+      if (bound === null || !own?.shares || newest.stage !== 'out_for_delivery' || namesHour(row.expected_delivery) || hourNow >= bound) return null;
+      return { says: 'by_time', why: 'out_for_delivery', time: rule.by, sure: capped(rule.sure), out_since: localIso(out),
+        ...counted(rule.parcels), hours: hourStrip(own.shares) };
+    }
     const late = blob.lateOut[c] ?? blob.lateOut.default!;
     if (hourNow >= late.from && (newest.stage === 'out_for_delivery' || newest.stage === 'exception')) {
       return { says: 'not_today', why: 'late_out', sure: capped(late.sure), out_since: localIso(out), ...counted(late.parcels) };
@@ -846,31 +942,54 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   }
   if (carrierDay !== null && carrierDay < today) return null;
 
-  // The model, at the latest morning or afternoon it was trained at, before the parcel is out for delivery.
-  const snap = snapshot(local);
-  const { F, features } = arrivalChances(row, placed, snap, blob, c);
+  // The model, before the parcel is out for delivery: at this hour with the scans stored by now, or at the latest
+  // morning or afternoon it was trained at.
+  const snap = hourly ? DateTime.fromSeconds(Math.max(local.startOf('hour').toSeconds(), newest.ts), { zone }) : snapshot(local);
+  const { F, features } = arrivalChances(row, placed, snap, blob, c, delivers, carrierDay);
   read.features = features;
   if (!F || placed.scans.filter((scan) => scan.ts <= snap.toSeconds()).at(-1)?.stage === 'out_for_delivery') return null;
   const snapDay = ordinal(snap);
   const H = F.length - 1;
-  const { tau, byDayWidth, weekTau, soonerLead, soonerTau } = blob.claims;
+  const { byDayWidth, weekTau, soonerLead, soonerTau } = blob.claims;
+  const { tau } = blob.claims;
   const strip = dayStrip(F, delivers, snapDay, today);
   const range = shortestRange(F, tau);
+  const likely = hourly ? likelyDay(F, hourly.likely) : null;
 
   if (carrierDay !== null) {
     // Sooner than a window of days the carrier gives would only repeat its first day.
     const from = /^\d{4}-\d{2}-\d{2}/.exec(text(isRecord(row.carrier_data) ? row.carrier_data.expected_delivery_from : null) ?? '')?.[0];
-    if (from && dayOf(from) < carrierDay) return null;
+    if ((from && dayOf(from) < carrierDay) || hourly?.quiet.sooner.includes(c)) return null;
     const before = daysBetween(delivers, snapDay, carrierDay);
     if (carrierDay - snapDay < soonerLead || before < 1 || F[Math.min(before - 1, H)]! < soonerTau) return null;
     const first = range && range.a >= 1 ? endDay(delivers, snapDay, range.a) : null;
+    const most = likely ? endDay(delivers, snapDay, likely.days) : null;
     return { says: 'sooner', why: 'ahead', carrier_day: isoDay(carrierDay), sure: capped(blob.sure.sooner!), ...counted(blob.parcels), days: strip,
-      ...first !== null && first > today && first < carrierDay ? { day: isoDay(first) } : {} };
+      ...first !== null && first > today && first < carrierDay ? { day: isoDay(first) } : {},
+      ...likely && most !== null && most < carrierDay ? { likely_day: isoDay(most), likely_sure: likely.sure } : {} };
   }
 
   const dest = text(isRecord(row.carrier_data) ? row.carrier_data.destination_country : null);
-  const said = (says: ApiPeekAiSays, day: number) => ({ says, why: 'no_date' as const, day: isoDay(day), sure: capped(blob.sure[says]!),
-    ...counted(blob.parcels), last: lastStep(past, dest, zone), days: strip });
+  const said = (says: ApiPeekAiSays, day: number, sure = blob.sure[says]!) => ({ says, why: 'no_date' as const, day: isoDay(day),
+    sure: capped(sure), ...counted(blob.parcels), last: lastStep(past, dest, zone), days: strip });
+  if (hourly) {
+    if (hourly.quiet.noDate.includes(c)) return null;
+    const rules = hourly.claims[String(features?.lane)] ?? hourly.claims.default!;
+    // The first day the parcel has come by often enough for each call: tomorrow, a day this week, or within next week.
+    const by = ([from]: Claim) => {
+      const within = F.findIndex((chance) => chance >= from);
+      return within < 0 ? Infinity : endDay(delivers, snapDay, within);
+    };
+    const [soon, day, week] = [by(rules.soon), by(rules.day), by(rules.week)];
+    const nextSunday = today + 13 - mod(today + 3, 7);
+    // "Today or tomorrow" only when the carrier delivers tomorrow.
+    const made = soon <= today + 1 ? said(delivers(today + 1) ? 'today_or_tomorrow' : 'by_day', soon, rules.soon[1])
+      : day <= today + hourly.dayAhead ? said('by_day', day, rules.day[1])
+      : week <= nextSunday ? said('by_end_of_next_week', nextSunday, rules.week[1]) : null;
+    // Its likeliest day, when one stands out: the day itself where that is the day already named.
+    const most = likely ? endDay(delivers, snapDay, likely.days) : null;
+    return made && likely && most !== null && isoDay(most) <= made.day ? { ...made, likely_day: isoDay(most), likely_sure: likely.sure } : made;
+  }
   if (range && range.b - range.a <= byDayWidth) {
     const by = endDay(delivers, snapDay, range.b);
     if (by < today) return null;

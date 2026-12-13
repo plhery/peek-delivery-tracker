@@ -408,7 +408,11 @@ Each Peek AI estimate served is kept once a day for each parcel and call (`peek_
 with what it stood on, how sure it was, the carrier's date then and, later, the parcel's
 arrival. `metrics.peek_ai_estimate_weeks` counts each week and kind those shown, known and
 right, as [the migration that adds it](../supabase/migrations/20261206000000_peek_ai_estimates.sql)
-defines them; the carrier dashboard draws the share right. On the web, a reader may answer
+defines them; the carrier dashboard draws the share right. `metrics.peek_ai_likely_weeks` counts
+the same for the day an estimate found likeliest (`basis.likely_day`): right when the parcel arrived
+on that day, near when a day off at most, as
+[its migration](../supabase/migrations/20261213190000_peek_ai_likely_day.sql) defines them, drawn
+beside it; the usage dashboard counts how often that day is shown and Peek AI's sheet opened after it. On the web, a reader may answer
 that the estimate was wrong (`estimate`): the answer keeps Peek AI's call in `shown.peek_ai`.
 
 ## DPD app sessions
@@ -1529,7 +1533,7 @@ connects as `metrics_reader`, and the guests' lookups by proof, kept lookups, ne
 assistants' tool calls, orders kept without a number and numbers given to them later by where each came from, and emails received at forwarding addresses from Prometheus, and the web's failed browser checks, by the message shown and whether a lookup
 followed, and the pages of orders and shop waits, opened and used on each platform, the links to what a carrier's
 statuses mean, to its claim page and to its support after a reader's answer, and to Peek's listing in ChatGPT's plugin directory, shown and followed on each platform, the landing's parts, by how
-many sessions each was shown to and how many followed its link, notifications opened, by kind, the pages that reloaded for code a deploy replaced, the share of Android users by store, Google Play's build or F-Droid's, and the computer app: its offer shown, its install prompt and Microsoft Store link used, by place, the app icon menu's tasks, the installed web app's readers from the Microsoft Store beside the others, the Windows widget placed, shown and used, and Import from shops' Settings row, page, Connect, the sign-ins opened, the checks they met, the sites connected, the pick lists shown and Add pressed, and the shops wished for, then the shop's own screen, its Read now, its sites to add, Sign in again, the sites disconnected and the orders a read numbered, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
+many sessions each was shown to and how many followed its link, notifications opened, by kind, the pages that reloaded for code a deploy replaced, the share of Android users by store, Google Play's build or F-Droid's, and the computer app: its offer shown, its install prompt and Microsoft Store link used, by place, the app icon menu's tasks, the installed web app's readers from the Microsoft Store beside the others, the Windows widget placed, shown and used, the day Peek AI finds likeliest, shown and its sheet opened, and Import from shops' Settings row, page, Connect, the sign-ins opened, the checks they met, the sites connected, the pick lists shown and Add pressed, and the shops wished for, then the shop's own screen, its Read now, its sites to add, Sign in again, the sites disconnected and the orders a read numbered, from Umami's events ([ANALYTICS.md](ANALYTICS.md))
 (choose the three data sources at the top). That role can read nothing else, and the schema holds counts
 only: no account, parcel or number. To set it up, give the role `LOGIN` and a password,
 add the data source and import the dashboard. In production, the Grafana container joins

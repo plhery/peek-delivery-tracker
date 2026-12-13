@@ -2754,7 +2754,7 @@ class ParcelStore(
                     later = later, section = section, nextUp = nextUp, carrierId = parcel.displayedCarrier.rawValue,
                     steps = if (index < DeliveryWidgetSelection.limit) widgetSteps(parcel, localizer).ifEmpty { null } else null,
                     newUpdate = true.takeIf { parcel.marksNewUpdate(markNewUpdates) },
-                    peekAi = peekAi, peekAiUntil = peekAi?.let { parcelPeekAi(parcel, now)?.let(::peekAiUntil) },
+                    peekAi = peekAi, peekAiUntil = peekAi?.let { parcelPeekAi(parcel, now)?.let { localizer.peekAiWordsUntil(it, now) } },
                 )
             }
         }

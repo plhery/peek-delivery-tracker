@@ -24,7 +24,8 @@ import { NameWithMark } from './note/NoteMark';
 import { hasNote } from '../lib/parcelNote';
 import { searchRanges } from '../lib/searchMatch';
 import { NoteMatch, SearchMarked, useListSearch, useNoteMatch } from './SearchMark';
-import { peekAiCardWords } from '../lib/peekAi';
+import { peekAiCardLikely, peekAiCardWords } from '../lib/peekAi';
+import { usePeekAiLikelyShown } from '../lib/peekAiLikelyShown';
 import { PeekAiPhrase, useParcelPeekAi } from './PeekAi';
 
 export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regular', arrived = false, footer }: {
@@ -70,6 +71,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   // Peek AI's own estimate, named as Peek's: under the carrier's date, or in its place; beside the status on Next up.
   const peekAi = useParcelPeekAi(parcel);
   const peekAiWords = peekAi && !completionDate ? peekAiCardWords(peekAi, expectedDelivery ? estimate : null, { t, languageTag, use24HourTime }) : null;
+  usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
   // A parcel waiting for collection says where.
   const pickupPlace = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : undefined;
   const parcelName = parcel.label || t('common.parcel');

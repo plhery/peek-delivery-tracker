@@ -277,6 +277,67 @@ final class PeekAiTests: XCTestCase {
         XCTAssertEqual(english.peekAiRecord(with(noDate) { $0.sure = 0.95 }), "Right 9 times in 10 on parcels like this one.")
     }
 
+    func testItAddsItsLikeliestDayToAClaimThatSaysByWhenAndToACardOnlyAfterAWeekOrSooner() {
+        let week = PeekAi(says: .byEndOfNextWeek, why: .noDate, sure: 0.86, day: "2026-12-06", likelyDay: "2026-12-03", likelySure: 0.52)
+        XCTAssertEqual(english.peekAiLikely(week, now: now), "most likely Thu 3 Dec")
+        XCTAssertEqual(english.peekAiCardWords(week, estimate: nil, now: now), "by end of next week, most likely Thu 3 Dec")
+        XCTAssertEqual(english.peekAiClaim(week, now: now), "likely by the end of next week, most likely Thu 3 Dec")
+        XCTAssertEqual(english.peekAiHeading(week, now: now), "Likely by the end of next week, most likely Thu 3 Dec")
+        XCTAssertEqual(english.peekAiRecord(week, now: now), "Right 8 times in 10 on parcels like this one. Its most likely day is right 5 times in 10.")
+        // Today and tomorrow in words.
+        XCTAssertEqual(english.peekAiClaim(with(week) { $0.says = .todayOrTomorrow; $0.day = "2026-11-25"; $0.likelyDay = "2026-11-24" }, now: now),
+                       "likely today or tomorrow, most likely today")
+        XCTAssertEqual(english.peekAiClaim(with(week) { $0.likelyDay = "2026-11-25" }, now: now), "likely by the end of next week, most likely tomorrow")
+        // A day names its own as "that day", and a card with a day or two of its own adds none.
+        let day = with(noDate) { $0.likelyDay = "2026-11-26"; $0.likelySure = 0.61 }
+        XCTAssertEqual(english.peekAiClaim(day, now: now), "likely by Thu 26 Nov, most likely that day")
+        XCTAssertEqual(english.peekAiClaim(with(day) { $0.likelyDay = "2026-11-25" }, now: now), "likely by Thu 26 Nov, most likely tomorrow")
+        XCTAssertEqual(english.peekAiCardWords(day, estimate: nil, now: now), "by Thu 26 Nov")
+        XCTAssertNil(english.peekAiCardLikely(day, now: now))
+        XCTAssertEqual(english.peekAiCardWords(with(week) { $0.says = .todayOrTomorrow; $0.likelyDay = "2026-11-24" }, estimate: nil, now: now),
+                       "today or tomorrow")
+        // Sooner names the likeliest day in place of the first one.
+        let soonerLikely = with(sooner) { $0.likelyDay = "2026-11-26"; $0.likelySure = 0.5 }
+        XCTAssertEqual(english.peekAiClaim(soonerLikely, now: now), "maybe sooner, most likely Thu 26 Nov")
+        XCTAssertEqual(english.peekAiCardWords(soonerLikely, estimate: "2026-11-27", now: now), "maybe sooner, most likely Thu 26 Nov")
+        // Once the day has passed on this device, the words are as without it; an hour and "not today" never add one.
+        let later = at(2026, 12, 4, 9)
+        XCTAssertNil(english.peekAiLikely(week, now: later))
+        XCTAssertEqual(english.peekAiCardWords(week, estimate: nil, now: later), "by end of next week")
+        XCTAssertEqual(english.peekAiRecord(week, now: later), "Right 8 times in 10 on parcels like this one.")
+        XCTAssertNil(english.peekAiLikely(with(byTime) { $0.likelyDay = "2026-11-24" }, now: now))
+        XCTAssertNil(english.peekAiLikely(with(notToday) { $0.likelyDay = "2026-11-25" }, now: now))
+        // Chinese joins the two with its own comma, and its sentences without a space.
+        english.language = .zh
+        XCTAssertEqual(english.peekAiCardWords(week, estimate: nil, now: now),
+                       english.text("peekAi.card.byEndOfNextWeek") + "，" + (english.peekAiLikely(week, now: now) ?? ""))
+        XCTAssertFalse(english.peekAiRecord(week, now: now).contains("。 "))
+        english.language = .fr
+        XCTAssertEqual(english.peekAiClaim(week, now: now),
+                       english.text("peekAi.claim.byEndOfNextWeek") + ", " + (english.peekAiLikely(week, now: now) ?? ""))
+    }
+
+    /// The likeliest day is counted as shown once a day for each parcel, where a card adds it.
+    func testTheLikeliestDayCountsAsShownOnceADayWhereACardAddsIt() throws {
+        PeekAiLikelyShown.reset()
+        defer { PeekAiLikelyShown.reset() }
+        let parcelID = UUID()
+        XCTAssertTrue(PeekAiLikelyShown.take(parcelID, now: now))
+        XCTAssertFalse(PeekAiLikelyShown.take(parcelID, now: now.addingTimeInterval(600)))
+        XCTAssertTrue(PeekAiLikelyShown.take(parcelID, now: now.addingTimeInterval(86_400)))
+        XCTAssertEqual(PeekAiLikelyShown.action, "peek-ai-likely-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(PeekAiLikelyShown.action))
+
+        var parcel = Parcel(id: UUID(), trackingNumber: "TEST0000000011", label: "Test parcel", carrier: .unknown,
+                            createdAt: "2026-11-20T08:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.trackingEvents = [event(parcel, .inTransit)]
+        parcel.peekAi = PeekAi(says: .thisWeek, why: .noDate, sure: 0.84, day: "2026-11-29", likelyDay: "2026-11-26", likelySure: 0.5)
+        XCTAssertTrue(english.parcelPeekAiLikelyShown(parcel, shown: true, now: now))
+        XCTAssertFalse(english.parcelPeekAiLikelyShown(parcel, shown: false, now: now))
+        parcel.peekAi = with(noDate) { $0.likelyDay = "2026-11-25" }
+        XCTAssertFalse(english.parcelPeekAiLikelyShown(parcel, shown: true, now: now), "A day of its own adds none on a card")
+    }
+
     func testItWritesTheReadersLanguageWithChineseSentencesJoinedWithoutASpace() {
         english.language = .fr
         let claim = english.peekAiClaim(notToday, now: now)
@@ -426,6 +487,20 @@ final class PeekAiTests: XCTestCase {
         XCTAssertNil(shown.worded(at: at(2026, 11, 27)).peekAi)
     }
 
+    /// The widget's words with the likeliest day hold until the midnight they change at: a date becomes "tomorrow".
+    func testTheWidgetWordsTheLikeliestDayAgainAtTheMidnightItChanges() throws {
+        var parcel = Parcel(id: UUID(), trackingNumber: "TEST0000000012", label: "Test parcel", carrier: .unknown,
+                            createdAt: "2026-11-20T08:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.peekAi = PeekAi(says: .byEndOfNextWeek, why: .noDate, sure: 0.86, day: "2026-12-06", likelyDay: "2026-12-03", likelySure: 0.52)
+        parcel.trackingEvents = [event(parcel, .inTransit)]
+        let item = try XCTUnwrap(ParcelStore.widgetDeliveries(of: [parcel], localizer: english, peekAi: true, now: now).first)
+        XCTAssertEqual(item.peekAi, "by end of next week, most likely Thu 3 Dec")
+        XCTAssertEqual(item.peekAiUntil, at(2026, 12, 2))
+        let tomorrow = try XCTUnwrap(ParcelStore.widgetDeliveries(of: [parcel], localizer: english, peekAi: true, now: at(2026, 12, 2, 9)).first)
+        XCTAssertEqual(tomorrow.peekAi, "by end of next week, most likely tomorrow")
+        XCTAssertEqual(tomorrow.peekAiUntil, at(2026, 12, 3))
+    }
+
     /// The wide widget card gives no estimate of the carrier's at its top, so Peek AI says "not today" there, not
     /// "unlikely".
     func testTheWideWidgetCardHasTheWordsThatStandAlone() throws {
@@ -478,7 +553,7 @@ final class PeekAiTests: XCTestCase {
             "tracking_events":[],"peek_ai":\(peekAi)}
             """
         }
-        let read = #"{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26","ends_at":"2026-11-27T00:00:00+01:00"}"#
+        let read = #"{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26","ends_at":"2026-11-27T00:00:00+01:00","likely_day":"2026-11-25","likely_sure":0.55}"#
         let unread = [
             #"{"says":"next_month","why":"no_date","sure":0.9}"#,
             #"{"says":"by_day","why":"a_hunch","sure":0.9,"day":"2026-11-26"}"#,
@@ -488,6 +563,14 @@ final class PeekAiTests: XCTestCase {
         let kept = try decoder.decode(Parcel.self, from: Data(package(read).utf8))
         XCTAssertEqual(kept.peekAi?.says, .byDay)
         XCTAssertEqual(kept.peekAi?.endsAt, "2026-11-27T00:00:00+01:00")
+        XCTAssertEqual(kept.peekAi?.likelyDay, "2026-11-25")
+        XCTAssertEqual(kept.peekAi?.likelySure, 0.55)
+        // Kept on the device and read back, it keeps its likeliest day; a copy kept without one still reads.
+        let cached = try decoder.decode(Parcel.self, from: JSONEncoder.deliveryTracker.encode(kept))
+        XCTAssertEqual(cached.peekAi, kept.peekAi)
+        let older = try decoder.decode(Parcel.self, from: Data(package(#"{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26"}"#).utf8))
+        XCTAssertNil(older.peekAi?.likelyDay)
+        XCTAssertEqual(older.peekAi?.says, .byDay)
         for peekAi in unread {
             let parcel = try decoder.decode(Parcel.self, from: Data(package(peekAi).utf8))
             XCTAssertEqual(parcel.trackingNumber, "TEST0000000009")

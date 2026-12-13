@@ -159,6 +159,7 @@ function tokenPeekAi(ai: ApiPeekAi): ApiTokenPeekAi {
   return {
     says: ai.says, why: ai.why, sure: ai.sure, ...ai.day ? { day: ai.day } : {}, ...ai.time ? { time: ai.time } : {},
     ...ai.carrier_day ? { carrierDay: ai.carrier_day } : {}, ...ai.out_since ? { outSince: ai.out_since } : {},
+    ...ai.likely_day ? { likelyDay: ai.likely_day, ...ai.likely_sure !== undefined ? { likelySure: ai.likely_sure } : {} } : {},
   };
 }
 

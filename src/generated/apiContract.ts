@@ -160224,6 +160224,8 @@ export interface ApiPeekAi {
   "carrier_day"?: string;
   "out_since"?: string;
   "ends_at"?: string;
+  "likely_day"?: string;
+  "likely_sure"?: number;
   "last"?: ApiPeekAiStep;
   "days"?: Array<ApiPeekAiDay>;
   "hours"?: Array<ApiPeekAiHour>;
@@ -160253,6 +160255,8 @@ export interface ApiTokenPeekAi {
   "time"?: string;
   "carrierDay"?: string;
   "outSince"?: string;
+  "likelyDay"?: string;
+  "likelySure"?: number;
 }
 
 export interface ApiPackageRow {

@@ -81,6 +81,10 @@ are virtual names, never real URLs.
   `parcel-checking-no-answer` when the carrier didn't answer in time; a link's page counts the same events for the
   check its opening queued. The "Checking with the carrier on opening" table counts them per platform, page (a
   link's or the account's) and week.
+  A card or a parcel's page that adds the day Peek AI finds likeliest to its estimate ("By the end of next week,
+  most likely Thursday") counts `peek-ai-likely-shown` once per parcel and day, on the web and in both apps. The
+  "Peek AI's likeliest day" table counts, per platform, the sessions that went on to open what Peek AI expects
+  (`peek-ai-open`).
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
   (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device. An
   order a guest's device brings into the account on signing in is no new `order-add`.

@@ -7,8 +7,8 @@ import type { Locale } from './locale';
 import type { Messages, Translate } from './messages';
 import type { PeekAi } from '../types';
 import {
-  currentPeekAi, peekAiCardWords, peekAiCarrierWord, peekAiClaim, peekAiHeading, peekAiReason, peekAiRecord, peekAiShades, peekAiStrip, peekAiStripSpoken,
-  peekAiWhy,
+  currentPeekAi, peekAiCardLikely, peekAiCardWords, peekAiCarrierWord, peekAiClaim, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiShades, peekAiStrip,
+  peekAiStripSpoken, peekAiWhy,
   type PeekAiWording,
 } from './peekAi';
 
@@ -144,6 +144,41 @@ describe('Peek AI’s words', () => {
     expect(peekAiRecord(NOT_TODAY, words())).toBe('Right 8 times in 10 at this hour.');
     expect(peekAiRecord(NO_DATE, words())).toBe('Right 8 times in 10 on parcels like this one.');
     expect(peekAiRecord({ ...NO_DATE, sure: 0.95 }, words())).toBe('Right 9 times in 10 on parcels like this one.');
+  });
+
+  it('adds its likeliest day to a claim that says by when, and to a card only after a week or sooner', () => {
+    const week: PeekAi = { says: 'by_end_of_next_week', why: 'no_date', day: '2026-12-06', sure: 0.86, likely_day: '2026-12-03', likely_sure: 0.52 };
+    expect(peekAiLikely(week, words())).toBe('most likely Thu 3 Dec');
+    expect(peekAiCardWords(week, null, words())).toBe('by end of next week, most likely Thu 3 Dec');
+    expect(peekAiClaim(week, words())).toBe('likely by the end of next week, most likely Thu 3 Dec');
+    expect(peekAiHeading(week, words())).toBe('Likely by the end of next week, most likely Thu 3 Dec');
+    expect(peekAiRecord(week, words())).toBe('Right 8 times in 10 on parcels like this one. Its most likely day is right 5 times in 10.');
+    // Today and tomorrow in words.
+    expect(peekAiClaim({ ...week, says: 'today_or_tomorrow', day: '2026-11-25', likely_day: '2026-11-24' }, words())).toBe('likely today or tomorrow, most likely today');
+    expect(peekAiClaim({ ...week, likely_day: '2026-11-25' }, words())).toBe('likely by the end of next week, most likely tomorrow');
+    // A day names its own as "that day", and a card with a day or two of its own adds none.
+    const day: PeekAi = { ...NO_DATE, likely_day: '2026-11-26', likely_sure: 0.61 };
+    expect(peekAiClaim(day, words())).toBe('likely by Thu 26 Nov, most likely that day');
+    expect(peekAiClaim({ ...day, likely_day: '2026-11-25' }, words())).toBe('likely by Thu 26 Nov, most likely tomorrow');
+    expect(peekAiCardWords(day, null, words())).toBe('by Thu 26 Nov');
+    expect(peekAiCardLikely(day, words())).toBeNull();
+    expect(peekAiCardWords({ ...week, says: 'today_or_tomorrow', likely_day: '2026-11-24' }, null, words())).toBe('today or tomorrow');
+    // Sooner names the likeliest day in place of the first one.
+    const sooner: PeekAi = { ...SOONER, likely_day: '2026-11-26', likely_sure: 0.5 };
+    expect(peekAiClaim(sooner, words())).toBe('maybe sooner, most likely Thu 26 Nov');
+    expect(peekAiCardWords(sooner, '2026-11-27', words())).toBe('maybe sooner, most likely Thu 26 Nov');
+    // Once the day has passed on this device, the words are as without it; an hour and "not today" never add one.
+    const later = words({ now: new Date(2026, 11, 4, 9).getTime() });
+    expect(peekAiLikely(week, later)).toBeNull();
+    expect(peekAiCardWords(week, null, later)).toBe('by end of next week');
+    expect(peekAiRecord(week, later)).toBe('Right 8 times in 10 on parcels like this one.');
+    expect(peekAiLikely({ ...BY_TIME, likely_day: '2026-11-24' }, words())).toBeNull();
+    expect(peekAiLikely({ ...NOT_TODAY, likely_day: '2026-11-25' }, words())).toBeNull();
+    // Chinese joins the two with its own comma, and its sentences without a space.
+    const chinese = inLanguage('zh', zh, 'zh-CN');
+    expect(peekAiCardWords(week, null, chinese)).toBe(`${zh['peekAi.card.byEndOfNextWeek']}，${peekAiLikely(week, chinese)}`);
+    expect(peekAiRecord(week, chinese)).not.toMatch(/。 /);
+    expect(peekAiClaim(week, inLanguage('fr', fr, 'fr-CH'))).toBe(`${fr['peekAi.claim.byEndOfNextWeek']}, ${peekAiLikely(week, inLanguage('fr', fr, 'fr-CH'))}`);
   });
 
   it('writes the reader’s language, with Chinese sentences joined without a space', () => {

@@ -27,7 +27,8 @@ import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { noteSearchText } from '../../lib/parcelNote';
 import { parcelMatchesSearch } from '../../lib/parcelView';
-import { peekAiCardWords } from '../../lib/peekAi';
+import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
+import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import type { Translate } from '../../lib/messages';
 import { pickupPoint } from '../../lib/pickupPoint';
 import { isFinal } from '../../lib/stages';
@@ -120,6 +121,7 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
   // Peek AI's own estimate, as on the account's cards: under the carrier's date, or in its place.
   const peekAi = useParcelPeekAi(parcel);
   const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
+  usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
   return <a className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id)}>
     {placed && <CardRoute route={route} />}
     <span className="door-parcel__top">{news.said}<CarrierMark carrier={carrier} />{peekAiWords
@@ -167,6 +169,7 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
   const peekAi = useParcelPeekAi(parcel);
   const estimate = parcelDeliveryEstimate(parcel, now);
   const peekAiWords = peekAi && !frozenOnTheWay(recent) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime, now }) : null;
+  usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime, now }) !== null);
   return <a className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id)}>
     <span className="door-nextup__map" aria-hidden="true">
       {route && <WorldMap route={route} mode={defaultMode(route, stage ?? undefined)} time={time} look="tint" labels="ends" context={false}

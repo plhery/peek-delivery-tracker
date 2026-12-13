@@ -2386,6 +2386,12 @@ final class ParcelStore: ObservableObject {
             item.peekAi = localizer.parcelPeekAiWords(parcel, shown: peekAi, now: now)
             if item.peekAi != nil, let ai = parcel.shownPeekAi(at: now) {
                 item.peekAiUntil = ai.end(after: now)
+                // The likeliest day's words hold until the midnight they change at: "Thu 3 Dec" becomes "tomorrow", then
+                // "today", then goes.
+                if localizer.peekAiCardLikely(ai, now: now) != nil, let likely = ai.likelyDay.flatMap(PeekAi.date(of:)),
+                   let change = (-1...1).compactMap({ PeekAi.calendar.date(byAdding: .day, value: $0, to: likely) }).first(where: { $0 > now }) {
+                    item.peekAiUntil = min(item.peekAiUntil ?? change, change)
+                }
                 // Apart from the carrier's date, as at the top of a whole medium widget, "unlikely" says "not today".
                 let alone = localizer.peekAiCardWords(ai, estimate: nil, now: now)
                 item.peekAiAlone = alone == item.peekAi ? nil : alone

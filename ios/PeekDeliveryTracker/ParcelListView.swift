@@ -2033,6 +2033,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityHint(localizer.text("detail.label"))
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .countsRoundOver(parcel)
+                .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
         }
     }
 
@@ -2259,6 +2260,7 @@ private struct ExperimentalParcelPassCard: View {
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
+                .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
                 // Its flag says the carrier posts a pre-written timeline (not while the outage chip takes its place).
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice && parcel.writtenAheadOnly
                     && parcel.writtenAheadBy.map(localizer.writtenAheadLine) == notice)
@@ -3545,5 +3547,12 @@ extension View {
     func countsWrittenAhead(_ parcel: Parcel, shown: Bool) -> some View {
         onAppear { WrittenAheadShown.count(parcel.id, shown) }
             .onChange(of: shown) { _, now in WrittenAheadShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card or a parcel's page adding Peek AI's likeliest day to its words, while `shown`: once a day for each
+    /// parcel (`PeekAiLikelyShown`), as the web counts its cards and pages.
+    func countsPeekAiLikely(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { PeekAiLikelyShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in PeekAiLikelyShown.count(parcel.id, now) }
     }
 }

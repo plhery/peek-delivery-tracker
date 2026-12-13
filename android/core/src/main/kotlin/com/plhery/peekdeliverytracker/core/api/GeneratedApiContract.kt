@@ -11361,6 +11361,8 @@ data class PeekAi(
     @SerialName("carrier_day") val carrierDay: String? = null,
     @SerialName("out_since") val outSince: String? = null,
     @SerialName("ends_at") val endsAt: String? = null,
+    @SerialName("likely_day") val likelyDay: String? = null,
+    @SerialName("likely_sure") val likelySure: Double? = null,
     val last: PeekAiStep? = null,
     val days: List<PeekAiDay>? = null,
     val hours: List<PeekAiHour>? = null,
@@ -11394,6 +11396,8 @@ data class TokenPeekAi(
     val time: String? = null,
     val carrierDay: String? = null,
     val outSince: String? = null,
+    val likelyDay: String? = null,
+    val likelySure: Double? = null,
 )
 
 @Serializable

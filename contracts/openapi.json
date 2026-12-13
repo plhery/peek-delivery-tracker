@@ -165494,6 +165494,17 @@
             "format": "date-time",
             "description": "When the estimate stops holding, as a moment with the parcel's offset: the hour by_time names, the end of the day not_today speaks of, the start of the carrier's day for sooner, the end of `day` for the others. The apps drop the estimate then, whatever the device's clock."
           },
+          "likely_day": {
+            "type": "string",
+            "format": "date",
+            "description": "The day Peek AI finds likeliest (YYYY-MM-DD), when one stands out: the apps add it to a day or a week that says by when (\"most likely Thu 17 Dec\"), and to sooner when it is before the carrier's day. It may be `day` itself, and is never after it. The apps leave it out once it has passed."
+          },
+          "likely_sure": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "How often the likeliest day was the day the parcel came when it stood out this much, measured on parcels Peek AI had not learned from. Set with `likely_day`; lower than `sure`, which is for the words."
+          },
           "last": {
             "$ref": "#/components/schemas/PeekAiStep"
           },
@@ -165622,6 +165633,17 @@
           "outSince": {
             "type": "string",
             "format": "date-time"
+          },
+          "likelyDay": {
+            "type": "string",
+            "format": "date",
+            "description": "The day it finds likeliest, when one stands out."
+          },
+          "likelySure": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "How often that likeliest day was the day."
           }
         }
       },

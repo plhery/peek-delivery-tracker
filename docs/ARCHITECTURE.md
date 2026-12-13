@@ -1212,27 +1212,35 @@ number, which no carrier tracks.
 - **Peek AI**: when Peek has a strong hint of when a parcel will come, its row is served with
   `peek_ai` (`src/server/peekAi.ts`), Peek's own estimate beside the carrier's: not today, by
   a time, by a day, today or tomorrow, this week, by the end of next week or maybe sooner,
-  with why and how often such a call came true. The days it counts are those the carrier
+  with why and how often such a call came true. A call by a day, by the end of a week or sooner
+  also names the day Peek finds likeliest when one stands out (`likely_day`, and how often such a
+  day was the day, `likely_sure`): "By the end of next week, most likely Thursday". The days it counts are those the carrier
   delivers on, without the holidays of the country the parcel goes to as the carrier keeps
   them (`closedDays`). Each kind of call was right at least 8 times
-  in 10 on the parcels Peek has followed; below that, once the carrier has planned the
+  in 10 on the parcels Peek has followed, measured apart, with no carrier date, for parcels that
+  stay in one country, cross a border or show no origin; below that, for a carrier whose parcels
+  its calls did not hold for, once the carrier has planned the
   delivery among its steps, when it writes the timeline ahead or the newest moves look
   generated, while an hour or slot it names for today is still to come, or
-  against a window of days it gives, it says nothing. "By a time" is said only of a round that
-  left before the carrier's usual start (`start_before`): later rounds end later. "Today or
+  against a window of days it gives, it says nothing. For a parcel out for delivery, "by a time"
+  and "not today" say what held, at this hour on the parcel's clock, for the carrier's parcels a
+  check had just read as still out. "Today or
   tomorrow" after a carrier's day that has passed waits for the server's own parcels, as the
   training measured it on a wider set: the server notes each parcel it would say it of
   (`peek_ai_call_cases`, with the end of the day it names), and says it once it was right on
   at least 8 in 10 of the latest 30 it can score, of the last year (`peek_ai_call_record`,
   read hourly); a parcel counts once it arrived or was checked after that day, and an arrival
-  counts as right unless a scan of the parcel on its way followed it before the parcel was noted. The model and its tables are trained in
+  counts as right unless a scan of the parcel on its way followed it before the parcel was noted. The model reads, at the
+  current hour, the scans stored by now and where they place the parcel, the carrier's own date,
+  the days the carrier delivers on next and how parcels fared after the same status and place. It and its tables are trained in
   private on production data and kept in `peek_ai_models`, which only the service role reads;
   the server loads the newest at start and every hour, and with none loaded says nothing. A
   wrapped gift's link shows none, nor do emails, friends' passports or a link's preview, which
   leave it out (`withEventPlaces(row, { peekAi: false })`), and an assistant's `list_parcels` and `get_parcel` give it
   as `peekAi` unless the account switched it off. Cards show one line under the carrier's
-  date or in its place (beside the status on Next up), guests' lists too, and the parcel's
-  page and a link's a short card that opens what Peek AI expects, the days or hours shaded by their
+  date or in its place (beside the status on Next up), guests' lists too, adding the likeliest day
+  to a call that runs over several days, and the parcel's
+  page and a link's a short card, with the likeliest day after any call by a day, that opens what Peek AI expects, the days or hours shaded by their
   chance, those gone by faded (hours on the parcel's clock), why (what parcels like it did,
   and about how many in words, never the number: `parcels_about`, "thousands of parcels") and how sure. Each estimate ends at
   `ends_at`, a moment on the parcel's clock, and the apps drop it then, even on a screen left

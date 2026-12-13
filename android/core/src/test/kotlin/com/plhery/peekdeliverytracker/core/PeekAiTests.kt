@@ -271,6 +271,68 @@ class PeekAiTests {
     }
 
     @Test
+    fun addsItsLikeliestDayToAClaimThatSaysByWhenAndToACardOnlyAfterAWeekOrSooner() {
+        val week = PeekAi(
+            says = PeekAiSays.ByEndOfNextWeek, why = PeekAiWhy.NoDate, day = "2026-12-06", sure = 0.86, likelyDay = "2026-12-03", likelySure = 0.52,
+        )
+        assertEquals("most likely Thu 3 Dec", english.peekAiLikely(week, now))
+        assertEquals("by end of next week, most likely Thu 3 Dec", english.peekAiCardWords(week, null, now))
+        assertEquals("likely by the end of next week, most likely Thu 3 Dec", english.peekAiClaim(week, now))
+        assertEquals("Likely by the end of next week, most likely Thu 3 Dec", english.peekAiHeading(week, now))
+        assertEquals("Right 8 times in 10 on parcels like this one. Its most likely day is right 5 times in 10.", english.peekAiRecord(week, now))
+        // Today and tomorrow in words.
+        assertEquals(
+            "likely today or tomorrow, most likely today",
+            english.peekAiClaim(week.copy(says = PeekAiSays.TodayOrTomorrow, day = "2026-11-25", likelyDay = "2026-11-24"), now),
+        )
+        assertEquals("likely by the end of next week, most likely tomorrow", english.peekAiClaim(week.copy(likelyDay = "2026-11-25"), now))
+        // A day names its own as "that day", and a card with a day or two of its own adds none.
+        val day = noDate.copy(likelyDay = "2026-11-26", likelySure = 0.61)
+        assertEquals("likely by Thu 26 Nov, most likely that day", english.peekAiClaim(day, now))
+        assertEquals("likely by Thu 26 Nov, most likely tomorrow", english.peekAiClaim(day.copy(likelyDay = "2026-11-25"), now))
+        assertEquals("by Thu 26 Nov", english.peekAiCardWords(day, null, now))
+        assertNull(english.peekAiCardLikely(day, now))
+        assertEquals("today or tomorrow", english.peekAiCardWords(week.copy(says = PeekAiSays.TodayOrTomorrow, likelyDay = "2026-11-24"), null, now))
+        // Sooner names the likeliest day in place of the first one.
+        val sooner = sooner.copy(likelyDay = "2026-11-26", likelySure = 0.5)
+        assertEquals("maybe sooner, most likely Thu 26 Nov", english.peekAiClaim(sooner, now))
+        assertEquals("maybe sooner, most likely Thu 26 Nov", english.peekAiCardWords(sooner, "2026-11-27", now))
+        // Once the day has passed on this phone, the words are as without it; an hour and "not today" never add one.
+        val later = LocalDateTime.of(2026, 12, 4, 9, 0).atZone(zone).toInstant()
+        assertNull(english.peekAiLikely(week, later))
+        assertEquals("by end of next week", english.peekAiCardWords(week, null, later))
+        assertEquals("Right 8 times in 10 on parcels like this one.", english.peekAiRecord(week, later))
+        assertNull(english.peekAiLikely(byTime.copy(likelyDay = "2026-11-24"), now))
+        assertNull(english.peekAiLikely(notToday.copy(likelyDay = "2026-11-25"), now))
+        // Chinese joins the two with its own comma, and its sentences without a space.
+        val chinese = Localizer(AppLanguage.Zh)
+        assertEquals("${chinese.text("peekAi.card.byEndOfNextWeek")}，${chinese.peekAiLikely(week, now)}", chinese.peekAiCardWords(week, null, now))
+        assertFalse(chinese.peekAiRecord(week, now).contains("。 "))
+        val french = Localizer(AppLanguage.Fr)
+        assertEquals("${french.text("peekAi.claim.byEndOfNextWeek")}, ${french.peekAiLikely(week, now)}", french.peekAiClaim(week, now))
+    }
+
+    /** A card naming the likeliest day is counted where it shows it, and a widget lets its words go at midnight. */
+    @Test
+    fun aCardCountsItsLikeliestDayAndAWidgetLetsItGoAtMidnight() {
+        val week = noDate.copy(says = PeekAiSays.ThisWeek, day = "2026-11-29", likelyDay = "2026-11-25", likelySure = 0.5)
+        val onItsWay = parcel(TrackingStage.InTransit, week)
+        assertEquals("this week, most likely tomorrow", english.parcelPeekAiWords(onItsWay, show = true, now))
+        assertTrue(english.parcelPeekAiLikelyShown(onItsWay, show = true, now))
+        assertFalse(english.parcelPeekAiLikelyShown(onItsWay, show = false, now))
+        assertFalse(english.parcelPeekAiLikelyShown(parcel(TrackingStage.InTransit, noDate.copy(likelyDay = "2026-11-25")), show = true, now))
+        val shown = ParcelStore.widgetOrder(listOf(onItsWay), english, now).single()
+        assertEquals("this week, most likely tomorrow", shown.peekAi)
+        assertEquals(at(25, 0), shown.peekAiUntil)
+        assertEquals(at(30, 0), english.peekAiWordsUntil(noDate.copy(says = PeekAiSays.ThisWeek, day = "2026-11-29"), now))
+        PeekAiLikelyShown.reset()
+        assertTrue(PeekAiLikelyShown.take(onItsWay.id, now, zone))
+        assertFalse(PeekAiLikelyShown.take(onItsWay.id, at(24, 22), zone))
+        assertEquals("peek-ai-likely-shown", PeekAiLikelyShown.action)
+        PeekAiLikelyShown.reset()
+    }
+
+    @Test
     fun writesTheReadersLanguageWithChineseSentencesJoinedWithoutASpace() {
         val french = Localizer(AppLanguage.Fr)
         assertEquals(french.text("peekAi.claim.notToday"), french.peekAiClaim(notToday, now))
@@ -396,7 +458,7 @@ class PeekAiTests {
      */
     @Test
     fun aCallTheAppCantReadDropsOnlyPeekAi() {
-        val known = """{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26","ends_at":"2026-11-27T00:00:00+01:00"}"""
+        val known = """{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26","ends_at":"2026-11-27T00:00:00+01:00","likely_day":"2026-11-25","likely_sure":0.55}"""
         val unread = listOf(
             """{"says":"by_moonrise","why":"no_date","sure":0.81}""",
             """{"says":"by_day","why":"tea_leaves","sure":0.81,"day":"2026-11-26"}""",
@@ -410,6 +472,7 @@ class PeekAiTests {
         val parcels = ApiJson.decodeFromJsonElement(ListSerializer(Parcel.serializer()), list)
         assertEquals(unread.size + 2, parcels.size)
         assertEquals("2026-11-27T00:00:00+01:00", parcels.first().peekAi?.endsAt)
+        assertEquals("2026-11-25" to 0.55, parcels.first().peekAi?.let { it.likelyDay to it.likelySure })
         assertTrue(parcels.drop(1).all { it.peekAi == null && it.label == "Synthetic parcel" })
 
         // The parcel a link shows reads the same way.

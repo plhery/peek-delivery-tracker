@@ -7,7 +7,8 @@ import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
 import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useRoundOverShown } from '../../lib/roundOverShown';
-import { peekAiCardWords } from '../../lib/peekAi';
+import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
+import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import { maskedNumber } from '../links';
 import { shortNumber } from '../lookup/DeviceParcels';
 import { watchDeviceParcels } from '../lookup/deviceList';
@@ -27,6 +28,7 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
   const peekAi = useParcelPeekAi(parcel);
   const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
+  usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
   const number = parcel.trackingNumber ? shortNumber(parcel.trackingNumber, parcel.carrier)
     : numberHint ? maskedNumber(numberHint) : t('common.parcel');
   function open(event: MouseEvent) {

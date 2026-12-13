@@ -1750,7 +1750,7 @@
       "title": "Peek AI estimates right, weekly",
       "description": "Each week from Monday, by the day an estimate was served on the parcel's clock: of Peek AI's estimates of each kind whose outcome is known, the share that was right. An estimate counts once for each parcel and day. It is known once the parcel arrived (its first delivered, pickup or attempt scan) or was checked an hour after the estimate's end with no arrival. \"Not today\" is right when the parcel had not arrived by the end of that day; every other call is right when it had arrived by its end (the hour, or the end of the day it names; \"maybe sooner\" before the carrier's day). A kind shows from 10 known estimates in a week; recent weeks fill in as parcels arrive. The definition is in supabase/migrations/20261206000000_peek_ai_estimates.sql.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
-      "gridPos": {"x": 0, "y": 105, "w": 24, "h": 8},
+      "gridPos": {"x": 0, "y": 105, "w": 12, "h": 8},
       "timeFrom": "90d",
       "targets": [
         {
@@ -1760,6 +1760,47 @@
           "rawQuery": true,
           "format": "time_series",
           "rawSql": "select (week::timestamp at time zone 'UTC') as time, kind as metric,\n  sum(\"right\")::float / sum(known) as value\nfrom metrics.peek_ai_estimate_weeks\nwhere week >= date_trunc('week', $__timeFrom()::timestamptz at time zone 'UTC')::date\n  and week <= $__timeTo()::date\ngroup by 1, 2\nhaving sum(known) >= 10\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 0,
+          "min": 0,
+          "max": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "spanNulls": false,
+            "axisSoftMin": 0
+          },
+          "color": {"mode": "palette-classic"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 109,
+      "title": "Peek AI's likeliest day right, weekly",
+      "description": "Each week from Monday, by the day an estimate was served on the parcel's clock: of the estimates that named the day Peek AI finds likeliest (\"By the end of next week, most likely Thursday\") and whose outcome is known, the share whose parcel arrived on that day, for each call it was added to, and for every call together the share that arrived on that day, the one before or the one after. An estimate counts once for each parcel and day. It is known once the parcel arrived (its first delivered, pickup or attempt scan) or was checked an hour after the likeliest day's end with no arrival. A line shows from 10 known estimates in a week; recent weeks fill in as parcels arrive. How often it is shown and its sheet opened is on the usage dashboard. The definition is in supabase/migrations/20261213190000_peek_ai_likely_day.sql.",
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
+      "gridPos": {"x": 12, "y": 105, "w": 12, "h": 8},
+      "timeFrom": "90d",
+      "targets": [
+        {
+          "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (week::timestamp at time zone 'UTC') as time, kind as metric,\n  sum(\"right\")::float / sum(known) as value\nfrom metrics.peek_ai_likely_weeks\nwhere week >= date_trunc('week', $__timeFrom()::timestamptz at time zone 'UTC')::date\n  and week <= $__timeTo()::date\ngroup by 1, 2\nhaving sum(known) >= 10\nunion all\nselect (week::timestamp at time zone 'UTC'), 'Within a day of it, every call',\n  sum(near)::float / sum(known)\nfrom metrics.peek_ai_likely_weeks\nwhere week >= date_trunc('week', $__timeFrom()::timestamptz at time zone 'UTC')::date\n  and week <= $__timeTo()::date\ngroup by 1\nhaving sum(known) >= 10\norder by 1, 2"
         }
       ],
       "fieldConfig": {

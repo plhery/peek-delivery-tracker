@@ -73,6 +73,7 @@ struct PeekAiCard: View {
         .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("parcel.peekAi")
+        .countsPeekAiLikely(parcel, shown: localizer.peekAiLikely(ai, now: now) != nil)
     }
 }
 
@@ -210,7 +211,7 @@ struct PeekAiSheet: View {
             }
             VStack(spacing: 7) {
                 fact(symbol: "lightbulb", title: localizer.text("peekAi.sheet.why"), text: localizer.peekAiReason(ai, carrier: carrier, now: now))
-                fact(symbol: "chart.bar", title: localizer.text("peekAi.sheet.sure"), text: localizer.peekAiRecord(ai))
+                fact(symbol: "chart.bar", title: localizer.text("peekAi.sheet.sure"), text: localizer.peekAiRecord(ai, now: now))
                 // Not on a server with no model, where it would switch nothing.
                 if store.configuration.offersPeekAi {
                     Toggle(isOn: Binding(get: { store.showPeekAi }, set: { shown in

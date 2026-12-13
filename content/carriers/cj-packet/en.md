@@ -3,7 +3,7 @@ title: CJ Packet tracking: CJP...YQ codes, handoffs & contacts
 description: Track a CJ Packet (CJ Dropshipping) parcel from China: CJP...YQ tracking numbers, summary & relayed local statuses, customs gaps and support email.
 slug: cj-packet-tracking
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
 CJ Packet (*CJPacket*) is the cross-border parcel shipping and tracking service linked to [CJ Dropshipping](https://cjdropshipping.com/), moving small e-commerce orders, low-cost bulk parcels and fast-express shipments from Chinese fulfilment warehouses to buyers worldwide via international air linehaul and local last-mile delivery partners. You can look up a shipment directly on [cjpacket.com](https://www.cjpacket.com/), or paste your tracking number into the box above.
@@ -53,9 +53,9 @@ Because your purchase contract is with the online store (not CJ Dropshipping or 
 
 ## CJ Packet customer service and contacts
 
-Official contact details published on [cjpacket.com](https://www.cjpacket.com/) and [cjdropshipping.com](https://cjdropshipping.com/):
+As read on 13 December 2026 on [cjpacket.com](https://www.cjpacket.com/) and [cjdropshipping.com](https://cjdropshipping.com/):
 
-- **Logistics support email:** `logistics@cjpacket.com` (24/7 customer support listed on [cjpacket.com](https://www.cjpacket.com/)).
+- **Logistics support email:** logistics@cjpacket.com (24/7 customer support listed on [cjpacket.com](https://www.cjpacket.com/)).
 - **Tracking portal:** [cjpacket.com](https://www.cjpacket.com/).
 - **Dropshipping platform:** [cjdropshipping.com](https://cjdropshipping.com/) (for merchant-side fulfilment support).
 
@@ -65,13 +65,13 @@ Official contact details published on [cjpacket.com](https://www.cjpacket.com/) 
 
 [Peek](/) automatically recognises `CJP` or `LWP` + 2 or 3 letters + 10 digits + `YQ` (`CJPOS4829173640YQ`, `CJPAEE4829173640YQ` and `LWPBJB4829173640YQ`, digits invented) as CJ Packet with high confidence, and also recognises pasted `cjpacket.com/?trackingNumber=` links. If you ever need to choose CJ Packet manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "CJPacket" or "CJ Dropshipping" finds it too).
 
-Peek reads CJ Packet's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Needs attention", "Delivered"), the warehouse, forwarder and local-courier scan wording without couriers' phone numbers, email addresses or support lines, the scan's place and the destination country. The service or line name stays out of every Peek app, and the name of whoever received the parcel is private. A scan with a time-zone offset keeps it, one without is dated on its place's time zone, and Peek shows them all on your device's clock, with the delivery time when the delivery scan has an offset. When CJ Packet gives the local carrier and its number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek leaves out the origin country, alias numbers, order and merchant references and contact details; CJ Packet's tracker gives no estimated delivery date, weight or proof-of-delivery photo.
+Peek reads CJ Packet's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Needs attention", "Delivered"), the warehouse, forwarder and local-courier scan wording without couriers' phone numbers, email addresses or support lines, the scan's place and the destination country. The service or line name stays out of every Peek app, and the name of whoever received the parcel is private. A scan with a time-zone offset keeps it, one without is dated on its place's time zone, and Peek shows them all on your device's clock, with the delivery time when the delivery scan has an offset. When CJ Packet gives the local carrier and its number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek leaves out the origin country, alias numbers, order and merchant references and contact details; CJ Packet's tracker gives no estimated delivery date, weight or proof-of-delivery photo. "Open the CJ Packet website" opens your parcel on cjpacket.com.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day CJ Packet shows `Out for Delivery` (`4`), every 2 minutes from 6 a.m. on the clock of the newest scan's place, while CJ Packet's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When CJ Packet's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. Once the parcel has moved to another carrier, that carrier's pace applies: with USPS, at most every 30 minutes, and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day CJ Packet shows `Out for Delivery` (`4`), every 2 minutes from 6 a.m. on the delivery scan's time-zone offset (or Beijing time when the scan gives no offset), while CJ Packet's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When CJ Packet's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. Once the parcel has moved to another carrier, that carrier's pace applies: with USPS, at most every 30 minutes, and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to CJ Packet yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags that scan's day (such as "No tracking update since Mon 12 Oct") and shows "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, contact CJ Packet or request a refund from your online store.
+You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, contact CJ Packet or request a refund from your online store.
 
 ## Questions about CJ Packet tracking
 
@@ -89,10 +89,10 @@ After flying from China and clearing destination customs, CJ Packet hands the pa
 
 ### How do I contact CJ Packet customer service?
 
-Contact the online retailer where you placed your order first for refunds or address issues. CJ Packet's published logistics email on [cjpacket.com](https://www.cjpacket.com/) is `logistics@cjpacket.com`.
+Contact the online retailer where you placed your order first for refunds or address issues. CJ Packet's published logistics email on [cjpacket.com](https://www.cjpacket.com/) is logistics@cjpacket.com.
 
 :::sources
-- [CJ Packet: Official Tracking Portal](https://www.cjpacket.com/) – Small-package Transportation, Low-cost Bulk Packages, Fast Express, 24/7 support and `logistics@cjpacket.com`
+- [CJ Packet: Official Tracking Portal](https://www.cjpacket.com/) – Small-package Transportation, Low-cost Bulk Packages, Fast Express, 24/7 support and logistics@cjpacket.com (read 13 December 2026)
 - [CJ Dropshipping](https://cjdropshipping.com/) – parent e-commerce fulfilment platform
 - [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP` and `LWP` (`…YQ`) detection, `cjpacket.com/?trackingNumber=` link rule, summary codes `0`–`7`, relayed local-partner handoff & signatory parsing, offset/local clocks and stripped fields
 :::

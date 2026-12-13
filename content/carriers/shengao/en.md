@@ -3,7 +3,7 @@ title: SHENGAO tracking: SA…GJ numbers, statuses & help
 description: Track a SHENGAO (Shenzhen Shengao International Logistics) SA…GJ parcel from China: 14-character format, scan meanings, customs and support guide.
 slug: shengao-tracking
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
 Track a **SHENGAO** (Shenzhen Shengao International Logistics Co., Ltd. / 深圳市盛傲国际物流有限公司) cross-border parcel by pasting its 14-character `SA…GJ` tracking number or a `shengaoguojiwuliu.com/trackIndex.htm` link in the box above. SHENGAO is a Shenzhen-based cross-border e-commerce logistics provider handling export air and ocean freight, port customs clearance, warehousing and dedicated international parcel lines (including US apparel and express lines and the international ETK service). Peek queries SHENGAO's tracking system directly (`http://www.shengaoguojiwuliu.com:8082/`), translates its Chinese scans into English and converts Beijing-clock timestamps into your local time zone.
@@ -41,7 +41,7 @@ SHENGAO's Hualei tracking feed mixes Chinese Shenzhen receiving scans with Engli
 | `Out for Delivery` | Out with the local delivery courier for final delivery. | "Out for delivery" |
 | `Delivered` | Delivered at the destination address. | "Delivered" |
 
-**Scan clocks.** SHENGAO's Hualei tenant records every scan — including relayed local-delivery rows — on its Beijing platform clock (`Asia/Shanghai`), which Peek reads and displays consistently in your timezone.
+**Scan clocks.** SHENGAO's Hualei tenant records every scan — including relayed local-delivery rows — on its Beijing platform clock, which Peek reads and displays consistently in your time zone.
 
 ## Services, local delivery and customs
 
@@ -59,13 +59,15 @@ According to SHENGAO's website (`shengaoguojiwuliu.com`) and company profile:
 
 ## Contacting SHENGAO
 
-SHENGAO's corporate site (`shengaoguojiwuliu.com`) serves commercial shippers and does not publish a corporate landline or recipient support email. For delivery enquiries, refunds, replacements or missing-parcel claims on an online order, contact the store or marketplace where you purchased the item.
+As read on 13 December 2026, SHENGAO's corporate site (shengaoguojiwuliu.com) serves commercial shippers and lists no corporate landline or recipient support email. For delivery enquiries, refunds, replacements or missing-parcel claims on an online order, contact the store or marketplace where you purchased the item.
 
 ## Tracking SHENGAO with Peek
 
-Peek queries SHENGAO's Hualei tracker directly (`shengaoguojiwuliu.com:8082`) and shows the current stage, scan history with locations, destination country and canonical tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date or separate partner tracking number because SHENGAO's feed provides none.
+Peek queries SHENGAO's Hualei tracker directly and shows the current stage, scan history with locations, destination country and canonical tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date or separate partner tracking number because SHENGAO's feed provides none. "Open the SHENGAO website" opens your parcel on SHENGAO's tracking page at shengaoguojiwuliu.com:8082/trackIndex.htm.
 
-While SHENGAO doesn't list scans for your number yet, Peek shows "Waiting for SHENGAO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while SHENGAO's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to SHENGAO yet."
+While SHENGAO doesn't list scans for your number yet, Peek shows "Waiting for SHENGAO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open, or on delivery day with notifications on, and every 2 minutes from 6 a.m. Beijing time on the day it goes out for delivery while SHENGAO's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to SHENGAO yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags the last scan's date (such as "No tracking update since Mon 12 Oct") and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact SHENGAO for you.
 
@@ -92,7 +94,7 @@ Long-haul air freight, transit-airport connections and import customs inspection
 SHENGAO's website is for commercial shippers and lists no verified recipient hotline or email. Contact the online seller or marketplace where you placed your order for delivery updates, replacements or refunds.
 
 :::sources
-- [SHENGAO (Shenzhen Shengao International Logistics): Home](http://www.shengaoguojiwuliu.com/) – legal name `深圳市盛傲国际物流有限公司` (`粤ICP备2025446679号-1`) and cross-border parcel lines (US apparel/express lines, E-Speed US small parcel, international ETK)
+- [SHENGAO (Shenzhen Shengao International Logistics): Home](http://www.shengaoguojiwuliu.com/) – legal name 深圳市盛傲国际物流有限公司 and cross-border parcel lines (US apparel/express lines, E-Speed US small parcel, international ETK) (read 13 December 2026)
 - [SHENGAO: Company Profile](http://www.shengaoguojiwuliu.com/about.html) – international export freight, air and ocean transport, customs brokerage, transit and warehousing
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^SA\d{10}GJ$` high-confidence detection rule, `shengaoguojiwuliu.com/trackIndex.htm?documentCode=` link rule, Hualei tracker (`shengaoguojiwuliu.com:8082`), Chinese-to-English scan map, Beijing platform clock and discarded fields
 :::

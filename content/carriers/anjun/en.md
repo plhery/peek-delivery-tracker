@@ -3,20 +3,21 @@ title: Anjun Logistics tracking: China-to-Brazil statuses and SAC
 description: Track an Anjun Logistics or Anjun Express parcel: AJ tracking numbers, China and Brazil status lines, Remessa Conforme customs clearance and SAC contacts.
 slug: anjun-logistics-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-13
 ---
 
 Anjun Logistics (operating in Brazil as Anjun Express) is a cross-border and domestic e-commerce carrier founded in 2011 in China that entered Brazil in 2019 and expanded to nationwide Brazilian delivery in 2025. It handles first-mile collection in China, air export, customs clearance in Brazil and last-mile delivery across the country — either through its own delivery network and collection points or by handing parcels over to [Correios](carrier:correios-br) after import clearance. You can check international shipments on [Anjun's global tracker](https://anjuntrack.com/trajectory), check Brazilian domestic shipments on [Anjun Express Brazil](https://anjunexpress.com/trackPackage), or paste the tracking number into the box above.
 
 ## Anjun tracking number: format and where to find it
 
-Your tracking number appears in the marketplace or online store's dispatch notification (including international orders from Chinese platforms shipping to Brazil). Anjun's own numbers have 17 characters: `AJ`, a 6-digit date (`YYMMDD`) and 9 digits.
+Your tracking number appears in the marketplace or online store's dispatch notification (including international orders from Chinese platforms shipping to Brazil). Anjun's own numbers have 17 characters: `AJ`, a valid 6-digit date (`YYMMDD`) and 9 digits. Peek also recognises 17-character `KW` + 13 digits + `BR` codes as a weak match for Anjun and checks them with Anjun automatically.
 
 | Format (invented) | What it is |
 | --- | --- |
-| `AJ261015482917364` | Anjun Logistics / Anjun Express code: `AJ` + 6-digit date + 9 digits. |
+| `AJ261015482917364` | Anjun Logistics / Anjun Express code: `AJ` + valid 6-digit date (`YYMMDD`) + 9 digits. Peek names Anjun straight away. |
+| `KW4829105736491BR` | `KW` + 13 digits + `BR` (17 characters): weak match for Anjun. Peek checks it with Anjun automatically. |
 
-Anjun runs two tracking portals: [anjuntrack.com](https://anjuntrack.com/trajectory) covers China-to-Brazil cross-border consignments, while [anjunexpress.com](https://anjunexpress.com/trackPackage) focuses on Brazilian last-mile and domestic parcels. If your order instead has a 15-character `BR` code, check [SPX Express Brazil](carrier:spx-br); a 15-digit `8880` code belongs to [J&T Express Brazil](carrier:j-and-t-br); and a 13-character postal code ending in `BR` belongs to [Correios](carrier:correios-br). See [tracking number formats](guide:tracking-number-formats) to identify other prefixes.
+Anjun runs two tracking portals: [anjuntrack.com](https://anjuntrack.com/trajectory) covers China-to-Brazil cross-border consignments, while [anjunexpress.com](https://anjunexpress.com/trackPackage) focuses on Brazilian last-mile and domestic parcels. If your order instead has a 15-character `BR` + 12 digits + digit/letter code (or `SPXLM` + 8 digits), check [SPX Express Brazil](carrier:spx-br); 15 digits starting with `8880`, `8881` or `99988` belong to [J&T Express Brazil](carrier:j-and-t-br); and two letters, nine digits (with a valid check digit) and `BR` belong to [Correios](carrier:correios-br). See [tracking number formats](guide:tracking-number-formats) to identify other prefixes.
 
 ## What Anjun Logistics tracking statuses mean
 
@@ -66,30 +67,29 @@ For purchases from online marketplaces, the platform or seller is responsible fo
 
 **Damaged, lost or returning.** Keep photos of damaged packaging and contact the seller promptly; see [damaged parcel](guide:damaged-parcel) and [lost parcel](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
-## Anjun Express customer service and new email address
+## Anjun Express customer service and support
 
-On [anjunexpress.com/home](https://anjunexpress.com/home), Anjun Express announces that its old email `sac@anjunexpress.com.br` was deactivated from 12 August 2026 and lists its active Brazilian support channels:
+As read on 13 December 2026 on [anjunexpress.com/home](https://anjunexpress.com/home), Anjun Express lists these Brazilian support channels:
 
-- **National customer service (SAC) phone:** `(11) 5026-7008`, Monday to Friday from 08:00 to 17:30 (excluding holidays).
-- **SAC email:** `sac@anjun.com.br`.
-- **Online chat:** available on [anjunexpress.com](https://anjunexpress.com/home).
-- **International express / customs enquiries:** `atendimento.aduaneiro@anjun.com.br`.
-- **International customs ombudsman (*Ouvidoria*):** `ouvidoria.aduaneira@anjun.com.br`.
+- **National customer service (SAC) phone:** (11) 5026-7008 (+55 11 5026-7008 from abroad), Monday to Friday from 08:00 to 17:30 (excluding holidays).
+- **SAC email:** sac@anjun.com.br.
+- **International express / customs enquiries:** atendimento.aduaneiro@anjun.com.br.
+- **International customs ombudsman (*Ouvidoria*):** ouvidoria.aduaneira@anjun.com.br.
 - **Consumer mediation:** if a dispute with a participating company stays unresolved, Brazilian consumers with a silver or gold gov.br account can use [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1), where participating companies commit to reply within 10 days.
 
-> Watch out for fake customs payment messages sent by SMS or WhatsApp claiming your Anjun parcel is blocked. Verify any customs notice inside the marketplace where you ordered or directly with `atendimento.aduaneiro@anjun.com.br` before paying. See [delivery scam texts](guide:delivery-scam-texts).
+> Watch out for fake customs payment messages sent by SMS or WhatsApp claiming your Anjun parcel is blocked. Verify any customs notice inside the marketplace where you ordered or directly with atendimento.aduaneiro@anjun.com.br before paying. See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track an Anjun Logistics parcel with Peek
 
-[Peek](/) identifies Anjun Logistics automatically from any 17-character `AJ` tracking number (with a valid `YYMMDD` date) and from pasted `anjuntrack.com` (`/trackQuery?t=` or `/trajectory?orderNum=`) or `anjunexpress.com/trackPackage?tracking=` links carrying an `AJ` code. If you ever need to switch carriers manually, tap "Change" while adding or "Change carrier" on the parcel view and select Anjun Logistics.
+[Peek](/) identifies Anjun Logistics automatically from any 17-character `AJ` tracking number (with a valid `YYMMDD` date), checks 17-character `KW` + 13 digits + `BR` codes with Anjun automatically, and recognises pasted `anjuntrack.com` (`/trackQuery?t=` or `/trajectory?orderNum=`) or `anjunexpress.com/trackPackage?tracking=` links carrying either code. If you ever need to switch carriers manually, tap "Change" while adding or "Change carrier" on the parcel view and select Anjun Logistics.
 
-Peek checks `anjuntrack.com` first for cross-border history and, if that portal has no scans yet, automatically checks `anjunexpress.com` as well so domestic Brazilian parcels appear without extra steps. Peek displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered"), English and Portuguese scan lines, any failed-delivery reason (such as `Cliente ausente`), the town and state in Brazil (street addresses are stripped), the destination country and local wall-clock times (China time in China, Brazil time in Brazil, shown in your device's time zone). Peek drops the site's progress bar, recipient street address, GPS coordinates, driver name, support phone/email text inside scan notes, signatures and photos; estimated delivery dates, parcel weights and any downstream local handoff number are not provided by Anjun's tracker.
+Peek checks anjuntrack.com first for cross-border history and, if that portal has no scans yet, automatically checks anjunexpress.com as well so domestic Brazilian parcels appear without extra steps. Peek displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered"), English and Portuguese scan lines, any failed-delivery reason (such as `Cliente ausente`), the town and state in Brazil (street addresses are stripped), the destination country and local wall-clock times (China time in China, Brazil time in Brazil, shown in your device's time zone). Peek drops the site's progress bar, recipient street address, GPS coordinates, driver name, support phone/email text inside scan notes, signatures and photos; estimated delivery dates, parcel weights and any downstream local handoff number are not provided by Anjun's tracker. "Open the Anjun Logistics website" opens your parcel on anjuntrack.com/trackQuery.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Anjun shows `Objeto saiu para entrega ao destinatário`, every 2 minutes from 6 a.m. local time, while Anjun's own tracking answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created", unless it's expected that day. When Anjun's tracking doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Anjun shows `Objeto saiu para entrega ao destinatário`, every 5 minutes (each Anjun lookup opens a browser) from 6 a.m. Beijing time while Anjun's own tracking answers; otherwise hourly. That 5-minute pace drops to the regular pace once the newest scan Peek has stored is 8 hours old. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When Anjun's tracking doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to Anjun Logistics yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes. On "Received by carrier" or "In transit" — never on "At customs" — four days without a scan flags that scan's day (such as "No tracking update since Mon 12 Oct") and shows "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-You can pick notification presets for "Every scan", "Important steps" or "Delivery only". Peek tracks updates only and cannot clear customs or contact Anjun Express for you.
+You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek tracks updates only and cannot clear customs or contact Anjun Express for you.
 
 ## Questions about Anjun Logistics tracking
 
@@ -101,16 +101,16 @@ Cross-border shipments start at Anjun's Chinese warehouses and Hong Kong export 
 
 It means the parcel arrived at the wrong local Anjun delivery base by mistake, not that a driver missed you at home. Anjun reroutes it to the right base, so Peek keeps it in "In transit".
 
-### Is `sac@anjunexpress.com.br` still active?
+### How do I contact Anjun Express customer service?
 
-No. Anjun Express deactivated `sac@anjunexpress.com.br` from 12 August 2026. Use `sac@anjun.com.br`, call `(11) 5026-7008` (Mon–Fri, 08:00–17:30) or email `atendimento.aduaneiro@anjun.com.br` for customs issues.
+Use sac@anjun.com.br, call (11) 5026-7008 (+55 11 5026-7008 from abroad, Mon–Fri 08:00–17:30 excluding holidays), or email atendimento.aduaneiro@anjun.com.br for customs issues (ouvidoria.aduaneira@anjun.com.br for the customs ombudsman).
 
 ### Can Anjun hand my parcel over to Correios?
 
 Yes. Some cross-border parcels clear customs and show `Objeto recebido pelos Correios do Brasil`, meaning Correios handles final domestic delivery while Anjun's tracker still reports the handoff.
 
 :::sources
-- [Anjun Express: Home](https://anjunexpress.com/home) – Brazilian services, network counts, active SAC phone/email, customs/ombudsman emails and `sac@anjunexpress.com.br` deactivation notice (12/08/2026)
+- [Anjun Express: Home](https://anjunexpress.com/home) – Brazilian services, network counts, active SAC phone/email, customs and ombudsman emails (read 13 December 2026)
 - [Anjun Express: About Us](https://anjunexpress.com/aboutUs) – founded 2011, entered Brazil 2019, national Brazil coverage 2025
 - [Anjun Express: Track Package](https://anjunexpress.com/trackPackage) – Brazilian tracking portal
 - [AnjunTrack: Trajectory](https://anjuntrack.com/trajectory) – China-to-Brazil cross-border tracking portal
@@ -118,5 +118,5 @@ Yes. Some cross-border parcels clear customs and show `Objeto recebido pelos Cor
 - [Anjun Express: Collection Points](https://anjunexpress.com/collectionPoint) – partner collection point network
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – Brazilian import duty and ICMS rules
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – public consumer mediation platform (10-day response, silver/gold gov.br account)
-- [Universal Parcel Scraper: anjun](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/anjun) – `AJ` format detection, dual-portal lookup, status mapping, stripped personal fields and refresh cadence
+- [Universal Parcel Scraper: anjun](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/anjun) – `AJ` and `KW…BR` format detection, dual-portal browser lookup, `anjuntrack.com/trackQuery` link, status mapping, stripped personal fields and refresh cadence
 :::

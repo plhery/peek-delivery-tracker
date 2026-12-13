@@ -3,10 +3,10 @@ title: DPD China tracking: 8415 numbers, statuses and contact
 description: Track a DPD China (Lenton Group) 14-digit parcel from China to Europe, South Africa, Australia or NZ: status meanings, Predict, customs and China contact info.
 slug: dpd-china-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
-Track a DPD China parcel (operated by Lenton Group as the DPD by Geopost representative in Chinese mainland, Hong Kong, Taiwan and Singapore) by pasting its 14-digit tracking number in the box above. DPD China handles cross-border exports from China to Europe (`ezEurope`), South Africa (`ezSouthAfrica`), Kazakhstan (`ezKAZ`), Australia, New Zealand and Canada, as well as overseas imports into China (`ezChina`). You can check a shipment on [tracking.dpd.cn](https://tracking.dpd.cn/en) or paste the number or link into Peek for automatic updates across both the Shenzhen origin leg and the European Geopost delivery scan.
+Track a DPD China parcel (operated by Lenton Group as the DPD by Geopost representative in Chinese mainland, Hong Kong, Taiwan and Singapore) by pasting its 14-digit tracking number in the box above. DPD China handles cross-border exports from China to Europe (`ezEurope`), South Africa (`ezSouthAfrica`), Kazakhstan (`ezKAZ`), Australia, New Zealand and Canada, as well as overseas imports into China (`ezChina`). You can check a shipment on [tracking.dpd.cn](https://tracking.dpd.cn/) or paste the number or link into Peek for automatic updates across both the Shenzhen origin leg and the European Geopost delivery scan.
 
 ## DPD China tracking number: what it looks like
 
@@ -66,12 +66,13 @@ According to DPD China's [about](https://www.dpd.com/cn/en/about-us/), [services
 
 ## DPD China contact number and customer service
 
-As read on 28 November 2026, DPD China's [English contact](https://www.dpd.com/cn/en/contact/), [Chinese contact](https://www.dpd.com/cn/zh/contact/) and [support](https://www.dpd.com/cn/en/support/) pages list:
+As read on 13 December 2026, DPD China's [English contact](https://www.dpd.com/cn/en/contact/), [Chinese contact](https://www.dpd.com/cn/zh/contact/) and [support](https://www.dpd.com/cn/en/support/) pages list:
 
-- **China contact number:** `0755-2550 7972` (`+86 755 2550 7972` from abroad), office hours Monday to Friday 09:00–18:00, China time.
-- **Customer service & complaints hotline (listed in English Support FAQ):** `021-34096560` (`+86 21 3409 6560` from abroad).
+- **China contact number:** 0755-2550 7972 (+86 755 2550 7972 from abroad), office hours Monday to Friday 09:00–18:00, China time (Chinese contact page).
+- **Customer service email:** szxcs@dpd.cn (Chinese contact page); ezChina@dpd.cn for ezChina imports (English Support FAQ).
+- **Complaints hotline (English Support FAQ):** 021-34096560 (+86 21 3409 6560 from abroad).
 - **Online enquiry forms:** [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/) (English) and [dpd.com/cn/zh/contact/](https://www.dpd.com/cn/zh/contact/) (Chinese), with a Parcel Tracking category and tracking-number field.
-- **Support FAQs & tracker:** [dpd.com/cn/en/support/](https://www.dpd.com/cn/en/support/) and [tracking.dpd.cn/en](https://tracking.dpd.cn/en) (also `tracking.hub-ez.com`).
+- **Support FAQs & tracker:** [dpd.com/cn/en/support/](https://www.dpd.com/cn/en/support/) and [tracking.dpd.cn](https://tracking.dpd.cn/) (also tracking.hub-ez.com).
 
 If your parcel has already reached Europe and you need to reschedule delivery or change drop-off details, use your local DPD Predict notification or contact the local DPD unit; for missing or damaged online orders, contact the seller first.
 
@@ -81,9 +82,11 @@ If your parcel has already reached Europe and you need to reschedule delivery or
 - **A DPD China tracking link:** Pasting a `tracking.dpd.cn/?trackNo=…` link selects DPD China straight away.
 - **Another 14-digit DPD number:** Paste it all the same — Peek follows more than 5,500 carriers and checks DPD networks automatically; to pick DPD China manually, tap "Change" (or "Change carrier") and search for `DPD China` or `DPD (CN)`.
 
-Peek queries DPD China's Hub-ez tracking endpoint directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered", "Needs attention", "Returned to sender"), every scan line DPD China lists, in English, normalised city/place names (for example converting `SHENZHEN` to `Shenzhen`), and the destination country. Peek strips out any email addresses or `+`-prefixed phone numbers embedded in carrier notices, and shows no expected delivery date because DPD China's tracker provides none. Tap "Open the DPD China website" to view your parcel directly on `tracking.dpd.cn`.
+Peek queries DPD China's Hub-ez tracking endpoint directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered", "Needs attention", "Returned to sender"), every scan line DPD China lists, in English, normalised city/place names (for example converting `SHENZHEN` to `Shenzhen`), and the destination country. Peek strips out any email addresses or `+`-prefixed phone numbers embedded in carrier notices, and shows no expected delivery date because DPD China's tracker provides none. "Open the DPD China website" opens your parcel on tracking.dpd.cn.
 
-If DPD China doesn't list an `8415` number yet and you add it anyway, Peek shows "Probably DPD China" and "Waiting for DPD China’s first scan", with the note "Looks like a number from DPD China, but it isn’t listed yet: senders often create it before handover.", and keeps asking DPD China. After a week the note becomes "DPD China still doesn’t list it after a week. Check the number with the sender, or choose another carrier." and Peek offers "Choose another carrier". A parcel already filed under DPD China shows "Waiting for DPD China" instead; if DPD China still doesn't know the number after two days, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while DPD China's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+If DPD China doesn't list an `8415` number yet and you add it anyway, Peek shows "Probably DPD China" and "Waiting for DPD China’s first scan", with the note "Looks like a number from DPD China, but it isn’t listed yet: senders often create it before handover.", and keeps asking DPD China. After a week the note becomes "DPD China still doesn’t list it after a week. Check the number with the sender, or choose another carrier." and Peek offers "Choose another carrier". A parcel already filed under DPD China shows "Waiting for DPD China" instead; if DPD China still doesn't know the number after two days, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open, or on delivery day with notifications on, and every 2 minutes from 6 a.m. Beijing time on the day it goes out for delivery while DPD China's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+If a parcel stays at "Label created" for 24 hours without a carrier scan, Peek shows "The sender hasn’t handed it to DPD China yet." After four days without a scan, it still flags "No tracking update since …", while the handover line takes the place of the quiet notes. On "Received by carrier" or "In transit", four days without a scan flags the last scan's date (such as "No tracking update since Mon 12 Oct") and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your delivery or contact DPD China for you.
 
@@ -107,7 +110,7 @@ For European home deliveries (`DPD Classic Home`), individual recipients can mod
 
 ### How do I contact DPD China?
 
-Use the online contact form at [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/), call `0755-2550 7972` (office hours Mon–Fri 09:00–18:00, China time), or call the complaints hotline `021-34096560` listed in DPD China's English FAQ. For online purchases, contact the seller first.
+Use the online contact form at [dpd.com/cn/en/contact/](https://www.dpd.com/cn/en/contact/), email szxcs@dpd.cn (or ezChina@dpd.cn for ezChina imports), call +86 755 2550 7972 (0755-2550 7972 inside China, office hours Mon–Fri 09:00–18:00 China time), or call the complaints hotline +86 21 3409 6560 (021-34096560 inside China) listed in DPD China's English FAQ. For online purchases, contact the seller first.
 
 :::sources
 - [DPD China: Home](https://www.dpd.com/cn/en/) – cross-border export corridors (Europe, South Africa, Australia, New Zealand, Kazakhstan, Canada) and `ezChina` import gateway
@@ -115,9 +118,10 @@ Use the online contact form at [dpd.com/cn/en/contact/](https://www.dpd.com/cn/e
 - [DPD China: Services](https://www.dpd.com/cn/en/services/) – `ezEurope`, `ezSouthAfrica`, `ezKAZ`, `ezAustralia / ezNewZealand` and Home/OOH/Business/FBA options
 - [DPD China: Import Solutions for China](https://www.dpd.com/cn/en/services-import-solutions-for-china/) – `ezChina` Hong Kong gateway (Linex SA/CDG/LHR), direct mainland clearance, DDP/DDU options
 - [DPD China: Partner Network](https://www.dpd.com/cn/en/partner-network/) – local teams in 12 Chinese cities and 50+ partners across China
-- [DPD China: Support](https://www.dpd.com/cn/en/support/) – 31.5 kg / 175 cm / 300 cm limits, volumetric weight divisor 6000, LHR/CDG/AMS gateways, 25 European countries, Predict address changes, `ezChina` 3–7 day UK reference and RMB 2,000 personal cap, mandatory recipient email, complaints hotline `021-34096560`, `tracking.hub-ez.com`
+- [DPD China: Support](https://www.dpd.com/cn/en/support/) – 31.5 kg / 175 cm / 300 cm limits, volumetric weight divisor 6000, LHR/CDG/AMS gateways, 25 European countries, Predict address changes, `ezChina` 3–7 day UK reference and RMB 2,000 personal cap, mandatory recipient email, complaints hotline 021-34096560, ezChina@dpd.cn, tracking.hub-ez.com (read 13 December 2026)
 - [DPD: Find your local DPD partner](https://www.dpd.com/) – DPD's partners by country, including DPD UK, DPD Germany, DPD France, Chronopost France, SEUR (Spain) and BRT (Italy)
 - [DPD China: Tracking](https://tracking.dpd.cn/) – the tracker's `No Found` for a number it holds nothing under
-- [DPD China: Contact (EN / ZH)](https://www.dpd.com/cn/zh/contact/) – phone `0755-2550 7972`, office hours Mon–Fri 09:00–18:00 and online enquiry form
+- [DPD China: Contact (EN)](https://www.dpd.com/cn/en/contact/) – English online enquiry form (read 13 December 2026)
+- [DPD China: Contact (ZH)](https://www.dpd.com/cn/zh/contact/) – phone 0755-2550 7972, email szxcs@dpd.cn, office hours Mon–Fri 09:00–18:00 and Chinese online enquiry form (read 13 December 2026)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `8415` + 10-digit preferred detection and HTTP recognition rule, `tracking.dpd.cn` link rule, Hub-ez API, English scan wordings, non-movement notices, contact stripping and local-clock handling
 :::

@@ -17,12 +17,37 @@ struct ShopReaderAnswer: Decodable, Equatable {
     /// The orders page's next page, on the site.
     var next: String?
     var parcel: ShopReaderParcel?
+    /// What the page is made of, in counts and shapes, on a page it didn't understand or masked: nil on one the server
+    /// takes none of (a sign-in or check page).
+    var census: ShopPageCensus? { pageCensus?.value }
+    /// The page masked, asked with `{sample: true}`: nil where it refused (a sign-in or check page, a page off the site
+    /// or with a password field).
+    var sample: ShopReaderSample?
+
+    private var pageCensus: Lenient<ShopPageCensus>?
+
+    private enum CodingKeys: String, CodingKey {
+        case schema, rules, page, understood, orders, next, parcel, sample
+        case pageCensus = "census"
+    }
 
     /// The answer in the JSON the web view hands back, or nil for none (the page threw, or it isn't JSON).
     static func of(_ json: String?) -> ShopReaderAnswer? {
         guard let data = json?.data(using: .utf8) else { return nil }
         return try? JSONDecoder().decode(Self.self, from: data)
     }
+}
+
+/// A page the reader masked: its layout, every word and number turned into its shape, and whether it was cut short.
+struct ShopReaderSample: Decodable, Equatable {
+    var layout: String
+    var cut: Bool?
+}
+
+/// A value read where it can be, else nil, without failing what holds it.
+private struct Lenient<Value: Decodable & Equatable>: Decodable, Equatable {
+    let value: Value?
+    init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
 }
 
 /// An order on the orders page, newest first: its number, day, items and a package per Track link.
@@ -169,6 +194,28 @@ enum ShopReading {
         return "(function(){try{return JSON.stringify((\(source))(document,location.href,\(rules),\(name),Date.now()));}"
             + "catch(e){return null;}})()"
     }
+
+    /// The script that masks a shop's page to send it (the reader with `{sample: true}`), then watches it: from then on,
+    /// a word, node or picture the page's own scripts put back (`masked`) means it is no longer all masked. The watch
+    /// lives in the script's own world, and goes with the page.
+    static func sampleScript(source: String, rules: String, site: String) -> String {
+        let name = (try? JSONEncoder().encode(site)).flatMap { String(data: $0, encoding: .utf8) } ?? "\"\""
+        return "(function(){try{var a=(\(source))(document,location.href,\(rules),\(name),Date.now(),{sample:true});"
+            + "if(a&&a.sample){var w=window;if(w.peekWatch)w.peekWatch.disconnect();w.peekMasked=true;"
+            + "w.peekWatch=new MutationObserver(function(rs){rs.forEach(function(r){"
+            + "if(r.type==='characterData'||(r.type==='attributes'&&(r.attributeName!=='style'"
+            + "||/url\\(/i.test(r.target.getAttribute('style')||'')))){w.peekMasked=false;}"
+            + "else if(r.type==='childList'){for(var i=0;i<r.addedNodes.length;i++){var n=r.addedNodes[i];"
+            + "if(n.nodeType===1||(n.nodeType===3&&/\\S/.test(n.data))){w.peekMasked=false;}}}});});"
+            + "w.peekWatch.observe(document,{subtree:true,childList:true,characterData:true,attributeFilter:"
+            + "['src','srcset','poster','style','value','alt','title','placeholder','aria-label','content']});}"
+            + "else if(window.peekWatch){window.peekWatch.disconnect();window.peekMasked=false;}"
+            + "return JSON.stringify(a);}catch(e){return null;}})()"
+    }
+
+    /// Answers `masked` while the page `sampleScript` masked is still all masked: nothing put back since, and the same
+    /// page.
+    static let masked = "(function(){return window.peekMasked===true?'masked':'changed';})()"
 
     /// The packages of `orders` whose Track page a read opens: on the site, at most `mostTrackPages`, newest first.
     static func trackPages(_ orders: [ShopReaderOrder]) -> [ShopReaderPackage] {

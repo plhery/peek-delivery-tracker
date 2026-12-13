@@ -169,7 +169,7 @@ enum ShopImportResponseReader {
     private struct Shop: Decodable {
         let rules: ShopImportRules
 
-        private enum Keys: String, CodingKey { case shop, name, schema, version, enabled, reason, paths, codes, sites }
+        private enum Keys: String, CodingKey { case shop, name, schema, version, enabled, samples, reason, paths, codes, sites }
 
         init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Keys.self)
@@ -185,6 +185,7 @@ enum ShopImportResponseReader {
                 schema: schema,
                 version: try container.decode(String.self, forKey: .version),
                 enabled: try container.decode(Bool.self, forKey: .enabled),
+                samples: (try? container.decodeIfPresent(Bool.self, forKey: .samples)) ?? nil,
                 reason: try container.decodeIfPresent(String.self, forKey: .reason),
                 paths: try container.decodeIfPresent(ShopImportRulesPaths.self, forKey: .paths),
                 codes: codes.compactMapValues(\.value),
@@ -298,8 +299,10 @@ final class ShopImportStore: ObservableObject {
         var read: @MainActor (_ tag: String?) async throws -> ShopImportAnswer
         /// What the phone read on the Track page of `parcel`, one it follows from the reader's shop account.
         var reading: @MainActor (_ parcel: UUID, _ value: ShopReadingRequest) async throws -> Void = { _, _ in }
-        /// How a read of `site` went.
-        var result: @MainActor (_ site: String, _ outcome: ShopReadResultRequestOutcome) async throws -> Void = { _, _ in }
+        /// How a read went (`ShopRead.report`).
+        var result: @MainActor (_ value: ShopReadResultRequest) async throws -> Void = { _ in }
+        /// A page the reader chose to send, masked (`ShopRead.sample`): whether Peek kept it.
+        var sample: @MainActor (_ value: ShopPageSampleRequest) async throws -> Bool = { _ in false }
     }
 
     /// The app's, kept for as long as it runs.

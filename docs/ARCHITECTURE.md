@@ -884,7 +884,10 @@ Key server modules:
     password field. The masked layout reads with the same rules as the page it came from,
     so a page Peek can't read can be tested again. `POST /api/account/shop-import/samples`
     keeps the layout and picture without the account (`shop_page_samples`, 6 an hour for
-    an account, 200 a day, 30 days).
+    an account, 200 a day, 30 days). The iPhone, iPad and Mac app offers it on the screen
+    of a read that failed or didn't understand its page, and under the pick list
+    ("Something missing?", which loads the orders page again); the reader sees the masked
+    picture before sending it.
 - **Assistants**: where the site has a canonical origin and `ASSISTANTS` is not `off`, every
   account can connect an assistant (Claude, ChatGPT, Gemini, any MCP client); Settings
   shows the row from the start and leads to the public page at `/assistants`. Elsewhere

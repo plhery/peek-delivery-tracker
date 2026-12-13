@@ -6,8 +6,12 @@ import WebKit
 // page didn't load. ShopRead.swift holds what it does; Android's is ui/settings/ShopReadCover.kt.
 
 /// A read in a sheet: its grabber over Peek's bar (‹ in a glass circle at its leading end, the shop's name in its
-/// middle), then where the read stands. `onAdd` adds what the reader ticked; `onAgain` reads again; `close` from ‹, Not
-/// now, Done, Cancel and the sheet pulled down, which waits while lines are being added.
+/// middle), then where the read stands, over the read's page, full size and out of sight under the sheet's ground for
+/// as long as the sheet shows. `onAdd` adds what the reader ticked; `onAgain` reads again; `close` from ‹, Not now,
+/// Done, Cancel and the sheet pulled down, which waits while lines are being added. Where the shop's signed rules ask
+/// for pages, the failed screen offers to send the page the read ended on, and the pick list the orders page
+/// ("Something missing?"), each counted as it shows (`shop-import-send-shown`, by site); either opens the page masked
+/// in a sheet over this one (`shop-import-send-preview`).
 struct ShopReadSheet: View {
     @ObservedObject var read: ShopRead
     let onAdd: (ShopPickList) -> Void
@@ -15,6 +19,9 @@ struct ShopReadSheet: View {
     let close: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
+    @EnvironmentObject private var parcels: ParcelStore
+    /// A page being sent, in its sheet.
+    @State private var sending: ShopPageSend?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,9 +29,24 @@ struct ShopReadSheet: View {
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Brand.sheet)
+        .background {
+            ShopReadPageView(read: read).id(read.id)
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
+        }
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(read.adding)
         .accessibilityIdentifier("shopRead")
+        .sheet(item: $sending) { send in
+            ShopPageSendSheet(send: send, deliver: parcels.shopImportClient()?.sample) { sending = nil }
+        }
+    }
+
+    /// Opens the page to send for `why`, masked, in its sheet.
+    private func send(_ why: ShopPageSampleRequestWhy) {
+        guard !read.sampling else { return }
+        DeliveryAnalytics.shared.action("shop-import-send-preview", reason: read.site.site)
+        sending = ShopPageSend(read: read, why: why)
     }
 
     /// ‹ and the shop's name; 60 tall, 12 in, under the grabber.
@@ -58,7 +80,7 @@ struct ShopReadSheet: View {
         case .reading:
             ShopReadingView(read: read, cancel: close)
         case .picking(let list):
-            ShopPickListView(read: read, list: list, onAdd: { onAdd(list) }, close: close)
+            ShopPickListView(read: read, list: list, onAdd: { onAdd(list) }, onMissing: { send(.missing) }, close: close)
         case .nothing:
             ShopReadMessage(title: localizer.text("shopImport.nothing.title"), line: localizer.text("shopImport.nothing.line"),
                             pip: true) {
@@ -76,6 +98,11 @@ struct ShopReadSheet: View {
                 }
                 .buttonStyle(TactileButtonStyle())
                 .accessibilityIdentifier("shopRead.again")
+                if let why = read.failedOffer {
+                    ShopSendOffer(text: localizer.text("shopImport.send.offer"), site: read.site.site, quiet: false) { send(why) }
+                        .disabled(read.sampling)
+                        .accessibilityIdentifier("shopRead.send")
+                }
                 ShopReadWords(text: localizer.text("shopImport.done"), action: close)
                     .accessibilityIdentifier("shopRead.done")
             }
@@ -87,9 +114,8 @@ struct ShopReadSheet: View {
     }
 }
 
-/// The read under way: the shop's page, full size and out of sight under the sheet's ground, as the read loads it; over
-/// it a card with Pip, "Reading your Amazon orders…" (the shop named) and a line of how far it is, three cards waiting
-/// for orders, and Cancel.
+/// The read under way, its page loading under the sheet's ground: a card with Pip, "Reading your Amazon orders…" (the
+/// shop named) and a line of how far it is, three cards waiting for orders, and Cancel.
 private struct ShopReadingView: View {
     @ObservedObject var read: ShopRead
     let cancel: () -> Void
@@ -98,8 +124,6 @@ private struct ShopReadingView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            ShopReadPageView(read: read).accessibilityHidden(true)
-            Brand.sheet
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 18) {
@@ -156,11 +180,13 @@ private struct ShopReadingView: View {
 
 /// The pick list: "Pick what to follow" with Select all, the orders with something still to come, then those delivered,
 /// newest first, each a card with its day, its first item and how many more, and a line for each package with its
-/// tick; under it why a line couldn't be added, if one couldn't, then Not now and Add n parcels.
+/// tick, and "Something missing? Send the page to Peek" where the shop takes pages (`onMissing`); under it why a line
+/// couldn't be added, if one couldn't, then Not now and Add n parcels.
 private struct ShopPickListView: View {
     @ObservedObject var read: ShopRead
     let list: ShopPickList
     let onAdd: () -> Void
+    let onMissing: () -> Void
     let close: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -190,6 +216,14 @@ private struct ShopPickListView: View {
                     .padding(.bottom, 4)
                     if !list.onTheWay.isEmpty { section(localizer.text("shopImport.pick.onTheWay"), list.onTheWay) }
                     if !list.delivered.isEmpty { section(localizer.text("shopImport.pick.delivered"), list.delivered) }
+                    if read.missingOffer {
+                        ShopSendOffer(text: localizer.text("shopImport.send.missing"), site: read.site.site, quiet: true,
+                                      action: onMissing)
+                            .disabled(read.sampling || read.adding)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 6)
+                            .accessibilityIdentifier("shopRead.missing")
+                    }
                 }
                 .padding(.horizontal, 24).padding(.vertical, 8)
                 .frame(maxWidth: 520)
@@ -429,6 +463,171 @@ private struct ShopReadMessage<Actions: View>: View {
     }
 }
 
+/// An offer to send the page to Peek: words in the ink, or `quiet`, smaller and underlined, as a link. Counted once as it
+/// shows (`shop-import-send-shown`, by site).
+private struct ShopSendOffer: View {
+    let text: String
+    let site: String
+    let quiet: Bool
+    let action: () -> Void
+
+    @Environment(\.isEnabled) private var enabled
+    @State private var counted = false
+
+    var body: some View {
+        Button(action: action) {
+            Text(text)
+                .font(quiet ? .subheadline : .body.weight(.semibold))
+                .foregroundStyle(enabled ? Brand.ink : Brand.secondaryText)
+                .underline(quiet, color: Brand.sheetLine(0.6))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 8)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onAppear {
+            guard !counted else { return }
+            counted = true
+            DeliveryAnalytics.shared.action("shop-import-send-shown", reason: site)
+        }
+    }
+}
+
+/// A page sent to Peek, in a sheet over the read: "Send this page?", what Peek gets, and the picture of the page masked,
+/// as it is sent ("Preparing the page…" while it is made), the sheet scrolling where it is long; then Not now and Send,
+/// counted (`shop-import-send`, by site). Sent says "Sent. Thanks!"; a page that couldn't be prepared, or that Peek
+/// didn't keep, "Couldn't send it. Try again later."; each with Done.
+struct ShopPageSendSheet: View {
+    @ObservedObject var send: ShopPageSend
+    /// Sends the page and answers whether Peek kept it: nil where nothing can be sent (no one signed in, the demo).
+    let deliver: (@MainActor (ShopPageSampleRequest) async throws -> Bool)?
+    let close: () -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(localizer.text("shopImport.send.title"))
+                        .font(.title2.bold()).foregroundStyle(Brand.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(localizer.text("shopImport.send.line"))
+                        .font(.body).foregroundStyle(Brand.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                    picture.padding(.top, 6)
+                }
+                .padding(.horizontal, 24).padding(.top, 32).padding(.bottom, 16)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
+            }
+            footer
+        }
+        .background(Brand.sheet)
+        #if os(macOS)
+        .frame(minWidth: 460, minHeight: 560)
+        #endif
+        .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(sending)
+        .accessibilityIdentifier("shopSend")
+        .task { await send.prepare() }
+        .onChange(of: send.state) { _, state in
+            switch state {
+            case .sent:
+                Haptics.success()
+                AccessibilityNotification.Announcement(localizer.text("shopImport.send.sent")).post()
+            case .failed:
+                AccessibilityNotification.Announcement(localizer.text("shopImport.send.failed")).post()
+            default:
+                break
+            }
+        }
+    }
+
+    private var sending: Bool {
+        if case .sending = send.state { return true }
+        return false
+    }
+
+    private var ready: Bool {
+        if case .ready = send.state { return true }
+        return false
+    }
+
+    @ViewBuilder private var picture: some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        if let image = send.image {
+            Image(decorative: image, scale: 1)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: .infinity)
+                .clipShape(shape)
+                .overlay(shape.stroke(Brand.sheetLine(0.25), lineWidth: 0.5))
+                .accessibilityIdentifier("shopSend.picture")
+        } else if send.state == .preparing {
+            VStack(spacing: 12) {
+                ProgressView()
+                Text(localizer.text("shopImport.send.preparing"))
+                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity, minHeight: 280)
+            .background(Brand.raised, in: shape)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("shopSend.preparing")
+        }
+    }
+
+    private var footer: some View {
+        VStack(spacing: 10) {
+            switch send.state {
+            case .sent, .failed:
+                let sent = send.state != .failed
+                Text(localizer.text(sent ? "shopImport.send.sent" : "shopImport.send.failed"))
+                    .font(sent ? .subheadline.weight(.semibold) : .footnote)
+                    .foregroundStyle(sent ? Brand.ink : Brand.warning)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier(sent ? "shopSend.sent" : "shopSend.failed")
+                Button(action: close) {
+                    FirstParcelPrimaryLabel(title: localizer.text("shopImport.done"), symbol: nil)
+                }
+                .buttonStyle(TactileButtonStyle())
+                .accessibilityIdentifier("shopSend.done")
+            case .preparing, .ready, .sending:
+                HStack(spacing: 16) {
+                    ShopReadWords(text: localizer.text("shopImport.notNow"), action: close)
+                        .disabled(sending)
+                        .accessibilityIdentifier("shopSend.notNow")
+                    Button {
+                        DeliveryAnalytics.shared.action("shop-import-send", reason: send.read.site.site)
+                        Task { await send.send(deliver) }
+                    } label: {
+                        ZStack {
+                            FirstParcelPrimaryLabel(title: localizer.text("shopImport.send.send"), symbol: nil)
+                                .opacity(sending ? 0 : 1)
+                            if sending { ProgressView().tint(Brand.onAccent) }
+                        }
+                        .background(Brand.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                    .buttonStyle(TactileButtonStyle())
+                    .disabled(!ready)
+                    .opacity(ready || sending ? 1 : 0.5)
+                    .accessibilityIdentifier("shopSend.send")
+                }
+            }
+        }
+        .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 12)
+        .frame(maxWidth: 520)
+        .frame(maxWidth: .infinity)
+        .background(Brand.sheet)
+        .overlay(alignment: .top) { Brand.sheetLine(0.12).frame(height: 0.5) }
+    }
+}
+
 /// Words that act as a button, in the ink: Not now, Done, Cancel.
 private struct ShopReadWords: View {
     let text: String
@@ -453,8 +652,8 @@ private typealias ShopReadPageRepresentable = NSViewRepresentable
 private typealias ShopReadPageRepresentable = UIViewRepresentable
 #endif
 
-/// The read's page, made in a web view of the site's own data store and given to the read, which loads it; it stops as
-/// it leaves.
+/// The read's page, made in a web view of the site's own data store and given to the read, which loads it, or the one
+/// it was read in already (a read on opening's, under the app's tabs); it stops as it leaves.
 struct ShopReadPageView: ShopReadPageRepresentable {
     let read: ShopRead
 
@@ -469,6 +668,7 @@ struct ShopReadPageView: ShopReadPageRepresentable {
     #endif
 
     private func make() -> WKWebView {
+        if let page = read.page as? WebKitShopPage { return page.web }
         let page = WebKitShopPage(owner: read)
         read.page = page
         return page.web

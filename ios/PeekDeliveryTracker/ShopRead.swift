@@ -1,4 +1,6 @@
 import Foundation
+import ImageIO
+import UniformTypeIdentifiers
 
 // One read of a shop's site for Settings › Import from shops: its pages out of sight, then the list of packages to pick
 // from and what Add does with those ticked. ShopReading.swift holds what the reader answers and the list; the screen is
@@ -25,10 +27,12 @@ enum ShopReadState: Equatable {
 /// shop reader (`reader`, with the shop's rules as served, `served`) once it has loaded, and given up after
 /// `pageTimeout`. An orders or Track page the reader doesn't understand yet is read again every half second until it
 /// does or that time is up: some shops build those pages in the browser after they have loaded. A sign-in or check page
-/// stops it. It ends with the pick list, or why there is none (`state`), and what the server is told (`outcome`). The
-/// page stays on the shop's site, and nothing leaves the device during a read but what it moves on in Peek: an order
-/// kept without a number takes the first one its packages show, and the parcels the phone follows from the site hear
-/// what their Track pages say. What each line added became is kept on this device (`imports`, for `account`).
+/// stops it. It ends with the pick list, or why there is none (`state`), and what the server is told (`outcome`), with
+/// the census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's
+/// site, and nothing leaves the device during a read but what it moves on in Peek: an order kept without a number takes
+/// the first one its packages show, and the parcels the phone follows from the site hear what their Track pages say.
+/// What each line added became is kept on this device (`imports`, for `account`). Where the shop's signed rules ask for
+/// them (`samples`), the reader may then send Peek the page masked (`sample`).
 @MainActor
 final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     let rules: ShopImportRules
@@ -52,6 +56,12 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// What the server is told of the read, once it has ended.
     private(set) var outcome: ShopReadResultRequestOutcome?
+    /// The shop reader's last answer, on whatever page: the census a read that failed or wasn't understood reports.
+    private(set) var last: ShopReaderAnswer?
+    /// A page of the read is being masked to send.
+    @Published private(set) var sampling = false
+    /// Why pages of this read were sent, and kept: each is offered once.
+    @Published private(set) var sent: Set<ShopPageSampleRequestWhy> = []
 
     /// The page the read runs in, once its screen has made it.
     var page: ShopWebPage? {
@@ -68,6 +78,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// The page loaded last was the shop's answer of an HTTP error.
     private var errorPage = false
     private lazy var script = ShopReading.script(source: reader, rules: served, site: site.site)
+    private lazy var sampleScript = ShopReading.sampleScript(source: reader, rules: served, site: site.site)
 
     /// What the read waits for, in the order it came.
     private enum Event {
@@ -259,7 +270,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         while true {
             switch await next() {
             case .finished:
-                if errorPage { return nil }
+                if errorPage {
+                    // An error page says how it is built too: the census reported is its own.
+                    if let answer = ShopReaderAnswer.of(await page.evaluate(script)) { last = answer }
+                    return nil
+                }
             case .timer(let at) where at == again:
                 // The shop has answered with an error page since: it ends this as it finishes loading.
                 if errorPage { continue }
@@ -269,6 +284,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             case .attached, .timer: continue
             }
             let answer = ShopReaderAnswer.of(await page.evaluate(script))
+            if let answer { last = answer }
             if let answer, Self.unbuilt(answer) {
                 building = answer
             } else if let answer, answer.page != Self.other {
@@ -375,12 +391,15 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                        added: imports.of(account, site: site), waiting: parcels.orders)
     }
 
-    /// The read ended with `outcome`: the server hears it (through `client`), and the site's connection on this device
-    /// (`connections`) keeps how: reached the orders, signed out, or a check asked. A page that didn't load changes
-    /// nothing.
+    /// The read ended with `outcome`: the server hears it (through `client`, `report`), and the site's connection on
+    /// this device (`connections`) keeps how: reached the orders, signed out, or a check asked. A page that didn't load
+    /// changes nothing.
     func ended(_ outcome: ShopReadResultRequestOutcome, connections: ShopConnections, client: ShopImportStore.Client?) {
         let site = site.site
-        if let client { Task { try? await client.result(site, outcome) } }
+        if let client {
+            let report = report(outcome)
+            Task { try? await client.result(report) }
+        }
         switch state {
         case .picking, .nothing: connections.read(account, site: site, state: .connected)
         case .signedOut: connections.read(account, site: site, state: .signedOut)
@@ -430,6 +449,76 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         // The parcel is added: a reading that doesn't reach the server waits for the next read.
         try? await adder.reading(parcel.id, reading)
     }
+
+    /// What the server is told of a read that ended with `outcome`: where it failed or didn't understand its page, the
+    /// census of the last page the shop reader answered on, as it gave it, and the rules' version.
+    func report(_ outcome: ShopReadResultRequestOutcome) -> ShopReadResultRequest {
+        guard outcome == .failed || outcome == .notUnderstood else { return ShopReadResultRequest(site: site.site, outcome: outcome) }
+        return ShopReadResultRequest(site: site.site, outcome: outcome, rulesVersion: last?.rules ?? rules.version,
+                                     census: last?.census)
+    }
+
+    // MARK: Sending a page
+
+    /// Whether the shop's signed rules ask for pages (`samples`): the read offers none otherwise.
+    var takesSamples: Bool { rules.samples == true }
+
+    /// What the read's failed screen offers to send, once: the page it ended on, as failed or not understood; nil where
+    /// the shop takes no page, or the read didn't end so.
+    var failedOffer: ShopPageSampleRequestWhy? {
+        let why: ShopPageSampleRequestWhy? = switch outcome {
+        case .failed?: .failed
+        case .notUnderstood?: .notUnderstood
+        default: nil
+        }
+        guard takesSamples, state == .failed, page != nil, let why, !sent.contains(why) else { return nil }
+        return why
+    }
+
+    /// Whether the pick list offers to send the orders page ("Something missing?"), once.
+    var missingOffer: Bool {
+        guard takesSamples, page != nil, case .picking = state else { return false }
+        return !sent.contains(.missing)
+    }
+
+    /// The page to send for `why`, masked by the shop reader in the page as it is, with its picture: the page the read
+    /// ended on, or the orders page loaded again for `missing`. Nil where the shop takes none, the reader refuses it (a
+    /// sign-in or check page, a page off the site or with a password field), no picture comes, or the page keeps
+    /// putting back what was masked. The picture is taken once the masked page has repainted, and only while the page
+    /// masked in that same load is still all masked. The page stays masked: a read loads each page again.
+    func sample(_ why: ShopPageSampleRequestWhy) async -> ShopPageSample? {
+        guard takesSamples, let page, !sampling else { return nil }
+        sampling = true
+        defer { sampling = false }
+        if why == .missing {
+            guard let start, await open(page, start) != nil else { return nil }
+        }
+        for _ in 0..<Self.sampleTries {
+            guard !Task.isCancelled, let answer = ShopReaderAnswer.of(await page.evaluate(sampleScript)),
+                  let sample = answer.sample, let census = answer.census else { return nil }
+            try? await Task.sleep(for: Self.repaint)
+            guard await page.evaluate(ShopReading.masked) == "masked" else { continue }
+            guard let image = await page.picture() else { return nil }
+            guard await page.evaluate(ShopReading.masked) == "masked" else { continue }
+            guard let picture = ShopPagePicture.jpeg(image) else { return nil }
+            let request = ShopPageSampleRequest(
+                site: site.site, why: why, rulesVersion: answer.rules ?? rules.version, census: census,
+                layout: sample.layout, layoutCut: sample.cut == true, screenshot: picture.base64EncodedString()
+            )
+            return ShopPageSample(request: request, picture: picture)
+        }
+        return nil
+    }
+
+    /// The page sent for `why` was kept: it isn't offered again.
+    func kept(_ why: ShopPageSampleRequestWhy) {
+        sent.insert(why)
+    }
+
+    /// How many times a page is masked again where its scripts put something back.
+    private static let sampleTries = 3
+    /// How long the masked page is given to repaint, a few frames.
+    private static let repaint: Duration = .milliseconds(80)
 
     private static let orders = "orders"
     private static let track = "track"
@@ -545,5 +634,106 @@ final class ShopFinds: ObservableObject {
         #else
         false
         #endif
+    }
+}
+
+// MARK: Sending a page
+
+/// A page of a read, masked, as Peek takes it, and its picture (a JPEG), for the reader to look at first.
+struct ShopPageSample: Equatable {
+    let request: ShopPageSampleRequest
+    let picture: Data
+}
+
+/// Sending Peek a page of `read`, masked, for `why`: it is prepared (`ShopRead.sample`), shown, and sent only once the
+/// reader says Send. Kept pages aren't offered again.
+@MainActor
+final class ShopPageSend: ObservableObject, Identifiable {
+    enum State: Equatable {
+        /// The page is being masked and its picture taken: "Preparing the page…".
+        case preparing
+        /// The masked page and its picture, for the reader to send or not.
+        case ready(ShopPageSample)
+        case sending(ShopPageSample)
+        /// Peek kept it: "Sent. Thanks!".
+        case sent(ShopPageSample)
+        /// It couldn't be prepared, or Peek didn't keep it: "Couldn't send it. Try again later."
+        case failed
+    }
+
+    let read: ShopRead
+    let why: ShopPageSampleRequestWhy
+    nonisolated let id = UUID()
+    @Published private(set) var state: State = .preparing
+    /// The picture as it is sent, read back from its JPEG, once there is one.
+    private(set) var image: CGImage?
+
+    init(read: ShopRead, why: ShopPageSampleRequestWhy) {
+        self.read = read
+        self.why = why
+    }
+
+    /// Masks the page and takes its picture.
+    func prepare() async {
+        guard state == .preparing else { return }
+        guard let sample = await read.sample(why) else {
+            if !Task.isCancelled { state = .failed }
+            return
+        }
+        image = CGImageSourceCreateWithData(sample.picture as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
+        state = .ready(sample)
+    }
+
+    /// Sends the page through `deliver`, which answers whether Peek kept it: one it didn't keep (the day's are in), or
+    /// that didn't reach it (a shop that takes none now, a page too big, too many sent this hour, offline) failed.
+    func send(_ deliver: (@MainActor (ShopPageSampleRequest) async throws -> Bool)?) async {
+        guard case .ready(let sample) = state else { return }
+        state = .sending(sample)
+        let kept = (try? await deliver?(sample.request)) ?? false
+        if kept {
+            read.kept(why)
+            state = .sent(sample)
+        } else {
+            state = .failed
+        }
+    }
+}
+
+/// A page's picture as Peek takes it: a JPEG at most `mostWidth` pixels wide, at about 0.6 quality, under `mostBytes`.
+enum ShopPagePicture {
+    static let mostWidth = 1080
+    static let mostBytes = 2_000_000
+
+    /// `image` as such a JPEG, white where it is clear; at lower quality, then narrower, where it would be too big.
+    /// Nil where it can't be made.
+    static func jpeg(_ image: CGImage, quality: Double = 0.6) -> Data? {
+        var width = min(image.width, mostWidth)
+        var quality = quality
+        for _ in 0..<8 {
+            guard width > 0, let scaled = scaled(image, width: width), let data = encoded(scaled, quality: quality) else { return nil }
+            if data.count < mostBytes { return data }
+            if quality > 0.3 { quality -= 0.15 } else { width = width * 3 / 4 }
+        }
+        return nil
+    }
+
+    private static func scaled(_ image: CGImage, width: Int) -> CGImage? {
+        let height = max(1, Int((Double(image.height) * Double(width) / Double(max(image.width, 1))).rounded()))
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                      bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        let rect = CGRect(x: 0, y: 0, width: width, height: height)
+        context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+        context.fill(rect)
+        context.interpolationQuality = .high
+        context.draw(image, in: rect)
+        return context.makeImage()
+    }
+
+    private static func encoded(_ image: CGImage, quality: Double) -> Data? {
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
+        return CGImageDestinationFinalize(destination) ? data as Data : nil
     }
 }

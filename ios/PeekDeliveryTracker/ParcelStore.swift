@@ -1293,9 +1293,13 @@ final class ParcelStore: ObservableObject {
                 try session.checkGeneration(generation)
                 try await api.sendShopReading(parcel, value)
             },
-            result: { [self] site, outcome in
+            result: { [self] value in
                 try session.checkGeneration(generation)
-                try await api.sendShopRead(site: site, outcome: outcome)
+                try await api.sendShopRead(value)
+            },
+            sample: { [self] value in
+                try session.checkGeneration(generation)
+                return try await api.sendShopPage(value)
             }
         )
     }

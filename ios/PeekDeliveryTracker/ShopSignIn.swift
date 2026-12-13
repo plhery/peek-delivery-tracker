@@ -1,3 +1,4 @@
+import CoreGraphics
 import CryptoKit
 import Foundation
 
@@ -247,6 +248,12 @@ protocol ShopWebPage: AnyObject {
     /// Runs `script` on the page, out of the page's own scripts' reach, and answers what it returns as text: nil where
     /// it returned none or the page has gone.
     func evaluate(_ script: String) async -> String?
+    /// A picture of the page as it shows, once its pending updates are drawn: nil where it isn't laid out on a screen.
+    func picture() async -> CGImage?
+}
+
+extension ShopWebPage {
+    func picture() async -> CGImage? { nil }
 }
 
 /// Where a navigation of the shop's page may go.

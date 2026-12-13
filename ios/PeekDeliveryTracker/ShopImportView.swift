@@ -270,7 +270,7 @@ struct ShopImportPage: View {
         for site in sites {
             Task { [account] in
                 await forgetShopData(account: account, site: site)
-                try? await client?.result(site, .disconnected)
+                try? await client?.result(ShopReadResultRequest(site: site, outcome: .disconnected))
             }
         }
         DeliveryAnalytics.shared.action("shop-import-disconnect", reason: all ? rules.shop : sites.first)

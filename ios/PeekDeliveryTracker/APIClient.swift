@@ -765,10 +765,20 @@ final class DeliveryAPIClient {
         _ = try await rawRequest("/api/packages/\(id.uuidString.lowercased())/shop-reading", method: "POST", body: body)
     }
 
-    /// How a read of `site` went (`outcome`), counted for the shop's health.
-    func sendShopRead(site: String, outcome: ShopReadResultRequestOutcome) async throws {
-        let body = try JSONEncoder.deliveryTracker.encode(ShopReadResultRequest(site: site, outcome: outcome))
+    /// How a read went (`ShopRead.report`), counted for the shop's health: with the census of a page it failed on or
+    /// didn't understand.
+    func sendShopRead(_ value: ShopReadResultRequest) async throws {
+        let body = try JSONEncoder.deliveryTracker.encode(value)
         _ = try await rawRequest("/api/account/shop-import/reads", method: "POST", body: body)
+    }
+
+    /// A page of a shop's site the reader chose to send, masked on this device (`ShopRead.sample`): whether Peek kept
+    /// it, false once the day's pages are in. A shop that takes none now (409), a page too big (413) and too many sent
+    /// this hour (429) are errors.
+    func sendShopPage(_ value: ShopPageSampleRequest) async throws -> Bool {
+        let body = try JSONEncoder.deliveryTracker.encode(value)
+        let (data, _) = try await rawRequest("/api/account/shop-import/samples", method: "POST", body: body, timeout: 90)
+        return try JSONDecoder().decode(ShopPageSampleResponse.self, from: data).kept
     }
 
     /// The request header that sends back an answer's ETag, so that an unchanged answer comes back as a bodiless 304.

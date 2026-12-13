@@ -1,3 +1,4 @@
+import ImageIO
 import WebKit
 import XCTest
 @testable import PeekDeliveryTracker
@@ -7,7 +8,8 @@ import XCTest
 /// way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows and keeps an
 /// order not shipped yet. A page the reader doesn't recognise in time fails; a sign-in or check stops the read. The
 /// pages are fakes answering what the reader would, and the shared fixtures (shared/shop-import/fixtures/amazon) under a
-/// made-up address for the reader itself. Android's is ui/settings/ShopReadTest.kt.
+/// made-up address for the reader itself. A read that fails reports the census of the last page it saw; where the
+/// shop's rules ask for pages, the page is sent masked, with its picture. Android's is ui/settings/ShopReadTest.kt.
 @MainActor
 final class ShopReadTests: XCTestCase {
     /// The rules the repository serves (shared/shop-import/amazon.json), as served and as read.
@@ -33,6 +35,14 @@ final class ShopReadTests: XCTestCase {
         /// Pages that build themselves once loaded, by a part of their address: what the reader reads there, in turn,
         /// before what `answers` says.
         var building: [String: [String]] = [:]
+        /// What the reader answers asked to mask the page, by address: nil answers as for a read.
+        var sampled: ((URL) -> String?)?
+        /// What each check of the masked page answers in turn, then "masked".
+        var checks: [String] = []
+        /// The page's picture.
+        var image: CGImage?
+        /// How many times the page was masked.
+        var samples = 0
         private var current: URL?
 
         init(_ answers: @escaping (URL) -> String?) { self.answers = answers }
@@ -52,6 +62,11 @@ final class ShopReadTests: XCTestCase {
         func evaluate(_ script: String) async -> String? {
             scripts.append(script)
             guard let current else { return nil }
+            if script == ShopReading.masked { return checks.isEmpty ? "masked" : checks.removeFirst() }
+            if script.contains("{sample:true}"), let sampled {
+                samples += 1
+                return sampled(current)
+            }
             if let part = building.keys.first(where: { current.absoluteString.contains($0) }),
                let first = building[part]?.first {
                 building[part]?.removeFirst()
@@ -59,6 +74,8 @@ final class ShopReadTests: XCTestCase {
             }
             return answers(current)
         }
+
+        func picture() async -> CGImage? { image }
     }
 
     /// Amazon's pages for the made-up orders of ShopReadingTests: the orders page, then each package's Track page.
@@ -415,6 +432,294 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(read.navigation(to: read.start, mainFrame: true, followed: false), .allow)
     }
 
+    // MARK: - What a read that fails reports
+
+    /// A census as the reader writes it, made up.
+    private static let census = #"{"page":"other","host":null,"path":"/gp/*/x","language":"fr-FR","width":390,"elements":812,"fingerprint":"0a1b2c3d","selectors":[{"rule":"orders.card","selector":".order-card","count":0}],"links":[{"path":"/gp/*","params":["ref"],"count":3}]}"#
+
+    /// What the server heard of reads.
+    private final class Reports {
+        var sent: [ShopReadResultRequest] = []
+        var client: ShopImportStore.Client {
+            ShopImportStore.Client(read: { _ in .closed }, result: { [self] in sent.append($0) })
+        }
+    }
+
+    func testAReadThatFailsReportsTheCensusOfTheLastPageItSaw() async throws {
+        // The orders address lands on a page the reader doesn't know, and no other comes.
+        let other = #"{"schema":1,"rules":"2026-12-13.7","page":"other","understood":false,"census":\#(Self.census)}"#
+        let read = read(AnswerPage { _ in other }, timeout: .milliseconds(200))
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .failed)
+
+        let report = read.report(.failed)
+        XCTAssertEqual(report.site, "amazon.fr")
+        XCTAssertEqual(report.rulesVersion, "2026-12-13.7")
+        XCTAssertEqual(report.census?.page, .other)
+        XCTAssertEqual(report.census?.fingerprint, "0a1b2c3d")
+        XCTAssertEqual(report.census?.selectors, [ShopPageCensusSelectorsItem(rule: "orders.card", selector: ".order-card", count: 0)])
+
+        // The body as the server takes it: the census as the reader gave it, a null left out.
+        let body = try XCTUnwrap(try JSONSerialization.jsonObject(with: JSONEncoder.deliveryTracker.encode(report)) as? [String: Any])
+        XCTAssertEqual(body["outcome"] as? String, "failed")
+        XCTAssertEqual(body["rulesVersion"] as? String, "2026-12-13.7")
+        let census = try XCTUnwrap(body["census"] as? [String: Any])
+        XCTAssertEqual(census["page"] as? String, "other")
+        XCTAssertEqual(census["path"] as? String, "/gp/*/x")
+        XCTAssertEqual(census["language"] as? String, "fr-FR")
+        XCTAssertEqual(census["width"] as? Int, 390)
+        XCTAssertEqual(census["elements"] as? Int, 812)
+        XCTAssertNil(census["host"])
+        XCTAssertEqual((census["links"] as? [[String: Any]])?.first?["params"] as? [String], ["ref"])
+
+        // It goes as the read ends.
+        let reports = Reports()
+        read.ended(outcome!, connections: ShopConnections(defaults: defaults()), client: reports.client)
+        for _ in 0..<50 where reports.sent.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(reports.sent, [report])
+    }
+
+    func testAnOrdersPageNotUnderstoodReportsItsCensusAndAReadReportsNone() async {
+        let orders = Self.census.replacingOccurrences(of: #""page":"other""#, with: #""page":"orders""#)
+        let page = #"{"schema":1,"rules":"2026-12-13.7","page":"orders","understood":false,"orders":[],"census":\#(orders)}"#
+        let read = read(AnswerPage(Self.pages(orders: page)), timeout: .seconds(1))
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .notUnderstood)
+        XCTAssertEqual(read.report(.notUnderstood).census?.page, .orders)
+        XCTAssertEqual(read.report(.notUnderstood).rulesVersion, "2026-12-13.7")
+
+        // A read that reached its pages says how it went, and nothing of them.
+        let fine = self.read(AnswerPage(Self.pages()))
+        let fineOutcome = await fine.run(inPeek: [])
+        XCTAssertEqual(fineOutcome, .read)
+        XCTAssertEqual(fine.report(.read), ShopReadResultRequest(site: "amazon.fr", outcome: .read))
+        // An error page counts too: its census is the one reported.
+        let errored = AnswerPage { _ in #"{"schema":1,"rules":"2026-12-13.7","page":"other","understood":false,"census":\#(Self.census)}"# }
+        let failing = self.read(errored)
+        errored.errors = [failing.start!]
+        _ = await failing.run(inPeek: [])
+        XCTAssertEqual(failing.report(.failed).census?.fingerprint, "0a1b2c3d")
+    }
+
+    // MARK: - Sending a page
+
+    /// The reader's answer on a page it masked, made up.
+    private static let sampled = #"{"schema":1,"rules":"2026-12-13.7","page":"orders","understood":false,"orders":[],"census":\#(census.replacingOccurrences(of: #""page":"other""#, with: #""page":"orders""#)),"sample":{"layout":"<!doctype html><html><body><p>Xxxxxx 00</p></body></html>","cut":false}}"#
+
+    /// A page's picture as a phone takes it, plain grey.
+    private static func picture(width: Int = 1170, height: Int = 2400) -> CGImage {
+        let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.setFillColor(CGColor(red: 0.8, green: 0.8, blue: 0.8, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height / 2))
+        return context.makeImage()!
+    }
+
+    /// A read that failed, on a page that masks as `sampled` says.
+    private func failedRead(_ given: AnswerPage? = nil) async -> ShopRead {
+        let page = given ?? AnswerPage { _ in nil }
+        if page.sampled == nil { page.sampled = { _ in Self.sampled } }
+        if page.image == nil { page.image = Self.picture() }
+        let read = read(page, timeout: .milliseconds(100))
+        _ = await read.run(inPeek: [])
+        return read
+    }
+
+    private static func width(_ jpeg: Data) -> Int? {
+        CGImageSourceCreateWithData(jpeg as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }?.width
+    }
+
+    func testPagesAreOfferedOnlyWhereTheShopsSignedRulesAskForThem() async {
+        // amazon.json asks for them: the failed screen offers its page, the pick list the orders page.
+        let failed = read(AnswerPage { _ in nil }, timeout: .milliseconds(100))
+        XCTAssertTrue(failed.takesSamples)
+        XCTAssertNil(failed.failedOffer, "Nothing before the read ends")
+        _ = await failed.run(inPeek: [])
+        XCTAssertEqual(failed.failedOffer, .failed)
+        XCTAssertFalse(failed.missingOffer)
+        let notUnderstood = read(AnswerPage(Self.pages(orders: Self.unbuilt("orders"))), timeout: .seconds(1))
+        _ = await notUnderstood.run(inPeek: [])
+        XCTAssertEqual(notUnderstood.failedOffer, .notUnderstood)
+        let picking = read(AnswerPage(Self.pages()))
+        _ = await picking.run(inPeek: [])
+        XCTAssertTrue(picking.missingOffer)
+        XCTAssertNil(picking.failedOffer)
+
+        // Rules that don't ask offer nothing, and send nothing.
+        let quiet = Self.served.replacingOccurrences(of: #""samples": true,"#, with: "")
+        XCTAssertNotEqual(quiet, Self.served, "amazon.json's samples")
+        let page = AnswerPage { _ in nil }
+        page.sampled = { _ in Self.sampled }
+        page.image = Self.picture()
+        let none = read(page, timeout: .milliseconds(100), served: quiet)
+        _ = await none.run(inPeek: [])
+        XCTAssertFalse(none.takesSamples)
+        XCTAssertNil(none.failedOffer)
+        let sent = await none.sample(.failed)
+        XCTAssertNil(sent)
+        XCTAssertEqual(page.samples, 0)
+        let quietPicking = read(AnswerPage(Self.pages()), served: quiet)
+        _ = await quietPicking.run(inPeek: [])
+        XCTAssertFalse(quietPicking.missingOffer)
+    }
+
+    func testASentPageIsTheMaskedPageWithItsPicture() async throws {
+        let page = AnswerPage { _ in nil }
+        let read = await failedRead(page)
+        let made = await read.sample(.failed)
+        let sample = try XCTUnwrap(made)
+        XCTAssertEqual(page.samples, 1)
+        XCTAssertTrue(page.scripts.contains { $0.contains("{sample:true}") && $0.contains(#""amazon.fr""#) })
+
+        let request = sample.request
+        XCTAssertEqual(request.site, "amazon.fr")
+        XCTAssertEqual(request.why, .failed)
+        XCTAssertEqual(request.rulesVersion, "2026-12-13.7")
+        XCTAssertEqual(request.census.page, .orders)
+        XCTAssertEqual(request.layout, "<!doctype html><html><body><p>Xxxxxx 00</p></body></html>")
+        XCTAssertEqual(request.layoutCut, false)
+        // The picture: a JPEG at most 1,080 wide, under 2,000,000 bytes, the one shown.
+        let jpeg = try XCTUnwrap(Data(base64Encoded: try XCTUnwrap(request.screenshot)))
+        XCTAssertEqual(jpeg, sample.picture)
+        XCTAssertEqual(Array(jpeg.prefix(3)), [0xFF, 0xD8, 0xFF])
+        XCTAssertLessThan(jpeg.count, 2_000_000)
+        XCTAssertEqual(Self.width(jpeg), 1080)
+
+        // The body as the server takes it.
+        let body = try XCTUnwrap(try JSONSerialization.jsonObject(with: JSONEncoder.deliveryTracker.encode(request)) as? [String: Any])
+        XCTAssertEqual(Set(body.keys), ["site", "why", "rulesVersion", "census", "layout", "layoutCut", "screenshot"])
+        XCTAssertEqual(body["why"] as? String, "failed")
+        XCTAssertEqual(body["layoutCut"] as? Bool, false)
+        XCTAssertEqual((body["census"] as? [String: Any])?["fingerprint"] as? String, "0a1b2c3d")
+        let notUnderstood = try JSONEncoder.deliveryTracker.encode(ShopPageSampleRequestWhy.notUnderstood)
+        XCTAssertEqual(String(data: notUnderstood, encoding: .utf8), #""not_understood""#)
+    }
+
+    func testAPageRefusedOrPutBackIsntSent() async {
+        // The reader refuses it (a sign-in or check page, a password field, a page off the site).
+        let refused = AnswerPage { _ in nil }
+        refused.sampled = { _ in #"{"schema":1,"rules":"2026-12-13.7","page":"other","understood":false,"census":\#(Self.census),"sample":null}"# }
+        let refusedRead = await failedRead(refused)
+        let refusedSample = await refusedRead.sample(.failed)
+        XCTAssertNil(refusedSample)
+        XCTAssertNil(refused.scripts.first { $0 == ShopReading.masked }, "Nothing pictured")
+
+        // A page whose scripts put something back is masked again, then pictured.
+        let once = AnswerPage { _ in nil }
+        once.checks = ["changed"]
+        let onceRead = await failedRead(once)
+        let onceSample = await onceRead.sample(.failed)
+        XCTAssertNotNil(onceSample)
+        XCTAssertEqual(once.samples, 2)
+        // Also where it changed while it was pictured.
+        let during = AnswerPage { _ in nil }
+        during.checks = ["masked", "changed"]
+        let duringRead = await failedRead(during)
+        let duringSample = await duringRead.sample(.failed)
+        XCTAssertNotNil(duringSample)
+        XCTAssertEqual(during.samples, 2)
+
+        // One that keeps doing it isn't sent.
+        let restless = AnswerPage { _ in nil }
+        restless.checks = Array(repeating: "changed", count: 10)
+        let restlessRead = await failedRead(restless)
+        let restlessSample = await restlessRead.sample(.failed)
+        XCTAssertNil(restlessSample)
+        XCTAssertEqual(restless.samples, 3)
+
+        // Nor one with no picture (a web view out of a window).
+        let unseen = AnswerPage { _ in nil }
+        let unseenRead = await failedRead(unseen)
+        unseen.image = nil
+        let unseenSample = await unseenRead.sample(.failed)
+        XCTAssertNil(unseenSample)
+    }
+
+    func testSomethingMissingLoadsTheOrdersPageAgainAndSendsIt() async throws {
+        let page = AnswerPage(Self.pages())
+        page.sampled = { _ in Self.sampled }
+        page.image = Self.picture()
+        let read = read(page)
+        _ = await read.run(inPeek: [])
+        XCTAssertTrue(read.missingOffer)
+        let loads = page.loads.count
+        let made = await read.sample(.missing)
+        XCTAssertEqual(made?.request.why, .missing)
+        XCTAssertEqual(page.loads.count, loads + 1)
+        XCTAssertEqual(page.loads.last, read.start)
+        XCTAssertEqual(page.samples, 1)
+    }
+
+    func testSendingShowsThePageThenSaysWhetherPeekKeptIt() async throws {
+        let read = await failedRead()
+        let send = ShopPageSend(read: read, why: .failed)
+        XCTAssertEqual(send.state, .preparing)
+        await send.prepare()
+        guard case .ready(let sample) = send.state else { return XCTFail("Ready, not \(send.state)") }
+        XCTAssertEqual(send.image?.width, 1080, "The picture as sent")
+
+        var sent: [ShopPageSampleRequest] = []
+        await send.send { sent.append($0); return true }
+        XCTAssertEqual(sent, [sample.request])
+        XCTAssertEqual(send.state, .sent(sample))
+        XCTAssertNil(read.failedOffer, "Once kept, it isn't offered again")
+
+        // Not kept (the day's are in), refused (a shop that takes none now, too big, too many this hour), offline, or
+        // nowhere to send it: it failed, and is offered again.
+        let delivers: [(@MainActor (ShopPageSampleRequest) async throws -> Bool)?] = [
+            { _ in false },
+            { _ in throw DeliveryAPIError.serviceFailed(409) },
+            { _ in throw DeliveryAPIError.rateLimited(60) },
+            { _ in throw URLError(.notConnectedToInternet) },
+            nil,
+        ]
+        for deliver in delivers {
+            let other = await failedRead()
+            let failing = ShopPageSend(read: other, why: .failed)
+            await failing.prepare()
+            await failing.send(deliver)
+            XCTAssertEqual(failing.state, .failed)
+            XCTAssertEqual(other.failedOffer, .failed)
+        }
+
+        // One that can't be prepared fails before anything goes.
+        let refused = AnswerPage { _ in nil }
+        refused.sampled = { _ in #"{"schema":1,"page":"orders","understood":false,"sample":null}"# }
+        let refusedSend = ShopPageSend(read: await failedRead(refused), why: .failed)
+        await refusedSend.prepare()
+        XCTAssertEqual(refusedSend.state, .failed)
+        XCTAssertNil(refusedSend.image)
+    }
+
+    func testAPictureIsAJPEGAtMost1080WideAndUnder2MB() throws {
+        let phone = try XCTUnwrap(ShopPagePicture.jpeg(Self.picture(width: 1290, height: 2796)))
+        XCTAssertEqual(Array(phone.prefix(3)), [0xFF, 0xD8, 0xFF])
+        XCTAssertEqual(Self.width(phone), 1080)
+        let narrow = try XCTUnwrap(ShopPagePicture.jpeg(Self.picture(width: 600, height: 1300)))
+        XCTAssertEqual(Self.width(narrow), 600, "A narrower one keeps its width")
+
+        // One too detailed for 2,000,000 bytes is made smaller until it fits.
+        let (width, height) = (1080, 4000)
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        var state: UInt64 = 0x9E37_79B9_7F4A_7C15
+        bytes.withUnsafeMutableBytes { raw in
+            for index in raw.bindMemory(to: UInt64.self).indices {
+                state ^= state << 13
+                state ^= state >> 7
+                state ^= state << 17
+                raw.storeBytes(of: state, toByteOffset: index * 8, as: UInt64.self)
+            }
+        }
+        let noise = try XCTUnwrap(CGImage(
+            width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+            provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent
+        ))
+        let fitted = try XCTUnwrap(ShopPagePicture.jpeg(noise))
+        XCTAssertLessThan(fitted.count, 2_000_000)
+        XCTAssertEqual(Array(fitted.prefix(3)), [0xFF, 0xD8, 0xFF])
+    }
+
     // MARK: - The shared reader in WebKit
 
     /// The shared fixtures in a web view, each under the address it stands for on a made-up site (`shop.invalid`,
@@ -468,6 +773,8 @@ final class ShopReadTests: XCTestCase {
             }
         }
 
+        func picture() async -> CGImage? { await web.shopPicture() }
+
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
             action.request.url == current && action.navigationType == .other ? .allow : .cancel
         }
@@ -499,4 +806,40 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(list.picks.map(\.kind), [.delivered, .onTheWay, .notShipped, .nothing])
         XCTAssertEqual(list.onTheWay[0].picks[1].carrier, "UPS")
     }
+
+    #if os(iOS)
+    /// The orders fixture masked by the shared reader in a web view on the screen, as under a read's sheet, then pictured:
+    /// none of its words is left in the page, its layout or its picture's page.
+    func testTheSharedReaderMasksAFixtureThatIsThenPictured() async throws {
+        let served = Self.served.replacingOccurrences(of: #""hosts": ["www.amazon.fr", "amazon.fr"]"#, with: #""hosts": ["shop.invalid"]"#)
+        let rules = Self.rules(served)
+        let site = try XCTUnwrap(rules.sites.first { $0.site == "amazon.fr" })
+        let window = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first)
+        let page = FixturePage()
+        window.insertSubview(page.web, at: 0)
+        defer { page.web.removeFromSuperview() }
+        let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
+                            pageTimeout: .seconds(20))
+        page.owner = read
+        read.page = page
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+
+        let made = await read.sample(.missing)
+        let sample = try XCTUnwrap(made)
+        XCTAssertEqual(page.loads.last?.path, "/your-orders/orders")
+        XCTAssertEqual(sample.request.census.page, .orders)
+        XCTAssertNotNil(sample.request.census.width)
+        XCTAssertFalse(sample.request.layout.isEmpty)
+        let innerText = await page.evaluate("(function(){return document.body.innerText;})()")
+        let text = try XCTUnwrap(innerText)
+        for word in ["Bouilloire", "402-0000000-0000001", "Lampe"] {
+            XCTAssertFalse(sample.request.layout.contains(word), word)
+            XCTAssertFalse(text.contains(word), word)
+        }
+        XCTAssertEqual(Array(sample.picture.prefix(3)), [0xFF, 0xD8, 0xFF])
+        XCTAssertLessThanOrEqual(try XCTUnwrap(Self.width(sample.picture)), 1080)
+        XCTAssertLessThan(sample.picture.count, 2_000_000)
+    }
+    #endif
 }

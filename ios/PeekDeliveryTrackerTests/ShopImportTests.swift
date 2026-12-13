@@ -58,6 +58,24 @@ final class ShopImportTests: XCTestCase {
         XCTAssertEqual(unsigned.value.shops.first?.paths?.orders, "/gp/css/order-history")
     }
 
+    func testPagesAreAskedForOnlyWhereTheSignedRulesSaySo() throws {
+        let trust = ShopTestSigning.trust
+        XCTAssertNil(try ShopImportResponseReader.decode(Self.served, trust: trust).shops.first?.samples)
+        let asking = Self.amazon.replacingOccurrences(of: #""enabled": true,"#, with: #""enabled": true, "samples": true,"#)
+        XCTAssertNotEqual(asking, Self.amazon)
+        let signed = try ShopImportResponseReader.decode(ShopTestSigning.body(ShopTestSigning.shop(asking)), trust: trust)
+        XCTAssertEqual(signed.shops.first?.samples, true)
+        // The copy served beside the signed rules can't ask for them.
+        let unsigned = try ShopImportResponseReader.decode(ShopTestSigning.body(ShopTestSigning.shop(Self.amazon, unsigned: asking)),
+                                                           trust: trust)
+        XCTAssertNil(unsigned.shops.first?.samples)
+        // Nor can a value that isn't true or false, which leaves the shop as it is.
+        let odd = Self.amazon.replacingOccurrences(of: #""enabled": true,"#, with: #""enabled": true, "samples": "yes","#)
+        let oddShops = try ShopImportResponseReader.decode(ShopTestSigning.body(ShopTestSigning.shop(odd)), trust: trust).shops
+        XCTAssertEqual(oddShops.map(\.shop), ["amazon"])
+        XCTAssertNil(oddShops.first?.samples)
+    }
+
     func testAShopWhoseRulesDontVerifyDropsOut() throws {
         let trust = ShopTestSigning.trust
         let tampered = ShopTestSigning.shop(Self.amazon, signedRules: Self.amazon.replacingOccurrences(of: "amazon.fr", with: "amazon.de"))

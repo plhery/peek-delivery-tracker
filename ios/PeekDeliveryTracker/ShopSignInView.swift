@@ -199,6 +199,8 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
         }
     }
 
+    func picture() async -> CGImage? { await web.shopPicture() }
+
     // A script's address keeps its page's; a load's waits for its page to commit.
     private func addressChanged(_ url: URL?) {
         guard !web.isLoading, let url else { return }
@@ -273,6 +275,25 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
         case .block?, nil: break
         }
         return nil
+    }
+}
+
+extension WKWebView {
+    /// The page as the web view shows it, its visible part, once WebKit has drawn what was pending: only while the web
+    /// view is in a window at a real size (a read's, under its sheet).
+    func shopPicture() async -> CGImage? {
+        guard window != nil, bounds.width >= 1, bounds.height >= 1 else { return nil }
+        let configuration = WKSnapshotConfiguration()
+        configuration.afterScreenUpdates = true
+        return await withCheckedContinuation { answer in
+            takeSnapshot(with: configuration) { image, _ in
+                #if os(macOS)
+                answer.resume(returning: image?.cgImage(forProposedRect: nil, context: nil, hints: nil))
+                #else
+                answer.resume(returning: image?.cgImage)
+                #endif
+            }
+        }
     }
 }
 

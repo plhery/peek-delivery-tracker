@@ -755,7 +755,9 @@ Key server modules:
     item, grouped by the order its Track link names; a delivered item there links to an
     overview page, whose order, shipment and package give its Track page). Paths are matched
     without the language segment the rules' `paths.language` finds (`/-/en/` on a site shown
-    in English).
+    in English). An orders page without an order is an empty list where the rules'
+    `read.orders.list` is on it and no link names an order (none in the period it shows), so
+    the read says there is nothing to add; otherwise the shop changed its page.
   - The reader reads by page structure, link paths and the page's state, not by one
     language's words, so it reads any site in any display language. Days, months, the order
     of a date in numbers, the words after a number (年 月 日) and before or after noon come

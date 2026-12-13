@@ -303,7 +303,13 @@
       next = target ? target.href : null;
       return next !== null;
     });
-    return { page: 'orders', understood: orders.length > 0, orders: orders, next: next };
+    // No order on the page: an empty list (none in the period it shows) where the rules' `list` is there and no link
+    // names an order; otherwise the shop changed its page.
+    var empty = !orders.length && all(doc, rule.list).length > 0 && !select(doc, 'a[href]').some(function (link) {
+      var target = onSite(link.getAttribute('href'));
+      return target !== null && param(target, params.order) !== null;
+    });
+    return { page: 'orders', understood: orders.length > 0 || empty, orders: orders, next: next };
   }
 
   // A Track page: the state the shop renders it from (JSON in a script), the number and carrier it shows, its updates.

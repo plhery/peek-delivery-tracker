@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-13.5",
+  "version": "2026-12-13.6",
   "enabled": true,
   "paths": {
     "signIn": ["/ap/signin"],
@@ -224,7 +224,8 @@
         ".od-status-message", ".past-purchase-tile__asin-information-secondary-text-container",
         ".past-purchase-tile__asin-information-primary-text-container"
       ],
-      "next": ["ul.a-pagination li.a-last a"]
+      "next": ["ul.a-pagination li.a-last a"],
+      "list": ["#your-orders-mobile-content-container__end-of-items-divider", ".your-orders-content-container__content"]
     },
     "track": {
       "state": { "css": "script[type='a-state']", "attr": "data-a-state", "key": "page-state" },

@@ -209,6 +209,18 @@ describe('the shop reader on Amazon', () => {
       .toMatchObject({ page: 'orders', understood: false, orders: [], next: null });
   });
 
+  it('reads an empty list as understood, with no orders, on the page a phone gets and the one a computer gets', () => {
+    for (const name of ['orders-empty-mobile.html', 'orders-empty.html']) {
+      expect(read(fixture(name), orders), name).toMatchObject({ page: 'orders', understood: true, orders: [], next: null });
+    }
+    // A link that names an order, which the reader can't read: the page changed, it isn't empty.
+    const changed = fixture('orders-empty.html')
+      .replace('</p>', '</p><a href="/gp/your-account/order-details?orderID=402-0000000-0000009">Détails</a>');
+    expect(read(changed, orders)).toMatchObject({ page: 'orders', understood: false, orders: [] });
+    expect(read(fixture('orders-empty.html'), orders, now, { ...amazon, read: { ...amazon.read, orders: { ...amazon.read.orders, list: [] } } }))
+      .toMatchObject({ understood: false });
+  });
+
   it('reads nothing on a sign-in or check page, nor off the site', () => {
     const signIn = read(fixture('signin.html'), 'https://www.amazon.fr/ap/signin?openid.return_to=synthetic');
 
@@ -313,7 +325,7 @@ describe('the shop reader on Amazon', () => {
     const blank = page('<html><body></body></html>');
     const { orders: list, track: one } = amazon.read;
     const css = (entry: string | { css: string }) => typeof entry === 'string' ? entry : entry.css;
-    const selectors = [...list.links, ...list.card, ...list.placed, ...list.box, ...list.items.map(css), ...list.status, ...list.next,
+    const selectors = [...list.links, ...list.card, ...list.placed, ...list.box, ...list.items.map(css), ...list.status, ...list.next, ...list.list,
       one.state.css, ...one.promise, ...one.number, ...one.carrier, ...Object.values(one.updates)];
     for (const selector of selectors) expect(() => blank.querySelectorAll(selector), selector).not.toThrow();
     for (const prefix of one.carrierPrefixes) expect(() => new RegExp(prefix, 'iu'), prefix).not.toThrow();

@@ -96,6 +96,10 @@
 [aria-checked=true] > .settings-switch { background: var(--green); }
 [aria-checked=true] > .settings-switch::after { left: 15px; }
 
+/* A page's content until the server answers what it offers: a placeholder, or the failed read and its retry. */
+.offer-wait { display: grid; gap: 12px; justify-items: start; font-size: 14px; color: var(--ink-soft); }
+.offer-wait .skeleton { justify-self: stretch; min-height: 120px; border-radius: 20px; }
+
 /* Adding parcels by email: the address to copy, each mail service's steps with the filter or the words for the chosen languages, Gmail's confirmation, and the last emails' outcome. */
 .add-by-email__start { display: inline-flex; align-items: center; gap: 8px; }
 .add-by-email__address { margin: 0; padding: 14px; font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: all; border-bottom: 1px solid var(--line); }

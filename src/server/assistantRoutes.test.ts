@@ -21,7 +21,6 @@ import { POST as token } from '../../app/oauth/token/route';
 import { guideHref } from '../guides/guideLookup';
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
 import { amazonAccountMessage } from './amazonGuide';
-import { forgetAssistantEmails } from './assistants/access';
 import { newClientId, newSecret, pkceChallenge, secretDigest, type Scope } from './assistants/settings';
 import { serverName } from './assistants/tools';
 import { SupabaseAuthenticator } from './auth';
@@ -95,7 +94,6 @@ beforeEach(() => {
   vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
   vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example');
-  vi.stubEnv('ASSISTANT_ACCOUNTS', userId);
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -120,7 +118,6 @@ beforeEach(() => {
   vi.mocked(recordParcelOrder).mockClear();
   vi.mocked(recordParcelShare).mockClear();
   vi.mocked(downloadedFile).mockReset();
-  forgetAssistantEmails();
   owners.clear();
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
@@ -290,23 +287,6 @@ describe('the MCP endpoint', () => {
     expect((await mcp(connect(['parcels:read']), 'tools/list', {}, 'legacy', from('2001:db8:5501::1'))).status).toBe(200);
   });
 
-  it('refuses an account the setting is not open to, by id or by confirmed email', async () => {
-    const secret = connect(['parcels:read'], otherUser);
-    const auth = vi.spyOn(service, 'getAuthAccount').mockResolvedValue({ email: 'sam@example.com', emailConfirmed: false, locale: null });
-    expect((await mcp(secret, 'tools/list')).status).toBe(403);
-    // A list of ids alone needs no email.
-    expect(auth).not.toHaveBeenCalled();
-
-    vi.stubEnv('ASSISTANT_ACCOUNTS', 'sam@example.com');
-    expect((await mcp(secret, 'tools/list')).status).toBe(403);
-    expect(auth).toHaveBeenCalledWith(otherUser);
-    forgetAssistantEmails();
-    auth.mockResolvedValue({ email: 'Sam@Example.com', emailConfirmed: true, locale: null });
-    expect((await mcp(secret, 'tools/list')).status).toBe(200);
-    expect((await mcp(secret, 'tools/list')).status).toBe(200);
-    expect(auth).toHaveBeenCalledTimes(2);
-  });
-
   it('takes a personal token only while personal tokens are on', async () => {
     const personal = connect(['parcels:read'], userId, 'personal');
     const refused = await mcp(personal, 'tools/list');
@@ -317,13 +297,12 @@ describe('the MCP endpoint', () => {
   });
 
   it('limits each grant to 120 requests a minute', async () => {
-    // An account the setting is closed to answers fastest, and still counts.
     const secret = connect(['parcels:read'], otherUser);
-    for (let index = 0; index < 120; index += 1) expect((await mcp(secret, 'tools/list')).status).toBe(403);
+    for (let index = 0; index < 120; index += 1) expect((await mcp(secret, 'tools/list')).status).toBe(200);
     const limited = await mcp(secret, 'tools/list');
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0);
-    expect((await mcp(connect(['parcels:read'], otherUser), 'tools/list')).status).toBe(403);
+    expect((await mcp(connect(['parcels:read'], otherUser), 'tools/list')).status).toBe(200);
   });
 
   it('lists every tool to every grant, each request on its own, each naming the scope it needs', async () => {
@@ -1184,7 +1163,6 @@ describe('the MCP endpoint', () => {
 
     const elsewhere = await call(secret, 'get_parcel', { parcel: '7d000000-0000-4000-a000-0000000000ff' });
     expect(elsewhere.result).toMatchObject({ isError: true, content: [{ text: 'No such parcel in this Peek account.' }] });
-    vi.stubEnv('ASSISTANT_ACCOUNTS', `${userId},${otherUser}`);
     const other = await call(connect(['parcels:read', 'parcels:edit'], otherUser), 'archive_parcel', { parcel: parcel.id });
     expect(other.result).toMatchObject({ isError: true });
     expect(archive).toHaveBeenCalledTimes(1);
@@ -1199,7 +1177,6 @@ describe('the MCP endpoint', () => {
   }
 
   function otherAccount(): string {
-    vi.stubEnv('ASSISTANT_ACCOUNTS', `${userId},${otherUser}`);
     return connect(['parcels:read', 'parcels:write', 'parcels:edit'], otherUser);
   }
 
@@ -1720,13 +1697,13 @@ describe('the MCP endpoint', () => {
     expect(fetched).not.toHaveBeenCalled();
   });
 
-  it('opens no stream and ends no session, and is not there when no account may connect', async () => {
+  it('opens no stream and ends no session, and is not there where assistants are switched off', async () => {
     for (const handler of [mcpGet, mcpDelete]) {
       const response = handler();
       expect(response.status).toBe(405);
       expect(response.headers.get('allow')).toBe('POST');
     }
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+    vi.stubEnv('ASSISTANTS', 'off');
     for (const handler of [mcpGet, mcpDelete]) expect(handler().status).toBe(404);
   });
 
@@ -1862,27 +1839,6 @@ describe('the OAuth endpoints', () => {
     expect((await json.json()).error).toBe('invalid_request');
   });
 
-  it('give no token to an account the setting is no longer open to', async () => {
-    vi.spyOn(service, 'redeemAssistantCode').mockResolvedValue({ userId: otherUser, grantId: '6c000000-0000-4000-a000-0000000000f2', scopes: ['parcels:read'] });
-    const refresh = vi.spyOn(service, 'refreshAssistantTokens').mockResolvedValue({ userId: otherUser, grantId: '6c000000-0000-4000-a000-0000000000f2', scopes: ['parcels:read'], rotated: true });
-    const answers = [
-      await token(form('/oauth/token', {
-        grant_type: 'authorization_code', code: newSecret('code'), redirect_uri: 'https://assistant.example.com/callback', code_verifier: 'v'.repeat(64), client_id: newClientId(),
-      }), none),
-      await token(form('/oauth/token', { grant_type: 'refresh_token', refresh_token: newSecret('refresh'), client_id: newClientId() }), none),
-    ];
-    for (const answer of answers) {
-      expect(answer.status).toBe(400);
-      const body = await answer.json();
-      expect(body.error).toBe('invalid_grant');
-      expect(body).not.toHaveProperty('access_token');
-    }
-    refresh.mockResolvedValue({ userId, grantId: '6c000000-0000-4000-a000-0000000000f3', scopes: ['parcels:read'], rotated: true });
-    const renewed = await token(form('/oauth/token', { grant_type: 'refresh_token', refresh_token: newSecret('refresh'), client_id: newClientId() }), none);
-    expect(renewed.status).toBe(200);
-    expect(await renewed.json()).toMatchObject({ token_type: 'Bearer', scope: 'parcels:read' });
-  });
-
   it('name each refusal\'s OAuth error in its request line', async () => {
     const output = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     vi.spyOn(service, 'refreshAssistantTokens').mockResolvedValue(null);
@@ -1930,8 +1886,8 @@ describe('the OAuth endpoints', () => {
     expect(revoked).toHaveBeenCalledWith(secretDigest(secret), null);
   });
 
-  it('and the MCP endpoint are not there when no account may connect', async () => {
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+  it('and the MCP endpoint are not there where assistants are switched off', async () => {
+    vi.stubEnv('ASSISTANTS', 'off');
     expect((await mcp(connect(['parcels:read']), 'tools/list')).status).toBe(404);
     for (const handler of [protectedResource, mcpResource, authorizationServer, homeAssistant]) expect(handler().status).toBe(404);
     expect((await token(form('/oauth/token', { grant_type: 'refresh_token' }), none)).status).toBe(404);
@@ -1939,8 +1895,8 @@ describe('the OAuth endpoints', () => {
     expect((await register(new NextRequest('https://peek.example/oauth/register', {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ redirect_uris: ['https://assistant.example.com/callback'] }),
     }), none)).status).toBe(404);
-    // A list without the canonical origin connects nothing either.
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '*');
+    // Nor are they without the canonical origin, their issuer.
+    vi.stubEnv('ASSISTANTS', '');
     vi.stubEnv('CANONICAL_ORIGIN', '');
     expect(protectedResource().status).toBe(404);
   });
@@ -1997,9 +1953,9 @@ describe('the parcels a token reads as JSON', () => {
   });
 
   it('shares each grant\'s 120 requests a minute with the MCP endpoint', async () => {
-    // An account the setting is closed to answers fastest, and still counts.
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([]);
     const secret = connect(['parcels:read'], otherUser);
-    for (let index = 0; index < 120; index += 1) expect((await read(secret)).status).toBe(403);
+    for (let index = 0; index < 120; index += 1) expect((await read(secret)).status).toBe(200);
     expect((await mcp(secret, 'tools/list')).status).toBe(429);
   });
 
@@ -2014,10 +1970,10 @@ describe('the parcels a token reads as JSON', () => {
     expect((await read(personal)).status).toBe(200);
   });
 
-  it('is not there when no account may connect', async () => {
+  it('is not there where assistants are switched off', async () => {
     vi.spyOn(service, 'listAccountPackages').mockResolvedValue([]);
     const secret = connect(['parcels:read']);
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+    vi.stubEnv('ASSISTANTS', 'off');
     expect((await read(secret)).status).toBe(404);
     vi.stubEnv('PERSONAL_TOKENS', 'on');
     expect((await read(connect(['parcels:read'], userId, 'personal'))).status).toBe(404);
@@ -2039,25 +1995,13 @@ describe('the account\'s assistants', () => {
     });
   }
 
-  it('are not there when no account may connect, or for an account the setting is not open to', async () => {
+  it('are not there where assistants are switched off', async () => {
     const read = vi.spyOn(service, 'assistantGrants').mockResolvedValue([connection]);
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
-    expect((await readAssistants(signedIn('GET'), none)).status).toBe(404);
-    vi.stubEnv('ASSISTANT_ACCOUNTS', otherUser);
+    vi.stubEnv('ASSISTANTS', 'off');
     expect((await readAssistants(signedIn('GET'), none)).status).toBe(404);
     vi.stubEnv('PERSONAL_TOKENS', 'on');
     expect((await createToken(signedIn('POST', undefined, { name: 'Home script', scopes: ['parcels:read'] }), none)).status).toBe(404);
     expect(read).not.toHaveBeenCalled();
-  });
-
-  it('name an account by its confirmed email only, as the MCP endpoint does', async () => {
-    vi.spyOn(service, 'assistantGrants').mockResolvedValue([connection]);
-    const auth = vi.spyOn(service, 'getAuthAccount').mockResolvedValue({ email: 'sam@example.com', emailConfirmed: false, locale: null });
-    vi.stubEnv('ASSISTANT_ACCOUNTS', 'sam@example.com');
-    expect((await readAssistants(signedIn('GET'), none)).status).toBe(404);
-    forgetAssistantEmails();
-    auth.mockResolvedValue({ email: 'sam@example.com', emailConfirmed: true, locale: null });
-    expect((await readAssistants(signedIn('GET'), none)).status).toBe(200);
   });
 
   it('lists the connections, the address to connect to and whether what they add is notified', async () => {
@@ -2070,7 +2014,7 @@ describe('the account\'s assistants', () => {
     expect(notify).toHaveBeenCalledWith(userId);
   });
 
-  it('switches the notification of the parcels they add, for an account they may connect to', async () => {
+  it('switches the notification of the parcels they add', async () => {
     vi.spyOn(service, 'assistantGrants').mockResolvedValue([connection]);
     const save = vi.spyOn(service, 'setAssistantAddedNotify').mockResolvedValue(false);
     const response = await setAssistantsNotify(signedIn('PATCH', undefined, { notifyAdded: false }), none);
@@ -2080,7 +2024,7 @@ describe('the account\'s assistants', () => {
     for (const payload of [{}, { notifyAdded: 'no' }, { notifyAdded: null }]) {
       expect((await setAssistantsNotify(signedIn('PATCH', undefined, payload), none)).status, JSON.stringify(payload)).toBe(400);
     }
-    vi.stubEnv('ASSISTANT_ACCOUNTS', otherUser);
+    vi.stubEnv('ASSISTANTS', 'off');
     expect((await setAssistantsNotify(signedIn('PATCH', undefined, { notifyAdded: true }), none)).status).toBe(404);
     expect(save).toHaveBeenCalledOnce();
   });
@@ -2115,12 +2059,12 @@ describe('the account\'s assistants', () => {
     expect((await createToken(signedIn('POST', undefined, { name: 'Home script', scopes: ['parcels:read'] }), none)).status).toBe(409);
   });
 
-  it('disconnects one, even for an account the setting is no longer open to', async () => {
+  it('disconnects one, even where assistants are switched off since', async () => {
     const revokeGrant = vi.spyOn(service, 'revokeAssistantGrant').mockResolvedValue(true);
     const route = (id: string) => ({ params: Promise.resolve({ id }) });
     expect((await disconnect(signedIn('DELETE', `/api/account/assistants/${connection.id}`), route(connection.id.toUpperCase()))).status).toBe(204);
     expect(revokeGrant).toHaveBeenCalledWith(userId, connection.id);
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+    vi.stubEnv('ASSISTANTS', 'off');
     expect((await disconnect(signedIn('DELETE', `/api/account/assistants/${connection.id}`), route(connection.id))).status).toBe(204);
     revokeGrant.mockResolvedValue(false);
     expect((await disconnect(signedIn('DELETE', `/api/account/assistants/${connection.id}`), route(connection.id))).status).toBe(404);
@@ -2128,7 +2072,7 @@ describe('the account\'s assistants', () => {
     expect(revokeGrant).toHaveBeenCalledTimes(3);
   });
 
-  it('take the owner\'s consent only from an account the setting is open to', async () => {
+  it('take the owner\'s consent while assistants can connect', async () => {
     const client = { id: newClientId(), name: 'Example Assistant', uri: null, redirectUris: ['https://assistant.example.com/callback'] };
     vi.spyOn(service, 'assistantClient').mockResolvedValue(client);
     const open = vi.spyOn(service, 'openAssistantCode').mockResolvedValue(undefined);
@@ -2147,9 +2091,7 @@ describe('the account\'s assistants', () => {
     for (const payload of [{ query, approve: 'yes' }, { query: 42, approve: true }, { query, approve: true, scopes: 'parcels:read' }, { query: 'x'.repeat(8_001), approve: true }]) {
       expect((await consent(signedIn('POST', path, payload), none)).status, JSON.stringify(payload).slice(0, 80)).toBe(400);
     }
-    vi.stubEnv('ASSISTANT_ACCOUNTS', otherUser);
-    expect((await consent(signedIn('POST', path, { query, approve: true }), none)).status).toBe(403);
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+    vi.stubEnv('ASSISTANTS', 'off');
     expect((await consent(signedIn('POST', path, { query, approve: true }), none)).status).toBe(404);
     expect(open).toHaveBeenCalledTimes(1);
   });

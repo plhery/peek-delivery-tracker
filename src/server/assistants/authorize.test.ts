@@ -4,7 +4,7 @@ import { readAuthorizationRequest, redirectWith } from './authorize';
 import type { AssistantClient } from './clients';
 import { assistantSettings, newClientId, pkceChallenge } from './settings';
 
-const settings = assistantSettings({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://peek.example' } as unknown as NodeJS.ProcessEnv)!;
+const settings = assistantSettings({ CANONICAL_ORIGIN: 'https://peek.example' } as unknown as NodeJS.ProcessEnv)!;
 const challenge = pkceChallenge('v'.repeat(64));
 const callback = 'https://assistant.example.com/oauth/callback';
 const single: AssistantClient = { id: newClientId(), name: 'Example Assistant', uri: null, redirectUris: [callback] };
@@ -56,7 +56,7 @@ describe('an authorization request', () => {
     const fetching = vi.spyOn(globalThis, 'fetch');
     // A development server's page is on HTTP, which the consent page never links to.
     for (const [origin, uri] of [['https://peek.example', 'https://peek.example/assistants'], ['http://127.0.0.1:3418', null]] as const) {
-      const local = assistantSettings({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: origin } as unknown as NodeJS.ProcessEnv)!;
+      const local = assistantSettings({ CANONICAL_ORIGIN: origin } as unknown as NodeJS.ProcessEnv)!;
       const id = `${origin}/oauth/clients/home-assistant.json`;
       const redirect = 'https://my.home-assistant.io/redirect/oauth';
       const read = await readAuthorizationRequest(local, service, query({ client_id: id, redirect_uri: redirect, resource: null }));

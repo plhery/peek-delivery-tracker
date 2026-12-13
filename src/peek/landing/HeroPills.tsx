@@ -11,12 +11,12 @@ import { useReducedMotion } from './useLive';
 
 /**
  * Above the title on a first visit, what Peek is in a few words: open source, with its carriers; the iPhone app's
- * rating, where the site states one; and "AI-ready" where every account may connect an assistant, which leads down the
+ * rating, where the site states one; and "AI-ready" where assistants can connect, which leads down the
  * page to the section that says how. Each of the two counts as it is shown and as it is followed.
  */
 export function HeroPills() {
   const { t } = useI18n();
-  const { source, assistantsForAll } = useSite();
+  const { source, assistants } = useSite();
   const appStore = useAppStore();
   const rating = useRating();
   const still = useReducedMotion();
@@ -45,6 +45,6 @@ export function HeroPills() {
       ? <a ref={rated} className="door-pill door-pill--rating" href={appStoreLink(appStore, 'web-rating')} target="_blank" rel="noopener noreferrer" suppressHydrationWarning
         onClick={() => followed('pill-rating')}>{stars}</a>
       : <span ref={rated} className="door-pill door-pill--rating" suppressHydrationWarning>{stars}</span>)}
-    {assistantsForAll && <a ref={ready} className="door-pill door-pill--ai" href={`#${AUTO_ID}`} onClick={toSection}><PeekAiSparkle />{t('landing.pill.ai')}</a>}
+    {assistants && <a ref={ready} className="door-pill door-pill--ai" href={`#${AUTO_ID}`} onClick={toSection}><PeekAiSparkle />{t('landing.pill.ai')}</a>}
   </div>;
 }

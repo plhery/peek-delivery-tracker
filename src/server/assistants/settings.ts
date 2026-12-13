@@ -1,21 +1,18 @@
 import 'server-only';
 
 import { createHash, randomBytes } from 'node:crypto';
-import { accountList, listsAccount, type AccountList } from '../accountList';
 import { canonicalOrigin } from '../siteHosts';
 import { SettingError } from '../settingError';
 
 /**
- * Connecting assistants (Claude, ChatGPT, Gemini and other MCP clients) and scripts to an account. Peek is its own
- * OAuth authorization server at the site's origin, and serves the MCP endpoint at `/mcp`.
+ * Connecting assistants (Claude, ChatGPT, Gemini and other MCP clients) and scripts to an account, open to every
+ * account. Peek is its own OAuth authorization server at the site's origin, and serves the MCP endpoint at `/mcp`.
  */
 export interface AssistantSettings {
   /** The OAuth issuer: the site's canonical origin. */
   issuer: string;
   /** The MCP endpoint, the one resource tokens are issued for. */
   resource: string;
-  /** Who may connect: everyone, or the accounts named by id or email. */
-  accounts: AccountList;
 }
 
 /**
@@ -34,15 +31,18 @@ export const ACCESS_TOKEN_SECONDS = 3_600;
 export const REFRESH_TOKEN_DAYS = 60;
 
 /**
- * Reads the settings. Without `ASSISTANT_ACCOUNTS` no assistant can connect and this returns null. A malformed list,
- * or one without `CANONICAL_ORIGIN`, throws, so a deployment fails at startup.
+ * Reads the settings. Assistants connect wherever the site has a `CANONICAL_ORIGIN`, the OAuth issuer, unless
+ * `ASSISTANTS` is `off`; elsewhere none can and this returns null. `ASSISTANTS=on` without the origin, or any other
+ * value, throws, so a deployment fails at startup.
  */
 export function assistantSettings(env: NodeJS.ProcessEnv = process.env): AssistantSettings | null {
-  if (!env.ASSISTANT_ACCOUNTS?.trim()) return null;
-  const accounts = accountList(env.ASSISTANT_ACCOUNTS, 'ASSISTANT_ACCOUNTS');
+  const switched = env.ASSISTANTS?.trim().toLowerCase() ?? '';
+  if (switched && switched !== 'on' && switched !== 'off') throw new SettingError('ASSISTANTS must be on or off');
+  if (switched === 'off') return null;
   const issuer = canonicalOrigin(env);
-  if (!issuer) throw new SettingError('ASSISTANT_ACCOUNTS needs CANONICAL_ORIGIN');
-  return { issuer, resource: `${issuer}/mcp`, accounts };
+  if (!issuer && switched === 'on') throw new SettingError('ASSISTANTS needs CANONICAL_ORIGIN');
+  if (!issuer) return null;
+  return { issuer, resource: `${issuer}/mcp` };
 }
 
 /** The same reading for request handling: a malformed set connects nothing, and startup reports it. */
@@ -61,10 +61,6 @@ export function assistantsConfigured(env: NodeJS.ProcessEnv = process.env): Assi
  */
 export function personalTokensOpen(env: NodeJS.ProcessEnv = process.env): boolean {
   return env.PERSONAL_TOKENS?.trim() === 'on';
-}
-
-export function assistantsOpenTo(settings: AssistantSettings, account: { id: string; email?: string | null }): boolean {
-  return listsAccount(settings.accounts, account);
 }
 
 /** The scopes named in a space-separated list, in Peek's order; others are left out. */

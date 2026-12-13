@@ -483,9 +483,10 @@ Key server modules:
     "Unsubscribe" posts straight to the route. Both addresses name the email's language
     (`lang`), which the page speaks over the browser's own choice.
   - Tokens stay out of request logs and error reports.
-- **Adding parcels by email**: an account the server opens it to (`INBOUND_EMAIL_ACCOUNTS`)
-  gets a forwarding address whose random token (16 base32 characters, 80 bits) names it.
-  Every other account gets 404 from `/api/account/inbox`, so Settings shows no row.
+- **Adding parcels by email**: where the server takes email (`INBOUND_EMAIL_ADDRESS`), every
+  account gets a forwarding address whose random token (16 base32 characters, 80 bits)
+  names it. Settings shows the row from the start; elsewhere `/api/account/inbox` answers
+  404, and the row goes.
   Setting it up twice at once gives both the same address; only renewing replaces it.
   - Settings shows the address to forward one email to, and what the last emails did. The
     steps for having the mail service forward by itself are folded away under it
@@ -774,11 +775,11 @@ Key server modules:
     the account's parcels from that site still out as paused (`shop.paused` on the row,
     `POST /api/account/shop-import/reads`), so every device says their updates stopped; the
     server keeps following what it can. The next read clears it.
-- **Assistants**: an account the server opens it to (`ASSISTANT_ACCOUNTS`) can connect an
-  assistant (Claude, ChatGPT, Gemini, any MCP client); Settings leads to the public
-  page at `/assistants`. Every
-  other account gets 404 from `/api/account/assistants`, so Settings shows no row; with no
-  list, `/mcp`, `/oauth/*` and their `.well-known` documents are not there.
+- **Assistants**: where the site has a canonical origin and `ASSISTANTS` is not `off`, every
+  account can connect an assistant (Claude, ChatGPT, Gemini, any MCP client); Settings
+  shows the row from the start and leads to the public page at `/assistants`. Elsewhere
+  `/api/account/assistants`, `/mcp`, `/oauth/*` and their `.well-known` documents are not
+  there, and the row goes.
   - Peek is the OAuth 2.1 authorization server of its own MCP endpoint, `/mcp`, with the
     canonical origin as issuer. Clients are public: PKCE with S256 only, the exact redirect
     address they registered (any port on this computer's loopback), and the issuer in each
@@ -987,7 +988,7 @@ Key server modules:
 | `/guides`, `/guides/<slug>`; `/<language>/guides`, `/<language>/guides/<slug>` | Only where `GUIDE_PAGES` is on ([DEPLOYMENT.md](DEPLOYMENT.md)), like the carriers' pages below; elsewhere every such address is the 404 page. The guides, articles for readers who arrive from a search engine, and their list, in the address's language whatever the browser prefers. English has no prefix. Any other address below a language's guides is sent to the 404 page by the proxy ([`proxy.ts`](../proxy.ts)), so the server writes that page whole. The landing's foot lists them |
 | `/carriers`, `/carriers/<slug>`; `/<language>/carriers`, `/<language>/carriers/<slug>` | A page per carrier for readers who searched for its tracking, in the languages it is written in, and their list in each language a carrier's page is written in. A language of the app with none yet lists the English pages under its own address, marked `noindex`, out of the sitemap and named by no other language, and its links to the list lead to the English one, until its first page is written (`CARRIER_LOCALES`). Above its text, a box takes a number to the landing in the page's language without putting it in the address, with the page's carrier as a hint: the landing's carrier check asks that carrier first, and alone about a number no carrier's shape takes (`carrierHint`). Any other address below a language's carriers, a carrier's in a language it is not written in too, is sent to the 404 page as a guide's is. The guides' foot and the landing's list of guides lead to them |
 | `/<page-only language>/carriers/<slug>` | A carrier's page in a language the app does not speak (`PAGE_ONLY_LANGUAGES`), such as Finnish for Posti: its title and text in that language, everything around them in English: `<html lang>` is the page's language, named by the proxy, and the frame declares English. Its links lead to a carrier's page in its language where there is one, to the English pages elsewhere. The language has no carriers' list; any other address below it is the 404 page |
-| `/assistants`; `/<language>/assistants` | How to connect an assistant to Peek, for anyone, in the address's language: what it can do, the address to give it on the canonical origin, each assistant's steps as Settings gives them, what to ask, what Peek shares, how to disconnect and what to do when it fails. Built from the app's words (`assistants.*`), so it exists in every language of the app. Settings' Assistants page leads to it, and so does the help page. Where no assistant can connect (no `ASSISTANT_ACCOUNTS`), the proxy sends it to the 404 page and the sitemap leaves it out |
+| `/assistants`; `/<language>/assistants` | How to connect an assistant to Peek, for anyone, in the address's language: what it can do, the address to give it on the canonical origin, each assistant's steps as Settings gives them, what to ask, what Peek shares, how to disconnect and what to do when it fails. Built from the app's words (`assistants.*`), so it exists in every language of the app. Settings' Assistants page leads to it, and so does the help page. Where no assistant can connect (no `CANONICAL_ORIGIN`, or `ASSISTANTS=off`), the proxy sends it to the 404 page and the sitemap leaves it out |
 | `/email/off?lang=<language>#t=<token>` | The way out of the delivery email, from the link an email carries, in the email's language. It asks first, then switches the email off (or back on) for the account the token names, without a sign-in. The token stays after the `#` and travels only in the body of that request |
 
 Sessions belong to one origin, so every address lives on the same host. With the iPhone

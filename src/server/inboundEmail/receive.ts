@@ -24,7 +24,7 @@ import { sentByReader, sentName } from './sentByReader';
 import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 import { shortCodeNumber, shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
 import { shippingSubject } from './shippingSubject';
-import { inboundEmailOpenTo, tokenFromRecipient, type InboundEmailSettings } from './settings';
+import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
 /** What an email did; `dropped` when its address names nobody who takes email. */
 export type InboundOutcome = InboundMailResult | 'dropped';
@@ -179,14 +179,6 @@ async function keep(service: SupabaseServiceClient, userId: string, raw: Uint8Ar
     logOperationalEvent('inbound_email_keep_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'keep' });
   }
-}
-
-/** Whether the server takes email for the account (`INBOUND_EMAIL_ACCOUNTS`). */
-export async function openTo(service: SupabaseServiceClient, settings: InboundEmailSettings, userId: string): Promise<boolean> {
-  if (settings.accounts.everyone || settings.accounts.ids.has(userId)) return true;
-  const account = await service.getAuthAccount(userId);
-  const email = account?.emailConfirmed ? account.email : null;
-  return Boolean(account && inboundEmailOpenTo(settings, { id: userId, email }));
 }
 
 /** How an email is read, by its subject and sender. */
@@ -365,7 +357,6 @@ export async function receiveInboundMail(
   if (!token) return finish('dropped', 'address');
   const userId = await service.inboundMailboxOwner(token);
   if (!userId) return finish('dropped', 'unknown');
-  if (!await openTo(service, settings, userId)) return finish('dropped', 'closed');
   // The server's own email about a parcel names one the account follows already: a filter that sends it back adds
   // nothing, and spends no allowance. Its header is read first; the parsed email is checked again below, before it
   // spends an allowance of emails read.

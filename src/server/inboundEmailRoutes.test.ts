@@ -40,7 +40,6 @@ beforeEach(() => {
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
   vi.stubEnv('INBOUND_EMAIL_ADDRESS', 'add+{token}@in.example.com');
   vi.stubEnv('INBOUND_EMAIL_SECRET', SECRET);
-  vi.stubEnv('INBOUND_EMAIL_ACCOUNTS', userId);
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: 'alex@example.com', authenticatedAt: null, sessionId: null });
@@ -56,11 +55,9 @@ function signedIn(method: string, body?: unknown) {
 }
 
 describe('the account\'s forwarding address', () => {
-  it('is not there when the server takes no email, or for an account it is not open to', async () => {
+  it('is not there when the server takes no email', async () => {
     vi.stubEnv('INBOUND_EMAIL_ADDRESS', '');
     expect((await readInbox(signedIn('GET'), none)).status).toBe(404);
-    vi.stubEnv('INBOUND_EMAIL_ADDRESS', 'add+{token}@in.example.com');
-    vi.stubEnv('INBOUND_EMAIL_ACCOUNTS', 'someone@example.com');
     expect((await openInbox(signedIn('POST', {}), none)).status).toBe(404);
   });
 
@@ -168,7 +165,7 @@ describe('the account\'s forwarding address', () => {
     expect(set).toHaveBeenCalledOnce();
     set.mockResolvedValue(null);
     expect((await notifyInbox(signedIn('PATCH', { notify: true }), none)).status).toBe(404);
-    vi.stubEnv('INBOUND_EMAIL_ACCOUNTS', 'someone@example.com');
+    vi.stubEnv('INBOUND_EMAIL_ADDRESS', '');
     expect((await notifyInbox(signedIn('PATCH', { notify: true }), none)).status).toBe(404);
     expect(set).toHaveBeenCalledTimes(2);
   });
@@ -193,12 +190,10 @@ describe('the account\'s forwarding address', () => {
     expect(inbox.emailNotes).toBe(true);
   });
 
-  it('is turned off, even by an account the setting is no longer open to', async () => {
+  it('is turned off', async () => {
     const close = vi.spyOn(SupabaseServiceClient.prototype, 'closeInboundMailbox').mockResolvedValue(undefined);
     expect((await closeInbox(signedIn('DELETE'), none)).status).toBe(204);
-    vi.stubEnv('INBOUND_EMAIL_ACCOUNTS', 'someone@example.com');
-    expect((await closeInbox(signedIn('DELETE'), none)).status).toBe(204);
-    expect(close).toHaveBeenCalledTimes(2);
+    expect(close).toHaveBeenCalledOnce();
     expect(close).toHaveBeenCalledWith(userId);
   });
 });
@@ -1081,18 +1076,6 @@ describe('an email to a forwarding address', () => {
     expect(db.record.mock.calls).toEqual([[userId, 'limited', 0], [userId, 'limited', 0]]);
     expect(db.create).not.toHaveBeenCalled();
     expect(db.keep).not.toHaveBeenCalled();
-  });
-
-  it('counts nothing for an account the setting is not open to, by id or by confirmed email', async () => {
-    const db = account();
-    vi.stubEnv('INBOUND_EMAIL_ACCOUNTS', 'alex@example.com');
-    const auth = vi.spyOn(SupabaseServiceClient.prototype, 'getAuthAccount')
-      .mockResolvedValue({ email: 'alex@example.com', emailConfirmed: false, locale: null });
-    expect((await posted(mail('a@example.com', 'x', UPS))).status).toBe(202);
-    expect(db.claimReceived).not.toHaveBeenCalled();
-    auth.mockResolvedValue({ email: 'alex@example.com', emailConfirmed: true, locale: null });
-    await posted(mail('a@example.com', 'x', UPS));
-    expect(db.claimReceived).toHaveBeenCalledOnce();
   });
 
   it('records an email it cannot read as naming nothing, and takes it', async () => {

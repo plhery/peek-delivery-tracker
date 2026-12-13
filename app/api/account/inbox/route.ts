@@ -1,15 +1,16 @@
 import { apiRoute, HttpError, json, noContent, readJsonObject, requireService, requireUser, type ApiContext } from '../../../../src/server/api';
 import { servedMailResult, withAccountShops } from '../../../../src/server/inboundEmail/accountShop';
-import { inboundEmailConfigured, inboundEmailOpenTo, inboxAddress, newInboxToken, type InboundEmailSettings } from '../../../../src/server/inboundEmail/settings';
+import { inboundEmailConfigured, inboxAddress, newInboxToken, type InboundEmailSettings } from '../../../../src/server/inboundEmail/settings';
 import type { InboundMailbox } from '../../../../src/server/supabase';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** The settings, when this server takes email and the account may have an address; otherwise the route is not there. */
+/** The settings, when this server takes email; otherwise the route is not there. */
 function openSettings(context: ApiContext): InboundEmailSettings {
+  requireUser(context);
   const settings = inboundEmailConfigured();
-  if (!settings || !inboundEmailOpenTo(settings, requireUser(context))) throw new HttpError(404, 'Not found');
+  if (!settings) throw new HttpError(404, 'Not found');
   return settings;
 }
 

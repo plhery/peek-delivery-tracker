@@ -1500,7 +1500,7 @@ describe('FrontDoor: the landing', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const scrolled = vi.fn();
     Element.prototype.scrollIntoView = scrolled;
-    door({ ...PEEK_SITE, appStoreRating: 4.8, assistants: true, assistantsForAll: true });
+    door({ ...PEEK_SITE, appStoreRating: 4.8, assistants: true });
     const [source, rating, ready] = within(document.querySelector<HTMLElement>('.door-pills')!).getAllByRole('link');
     expect(source).toHaveAccessibleName('Open source 5,500+ carriers');
     expect(rating).toHaveAccessibleName('4.8 on the App Store');

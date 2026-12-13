@@ -19,7 +19,6 @@ beforeEach(() => {
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service-key');
   vi.stubEnv('INBOUND_EMAIL_ADDRESS', 'add+{token}@in.example.com');
   vi.stubEnv('INBOUND_EMAIL_SECRET', SECRET);
-  vi.stubEnv('INBOUND_EMAIL_ACCOUNTS', userId);
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.useFakeTimers({ now: NOW, toFake: ['Date'] });

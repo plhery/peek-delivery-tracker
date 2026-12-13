@@ -62,7 +62,7 @@ Yes. A self-hosted Peek is one long-running container, holding the web app, the 
 - **SMTP**, if email sign-in or the delivery email is on;
 - **a host that can build the Dockerfile and keep the container running.** Serverless hosting won't work: the worker must stay alive.
 
-Web push, iPhone notifications (an Apple team and an APNs key) and Android notifications (Firebase) are optional. So are assistants: without `ASSISTANT_ACCOUNTS`, `/mcp` and `/oauth` aren't there. It lists the accounts that may connect, or `*` for everyone, and needs `CANONICAL_ORIGIN`. With it, `PERSONAL_TOKENS=on` turns on personal tokens for your scripts, made through the API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) has the steps, from the database and sign-in to upgrades, backups and moving hosts.
+Web push, iPhone notifications (an Apple team and an APNs key) and Android notifications (Firebase) are optional. So are assistants: they connect wherever `CANONICAL_ORIGIN` is set, unless `ASSISTANTS=off`; otherwise `/mcp` and `/oauth` aren't there. `PERSONAL_TOKENS=on` turns on personal tokens for your scripts, made through the API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) has the steps, from the database and sign-in to upgrades, backups and moving hosts.
 
 ### Run it on your computer first
 
@@ -100,7 +100,7 @@ A person reads these answers, but nobody can write back: for a reply, write to h
 - [Universal Parcel Scraper on npm](https://www.npmjs.com/package/universal-parcel-scraper) – the package and its Node.js requirement
 - [Peek: OpenAPI file](https://peektracker.com/api/openapi.json) – the app's own API, the routes that need no sign-in and their checks, reading parcels with an assistant's token
 - [Peek on GitHub: Architecture](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – the assistants' and Home Assistant's sign-in, GET /api/parcels, personal tokens off
-- [Peek on GitHub: assistants' settings](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – personal tokens off unless PERSONAL_TOKENS is on, ASSISTANT_ACCOUNTS
+- [Peek on GitHub: assistants' settings](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – personal tokens off unless PERSONAL_TOKENS is on, ASSISTANTS
 - [Peek: Connect Peek to Claude, ChatGPT or Gemini](https://peektracker.com/assistants) – the way in for assistants
 - [Peek on GitHub: Deployment](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – what self-hosting needs, optional parts, assistants and personal tokens on your own instance
 - [Peek on GitHub: Contributing](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – checks before a pull request, carriers go to the scraper, releases adopted by themselves

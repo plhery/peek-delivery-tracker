@@ -34,7 +34,7 @@ Sí, con cuenta o sin ella: te avisa una notificación de Windows, y un distinti
 Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 8 de cada 10 veces, o no dice nada.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
-Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga tu asistente de IA. Las dos opciones están en beta. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.
+Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga tu asistente de IA. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.
 
 ¿SIGUES MÁS DE UNO?
 Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu PC, en tu móvil y en la web. Inicia sesión con Google, Apple o un código que te llega por correo.

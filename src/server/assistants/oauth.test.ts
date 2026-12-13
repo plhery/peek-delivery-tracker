@@ -19,7 +19,7 @@ afterEach(() => { vi.unstubAllEnvs(); });
 
 const userId = '5b000000-0000-4000-a000-0000000000a1';
 const grantId = '6c000000-0000-4000-a000-0000000000a1';
-const settings = assistantSettings({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://peek.example' } as unknown as NodeJS.ProcessEnv)!;
+const settings = assistantSettings({ CANONICAL_ORIGIN: 'https://peek.example' } as unknown as NodeJS.ProcessEnv)!;
 const clientId = newClientId();
 const callback = 'https://assistant.example.com/oauth/callback';
 const verifier = 'v'.repeat(64);

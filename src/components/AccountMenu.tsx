@@ -39,14 +39,19 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
   signIn?: SignInMethods;
 }) {
   const { t } = useI18n();
-  const { privacy } = useSite();
+  const site = useSite();
   const initial = email?.trim().charAt(0).toUpperCase();
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState<Page>('home');
-  const [addByEmail, setAddByEmail] = useAddByEmail(apiAuth, open);
+  // Each row shows from the first frame wherever the server offers it, before its read answers; a 404 takes it away.
+  const addByEmail = useAddByEmail(apiAuth, open && Boolean(site.emailImport));
+  const inboxOffered = Boolean(site.emailImport && apiAuth) && addByEmail.offer !== null;
   const [inboxBusy, setInboxBusy] = useState(false);
-  const [assistants, setAssistants] = useAssistants(apiAuth, open);
+  const assistants = useAssistants(apiAuth, open && Boolean(site.assistants));
+  const assistantsOffered = Boolean(site.assistants && apiAuth) && assistants.offer !== null;
   const [assistantsBusy, setAssistantsBusy] = useState(false);
+  // A page whose row went away while it was open gives way to the list.
+  if ((page === 'inbox' && !inboxOffered) || (page === 'assistants' && !assistantsOffered)) setPage('home');
   useEffect(() => { if (open) return trackOverlay('account'); }, [open]);
   const [working, setWorking] = useState<AccountAction | null>(null);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -124,15 +129,17 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
           <div className="settings-profile"><span className="settings-profile__avatar">{initial || 'D'}</span>
             <div><strong>{email || t('app.demo')}</strong>{email && <span>{t('account.signedIn')}</span>}</div></div>
           {apiAuth && <section className="settings-group" aria-labelledby="settings-deliveries"><h3 id="settings-deliveries" className="settings-group__title">{t('native.deliveries')}</h3><div className="settings-box"><NotificationControl apiAuth={apiAuth} email={email} variant="row" />
-            {addByEmail && <button ref={inboxButton} className="settings-row" type="button" onClick={() => navigate('inbox')}><Icon name="mail" /><span>{t('inbox.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}
-            {assistants && <button ref={assistantsButton} className="settings-row" type="button" onClick={() => navigate('assistants')}><Icon name="globe" /><span>{t('assistants.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}</div></section>}
+            {inboxOffered && <button ref={inboxButton} className="settings-row" type="button" onClick={() => navigate('inbox')}><Icon name="mail" /><span>{t('inbox.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}
+            {assistantsOffered && <button ref={assistantsButton} className="settings-row" type="button" onClick={() => navigate('assistants')}><Icon name="globe" /><span>{t('assistants.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}</div></section>}
           <PreferenceSettings apiAuth={apiAuth} language />
           {page === 'home' && <ComputerAppRow />}
           <div className="settings-box"><button ref={accountButton} className="settings-row" type="button" onClick={() => navigate('account')}>{accountTitle}<span className="settings-chevron" aria-hidden="true">›</span></button>
             {onOpenLanding && <a className="settings-row" href={LANDING_PATH} onClick={(event) => followInPlace(event, onOpenLanding)}>{t('app.homePage')}<span className="settings-value">{window.location.host}</span><span className="settings-chevron" aria-hidden="true">›</span></a>}</div>
         </div>
-        {page === 'inbox' && apiAuth && addByEmail && <AddByEmailPage apiAuth={apiAuth} email={email} offer={addByEmail} onChange={setAddByEmail} onBusy={setInboxBusy} />}
-        {page === 'assistants' && apiAuth && assistants && <AssistantsPage apiAuth={apiAuth} offer={assistants} onChange={setAssistants} onBusy={setAssistantsBusy} />}
+        {page === 'inbox' && apiAuth && inboxOffered && <AddByEmailPage apiAuth={apiAuth} email={email} offer={addByEmail.offer ?? undefined}
+          failed={addByEmail.failed} onRetry={addByEmail.retry} onChange={addByEmail.update} onBusy={setInboxBusy} />}
+        {page === 'assistants' && apiAuth && assistantsOffered && <AssistantsPage apiAuth={apiAuth} offer={assistants.offer ?? undefined}
+          failed={assistants.failed} onRetry={assistants.retry} onChange={assistants.update} onBusy={setAssistantsBusy} />}
         {page === 'account' && <>
           <p className="settings-description">{email || t('app.demo')}</p>
           {otherAccountNotice}
@@ -161,9 +168,9 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
               <button className="button button--primary" type="button" disabled={Boolean(working)} aria-busy={working === 'reset-demo'} onClick={() => void run('reset-demo', async () => { await onResetDemo(); setOpen(false); setPage('home'); setConfirmingReset(false); })}>{t('native.resetDemo')}</button>
             </div>
           </div> : <>
-            {(onExport || privacy) && <section className="settings-group"><h3 className="settings-group__title">{t('settings.yourData')}</h3><div className="settings-box">
+            {(onExport || site.privacy) && <section className="settings-group"><h3 className="settings-group__title">{t('settings.yourData')}</h3><div className="settings-box">
               {onExport && <button className="settings-row" type="button" disabled={Boolean(working)} onClick={() => void run('export', onExport)}><Icon name="download" />{working === 'export' ? t('account.exporting') : t('account.export')}</button>}
-              {privacy && <a className="settings-row" href={privacy} onClick={() => trackAction('privacy-open')}><Icon name="lock" />{t('account.privacy')}<span className="settings-chevron" aria-hidden="true">›</span></a>}
+              {site.privacy && <a className="settings-row" href={site.privacy} onClick={() => trackAction('privacy-open')}><Icon name="lock" />{t('account.privacy')}<span className="settings-chevron" aria-hidden="true">›</span></a>}
             </div></section>}
             {(onExitDemo || onResetDemo) && <section className="settings-group"><h3 className="settings-group__title">{t('app.demo')}</h3><div className="settings-box">
               {onResetDemo && <button className="settings-row" type="button" disabled={Boolean(working)} onClick={() => setConfirmingReset(true)}>{t('native.resetDemo')}<span className="settings-chevron" aria-hidden="true">›</span></button>}

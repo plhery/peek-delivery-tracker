@@ -1,6 +1,5 @@
 import { apiRoute, HttpError, json, readJsonObject, requireRecentSignIn, requireService, requireUser, type ApiContext } from '../../../../src/server/api';
 import { clientName } from '../../../../src/server/assistants/clients';
-import { assistantsOpenToAccount } from '../../../../src/server/assistants/access';
 import {
   assistantsConfigured,
   newSecret,
@@ -15,12 +14,11 @@ import { SupabaseError } from '../../../../src/server/supabase';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** The settings, when assistants may connect to this account; otherwise the route is not there. */
+/** The settings, when assistants can connect; otherwise the route is not there. */
 async function openSettings(context: ApiContext): Promise<AssistantSettings> {
+  requireUser(context);
   const settings = assistantsConfigured();
-  if (!settings || !(await assistantsOpenToAccount(settings, requireService(context), requireUser(context).id))) {
-    throw new HttpError(404, 'Not found');
-  }
+  if (!settings) throw new HttpError(404, 'Not found');
   return settings;
 }
 

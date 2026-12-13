@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { assistantsPath } from '../assistants/paths';
 import { assistantSetups, countedListings, selfHosted, setupSteps, SetupText } from '../assistants/setups';
 import type { ApiAssistantConnection, ApiAssistantScope, ApiAssistantsResponse } from '../generated/apiContract';
@@ -12,6 +12,7 @@ import { selfHostingGuide } from '../lib/source';
 import { userErrorMessage } from '../lib/userMessages';
 import { Filled } from './Filled';
 import { Icon } from './Icon';
+import { OfferWait } from './OfferWait';
 import { PipPerch } from './PipPerch';
 
 /**
@@ -66,20 +67,30 @@ function Uses() {
 }
 
 /**
- * The account's assistants, read each time Settings opens. Null hides the row: the server answers 404 until the
- * feature is set up and open to the account.
+ * The account's assistants, read each time Settings opens. `offer` is undefined until the server answers, and null
+ * where no assistant can connect (404). A failed read leaves what was read before, and until there is something, says
+ * so (`failed`) until `retry` reads again.
  */
 export function useAssistants(apiAuth: ApiAuth | undefined, open: boolean) {
   const [offer, setOffer] = useState<{ userId: string; value: ApiAssistantsResponse | null } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     if (!open || !apiAuth) return;
     let current = true;
-    void readAssistants(apiAuth).then((value) => { if (current) setOffer({ userId: apiAuth.userId, value }); }, () => undefined);
+    void readAssistants(apiAuth).then(
+      (value) => { if (current) { setOffer({ userId: apiAuth.userId, value }); setFailed(null); } },
+      () => { if (current) setFailed(apiAuth.userId); },
+    );
     return () => { current = false; };
-  }, [apiAuth, open]);
-  const value = apiAuth && offer?.userId === apiAuth.userId ? offer.value : null;
-  const update = (next: ApiAssistantsResponse) => { if (apiAuth) setOffer({ userId: apiAuth.userId, value: next }); };
-  return [value, update] as const;
+  }, [apiAuth, open, tries]);
+  const value = !apiAuth ? null : offer?.userId === apiAuth.userId ? offer.value : undefined;
+  return {
+    offer: value,
+    failed: value === undefined && failed !== null && failed === apiAuth?.userId,
+    update: (next: ApiAssistantsResponse) => { if (apiAuth) setOffer({ userId: apiAuth.userId, value: next }); },
+    retry: () => { setFailed(null); setTries((count) => count + 1); },
+  };
 }
 
 /** What a connection may do, by whether it sees, adds, and edits and archives parcels. */
@@ -118,15 +129,31 @@ function Connection({ connection, working, onRevoke }: {
 /**
  * The assistants' page in Settings: the address to give an assistant, how to add Peek to each one, what to ask one, and
  * the ones connected, with whether the parcels they add are notified. Its first lines lead to the public page on connecting an assistant, in a tab of its own, which
- * says the same and more. Personal tokens have no screen: the server makes none while they are off.
+ * says the same and more. Personal tokens have no screen: the server makes none while they are off. Until the server
+ * answers, a placeholder stands under those lines, or the failed read and its retry.
  */
-export function AssistantsPage({ apiAuth, offer, onChange, onBusy }: {
+export function AssistantsPage({ apiAuth, offer, failed = false, onRetry, onChange, onBusy }: {
   apiAuth: ApiAuth;
-  offer: ApiAssistantsResponse;
+  offer?: ApiAssistantsResponse;
+  failed?: boolean;
+  onRetry?: () => void;
   onChange: (next: ApiAssistantsResponse) => void;
   onBusy?: (busy: boolean) => void;
 }) {
   const { t, locale } = useI18n();
+  const intro = <p className="settings-description">{t('assistants.intro')} <a href={assistantsPath(locale)} target="_blank" rel="noopener">{t('assistants.page.link')}</a></p>;
+  if (!offer) return <>{intro}<OfferWait label={t('assistants.row')} failed={failed} onRetry={() => onRetry?.()} /></>;
+  return <AssistantsOffer apiAuth={apiAuth} offer={offer} intro={intro} onChange={onChange} onBusy={onBusy} />;
+}
+
+function AssistantsOffer({ apiAuth, offer, intro, onChange, onBusy }: {
+  apiAuth: ApiAuth;
+  offer: ApiAssistantsResponse;
+  intro: ReactNode;
+  onChange: (next: ApiAssistantsResponse) => void;
+  onBusy?: (busy: boolean) => void;
+}) {
+  const { t } = useI18n();
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -155,7 +182,7 @@ export function AssistantsPage({ apiAuth, offer, onChange, onBusy }: {
   const notify = offer.notifyAdded !== false;
 
   return <>
-    <p className="settings-description">{t('assistants.intro')} <a href={assistantsPath(locale)} target="_blank" rel="noopener">{t('assistants.page.link')}</a></p>
+    {intro}
     {error && <p className="sheet__error" role="alert">{error}</p>}
     <section className="settings-group" aria-labelledby="assistants-address"><h3 className="settings-group__title" id="assistants-address">{t('assistants.address')}</h3>
       <PipPerch happy={copied}><div className="settings-box">

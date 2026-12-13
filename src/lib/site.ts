@@ -27,12 +27,16 @@ export interface Site {
   android: AndroidApp | null;
   /** The web app's product id in the Microsoft Store, where it has a listing (`MICROSOFT_STORE_ID`). */
   microsoftStore?: string;
-  /** Whether assistants can connect (`ASSISTANT_ACCOUNTS`): the page on connecting one is served. Absent, they can't. */
+  /**
+   * Whether assistants can connect (src/server/assistants/settings.ts): the page on connecting one is served, the
+   * landing says so and Settings shows Assistants to every account. Absent, nothing mentions them.
+   */
   assistants?: boolean;
-  /** Whether every account may connect one (`ASSISTANT_ACCOUNTS` lists `*`): the landing then says so. Absent, it says nothing of them. */
-  assistantsForAll?: boolean;
-  /** Whether every account may add parcels by email (`INBOUND_EMAIL_ACCOUNTS` lists `*`): the landing then says so. Absent, it says nothing of it. */
-  emailImportForAll?: boolean;
+  /**
+   * Whether the server takes email (`INBOUND_EMAIL_ADDRESS`): the landing says so and Settings shows Add parcels by
+   * email to every account. Absent, nothing mentions it.
+   */
+  emailImport?: boolean;
   /** Whether a parcel's page asks if it got the parcel right, and the site keeps the answers (`PARCEL_FEEDBACK`). Absent, it asks nothing. */
   parcelFeedback?: boolean;
   /**

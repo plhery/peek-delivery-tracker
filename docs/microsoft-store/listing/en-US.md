@@ -48,7 +48,7 @@ WHEN WILL IT REALLY ARRIVE?
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
 
 DO I HAVE TO PASTE EVERY NUMBER?
-Not with an account: forward the shipping email to your Peek address and Peek adds the package, or leave it to your AI assistant. Both are in beta. Account or not, share a number or a tracking link to Peek from another app, or right-click Peek on the taskbar to add a package or paste a tracking number.
+Not with an account: forward the shipping email to your Peek address and Peek adds the package, or leave it to your AI assistant. Account or not, share a number or a tracking link to Peek from another app, or right-click Peek on the taskbar to add a package or paste a tracking number.
 
 TRACKING MORE THAN ONE?
 Your packages and orders share one list, the next to arrive on top, riding on its map. With an account, the same list is on your PC, on your phone, and on the web. Sign in with Google, Apple, or a code sent by email.

@@ -144,9 +144,9 @@ describe('Landing', () => {
     expect(screen.getByRole('link', { name: '4.6 on the App Store' })).toHaveAttribute('href', expect.stringContaining('id1234567890'));
   });
 
-  it('says how parcels reach the list without pasting each number, where every account may: a forwarded email, an assistant', () => {
+  it('says how parcels reach the list without pasting each number, where the server offers it: a forwarded email, an assistant', () => {
     const auto = () => screen.getByRole('region', { name: 'Do I have to paste every number?' });
-    const both = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, assistantsForAll: true, emailImportForAll: true }) });
+    const both = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, emailImport: true }) });
     // After the reviews, before the list an account keeps.
     expect(questions()).toEqual([
       'Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Do I have to paste every number?', 'Following more than one?', 'Who’s behind Peek?',
@@ -172,25 +172,25 @@ describe('Landing', () => {
     both.unmount();
 
     // One way alone takes the section, in words of its own.
-    const email = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ emailImportForAll: true }) });
+    const email = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ emailImport: true }) });
     expect(auto()).toHaveTextContent('Not with an account: forward the shipping email and Peek adds the parcel.');
     expect(within(auto()).getAllByRole('heading', { level: 3 })).toHaveLength(1);
     expect(within(auto()).queryByRole('link', { name: 'Connect an assistant' })).not.toBeInTheDocument();
     expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-alone');
     email.unmount();
-    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, assistantsForAll: true }) });
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true }) });
     expect(auto()).toHaveTextContent('Not with an account: your assistant can add them for you.');
     expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Ask Claude, ChatGPT or Gemini']);
   });
 
-  it('says nothing of an email or an assistant that only some accounts have', () => {
-    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true }) });
+  it('says nothing of an email or an assistant that the server does not offer', () => {
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({}) });
     expect(questions()).not.toContain('Do I have to paste every number?');
     expect(document.querySelector('.landing-auto')).toBeNull();
   });
 
   it('lets what starts below the screen rise as it is scrolled to, each card by itself', () => {
-    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, assistantsForAll: true, emailImportForAll: true }) });
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true }) });
     const rising = [...document.querySelectorAll<HTMLElement>('.landing-rise')];
     // Three sheets, three reviews, two ways to add a parcel, three more reviews.
     expect(rising.map((element) => element.className.split(' ').find((name) => /^landing-(?!rise)/.test(name)))).toEqual([
@@ -218,7 +218,7 @@ describe('Landing', () => {
   it('counts each part once it has stayed on screen for a second, once a page load, and each new link as it is followed', async () => {
     const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const everything = peekWith({ appStoreRating: 4.8, assistants: true, assistantsForAll: true, emailImportForAll: true });
+    const everything = peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true });
     const view = render(<Landing onSignIn={onSignIn} />, { wrapper: everything });
     const title = (name: string) => screen.getByRole('heading', { level: 2, name });
     // A section counts by its title, after a second on screen.
@@ -269,7 +269,7 @@ describe('Landing', () => {
 
   it('keeps everything in place for a reader who asked for less motion', () => {
     motion(true);
-    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, assistantsForAll: true, emailImportForAll: true }) });
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true }) });
     const rising = [...document.querySelectorAll<HTMLElement>('.landing-rise, .landing-reviews__rating')];
     for (const element of rising) scroll(element, 0);
     for (const element of rising) expect(element).not.toHaveAttribute('data-rise');

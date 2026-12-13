@@ -152945,7 +152945,7 @@
             }
           },
           "403": {
-            "description": "A token without parcels:read, or an account assistants may not connect to",
+            "description": "A token without parcels:read",
             "content": {
               "application/json": {
                 "schema": {
@@ -156300,7 +156300,7 @@
     "/api/account/inbox": {
       "get": {
         "operationId": "getAddByEmail",
-        "description": "Adding parcels by email: the account's forwarding address. 404 when this server takes no email or the account may not use it.",
+        "description": "Adding parcels by email: the account's forwarding address. 404 when this server takes no email.",
         "responses": {
           "200": {
             "description": "The address, or null",
@@ -156447,7 +156447,7 @@
     "/api/account/assistants": {
       "get": {
         "operationId": "getAssistants",
-        "description": "The assistants connected to the account and its personal tokens. 404 when assistants may not connect to this account.",
+        "description": "The assistants connected to the account and its personal tokens. 404 where assistants cannot connect.",
         "responses": {
           "200": {
             "description": "The connections",
@@ -156472,7 +156472,7 @@
       },
       "patch": {
         "operationId": "setAssistantsNotify",
-        "description": "Switches the notification of each parcel an assistant adds on or off. 404 when assistants may not connect to this account.",
+        "description": "Switches the notification of each parcel an assistant adds on or off. 404 where assistants cannot connect.",
         "requestBody": {
           "required": true,
           "content": {
@@ -156839,7 +156839,7 @@
             "$ref": "#/components/responses/ApiError"
           },
           "403": {
-            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate), or an account assistants may not connect to",
+            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate)",
             "content": {
               "application/json": {
                 "schema": {
@@ -156892,7 +156892,7 @@
             "$ref": "#/components/responses/ApiError"
           },
           "403": {
-            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate), or an account assistants may not connect to",
+            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate)",
             "content": {
               "application/json": {
                 "schema": {
@@ -157047,7 +157047,7 @@
             "$ref": "#/components/responses/ApiError"
           },
           "403": {
-            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate), or an account assistants may not connect to",
+            "description": "A Peek token that may not do this (it lacks the scope named in WWW-Authenticate)",
             "content": {
               "application/json": {
                 "schema": {

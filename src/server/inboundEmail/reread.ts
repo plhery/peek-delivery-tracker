@@ -7,7 +7,7 @@ import { waitableLinks } from '../shopWaits';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './senders';
-import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
+import { addFromMail, emailPostcode, mailReading, readText } from './receive';
 import { shortCodeNumber, shortCodeVerdict } from './shortCodes';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -56,8 +56,8 @@ export interface RereadReport {
   redirects: number;
   /** Whether it added the email's parcels. */
   applied: boolean;
-  /** Why it added nothing: a dry run, an email a day old or older, or an account the setting is no longer open to. */
-  held?: 'dry-run' | 'too-old' | 'closed';
+  /** Why it added nothing: a dry run, or an email a day old or older. */
+  held?: 'dry-run' | 'too-old';
   /** Once added, the email's outcome, as its log would note it (mailResult). */
   result?: InboundMailResult;
 }
@@ -86,8 +86,7 @@ export async function rereadKeptMail(
   const reading = mailReading(mail);
   const read = reading.carriers.length ? 'carrier' : reading.delivered ? 'delivered' : reading.linksOnly ? 'links' : 'shipping';
   if (reading.linksOnly && !mail.trackingLinks.length) return report({ read: 'ignored' });
-  const held = !apply ? 'dry-run' : !(hoursOld < REREAD_HOURS) ? 'too-old'
-    : !await openTo(service, settings, kept.userId) ? 'closed' : null;
+  const held = !apply ? 'dry-run' : !(hoursOld < REREAD_HOURS) ? 'too-old' : null;
 
   if (!held) {
     const { additions, result } = await addFromMail(service, kept.userId, mail, reading, kept.receivedAt);

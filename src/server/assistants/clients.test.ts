@@ -288,7 +288,6 @@ describe('finding a client', () => {
 
   it('reads the document Peek serves for its Home Assistant integration as any other, from Peek\'s own address', async () => {
     vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example');
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '*');
     const homeAssistant = 'https://peek.example/oauth/clients/home-assistant.json';
     const served = homeAssistantDocument();
     const body = await served.text();

@@ -62,7 +62,7 @@ Oui. Un Peek auto-hébergé, c'est un seul conteneur qui tourne en continu, avec
 - **un serveur SMTP**, si la connexion par e-mail ou l'e-mail de livraison est activé ;
 - **un hébergeur capable de construire l'image à partir du Dockerfile et de garder le conteneur en marche.** L'hébergement serverless ne convient pas : le worker doit rester en vie.
 
-Le push web, les notifications iPhone (une équipe Apple et une clé APNs) et les notifications Android (Firebase) sont facultatifs. Les assistants aussi : sans `ASSISTANT_ACCOUNTS`, `/mcp` et `/oauth` n'existent pas. Cette variable liste les comptes qui peuvent se connecter, ou `*` pour tout le monde, et demande `CANONICAL_ORIGIN`. Quand elle est définie, `PERSONAL_TOKENS=on` active les jetons personnels pour tes scripts, créés via l'API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) donne les étapes, de la base de données et de la connexion jusqu'aux mises à jour, aux sauvegardes et au changement d'hébergeur.
+Le push web, les notifications iPhone (une équipe Apple et une clé APNs) et les notifications Android (Firebase) sont facultatifs. Les assistants aussi : ils se connectent partout où `CANONICAL_ORIGIN` est défini, sauf avec `ASSISTANTS=off` ; sinon, `/mcp` et `/oauth` n'existent pas. `PERSONAL_TOKENS=on` active les jetons personnels pour tes scripts, créés via l'API. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) donne les étapes, de la base de données et de la connexion jusqu'aux mises à jour, aux sauvegardes et au changement d'hébergeur.
 
 ### Lance-le d'abord sur ton ordinateur
 
@@ -100,7 +100,7 @@ Une personne lit ces réponses, mais personne ne peut te répondre : pour avoir 
 - [Universal Parcel Scraper sur npm (en anglais)](https://www.npmjs.com/package/universal-parcel-scraper) – le paquet et la version de Node.js requise
 - [Peek : fichier OpenAPI](https://peektracker.com/api/openapi.json) – l'API propre à l'app, les routes sans connexion et leurs vérifications, la lecture des colis avec le jeton d'un assistant
 - [Peek sur GitHub : architecture (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – la connexion des assistants et de Home Assistant, GET /api/parcels, jetons personnels désactivés
-- [Peek sur GitHub : paramètres des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – jetons personnels désactivés sauf si PERSONAL_TOKENS est activé, ASSISTANT_ACCOUNTS
+- [Peek sur GitHub : paramètres des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – jetons personnels désactivés sauf si PERSONAL_TOKENS est activé, ASSISTANTS
 - [Peek : Connecter Peek à Claude, ChatGPT ou Gemini](https://peektracker.com/fr/assistants) – la porte d'entrée des assistants
 - [Peek sur GitHub : déploiement (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – ce qu'il faut pour l'auto-hébergement, les parties facultatives, les assistants et les jetons personnels sur ta propre instance
 - [Peek sur GitHub : contribuer (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – vérifications avant une pull request, les transporteurs vont dans le scraper, nouvelles versions adoptées d'elles-mêmes

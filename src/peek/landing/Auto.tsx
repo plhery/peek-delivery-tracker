@@ -114,12 +114,12 @@ function Way({ part, picture, icon, title, body, link }: {
 
 /**
  * "Do I have to paste every number?": the two ways a parcel reaches the list by itself, a forwarded shipping email and
- * an assistant. Each shows only where every account may use it (`emailImportForAll`, `assistantsForAll`); a site with
- * neither has no such section.
+ * an assistant. Each shows only where the server offers it (`emailImport`, `assistants`); a site with neither has no
+ * such section.
  */
 export function Auto() {
   const { t, locale } = useI18n();
-  const { emailImportForAll: email = false, assistantsForAll: assistants = false } = useSite();
+  const { emailImport: email = false, assistants = false } = useSite();
   const guides = useGuidePages();
   const href = useGuideHref('add-parcels-by-email');
   if (!email && !assistants) return null;

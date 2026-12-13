@@ -119,25 +119,18 @@ describe('each setting', () => {
     expect(privacyAddress(env({ PRIVACY_URL: 'mailto:privacy@example.com' }))).toBeNull();
   });
 
-  it('says assistants can connect only where their accounts are set, on a canonical origin', () => {
-    expect(siteSettings(env({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://colis.example' })).assistants).toBe(true);
-    expect(siteSettings(env({ ASSISTANT_ACCOUNTS: '*' }))).not.toHaveProperty('assistants');
-    expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example' }))).not.toHaveProperty('assistants');
+  it('says assistants can connect on a canonical origin, unless they are switched off', () => {
+    expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example' })).assistants).toBe(true);
+    expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example', ASSISTANTS: 'off' }))).not.toHaveProperty('assistants');
+    expect(siteSettings(env({}))).not.toHaveProperty('assistants');
   });
 
-  it('tells the landing of assistants and of adding parcels by email only where every account has them', () => {
-    const set = {
-      ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://colis.example',
-      INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com', INBOUND_EMAIL_SECRET: 'x'.repeat(32), INBOUND_EMAIL_ACCOUNTS: '*',
-    };
-    expect(siteSettings(env(set))).toMatchObject({ assistants: true, assistantsForAll: true, emailImportForAll: true });
-    // Open to a few accounts, both work for them and the landing says nothing.
-    const few = siteSettings(env({ ...set, ASSISTANT_ACCOUNTS: 'someone@example.com', INBOUND_EMAIL_ACCOUNTS: 'someone@example.com' }));
-    expect(few.assistants).toBe(true);
-    expect(few).not.toHaveProperty('assistantsForAll');
-    expect(few).not.toHaveProperty('emailImportForAll');
+  it('says the server takes email only where it is set up for it', () => {
+    const set = { INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com', INBOUND_EMAIL_SECRET: 'x'.repeat(32) };
+    expect(siteSettings(env(set)).emailImport).toBe(true);
+    expect(siteSettings(env({}))).not.toHaveProperty('emailImport');
     // A set the server cannot take email with offers none.
-    expect(siteSettings(env({ ...set, INBOUND_EMAIL_SECRET: 'short' }))).not.toHaveProperty('emailImportForAll');
+    expect(siteSettings(env({ ...set, INBOUND_EMAIL_SECRET: 'short' }))).not.toHaveProperty('emailImport');
   });
 
   it('names the server to other services by the site and its canonical origin', () => {
@@ -229,6 +222,7 @@ describe("Peek's own settings", () => {
       privacy: '/privacy.html',
       parcelFeedback: true,
       accountReminders: true,
+      assistants: true,
     });
     expect(siteAlternateNames(peek)).toEqual(['Peek Tracker']);
   });

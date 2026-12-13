@@ -62,7 +62,7 @@ Ja. Ein selbst gehostetes Peek ist ein einziger, dauerhaft laufender Container m
 - **SMTP**, wenn die Anmeldung per E-Mail oder die Zustell-E-Mail eingeschaltet ist;
 - **einen Host, der das Dockerfile bauen und den Container am Laufen halten kann.** Serverless-Hosting funktioniert nicht: Der Worker muss am Leben bleiben.
 
-Web-Push, Mitteilungen auf dem iPhone (ein Apple-Team und ein APNs-Key) und auf Android (Firebase) sind optional. Assistenten auch: Ohne `ASSISTANT_ACCOUNTS` gibt es `/mcp` und `/oauth` nicht. Die Einstellung listet die Konten, die sich verbinden dürfen, oder `*` für alle, und braucht `CANONICAL_ORIGIN`. Ist sie gesetzt, schaltet `PERSONAL_TOKENS=on` persönliche Tokens für deine Skripte ein, die du über die API erstellst. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) enthält die Schritte, von der Datenbank und der Anmeldung bis zu Upgrades, Backups und dem Umzug auf einen anderen Host.
+Web-Push, Mitteilungen auf dem iPhone (ein Apple-Team und ein APNs-Key) und auf Android (Firebase) sind optional. Assistenten auch: Sie verbinden sich überall, wo `CANONICAL_ORIGIN` gesetzt ist, außer mit `ASSISTANTS=off`; sonst gibt es `/mcp` und `/oauth` nicht. `PERSONAL_TOKENS=on` schaltet persönliche Tokens für deine Skripte ein, die du über die API erstellst. [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) enthält die Schritte, von der Datenbank und der Anmeldung bis zu Upgrades, Backups und dem Umzug auf einen anderen Host.
 
 ### Erst auf deinem Rechner ausprobieren
 
@@ -100,7 +100,7 @@ Ein Mensch liest diese Antworten, aber niemand kann dir zurückschreiben: Wenn d
 - [Universal Parcel Scraper auf npm (auf Englisch)](https://www.npmjs.com/package/universal-parcel-scraper) – das Paket und die Node.js-Version, die es braucht
 - [Peek: OpenAPI-Datei](https://peektracker.com/api/openapi.json) – die eigene API der App, die Routen ohne Anmeldung und ihre Prüfungen, Pakete lesen mit dem Token eines Assistenten
 - [Peek auf GitHub: Architektur (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – die Anmeldung der Assistenten und von Home Assistant, GET /api/parcels, persönliche Tokens aus
-- [Peek auf GitHub: Einstellungen der Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – persönliche Tokens aus, solange PERSONAL_TOKENS nicht an ist, ASSISTANT_ACCOUNTS
+- [Peek auf GitHub: Einstellungen der Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – persönliche Tokens aus, solange PERSONAL_TOKENS nicht an ist, ASSISTANTS
 - [Peek: Peek mit Claude, ChatGPT oder Gemini verbinden](https://peektracker.com/de/assistants) – der Weg hinein für Assistenten
 - [Peek auf GitHub: Deployment (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – was Self-Hosting braucht, optionale Teile, Assistenten und persönliche Tokens auf deiner eigenen Instanz
 - [Peek auf GitHub: Mitwirken (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – Prüfungen vor einem Pull Request, Paketdienste gehören in den Scraper, Releases werden von selbst übernommen

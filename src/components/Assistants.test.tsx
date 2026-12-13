@@ -6,6 +6,7 @@ import { readAddByEmail } from '../lib/addByEmail';
 import { readAssistants, revokeAssistant, setAssistantsNotify } from '../lib/assistants';
 import { AccountMenu } from './AccountMenu';
 import { AssistantsPage } from './Assistants';
+import { offering } from '../test/offering';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
@@ -27,17 +28,33 @@ const offer = (connections: ApiAssistantConnection[], notifyAdded = true, mcpUrl
 afterEach(() => { vi.clearAllMocks(); });
 
 describe('assistants in Settings', () => {
-  it('shows no row while the server connects no assistant to the account', async () => {
+  it('shows the row at once where the site offers it, and takes it away when the server connects none', async () => {
     vi.mocked(readAddByEmail).mockResolvedValue(null);
-    vi.mocked(readAssistants).mockResolvedValue(null);
+    let answer: (value: ApiAssistantsResponse | null) => void = () => undefined;
+    vi.mocked(readAssistants).mockReturnValue(new Promise((resolve) => { answer = resolve; }));
     const user = userEvent.setup();
-    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
-    await waitFor(() => expect(readAssistants).toHaveBeenCalledWith(apiAuth));
+    await user.click(screen.getByRole('button', { name: /^Assistants$/ }));
+    // The page's words show at once, and a placeholder holds the connections' place.
+    expect(screen.getByRole('heading', { name: 'Assistants' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Assistants' })).toBeInTheDocument();
+    answer(null);
+    // The page gives way to the list, which shows no row.
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument());
     expect(screen.queryByRole('button', { name: /^Assistants/ })).not.toBeInTheDocument();
   });
 
-  it('lists the assistants connected, with the address to give one, marked beta, and disconnects one', async () => {
+  it('shows no row, and reads nothing, where the site does not offer it', async () => {
+    vi.mocked(readAddByEmail).mockResolvedValue(null);
+    const user = userEvent.setup();
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
+    await user.click(screen.getByLabelText('Account options for owner@example.test'));
+    expect(screen.queryByRole('button', { name: /^Assistants/ })).not.toBeInTheDocument();
+    expect(readAssistants).not.toHaveBeenCalled();
+  });
+
+  it('lists the assistants connected, with the address to give one, and disconnects one', async () => {
     vi.mocked(readAddByEmail).mockResolvedValue(null);
     // A connection from before editing had a scope of its own, and one allowed everything.
     const chatgpt: ApiAssistantConnection = { ...claude, id: '6c000000-0000-4000-a000-0000000000a2', name: 'ChatGPT', redirectHost: 'chatgpt.example',
@@ -46,7 +63,7 @@ describe('assistants in Settings', () => {
     vi.mocked(revokeAssistant).mockResolvedValue();
     const copy = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     const user = userEvent.setup();
-    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
     await user.click(await screen.findByRole('button', { name: /^Assistants$/ }));
     expect(screen.getByRole('heading', { name: 'Assistants' })).toBeInTheDocument();
@@ -79,7 +96,7 @@ describe('assistants in Settings', () => {
     vi.mocked(readAssistants).mockResolvedValue(offer([claude]));
     vi.mocked(setAssistantsNotify).mockResolvedValue(offer([claude], false));
     const user = userEvent.setup();
-    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
     await user.click(await screen.findByRole('button', { name: /^Assistants$/ }));
     const notify = screen.getByRole('switch', { name: 'Notify me when an assistant adds a parcel' });

@@ -8,7 +8,7 @@ import { assistantSettings, newClientId, pkceChallenge, secretDigest } from './s
 
 // Synthetic ids only.
 const userId = '5b000000-0000-4000-a000-0000000000a1';
-const settings = assistantSettings({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://peek.example' } as unknown as NodeJS.ProcessEnv)!;
+const settings = assistantSettings({ CANONICAL_ORIGIN: 'https://peek.example' } as unknown as NodeJS.ProcessEnv)!;
 const challenge = pkceChallenge('v'.repeat(64));
 const google = 'https://oauth-redirect.googleusercontent.com/r/example-project';
 const client: AssistantClient = {

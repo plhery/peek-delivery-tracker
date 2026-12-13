@@ -19,7 +19,6 @@ const text = (html: string) => html.replace(/<[^>]+>/g, '').replaceAll('&#x27;',
 describe('the page on connecting an assistant', () => {
   beforeEach(() => {
     stubPeekEnv();
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '*');
     vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example.test');
   });
   afterEach(() => { vi.unstubAllEnvs(); });
@@ -140,7 +139,7 @@ describe('a deployment where no assistant can connect', () => {
   afterEach(() => { vi.unstubAllEnvs(); });
 
   it('has no such page', async () => {
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+    vi.stubEnv('ASSISTANTS', 'off');
     // Metadata is resolved outside the page's not-found boundary: it must not throw.
     expect(await assistantsMetadata('en')).toEqual({});
     await expect(AssistantsRoute({ locale: 'de' })).rejects.toThrow(/NEXT_HTTP_ERROR_FALLBACK;404/);

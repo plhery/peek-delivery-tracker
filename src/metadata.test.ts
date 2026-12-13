@@ -273,6 +273,8 @@ describe('public product metadata', () => {
     const documents = ['/privacy.html', '/terms.html', '/support.html', '/accessibility.html'];
     expect(here.slice(-documents.length)).toEqual(documents.map((path) => ({ url: `https://delivery.example.test${path}` })));
     vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example.test');
+    // The page on connecting an assistant, which the canonical origin turns on, is listed below.
+    vi.stubEnv('ASSISTANTS', 'off');
     const origin = 'https://peek.example.test';
     const entries = await sitemap();
     /** The guides' page, or one guide, in every language they are written in and in English for a reader of none. */
@@ -338,9 +340,10 @@ describe('public product metadata', () => {
 
   it('lists the page on connecting an assistant in every language, just before the static documents, where assistants can connect', async () => {
     vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example.test');
+    vi.stubEnv('ASSISTANTS', 'off');
     const without = await sitemap();
     expect(without.some(({ url }) => url.includes('/assistants'))).toBe(false);
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '*');
+    vi.stubEnv('ASSISTANTS', '');
     const entries = await sitemap();
     const documents = 4;
     const listed = entries.slice(-documents - SUPPORTED_LOCALES.length, -documents);

@@ -391,16 +391,15 @@ set stops the server at startup.
 
 ## Adding parcels by email
 
-Optional. An account it is open to gets a forwarding address under Settings; the parcels
-of each shipping email sent there are added to the account. Without the settings, nothing
-in the app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
+Optional. Every account gets a forwarding address under Settings; the parcels of each
+shipping email sent there are added to the account. Without the settings, nothing in the
+app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 
 - **App**: `INBOUND_EMAIL_ADDRESS` is the address with `{token}` where each account's token
   goes, such as `add+{token}@in.example.com`. `INBOUND_EMAIL_SECRET` (32 characters or more,
-  such as `openssl rand -base64 48`) signs what the Worker posts. `INBOUND_EMAIL_ACCOUNTS`
-  lists the accounts that see the setting, by id or email, or `*` for everyone; with none
-  listed, nobody does. With `*`, the landing says parcels can be added by email. A partial
-  or malformed set stops the server at startup.
+  such as `openssl rand -base64 48`) signs what the Worker posts. With both, Settings shows
+  the row and the landing says parcels can be added by email. A partial or malformed set
+  stops the server at startup.
 - **Allowances**: `INBOUND_EMAILS_PER_ACCOUNT_PER_DAY` (default 30) and
   `INBOUND_EMAILS_PER_HOUR` (default 200, every address together) count the emails read;
   `INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY` (default 300) counts every email an address
@@ -424,13 +423,14 @@ in the app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and 
 
 ## Assistants
 
-Optional. An account it is open to can connect Claude, ChatGPT, Gemini or another MCP
-client to Peek. Without the setting, nothing in the app mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
+Every account can connect Claude, ChatGPT, Gemini or another MCP client to Peek, wherever
+`CANONICAL_ORIGIN` is set. Without it, or with `ASSISTANTS=off`, nothing in the app
+mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 
-- **App**: `ASSISTANT_ACCOUNTS` lists the accounts that may connect, by id or email, or `*`
-  for everyone; with `*`, the landing says so ("AI-ready", and a section that leads to
-  `/assistants`). It needs `CANONICAL_ORIGIN`, which is the OAuth issuer; `<origin>/mcp` is
-  the address assistants connect to. A malformed list stops the server at startup.
+- **App**: `CANONICAL_ORIGIN` is the OAuth issuer; `<origin>/mcp` is the address assistants
+  connect to, and the landing says so ("AI-ready", and a section that leads to
+  `/assistants`). `ASSISTANTS` is `on` or `off`: `off` turns assistants off, and `on`
+  without `CANONICAL_ORIGIN` or any other value stops the server at startup.
   `PERSONAL_TOKENS=on` turns on personal tokens for scripts, which Settings doesn't make.
 - **Directories**: `OPENAI_APPS_CHALLENGE` holds the token OpenAI's dashboard gives to
   verify the domain; `/.well-known/openai-apps-challenge` serves it as text, and answers

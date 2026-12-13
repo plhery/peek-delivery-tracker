@@ -5,7 +5,7 @@ const env = (values: Record<string, string>) => values as unknown as NodeJS.Proc
 
 describe('llms.txt', () => {
   it('names the site, and points assistants to their page and the MCP server where they can connect', () => {
-    const text = llmsText(new URL('https://colis.example'), env({ SITE_NAME: 'Colis', ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://colis.example' }));
+    const text = llmsText(new URL('https://colis.example'), env({ SITE_NAME: 'Colis', CANONICAL_ORIGIN: 'https://colis.example' }));
     expect(text.startsWith('# Colis\n')).toBe(true);
     expect(text).toContain('automated browsers usually fail');
     expect(text).toContain('(https://colis.example/assistants)');

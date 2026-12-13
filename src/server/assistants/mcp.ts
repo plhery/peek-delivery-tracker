@@ -7,7 +7,6 @@ import { RateLimiter } from '../rateLimit';
 import { siteName } from '../siteSettings';
 import type { AssistantTokenOwner, SupabaseServiceClient } from '../supabase';
 import { isRecord } from '../types';
-import { assistantsOpenToAccount } from './access';
 import { noteConnectedClient } from './clients';
 import { noteValidToken, validLately } from './recentTokens';
 import { personalTokensOpen, resourceMetadataUrl, SCOPES, secretDigest, type AssistantSettings } from './settings';
@@ -101,9 +100,6 @@ export async function tokenOwner(
   if (owner.clientId) noteConnectedClient(owner.clientId);
   const retryAfter = grants.retryAfter(owner.grantId, { limit: PER_GRANT_PER_MINUTE, window: 60 });
   if (retryAfter) return tooMany(retryAfter);
-  if (!(await assistantsOpenToAccount(settings, service, owner.userId, now))) {
-    return Response.json({ error: `${siteName()} does not connect assistants to this account` }, { status: 403 });
-  }
   return owner;
 }
 

@@ -299,8 +299,7 @@ checks. A password sign-in counts as a recent sign-in.
    It asks for the service role key, unless `SUPABASE_SERVICE_ROLE_KEY` is set, then for the
    password, at least 8 characters, at prompts that don't show them. Auth ends the
    account's sessions. Run it again to change the password.
-3. Set `REVIEW_ACCOUNT_EMAIL` on the app, and list the account in `ASSISTANT_ACCOUNTS`
-   unless it holds `*`.
+3. Set `REVIEW_ACCOUNT_EMAIL` on the app.
 
 Without `REVIEW_ACCOUNT_EMAIL`, the page asks no one for a password, but Auth still takes
 the account's password until it changes or the account is deleted.

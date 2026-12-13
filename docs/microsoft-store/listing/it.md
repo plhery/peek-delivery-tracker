@@ -34,7 +34,7 @@ QUANDO ARRIVA DAVVERO?
 I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà. Ci prende almeno 8 volte su 10, altrimenti non dice niente.
 
 DEVO INCOLLARE OGNI NUMERO?
-Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare al tuo assistente IA. Sono due funzioni in beta. Con o senza account, condividi con Peek un numero o un link di tracciamento da un’altra app, oppure fai clic destro su Peek nella barra delle applicazioni per aggiungere un pacco o incollare un numero di tracciamento.
+Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare al tuo assistente IA. Con o senza account, condividi con Peek un numero o un link di tracciamento da un’altra app, oppure fai clic destro su Peek nella barra delle applicazioni per aggiungere un pacco o incollare un numero di tracciamento.
 
 NE SEGUI PIÙ DI UNO?
 Stanno tutti in una lista sola: in cima il prossimo ad arrivare, in viaggio sulla sua mappa. Con un account ritrovi la stessa lista sul tuo PC, sul tuo telefono e sul web. Accedi con Google, Apple o un codice ricevuto via e-mail.

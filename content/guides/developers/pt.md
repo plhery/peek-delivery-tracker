@@ -62,7 +62,7 @@ Sim. Um Peek alojado por ti é um único contentor sempre em execução, com a a
 - **SMTP**, se o início de sessão por e-mail ou o e-mail de entrega estiverem ativos;
 - **um alojamento que consiga fazer o build do Dockerfile e manter o contentor a correr.** O alojamento serverless não serve: o worker tem de se manter vivo.
 
-As notificações web push, as do iPhone (uma equipa Apple e uma chave APNs) e as do Android (Firebase) são opcionais. Os assistentes também: sem `ASSISTANT_ACCOUNTS`, `/mcp` e `/oauth` não existem. Essa variável lista as contas que se podem ligar, ou `*` para todas, e precisa de `CANONICAL_ORIGIN`. Com ela definida, `PERSONAL_TOKENS=on` ativa os tokens pessoais para os teus scripts, criados através da API. O [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) tem os passos, da base de dados e do início de sessão às atualizações, às cópias de segurança e à mudança de alojamento.
+As notificações web push, as do iPhone (uma equipa Apple e uma chave APNs) e as do Android (Firebase) são opcionais. Os assistentes também: ligam-se onde quer que `CANONICAL_ORIGIN` esteja definido, salvo com `ASSISTANTS=off`; caso contrário, `/mcp` e `/oauth` não existem. `PERSONAL_TOKENS=on` ativa os tokens pessoais para os teus scripts, criados através da API. O [docs/DEPLOYMENT.md](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) tem os passos, da base de dados e do início de sessão às atualizações, às cópias de segurança e à mudança de alojamento.
 
 ### Experimenta primeiro no teu computador
 
@@ -100,7 +100,7 @@ Uma pessoa lê estas respostas, mas ninguém te pode responder: se quiseres resp
 - [Universal Parcel Scraper no npm (em inglês)](https://www.npmjs.com/package/universal-parcel-scraper) – o pacote e a versão do Node.js de que precisa
 - [Peek: ficheiro OpenAPI](https://peektracker.com/api/openapi.json) – a API da própria app, as rotas sem início de sessão e as suas verificações, ler encomendas com o token de um assistente
 - [Peek no GitHub: Architecture (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – o início de sessão dos assistentes e do Home Assistant, GET /api/parcels, tokens pessoais desativados
-- [Peek no GitHub: configuração dos assistentes no servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – tokens pessoais desativados a menos que PERSONAL_TOKENS esteja ativo, ASSISTANT_ACCOUNTS
+- [Peek no GitHub: configuração dos assistentes no servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/settings.ts) – tokens pessoais desativados a menos que PERSONAL_TOKENS esteja ativo, ASSISTANTS
 - [Peek: Ligar o Peek ao Claude, ao ChatGPT ou ao Gemini](https://peektracker.com/pt/assistants) – a porta de entrada para os assistentes
 - [Peek no GitHub: Deployment (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – o que é preciso para alojar o teu Peek, as partes opcionais, assistentes e tokens pessoais na tua própria instância
 - [Peek no GitHub: Contributing (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/CONTRIBUTING.md) – verificações antes de um pull request, as transportadoras vão para o scraper, novas versões adotadas sozinhas

@@ -368,7 +368,6 @@ describe('the page proxy', () => {
     const cookieRead = (response: Response) => response.headers.get('x-middleware-request-cookie');
     const rewritten = (response: Response) => response.headers.get('x-middleware-rewrite');
     vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example.test');
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '*');
     for (const locale of SUPPORTED_LOCALES) {
       const response = answer(assistantsPath(locale));
       expect(rewritten(response), locale).toBeNull();
@@ -377,7 +376,7 @@ describe('the page proxy', () => {
     }
     // Neither an English address with a prefix, nor anything below the page, is the page.
     for (const path of ['/en/assistants', '/assistants/claude', '/xx/assistants']) expect(cookieRead(answer(path)), path).toBe('sdt.locale=de; other=1');
-    vi.stubEnv('ASSISTANT_ACCOUNTS', '');
+    vi.stubEnv('ASSISTANTS', 'off');
     for (const locale of SUPPORTED_LOCALES) {
       const response = answer(assistantsPath(locale));
       expect(rewritten(response), locale).toBe('https://peek.example.test/_not-found');

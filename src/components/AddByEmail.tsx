@@ -14,35 +14,46 @@ import { documentLanguage, guideLanguage, type Locale } from '../lib/locale';
 import { localizedRelativeTime, type Translate } from '../lib/messages';
 import { userErrorMessage } from '../lib/userMessages';
 import { Icon } from './Icon';
+import { OfferWait } from './OfferWait';
 import { PipEmpty, PipPerch } from './PipPerch';
 
 /** How soon the reader coming back to Peek reads the offer again: the tab and the window tell of the same return. */
 const REREAD_AFTER_MS = 2_000;
 
 /**
- * Whether the server offers this account a forwarding address, read each time Settings opens, and again each time
- * the reader comes back to Peek's tab or window: Gmail's confirmation, sent while they were in Gmail, then shows
- * without a reload. Null hides the row: the server answers 404 until the feature is set up and open to the account.
+ * The account's forwarding address, read each time Settings opens, and again each time the reader comes back to Peek's
+ * tab or window: Gmail's confirmation, sent while they were in Gmail, then shows without a reload. `offer` is undefined
+ * until the server answers, and null where it takes no email (404). A failed read leaves what was read before, and
+ * until there is something, says so (`failed`) until `retry` reads again.
  */
 export function useAddByEmail(apiAuth: ApiAuth | undefined, open: boolean) {
   const [offer, setOffer] = useState<{ userId: string; value: ApiAddByEmailResponse | null } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [tries, setTries] = useState(0);
   useEffect(() => {
     if (!open || !apiAuth) return;
     let current = true;
     let readAt = 0;
     const read = () => {
       readAt = Date.now();
-      void readAddByEmail(apiAuth).then((value) => { if (current) setOffer({ userId: apiAuth.userId, value }); }, () => undefined);
+      void readAddByEmail(apiAuth).then(
+        (value) => { if (current) { setOffer({ userId: apiAuth.userId, value }); setFailed(null); } },
+        () => { if (current) setFailed(apiAuth.userId); },
+      );
     };
     const onReturn = () => { if (document.visibilityState === 'visible' && Date.now() - readAt >= REREAD_AFTER_MS) read(); };
     read();
     document.addEventListener('visibilitychange', onReturn);
     window.addEventListener('focus', onReturn);
     return () => { current = false; document.removeEventListener('visibilitychange', onReturn); window.removeEventListener('focus', onReturn); };
-  }, [apiAuth, open]);
-  const value = apiAuth && offer?.userId === apiAuth.userId ? offer.value : null;
-  const update = (next: ApiAddByEmailResponse | null) => { if (apiAuth) setOffer({ userId: apiAuth.userId, value: next }); };
-  return [value, update] as const;
+  }, [apiAuth, open, tries]);
+  const value = !apiAuth ? null : offer?.userId === apiAuth.userId ? offer.value : undefined;
+  return {
+    offer: value,
+    failed: value === undefined && failed !== null && failed === apiAuth?.userId,
+    update: (next: ApiAddByEmailResponse | null) => { if (apiAuth) setOffer({ userId: apiAuth.userId, value: next }); },
+    retry: () => { setFailed(null); setTries((count) => count + 1); },
+  };
 }
 
 /**
@@ -213,12 +224,15 @@ function ForwardingSteps({ email, confirmation }: { email?: string; confirmation
  * The forwarding address's page in Settings. Forwarding one email by hand is all it asks: the address to copy, then
  * what the last emails did, and whether each parcel an email adds is notified (on unless switched off). Having the mail
  * service forward by itself, with its steps, stays folded away until wanted, or until Gmail's confirmation is waiting.
+ * Until the server answers (no `offer`), a placeholder stands under the intro, or the failed read and its retry.
  */
-export function AddByEmailPage({ apiAuth, email, offer, onChange, onBusy }: {
+export function AddByEmailPage({ apiAuth, email, offer, failed = false, onRetry, onChange, onBusy }: {
   apiAuth: ApiAuth;
   /** The account's address, which tells the mail service the steps start on. */
   email?: string;
-  offer: ApiAddByEmailResponse;
+  offer?: ApiAddByEmailResponse;
+  failed?: boolean;
+  onRetry?: () => void;
   onChange: (next: ApiAddByEmailResponse) => void;
   onBusy?: (busy: boolean) => void;
 }) {
@@ -227,7 +241,7 @@ export function AddByEmailPage({ apiAuth, email, offer, onChange, onBusy }: {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [confirmingRenew, setConfirmingRenew] = useState(false);
-  const inbox = offer.inbox;
+  const inbox = offer?.inbox ?? null;
 
   async function run(operation: () => Promise<ApiAddByEmailResponse>) {
     if (working) return;
@@ -249,7 +263,8 @@ export function AddByEmailPage({ apiAuth, email, offer, onChange, onBusy }: {
     <p className="settings-description">{t('inbox.intro')}</p>
     <GuideLink locale={locale}>{t('inbox.guide')}</GuideLink>
     {error && <p className="sheet__error" role="alert">{error}</p>}
-    {!inbox ? <button className="button button--primary add-by-email__start" type="button" disabled={working} aria-busy={working || undefined}
+    {!offer ? <OfferWait label={t('inbox.row')} failed={failed} onRetry={() => onRetry?.()} />
+      : !inbox ? <button className="button button--primary add-by-email__start" type="button" disabled={working} aria-busy={working || undefined}
       onClick={() => void run(() => openAddByEmail(apiAuth))}><Icon name="mail" />{t('inbox.start')}</button> : <>
       <section className="settings-group" aria-labelledby="add-by-email-address"><h3 className="settings-group__title" id="add-by-email-address">{t('inbox.address')}</h3>
         <PipPerch happy={copied}><div className="settings-box">

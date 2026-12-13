@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import worker, { sign } from '../../../ops/cloudflare/inbound-email-worker.js';
 import {
-  inboundEmailOpenTo,
   inboundEmailSettings,
   inboxAddress,
   newInboxToken,
@@ -18,21 +17,10 @@ describe('the settings', () => {
     expect(() => inboundEmailSettings(env({ INBOUND_EMAIL_ADDRESS: 'add@in.example.com' }))).toThrow(/\{token\}/);
     expect(() => inboundEmailSettings(env({ INBOUND_EMAIL_ADDRESS: '{token}{token}@in.example.com' }))).toThrow(/\{token\}/);
     expect(() => inboundEmailSettings({ INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com' } as unknown as NodeJS.ProcessEnv)).toThrow(/SECRET/);
-    expect(() => inboundEmailSettings(env({ INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com', INBOUND_EMAIL_ACCOUNTS: 'someone' }))).toThrow(/ACCOUNTS/);
   });
 
-  it('open the setting to the accounts they name, by id or email, or to everyone', () => {
-    const settings = inboundEmailSettings(env({
-      INBOUND_EMAIL_ADDRESS: 'Add+{token}@In.Example.com',
-      INBOUND_EMAIL_ACCOUNTS: '5a000000-0000-4000-a000-000000000001, Alex@Example.com',
-    }))!;
-    expect(settings.address).toBe('add+{token}@in.example.com');
-    expect(inboundEmailOpenTo(settings, { id: '5a000000-0000-4000-a000-000000000001' })).toBe(true);
-    expect(inboundEmailOpenTo(settings, { id: '5a000000-0000-4000-a000-000000000002', email: 'alex@example.com' })).toBe(true);
-    expect(inboundEmailOpenTo(settings, { id: '5a000000-0000-4000-a000-000000000002', email: 'sam@example.com' })).toBe(false);
-    const everyone = inboundEmailSettings(env({ INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com', INBOUND_EMAIL_ACCOUNTS: '*' }))!;
-    expect(inboundEmailOpenTo(everyone, { id: '5a000000-0000-4000-a000-000000000002' })).toBe(true);
-    expect(inboundEmailOpenTo(inboundEmailSettings(env({ INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com' }))!, { id: 'x' })).toBe(false);
+  it('keep the address in lower case', () => {
+    expect(inboundEmailSettings(env({ INBOUND_EMAIL_ADDRESS: 'Add+{token}@In.Example.com' }))!.address).toBe('add+{token}@in.example.com');
   });
 
   it('read 30 emails a day per address and take 300, read or not, unless set otherwise', () => {

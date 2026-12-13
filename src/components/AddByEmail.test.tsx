@@ -12,6 +12,7 @@ import { gmailFilter } from '../lib/emailFilter';
 import { AccountMenu } from './AccountMenu';
 import { AddByEmailPage } from './AddByEmail';
 import { servingGuides } from '../test/guidePages';
+import { offering } from '../test/offering';
 
 vi.mock('../lib/addByEmail', () => ({
   readAddByEmail: vi.fn(), openAddByEmail: vi.fn(), closeAddByEmail: vi.fn(), setAddByEmailNotify: vi.fn(), setAddByEmailNotes: vi.fn(),
@@ -28,19 +29,40 @@ const offer = (value: ApiAddByEmail | null): ApiAddByEmailResponse => ({ inbox: 
 afterEach(() => vi.clearAllMocks());
 
 describe('adding parcels by email in Settings', () => {
-  it('shows no row while the server offers the account no address', async () => {
-    vi.mocked(readAddByEmail).mockResolvedValue(null);
+  it('shows the row at once where the site offers it, and takes it away when the server has no address to give', async () => {
+    let answer: (value: ApiAddByEmailResponse | null) => void = () => undefined;
+    vi.mocked(readAddByEmail).mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    const user = userEvent.setup();
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
+    await user.click(screen.getByLabelText('Account options for owner@example.test'));
+    expect(screen.getByRole('button', { name: /Add parcels by email/ })).toBeInTheDocument();
+    answer(null);
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Add parcels by email/ })).not.toBeInTheDocument());
+  });
+
+  it('shows no row, and reads nothing, where the site does not offer it', async () => {
     const user = userEvent.setup();
     render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: servingGuides });
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
-    await waitFor(() => expect(readAddByEmail).toHaveBeenCalled());
     expect(screen.queryByRole('button', { name: /Add parcels by email/ })).not.toBeInTheDocument();
+    expect(readAddByEmail).not.toHaveBeenCalled();
+  });
+
+  it('holds the page\'s place until the server answers, and reads again on Retry after a failure', async () => {
+    vi.mocked(readAddByEmail).mockRejectedValueOnce(new Error('offline')).mockResolvedValue(offer(null));
+    const user = userEvent.setup();
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
+    await user.click(screen.getByLabelText('Account options for owner@example.test'));
+    await user.click(screen.getByRole('button', { name: /Add parcels by email/ }));
+    await user.click(await screen.findByRole('button', { name: 'Retry' }));
+    expect(await screen.findByRole('button', { name: 'Get my address' })).toBeInTheDocument();
+    expect(readAddByEmail).toHaveBeenCalledTimes(2);
   });
 
   it('reads the offer again when the reader comes back to the tab, so Gmail\'s confirmation shows', async () => {
     vi.mocked(readAddByEmail).mockResolvedValue(offer(inbox));
     const user = userEvent.setup();
-    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: servingGuides });
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
     await waitFor(() => expect(readAddByEmail).toHaveBeenCalledTimes(1));
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -57,7 +79,7 @@ describe('adding parcels by email in Settings', () => {
     vi.mocked(openAddByEmail).mockResolvedValue(offer(inbox));
     const copy = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     const user = userEvent.setup();
-    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: servingGuides });
+    render(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />, { wrapper: offering });
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
     await user.click(await screen.findByRole('button', { name: /^Add parcels by email$/ }));
     expect(screen.getByRole('heading', { name: 'Add parcels by email' })).toBeInTheDocument();

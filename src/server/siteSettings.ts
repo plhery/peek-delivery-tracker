@@ -192,7 +192,6 @@ export function siteAuth(
 
 /** Everything above that the pages read too, for `SiteProvider`. */
 export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
-  const assistants = assistantsConfigured(env);
   const auth = siteAuth(env);
   return {
     name: siteName(env),
@@ -205,10 +204,8 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     legalPages: legalPagesOn(env),
     privacy: privacyAddress(env),
     ...(auth ? { auth } : {}),
-    ...(assistants ? { assistants: true } : {}),
-    // The landing offers what any visitor who signs in gets, not what a few listed accounts try out.
-    ...(assistants?.accounts.everyone ? { assistantsForAll: true } : {}),
-    ...(inboundEmailConfigured(env)?.accounts.everyone ? { emailImportForAll: true } : {}),
+    ...(assistantsConfigured(env) ? { assistants: true } : {}),
+    ...(inboundEmailConfigured(env) ? { emailImport: true } : {}),
     ...(parcelFeedbackOn(env) ? { parcelFeedback: true } : {}),
     ...(accountRemindersOn(env) ? { accountReminders: true } : {}),
   };

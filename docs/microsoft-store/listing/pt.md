@@ -34,7 +34,7 @@ QUANDO CHEGA MESMO?
 As transportadoras dão uma data, ou nenhuma. O Peek IA acrescenta a sua própria estimativa quando tem uma pista forte: uma hora, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
 
 TENHO DE COLAR CADA NÚMERO?
-Com uma conta, não. Reencaminha o e-mail de envio para o teu endereço Peek e o Peek adiciona a encomenda, ou deixa isso com o teu assistente de IA. As duas opções estão em beta. Com ou sem conta, partilha um número ou uma ligação de seguimento com o Peek a partir de outra app, ou clica com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um número de seguimento.
+Com uma conta, não. Reencaminha o e-mail de envio para o teu endereço Peek e o Peek adiciona a encomenda, ou deixa isso com o teu assistente de IA. Com ou sem conta, partilha um número ou uma ligação de seguimento com o Peek a partir de outra app, ou clica com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um número de seguimento.
 
 SEGUES MAIS DO QUE UMA?
 Ficam todas numa só lista, com a próxima a chegar no topo, a viajar no seu mapa. Com uma conta, tens a mesma lista no teu PC, no teu telemóvel e na web. Inicia sessão com Google, Apple ou um código enviado por e-mail.

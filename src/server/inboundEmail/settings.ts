@@ -1,12 +1,11 @@
 import 'server-only';
 
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { accountList, listsAccount, type AccountList } from '../accountList';
 import { SettingError } from '../settingError';
 
 /**
- * Adding parcels by email. Each account that turns it on gets a forwarding address whose token names it. A
- * Cloudflare Email Worker (ops/cloudflare/inbound-email-worker.js) receives the mail and posts it here, signed with
+ * Adding parcels by email, for every account wherever the server is set up for it. Each account that turns it on gets
+ * a forwarding address whose token names it. A Cloudflare Email Worker (ops/cloudflare/inbound-email-worker.js) receives the mail and posts it here, signed with
  * the secret both share.
  */
 export interface InboundEmailSettings {
@@ -14,8 +13,6 @@ export interface InboundEmailSettings {
   address: string;
   /** Signs what the Worker posts. */
   secret: string;
-  /** Who sees the setting: everyone, or the accounts named by id or email. */
-  accounts: AccountList;
   /** Emails one address reads per UTC day; one ignored for its subject is not counted. */
   perAccountPerDay: number;
   /** Emails one address takes per UTC day, read or not. */
@@ -52,7 +49,6 @@ export function inboundEmailSettings(env: NodeJS.ProcessEnv = process.env): Inbo
   return {
     address,
     secret,
-    accounts: accountList(env.INBOUND_EMAIL_ACCOUNTS, 'INBOUND_EMAIL_ACCOUNTS'),
     perAccountPerDay: count(env.INBOUND_EMAILS_PER_ACCOUNT_PER_DAY, 30, 'INBOUND_EMAILS_PER_ACCOUNT_PER_DAY'),
     receivedPerAccountPerDay: count(env.INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY, 300, 'INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY'),
     perHour: count(env.INBOUND_EMAILS_PER_HOUR, 200, 'INBOUND_EMAILS_PER_HOUR'),
@@ -66,11 +62,6 @@ export function inboundEmailConfigured(env: NodeJS.ProcessEnv = process.env): In
   } catch {
     return null;
   }
-}
-
-/** Whether the account may have a forwarding address. */
-export function inboundEmailOpenTo(settings: InboundEmailSettings, account: { id: string; email?: string | null }): boolean {
-  return listsAccount(settings.accounts, account);
 }
 
 const BASE32 = 'abcdefghijklmnopqrstuvwxyz234567';

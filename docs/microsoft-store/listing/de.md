@@ -34,7 +34,7 @@ WANN KOMMT ES WIRKLICH AN?
 Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 8 von 10 Fällen richtig oder sagt gar nichts.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto: Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es deinem KI-Assistenten. Beides ist noch in der Betaphase. Mit oder ohne Konto kannst du eine Nummer oder einen Tracking-Link aus einer anderen App mit Peek teilen oder mit der rechten Maustaste auf Peek in der Taskleiste klicken, um ein Paket hinzuzufügen oder eine Sendungsnummer einzufügen.
+Nicht mit Konto: Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es deinem KI-Assistenten. Mit oder ohne Konto kannst du eine Nummer oder einen Tracking-Link aus einer anderen App mit Peek teilen oder mit der rechten Maustaste auf Peek in der Taskleiste klicken, um ein Paket hinzuzufügen oder eine Sendungsnummer einzufügen.
 
 MEHR ALS EIN PAKET UNTERWEGS?
 Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem PC, deinem Smartphone und im Web. Melde dich mit Google, Apple oder einem Code per E-Mail an.

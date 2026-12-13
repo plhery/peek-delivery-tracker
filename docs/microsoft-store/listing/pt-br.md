@@ -34,7 +34,7 @@ QUANDO CHEGA DE VERDADE?
 As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
 
 TENHO QUE COLAR CADA CÓDIGO?
-Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o seu assistente de IA. Os dois recursos estão em beta. Com ou sem conta, compartilhe um código ou link de rastreamento com o Peek a partir de outro app, ou clique com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um código de rastreamento.
+Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o seu assistente de IA. Com ou sem conta, compartilhe um código ou link de rastreamento com o Peek a partir de outro app, ou clique com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um código de rastreamento.
 
 RASTREANDO MAIS DE UMA?
 Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu PC, no seu celular e na web. Entre com Google, Apple ou um código enviado por e-mail.

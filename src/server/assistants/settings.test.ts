@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   assistantSettings,
   assistantsConfigured,
-  assistantsOpenTo,
   knownScopes,
   newClientId,
   newSecret,
@@ -12,9 +11,6 @@ import {
   secretDigest,
 } from './settings';
 
-// Synthetic accounts only.
-const listed = '5b000000-0000-4000-a000-0000000000a1';
-const other = '5b000000-0000-4000-a000-0000000000b2';
 const origin = 'https://peek.example';
 
 function env(values: Record<string, string>): NodeJS.ProcessEnv {
@@ -22,32 +18,24 @@ function env(values: Record<string, string>): NodeJS.ProcessEnv {
 }
 
 describe('assistant settings', () => {
-  it('connects nothing without ASSISTANT_ACCOUNTS', () => {
-    expect(assistantSettings(env({ CANONICAL_ORIGIN: origin }))).toBeNull();
-    expect(assistantSettings(env({ ASSISTANT_ACCOUNTS: '  ', CANONICAL_ORIGIN: origin }))).toBeNull();
+  it('connects assistants to every account wherever the site has a canonical origin, unless switched off', () => {
+    expect(assistantSettings(env({ CANONICAL_ORIGIN: origin }))).toEqual({ issuer: origin, resource: `${origin}/mcp` });
+    expect(assistantSettings(env({ CANONICAL_ORIGIN: origin, ASSISTANTS: 'On' }))).not.toBeNull();
+    expect(assistantSettings(env({ CANONICAL_ORIGIN: origin, ASSISTANTS: 'off' }))).toBeNull();
+    expect(assistantSettings(env({}))).toBeNull();
   });
 
-  it('fails at startup without CANONICAL_ORIGIN or with a malformed list, and connects nothing while serving', () => {
-    expect(() => assistantSettings(env({ ASSISTANT_ACCOUNTS: '*' }))).toThrow('ASSISTANT_ACCOUNTS needs CANONICAL_ORIGIN');
-    expect(() => assistantSettings(env({ ASSISTANT_ACCOUNTS: 'someone', CANONICAL_ORIGIN: origin }))).toThrow('ASSISTANT_ACCOUNTS');
-    expect(assistantsConfigured(env({ ASSISTANT_ACCOUNTS: '*' }))).toBeNull();
-    expect(assistantsConfigured(env({ ASSISTANT_ACCOUNTS: 'someone', CANONICAL_ORIGIN: origin }))).toBeNull();
+  it('fails at startup when switched on without CANONICAL_ORIGIN or set to anything else, and connects nothing while serving', () => {
+    expect(() => assistantSettings(env({ ASSISTANTS: 'on' }))).toThrow('ASSISTANTS needs CANONICAL_ORIGIN');
+    expect(() => assistantSettings(env({ ASSISTANTS: '*', CANONICAL_ORIGIN: origin }))).toThrow('ASSISTANTS must be on or off');
+    expect(assistantsConfigured(env({ ASSISTANTS: 'on' }))).toBeNull();
+    expect(assistantsConfigured(env({ ASSISTANTS: 'yes', CANONICAL_ORIGIN: origin }))).toBeNull();
   });
 
   it('issues tokens for the /mcp resource of the canonical origin', () => {
-    const settings = assistantSettings(env({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: `${origin}/` }))!;
+    const settings = assistantSettings(env({ CANONICAL_ORIGIN: `${origin}/` }))!;
     expect(settings.issuer).toBe(origin);
     expect(settings.resource).toBe(`${origin}/mcp`);
-  });
-
-  it('opens to the accounts listed by id or email, or to everyone', () => {
-    const named = assistantSettings(env({ ASSISTANT_ACCOUNTS: `${listed.toUpperCase()}, Alex@Example.com`, CANONICAL_ORIGIN: origin }))!;
-    expect(assistantsOpenTo(named, { id: listed })).toBe(true);
-    expect(assistantsOpenTo(named, { id: other, email: 'ALEX@example.com' })).toBe(true);
-    expect(assistantsOpenTo(named, { id: other, email: 'sam@example.com' })).toBe(false);
-    expect(assistantsOpenTo(named, { id: other, email: null })).toBe(false);
-    const everyone = assistantSettings(env({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: origin }))!;
-    expect(assistantsOpenTo(everyone, { id: other })).toBe(true);
   });
 
   it('keeps the scopes it knows, in its own order', () => {

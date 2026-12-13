@@ -84,6 +84,7 @@ import com.plhery.peekdeliverytracker.core.api.AddByEmailResponse
 import com.plhery.peekdeliverytracker.core.api.ForwardingConfirmation
 import com.plhery.peekdeliverytracker.core.heldNoNumberUnexplained
 import com.plhery.peekdeliverytracker.core.heldNumberInAmazonAccount
+import com.plhery.peekdeliverytracker.core.namedOnlyDeletedParcels
 import com.plhery.peekdeliverytracker.core.addsEmailNotes
 import com.plhery.peekdeliverytracker.core.notifies
 import com.plhery.peekdeliverytracker.core.recentEmails
@@ -149,6 +150,15 @@ internal fun AddByEmailPage(state: AccountHost, account: UUID, scroll: ScrollSta
     val email = (session as? AuthenticationState.SignedIn)?.user?.email
     val working = work.working(ADD_BY_EMAIL_PAGE)
     val failure = work.failure(ADD_BY_EMAIL_PAGE)
+    // The line on an email that named only parcels the reader had deleted counts once each time the page opens, however
+    // often it reads the emails again, as on the web and the iPhone.
+    val deletedShown = inbox?.recentEmails()?.any { it.namedOnlyDeletedParcels } == true
+    var deletedCounted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(deletedShown) {
+        if (!deletedShown || deletedCounted) return@LaunchedEffect
+        deletedCounted = true
+        source.action("inbox-deleted-shown")
+    }
     val run = { job: suspend () -> Unit ->
         work.run(ADD_BY_EMAIL_PAGE, source.scope, { localizer.errorMessage(it, fallback = "inbox.failed") }, null, job)
     }

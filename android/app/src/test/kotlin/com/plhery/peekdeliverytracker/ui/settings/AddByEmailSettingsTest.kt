@@ -357,6 +357,23 @@ class AddByEmailSettingsTest {
         assertFalse(exists(ADD_BY_EMAIL_AMAZON_GUIDE))
     }
 
+    /**
+     * An email that named only parcels the reader had deleted for good says they were not added again, with no note on
+     * shops without numbers, and the line counts once while the page stays open.
+     */
+    @Test
+    fun anEmailThatNamedOnlyDeletedParcelsSaysTheyWereNotAddedAgain() {
+        val deleted = AddByEmailEntry(at = "2026-10-29T09:58:00.000Z", sender = "Example Shop", result = AddByEmailResult.None, added = 0, deleted = true)
+        show { addByEmailClient.offer = offer(mailbox(recent = listOf(deleted))) }
+        assertEquals(emptyList<String>(), source.actions.filter { it == "inbox-deleted-shown" })
+        tap(SETTINGS_ADD_BY_EMAIL)
+        assertTrue(shows("Example Shop"))
+        assertTrue(shows("Not added again: you deleted this parcel"))
+        assertFalse(shows(text("inbox.noNumber")))
+        settle()
+        assertEquals(listOf("inbox-deleted-shown"), source.actions.filter { it == "inbox-deleted-shown" })
+    }
+
     /** Where the server serves its guides, the Amazon guide under the last emails. */
     @Test
     fun anEmailWhoseNumberIsInTheAmazonAccountLinksTheGuide() {

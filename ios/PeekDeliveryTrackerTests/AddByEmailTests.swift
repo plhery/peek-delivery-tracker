@@ -253,6 +253,17 @@ final class AddByEmailDecodingTests: XCTestCase {
         let waiting = AddByEmailEntry(at: "2026-11-17T08:00:00Z", sender: "H&M", result: .none, added: 0, waiting: true)
         XCTAssertEqual(waiting.resultText(localizer), "Waiting for the shop to ship")
         XCTAssertFalse(waiting.heldNoNumberUnexplained)
+        // An email that named only parcels the reader had deleted for good says they were not added again.
+        let deleted = AddByEmailEntry(at: "2026-11-17T08:00:00Z", sender: "Example Shop", result: .none, added: 0, deleted: true)
+        XCTAssertEqual(deleted.resultText(localizer), "Not added again: you deleted this parcel")
+        XCTAssertTrue(deleted.namedOnlyDeletedParcels)
+        XCTAssertFalse(deleted.heldNoNumberUnexplained)
+        XCTAssertFalse(entry(.none).namedOnlyDeletedParcels)
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            XCTAssertFalse(deleted.resultText(localizer).hasPrefix("inbox."), "\(language)")
+        }
+        localizer.language = .en
         for language in AppLanguage.allCases {
             localizer.language = language
             let text = amazon.resultText(localizer)

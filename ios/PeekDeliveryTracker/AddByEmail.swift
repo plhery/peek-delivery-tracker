@@ -74,9 +74,11 @@ extension AddByEmail {
 extension AddByEmailEntry {
     /// What the email did, in a few words. One that held no number from a shop that shows it only in the reader's
     /// account with it (`account`) says where it is; one whose shop link named no parcel yet says Peek waits for the
-    /// shop (`waiting`).
+    /// shop (`waiting`); one that named only parcels the reader had deleted for good says they were not added again
+    /// (`deleted`).
     @MainActor func resultText(_ localizer: Localizer) -> String {
         if result == AddByEmailResult.none, waiting == true { return localizer.text("shopWait.status.unnamed") }
+        if namedOnlyDeletedParcels { return localizer.text("inbox.result.deleted") }
         if result == AddByEmailResult.none, let account { return localizer.text("inbox.result.account", ["shop": account]) }
         return result == .added
             ? localizer.text("inbox.result.added.many", ["count": added])
@@ -84,7 +86,12 @@ extension AddByEmailEntry {
     }
 
     /// Whether the email held no number and its row doesn't say where it is, which Settings' note then explains.
-    var heldNoNumberUnexplained: Bool { result == AddByEmailResult.none && account == nil && waiting != true }
+    var heldNoNumberUnexplained: Bool {
+        result == AddByEmailResult.none && account == nil && waiting != true && deleted != true
+    }
+
+    /// Whether every parcel the email named was one the reader had deleted for good, so Peek added none of them again.
+    var namedOnlyDeletedParcels: Bool { result == AddByEmailResult.none && deleted == true }
 
     /// Whether the email held no number because Amazon shows it only in the reader's account, which Settings' link to
     /// the Amazon guide then explains where the site serves it.

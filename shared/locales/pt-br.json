@@ -1532,6 +1532,7 @@
   "inbox.result.delivered": "Já entregue: não adicionada",
   "inbox.result.none": "Sem código de rastreamento",
   "inbox.result.account": "O código de rastreamento só aparece na sua conta {{shop}}",
+  "inbox.result.deleted": "Não adicionada de novo: você excluiu esta encomenda",
   "inbox.result.limited": "Não lido: limite de hoje atingido",
   "inbox.result.full": "Não adicionada: sua lista de entregas está cheia",
   "inbox.result.confirmation": "Código de confirmação do Gmail",

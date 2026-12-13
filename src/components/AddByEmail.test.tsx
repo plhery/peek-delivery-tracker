@@ -6,6 +6,7 @@ import ptBr from '../../shared/locales/pt-br.json';
 import ru from '../../shared/locales/ru.json';
 import type { ApiAddByEmail, ApiAddByEmailResponse } from '../generated/apiContract';
 import { I18nProvider } from '../i18n';
+import * as analytics from '../lib/analytics';
 import type { Messages } from '../lib/messages';
 import { closeAddByEmail, openAddByEmail, readAddByEmail, setAddByEmailNotes, setAddByEmailNotify } from '../lib/addByEmail';
 import { gmailFilter } from '../lib/emailFilter';
@@ -26,7 +27,7 @@ const inbox: ApiAddByEmail = {
 };
 const offer = (value: ApiAddByEmail | null): ApiAddByEmailResponse => ({ inbox: value, dailyLimit: 30 });
 
-afterEach(() => vi.clearAllMocks());
+afterEach(() => { vi.clearAllMocks(); vi.restoreAllMocks(); });
 
 describe('adding parcels by email in Settings', () => {
   it('shows the row at once where the site offers it, and takes it away when the server has no address to give', async () => {
@@ -289,6 +290,36 @@ describe('adding parcels by email in Settings', () => {
     expect(within(screen.getByRole('region', { name: 'Recent emails' })).getByRole('listitem').querySelector('.add-by-email__what')?.textContent)
       .toBe('H&MWaiting for the shop to ship');
     expect(screen.queryByText('Some shops, like Amazon, put no tracking number in their emails.')).not.toBeInTheDocument();
+  });
+
+  it('says an email that named only parcels the reader deleted added none of them again, and counts the line once', async () => {
+    const shownAction = vi.spyOn(analytics, 'trackAction').mockImplementation(() => undefined);
+    const now = Date.now();
+    const shown: ApiAddByEmail = {
+      ...inbox, lastMailAt: new Date(now).toISOString(), lastResult: 'none', lastAdded: 0,
+      recent: [
+        { at: new Date(now).toISOString(), sender: 'Example Shop', result: 'none', added: 0, deleted: true },
+        { at: new Date(now - 60_000).toISOString(), sender: 'Example Market', result: 'none', added: 0, deleted: true },
+      ],
+    };
+    const { rerender } = render(<AddByEmailPage apiAuth={apiAuth} email="owner@example.com" offer={offer(shown)} onChange={vi.fn()} />, { wrapper: servingGuides });
+    expect(within(screen.getByRole('region', { name: 'Recent emails' })).getAllByRole('listitem')[0].querySelector('.add-by-email__what')?.textContent)
+      .toBe('Example ShopNot added again: you deleted this parcel');
+    // The row says why the email added nothing: the note on shops without numbers isn't its reason.
+    expect(screen.queryByText('Some shops, like Amazon, put no tracking number in their emails.')).not.toBeInTheDocument();
+    // Reading the emails again when the reader comes back counts the line no more.
+    rerender(<AddByEmailPage apiAuth={apiAuth} email="owner@example.com" offer={offer({ ...shown, usedToday: 1 })} onChange={vi.fn()} />);
+    await waitFor(() => expect(shownAction).toHaveBeenCalledWith('inbox-deleted-shown'));
+    expect(shownAction.mock.calls.filter(([action]) => action === 'inbox-deleted-shown')).toHaveLength(1);
+  });
+
+  it('counts no deleted line when the emails show none', () => {
+    const shownAction = vi.spyOn(analytics, 'trackAction').mockImplementation(() => undefined);
+    const shown: ApiAddByEmail = {
+      ...inbox, recent: [{ at: new Date().toISOString(), sender: 'Example Shop', result: 'none', added: 0 }],
+    };
+    render(<AddByEmailPage apiAuth={apiAuth} email="owner@example.com" offer={offer(shown)} onChange={vi.fn()} />, { wrapper: servingGuides });
+    expect(shownAction).not.toHaveBeenCalledWith('inbox-deleted-shown');
   });
 
   it('says where a shop that keeps tracking numbers behind its sign-in shows them', () => {

@@ -23,6 +23,9 @@ struct AddByEmailPage: View {
     @State private var notifyChoice: Bool?
     /// The email notes switch's position while it is saved: nil once the server has answered.
     @State private var emailNotesChoice: Bool?
+    /// Whether the line on an email that named only deleted parcels was counted (`inbox-deleted-shown`): once each time
+    /// the page opens, however often it reads the emails again.
+    @State private var deletedLineCounted = false
 
     var body: some View {
         ScrollView {
@@ -142,6 +145,11 @@ struct AddByEmailPage: View {
                 if offer.showsUsage {
                     note(localizer.text("inbox.usage", ["used": inbox.usedToday, "limit": offer.dailyLimit]))
                 }
+            }
+            .onChange(of: emails.contains(where: \.namedOnlyDeletedParcels), initial: true) { _, shown in
+                guard shown, !deletedLineCounted else { return }
+                deletedLineCounted = true
+                DeliveryAnalytics.shared.action("inbox-deleted-shown")
             }
         }
     }

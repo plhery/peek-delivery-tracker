@@ -1532,6 +1532,7 @@
   "inbox.result.delivered": "Schon zugestellt: nicht hinzugefügt",
   "inbox.result.none": "Keine Sendungsnummer darin",
   "inbox.result.account": "Die Sendungsnummer steht nur in deinem {{shop}}-Konto",
+  "inbox.result.deleted": "Nicht erneut hinzugefügt: du hast dieses Paket gelöscht",
   "inbox.result.limited": "Nicht gelesen: Tageslimit erreicht",
   "inbox.result.full": "Nicht hinzugefügt: Deine Sendungen sind voll",
   "inbox.result.confirmation": "Bestätigungscode von Gmail",

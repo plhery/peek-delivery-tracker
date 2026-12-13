@@ -83,8 +83,9 @@ describe('the account\'s forwarding address', () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue({ ...mailbox, recent });
     const answer = await (await readInbox(signedIn('GET'), none)).json();
     expect(answer.inbox.recent.map((entry: { account?: string }) => entry.account ?? null)).toEqual(['Amazon', 'Amazon', 'Amazon', 'Amazon', null, null, null]);
-    // Every field the contract lists, but the wait an email whose shop hasn't shipped has instead.
-    expect([...Object.keys(answer.inbox.recent[0]), 'waiting'].sort()).toEqual(Object.keys(contract.components.schemas.AddByEmailEntry.properties).sort());
+    // Every field the contract lists, but the wait an email whose shop hasn't shipped has instead, and the deleted parcels
+    // one that named only those has.
+    expect([...Object.keys(answer.inbox.recent[0]), 'waiting', 'deleted'].sort()).toEqual(Object.keys(contract.components.schemas.AddByEmailEntry.properties).sort());
     expect(answer.inbox.recent[4]).toEqual(recent[4]);
   });
 
@@ -97,12 +98,12 @@ describe('the account\'s forwarding address', () => {
     expect(answer.inbox.lastResult).toBe('none');
   });
 
-  it('reads an email that named only parcels its reader had deleted as one that held no number', async () => {
+  it('reads an email that named only parcels its reader had deleted as one that held no number, marked deleted', async () => {
     const at = '2026-11-03T11:00:00.000Z';
     const recent = [{ at, sender: 'Example Shop', result: 'deleted' as const, added: 0 }];
     vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue({ ...mailbox, lastMailAt: at, lastResult: 'deleted', lastAdded: 0, recent });
     const answer = await (await readInbox(signedIn('GET'), none)).json();
-    expect(answer.inbox.recent).toEqual([{ at, sender: 'Example Shop', result: 'none', added: 0 }]);
+    expect(answer.inbox.recent).toEqual([{ at, sender: 'Example Shop', result: 'none', added: 0, deleted: true }]);
     expect(answer.inbox.lastResult).toBe('none');
   });
 

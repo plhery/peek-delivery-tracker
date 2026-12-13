@@ -1532,6 +1532,7 @@
   "inbox.result.delivered": "Już doręczona: nie dodano",
   "inbox.result.none": "Brak numeru śledzenia",
   "inbox.result.account": "Numer śledzenia widać tylko na twoim koncie {{shop}}",
+  "inbox.result.deleted": "Nie dodano ponownie: usunięto tę przesyłkę",
   "inbox.result.limited": "Nie przeczytano: dzisiejszy limit wyczerpany",
   "inbox.result.full": "Nie dodano: lista dostaw jest pełna",
   "inbox.result.confirmation": "Kod potwierdzający z Gmaila",

@@ -1532,6 +1532,7 @@
   "inbox.result.delivered": "Já entregue: não adicionada",
   "inbox.result.none": "Sem número de seguimento",
   "inbox.result.account": "O número de seguimento só aparece na tua conta {{shop}}",
+  "inbox.result.deleted": "Não adicionada de novo: eliminaste esta encomenda",
   "inbox.result.limited": "Não lido: limite de hoje atingido",
   "inbox.result.full": "Não adicionada: as tuas entregas estão cheias",
   "inbox.result.confirmation": "Código de confirmação do Gmail",

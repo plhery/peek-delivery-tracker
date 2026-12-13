@@ -1532,6 +1532,7 @@
   "inbox.result.delivered": "Уже доставлена: не добавлена",
   "inbox.result.none": "Трек-номера нет",
   "inbox.result.account": "Трек-номер виден только в вашем аккаунте {{shop}}",
+  "inbox.result.deleted": "Повторно не добавлена: вы удалили эту посылку",
   "inbox.result.limited": "Не прочитано: дневной лимит исчерпан",
   "inbox.result.full": "Не добавлено: список доставок заполнен",
   "inbox.result.confirmation": "Код подтверждения Gmail",

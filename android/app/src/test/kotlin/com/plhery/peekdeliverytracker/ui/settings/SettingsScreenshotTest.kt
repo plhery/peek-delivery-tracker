@@ -532,6 +532,15 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_inbox_amazon_light")
     }
 
+    /** An email that named only parcels the reader had deleted for good: its row says they were not added again. */
+    @Test
+    fun addByEmailDeletedParcelsEmail() {
+        val deleted = AddByEmailEntry(at = "2026-10-29T09:58:00.000Z", sender = "Example Shop", result = AddByEmailResult.None, added = 0, deleted = true)
+        show { addByEmailClient.offer = AddByEmailFixtures.offer(AddByEmailFixtures.mailbox(recent = listOf(deleted) + AddByEmailFixtures.recent.drop(1))) }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        compose.screenshot("settings_inbox_deleted_light")
+    }
+
     /** Gmail's confirmation come in: the steps open on Gmail, scrolled down to its link and code, then the filter. */
     @Test
     fun addByEmailGmailsConfirmation() {

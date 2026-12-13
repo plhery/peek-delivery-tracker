@@ -114,6 +114,7 @@ fun AddByEmailEntry.resultText(localizer: Localizer): String = when (result) {
     AddByEmailResult.Delivered -> localizer.text("inbox.result.delivered")
     AddByEmailResult.None -> when {
         waiting == true -> localizer.text("shopWait.status.unnamed")
+        deleted == true -> localizer.text("inbox.result.deleted")
         account != null -> localizer.text("inbox.result.account", mapOf("shop" to account))
         else -> localizer.text("inbox.result.none")
     }
@@ -125,7 +126,11 @@ fun AddByEmailEntry.resultText(localizer: Localizer): String = when (result) {
 
 /** Whether the email held no number and its row doesn't say where it is, which Settings' note then explains. */
 val AddByEmailEntry.heldNoNumberUnexplained: Boolean
-    get() = result == AddByEmailResult.None && account == null && waiting != true
+    get() = result == AddByEmailResult.None && account == null && waiting != true && deleted != true
+
+/** Whether every parcel the email named was one the reader had deleted for good, so Peek added none of them again. */
+val AddByEmailEntry.namedOnlyDeletedParcels: Boolean
+    get() = result == AddByEmailResult.None && deleted == true
 
 /**
  * Whether the email held no number because Amazon shows it only in the reader's account, which Settings' link to the

@@ -4,6 +4,7 @@ import { GUIDE_LINKS } from '../generated/guides';
 import { useGuidePages } from '../guides/GuidePagesContext';
 import { guidePath } from '../guides/paths';
 import { useI18n } from '../i18n';
+import { trackAction } from '../lib/analytics';
 import { closeAddByEmail, openAddByEmail, readAddByEmail, setAddByEmailNotes, setAddByEmailNotify } from '../lib/addByEmail';
 import type { ApiAuth } from '../lib/apiClient';
 import {
@@ -58,10 +59,12 @@ export function useAddByEmail(apiAuth: ApiAuth | undefined, open: boolean) {
 
 /**
  * What an email did, in a few words. One that held no number from a shop that shows it only in the reader's account
- * with it (`account`) says where it is; one whose shop link named no parcel yet says Peek waits for the shop (`waiting`).
+ * with it (`account`) says where it is; one whose shop link named no parcel yet says Peek waits for the shop (`waiting`);
+ * one that named only parcels the reader had deleted for good says they were not added again (`deleted`).
  */
 function resultText(t: Translate, entry: ApiAddByEmailEntry): string {
   if (entry.result === 'none' && entry.waiting) return t('shopWait.status.unnamed');
+  if (entry.result === 'none' && entry.deleted) return t('inbox.result.deleted');
   if (entry.result === 'none' && entry.account) return t('inbox.result.account', { shop: entry.account });
   return entry.result === 'added' ? t('inbox.result.added.many', { count: entry.added }) : t(`inbox.result.${entry.result}`);
 }
@@ -257,6 +260,8 @@ export function AddByEmailPage({ apiAuth, email, offer, failed = false, onRetry,
   }
 
   const recent = inbox ? recentEmails(inbox) : [];
+  const deletedShown = recent.some(({ result, deleted }) => result === 'none' && deleted);
+  useEffect(() => { if (deletedShown) trackAction('inbox-deleted-shown'); }, [deletedShown]);
   const notify = inbox?.notify !== false;
   const emailNotes = inbox?.emailNotes !== false;
   return <>
@@ -279,7 +284,7 @@ export function AddByEmailPage({ apiAuth, email, offer, failed = false, onRetry,
             <span className="settings-value">{localizedRelativeTime(entry.at, t, languageTag)}</span>
           </li>)}
         </ul> : <div className="settings-box"><PipEmpty>{t('inbox.empty')}</PipEmpty></div>}
-        {recent.some(({ result, account, waiting }) => result === 'none' && !account && !waiting) && <p className="add-by-email__note">{t('inbox.noNumber')}</p>}
+        {recent.some(({ result, account, waiting, deleted }) => result === 'none' && !account && !waiting && !deleted) && <p className="add-by-email__note">{t('inbox.noNumber')}</p>}
         {recent.some(({ result, account }) => result === 'none' && account === 'Amazon') && <>
           <p className="add-by-email__note">{t('add.amazonShare')}</p>
           <GuideLink locale={locale} id="amazon-orders">{t('add.amazonGuide')}</GuideLink>

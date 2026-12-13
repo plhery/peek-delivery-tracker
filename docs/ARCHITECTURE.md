@@ -556,7 +556,8 @@ Key server modules:
     sender is the reader. One the account follows already costs nothing, and takes that name when it has none. A name
     it has is never changed. One whose parcel the reader deleted for good in the last 90 days is not added again, nor
     the other number of its twin pair, and an email that did nothing else is logged `deleted`, which the account's log
-    serves as `none`. An archived parcel is one the account follows. Adding by hand or through an assistant is unaffected.
+    serves as `none` with `deleted`: the apps show "Not added again: you deleted this parcel" on its row, and apps
+    from before read it as an email with no number. An archived parcel is one the account follows. Adding by hand or through an assistant is unaffected.
     A link to a shop's own tracking page (parcelLab's `delivery-status.com`, as H&M's "Follow
     package") adds the parcels the shop's platform names, with the carrier it names, after the
     text's own numbers; a number the text names itself keeps its place. At most three such links

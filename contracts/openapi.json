@@ -167264,6 +167264,11 @@
             "type": "boolean",
             "const": true,
             "description": "When the email held no tracking number and its shop's tracking-page link named no parcel yet: Peek waits for the shop to ship (a shop wait), and the result reads none. Missing otherwise."
+          },
+          "deleted": {
+            "type": "boolean",
+            "const": true,
+            "description": "When every parcel the email named was one the reader had deleted for good in the last 90 days: Peek did not add them again, and the result reads none. Missing otherwise."
           }
         }
       },

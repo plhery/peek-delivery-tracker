@@ -1570,7 +1570,9 @@ the Supabase stack's network to reach the database.
   and the emails with a short or shapeless code by the doubt ladder's row (`inbound_email_short_code_total`), beside
   what became of the parcels such a code added each week (`email_doubtful_parcel_total`) and, from Umami, how often
   their page's line showed and was followed by an archive, a restore or a delete, on each platform; beside that, the
-  numbers emails named whose parcel their reader had deleted for good, not added again (`inbound_email_deleted_number_total`).
+  numbers emails named whose parcel their reader had deleted for good, not added again (`inbound_email_deleted_number_total`),
+  and under them, from Umami, how often Settings showed such an email's line ("Not added again: you deleted this parcel")
+  on each platform; the line has nothing to tap, so only its showing is counted.
 - `metrics.carrier_named_days`: parcels and lookups added each UTC day by who named the carrier
   they were added with (`packages.carrier_named_by`): Add's check of the carriers, the number's
   format, the reader by hand, or nobody (unknown). Add sends `carrierFrom` with the number; the

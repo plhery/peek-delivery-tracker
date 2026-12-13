@@ -21,21 +21,28 @@ export function accountShopOf(entry: Pick<InboundMailEntry, 'sender' | 'result'>
 
 /**
  * An email's result as the account reads it: one that started a wait for its shop reads `none`, with `waiting` on its
- * line (withAccountShops), so that apps from before it read the log as they did. One that named only parcels its reader
- * had deleted for good reads `none`, as before Peek remembered deletes: the apps have no line for it.
+ * line, and one that named only parcels its reader had deleted for good reads `none`, with `deleted` on its line
+ * (withAccountShops), so that apps from before them read the log as they did.
  */
 export function servedMailResult(result: InboundMailResult): Exclude<InboundMailResult, 'waiting' | 'deleted'> {
   return result === 'waiting' || result === 'deleted' ? 'none' : result;
 }
 
 /**
- * The email log as the account reads it: an email that held none names the shop whose account shows its number, and
- * one whose shop link named no parcel yet says that Peek waits for the shop (`waiting`).
+ * The email log as the account reads it: an email that held none names the shop whose account shows its number, one
+ * whose shop link named no parcel yet says that Peek waits for the shop (`waiting`), and one that named only parcels
+ * its reader had deleted for good says so (`deleted`).
  */
 export function withAccountShops<Entry extends Pick<InboundMailEntry, 'sender' | 'result'>>(recent: readonly Entry[]):
-  (Omit<Entry, 'result'> & { result: Exclude<InboundMailResult, 'waiting' | 'deleted'>; account?: string; waiting?: true })[] {
+  (Omit<Entry, 'result'> & {
+    result: Exclude<InboundMailResult, 'waiting' | 'deleted'>;
+    account?: string;
+    waiting?: true;
+    deleted?: true;
+  })[] {
   return recent.map((entry) => {
     if (entry.result === 'waiting') return { ...entry, result: 'none', waiting: true };
+    if (entry.result === 'deleted') return { ...entry, result: 'none', deleted: true };
     const account = accountShopOf(entry);
     return account ? { ...entry, result: servedMailResult(entry.result), account } : { ...entry, result: servedMailResult(entry.result) };
   });

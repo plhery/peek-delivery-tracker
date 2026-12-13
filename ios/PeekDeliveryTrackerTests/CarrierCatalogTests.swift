@@ -130,6 +130,15 @@ final class CarrierCatalogTests: XCTestCase {
     // Exercise the bundled rules without inheriting a previously cached live catalog.
     private let catalog = CarrierCatalog(cacheURL: nil)
 
+    func testACarrierHasAWebsiteWithATrackingPageASearchPageOrAHelpPage() {
+        XCTAssertTrue(catalog.hasWebsite(.swissPost))
+        // Dachser has a help page alone.
+        XCTAssertNil(catalog.info(for: CarrierID(rawValue: "dachser")).trackingURLTemplate)
+        XCTAssertTrue(catalog.hasWebsite(CarrierID(rawValue: "dachser")))
+        // The catalog gives KTD no page at all.
+        XCTAssertFalse(catalog.hasWebsite(CarrierID(rawValue: "ktd")))
+    }
+
     func testLinkedGLSParcelKeepsOriginalIdentityAndSwissPostPrimaryLink() throws {
         let parcel = Parcel(
             id: UUID(), trackingNumber: "993412345699999980", label: "Perfume / Surprise",

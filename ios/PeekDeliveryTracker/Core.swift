@@ -859,10 +859,21 @@ final class Localizer: ObservableObject {
         return eventDescription(description)
     }
 
-    func trackingFailureMessage(_ error: String) -> String {
+    /// Why a parcel's check failed, from the service's stable code alone: diagnostics never reach the reader. `website` is
+    /// false for a carrier the catalog gives no page (`CarrierCatalog.hasWebsite`): no message then sends the reader to
+    /// its website.
+    func trackingFailureMessage(_ error: String, website: Bool = true) -> String {
         let kind = error.hasPrefix("carrier:") ? String(error.dropFirst("carrier:".count)) : ""
-        return text(trackingMessages.failures[kind] ?? "detail.trackingUnavailable")
+        let key = trackingMessages.failures[kind] ?? "detail.trackingUnavailable"
+        return text(website ? key : Self.noWebsiteFailures[key] ?? key)
     }
+
+    /// The failures' copy for a carrier the catalog gives no page: none sends the reader to its website.
+    private static let noWebsiteFailures = [
+        "detail.trackingUnavailable": "detail.trackingUnavailableNoWebsite",
+        "tracking.failure.challenge": "tracking.failure.challengeNoWebsite",
+        "tracking.failure.input": "tracking.failure.inputNoWebsite",
+    ]
 
     /// A window between two days, or within one day, which it names once: "Tue 5 Mar, 10:00–14:00". Once its first day
     /// has passed, both ends are dated, each with its hour when the carrier gave one: "Wed 4 Nov – Fri 6 Nov",

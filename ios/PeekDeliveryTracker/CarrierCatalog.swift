@@ -717,6 +717,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return definition
     }
 
+    /// Whether the catalog gives the carrier a page to send a reader to: its tracking page, its page for typing a number
+    /// in, or its help page (`carrierHasWebsite`). Without one, no message tells the reader to check the carrier's website.
+    func hasWebsite(_ carrier: CarrierID) -> Bool {
+        let definition = info(for: carrier)
+        return definition.trackingURLTemplate != nil || definition.trackingSearchURL != nil || definition.helpURL != nil
+    }
+
     var selectableCarriers: [CarrierID] {
         definitions.compactMap { $0.value.selectable ? $0.key : nil }
             .sorted { info(for: $0).displayName.localizedCaseInsensitiveCompare(

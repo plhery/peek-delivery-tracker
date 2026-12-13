@@ -773,7 +773,7 @@ struct ParcelDetailView: View {
                         "carrier": catalog.info(for: $0, language: localizer.language).displayName,
                     ]) } ?? awaited.map { localizer.text("detail.waitingForCarrier", [
                         "carrier": catalog.info(for: $0, language: localizer.language).displayName,
-                    ]) } ?? localizer.trackingFailureMessage(error))
+                    ]) } ?? localizer.trackingFailureMessage(error, website: catalog.hasWebsite(parcel.activeTrackingCarrier)))
                         .font(.footnote).foregroundStyle(Brand.warning)
                     if editable, ["carrier:input_required", "carrier:invalid_input"].contains(error), parcel.activeTrackingCarrier == parcel.carrier,
                        !catalog.requirements(for: parcel.carrier, trackingNumber: parcel.trackingNumber).isEmpty {

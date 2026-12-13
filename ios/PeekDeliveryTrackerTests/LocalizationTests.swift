@@ -31,6 +31,34 @@ final class LocalizationTests: XCTestCase {
         }
     }
 
+    func testNoFailureSendsTheReaderToTheWebsiteOfACarrierWithoutAPage() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        let twins = [
+            "carrier:schema": "detail.trackingUnavailableNoWebsite",
+            "HTTP 403 private diagnostic": "detail.trackingUnavailableNoWebsite",
+            "carrier:challenge": "tracking.failure.challengeNoWebsite",
+            "carrier:input_required": "tracking.failure.inputNoWebsite",
+            "carrier:invalid_input": "tracking.failure.inputNoWebsite",
+        ]
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            for (code, key) in twins {
+                XCTAssertEqual(localizer.trackingFailureMessage(code, website: false), localizer.text(key), "\(language) \(code)")
+                XCTAssertNotEqual(localizer.trackingFailureMessage(code), localizer.trackingFailureMessage(code, website: false), "\(language) \(code)")
+            }
+            // The others never mention the website, and stay as they are.
+            for code in ["carrier:several_parcels", "carrier:not_found", "carrier:rate_limited"] {
+                XCTAssertEqual(localizer.trackingFailureMessage(code), localizer.trackingFailureMessage(code, website: false), "\(language) \(code)")
+            }
+        }
+        localizer.language = .en
+        XCTAssertEqual(localizer.trackingFailureMessage("carrier:input_required", website: false),
+                       "More information is needed to check this shipment. Update its tracking details.")
+        XCTAssertFalse(localizer.trackingFailureMessage("carrier:challenge", website: false).contains("website"))
+    }
+
     func testDeliveryWindowRejectsInvalidOrReversedStarts() throws {
         let localizer = Localizer()
         localizer.language = .en

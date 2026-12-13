@@ -3,7 +3,7 @@ title: TopYou tracking: TYZR numbers, scans and who delivers
 description: Track a TopYou (通邮 / SZTY56) parcel from China: TYZR…YQ numbers, scan meanings, last-mile carriers (USPS, GOFO, iMile, DPD) and Shenzhen contact details.
 slug: topyou-tracking
 published: 2026-10-28
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 or SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, which says it was founded in Shenzhen in 2016) is a cross-border forwarder running international lines from China. Paste your 17-character `TYZR…YQ` waybill in the box above (or in capitals on `track.szty56.com`) to follow it from Shenzhen through export, flight, customs and last-mile handover, such as USPS in the US, GOFO in France and Italy, iMile in Germany or DPD in Austria.
@@ -18,7 +18,7 @@ TopYou's waybills are TYZR, one letter, ten digits and YQ, 17 characters in all;
 | `TYZRA000000017YQ` | Only nine digits: not TopYou's layout. Check for a missing digit. |
 | `JXCAB0000000017YQ` | Also ends in YQ, as other Chinese forwarders' waybills do, but opens with JXC: a [Juxi Express](carrier:juxi-express) number. |
 
-Spaces and lower case don't matter when you paste the number into Peek. TopYou's own tracker, [track.szty56.com](https://track.szty56.com/), tells capitals from lower case, so type the number there in capitals. If you can't find it in your order's details, see [how to find your tracking number](guide:find-tracking-number).
+Spaces and lower case don't matter when you paste the number into Peek. TopYou's own tracker, [track.szty56.com](https://track.szty56.com/), tells capitals from lower case (so type the number there in capitals) and accepts up to 20 numbers at once, one per line. If you can't find it in your order's details, see [how to find your tracking number](guide:find-tracking-number).
 
 **A second number.** TopYou's record can also hold the delivering carrier's own number, which TopYou's tracker shows.
 
@@ -87,7 +87,7 @@ When two days pass without a new scan, TopYou writes `Parcel in transit` itself 
 
 ## TopYou parcel not arriving or tracking stuck
 
-**Stuck on `Shipment started the customs clearance process at destination`.** Your country's customs have the parcel. If you're asked for import charges, which in the EU now include a €2 handling fee per kind of product (due since 1 November 2026), see [parcels held at customs](guide:customs); if it stays there for days, tell the seller. More in [why tracking stops updating](guide:tracking-not-updating).
+**Stuck on `Shipment started the customs clearance process at destination`.** Your country's customs have the parcel. If you're asked for import charges — in the EU, online orders from outside the EU carry a €3 customs duty per kind of product on consignments up to €150 (since 1 July 2026) and a €2 Union handling fee per kind of product whatever the value (in force since 1 November 2026) — see [parcels held at customs](guide:customs); if it stays there for days, tell the seller. More in [why tracking stops updating](guide:tracking-not-updating).
 
 **Nothing after `Departed from customs`, `Shipment completed the customs clearance process at destination`, `Customs Clearance Completed Successfully` or `Import clearance success`.** The delivering carrier should have the parcel. Look for its number on TopYou's tracker, or ask the seller which carrier delivers and under which number. Background in [tracking a parcel from China](guide:tracking-from-china).
 
@@ -99,17 +99,24 @@ When two days pass without a new scan, TopYou writes `Parcel in transit` itself 
 
 ## TopYou contact number and customer service
 
-As of 16 November 2026, TopYou's website, [szty56.com](https://www.szty56.com/), gives a phone number in Shenzhen, +86 755 8181 9898 (0755-81819898 within China), and hours of 9:00 to 18:00 on working days, with no time zone. It names no service for recipients: its customers are the shops that ship with it. The seller booked the parcel with TopYou and is the one to ask about your order, and the marketplace if the seller doesn't answer.
+As read on 13 December 2026, TopYou's website, [szty56.com](https://www.szty56.com/), lists:
+
+- **Shenzhen landline:** `+86 755 8181 9898` (`0755-81819898` within China), working days `9:00–18:00` (no time zone stated).
+- **Enquiry hotline (咨询热线):** `18025844454` (`+86 180 2584 4454`).
+- **Email and QQ:** `2543370662@qq.com` (`QQ: 2543370662`).
+- **Address:** 深圳市龙岗区平湖街道富安大道2号中国电子B栋首层 (Ground floor, Building B, China Electronics, 2 Fu'an Avenue, Pinghu, Longgang District, Shenzhen).
+
+Its tracking portal footer at [track.szty56.com](https://track.szty56.com/) prints a different phone (`+86 83114340`) and email (`info@topyou.com`). Neither site names a support desk for overseas retail recipients: TopYou's customers are the e-commerce sellers (on platforms such as Amazon, Wish, AliExpress, eBay and DHgate) that ship with it. The seller booked the parcel with TopYou and is the one to ask about your order, and the marketplace if the seller doesn't answer.
 
 ## Track a TopYou parcel with Peek
 
 [Peek](/) recognises a TopYou number by its shape: TYZR, a letter, ten digits and YQ, which no other carrier in its catalog uses. With another letter in place of the R, the shape is only a weak match: Peek shows "Checking tracking services…" and asks TopYou's tracker whether it knows the number. Peek asks TopYou's tracker about numbers of these two shapes only. If all you have is the delivering carrier's number, paste that instead: Peek follows more than 5,500 carriers.
 
-Peek reads TopYou's own tracker and shows the status, each scan in the words of TopYou or of the carrier it relays, the destination country and the weight on TopYou's record. A place that is only a country is left off TopYou's own scans, so the airport scan in China doesn't look like it's in your country. When TopYou's record marks the parcel delivered or returned, Peek shows "Delivered" or "Returned to sender", even if the last scan's words don't. TopYou's own scans are on Beijing time. For the delivering carrier's scans it relays, TopYou's tracker doesn't always give the right time zone, so Peek works out their time; it shows them all in your device's time zone. There's no expected delivery date: TopYou gives none.
+Peek reads TopYou's own tracker and shows the status, each scan in the words of TopYou or of the carrier it relays, the destination country and the weight on TopYou's record. A place that is only a country is left off TopYou's own scans, so the airport scan in China doesn't look like it's in your country. When TopYou's record marks the parcel delivered or returned, Peek shows "Delivered" or "Returned to sender", even if the last scan's words don't. TopYou's own scans are on Beijing time. For the delivering carrier's scans it relays, TopYou's tracker doesn't always give the right time zone, so Peek works out their time; it shows them all in your device's time zone. There's no expected delivery date: TopYou gives none. "Open the TopYou website" opens TopYou's tracker.
 
 When TopYou's record holds the delivering carrier's number, Peek tries it with your country's post if it is a valid international postal number (two letters, nine digits with a correct check digit, two letters), or else with the one carrier its layout surely belongs to, as long as Peek reads that carrier's own tracker. Once that carrier shows a scan at least as recent as TopYou's latest, Peek follows the parcel there and shows both numbers, with TopYou's scans kept in the history. A number Peek can't pin to one carrier, such as 20 digits alone, which USPS and others use, isn't tried: Peek stays with TopYou's tracker, which can show the delivering carrier's scans too.
 
-Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on (otherwise hourly), and hourly once TopYou has gone quiet: after 12 hours without a new scan while the parcel is still "Label created" or "Received by carrier", or after two days at any other step, and every 6 hours after seven days without news at "Label created". Once the parcel is out for delivery, it checks up to every 2 minutes: on that day, from 6 a.m. local time, while TopYou's own tracker answers. Through tracking services, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on that day while you have the parcel open or notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps only or "Delivery only". "Important steps" (delivery, pickup, customs, missed attempts and returns) alerts you to your country's customs (`Shipment started the customs clearance process at destination`), to GOFO's `The driver is out for delivery` and iMile's `Delivery, Our delivery associate is out for delivery.`, and to the delivery, not to the export clearance in China, the flight, the customs release or `Shipment is out for delivery`. Peek can't contact TopYou or the seller for you.
+Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on (otherwise hourly), and hourly once TopYou has gone quiet: after 12 hours without a new scan while the parcel is still "Label created" or "Received by carrier", or after two days at any other step, and every 6 hours after seven days without news at "Label created". Once the parcel is out for delivery, it checks up to every 2 minutes: on that day, from 6 a.m. local time, while TopYou's own tracker answers — slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours. Through tracking services, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on that day while you have the parcel open or notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Once TopYou has scanned the parcel in ("Received by carrier" or "In transit"), four days without a new scan adds "No tracking update since …" and "Parcels often go quiet on long flights, at customs or over a weekend.", switching after three weeks to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" (delivery, pickup, customs, missed attempts and returns) alerts you to your country's customs (`Shipment started the customs clearance process at destination`), to GOFO's `The driver is out for delivery` and iMile's `Delivery, Our delivery associate is out for delivery.`, and to the delivery, not to the export clearance in China, the flight, the customs release or `Shipment is out for delivery`. Peek can't contact TopYou or the seller for you.
 
 ## Questions about TopYou tracking
 
@@ -131,13 +138,13 @@ In the United States, USPS takes over after the flight. In France and Italy, it 
 
 ### How do I contact TopYou about a late or missing parcel?
 
-Ask the seller or marketplace first, as the shop booked the shipment with TopYou. TopYou's website szty56.com lists a Shenzhen phone number (+86 755 8181 9898, working days 9:00–18:00) but no recipient support desk.
+Ask the seller or marketplace first, as the shop booked the shipment with TopYou. TopYou's website szty56.com lists a Shenzhen landline (`+86 755 8181 9898`, working days 9:00–18:00), enquiry hotline (`18025844454`) and email/QQ (`2543370662@qq.com`), but no recipient support desk.
 
 :::sources
-- [TopYou: 通邮集团 (home page)](https://www.szty56.com/) – phone, hours
-- [TopYou: 关于我们 (about)](https://www.szty56.com/view?path=about/about) – founded 2016, branches, orders a day, services
-- [TopYou: 轨迹查询 (tracking)](https://track.szty56.com/) – TopYou's tracker
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €2 Union handling fee from 1 November 2026
+- [TopYou: 通邮集团 (home page)](https://www.szty56.com/) – landline `0755-81819898`, enquiry hotline `18025844454`, email/QQ `2543370662@qq.com`, Shenzhen address, hours and seller platforms (read 13 December 2026)
+- [TopYou: 关于我们 (about)](https://www.szty56.com/view?path=about/about) – founded 2016, branches, orders a day, services, Shenzhen address and email
+- [TopYou: 轨迹查询 (tracking)](https://track.szty56.com/) – TopYou's tracker (up to 20 numbers, one per line; footer contact details)
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the 3 EUR customs duty and Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product sold at a distance, whatever its value
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – company name and other names, TYZR number shape, capitals on TopYou's tracker, no link Peek reads, scan wordings and their stages, the destination country beside TopYou's own scans, Beijing time and the relayed scans' clocks, USPS taking over in the US, GOFO in France and Italy, iMile in Germany and DPD in Austria, the delivering carrier's relayed scans and a pickup point's notice, the second number, the Lastmile number on a post's line and the line name, unknown numbers and numbers without scans, the parcel's data before TopYou has it, what Peek shows and how it hands a parcel over
 :::

@@ -1877,7 +1877,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "j-and-t-uk",
       "catalog": "j-and-t-uk",
       "slug": "jt-express-uk-tracking",
-      "title": "J&T Express UK tracking: JTUK numbers and statuses",
+      "title": "J&T Express UK tracking: JTUK numbers, statuses and support",
       "name": "J&T Express UK",
       "color": "#e60000"
     },

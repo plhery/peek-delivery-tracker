@@ -3,7 +3,7 @@ title: Delhivery tracking: AWB numbers, statuses and support
 description: Track a Delhivery parcel in India or abroad: what an AWB number looks like, what statuses such as RTO mean, missed deliveries, claims and how to reach support.
 slug: delhivery-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-13
 ---
 
 Delhivery is an Indian logistics company that calls itself India's largest fully integrated logistics provider. It delivers online orders for marketplaces and shops to more than 18,850 pin codes, and ships from India to over 220 countries and territories. Track a parcel on [Delhivery's tracking page](https://www.delhivery.com/tracking) with its AWB number, the order ID, an LRN or your mobile number, or paste the AWB in the box above. The AWB comes from the sender: for an online order, look in the shop's shipping SMS or email, or ask the shop.
@@ -44,7 +44,7 @@ Delhivery's tracking has a progress bar of steps, and the scans so far with thei
 
 ## Delhivery delivery in India: calls, missed deliveries and address
 
-**Who delivers.** Delhivery's own network: it counts 4,500+ direct delivery centres, a presence in every state and 99.5% of pin codes covered, Northeast India and Jammu & Kashmir included. It says this network delivers 24 hours a day, 7 days a week, 365 days a year.
+**Who delivers.** Delhivery's own network: it counts 5,000+ direct delivery centres, a presence in every state and 99.5% of pin codes covered, Northeast India and Jammu & Kashmir included. It says this network delivers 24 hours a day, 7 days a week, 365 days a year.
 
 **Calls and messages.** Delhivery's terms say it or its delivery partners may call you, text you or message and call you on WhatsApp to arrange delivery, check you're available and sort out problems, and that such calls may be recorded. Shops can also have Delhivery check orders with you by AI call or WhatsApp.
 
@@ -66,7 +66,7 @@ For a refund or a new parcel, the shop is your contact: it booked Delhivery.
 
 **No update.** If Peek still shows "Label created", the shop has booked Delhivery but hasn't handed the parcel over yet: ask the shop. If the parcel is moving but the tracking has stalled, log in on Delhivery's site or app with your mobile number: you'll see every shipment Delhivery is delivering to you, and can raise a query. See [why tracking stops updating](guide:tracking-not-updating).
 
-**Lost or damaged.** `LOST` means Delhivery has marked it lost: tell the shop. For a Delhivery Direct booking, claims for loss or damage must be raised within 3 days, as a ticket on the app; for damage, Delhivery wants 3 photos of the parcel and its packaging with a description, and suggests filming the unboxing. Under those terms it settles claims within 30 to 45 working days and, without its paid Delhivery Protect cover, pays at most ₹2,000, with lower caps by category, such as ₹500 for books and documents or ₹1,000 for electronics. It doesn't pay for delays. See [lost parcels](guide:lost-parcel) and [damaged parcels](guide:damaged-parcel).
+**Lost or damaged.** `LOST` means Delhivery has marked it lost: tell the shop. For a Delhivery Direct booking, claims for loss or damage must be raised within 3 days, as a ticket on the app; for damage, Delhivery wants 3 photos of the outer packaging and inner content with a description, and suggests filming the unboxing. Under its Direct terms (updated 28 August 2026), it resolves claims within 30 to 45 working days (if Delhivery emails asking for extra photos or bank details, you must reply within 14 calendar days) and, without its paid Delhivery Protect cover, pays at most ₹2,000, with lower caps by category, such as ₹500 for books and documents, ₹700 for clothes and personal items or ₹1,000 for electronics. Delhivery Protect covers declared values up to ₹49,999 (and is mandatory between ₹10,000 and ₹49,999). It doesn't pay for delays. See [lost parcels](guide:lost-parcel) and [damaged parcels](guide:damaged-parcel).
 
 **Delivered but not there.** Check with your household or your building's reception. Under its Direct terms, a mis-delivery must be reported within 3 days of the delivery date; if you allowed delivery to a letterbox or locker box, Delhivery gives proof of delivery on request but isn't liable for loss or damage. See [delivered but not received](guide:delivered-not-received).
 
@@ -74,7 +74,7 @@ For a refund or a new parcel, the shop is your contact: it booked Delhivery.
 
 ## Delhivery customer care and fraud warnings
 
-Peek can't contact Delhivery or the shop for you. What Delhivery says:
+Peek can't contact Delhivery or the shop for you. As read on 13 December 2026, Delhivery says:
 
 - **Support:** Delhivery says its customer support is reachable only through its website or app. Log in on its [support page](https://www.delhivery.com/support) with your mobile number and a one-time code (OTP), then raise a query; or raise it in the Delhivery app.
 - **Complaints:** the support page's shipment topics include "Report Issues", "Grievance Officer" and "Report on-field staff issues", next to "Destination and Contact details" and "Returns".
@@ -91,7 +91,7 @@ Filed under Delhivery, a parcel shows "Waiting for Delhivery" until its first sc
 
 It files the lines under its own stages: `Picked Up` shows as "Received by carrier", `In Transit` as "In transit", `Dispatched` as "Out for delivery", `RTO` as "Returned to sender", and `Undelivered`, `LOST` or a cancellation as "Needs attention". A parcel delivered back to the seller shows as "Returned to sender", not "Delivered".
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day Delhivery scans the parcel out for delivery, while Delhivery's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Alerts: "Every scan", "Important steps" or "Delivery only".
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day Delhivery scans the parcel out for delivery, while Delhivery's own tracker answers (slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel stays on "Label created" for a day without a scan, Peek shows "The sender hasn’t handed it to Delhivery yet." Once scanned in ("Received by carrier" or "In transit"), four days without a new scan flags its date ("No tracking update since Mon 12 Oct") with "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Delhivery" link to Delhivery's support page; after three weeks with nothing new, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with the same "Get help from Delhivery" link. "Open the Delhivery website" opens Delhivery's tracking page. Alerts: "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Delhivery tracking
 
@@ -110,6 +110,10 @@ Returned to origin: the parcel went back and has reached the seller. Ask the sho
 ### What is the Delhivery customer care number?
 
 Delhivery says its support is reachable only through its website or app: log in with your mobile number and raise a query. It warns that other numbers found online may be fraudulent.
+
+### Why is my Delhivery tracking not updating or marked delivered without arriving?
+
+If the status stays at "Label created", the shop hasn't handed the parcel over yet. For a parcel already moving that has stalled, or one marked delivered that didn't arrive, check your household or building reception first, log in with your mobile number on delhivery.com/support or the Delhivery app to raise a query, and tell the shop — for Delhivery Direct bookings, mis-delivery or damage claims must be raised within 3 days of delivery.
 
 :::sources
 - [Delhivery: Track your order](https://www.delhivery.com/tracking) – tracking by mobile, AWB, order ID or LRN, fraud warnings, support only by website or app

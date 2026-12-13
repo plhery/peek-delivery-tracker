@@ -3,7 +3,7 @@ title: GEODIS Poland tracking: shipment number, statuses, delivery
 description: Track a GEODIS Poland (formerly PEKAES) shipment on Strefa Klienta: PL + 16-digit numbers, status meanings, pallet delivery hours, claims and +48 22 460 26 26.
 slug: geodis-poland-tracking
 published: 2026-10-30
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 GEODIS Poland (GEODIS Road Network, based in Błonie, formerly PEKAES until GEODIS bought it in 2021) is the Polish pallet and parcel network of SNCF-owned GEODIS, which quotes 24 to 48 hours within Poland as standard (pallets to private addresses arrive Monday to Friday, 8:00 to 16:00). What to do depends on what the sender gave you:
@@ -69,9 +69,9 @@ GEODIS's general terms, in force since 4 November 2024, set how deliveries work.
 
 ## GEODIS Poland contact and customer service
 
-GEODIS's channels in Poland, as read on 14 November 2026:
+GEODIS's channels in Poland, as read on 13 December 2026:
 
-- **Customer service (Dział Obsługi Klienta):** +48 22 460 26 26, as listed on Strefa Klienta's Polish page. No opening hours are given.
+- **Customer service (Dział Obsługi Klienta):** +48 22 460 26 26, listed on Strefa Klienta's Polish page and in the English page footer. No opening hours are given.
 - **Claims by post:** Dział Reklamacji, ul. Spedycyjna 1, 05-870 Błonie. The claim and damage report forms are on Strefa Klienta.
 - **Locations:** [GEODIS's Polish contact page](https://geodis.com/pl-pl/skontaktuj-sie-z-nami) lists 42 sites in Poland with addresses, GEODIS Road Network branches among them.
 - **Online form:** the form on geodis.com is for quotes and asks for a company name: it's meant for businesses.
@@ -82,7 +82,7 @@ PL and 16 digits isn't a shape GEODIS owns (PL stands for Poland), so Peek can't
 
 Peek reads Strefa Klienta in English and shows the status, each scan in GEODIS's English wording with the terminal's place, the delivery time and the destination country. Scans at Polish terminals are read on Warsaw time; a terminal abroad keeps its own clock. Peek shows each in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. When a `Pseudoscan` row cancels earlier scans, Peek drops them too, and `Claim Received` leaves the status as it was. GEODIS's tracker gives no expected delivery date, weight, service name, recipient name or proof of delivery. Peek leaves out the delivery postcode, the item count, the terminals' codes and the remarks, which can name who signed. While the shipment is on its way, Peek can end your map's route at the delivery town; shared links don't show it.
 
-While you have the shipment open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 from 6 a.m. local time on the day GEODIS scans the shipment out for delivery, while GEODIS's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps or the delivery day only. It can't set a delivery date, arrange a pickup or file a claim: call GEODIS or ask the shop.
+While you have the shipment open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day GEODIS scans the shipment out for delivery, while GEODIS's own tracker answers (slowing to every 5 minutes once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a shipment stays on "Label created" for a day without a scan, Peek notes "The sender hasn’t handed it to GEODIS Poland yet." Once scanned in ("Received by carrier" or "In transit"), four days without a new scan adds "No tracking update since …" and "Parcels often go quiet on long flights, at customs or over a weekend.", switching after three weeks to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." "Open the GEODIS Poland website" opens Strefa Klienta. Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't set a delivery date, arrange a pickup or file a claim: call GEODIS or ask the shop.
 
 ## Questions about GEODIS Poland tracking
 
@@ -107,7 +107,7 @@ After a second failed attempt the shipment returns to the sender. When the sende
 Call Dział Obsługi Klienta on +48 22 460 26 26. For visible damage, sign a damage report ("protokół szkody") with the driver; report hidden damage within 7 days of receipt, and contact the shop for online orders (the client files written claims within 14 days of receipt for damage, or 21 days from the planned delivery day for delay or loss).
 
 :::sources
-- [GEODIS Poland: Strefa Klienta, shipment tracking](https://strefaklienta.pekaes.geodis.pl/en/) – search field and button (read 14 November 2026), not-found reply, claim and damage report forms
+- [GEODIS Poland: Strefa Klienta, shipment tracking](https://strefaklienta.pekaes.geodis.pl/en/) – search field and button, footer phone and address (read 13 December 2026), not-found reply, claim and damage report forms
 - [GEODIS Poland: Strefa Klienta, Śledzenie przesyłek](https://strefaklienta.pekaes.geodis.pl/pl/) – customer service number, general terms
 - [GEODIS Road Network: Ogólny Regulamin Świadczenia Usług, from 4 November 2024](https://strefaklienta.pekaes.geodis.pl/pl/?file=files/pekaes/Dla%20Klienta%20-%20nowe%20www/GEODIS_SK/GEODIS%20RN_Ogolny%20Regulamin%20Swiadczenia%20Uslug_od%2004.11.2024.pdf) – the client, attempts, pallets to private addresses, notice, unloading, carry-in, terminal pickup, cash on delivery, signing, delivery times, claims
 - [GEODIS Road Network: Formularz zgłoszenia reklamacji](https://strefaklienta.pekaes.geodis.pl/pl/?file=files/pekaes/Dla%20Klienta%20-%20nowe%20www/GEODIS_SK/GRN%20Formularz%20zgloszenia%20reklamacji.pdf) – claims address, damage report isn't a claim

@@ -3,7 +3,7 @@ title: APC Overnight tracking: numbers, statuses, missed deliveries
 description: Track an APC Overnight (The APC) parcel in the UK: 7- and 22-digit numbers, Carded status, 2-hour delivery slots, 3-day hold, Parcelly pickup and depot contact.
 slug: apc-overnight-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-13
 ---
 
 APC Overnight (now branded The APC) is the UK's largest independent parcel delivery network, running over 90 local member depots and a National Sortation Centre in Cannock for mostly next-working-day delivery. Track your parcel on APC Choice with your 7-digit consignment number and postcode, or paste the 22-digit booking number or APC Choice link in the box above. You'll find the number in the dispatch confirmation, APC's email or text, or on a "Sorry we missed you" card.
@@ -57,9 +57,9 @@ APC Choice lets you change things until the parcel is delivered, even after a ca
 - choose a safe place or a neighbour;
 - have it sent to a Parcelly store (over 2,500 across the UK).
 
-**Safe place:** APC may leave a parcel without a signature only with the sender's permission, or yours through APC Choice where allowed. Business addresses get no safe place or neighbour option, and attempts there start from 8am UK time.
+**Safe place:** APC may leave a parcel without a signature only with the sender's permission, or yours through APC Choice where allowed. Business addresses get no safe place or neighbour option, and attempts there start from 8am UK time; if a business delivery is missed, you can rearrange for another day, collect from your local depot or redirect to a Parcelly store (if the sender gave an email address at booking).
 
-**After a card:** drivers can't try again the same day, and you can't collect from the depot that day either. You can reschedule once more after the first attempt. A rebooked delivery uses the same service; a timed or Saturday upgrade must come from the sender.
+**After a card:** drivers can't try again the same day, and you can't collect from the depot that day either. You can reschedule once more after the first attempt; if you picked the wrong redelivery date, contact your local depot to change it. A rebooked delivery uses the same service; a timed or Saturday upgrade must come from the sender.
 
 **Depot collection:** ask before 7pm UK time for next-day collection, and bring proof of identity and proof of address. Check the depot's opening times first.
 
@@ -73,10 +73,10 @@ If tracking says delivered and you have nothing, the proof of delivery (photo, G
 
 ## Contacting APC
 
-APC has no national phone line, chat or general email for recipients; its own pages list these channels:
+As read on 13 December 2026, APC has no national phone line, chat or general email for recipients; its own pages list these channels:
 
 - **Your local depot:** the [Depot Finder](https://apc.co.uk/depot-finder/) shows its contact details and opening hours from your postcode. APC Choice also names the delivering depot and its email under "APC Pinpoint".
-- **Customer Service Enquiry form** on [apc.co.uk/contact-us](https://apc.co.uk/contact-us/): give the consignment number and the delivery postcode; APC forwards it to your local depot, which replies by phone or email.
+- **Customer Service Enquiry form** on [apc.co.uk/contact-us](https://apc.co.uk/contact-us/): give your name, email, delivery postcode, phone number, preferred contact method (phone or email) and the consignment number if known; APC forwards it to your local depot, which replies by phone or email.
 
 > APC says it will never ask for payment or card details for a delivery. Don't click links in such a message: forward the email to phishing@apc-overnight.com and report it to Action Fraud.
 
@@ -84,11 +84,11 @@ APC has no national phone line, chat or general email for recipients; its own pa
 
 Paste the 22-digit number or an apcchoice.apc-overnight.com link with `id=` into [Peek](/); no postcode needed. Since the number's shape is shared, Peek asks APC Overnight and Austrian Post at once and shows "APC Overnight has this parcel." when APC knows it. A 22-digit number without a real date isn't offered to APC and isn't APC's: check it with the shop. The 7-digit consignment number on its own can't be tracked here, and apc.co.uk links aren't read.
 
-APC's times carry no time zone: Peek reads them on UK time and lists APC's own history. It can also show the weight. `Delivered` and `Out for delivery` appear in Peek's own words; other statuses keep APC's wording. There's no expected delivery day, no 2-hour slot, no pickup point and no proof of delivery, and rearranging a delivery stays in APC Choice.
+APC's times carry no time zone: Peek reads them on UK time and lists APC's own history. It can also show the weight. `Delivered` and `Out for delivery` appear in Peek's own words; other statuses keep APC's wording. There's no expected delivery day, no 2-hour slot, no pickup point and no proof of delivery, and rearranging a delivery stays in APC Choice. "Open the APC Overnight website" opens APC's home page.
 
-While you have it open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. UK time on the day it shows `Out for delivery`, while APC Choice answers (every 5 minutes when it needs a browser; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have it open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. UK time on the day it shows `Out for delivery`, while APC Choice answers (every 5 minutes while lookups open a browser, or once Peek stored the newest scan 4 hours ago, and back to the regular pace after 8 hours; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from APC Overnight" link to APC's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+If a parcel is still at "Label created" a day after its label, Peek shows "The sender hasn’t handed it to APC Overnight yet." instead of the four-day quiet note. Once scanned in ("Received by carrier" or "In transit"), four days without a new scan flags the parcel with that scan's day, such as "No tracking update since Mon 12 Oct", with "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from APC Overnight" link to APC's contact page. After three weeks with no new scan, it switches to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." alongside the same "Get help from APC Overnight" link.
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact APC or the shop for you.
 

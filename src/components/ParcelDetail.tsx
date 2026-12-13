@@ -256,10 +256,11 @@ export function ParcelDetail({
   // "Tracking added" event every saved parcel starts with is no answer.
   const shape = !inputPrompt && !likely && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
     && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError) ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
-  // A shop's order number's note and a Shein package number's are counted once as they show for the parcel, by
-  // shop, never with the number.
+  // A shop's order number's note, a Shein package number's and an order reference's are counted once as they show for
+  // the parcel, by shop, never with the number.
   const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'
-    : shape?.kind === 'order' ? `parcel-order-hint-${shape.shop}` : null;
+    : shape?.kind === 'orderReference' ? 'parcel-order-reference-hint'
+      : shape?.kind === 'order' ? `parcel-order-hint-${shape.shop}` : null;
   useEffect(() => {
     if (hint) trackAction(hint);
   }, [hint, parcel.id]);

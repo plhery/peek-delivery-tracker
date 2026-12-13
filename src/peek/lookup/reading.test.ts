@@ -231,6 +231,15 @@ describe('a looked-up number no carrier answered for', () => {
     ['C25120074019286', null],
     ['C2512037401928', null],
     ['C251203740192865', null],
+    // Synthetic order references: 20 digits that start 92 whose last digit is no GS1 check digit. With the check digit
+    // USPS's numbers hold, a digit fewer or more, or 93, it isn't one.
+    ['92830571946203817468', { kind: 'orderReference' }],
+    ['92164038752910643780', { kind: 'orderReference' }],
+    ['92830571946203817465', null],
+    ['92471850362917405634', null],
+    ['9283057194620381746', null],
+    ['928305719462038174680', null],
+    ['93830571946203817468', null],
     ['10293', { kind: 'short' }],
     ['AB12C3', { kind: 'short' }],
     // Synthetic shipping container numbers whose ISO 6346 check digit adds up, one through its remainder of 10.
@@ -292,6 +301,7 @@ describe('a looked-up number no carrier answered for', () => {
     expect(shopName('tiktok', 'de')).toBe('TikTok Shop');
     expect(nonTrackingNote({ kind: 'order', shop: 'amazon' }, t, 'pt-br')).toBe('link.notTracking.order:Amazon');
     expect(nonTrackingNote({ kind: 'sheinPackage' }, t)).toBe('link.notTracking.sheinPackage');
+    expect(nonTrackingNote({ kind: 'orderReference' }, t)).toBe('link.notTracking.orderReference');
     expect(nonTrackingNote({ kind: 'container' }, t)).toBe('link.notTracking.container');
     expect(nonTrackingNote({ kind: 'short' }, t)).toBe('link.notTracking.short');
   });

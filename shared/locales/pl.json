@@ -508,6 +508,7 @@
   "link.notTracking.sheinPackage": "To wygląda na numer paczki Shein, a nie numer śledzenia przewoźnika. W „Moich zamówieniach” stuknij „Śledź” przy zamówieniu: Shein pokazuje tam przewoźnika i jego numer śledzenia dla każdej paczki.",
   "link.notTracking.missing": "Zaczyna się jak numer śledzenia przewoźnika {{carrier}}, ale brakuje jednego znaku: może jest w nim literówka. Porównaj go z wiadomością o wysyłce.",
   "link.notTracking.order": "To wygląda na numer zamówienia {{shop}}. Numer śledzenia znajdziesz w e-mailu o wysyłce albo na stronie zamówienia.",
+  "link.notTracking.orderReference": "To wygląda na numer zamówienia ze sklepu, a nie numer śledzenia. Numer śledzenia znajdziesz w e-mailu o wysyłce albo na stronie zamówienia.",
   "link.notTracking.short": "Krótszy niż większość numerów śledzenia. Jeśli to numer zamówienia, sprawdź e-mail o wysyłce albo stronę zamówienia.",
   "link.chooseCarrier": "Wybierz przewoźnika",
   "link.account.title": "Wszystkie przesyłki w jednym miejscu",

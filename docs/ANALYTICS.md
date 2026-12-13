@@ -63,7 +63,8 @@ are virtual names, never real URLs.
   open carrier link, paste, scan, share-in, and the note on a number no carrier answered for that
   it is a shop's order number (`parcel-order-hint-<shop>`, the shop as `shared/reading.json` names
   it) or a Shein package number (`parcel-shein-package-hint`), once as it shows for a parcel, on
-  the web and in both apps. The usage dashboard's "Order-number notes" table counts them by shop,
+  the web and in both apps, and a shop's order reference of 20 digits from 92
+  (`parcel-order-reference-hint`, `orderReference` in `shared/reading.json`) the same way on the web. The usage dashboard's "Order-number notes" table counts them by shop,
   with what the session did next. Add's note that it doesn't recognize an ID of letters alone counts
   `add-unrecognized-shown` once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added,
   on the web and in both apps.

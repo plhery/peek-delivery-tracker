@@ -151,6 +151,24 @@ const STORED_ORDER_NUMBERS = rules.storedOrders.map(({ shop, pattern }) => ({ sh
  */
 const SHEIN_PACKAGE = new RegExp(rules.sheinPackage.pattern);
 
+/**
+ * A shop's order reference as a lookup stores it, which a parcel page tells from tracking numbers once no carrier
+ * answered for one: 20 digits that start 92, unless the last is the GS1 check digit of the others, as USPS's are. The
+ * iPhone and Android read the same rule.
+ */
+const ORDER_REFERENCE = new RegExp(rules.orderReference.pattern);
+
+/** Whether a number's last digit is the GS1 check digit of the others: mod 10, weights 3 and 1 from the right. */
+function gs1CheckDigitHolds(digits: string): boolean {
+  const body = digits.slice(0, -1);
+  let sum = 0;
+  for (let index = 0; index < body.length; index += 1) sum += Number(body[body.length - 1 - index]) * (index % 2 === 0 ? 3 : 1);
+  return (10 - (sum % 10)) % 10 === Number(digits.at(-1));
+}
+
+const isOrderReference = (normalized: string) => ORDER_REFERENCE.test(normalized)
+  && !(rules.orderReference.unlessCheckDigit === 'gs1' && gs1CheckDigitHolds(normalized));
+
 /** A shop whose order numbers a parcel page tells from tracking numbers once no carrier answered for one. */
 export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok';
 
@@ -167,8 +185,8 @@ const LOCAL_SHOP_NAMES: Partial<Record<string, Partial<Record<StoredOrderShop, s
 export const shopName = (shop: StoredOrderShop, locale?: string) => (locale && LOCAL_SHOP_NAMES[locale]?.[shop]) || SHOP_NAMES[shop];
 
 /** What a looked-up number no carrier answered for looks like instead of a tracking number. */
-export type NonTrackingShape = { kind: 'order'; shop: StoredOrderShop } | { kind: 'sheinPackage' } | { kind: 'container' } | MistypedNumber
-  | { kind: 'short' };
+export type NonTrackingShape = { kind: 'order'; shop: StoredOrderShop } | { kind: 'sheinPackage' } | { kind: 'orderReference' }
+  | { kind: 'container' } | MistypedNumber | { kind: 'short' };
 
 /** A number that starts like one carrier's numbers and is one character short of their length or one over it, or one digit off a post's. */
 export interface MistypedNumber {
@@ -310,14 +328,16 @@ export function mistypedNumber(normalized: string): MistypedNumber | null {
 }
 
 /**
- * Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package number or a
- * shipping container's, starts like one carrier's numbers with one character too few or too many, or a post's with one digit, or is shorter
- * than tracking numbers are: the parcel page says so instead of waiting for a carrier.
+ * Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package number, an
+ * order reference no shop is named for, or a shipping container's, starts like one carrier's numbers with one character
+ * too few or too many, or a post's with one digit, or is shorter than tracking numbers are: the parcel page says so
+ * instead of waiting for a carrier.
  */
 export function nonTrackingShape(normalized: string): NonTrackingShape | null {
   const shop = orderShop(normalized) ?? STORED_ORDER_NUMBERS.find(({ pattern }) => pattern.test(normalized))?.shop;
   if (shop) return { kind: 'order', shop };
   if (SHEIN_PACKAGE.test(normalized)) return { kind: 'sheinPackage' };
+  if (isOrderReference(normalized)) return { kind: 'orderReference' };
   if (isContainerNumber(normalized)) return { kind: 'container' };
   return mistypedNumber(normalized) ?? (normalized.length < SHORTEST_TRACKING_NUMBER ? { kind: 'short' } : null);
 }
@@ -327,6 +347,7 @@ export function nonTrackingNote(shape: NonTrackingShape, t: Translate, locale?: 
   if (shape.kind === 'order' && shape.shop === 'mercadolibre') return t('link.notTracking.mercadolibre');
   if (shape.kind === 'order' && shape.shop === 'tiktok') return t('link.notTracking.tiktok');
   if (shape.kind === 'sheinPackage') return t('link.notTracking.sheinPackage');
+  if (shape.kind === 'orderReference') return t('link.notTracking.orderReference');
   if (shape.kind === 'order') return t('link.notTracking.order', { shop: shopName(shape.shop, locale) });
   if (shape.kind === 'mistyped' && shape.suggestion) {
     return t('link.notTracking.extraSuggested', { carrier: carrierInfo(shape.carrier, locale).name, number: shape.suggestion });

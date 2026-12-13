@@ -639,6 +639,11 @@ describe('shipment details', () => {
     expect(screen.getByText(/^This looks like a TikTok Shop order number,/)).toBeInTheDocument();
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-order-hint-tiktok')).toHaveLength(1);
     tiktok.unmount();
+    // An order reference no shop is named for: synthetic, 20 digits from 92 with no GS1 check digit.
+    const reference = show({ carrier: 'unknown', trackingNumber: '92830571946203817468', events: added });
+    expect(screen.getByText(/^This looks like a shop’s order number, not a tracking number\./)).toBeInTheDocument();
+    expect(tracked.mock.calls.filter(([name]) => name === 'parcel-order-reference-hint')).toHaveLength(1);
+    reference.unmount();
     // Once a scan has come for the number, it is no order number's.
     show({ carrier: 'unknown', trackingNumber: 'C25120374019286', events: [...added, { id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'In transit', occurredAt: '2026-09-11T08:00:00Z' }] }).unmount();
     expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);

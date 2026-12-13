@@ -508,6 +508,7 @@
   "link.notTracking.sheinPackage": "Das sieht nach einer Paketnummer von Shein aus, nicht nach der Sendungsnummer des Paketdienstes. Tippe unter „Meine Bestellungen“ neben der Bestellung auf „Verfolgen“: Dort zeigt Shein für jedes Paket den Paketdienst und seine Sendungsnummer.",
   "link.notTracking.missing": "Das beginnt wie eine Sendungsnummer von {{carrier}}, aber ein Zeichen fehlt. Vielleicht ist es ein Tippfehler: Vergleiche die Nummer mit deiner Versandnachricht.",
   "link.notTracking.order": "Das sieht nach einer Bestellnummer von {{shop}} aus. Die Sendungsnummer steht in der Versandmail oder bei der Bestellung.",
+  "link.notTracking.orderReference": "Das sieht nach der Bestellnummer eines Shops aus, nicht nach einer Sendungsnummer. Die Sendungsnummer steht in der Versandmail oder bei der Bestellung.",
   "link.notTracking.short": "Kürzer als die meisten Sendungsnummern. Ist es eine Bestellnummer, sieh in der Versandmail oder bei der Bestellung nach.",
   "link.chooseCarrier": "Paketdienst wählen",
   "link.account.title": "Alle deine Pakete an einem Ort",

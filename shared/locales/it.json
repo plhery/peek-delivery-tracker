@@ -508,6 +508,7 @@
   "link.notTracking.sheinPackage": "Sembra un numero di pacco Shein, non il numero di tracciamento del corriere. In «I miei ordini», tocca «Traccia» sull’ordine: Shein mostra il corriere e il suo numero di tracciamento per ogni pacco.",
   "link.notTracking.missing": "Inizia come un numero di tracciamento di {{carrier}}, ma manca un carattere: forse c’è un errore di battitura. Confrontalo con il messaggio di spedizione.",
   "link.notTracking.order": "Sembra un numero d’ordine {{shop}}. Il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine.",
+  "link.notTracking.orderReference": "Sembra il numero d’ordine di un negozio, non un numero di tracciamento. Il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine.",
   "link.notTracking.short": "È più corto della maggior parte dei numeri di tracciamento. Se è un numero d’ordine, guarda l’e-mail di spedizione o la pagina dell’ordine.",
   "link.chooseCarrier": "Scegli il corriere",
   "link.account.title": "Tutti i tuoi pacchi in un unico posto",

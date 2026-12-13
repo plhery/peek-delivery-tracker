@@ -508,6 +508,7 @@
   "link.notTracking.sheinPackage": "This looks like a Shein package number, not the carrier’s tracking number. In My orders, tap Track on the order: Shein shows the carrier and its tracking number for each parcel.",
   "link.notTracking.missing": "This starts like a {{carrier}} tracking number but is one character short, so it may be mistyped. Compare it with your shipping message.",
   "link.notTracking.order": "This looks like an order number from {{shop}}. The tracking number is in the shipping email or on the order page.",
+  "link.notTracking.orderReference": "This looks like a shop’s order number, not a tracking number. The tracking number is in the shipping email or on the order page.",
   "link.notTracking.short": "This is shorter than most tracking numbers. If it’s an order number, check the shipping email or the order page.",
   "link.chooseCarrier": "Choose the carrier",
   "link.account.title": "All your parcels in one place",

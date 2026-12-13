@@ -502,6 +502,12 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText(/^This looks like a TikTok Shop order number,/)).toBeVisible();
     expect(counted.mock.calls.filter(([name]) => name === 'parcel-order-hint-tiktok')).toHaveLength(1);
     expect(counted.mock.calls.filter(([name]) => String(name).startsWith('parcel-order-hint-'))).toHaveLength(1);
+    // A synthetic order reference no shop is named for (20 digits from 92): a shop's order number, counted apart.
+    cleanup();
+    await shown(unknown('92830571946203817468'));
+    expect(within(card()).getByText('This looks like a shop’s order number, not a tracking number. The tracking number is in the shipping email or on the order page.')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-order-reference-hint')).toHaveLength(1);
     counted.mockRestore();
 
     // A synthetic J&T Germany number with a 0 typed twice, whose check digit adds up without it: the note names that

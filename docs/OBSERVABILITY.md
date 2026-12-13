@@ -398,6 +398,10 @@ appending the note:
 psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v outcome=ours] -f ops/review/close-feedback.sql
 ```
 
+An answer closed as routed, by hand or by the watcher, still needs its outcome from the lane it
+went to. `ops/review/missing-outcomes.sql` lists the closed answers other than `right` that have
+none, one line a lane, with the short ids of the oldest.
+
 `metrics.reader_answer_weeks` counts, each UTC week and by parcel, those whose answers judged
 the page (right, wrong or found elsewhere), those with one that was not good (wrong or found
 elsewhere), those of these with an outcome and those whose outcome is `ours`, leaving out

@@ -16,11 +16,11 @@ const MOST_TEXT_LENGTH = 6_000;
 
 const PARCEL_WORDS = String.raw`colis|paquet|envoi|commande|livraison|paket|p[aä]ckchen|sendung|lieferung|zustellung|bestellung`
   + String.raw`|parcel|package|shipment|delivery|order|pacco|spedizione|ordine|paquete|env[ií]o|pedido|encomenda|pakket|zending|bestelling`
-  + String.raw`|przesy[lł]ka|paczka`;
-const FROM_WORDS = String.raw`de\s+la\s+part\s+de|de\s+chez|de|von|vom\s+auftraggeber|vom|from|da|di|del|van|od`;
+  + String.raw`|przesy[lł]ka|paczka|leverans|f[öo]rs[äa]ndelse|best[äa]llning`;
+const FROM_WORDS = String.raw`de\s+la\s+part\s+de|de\s+chez|de|von|vom\s+auftraggeber|vom|from|da|di|del|van|od|från`;
 const SENDER_LABELS = String.raw`absender|versender|auftraggeber|exp[eé]diteur|sender|shipper|mittente|remitente|remetente|afzender|nadawca`;
 const YOUR_WORDS = String.raw`your|ihre?|votre|il\s+tuo|la\s+tua|tu|uw|deine?`;
-/** "Colis de X", "Paket von X", "Zustellung von X". */
+/** "Colis de X", "Paket von X", "Zustellung von X", "leverans från X". */
 const PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${PARCEL_WORDS})\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** "Your X shipment", "Ihre X-Sendung". */
 const YOUR_PARCEL = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}}?)[\s-]+(?:${PARCEL_WORDS})(?![\p{L}])`, 'giu');

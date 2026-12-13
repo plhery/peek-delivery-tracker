@@ -16,6 +16,8 @@ describe('the shop a carrier\'s email names', () => {
     ['Your Parcel From Example Shop Is On Its Way', 'Example Shop'],
     ['Fwd: Paket von Example GmbH & Co. KG ist unterwegs', 'Example'],
     ['Colis de IKEA livré', 'IKEA'],
+    ['Fwd: Missa inte din leverans från Example Shop', 'Example Shop'],
+    ['Ditt paket från Example Shop är på väg', 'Example Shop'],
     ['Paket von ABC STORE ist unterwegs', 'ABC Store'],
     ['Colis de EXAMPLE® SHOP livré', 'Example Shop'],
     ['Ihre Die schöne Werkstatt Sendung verzögert sich', 'Die schöne Werkstatt'],

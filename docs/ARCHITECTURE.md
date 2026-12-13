@@ -670,7 +670,7 @@ Key server modules:
     email holds; a shop that shares a carrier's name keeps it for parcels other carriers bring. A number whose shape proved no carrier is then given the sender's carrier.
     When no number was read, the one number in that carrier's shape that stands without a
     label is taken, unless a phone number's line holds it. The parcel is named after the
-    shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop",
+    shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop", "leverans från Example Shop",
     "Votre colis EXAMPLE SHOP n° …", "Votre colis Example est en chemin", `inboundEmail/shopName.ts`; a sender's reference or number, such as
     "Référence expéditeur", names nobody), without its legal form and any slogan after it, a short title before a seller's name ("Dr.") or a sole trader's owner after it ("Inh."), as written when a legal form shows a name that starts in small letters is a company's, with its "!" when a word that follows names comes right after it ("Paket von Example mal! ist unterwegs"), or by its web address without "www." when the email names it
     so ("Your shipment from www.example-shop.com"), unless it is the carrier's own; or left unnamed: a carrier's

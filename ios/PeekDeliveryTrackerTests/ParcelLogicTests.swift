@@ -5708,6 +5708,8 @@ extension SessionIsolationTests {
         defer { forgetPeekAiChoice() }
         forgetMarkNewUpdatesChoice()
         defer { forgetMarkNewUpdatesChoice() }
+        // The mark for new updates switched on, which switching Peek AI off leaves as it is.
+        UserDefaults.standard.set(true, forKey: ParcelStore.markNewUpdatesKey)
         let transport = transport()
         defer { transport.invalidateAndCancel() }
         let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)

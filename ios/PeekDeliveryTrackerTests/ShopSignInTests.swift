@@ -85,7 +85,8 @@ final class ShopSignInTests: XCTestCase {
         // WebKit takes it.
         let identifier = shopDataStore(account: two, site: "amazon.test")
         XCTAssertEqual(WKWebsiteDataStore(forIdentifier: identifier).identifier, identifier)
-        try await WKWebsiteDataStore.remove(forIdentifier: identifier)
+        // Clearing it up is best-effort: WebKit may still hold the store it just made and answer that it couldn't.
+        try? await WKWebsiteDataStore.remove(forIdentifier: identifier)
     }
 
     func testAConnectionIsKeptForItsAccountOnThisDevice() throws {

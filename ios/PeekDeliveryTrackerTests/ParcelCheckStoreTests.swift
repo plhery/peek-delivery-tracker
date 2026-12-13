@@ -110,7 +110,11 @@ final class ParcelCheckStoreTests: XCTestCase {
         await eventually("asks after the job in 2 seconds") { signed.clock.waits(at: at(2)) }
         for ask in 1...22 {
             signed.clock.advance(to: at(2 * ask))
-            await eventually("ask \(ask)") { signed.server.jobAsks.count == ask && signed.clock.waits(at: at(2 * ask + 2)) }
+            // The next ask's wait. At 10 s the mark waits too, to turn slow: there the follow's wait is the second, and
+            // moving the clock on before it has begun would let the follow sleep from 10 s to 12 s.
+            let next = 2 * ask + 2
+            let waiting = TimeInterval(next) == ParcelChecks.slowAfter ? 2 : 1
+            await eventually("ask \(ask)") { signed.server.jobAsks.count == ask && signed.clock.waiting(at: at(next)) == waiting }
             if ask == 5 { await eventually("still checking from 10 s") { signed.store.parcelChecks == [signed.parcel: .slow] } }
         }
         signed.clock.advance(to: at(45))
@@ -249,7 +253,10 @@ private final class HandClock {
     }
 
     /// Something waits until `moment`.
-    func waits(at moment: Date) -> Bool { sleepers.contains { abs($0.until.timeIntervalSince(moment)) < 0.001 } }
+    func waits(at moment: Date) -> Bool { waiting(at: moment) > 0 }
+
+    /// How many wait until `moment`.
+    func waiting(at moment: Date) -> Int { sleepers.filter { abs($0.until.timeIntervalSince(moment)) < 0.001 }.count }
 
     /// Nothing waits.
     var idle: Bool { sleepers.isEmpty }

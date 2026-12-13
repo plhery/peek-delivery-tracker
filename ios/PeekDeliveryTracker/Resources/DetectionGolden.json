@@ -64785,6 +64785,31 @@
     ]
   },
   {
+    "input": "595928705857",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "poste-italiane",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "poste-italiane",
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "59877510",
     "carrier": "unknown",
     "confidence": "low",
@@ -108599,6 +108624,17 @@
     "candidates": []
   },
   {
+    "input": "HM9999999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "airmia"
+    ],
+    "asked": [
+      "airmia"
+    ]
+  },
+  {
     "input": "HMXLE8WF",
     "carrier": "unknown",
     "confidence": "low",
@@ -113000,6 +113036,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "LD999980JP",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "lingdong"
+    ]
   },
   {
     "input": "LD999999987FR",

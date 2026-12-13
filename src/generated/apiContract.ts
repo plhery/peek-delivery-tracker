@@ -2852,7 +2852,8 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.post.at/k/c/kontakt",
     "aliases": [
       "Österreichische Post",
-      "Austrian Post (Express)"
+      "Austrian Post (Express)",
+      "AustrianPostIntl"
     ]
   },
   "postnord": {
@@ -5568,7 +5569,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Posten Norge",
       "Posten Bring",
-      "Norway Post"
+      "Norway Post",
+      "Bring Group"
     ],
     "countries": [
       "NO",
@@ -33451,6 +33453,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SZLD\\d{10}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^LD\\d{6}JP$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "http://tms.lingdong56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
@@ -37175,7 +37181,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "tracking.airmee.com"
         ],
-        "fragment": "^/(?:shipment-)?track/([A-Za-z0-9]{4,40})(?:\\?.*)?$"
+        "fragment": "^/(?:shipment-track/|track/(?![\\w-]{8}(?:[/?]|$)))([A-Za-z0-9]{4,40})(?:/[\\w-]+)*(?:\\?.*)?$"
       }
     ],
     "detectionRules": [
@@ -81063,10 +81069,20 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "istore-isend"
     },
-    "trackingUrlTemplate": "https://istoreisend.com/tracking-page/",
-    "linkRules": [],
+    "trackingUrlTemplate": "https://istoreisend.com/tracking-page/?order_no={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "istoreisend.com"
+        ],
+        "pathPattern": "^/tracking-page/?$",
+        "params": [
+          "order_no"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://istoreisend.com/tracking-page/"
   },
@@ -81645,7 +81661,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "airmia"
+      "adapter": "airmia",
+      "recognitionRank": 112
     },
     "trackingUrlTemplate": "http://www.airmia.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -81659,7 +81676,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HM\\d{16}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://www.airmia.cn:8082/trackIndex.htm"
   },
   "bolai": {
@@ -125307,11 +125329,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "baoshihang"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "965202.ollogistic.com"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "code"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://965202.ollogistic.com/tracking"
+    "trackingSearchUrl": "https://965202.ollogistic.com/tracking",
+    "trackingUrlTemplate": "https://965202.ollogistic.com/tracking?code={trackingNumber}"
   },
   "bcyt": {
     "displayName": "BCYT",
@@ -126127,7 +126160,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cosmoxx"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -126628,9 +126661,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "douyaoying"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "szdyy.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.dyy56.com.cn/wuliuchaxun",
     "helpUrl": "https://www.dyy56.com.cn/contact.html"
@@ -127345,7 +127388,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "freedom-cross-border"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -128622,9 +128665,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jingyao-international"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "193.112.202.247"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
     "helpUrl": "https://www.jywlexpress.com/index/contact.html"
   },
@@ -128741,9 +128794,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jiuwei-international"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "jwgj.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
     "detectionRules": []
   },
   "jiyun-cross-border": {
@@ -128888,9 +128951,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jujialong"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "43.139.175.14"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
     "helpUrl": "https://jjlwlexpress.com/index/contact.html"
   },
@@ -129179,11 +129252,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kuayanghang"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "kuayanghang.cn"
+        ],
+        "pathPattern": "^/track$",
+        "params": [
+          "number"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://kuayanghang.cn/track"
+    "trackingSearchUrl": "https://kuayanghang.cn/track",
+    "trackingUrlTemplate": "https://kuayanghang.cn/track?number={trackingNumber}"
   },
   "kunrun-jinchi": {
     "displayName": "Kunrun Jinchi",
@@ -129439,9 +129523,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "litotrans"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "119.29.181.168"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
     "helpUrl": "https://litotrans.cn/contact-us/"
   },
@@ -131959,9 +132053,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "spl-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "114.132.226.136"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": []
   },
   "st-cargo": {
@@ -132822,9 +132926,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tuozhouda"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "162.14.207.11"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": []
   },
   "txexpress": {
@@ -132978,11 +133092,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "usky-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.uskyexpress.com"
+        ],
+        "pathPattern": "^/sz56t/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.uskyexpress.com/en/track"
+    "trackingSearchUrl": "http://www.uskyexpress.com/en/track",
+    "trackingUrlTemplate": "http://www.uskyexpress.com/sz56t/trackIndex.htm?documentCode={trackingNumber}"
   },
   "usniuku": {
     "displayName": "Niuku",
@@ -133790,7 +133915,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xinyuanfa"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -133894,7 +134019,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xunyue-logistics"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -133990,9 +134115,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yihong-technology"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "193.112.101.197"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": []
   },
   "yinghe-international": {
@@ -134031,10 +134166,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yingmeida"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "105896.ollogistic.com"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "code"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "https://105896.ollogistic.com/tracking?code={trackingNumber}",
+    "trackingSearchUrl": "https://105896.ollogistic.com/tracking"
   },
   "yinuo-supply-chain": {
     "displayName": "Yinuo International",
@@ -134160,11 +134307,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "youpin-lianda"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "106.52.72.44"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "helpUrl": "http://www.ypld56.cn/zh/about.aspx?classid=0107"
+    "helpUrl": "http://www.ypld56.cn/zh/about.aspx?classid=0107",
+    "trackingUrlTemplate": "http://106.52.72.44:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://106.52.72.44:8082/trackIndex.htm"
   },
   "youpin-logistics": {
     "displayName": "Youpin Logistics",
@@ -137272,10 +137431,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gexin-international"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.gzgx56.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.gzgx56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.gzgx56.com:8082/trackIndex.htm"
   },
   "gig-kr": {
     "displayName": "G.I.G",
@@ -137372,11 +137543,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "haijin-international"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "hjgjwl.com"
+        ],
+        "pathPattern": "^/api/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://hjgjwl.com/"
+    "trackingSearchUrl": "https://hjgjwl.com/",
+    "trackingUrlTemplate": "https://hjgjwl.com/api/trackIndex.htm?documentCode={trackingNumber}"
   },
   "haotu-international": {
     "displayName": "Haotu International Logistics",
@@ -137393,11 +137575,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "haotu-international"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "haotu.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "helpUrl": "https://www.haotuguojiwuliu.com/p-contact.html"
+    "helpUrl": "https://www.haotuguojiwuliu.com/p-contact.html",
+    "trackingUrlTemplate": "https://haotu.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "trackingSearchUrl": "https://haotu.kingtrans.net/WebTrack"
   },
   "hengyun-supply-chain": {
     "displayName": "Guangzhou Hengyun Supply Chain",
@@ -137414,11 +137608,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hengyun-supply-chain"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.hengyun8.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "helpUrl": "http://www.hengyun8.com/contact.html"
+    "helpUrl": "http://www.hengyun8.com/contact.html",
+    "trackingUrlTemplate": "http://www.hengyun8.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.hengyun8.com:8082/trackIndex.htm"
   },
   "hong-kong-global-logistics": {
     "displayName": "Hong Kong Global International Logistics",
@@ -137482,11 +137688,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hongshengda"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.hsd-ex.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "helpUrl": "http://www.hsd-ex.com/contact.html"
+    "helpUrl": "http://www.hsd-ex.com/contact.html",
+    "trackingUrlTemplate": "http://www.hsd-ex.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.hsd-ex.com:8082/trackIndex.htm"
   },
   "hongyue-supply-chain": {
     "displayName": "Hongyue International Supply Chain",
@@ -137503,11 +137721,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hongyue-supply-chain"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.hongyue66.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "helpUrl": "http://www.hongyue66.com/contact.html"
+    "helpUrl": "http://www.hongyue66.com/contact.html",
+    "trackingUrlTemplate": "http://www.hongyue66.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.hongyue66.com:8082/trackIndex.htm"
   },
   "hst-groep": {
     "displayName": "HST Groep",
@@ -137566,10 +137796,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hyw-logistics"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "123.207.13.150"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://123.207.13.150:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://123.207.13.150:8082/trackIndex.htm"
   },
   "icelandair-cargo": {
     "displayName": "Icelandair Cargo",
@@ -137669,10 +137911,11 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jiatong-international"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://jiatong.itdida.com/query.xhtml"
   },
   "jiean-international": {
     "displayName": "Jiean International Logistics",
@@ -137970,12 +138213,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "legx"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "lgexp.ollogistic.com"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "code"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.lgexp.cn/tracking",
-    "helpUrl": "https://www.lgexp.cn/contact"
+    "trackingSearchUrl": "https://lgexp.ollogistic.com/tracking",
+    "helpUrl": "https://www.lgexp.cn/contact",
+    "trackingUrlTemplate": "https://lgexp.ollogistic.com/tracking?code={trackingNumber}"
   },
   "lhd-logistics": {
     "displayName": "LHD Logistics",

@@ -3,10 +3,10 @@ title: Veho tracking: VH numbers, delivery PIN, SMS & help
 description: Track a Veho US e-commerce parcel: VH and VEHO label formats, delivery windows, 4-digit PIN rules, photo proof, missed attempts and SMS 68953 support.
 slug: veho-tracking
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
-Track a **Veho** parcel in the United States by pasting its `VH` tracking ID, `VEHO` label barcode or `track.shipveho.com` link in the box above. Operated by Veho Tech, Inc. across more than 60 US markets, Veho handles next-day and two-day e-commerce last-mile delivery nearly every day of the year — including weekends and holidays — using its own warehouse network and crowdsourced driver partners. You can check your package on [track.shipveho.com](https://track.shipveho.com/) or track it in Peek to keep live status updates, delivery windows and alerts in one place.
+Track a **Veho** parcel in the United States by pasting its `VH` tracking ID, `VEHO` label barcode or track.shipveho.com link in the box above. Operated by Veho Tech, Inc. across more than 60 US markets, Veho handles next-day and two-day e-commerce last-mile delivery nearly every day of the year — including weekends and holidays — using its own warehouse network and crowdsourced driver partners. You can check your package on [track.shipveho.com](https://track.shipveho.com/) or track it in Peek to keep live status updates, delivery windows and alerts in one place.
 
 ## Veho tracking number: what it looks like
 
@@ -65,7 +65,7 @@ According to [Veho's Customers FAQ](https://www.shipveho.com/customers-faq):
 
 ## Contacting Veho
 
-Veho handles recipient support by SMS and through its tracking portal and mobile app ([Customers FAQ](https://www.shipveho.com/customers-faq)):
+As read on [Veho's Customers FAQ](https://www.shipveho.com/customers-faq) on 13 December 2026, Veho handles recipient support by SMS and through its tracking portal and mobile app:
 
 - **Text Support:** Text **68953** (US short code; message and data rates may apply; text `HELP` for help or `STOP` to opt out) to reach a Veho support agent, update instructions or open a missing-package investigation.
 - **Tracking portal and mobile app:** Manage delivery instructions, gate codes, eligible address edits and delivery PINs on [track.shipveho.com](https://track.shipveho.com/) or the Veho iOS/Android app.
@@ -73,9 +73,9 @@ Veho handles recipient support by SMS and through its tracking portal and mobile
 
 ## Tracking Veho with Peek
 
-Peek queries Veho's tracking service directly (using a browser-attested guest session when Veho requires one) and displays the current stage, full scan history (up to 100 events) with facility city and state, sender name, canonical `VH` tracking ID when you enter a label barcode, estimated delivery date or delivery time window (`startsAt`–`endsAt`) and exact delivery timestamp. Peek does not request your street address, support cases or 4-digit delivery PIN, discards destination address fields and shows no weight or service tier because Veho's guest tracker provides none. Tap "Open the Veho website" to view delivery photos, add gate codes or check a delivery PIN on `track.shipveho.com`.
+Peek queries Veho's tracking service directly (using a browser-attested guest session when Veho requires one) and displays the current stage, full scan history (up to 100 events) with facility city and state, sender name, canonical `VH` tracking ID when you enter a label barcode, estimated delivery date or delivery time window (`startsAt`–`endsAt`) and exact delivery timestamp. Peek does not request your street address, support cases or 4-digit delivery PIN, discards destination address fields and shows no weight or service tier because Veho's guest tracker provides none. Tap "Open the Veho website" to view delivery photos, add gate codes or check a delivery PIN on track.shipveho.com.
 
-While Veho doesn't list scans for your number yet, Peek shows "Waiting for Veho" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today, or every 5 minutes when a check opens a browser, from 06:00 on the carrier's clock or, when Veho gives a delivery window, from half an hour before it opens, whichever is later, while Veho's own tracker answers; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Veho yet."
+While Veho doesn't list scans for your number yet, Peek shows "Waiting for Veho" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on — and every 5 minutes (each Veho lookup opens a browser) once it is out for delivery today, from 6 a.m. on the delivery scan's time-zone offset (or Veho's parcel time zone, falling back to US Eastern time) or half an hour before Veho's delivery window opens, whichever is later, while Veho's own tracker answers. When Veho gives no delivery window, that 5-minute pace drops to the regular pace once the newest scan Peek has stored is 8 hours old. Otherwise Peek checks hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Veho", and after more than three weeks without updates it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." with "Get help from Veho". On "Label created", neither quiet note nor the help link appears: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to Veho yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't add gate codes, view your delivery PIN, change your address or contact Veho for you.
 
@@ -87,11 +87,11 @@ No. Veho's Customers FAQ states that Veho does not offer customer package pickup
 
 ### Can I reschedule my Veho delivery or choose a specific time window?
 
-No. Veho does not accept requests for a specific delivery day or time slot; you can monitor the live estimated delivery window on `track.shipveho.com`, in the Veho app or in Peek.
+No. Veho does not accept requests for a specific delivery day or time slot; you can monitor the live estimated delivery window on track.shipveho.com, in the Veho app or in Peek.
 
 ### How does a Veho delivery PIN work?
 
-When a merchant requires in-person delivery, Veho sends a unique **4-digit PIN** by SMS and email on delivery day once the driver picks up your package (and shows it when you sign in on `track.shipveho.com`). You can share it with a trusted person to receive on your behalf. The PIN expires at the end of the route or day, and after **2 unsuccessful attempts** the package is returned to the merchant.
+When a merchant requires in-person delivery, Veho sends a unique **4-digit PIN** by SMS and email on delivery day once the driver picks up your package (and shows it when you sign in on track.shipveho.com). You can share it with a trusted person to receive on your behalf. The PIN expires at the end of the route or day, and after **2 unsuccessful attempts** the package is returned to the merchant.
 
 ### Who handles refunds if my Veho package is lost or damaged?
 
@@ -104,7 +104,7 @@ Text **68953** to connect with Veho Support, or open support from the Veho iOS/A
 :::sources
 - [Veho: Home](https://www.shipveho.com/) – Veho Tech, Inc., next-day and two-day e-commerce delivery nearly every day of the year including weekends and holidays, crowdsourced driver partners
 - [Veho: About Us](https://www.shipveho.com/about-us) – warehouse network and crowdsourced driver platform across 60+ US markets
-- [Veho: Customers FAQ](https://www.shipveho.com/customers-faq) – SMS support `68953`, delivery instructions and no indoor/garage entry, no facility pickup, no custom delivery window requests, in-market address edits, order cancellation rules, photo proof of delivery, merchant-only refunds/claims and 4-digit delivery PIN (2 attempts before return, same-day expiry)
-- [Veho: Tracker](https://track.shipveho.com/) – official tracking portal (`track.shipveho.com`), gate/security code entry, app and `68953` text support
+- [Veho: Customers FAQ](https://www.shipveho.com/customers-faq) – SMS support 68953, delivery instructions and no indoor/garage entry, no facility pickup, no custom delivery window requests, in-market address edits, order cancellation rules, photo proof of delivery, merchant-only refunds/claims and 4-digit delivery PIN (2 attempts before return, same-day expiry)
+- [Veho: Tracker](https://track.shipveho.com/) – official tracking portal, edit delivery instructions, Veho app and 68953 text support
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `VH` + 12 alphanumeric and `VEHO` + 3 letters + 9 digits browser-recognition rules, `track.shipveho.com` link rules, GraphQL guest query omitting address/support/PIN, operation and delivery-issue status maps, explicit offset timestamps, delivery time windows and `Delayed` withdrawal
 :::

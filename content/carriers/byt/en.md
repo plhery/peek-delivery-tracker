@@ -1,25 +1,26 @@
 ---
 title: BYT (BYT56) tracking: 17-char BYT numbers & hand-offs
-description: Track a BYT (BYT56 / Shanghai Yuteng International Logistics) cross-border parcel from China: 17-character BYT format, scan meanings, hand-offs and contact.
+description: Track a BYT (BYT56 / Shanghai Baiyoutong Logistics) cross-border parcel from China: 17-character BYT format, scan meanings, hand-offs and contact.
 slug: byt-tracking
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
-Track a **BYT** (BYT56 / 佰邮通 / operated on [byt56.com.cn](https://www.byt56.com.cn/) by Shanghai Yuteng International Logistics Co., Ltd. / 上海彧腾国际物流有限公司) cross-border parcel by pasting its 17-character `BYT` tracking number in the box above. Operating a 24-hour logistics network out of Shanghai, BYT offers international EMS express transshipping via mainland China, Hong Kong, Macau and Malaysia, direct-connected international postal small parcels, and overseas warehousing and fulfillment. Peek queries BYT's HTTPS tracking platform (`tms.byt56.com.cn`) directly, cleans duplicate Chinese wording copies and follows the carrying partner's tracking number when BYT gives one Peek recognises.
+Track a **BYT** (BYT56 / 佰邮通 / operated on [byt56.com.cn](https://www.byt56.com.cn/) by Shanghai Baiyoutong Logistics Co., Ltd. / 上海佰邮通物流有限公司, whose About page also refers to Yuteng International / 彧腾国际) cross-border parcel by pasting its 17-character `BYT` tracking number — or a tms.byt56.com.cn tracking link — in the box above. Operating cross-border e-commerce logistics out of Shanghai and Yiwu, BYT offers dedicated lines to the United States, South America and Australia, international express, international small parcels (including Singapore Post small parcels), postal parcels, global warehousing and reverse logistics. Peek queries BYT's HTTPS tracking platform (tms.byt56.com.cn) directly, cleans duplicate Chinese or repeated wording copies and follows the carrying partner's tracking number when BYT gives one Peek recognises.
 
 ## BYT tracking number: what it looks like
 
-BYT waybills are 17 characters long: `BYT` followed by fourteen digits. With an invented example:
+BYT waybills are 17 characters long: `BYT` followed by fourteen digits. Peek also recognises pasted tms.byt56.com.cn tracking links carrying a `documentCode` parameter. With invented examples:
 
 :::anatomy BYT 48291736051482
 - BYT | BYT prefix (`BYT56`)
 - 48291736051482 | Fourteen-digit shipment serial
 :::
 
-| Number | What it is | How Peek recognises it |
+| Number or link | What it is | How Peek recognises it |
 | --- | --- | --- |
 | `BYT48291736051482` | 17 characters: `BYT` followed by fourteen digits. | Detected automatically as BYT at high confidence. |
+| `https://tms.byt56.com.cn/trackIndex.htm?documentCode=BYT48291736051482` | BYT tracking link (`tms.byt56.com.cn/trackIndex.htm?documentCode=…`). | Detected automatically as BYT; Peek extracts the tracking number. |
 | `BYT4829173605148` | Only thirteen digits after `BYT`. | Doesn't match BYT's 17-character format. |
 
 Spaces, hyphens and lowercase letters don't matter when you paste into Peek.
@@ -28,7 +29,7 @@ Spaces, hyphens and lowercase letters don't matter when you paste into Peek.
 
 ## What BYT tracking statuses mean
 
-BYT's tracking feed outputs English status lines covering warehouse intake, export centre sorting, airline departure, destination customs and last-mile handover. Peek strips duplicated `(中文:…)` copies and placeholder `the carrier` locations, and maps every scan to its standard stages:
+BYT's tracking feed outputs English status lines (plus relayed [USPS](carrier:usps), [GOFO](carrier:gofo) and [China Post](carrier:china-post) scans on some routes) covering warehouse intake, export centre sorting, airline departure, destination customs and last-mile delivery. Peek strips duplicated `(中文:…)` or repeated parenthesised copies and placeholder `the carrier` locations, and maps every scan to its standard stages:
 
 | BYT shows | What it means for your parcel | Peek shows |
 | --- | --- | --- |
@@ -36,17 +37,20 @@ BYT's tracking feed outputs English status lines covering warehouse intake, expo
 | `Package received & scanned at warehouse` | First physical scan at BYT's Chinese warehouse. | "Received by carrier" |
 | `Package departed from the warehouse`, `The shipment is in transit to the next hub`, `Arrived at export center`, `Exports Center Sorting and Packing`, `Packaged Leaving Scan`, `Departed from export center`, `Customs export clearance completed`, `Package handed over to airline`, `Package in transit to destination country`, `The flight has landed` | Processed through BYT's export centre, cleared Chinese export customs and flown to the destination country. | "In transit" |
 | `The warehouse changed the last-mile vendor due to the weight difference, the new tracking number is …` | Warehouse reassigned the last-mile carrier and issued a new partner tracking number. | "In transit" |
-| `Destination country customs clearance begins` | Undergoing destination import customs clearance. | "At customs" |
-| `Clearance agency picked`, `Package picked up by last-mile carrier` | Released from destination customs and collected by the local delivery courier. | "In transit" |
+| `Destination country customs clearance begins` / `Import clearance start` / `Customs clearance in progress` | Undergoing destination import customs clearance. | "At customs" |
+| `Clearance agency picked`, `Customs released`, `Package picked up by last-mile carrier` | Released from destination customs and collected by the local delivery courier. | "In transit" |
+| `Out for Delivery` / `The driver is out for delivery` / `Arrange delivery in the United States` | Out with the local last-mile courier for final delivery. | "Out for delivery" |
+| `Available for Pickup` / `Arriving at overseas self pickup point` | Held at a post office or pickup point for collection. | "Ready for pickup" |
+| `Delivered …` | Delivered by the local last-mile courier. | "Delivered" |
 
-**Scan clocks.** BYT's Hualei platform outputs timestamps without timezone offsets; Peek reads platform times on Beijing time (`Asia/Shanghai`) and displays updates consistently in your local time zone.
+**Scan clocks.** BYT's China origin scans carry timestamps without a time-zone offset, which Peek reads on Beijing time. When BYT relays a US delivery leg with state-matched offsets, Peek reads that leg under its US time-zone offset instead, and displays all scan times in your local time zone.
 
 ## Services, vendor hand-offs and customs
 
-According to [byt56.com.cn](https://www.byt56.com.cn/):
+According to [byt56.com.cn](https://www.byt56.com.cn/) and its [About page](https://www.byt56.com.cn/about.html):
 
-- **Published services:** International EMS express (transshipping via mainland China, Hong Kong, Macau and Malaysia), international small parcels with direct foreign-postal connections, and overseas warehousing, distribution and e-commerce fulfillment on a 24-hour operating system.
-- **Last-mile carrier hand-offs:** BYT handles China origin collection, export sorting and air freight, then hands cleared parcels to a local destination carrier (such as [GOFO](carrier:gofo) on US routes). Occasionally the warehouse reassigns the last-mile courier due to weight differences and prints the new number directly in the scan text (`the new tracking number is …`). Whenever BYT's transfer field or scan note gives a carrying partner's tracking number that Peek recognises, Peek follows that partner automatically; if no recognised partner number appears, ask the seller which local courier delivers the parcel.
+- **Published services:** Dedicated cross-border lines to the United States, South America and Australia, international express, international small parcels (including Singapore Post small parcels), postal parcels, global warehousing and reverse logistics for cross-border e-commerce.
+- **Last-mile carrier hand-offs:** BYT handles China origin collection, export sorting and air freight, then hands cleared parcels to a local destination carrier (such as [GOFO](carrier:gofo) or [USPS](carrier:usps) on US routes). Occasionally the warehouse reassigns the last-mile courier due to weight differences and prints the new number directly in the scan text (`the new tracking number is …`), or prints a standalone [GOFO](carrier:gofo) waybill row. Whenever BYT's transfer field or scan note gives a carrying partner's tracking number that Peek recognises, Peek follows that partner automatically; if no recognised partner number appears, ask the seller which local courier delivers the parcel.
 - **Customs and duties:** Cross-border parcels undergo import clearance on arrival (`Destination country customs clearance begins`). Whether duties or VAT are prepaid or collected from the recipient depends on destination rules and the seller's shipping terms. See [customs clearance and import fees](guide:customs).
 
 ## BYT parcel stuck, not found or delayed
@@ -58,16 +62,16 @@ According to [byt56.com.cn](https://www.byt56.com.cn/):
 
 ## Contacting BYT
 
-Contact published on [byt56.com.cn](https://www.byt56.com.cn/):
+As read on [byt56.com.cn](https://www.byt56.com.cn/) and its [Contact page](https://www.byt56.com.cn/contact.html) on 13 December 2026:
 
-- **Shanghai hotline:** `021-67766171` (from abroad `+86 21-67766171`; Chinese-language B2B office line).
 - **Online orders:** For refunds, replacements, missing parcels or carrier claims, contact the online store or marketplace where you placed your order first.
+- **Warehouse business contacts:** BYT's [Contact page](https://www.byt56.com.cn/contact.html) lists its Shanghai (Jiuting Town, Songjiang District) and Yiwu (Niansanli, Yiwu, Zhejiang) warehouses with Chinese-language hotline, QQ and WeChat contacts for shipping clients, rather than an English consumer support channel.
 
 ## Tracking BYT with Peek
 
-Peek queries BYT's HTTPS tracking backend directly (`tms.byt56.com.cn`) and displays the current stage, cleaned scan history with locations, destination country, canonical tracking number and — when BYT's transfer field or vendor-change scan gives one Peek recognises — the delivery partner and onward tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because BYT's tracker provides none.
+Peek queries BYT's HTTPS tracking service directly (tms.byt56.com.cn) and displays the current stage, cleaned scan history with locations, destination country, canonical tracking number and — when BYT's transfer field or hand-off scan gives one Peek recognises — the delivery partner and onward tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because BYT's tracker provides none. Use "Open the BYT website" on the parcel page to open your parcel directly on tms.byt56.com.cn.
 
-While BYT doesn't list scans for your number yet, Peek shows "Waiting for BYT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to BYT yet."
+While BYT doesn't list scans for your number yet, Peek shows "Waiting for BYT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on — and every 2 minutes from 6 a.m. on the delivery scan's time-zone offset (or Beijing time when the scan gives no offset) once it is out for delivery. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. Otherwise Peek checks hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" (parcels in "At customs" don't get that flag). On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", and after more than three weeks without updates it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." On "Label created", neither quiet note appears: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to BYT yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact BYT for you.
 
@@ -75,11 +79,11 @@ You can choose alerts for "Every scan", "Important steps" or "Delivery only". Pe
 
 ### What is BYT (BYT56)?
 
-BYT (`BYT56` / `佰邮通`, operating on [byt56.com.cn](https://www.byt56.com.cn/) under Shanghai Yuteng International Logistics Co., Ltd. / `上海彧腾国际物流有限公司`) is a Shanghai-based Chinese cross-border logistics company offering international EMS express, small parcels and overseas warehousing.
+BYT (BYT56 / 佰邮通, operating on [byt56.com.cn](https://www.byt56.com.cn/) under Shanghai Baiyoutong Logistics Co., Ltd. / 上海佰邮通物流有限公司) is a Shanghai-based Chinese cross-border logistics company offering dedicated international lines, international express, small parcels, global warehousing and reverse logistics.
 
 ### How can I recognise a BYT tracking number?
 
-BYT tracking numbers are 17 characters long: `BYT` followed by fourteen digits (for example `BYT48291736051482`). Peek detects this format automatically as BYT.
+BYT tracking numbers are 17 characters long: `BYT` followed by fourteen digits (for example `BYT48291736051482`). Peek detects this format — and tms.byt56.com.cn tracking links — automatically as BYT.
 
 ### What does `the warehouse changed the last-mile vendor due to the weight difference` mean?
 
@@ -91,10 +95,12 @@ Once the local destination courier collects the parcel after customs clearance, 
 
 ### How do I contact BYT?
 
-BYT publishes Shanghai landline `021-67766171` on [byt56.com.cn](https://www.byt56.com.cn/). For online shopping orders, contact the merchant or marketplace where you bought the item for delivery updates, refunds or replacements.
+For online shopping orders, contact the merchant or marketplace where you bought the item for delivery updates, refunds or replacements. BYT lists Chinese-language business warehouse contacts for Shanghai and Yiwu on [byt56.com.cn/contact.html](https://www.byt56.com.cn/contact.html).
 
 :::sources
-- [BYT (byt56.com.cn): Home](https://www.byt56.com.cn/) – corporate operator `上海彧腾国际物流有限公司` (`沪ICP备16027929号-1`, `沪公网安备31011702889596号`), landline `021-67766171`, international EMS express, international small parcels, overseas warehousing and 24-hour operations
-- [BYT TMS Portal](https://tms.byt56.com.cn/) – HTTPS Hualei tracking backend
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^BYT\d{14}$` high-confidence detection rule, HTTPS Hualei tracker (`tms.byt56.com.cn`), duplicate `(中文:…)` and `the carrier` cleaning, `"the new tracking number is …"` and GOFO hand-off extraction, status map and discarded fields
+- [BYT (byt56.com.cn): Home](https://www.byt56.com.cn/) – operator 上海佰邮通物流有限公司 (`沪ICP备2023017751号`), US/South America/Australia dedicated lines, international express, international small parcels (including Singapore Post small parcels) and postal parcels
+- [BYT (byt56.com.cn): About Us](https://www.byt56.com.cn/about.html) – cross-border e-commerce global logistics, global warehousing, reverse logistics solutions and reference to 彧腾国际
+- [BYT (byt56.com.cn): Contact](https://www.byt56.com.cn/contact.html) – Shanghai (Songjiang District) and Yiwu warehouse listings and Chinese-language business contact channels
+- [BYT TMS Portal](https://tms.byt56.com.cn/) – HTTPS tracking portal
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^BYT\d{14}$` high-confidence detection rule, `tms.byt56.com.cn/trackIndex.htm?documentCode=` link rule, duplicate `(中文:…)` / repeated copy and `the carrier` cleaning, US-leg offset vs Beijing clock handling, `"the new tracking number is …"` and GOFO hand-off extraction, status map and discarded fields
 :::

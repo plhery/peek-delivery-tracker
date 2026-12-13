@@ -2221,6 +2221,17 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
+  /**
+   * Writes the private note on the account's parcel with the owner's own function (set_package_note); null or blank
+   * deletes it. False when the parcel is not the account's; a note past 1,000 characters throws 22023.
+   */
+  async setAccountPackageNote(userId: string, packageId: string, note: string | null): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/set_account_package_note', {
+      method: 'POST',
+      body: { p_user_id: userId, p_package_id: packageId, p_body: note },
+    }) === true;
+  }
+
   /** Stores a client that registered itself. */
   async registerAssistantClient(client: AssistantClient): Promise<void> {
     await this.request('/rest/v1/rpc/register_assistant_client', {

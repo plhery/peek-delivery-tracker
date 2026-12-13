@@ -49,6 +49,31 @@ begin
     raise exception 'The owner could not restore the parcel';
   end if;
   if auth.uid() is not null then raise exception 'The named account outlived the archive'; end if;
+
+  -- The note, for the owner only: written, replaced, kept from another account, and deleted when blank.
+  done := public.set_account_package_note('19000000-0000-0000-0000-000000000054', parcel.id, E'  Gate code 1234\n');
+  if not done or (select body from public.package_notes where package_id = parcel.id) <> 'Gate code 1234'
+      or (select user_id from public.package_notes where package_id = parcel.id) <> '19000000-0000-0000-0000-000000000054' then
+    raise exception 'The owner could not write the note';
+  end if;
+  done := public.set_account_package_note('19000000-0000-0000-0000-000000000055', parcel.id, 'Mine');
+  if done or (select body from public.package_notes where package_id = parcel.id) <> 'Gate code 1234' then
+    raise exception 'Another account wrote the note';
+  end if;
+  begin
+    perform public.set_account_package_note('19000000-0000-0000-0000-000000000054', parcel.id, repeat('x', 1001));
+    raise exception 'A note past 1,000 characters was taken';
+  exception when sqlstate '22023' then null;
+  end;
+  done := public.set_account_package_note('19000000-0000-0000-0000-000000000054', parcel.id, 'Size 42');
+  if not done or (select body from public.package_notes where package_id = parcel.id) <> 'Size 42' then
+    raise exception 'The owner could not replace the note';
+  end if;
+  done := public.set_account_package_note('19000000-0000-0000-0000-000000000054', parcel.id, '  ');
+  if not done or exists (select 1 from public.package_notes where package_id = parcel.id) then
+    raise exception 'A blank note did not delete it';
+  end if;
+  if auth.uid() is not null then raise exception 'The named account outlived the note'; end if;
 end;
 $$;
 reset role;
@@ -77,7 +102,9 @@ begin
   if has_function_privilege('authenticated', 'public.change_account_package_carrier(uuid,uuid,text,text,text)', 'EXECUTE')
       or has_function_privilege('anon', 'public.change_account_package_carrier(uuid,uuid,text,text,text)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE')
-      or has_function_privilege('anon', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE') then
+      or has_function_privilege('anon', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.set_account_package_note(uuid,uuid,text)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.set_account_package_note(uuid,uuid,text)', 'EXECUTE') then
     raise exception 'A user can act for another account';
   end if;
 end;

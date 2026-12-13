@@ -802,8 +802,8 @@ Key server modules:
     and grants only what the owner allows: `parcels:read` (`list_parcels`, `get_parcel`,
     `find_carriers`), `parcels:write` (`add_parcels`, `keep_order`, `add_order_number`,
     `amazon_import_steps`) and `parcels:edit`
-    (`rename_parcel`, `change_carrier`, `set_parcel_notifications`, `archive_parcel`,
-    `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit or
+    (`rename_parcel`, `set_parcel_note`, `change_carrier`, `set_parcel_notifications`,
+    `archive_parcel`, `restore_parcel`). A grant without `parcels:edit` keeps adding, and a call to edit or
     archive asks the owner for a new consent. It sends the browser nowhere before
     the owner answers: a request it can't take is shown as one. A request without `scope`
     asks for every scope; one whose `scope` names none of them gets `invalid_scope`. The

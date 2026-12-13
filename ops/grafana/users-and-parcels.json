@@ -2525,6 +2525,70 @@
     },
     {
       "type": "timeseries",
+      "id": 102,
+      "title": "Assistant tool calls per day, by tool",
+      "description": "Tool calls from connected assistants each day, by tool, from Prometheus: each MCP tool by its name, and the routes a token reaches (api_parcels, api_orders, api_keep_order, api_order_number), whatever their outcome (assistant_tool_calls_total). Shows which tools assistants use, such as set_parcel_note. The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 82,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (tool) (increase(assistant_tool_calls_total[1d]))",
+          "legendFormat": "{{tool}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
       "id": 97,
       "title": "Parcels from Amazon's Share tracking links, weekly",
       "description": "Parcels added each UTC week from the link Amazon's app makes with Share tracking (the amazon-order carrier), which Peek follows without the reader's Amazon account. The refusal of an Amazon-delivered number, the Amazon orders guide and the forwarding page's Amazon line point readers to it. Parcels in accounts and lookups; those deleted since are not counted.",

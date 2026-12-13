@@ -1613,7 +1613,7 @@
   "assistants.consent.can": "{{name}} podrá:",
   "assistants.consent.read": "Ver tus paquetes: dónde está cada uno, cuándo está previsto, su historial, tu nota y lo que Peek guardó de tus correos",
   "assistants.consent.write": "Añadir paquetes a partir de los números de seguimiento que le des",
-  "assistants.consent.edit": "Cambiar el nombre, el transportista o las notificaciones de tus paquetes, y archivarlos o restaurarlos",
+  "assistants.consent.edit": "Cambiar el nombre, la nota, el transportista o las notificaciones de tus paquetes, y archivarlos o restaurarlos",
   "assistants.consent.returns": "Después, Peek te devuelve a {{host}}.",
   "assistants.consent.local": "Después, Peek te devuelve a una app de este dispositivo ({{host}}). Permítelo solo si acabas de conectar Peek desde esa app.",
   "assistants.consent.later": "Puedes desconectarlo cuando quieras en {{place}}.",

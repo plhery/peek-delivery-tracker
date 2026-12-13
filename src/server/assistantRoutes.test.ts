@@ -315,7 +315,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.2.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.3.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -348,6 +348,7 @@ describe('the MCP endpoint', () => {
       add_order_number: write,
       amazon_import_steps: write,
       rename_parcel: edit,
+      set_parcel_note: edit,
       change_carrier: edit,
       set_parcel_notifications: edit,
       archive_parcel: edit,
@@ -368,11 +369,11 @@ describe('the MCP endpoint', () => {
     }>;
     expect(tools.map(({ name }) => name).sort()).toEqual([
       'add_order_number', 'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'find_carriers', 'get_parcel',
-      'keep_order', 'list_parcels', 'rename_parcel', 'restore_parcel', 'set_parcel_notifications',
+      'keep_order', 'list_parcels', 'rename_parcel', 'restore_parcel', 'set_parcel_note', 'set_parcel_notifications',
     ]);
-    // A new name or carrier replaces the old one; nothing else is lost, and every call may be repeated.
+    // A new name, note or carrier replaces the old one; nothing else is lost, and every call may be repeated.
     expect(tools.filter(({ annotations }) => annotations?.destructiveHint !== false).map(({ name }) => name).sort())
-      .toEqual(['change_carrier', 'rename_parcel']);
+      .toEqual(['change_carrier', 'rename_parcel', 'set_parcel_note']);
     expect(tools.filter(({ annotations }) => annotations?.readOnlyHint).map(({ name }) => name).sort())
       .toEqual(['amazon_import_steps', 'find_carriers', 'get_parcel', 'list_parcels']);
     for (const { annotations } of tools) expect(annotations?.idempotentHint).toBe(true);
@@ -1072,6 +1073,7 @@ describe('the MCP endpoint', () => {
     const archive = vi.spyOn(service, 'setAccountPackageArchived').mockResolvedValue(true);
     const update = vi.spyOn(service, 'updateAccountPackage').mockResolvedValue(true);
     const change = vi.spyOn(service, 'changeAccountPackageCarrier').mockResolvedValue(true);
+    const note = vi.spyOn(service, 'setAccountPackageNote').mockResolvedValue(true);
     const challenge = (description: string) => 'Bearer resource_metadata="https://peek.example/.well-known/oauth-protected-resource/mcp", '
       + `scope="parcels:read parcels:write parcels:edit", error="insufficient_scope", error_description="${description}"`;
     const reader = connect(['parcels:read']);
@@ -1079,6 +1081,7 @@ describe('the MCP endpoint', () => {
     const edits = [
       ['archive_parcel', { parcel: UPS }], ['restore_parcel', { parcel: UPS }], ['rename_parcel', { parcel: UPS, name: 'Sofa' }],
       ['change_carrier', { parcel: UPS, carrier: 'dhl' }], ['set_parcel_notifications', { parcel: UPS, notifications: false }],
+      ['set_parcel_note', { parcel: UPS, note: 'Size 42' }],
     ] as const;
     for (const era of ['legacy', 'modern'] as const) {
       for (const [name, args] of writes) {
@@ -1091,7 +1094,7 @@ describe('the MCP endpoint', () => {
       for (const [name, args] of edits) {
         expect((await call(reader, name, args, era)).result).toMatchObject({
           isError: true,
-          content: [{ type: 'text', text: expect.stringContaining('allow it to change their name, carrier or notifications') }],
+          content: [{ type: 'text', text: expect.stringContaining('allow it to change their name, note, carrier or notifications') }],
           _meta: { 'mcp/www_authenticate': [challenge('This connection may not edit or archive parcels')] },
         });
       }
@@ -1106,6 +1109,7 @@ describe('the MCP endpoint', () => {
     expect(owned).not.toHaveBeenCalled();
     expect(update).not.toHaveBeenCalled();
     expect(change).not.toHaveBeenCalled();
+    expect(note).not.toHaveBeenCalled();
     const writer = connect(['parcels:write']);
     for (const [name, args] of [['list_parcels', {}], ['get_parcel', { parcel: UPS }], ['find_carriers', { search: 'UPS' }]] as const) {
       expect((await call(writer, name, args)).result).toMatchObject({
@@ -1219,6 +1223,44 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
     });
     expect(update).toHaveBeenCalledTimes(3);
+    expect(service.clearToVerify).toHaveBeenCalledTimes(3);
+  });
+
+  it('writes the private note on the caller\'s own parcel, replaces it, or deletes it', async () => {
+    const parcel = stored(8, 'in_transit', { trackingNumber: UPS });
+    ownParcel(parcel);
+    const write = vi.spyOn(service, 'setAccountPackageNote').mockResolvedValue(true);
+    const secret = connect(['parcels:edit']);
+
+    // The note as the app stores it (`packageNote`): its lines kept, the spaces around it dropped.
+    expect((await call(secret, 'set_parcel_note', { parcel: UPS, note: '  Size 42\r\nGate code 1234  ' })).result!.structuredContent)
+      .toEqual({ id: parcel.id, note: 'Size 42\nGate code 1234' });
+    expect(write).toHaveBeenLastCalledWith(userId, parcel.id, 'Size 42\nGate code 1234');
+    expect((await call(secret, 'set_parcel_note', { parcel: parcel.id, note: '   ' })).result!.structuredContent).toEqual({ id: parcel.id, note: null });
+    expect(write).toHaveBeenLastCalledWith(userId, parcel.id, null);
+    // Characters as the app counts them: 1,000 emoji are a note, 1,001 are not.
+    expect((await call(secret, 'set_parcel_note', { parcel: parcel.id, note: '📦'.repeat(1000) })).result!.structuredContent).toMatchObject({ id: parcel.id });
+    expect((await call(secret, 'set_parcel_note', { parcel: parcel.id, note: '📦'.repeat(1001) })).result).toMatchObject({
+      isError: true, content: [{ text: 'Notes can be at most 1,000 characters' }],
+    });
+    expect(write).toHaveBeenCalledTimes(3);
+    // A note keeps a parcel an email added to verify, as the app's note does (toVerify.ts).
+    expect(service.clearToVerify).toHaveBeenCalledTimes(3);
+    expect(service.clearToVerify).toHaveBeenLastCalledWith(userId, parcel.id);
+
+    expect((await call(otherAccount(), 'set_parcel_note', { parcel: parcel.id, note: 'Mine' })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+    });
+    // The database's own check answers as the app's does, and a parcel gone since is none.
+    write.mockRejectedValueOnce(new SupabaseError('Notes can be at most 1,000 characters', 400, '22023'));
+    expect((await call(secret, 'set_parcel_note', { parcel: parcel.id, note: 'Size 42' })).result).toMatchObject({
+      isError: true, content: [{ text: 'Notes can be at most 1,000 characters' }],
+    });
+    write.mockResolvedValueOnce(false);
+    expect((await call(secret, 'set_parcel_note', { parcel: parcel.id, note: 'Size 42' })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+    });
+    expect(write).toHaveBeenCalledTimes(5);
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
   });
 

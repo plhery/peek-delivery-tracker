@@ -37,7 +37,7 @@ import { assistantServerTitle } from '../siteSettings';
 import { SupabaseError, type SupabaseServiceClient } from '../supabase';
 import { keptByOwner } from '../toVerify';
 import { isRecord, type JsonObject } from '../types';
-import { packageCarrierValues, packageLabel } from '../validation';
+import { packageCarrierValues, packageLabel, packageNote } from '../validation';
 import type { AssistantFamily } from './family';
 import { SCOPES, type Scope } from './settings';
 
@@ -383,6 +383,7 @@ export const TOOL_SCOPES = {
   add_order_number: 'parcels:write',
   amazon_import_steps: 'parcels:write',
   rename_parcel: 'parcels:edit',
+  set_parcel_note: 'parcels:edit',
   change_carrier: 'parcels:edit',
   set_parcel_notifications: 'parcels:edit',
   archive_parcel: 'parcels:edit',
@@ -409,7 +410,7 @@ const MISSING_SCOPE: Record<Scope, { text: string; description: string }> = {
   },
   'parcels:edit': {
     text: 'This connection to Peek may not edit or archive parcels. Connect Peek again and allow it to change their name, '
-      + 'carrier or notifications, and archive or restore them.',
+      + 'note, carrier or notifications, and archive or restore them.',
     description: 'This connection may not edit or archive parcels',
   },
 };
@@ -621,15 +622,15 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.2.0' },
+    { name: serverName(title), title, version: '1.3.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
       capabilities: { tools: { listChanged: false } },
       instructions: 'Peek follows the user\'s parcels. add_parcels reads tracking numbers out of text, such as a shipping '
         + 'email\'s, and follows them; list_parcels and get_parcel tell where each parcel is. rename_parcel names a parcel; '
-        + 'change_carrier tells Peek which carrier delivers one, by the id find_carriers gives; set_parcel_notifications '
-        + 'turns its notifications off or on; archive_parcel puts one away and restore_parcel brings it back. An order with '
+        + 'set_parcel_note writes the user\'s private note on it; change_carrier tells Peek which carrier delivers one, by '
+        + 'the id find_carriers gives; set_parcel_notifications turns its notifications off or on; archive_parcel puts one away and restore_parcel brings it back. An order with '
         + 'no tracking number yet, as before the shop ships, is kept by its title with keep_order, and add_order_number '
         + 'gives it its number later. An assistant never deletes a parcel or an order: the user does that in Peek. '
         + 'Give list_parcels the status, sort and search that answer the question rather than listing every parcel. '
@@ -890,6 +891,40 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     return answer({ id: parcel.id, name: label || null });
   }));
 
+  server.registerTool('set_parcel_note', {
+    title: 'Write a parcel\'s note',
+    description: 'Writes the user\'s private note on one of their parcels, as "Add a note" does in Peek: what is inside, '
+      + 'a size, a door code, a date to return it by. The note given replaces the whole note: to add to one the user '
+      + 'already keeps, read it with get_parcel and send it with the new words. An empty note deletes it. Peek keeps it '
+      + 'private: shared links, emails and notifications never show it. The user adds photos and PDFs to it in Peek.',
+    inputSchema: z.object({
+      parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number'),
+      // Peek counts a note's characters as the app does (`packageNote`); this only bounds the input.
+      note: z.string().max(4000).describe('The whole note, at most 1,000 characters, or "" to delete it'),
+    }),
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    _meta: security('set_parcel_note'),
+  }, allowed('set_parcel_note', async ({ parcel: named, note: given }: { parcel: string; note: string }) => {
+    let note: string | null;
+    try {
+      note = packageNote(given);
+    } catch (error) {
+      return refused(error);
+    }
+    const row = await ownedRow(service, caller.userId, named);
+    if (!row) return refusal(NO_PARCEL);
+    const id = String(row.id);
+    try {
+      if (!await service.setAccountPackageNote(caller.userId, id, note)) return refusal(NO_PARCEL);
+    } catch (error) {
+      if (error instanceof SupabaseError && error.code === '22023') return refusal('Notes can be at most 1,000 characters');
+      throw error;
+    }
+    // A note keeps a parcel an email added to verify, as the app's note does (toVerify.ts).
+    await keptByOwner(service, caller.userId, id);
+    return answer({ id, note });
+  }));
+
   /**
    * Gives a tracking service the delivery postcode it asked for, saved where the app's "Add postcode" saves it, and
    * checks the parcel again with it. The answer names the service, never the postcode.
@@ -1081,7 +1116,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     title: 'Get a parcel',
     description: 'One of the user\'s parcels: its status, expected delivery day, pickup point and the carrier\'s scans, newest first. Each scan is listed once: '
       + 'when another carrier told it in other words, those come as also. note is the user\'s own private note on the parcel, '
-      + 'and files the names and types of the photos and PDFs on it. emailNote is what an email the user forwarded to Peek '
+      + 'which set_parcel_note writes, and files the names and types of the photos and PDFs on it. emailNote is what an email the user forwarded to Peek '
       + 'lists for the parcel, which the user sees above their note: the items with their quantity and size or colour '
       + '(variant), the shop\'s order number, a pickup code, a return code and the days the shop gives to send it back '
       + '(returnDays); its names and codes are the email\'s own words. postcodeAsk, when there, says a tracking service or '

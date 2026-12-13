@@ -74,8 +74,11 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Quando un pacco non ha ancora nessuna scansione oltre all’etichetta, la tua lista non mostra più la data stimata dal corriere e la pagina del pacco indica di chi è la stima, per esempio «Stima di Swiss Post: domani».
-• Peek legge correttamente più testo incollato: un numero che segue «Finland Post» o «Poste italienne» ora viene assegnato a quel corriere, e in un numero JiaYou la lettera O scritta dopo CAA viene letta come uno zero.
-• Con le dimensioni del testo più grandi, i pulsanti per filtrare, cercare e aggiornare la lista non si sovrappongono più, nella pagina di un pacco il titolo «Cronologia del tracciamento» non va più a capo a metà parola e nella schermata di benvenuto dell’iPad «Esplora la demo» è centrato.
-• Peek ora conosce 249 corrieri in più.
+• Quando apri Peek, un pacco in consegna o previsto per oggi viene prima controllato presso il corriere: il suo stato scintilla finché il corriere non risponde. Se ci vuole un po’, la pagina mostra «Controllo presso DHL ancora in corso…» e, se il corriere non ha risposto, te lo dice. Anche un link condiviso, quando lo apri, fa lo stesso.
+• Quando un corriere pubblica un percorso scritto in anticipo invece di scansioni reali, la scheda e la pagina del pacco ora lo segnalano e ne mostrano i passaggi già aperti.
+• Dopo che hai risposto a «Questo l’ho azzeccato?», Peek aspetta il prossimo aggiornamento del pacco prima di chiedertelo di nuovo; «Segnala un problema» nel menu del pacco fa tornare la domanda.
+• Senza account, «Aggiungi un pacco» ora conserva sul tuo iPhone o iPad un ordine che non ha ancora un numero di tracciamento, e l’ordine passa al tuo account quando accedi.
+• Per un pacco che Amazon consegna direttamente, «Aggiungi un pacco» ora spiega come condividerlo dall’app Amazon.
+• «Aggiungi pacchi via e-mail» e «Assistenti» non sono più contrassegnati come Beta.
+• Peek ora conosce 786 corrieri in più, e un pacco che Peek non trova non ti rimanda più al sito di un corriere che non ne ha uno.
 ```

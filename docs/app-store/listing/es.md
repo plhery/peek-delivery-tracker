@@ -74,8 +74,11 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Cuando un paquete aún no tiene ningún escaneo aparte de la etiqueta, tu lista ya no muestra la fecha estimada del transportista y la página del paquete indica de quién es la estimación, por ejemplo «Estimación de Swiss Post: mañana».
-• Peek lee correctamente más texto pegado: un número que sigue a «Finland Post» o «Poste italienne» ahora se asigna a ese transportista, y en un número de JiaYou la letra O escrita después de CAA se lee como un cero.
-• Con los tamaños de texto más grandes, los botones de filtrar, buscar y actualizar de la lista ya no se solapan, en la página de un paquete el título «Historial de seguimiento» ya no se corta a mitad de palabra, y en la pantalla de bienvenida del iPad «Explorar la demo» aparece centrado.
-• Peek ahora conoce 249 transportistas más.
+• Al abrir Peek, un paquete en reparto o que se espera hoy se consulta primero con su transportista: su estado brilla hasta que el transportista responde. Si tarda, la página muestra «Seguimos consultando a DHL…» y, si el transportista no ha respondido, te lo dice. Un enlace compartido hace lo mismo al abrirse.
+• Cuando un transportista publica un seguimiento escrito de antemano en lugar de escaneos reales, la tarjeta y la página del paquete ahora lo indican y muestran sus pasos desplegados.
+• Cuando respondes a «¿He acertado con este?», Peek espera a la siguiente actualización del paquete antes de volver a preguntarte; «Informar de un problema», en el menú del paquete, hace que vuelva la pregunta.
+• Sin cuenta, «Añadir un paquete» ahora guarda en tu iPhone o iPad un pedido que aún no tiene número de seguimiento, y el pedido pasa a tu cuenta cuando inicias sesión.
+• Para un paquete que reparte la propia Amazon, «Añadir un paquete» ahora explica cómo compartirlo desde la app de Amazon.
+• «Añadir paquetes por correo» y «Asistentes» ya no llevan la etiqueta Beta.
+• Peek ahora conoce 786 transportistas más, y un paquete que Peek no encuentra ya no te remite a la web de un transportista que no la tiene.
 ```

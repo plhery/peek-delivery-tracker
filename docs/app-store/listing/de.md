@@ -74,8 +74,11 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Gibt es zu einem Paket außer dem Etikett noch keinen Scan, zeigt deine Liste nicht mehr das voraussichtliche Datum des Paketdienstes, und auf der Seite des Pakets steht, von wem die Schätzung stammt, etwa „Swiss Post schätzt: morgen“.
-• Peek liest mehr eingefügten Text richtig: Eine Nummer, die nach „Finland Post“ oder „Poste italienne“ steht, wird jetzt diesem Paketdienst zugeordnet, und ein nach CAA getipptes O in einer JiaYou-Nummer wird als Null gelesen.
-• Bei den größten Textgrößen überlappen sich die Schaltflächen zum Filtern, Suchen und Aktualisieren in der Liste nicht mehr, die Überschrift „Sendungsverlauf“ auf der Seite eines Pakets wird nicht mehr mitten im Wort umbrochen, und auf dem Willkommensbildschirm des iPad ist „Demo erkunden“ jetzt zentriert.
-• Peek kennt jetzt 249 weitere Paketdienste.
+• Öffnest du Peek, wird ein Paket, das in Zustellung ist oder heute erwartet wird, zuerst bei seinem Paketdienst geprüft: Sein Status schimmert, bis der Paketdienst antwortet. Dauert das länger, steht auf der Seite des Pakets „Wird noch bei DHL geprüft…“, und hat der Paketdienst nicht geantwortet, erfährst du das dort. Ein geteilter Link macht es beim Öffnen genauso.
+• Zeigt ein Paketdienst einen vorab geschriebenen Verlauf statt echter Scans, steht das jetzt auf der Karte und der Seite des Pakets, und die Schritte sind gleich aufgeklappt.
+• Hast du „Liege ich hier richtig?“ beantwortet, fragt Peek erst wieder, wenn es Neues zum Paket gibt; „Problem melden“ im Menü des Pakets holt die Frage zurück.
+• Ohne Konto speichert „Paket hinzufügen“ eine Bestellung, die noch keine Sendungsnummer hat, jetzt auf deinem iPhone oder iPad, und sobald du dich anmeldest, wandert sie in dein Konto.
+• Bei einem Paket, das Amazon selbst zustellt, erklärt „Paket hinzufügen“ jetzt, wie du es aus der Amazon-App teilst.
+• „Pakete per E-Mail hinzufügen“ und „Assistenten“ sind nicht mehr als Beta gekennzeichnet.
+• Peek kennt jetzt 786 weitere Paketdienste, und ein Paket, das Peek nicht findet, verweist dich nicht mehr auf die Website eines Paketdienstes, der gar keine hat.
 ```

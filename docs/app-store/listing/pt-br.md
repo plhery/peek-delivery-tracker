@@ -74,8 +74,11 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Quando uma encomenda ainda não tem nenhuma movimentação além da etiqueta, sua lista não mostra mais a data prevista pela transportadora, e a página da encomenda diz de quem é a previsão, como “Previsão de Swiss Post: amanhã”.
-• O Peek lê corretamente mais textos colados: um código que vem depois de “Finland Post” ou “Poste italienne” agora é atribuído a essa transportadora, e em um código da JiaYou a letra O digitada depois de CAA é lida como zero.
-• Nos maiores tamanhos de texto, os botões de filtrar, buscar e atualizar da lista não se sobrepõem mais, na página de uma encomenda o título “Histórico de rastreamento” não quebra mais no meio da palavra, e na tela de boas-vindas do iPad “Explorar a demonstração” aparece centralizado.
-• O Peek agora conhece mais 249 transportadoras.
+• Quando você abre o Peek, ele consulta primeiro a transportadora de uma encomenda que saiu para entrega ou é esperada hoje: o status fica brilhando até a transportadora responder. Se demorar, a página mostra “Ainda consultando DHL…” e, se a transportadora não responder, avisa você. Um link compartilhado faz o mesmo ao ser aberto.
+• Quando uma transportadora publica um histórico escrito com antecedência em vez de movimentações reais, o cartão e a página da encomenda agora indicam isso e mostram as etapas abertas.
+• Depois que você responde “Acertei essa?”, o Peek espera a próxima atualização da encomenda antes de perguntar de novo; “Relatar um problema”, no menu da encomenda, traz a pergunta de volta.
+• Sem conta, “Adicionar encomenda” agora guarda no seu iPhone ou iPad um pedido que ainda não tem código de rastreamento, e ele passa para a sua conta quando você entra nela.
+• Para uma encomenda que a própria Amazon entrega, “Adicionar encomenda” agora explica como compartilhá-la pelo app da Amazon.
+• “Adicionar encomendas por e-mail” e “Assistentes” não estão mais marcados como Beta.
+• O Peek agora conhece mais 786 transportadoras, e uma encomenda que o Peek não encontra não manda mais você para o site de uma transportadora que não tem site.
 ```

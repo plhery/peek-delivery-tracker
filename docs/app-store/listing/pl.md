@@ -74,8 +74,11 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Gdy przesyłka nie ma jeszcze żadnego skanu poza etykietą, lista nie pokazuje już przewidywanej daty podanej przez przewoźnika, a strona przesyłki podaje, czyja to prognoza, na przykład „Prognoza przewoźnika Swiss Post: jutro”.
-• Peek poprawnie odczytuje więcej wklejonego tekstu: numer podany po „Finland Post” lub „Poste italienne” jest teraz przypisywany do tego przewoźnika, a literę O wpisaną po CAA w numerze JiaYou Peek odczytuje jako zero.
-• Przy największych rozmiarach tekstu przyciski filtrowania, wyszukiwania i odświeżania na liście nie nachodzą już na siebie, nagłówek „Historia śledzenia” na stronie przesyłki nie łamie się już w połowie słowa, a na ekranie powitalnym iPada napis „Wypróbuj demo” jest wyśrodkowany.
-• Peek zna teraz 249 kolejnych przewoźników.
+• Gdy otwierasz Peek, przesyłka w doręczeniu lub spodziewana dzisiaj jest najpierw sprawdzana u przewoźnika: jej status migocze, dopóki przewoźnik nie odpowie. Jeśli trwa to dłużej, strona przesyłki pokazuje „Wciąż sprawdzamy u przewoźnika DHL…”, a gdy przewoźnik nie odpowie, informuje cię o tym. Udostępniony link po otwarciu działa tak samo.
+• Gdy przewoźnik publikuje z góry napisaną historię zamiast prawdziwych skanów, karta i strona przesyłki teraz o tym informują i pokazują jej etapy rozwinięte.
+• Gdy odpowiesz na „Dobrze to odczytałem?”, Peek przed ponownym pytaniem czeka na kolejną aktualizację przesyłki; „Zgłoś problem” w menu przesyłki przywraca to pytanie.
+• Bez konta ekran „Dodaj przesyłkę” zapisuje teraz na twoim iPhonie lub iPadzie zamówienie, które nie ma jeszcze numeru śledzenia, a po zalogowaniu trafia ono na twoje konto.
+• Przy przesyłce, którą Amazon doręcza sam, ekran „Dodaj przesyłkę” podpowiada teraz, jak udostępnić ją z aplikacji Amazon.
+• Funkcje „Dodawaj przesyłki e-mailem” i „Asystenci” nie są już oznaczone jako Beta.
+• Peek zna teraz 786 kolejnych przewoźników, a przesyłka, której Peek nie może znaleźć, nie odsyła cię już na stronę przewoźnika, który nie ma strony internetowej.
 ```

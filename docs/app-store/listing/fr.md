@@ -76,8 +76,11 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Quand un colis n’a encore aucun scan, seulement son étiquette, ta liste n’affiche plus la date estimée par le transporteur, et la page du colis indique de qui vient l’estimation, par exemple « Estimation Swiss Post : demain ».
-• Peek lit correctement plus de texte collé : un numéro placé après « Finland Post » ou « Poste italienne » est désormais attribué à ce transporteur, et un O tapé après CAA dans un numéro JiaYou est lu comme un zéro.
-• Avec les plus grandes tailles de texte, les boutons de filtre, de recherche et d’actualisation de la liste ne se chevauchent plus, sur la page d’un colis le titre « Historique du suivi » ne se coupe plus au milieu d’un mot, et « Explorer la démo » est désormais centré sur l’écran d’accueil de l’iPad.
-• Peek connaît désormais 249 transporteurs de plus.
+• Quand tu ouvres Peek, un colis en livraison ou attendu aujourd’hui est d’abord vérifié auprès de son transporteur : son statut scintille jusqu’à ce que le transporteur réponde. Si cela prend du temps, la page affiche « Vérification toujours en cours auprès de DHL… », et elle t’indique quand le transporteur n’a pas répondu. Un lien partagé fait de même à l’ouverture.
+• Quand un transporteur publie un suivi écrit à l’avance plutôt que de vrais scans, la carte et la page du colis le signalent désormais, et ses étapes s’affichent dépliées.
+• Une fois que tu as répondu à « J’ai tout bon pour ce colis ? », Peek attend la prochaine mise à jour du colis avant de te reposer la question ; « Signaler un problème », dans le menu du colis, la fait revenir.
+• Sans compte, « Ajouter un colis » garde désormais sur ton iPhone ou ton iPad une commande qui n’a pas encore de numéro de suivi, et elle passe dans ton compte quand tu te connectes.
+• Pour un colis qu’Amazon livre lui-même, « Ajouter un colis » explique désormais comment le partager depuis l’app Amazon.
+• « Ajouter des colis par e-mail » et « Assistants » ne sont plus marqués Bêta.
+• Peek connaît désormais 786 transporteurs de plus, et un colis que Peek ne trouve pas ne te renvoie plus vers le site d’un transporteur qui n’en a pas.
 ```

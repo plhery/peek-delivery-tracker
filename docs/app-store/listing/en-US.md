@@ -76,8 +76,11 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• When a parcel has no scan yet beyond its label, your list no longer shows the carrier’s estimated date, and the parcel’s page says whose estimate it is, such as “Swiss Post estimate: tomorrow”.
-• Peek reads more pasted text: a number given after “Finland Post” or “Poste italienne” now goes to that carrier, and a JiaYou reference typed with the letter O after CAA reads it as a zero.
-• At the largest text sizes, the list’s filter, search and refresh buttons no longer run into each other, a parcel’s history no longer breaks “Tracking” mid-word, and the iPad’s welcome screen centers “Explore the demo”.
-• Peek now knows 249 more carriers.
+• When you open Peek, a parcel out for delivery or expected today is checked with its carrier first: its status shimmers until the carrier answers, the page says “Still checking with DHL…” when it takes a while, and tells you when the carrier didn’t answer. A shared link does the same as it opens.
+• When a carrier posts a pre-written timeline rather than real scans, the parcel’s card and page now say so, and show its steps open.
+• Once you answer “Did I get this one right?”, Peek waits for the parcel’s next update before asking again; “Report a problem” in the parcel’s menu brings the question back.
+• Without an account, Add now keeps an order with no tracking number yet on your iPhone or iPad until you sign in, then moves it into your account.
+• For a parcel Amazon delivers itself, Add now says how to share it from Amazon’s app.
+• “Add parcels by email” and “Assistants” are no longer marked Beta.
+• Peek now knows 786 more carriers, and a parcel Peek can’t find no longer points you to the website of a carrier that has none.
 ```

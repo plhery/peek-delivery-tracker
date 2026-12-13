@@ -31,6 +31,25 @@
     ],
     "temu": [
       "temu.com"
+    ],
+    "aliexpress": [
+      "aliexpress.com",
+      "aliexpress.us"
+    ],
+    "ebay": [
+      "ebay.com",
+      "ebay.co.uk",
+      "ebay.de",
+      "ebay.fr",
+      "ebay.it",
+      "ebay.es",
+      "ebay.at",
+      "ebay.ch",
+      "ebay.nl",
+      "ebay.pl",
+      "ebay.ie",
+      "ebay.ca",
+      "ebay.com.au"
     ]
   }
 }

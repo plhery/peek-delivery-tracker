@@ -1,7 +1,9 @@
 import 'server-only';
 
 import { createHash } from 'node:crypto';
+import aliexpress from '../../../shared/shop-import/aliexpress.json';
 import amazon from '../../../shared/shop-import/amazon.json';
+import ebay from '../../../shared/shop-import/ebay.json';
 import signatures from '../../../shared/shop-import/signatures.json';
 import temu from '../../../shared/shop-import/temu.json';
 import type { ApiStage } from '../../generated/apiContract';
@@ -99,10 +101,11 @@ export function checkShopRules(rules: unknown): ShopRules {
 }
 
 /**
- * Every shop's rules, as committed. A site not checked yet on a real account is served off with the reason `unchecked`,
- * which the apps don't offer (Temu: its orders page is read, its Track page and sign-in wait for a shipped order).
+ * Every shop's rules, as committed, in the order the apps list them. A site not checked yet on a real account is served
+ * off with the reason `unchecked`, which the apps don't offer (Temu and eBay: their orders pages are read, their Track
+ * pages wait for a shipped order with a tracking number).
  */
-export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(temu)];
+export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(aliexpress), checkShopRules(temu), checkShopRules(ebay)];
 
 /** Each shop's signature over its committed file's compact JSON (signatures.json). */
 const SIGNATURES: Readonly<Record<string, string>> = signatures;

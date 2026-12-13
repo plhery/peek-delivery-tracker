@@ -471,8 +471,9 @@ private class ShopSignIn(asked: ShopSignInAsk? = null) {
  * paused while Peek fixes how it reads them; one connected on this device says how many of its sites are and when
  * they were last read, and under that, in orange, the first site that signed the reader out or asks a check, with Sign
  * in or Open, its own button ([onSignIn]); a tap on the row opens the shop's screen ([onOpen]). Then the shops Peek
- * can't read yet, dimmed, each with "I'd use this", which this device keeps and counts once ("shop-import-wish"), then
- * says "Noted"; and that they have no date. TalkBack reads each shop as one row, its name and what it does.
+ * can't read yet, those the server offers aside, dimmed, each with "I'd use this", which this device keeps and counts
+ * once ("shop-import-wish"), then says "Noted"; and that they have no date. TalkBack reads each shop as one row, its
+ * name and what it does.
  */
 @Composable
 private fun ShopsPage(
@@ -540,9 +541,11 @@ private fun ShopsPage(
                 }
             }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        // A shop the server offers is among the shops, not among those to come.
+        val upcoming = ShopImportWishes.upcoming.filter { (shop, _) -> shops.none { it.shop == shop } }
+        if (upcoming.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             SettingsGroup(localized("shopImport.notYet")) {
-                ShopImportWishes.upcoming.forEachIndexed { index, (shop, name) ->
+                upcoming.forEachIndexed { index, (shop, name) ->
                     if (index > 0) SettingsDivider()
                     val noted = shop in wished
                     ShopRow(
@@ -694,16 +697,19 @@ private fun Pill(text: String, fill: Color, ink: Color, symbol: String? = null, 
 }
 
 /**
- * A shop's page before the reader signs in, its name in the bar: Pip and "Peek finds your Amazon parcels" in title
+ * A shop's page before the reader signs in, its name in the bar: Pip and "Peek finds your {{shop}} parcels" in title
  * bold; the two promises, each after its symbol (new orders show up by themselves, the password stays with the shop);
  * the site to sign in to, the open one of the reader's country first, as a menu where there are several, each with its
- * country's name ("amazon.de · Germany"), the reader's country first and the others by name; then "Continue to Amazon".
+ * country's name ("amazon.de · Germany"), the reader's country first and the others by name; then "Continue to
+ * {{shop}}".
  */
 @Composable
 private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack: () -> Unit, onContinue: (site: String) -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val language = LocalLocalizer.current.language
+    val localizer = LocalLocalizer.current
+    val language = localizer.language
+    val shop = mapOf("shop" to rules.name)
     val open = remember(rules, language) { shopSitePickOrder(rules.openSites, language) }
     val likely = remember(rules) { rules.likelySite() }
     var chosen by rememberSaveable(rules.shop) { mutableStateOf(likely?.site) }
@@ -712,28 +718,28 @@ private fun ShopConnectPage(rules: ShopImportRules, scroll: ScrollState, onBack:
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
             SmallPip(Modifier.width(64.dp))
             Text(
-                localized("shopImport.amazon.title"), Modifier.weight(1f).semantics { heading() },
+                localizer.text("shopImport.shop.title", shop), Modifier.weight(1f).semantics { heading() },
                 color = colors.label, style = type.style(IosTextStyle.Title, FontWeight.Bold).sfLines(),
             )
         }
         Column {
             Promise("shippingbox", localized("shopImport.promiseFind"))
             SettingsDivider()
-            Promise("lock", localized("shopImport.promisePassword"))
+            Promise("lock", localizer.text("shopImport.promisePassword", shop))
         }
         if (site != null) {
             SettingsGroup {
                 if (open.size > 1) {
                     SettingsPickerRow(
-                        localized("shopImport.site"), site.site, open.map { MenuOption(shopSiteName(it.site, language)) }, open.indexOf(site),
+                        localizer.text("shopImport.site", shop), site.site, open.map { MenuOption(shopSiteName(it.site, language)) }, open.indexOf(site),
                         SHOP_IMPORT_SITE, SHOP_IMPORT_SITE_PICKER, spoken = site.site,
                     ) { chosen = open[it].site }
                 } else {
-                    SettingsRow(localized("shopImport.site"), Modifier.testTag(SHOP_IMPORT_SITE).semantics(mergeDescendants = true) {}, value = site.site)
+                    SettingsRow(localizer.text("shopImport.site", shop), Modifier.testTag(SHOP_IMPORT_SITE).semantics(mergeDescendants = true) {}, value = site.site)
                 }
             }
         }
-        ProminentButton(localized("shopImport.continue"), tag = SHOP_IMPORT_CONTINUE, enabled = site != null) {
+        ProminentButton(localizer.text("shopImport.continue", shop), tag = SHOP_IMPORT_CONTINUE, enabled = site != null) {
             site?.let { onContinue(it.site) }
         }
     }
@@ -759,9 +765,9 @@ private fun Promise(symbol: String, text: String) {
  * A shop's screen once a site of it is connected on this device, counted as it shows ("shop-import-shop-shown", by
  * shop): its tile, its name, how many parcels from its sites are in Peek, and Read now, which reads the sites open to
  * reading, those in trouble last ([onRead], all of them); then its sites, each with when it was last read or its
- * trouble in orange with Sign in or Open ([onSignIn]), and a ··· menu of Read now and Disconnect; Add an Amazon site,
- * while an open one isn't connected ([onAddSite]); and Disconnect Amazon. A disconnection asks first ("Disconnect
- * amazon.fr? Parcels you added stay."), then goes to [onDisconnect], with whether it was every site.
+ * trouble in orange with Sign in or Open ([onSignIn]), and a ··· menu of Read now and Disconnect; Add another {{shop}}
+ * site, while an open one isn't connected ([onAddSite]); and Disconnect {{shop}}. A disconnection asks first
+ * ("Disconnect amazon.fr? Parcels you added stay."), then goes to [onDisconnect], with whether it was every site.
  */
 @Composable
 private fun ShopSitesPage(
@@ -857,13 +863,13 @@ private fun ShopSitesPage(
             if (open.any { site -> connections.none { it.site == site.site } }) {
                 if (connections.isNotEmpty()) SettingsDivider()
                 Box(Modifier.accessibilityFocus(addSiteFocus)) {
-                    SettingsButtonRow(localized("shopImport.addSite"), SHOP_IMPORT_ADD_SITE, onAddSite, symbol = "plus", chevron = true)
+                    SettingsButtonRow(localizer.text("shopImport.addSite", mapOf("shop" to rules.name)), SHOP_IMPORT_ADD_SITE, onAddSite, symbol = "plus", chevron = true)
                 }
             }
         }
         SettingsGroup {
             Text(
-                localized("shopImport.disconnectAll"),
+                localizer.text("shopImport.disconnectAll", mapOf("shop" to rules.name)),
                 Modifier
                     .fillMaxWidth()
                     .testTag(SHOP_IMPORT_DISCONNECT_ALL)
@@ -971,11 +977,12 @@ private fun ShopAddSitePage(
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val language = LocalLocalizer.current.language
+    val localizer = LocalLocalizer.current
+    val language = localizer.language
     val ordered = remember(rules, language) { shopSitePickOrder(rules.openSites, language) }
     val sites = ordered.partition { site -> connections.any { it.site == site.site } }.let { (own, others) -> own + others }
     LaunchedEffect(Unit) { state.source.action("shop-import-sites-shown", reason = rules.shop) }
-    PushedPage(localized("shopImport.addSite"), scroll, backEnabled = true, onBack = onBack, backLabel = rules.name) {
+    PushedPage(localizer.text("shopImport.addSite", mapOf("shop" to rules.name)), scroll, backEnabled = true, onBack = onBack, backLabel = rules.name) {
         Text(localized("shopImport.addSite.line"), Modifier.padding(start = 2.dp), color = colors.secondaryText, style = type.subheadline.sfLines())
         SettingsGroup {
             sites.forEachIndexed { index, site ->

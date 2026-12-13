@@ -30,6 +30,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.aliExpress
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.amazon
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
 import java.io.IOException
@@ -93,6 +94,9 @@ class ShopImportSettingsTest {
     }
 
     private fun text(key: String) = localizer.text(key)
+
+    /** Copy that names the shop: Amazon's, as these tests connect it. */
+    private fun amazonText(key: String) = localizer.text(key, mapOf("shop" to "Amazon"))
 
     private fun node(tag: String): SemanticsNodeInteraction = compose.onNodeWithTag(tag)
 
@@ -187,6 +191,28 @@ class ShopImportSettingsTest {
         assertEquals("account", source.views.last())
     }
 
+    /**
+     * A shop to come that the server offers shows among the shops, to connect, and no longer among those to come; its
+     * page before the sign-in names it.
+     */
+    @Test
+    fun aShopTheServerOffersIsNoLongerToCome() {
+        show { shopImportFake.offer = offer(amazon(), aliExpress()) }
+        tap(SETTINGS_SHOP_IMPORT)
+        assertEquals("AliExpress, ${text("shopImport.connect")}", words(shopImportShopTag("aliexpress")))
+        for ((shop, name) in listOf("vinted" to "Vinted", "temu" to "Temu", "ebay" to "eBay", "shein" to "Shein")) {
+            assertEquals("$name, ${text("shopImport.wish")}", words(shopImportShopTag(shop)))
+        }
+
+        tap(shopImportShopTag("aliexpress"))
+        assertEquals(listOf<String?>("aliexpress"), counted("shop-import-connect"))
+        val aliExpress = mapOf("shop" to "AliExpress")
+        assertTrue(shows(localizer.text("shopImport.shop.title", aliExpress)))
+        assertTrue(shows(localizer.text("shopImport.promisePassword", aliExpress)))
+        assertEquals("${localizer.text("shopImport.site", aliExpress)}, aliexpress.com", words(SHOP_IMPORT_SITE))
+        assertTrue(shows(localizer.text("shopImport.continue", aliExpress)))
+    }
+
     /** "I'd use this" is counted once per shop on this device, says Noted, and stays so, kept on the device. */
     @Test
     fun aWishIsCountedOnceAndKept() {
@@ -215,20 +241,20 @@ class ShopImportSettingsTest {
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-connect"))
-        assertTrue(shows(text("shopImport.amazon.title")))
+        assertTrue(shows(amazonText("shopImport.shop.title")))
         // What Peek finds first, then the password; neither the iPhone's device line nor a background reading yet.
         val find = compose.onNode(hasText(text("shopImport.promiseFind"))).fetchSemanticsNode().boundsInRoot
-        val password = compose.onNode(hasText(text("shopImport.promisePassword"))).fetchSemanticsNode().boundsInRoot
+        val password = compose.onNode(hasText(amazonText("shopImport.promisePassword"))).fetchSemanticsNode().boundsInRoot
         assertTrue(password.top >= find.bottom)
         assertFalse(shows(text("shopImport.promisePhone")))
         assertFalse(shows(text("shopImport.bg.title")))
-        assertEquals("${text("shopImport.site")}, amazon.fr", words(SHOP_IMPORT_SITE))
+        assertEquals("${amazonText("shopImport.site")}, amazon.fr", words(SHOP_IMPORT_SITE))
         assertFalse(exists(SHOP_IMPORT_SITE_PICKER))
         assertTrue(exists(SHOP_IMPORT_CONTINUE))
 
         // Back to the shops page, then to Settings.
         back()
-        assertFalse(shows(text("shopImport.amazon.title")))
+        assertFalse(shows(amazonText("shopImport.shop.title")))
         assertTrue(shows(text("shopImport.whenOpen")))
         back()
         assertTrue(exists(SETTINGS_SHOP_IMPORT))
@@ -245,7 +271,7 @@ class ShopImportSettingsTest {
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         val site = node(SHOP_IMPORT_SITE).fetchSemanticsNode().config
-        assertEquals(text("shopImport.site"), site.getOrNull(SemanticsProperties.ContentDescription)?.joinToString())
+        assertEquals(amazonText("shopImport.site"), site.getOrNull(SemanticsProperties.ContentDescription)?.joinToString())
         assertEquals("amazon.fr", site.getOrNull(SemanticsProperties.StateDescription))
         compose.onNodeWithTag(SHOP_IMPORT_SITE_PICKER, useUnmergedTree = true).performClick()
         settle()
@@ -263,7 +289,7 @@ class ShopImportSettingsTest {
         assertEquals("Amazon, ${text("shopImport.pausedLine")}, ${text("shopImport.paused")}", words(shopImportShopTag("amazon")))
         tap(shopImportShopTag("amazon"))
         assertEquals(emptyList<String?>(), counted("shop-import-connect"))
-        assertFalse(shows(text("shopImport.amazon.title")))
+        assertFalse(shows(amazonText("shopImport.shop.title")))
     }
 
     /** A shop the server turns off is paused on every site. */
@@ -336,7 +362,7 @@ class ShopImportSettingsTest {
         assertEquals(1, page.torn)
         // Amazon's screen, the page to connect gone, and the site read at once in a page of its own.
         assertEquals(listOf<String?>("amazon"), counted("shop-import-shop-shown"))
-        assertFalse(shows(text("shopImport.amazon.title")))
+        assertFalse(shows(amazonText("shopImport.shop.title")))
         assertTrue(exists(SHOP_READ_READING))
         assertEquals(2, source.shopPages.made.size)
         assertEquals(shopProfile(UUID(0, 7), "amazon.fr"), source.shopPages.made.last().profile)
@@ -365,7 +391,7 @@ class ShopImportSettingsTest {
         assertEquals(listOf<String?>("amazon.fr", "amazon.de"), counted("shop-import-connected"))
         assertTrue(exists(SHOP_READ_NOTHING))
         press(SHOP_READ_DONE)
-        // Both connected: Amazon's screen stays, without Add an Amazon site.
+        // Both connected: Amazon's screen stays, without Add another Amazon site.
         assertEquals(listOf<String?>("amazon"), counted("shop-import-sites-shown"))
         assertFalse(exists(SHOP_READ))
         assertTrue(exists(shopImportSiteTag("amazon.de")))
@@ -388,7 +414,7 @@ class ShopImportSettingsTest {
         assertEquals(1, page.torn)
         assertTrue(counted("shop-import-connected").isEmpty())
         // Still on Amazon's page; ✕ closes the frame opened again.
-        assertTrue(shows(text("shopImport.amazon.title")))
+        assertTrue(shows(amazonText("shopImport.shop.title")))
         tap(SHOP_IMPORT_CONTINUE)
         assertEquals(2, source.shopPages.made.size)
         press(SHOP_SIGN_IN_CLOSE)
@@ -405,7 +431,7 @@ class ShopImportSettingsTest {
         assertEquals(1, page.reloads)
         compose.runOnUiThread { page.events.failed() }
         settle()
-        assertTrue(shows(text("shopImport.loadFailed")))
+        assertTrue(shows(amazonText("shopImport.loadFailed")))
         press(SHOP_SIGN_IN_AGAIN)
         assertFalse(exists(SHOP_SIGN_IN_FAILED))
         assertEquals(2, source.shopPages.made.size)

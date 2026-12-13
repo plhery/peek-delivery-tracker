@@ -1,0 +1,248 @@
+{
+  "shop": "ebay",
+  "name": "eBay",
+  "schema": 1,
+  "version": "2026-12-13.1",
+  "enabled": false,
+  "reason": "unchecked",
+  "paths": {
+    "signIn": [
+      "/signin",
+      "/ws/eBayISAPI.dll"
+    ],
+    "checks": [
+      "/splashui/captcha",
+      "/splashui/challenge"
+    ],
+    "orders": "/mye/myebay/purchase",
+    "track": "/ord/show"
+  },
+  "codes": {},
+  "sites": [
+    {
+      "site": "ebay.com",
+      "hosts": [
+        "www.ebay.com",
+        "order.ebay.com",
+        "signin.ebay.com"
+      ],
+      "locales": [
+        "en-US"
+      ],
+      "timeZone": "America/Los_Angeles",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.co.uk",
+      "hosts": [
+        "www.ebay.co.uk",
+        "order.ebay.co.uk",
+        "signin.ebay.co.uk"
+      ],
+      "locales": [
+        "en-GB"
+      ],
+      "timeZone": "Europe/London",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.de",
+      "hosts": [
+        "www.ebay.de",
+        "order.ebay.de",
+        "signin.ebay.de"
+      ],
+      "locales": [
+        "de-DE"
+      ],
+      "timeZone": "Europe/Berlin",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.fr",
+      "hosts": [
+        "www.ebay.fr",
+        "order.ebay.fr",
+        "signin.ebay.fr"
+      ],
+      "locales": [
+        "fr-FR"
+      ],
+      "timeZone": "Europe/Paris",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.it",
+      "hosts": [
+        "www.ebay.it",
+        "order.ebay.it",
+        "signin.ebay.it"
+      ],
+      "locales": [
+        "it-IT"
+      ],
+      "timeZone": "Europe/Rome",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.es",
+      "hosts": [
+        "www.ebay.es",
+        "order.ebay.es",
+        "signin.ebay.es"
+      ],
+      "locales": [
+        "es-ES"
+      ],
+      "timeZone": "Europe/Madrid",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.at",
+      "hosts": [
+        "www.ebay.at",
+        "order.ebay.at",
+        "signin.ebay.at"
+      ],
+      "locales": [
+        "de-AT"
+      ],
+      "timeZone": "Europe/Vienna",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.ch",
+      "hosts": [
+        "www.ebay.ch",
+        "order.ebay.ch",
+        "signin.ebay.ch"
+      ],
+      "locales": [
+        "de-CH",
+        "fr-CH",
+        "it-CH"
+      ],
+      "timeZone": "Europe/Zurich",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.nl",
+      "hosts": [
+        "www.ebay.nl",
+        "order.ebay.nl",
+        "signin.ebay.nl"
+      ],
+      "locales": [
+        "nl-NL"
+      ],
+      "timeZone": "Europe/Amsterdam",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.pl",
+      "hosts": [
+        "www.ebay.pl",
+        "order.ebay.pl",
+        "signin.ebay.pl"
+      ],
+      "locales": [
+        "pl-PL"
+      ],
+      "timeZone": "Europe/Warsaw",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.ie",
+      "hosts": [
+        "www.ebay.ie",
+        "order.ebay.ie",
+        "signin.ebay.ie"
+      ],
+      "locales": [
+        "en-IE"
+      ],
+      "timeZone": "Europe/Dublin",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.ca",
+      "hosts": [
+        "www.ebay.ca",
+        "order.ebay.ca",
+        "signin.ebay.ca"
+      ],
+      "locales": [
+        "en-CA",
+        "fr-CA"
+      ],
+      "timeZone": "America/Toronto",
+      "enabled": false,
+      "reason": "unchecked"
+    },
+    {
+      "site": "ebay.com.au",
+      "hosts": [
+        "www.ebay.com.au",
+        "order.ebay.com.au",
+        "signin.ebay.com.au"
+      ],
+      "locales": [
+        "en-AU"
+      ],
+      "timeZone": "Australia/Sydney",
+      "enabled": false,
+      "reason": "unchecked"
+    }
+  ],
+  "read": {
+    "orders": {
+      "links": [
+        "a.m-mweb-item-link[href*='/ord/show']"
+      ],
+      "params": {
+        "order": [
+          "orderId"
+        ]
+      },
+      "card": [
+        ".m-mweb-item-container"
+      ],
+      "orderPattern": "\\b\\d{2}-\\d{5}-\\d{5}\\b",
+      "placed": [
+        ".info-orderdate"
+      ],
+      "box": [
+        ".m-mweb-item-container"
+      ],
+      "items": [
+        "h2.item-title"
+      ],
+      "status": [
+        ".item-banner-text"
+      ]
+    },
+    "track": {
+      "state": {
+        "script": "window.__APP_INITIAL_STATE__"
+      },
+      "page": [
+        ".shipment-card"
+      ],
+      "number": [
+        ".tracking-info-details"
+      ],
+      "numberPattern": "^(?=[A-Z]*\\d)[A-Z0-9]{8,40}$"
+    }
+  }
+}

@@ -113,6 +113,19 @@ describe('the rules', () => {
     expect(siteShop('temu.com')?.shop).toBe('temu');
   });
 
+  it('serve AliExpress on, one site for every country\'s address, and eBay off on each of its sites until it is checked', () => {
+    const ali = SHOP_RULES.find((entry) => entry.shop === 'aliexpress');
+    const bay = SHOP_RULES.find((entry) => entry.shop === 'ebay');
+
+    expect(ali).toMatchObject({ name: 'AliExpress', enabled: true });
+    expect(ali?.sites.map(({ site, enabled }) => ({ site, enabled }))).toEqual([{ site: 'aliexpress.com', enabled: true }]);
+    expect(siteShop('aliexpress.com')?.shop).toBe('aliexpress');
+    expect(bay).toMatchObject({ name: 'eBay', enabled: false, reason: 'unchecked' });
+    expect(bay?.sites.length).toBeGreaterThan(10);
+    expect(bay?.sites.every((site) => !site.enabled && site.reason === 'unchecked')).toBe(true);
+    expect(siteShop('ebay.fr')?.shop).toBe('ebay');
+  });
+
   it('give each Amazon marketplace its own entry, every one of them on, still for the listed accounts only', () => {
     expect(amazon.sites.map((site) => site.site).sort()).toEqual([
       'amazon.ae', 'amazon.ca', 'amazon.co.jp', 'amazon.co.uk', 'amazon.co.za', 'amazon.com', 'amazon.com.au', 'amazon.com.be',

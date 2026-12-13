@@ -3,11 +3,11 @@ import XCTest
 @testable import PeekDeliveryTracker
 
 /// A read of Amazon's site: the orders page, then the Track pages of the newest packages, each read once it has loaded,
-/// in a page the read's screen holds; the packages offered to pick, those on their way ticked; Add adds them as the
-/// shop's parcels, sends what the Track page said of one the phone follows and keeps an order not shipped yet. A page
-/// the reader doesn't recognise fails; a sign-in or check stops the read. The pages are fakes answering what the reader
-/// would, and the shared fixtures (shared/shop-import/fixtures/amazon) under a made-up address for the reader itself.
-/// Android's is ui/settings/ShopReadTest.kt.
+/// and again while it builds itself, in a page the read's screen holds; the packages offered to pick, those on their
+/// way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows and keeps an
+/// order not shipped yet. A page the reader doesn't recognise in time fails; a sign-in or check stops the read. The
+/// pages are fakes answering what the reader would, and the shared fixtures (shared/shop-import/fixtures/amazon) under a
+/// made-up address for the reader itself. Android's is ui/settings/ShopReadTest.kt.
 @MainActor
 final class ShopReadTests: XCTestCase {
     /// The rules the repository serves (shared/shop-import/amazon.json), as served and as read.
@@ -30,6 +30,9 @@ final class ShopReadTests: XCTestCase {
         var scripts: [String] = []
         /// Addresses the shop answers with an HTTP error.
         var errors: Set<URL> = []
+        /// Pages that build themselves once loaded, by a part of their address: what the reader reads there, in turn,
+        /// before what `answers` says.
+        var building: [String: [String]] = [:]
         private var current: URL?
 
         init(_ answers: @escaping (URL) -> String?) { self.answers = answers }
@@ -48,7 +51,13 @@ final class ShopReadTests: XCTestCase {
 
         func evaluate(_ script: String) async -> String? {
             scripts.append(script)
-            return current.flatMap(answers)
+            guard let current else { return nil }
+            if let part = building.keys.first(where: { current.absoluteString.contains($0) }),
+               let first = building[part]?.first {
+                building[part]?.removeFirst()
+                return first
+            }
+            return answers(current)
         }
     }
 
@@ -224,11 +233,54 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(page.loads, [read.start])
     }
 
-    func testAnOrdersPageTheReaderDoesntUnderstandFails() async {
-        let read = read(AnswerPage(Self.pages(orders: #"{"schema":1,"page":"orders","understood":false,"orders":[]}"#)))
+    func testAnOrdersPageTheReaderDoesntUnderstandInTimeFails() async {
+        let page = AnswerPage(Self.pages(orders: Self.unbuilt("orders")))
+        let read = read(page, timeout: .seconds(1))
         let outcome = await read.run(inPeek: [])
         XCTAssertEqual(outcome, .notUnderstood)
         XCTAssertEqual(read.state, .failed)
+        // Read as it loaded, then again until the deadline.
+        XCTAssertEqual(page.loads, [read.start])
+        XCTAssertGreaterThan(page.scripts.count, 1)
+    }
+
+    /// The orders page and a Track page that a shop's script fills in after they have loaded: each is read again every
+    /// half second, without loading it again, until the reader understands it.
+    func testAPageThatBuildsItselfIsReadAgainUntilTheReaderUnderstandsIt() async throws {
+        let page = AnswerPage(Self.pages())
+        page.building = ["/your-orders/orders": [Self.unbuilt("orders"), Self.unbuilt("orders")],
+                         "SynthShip02": [Self.unbuilt("track")]]
+        let read = read(page)
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(page.loads.count, 4)
+        // The orders page read three times, the UPS package's Track page twice, the two others once.
+        XCTAssertEqual(page.scripts.count, 3 + 2 + 1 + 1)
+        XCTAssertTrue(page.building.values.allSatisfy(\.isEmpty))
+        // The UPS package, read once its Track page showed it.
+        let list = try list(read)
+        XCTAssertEqual(list.onTheWay[0].picks[1].number, "1Z999AA10123456784")
+        XCTAssertEqual(list.onTheWay[0].picks[1].carrier, "UPS")
+    }
+
+    /// A page waiting to be read again still hears the shop's next page: one that loads as an error fails the read at
+    /// once, which the reading again alone would have read as not understood at the deadline.
+    func testAPageLoadedWhileOneBuildsItselfIsReadAsItLoads() async throws {
+        let page = AnswerPage { _ in Self.unbuilt("orders") }
+        let read = read(page, timeout: .seconds(2))
+        let running = Task { await read.run(inPeek: []) }
+        while page.scripts.isEmpty { await Task.yield() }
+        let start = try XCTUnwrap(read.start)
+        read.at(start, error: true)
+        read.finished(start)
+        let outcome = await running.value
+        XCTAssertEqual(outcome, .failed)
+        XCTAssertEqual(read.state, .failed)
+    }
+
+    /// What the reader answers on an orders or Track page whose orders aren't there yet.
+    private static func unbuilt(_ page: String) -> String {
+        #"{"schema":1,"page":"\#(page)","understood":false}"#
     }
 
     func testAnErrorPageOrAPageThatNeverLoadsFails() async {

@@ -6,12 +6,12 @@ import WebKit
 // sites; and over that screen, the sites to add. Android's is ui/settings/ShopImportSettings.kt.
 
 /// The shops page: when Peek reads the orders, on the ochre surface; the shops the server offers, each with Connect, or
-/// paused while Peek fixes how it reads them; then the shops Peek can't read yet, dimmed, each with "I'd use this", which
-/// this device keeps and counts once (`shop-import-wish`), then says "Noted"; and that they have no date. Connect is
-/// counted (`shop-import-connect`) and pushes the shop's page. A shop with a site connected on this device says how many
-/// and when they were last read ("2 sites · read 12 min ago", "Connected" before a first read), or the first site in
-/// trouble in the warning's orange with Sign in or Open, and pushes its screen of sites instead. A page goes back where
-/// the server no longer offers it. VoiceOver reads each shop as one row: its name and what it does.
+/// paused while Peek fixes how it reads them; then the shops Peek can't read yet, but those offered, dimmed, each with
+/// "I'd use this", which this device keeps and counts once (`shop-import-wish`), then says "Noted"; and that they have
+/// no date. Connect is counted (`shop-import-connect`) and pushes the shop's page. A shop with a site connected on this
+/// device says how many and when they were last read ("2 sites · read 12 min ago", "Connected" before a first read), or
+/// the first site in trouble in the warning's orange with Sign in or Open, and pushes its screen of sites instead. A
+/// page goes back where the server no longer offers it. VoiceOver reads each shop as one row: its name and what it does.
 ///
 /// Every sign-in shows in Peek's frame (ShopSignInView.swift) and every read in a sheet (ShopReadView.swift), over the
 /// page on top, with the rules the server serves; a read's outcome goes to the server once it ends, and to the site's
@@ -47,6 +47,7 @@ struct ShopImportPage: View {
 
     var body: some View {
         let shops = store.offer(for: account)?.offeredShops ?? []
+        let upcoming = ShopImportWishes.listed(besides: shops)
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 ShopImportNote(text: localizer.text("shopImport.whenOpen"))
@@ -58,17 +59,19 @@ struct ShopImportPage: View {
                         }
                     }
                 }
-                VStack(alignment: .leading, spacing: 9) {
-                    SettingsGroup(title: localizer.text("shopImport.notYet")) {
-                        ForEach(Array(ShopImportWishes.upcoming.enumerated()), id: \.element.id) { index, shop in
-                            if index > 0 { settingsDivider }
-                            wishRow(shop)
+                if !upcoming.isEmpty {
+                    VStack(alignment: .leading, spacing: 9) {
+                        SettingsGroup(title: localizer.text("shopImport.notYet")) {
+                            ForEach(Array(upcoming.enumerated()), id: \.element.id) { index, shop in
+                                if index > 0 { settingsDivider }
+                                wishRow(shop)
+                            }
                         }
+                        Text(localizer.text("shopImport.noDates"))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.leading, 2)
                     }
-                    Text(localizer.text("shopImport.noDates"))
-                        .font(.caption).foregroundStyle(Brand.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.leading, 2)
                 }
             }
             .padding(24)
@@ -424,7 +427,7 @@ func forgetShopData(account: UUID, site: String) async {
 /// bold; what it does and that the password stays with the shop, each after its symbol; the site to sign in to, the
 /// open one of the reader's country first, as a menu where there are several, each with its country's name, the reader's
 /// country first and the others by name; then "Continue to Amazon", which hands the site to `onContinue` for its sign-in
-/// in Peek's frame.
+/// in Peek's frame. Each line names the shop the page is for.
 struct ShopConnectPage: View {
     let rules: ShopImportRules
     let onContinue: (ShopImportSite) -> Void
@@ -440,7 +443,7 @@ struct ShopConnectPage: View {
             VStack(alignment: .leading, spacing: 24) {
                 HStack(spacing: 16) {
                     SmallPip().frame(width: 64)
-                    Text(localizer.text("shopImport.amazon.title"))
+                    Text(localizer.text("shopImport.shop.title", ["shop": rules.name]))
                         .font(.title.bold()).foregroundStyle(Brand.ink)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -449,18 +452,19 @@ struct ShopConnectPage: View {
                 VStack(spacing: 0) {
                     promise("shippingbox", localizer.text("shopImport.promiseFind"))
                     settingsDivider
-                    promise("lock", localizer.text("shopImport.promisePassword"))
+                    promise("lock", localizer.text("shopImport.promisePassword", ["shop": rules.name]))
                 }
                 if let site {
                     SettingsGroup {
                         if open.count > 1 {
-                            SettingsPickerRow(title: localizer.text("shopImport.site"), shown: site.site, spoken: site.site,
+                            SettingsPickerRow(title: localizer.text("shopImport.site", ["shop": rules.name]), shown: site.site,
+                                              spoken: site.site,
                                               selection: Binding(get: { site.site }, set: { chosen = $0 })) {
                                 ForEach(open, id: \.site) { Text(verbatim: siteName($0)).tag($0.site) }
                             }
                             .accessibilityIdentifier("shopImport.site")
                         } else {
-                            SettingsRow(title: localizer.text("shopImport.site"), value: site.site)
+                            SettingsRow(title: localizer.text("shopImport.site", ["shop": rules.name]), value: site.site)
                                 .accessibilityElement(children: .combine)
                                 .accessibilityIdentifier("shopImport.site")
                         }
@@ -469,7 +473,7 @@ struct ShopConnectPage: View {
                 Button {
                     if let site { onContinue(site) }
                 } label: {
-                    FirstParcelPrimaryLabel(title: localizer.text("shopImport.continue"), symbol: nil)
+                    FirstParcelPrimaryLabel(title: localizer.text("shopImport.continue", ["shop": rules.name]), symbol: nil)
                 }
                 .buttonStyle(TactileButtonStyle())
                 .disabled(site.flatMap { rules.ordersURL($0) } == nil)
@@ -509,9 +513,9 @@ struct ShopConnectPage: View {
 /// (`shop-import-shop-shown`, by shop): its tile, its name, how many parcels from its sites are in Peek, and Read now,
 /// which reads the sites open to reading, those in trouble last (`onRead`, all of them); then its sites, each with when
 /// it was last read, that it is paused, or its trouble in the warning's orange with Sign in or Open (`onSignIn`), and a
-/// ··· menu of Read now and Disconnect; "Add an Amazon site" while an open one isn't connected (`onAddSite`); and
-/// Disconnect Amazon. A disconnection asks first ("Disconnect amazon.fr? Parcels you added stay."), then goes to
-/// `onDisconnect`, with whether it was every site.
+/// ··· menu of Read now and Disconnect; "Add another Amazon site" while an open one isn't connected (`onAddSite`); and
+/// Disconnect Amazon, each naming the shop. A disconnection asks first ("Disconnect amazon.fr? Parcels you added
+/// stay."), then goes to `onDisconnect`, with whether it was every site.
 private struct ShopSitesPage: View {
     let rules: ShopImportRules
     let connections: [ShopConnection]
@@ -554,7 +558,8 @@ private struct ShopSitesPage: View {
                         if !rules.toConnect(connections).isEmpty {
                             if !connections.isEmpty { settingsDivider }
                             Button(action: onAddSite) {
-                                SettingsRow(title: localizer.text("shopImport.addSite"), symbol: "plus", chevron: true)
+                                SettingsRow(title: localizer.text("shopImport.addSite", ["shop": rules.name]), symbol: "plus",
+                                            chevron: true)
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("shopImport.addSite")
@@ -563,7 +568,8 @@ private struct ShopSitesPage: View {
                 }
                 SettingsGroup {
                     Button { asking = .all } label: {
-                        Text(localizer.text("shopImport.disconnectAll")).font(.subheadline).foregroundStyle(.red)
+                        Text(localizer.text("shopImport.disconnectAll", ["shop": rules.name])).font(.subheadline)
+                            .foregroundStyle(.red)
                             .padding(15)
                             .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
                             .contentShape(Rectangle())
@@ -692,11 +698,11 @@ private struct ShopSitesPage: View {
     }
 }
 
-/// A shop's sites to add, counted as it shows (`shop-import-sites-shown`, by shop): "Each site has its own sign-in." over
-/// the sites open to connecting, each over its country's name: the reader's own first (those connected here, then the
-/// one of their country), then the others by their country's name. One connected is greyed with Connected, one in
-/// trouble has its trouble in orange and a chevron, as one not connected yet has: a tap hands it to `onPick` for its
-/// sign-in.
+/// A shop's sites to add, "Add another Amazon site" in the bar, the shop named, counted as it shows
+/// (`shop-import-sites-shown`, by shop): "Each site has its own sign-in." over the sites open to connecting, each over
+/// its country's name: the reader's own first (those connected here, then the one of their country), then the others by
+/// their country's name. One connected is greyed with Connected, one in trouble has its trouble in orange and a
+/// chevron, as one not connected yet has: a tap hands it to `onPick` for its sign-in.
 private struct ShopAddSitePage: View {
     let rules: ShopImportRules
     let connections: [ShopConnection]
@@ -723,7 +729,7 @@ private struct ShopAddSitePage: View {
             .frame(maxWidth: .infinity)
         }
         .sheetGround()
-        .navigationTitle(localizer.text("shopImport.addSite"))
+        .navigationTitle(localizer.text("shopImport.addSite", ["shop": rules.name]))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             guard !counted else { return }

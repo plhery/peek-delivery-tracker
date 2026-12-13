@@ -39,6 +39,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
@@ -61,7 +62,7 @@ internal fun DeliveriesSource.shopReadEnded(account: UUID, site: String, outcome
 
 /** Where a read of a shop's site stands. */
 internal sealed interface ShopReadState {
-    /** Reading the orders, then their Track pages: "Reading your Amazon orders…". */
+    /** Reading the orders, then their Track pages: "Reading your {{shop}} orders…". */
     data object Reading : ShopReadState
 
     /** The packages found, for the reader to pick from. */
@@ -128,7 +129,9 @@ internal class ShopRead(
     var failure by mutableStateOf<String?>(null)
 
     private val page = CompletableDeferred<ShopWebPage?>()
-    private val loads = Channel<String?>(Channel.UNLIMITED)
+
+    /** Each load of the page's main frame as it ends: true where it loaded, false where it failed. */
+    private val loads = Channel<Boolean>(Channel.UNLIMITED)
     private var errorPage = false
     private val script by lazy { shopReaderScript(reader, served, site.site) }
 
@@ -146,14 +149,14 @@ internal class ShopRead(
     override fun progress(percent: Int) = Unit
 
     override fun failed() {
-        loads.trySend(null)
+        loads.trySend(false)
     }
 
     // A read follows no link.
     override fun elsewhere(url: String) = Unit
 
     override fun finished(url: String) {
-        loads.trySend(url)
+        loads.trySend(true)
     }
 
     /**
@@ -200,9 +203,9 @@ internal class ShopRead(
     }
 
     /**
-     * Sends what this read's Track pages said of the parcels in Peek the phone follows from the site (Amazon's own
-     * delivery, which Peek's server can't follow): they move on with each read. One that doesn't reach the server waits
-     * for the next read.
+     * Sends what this read's Track pages said of the parcels in Peek the phone follows from the site (the shop's own
+     * delivery, as Amazon's, which Peek's server can't follow): they move on with each read. One that doesn't reach the
+     * server waits for the next read.
      */
     private suspend fun refresh(source: DeliveriesSource, list: ShopPickList) {
         val followed = source.parcels.value
@@ -240,19 +243,38 @@ internal class ShopRead(
 
     /**
      * Loads [url] and answers what the shop reader reads there once a page has loaded that it recognises: null where the
-     * load failed, the shop answered with an error, or nothing came in time.
+     * load failed, the shop answered with an error, or nothing came in time. An orders or Track page it doesn't
+     * understand is read again until it does, or its time is up.
      */
-    private suspend fun open(page: ShopWebPage, url: String): ShopReaderAnswer? = withTimeoutOrNull(PAGE_TIMEOUT) {
-        while (loads.tryReceive().isSuccess) Unit
-        errorPage = false
-        page.load(url)
-        var answer: ShopReaderAnswer? = null
-        while (answer == null) {
-            loads.receive() ?: break
-            if (errorPage) break
-            answer = read(page)?.takeIf { it.page != OTHER }
-        }
-        answer
+    private suspend fun open(page: ShopWebPage, url: String): ShopReaderAnswer? {
+        // Some shops build their orders and Track pages once the page has loaded (AliExpress): one the reader doesn't
+        // understand yet is read again every [REREAD] until it does, and where it never does in time, the last answer
+        // stands, not understood. A page that loads meanwhile is read at the next turn.
+        var building: ShopReaderAnswer? = null
+        return withTimeoutOrNull(PAGE_TIMEOUT) {
+            while (loads.tryReceive().isSuccess) Unit
+            errorPage = false
+            page.load(url)
+            while (true) {
+                val loaded = if (building == null) {
+                    loads.receive()
+                } else {
+                    delay(REREAD)
+                    loads.tryReceive().getOrNull() ?: true
+                }
+                if (!loaded || errorPage) {
+                    building = null
+                    break
+                }
+                val answer = read(page) ?: continue
+                when {
+                    answer.page == OTHER -> Unit
+                    answer.understood != true && (answer.page == ORDERS || answer.page == TRACK) -> building = answer
+                    else -> return@withTimeoutOrNull answer
+                }
+            }
+            null
+        } ?: building
     }
 
     private suspend fun read(page: ShopWebPage): ShopReaderAnswer? = suspendCancellableCoroutine { going ->
@@ -278,7 +300,7 @@ internal class ShopRead(
     /**
      * Adds what the reader ticked in [list] to their account: a package with a number as a parcel of the shop's site,
      * named after its items and filed under the carrier its number or the shop names; one Peek's server can't follow
-     * (Amazon's own delivery) followed from the phone, with what its Track page said; and an order without a number as
+     * (the shop's own delivery) followed from the phone, with what its Track page said; and an order without a number as
      * an order, which takes its number from a later read once it ships. A line that can't be added is left ticked; the
      * others leave the list as Already in Peek, and this device keeps what they became. Answers how many were added,
      * and the first failure.
@@ -340,6 +362,9 @@ internal class ShopRead(
     private companion object {
         /** How long a page has to load and be read. */
         const val PAGE_TIMEOUT = 30_000L
+
+        /** How often an orders or Track page the reader doesn't understand yet is read again. */
+        const val REREAD = 500L
         const val ORDERS = "orders"
         const val TRACK = "track"
         const val SIGN_IN = "signIn"

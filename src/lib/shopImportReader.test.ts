@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInThisContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import aliexpress from '../../shared/shop-import/aliexpress.json';
 import amazon from '../../shared/shop-import/amazon.json';
+import ebay from '../../shared/shop-import/ebay.json';
 import temu from '../../shared/shop-import/temu.json';
 
 /**
@@ -527,5 +529,125 @@ describe('the shop reader on Temu', () => {
     expect(answer).not.toContain('synthetic');
     expect(answer).not.toContain('example.com');
     expect(answer).not.toContain('goods.html');
+  });
+});
+
+describe('the shop reader on AliExpress', () => {
+  const aliPage = (name: string) => readFileSync(join(shared, 'fixtures', 'aliexpress', name), 'utf8');
+  const aliOrders = 'https://www.aliexpress.com/p/order/index.html';
+  const aliTrack = (order: string) => `https://www.aliexpress.com/s/ae-tracking/index?tradeOrderId=${order}`;
+  const readAli = (html: string, url = aliOrders) => reader(page(html), url, aliexpress, 'aliexpress.com', now);
+
+  it('reads each order card as an order with one package on the order\'s Track page, and a cancelled one as nothing', () => {
+    const answer = readAli(aliPage('orders-mobile.html'));
+
+    expect(answer).toMatchObject({ schema: 1, rules: aliexpress.version, page: 'orders', understood: true, next: null });
+    expect(answer.orders).toEqual([
+      {
+        order: '8100000000000001', placed: '2026-12-04', nothing: false,
+        items: ['USB-C cable, 2 m, braided', 'Phone case, clear'],
+        // The card links to the order's details; AliExpress tracks the whole order on one Track page.
+        packages: [{
+          order: '8100000000000001', shipment: null, item: null, index: null, track: aliTrack('8100000000000001'),
+          items: ['USB-C cable, 2 m, braided', 'Phone case, clear'], status: 'Awaiting delivery',
+        }],
+      },
+      {
+        order: '8100000000000002', placed: '2026-11-20', nothing: false, items: ['Seed tray, 12 cells'],
+        packages: [{
+          order: '8100000000000002', shipment: null, item: null, index: null, track: aliTrack('8100000000000002'),
+          items: ['Seed tray, 12 cells'], status: 'Completed',
+        }],
+      },
+      // A cancelled order's card still links to its details, but there is nothing to track.
+      { order: '8100000000000003', placed: '2026-12-01', stage: 'cancelled', nothing: true, items: ['Bike light set'], packages: [] },
+    ]);
+  });
+
+  it('reads an empty list as nothing to add, and the page before its script has built the list as not understood yet', () => {
+    expect(readAli(aliPage('orders-empty-mobile.html'))).toMatchObject({ page: 'orders', understood: true, orders: [] });
+    expect(readAli('<html><body><div class="order-wrap order-mobile"></div></body></html>'))
+      .toMatchObject({ page: 'orders', understood: false, orders: [] });
+  });
+
+  it('reads the order\'s days in the languages AliExpress writes them, its standard Arabic months among them', () => {
+    const placed = (date: string) => (readAli(aliPage('orders-mobile.html').replace('Dec 4, 2026', date)).orders as { placed: string }[])[0].placed;
+
+    expect(placed('4 déc. 2026')).toBe('2026-12-04');
+    expect(placed('4. Dez. 2026')).toBe('2026-12-04');
+    expect(placed('2026년 12월 4일')).toBe('2026-12-04');
+    expect(placed('4 ديس 2026')).toBe('2026-12-04');
+    expect(placed('4 دجنبر 2026')).toBe('2026-12-04');
+  });
+
+  it('reads a Track page once its script has built it: the promise line\'s stage, the number and the carrier', () => {
+    expect(readAli(aliPage('track-delivered.html'), aliTrack('8100000000000002'))).toMatchObject({
+      page: 'track', understood: true,
+      parcel: {
+        order: '8100000000000002', shipment: null, stage: 'delivered', text: 'Delivered Dec. 10',
+        number: 'RB000000001CN', carrier: 'Swiss Post',
+      },
+    });
+    const french = aliPage('track-delivered.html').replace('Delivered Dec. 10', 'Livré le 10 déc.').replace('Courier:', 'Transporteur :');
+    expect(readAli(french, aliTrack('8100000000000002')).parcel).toMatchObject({ stage: 'delivered', carrier: 'Swiss Post' });
+    // A promise line that only starts like a stage's word is none.
+    const delivery = aliPage('track-delivered.html').replace('Delivered Dec. 10', 'Delivery expected Dec. 18');
+    expect(readAli(delivery, aliTrack('8100000000000002')).parcel).toMatchObject({ stage: null });
+  });
+
+  it('reads a Track page before the seller ships: AliExpress\'s own service and no number, and a page still loading as not understood', () => {
+    expect(readAli(aliPage('track-preparing.html'), aliTrack('8100000000000001'))).toMatchObject({
+      page: 'track', understood: true,
+      parcel: { order: '8100000000000001', stage: null, text: 'Awaiting shipment', number: null, carrier: 'AliExpress' },
+    });
+    expect(readAli('<html><body><div class="page"></div></body></html>', aliTrack('8100000000000001')))
+      .toMatchObject({ page: 'track', understood: false, parcel: { number: null } });
+  });
+
+  it('knows its sign-in and check pages, and leaves pages off the rules\' hosts alone', () => {
+    expect(readAli('<html><body></body></html>', 'https://login.aliexpress.com/p/ug-login-page/login.html').page).toBe('signIn');
+    expect(readAli('<html><body></body></html>', 'https://www.aliexpress.com/_____tmd_____/punish?x5secdata=synthetic').page).toBe('check');
+    expect(readAli(aliPage('orders-mobile.html'), 'https://www.aliexpress.ru/p/order/index.html')).toMatchObject({ page: 'other', understood: false });
+  });
+});
+
+describe('the shop reader on eBay', () => {
+  const ebayPage = (name: string) => readFileSync(join(shared, 'fixtures', 'ebay', name), 'utf8');
+  const ebayTrack = 'https://order.ebay.fr/ord/show?orderId=12-00000-00001&purchaseOrderId=0000000001&transactionId=0';
+  const readEbay = (html: string, url: string) => reader(page(html), url, ebay, 'ebay.fr', now);
+
+  it('reads each bought item\'s card as an order whose package is its order details page', () => {
+    const answer = readEbay(ebayPage('orders-mobile.html'), 'https://www.ebay.fr/mye/myebay/purchase');
+
+    expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
+    expect(answer.orders).toEqual([
+      {
+        order: '12-00000-00001', placed: '2026-12-03', nothing: false, items: ['Objectif 50 mm f/1.8, d\'occasion'],
+        packages: [{
+          order: '12-00000-00001', shipment: null, item: null, index: null, track: ebayTrack,
+          items: ['Objectif 50 mm f/1.8, d\'occasion'], status: 'En cours de livraison',
+        }],
+      },
+      {
+        order: '12-00000-00002', placed: '2026-11-21', nothing: false, items: ['Lot de 3 bandes dessinées'],
+        packages: [{
+          order: '12-00000-00002', shipment: null, item: null, index: null,
+          track: 'https://order.ebay.fr/ord/show?orderId=12-00000-00002&purchaseOrderId=0000000002&transactionId=0',
+          items: ['Lot de 3 bandes dessinées'], status: 'Livré',
+        }],
+      },
+    ]);
+  });
+
+  it('reads the order details out of the object a script assigns, without running it, and the number off its shipment card', () => {
+    expect(readEbay(ebayPage('track.html'), ebayTrack)).toMatchObject({
+      page: 'track', understood: true,
+      parcel: { order: '12-00000-00001', number: 'SY000000002FR', carrier: null, timeZone: 'Europe/Paris' },
+    });
+    // Without the object or a shipment card, the page isn't eBay's order details as the rules know it.
+    expect(readEbay('<html><body><script>window.__APP_INITIAL_STATE__ = "none";</script></body></html>', ebayTrack))
+      .toMatchObject({ page: 'track', understood: false });
+    expect(readEbay('<html><body><script>window.__APP_INITIAL_STATE__ = {"orderId":"12-00000-00001"};</script></body></html>', ebayTrack))
+      .toMatchObject({ page: 'track', understood: true });
   });
 });

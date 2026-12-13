@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Written by hand for Peek's tests: made-up orders, items, stores and ids. AliExpress's orders page as a phone gets it
+     once its script has built the list: each order a card that links to the order's details, with its status, day and
+     items. One order on its way with two items, one delivered, one cancelled. (The real cards hold a link to the store;
+     a link can't sit inside another in a parsed page, so here the store's name is plain text.) -->
+<html><head><meta charset="utf-8"><title>Orders</title>
+<script src="https://assets.example.com/order-list.js"></script>
+</head><body>
+<div class="order-wrap order-mobile"><div class="order-main"><div class="order-content"><div class="comet-checkbox-group">
+
+<a class="order-item order-item-mobile" href="https://www.aliexpress.com/p/order/detail.html?orderId=8100000000000001">
+  <div class="order-item-header">
+    <div class="order-item-header-status"><span class="order-item-header-status-text">Awaiting delivery</span></div>
+    <div class="order-item-header-right"><span class="order-item-header-date">Dec 4, 2026</span><span class="comet-icon comet-icon-arrowright"></span></div>
+  </div>
+  <div class="order-item-store"><span class="order-item-store-name"><span>Synthetic Store</span></span></div>
+  <div class="order-item-content">
+    <div class="order-item-content-body">
+      <div class="order-item-content-img"></div>
+      <div class="order-item-content-info">
+        <div class="order-item-content-info-name"><span>USB-C cable, 2 m, braided</span></div>
+        <div class="order-item-content-info-sku">Black</div>
+        <div class="order-item-content-info-number"><span class="order-item-content-info-number-quantity">x1</span></div>
+      </div>
+    </div>
+    <div class="order-item-content-body">
+      <div class="order-item-content-img"></div>
+      <div class="order-item-content-info">
+        <div class="order-item-content-info-name"><span>Phone case, clear</span></div>
+        <div class="order-item-content-info-number"><span class="order-item-content-info-number-quantity">x2</span></div>
+      </div>
+    </div>
+    <div class="order-item-content-opt"><div class="order-item-btns-wrap"><div class="order-item-btns">
+      <button class="comet-btn comet-btn-primary comet-btn-block order-item-btn"><span>Track order</span></button>
+    </div></div></div>
+  </div>
+</a>
+
+<a class="order-item order-item-mobile" href="https://www.aliexpress.com/p/order/detail.html?orderId=8100000000000002">
+  <div class="order-item-header">
+    <div class="order-item-header-status"><span class="order-item-header-status-text">Completed</span></div>
+    <div class="order-item-header-right"><span class="order-item-header-date">Nov 20, 2026</span></div>
+  </div>
+  <div class="order-item-store"><span class="order-item-store-name"><span>Example Garden Store</span></span></div>
+  <div class="order-item-content">
+    <div class="order-item-content-body">
+      <div class="order-item-content-info">
+        <div class="order-item-content-info-name"><span>Seed tray, 12 cells</span></div>
+      </div>
+    </div>
+  </div>
+</a>
+
+<a class="order-item order-item-mobile" href="https://www.aliexpress.com/p/order/detail.html?orderId=8100000000000003">
+  <div class="order-item-header">
+    <div class="order-item-header-status"><span class="order-item-header-status-text">Canceled</span></div>
+    <div class="order-item-header-right"><span class="order-item-header-date">Dec 1, 2026</span></div>
+  </div>
+  <div class="order-item-content">
+    <div class="order-item-content-body">
+      <div class="order-item-content-info">
+        <div class="order-item-content-info-name"><span>Bike light set</span></div>
+      </div>
+    </div>
+  </div>
+</a>
+
+</div></div>
+<div class="order-more"><button class="comet-btn"><span>View orders</span></button></div>
+</div></div>
+</body></html>

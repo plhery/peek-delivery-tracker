@@ -6,9 +6,9 @@ import WebKit
 
 /// The sign-in sheet over a shop's page in Settings: its grabber, then Peek's bar (Cancel, the page's host after a green
 /// lock in its middle, reload), the line on yellow that Peek never sees the password and passkeys don't work here (on
-/// the warning's surface, that only the reader can answer the shop's check, where a read ran into one), and
-/// the shop's page, always light, with a thin line of its progress while it loads. A page that didn't load says so over
-/// it with Try again. VoiceOver reads the bar first.
+/// the warning's surface, that only the reader can answer the shop's check, by its name, where a read ran into one),
+/// and the shop's page, always light, with a thin line of its progress while it loads. A page that didn't load says so
+/// over it with Try again. VoiceOver reads the bar first.
 struct ShopSignInSheet: View {
     @ObservedObject var frame: ShopFrame
     let close: () -> Void
@@ -18,7 +18,8 @@ struct ShopSignInSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             bar
-            Text(localizer.text(frame.checking ? "shopImport.checkLine" : "shopImport.frameLine"))
+            Text(frame.checking ? localizer.text("shopImport.checkLine", ["shop": frame.rules.name])
+                                : localizer.text("shopImport.frameLine"))
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -46,7 +47,9 @@ struct ShopSignInSheet: View {
         .background(Brand.sheet)
         .presentationDragIndicator(.visible)
         .onChange(of: frame.failed) { _, failed in
-            if failed { AccessibilityNotification.Announcement(localizer.text("shopImport.loadFailed")).post() }
+            if failed {
+                AccessibilityNotification.Announcement(localizer.text("shopImport.loadFailed", ["shop": frame.rules.name])).post()
+            }
         }
     }
 
@@ -84,10 +87,10 @@ struct ShopSignInSheet: View {
         .accessibilitySortPriority(1)
     }
 
-    /// The page didn't load: it says so, with Try again, which makes it afresh at the start.
+    /// The page didn't load: it says so, the shop named, with Try again, which makes it afresh at the start.
     private var failed: some View {
         VStack(spacing: 16) {
-            Text(localizer.text("shopImport.loadFailed"))
+            Text(localizer.text("shopImport.loadFailed", ["shop": frame.rules.name]))
                 .font(.body).foregroundStyle(Brand.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

@@ -53,6 +53,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersUrl
 import com.plhery.peekdeliverytracker.core.page
+import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
@@ -256,6 +257,8 @@ internal fun ShopSignInCover(frame: ShopFrame?, pages: ShopWebPages, onClose: ()
 private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
+    val localizer = LocalLocalizer.current
+    val shop = mapOf("shop" to frame.rules.name)
     BackHandler(enabled = frame.canGoBack && !frame.failed) { frame.back() }
     Column(
         Modifier
@@ -267,7 +270,7 @@ private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> 
     ) {
         ShopBar(frame, close, Modifier.semantics { traversalIndex = -1f }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top)))
         Text(
-            localized(if (frame.checking) "shopImport.checkLine" else "shopImport.frameLine"),
+            if (frame.checking) localizer.text("shopImport.checkLine", shop) else localized("shopImport.frameLine"),
             Modifier
                 .fillMaxWidth()
                 .background(if (frame.checking) colors.warningSoft else colors.yellowSoft)
@@ -301,7 +304,7 @@ private fun ShopSignInFrame(frame: ShopFrame, pages: ShopWebPages, close: () -> 
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        localized("shopImport.loadFailed"),
+                        localizer.text("shopImport.loadFailed", shop),
                         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         color = colors.ink, style = type.body.sfLines(), textAlign = TextAlign.Center,
                     )

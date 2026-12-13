@@ -163,9 +163,10 @@
 
   /**
    * The Track page of a package an overview link names (`read.orders.overview`: Amazon's phone page links a delivered
-   * package to /your-orders/pop): the same order and shipment on the rules' Track path, in the link's language, and
-   * the package's index from the link's own numbering (`index.param`, counted from `index.first`). Null for any other
-   * link, or one that names no shipment.
+   * package to /your-orders/pop, AliExpress each order to its details): the same order and shipment on the rules' Track
+   * path, in the link's language, and the package's index from the link's own numbering (`index.param`, counted from
+   * `index.first`). Null for any other link, or one that names no shipment where the rules name a shipment parameter: a
+   * shop without one (AliExpress) tracks the whole order on one page.
    */
   function overviewTrack(target) {
     var overview = (read.orders || {}).overview || {};
@@ -173,8 +174,9 @@
     if (typeof paths.track !== 'string' || !list(overview.paths).some(function (prefix) { return under(pathOf(target), prefix); })) return null;
     var order = param(target, params.order);
     var shipment = param(target, params.shipment);
-    if (!order || !shipment) return null;
-    var query = [[list(params.order)[0], order], [list(params.shipment)[0], shipment]];
+    if (!order || (list(params.shipment).length && !shipment)) return null;
+    var query = [[list(params.order)[0], order]];
+    if (shipment) query.push([list(params.shipment)[0], shipment]);
     var rule = overview.index || {};
     var number = rule.param ? param(target, rule.param) : null;
     var start = typeof rule.first === 'number' ? rule.first : 0;
@@ -199,7 +201,10 @@
     return items;
   }
 
-  /** The order number a card shows, found by the rules' pattern in its text and links. */
+  /**
+   * The order number a card shows, found by the rules' pattern in the card's own link (an AliExpress card is one), its
+   * text and its links: what the pattern's first group matched, where it has one (`orderId=(\d+)`), else the whole match.
+   */
   function orderNumberOf(card) {
     var pattern;
     try {
@@ -207,11 +212,13 @@
     } catch {
       return null;
     }
-    var texts = [card.textContent].concat(select(card, 'a[href]').map(function (link) { return link.getAttribute('href'); }));
+    var texts = [card.getAttribute('href'), card.textContent].concat(select(card, 'a[href]').map(function (link) {
+      return link.getAttribute('href');
+    }));
     var found = null;
     texts.some(function (text) {
-      var match = pattern.exec(String(text || ''));
-      found = match ? match[0] : null;
+      var match = text ? pattern.exec(String(text)) : null;
+      found = match ? match[1] || match[0] : null;
       return found !== null;
     });
     return found;
@@ -327,6 +334,30 @@
   var ORDER_STAGES = ['ordered', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
 
   /**
+   * The stage whose words (`table`, words by stage) a text starts with, in any case and without accents, or null: how a
+   * shop's own words say where an order or a package is.
+   */
+  function stageByWords(text, table) {
+    var folded = fold(text);
+    var found = null;
+    if (!folded || !table || typeof table !== 'object') return null;
+    Object.keys(table).some(function (stage) {
+      return list(table[stage]).some(function (words) {
+        var start = fold(words);
+        if (start && (folded === start || folded.indexOf(start + ' ') === 0)) found = stage;
+        return found !== null;
+      });
+    });
+    return found;
+  }
+
+  /** The stage an order card's status line says in the words of the rules' `stages`, or null. */
+  function cardStage(card) {
+    var stage = stageByWords(first(card, (read.orders || {}).status, 120), (read.orders || {}).stages);
+    return ORDER_STAGES.indexOf(stage) >= 0 ? stage : null;
+  }
+
+  /**
    * The orders a shop's orders page lists in its own JSON (`read.orders.state`), for a shop that builds the page from
    * it: each order's number (it must fit `orderPattern`), day, items and stage, and a package per shipped package with
    * its Track link, items and status line. A package `state.package.unshipped` marks (a shop's placeholder for what
@@ -390,9 +421,11 @@
   }
 
   /**
-   * The orders on the page, each with its Track links' packages: an order card's number, day and items, and per package
-   * the items and status line of the box its link sits in. An order with no Track link has no packages: not shipped
-   * yet, or one with nothing to send (`nothing`). Without cards, the packages are grouped by the order their link names.
+   * The orders on the page, each with its Track links' packages: an order card's number, day, items and stage (its
+   * status line in the words of the rules' `stages`), and per package the items and status line of the box its link sits
+   * in. An order with no Track link has no packages: not shipped yet, or one with nothing to send (`nothing`), which a
+   * cancelled one is too: its links are left, as a shop's page for an order that won't ship tracks nothing (AliExpress
+   * shows an expired order's as an error). Without cards, the packages are grouped by the order their link names.
    */
   function ordersPage() {
     var rule = read.orders || {};
@@ -401,7 +434,10 @@
     var params = rule.params || {};
     var cards = all(doc, rule.card);
     var orders = cards.map(function (card) {
-      return { order: orderNumberOf(card), placed: placedOf(card), items: itemsOf(card, MOST_ORDER_ITEMS), packages: [] };
+      var found = { order: orderNumberOf(card), placed: placedOf(card), items: itemsOf(card, MOST_ORDER_ITEMS), packages: [] };
+      var stage = cardStage(card);
+      if (stage) found.stage = stage;
+      return found;
     });
     var linkless = {};
     var seen = {};
@@ -425,9 +461,10 @@
         });
         return;
       }
-      count += 1;
       var card = closest(link, rule.card);
       var at = card ? cards.indexOf(card) : -1;
+      if (at >= 0 && orders[at].stage === 'cancelled') return;
+      count += 1;
       var entry = at >= 0 ? orders[at] : linkless[order];
       if (!entry) {
         entry = linkless[order] = { order: order, placed: null, items: [], packages: [] };
@@ -455,7 +492,7 @@
       });
     });
     orders.forEach(function (entry) {
-      entry.nothing = !entry.packages.length && nothingToSend(entry.order);
+      entry.nothing = !entry.packages.length && (entry.stage === 'cancelled' || nothingToSend(entry.order));
     });
     var next = null;
     all(doc, rule.next).some(function (link) {
@@ -474,9 +511,14 @@
 
   // A Track page: the state the shop renders it from (JSON in a script), the number and carrier it shows, its updates.
 
+  /**
+   * The JSON a Track page is rendered from: a script's whole text (`{ css }`, Amazon's tagged with `attr` and `key`), or
+   * the object a script assigns (`{ script }`, eBay's `window.__APP_INITIAL_STATE__`). Null where the rules name none.
+   */
   function pageState() {
     var rule = (read.track || {}).state;
     if (!rule) return null;
+    if (rule.script) return assigned(rule.script);
     var state = null;
     select(doc, rule).some(function (script) {
       if (rule.attr && rule.key) {
@@ -863,17 +905,7 @@
   }
 
   function stageOfUpdate(text) {
-    var folded = fold(text);
-    var stages = (read.track || {}).updateStages || {};
-    var found = null;
-    Object.keys(stages).some(function (stage) {
-      return list(stages[stage]).some(function (words) {
-        var start = fold(words);
-        if (start && (folded === start || folded.indexOf(start + ' ') === 0)) found = stage;
-        return found !== null;
-      });
-    });
-    return found;
+    return stageByWords(text, (read.track || {}).updateStages);
   }
 
   function updates(state, zone) {
@@ -931,20 +963,26 @@
       return !latest || Date.parse(update.at) > Date.parse(latest.at) ? update : latest;
     }, null);
     if (newest && !newest.stage && (status.stage === 'delivered' || status.stage === 'out_for_delivery')) newest.stage = status.stage;
+    var text = (state && field(state, fields.promise, 200)) || first(doc, track.promise, 200);
+    // A page with no state of the shop's (AliExpress) says its stage in its words: its promise line's, else its newest
+    // update's.
+    if (!state && !status.stage) status.stage = stageOfUpdate(text) || (newest && newest.stage) || null;
     var parcel = {
       order: (state && field(state, fields.order, 80)) || (here && param(here, params.order)),
       shipment: (state && field(state, fields.shipment, 80)) || (here && param(here, params.shipment)),
       index: (state && field(state, fields.index, 20)) || (here && param(here, params.index)),
       code: status.code,
       stage: status.stage,
-      text: (state && field(state, fields.promise, 200)) || first(doc, track.promise, 200),
+      text: text,
       number: numberOf(first(doc, track.number, 120)),
       carrier: carrierOf(first(doc, track.carrier, 120)),
       timeZone: zone,
       updates: history.updates,
       dropped: history.dropped,
     };
-    return { page: 'track', understood: state !== null, parcel: parcel };
+    // Understood once the page shows what the shop renders it from, or, for a page the shop builds once it has loaded
+    // (AliExpress), one of the elements the rules' `page` names.
+    return { page: 'track', understood: state !== null || all(doc, track.page).length > 0, parcel: parcel };
   }
 
   // A page the reader didn't understand: what it is made of, in counts and shapes, so a shop's change shows without
@@ -960,7 +998,7 @@
   /** Each selector of the rules, with the rule it is from: `{ rule: 'orders.card', entry }`. */
   var SELECTOR_RULES = [
     ['orders', ['card', 'links', 'box', 'items', 'status', 'placed', 'next', 'list']],
-    ['track', ['state', 'promise', 'number', 'carrier']],
+    ['track', ['page', 'state', 'promise', 'number', 'carrier']],
     ['track.updates', ['day', 'row', 'time', 'text', 'place']],
   ];
   var ruleSelectors = [];

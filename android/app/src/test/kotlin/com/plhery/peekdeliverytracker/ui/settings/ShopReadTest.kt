@@ -105,6 +105,9 @@ class ShopReadTest {
         compose.waitForIdle()
     }
 
+    /** The 30 seconds a page has to load and be read. */
+    private fun waitOutThePage() = repeat(30) { settle() }
+
     private fun node(tag: String): SemanticsNodeInteraction = compose.onNodeWithTag(tag)
 
     private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
@@ -152,7 +155,7 @@ class ShopReadTest {
         assertEquals(ToggleableState.Off, tick(lamp))
         assertNull(tick(giftCard))
         assertTrue(words(kettle).orEmpty().startsWith("Package 1 of 2 · Colissimo"))
-        assertTrue(words(tea).orEmpty().startsWith("Package 2 of 2 · ${localizer.text("shopImport.pick.amazonDelivers")}"))
+        assertTrue(words(tea).orEmpty().startsWith("Package 2 of 2 · ${localizer.text("shopImport.pick.shopDelivers", mapOf("shop" to "Amazon"))}"))
         assertTrue(words(notebook).orEmpty().contains(localizer.text("shopImport.pick.notShipped")))
         assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
 
@@ -238,17 +241,43 @@ class ShopReadTest {
         assertFalse(exists(SHOP_READ))
     }
 
-    /** An orders page the reader doesn't understand fails; Try again reads afresh. */
+    /**
+     * An orders page the reader doesn't understand is read again, in case the shop is still building it, and fails once
+     * its time is up; Try again reads afresh.
+     */
     @Test
     fun aPageTheReaderDoesntUnderstandFails() {
         read(mapOf(ORDERS to FakeShop.NOT_UNDERSTOOD))
+        assertTrue(exists(SHOP_READ_READING))
+        assertTrue(source.shopImportFake.results.isEmpty())
+        waitOutThePage()
         assertTrue(exists(SHOP_READ_FAILED))
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.NotUnderstood), source.shopImportFake.results)
+        val page = source.shopPages.made.single()
+        assertEquals(listOf(ORDERS), page.loads)
+        assertTrue(page.scripts.size > 1)
         press(SHOP_READ_AGAIN)
-        repeat(10) { settle() }
+        waitOutThePage()
         assertEquals(2, source.shopPages.made.size)
         assertTrue(exists(SHOP_READ_FAILED))
         assertEquals(2, source.shopImportFake.results.size)
+    }
+
+    /**
+     * A shop that builds its orders page once it has loaded (AliExpress) has no orders to read at first: the read reads
+     * the page again every half second, without loading it again, and goes on once the orders are there.
+     */
+    @Test
+    fun aPageThatBuildsItselfIsReadAgainUntilUnderstood() {
+        val pages = FakeShop.pages()
+        // The orders show from the page's third read on.
+        read({ url -> if (url == ORDERS && source.shopPages.made.first().scripts.size < 3) FakeShop.NOT_UNDERSTOOD else pages[url] })
+        assertTrue(exists(SHOP_READ_PICK))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        val page = source.shopPages.made.single()
+        assertEquals(listOf(ORDERS, track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), page.loads)
+        // Three reads of the orders, then one of each Track page.
+        assertEquals(6, page.scripts.size)
     }
 
     /**

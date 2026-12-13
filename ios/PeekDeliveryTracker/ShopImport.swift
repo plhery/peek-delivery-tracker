@@ -402,6 +402,13 @@ struct ShopImportWishes {
         Upcoming(shop: "vinted", name: "Vinted"), Upcoming(shop: "aliexpress", name: "AliExpress"),
         Upcoming(shop: "temu", name: "Temu"), Upcoming(shop: "ebay", name: "eBay"), Upcoming(shop: "shein", name: "Shein"),
     ]
+
+    /// The shops to come that the page lists: `upcoming` but those among the shops the server offers (`offered`), which
+    /// show there, with Connect or paused, instead.
+    static func listed(besides offered: [ShopImportRules]) -> [Upcoming] {
+        let shops = Set(offered.map(\.shop))
+        return upcoming.filter { !shops.contains($0.shop) }
+    }
 }
 
 #if DEBUG

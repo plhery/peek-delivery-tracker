@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Written by hand for Peek's tests: made-up order, number and seller. eBay's order details as a phone gets them on
+     ebay.fr: the page is built from the object one inline script assigns to window.__APP_INITIAL_STATE__, and shows
+     each shipment's card with its tracking number. -->
+<html lang="fr"><head><meta charset="utf-8"><title>Détails de la commande | eBay</title>
+<script>window.__APP_INITIAL_STATE__ = {"orderId":"12-00000-00001","seller":"synthetic-seller","shipments":[{"status":"IN_TRANSIT","trackingNumber":"SY000000002FR"}],"note":"a } and a \" inside a string"};window.__APP_ROUTE__ = {"page":"details"};</script>
+</head><body>
+<div class="order-details">
+  <div class="shipment-card">
+    <div class="shipment-status">En cours de livraison</div>
+    <div class="tracking-info-details"><span>Numéro de suivi :</span> <span>SY000000002FR</span></div>
+  </div>
+</div>
+</body></html>

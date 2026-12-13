@@ -77,7 +77,7 @@ import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.time.ZoneId
 
 /**
- * A read of a shop's site over the whole window: "Reading your Amazon orders…" with its progress while the shop's pages
+ * A read of a shop's site over the whole window: "Reading your {{shop}} orders…" with its progress while the shop's pages
  * load out of sight, then the pick list, or that there was nothing to add, or that a page didn't load. It holds [read]
  * while there is one and keeps it on its way down. [onAdd] adds what the reader ticked; [onAgain] reads again;
  * [onClose] from ‹, Not now, Done and the system's back.
@@ -113,6 +113,7 @@ private fun ShopReadScreen(
     close: () -> Unit,
 ) {
     val colors = PeekTheme.colors
+    val localizer = LocalLocalizer.current
     BackHandler(enabled = !read.adding) { close() }
     Column(
         Modifier
@@ -131,7 +132,7 @@ private fun ShopReadScreen(
                 }
                 // The sign-in frame takes over from a sign-in or a check: nothing to show meanwhile.
                 ShopReadState.SignedOut, ShopReadState.Check -> Unit
-                ShopReadState.Failed -> Message(localized("shopImport.loadFailed"), null, SHOP_READ_FAILED) {
+                ShopReadState.Failed -> Message(localizer.text("shopImport.loadFailed", mapOf("shop" to read.rules.name)), null, SHOP_READ_FAILED) {
                     ProminentButton(localized("app.tryAgain"), MESSAGE_BUTTON, tag = SHOP_READ_AGAIN, wide = false) { onAgain(read) }
                     TextAction(localized("shopImport.done"), SHOP_READ_DONE, close)
                 }
@@ -172,12 +173,13 @@ private fun ReadBar(name: String, enabled: Boolean, close: () -> Unit, modifier:
 
 /**
  * The read under way: the shop's page, full size and out of sight under the app's ground, as the read loads it, and
- * over it "Reading your Amazon orders…" with a thin line of how far it is.
+ * over it "Reading your {{shop}} orders…" with a thin line of how far it is.
  */
 @Composable
 private fun Reading(read: ShopRead, pages: ShopWebPages) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
+    val localizer = LocalLocalizer.current
     Box(Modifier.fillMaxSize()) {
         AndroidView(
             factory = { context -> ShopReadHolder(context, read, pages) },
@@ -190,7 +192,7 @@ private fun Reading(read: ShopRead, pages: ShopWebPages) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                localized("shopImport.reading"),
+                localizer.text("shopImport.reading", mapOf("shop" to read.rules.name)),
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 color = colors.ink, style = type.headline.sfLines(), textAlign = TextAlign.Center,
             )
@@ -314,7 +316,7 @@ private fun OrderCard(order: ShopPickOrder, read: ShopRead) {
 
 /**
  * A package's line: its tick (filled where ticked, a ring where not, dashed where it can't be), what carries it ("Package
- * 1 of 2 · DHL", "Amazon delivers", or not shipped yet), the shop's words for where it is, and what is in it where its
+ * 1 of 2 · DHL", "{{shop}} delivers", or not shipped yet), the shop's words for where it is, and what is in it where its
  * order has several packages. TalkBack reads it as one checkbox.
  */
 @Composable
@@ -329,7 +331,7 @@ private fun PickLine(pick: ShopPick, order: ShopPickOrder, read: ShopRead) {
     val carrier = when {
         pick.kind == ShopPick.Kind.NotShipped -> localized("shopImport.pick.notShipped")
         pick.kind == ShopPick.Kind.Nothing -> localized("shopImport.pick.nothing")
-        pick.byShop -> localizer.text("shopImport.pick.amazonDelivers")
+        pick.byShop -> localizer.text("shopImport.pick.shopDelivers", mapOf("shop" to read.rules.name))
         else -> pick.carrier
     }
     val title = listOfNotNull(

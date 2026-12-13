@@ -1,9 +1,9 @@
 import SwiftUI
 import WebKit
 
-// The read of a shop's site in Settings › Import from shops, in a sheet: "Reading your Amazon orders…" while the shop's
-// pages load out of sight, then the list to pick from, or that there was nothing to add, or that a page didn't load.
-// ShopRead.swift holds what it does; Android's is ui/settings/ShopReadCover.kt.
+// The read of a shop's site in Settings › Import from shops, in a sheet: "Reading your Amazon orders…", the shop named,
+// while the shop's pages load out of sight, then the list to pick from, or that there was nothing to add, or that a
+// page didn't load. ShopRead.swift holds what it does; Android's is ui/settings/ShopReadCover.kt.
 
 /// A read in a sheet: its grabber over Peek's bar (‹ in a glass circle at its leading end, the shop's name in its
 /// middle), then where the read stands. `onAdd` adds what the reader ticked; `onAgain` reads again; `close` from ‹, Not
@@ -70,7 +70,7 @@ struct ShopReadSheet: View {
             }
             .accessibilityIdentifier("shopRead.nothing")
         case .failed:
-            ShopReadMessage(title: localizer.text("shopImport.loadFailed"), line: nil, pip: false) {
+            ShopReadMessage(title: localizer.text("shopImport.loadFailed", ["shop": read.rules.name]), line: nil, pip: false) {
                 Button(action: onAgain) {
                     FirstParcelPrimaryLabel(title: localizer.text("app.tryAgain"), symbol: nil)
                 }
@@ -88,8 +88,8 @@ struct ShopReadSheet: View {
 }
 
 /// The read under way: the shop's page, full size and out of sight under the sheet's ground, as the read loads it; over
-/// it a card with Pip, "Reading your Amazon orders…" and a line of how far it is, three cards waiting for orders, and
-/// Cancel.
+/// it a card with Pip, "Reading your Amazon orders…" (the shop named) and a line of how far it is, three cards waiting
+/// for orders, and Cancel.
 private struct ShopReadingView: View {
     @ObservedObject var read: ShopRead
     let cancel: () -> Void
@@ -105,7 +105,7 @@ private struct ShopReadingView: View {
                     VStack(alignment: .leading, spacing: 18) {
                         HStack(spacing: 18) {
                             SmallPip().frame(width: 44).accessibilityHidden(true)
-                            Text(localizer.text("shopImport.reading"))
+                            Text(localizer.text("shopImport.reading", ["shop": read.rules.name]))
                                 .font(.title3.bold()).foregroundStyle(Brand.ink)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -135,7 +135,9 @@ private struct ShopReadingView: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .accessibilityIdentifier("shopRead.reading")
-        .onAppear { AccessibilityNotification.Announcement(localizer.text("shopImport.reading")).post() }
+        .onAppear {
+            AccessibilityNotification.Announcement(localizer.text("shopImport.reading", ["shop": read.rules.name])).post()
+        }
     }
 
     /// A card where an order will be: three faint lines.
@@ -276,8 +278,9 @@ private struct ShopPickOrderCard: View {
 }
 
 /// A package's line: its tick (filled where ticked, a ring where not, dashed where it can't be), what carries it
-/// ("Package 1 of 2 · DHL", "Amazon delivers", or not shipped yet), the shop's words for where it is, and what is in it
-/// where its order has several packages. VoiceOver reads it as one switch where it can be ticked.
+/// ("Package 1 of 2 · DHL", "Amazon delivers" where the shop delivers it itself, or not shipped yet), the shop's words
+/// for where it is, and what is in it where its order has several packages. VoiceOver reads it as one switch where it
+/// can be ticked.
 private struct ShopPickLine: View {
     @ObservedObject var read: ShopRead
     let pick: ShopPick
@@ -338,7 +341,7 @@ private struct ShopPickLine: View {
         let carrier: String? = switch pick.kind {
         case .notShipped: localizer.text("shopImport.pick.notShipped")
         case .nothing: localizer.text("shopImport.pick.nothing")
-        default: pick.byShop ? localizer.text("shopImport.pick.amazonDelivers") : pick.carrier
+        default: pick.byShop ? localizer.text("shopImport.pick.shopDelivers", ["shop": read.rules.name]) : pick.carrier
         }
         let package = pick.of > 1 ? localizer.text("shopImport.pick.package", ["i": pick.index, "n": pick.of]) : nil
         return [package, carrier].compactMap { $0 }.joined(separator: " · ")

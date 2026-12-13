@@ -400,7 +400,7 @@ class SettingsScreenshotTest {
 
     /**
      * Amazon's screen with three sites open: amazon.fr connected, amazon.de signing the reader out, Sign in beside it,
-     * and Add an Amazon site for amazon.it; then that page, amazon.fr greyed as connected.
+     * and Add another Amazon site for amazon.it; then that page, amazon.fr greyed as connected.
      */
     @Test
     fun aShopsSites() {

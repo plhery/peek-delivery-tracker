@@ -46,7 +46,10 @@ class FakeShopImportClient : ShopImportClient {
     }
 }
 
-/** Amazon's rules as the server serves them: amazon.fr open, the other sites not checked yet unless a test opens them. */
+/**
+ * The shops' rules as the server serves them: Amazon's with amazon.fr open, the other sites not checked yet unless a test
+ * opens them, and AliExpress's.
+ */
 object ShopImportFixtures {
     private fun site(name: String, enabled: Boolean, reason: String? = null) = ShopImportSite(name, listOf("www.$name"), enabled, reason)
 
@@ -71,7 +74,18 @@ object ShopImportFixtures {
         },
     )
 
-    fun offer(amazon: ShopImportRules = amazon()) = ShopImportResponse(schema = 1, shops = listOf(amazon))
+    /** AliExpress's rules, open on aliexpress.com: a shop the server may offer beside Amazon. */
+    fun aliExpress() = ShopImportRules(
+        shop = "aliexpress", name = "AliExpress", schema = 1, version = "2026-12-13.1", enabled = true,
+        paths = ShopImportRulesPaths(
+            signIn = listOf("/p/ug-login-page/login.html"), checks = emptyList(), orders = "/p/order/index.html",
+            track = "/p/tracking/index.html", share = "/p/tracking/index.html",
+        ),
+        codes = emptyMap(),
+        sites = listOf(site("aliexpress.com", true)),
+    )
+
+    fun offer(amazon: ShopImportRules = amazon(), vararg others: ShopImportRules) = ShopImportResponse(schema = 1, shops = listOf(amazon) + others)
 }
 
 /**

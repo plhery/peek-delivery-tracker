@@ -53,7 +53,7 @@ describe('Import from shops', () => {
     const tag = answer.headers.get('ETag')!;
     const body = await answer.json();
     expect(body.schema).toBe(1);
-    expect(body.shops.map((shop: { shop: string }) => shop.shop)).toEqual(['amazon', 'temu']);
+    expect(body.shops.map((shop: { shop: string }) => shop.shop)).toEqual(['amazon', 'aliexpress', 'temu', 'ebay']);
     expect(Object.keys(body).sort()).toEqual(Object.keys(contract.components.schemas.ShopImportResponse.properties).sort());
     expect((await readRules(request('/api/account/shop-import', 'GET', undefined, { 'If-None-Match': tag }), none)).status).toBe(304);
     vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon.fr');

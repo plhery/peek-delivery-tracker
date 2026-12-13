@@ -170,7 +170,7 @@ extension ShopImportRules {
         offeredSites.compactMap { site in connections.first { $0.shop == shop && $0.site == site.site } }
     }
 
-    /// The open sites not in `connections`, which "Add an Amazon site" offers to connect next.
+    /// The open sites not in `connections`, which "Add another Amazon site" (the shop named) offers to connect next.
     func toConnect(_ connections: [ShopConnection]) -> [ShopImportSite] {
         openSites.filter { site in !connections.contains { $0.site == site.site } }
     }

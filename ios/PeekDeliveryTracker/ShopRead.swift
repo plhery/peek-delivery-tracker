@@ -6,7 +6,7 @@ import Foundation
 
 /// Where a read of a shop's site stands.
 enum ShopReadState: Equatable {
-    /// Reading the orders, then their Track pages: "Reading your Amazon orders…".
+    /// Reading the orders, then their Track pages: "Reading your Amazon orders…", the shop named.
     case reading
     /// The packages found, for the reader to pick from.
     case picking(ShopPickList)
@@ -23,11 +23,12 @@ enum ShopReadState: Equatable {
 /// One read of `site`, in a page of the reader's data store for it that the read's screen holds out of sight
 /// (`page`): the orders page the rules name, then the Track pages of the newest packages (at most ten), each read by the
 /// shop reader (`reader`, with the shop's rules as served, `served`) once it has loaded, and given up after
-/// `pageTimeout`. A sign-in or check page stops it. It ends with the pick list, or why there is none (`state`), and what
-/// the server is told (`outcome`). The page stays on the shop's site, and nothing leaves the device during a read but
-/// what it moves on in Peek: an order kept without a number takes the first one its packages show, and the parcels the
-/// phone follows from the site hear what their Track pages say. What each line added became is kept on this device
-/// (`imports`, for `account`).
+/// `pageTimeout`. An orders or Track page the reader doesn't understand yet is read again every half second until it
+/// does or that time is up: some shops build those pages in the browser after they have loaded. A sign-in or check page
+/// stops it. It ends with the pick list, or why there is none (`state`), and what the server is told (`outcome`). The
+/// page stays on the shop's site, and nothing leaves the device during a read but what it moves on in Peek: an order
+/// kept without a number takes the first one its packages show, and the parcels the phone follows from the site hear
+/// what their Track pages say. What each line added became is kept on this device (`imports`, for `account`).
 @MainActor
 final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     let rules: ShopImportRules
@@ -73,13 +74,14 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         case attached(ShopWebPage)
         case finished
         case failed
-        case timeout(Int)
+        /// A time `arm` set has come, by its number: a page's deadline, or the moment to read a page again.
+        case timer(Int)
         case cancelled
     }
 
     private var events: [Event] = []
     private var waiting: CheckedContinuation<Event, Never>?
-    private var deadlines = 0
+    private var timers = 0
     private var cancelled = false
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
@@ -121,7 +123,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     struct Holding {
         /// The numbers in Peek, as `ShopReading.number` writes them.
         var inPeek: Set<String> = []
-        /// The parcels in Peek the phone follows from the site (Amazon's own delivery), by number as `inPeek` holds them.
+        /// The parcels in Peek the phone follows from the site (the shop's own delivery, as Amazon's), by number as
+        /// `inPeek` holds them.
         var followed: [String: UUID] = [:]
         /// The site's lines added from earlier lists, by key.
         var added: [String: ShopImport] = [:]
@@ -230,11 +233,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// The page, once the screen has made it: nil where it didn't in time, or the read was given up.
     private func attached() async -> ShopWebPage? {
         if let page { return page }
-        let deadline = arm()
+        let deadline = arm(pageTimeout)
         while true {
             switch await next() {
             case .attached(let page): return page
-            case .timeout(let at) where at == deadline: return nil
+            case .timer(let at) where at == deadline: return nil
             case .cancelled: return nil
             default: continue
             }
@@ -242,24 +245,47 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     }
 
     /// Loads `url` and answers what the shop reader reads there once a page has loaded that it recognises: nil where
-    /// the load failed, the shop answered with an error, nothing came in time, or the read was given up.
+    /// the load failed, the shop answered with an error, nothing came in time, or the read was given up. An orders or
+    /// Track page it doesn't understand may still be building itself, as a shop's script fills it in after the load:
+    /// it is read again every `readAgain` until the reader understands it, and answered as it last read at the deadline.
     private func open(_ page: ShopWebPage, _ url: URL) async -> ShopReaderAnswer? {
         events.removeAll { if case .cancelled = $0 { false } else { true } }
         errorPage = false
-        let deadline = arm()
+        let deadline = arm(pageTimeout)
+        // The last answer of an orders or Track page the reader didn't understand, and the time set to read it again.
+        var building: ShopReaderAnswer?
+        var again: Int?
         page.load(url)
         while true {
             switch await next() {
             case .finished:
                 if errorPage { return nil }
-                if let answer = ShopReaderAnswer.of(await page.evaluate(script)), answer.page != Self.other { return answer }
+            case .timer(let at) where at == again:
+                // The shop has answered with an error page since: it ends this as it finishes loading.
+                if errorPage { continue }
             case .failed: return nil
-            case .timeout(let at) where at == deadline: return nil
+            case .timer(let at) where at == deadline: return building
             case .cancelled: return nil
-            case .attached, .timeout: continue
+            case .attached, .timer: continue
             }
+            let answer = ShopReaderAnswer.of(await page.evaluate(script))
+            if let answer, Self.unbuilt(answer) {
+                building = answer
+            } else if let answer, answer.page != Self.other {
+                return answer
+            }
+            if building != nil { again = arm(Self.readAgain) }
         }
     }
+
+    /// Whether `answer` is of an orders or Track page the reader didn't understand: one a shop builds in the browser
+    /// may not show its orders yet.
+    private static func unbuilt(_ answer: ShopReaderAnswer) -> Bool {
+        (answer.page == orders || answer.page == track) && answer.understood != true
+    }
+
+    /// How long a page still building waits before it is read again.
+    private static let readAgain: Duration = .milliseconds(500)
 
     /// The next event, as it comes.
     private func next() async -> Event {
@@ -278,16 +304,15 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// A deadline `pageTimeout` from now, which comes as an event with its number.
-    private func arm() -> Int {
-        deadlines += 1
-        let deadline = deadlines
-        let timeout = pageTimeout
+    /// A time `delay` from now, which comes as an event with its number.
+    private func arm(_ delay: Duration) -> Int {
+        timers += 1
+        let number = timers
         Task { [weak self] in
-            try? await Task.sleep(for: timeout)
-            self?.post(.timeout(deadline))
+            try? await Task.sleep(for: delay)
+            self?.post(.timer(number))
         }
-        return deadline
+        return number
     }
 
     // MARK: Picking
@@ -366,9 +391,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// Adds what the reader ticked in `list` to their account: a package with a number as a parcel of the shop's site,
     /// named after its items and filed under the carrier its number or the shop names; one Peek's server can't follow
-    /// (Amazon's own delivery) followed from the phone, with what its Track page said; and an order without a number as
-    /// an order, which takes its number when it ships. A line that can't be added is left ticked; the others leave the
-    /// list as Already in Peek. Answers how many were added, and the first failure.
+    /// (the shop's own delivery, as Amazon's) followed from the phone, with what its Track page said; and an order
+    /// without a number as an order, which takes its number when it ships. A line that can't be added is left ticked;
+    /// the others leave the list as Already in Peek. Answers how many were added, and the first failure.
     func add(_ list: ShopPickList, with adder: Adder) async -> (added: Int, failure: Error?) {
         adding = true
         failure = nil

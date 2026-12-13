@@ -355,6 +355,45 @@ final class ShopImportTests: XCTestCase {
         XCTAssertEqual(ShopImportWishes.upcoming.map(\.shop), ["vinted", "aliexpress", "temu", "ebay", "shein"])
     }
 
+    /// A shop the server offers, open or paused, shows among the shops and no longer as one to come; one it serves with
+    /// no site to offer stays one to come.
+    func testAShopTheServerOffersIsNoLongerOneToCome() {
+        func shop(_ id: String, _ name: String, _ sites: ShopImportSite..., enabled: Bool = true) -> ShopImportRules {
+            ShopImportRules(shop: id, name: name, schema: 1, version: "2026-12-13.1", enabled: enabled,
+                            reason: enabled ? nil : "paused", codes: [:], sites: sites)
+        }
+        let offered = ShopImportResponse(schema: 1, shops: [
+            rules(site("amazon.fr")),
+            shop("aliexpress", "AliExpress", site("aliexpress.com")),
+            shop("ebay", "eBay", site("ebay.de"), enabled: false),
+            shop("temu", "Temu", site("temu.com", false, "unchecked")),
+        ]).offeredShops
+        XCTAssertEqual(offered.map(\.shop), ["amazon", "aliexpress", "ebay"])
+        XCTAssertEqual(ShopImportWishes.listed(besides: offered).map(\.shop), ["vinted", "temu", "shein"])
+        XCTAssertEqual(ShopImportWishes.listed(besides: []), ShopImportWishes.upcoming)
+    }
+
+    /// The shop's pages name the shop they are for, in every language.
+    func testTheShopsPagesNameTheShop() {
+        let localizer = Localizer()
+        let original = localizer.language
+        defer { localizer.language = original }
+        let keys = ["shopImport.shop.title", "shopImport.promisePassword", "shopImport.site", "shopImport.continue",
+                    "shopImport.checkLine", "shopImport.loadFailed", "shopImport.reading", "shopImport.pick.shopDelivers",
+                    "shopImport.addSite", "shopImport.disconnectAll"]
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            for key in keys {
+                let text = localizer.text(key, ["shop": "AliExpress"])
+                XCTAssertTrue(text.contains("AliExpress") && !text.contains("Amazon") && !text.contains("{{"),
+                              "\(language.rawValue) \(key): \(text)")
+            }
+        }
+        localizer.language = .en
+        XCTAssertEqual(localizer.text("shopImport.shop.title", ["shop": "AliExpress"]), "Peek finds your AliExpress parcels")
+        XCTAssertEqual(localizer.text("shopImport.pick.shopDelivers", ["shop": "Amazon"]), "Amazon delivers")
+    }
+
     /// Amazon's rules (shared/shop-import/amazon.json's, shorter), and as the server answers them, signed with the test's key.
     private static let amazon = #"""
     {

@@ -1,0 +1,151 @@
+{
+  "shop": "aliexpress",
+  "name": "AliExpress",
+  "schema": 1,
+  "version": "2026-12-13.1",
+  "enabled": true,
+  "samples": true,
+  "paths": {
+    "signIn": [
+      "/p/ug-login-page/login.html"
+    ],
+    "checks": [
+      "/punish",
+      "/_____tmd_____/punish"
+    ],
+    "orders": "/p/order/index.html",
+    "track": "/s/ae-tracking/index"
+  },
+  "codes": {},
+  "sites": [
+    {
+      "site": "aliexpress.com",
+      "hosts": [
+        "www.aliexpress.com",
+        "login.aliexpress.com",
+        "passport.aliexpress.com",
+        "www.aliexpress.us",
+        "login.aliexpress.us"
+      ],
+      "locales": [
+        "en-US",
+        "fr-FR",
+        "de-DE",
+        "es-ES",
+        "it-IT",
+        "pt-BR",
+        "nl-NL",
+        "pl-PL",
+        "ru-RU",
+        "uk-UA",
+        "ko-KR",
+        "ja-JP",
+        "tr-TR",
+        "ar-MA",
+        "ar",
+        "he-IL",
+        "th-TH",
+        "vi-VN"
+      ],
+      "enabled": true
+    }
+  ],
+  "read": {
+    "orders": {
+      "links": [
+        "a.order-item[href]"
+      ],
+      "overview": {
+        "paths": [
+          "/p/order/detail.html"
+        ]
+      },
+      "params": {
+        "order": [
+          "tradeOrderId",
+          "orderId"
+        ]
+      },
+      "card": [
+        "a.order-item"
+      ],
+      "orderPattern": "[?&]orderId=(\\d{12,20})",
+      "placed": [
+        ".order-item-header-date"
+      ],
+      "box": [
+        "a.order-item"
+      ],
+      "items": [
+        ".order-item-content-info-name"
+      ],
+      "status": [
+        ".order-item-header-status-text"
+      ],
+      "stages": {
+        "cancelled": [
+          "Canceled",
+          "Cancelled",
+          "Expired",
+          "Annulée",
+          "Storniert",
+          "Cancelado",
+          "Cancelados",
+          "Cerrado",
+          "Annullato",
+          "Scaduto",
+          "Geannuleerd",
+          "Verlopen",
+          "Anulowane",
+          "Zamknięty",
+          "Отменено",
+          "Закрытый",
+          "Скасовано",
+          "취소",
+          "종료됨",
+          "キャンセル済み",
+          "クローズ",
+          "İptal edildi",
+          "Kapalı",
+          "تم الإلغاء",
+          "منتهي الصلاحية",
+          "בוטל",
+          "סגור",
+          "ยกเลิก",
+          "ปิด",
+          "Đã hủy",
+          "Hết hạn"
+        ]
+      },
+      "list": [
+        ".empty-info"
+      ]
+    },
+    "track": {
+      "page": [
+        "[class^='line--'] strong",
+        "[class*='carrierName--']",
+        "[class*='mailNoText--']"
+      ],
+      "promise": [
+        "[class^='line--'] strong"
+      ],
+      "number": [
+        "[class*='mailNoText--']"
+      ],
+      "numberPattern": "^(?=[A-Z]*\\d)[A-Z0-9]{8,40}$",
+      "carrier": [
+        "[class*='carrierName--']"
+      ],
+      "updateStages": {
+        "delivered": [
+          "Delivered",
+          "Livré",
+          "Zugestellt",
+          "Consegnato",
+          "Entregue"
+        ]
+      }
+    }
+  }
+}

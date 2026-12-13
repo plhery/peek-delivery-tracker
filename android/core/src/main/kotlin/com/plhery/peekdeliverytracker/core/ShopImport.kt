@@ -377,7 +377,10 @@ class ShopImportWishes(private val defaults: UserDefaults) {
     companion object {
         private const val KEY = "sdt.shopImportWishes.v1"
 
-        /** The shops after Amazon, by how often their orders come to Peek: their ids, and names as the shops write them. */
+        /**
+         * The shops to come, by how often their orders come to Peek: their ids, and names as the shops write them. One
+         * the server offers shows among the shops instead.
+         */
         val upcoming = listOf("vinted" to "Vinted", "aliexpress" to "AliExpress", "temu" to "Temu", "ebay" to "eBay", "shein" to "Shein")
     }
 }

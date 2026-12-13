@@ -2160,7 +2160,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// twice, read with one zero fewer when that holds its check digit; and a Packlink reference's two letters,
     /// year and COM or PRO with eleven digits opening with four zeros is such a reference with a zero of that
     /// run typed twice, read with one zero fewer. A number of ten characters or more
-    /// pasted twice in a row reads once, unless it repeats one character or a checked shape takes it whole
+    /// pasted twice, in a row or into itself, reads once, unless it repeats one character or a checked shape takes it whole
     /// (`hasCheckedShape`). A letter O typed for a zero reads as the zero after a DHL Express piece's JD (JDO1
     /// and sixteen digits), after JRT or GFUS and GFCA, after the C of an Evri UK C00HHA barcode, and among the digits of a JRT number, an Allegro One
     /// AD0 number, a JS Express or WanbExpress waybill (JSE or WNB, two letters, ten digits and YQ) and an SPX
@@ -2296,16 +2296,21 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return String(compact.prefix(2)) + digits + String(compact.suffix(2))
     }
 
-    /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice in a row,
-    /// not one character repeated, and no checked shape takes it whole.
+    /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice: in a row,
+    /// or into itself, its start before the whole number and its end after it. Not one character repeated, nor
+    /// what a checked shape takes whole.
     private static func pastedTwice(_ typed: String) -> String? {
         let characters = Array(typed)
         guard characters.count % 2 == 0, (20...80).contains(characters.count),
               matches(typed, pattern: "^[A-Z0-9]+$") else { return nil }
-        let once = characters[..<(characters.count / 2)]
-        guard characters[(characters.count / 2)...].elementsEqual(once),
-              once.contains(where: { $0 != once.first }) else { return nil }
-        return hasCheckedShape(typed) ? nil : String(once)
+        let half = characters.count / 2
+        for at in 0..<half {
+            let once = characters[at..<(at + half)]
+            guard (characters[..<at] + characters[(at + half)...]).elementsEqual(once) else { continue }
+            guard once.contains(where: { $0 != once.first }) else { return nil }
+            return hasCheckedShape(typed) ? nil : String(once)
+        }
+        return nil
     }
 
     /// The catalog's rules with a check digit and a shape of their own, unlike a bare run of digits that only

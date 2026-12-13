@@ -21,6 +21,7 @@ import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/ser
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
 import { SupabaseError } from '../../../../../src/server/supabase';
 import { isOpenedParcelSyncDue, isTrackingSyncDue } from '../../../../../src/server/trackingSync';
+import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
 import type { JsonObject } from '../../../../../src/server/types';
 import { shareSwitches } from '../../../../../src/server/validation';
 import type { ApiPublicParcelResponse } from '../../../../../src/generated/apiContract';
@@ -58,6 +59,10 @@ function refreshable(parcel: JsonObject, now: Date): boolean {
  * background does not keep the parcel's checks at the pace of one on screen.
  * The owner's refresh (`refresh=true`) queues a check before it is due, at most
  * every 2 minutes and as often as the carrier allows.
+ * While the check an opening queued is queued or running, for up to 10 minutes,
+ * the parcel carries `checking_since`, on reads out of sight too, and the page
+ * shows it being checked. Not before the parcel's first check, which the page
+ * shows its own way.
  */
 export const GET = apiRoute<LinkParameters>(async (context) => {
   const { linkId } = await context.route.params;
@@ -77,26 +82,38 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
     return json({ error: PARCEL_NOT_SHARED }, 410);
   }
   let checkQueued = false;
+  let checkingSince: string | null = null;
   const now = new Date();
   const due = !hidden && found.package.one_off === true && isOpenedParcelSyncDue(found.package, now);
+  const rechecked = found.package.one_off === true && found.package.last_synced_at != null;
   // Only the owner forces a check, and a client only so often across its lookups.
   const forced = !due && !hidden && query.get('refresh') === 'true' && found.link.owner === true
     && found.package.one_off === true && refreshable(found.package, now) && !publicRetryAfter(context.request, OWNER_REFRESHES);
   if (due || forced) {
     try {
       // Queued, or one already queued or under way for the parcel.
-      await service.enqueueSyncJob({ packageId: String(found.package.id), reason: forced ? 'refresh' : 'opened' });
+      const { row } = await service.enqueueSyncJob({ packageId: String(found.package.id), reason: forced ? 'refresh' : 'opened' });
       checkQueued = true;
+      if (due && rechecked && row.reason === 'opened' && typeof row.requested_at === 'string'
+        && (row.state === 'queued' || row.state === 'running')) checkingSince = row.requested_at;
       wakeSyncWorker();
     } catch (error) {
       // The parcel is still readable; the next read asks again.
+      if (!(error instanceof SupabaseError)) throw error;
+    }
+  } else if (rechecked) {
+    try {
+      checkingSince = await service.openingCheckUnderWay(String(found.package.id), new Date(now.getTime() - UNDER_WAY_MS));
+    } catch (error) {
+      // The parcel reads as if no check were under way.
       if (!(error instanceof SupabaseError)) throw error;
     }
   }
   recordPublicParcelRead('ok');
   const notice = servedAppNotice(app, context.request);
   return json({
-    ...publicParcelResponse(found, parcelAlerts(service), { inputs: clientInputs(context.request) }),
+    ...publicParcelResponse(checkingSince ? { ...found, package: { ...found.package, checking_since: checkingSince } } : found,
+      parcelAlerts(service), { inputs: clientInputs(context.request) }),
     ...(checkQueued ? { checkQueued } : {}),
     ...(notice ? { notice } : {}),
   } satisfies ApiPublicParcelResponse);

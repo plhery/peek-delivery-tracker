@@ -91,7 +91,7 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, name, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift }: {
+export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, name, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
   parcel: ParcelWithEvents;
   stage: Stage | null;
   /** Null while no carrier is known. */
@@ -119,6 +119,10 @@ export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, n
   bell?: ReactNode;
   /** The reveal's settle beat: the newest step fills and the sparks twinkle. */
   settled: boolean;
+  /** The parcel is being checked with its carrier as the link opened: the headline and detail shimmer (parcelCheck.ts). */
+  sweep?: boolean;
+  /** What the page says of that check: still at it from 10 s, or that the carrier didn't answer (`failed`). */
+  check?: { words: string; failed?: boolean } | null;
   /**
    * A gift. Its recipient gets the lilac card with the ribboned Pip while it
    * is `wrapped`, and the open box once it is `opened`; its sender (`own`)
@@ -150,8 +154,9 @@ export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, n
       <div className="peekp-card__text">
         {gift === 'own' && <p className="peekp-card__gift"><Icon name="gift" />{t('share.gift.marker')}</p>}
         {name && <p className="peekp-card__name">{name}</p>}
-        <h1>{headline}</h1>
-        {detail && <p className={`peekp-card__detail${detailMuted ? ' peekp-card__detail--muted' : ''}`}>{detail}</p>}
+        <h1 className={sweep ? 'check-sweep' : undefined}>{headline}</h1>
+        {detail && <p className={`peekp-card__detail${detailMuted ? ' peekp-card__detail--muted' : ''}${sweep ? ' check-sweep' : ''}`}>{detail}</p>}
+        {check && <p className={`peekp-card__check${check.failed ? ' peekp-card__check--failed' : ''}`} aria-hidden="true">{check.words}</p>}
         {notes.map((note) => <p key={typeof note === 'string' ? note : note.key} className="peekp-card__note">{note}</p>)}
         <AutoCarrierNotice parcel={parcel} className="peekp-card__note" />
       </div>

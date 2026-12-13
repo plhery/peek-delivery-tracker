@@ -653,6 +653,8 @@ export function publicParcelResponse(
         : viewerStatusText(toldText(row.last_status_text), row.current_stage, recipient),
       last_synced_at: optionalText(row.last_synced_at),
       ...(typeof row.checked_at === 'string' ? { checked_at: row.checked_at } : {}),
+      // A wrapped gift tells no scan, nor a check on its way to one.
+      ...(!wrapped && typeof row.checking_since === 'string' ? { checking_since: row.checking_since } : {}),
       sync_status: String(row.sync_status) as ApiSyncStatus,
       sync_error: typeof row.sync_error === 'string' && SYNC_ERROR_CODE.test(row.sync_error) ? row.sync_error : null,
       // A stored link is always a private credential (Planzer, Dachser, a Freightways sender's account), and a postcode is the recipient's.

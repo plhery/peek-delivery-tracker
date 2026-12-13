@@ -166286,6 +166286,11 @@
             "format": "date-time",
             "description": "When Peek last heard from the parcel's carrier: the last check a source answered with something that counts, or last_synced_at when the parcel's routing records no answer; never later than last_synced_at, and absent while last_synced_at is null. The sync line (\"Last checked\", \"Updated\") reads it. last_synced_at says when Peek last asked, which every check moves, one no source answered included. Older servers leave it out: a client falls back to last_synced_at."
           },
+          "checking_since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Set while the check that opening the link queued is queued or running, for up to 10 minutes, on reads out of sight too: when it was queued. Absent before the parcel's first check, for a wrapped gift, and otherwise, so a parcel that isn't being re-checked reads as before. Once it clears, checked_at at or after it means a source answered; last_synced_at at or after it with checked_at before it means none did."
+          },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"
           },

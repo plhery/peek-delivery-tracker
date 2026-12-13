@@ -165,6 +165,7 @@ beforeEach(() => {
   wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
   vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
   enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
+  vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue(null);
   vi.spyOn(SupabaseServiceClient.prototype, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAllowanceReport').mockResolvedValue(true);
 });
@@ -761,6 +762,7 @@ describe('reading a parcel link', () => {
     ]) {
       vi.restoreAllMocks();
       vi.spyOn(console, 'log').mockImplementation(() => undefined);
+      vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue(null);
       const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob');
       find({}, parcel);
       const quiet = await open();
@@ -821,6 +823,46 @@ describe('reading a parcel link', () => {
     expect(found).toHaveBeenCalledExactlyOnceWith(linkId, null, false);
     expect(enqueue).not.toHaveBeenCalled();
     expect(await answer.json()).not.toHaveProperty('checkQueued');
+  });
+
+  it('marks the parcel being checked while the check an opening queued is queued or running, on reads out of sight too', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-02T10:35:00Z') });
+    const job = { id: 'job', reason: 'opened', state: 'queued', requested_at: '2026-10-02T10:34:58+00:00' };
+    enqueue.mockResolvedValue({ row: job, queued: true });
+    find({}, { last_synced_at: '2026-10-02T09:50:00+00:00' });
+    const due = await (await open()).json();
+    expect(due.checkQueued).toBe(true);
+    expect(due.package.checking_since).toBe('2026-10-02T10:34:58+00:00');
+
+    // Out of sight the read starts nothing, and finds the check under way.
+    const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue('2026-10-02T10:34:58+00:00');
+    const hidden = await (await read(new NextRequest(`https://delivery.example/api/public/parcels/${linkId}?hidden=true`, {
+      headers: { 'x-real-ip': nextIp() },
+    }), route(linkId))).json();
+    expect(underWay).toHaveBeenCalledExactlyOnceWith(packageId, new Date('2026-10-02T10:25:00Z'));
+    expect(hidden).not.toHaveProperty('checkQueued');
+    expect(hidden.package.checking_since).toBe('2026-10-02T10:34:58+00:00');
+
+    // Once it ends, or before the parcel's first check, nothing is marked.
+    underWay.mockResolvedValue(null);
+    find({}, { last_synced_at: '2026-10-02T10:35:00+00:00' });
+    expect((await (await open()).json()).package).not.toHaveProperty('checking_since');
+    underWay.mockClear();
+    find({}, { last_synced_at: null });
+    const first = await (await open()).json();
+    expect(first.checkQueued).toBe(true);
+    expect(first.package).not.toHaveProperty('checking_since');
+    expect(underWay).not.toHaveBeenCalled();
+
+    // A job a release queued is not the reader's check, and a failed lookup reads as none.
+    enqueue.mockResolvedValue({ row: { ...job, reason: 'release' }, queued: false });
+    find({}, { last_synced_at: '2026-10-02T09:50:00+00:00' });
+    expect((await (await open()).json()).package).not.toHaveProperty('checking_since');
+    underWay.mockRejectedValue(new SupabaseError('jobs unavailable', 503));
+    find({}, { last_synced_at: '2026-10-02T10:35:00+00:00' });
+    const failed = await open();
+    expect(failed.status).toBe(200);
+    expect((await failed.json()).package).not.toHaveProperty('checking_since');
   });
 
   it('still shows the parcel when the check cannot be queued', async () => {

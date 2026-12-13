@@ -684,6 +684,9 @@ list names it in `checking` for the apps to follow and marks its parcel's `check
 up to 45 seconds and reload the list as one ends; meanwhile the parcel's status words shimmer, and if its last check
 didn't move, the card says how long ago it was checked and the page that the carrier didn't answer
 ([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt)). A parcel at any other stage changes over hours, and the next run takes it.
+A lookup's link page queues a check of its parcel as it opens when one is due. Until it ends, for up to 10 minutes,
+each read of the link marks the parcel's `checking_since`, reads out of sight included, unless the parcel was never
+checked before; the web page reads again every 2 seconds and shows the check as a parcel page does.
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
 due, once its last check is 2 minutes old and its carrier's spacing allows.
 

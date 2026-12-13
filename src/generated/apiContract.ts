@@ -158741,6 +158741,7 @@ export interface ApiPublicPackage {
   "last_status_text": string | null;
   "last_synced_at": string | null;
   "checked_at"?: string;
+  "checking_since"?: string;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;

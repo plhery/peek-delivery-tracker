@@ -14,7 +14,7 @@ export interface OpeningCheck {
 }
 
 /** How long a queued opening check counts as under way. One still waiting by then is left to the scheduled run. */
-const UNDER_WAY_MS = 10 * 60_000;
+export const UNDER_WAY_MS = 10 * 60_000;
 
 /**
  * The checks the account's apps are waiting for: those this read queues (recordOpening), unless it comes from an app

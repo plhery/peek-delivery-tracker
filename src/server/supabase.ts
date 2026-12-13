@@ -1754,6 +1754,15 @@ export class SupabaseServiceClient extends SupabaseClient {
       && typeof row.requested_at === 'string' ? [{ packageId: row.package_id, jobId: row.id, since: row.requested_at }] : []);
   }
 
+  /** When the parcel's check an opening queued was queued, while it is queued or running and was queued after `since`. */
+  async openingCheckUnderWay(packageId: string, since: Date): Promise<string | null> {
+    const row = rows(await this.request(`/rest/v1/sync_jobs?${query({
+      select: 'requested_at', dedupe_key: `eq.package:${packageId}`, reason: 'eq.opened', state: 'in.(queued,running)',
+      requested_at: `gt.${since.toISOString()}`, limit: '1',
+    })}`))[0];
+    return typeof row?.requested_at === 'string' ? row.requested_at : null;
+  }
+
   /** When the account's apps last read its parcels (record_account_opened), or null if they never did. */
   async accountOpenedAt(userId: string): Promise<Date | null> {
     const row = rows(await this.request(`/rest/v1/account_activity?${query({

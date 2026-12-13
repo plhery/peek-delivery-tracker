@@ -15,6 +15,7 @@ import { stampOrigin } from '../components/ParcelStamp';
 import { TrackingJournal } from '../components/TrackingJournal';
 import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFailureMessage, useI18n, type MessageKey } from '../i18n';
 import { trackAction, trackScreen } from '../lib/analytics';
+import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
@@ -233,6 +234,12 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const leave = useContext(Leave);
   const { trouble, checking, catchingUp, live, refreshing, seenAt, news, unseen, previousEstimate, refresh, dismissNews, adopt, frozen } = state;
   const { parcel, numberHint, link } = view;
+  // Checked with its carrier as the link opened: the headline and date shimmer, the history holds a place for the news,
+  // and the card says so from 10 s and when the carrier didn't answer, as an account's parcel page does (parcelCheck.ts).
+  const rechecking = useParcelCheck(parcel);
+  const sweeping = rechecking === 'checking' || rechecking === 'slow';
+  const columns = useRef<HTMLDivElement>(null);
+  useSweepInStep(columns, sweeping);
   // A lookup the service forgot is this device's copy alone: nothing on it can be shared, alerted or kept any more.
   const canKeep = link.canKeep && !frozen;
   const now = useNow();
@@ -613,17 +620,21 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       {visitor && !sample && <button type="button" className="peekp-header__signin" onClick={signInToKeep}>{t('arrival.signInTitle')}</button>}
     </>}
   >
-    <div className="peekp-columns" data-beside={beside || undefined}>
+    <div ref={columns} className="peekp-columns" data-beside={beside || undefined}>
       <div className="peekp-column">
         {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => { trackAction('parcel-link-open-existing'); openDeliveries?.(followed.id); }} />}
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
         <LinkCard parcel={parcel} stage={stage} carrier={carrierKnown ? displayed : null} likely={likelyName} delivery={delivering}
           headline={headline} name={name} detail={detail} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
+          sweep={sweeping} check={rechecking === 'slow' ? { words: t('check.still', { carrier: displayed.name }) }
+            : rechecking === 'failed' ? { words: t('check.noAnswer', { carrier: displayed.name }), failed: true } : null}
           gift={wrapped ? 'wrapped' : opened ? 'opened' : link.gift ? 'own' : undefined}
           map={figure === 'map' ? (covered, room) => map('card', covered, room) : undefined}
           bell={bell} />
         <PeekAiCard parcel={parcel} />
         <p className="sr-only" role="status">{checked}</p>
+        {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
+          { carrier: displayed.name })}</p>}
         {wrapped && state.words.early && <GiftNote note={state.words.note} from={state.words.from} inside={null} />}
         {wrapped && <GiftSurprise early={!!state.words.early} />}
         {opened && <GiftNote note={state.words.note} from={state.words.from} inside={state.words.name ?? state.name} />}
@@ -662,7 +673,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         <ShipmentFacts parcel={parcel} stage={stage} />
         {carrierKnown && (automatic || moving) && <section className="peekp-journal">
           <TrackingJournal events={wrapped ? collapseGiftRows(parcel.events) : parcel.events} planned={wrapped ? undefined : parcel.plannedEvents}
-            written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly} syncing={checking} fold />
+            written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly} syncing={checking} fold
+            checkingWith={sweeping ? displayed.name : undefined} />
         </section>}
         {!final && !frozen && freshness.kind !== 'live' && <FreshnessLine freshness={freshness} busy={refreshing} onCheck={() => void check()} />}
         <FeedbackQuestion feedback={feedback} />

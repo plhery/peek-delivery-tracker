@@ -690,10 +690,10 @@ the parcels due before them ([openingChecks.ts](../src/server/openingChecks.ts))
 would, is dropped when the schedule would not check the parcel now, and counts for the run as made 2 minutes later, at
 the run's own next check, so no carrier is asked more often. Until each ends, for up to 10 minutes, every read of the
 list names it in `checking` for the apps to follow and marks its parcel's `checking_since`; a read out of sight
-(`hidden=true`) reports these and starts none. The web and Android follow them on `/api/sync/jobs` every 2 seconds for
+(`hidden=true`) reports these and starts none. The web, Android and the iPhone app follow them on `/api/sync/jobs` every 2 seconds for
 up to 45 seconds and reload the list as one ends; meanwhile the parcel's status words shimmer, and if its last check
 didn't move, the card says how long ago it was checked and the page that the carrier didn't answer
-([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt)). A parcel at any other stage changes over hours, and the next run takes it.
+([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt), [ParcelChecks.swift](../ios/PeekDeliveryTracker/ParcelChecks.swift)). A parcel at any other stage changes over hours, and the next run takes it.
 A lookup's link page queues a check of its parcel as it opens when one is due. Until it ends, for up to 10 minutes,
 each read of the link marks the parcel's `checking_since`, reads out of sight included, unless the parcel was never
 checked before; the web page reads again every 2 seconds and shows the check as a parcel page does.

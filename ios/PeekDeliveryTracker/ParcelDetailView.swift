@@ -95,7 +95,8 @@ struct ParcelDetailView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             VStack(alignment: .leading, spacing: 20) {
                                 if showsHistory(parcel) {
-                                    ParcelJournal(parcel: parcel, tint: identity(parcel).ink)
+                                    ParcelJournal(parcel: parcel, tint: identity(parcel).ink,
+                                                  checkingWith: check(parcel)?.sweeping == true ? checkedCarrier(parcel) : nil)
                                 }
                                 syncStatus(parcel, tint: identity(parcel).ink)
                             }
@@ -105,8 +106,9 @@ struct ParcelDetailView: View {
                         .padding(18)
                         .background(Brand.paper, in: RoundedRectangle(cornerRadius: 26))
                         // Below the page, on the ground it lies on, Pip asks whether it is right. Once its reader
-                        // answered, nothing stands there until the parcel's next update; the menu opens it again.
-                        if feedback.standing != nil, feedback.moment != .held {
+                        // answered, nothing stands there until the parcel's next update; the menu opens it again. While
+                        // its carrier is being checked on opening the question waits, then simply appears.
+                        if feedback.standing != nil, feedback.moment != .held, check(parcel)?.sweeping != true {
                             ParcelFeedbackQuestionView(model: feedback)
                                 .padding(.horizontal, 8)
                                 .frame(maxWidth: 640 - 32)
@@ -293,6 +295,16 @@ struct ParcelDetailView: View {
         return parcel.newsAt
     }
 
+    /// The check its opening brought forward, for a parcel of the account's own (`ParcelStore.parcelChecks`).
+    private func check(_ parcel: Parcel) -> ParcelCheck? {
+        sample == nil && !store.isFrozen(parcel) ? store.parcelChecks[parcel.id] : nil
+    }
+
+    /// The carrier a check on opening asks, as the page names it.
+    private func checkedCarrier(_ parcel: Parcel) -> String {
+        catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName
+    }
+
     /// The page shows what the carrier answered: a carrier is being asked, or one has answered.
     private func showsHistory(_ parcel: Parcel) -> Bool {
         catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate
@@ -363,6 +375,10 @@ struct ParcelDetailView: View {
         // A lookup the service forgot is this iPhone's copy alone: nothing on it can be shared, changed or notified any more.
         let frozen = store.isFrozen(parcel)
         let editable = sample == nil && readerLink == nil && !frozen
+        // While a check on opening runs the status and the arrival shimmer, with a line under the status from 10 seconds;
+        // VoiceOver hears each of its states, the carrier's silence included.
+        let check = self.check(parcel)
+        let sweeping = check?.sweeping == true
         // A lookup without an account keeps its postcode off the parcel: the iPhone notes only whether it had one.
         let postcodeGiven = store.postcodeGiven(for: parcel)
 
@@ -580,6 +596,14 @@ struct ParcelDetailView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(localizer.parcelStatus(parcel))
                             .font(.subheadline)
+                            .checkSweep(sweeping)
+                            .checkHeard(check.map { localizer.checkLine($0, carrier: checkedCarrier(parcel)) })
+                        if check == .slow {
+                            Text(localizer.checkLine(.slow, carrier: checkedCarrier(parcel)))
+                                .font(.caption)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityHidden(true)
+                        }
                         // A round that is over names its day in the status, and says no delivery was recorded since, in place of
                         // the estimate it passed (`parcelPageDate`).
                         if parcel.roundOver() {
@@ -598,6 +622,7 @@ struct ParcelDetailView: View {
                                     .accessibilityIdentifier("parcel.wasExpected")
                             } else {
                                 Text(date.text).font(.caption).fullDateHelp(localizer.parcelCompletionFullDate(parcel))
+                                    .checkSweep(sweeping)
                             }
                         }
                     }
@@ -1127,6 +1152,12 @@ struct ParcelDetailView: View {
         return HStack(spacing: 7) {
             // When the carrier was last asked and last said something, as the web says them.
             VStack(alignment: .leading, spacing: 3) {
+                // The carrier didn't answer the check its opening brought forward: said first, in the warning's orange.
+                if check(parcel) == .failed {
+                    Text(localizer.checkLine(.failed, carrier: checkedCarrier(parcel)))
+                        .foregroundStyle(Brand.warning)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let next = parcel.carrierData?.routing?.nextCheckAt.flatMap(DateParser.date), !parcel.isArchived, !frozen {
                     Text(localizer.text("detail.nextCheckAfter", ["date": localizer.abbreviatedDateTime(next)]))
                         .font(.caption)
@@ -2043,10 +2074,13 @@ struct ChangeCarrierView: View {
     }
 }
 
-/// A parcel's tracking history, newest first and grouped by day.
+/// A parcel's tracking history, newest first and grouped by day. While its carrier is being checked on opening
+/// (`checkingWith`, the carrier's name), a row first under today's heading holds the news's place, under a heading of its
+/// own when no scan is from today.
 struct ParcelJournal: View {
     let parcel: Parcel
     let tint: Color
+    var checkingWith: String?
 
     @EnvironmentObject private var localizer: Localizer
     @ObservedObject private var catalog = CarrierCatalog.shared
@@ -2058,9 +2092,10 @@ struct ParcelJournal: View {
     /// the parcel past its registration.
     @State private var showingPredictions: Bool
 
-    init(parcel: Parcel, tint: Color) {
+    init(parcel: Parcel, tint: Color, checkingWith: String? = nil) {
         self.parcel = parcel
         self.tint = tint
+        self.checkingWith = checkingWith
         _showingPredictions = State(initialValue: parcel.writtenAheadOnly)
     }
     /// When the journal last woke for a planned step whose time passed while it was open.
@@ -2130,6 +2165,19 @@ struct ParcelJournal: View {
                     Text(localizer.text(syncing ? "timeline.emptySyncing" : "timeline.empty"))
                         .font(.footnote).foregroundStyle(Brand.secondaryText).padding(.vertical, 12)
                 }
+                // The check's row goes first under today's heading, or under one of its own; VoiceOver hears the check
+                // from the page's status line, not here.
+                let todayFirst = groups.first?.start.map { Calendar.current.isDate($0, inSameDayAs: now) } == true
+                if let checkingWith, !groups.isEmpty, !todayFirst {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(localizer.text("time.today"))
+                            .font(.caption2).textCase(.uppercase).tracking(1)
+                            .foregroundStyle(Brand.secondaryText)
+                            .padding(.top, 22).padding(.bottom, 13)
+                        JournalCheckingRow(carrier: checkingWith)
+                    }
+                    .accessibilityHidden(true)
+                }
                 ForEach(groups) { group in
                     Text(group.label)
                         .font(.caption2).textCase(.uppercase).tracking(1)
@@ -2138,6 +2186,9 @@ struct ParcelJournal: View {
                         .padding(.top, 22).padding(.bottom, 13)
                         .accessibilityAddTraits(.isHeader)
                     VStack(alignment: .leading, spacing: 18) {
+                        if let checkingWith, todayFirst, group.id == groups.first?.id {
+                            JournalCheckingRow(carrier: checkingWith)
+                        }
                         ForEach(group.entries) { entry in
                             JournalEventRow(event: entry.event, relays: entry.relays, runStart: entry.runStart, tint: tint,
                                 isCurrent: entry.id == currentEventID,
@@ -2232,6 +2283,32 @@ private struct JournalDay: Identifiable {
     /// The start of the day; nil for scans without a readable date, which stay last.
     let start: Date?
     var entries: [JournalEntry]
+}
+
+/// The place the news of a check on opening takes in the history: in the time's column a bar 10 high with round ends in
+/// the secondary grey at 18 %, then "Checking with DHL…" in footnote in the secondary grey, shimmering. Hidden from
+/// VoiceOver, which hears the check from the page's status line.
+private struct JournalCheckingRow: View {
+    let carrier: String
+    @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .caption2) private var timeWidth: CGFloat = 38
+    @ScaledMetric(relativeTo: .caption2) private var timeWidthWithPeriod: CGFloat = 64
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .center, spacing: 12))
+        layout {
+            RoundedRectangle(cornerRadius: 5)
+                .fill(Brand.secondaryText.opacity(0.18))
+                .frame(width: localizer.use24HourTime ? timeWidth : timeWidthWithPeriod, height: 10)
+            Text(localizer.text("check.with", ["carrier": carrier]))
+                .font(.footnote).foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+                .checkSweep(true)
+        }
+        .accessibilityHidden(true)
+    }
 }
 
 private struct JournalEventRow: View {

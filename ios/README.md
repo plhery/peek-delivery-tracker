@@ -117,6 +117,13 @@ Settings has the same switch: the device keeps the choice, and an account's foll
 (`showPeekAi`); the widget gallery's sample follows it too. The demo works out its two samples'
 calls for the moment they show, as the web's does.
 
+A parcel the server checks with its carrier as the app opens ([ROUTING.md](../docs/ROUTING.md)) shows it
+as the web does (`ParcelChecks.swift`, `CheckSweep.swift`): its status and expected day shimmer on the
+card and the page, the history holds a row for the news, the page says from 10 seconds that it is still
+checking, and a carrier that didn't answer leaves the card saying how long ago the parcel was checked.
+Pip's question waits until the check ends. The saved list never keeps a check. With Reduce Motion the
+words hold still, dimmed.
+
 With a keyboard, ⌘N adds a parcel, ⌘F searches, ⌘R refreshes where its button shows, ⌘1 to ⌘3
 choose the tabs and ⌘, opens Settings. On the parcel shown, beside the list or over it, ⇧⌘C
 copies its tracking number, ⌃⌘A archives it or brings it back and ⌘⌫ deletes it once confirmed;

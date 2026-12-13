@@ -91,6 +91,7 @@ struct ParcelListView: View {
                     .environment(\.keyboardInFront, inFront(0))
                     .environment(\.marksNewUpdates, store.markNewUpdates)
                     .environment(\.showsPeekAi, store.showPeekAi)
+                    .environment(\.parcelChecks, store.parcelChecks)
             }
 
             Tab(ExperimentalCopy(localizer: localizer).passport, systemImage: "book.closed.fill", value: 1) {
@@ -1999,6 +2000,7 @@ private struct ExperimentalNextDeliveryPass: View {
     @Environment(\.listSearch) private var listSearch
     @Environment(\.marksNewUpdates) private var marksNewUpdates
     @Environment(\.showsPeekAi) private var showsPeekAi
+    @Environment(\.parcelChecks) private var checks
     @State private var appeared = false
     @State private var atlas: WorldAtlas?
     @ObservedObject private var catalog = CarrierCatalog.shared
@@ -2010,6 +2012,9 @@ private struct ExperimentalNextDeliveryPass: View {
     private var placed: Bool { parcel.hasMappedPlace }
     /// New since the parcel was last opened: a dot before the status line, which VoiceOver says first.
     private var marked: Bool { parcel.showsNewUpdate(marking: marksNewUpdates) }
+    /// The check its opening brought forward: while it runs the status line shimmers and VoiceOver hears it after the
+    /// status; once its carrier didn't answer, the line says how old the parcel's last answer is.
+    private var check: ParcelCheck? { decorative ? nil : checks[parcel.id] }
 
     var body: some View {
         if decorative {
@@ -2085,25 +2090,28 @@ private struct ExperimentalNextDeliveryPass: View {
                 NewUpdateDot(shown: marked)
                 HStack(spacing: 5) {
                     if arrived { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
+                    let check = self.check
+                    let heard = localizer.checkHeard(check, carrier: catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName)
                     let status = Text([localizer.parcelStatus(parcel, now: now), parcel.pickupPlace,
                                        localizer.parcelExpectedDay(parcel) ?? (arrived ? localizer.parcelCompletionDate(parcel) : nil)]
                         .compactMap { $0 }.joined(separator: " · "))
+                        + checkedAgo(check, now: now)
                     // Peek AI's own estimate beside the status, or under it where the line has no room.
                     if let words = localizer.parcelPeekAiWords(parcel, shown: showsPeekAi, now: now) {
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 5) {
-                                status.fixedSize()
+                                status.checkSweep(check?.sweeping == true).checkSaid(heard).fixedSize()
                                 Text(verbatim: "·").accessibilityHidden(true)
                                 localizer.peekAiCopy.phrase(words).fixedSize()
                             }
                             // Under it, the words wrap rather than be cut at larger text sizes.
                             VStack(alignment: .leading, spacing: 4) {
-                                status
+                                status.checkSweep(check?.sweeping == true).checkSaid(heard)
                                 localizer.peekAiCopy.phrase(words, wraps: true)
                             }
                         }
                     } else {
-                        status
+                        status.checkSweep(check?.sweeping == true).checkSaid(heard)
                     }
                 }
                 .deliveredLine(arrived)
@@ -2150,6 +2158,12 @@ private struct ExperimentalNextDeliveryPass: View {
             withAnimation(reduceMotion ? nil : .easeOut(duration: 0.5)) { atlas = loaded }
         }
     }
+
+    /// " · checked 2 hours ago" once the carrier didn't answer the check, in the card's ink at 70 %.
+    private func checkedAgo(_ check: ParcelCheck?, now: Date) -> Text {
+        guard let words = localizer.checkedAgo(parcel, check: check, now: now) else { return Text(verbatim: "") }
+        return Text(" · " + words).foregroundStyle(identity.ink.opacity(0.7))
+    }
 }
 
 private struct ExperimentalParcelPassCard: View {
@@ -2176,6 +2190,7 @@ private struct ExperimentalParcelPassCard: View {
     @Environment(\.listSearch) private var listSearch
     @Environment(\.marksNewUpdates) private var marksNewUpdates
     @Environment(\.showsPeekAi) private var showsPeekAi
+    @Environment(\.parcelChecks) private var checks
     @State private var atlas: WorldAtlas?
     @ObservedObject private var catalog = CarrierCatalog.shared
 
@@ -2184,6 +2199,9 @@ private struct ExperimentalParcelPassCard: View {
     }
     /// New since the parcel was last opened: a dot before the status line, which VoiceOver says first.
     private var marked: Bool { parcel.showsNewUpdate(marking: marksNewUpdates) }
+    /// The check its opening brought forward: while it runs the status and the date shimmer and VoiceOver hears it after
+    /// the status; once its carrier didn't answer, the status says how old the parcel's last answer is, in its ink at 70 %.
+    private var check: ParcelCheck? { decorative || frozen ? nil : checks[parcel.id] }
     /// A copy no longer updated of a parcel still on its way says so in place of its estimate; one that arrived needs no mark.
     private var date: String? {
         if frozen, parcel.currentStage?.isFinal != true { return localizer.text("link.frozen.label") }
@@ -2257,19 +2275,21 @@ private struct ExperimentalParcelPassCard: View {
         let date = self.date
         let fullDate = date == nil ? nil : localizer.parcelCompletionFullDate(parcel)
         let peekAi = self.peekAi(at: now)
+        let check = self.check
+        let sweeping = check?.sweeping == true
         return VStack(alignment: .leading, spacing: 5) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 12) {
                     CarrierFleetMark(identity: identity).fixedSize()
                     Spacer(minLength: 0)
                     VStack(alignment: .trailing, spacing: 3) {
-                        if let date { dateLabel(date, full: fullDate).fixedSize() }
+                        if let date { dateLabel(date, full: fullDate).checkSweep(sweeping).fixedSize() }
                         if let peekAi { peekAiLabel(peekAi).fixedSize() }
                     }
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     CarrierFleetMark(identity: identity)
-                    if let date { dateLabel(date, full: fullDate) }
+                    if let date { dateLabel(date, full: fullDate).checkSweep(sweeping) }
                     if let peekAi { peekAiLabel(peekAi, wraps: true) }
                 }
             }
@@ -2294,7 +2314,11 @@ private struct ExperimentalParcelPassCard: View {
                         NewUpdateDot(shown: marked)
                         HStack(spacing: 5) {
                             if parcel.isDelivered { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
-                            Text([localizer.parcelStatus(parcel, now: now), parcel.pickupPlace].compactMap { $0 }.joined(separator: " · "))
+                            (Text([localizer.parcelStatus(parcel, now: now), parcel.pickupPlace].compactMap { $0 }.joined(separator: " · "))
+                                + checkedAgo(check, now: now))
+                                .checkSweep(sweeping)
+                                .checkSaid(localizer.checkHeard(
+                                    check, carrier: catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName))
                         }
                         .deliveredLine(arrived)
                     }
@@ -2340,6 +2364,12 @@ private struct ExperimentalParcelPassCard: View {
     /// Peek AI's words on one line beside the date, or, where they `wrap`, on as many as they need under it.
     private func peekAiLabel(_ words: String, wraps: Bool = false) -> some View {
         localizer.peekAiCopy.phrase(words, wraps: wraps).font(.caption).foregroundStyle(identity.ink)
+    }
+
+    /// " · checked 2 hours ago" once the carrier didn't answer the check, in the status's ink at 70 %.
+    private func checkedAgo(_ check: ParcelCheck?, now: Date) -> Text {
+        guard let words = localizer.checkedAgo(parcel, check: check, now: now) else { return Text(verbatim: "") }
+        return Text(" · " + words).foregroundStyle((drawsRoute ? identity.mapInk : identity.ink).opacity(0.7))
     }
 }
 

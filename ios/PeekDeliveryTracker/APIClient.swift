@@ -524,6 +524,13 @@ final class DeliveryAPIClient {
         if !pending.isEmpty { throw DeliveryAPIError.refreshTimeout }
     }
 
+    /// Which of the jobs, at most twenty, are still queued or running: one the server no longer knows has ended.
+    func runningJobs(_ jobIDs: [UUID]) async throws -> Set<UUID> {
+        let query = jobIDs.prefix(20).map(\.uuidString).joined(separator: ",")
+        let response: SyncJobListResponse = try await request("/api/sync/jobs?ids=\(query)")
+        return Set(response.jobs.filter { $0.status == .queued || $0.status == .running }.map(\.id))
+    }
+
     func notificationPreferences() async throws -> NotificationPreferences {
         try await request("/api/push/preferences")
     }

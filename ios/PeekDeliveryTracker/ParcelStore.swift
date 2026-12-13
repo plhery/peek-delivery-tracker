@@ -75,6 +75,9 @@ final class ParcelStore: ObservableObject {
     /// When the list shown was last read from the server: saved beside the account's saved list, and a guest's
     /// parcels' last answer. Nil when this device never read it.
     @Published private(set) var listReadAt: Date?
+    /// What each of the account's parcels shows while a check its opening brought forward runs (`ParcelChecks`): only
+    /// those that show something.
+    @Published private(set) var parcelChecks: [UUID: ParcelCheck] = [:]
     @Published private(set) var notificationEnableInProgress = false
     @Published private(set) var notificationStateLoaded = false
     @Published private(set) var notificationInvitationDismissed = false
@@ -169,6 +172,12 @@ final class ParcelStore: ObservableObject {
     private var pollingTask: Task<Void, Never>?
     private var jobMonitoringTask: Task<Void, Never>?
     private var refreshTask: Task<Void, Never>?
+    /// The checks an opening brought forward, each followed until when, and the read that follows them (`followChecks`).
+    private var followedChecks: [(job: UUID, until: Date)] = []
+    private var checkFollowTask: Task<Void, Never>?
+    private var checkTickTask: Task<Void, Never>?
+    private var checks: ParcelChecks
+    private let checkClock: ParcelCheckClock
     /// Optimistic changes in flight; a list loaded meanwhile could undo them on screen.
     private var pendingMutations = Set<UUID>()
     private var sendingKeptNoteFiles = false
@@ -235,9 +244,13 @@ final class ParcelStore: ObservableObject {
     /// Each server knows this device by its own id (`AppConfiguration.storageSuffix`).
     static let installationIDKey = "sdt.installationID.v1"
 
+    /// `checks` and `checkClock`: what counts the checks an opening brought forward and times them, which a test gives.
     init(configuration: AppConfiguration = .current, session: SessionStore, localizer: Localizer, transport: URLSession = .shared,
-         device: DeviceParcels? = nil, deviceOrders: DeviceOrders? = nil, deviceNotifications: DeviceNotificationAccess = .system) {
+         device: DeviceParcels? = nil, deviceOrders: DeviceOrders? = nil, deviceNotifications: DeviceNotificationAccess = .system,
+         checks: ParcelChecks? = nil, checkClock: ParcelCheckClock = ParcelCheckClock()) {
         self.configuration = configuration
+        self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0) }
+        self.checkClock = checkClock
         self.deviceNotifications = deviceNotifications
         self.session = session
         self.localizer = localizer
@@ -310,6 +323,13 @@ final class ParcelStore: ObservableObject {
         jobMonitoringTask = nil
         refreshTask?.cancel()
         refreshTask = nil
+        checkFollowTask?.cancel()
+        checkFollowTask = nil
+        checkTickTask?.cancel()
+        checkTickTask = nil
+        followedChecks.removeAll()
+        checks.forget()
+        parcelChecks = [:]
         noteUp()
         heard(nil)
         pendingMutations.removeAll()
@@ -346,6 +366,8 @@ final class ParcelStore: ObservableObject {
         shopWaits = .opening(demo: session.isDemo)
         orders = ordersOnDevice ? deviceOrders.load() : []
         listReadAt = saved != nil ? session.user.flatMap { cache.readAt(userID: $0.id) } : session.isGuest ? device.lastCheckedAt : nil
+        // On screen without a check, its parcels show one the first read brings a moment later.
+        if let saved { observeChecks(saved) }
         undoParcel = nil
         leftOnDevice = nil
         loading = session.isAuthenticated && parcels.isEmpty
@@ -887,10 +909,12 @@ final class ParcelStore: ObservableObject {
         do {
             let read = try await list(hidden: hidden)
             try session.checkGeneration(generation)
+            if let checking = read.checking, !checking.isEmpty { followChecks(checking.map(\.jobID)) }
             guard revision == mutationRevision, sequence == loadSequence, pendingMutations.isEmpty else { return .skipped }
             holdingDeliverySurfaces = false
             showingSavedParcels = false
             heard(read.notice)
+            observeChecks(read.packages)
             let next = seenAsHere(read.packages)
             let changed = next != parcels
             if changed {
@@ -925,6 +949,7 @@ final class ParcelStore: ObservableObject {
                 if authenticationRequired != expired { authenticationRequired = expired }
             }
             if parcels.isEmpty, let ownerID, let cached = cache.load(userID: ownerID) {
+                observeChecks(cached)
                 parcels = cached
                 listReadAt = cache.readAt(userID: ownerID)
                 usingCachedData = true
@@ -1771,6 +1796,8 @@ final class ParcelStore: ObservableObject {
         jobMonitoringTask?.cancel()
         downRetryTask?.cancel()
         refreshTask?.cancel()
+        checkFollowTask?.cancel()
+        checkTickTask?.cancel()
         clearDeliverySurfaces()
     }
 
@@ -2158,6 +2185,59 @@ final class ParcelStore: ObservableObject {
     private func list(hidden: Bool = false) async throws -> PackageListResponse {
         if isDemo { return PackageListResponse(packages: demo.list()) }
         return try await api.packageList(hidden: hidden)
+    }
+
+    /// Takes in what a read of the account's list says of its checks (`ParcelChecks`), and waits for their next moment.
+    private func observeChecks(_ read: [Parcel]) {
+        scheduleCheckTick(checks.observe(read, now: checkClock.now()))
+    }
+
+    private func scheduleCheckTick(_ next: Date?) {
+        if parcelChecks != checks.states { parcelChecks = checks.states }
+        checkTickTask?.cancel()
+        checkTickTask = next.map { moment in
+            let clock = checkClock
+            return Task { [weak self] in
+                guard (try? await clock.sleep(moment)) != nil, !Task.isCancelled, let self else { return }
+                self.checkTickTask = nil
+                self.scheduleCheckTick(self.checks.tick(now: clock.now()))
+            }
+        }
+    }
+
+    /// Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for at most
+    /// 45 s, and reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
+    /// than at the next poll. Several that end together come in one read. An error stops it: the next poll settles them.
+    /// That read is no look at the parcels (`hidden`): the read that named the checks was one already, or, from the Mac's
+    /// menu bar, was none.
+    private func followChecks(_ jobIDs: [UUID]) {
+        let until = checkClock.now().addingTimeInterval(ParcelChecks.giveUp)
+        for job in jobIDs where !followedChecks.contains(where: { $0.job == job }) { followedChecks.append((job, until)) }
+        guard checkFollowTask == nil, !followedChecks.isEmpty else { return }
+        let generation = session.generation
+        let clock = checkClock
+        checkFollowTask = Task { [weak self] in
+            do {
+                while let self, !self.followedChecks.isEmpty {
+                    try await clock.sleep(clock.now().addingTimeInterval(ParcelChecks.poll))
+                    let now = clock.now()
+                    self.followedChecks.removeAll { $0.until <= now }
+                    let ids = self.followedChecks.prefix(20).map(\.job)
+                    if ids.isEmpty { break }
+                    let running = try await self.api.runningJobs(ids)
+                    try self.session.checkGeneration(generation)
+                    let ended = Set(ids.filter { !running.contains($0) })
+                    self.followedChecks.removeAll { ended.contains($0.job) }
+                    if !ended.isEmpty { await self.loadAccountParcels(showSpinner: false, hidden: true) }
+                }
+            } catch {
+                guard let self, !error.isCancellation, generation == self.session.generation else { return }
+                self.followedChecks.removeAll()
+            }
+            // A follow a sign-out cancelled leaves the next one's handle alone.
+            guard let self, generation == self.session.generation, !Task.isCancelled else { return }
+            self.checkFollowTask = nil
+        }
     }
 
     private func upsert(_ parcel: Parcel) {
@@ -3078,7 +3158,8 @@ private final class ParcelCache: @unchecked Sendable {
     func save(_ parcels: [Parcel], userID: UUID) {
         Self.queue.async {
             do {
-                let data = try JSONEncoder.deliveryTracker.encode(parcels)
+                // A check under way when the list was saved is long over: the saved list keeps none (`ParcelChecks`).
+                let data = try JSONEncoder.deliveryTracker.encode(parcels.map(\.withoutCheck))
                 try data.write(
                     to: try Self.fileURL(userID: userID),
                     options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]
@@ -3093,7 +3174,7 @@ private final class ParcelCache: @unchecked Sendable {
     func load(userID: UUID) -> [Parcel]? {
         Self.queue.sync {
             guard let url = try? Self.fileURL(userID: userID), let data = try? Data(contentsOf: url) else { return nil }
-            return try? JSONDecoder.deliveryTracker.decode([Parcel].self, from: data)
+            return (try? JSONDecoder.deliveryTracker.decode([Parcel].self, from: data))?.map(\.withoutCheck)
         }
     }
 
@@ -3169,7 +3250,7 @@ final class DemoRepository {
     func list(now: Date = Date()) -> [Parcel] {
         let parcels = Self.withPeekAi(withFiles(load(now: now)).sorted { $0.createdAt > $1.createdAt }, now: now)
         #if DEBUG
-        return ImportChargesPreview.charging(parcels)
+        return ParcelCheckPreview.checking(ImportChargesPreview.charging(parcels))
         #else
         return parcels
         #endif

@@ -40856,7 +40856,7 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{16}$",
         "confidence": "low",
-        "servedCountriesOnly": true
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://x-cargo.co/",
@@ -41327,7 +41327,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Pacific/Auckland",
     "tracking": {
       "mode": "automatic",
-      "adapter": "freightways-global"
+      "adapter": "freightways-global",
+      "recognitionRank": 668,
+      "recognitionPattern": "^PHC\\d{9}$"
     },
     "trackingUrlTemplate": "https://track.fgmailconnect.co.nz/?id={trackingNumber}",
     "linkRules": [
@@ -41347,7 +41349,13 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:\\d{6,7}-)?((?=[A-Z]*\\d)[A-Z0-9]{8,30})/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^PHC\\d{9}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://track.fgmailconnect.co.nz/"
   },
   "hitch": {
@@ -125465,12 +125473,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "binuo-supply-chain"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "szjd.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://szjd.kingtrans.net/WebTrack",
-    "helpUrl": "http://www.binuologistics.com/zh/about.aspx?classid=0107"
+    "helpUrl": "http://www.binuologistics.com/zh/about.aspx?classid=0107",
+    "trackingUrlTemplate": "https://szjd.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
   },
   "bluestar-global-logistics": {
     "displayName": "Bluestar Global Logistics",
@@ -134166,11 +134185,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "youxin-suhang"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tms.gdyxsh.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://tms.gdyxsh.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://tms.gdyxsh.com:8082/trackIndex.htm",
+    "trackingUrlTemplate": "http://tms.gdyxsh.com:8082/trackIndex.htm?documentCode={trackingNumber}"
   },
   "yto-au": {
     "displayName": "YTO Express Australia",

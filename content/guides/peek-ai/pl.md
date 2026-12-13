@@ -4,7 +4,7 @@ description: Peek AI to własna prognoza Peeka, kiedy przyjdzie twoja przesyłka
 slug: kiedy-przyjdzie-paczka
 picture: Pip, paczka z buzią, zagląda w telefon, na którym karta przesyłki pokazuje małą gwiazdkę i „Peek AI do 16:00” pod datą przewoźnika.
 published: 2026-11-24
-updated: 2026-11-30
+updated: 2026-12-13
 ---
 
 Gdy [Peek](/) ma mocną wskazówkę, kiedy przyjdzie twoja przesyłka, Peek AI podaje to obok daty przewoźnika albo zamiast niej, jeśli przewoźnik żadnej nie podaje: „pewnie do 16:00”, „pewnie dziś lub jutro”, „może wcześniej” albo „dziś raczej nie”. To własna prognoza Peeka, nigdy obietnica przewoźnika, a większość przesyłek nie pokazuje żadnej.
@@ -22,7 +22,7 @@ Widżet „Przesyłki” na [iPhonie](guide:iphone-app) i Androidzie pokazuje pr
 
 ## Kiedy przyjdzie moja paczka? Co może ci powiedzieć Peek AI
 
-Peek AI odzywa się tylko wtedy, gdy ma jedną z pięciu wskazówek, a każda z nich trafiała co najmniej 8 razy na 10 przy przesyłkach śledzonych przez Peek.
+Peek AI odzywa się tylko wtedy, gdy ma jedną z pięciu wskazówek, a każda z nich trafiała co najmniej 7 razy na 10 przy przesyłkach śledzonych przez Peek.
 
 | Wskazówka | Peek AI mówi | Zdanie wyjaśnienia, na przykład |
 | --- | --- | --- |
@@ -67,13 +67,13 @@ Ile zwykle idą przesyłki z Chin, piszemy w poradniku [śledzenie paczki z Chin
 
 ## Jak Peek AI przewiduje dostawę i jak często trafia?
 
-Peek AI to wytrenowany model i tabele reguł na własnym serwerze Peeka, a pokazuje tylko te rodzaje prognoz, które trafiały co najmniej 8 razy na 10.
+Peek AI to wytrenowany model i tabele reguł na własnym serwerze Peeka, a pokazuje tylko te rodzaje prognoz, które trafiały co najmniej 7 razy na 10.
 
-Model, klasyfikator gradient boosting złożony z drzew decyzyjnych, podaje, z jaką szansą przesyłka dotrze najpóźniej w każdy z najbliższych dni doręczeń przewoźnika. Bierze pod uwagę skany i miejsca, w których je zrobiono, przewoźnika, usługę, wagę, strefę czasową i zadeklarowany kraj docelowy, a także to, czy przesyłkę sprawdzano bez konta. Tabele reguł zawierają zwykłą godzinę doręczeń każdego przewoźnika i to, jak często sprawdzał się każdy rodzaj prognozy. „Pewnie dziś lub jutro” po niedotrzymanej dacie przewoźnika czeka też na własny dowód Peeka: pojawia się dopiero, gdy Peek prześledził 30 takich przesyłek w ostatnim roku, a z 30 najnowszych sprawdziło się co najmniej 8 na 10, i znów milknie, jeśli ten wynik spadnie.
+Model, klasyfikator gradient boosting złożony z drzew decyzyjnych, podaje, z jaką szansą przesyłka dotrze najpóźniej w każdy z najbliższych dni doręczeń przewoźnika. Bierze pod uwagę skany i miejsca, w których je zrobiono, przewoźnika, usługę, wagę, strefę czasową i zadeklarowany kraj docelowy, a także to, czy przesyłkę sprawdzano bez konta. Tabele reguł zawierają zwykłą godzinę doręczeń każdego przewoźnika i to, jak często sprawdzał się każdy rodzaj prognozy. „Pewnie dziś lub jutro” po niedotrzymanej dacie przewoźnika czeka też na własny dowód Peeka: pojawia się dopiero, gdy Peek prześledził 30 takich przesyłek w ostatnim roku, a z 30 najnowszych sprawdziło się co najmniej 7 na 10, i znów milknie, jeśli ten wynik spadnie.
 
 Serwer wylicza prognozę za każdym razem, gdy wysyła dane przesyłki do twojego telefonu lub przeglądarki, i nie korzysta przy tym z żadnej zewnętrznej usługi; one tylko ją pokazują. Model ma wyłącznie serwer Peeka: ani model, ani kod, który go trenuje, nie są częścią [otwartego kodu Peeka](guide:developers). To nie jest chatbot.
 
-„Pewność” mówi „Przy podobnych przesyłkach trafia 8 razy na 10.”, a przy „dziś raczej nie” – „O tej porze trafia 8 razy na 10.” Liczba to 8 albo 9: Peek AI nie pokazuje niczego poniżej 8 na 10, nigdy nie podaje więcej niż 9 i zaokrągla w dół.
+„Pewność” mówi „Przy podobnych przesyłkach trafia 7 razy na 10.”, a przy „dziś raczej nie” – „O tej porze trafia 7 razy na 10.” Liczba to 7, 8 albo 9: Peek AI nie pokazuje niczego poniżej 7 na 10, nigdy nie podaje więcej niż 9 i zaokrągla w dół.
 
 ## Jak wyłączyć Peek AI?
 
@@ -88,7 +88,7 @@ Wyłącz „Peek AI” w sekcji „Preferencje” ekranu „Ustawienia” Peeka 
 Z kontem twój wybór przenosi się na pozostałe urządzenia, a podłączeni asystenci przestają dostawać prognozę. Bez konta zostaje w tej przeglądarce albo na tym urządzeniu; poradnik [Peek bez konta](guide:account-or-guest) porównuje obie możliwości.
 
 :::sources
-- [Peek: Peek AI na serwerze](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – pięć wskazówek, 8 na 10, 36 godzin, kiedy milczy, start kursu, 30 ostatnich przypadków, święta
+- [Peek: Peek AI na serwerze](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – pięć wskazówek, 7 na 10, 36 godzin, kiedy milczy, start kursu, 30 ostatnich przypadków, święta
 - [Peek: słowa Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – słowa na kartach i stronach, kiedy kończy się każda prognoza, Pewność
 - [Peek: karta i okno Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – karta, okno pod (i), Pokazuj Peek AI
 - [Peek: model](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – drzewa decyzyjne, co bierze pod uwagę, 45 i 30 dni

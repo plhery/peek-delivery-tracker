@@ -31,7 +31,7 @@ CZY DOWIEM SIĘ, GDY RUSZY?
 Tak, z kontem i bez: powie ci o tym powiadomienie Windows, a znaczek na ikonie Peeka na pasku zadań poczeka, aż zajrzysz. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
-Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 8 razy na 10 albo nic nie mówi.
+Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 7 razy na 10 albo nic nie mówi.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
 Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to swojemu asystentowi AI. Z kontem i bez możesz udostępnić Peekowi numer lub link śledzenia z innej aplikacji albo kliknąć prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę lub wkleić numer śledzenia.

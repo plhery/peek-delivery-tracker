@@ -425,7 +425,7 @@
   "landing.moves.peekAi": "Peek IA estime l’heure",
   "landing.ai.title": "Quand arrivera-t-il vraiment ?",
   "landing.ai.body": "Les transporteurs donnent une date, ou aucune. {{peekAi}} ajoute sa propre estimation quand il y a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui.",
-  "landing.ai.right": "Voit juste au moins 8 fois sur 10",
+  "landing.ai.right": "Voit juste au moins 7 fois sur 10",
   "landing.ai.learned": "Appris des colis suivis par Peek",
   "landing.reviews.title": "Alors, c’est bien ?",
   "landing.reviews.rating": "{{rating}}/5 sur l’App Store",

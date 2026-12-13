@@ -4,7 +4,7 @@ description: Peek AI ist Peeks eigene Schätzung, wann dein Paket kommt, neben d
 slug: wann-kommt-mein-paket
 picture: Pip, das Paket mit Gesicht, späht auf ein Handy, auf dem die Karte eines Pakets unter dem Datum des Paketdienstes ein kleines Funkeln und „Peek AI bis 16:00“ zeigt.
 published: 2026-11-24
-updated: 2026-11-30
+updated: 2026-12-13
 ---
 
 Wenn [Peek](/) einen starken Hinweis hat, wann dein Paket ankommt, sagt Peek AI es neben dem Datum des Paketdienstes, oder an dessen Stelle, wenn der Paketdienst keins nennt: „wahrscheinlich bis 16:00“, „wahrscheinlich heute oder morgen“, „vielleicht früher“ oder „heute eher nicht“. Das ist Peeks eigene Schätzung, nie ein Versprechen des Paketdienstes, und bei den meisten Paketen steht keine.
@@ -22,7 +22,7 @@ Das Widget „Pakete“ auf dem [iPhone](guide:iphone-app) und unter Android zei
 
 ## Wann kommt mein Paket an? Was Peek AI dir sagen kann
 
-Peek AI meldet sich nur, wenn einer von fünf Hinweisen zutrifft, von denen jeder bei den Paketen, die Peek verfolgt hat, in mindestens 8 von 10 Fällen richtig lag.
+Peek AI meldet sich nur, wenn einer von fünf Hinweisen zutrifft, von denen jeder bei den Paketen, die Peek verfolgt hat, in mindestens 7 von 10 Fällen richtig lag.
 
 | Der Hinweis | Peek AI sagt | Die Zeile mit dem Grund, zum Beispiel |
 | --- | --- | --- |
@@ -67,13 +67,13 @@ Wie lange Pakete aus China meist brauchen, steht unter [Paket aus China verfolge
 
 ## Wie sagt Peek AI Lieferzeiten voraus, und wie genau ist es?
 
-Peek AI ist ein trainiertes Modell plus Regeltabellen auf Peeks eigenem Server, und es zeigt nur Arten von Schätzungen, die in mindestens 8 von 10 Fällen richtig lagen.
+Peek AI ist ein trainiertes Modell plus Regeltabellen auf Peeks eigenem Server, und es zeigt nur Arten von Schätzungen, die in mindestens 7 von 10 Fällen richtig lagen.
 
-Das Modell, ein Gradient-Boosting-Klassifikator aus Entscheidungsbäumen, gibt die Wahrscheinlichkeit an, dass ein Paket bis zu jedem der kommenden Zustelltage des Paketdienstes angekommen ist. Es liest die Scans und wo sie stattfanden, den Paketdienst, den Service, das Gewicht, die Zeitzone und das angegebene Zielland, und ob das Paket ohne Konto abgefragt wurde. Die Regeltabellen enthalten die übliche Zustelluhrzeit jedes Paketdienstes und wie oft jede Art von Schätzung eintraf. „Wahrscheinlich heute oder morgen“ nach einem verpassten Datum des Paketdienstes wartet außerdem auf Peeks eigenen Beleg: Es erscheint erst, wenn Peek im vergangenen Jahr 30 solche Pakete verfolgt hat und die Schätzung bei mindestens 8 von 10 der letzten 30 eintraf, und es verstummt wieder, wenn dieser Wert sinkt.
+Das Modell, ein Gradient-Boosting-Klassifikator aus Entscheidungsbäumen, gibt die Wahrscheinlichkeit an, dass ein Paket bis zu jedem der kommenden Zustelltage des Paketdienstes angekommen ist. Es liest die Scans und wo sie stattfanden, den Paketdienst, den Service, das Gewicht, die Zeitzone und das angegebene Zielland, und ob das Paket ohne Konto abgefragt wurde. Die Regeltabellen enthalten die übliche Zustelluhrzeit jedes Paketdienstes und wie oft jede Art von Schätzung eintraf. „Wahrscheinlich heute oder morgen“ nach einem verpassten Datum des Paketdienstes wartet außerdem auf Peeks eigenen Beleg: Es erscheint erst, wenn Peek im vergangenen Jahr 30 solche Pakete verfolgt hat und die Schätzung bei mindestens 7 von 10 der letzten 30 eintraf, und es verstummt wieder, wenn dieser Wert sinkt.
 
 Der Server berechnet die Schätzung jedes Mal, wenn er die Angaben zum Paket an dein Handy oder deinen Browser schickt, ohne einen externen Dienst aufzurufen; dort wird sie nur angezeigt. Nur Peeks Server hat das Modell: Weder das Modell noch der Code, mit dem es trainiert wird, steht in [Peeks Open-Source-Code](guide:developers). Peek AI ist kein Chatbot.
 
-„Wie sicher“ sagt „Bei Paketen wie diesem in 8 von 10 Fällen richtig.“, bei „heute eher nicht“ dagegen „Zu dieser Uhrzeit in 8 von 10 Fällen richtig.“ Die Zahl ist 8 oder 9: Peek AI zeigt nichts unter 8 von 10, behauptet nie mehr als 9 und rundet ab.
+„Wie sicher“ sagt „Bei Paketen wie diesem in 7 von 10 Fällen richtig.“, bei „heute eher nicht“ dagegen „Zu dieser Uhrzeit in 7 von 10 Fällen richtig.“ Die Zahl ist 7, 8 oder 9: Peek AI zeigt nichts unter 7 von 10, behauptet nie mehr als 9 und rundet ab.
 
 ## Wie schalte ich Peek AI aus?
 
@@ -88,7 +88,7 @@ Schalte „Peek AI“ unter „Präferenzen“ in Peeks „Einstellungen“ aus,
 Mit Konto folgt dir die Wahl auf deine anderen Geräte, und verbundene Assistenten bekommen die Schätzung nicht mehr. Ohne Konto bleibt sie in diesem Browser oder auf diesem Gerät; [Peek ohne Konto nutzen](guide:account-or-guest) vergleicht beides.
 
 :::sources
-- [Peek: Peek AI auf dem Server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – die fünf Hinweise, 8 von 10, 36 Stunden, wann Peek AI schweigt, der Start der Tour, die letzten 30 Fälle, Feiertage
+- [Peek: Peek AI auf dem Server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – die fünf Hinweise, 7 von 10, 36 Stunden, wann Peek AI schweigt, der Start der Tour, die letzten 30 Fälle, Feiertage
 - [Peek: die Worte von Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – die Worte auf Karten und Seiten, wann jede Schätzung abläuft, „Wie sicher“
 - [Peek: Karte und Fenster von Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – die Karte, das Fenster hinter (i), „Peek AI zeigen“
 - [Peek: das Modell](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – Entscheidungsbäume, was es liest, 45 und 30 Tage

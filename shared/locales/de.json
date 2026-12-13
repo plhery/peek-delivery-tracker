@@ -425,7 +425,7 @@
   "landing.moves.peekAi": "Peek AI schätzt die Uhrzeit",
   "landing.ai.title": "Wann kommt es wirklich an?",
   "landing.ai.body": "Paketdienste nennen ein Datum oder gar keins. {{peekAi}} ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.",
-  "landing.ai.right": "In mindestens 8 von 10 Fällen richtig",
+  "landing.ai.right": "In mindestens 7 von 10 Fällen richtig",
   "landing.ai.learned": "Gelernt aus den Paketen, die Peek verfolgt hat",
   "landing.reviews.title": "Taugt Peek was?",
   "landing.reviews.rating": "{{rating}} von 5 im App Store",

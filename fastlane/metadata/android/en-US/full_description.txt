@@ -6,7 +6,7 @@ No account needed. No ads.
 
 Will I know when it moves? Yes, account or not. This build has no Google libraries: with a UnifiedPush distributor such as ntfy on the phone, notifications come through it; without one, Peek checks for news about every 15 minutes. Settings › Notifications says which one is in use. Sign in with Google or a code sent to your email to choose how much Peek tells you, and to get an email when it arrives.
 
-When will it really arrive? Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
+When will it really arrive? Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 7 times in 10, or it says nothing.
 
 Do I have to paste every number? Not with an account. Forward the shipping email to your Peek address and Peek adds the package, or leave it to Claude, ChatGPT, or Gemini.
 

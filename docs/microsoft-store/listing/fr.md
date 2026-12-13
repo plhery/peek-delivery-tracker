@@ -31,7 +31,7 @@ EST-CE QUE JE SAURAI QUAND IL BOUGE ?
 Oui, avec ou sans compte : une notification Windows te prévient, et une pastille sur l’icône de Peek dans la barre des tâches attend que tu regardes. Connecte-toi pour choisir quand Peek te prévient (à chaque scan, aux étapes importantes ou seulement à la livraison) et pour recevoir un e-mail à son arrivée.
 
 QUAND ARRIVERA-T-IL VRAIMENT ?
-Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui. Il voit juste au moins 8 fois sur 10, ou il ne dit rien.
+Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui. Il voit juste au moins 7 fois sur 10, ou il ne dit rien.
 
 FAUT-IL COLLER CHAQUE NUMÉRO ?
 Pas si tu as un compte : transfère l’e-mail d’expédition à ton adresse Peek et Peek ajoute le colis, ou laisse faire ton assistant IA. Avec ou sans compte, partage un numéro ou un lien de suivi avec Peek depuis une autre app, ou fais un clic droit sur Peek dans la barre des tâches pour ajouter un colis ou coller un numéro de suivi.

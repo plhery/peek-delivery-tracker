@@ -425,7 +425,7 @@
   "landing.moves.peekAi": "Peek AI 预估几点送达",
   "landing.ai.title": "到底什么时候到？",
   "landing.ai.body": "快递公司会给一个日期，或者干脆不给。{{peekAi}} 在有明确线索时会补上自己的估计：几点送达、更可能是哪一天，或者今天不会到。",
-  "landing.ai.right": "10 次中至少 8 次准确",
+  "landing.ai.right": "10 次中至少 7 次准确",
   "landing.ai.learned": "从 Peek 跟踪过的包裹中学习而来",
   "landing.reviews.title": "好用吗？",
   "landing.reviews.rating": "App Store 评分 {{rating}} 分（满分 5 分）",

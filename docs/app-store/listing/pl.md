@@ -37,7 +37,7 @@ CZY DOWIEM SIĘ, GDY RUSZY?
 Tak, z kontem i bez. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
-Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 8 razy na 10 albo nic nie mówi.
+Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 7 razy na 10 albo nic nie mówi.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
 Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to Claude, ChatGPT lub Gemini.

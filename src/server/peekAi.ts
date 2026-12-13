@@ -18,7 +18,7 @@ import { isRecord, type JsonObject } from './types';
 
 /**
  * Peek AI: when Peek has a strong hint of when a parcel will come, it says so (`peek_ai`), as Peek's own estimate
- * beside the carrier's. Five hints held up on the parcels Peek has followed, each right at least 8 times in 10:
+ * beside the carrier's. Five hints held up on the parcels Peek has followed, each right at least 7 times in 10:
  *
  * - the carrier says today, nothing has gone out for delivery by the afternoon and a check has just heard from the
  *   carrier: not today;
@@ -61,8 +61,11 @@ interface OutTable { hours: Record<string, OutHour>; shares?: number[] }
 
 /** A call by when: made from this chance of arriving by its day, and how often it was right then. */
 type Claim = [from: number, sure: number];
-/** The calls with no carrier date, for parcels of one lane: today or tomorrow, by a day, by the end of next week. */
-interface LaneClaims { soon: Claim; day: Claim; week: Claim }
+/**
+ * The calls with no carrier date, for parcels of one lane: today or tomorrow, by a day, by the end of next week, and
+ * by a day further ahead than `dayAhead` (`far`), where the model was measured on those.
+ */
+interface LaneClaims { soon: Claim; day: Claim; week: Claim; far?: Claim }
 
 /**
  * What a model trained on any hour of the day carries besides: read at the current hour, with the scans Peek had
@@ -75,6 +78,8 @@ export interface PeekAiHourly {
   claims: Record<string, LaneClaims>;
   /** A day up to this many days ahead is named; a later one within next week is "by the end of next week". */
   dayAhead: number;
+  /** A day further ahead is named too, up to this many days, from the lane's `far` chance: before next week's end, or when that call does not hold. */
+  farAhead?: number;
   /** The likeliest day is named from its chance on: [chance from, how often it was the day], ascending. */
   likely: Array<[number, number]>;
   /** Carriers the calls did not hold for: with no carrier date (`noDate`), and sooner than their date (`sooner`). */
@@ -101,8 +106,11 @@ export interface PeekAiBlob extends ModelContext {
 
 /** A call right at most this often, for Peek's word: a measured "10 in 10" comes from too few parcels. */
 const MAX_SURE = 0.95;
-/** A call right less often than this is not said: a model whose measure slipped below 8 in 10 stays quiet. */
-const MIN_SURE = 0.8;
+/**
+ * A call right less often than this is not said: a model whose measure slipped below 7 in 10 stays quiet. How often
+ * its calls should hold above that is the training's choice, between holding more often and saying more, sooner.
+ */
+const MIN_SURE = 0.7;
 /**
  * A call the training measured on a wider set of parcels than the server makes it for waits for the server's own cases
  * (`peek_ai_call_cases`): it is made once this many are known and it was right on at least `MIN_SURE` of the latest
@@ -384,10 +392,11 @@ function hourlyFrom(value: unknown): PeekAiHourly | null {
   const tables = Object.values(value.out).every((table) => isRecord(table) && isRecord(table.hours)
     && Object.values(table.hours).every((hour) => isRecord(hour) && typeof hour.sure === 'number'));
   const claims = isRecord(value.claims.default)
-    && Object.values(value.claims).every((lane) => isRecord(lane) && pair(lane.soon) && pair(lane.day) && pair(lane.week));
+    && Object.values(value.claims).every((lane) => isRecord(lane) && pair(lane.soon) && pair(lane.day) && pair(lane.week)
+      && (lane.far === undefined || pair(lane.far)));
   const strings = (list: unknown) => Array.isArray(list) && list.every((item) => typeof item === 'string');
   return tables && claims && value.likely.every(pair) && strings(value.quiet.noDate) && strings(value.quiet.sooner)
-    ? value as unknown as PeekAiHourly : null;
+    && (value.farAhead === undefined || typeof value.farAhead === 'number') ? value as unknown as PeekAiHourly : null;
 }
 
 const mod = (a: number, b: number) => ((a % b) + b) % b;
@@ -982,10 +991,16 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
     };
     const [soon, day, week] = [by(rules.soon), by(rules.day), by(rules.week)];
     const nextSunday = today + 13 - mod(today + 3, 7);
+    // A day further ahead, where the model was measured on those: it says more than "by the end of next week" when
+    // it comes before that Sunday, and stands in for it when that call does not hold.
+    const far = rules.far && hourly.farAhead !== undefined ? { day: by(rules.far), sure: rules.far[1], ahead: hourly.farAhead } : null;
+    const later = far && far.day > today + hourly.dayAhead && far.day <= today + far.ahead ? far : null;
     // "Today or tomorrow" only when the carrier delivers tomorrow.
     const made = soon <= today + 1 ? said(delivers(today + 1) ? 'today_or_tomorrow' : 'by_day', soon, rules.soon[1])
       : day <= today + hourly.dayAhead ? said('by_day', day, rules.day[1])
-      : week <= nextSunday ? said('by_end_of_next_week', nextSunday, rules.week[1]) : null;
+      : later && later.day < nextSunday ? said('by_day', later.day, later.sure)
+      : week <= nextSunday ? said('by_end_of_next_week', nextSunday, rules.week[1])
+      : later ? said('by_day', later.day, later.sure) : null;
     // Its likeliest day, when one stands out: the day itself where that is the day already named.
     const most = likely ? endDay(delivers, snapDay, likely.days) : null;
     return made && likely && most !== null && isoDay(most) <= made.day ? { ...made, likely_day: isoDay(most), likely_sure: likely.sure } : made;

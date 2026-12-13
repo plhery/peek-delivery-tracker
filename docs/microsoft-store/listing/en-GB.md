@@ -31,7 +31,7 @@ WILL I KNOW WHEN IT MOVES?
 Yes, account or not: a Windows notification tells you, and a badge on Peek’s taskbar icon waits until you look. Sign in to choose how much Peek tells you (every scan, the important steps or delivery only) and to get an email when it arrives.
 
 WHEN WILL IT REALLY ARRIVE?
-Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
+Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 7 times in 10, or it says nothing.
 
 DO I HAVE TO PASTE EVERY NUMBER?
 Not with an account: forward the shipping email to your Peek address and Peek adds the parcel, or leave it to your AI assistant. Account or not, share a number or a tracking link to Peek from another app, or right-click Peek on the taskbar to add a parcel or paste a tracking number.

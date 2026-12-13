@@ -220,16 +220,16 @@ describe("the carrier's day has passed", () => {
     expect(ai(missed({ expected_delivery: '2026-11-17' }), '2026-11-20T14:30:00Z')).toBeNull();
   });
 
-  it("waits until 30 of the server's own cases are known and it was right on 8 in 10 of them", () => {
+  it("waits until 30 of the server's own cases are known and it was right on 7 in 10 of them", () => {
     const now = '2026-11-20T14:30:00Z';
     // The model's own figure is not enough: the training measured it on a wider set of parcels.
     expect(ai(missed(), now)).toBeNull();
     setPeekAiCallRecord('missed_date', { cases: 29, right: 29 });
     expect(ai(missed(), now)).toBeNull();
-    setPeekAiCallRecord('missed_date', { cases: 30, right: 23 });
+    setPeekAiCallRecord('missed_date', { cases: 30, right: 20 });
     expect(ai(missed(), now)).toBeNull();
-    setPeekAiCallRecord('missed_date', { cases: 30, right: 24 });
-    expect(ai(missed(), now)).toMatchObject({ why: 'missed_date', sure: 0.8 });
+    setPeekAiCallRecord('missed_date', { cases: 30, right: 21 });
+    expect(ai(missed(), now)).toMatchObject({ why: 'missed_date', sure: 0.7 });
     setPeekAiCallRecord('missed_date', { cases: 30, right: 30 });
     expect(ai(missed(), now)).toMatchObject({ sure: 0.95 });
   });
@@ -621,7 +621,7 @@ describe('the stored model', () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(captureOperationalError).toHaveBeenCalledWith(expect.any(Error), { component: 'api', operation: 'load_peek_ai_call_record' });
     expect(ai(parcel, '2026-11-20T14:30:00Z')).toMatchObject({ why: 'missed_date' });
-    source.peekAiCallRecord.mockResolvedValue({ cases: 40, right: 31 });
+    source.peekAiCallRecord.mockResolvedValue({ cases: 40, right: 27 });
     await vi.advanceTimersByTimeAsync(1000);
     expect(ai(parcel, '2026-11-20T14:30:00Z')).toBeNull();
     stop();
@@ -660,10 +660,12 @@ describe('the stored model', () => {
     expect(peekAiBlobFrom({ ...blob(), claims })).toBeNull();
   });
 
-  it('says nothing a model measured right less than 8 times in 10', () => {
+  it('says nothing a model measured right less than 7 times in 10', () => {
     const weak = blob();
-    weak.sure.today_or_tomorrow = 0.6;
+    weak.sure.today_or_tomorrow = 0.69;
     expect(ai(row(), '2026-11-20T14:30:00Z', weak)).toBeNull();
+    weak.sure.today_or_tomorrow = 0.74;
+    expect(ai(row(), '2026-11-20T14:30:00Z', weak)).toMatchObject({ says: 'today_or_tomorrow', sure: 0.74 });
   });
 });
 
@@ -698,6 +700,29 @@ describe('a model trained on the hour', () => {
     // Likely today already, on a Saturday the carrier does not follow with a delivery day: a day, not "or tomorrow".
     expect(ai(row({ last_synced_at: '2026-11-21T09:00:00Z' }), '2026-11-21T09:30:00Z', hourly([0.9, 0.95, 0.99])))
       .toMatchObject({ says: 'by_day', day: '2026-11-21', sure: 0.9 });
+  });
+
+  it('names a day further ahead than a week from its own chance: before the end of next week, or when that call does not hold', () => {
+    const further = (far: [number, number], week: [number, number] = [0.9, 0.87]) => ({
+      claims: { default: { soon: [0.85, 0.9], day: [0.9, 0.86], week, far } }, farAhead: 13,
+    }) as Partial<PeekAiHourly>;
+    // Friday 20 November. Likely enough by Saturday the 28th: a day of its own, a day before next week's Sunday.
+    const slow = [0.02, 0.1, 0.2, 0.35, 0.5, 0.62, 0.74, 0.91, 0.97];
+    expect(ai(row(), at, hourly(slow, further([0.9, 0.76]))))
+      .toMatchObject({ says: 'by_day', why: 'no_date', day: '2026-11-28', sure: 0.76, ends_at: '2026-11-29T00:00:00+01:00' });
+    // Its chance asks for more than the week's: the end of next week it is.
+    expect(ai(row(), at, hourly(slow, further([0.98, 0.76])))).toMatchObject({ says: 'by_end_of_next_week', day: '2026-11-29', sure: 0.87 });
+    // By Monday the 30th, past next week: a day where the week's call does not hold, none past the days it was measured on.
+    const slower = [0.02, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.92, 0.97];
+    expect(ai(row(), at, hourly(slower, further([0.9, 0.76])))).toMatchObject({ says: 'by_day', day: '2026-11-30', sure: 0.76 });
+    expect(ai(row(), at, hourly(slower, { ...further([0.9, 0.76]), farAhead: 9 }))).toBeNull();
+    // A day within the week keeps the chance it was measured at, and a model with no such call says as before.
+    expect(ai(row(), at, hourly([0.05, 0.5, 0.7, 0.92, 0.97, 0.99], further([0.6, 0.76])))).toMatchObject({ says: 'by_day', day: '2026-11-24', sure: 0.86 });
+    expect(ai(row(), at, hourly(slow))).toMatchObject({ says: 'by_end_of_next_week' });
+    // Said under 7 times in 10, it is not said.
+    expect(ai(row(), at, hourly(slow, further([0.9, 0.69])))).toBeNull();
+    expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, claims: { default: { soon: [0.85, 0.9], day: [0.9, 0.86], week: [0.9, 0.87], far: [0.9] } } } })).toBeNull();
+    expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, farAhead: '13' } })).toBeNull();
   });
 
   it('measures each call apart for parcels that stay in one country', () => {

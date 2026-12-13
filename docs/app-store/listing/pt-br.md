@@ -37,7 +37,7 @@ VOU SABER QUANDO ELA SE MEXER?
 Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só a entrega) e para receber um e-mail quando ela chegar.
 
 QUANDO CHEGA DE VERDADE?
-As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 8 em cada 10 vezes, ou não diz nada.
+As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 7 em cada 10 vezes, ou não diz nada.
 
 TENHO QUE COLAR CADA CÓDIGO?
 Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o Claude, o ChatGPT ou o Gemini.

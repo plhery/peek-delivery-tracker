@@ -4,7 +4,7 @@ description: Peek IA es la estimación del propio Peek de cuándo llegará tu pa
 slug: cuando-llega-mi-paquete
 picture: Pip, el paquete con cara, asomado a un móvil en el que la tarjeta de un paquete muestra un pequeño destello y «Peek IA antes de las 16:00» bajo la fecha del transportista.
 published: 2026-11-24
-updated: 2026-11-30
+updated: 2026-12-13
 ---
 
 Cuando [Peek](/) tiene una pista clara de cuándo llegará tu paquete, Peek IA lo dice junto a la fecha del transportista, o en su lugar si el transportista no da ninguna: «probablemente antes de las 16:00», «probablemente hoy o mañana», «quizá antes» o «hoy es poco probable». Es una estimación del propio Peek, nunca una promesa del transportista, y la mayoría de los paquetes no muestran ninguna.
@@ -22,7 +22,7 @@ El widget «Paquetes» del [iPhone](guide:iphone-app) y de Android la muestra do
 
 ## ¿Cuándo llegará mi paquete? Lo que Peek IA te puede decir
 
-Peek IA solo dice algo cuando tiene una de estas cinco pistas, cada una de las cuales ha acertado al menos 8 de cada 10 veces con los paquetes que Peek ha seguido.
+Peek IA solo dice algo cuando tiene una de estas cinco pistas, cada una de las cuales ha acertado al menos 7 de cada 10 veces con los paquetes que Peek ha seguido.
 
 | La pista | Peek IA dice | Por qué lo dice, por ejemplo |
 | --- | --- | --- |
@@ -67,13 +67,13 @@ Para los plazos habituales desde China, mira [cómo seguir un paquete de China](
 
 ## ¿Cómo calcula Peek IA cuándo llega un paquete y cuánto acierta?
 
-Peek IA es un modelo entrenado más unas tablas de reglas, en el propio servidor de Peek, y solo muestra los tipos de estimación que acertaron al menos 8 de cada 10 veces.
+Peek IA es un modelo entrenado más unas tablas de reglas, en el propio servidor de Peek, y solo muestra los tipos de estimación que acertaron al menos 7 de cada 10 veces.
 
-El modelo, un clasificador de gradient boosting formado por árboles de decisión, da la probabilidad de que un paquete haya llegado para cada uno de los próximos días de reparto del transportista. Lee los escaneos y dónde se hicieron, el transportista, el servicio, el peso, la zona horaria y el país de destino declarado, y si el paquete se consultó sin cuenta. Las tablas de reglas guardan la hora de entrega habitual de cada transportista y cuántas veces se cumplió cada tipo de estimación. «Probablemente hoy o mañana» tras una fecha del transportista que no se cumplió también espera a que Peek tenga sus propias pruebas: solo aparece cuando Peek ha seguido 30 paquetes así en el último año y al menos 8 de cada 10 de los 30 más recientes se cumplieron, y vuelve a callar si eso baja.
+El modelo, un clasificador de gradient boosting formado por árboles de decisión, da la probabilidad de que un paquete haya llegado para cada uno de los próximos días de reparto del transportista. Lee los escaneos y dónde se hicieron, el transportista, el servicio, el peso, la zona horaria y el país de destino declarado, y si el paquete se consultó sin cuenta. Las tablas de reglas guardan la hora de entrega habitual de cada transportista y cuántas veces se cumplió cada tipo de estimación. «Probablemente hoy o mañana» tras una fecha del transportista que no se cumplió también espera a que Peek tenga sus propias pruebas: solo aparece cuando Peek ha seguido 30 paquetes así en el último año y al menos 7 de cada 10 de los 30 más recientes se cumplieron, y vuelve a callar si eso baja.
 
 El servidor calcula la estimación cada vez que envía los datos del paquete a tu móvil o a tu navegador, sin recurrir a ningún servicio externo; estos solo la muestran. Solo el servidor de Peek tiene el modelo: ni el modelo ni su código de entrenamiento están en [el código abierto de Peek](guide:developers). No es un chatbot.
 
-«Fiabilidad» dice «Acierta 8 de cada 10 veces con paquetes como este.» o, para «hoy es poco probable», «Acierta 8 de cada 10 veces a esta hora.» El número es 8 o 9: Peek IA no muestra nada por debajo de 8 de cada 10, nunca dice más de 9 y redondea hacia abajo.
+«Fiabilidad» dice «Acierta 7 de cada 10 veces con paquetes como este.» o, para «hoy es poco probable», «Acierta 7 de cada 10 veces a esta hora.» El número es 7, 8 o 9: Peek IA no muestra nada por debajo de 7 de cada 10, nunca dice más de 9 y redondea hacia abajo.
 
 ## ¿Cómo desactivo Peek IA?
 
@@ -88,7 +88,7 @@ Desactiva «Peek IA» en «Preferencias», dentro de los «Ajustes» de Peek, o 
 Con una cuenta, tu elección te sigue a tus otros dispositivos, y los asistentes conectados dejan de recibir la estimación. Sin cuenta, se queda en ese navegador o en ese dispositivo; [Peek sin cuenta](guide:account-or-guest) compara las dos opciones.
 
 :::sources
-- [Peek: Peek IA en el servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – las cinco pistas, 8 de cada 10, 36 horas, cuándo no dice nada, el inicio del reparto, los 30 casos más recientes, festivos
+- [Peek: Peek IA en el servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – las cinco pistas, 7 de cada 10, 36 horas, cuándo no dice nada, el inicio del reparto, los 30 casos más recientes, festivos
 - [Peek: las palabras de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – lo que dicen las tarjetas y las páginas, cuándo vence cada estimación, Fiabilidad
 - [Peek: la tarjeta y la hoja de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – la tarjeta, la hoja de (i), Mostrar Peek IA
 - [Peek: el modelo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – árboles de decisión, lo que lee, 45 y 30 días

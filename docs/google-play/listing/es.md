@@ -31,7 +31,7 @@ No hace falta cuenta. Sin anuncios.
 Sí, con cuenta o sin ella. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
-Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 8 de cada 10 veces, o no dice nada.
+Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 7 de cada 10 veces, o no dice nada.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
 Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga Claude, ChatGPT o Gemini.

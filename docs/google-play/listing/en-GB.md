@@ -31,7 +31,7 @@ WILL I KNOW WHEN IT MOVES?
 Yes, account or not. Sign in to choose how much Peek tells you (every scan, the important steps or delivery only) and to get an email when it arrives.
 
 WHEN WILL IT REALLY ARRIVE?
-Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 8 times in 10, or it says nothing.
+Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 7 times in 10, or it says nothing.
 
 DO I HAVE TO PASTE EVERY NUMBER?
 Not with an account. Forward the shipping email to your Peek address and Peek adds the parcel, or leave it to Claude, ChatGPT or Gemini.

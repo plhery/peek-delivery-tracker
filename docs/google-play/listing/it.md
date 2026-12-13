@@ -31,7 +31,7 @@ SAPRÒ QUANDO SI MUOVE?
 Sì, con o senza account. Accedi per scegliere quanto ti dice Peek (ogni scansione, i passaggi importanti o solo la consegna) e per ricevere un’e-mail quando arriva.
 
 QUANDO ARRIVA DAVVERO?
-I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà. Ci prende almeno 8 volte su 10, altrimenti non dice niente.
+I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà. Ci prende almeno 7 volte su 10, altrimenti non dice niente.
 
 DEVO INCOLLARE OGNI NUMERO?
 Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare a Claude, ChatGPT o Gemini.

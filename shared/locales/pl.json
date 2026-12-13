@@ -425,7 +425,7 @@
   "landing.moves.peekAi": "Peek AI szacuje godzinę",
   "landing.ai.title": "Kiedy naprawdę dotrze?",
   "landing.ai.body": "Przewoźnicy podają datę albo nie podają żadnej. {{peekAi}} dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze.",
-  "landing.ai.right": "Trafia co najmniej 8 razy na 10",
+  "landing.ai.right": "Trafia co najmniej 7 razy na 10",
   "landing.ai.learned": "Na podstawie paczek, które śledził Peek",
   "landing.reviews.title": "Czy Peek się sprawdza?",
   "landing.reviews.rating": "{{rating}} na 5 w App Store",

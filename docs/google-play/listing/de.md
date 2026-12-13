@@ -31,7 +31,7 @@ ERFAHRE ICH, WENN SICH ETWAS TUT?
 Ja, mit oder ohne Konto. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 WANN KOMMT ES WIRKLICH AN?
-Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 8 von 10 Fällen richtig oder sagt gar nichts.
+Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 7 von 10 Fällen richtig oder sagt gar nichts.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
 Nicht mit Konto. Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini.

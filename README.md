@@ -37,7 +37,7 @@ your browser. Quiet hours keep the night quiet, and an email can tell you it arr
 
 **When will it really arrive?**<br>
 Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an
-hour, a likelier day, or that today won't happen. Right at least 8 times in 10, or it says
+hour, a likelier day, or that today won't happen. Right at least 7 times in 10, or it says
 nothing. [About Peek AI](https://peektracker.com/guides/when-will-my-parcel-arrive)
 
 **Do I have to paste every number?**<br>

@@ -4,7 +4,7 @@ description: Peek IA est l'estimation de Peek pour l'arrivée de ton colis, à c
 slug: quand-arrive-mon-colis
 picture: Pip, le colis avec un visage, regarde un téléphone où la carte d'un colis affiche, sous la date du transporteur, une petite étincelle et « Peek IA avant 16:00 ».
 published: 2026-11-24
-updated: 2026-11-30
+updated: 2026-12-13
 ---
 
 Quand [Peek](/) a un indice solide sur l'arrivée de ton colis, Peek IA le dit à côté de la date du transporteur, ou à sa place quand le transporteur n'en donne pas : « probablement avant 16:00 », « probablement aujourd’hui ou demain », « peut-être plus tôt » ou « peu probable aujourd’hui ». C'est l'estimation de Peek, jamais une promesse du transporteur, et la plupart des colis n'en affichent aucune.
@@ -22,7 +22,7 @@ Le widget « Colis » sur [iPhone](guide:iphone-app) et sur Android l'affiche qu
 
 ## Quand vais-je recevoir mon colis ? Ce que Peek IA peut te dire
 
-Peek IA ne se prononce que lorsque l'un des cinq indices ci-dessous s'applique, chacun juste au moins 8 fois sur 10 sur les colis suivis par Peek.
+Peek IA ne se prononce que lorsque l'un des cinq indices ci-dessous s'applique, chacun juste au moins 7 fois sur 10 sur les colis suivis par Peek.
 
 | L'indice | Peek IA dit | Sa ligne d'explication, par exemple |
 | --- | --- | --- |
@@ -67,13 +67,13 @@ Pour les délais habituels depuis la Chine, voir [suivre un colis venant de Chin
 
 ## Comment Peek IA prédit-il les délais de livraison, et est-il fiable ?
 
-Peek IA est un modèle entraîné, plus des tables de règles, sur le propre serveur de Peek, et il n'affiche que les types d'estimation qui ont vu juste au moins 8 fois sur 10.
+Peek IA est un modèle entraîné, plus des tables de règles, sur le propre serveur de Peek, et il n'affiche que les types d'estimation qui ont vu juste au moins 7 fois sur 10.
 
-Le modèle, un classifieur à gradient boosting fait d'arbres de décision, donne la probabilité qu'un colis soit arrivé d'ici chacun des prochains jours de livraison du transporteur. Il lit les scans et leur lieu, le transporteur, le service, le poids, le fuseau horaire et le pays de destination déclaré, et si le colis a été consulté sans compte. Les tables de règles contiennent l'heure de livraison habituelle de chaque transporteur et la fréquence à laquelle chaque type d'estimation s'est vérifié. « Probablement aujourd’hui ou demain » après une date du transporteur dépassée attend aussi la preuve de Peek lui-même : il ne s'affiche qu'une fois que Peek a suivi 30 colis de ce genre au cours de l'année écoulée et que l'estimation s'est vérifiée pour au moins 8 sur 10 des 30 derniers, et il se tait de nouveau si ce taux baisse.
+Le modèle, un classifieur à gradient boosting fait d'arbres de décision, donne la probabilité qu'un colis soit arrivé d'ici chacun des prochains jours de livraison du transporteur. Il lit les scans et leur lieu, le transporteur, le service, le poids, le fuseau horaire et le pays de destination déclaré, et si le colis a été consulté sans compte. Les tables de règles contiennent l'heure de livraison habituelle de chaque transporteur et la fréquence à laquelle chaque type d'estimation s'est vérifié. « Probablement aujourd’hui ou demain » après une date du transporteur dépassée attend aussi la preuve de Peek lui-même : il ne s'affiche qu'une fois que Peek a suivi 30 colis de ce genre au cours de l'année écoulée et que l'estimation s'est vérifiée pour au moins 7 sur 10 des 30 derniers, et il se tait de nouveau si ce taux baisse.
 
 Le serveur calcule l'estimation chaque fois qu'il envoie les informations du colis à ton téléphone ou à ton navigateur, sans appeler aucun service extérieur ; ceux-ci ne font que l'afficher. Seul le serveur de Peek détient le modèle : ni lui ni son code d'entraînement ne sont dans [le code open source de Peek](guide:developers). Ce n'est pas un chatbot.
 
-« Fiabilité » dit « Voit juste 8 fois sur 10 pour les colis comme celui-ci. », ou « Voit juste 8 fois sur 10 à cette heure-ci. » pour « peu probable aujourd’hui ». Le nombre est 8 ou 9 : Peek IA n'affiche rien sous 8 sur 10, n'annonce jamais plus de 9, et arrondit à l'inférieur.
+« Fiabilité » dit « Voit juste 7 fois sur 10 pour les colis comme celui-ci. », ou « Voit juste 7 fois sur 10 à cette heure-ci. » pour « peu probable aujourd’hui ». Le nombre est 7, 8 ou 9 : Peek IA n'affiche rien sous 7 sur 10, n'annonce jamais plus de 9, et arrondit à l'inférieur.
 
 ## Comment désactiver Peek IA ?
 
@@ -88,7 +88,7 @@ Désactive « Peek IA » sous « Préférences » dans les « Réglages » de Pe
 Avec un compte, ton choix te suit sur tes autres appareils, et les assistants connectés ne reçoivent plus l'estimation. Sans compte, il reste dans ce navigateur ou sur cet appareil ; [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
 
 :::sources
-- [Peek : Peek IA sur le serveur](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – les cinq indices, 8 fois sur 10, 36 heures, quand il ne dit rien, l'heure de départ de la tournée, les 30 derniers cas, les jours fériés
+- [Peek : Peek IA sur le serveur](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – les cinq indices, 7 fois sur 10, 36 heures, quand il ne dit rien, l'heure de départ de la tournée, les 30 derniers cas, les jours fériés
 - [Peek : les mots de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – les mots des cartes et des pages, quand chaque estimation expire, « Fiabilité »
 - [Peek : la carte et le panneau Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – la carte, le panneau du (i), « Afficher Peek IA »
 - [Peek : le modèle](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – arbres de décision, ce qu'il lit, 45 et 30 jours

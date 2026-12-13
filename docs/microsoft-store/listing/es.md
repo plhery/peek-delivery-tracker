@@ -31,7 +31,7 @@ No hace falta cuenta. Sin anuncios.
 Sí, con cuenta o sin ella: te avisa una notificación de Windows, y un distintivo en el icono de Peek en la barra de tareas espera a que lo mires. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
-Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 8 de cada 10 veces, o no dice nada.
+Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 7 de cada 10 veces, o no dice nada.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
 Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga tu asistente de IA. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.

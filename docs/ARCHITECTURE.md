@@ -1250,10 +1250,13 @@ number, which no carrier tracks.
   also names the day Peek finds likeliest when one stands out (`likely_day`, and how often such a
   day was the day, `likely_sure`): "By the end of next week, most likely Thursday". The days it counts are those the carrier
   delivers on, without the holidays of the country the parcel goes to as the carrier keeps
-  them (`closedDays`). Each kind of call was right at least 8 times
+  them (`closedDays`). Each kind of call was right at least 7 times
   in 10 on the parcels Peek has followed, measured apart, with no carrier date, for parcels that
-  stay in one country, cross a border or show no origin; below that, for a carrier whose parcels
-  its calls did not hold for, once the carrier has planned the
+  stay in one country, cross a border or show no origin: the training makes each from the lowest
+  chance that held as often as it aims for, so a lower aim says more, and names nearer days and
+  earlier hours. A day up to two weeks ahead is named too (`far`), in place of "by the end of
+  next week" when it comes before that Sunday or when that call does not hold. Below 7 in 10,
+  for a carrier whose parcels its calls did not hold for, once the carrier has planned the
   delivery among its steps, when it writes the timeline ahead or the newest moves look
   generated, while an hour or slot it names for today is still to come, or
   against a window of days it gives, it says nothing. For a parcel out for delivery, "by a time"
@@ -1262,7 +1265,7 @@ number, which no carrier tracks.
   tomorrow" after a carrier's day that has passed waits for the server's own parcels, as the
   training measured it on a wider set: the server notes each parcel it would say it of
   (`peek_ai_call_cases`, with the end of the day it names), and says it once it was right on
-  at least 8 in 10 of the latest 30 it can score, of the last year (`peek_ai_call_record`,
+  at least 7 in 10 of the latest 30 it can score, of the last year (`peek_ai_call_record`,
   read hourly); a parcel counts once it arrived or was checked after that day, and an arrival
   counts as right unless a scan of the parcel on its way followed it before the parcel was noted. The model reads, at the
   current hour, the scans stored by now and where they place the parcel, the carrier's own date,

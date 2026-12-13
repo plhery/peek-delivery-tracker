@@ -99,13 +99,14 @@ extension AddByEmailResponse {
     }
 }
 
-/// Whether the server offers the account a forwarding address, and the changes made to it from Settings. The row shows
-/// only once the server says it may: a 404, an error or no account at all leave it hidden.
+/// The account's forwarding address, and the changes made to it from Settings. Settings has the row for every account
+/// from its first frame (`ParcelStore.offersAccountPages`); only a 404, from a server not set up for adding parcels by
+/// email, takes it away.
 @MainActor
 final class AddByEmailModel: ObservableObject {
     /// How the model reaches the account's address: `ParcelStore.addByEmailClient()`.
     struct Client {
-        /// The offer, or nil when the server answers 404: the feature isn't set up or open to the account.
+        /// The offer, or nil when the server answers 404: it isn't set up for adding parcels by email.
         var read: @MainActor () async throws -> AddByEmailResponse?
         /// Makes the address, or a new one in its place.
         var open: @MainActor (_ renew: Bool) async throws -> AddByEmailResponse
@@ -117,8 +118,10 @@ final class AddByEmailModel: ObservableObject {
         var emailNotes: @MainActor (_ on: Bool) async throws -> AddByEmailResponse
     }
 
-    /// Nil hides the row.
+    /// The address, or none yet, as the server last answered: nil until it answers, while the page waits for it.
     @Published private(set) var offer: AddByEmailResponse?
+    /// The server answered 404: it isn't set up for adding parcels by email, and the row goes until the account changes.
+    @Published private(set) var unavailable = false
     @Published private(set) var working = false
     /// Why the last change failed, until the next one.
     @Published private(set) var failure: (any Error)?
@@ -134,14 +137,15 @@ final class AddByEmailModel: ObservableObject {
 
     init(client: Client? = nil) { self.client = client }
 
-    /// The account to read, or none: the row goes with it.
+    /// The account to read, or none. A new account starts with the row, whatever the last one's server answered.
     func configure(_ client: Client?) {
         self.client = client
         changes += 1
+        unavailable = false
         if client == nil { offer = nil; failure = nil; readAt = nil }
     }
 
-    /// Reads the offer. A failure leaves what is shown, which before any answer is no row.
+    /// Reads the offer. A 404 takes the row away; a failure leaves the row and what its page shows.
     func load(now: Date = .now) async {
         guard let client else { offer = nil; return }
         readAt = now
@@ -152,9 +156,16 @@ final class AddByEmailModel: ObservableObject {
             let next = try await client.read()
             guard change == changes, read == reads, !Task.isCancelled else { return }
             offer = next
+            unavailable = next == nil
         } catch {
-            // The row stays as the last answer left it: a moment offline doesn't take it away.
+            // A moment offline doesn't take the row away.
         }
+    }
+
+    /// Reads the offer if none has come: the page, opened before it, asks for it again after a read that failed.
+    func loadIfMissing(now: Date = .now) async {
+        guard offer == nil else { return }
+        await load(now: now)
     }
 
     /// Back in Peek: Gmail's confirmation, sent while the reader was in Gmail, shows without opening Settings again.

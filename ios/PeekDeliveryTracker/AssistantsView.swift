@@ -2,13 +2,15 @@ import SwiftUI
 
 /// The assistants' page in Settings, as the website's: the address to give an assistant, how to add Peek to each one,
 /// what to ask one, and the ones connected, each with Disconnect, then whether the parcels they add are notified. Its
-/// first lines lead to the public page on connecting an assistant, which says the same and more.
+/// first lines lead to the public page on connecting an assistant, which says the same and more. Opened before the
+/// server's answer, it waits for it under them.
 struct AssistantsPage: View {
     @ObservedObject var model: AssistantsModel
 
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dismiss) private var dismiss
     @State private var copied = false
     /// The assistant whose steps are open.
     @State private var open: String?
@@ -38,6 +40,10 @@ struct AssistantsPage: View {
                     steps(offer.mcpURL)
                     uses
                     connected
+                } else {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, minHeight: 120)
+                        .accessibilityIdentifier("assistants.loading")
                 }
             }
             .padding(24)
@@ -50,10 +56,15 @@ struct AssistantsPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if model.working { ToolbarItem(placement: .topBarTrailing) { ProgressView() } } }
         .sheet(isPresented: $showingGuide) { SafariPage(url: guideURL).ignoresSafeArea() }
+        // A server not set up for assistants takes the row away, and the page with it. A Mac's tab goes.
+        .onChange(of: model.unavailable) { _, gone in if gone { dismiss() } }
         #else
         .sheet(isPresented: $showingGuide) { SafariPage(url: guideURL) }
         #endif
         .interactiveDismissDisabled(model.working)
+        // Opened before the answer came, or after a read that failed: the page asks for it, and its answer stays once
+        // the page is left.
+        .onAppear { Task { await model.loadIfMissing() } }
         .onChange(of: model.failure != nil) { _, failed in
             if failed, let failure = model.failure {
                 AccessibilityNotification.Announcement(localizer.errorMessage(failure, fallback: "assistants.failed")).post()

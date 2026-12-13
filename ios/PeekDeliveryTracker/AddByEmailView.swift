@@ -3,7 +3,8 @@ import SwiftUI
 /// The forwarding address's page in Settings. Forwarding one email by hand is all it asks: the address to copy, then
 /// what the last emails did, whether each parcel an email adds is notified and whether what the email lists goes on its
 /// parcel's note (each on unless switched off). Having the mail service forward by itself, with its steps, stays folded
-/// away until wanted, or until Gmail's confirmation is waiting.
+/// away until wanted, or until Gmail's confirmation is waiting. Opened before the server's answer, it waits for it under
+/// its first lines.
 struct AddByEmailPage: View {
     @ObservedObject var model: AddByEmailModel
     /// The account's address, which tells the mail service the steps start on.
@@ -13,6 +14,7 @@ struct AddByEmailPage: View {
 
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var catalog = CarrierCatalog.shared
     @State private var copied = false
     @State private var confirmingRenew = false
@@ -54,6 +56,10 @@ struct AddByEmailPage: View {
                         .disabled(model.working)
                         .accessibilityIdentifier("addByEmail.start")
                     }
+                } else {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, minHeight: 120)
+                        .accessibilityIdentifier("addByEmail.loading")
                 }
             }
             .padding(24)
@@ -65,6 +71,13 @@ struct AddByEmailPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if model.working { ToolbarItem(placement: .topBarTrailing) { ProgressView() } } }
         .interactiveDismissDisabled(model.working)
+        // Opened before the answer came, or after a read that failed: the page asks for it, and its answer stays once
+        // the page is left.
+        .onAppear { Task { await model.loadIfMissing() } }
+        #if os(iOS)
+        // A server not set up for adding parcels by email takes the row away, and the page with it. A Mac's tab goes.
+        .onChange(of: model.unavailable) { _, gone in if gone { dismiss() } }
+        #endif
         // Gmail's confirmation waits in its steps: they open to it, here or on coming back from Gmail.
         .onChange(of: model.offer?.inbox?.confirmation != nil, initial: true) { _, waiting in
             if waiting { forwarding = true }

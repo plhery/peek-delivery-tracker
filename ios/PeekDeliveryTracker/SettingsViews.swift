@@ -506,7 +506,7 @@ struct AccountView: View {
                     profile
                     // Live Activities are kept up to date by pushes to an account. Notifications reach the parcels
                     // followed without one too, where there is a service to send them.
-                    if hasNotifications || addByEmail.offer != nil || assistants.offer != nil || shopsOffered {
+                    if hasNotifications || addsByEmail || connectsAssistants || shopsOffered {
                         SettingsGroup(title: localizer.text("native.deliveries")) {
                             if hasNotifications {
                                 NavigationLink {
@@ -516,8 +516,7 @@ struct AccountView: View {
                                 }
                                 .buttonStyle(.plain)
                             }
-                            // Only once the server offers the account a forwarding address.
-                            if addByEmail.offer != nil {
+                            if addsByEmail {
                                 if hasNotifications { settingsDivider }
                                 NavigationLink {
                                     AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL)
@@ -527,9 +526,8 @@ struct AccountView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.addByEmail")
                             }
-                            // Only once the server says assistants may connect to the account.
-                            if assistants.offer != nil {
-                                if hasNotifications || addByEmail.offer != nil { settingsDivider }
+                            if connectsAssistants {
+                                if hasNotifications || addsByEmail { settingsDivider }
                                 NavigationLink {
                                     AssistantsPage(model: assistants)
                                 } label: {
@@ -540,7 +538,7 @@ struct AccountView: View {
                             }
                             // Only for an account the server lets import from a shop, which it may still call Beta.
                             if shopsOffered {
-                                if hasNotifications || addByEmail.offer != nil || assistants.offer != nil { settingsDivider }
+                                if hasNotifications || addsByEmail || connectsAssistants { settingsDivider }
                                 Button { showingShops = true } label: {
                                     SettingsRow(title: localizer.text("shopImport.title"), symbol: "storefront",
                                                 badge: localizer.text("inbox.experimental"), chevron: true)
@@ -645,6 +643,13 @@ struct AccountView: View {
         }
         .onDisappear(perform: leaveShops)
     }
+
+    /// Add parcels by email, for an account from Settings' first frame, before the server answers: only a 404, from a
+    /// server not set up for it, takes it away.
+    private var addsByEmail: Bool { store.offersAccountPages && !addByEmail.unavailable }
+
+    /// Assistants, on the same terms as Add parcels by email.
+    private var connectsAssistants: Bool { store.offersAccountPages && !assistants.unavailable }
 
     /// Import from shops, where the server offers the account a shop to read from. Not in the demo, but for a preview.
     private var shopsOffered: Bool {
@@ -1332,8 +1337,8 @@ private struct SettingsAppearancePicker: View {
 
 #if os(macOS)
 /// A Mac's Settings window, where iOS has the Account sheet: General, Notifications (for an account, the demo, or the
-/// parcels followed without one), Add parcels by email, Assistants and Import from shops once the server offers them,
-/// then the account.
+/// parcels followed without one), Add parcels by email and Assistants for an account, Import from shops once the server
+/// offers it, then the account.
 struct SettingsWindow: View {
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var store: ParcelStore
@@ -1364,14 +1369,12 @@ struct SettingsWindow: View {
                     }
                 }
             }
-            // Only once the server offers the account a forwarding address.
-            if addByEmail.offer != nil {
+            if addsByEmail {
                 Tab(localizer.text("inbox.row"), systemImage: "envelope") {
                     AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL).frame(height: 540)
                 }
             }
-            // Only once the server says assistants may connect to the account.
-            if assistants.offer != nil {
+            if connectsAssistants {
                 Tab(localizer.text("assistants.row"), systemImage: "globe") {
                     AssistantsPage(model: assistants).frame(height: 540)
                 }
@@ -1417,6 +1420,13 @@ struct SettingsWindow: View {
             if shown { DeliveryAnalytics.shared.action("shop-import-row-shown") }
         }
     }
+
+    /// Add parcels by email, for an account from the window's first frame, before the server answers: only a 404, from
+    /// a server not set up for it, takes its tab away.
+    private var addsByEmail: Bool { store.offersAccountPages && !addByEmail.unavailable }
+
+    /// Assistants, on the same terms as Add parcels by email.
+    private var connectsAssistants: Bool { store.offersAccountPages && !assistants.unavailable }
 
     /// Import from shops, where the server offers the account a shop to read from. Not in the demo, but for a preview.
     private var shopsOffered: Bool {

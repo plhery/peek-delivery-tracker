@@ -287,35 +287,83 @@ final class AddByEmailModelTests: XCTestCase {
         AddByEmailModel.Client(read: read, open: open, close: close, notify: notify, emailNotes: emailNotes)
     }
 
-    func testTheRowShowsOnlyOnceTheServerOffersTheAddress() async {
-        // No account: the demo and a guest have no client.
+    func testTheRowShowsBeforeAnyAnswerAndOnlyA404TakesItAway() async {
+        // No account: the demo and a guest have no client, and Settings no row (`ParcelStore.offersAccountPages`).
         let model = AddByEmailModel()
         await model.load()
         XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable)
 
-        // 404: not open to the account.
-        model.configure(client(read: { nil }))
-        await model.load()
+        // An account: the row shows before any answer, and its page waits for one.
+        model.configure(client(read: { throw DeliveryAPIError.serviceFailed(502) }))
+        XCTAssertFalse(model.unavailable)
         XCTAssertNil(model.offer)
 
-        // An error before any answer: no row.
-        model.configure(client(read: { throw DeliveryAPIError.serviceFailed(502) }))
+        // A failed read leaves the row.
         await model.load()
+        XCTAssertFalse(model.unavailable)
         XCTAssertNil(model.offer)
 
         // Offered, with or without an address yet.
         model.configure(client(read: { [none] in none }))
         await model.load()
         XCTAssertEqual(model.offer, none)
+        XCTAssertFalse(model.unavailable)
 
-        // A moment offline afterwards leaves the row.
+        // A moment offline afterwards leaves the row and what its page shows.
         model.configure(client(read: { throw URLError(.notConnectedToInternet) }))
         await model.load()
         XCTAssertEqual(model.offer, none)
+        XCTAssertFalse(model.unavailable)
 
-        // Signed out: it goes.
+        // 404: the server isn't set up for adding parcels by email, and the row goes.
+        model.configure(client(read: { nil }))
+        await model.load()
+        XCTAssertNil(model.offer)
+        XCTAssertTrue(model.unavailable)
+
+        // Another account starts with the row again, until its own server answers.
+        model.configure(client(read: { [none] in none }))
+        XCTAssertFalse(model.unavailable)
+        await model.load()
+        XCTAssertEqual(model.offer, none)
+
+        // Signed out: the 404 goes with the account.
+        model.configure(client(read: { nil }))
+        await model.load()
+        XCTAssertTrue(model.unavailable)
         model.configure(nil)
         XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable)
+    }
+
+    func testThePageReadsTheOfferWhenNoneCameAndTriesAgainAfterAFailedRead() async {
+        nonisolated(unsafe) var reads = 0
+        nonisolated(unsafe) var online = false
+        let model = AddByEmailModel(client: client(read: { [none] in
+            reads += 1
+            guard online else { throw URLError(.notConnectedToInternet) }
+            return none
+        }))
+        // Settings' read, offline: the row stays, and the page waits.
+        await model.load()
+        XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable)
+
+        // Opening the page tries again.
+        online = true
+        await model.loadIfMissing()
+        XCTAssertEqual(reads, 2)
+        XCTAssertEqual(model.offer, none)
+
+        // With the offer there, opening it again reads nothing.
+        await model.loadIfMissing()
+        XCTAssertEqual(reads, 2)
+
+        // A page opened before the answer of a server not set up for it finds the 404 itself, and goes with the row.
+        let elsewhere = AddByEmailModel(client: client(read: { nil }))
+        await elsewhere.loadIfMissing()
+        XCTAssertTrue(elsewhere.unavailable)
     }
 
     func testTurningOnRenewingAndOffKeepTheRowAndSayWhyAChangeFailed() async {
@@ -524,20 +572,25 @@ final class AddByEmailModelTests: XCTestCase {
                                 deviceNotifications: Self.quietNotifications)
         store.setDeliveryLiveActivitiesEnabled(false)
         XCTAssertNil(store.addByEmailClient(), "Signed out, there is no address to ask for")
+        XCTAssertFalse(store.offersAccountPages, "Signed out, Settings has no row")
         let asked = requests.count
 
         try await session.verifyCode(email: "test@example.test", code: "123456")
         XCTAssertEqual(requests.count, asked)
+        XCTAssertTrue(store.offersAccountPages, "Signed in, the row shows before any answer")
         let model = AddByEmailModel()
         model.configure(store.addByEmailClient())
+        XCTAssertFalse(model.unavailable)
         await model.load()
-        XCTAssertNil(model.offer, "404: the row stays hidden")
+        XCTAssertNil(model.offer)
+        XCTAssertTrue(model.unavailable, "404: the server isn't set up for it, and the row goes")
         XCTAssertEqual(requests.last?.method, "GET")
         XCTAssertEqual(requests.last?.authorization, "Bearer access")
         XCTAssertTrue(session.isAuthenticated, "A 404 signs nobody out")
 
         offered = true
         await model.load()
+        XCTAssertFalse(model.unavailable)
         XCTAssertEqual(model.offer?.dailyLimit, 50)
         XCTAssertNil(model.offer?.inbox)
 
@@ -578,6 +631,7 @@ final class AddByEmailModelTests: XCTestCase {
         demoStore.setDeliveryLiveActivitiesEnabled(false)
         demoSession.enterDemo()
         XCTAssertNil(demoStore.addByEmailClient())
+        XCTAssertFalse(demoStore.offersAccountPages, "The demo has no row")
         model.configure(demoStore.addByEmailClient())
         XCTAssertNil(model.offer)
         XCTAssertEqual(requests.count, count)
@@ -816,20 +870,32 @@ final class AssistantsTests: XCTestCase {
         XCTAssertEqual(model.offer?.notifyAdded, true)
     }
 
-    func testTheRowShowsOnceOfferedAndDisconnectTakesTheAssistantAway() async {
+    func testTheRowShowsBeforeAnyAnswerOnlyA404TakesItAwayAndDisconnectTakesTheAssistantAway() async {
         let connection = AssistantConnection(id: UUID(), kind: .oauth, name: "Claude", scopes: [.parcelsRead], createdAt: "2026-11-01T09:00:00Z")
         let token = AssistantConnection(id: UUID(), kind: .personal, name: "Script", scopes: [.parcelsRead], createdAt: "2026-11-01T09:00:00Z")
         let offer = AssistantsResponse(connections: [connection, token], mcpURL: address, notifyAdded: true)
         nonisolated(unsafe) var revoked: [UUID] = []
+        // No account: the demo and a guest have no client, and Settings no row (`ParcelStore.offersAccountPages`).
         let model = AssistantsModel()
         await model.load()
         XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable)
 
+        // An account: the row shows before any answer, and a failed read leaves it.
+        model.configure(AssistantsModel.Client(read: { throw URLError(.notConnectedToInternet) }, revoke: { _ in }))
+        XCTAssertFalse(model.unavailable)
+        await model.load()
+        XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable)
+
+        // 404: the server isn't set up for assistants, and the row goes until the account changes.
         model.configure(AssistantsModel.Client(read: { nil }, revoke: { _ in }))
         await model.load()
         XCTAssertNil(model.offer)
+        XCTAssertTrue(model.unavailable)
 
         model.configure(AssistantsModel.Client(read: { offer }, revoke: { revoked.append($0) }))
+        XCTAssertFalse(model.unavailable)
         await model.load()
         XCTAssertEqual(model.assistants, [connection])
 
@@ -845,7 +911,48 @@ final class AssistantsTests: XCTestCase {
         XCTAssertNotNil(model.failure)
         XCTAssertEqual(model.assistants, [connection])
 
+        // A moment offline leaves the row and what its page shows.
+        model.configure(AssistantsModel.Client(read: { throw URLError(.notConnectedToInternet) }, revoke: { _ in }))
+        await model.load()
+        XCTAssertEqual(model.assistants, [connection])
+        XCTAssertFalse(model.unavailable)
+
+        model.configure(AssistantsModel.Client(read: { nil }, revoke: { _ in }))
+        await model.load()
+        XCTAssertTrue(model.unavailable)
         model.configure(nil)
         XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable, "Signed out: the 404 goes with the account")
+    }
+
+    func testThePageReadsTheOfferWhenNoneCameAndTriesAgainAfterAFailedRead() async {
+        let offer = AssistantsResponse(connections: [], mcpURL: address, notifyAdded: true)
+        nonisolated(unsafe) var reads = 0
+        nonisolated(unsafe) var online = false
+        let model = AssistantsModel(client: AssistantsModel.Client(read: {
+            reads += 1
+            guard online else { throw URLError(.notConnectedToInternet) }
+            return offer
+        }, revoke: { _ in }))
+        // Settings' read, offline: the row stays, and the page waits.
+        await model.load()
+        XCTAssertNil(model.offer)
+        XCTAssertFalse(model.unavailable)
+
+        // Opening the page tries again.
+        online = true
+        await model.loadIfMissing()
+        XCTAssertEqual(reads, 2)
+        XCTAssertEqual(model.offer, offer)
+
+        // With the offer there, opening it again reads nothing.
+        await model.loadIfMissing()
+        XCTAssertEqual(reads, 2)
+
+        // A page opened before the answer of a server not set up for assistants finds the 404 itself, and goes with
+        // the row.
+        let elsewhere = AssistantsModel(client: AssistantsModel.Client(read: { nil }, revoke: { _ in }))
+        await elsewhere.loadIfMissing()
+        XCTAssertTrue(elsewhere.unavailable)
     }
 }

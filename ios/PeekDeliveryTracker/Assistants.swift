@@ -223,13 +223,13 @@ struct AssistantSetup: Decodable, Identifiable, Sendable {
     static let selfHostingGuide = AppConfiguration.sourceURL.appending(path: "blob/main/docs/DEPLOYMENT.md")
 }
 
-/// The account's assistants, and Disconnect. The row shows only once the server says assistants may connect to the
-/// account: a 404, an error or no account at all leave it hidden.
+/// The account's assistants, and Disconnect. Settings has the row for every account from its first frame
+/// (`ParcelStore.offersAccountPages`); only a 404, from a server not set up for assistants, takes it away.
 @MainActor
 final class AssistantsModel: ObservableObject {
     /// How the model reaches the account's assistants: `ParcelStore.assistantsClient()`.
     struct Client {
-        /// The offer, or nil when the server answers 404: the feature isn't set up or open to the account.
+        /// The offer, or nil when the server answers 404: it isn't set up for assistants.
         var read: @MainActor () async throws -> AssistantsResponse?
         /// Disconnects an assistant; one already gone counts as done.
         var revoke: @MainActor (_ id: UUID) async throws -> Void
@@ -237,8 +237,11 @@ final class AssistantsModel: ObservableObject {
         var notify: @MainActor (_ on: Bool) async throws -> AssistantsResponse? = { _ in nil }
     }
 
-    /// Nil hides the row.
+    /// The address for assistants and the ones connected, as the server last answered: nil until it answers, while the
+    /// page waits for it.
     @Published private(set) var offer: AssistantsResponse?
+    /// The server answered 404: it isn't set up for assistants, and the row goes until the account changes.
+    @Published private(set) var unavailable = false
     @Published private(set) var working = false
     /// Why the last change failed, until the next one.
     @Published private(set) var failure: (any Error)?
@@ -250,14 +253,15 @@ final class AssistantsModel: ObservableObject {
 
     init(client: Client? = nil) { self.client = client }
 
-    /// The account to read, or none: the row goes with it.
+    /// The account to read, or none. A new account starts with the row, whatever the last one's server answered.
     func configure(_ client: Client?) {
         self.client = client
         changes += 1
+        unavailable = false
         if client == nil { offer = nil; failure = nil }
     }
 
-    /// Reads the offer. A failure leaves what is shown, which before any answer is no row.
+    /// Reads the offer. A 404 takes the row away; a failure leaves the row and what its page shows.
     func load() async {
         guard let client else { offer = nil; return }
         reads += 1
@@ -267,9 +271,16 @@ final class AssistantsModel: ObservableObject {
             let next = try await client.read()
             guard change == changes, read == reads, !Task.isCancelled else { return }
             offer = next
+            unavailable = next == nil
         } catch {
-            // The row stays as the last answer left it: a moment offline doesn't take it away.
+            // A moment offline doesn't take the row away.
         }
+    }
+
+    /// Reads the offer if none has come: the page, opened before it, asks for it again after a read that failed.
+    func loadIfMissing() async {
+        guard offer == nil else { return }
+        await load()
     }
 
     /// The assistants connected with OAuth: personal tokens have no screen.

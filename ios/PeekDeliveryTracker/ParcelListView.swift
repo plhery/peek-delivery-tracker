@@ -2288,9 +2288,10 @@ private struct ExperimentalParcelPassCard: View {
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
-                // Its flag says the carrier posts a pre-written timeline (not while the outage chip takes its place).
-                .countsWrittenAhead(parcel, shown: flag != nil && flag == notice && parcel.writtenAheadOnly
-                    && parcel.writtenAheadBy.map(localizer.writtenAheadLine) == notice)
+                // Its flag names how far the carrier's pre-written route goes, or says it posts a pre-written timeline (not
+                // while the outage chip takes its place).
+                .countsWrittenAhead(parcel, shown: flag != nil && flag == notice
+                    && localizer.writtenAheadLine(for: parcel) == notice ? parcel.writtenAheadLine : nil)
                 .countsShopLine(parcel, shop: shop)
         }
     }
@@ -3593,12 +3594,13 @@ extension View {
             .onChange(of: roundOver) { _, now in RoundOverShown.count(parcel.id, now) }
     }
 
-    /// Counts a card's flag or a parcel's page saying the carrier posts a pre-written timeline, not real scans
-    /// (`Parcel.writtenAheadOnly`), while `shown`: once a day for each parcel (`WrittenAheadShown`), as the web and Android
-    /// count their cards and pages.
-    func countsWrittenAhead(_ parcel: Parcel, shown: Bool) -> some View {
-        onAppear { WrittenAheadShown.count(parcel.id, shown) }
-            .onChange(of: shown) { _, now in WrittenAheadShown.count(parcel.id, now) }
+    /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`
+    /// (`Parcel.writtenAheadLine`): how far that route goes, as no real scan (`WrittenAheadStepShown`), or that it posts a
+    /// pre-written timeline, not real scans (`WrittenAheadShown`); each once a day for each parcel, as the web counts its
+    /// cards and pages.
+    func countsWrittenAhead(_ parcel: Parcel, shown: WrittenAheadLine?) -> some View {
+        onAppear { shown?.shown.count(parcel.id, true) }
+            .onChange(of: shown) { _, now in now?.shown.count(parcel.id, true) }
     }
 
     /// Counts a card saying the shop its parcel was bought from (`shop-line-shown`), once for each parcel while the

@@ -871,6 +871,21 @@ final class Localizer: ObservableObject {
         text("attention.writtenAhead", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName])
     }
 
+    /// "Pre-written by Meiteshun Logistics, not a real scan: At customs", naming `carrier`, which wrote it, and the
+    /// written step's `stage` (`Parcel.writtenAheadStep`).
+    func writtenAheadStepLine(_ carrier: CarrierID, stage: TrackingStage) -> String {
+        text("attention.writtenAheadStep", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName,
+                                            "stage": text(stage.localizationKey)])
+    }
+
+    /// What the card's flag and the page say of a carrier that writes the parcel's route ahead (`Parcel.writtenAheadLine`):
+    /// how far that route goes, as no real scan, or that its timeline is pre-written. None for another parcel.
+    func writtenAheadLine(for parcel: Parcel) -> String? {
+        guard let writer = parcel.writtenAheadBy else { return nil }
+        if let step = parcel.writtenAheadStep { return writtenAheadStepLine(writer, stage: step.stage) }
+        return parcel.writtenAheadOnly ? writtenAheadLine(writer) : nil
+    }
+
     /// Why a parcel's check failed, from the service's stable code alone: diagnostics never reach the reader. `website` is
     /// false for a carrier the catalog gives no page (`CarrierCatalog.hasWebsite`): no message then sends the reader to
     /// its website.

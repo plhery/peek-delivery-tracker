@@ -574,11 +574,41 @@ extension Parcel {
     }
 
     /// Whether the carrier writes the parcel's whole timeline in advance (`writtenAheadBy`) and nothing past the order's
-    /// registration is confirmed: the stage stays registered, or waiting without the registration, and one line says why
-    /// (`Localizer.writtenAheadLine`), on the card in place of the stalled or not-announced flag's words and on the page
-    /// under the status, where the history shows the carrier's pre-written steps open. Open parcels only.
+    /// registration is confirmed: the stage stays registered, or waiting without the registration, and, with no written
+    /// step past the scans to name (`writtenAheadStep`), one line says why (`Localizer.writtenAheadLine`), on the card in
+    /// place of the stalled or not-announced flag's words and on the page under the status, where the history shows the
+    /// carrier's pre-written steps open. Open parcels only.
     var writtenAheadOnly: Bool {
         writtenAheadBy != nil && !isArchived && [nil, .pending, .registered].contains(currentStage)
+    }
+
+    /// How far the route the carrier wrote in advance (`writtenAheadBy`) takes the parcel past its scans: the newest of
+    /// the written steps whose time has passed (`writtenAheadEvents`), dated after every scan the carrier made and no step
+    /// back from the parcel's stage; of two at one time, the later in the list. Readers expect to see the parcel move, so
+    /// the card's flag and the page name its stage, as pre-written and no real scan (`Localizer.writtenAheadStepLine`),
+    /// the progress rail draws it dashed, and the history shows the written steps open. Every carrier that writes its
+    /// route ahead alike, as on the web (`writtenAheadStep`). Open parcels only.
+    var writtenAheadStep: PlannedTrackingEvent? {
+        guard writtenAheadBy != nil, !isArchived, let written = writtenAheadEvents, !written.isEmpty else { return nil }
+        let current = currentStage
+        if current == .delivered || current == .returned { return nil }
+        // A status seen at a check carries the check's time, not the carrier's.
+        let scanned = trackingEvents.filter { $0.stage != .pending && $0.observed != true }
+            .compactMap(\.displayDate).max() ?? .distantPast
+        let reached = current?.metadata.progress ?? -1
+        var furthest: (step: PlannedTrackingEvent, at: Date)?
+        for step in written {
+            guard let at = step.displayDate, at > scanned, step.stage.metadata.progress >= reached else { continue }
+            if furthest.map({ at >= $0.at }) ?? true { furthest = (step, at) }
+        }
+        return furthest?.step
+    }
+
+    /// Which line the parcel's card and page say of a carrier that writes its route ahead: how far that route goes
+    /// (`writtenAheadStep`), or, with no such step and nothing confirmed past the registration, that its timeline is
+    /// pre-written (`writtenAheadOnly`). Its words are `Localizer.writtenAheadLine(for:)`.
+    var writtenAheadLine: WrittenAheadLine? {
+        writtenAheadStep != nil ? .step : writtenAheadOnly ? .timeline : nil
     }
 
     /// What the history opens with when the carrier's site shows steps no scan confirms: those it planned whose time is
@@ -809,6 +839,22 @@ final class ShownOnceADay {
 /// it on a page load and Android while it runs.
 @MainActor let WrittenAheadShown = ShownOnceADay("parcel-written-ahead-shown")
 
+/// Counts `parcel-written-ahead-step-shown` as a card's flag or a parcel's page names how far the carrier's pre-written
+/// route goes, as no real scan (`Parcel.writtenAheadStep`), in place of `WrittenAheadShown`: at most once a day for each
+/// parcel while the app runs, as the web counts it on a page load.
+@MainActor let WrittenAheadStepShown = ShownOnceADay("parcel-written-ahead-step-shown")
+
+/// The line a parcel's card and page say of a carrier that writes its route ahead (`Parcel.writtenAheadLine`).
+enum WrittenAheadLine: Sendable {
+    /// How far its route goes, as no real scan (`Parcel.writtenAheadStep`).
+    case step
+    /// That its timeline is pre-written, not real scans (`Parcel.writtenAheadOnly`).
+    case timeline
+
+    /// What counts the line as shown.
+    @MainActor var shown: ShownOnceADay { self == .step ? WrittenAheadStepShown : WrittenAheadShown }
+}
+
 /// Counts `peek-ai-likely-shown` as a card or a parcel's page adds Peek AI's likeliest day to its words ("by end of next
 /// week, most likely Thu 3 Dec"): at most once a day for each parcel while the app runs, as the web counts it on a page
 /// load.
@@ -837,13 +883,13 @@ enum ParcelAttention: String, Sendable {
 
     /// What a card's flag says of `parcel`. One that went quiet names the day of its current scan ("No tracking update
     /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is
-    /// over, that no delivery was recorded yet; one whose carrier wrote its whole timeline ahead, with nothing confirmed
-    /// past the registration, that it is pre-written (`Parcel.writtenAheadOnly`).
+    /// over, that no delivery was recorded yet; one whose carrier wrote its route ahead, how far that route goes, as no
+    /// real scan (`Parcel.writtenAheadStep`), or, with no such step and nothing confirmed past the registration, that it
+    /// is pre-written (`Parcel.writtenAheadOnly`).
     @MainActor func text(for parcel: Parcel, _ localizer: Localizer, now: Date = Date()) -> String {
-        // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: the flag says why.
-        if self == .stalled || self == .notAnnounced, parcel.writtenAheadOnly, let writer = parcel.writtenAheadBy {
-            return localizer.writtenAheadLine(writer)
-        }
+        // A carrier that wrote its route ahead: the flag names how far that route goes, as no real scan, or, with no written
+        // step past the scans and nothing confirmed past the order's registration, says the timeline is pre-written.
+        if self == .stalled || self == .notAnnounced, let line = localizer.writtenAheadLine(for: parcel) { return line }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if self == .stalled, parcel.currentEvent?.stage == .outForDelivery { return localizer.text("attention.noDeliveryYet") }
         guard self == .stalled, let latest = parcel.currentEvent?.displayDate else { return localizer.text(localizationKey) }
@@ -857,6 +903,17 @@ enum PredictedLine: Equatable {
     case steps([PlannedTrackingEvent])
     /// The line alone: the carrier writes its route ahead but names no step in words.
     case note
+
+    /// What the line says, as on the web (`TrackingJournal`): for a carrier that writes its route ahead (`writtenAhead`),
+    /// that its site lists the whole route in advance, delivery included, or, when steps are listed and none of them is a
+    /// delivery, only that it wrote them before they happened; for another carrier, that they're only predictions.
+    func noteKey(writtenAhead: Bool) -> String {
+        guard writtenAhead else { return "timeline.predicted.note" }
+        if case .steps(let steps) = self, !steps.contains(where: { $0.stage == .delivered }) {
+            return "timeline.writtenAhead.noteWithoutDelivery"
+        }
+        return "timeline.writtenAhead.note"
+    }
 }
 
 enum ParcelStatusFilter: String, CaseIterable, Identifiable {

@@ -298,6 +298,9 @@ struct ExperimentalCarrierToken: View {
 
 struct ExperimentalJourneyRail: View {
     let stage: TrackingStage?
+    /// The stage the carrier's route written in advance reaches past the scans (`Parcel.writtenAheadStep`): the steps on
+    /// to it are dashed, never filled, as no real scan.
+    var written: TrackingStage? = nil
     let tint: Color
     var compact = false
     /// Nothing has started: every step is empty, as for an order no carrier has yet.
@@ -306,14 +309,36 @@ struct ExperimentalJourneyRail: View {
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// How one of the rail's steps is drawn.
+    enum Step: Equatable {
+        case filled, written, empty
+    }
+
+    /// The rail's steps: filled up to the parcel's stage, dashed on to the stage its carrier's route written in advance
+    /// reaches (`written`), as the web's progress track (`ProgressTrack`).
+    static func steps(stage: TrackingStage?, written: TrackingStage?, empty: Bool = false) -> [Step] {
+        let last = TrackingStage.core.count - 1
+        let current = empty ? -1 : max(0, min(stage?.metadata.progress ?? 0, last))
+        let reach = empty ? -1 : written.map { min($0.metadata.progress, last) } ?? -1
+        return TrackingStage.core.indices.map { $0 <= current ? .filled : $0 <= reach ? .written : .empty }
+    }
+
     var body: some View {
         let current = empty ? -1 : max(0, min(stage?.metadata.progress ?? 0, TrackingStage.core.count - 1))
 
         HStack(spacing: compact ? 4 : 5) {
-            ForEach(Array(TrackingStage.core.enumerated()), id: \.offset) { index, _ in
-                Capsule()
-                    .fill(index <= current ? tint : Color.secondary.opacity(0.15))
-                    .frame(height: 3)
+            ForEach(Array(Self.steps(stage: stage, written: written, empty: empty).enumerated()), id: \.offset) { _, step in
+                if step == .written {
+                    // Written in advance: 4 pt dashes 3 pt apart, in the tint at 45 %, as on the web.
+                    DashedRule(axis: .horizontal)
+                        .stroke(tint.opacity(0.45), style: StrokeStyle(lineWidth: 3, dash: [4, 3]))
+                        .frame(height: 3)
+                        .clipShape(Capsule())
+                } else {
+                    Capsule()
+                        .fill(step == .filled ? tint : Color.secondary.opacity(0.15))
+                        .frame(height: 3)
+                }
             }
         }
         .frame(height: 3)

@@ -2831,6 +2831,213 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(RoundOverShown.take(first, now: morning, calendar: calendar))
     }
 
+    /// The rail's steps as the web's test writes its progress track: filled (#), dashed (~) or empty (.).
+    @MainActor private func rail(_ parcel: Parcel) -> String {
+        ExperimentalJourneyRail.steps(stage: parcel.currentStage, written: parcel.writtenAheadStep?.stage)
+            .map { step in step == .filled ? "#" : step == .written ? "~" : "." }.joined()
+    }
+
+    // As src/components/ParcelDetail.writtenAhead.test.tsx: the newest written step past the scans is named on the flag and
+    // under the status, as no real scan, while the stage stays the scans'.
+    @MainActor
+    func testTheNewestWrittenStepPastTheScansIsNamedAsNoRealScan() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2026-12-11T12:00:00Z"))
+        let id = UUID()
+        let yusuda = CarrierID(rawValue: "yusuda")
+        // Yusuda's order entry, its script written ahead behind it, its "Delivered" passed.
+        var script = makeParcel(id: id, events: [event(id, .registered, "2026-11-21T12:00:00Z")])
+        script.carrier = yusuda
+        script.writtenAheadBy = yusuda
+        script.writtenAheadEvents = [
+            PlannedTrackingEvent(description: "Departed from the origin hub", stage: .inTransit, occurredAt: "2026-11-24T12:00:00Z"),
+            PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2026-12-02T12:00:00Z"),
+        ]
+        let step = "Pre-written by Yusuda, not a real scan: Delivered"
+        XCTAssertEqual(script.writtenAheadStep?.stage, .delivered)
+        XCTAssertEqual(script.currentStage, .registered)
+        // The step's line takes the pre-written timeline's place, on the flag and under the status.
+        XCTAssertTrue(script.writtenAheadOnly)
+        XCTAssertEqual(script.writtenAheadLine, .step)
+        XCTAssertEqual(localizer.writtenAheadLine(for: script), step)
+        XCTAssertEqual(ParcelAttention.stalled.text(for: script, localizer, now: now), step)
+        XCTAssertEqual(ParcelAttention.notAnnounced.text(for: script, localizer, now: now), step)
+        XCTAssertEqual(ParcelAttention.customs.text(for: script, localizer, now: now), localizer.text("attention.customs"))
+        // The rail runs on dashed from the label to the written delivery; the note under the line says only who to ask.
+        XCTAssertEqual(rail(script), "##~~~~")
+        XCTAssertTrue(script.writtenDelivery)
+
+        // No written step has passed: the timeline is said to be pre-written, the rail filled to the label alone.
+        var unwritten = script
+        unwritten.writtenAheadEvents = []
+        XCTAssertNil(unwritten.writtenAheadStep)
+        XCTAssertEqual(unwritten.writtenAheadLine, .timeline)
+        XCTAssertEqual(ParcelAttention.stalled.text(for: unwritten, localizer, now: now), "Yusuda posts a pre-written timeline, not real scans")
+        XCTAssertEqual(rail(unwritten), "##....")
+
+        // A scan takes the parcel further than the written steps: nothing is said, and the rail is the scans'.
+        var scanned = script
+        scanned.trackingEvents.append(event(id, .inTransit, "2026-12-09T12:00:00Z"))
+        XCTAssertNil(scanned.writtenAheadStep)
+        XCTAssertNil(scanned.writtenAheadLine)
+        XCTAssertNil(localizer.writtenAheadLine(for: scanned))
+        XCTAssertTrue(ParcelAttention.stalled.text(for: scanned, localizer, now: now).hasPrefix("No tracking update since"))
+        XCTAssertEqual(rail(scanned), "####..")
+
+        // Meiteshun's collection was scanned; its route, written when the order was made, runs on to customs, and a step
+        // back to the registration written after it is no step forward.
+        let meiteshun = CarrierID(rawValue: "mtscn")
+        var collected = makeParcel(id: id, events: [event(id, .accepted, "2026-11-11T12:00:00Z")])
+        collected.carrier = meiteshun
+        collected.writtenAheadBy = meiteshun
+        collected.writtenAheadEvents = [
+            PlannedTrackingEvent(description: "Order created", stage: .registered, occurredAt: "2026-11-10T12:00:00Z"),
+            PlannedTrackingEvent(description: "Departed from the sorting centre", stage: .inTransit, occurredAt: "2026-11-13T12:00:00Z"),
+            PlannedTrackingEvent(description: "Customs clearance", stage: .customs, occurredAt: "2026-11-21T12:00:00Z"),
+            PlannedTrackingEvent(description: "Information updated", stage: .registered, occurredAt: "2026-11-22T12:00:00Z"),
+        ]
+        XCTAssertEqual(collected.currentStage, .accepted)
+        XCTAssertFalse(collected.writtenAheadOnly)
+        XCTAssertEqual(collected.writtenAheadStep?.description, "Customs clearance")
+        XCTAssertEqual(localizer.writtenAheadLine(for: collected), "Pre-written by Meiteshun Logistics, not a real scan: At customs")
+        XCTAssertEqual(ParcelAttention.stalled.text(for: collected, localizer, now: now),
+                       "Pre-written by Meiteshun Logistics, not a real scan: At customs")
+        XCTAssertEqual(rail(collected), "###~..")
+        // Its written steps hold no delivery: the note under the line has nothing to add.
+        XCTAssertFalse(collected.writtenDelivery)
+    }
+
+    // As src/lib/parcelStatus.ts (`writtenAheadStep`): which written step is named, and when none is.
+    func testTheWrittenStepFollowsTheWebsRule() throws {
+        let id = UUID()
+        let written = { (stage: TrackingStage, at: String) in PlannedTrackingEvent(description: stage.rawValue, stage: stage, occurredAt: at) }
+        var parcel = makeParcel(id: id, events: [event(id, .inTransit, "2026-11-10T12:00:00Z")])
+        parcel.carrier = .gzyl
+        parcel.writtenAheadBy = .gzyl
+        // Two steps at one time: the later in the list.
+        parcel.writtenAheadEvents = [written(.inTransit, "2026-11-12T12:00:00Z"), written(.customs, "2026-11-12T12:00:00Z")]
+        XCTAssertEqual(parcel.writtenAheadStep?.stage, .customs)
+        parcel.writtenAheadEvents = [written(.customs, "2026-11-12T12:00:00Z"), written(.inTransit, "2026-11-12T12:00:00Z")]
+        XCTAssertEqual(parcel.writtenAheadStep?.stage, .inTransit)
+        // The newest, wherever it stands in the list.
+        parcel.writtenAheadEvents = [written(.outForDelivery, "2026-11-14T12:00:00Z"), written(.customs, "2026-11-12T12:00:00Z")]
+        XCTAssertEqual(parcel.writtenAheadStep?.stage, .outForDelivery)
+        // A step at a scan's own time, or before it, is not past it; one without a time is not dated at all.
+        parcel.writtenAheadEvents = [written(.customs, "2026-11-10T12:00:00Z"), written(.outForDelivery, "2026-11-09T12:00:00Z"),
+                                     written(.delivered, "soon")]
+        XCTAssertNil(parcel.writtenAheadStep)
+        // A step back from the parcel's stage, even after its scans: customs and an exception stand with in transit, a
+        // registration behind it.
+        parcel.writtenAheadEvents = [written(.registered, "2026-11-12T12:00:00Z")]
+        XCTAssertNil(parcel.writtenAheadStep)
+        parcel.writtenAheadEvents = [written(.exception, "2026-11-12T12:00:00Z")]
+        XCTAssertEqual(parcel.writtenAheadStep?.stage, .exception)
+
+        // A waiting row, or a status Peek saw at a check (the check's time), is no scan the step must come after.
+        parcel.writtenAheadEvents = [written(.delivered, "2026-11-12T12:00:00Z")]
+        var waiting = parcel
+        waiting.trackingEvents.append(event(id, .pending, "2026-11-13T12:00:00Z"))
+        XCTAssertEqual(waiting.writtenAheadStep?.stage, .delivered)
+        var seen = parcel
+        var observed = event(id, .inTransit, "2026-11-13T12:00:00Z")
+        observed.observed = true
+        seen.trackingEvents.append(observed)
+        XCTAssertEqual(seen.writtenAheadStep?.stage, .delivered)
+        var later = parcel
+        later.trackingEvents.append(event(id, .inTransit, "2026-11-13T12:00:00Z"))
+        XCTAssertNil(later.writtenAheadStep)
+        // With no scan at all, any step whose time has passed.
+        var bare = parcel
+        bare.trackingEvents = []
+        XCTAssertEqual(bare.writtenAheadStep?.stage, .delivered)
+
+        // Delivered or returned by a scan, archived, or a carrier that writes nothing ahead: none.
+        for stage in [TrackingStage.delivered, .returned] {
+            var ended = parcel
+            ended.trackingEvents = [event(id, stage, "2026-11-01T12:00:00Z")]
+            XCTAssertNil(ended.writtenAheadStep, "\(stage)")
+            XCTAssertNil(ended.writtenAheadLine, "\(stage)")
+        }
+        var archived = parcel
+        archived.archivedAt = "2026-12-01T12:00:00Z"
+        XCTAssertNil(archived.writtenAheadStep)
+        var plain = parcel
+        plain.writtenAheadBy = nil
+        XCTAssertNil(plain.writtenAheadStep)
+        var none = parcel
+        none.writtenAheadEvents = nil
+        XCTAssertNil(none.writtenAheadStep)
+    }
+
+    // As src/peek/ParcelPage.test.tsx: a written delivery after a real scan is named, the note only who to ask; a scan newer
+    // than it leaves nothing to name, and the note says the carrier shows estimates.
+    func testAWrittenDeliveryAfterARealScanIsNamedUntilAScanIsNewer() {
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [event(id, .inTransit, "2026-11-01T12:00:00Z")])
+        parcel.carrier = .gzyl
+        parcel.writtenAheadBy = .gzyl
+        parcel.writtenAheadEvents = [PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2026-11-26T12:00:00Z")]
+        XCTAssertEqual(parcel.currentStage, .inTransit)
+        XCTAssertEqual(parcel.writtenAheadLine, .step)
+        XCTAssertTrue(parcel.writtenDelivery)
+        var newer = parcel
+        newer.trackingEvents = [event(id, .inTransit, "2026-11-29T12:00:00Z")]
+        XCTAssertNil(newer.writtenAheadLine)
+        XCTAssertTrue(newer.writtenDelivery)
+    }
+
+    /// The written step's line counts as `parcel-written-ahead-step-shown` once a day for each parcel, apart from the
+    /// pre-written timeline's, which it takes the place of.
+    @MainActor
+    func testAWrittenStepCountsAsShownOnceADayForEachParcelApartFromThePreWrittenTimeline() throws {
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
+        defer { WrittenAheadShown.reset(); WrittenAheadStepShown.reset() }
+        let calendar = Calendar(identifier: .gregorian)
+        let morning = try XCTUnwrap(DateParser.date("2026-12-11T08:00:00Z"))
+        let first = UUID()
+        XCTAssertEqual(WrittenAheadStepShown.action, "parcel-written-ahead-step-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(WrittenAheadStepShown.action))
+        XCTAssertTrue(WrittenAheadLine.step.shown === WrittenAheadStepShown)
+        XCTAssertTrue(WrittenAheadLine.timeline.shown === WrittenAheadShown)
+        XCTAssertTrue(WrittenAheadStepShown.take(first, now: morning, calendar: calendar))
+        XCTAssertFalse(WrittenAheadStepShown.take(first, now: morning.addingTimeInterval(3_600), calendar: calendar))
+        XCTAssertTrue(WrittenAheadStepShown.take(UUID(), now: morning, calendar: calendar))
+        XCTAssertTrue(WrittenAheadStepShown.take(first, now: morning.addingTimeInterval(86_400), calendar: calendar))
+        XCTAssertTrue(WrittenAheadShown.take(first, now: morning, calendar: calendar))
+    }
+
+    // As src/components/TrackingJournal.test.tsx: the line says only that the carrier wrote its steps before they happened
+    // when none of them is a delivery.
+    @MainActor func testThePredictionsLineSaysTheCarrierWroteItsStepsWhenNoneIsADelivery() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.date("2024-09-20T00:00:00Z"))
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [event(id, .accepted, "2024-09-07T10:00:00Z")])
+        parcel.carrier = CarrierID(rawValue: "lingdong")
+        parcel.writtenAheadBy = parcel.carrier
+        parcel.writtenAheadEvents = [
+            PlannedTrackingEvent(description: "Arrived at the port of origin", stage: .inTransit, occurredAt: "2024-09-09T01:00:00Z"),
+            PlannedTrackingEvent(description: "Export clearance completed", stage: .customs, occurredAt: "2024-09-10T03:00:00Z"),
+        ]
+        let line = try XCTUnwrap(parcel.predictedLine(now: now))
+        XCTAssertEqual(line.noteKey(writtenAhead: true), "timeline.writtenAhead.noteWithoutDelivery")
+        XCTAssertEqual(localizer.text(line.noteKey(writtenAhead: true), ["carrier": "Lingdong"]),
+                       "Lingdong wrote these steps before they happened. They aren’t real scans.")
+        // A delivery among the steps listed, written or planned, or none listed: the whole route, delivery included.
+        parcel.plannedEvents = [PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2024-09-25T07:00:00Z")]
+        XCTAssertEqual(parcel.predictedLine(now: now)?.noteKey(writtenAhead: true), "timeline.writtenAhead.note")
+        XCTAssertEqual(PredictedLine.note.noteKey(writtenAhead: true), "timeline.writtenAhead.note")
+        // Another carrier's steps are only predictions.
+        XCTAssertEqual(line.noteKey(writtenAhead: false), "timeline.predicted.note")
+    }
+
     /// A Live Activity follows a parcel out for delivery only while its round lasts: until `delivery_round_ends_at`, or
     /// without it until the end of the scan's day. One left out for delivery days ago gets none.
     func testALiveActivityFollowsAParcelOutForDeliveryOnlyUntilItsRoundIsOver() throws {
@@ -7515,8 +7722,9 @@ extension ParcelLogicTests {
         let id = UUID()
         let now = Date()
         let iso = { (hours: Double) in DateParser.isoString(now.addingTimeInterval(hours * 3_600)) }
+        // Scanned after the steps written in advance: none goes past the scans, and they stay folded.
         let scan = TrackingEvent(id: UUID(), packageID: id, stage: .accepted, description: "Picked up", location: "Shenzhen, China",
-                                 occurredAt: iso(-200))
+                                 occurredAt: iso(-20))
         func height(_ parcel: Parcel) -> CGFloat {
             let host = UIHostingController(rootView: ParcelJournal(parcel: parcel, tint: .orange).environmentObject(localizer))
             return host.sizeThatFits(in: CGSize(width: 390, height: CGFloat.greatestFiniteMagnitude)).height
@@ -7534,7 +7742,14 @@ extension ParcelLogicTests {
         XCTAssertNotNil(folded.predictedLine(now: now))
         XCTAssertGreaterThan(height(alone), height(plain) + 20, "the line shows")
         // The words to open them may take a line of their own; one step shown would take more than that.
+        XCTAssertNil(folded.writtenAheadStep)
         XCTAssertLessThan(height(folded), height(alone) + 40, "its steps stay folded")
+        // A step written in advance past the scans is named under the status, and the steps show open at first.
+        var ahead = folded
+        ahead.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: .accepted, description: "Picked up",
+                                              location: "Shenzhen, China", occurredAt: iso(-200))]
+        XCTAssertEqual(ahead.writtenAheadStep?.stage, .customs)
+        XCTAssertGreaterThan(height(ahead), height(folded) + 40, "its steps show open")
     }
 }
 

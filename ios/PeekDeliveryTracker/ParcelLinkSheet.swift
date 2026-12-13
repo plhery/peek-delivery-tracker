@@ -569,12 +569,13 @@ private struct SharedParcelCard: View {
                             .accessibilityHidden(true)
                             .accessibilityIdentifier("link.check")
                     }
-                    // A carrier that writes the whole timeline ahead, with nothing confirmed past the order's registration.
-                    if !gift, parcel.writtenAheadOnly, let writer = parcel.writtenAheadBy {
-                        Text(localizer.writtenAheadLine(writer))
+                    // A carrier that wrote its route ahead past the scans: how far it goes, as no real scan; with no such step
+                    // and nothing confirmed past the order's registration, that the timeline is pre-written.
+                    if !gift, let line = localizer.writtenAheadLine(for: parcel) {
+                        Text(line)
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .accessibilityIdentifier("link.writtenAhead")
-                            .countsWrittenAhead(parcel, shown: true)
+                            .countsWrittenAhead(parcel, shown: parcel.writtenAheadLine)
                     }
                     let sender = parcel.carrierData?.senderName?.nonEmpty
                     let pickedUpAt = parcel.currentStage == .delivered ? PickupPoint(parcel.carrierData?.pickupPoint)?.name : nil
@@ -600,9 +601,9 @@ private struct SharedParcelCard: View {
                         Text(catalog.estimatesNote(parcel.displayedCarrier, localizer: localizer))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
-                    // Under the line that says the timeline is pre-written, only who to ask.
+                    // Under the line that names the written step or says the timeline is pre-written, only who to ask.
                     if !gift, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
-                        Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadOnly))
+                        Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadLine != nil))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
@@ -631,7 +632,8 @@ private struct SharedParcelCard: View {
                     SmallPip(label: label).frame(width: 84)
                 }
             }
-            ExperimentalJourneyRail(stage: parcel.currentStage, tint: identity.ink.opacity(0.45), compact: true)
+            ExperimentalJourneyRail(stage: parcel.currentStage, written: gift ? nil : parcel.writtenAheadStep?.stage,
+                                    tint: identity.ink.opacity(0.45), compact: true)
         }
         .padding(18)
         .coordinateSpace(.named(Self.cardSpace))

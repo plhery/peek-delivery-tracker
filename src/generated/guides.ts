@@ -69,7 +69,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "allegro-orders",
       "slug": "allegro-order-tracking",
-      "title": "Allegro order tracking in English: carriers and statuses"
+      "title": "Allegro order tracking in English: carriers and numbers"
     },
     {
       "id": "temu-orders",

@@ -1,5 +1,5 @@
 ---
-title: Allegro order tracking in English: carriers and statuses
+title: Allegro order tracking in English: carriers and numbers
 description: Track an Allegro order (Moje przesyłki / My Parcels) in English: Allegro One, InPost, DPD, DHL, ORLEN Paczka and Pocztex, Smart!, EU shipping and refunds.
 slug: allegro-order-tracking
 picture: A parcel in an open One Box locker, a phone showing an order, and Pip running to collect it.
@@ -52,7 +52,7 @@ No tracking number? The seller adds it, and with some carriers Allegro adds it t
 | InPost | 24 digits |
 | DPD | 13 digits and a letter, or 14 digits starting `13` |
 | ORLEN Paczka | `210` and 10 digits |
-| Poczta Polska, Pocztex | `PX` and 10 digits, 19 or 20 digits starting `00`, or 2 letters, 9 digits and `PL` |
+| Poczta Polska, Pocztex | `PX` and 10 digits, 19 digits starting `00`, 20 digits starting `00` with `5900773` from the fourth digit, or 2 letters, 9 digits and `PL` |
 | DHL | 11 digits |
 
 Not sure whose number it is? Type it here:
@@ -100,7 +100,7 @@ Past the date and no parcel? Do this:
 - Decision | Allegro decides within 30 working days of receiving a complete claim.
 :::
 
-Allegro Buyer Protection (Allegro Ochrona Kupujących) covers Allegro and Allegro Lokalnie purchases up to PLN 20,000 (4,000 EUR, 100,000 CZK or 1,800,000 HUF) per transaction, up to PLN 40,000 (8,000 EUR) per seller across two calendar years, and no more than the item's price, with delivery costs included only if you paid through Allegro. For a parcel that didn't arrive you can claim after 7 days at the earliest (14 for other problems), and no later than 730 days after buying. If you cancel an order on Allegro and aren't refunded within 2 days — or, on allegro.cz, allegro.sk or allegro.hu, return an order via Allegro's return form and aren't refunded within 7 days of the return parcel reaching the seller — Allegro generates the Buyer Protection claim automatically. It doesn't cover items handed over in person and paid for on collection, goods destroyed or lost in transit through the carrier's fault, or non-delivery caused by customs clearance (such as unpaid duties or missing documents). If the seller refunds you as well, you pay Allegro back within 7 days.
+Allegro Buyer Protection (Allegro Ochrona Kupujących) covers Allegro and Allegro Lokalnie purchases up to PLN 20,000 (EUR 4,000, CZK 100,000 or HUF 1,800,000) per transaction and PLN 40,000 (EUR 8,000, CZK 200,000 or HUF 3,600,000) per seller across two calendar years, and no more than the item's price, with delivery costs included only if you paid through Allegro. For a parcel that didn't arrive you can claim after 7 days at the earliest (14 for other problems), and no later than 730 days after buying. If you cancel an order and aren't refunded within 2 days, Allegro files the Buyer Protection claim for you. On allegro.cz, allegro.sk and allegro.hu it does the same when you return an item with Allegro's return form and aren't refunded within 7 days of the return's tracking showing it delivered to the seller. It doesn't cover items handed over in person and paid for on collection, goods destroyed or lost in transit through the carrier's fault, or non-delivery caused by customs clearance (such as unpaid duties or missing documents). If the seller refunds you as well, you pay Allegro back within 7 days.
 
 Marked collected but not with you? Check whether someone else took it: someone you live with, a neighbour, your office reception. If the parcel turns up while your report is open, Allegro closes it automatically; if the problem comes back, you can reopen it up to 2 years after buying.
 
@@ -108,7 +108,7 @@ With Allegro Delivery you can also complain to Allegro online about the delivery
 
 ## Buying on Allegro from abroad
 
-There's no Allegro for the US, UK, Ireland, Canada or Australia, but you can use Allegro in English. Under **Location settings** (Lokalizacja) in your account, you set the language, currency and delivery country. With a delivery country set, you see only offers from sellers who ship there, and the currency sets the prices and payment methods you see. International shipping from Poland accepts payment in advance only.
+There's no Allegro for the US, UK, Ireland, Canada or Australia, but you can use Allegro in English. Under **Location settings** (Lokalizacja) in your account, you set the language, currency and delivery country. With a delivery country set, you see only offers from sellers who ship there, and the currency sets the prices and payment methods you see. On allegro.pl, delivery abroad must be paid in advance: there's no cash on delivery.
 
 These routes leave Poland, each only if the seller offers it:
 
@@ -117,11 +117,11 @@ These routes leave Poland, each only if the seller offers it:
 - **Czechia, Slovakia and Hungary**: [Packeta](carrier:packeta) points and lockers, to Czechia in 2 to 3 working days (forwarded from Poland by Poczta Polska and delivered by Packeta). These offers are also on allegro.cz, allegro.sk and allegro.hu.
 - **Ukraine**: a pilot, with selected sellers only. [Nova Post](carrier:nova-poshta) delivers, and any duty and import VAT are, as a rule, paid by the buyer.
 
-None of these routes goes to the UK, US, Canada or Australia. If you send back an item you've received from abroad, you arrange and pay for the return yourself.
+None of these routes goes to the UK, US, Canada or Australia. If you send back an item that came by DPD, DHL or Packeta, you arrange and pay for the return yourself.
 
 ### Can I use Allegro Smart! in English or from outside Poland?
 
-Yes, if your delivery address is in Poland: switching your account language to English or changing the currency keeps Allegro Smart! free delivery working, as long as the delivery country stays Poland. Changing the delivery country to another country turns off free Smart! delivery. Note also that switching your language out of Polish or your currency out of PLN disables Allegro Lokalnie, Allegro Pay and PayU instalments.
+In English, yes: a language other than Polish or a currency other than PLN keeps Smart! free delivery, as long as your delivery country is Poland. With another delivery country, Smart! delivery isn't free. With a language other than Polish or a currency other than PLN, you can't use Allegro Lokalnie, Allegro Pay or PayU instalments.
 
 ## Returning an Allegro order
 
@@ -129,7 +129,7 @@ As a consumer, you have at least 14 days from the day after delivery to tell the
 
 ## Can I track an Allegro parcel in Peek?
 
-Yes, with the tracking number. Copy it from My Parcels or the order in Purchase History and paste it into [Peek](/). Peek recognises Allegro One numbers (`A0` or `AD` and 8 characters, or `AD0` and 14 characters) and tracks them automatically, as well as an allegro.pl Allegro Delivery or One Kurier tracking link carrying an Allegro One number, and shows Allegro's tracking wording in English unless you use Peek in Polish. It also recognises DPD Poland (13 digits and a letter) and Poczta Polska (`PX` and 10 digits when its check digit adds up, 20-digit `00…5900773…` numbers with a valid check digit, and international `…PL` postal numbers) straight away. When several carriers share a number's shape — such as InPost's 24 digits, ORLEN Paczka's `210` and 10 digits, DPD's 14 digits starting `13`, a `PX` number without the Pocztex check digit, or DHL's 11 digits — Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if Peek shows the wrong one, press "Change" and pick the carrier the purchase details name.
+Yes, with the tracking number. Copy it from My Parcels or the order in Purchase History and paste it into [Peek](/). Peek recognises Allegro One numbers (`A0` or `AD` and 8 characters, or `AD0` and 14 characters) and tracks them automatically, as well as an allegro.pl Allegro Delivery or One Kurier tracking link carrying an Allegro One number, and shows Allegro's tracking wording in English unless you use Peek in Polish. It also recognises DPD Poland (13 digits and a letter) and Poczta Polska (`PX` and 10 digits when its check digit adds up, 20-digit `00…5900773…` numbers with a valid check digit, and international `…PL` postal numbers starting `C`, `E`, `L` or `R`) straight away. When several carriers share a number's shape — such as InPost's 24 digits, ORLEN Paczka's `210` and 10 digits, DPD's 14 digits starting `13`, a `PX` number without the Pocztex check digit, or DHL's 11 digits — Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose"; if Peek shows the wrong one, press "Change" and pick the carrier the purchase details name.
 
 - **Several parcels, several numbers.** Add each one: Peek tracks each parcel separately.
 - **An order or offer number isn't enough.** Peek needs the tracking number.
@@ -138,7 +138,7 @@ Peek shows what the carrier publishes. A purchase problem, a complaint, buyer pr
 
 :::sources
 - [Allegro: Regulamin Allegro (terms)](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – the four marketplaces, tracking email, 24 hours to reply to a message
-- [Allegro: Allegro Ochrona Kupujących, annex 9 to the terms](https://policies.allegro.com/doc/ccca669b9c6b6723bfdb781db6a9773d0e0c61281a448151bfaa75843e1d55c8) – cover, PLN 20,000, item price, delivery costs, 7, 14 and 730 days, exclusions, 30 working days, paying back within 7 days
+- [Allegro: Allegro Ochrona Kupujących, annex 9 to the terms](https://policies.allegro.com/doc/ccca669b9c6b6723bfdb781db6a9773d0e0c61281a448151bfaa75843e1d55c8) – cover, PLN 20,000, item price, delivery costs, 7, 14 and 730 days, exclusions, 30 working days, paying back within 7 days, PLN 40,000 per seller in two calendar years, EUR, CZK and HUF caps, automatic claims after 2 and 7 days, customs exclusion
 - [Allegro: Regulamin usługi Allegro Delivery (terms)](https://policies.allegro.com/doc/e5cf7a904b3b08d908db62830a8bdac17b22cf354baf748e7853adff00fea84c) – pickup notice, opening a locker, free consumer returns, complaints: who, where, 12 months, 7 days
 - [Allegro: Zmiany w regulaminie usługi Allegro Smart! od 2026-03-02](https://policies.allegro.com/doc/63b712cdd7a0dac306b6525a3b44e2330723057efe2ec19ae41bbfd4e3cc5aff) – prices, PLN 49.90 threshold
 - [Allegro: The Allegro Delivery program — information for sellers](https://help.allegro.com/en/sell/a/the-allegro-delivery-program-information-for-sellers-MR7exl1wYS4) – methods and carriers, own contract, Allegro's responsibility, One Punkt and One Box, next-day and same-day delivery, pickup times, cash on delivery
@@ -156,10 +156,10 @@ Peek shows what the carrier publishes. A purchase problem, a complaint, buyer pr
 - [Allegro: What Allegro Buyer Protection is — information for sellers](https://help.allegro.com/en/sell/a/what-allegro-buyer-protection-is-and-what-to-do-when-my-customer-applies-for-compensation-7G6E75KlPcM) – Allegro and Allegro Lokalnie
 - [Allegro: Allegro DPD Courier — dispatch abroad from Poland — information for sellers](https://help.allegro.com/en/sell/a/allegro-dpd-courier-dispatch-abroad-from-poland-information-for-sellers-2Yb2dvzKWCL) – 23 EU countries, no Smart!, returns at the buyer's cost
 - [Allegro: Allegro DHL Courier with dispatch abroad from Poland — information for sellers](https://help.allegro.com/en/sell/a/allegro-dhl-courier-with-dispatch-abroad-from-poland-d2Wv3wKYZIv) – 23 EU countries, no Smart!, returns at the buyer's cost
-- [Allegro: How to ship abroad with Allegro — information for sellers](https://help.allegro.com/en/sell/a/how-to-ship-abroad-with-allegro-g0lqGDMDrT4) – the 23 countries (not France, Cyprus or Malta), islands and mountain postcodes left out, EU transit times, Ireland, Packeta to Czechia
+- [Allegro: How to ship abroad with Allegro — information for sellers](https://help.allegro.com/en/sell/a/how-to-ship-abroad-with-allegro-g0lqGDMDrT4) – the 23 countries (not France, Cyprus or Malta), islands and mountain postcodes left out, EU transit times, Ireland, Packeta to Czechia forwarded by Poczta Polska, payment in advance, returns at the buyer's cost
 - [Allegro: Allegro Packeta delivery options — information for sellers](https://help.allegro.com/en/sell/c/allegro-packeta-delivery-options) – Packeta to Czechia, Slovakia and Hungary, allegro.cz, .sk, .hu
 - [Allegro: Program pilotażowy Allegro International Ukraina – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/program-pilotazowy-allegro-international-ukraina-informacje-dla-sprzedajacych-q0bdxDbjxHd) – selected sellers, Nova Post, duty and VAT
-- [Allegro: How to change language, currency, and country of delivery on Allegro](https://help.allegro.com/en/sell/a/how-to-change-language-currency-and-country-of-delivery-on-allegro-O3PwMxodWfY) – English, Location settings, offers from sellers who ship to you
+- [Allegro: How to change language, currency, and country of delivery on Allegro](https://help.allegro.com/en/sell/a/how-to-change-language-currency-and-country-of-delivery-on-allegro-O3PwMxodWfY) – English, Location settings, emails and documents in your language, offers from sellers who ship to you, Smart! free delivery, Allegro Lokalnie, Allegro Pay and PayU instalments by setting
 - [Allegro: The Allegro returns policy — information for sellers](https://help.allegro.com/en/sell/a/the-allegro-returns-policy-information-for-sellers-1nPyxjWmZTl) – at least 14 days, 14 days to send, free returns
 - [UOKiK: Odstąpienie od umowy – pytania i odpowiedzi](https://prawakonsumenta.uokik.gov.pl/pytania-i-odpowiedzi/odstapienie-od-umowy/) – 14 days from the day after delivery
 - [Your Europe: Returns and the right of withdrawal](https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm) – no right of withdrawal when buying from a private individual

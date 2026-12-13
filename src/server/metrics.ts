@@ -77,6 +77,7 @@ interface PrometheusRuntime {
   accountPushSentTotal: Counter<'outcome' | 'app' | 'transport'>;
   parcelFeedbackTotal: Counter<'answer' | 'via' | 'app' | 'outcome'>;
   deliveryEmailTotal: Counter<'outcome' | 'reason'>;
+  deliveryEmailShopTotal: Counter<'stage' | 'shop'>;
   inboundEmailTotal: Counter<'ending' | 'reason'>;
   inboundEmailNextLinkTotal: Counter<'outcome'>;
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
@@ -305,6 +306,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'delivery_email_total',
       help: 'Delivery emails by outcome (sent, failed, skipped) and reason (none when sent).',
       labelNames: ['outcome', 'reason'] as const,
+      registers: [registry],
+    }),
+    deliveryEmailShopTotal: new Counter({
+      name: 'delivery_email_shop_total',
+      help: 'Delivery emails sent by stage (delivered, ready_for_pickup) and how they name the parcel\'s shop: under its name (line), in the subject and title of a parcel without one (title), not at all as the name says it (in_name), or no shop (none).',
+      labelNames: ['stage', 'shop'] as const,
       registers: [registry],
     }),
     inboundEmailTotal: new Counter({
@@ -846,6 +853,11 @@ export function recordAccountPushSent(outcome: 'sent' | 'skipped' | 'failed' | '
 export type DeliveryEmailReason =
   | 'no_address' | 'relay_address' | 'parcel_gone' | 'account_cap' | 'service_cap'
   | 'account' | 'parcel' | 'content' | 'smtp' | 'interrupted';
+
+/** A delivery email sent, by its stage and how it names the parcel's shop (email/types.ts DeliveryEmailShop). */
+export function recordDeliveryEmailShop(stage: 'delivered' | 'ready_for_pickup', shop: 'line' | 'title' | 'in_name' | 'none'): void {
+  count(runtime.deliveryEmailShopTotal, 'delivery_email_shop_total', { stage, shop });
+}
 
 /** Delivery emails by how they ended; `none` is the reason of a sent one. */
 export function recordDeliveryEmail(

@@ -422,11 +422,70 @@ describe('deliveryEmailContent for a parcel picked up from its pickup point', ()
   });
 });
 
+describe('deliveryEmailContent for a parcel that names its shop', () => {
+  const AMAZON = { id: 'amazon', name: 'Amazon' } as const;
+  const shopLine = (shop: string) => english('parcel.fromShop', { shop });
+
+  it('says the shop under the parcel’s name, as the app’s card does, in the HTML and the plain text', async () => {
+    const email = await deliveryEmailContent(input({ parcel: row({ from_shop: AMAZON }) }));
+    expect(email.subject).toBe(english('email.delivered.subject', { name: 'New sneakers' }));
+    expect(email.html).toMatch(new RegExp(`</h1>\\n<p [^>]*>${shopLine('Amazon')}</p>\\n<p [^>]*>${english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' })}</p>`));
+    expect(email.text.split('\n').slice(0, 3)).toEqual([
+      english('email.delivered.title', { name: 'New sneakers' }), shopLine('Amazon'), english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' }),
+    ]);
+    expect(email.shop).toBe('line');
+    // The privacy rules stay: still no number, recipient, address or carrier's words.
+    expect(email.html).not.toMatch(PRIVATE);
+    expect(email.text).not.toMatch(PRIVATE);
+  });
+
+  it('says nothing more when the name says the shop already, ignoring case', async () => {
+    const email = await deliveryEmailContent(input({ parcel: row({ label: 'My AMAZON order', from_shop: AMAZON }) }));
+    expect(email.html).not.toContain(shopLine('Amazon'));
+    expect(email.text.split('\n')[1]).toBe(english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' }));
+    expect(email.shop).toBe('in_name');
+    expect((await deliveryEmailContent(input())).shop).toBe('none');
+  });
+
+  it('calls a parcel without a name by its shop, in its subject and title, for each email', async () => {
+    const delivered = await deliveryEmailContent(input({ parcel: row({ label: '', from_shop: { id: null, name: 'Corner <Books>' } }) }));
+    expect(delivered.subject).toBe(english('email.delivered.subjectShop', { shop: 'Corner <Books>' }));
+    expect(delivered.text.split('\n')[0]).toBe(english('email.delivered.titleShop', { shop: 'Corner <Books>' }));
+    expect(delivered.html).toContain(`>${english('email.delivered.titleShop', { shop: 'Corner &lt;Books&gt;' })}</h1>`);
+    expect(delivered.html).not.toContain('<Books>');
+    expect(delivered.html).not.toContain(shopLine('Corner &lt;Books&gt;'));
+    expect(delivered.shop).toBe('title');
+    const waiting = await deliveryEmailContent(input({ stage: 'ready_for_pickup', parcel: row({
+      label: '', from_shop: AMAZON, tracking_events: [event('accepted', '2026-10-01T09:00:00+00:00'), event('ready_for_pickup', '2026-10-03T12:12:00+00:00')],
+    }) }));
+    expect(waiting.subject).toBe(english('email.pickup.subjectShop', { shop: 'Amazon' }));
+    expect(waiting.text.split('\n')[0]).toBe(english('email.pickup.titleShop', { shop: 'Amazon' }));
+    const collected = await deliveryEmailContent(input({ parcel: row({
+      label: '', from_shop: AMAZON,
+      tracking_events: [event('ready_for_pickup', '2026-10-02T10:00:00+00:00'), event('delivered', '2026-10-03T12:12:00+00:00')],
+    }) }));
+    expect(collected.subject).toBe(english('email.collected.subjectShop', { shop: 'Amazon' }));
+    expect(collected.text.split('\n')[0]).toBe(english('email.collected.titleShop', { shop: 'Amazon' }));
+  });
+
+  it.each(SUPPORTED_LOCALES)('names the shop in %s, with the app’s own line', async (locale) => {
+    const messages = messagesFor(locale);
+    const named = await deliveryEmailContent(input({ locale, parcel: row({ from_shop: AMAZON }) }));
+    expect(named.text.split('\n')[1]).toBe(messages['parcel.fromShop'].replace('{{shop}}', 'Amazon'));
+    const unnamed = await deliveryEmailContent(input({ locale, parcel: row({ label: '', from_shop: AMAZON }) }));
+    expect(unnamed.subject).toBe(messages['email.delivered.subjectShop'].replace('{{shop}}', 'Amazon'));
+    expect(unnamed.subject).not.toContain('{{');
+  });
+});
+
 describe('exampleDeliveryEmail', () => {
   it('tells of a made-up parcel in the reader’s language, with links that lead home', async () => {
     const email = await exampleDeliveryEmail('en', 'https://peek.example.test');
     expect(email.subject).toBe(english('email.delivered.subject', { name: 'New trainers 👟' }));
-    expect(sentence(email.text)).toBe(english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' }));
+    // Its made-up shop shows the line under the name.
+    expect(email.text.split('\n').slice(1, 3)).toEqual([
+      english('parcel.fromShop', { shop: 'Pip’s Running Shop' }), english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' }),
+    ]);
     expect(cardInput()).toMatchObject({ when: 'Today, 14:12', timed: true, carrier: { id: 'dhl' } });
     expect(cardInput().parcel.events.map((scan) => scan.place?.name)).toEqual([undefined, 'Hamburg', 'Regensdorf', 'Zürich', 'Zürich']);
     expect(email.text).toContain(english('email.delivered.textJourney', { url: 'https://peek.example.test/' }));

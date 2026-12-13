@@ -3,7 +3,7 @@ import 'server-only';
 import type { ApiPackageRow } from '../../generated/apiContract';
 import { tagLocale, type Locale } from '../../lib/locale';
 import { withEventPlaces } from '../eventPlaces';
-import { recordDeliveryEmail, type DeliveryEmailReason } from '../metrics';
+import { recordDeliveryEmail, recordDeliveryEmailShop, type DeliveryEmailReason } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import type { DeliveryEmailClaim, SupabaseServiceClient } from '../supabase';
 import type { JsonObject } from '../types';
@@ -24,7 +24,7 @@ export interface DeliveryEmailSummary {
 }
 
 type Ending =
-  | { outcome: 'sent' }
+  | { outcome: 'sent'; shop: DeliveryEmailContent['shop'] }
   | { outcome: 'skipped'; reason: DeliveryEmailReason }
   | { outcome: 'failed'; reason: DeliveryEmailReason; error?: unknown };
 
@@ -133,6 +133,7 @@ export class DeliveryEmailService {
     if (!parcel) return { outcome: 'skipped', reason: 'parcel_gone' };
 
     let message: OutgoingEmail;
+    let shop: DeliveryEmailContent['shop'];
     try {
       const locale = accountLocale(account?.locale ?? null);
       // The page its "turn it off" link opens speaks the email's language.
@@ -152,6 +153,7 @@ export class DeliveryEmailService {
         now: this.now(),
       });
       message = deliveryEmail(address, content, links.oneClick);
+      shop = content.shop;
     } catch (error) {
       return { outcome: 'failed', reason: 'content', error };
     }
@@ -161,13 +163,15 @@ export class DeliveryEmailService {
     } catch (error) {
       return { outcome: 'failed', reason: 'smtp', error };
     }
-    return { outcome: 'sent' };
+    return { outcome: 'sent', shop };
   }
 
   /** Counts and logs one email by its parcel and how it ended: never by its address, its subject or the parcel's name. */
   private record(claim: DeliveryEmailClaim, ending: Ending, reported: Set<string>): void {
     const reason = ending.outcome === 'sent' ? 'none' : ending.reason;
     recordDeliveryEmail(ending.outcome, reason);
+    // How the email named the parcel's shop, counted once it is sent.
+    if (ending.outcome === 'sent') recordDeliveryEmailShop(claim.stage, ending.shop);
     const error = ending.outcome === 'failed' ? ending.error : undefined;
     logOperationalEvent('delivery_email', {
       package_id: claim.packageId,

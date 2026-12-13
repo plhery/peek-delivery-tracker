@@ -4,6 +4,7 @@ import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, displayedCar
 import { documentLanguage, isLocale, type Locale } from '../../lib/locale';
 import { languageTags, translateMessage, type Translate } from '../../lib/messages';
 import { pickupPoint, pickupPointMapsUrl, type PickupPoint } from '../../lib/pickupPoint';
+import { shopLineShop } from '../../lib/shops';
 import { collectedFromPickupPoint } from '../../lib/stages';
 import { localeDistanceUnit, localeUses24HourTime } from '../../lib/units';
 import { capitalized } from '../../peek/parcel/summary';
@@ -15,7 +16,7 @@ import { privacyAddress, sourceUrl } from '../siteSettings';
 import type { DeliveryCard, DeliveryCardInput } from './card';
 import { deliveredWhen, type DeliveredWhen } from './delivered';
 import { emailHtml, emailText, type EmailWords } from './html';
-import type { DeliveryEmailContent, DeliveryEmailInput } from './types';
+import type { DeliveryEmailContent, DeliveryEmailInput, DeliveryEmailShop } from './types';
 
 /** The privacy notice the email links, on the site the parcel's page is on where it is the site's own; none where the site links none. */
 function privacyLink(journeyUrl: URL): string | null {
@@ -85,6 +86,12 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
   const told = stage === 'ready_for_pickup' ? 'pickup' : collectedFromPickupPoint(parcel.events) ? 'collected' : 'delivered';
   // Cut like a push title, and kept on one line: the name is also the subject.
   const name = notificationText(String(input.parcel.label ?? '').replace(/\p{Cc}/gu, ' '), 80);
+  // The shop it was bought from, as the app's card says it: "From Amazon" under a name that does not say it already;
+  // a parcel without a name is called by its shop.
+  const shop = parcel.fromShop ?? null;
+  const shopLine = name ? shopLineShop(name, shop) : null;
+  const byShop = !name && shop ? shop.name : null;
+  const shown: DeliveryEmailShop = !shop ? 'none' : shopLine ? 'line' : byShop ? 'title' : 'in_name';
   const named = (carrier: CarrierInfo) => UNNAMED_CARRIERS.has(carrier.id) ? null : carrier;
   // The sentence names who brought it to the door or the pickup point, even one its first carrier named and nobody
   // followed; the card keeps the carrier the app marks the parcel with, and under it the one it was handed to, as the
@@ -109,10 +116,11 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
 
   const words: EmailWords = {
     lang: documentLanguage(locale),
-    subject: name ? t(`email.${told}.subject`, { name }) : t(`email.${told}.subjectUnnamed`),
+    subject: name ? t(`email.${told}.subject`, { name }) : byShop ? t(`email.${told}.subjectShop`, { shop: byShop }) : t(`email.${told}.subjectUnnamed`),
     brand: t('app.title'),
     tagline: t('app.tagline'),
-    title: name ? t(`email.${told}.title`, { name }) : t(`email.${told}.titleUnnamed`),
+    title: name ? t(`email.${told}.title`, { name }) : byShop ? t(`email.${told}.titleShop`, { shop: byShop }) : t(`email.${told}.titleUnnamed`),
+    shop: shopLine && t('parcel.fromShop', { shop: shopLine.name }),
     // Whoever collected it, the carrier did not bring it: its sentence names nobody.
     sentence: t(told === 'collected' || !deliverer ? `email.${told}.line.${when.kind}` : `email.${told}.by.${when.kind}`, {
       carrier: deliverer?.name ?? '', time: 'time' in when ? when.time : '', date: 'date' in when ? when.date : '',
@@ -137,6 +145,7 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
     text: emailText(words),
     html: emailHtml(words),
     card: card?.png ?? null,
+    shop: shown,
   };
 }
 
@@ -144,9 +153,9 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
  * The email that says a parcel was delivered, was collected from its pickup
  * point, or is ready to collect: subject, plain text, HTML and the map card.
  *
- * It names the parcel as its owner named it and, unless it was collected, the
- * carrier, and says when; a parcel ready to collect, the pickup point the
- * carrier gave. It never carries the tracking number, the recipient, their
+ * It names the parcel as its owner named it, and the shop it was bought from
+ * as the app's card does, and, unless it was collected, the carrier, and says
+ * when; a parcel ready to collect, the pickup point the carrier gave. It never carries the tracking number, the recipient, their
  * address or a pickup code, and none of the carrier's own scan text, which can
  * hold any of them.
  */

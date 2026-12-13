@@ -42,4 +42,12 @@ export interface DeliveryEmailContent {
   html: string;
   /** The map card as a PNG, or null when it could not be drawn. */
   card: Uint8Array | null;
+  /** How it names the parcel's shop, for its count (DeliveryEmailShop). */
+  shop: DeliveryEmailShop;
 }
+
+/**
+ * How an email names the shop the parcel was bought from: the line under its name (`line`), in the subject and title
+ * of a parcel without a name (`title`), not at all as the name says it already (`in_name`), or no shop (`none`).
+ */
+export type DeliveryEmailShop = 'line' | 'title' | 'in_name' | 'none';

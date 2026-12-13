@@ -27,7 +27,7 @@ const settings: EmailSettings = {
 };
 const card = Uint8Array.from([0x89, 0x50, 0x4e, 0x47]);
 const content: DeliveryEmailContent = {
-  subject: 'Your Sneakers were delivered', text: 'Delivered today at 14:12.', html: '<p>Delivered today at 14:12.</p>', card,
+  subject: 'Your Sneakers were delivered', text: 'Delivered today at 14:12.', html: '<p>Delivered today at 14:12.</p>', card, shop: 'line',
 };
 const account: AuthAccount = { email: 'alex@example.com', emailConfirmed: true, locale: 'de' };
 
@@ -66,6 +66,7 @@ let finished: MockInstance<SupabaseServiceClient['finishDeliveryEmail']>;
 let accounts: MockInstance<SupabaseServiceClient['getAuthAccount']>;
 let parcels: MockInstance<SupabaseServiceClient['getOwnedPackage']>;
 let counted: MockInstance<typeof metrics.recordDeliveryEmail>;
+let shops: MockInstance<typeof metrics.recordDeliveryEmailShop>;
 let reported: MockInstance<typeof observability.captureOperationalError>;
 let limited: MockInstance<typeof observability.captureOutgoingEmailLimit>;
 let logs: MockInstance[];
@@ -112,6 +113,7 @@ beforeEach(() => {
   written.content.mockResolvedValue(content);
   places.withEventPlaces.mockImplementation((row: JsonObject) => ({ ...row, placed: true }));
   counted = vi.spyOn(metrics, 'recordDeliveryEmail');
+  shops = vi.spyOn(metrics, 'recordDeliveryEmailShop');
   reported = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
   forgetEmailLimitReports();
   limited = vi.spyOn(observability, 'captureOutgoingEmailLimit').mockReturnValue(null);
@@ -169,6 +171,8 @@ describe('telling an account that its parcel was delivered', () => {
     expect(finished).toHaveBeenCalledExactlyOnceWith(claim(1).id, 'sent', null);
     expect(transport.close).toHaveBeenCalledOnce();
     expect(counted).toHaveBeenCalledExactlyOnceWith('sent', 'none');
+    // And how it named the parcel's shop, as its content says.
+    expect(shops).toHaveBeenCalledExactlyOnceWith('delivered', 'line');
     expect(logged('delivery_email')).toEqual([expect.objectContaining({
       level: 'info', package_id: claim(1).packageId, stage: 'delivered', outcome: 'sent', reason: 'none',
     })]);
@@ -307,6 +311,8 @@ describe('an email that fails', () => {
       [claim(1).id, 'failed', 'smtp'], [claim(2).id, 'failed', 'smtp'], [claim(3).id, 'sent', null],
     ]);
     expect(counted.mock.calls).toEqual([['failed', 'smtp'], ['failed', 'smtp'], ['sent', 'none']]);
+    // Only the email that went counts how it named the shop.
+    expect(shops).toHaveBeenCalledOnce();
     expect(logged('delivery_email').slice(0, 2)).toEqual([
       expect.objectContaining({ level: 'error', package_id: claim(1).packageId, outcome: 'failed', reason: 'smtp',
         error_type: 'EmailSendError', error_code: 'EENVELOPE', smtp_status: 550 }),

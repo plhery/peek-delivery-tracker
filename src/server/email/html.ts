@@ -11,6 +11,8 @@ export interface EmailWords {
   brand: string;
   tagline: string;
   title: string;
+  /** The shop it was bought from, under the title as under a name on the app's card ("From Amazon"); null for none. */
+  shop: string | null;
   sentence: string;
   /**
    * Where the parcel waits, and the way there: only when it is ready to collect
@@ -72,6 +74,9 @@ function footerHtml(words: EmailWords): string {
  * margins are cells of their own, so they shrink with it and the card keeps
  * as much of a small screen as it can. The button is as wide as the card.
  *
+ * The shop the parcel was bought from stands under the title, as under its
+ * name on the app's card.
+ *
  * A parcel ready to collect has the place it waits at under the sentence, on
  * the ground's colour, with a link to it on a map.
  *
@@ -120,7 +125,8 @@ ${gutter}
 <td width="88%" align="left" style="padding: 32px 0; ${type()}; font-size: 15px; line-height: 1.5">
 <p style="margin: 0; ${type()}; font-size: 16px; line-height: 1.1; font-weight: 700; letter-spacing: -.4px">${escapeHtml(words.brand)}</p>
 <p style="margin: 2px 0 0; ${type(COLOR.soft)}; font-size: 10px; line-height: 1.1">${escapeHtml(words.tagline)}</p>
-<h1 style="margin: 26px 0 6px; ${type()}; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -1px">${escapeHtml(words.title)}</h1>
+<h1 style="margin: 26px 0 6px; ${type()}; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -1px">${escapeHtml(words.title)}</h1>${words.shop === null ? '' : `
+<p style="margin: 0 0 4px; ${type(COLOR.soft)}; font-size: 13px; line-height: 1.4; font-weight: 600">${escapeHtml(words.shop)}</p>`}
 <p style="margin: 0; ${type(COLOR.soft)}; font-size: 14px; line-height: 1.5">${escapeHtml(words.sentence)}</p>${place}${card}
 <table ${table} width="100%" style="margin: 20px 0 0">
 <tr>
@@ -147,13 +153,14 @@ ${gutter}
 }
 
 /**
- * The same email for a client that shows no HTML: the title, the sentence,
- * the place it waits at, and the way to the journey, then why it came, how to
+ * The same email for a client that shows no HTML: the title, the shop, the
+ * sentence, the place it waits at, and the way to the journey, then why it came, how to
  * stop it, and the two addresses its last line links.
  */
 export function emailText(words: EmailWords): string {
   return [
     words.title,
+    ...words.shop === null ? [] : [words.shop],
     words.sentence,
     ...words.place?.text ?? [],
     words.textJourney,

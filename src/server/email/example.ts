@@ -33,7 +33,10 @@ const SCANS: readonly { stage: ApiStage; at: string; description: string; place?
   { stage: 'delivered', at: '2026-01-15T13:12:00+00:00', description: 'Delivered to your letterbox', place: ZURICH },
 ];
 
-/** The made-up parcel of "See an example": nobody's, with no number, and the same for every reader of a language. */
+/**
+ * The made-up parcel of "See an example": nobody's, from a made-up shop, with no number, and the same for every reader
+ * of a language.
+ */
 export function exampleParcel(locale: Locale): ApiPackageRow {
   const words = (text: string) => locale === 'en' ? text : WORDING[locale][text] ?? text;
   const id = '00000000-0000-4000-8000-000000000000';
@@ -41,6 +44,8 @@ export function exampleParcel(locale: Locale): ApiPackageRow {
     id,
     tracking_number: '',
     label: words('New trainers 👟'),
+    // A made-up shop, to show the line that names it.
+    from_shop: { id: null, name: 'Pip’s Running Shop' },
     carrier: 'dhl',
     created_at: SCANS[0].at,
     expected_delivery: null,

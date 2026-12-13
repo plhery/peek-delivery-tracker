@@ -447,6 +447,15 @@ describe('prometheus carrier metrics', () => {
     expect(series.every((line) => /^delivery_email_total\{outcome="[a-z]+",reason="[a-z_]+"\} \d+$/.test(line))).toBe(true);
   });
 
+  it('counts delivery emails sent by how they name the parcel\'s shop', async () => {
+    metrics.recordDeliveryEmailShop('delivered', 'line');
+    metrics.recordDeliveryEmailShop('delivered', 'line');
+    metrics.recordDeliveryEmailShop('ready_for_pickup', 'title');
+    const text = await scraped();
+    expect(text).toContain('delivery_email_shop_total{stage="delivered",shop="line"} 2');
+    expect(text).toContain('delivery_email_shop_total{stage="ready_for_pickup",shop="title"} 1');
+  });
+
   it('counts emails received at forwarding addresses by how they ended and why', async () => {
     metrics.recordInboundEmail('added', 'carrier');
     metrics.recordInboundEmail('added', 'carrier');

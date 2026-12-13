@@ -183,6 +183,9 @@ final class ShopSignInTests: XCTestCase {
     /// site" the open ones left; the shops page and Settings say how they stand: the first site in trouble, else when
     /// one was last read.
     func testAShopsSitesStandAsConnectedHere() {
+        // The repository's rules with three of their sites: amazon.es then isn't offered.
+        var amazon = self.amazon
+        amazon.sites = amazon.sites.filter { ["amazon.fr", "amazon.de", "amazon.it"].contains($0.site) }
         var paused = amazon
         paused.sites = amazon.sites.map { site in
             var site = site

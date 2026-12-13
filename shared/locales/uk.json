@@ -936,6 +936,7 @@
   "timeline.syncing": "Перевіряємо оновлення…",
   "timeline.timeZone": "Час указано у вашому часовому поясі: {{zone}}.",
   "timeline.writtenAhead.note": "Сайт {{carrier}} наперед показує весь маршрут, включно з доставкою. Ці кроки — не справжні відмітки.",
+  "timeline.writtenAhead.noteWithoutDelivery": "Служба доставки {{carrier}} записала ці кроки до того, як вони відбулися. Це не справжні відмітки.",
   "timeline.writtenAhead.when": "Записано наперед на {{when}}",
   "view.allCarriers": "Усі служби доставки",
   "view.carrier": "Служба доставки",

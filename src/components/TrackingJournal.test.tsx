@@ -136,6 +136,18 @@ describe('TrackingJournal', () => {
     expect(screen.queryByRole('list', { name: 'Tracking history' })).not.toBeInTheDocument();
   });
 
+  it('says only that the carrier wrote its steps before they happened when none of them is a delivery', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2024-09-20T00:00:00Z'));
+    const { container } = render(<TrackingJournal events={[event('picked', '2024-09-07T10:00:00Z', 'Picked up')]} written={[
+      { stage: 'in_transit', description: 'Arrived at the port of origin', occurredAt: '2024-09-09T01:00:00Z' },
+      { stage: 'customs', description: 'Export clearance completed', occurredAt: '2024-09-10T03:00:00Z' },
+    ]} writtenAheadBy="Lingdong" />);
+    expect(container.querySelector('.tracking-journal__predicted summary')).toHaveTextContent(
+      /^Lingdong wrote these steps before they happened\. They aren’t real scans\. Show themHide them$/u);
+    expect(screen.queryByText(/whole route in advance/)).not.toBeInTheDocument();
+  });
+
   it('says a carrier that writes its route ahead lists the whole route on its site, even with none to list, and says nothing for another carrier', () => {
     const scans = [event('picked', '2024-09-07T10:00:00Z', 'Picked up')];
     const { container, rerender } = render(<TrackingJournal events={scans} writtenAheadBy="Xinghe Freight" />);

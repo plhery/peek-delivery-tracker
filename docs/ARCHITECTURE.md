@@ -1228,7 +1228,8 @@ number, which no carrier tracks.
   clock, so it is told once, as a scan. The apps list these steps among the planned ones,
   each with the day it was written in advance for, behind a line that names the carrier and
   says its site lists the whole route in advance, delivery included, so those steps are no
-  real scans; they show the line alone while the carrier names no step in words. They
+  real scans, or, when none of the steps listed is a delivery, only that the carrier wrote
+  them before they happened; they show the line alone while the carrier names no step in words. They
   are never scans either: a written "Delivered" sets no stage, status, estimate, alert, email,
   count, map or drawing. Once one has come while no scan says the parcel arrived, the apps say
   under the status that the carrier's site shows a delivery written in advance and to ask

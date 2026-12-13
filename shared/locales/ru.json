@@ -936,6 +936,7 @@
   "timeline.syncing": "Проверяем обновления…",
   "timeline.timeZone": "Время указано в вашем часовом поясе: {{zone}}.",
   "timeline.writtenAhead.note": "{{carrier}} заранее выкладывает на сайте весь маршрут, включая вручение. Эти этапы — не настоящие отметки.",
+  "timeline.writtenAhead.noteWithoutDelivery": "{{carrier}} внесли эти этапы до того, как они произошли. Это не настоящие отметки.",
   "timeline.writtenAhead.when": "Записано заранее на {{when}}",
   "view.allCarriers": "Все службы доставки",
   "view.carrier": "Служба доставки",

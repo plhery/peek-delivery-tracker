@@ -21,7 +21,8 @@ const LISTED_DAYS = 3;
  * they're only predictions and keeps them folded behind it, apart from the
  * scans. For a carrier that writes its route ahead (`writtenAheadBy`, its name),
  * the line names it and says its site lists the whole route in advance, delivery
- * included, and it shows even with no step to list. With `planOpen`, the steps
+ * included, and it shows even with no step to list; when the steps listed hold no
+ * delivery, it says only that the carrier wrote them before they happened. With `planOpen`, the steps
  * show at first, still greyed and apart from the scans: the page says under the
  * status how far the carrier's pre-written route goes (`writtenAheadStep`), or
  * that it posts a pre-written timeline (`writtenAheadOnly`).
@@ -48,7 +49,10 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
   }
   const now = new Date();
   const predicted = [...planned.filter((step) => plannedAhead(step, now.getTime())), ...written];
-  const note = writtenAheadBy ? t('timeline.writtenAhead.note', { carrier: writtenAheadBy }) : t('timeline.predicted.note');
+  const note = !writtenAheadBy ? t('timeline.predicted.note')
+    : predicted.length > 0 && !predicted.some((step) => step.stage === 'delivered')
+      ? t('timeline.writtenAhead.noteWithoutDelivery', { carrier: writtenAheadBy })
+      : t('timeline.writtenAhead.note', { carrier: writtenAheadBy });
   const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
   const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
   const dayLabel = (date: Date | null, fallback: string) => !date ? fallback

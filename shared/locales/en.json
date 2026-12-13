@@ -936,6 +936,7 @@
   "timeline.syncing": "Checking for updates…",
   "timeline.timeZone": "Times are in your time zone: {{zone}}.",
   "timeline.writtenAhead.note": "{{carrier}}’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.",
+  "timeline.writtenAhead.noteWithoutDelivery": "{{carrier}} wrote these steps before they happened. They aren’t real scans.",
   "timeline.writtenAhead.when": "Written in advance for {{when}}",
   "view.allCarriers": "All carriers",
   "view.carrier": "Carrier",

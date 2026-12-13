@@ -45767,10 +45767,21 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "correos-ecuador"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "sipostal.serviciopostal.gob.ec"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "q"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://sipostal.serviciopostal.gob.ec/Navegacion/Tracking",
-    "helpUrl": "https://www.serviciopostal.gob.ec/contactos/"
+    "trackingSearchUrl": "https://sipostal.serviciopostal.gob.ec/tracking",
+    "helpUrl": "https://www.serviciopostal.gob.ec/contactos/",
+    "trackingUrlTemplate": "https://sipostal.serviciopostal.gob.ec/tracking?q={trackingNumber}"
   },
   "danniao": {
     "displayName": "Danniao Express",
@@ -61471,8 +61482,17 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "liftit"
     },
-    "trackingUrlTemplate": "https://tracking.liftit.co/{trackingNumber}",
+    "trackingUrlTemplate": "https://lms-tracking.liftit.co/?uuid={trackingNumber}",
     "linkRules": [
+      {
+        "domains": [
+          "lms-tracking.liftit.co"
+        ],
+        "pathPattern": "^/?$",
+        "params": [
+          "uuid"
+        ]
+      },
       {
         "domains": [
           "tracking.liftit.co"
@@ -61481,7 +61501,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://tracking.liftit.co/"
+    "trackingSearchUrl": "https://lms-tracking.liftit.co/"
   },
   "marvisur": {
     "displayName": "Expreso Marvisur",

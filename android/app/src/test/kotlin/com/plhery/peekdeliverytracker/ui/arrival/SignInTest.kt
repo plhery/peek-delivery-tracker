@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
@@ -46,6 +47,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
@@ -479,11 +481,12 @@ class SignInTest {
     }
 
     /**
-     * Apple's button, under Google's and as tall: as another way in it keeps the form behind its option, says where it
-     * is while the browser shows the auth service's Apple page, and the code that comes back signs in.
+     * Apple's button, last and quiet: after Google's and "Sign in with email", narrower than they are, its touch still
+     * 48 high. As another way in it keeps the form behind its option, says where it is while the browser shows the auth
+     * service's Apple page, and the code that comes back signs in.
      */
     @Test
-    fun appleSignsInThroughTheBrowserUnderGoogle() {
+    fun appleSignsInThroughTheBrowserAfterTheOtherWaysIn() {
         val urls = mutableListOf<String>()
         val answer = CompletableDeferred<String>()
         show(signInConfiguration(google = true, apple = true), web = { url, _ ->
@@ -491,9 +494,11 @@ class SignInTest {
             answer.await()
         })
         val google = compose.onNodeWithTag(GOOGLE_TAG).getBoundsInRoot()
-        val apple = compose.onNodeWithTag(APPLE_TAG).assert(hasText(text("auth.apple"))).getBoundsInRoot()
-        assertTrue("Apple's under Google's: $google, $apple", apple.top >= google.bottom)
-        assertEquals(google.bottom - google.top, apple.bottom - apple.top)
+        val email = compose.onNodeWithTag(EMAIL_OPTION).getBoundsInRoot()
+        val apple = compose.onNodeWithTag(APPLE_TAG).assert(hasText(text("auth.apple"))).assertHasClickAction().getBoundsInRoot()
+        assertTrue("Apple's after Google's and the email option: $google, $email, $apple", email.top >= google.bottom && apple.top >= email.bottom)
+        assertTrue("Apple's narrower than Google's: $google, $apple", apple.right - apple.left < google.right - google.left)
+        assertTrue("Apple's taps at least 48 high: $apple", apple.bottom - apple.top >= 48.dp)
         assertFalse(exists(EMAIL_FIELD))
         compose.onNodeWithTag(APPLE_TAG).performClick()
         compose.waitForIdle()

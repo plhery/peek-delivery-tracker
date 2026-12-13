@@ -172,6 +172,19 @@ class SignInScreenshotTest {
         compose.screenshot("sign_in_phone_methods")
     }
 
+    /** Google's, "Sign in with email" and Apple's, as Peek's server offers them: Apple's last and quiet. */
+    @Test
+    fun appleAfterTheOthers() {
+        show(signInConfiguration(google = true, apple = true))
+        compose.screenshot("sign_in_phone_apple_light")
+    }
+
+    @Test
+    fun appleAfterTheOthersInDark() {
+        show(signInConfiguration(google = true, apple = true), dark = true)
+        compose.screenshot("sign_in_phone_apple_dark")
+    }
+
     /** As ipad-01: the column 520 wide and the card 365, at the top, centred. */
     @Test
     @Config(qualifiers = "w1032dp-h1376dp-xhdpi")

@@ -117,6 +117,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.REGULAR_SPINNER
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.deliveries.plainDisabled
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
+import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.NoticeBanner
 import com.plhery.peekdeliverytracker.ui.draw.stroke
@@ -582,11 +583,12 @@ internal fun LanguageMenu(menus: SheetMenus) {
 }
 
 /**
- * `methods`: Google's, Apple's and the OIDC provider's buttons where they are set up, then the email
- * form, or, among other ways in, "Sign in with email", which opens it in one layout animation (`.easeOut(duration:
+ * `methods`: Google's and the OIDC provider's buttons where they are set up, then the email form, or, among other
+ * ways in, "Sign in with email", which opens it in one layout animation (`.easeOut(duration:
  * 0.2)`, none under Reduce Motion): the option fades out where it stood as the form, under a rule with "or" in it,
  * rises into place fading in, and the room they take grows from the option's to the form's, so nothing under them
- * moves up; the error under them while the form is shut.
+ * moves up; then Apple's quiet button where it is set up, which Android puts last (the iPhone and the website keep
+ * it under Google's), and the error under them while the form is shut.
  */
 @Composable
 private fun Methods(
@@ -614,10 +616,6 @@ private fun Methods(
                 )
                 if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER)
             }
-        }
-        if (configuration.appleAuthEnabled) {
-            val active = form.activeProvider == APPLE
-            AppleButton(active, enabled = !form.working, onClick = { run(APPLE, {}) { session.signInWithApple() } })
         }
         if (configuration.oidcAuthEnabled) {
             val active = form.activeProvider == OIDC
@@ -676,6 +674,11 @@ private fun Methods(
                     })
                 }
             }
+        }
+        // Last and quiet: for readers who signed in with Apple on an iPhone before.
+        if (configuration.appleAuthEnabled) {
+            val active = form.activeProvider == APPLE
+            AppleButton(active, enabled = !form.working, onClick = { run(APPLE, {}) { session.signInWithApple() } })
         }
         if (!formVisible) form.errorMessage?.let { ErrorLabel(it) }
     }
@@ -887,37 +890,42 @@ private fun MethodButton(tag: String, enabled: Boolean, onClick: () -> Unit, con
 }
 
 /**
- * Apple's button, which Android has none of: the iPhone's `ASAuthorizationAppleIDButton` (`.continue`), as the website
- * draws it, the size of Google's above it. Black with white words in light, white with black ones in dark, Apple's
- * logo before "Continue with Apple" ("Opening Apple…" with a spinner once tapped).
+ * Apple's button, which Android has none of, kept for readers who signed in with Apple on an iPhone, so quiet beside
+ * the others: Apple's logo before "Continue with Apple" ("Opening Apple…" with a spinner once tapped) in the secondary
+ * grey, in medium footnote, in a hairline capsule of the separator as wide as its words, centred; it takes taps at
+ * least 48 high.
  */
 @Composable
 private fun AppleButton(active: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val dark = PeekTheme.colors.dark
-    val background = if (dark) Color.White else Color.Black
-    val ink = if (dark) Color.Black else Color.White
-    val shape = ContinuousRoundedShape(13.dp)
-    val style = PeekTheme.type.fixed(18f, FontWeight.Medium).sfLines()
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .testTag(APPLE_TAG)
-            .button(interactionSource = null, indication = PressStyle.Tactile, enabled = enabled, role = Role.Button, onClick = onClick)
-            .heightIn(min = 48.dp)
-            .background(background, shape)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Image(
-            painterResource(R.drawable.apple_logo), contentDescription = null, Modifier.height(17.dp).aspectRatio(15f / 19f),
-            colorFilter = ColorFilter.tint(ink),
-        )
-        Text(
-            localized(if (active) "auth.appleOpening" else "auth.apple"), color = ink, style = style, maxLines = 1, softWrap = false,
-            overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, 0.7f),
-        )
-        if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER, tint = ink)
+    val colors = PeekTheme.colors
+    val ink = colors.secondaryText
+    val style = PeekTheme.type.style(IosTextStyle.Footnote, FontWeight.Medium).sfLines()
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier
+                .testTag(APPLE_TAG)
+                .button(interactionSource = null, indication = PressStyle.Tactile, enabled = enabled, role = Role.Button, onClick = onClick)
+                .heightIn(min = 48.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(
+                Modifier
+                    .stroke(1.dp, colors.separator, CapsuleShape)
+                    .padding(horizontal = 14.dp, vertical = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Image(
+                    painterResource(R.drawable.apple_logo), contentDescription = null, Modifier.height(12.dp).aspectRatio(15f / 19f),
+                    colorFilter = ColorFilter.tint(ink),
+                )
+                Text(
+                    localized(if (active) "auth.appleOpening" else "auth.apple"), color = ink, style = style, maxLines = 1, softWrap = false,
+                    overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, 0.7f),
+                )
+                if (active) ActivityIndicator(Modifier.clearAndSetSemantics {}, size = SMALL_SPINNER, tint = ink)
+            }
+        }
     }
 }
 

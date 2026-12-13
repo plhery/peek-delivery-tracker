@@ -12277,6 +12277,7 @@ struct ClaimParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
     var note: String? = nil
     var muted: Bool? = nil
     var archived: Bool? = nil
+    var shop: String? = nil
 }
 
 struct ClaimParcelsRequest: Codable, Equatable, Hashable, Sendable {

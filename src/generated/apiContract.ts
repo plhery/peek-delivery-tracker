@@ -161224,6 +161224,7 @@ export interface ApiClaimParcelLink {
   "note"?: string;
   "muted"?: boolean;
   "archived"?: boolean;
+  "shop"?: string;
 }
 
 export interface ApiClaimParcelsRequest {

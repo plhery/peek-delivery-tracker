@@ -125,6 +125,44 @@ it.each([
   expect(decide).not.toHaveBeenCalled();
 });
 
+it('names the shop of each parcel the device kept, kept now or already there, when the parcel names none', async () => {
+  vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink')
+    .mockResolvedValueOnce({ outcome: 'kept', packageId: kept })
+    .mockResolvedValueOnce({ outcome: 'already', packageId: owned })
+    .mockResolvedValueOnce({ outcome: 'quota', packageId: null })
+    .mockResolvedValueOnce({ outcome: 'kept', packageId: kept });
+  const shops = vi.spyOn(SupabaseServiceClient.prototype, 'markParcelShop').mockResolvedValue(undefined);
+  const response = await claim({ links: [
+    { id: 'keptLink2345', key: ownerKey, shop: ' amazon.fr ' },
+    { id: 'ownedLink234', key: ownerKey, shop: 'Corner   Bookshop' },
+    { id: 'quotaLink234', shop: 'Temu' },
+    { id: 'plainLink234', key: ownerKey },
+  ] });
+  expect(response.status).toBe(200);
+  // A known shop in its own spelling, another on one line; nothing for a parcel the box could not take or a link without one.
+  expect(shops.mock.calls).toEqual([[userId, [kept], 'Amazon'], [userId, [owned], 'Corner Bookshop']]);
+});
+
+it.each([
+  [42], [''], ['   '], [null], [{ name: 'Amazon' }],
+])('ignores a shop that is not a usable name (%j) and keeps the parcel', async (shop) => {
+  vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink').mockResolvedValue({ outcome: 'kept', packageId: kept });
+  const shops = vi.spyOn(SupabaseServiceClient.prototype, 'markParcelShop').mockResolvedValue(undefined);
+  const response = await claim({ links: [{ id: 'keptLink2345', key: ownerKey, shop }] });
+  expect(response.status).toBe(200);
+  expect((await response.json()).results[0]).toEqual({ id: 'keptLink2345', outcome: 'kept', packageId: kept });
+  expect(shops).not.toHaveBeenCalled();
+});
+
+it('keeps the parcel when its shop cannot be written', async () => {
+  vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink').mockResolvedValue({ outcome: 'kept', packageId: kept });
+  vi.spyOn(SupabaseServiceClient.prototype, 'markParcelShop').mockRejectedValue(new SupabaseError('database unavailable', 503));
+  const response = await claim({ links: [{ id: 'keptLink2345', key: ownerKey, shop: 'Amazon' }] });
+  expect(response.status).toBe(200);
+  expect((await response.json()).results[0]).toEqual({ id: 'keptLink2345', outcome: 'kept', packageId: kept });
+  expect(enqueue).toHaveBeenCalledOnce();
+});
+
 it('keeps the parcel when its check cannot be queued', async () => {
   vi.spyOn(SupabaseUserClient.prototype, 'claimParcelLink').mockResolvedValue({ outcome: 'kept', packageId: kept });
   enqueue.mockRejectedValue(new SupabaseError('queue unavailable', 503));

@@ -169069,6 +169069,12 @@
           "archived": {
             "type": "boolean",
             "description": "It was archived on the device: a parcel the account keeps now is kept archived. One the account had already keeps its own setting."
+          },
+          "shop": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The shop the parcel came from on the device, as POST /api/orders takes it: the parcel names it, kept now or already there, unless it names a shop of its own. One that is not a usable name is ignored."
           }
         }
       },

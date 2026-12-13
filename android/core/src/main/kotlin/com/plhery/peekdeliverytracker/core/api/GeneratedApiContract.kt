@@ -12130,6 +12130,7 @@ data class ClaimParcelLink(
     val note: String? = null,
     val muted: Boolean? = null,
     val archived: Boolean? = null,
+    val shop: String? = null,
 )
 
 @Serializable

@@ -11,7 +11,8 @@ import { noteAddedBy } from '../../../../src/server/addedBy';
 import { wakeSyncWorker } from '../../../../src/server/background';
 import { recordParcelClaim } from '../../../../src/server/metrics';
 import { isParcelLinkId, ownerKeyHash } from '../../../../src/server/publicParcels';
-import { SupabaseError } from '../../../../src/server/supabase';
+import { shopName } from '../../../../src/lib/shops';
+import { SupabaseError, type SupabaseServiceClient } from '../../../../src/server/supabase';
 import { isRecord } from '../../../../src/server/types';
 import { packageLabel, packageNote } from '../../../../src/server/validation';
 import type { ApiClaimParcelResult, ApiClaimParcelsResponse } from '../../../../src/generated/apiContract';
@@ -22,6 +23,15 @@ export const runtime = 'nodejs';
 const MAX_LINKS = 20;
 /** Twenty links, each with a name and a note of 1,000 characters. */
 const MAX_BODY = 131_072;
+
+/** Names the parcel's shop when it names none; the parcel is kept whether or not the shop could be written. */
+async function nameShop(service: SupabaseServiceClient, userId: string, packageId: string, shop: string) {
+  try {
+    await service.markParcelShop(userId, [packageId], shop);
+  } catch (error) {
+    if (!(error instanceof SupabaseError)) throw error;
+  }
+}
 
 /**
  * Keeps parcels followed without an account in the signed-in account: the
@@ -47,6 +57,8 @@ export const POST = apiRoute(async (context) => {
       note: packageNote(link.note ?? null),
       // Quiet or archived on the device: kept so, in the claim itself, unless the account had the parcel already.
       quiet: { muted: link.muted === true, archived: link.archived === true },
+      // The shop a guest's order named; one that is not a usable name is no shop, never a refused claim.
+      shop: shopName(link.shop),
     };
   });
 
@@ -62,7 +74,10 @@ export const POST = apiRoute(async (context) => {
     const outcome = claimed?.outcome ?? 'unavailable';
     recordParcelClaim(outcome);
     results.push({ id: link.id, outcome, ...(claimed?.packageId ? { packageId: claimed.packageId } : {}) });
-    if (claimed?.outcome !== 'kept' || !claimed.packageId) continue;
+    if (!claimed?.packageId) continue;
+    // Kept or already there, the parcel takes the device's shop when it names none: a fact, not the account's choice.
+    if (link.shop) await nameShop(service, userId, claimed.packageId, link.shop);
+    if (claimed.outcome !== 'kept') continue;
     // Sent with its owner key, the link is this device's own lookup; without, one someone shared.
     await noteAddedBy(service, userId, claimed.packageId, { by: link.keyHash ? 'lookup' : 'link' });
     try {

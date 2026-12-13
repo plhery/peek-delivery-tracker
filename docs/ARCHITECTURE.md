@@ -271,6 +271,8 @@ Key server modules:
   - The browser keeps the links it looked up or opened in `localStorage`, with their owner
     key, the name given on the device and the last answer. The name is never sent to the
     public routes; it becomes the parcel's label only when the parcel is kept in an account.
+    The shop the device knows the parcel came from goes with the claim the same way: the
+    account's parcel names it, kept then or already there, unless it names a shop of its own.
     "Forget it now" deletes the link on the server and the device's copy; keeping a parcel
     in an account drops the device's copy too. Once the service forgets a lookup the browser,
     or the iPhone or Android app, made (30 days after delivery, or 90 days without news), its
